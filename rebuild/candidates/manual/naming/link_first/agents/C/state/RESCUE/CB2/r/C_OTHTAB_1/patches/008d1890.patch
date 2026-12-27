@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
-index b781153..43c68d9 100644
+index b781153..4910246 100644
 --- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
 +++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
-@@ -1,178 +1,66 @@
+@@ -1,178 +1,67 @@
 -// CGameScriptThing::MsgWhoHitMe -- query entity events within current script frame interval
 -// Leaf: ?MsgWhoHitMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ
 -// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
@@ -231,8 +231,9 @@ index b781153..43c68d9 100644
 +        CQuestManager::CActiveQuest* quest = CQuestManager::Get().GetPActiveQuest();
 +        long last_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetLastScriptFrame() : 0;
 +        long current_frame = (quest && quest->HasScript()) ? quest->GetScript().GetPActiveThread()->GetCurrentScriptFrame() : 0;
-+        const CTCEntityEvents* events;
-+        if (PThing->PeekTC(&events)) {
++        const CThing* thing = PThing.operator->();
++        if (thing->HasTC(TCI_ENTITY_EVENTS)) {
++            const CTCEntityEvents* events = GFDebugPDynamicCast(&thing->GetTC(TCI_ENTITY_EVENTS), (const CTCEntityEvents*)0);
 +            const NEntityEvents::CEventHitBy* event;
 +            if (events->GetEvent(&event, CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn>(
 +                    NEntityEvents::CIsHitEventHasHitByThing(), NEntityEvents::CIsEventCreatedAfter(last_frame), NEntityEvents::CIsEventCreatedBeforeOrOn(current_frame))))

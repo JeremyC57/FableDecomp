@@ -27,7 +27,8 @@ if re.search(r'used and different 0',ap) and re.search(r'COPIES DIFFERENT, NEW 0
 out=rd(L+'/s56_%s/OUTSIDE_COPIES.txt'%K); sd=rd(L+'/s56_%s/STRONGDEF.txt'%K)
 if s5 and not re.search(r'^(CLASH|OUTSIDE)',sd,re.M): A['OUTSIDE']='0 clashes, 0 copies that differ.'
 m=re.search(r'HDREQ \S+ changed (\d+) new (\d+) rows (\d+) differ in the kit (\d+) outside 0',ap)
-if m: A['INCL']='%s landed rows outside the kit include %s. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).'%(m[3],'the changed header' if m[1]=='1' else 'one of the %s changed headers'%m[1])
+r0=set(re.findall(r'\b[0-9a-f]{8}\b',rd(L+'/hdrpre/eq_%s/r0.txt'%K))); r0-=set(rd(L+'/pm/pt_%s.lst'%K).split())   # HDREQ's number counts the kit's rows too
+if m and r0: A['INCL']='%d landed rows outside the kit include %s. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).'%(len(r0),'the changed header' if m[1]=='1' else 'one of the %s changed headers'%m[1])
 m=re.search(r'LOCAL_MODELS \S+ (\d+) row sources, 0 new models',ap)
 if m: A['LOCALS']='local_models.py: %s sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).'%m[1]
 mv=collections.Counter(l.split('\t')[2] for l in rd(kd+'/EXPECTED_MOVES.tsv').splitlines()[1:] if l.count('\t')>1)

@@ -1,11 +1,13 @@
 diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1ca70.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1ca70.cpp
-index 7ecdee7..73d2984 100644
+index 7ecdee7..e96f4fd 100644
 --- a/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1ca70.cpp
 +++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1ca70.cpp
-@@ -17,113 +17,18 @@
+@@ -15,115 +15,20 @@
+ //   LastKnownNavLayer +0xB8, then the eight bool/uchar flags +0xBC..+0xC3 (Initialised +0xBD).
+ // Shape: the init list in member order; the STLport map and list constructors are inlined (header node malloc'd,
  //   colour red, root 0, leftmost/rightmost = header; list sentinel self-linked). Built without /EHsc, so no unwind.
- //   The generated engine/CNavigatorBase.h is a flat POD (void* vftable) and cannot host a constructor; the model
- //   keeps a local polymorphic base.
+-//   The generated engine/CNavigatorBase.h is a flat POD (void* vftable) and cannot host a constructor; the model
+-//   keeps a local polymorphic base.
 -extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
 -
 -class CNavigatorManager;
@@ -14,6 +16,8 @@ index 7ecdee7..73d2984 100644
 -class CSteeringAgent;
 -
 -class C2DVector { public: float X, Y; C2DVector() {} };
++//   Classes: engine/CNavigatorAStar.h over the polymorphic engine/CNavigatorBase.h
++//   (account C, 2026-12-27; before, a local model).
 +#define FABLE_RETAIL_VT_CNAVIGATORASTAR
 +#define FABLE_RETAIL_CNAVIGATORASTAR_CTOR_PASS23
 +#define FABLE_RETAIL_C2DVECTOR

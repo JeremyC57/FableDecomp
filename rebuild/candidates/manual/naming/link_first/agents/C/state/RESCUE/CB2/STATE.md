@@ -362,3 +362,33 @@ RESUMED 10:31: job C_R3PLAIN_1, _3, then R4_NAMES_01 03 07 08 02 (BUILDER_BRIEF_
 23:07 callkit groups read (tools/callsites.py, r/C_CALL8): only 0086b210 WriteLong as at HEAD; README has both lines; asked main whether that holds the gate
 23:07 claims asked: _3 008fecec 0090010e; _1 11 rows; _2 5 rows; all 3 rows of _3/_5 EQ in new parents. 008fe105 already C's
 23:08 main: yes, gate STREAMTAB_1 61d63a047b started; 0086b210 to the name kits
+23:09 18 thin rows claimed (_3 2, _1 11, _2 5): add to in.txt as rows without own change
+23:13 18 rows added (tools/addjoin.py): _1 91, _2 28, _3 95 rows; vt6/copychk of _1,_2 clean
+23:17 STREAMTAB_1 GATE PASSED 1ec865474c, told main; delete w_/run_ after 'stored'. Next AISTATE_7 PRE6
+23:18 main stores STREAMTAB_1; delete w_/run_ only when agents/C/kits/C_STREAMTAB_1 is on origin/FullDecomp-C (ls-tree, no fetch)
+23:19 STREAMTAB_1 stored on branch, 69 files equal; w_/run_ deleted. Waits for landing -> C_STREAMCTOR_1 draft
+23:25 AISTATE_7 sha 1b0063dd52 ready (75 rows, 87 files); sent to main
+23:26 AISTATE_7 sha sent; OTHTAB_1 building; THINGTAB_2 requeued (HAND0 callee lines removed)
+23:28 main: AISTATE_7 code right; correct false head comments (list in message), README open work: 3 local classes with shared headers; then objcmp, pre-check text steps, new sha
+23:31 STREAMTAB_1 landed 1b6cd6b986 (head 620602b887). Order from main: AISTATE_7 comments -> draft C_STREAMCTOR_1 on the head (sha, no gate before A's slot_copy line) -> THINGTAB_2 -> OTHTAB_1; older kits: compare with new head before gate
+23:32 AISTATE_7: 27 rows comments corrected, objcmp all same, README, FILES.tsv; p6now running -> new sha; then STREAMCTOR_1
+23:38 THINGTAB_2 PRE6 stop 6 -> VT_GONE.tsv 3 lines, p6now queued; STREAMCTOR_1 go.sh (no build) running, DIFFCOPY/VT_ACCEPT/README/tests written, 34 rows
+23:41 OTHTAB_1: 0044c6c2 without scaffold FirstUse and without pragma y (3 functions EQ), newspell.ok for 2 dinput names; requeued
+23:44 AISTATE_7 new sha 8be6a976e6 sent (PRE6 OK 23:44 on 620602b887), waits for yes
+23:46 AISTATE_7 accepted 8be6a976e6; gate started. STREAMCTOR_1: draft sha to main (README: respell_batch refuses until A's line; 6b/7b on trial objects; command+object of the hash)
+23:56 AISTATE_7 PASSED 620602b887; STREAMCTOR_1 draft 942da7a19a sent (17 thin rows with own link_order line -> A); own7b.sh was empty since 23 Dec, repaired (backup .b1226), told main
+23:59 AISTATE_7 stored by main; w_/run_ may go. STREAMCTOR_1 draft stands in for_a, wait for A's answer. THINGTAB_2/OTHTAB_1: real 7b before the sha
+00:00 THINGTAB_2 PRE6 OK 23:59 with real 7b; shaseq 19 started
+00:03 THINGTAB_2 comments corrected (7 rows, 11 lines, objects same), p6now again
+00:03 OTHTAB_1: 10 open caller lines read, prekit.ok=10; next: false comments, then requeue
+00:04 OTHTAB_1 comments corrected (9 rows, 20 lines), requeued
+00:07 THINGTAB_2 sha 205d5f5615 sent, wait for yes. OTHTAB_1 GO running (00:04:57)
+00:07 after OTHTAB_1 build: comments of 009a5800:11 (PExtraManager -> PFontManager +0x84) and 00ab5320:13-14 (CMouse shared) in stage + e, then sc1
+00:08 comments corrected: AISTATE_3 4 rows, AISTATE_5 15 thin ctors (tools stalecmt.py, oddcmt.py); _1/_2 clean
+00:10 THINGTAB_2 released by main; header comment fixed, sha 50236edf8b, gate running since 00:10:41; afterwards gated.sh + last line of land_check.log to main
+00:17 main: STREAMCTOR_1 build released (slot_copy line at 88c30b2461, head 53bebefa1f, AISTATE_7 landed 44c69a5eb0); exact draft text; line nos 3703/31948; order THINGTAB_2 gate, OTHTAB_1, STREAMCTOR_1, AISTATE_3
+00:17 THINGTAB_2 PASSED a1e602174a, told main; keep/ + w_/run_ removal after main stored it
+00:18 queued: STREAMCTOR_1, AISTATE_3; wt_cb2_g and _h at 53bebefa1f; no draft touched by AISTATE_7
+00:22 OTHTAB_1 BK STOP: Flags line of 00a44740 -> '/O2 /Oy /W3'; flagline.py has the build tool's rule now; requeued first
+00:28 THINGTAB_2 landed 658aaeb441, folders removed; OTHTAB_1 rebuild since 00:25:51 (flags line + comments)
+00:39 OTHTAB_1 rd.py completed (scaffold, dinput names, VT_GONE, tests, comments)

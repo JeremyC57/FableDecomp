@@ -13,7 +13,8 @@ M={}; IN=set(open(R+'in.txt').read().split())
 for a in sorted(IN):
     c=R+'e/%s.cpp'%a; m=re.search(r'#include "\.\./src/compiled/.*_([0-9a-f]{8})\.cpp"',open(c,encoding='latin-1').read()) if os.path.exists(c) else None
     if m and m[1] in IN: continue   # a thin row of a row of the kit: its trial object read HEAD's parent
-    n=un(R+'e/%s.obj'%a); h=un(R+'cmp/%s.head.obj'%a)
+    o=R+'cc/new/%s.obj'%a; o=o if os.path.exists(o) else R+'e/%s.obj'%a   # 2026-12-26: the object of the present patch; the trial object can be older than the text (0044c6c2)
+    n=un(o); h=un(R+'cmp/%s.head.obj'%a)
     if n is None: continue
     for s in n-(h or set())-B-H-P-LF:
         if s[0] in '?@_' and s!='__fltused' and '?A0x' not in s: M.setdefault(s,[]).append(a)

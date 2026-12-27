@@ -5,8 +5,8 @@
 // Identity: stores own vtable 0x0128BC80 (RTTI .?AVCAIStateGroup_WorkInWarehouse@@, base CAIStateGroup_MoveGoodsBase : CAIStateGroup_WorkBase<CAIStateGroupBase> : CAIStateGroupBase : CBaseClass); member vtable 0x0128B0B0 = RTTI .?AV?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@; Ego_r.pdb / FableWin.pdb
 //   ??0CAIStateGroup_WorkInWarehouse@@QAE@XZ.
 // Callees: CAIStateGroup_MoveGoodsBase::CAIStateGroup_MoveGoodsBase 0x008FDA5D (??0CAIStateGroup_MoveGoodsBase@@QAE@XZ), CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_WorkInWarehouse::PTask +0x1c; the members before it
-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_WorkInWarehouse::PTask +0x1c.
+//   The class is engine/CAIStateGroup_WorkInWarehouse.h (account C, 2026-12-27; before, a local model).
 // History: generated in a chunk batch for a repeated body shape over the CBase_008fda5d / CMemberBase_00a01b10 stand-ins; re-authored on the
 //   PDB classes in naming wave 32 (family aisg).
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of

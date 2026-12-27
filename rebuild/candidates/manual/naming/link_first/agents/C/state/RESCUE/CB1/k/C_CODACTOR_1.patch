@@ -1,0 +1,252 @@
+diff --git a/rebuild/include/engine/CCoda3DSource.h b/rebuild/include/engine/CCoda3DSource.h
+index 7e0ad3a5b4..59960c99b1 100644
+--- a/rebuild/include/engine/CCoda3DSource.h
++++ b/rebuild/include/engine/CCoda3DSource.h
+@@ -19,8 +19,13 @@ public:
+  CCoda3DSource();
+ #endif
+ #ifdef FABLE_RETAIL_CCODACONTEXT_CREATE3D
++#ifndef FABLE_RETAIL_CCODA3DSOURCE_IMPLICIT_CTOR
+  // SDK empty derived constructor calls the complete source constructor and installs the derived table.
+  CCoda3DSource() {}
++#else
++ // Retail opt-in (C_CODACTOR_1, rows 0x00C3D970 and 0x00C3DB80; default off): the class declares no default constructor, the compiler makes it.
++ // The type records of GameCODA 2.10 CODAApiDbg.lib mark it as compiler-generated (method attribute 0x103), CODAApi.lib emits it as a pick-any COMDAT.
++#endif
+  virtual bool Create(unsigned int);
+ #endif
+ #if defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE) && !defined(FABLE_RETAIL_CCODACONTEXT_CREATE3D)
+diff --git a/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970.cpp b/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970.cpp
+index 3f88c3f37c..d1b02d72b3 100644
+--- a/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970.cpp
++++ b/rebuild/src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970.cpp
+@@ -1,25 +1,9 @@
+-// C3DAnimationUtil::C3DAnimationUtil() -- base CIcicleData() then this class's vtable
+-// Leaf: ??0C3DAnimationUtil@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3D970, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CIcicleData::CIcicleData ; mov dword ptr [esi],offset C3DAnimationUtil::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x00C42D60 runs, then the compiler stores this class's vtable (0x012B5AB0
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+-// bodies of this shape.
+-struct CIcicleData {
+-    virtual void v00();
+-    CIcicleData();                           // 0x00C42D60
+-};
+-
+-struct C3DAnimationUtil : CIcicleData {
+-    virtual void v00();                    // this class has its own vtable
+-    C3DAnimationUtil();
+-};
+-
+-C3DAnimationUtil::C3DAnimationUtil()
+-    : CIcicleData()
+-{
+-}
+\ No newline at end of file
++// CCoda3DSource::CCoda3DSource() -- the base constructor, then the class table; the class adds nothing of its own
++// Leaf: ??0CCoda3DSource@@QAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3D970, 18 bytes, thiscall. Callee: CCodaSource::CCodaSource 0x00C42D60; stores the class table 0x012B5AB0.
++// Identity: CCodaContext::Create 0x00C3DFD0 passes it on (0x00C3E109) for its array of 3D sources, beside the vector deleting destructor's class CCoda3DSource 0x00C3D910.
++//   GameCODA 2.10 CODAApi.lib defines the symbol in CodaContext.obj with the same length and the same two references.
++// Thin row of CCodaContext::Create3DSource 0x00C3DB80, whose file emits the constructor and the whole class table.
++// Naming (kit C_CODACTOR_1): the self was ??0C3DAnimationUtil@@QAE@XZ.
++#include "../src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp b/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp
+index 022d5d44a6..48ecdaf3d1 100644
+--- a/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp
++++ b/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp
+@@ -4,6 +4,7 @@
+ // Flags: /EHsc
+ #define FABLE_RETAIL_CCODACONTEXT_PROCESS
+ #define FABLE_RETAIL_CCODACONTEXT_SETERROR
++#define FABLE_RETAIL_CCODA3DSOURCE_IMPLICIT_CTOR
+ #define FABLE_RETAIL_CCODACONTEXT_CREATE3D
+ #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+ #define FABLE_RETAIL_CCODASOURCE_EAX
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp b/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp
+index 4d03604643..2879dd776f 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp
+@@ -1,36 +1,9 @@
+-// CVtable_012b5a84::CVtable_012b5a84() -- base CBase_00c4cf20(), this vtable, then 1 members zeroed
+-// Leaf: ??0CVtable_012b5a84@@QAE@XZ
+-// Vendor naming V2 (superseded by NFB24 run objctor: 0x00C4CF20 is ??0CCodaObject@@QAE@XZ); was: 0x00C4CF20 ??0CPooledNode@@QAE@XZ (was ??0CBase_00c4cf20@@QAE@XZ)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3CEA0, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBase_00c4cf20::CBase_00c4cf20 ; mov dword ptr [esi],offset CVtable_012b5a84::`vftable' ; mov [esi+0x7c],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBase_00c4cf20() @ 0x00C4CF20, this class's vtable (0x012B5A84, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x7c..+0x7c
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-// Base (NFB24 run objctor): the base constructor 0x00C4CF20 is ??0CCodaObject@@QAE@XZ on engine/CCodaObject.h (FABLE_RETAIL_CCODAOBJECT_CTOR; SDK 2.10
+-//   Object.obj, byte-identical COMDAT), in place of the row-local stand-in base. Calls-only port: this row's self is unchanged.
+-#define FABLE_RETAIL_CCODAOBJECT_CTOR
+-#include "engine/CCodaObject.h"
+-
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x7c
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-struct CVtable_012b5a84 : CCodaObject {
+-    unsigned char _pad[0x70];
+-    SZeroed m_data;                        // +0x7c
+-    virtual ~CVtable_012b5a84();
+-    CVtable_012b5a84();
+-};
+-
+-CVtable_012b5a84::CVtable_012b5a84()
+-    : CCodaObject()
+-    , m_data()
+-{
+-}
+\ No newline at end of file
++// CCodaEnvironment::CCodaEnvironment() -- the base constructor, then the class table, then no reverb (+0x7C)
++// Leaf: ??0CCodaEnvironment@@QAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3CEA0, 25 bytes, thiscall. Callee: CCodaObject::CCodaObject 0x00C4CF20; stores the class table 0x012B5A84.
++// Identity: CCodaContext::Create 0x00C3DFD0 passes it on (0x00C3E1F5) for its array of environments; the destructor 0x00C3CEC0 stores the same table.
++//   GameCODA 2.10 CODAApi.lib defines the symbol in CodaContext.obj with the same length and the same two references.
++// Thin row of CCodaContext::CreateEnvironment 0x00C3DDE0, whose file emits the constructor and the whole class table.
++// Naming (kit C_CODACTOR_1): the self was ??0CVtable_012b5a84@@QAE@XZ.
++#include "../src/compiled/00/c3/CAudioSystem_CreateListenerState_00c3dde0.cpp"
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp b/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
+index d259c04675..0154f50c3c 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
+@@ -2,7 +2,7 @@
+ // __ehhandler thunk of an EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row
+ // has no code of its own: it is produced by the parent's translation unit, included below.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x01215000, 21 bytes (11-byte cleanup + 10-byte frame handler). The cleanup frees the memory of the
+-//   CCoda3DSource (CCodaObjectBase::operator delete 0x00C33100).
++//   CCoda3DSource (CCodaObjectBase::operator delete 0x00C33100). It runs when CCodaSource::CCodaSource (0x00C42D60) throws; the parent has the constructor of CCoda3DSource expanded (0x00C3DC7D, 0x00C3DC84).
+ // Leaf: ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+ // Flags: /EHsc
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 21-byte `$L` block. Proof
+diff --git a/rebuild/tests/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970_test.cpp b/rebuild/tests/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970_test.cpp
+index ac36e90400..935e99316c 100644
+--- a/rebuild/tests/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970_test.cpp
++++ b/rebuild/tests/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970_test.cpp
+@@ -1,10 +1,50 @@
+ #include <cstdio>
+-static int g_b = 0; struct Base { virtual void v00() {} Base() { ++g_b; } };
+-struct D : Base { virtual void v00() {} D() : Base() {} };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970.cpp"   // the row's own code
++
++static int g_memory = 0, g_base = 0;
++static void* g_block = 0;
++static void* g_baseTable = 0;
++CCodaSource::CCodaSource() { if (this == g_block) { ++g_base; g_baseTable = *reinterpret_cast<void**>(this); } }
++CCodaObjectBase::~CCodaObjectBase() { }
++CCodaObject::~CCodaObject() { }
++CCodaSource::~CCodaSource() { }
++CCoda3DSource::~CCoda3DSource() { }
++// The file also holds CCodaContext::Create3DSource 0x00C3DB80. What that and the class table need is defined here only for the link; main never runs it.
++extern "C" void* __cdecl CodaMalloc(unsigned int) { ++g_memory; return 0; }   // counted: must stay unused
++extern "C" void __cdecl CodaFree(void*) { ++g_memory; }
++bool CCodaSource::IsCreated() const { std::abort(); return false; }
++bool CCodaSource::Is3D() const { std::abort(); return false; }
++bool CCodaSource::Create(unsigned int) { std::abort(); return false; }
++void CCodaSource::Release() { std::abort(); }
++void CCodaSource::SetLPFilter(const _CLPFILTER*) { std::abort(); }
++void CCodaSource::SetEQFilter(const _CEQFILTER*) { std::abort(); }
++bool CCoda3DSource::Create(unsigned int) { std::abort(); return false; }
++bool CCoda3DSource::Is3D() const { std::abort(); return false; }
++float CCoda3DSource::GetEffectiveGain() const { std::abort(); return 0.0f; }
++void CCoda3DSource::SetLPFilter(const _CLPFILTER*) { std::abort(); }
++void CCoda3DSource::SetEQFilter(const _CEQFILTER*) { std::abort(); }
++int CCoda3DSource::AllocateVoice(const CSalBuffer*, CSalVoice**) { std::abort(); return 0; }
++void CCodaObjectList::Add(CCodaObject*) { std::abort(); }
++CCodaObject* CCodaObjectList::GetFree() const { std::abort(); return 0; }
++void CCodaObjectList::RemoveFree() { std::abort(); }
++void CCodaContext::ReleaseSource(CCodaSource*) { std::abort(); }
++CCodaContext CODA;
++int CODA_Error;
++_CCAPS g_SalCaps;
++
+ int main()
+ {
+-    D d; if (g_b != 1) { std::printf("00c3d970_TEST FAIL\n"); return 1; }
+-
++    unsigned char* block = static_cast<unsigned char*>(std::malloc(sizeof(CCoda3DSource))); g_block = block;
++    std::memset(block, 0xCD, sizeof(CCoda3DSource));
++    CCoda3DSource* source = ::new (static_cast<void*>(block)) CCoda3DSource;
++    bool ok = g_base == 1 && *reinterpret_cast<void**>(source) != g_baseTable;                      // the base first, then the class's own table
++    for (unsigned int i = sizeof(void*); i < sizeof(CCoda3DSource); ++i) ok = ok && block[i] == 0xCD;   // nothing else is written
++    std::free(block); g_block = 0;
++    ok = ok && g_memory == 0;
++    if (!ok) { std::printf("00c3d970_TEST FAIL\n"); return 1; }
+     std::printf("00c3d970_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0_test.cpp b/rebuild/tests/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0_test.cpp
+index ed791acc97..aaa2522ffc 100644
+--- a/rebuild/tests/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0_test.cpp
++++ b/rebuild/tests/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0_test.cpp
+@@ -1,10 +1,46 @@
+ #include <cstdio>
+-static int g_b = 0; struct Base { virtual void v00() {} Base() { ++g_b; } };
+-struct Z { long a, b, c; Z() : a(0), b(0), c(0) {} }; struct D : Base { unsigned char pad[4]; Z z; virtual void v00() {} D() : Base(), z() {} };
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp"   // the row's own code
++
++static int g_memory = 0, g_base = 0, g_sawParams = 0;
++static void* g_block = 0;
++static void* g_baseTable = 0;
++CCodaObjectBase::~CCodaObjectBase() { }
++CCodaObject::CCodaObject() { if (this == g_block) { ++g_base; g_baseTable = *reinterpret_cast<void**>(this); } }
++CCodaObject::~CCodaObject() { }
++CCodaEnvironment::~CCodaEnvironment() { }
++// The file also holds CCodaContext::CreateEnvironment 0x00C3DDE0. What that needs is defined here only for the link; main never runs it.
++extern "C" void* __cdecl CodaMalloc(unsigned int) { ++g_memory; return 0; }   // counted: must stay unused
++extern "C" void __cdecl CodaFree(void*) { ++g_memory; }
++CCodaObjectList::CCodaObjectList() { }
++CCodaObjectList::~CCodaObjectList() { }
++void CCodaObjectList::Add(CCodaObject*) { std::abort(); }
++CCodaObject* CCodaObjectList::GetFree() const { std::abort(); return 0; }
++void CCodaObjectList::RemoveFree() { std::abort(); }
++int CCodaEnvironment::Create() { std::abort(); return 0; }
++void CCodaContext::ReleaseEnvironment(CCodaEnvironment*) { std::abort(); }
++CCodaContext::CCodaContext() { }
++CCodaContext::~CCodaContext() { }
++void CCodaContext::Release() { }
++CCodaContext CODA;
++int CODA_Error;
++
+ int main()
+ {
+-    D d; if (g_b != 1 || d.z.a || d.z.b || d.z.c) { std::printf("00c3cea0_TEST FAIL\n"); return 1; }
+-
++    unsigned char* block = static_cast<unsigned char*>(std::malloc(sizeof(CCodaEnvironment))); g_block = block;
++    std::memset(block, 0xCD, sizeof(CCodaEnvironment));
++    CCodaEnvironment* environment = ::new (static_cast<void*>(block)) CCodaEnvironment;
++    bool ok = g_base == 1 && *reinterpret_cast<void**>(environment) != g_baseTable;                 // the base first, then the class's own table
++    ok = ok && environment->GetCommit() == 0xCDCDCDCDu;                                              // the parameters and the commit word are left as they are
++    const unsigned char* params = reinterpret_cast<const unsigned char*>(&environment->GetParams());
++    for (unsigned int i = 0; i < sizeof(CENVIRONMENT); ++i) ok = ok && params[i] == 0xCD;
++    const unsigned char* last = block + sizeof(CCodaEnvironment) - sizeof(CSalReverb*);              // m_pReverb, the last member
++    for (unsigned int i = 0; i < sizeof(CSalReverb*); ++i) ok = ok && last[i] == 0;
++    std::free(block); g_block = 0;
++    ok = ok && g_memory == 0;
++    if (!ok) { std::printf("00c3cea0_TEST FAIL\n"); return 1; }
+     std::printf("00c3cea0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

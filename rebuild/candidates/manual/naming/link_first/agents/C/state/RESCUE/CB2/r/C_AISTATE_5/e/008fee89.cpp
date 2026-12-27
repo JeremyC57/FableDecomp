@@ -5,8 +5,8 @@
 // Identity: stores own vtable 0x0128B2E4 (RTTI .?AVCAIStateGroup_MinionMotherProtectFamily@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0125AAEC = RTTI .?AV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@; Ego_r.pdb / FableWin.pdb
 //   ??0CAIStateGroup_MinionMotherProtectFamily@@QAE@XZ.
 // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MinionMotherProtectFamily::PEnemy +0x14; the members before it
-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_MinionMotherProtectFamily::PEnemy +0x14.
+//   The class is engine/CAIStateGroup_MinionMotherProtectFamily.h (account C, 2026-12-27; before, a local model).
 // History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
 //   PDB classes in naming wave 32 (family aisg).
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of

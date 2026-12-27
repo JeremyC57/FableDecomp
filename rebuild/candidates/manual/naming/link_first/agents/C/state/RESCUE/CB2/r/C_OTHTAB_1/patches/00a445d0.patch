@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp b/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
-index 3885d15..5e398ec 100644
+index 3885d15..9cd3d48 100644
 --- a/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
 +++ b/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
-@@ -1,33 +1,19 @@
+@@ -1,33 +1,20 @@
 -// CASuspendableProcess::CASuspendableProcess(bool, long, long) -- base CBase(), Running/StopRunning cleared, TerminateUsingExceptions and TimesliceLength from the arguments, own vtable (0x0129D428)
 -// Leaf: ??0CASuspendableProcess@
 +// CASuspendableProcess::CASuspendableProcess(bool, long, float) -- base CBase(), Running/StopRunning cleared, TerminateUsingExceptions and TimesliceLength from the arguments, own vtable (0x0129D428)
@@ -24,6 +24,7 @@ index 3885d15..5e398ec 100644
 -    CBaseClassNonCopyable();                                // 0x0099A2F0
 -};
 +#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_IMPLICIT_DTOR
 +#include "engine/CASuspendableProcess.h"
  
 -class CASuspendableProcess : public CBaseClassNonCopyable { public:       // vtable 0x0129D428; sizeof 0x10

@@ -7,7 +7,7 @@
 // Member vtables (RTTI): CIntelligentPointer<CThingObject> 0x0125A858 (+0x14, +0x1c, held in ebx),
 // CIntelligentPointer<CThingBuilding> 0x01244344 (+0x24), CIntelligentPointer<CThingAICreature> 0x0123E7E0 (+0x2c).
 // Layout from engine/CAIStateGroup_TavernKeeper.h (PJug, PBar, PPub, PPayee; the jug slot, position, walk speed and
-// payment message are left uninitialised). Local model with the real inheritance; the header flattens the bases.
+// payment message are left uninitialised). The class is engine/CAIStateGroup_TavernKeeper.h over engine/CAIStateGroupBase.h (before, a local model).
 // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
 #pragma optimize("s", on)
 

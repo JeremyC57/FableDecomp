@@ -6,8 +6,8 @@
 //   the CJoystickDX destructor path (0x00AB6AC2 / 0x00AB7981).
 // Callees: std::list<CMaintainedEvent>::clear @ 0x009E4710 (out of line), free @ 0x00BFEA14 (the list sentinel),
 //   CInputEvent::~CInputEvent @ 0x00A03B30 (an empty out-of-line body, ICF-folded `ret`, called once per array element).
-// Model: same local layout as the landed constructor 0x009E43B0 -- engine/CJoystick.h carries the PDB's 12-byte
-//   list (+0xd18 counters) where retail's STLport list is one node pointer (+0xd10), so the header cannot be used here.
+// Classes: engine/CJoystick.h with retail's STLport list, one node pointer, so the counters stand at +0xd10 / +0xd14
+//   (the PDB: 12-byte list, +0xd18 / +0xd1c) (account C, 2026-12-27; before, a local model).
 // Shape: an empty user destructor: the vtable store, then the members in reverse order -- the list's inline destructor
 //   (`clear(); if (node) free(node);`) and the inlined `dec edi ; jne` array-destructor loop walking back from +0xd04
 //   in 0x34-byte steps (CInputEvent's destructor is declared, not inline, so each element is a call).

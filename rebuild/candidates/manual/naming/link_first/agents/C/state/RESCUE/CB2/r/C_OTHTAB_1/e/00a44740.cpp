@@ -1,8 +1,8 @@
 // CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool, long, float) -- base CASuspendableProcess(terminateUsingExceptions, unused, timesliceLength), own vtable (0x0129D440), PMicrothread cleared then set to a new microthread running the process entry (throws "Failed to create fibre" when none could be made), the global microthread count bumped
 // Leaf: ??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
 // Label: the manifest row says CCreatureAction_CastBattleCharge (propagated); the stored vtable 0x0129D440 is CSuspendableProcessMicrothread (rtti-vtables.tsv).
-// Flags: none (no exception handling: Fable.exe has no unwind code here)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A44740, length 130 bytes (+ int3 padding).
+// Flags: /O2 /Oy /W3
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A44740, length 130 bytes (+ int3 padding), no unwind code, so no /EHsc.
 // Callees: CASuspendableProcess::CASuspendableProcess(bool, long, float) @ 0x00A445D0 (landed), CreateMicroThread(void (*)(void*), void*)
 // @ 0x009D8710 (`__fastcall`: ecx the entry 0x00A446A0, edx this), the exception's constructor @ 0x004FAC70 (an empty one-byte object
 // whose text argument is ignored: `mov eax,ecx ; ret 4`), _CxxThrowException @ 0x00BFEB84 (throw info 0x013692F8), the count @ 0x013D283C.

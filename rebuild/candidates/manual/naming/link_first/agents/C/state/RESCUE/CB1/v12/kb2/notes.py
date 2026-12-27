@@ -12,6 +12,6 @@ for l in open(T+'/rebuild/oracles/descriptive_names.tsv',encoding='utf-8'):
     if 'CScriptHost' in sym+basis: print('STOP symbol or basis has the word',a,sym[:120]); look+=1; continue
     n=OWN.get(a) or re.sub(r';?\s*\(?was:\s*\S*CScriptHost\S*\)?','',note).strip()
     if 'CScriptHost' in n: look+=1; print('LOOK',a,n[:400]); continue
-    out.append('\t'.join(('replace',a,sym,basis,n)))
+    out.append('\t'.join(('replace',a,sym,basis,n.rstrip('; ')+'; was:'+sym)))   # land_check.sh wants the head's symbol after was:, also when it stays
 print('lines',len(out)-1,'open',look)
 if sys.argv[2:]==['write'] and not look: open(L+'/k/C_BANK_CLASS_2/DESCRIPTIVE.tsv','w',encoding='utf-8').write('\n'.join(out)+'\n')

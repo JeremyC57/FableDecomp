@@ -12,7 +12,7 @@
 // PCurrentUpdateZone +0xa0, OnKillCalled +0xa4.
 // Naming (NF198, 2026-11-20, q11991): the self signature is the PDB's reference form (Ego_r.pdb 0x0082FFD0 + FableWin.pdb 0x02802F50
 //   ??0CAIBrain@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCThingManager@@AAVCPlayerManager@@AAVCThingAICreature@@V?$CDefPointer@$$CBVCBrainDef@@@@@Z),
-//   respelled in place on the row's existing local CAIBrain model (was the pointer form); its only landed caller 0x00833010 moves with it.
+//   (was the pointer form); the class is engine/CAIBrain.h (account C, 2026-12-27; before, a local model). Its only landed caller 0x00833010 moves with it.
 //   The PDB member Component is a non-const CMainGameComponent* (Ego_r.pdb CAIBrain +0x14), so the const reference is stored through a cast.
 // Inferred: the `(CMainGameComponent*)&component` store (both PDBs: const CMainGameComponent& parameter, non-const pointer member); same bytes.
 #define FABLE_RETAIL_DEF_CLASS_BASE

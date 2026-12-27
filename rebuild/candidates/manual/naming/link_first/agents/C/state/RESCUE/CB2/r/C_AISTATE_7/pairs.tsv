@@ -1,7 +1,0 @@
-009009ce	?CAIStateGroupBehaviourBase_Destruct@@YIXPAX@Z	??1CAIStateGroupBehaviourBase@@UAE@XZ	008fe006
-0090284d	?CAIStateGroup_MinionBehaviourSad_Destruct@@YIXPAX@Z	??1CAIStateGroupBehaviourBase@@UAE@XZ	008fe006
-009167f0	?IsInSchoolHours@CAIStateGroup_StayNearSchool@@QAE_NXZ	?IsInSchoolHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ	00916790
-009167f0	?PeekPMaterial@CThingBuilding@@QAE?AV?$CDefPointer@VCMaterialDef@@@@XZ	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ	0082d2d0
-00916910	?IsInSchoolHours@CAIStateGroup_StayNearSchool@@QAE_NXZ	?IsInSchoolHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ	00916790
-00916910	??_7CIntelligentPointerConstThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c
-00916910	?AIAction_MoveToThingProximity@CAIStateGroup_StayNearSchoolU@@QAEJJUCIntelligentPointerConstThing@@MPA_NJ_N222M@Z	?AIAction_MoveToThingProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MAA_NW4EMovementType@@_N444M@Z	0097e380

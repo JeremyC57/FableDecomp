@@ -2,14 +2,14 @@
 // Leaf: ?OnReplace@CAIStateGroup_WorkSawingWood@@MAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00944690, length 149 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3), CVectorMap::LowerBound @ 0x0040F020 (inlined
-// GetInterface, type 0x2D), CTCUserActionPointBase::SetActionPointAsFree(long) @ 0x007FEF40 (manifest label
+// GetTC, type 0x2D), CTCUserActionPointBase::SetActionPointAsFree(long) @ 0x007FEF40 (manifest label
 // "CTCCameraPointScriptedSpline::EditCyclePreviousKeyCamera" is propagated and rejected),
 // CCharString::CCharString(const char*, long) @ 0x0099EBF0, CAIStateGroupBase::DestroyItem(const CCharString&)
 // @ 0x008FD1B0, CCharString::~CCharString @ 0x0099EAE0.
 //
 // Shape: when the sawhorse is alive and an action point was taken (TookActionPoint +0x14 tested between the
 // alive test and the lookup), the action-point component releases ActionPointIndex (+0x44); a lookup miss
-// skips the release (the bool GetInterface is the `if`). Then the item in CARRY_SLOT_RIGHT_HAND is destroyed
+// skips the release (the bool GetTC is the `if`). Then the item in CARRY_SLOT_RIGHT_HAND is destroyed
 // through a NAMED CCharString local in its OWN block (its address is re-formed with `lea` after the
 // constructor); only the block scope lets the string share the single `push ecx` frame slot with the lookup
 // key (at function scope the frame grows to `sub esp,8`).

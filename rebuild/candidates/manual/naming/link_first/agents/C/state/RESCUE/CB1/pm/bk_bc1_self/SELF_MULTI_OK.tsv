@@ -1,0 +1,104 @@
+symbol	address	reason
+?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z	01210a12	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08940.
+?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z	00c08940	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08940.
+?DeleteAllBanks@CSoundSystem@@QAEXXZ	01210a24	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08A00.
+?DeleteAllBanks@CSoundSystem@@QAEXXZ	00c08a00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08A00.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	01210a94	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	00c08d40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	01210a9f	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	01210aad	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	01210ab8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	01210ac3	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	01210ace	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z	01210af0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C08D40.
+?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ	01210c40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C09920.
+?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ	00c09920	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C09920.
+?Release@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ	01210c60	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C099F0.
+?Release@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ	00c099f0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C099F0.
+??1CSoundSystemList@@UAE@XZ	01210ce0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A160.
+??1CSoundSystemList@@UAE@XZ	00c0a160	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A160.
+?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	01210d00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A250.
+?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	00c0a250	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A250.
+?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	01210d20	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A300.
+?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z	00c0a300	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A300.
+?ForEach@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAX@Z	01210d40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A3B0.
+?ForEach@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAX@Z	00c0a3b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A3B0.
+??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z	01210da0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A660.
+??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z	00c0a660	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0A660.
+?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z	01210fe0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E600.
+?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z	00c0e600	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E600.
+?CreateSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@K@Z	01210ff2	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E700.
+?CreateSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@K@Z	00c0e700	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E700.
+?CreateMemorySample@CStreamSoundBank@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z	01211007	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E770.
+?CreateMemorySample@CStreamSoundBank@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z	00c0e770	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E770.
+?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z	0121101c	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E7E0.
+?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z	00c0e7e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E7E0.
+?CreateDriver@CStreamSoundBank@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z	01211031	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E870.
+?CreateDriver@CStreamSoundBank@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z	00c0e870	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E870.
+?CreateGroup@CStreamSoundBank@@QAEPAUCDriverGroup@@K@Z	01211046	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E8E0.
+?CreateGroup@CStreamSoundBank@@QAEPAUCDriverGroup@@K@Z	00c0e8e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E8E0.
+?GetAudioDriverCount@CStreamSoundBank@@UAEIXZ	0121105b	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E980.
+?GetAudioDriverCount@CStreamSoundBank@@UAEIXZ	00c0e980	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0E980.
+?GetDriver@CStreamSoundBank@@QAEPAUCDriver@@K@Z	0121106d	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EA70.
+?GetDriver@CStreamSoundBank@@QAEPAUCDriver@@K@Z	00c0ea70	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EA70.
+?GetAudioDriver@CStreamSoundBank@@UAEPAVCDriver@LHA@@I@Z	0121107f	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EB70.
+?GetAudioDriver@CStreamSoundBank@@UAEPAVCDriver@LHA@@I@Z	00c0eb70	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EB70.
+??1CStreamSoundBank@@UAE@XZ	01211091	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	00c0ece0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	01211099	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110a4	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110af	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110ba	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110c5	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110db	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110e3	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110eb	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??1CStreamSoundBank@@UAE@XZ	012110f3	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0ECE0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	01211105	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	00c0edf0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	0121110d	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	01211118	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	01211123	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	0121112b	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	01211136	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	0121113e	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	01211149	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	01211151	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	0121115c	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z	01211164	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C0EDF0.
+?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z	01211dac	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C16CE0.
+?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z	00c16ce0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C16CE0.
+?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	01211dc1	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C16F00.
+?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	00c16f00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C16F00.
+?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z	01211e13	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C17260.
+?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z	00c17260	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C17260.
+?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	01211e25	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C172F0.
+?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	00c172f0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C172F0.
+?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	01211e30	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C172F0.
+?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	01211e45	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C16F00.
+?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z	01211e57	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C174A0.
+?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z	00c174a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C174A0.
+?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z	01211e62	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C174A0.
+?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z	01211e6d	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C174A0.
+??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z	012125d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E110.
+??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z	00c1e110	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E110.
+??1CBufferedSample@@UAE@XZ	012125e2	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E180.
+??1CBufferedSample@@UAE@XZ	00c1e180	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E180.
+??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z	01212640	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E6D0.
+??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z	00c1e6d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E6D0.
+??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z	0121264b	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1E6D0.
+??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z	01213bf0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2E0C0.
+??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z	00c2e0c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2E0C0.
+?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ	01214170	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C31DB0.
+?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ	00c31db0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C31DB0.
+?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z	00c30e90	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C30E90; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z	01214030	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C30E90; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z	01214049	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C30E90; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z	00c30f60	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C30F60; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z	0121406c	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C30F60; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z	01214077	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C30F60; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z	00c3bb50	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3BB50; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z	01214e60	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3BB50; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z	00c3bcb0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3BCB0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z	01214e75	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3BCB0; its name does not change, the row had no line in self_symbols.tsv at HEAD.

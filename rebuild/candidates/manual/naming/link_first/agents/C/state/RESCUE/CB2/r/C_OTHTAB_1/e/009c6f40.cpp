@@ -8,12 +8,12 @@
 // Shape: no vtable store -- VC7.1 stores the vptr only in user-written destructors and CACompressor's is implicit; members are
 //   destroyed in reverse declaration order (the vector's trivially destructible elements need no loop: STLport's
 //   __type_traits<T>::has_trivial_destructor selects the empty __destroy_aux).
-//   The deleting destructor is emitted with the vtable, i.e. in a TU that constructs the class: MakeOne is that
+//   The deleting destructor is emitted with the vtable, i.e. in a TU that constructs the class: CopyOne is that
 //   construction, nothing more. KillOne's qualified explicit destructor call makes VC7.1 define the implicit destructor
 //   before it generates the vtable's deleting destructor, which then inlines it (without it the deleting destructor
 //   calls an out-of-line ??1 whose body holds the inline free: 30 bytes against 48).
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+// CopyOne and KillOne are file-local (anonymous namespace). The class is engine/CACompressor.h
+//   (account C, 2026-12-27; before, a local model and a helper MakeOne).
 extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
 #define FABLE_RETAIL_CACOMPRESSOR
 #define FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33

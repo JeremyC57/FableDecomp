@@ -35,6 +35,7 @@
 009041a0	?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
 009a5800	??1CSystemManager@@UAE@XZ
 009a7440	??0CSystemManager@@QAE@XZ
+009a75a0	??_GCSystemManager@@UAEPAXI@Z
 009b02e0	??1CDefinitionManager@@UAE@XZ
 009b0470	??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z
 009b9270	??_GCDefinitionManager@@UAEPAXI@Z
@@ -69,7 +70,9 @@
 00a1bfc0	?CreateLineList@CNavigatorAStar@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
 00a1ca70	??0CNavigatorAStar@@AAE@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z
 00a1cb40	??1CNavigatorAStar@@UAE@XZ
+00a224d0	??_GCNavigatorAStar@@UAEPAXI@Z
 00a2aa80	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z
+00a2b610	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
 00a2b630	??1CMeshData@CPhysicsMeshInfo@@UAE@XZ
 00a3ae70	??0CACompressor@@QAE@PAXJ@Z
 00a3aea0	??0CACompressor@@QAE@J@Z
@@ -77,6 +80,7 @@
 00a44620	??1CSuspendableProcessMicrothread@@MAE@XZ
 00a44740	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
 00a447d0	?Restart@CSuspendableProcessMicrothread@@UAEXXZ
+00a44a20	??_GCASuspendableProcess@@UAEPAXI@Z
 00a44a40	??_GCSuspendableProcessMicrothread@@MAEPAXI@Z
 00a4eb00	??0C3DAnimationStats@@QAE@XZ
 00a4eb50	??1C3DAnimationStats@@UAE@XZ
@@ -86,7 +90,9 @@
 00a62f90	??_GCMovableResourceMemoryPool@@UAEPAXI@Z
 00a66930	??0CKeyboard@@QAE@AAVCInputManager@@_N@Z
 00a66ac0	?SetHasInputFocus@CKeyboard@@UAEX_N@Z
+00a66ae0	??_GCKeyboard@@UAEPAXI@Z
 00a6a440	??1CTextureManager@@UAE@XZ
+00a6c000	??_GCTextureManager@@UAEPAXI@Z
 00ab4700	?SetPos@CMouseDX@@UAEXPBVC2DVector@@@Z
 00ab5320	??1CMouseDX@@UAE@XZ
 00ab5d00	??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z
@@ -101,16 +107,10 @@
 00ab7940	?ClearAllRumbles@CJoystickDX@@UAEXXZ
 00ab7950	??_GCJoystickDX@@UAEPAXI@Z
 00b31d80	??0CEngineSceneEnumerator@@QAE@XZ
+00b31dc0	??_GCEngineSceneEnumerator@@UAEPAXI@Z
 00b320a0	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ
 00b36c00	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z
-00b900a0	?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z
-009a75a0	??_GCSystemManager@@UAEPAXI@Z
-00a224d0	??_GCNavigatorAStar@@UAEPAXI@Z
-00a2b610	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
-00a44a20	??_GCASuspendableProcess@@UAEPAXI@Z
-00a66ae0	??_GCKeyboard@@UAEPAXI@Z
-00a6c000	??_GCTextureManager@@UAEPAXI@Z
-00b31dc0	??_GCEngineSceneEnumerator@@UAEPAXI@Z
 00b36c20	??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z
+00b900a0	?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z
 009fc5f0	??0CResourceBank@@QAE@XZ
 00811470	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z

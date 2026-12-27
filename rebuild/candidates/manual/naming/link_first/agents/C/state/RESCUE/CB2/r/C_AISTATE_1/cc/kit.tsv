@@ -33,7 +33,6 @@
 0090002f	??_GCAIStateGroup_LightHomeCandle@@UAEPAXI@Z
 0090004b	??0CAIStateGroup_LightWorkCandle@@QAE@XZ
 00900060	??_GCAIStateGroup_LightWorkCandle@@UAEPAXI@Z
-009002a5	??0CAIStateGroup_SellToBuyer@@QAE@XZ
 0090032f	??0CAIStateGroup_GameMaster@@QAE@XZ
 0090035d	??0CAIStateGroup_TrollBase@@QAE@XZ
 00900384	??_GCAIStateGroup_TrollBase@@UAEPAXI@Z
@@ -66,7 +65,6 @@
 009021f9	?Alloc@CAIStateGroup_MinionSitAtHome@@SIPAVCAIStateGroupBase@@XZ
 0090251c	?Alloc@CAIStateGroup_LightHomeCandle@@SIPAVCAIStateGroupBase@@XZ
 00902532	?Alloc@CAIStateGroup_LightWorkCandle@@SIPAVCAIStateGroupBase@@XZ
-009025b1	?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ
 009025ee	??0CAIStateGroup_RockTroll@@QAE@XZ
 00902604	??_GCAIStateGroup_RockTroll@@UAEPAXI@Z
 009026b5	??0CAIStateGroup_MazeTeleport@@QAE@XZ

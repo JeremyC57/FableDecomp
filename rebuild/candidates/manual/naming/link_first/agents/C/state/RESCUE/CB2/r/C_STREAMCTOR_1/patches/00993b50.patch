@@ -1,0 +1,70 @@
+diff --git a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp b/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
+index 948a5f7..9533608 100644
+--- a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
++++ b/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
+@@ -38,7 +38,8 @@
+ //   FableWin.pdb and Ego_d.pdb), is a thin row of this file too.
+ //   Further functions of the same source file (kit C_STREAMTAB_1), in proc order: the constructors, destructors and deleting destructors of
+ //   CFileDataOutputStream (0x00994400, 0x00994430, 0x00996F30) and CFileDataInputStream (0x00994700, 0x00994780, 0x009971A0),
+-//   CMemoryDataInputStream::OpenMemorySource 0x00994570, CMemoryDataOutputStream::GetLength 0x00994B40 and
++//   CMemoryDataInputStream::OpenMemorySource 0x00994570, CMemoryDataOutputStream::GetLength 0x00994B40,
++//   the three constructors of CMemoryDataInputStream (0x00994930, 0x00995F50, 0x00995EE0) and
+ //   CCompressedMemoryDataInputStream (0x00996990, 0x00996A40).
+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
+@@ -60,6 +61,9 @@
+ #define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_OPENMEMORYSOURCE
+ #define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_CHARSTRING
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_OPENSTRINGSOURCE
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
+ #define FABLE_RETAIL_CFILEDATAINPUTSTREAM
+ #define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
+ #include "engine/CCompressorZlib.h"
+@@ -169,6 +173,12 @@ CFileDataInputStream::~CFileDataInputStream()
+     Close();
+ }
+ 
++// 0x00994930 (proc 63)
++CMemoryDataInputStream::CMemoryDataInputStream(const void* source, unsigned long size)
++    : CDataInputStream(static_cast<const unsigned char*>(source), size, size), StreamSource(static_cast<const unsigned char*>(source))
++{
++}
++
+ // 0x00994B40 (proc 69)
+ unsigned long CMemoryDataOutputStream::GetLength() const
+ {
+@@ -190,6 +200,18 @@ CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream()
+         delete[] Buffer;
+ }
+ 
++// proc 89: expanded in 0x00995F50, Fable.exe keeps no copy.
++inline void CMemoryDataInputStream::OpenStringSource(const CCharString& text)
++{
++    OpenMemorySource(text.GetAsCharArray(), text.GetLength());
++}
++
++// 0x00995F50 (proc 90)
++CMemoryDataInputStream::CMemoryDataInputStream(const CCharString& text)
++{
++    OpenStringSource(text);
++}
++
+ // 0x00996AF0 (proc 92): CDataOutputStream() inlined, the own vtable, then the empty CArray<char> Data and CurrentPosition zeroed.
+ CMemoryDataOutputStream::CMemoryDataOutputStream()
+     : CurrentPosition(0)
+@@ -208,6 +230,13 @@ const void* CMemoryDataOutputStream::PeekData() const
+     return Data.GetAsCArray();
+ }
+ 
++// 0x00995EE0 (proc 97)
++CMemoryDataInputStream::CMemoryDataInputStream(const CMemoryDataOutputStream& stream)
++    : CDataInputStream(static_cast<const unsigned char*>(stream.PeekData()), stream.GetLength(), stream.GetLength()),
++      StreamSource(static_cast<const unsigned char*>(stream.PeekData()))
++{
++}
++
+ // 0x00996990 (proc 98)
+ CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(const void* source, unsigned long source_size, long buffer_size)
+ {

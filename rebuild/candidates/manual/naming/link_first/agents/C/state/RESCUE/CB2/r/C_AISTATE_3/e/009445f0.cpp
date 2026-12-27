@@ -2,12 +2,12 @@
 // Leaf: ?OnActivate@CAIStateGroup_WorkSawingWood@@MAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009445F0, length 154 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3), CVectorMap::LowerBound @ 0x0040F020 (inlined
-// GetInterface, type 0x2D = bit 13 of the presence word at +0x24), CTCUserActionPointBase::IsActionPointFree
+// GetTC, type 0x2D = bit 13 of the presence word at +0x24), CTCUserActionPointBase::IsActionPointFree
 // @ 0x007FEBF0, CTCUserActionPointBase::GetFreeActionPoint(creature, pos*, rhset*, index*) @ 0x007FEDE0,
 // CAIStateGroupBase::Terminate @ 0x008FCF40 (manifest label "CXMVPlaybackInfo" is propagated and rejected).
 //
 // Shape: one `&&` chain -- IS_THING_ALIVE(PSawhorse) (two GetPItem calls), then the third GetPItem feeds the
-// bool-returning GetInterface (its bit test is the third `je fail`), then the action-point component (kept in
+// bool-returning GetTC (its bit test is the third `je fail`), then the action-point component (kept in
 // esi) is asked whether a point is free and to reserve it into ActionPointPos (+0x1d), ActionPointRHSet
 // (+0x29) and ActionPointIndex (+0x44) for the brain's creature. Success sets TookActionPoint (+0x14) and
 // returns; any failure clears it and terminates the state group. The creature is a named local taken before

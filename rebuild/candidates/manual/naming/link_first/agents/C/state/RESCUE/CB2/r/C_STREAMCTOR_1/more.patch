@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CMemoryDataInputStream.h b/rebuild/include/engine/CMemoryDataInputStream.h
+index 8016ab2..e37e6ac 100644
+--- a/rebuild/include/engine/CMemoryDataInputStream.h
++++ b/rebuild/include/engine/CMemoryDataInputStream.h
+@@ -16,6 +16,9 @@ public:
+     CMemoryDataInputStream(const CCharString&);
+ #endif
+     void OpenMemorySource(const void*,unsigned long);
++#ifdef FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_OPENSTRINGSOURCE
++    void OpenStringSource(const CCharString&);   // both PDBs; expanded in 0x00995F50, no copy in Fable.exe
++#endif
+ #ifdef FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_READCONSTDATA_FORCEINLINE
+     // Per-TU opt-in (agent FIX4, row 0x00BF3B60 CEngineLandscapePatch::LoadForegroundPatch): FableWin.pdb
+     // ?ReadConstData@CMemoryDataInputStream@@QAEPBEJ@Z (no Fable.exe out-of-line copy) is expanded in place at 0x00BF3D00..0x00BF3D45,

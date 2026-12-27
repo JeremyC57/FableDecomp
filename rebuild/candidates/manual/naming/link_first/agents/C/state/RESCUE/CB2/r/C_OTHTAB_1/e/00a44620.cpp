@@ -8,9 +8,9 @@
 // `this` spilled to [ebp-4] and reloaded for every use, the vtable store first, `mov edx,[g] ; sub edx,1 ;
 // mov [g],edx` for the decrement, the base destructor called explicitly, `mov esp,ebp ; pop ebp ; ret`.
 // CASuspendableProcess (engine/CASuspendableProcess.h: 0x10 bytes, vptr, Running, StopRunning,
-// TerminateUsingExceptions, TimeProcessSliceStarted, TimesliceLength). The header models the vptr as a data
-// member, which cannot express the derived destructor's vtable store or a virtual override, so the class is
-// restated here with its virtual destructor and the same member names and offsets.
+// TerminateUsingExceptions, TimeProcessSliceStarted, TimesliceLength) is the polymorphic base;
+// engine/CSuspendableProcessMicrothread.h declares the virtual destructor
+// (account C, 2026-12-27; before, a local model).
 #ifdef _MSC_VER
 #pragma optimize("", off)
 #endif

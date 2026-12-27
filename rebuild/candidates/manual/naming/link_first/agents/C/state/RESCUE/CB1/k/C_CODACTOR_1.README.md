@@ -1,6 +1,10 @@
 # C_CODACTOR_1: the constructors of CCoda3DSource and CCodaEnvironment get their class and their class table
 
-Account C link-first kit, 2 rows, both edited: 0x00C3D970 and 0x00C3CEA0. @@JOINED@@
+Account C link-first kit, 4 rows, all edited.
+
+- The two constructors 0x00C3D970 and 0x00C3CEA0 are what the kit is about.
+- 0x00C3DB80, CCodaContext::Create3DSource, sets one new opt-in. Its bytes do not change.
+- 0x01215000, the unwind code of 0x00C3DB80, includes its file. Only a comment changes: it says when the code runs.
 
 ## What was wrong
 
@@ -50,4 +54,28 @@ A ruling of 2026-12-18 in EXTRA_RULES.md made 0x00C3D970 a thin row of 0x00C3DFD
 ## Proof
 
 - **Bytes.** 18, 25 and 335 bytes (0x00C3D970, 0x00C3CEA0, 0x00C3DB80 with the new opt-in), compared with the relocation fields masked, and the length: equal. Every call and data reference goes to the address it has in Fable.exe.
-- **Tests.** Both tests are new and run the row's own code: the base constructor runs once and first, the table is the class's own afterwards, and nothing else is written except m_pReverb of the environment, which becomes 0.
+- **Tests.** Both tests are new and run the row's own code: the base constructor runs once and first, the table is the class's own afterwards, and nothing else is written except m_pReverb of the environment, which becomes 0. @@TESTS@@
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Rows that include the header (--headers).** @@INCL@@
+- **Local models.** @@LOCALS@@
+
+**Names.** Both names are the library's (basis `one-source:gamecoda-sdk`, DESCRIPTIVE.tsv); no PDB has GameCODA classes. The binding `??0CIcicleData@@QAE@XZ` of 0x00C42D60 ends: only 0x00C3D970 used it, and the row of 0x00C42D60 is `??0CCodaSource@@QAE@XZ`. Both class tables keep one name each.
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIGS@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Not checked.** The game was not run.
+
+## Landing
+
+- Queue subject: land: the constructors of CCoda3DSource and CCodaEnvironment get their class and their class table, 4 rows
+- Body: 4 rows. Both constructors of the GameCODA library stood on wrong classes and wrote class tables that Fable.exe does not have there. They are thin rows of the functions that create such an object now, and both go from strong to pick-any on the library's records (EXTRA_RULES 2026-12-26). The names are the library's.

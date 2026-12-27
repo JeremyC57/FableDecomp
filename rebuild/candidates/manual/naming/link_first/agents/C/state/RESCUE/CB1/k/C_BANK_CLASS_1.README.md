@@ -255,13 +255,22 @@ The 4 unwind rows of this part change one line each as well:
 
 ## Where the old name stays
 
-After this kit no landed row, test, header or oracle line has an old name of the bank's class, except these:
+**In symbols: nowhere.** I compiled every landed row outside the kit whose source, or a header it includes, still holds the word: 1,181 rows, with the kit's files in the tree. None defines or calls a symbol with `CScriptHost` in it. The same holds for the 281 objects of the kit (twelve hold the word in the name of their source file only), for self_symbols.tsv and reloc_bindings.tsv, and for the name column of descriptive_names.tsv. data_vas.tsv is rebuilt at the landing; I ran its script on the kit's tables, and the old name is gone from it (0x012B1D44).
 
-@@OLDNAMES@@
+The word itself stays in these places, and C_BANK_CLASS_2 clears them all:
+
+- **Headers.** The typedef `CScriptHost` in five headers (CBankProcessor.h, CCustomDriver.h, CDriverGroup.h, CSoundSystemVisitors.h, PKCCustomDrivers.h, all in libpk), the old class in libpk/CScriptHost.h, and comments in libpk/CLoadLog.h and libpk/CStreamSoundBank.h.
+- **Rows outside the kit, in code** (16): 0x00C0EEF0, 0x00C1D7F0, 0x00C1D9A0, 0x00C1E080, 0x00C1E090, 0x00C1E0C0, 0x00C1E0D0, 0x00C1E0E0, 0x00C1EA20, 0x00C1EA50, 0x00C1EA80, 0x00C1EB30, 0x00C1EBF0, 0x00C2E140, 0x00C308A0 and 0x00C3AB50. They include libpk/CScriptHost.h, check a member's offset, or declare the class; no symbol comes from it. The test of 0x00C097F0 uses the typedef.
+- **Rows outside the kit, in a comment** (16): 0x00C0F110, 0x00C0F120, 0x00C0F130, 0x00C0F140, 0x00C0F150, 0x00C0F6E0, 0x00C0F8E0, 0x00C0FAE0, 0x00C12E50, 0x00C16E10, 0x00C2E4D0, 0x00C2E610, 0x00C2E7A0, 0x00C2EB00, 0x00C30BE0 and 0x00C3B0E0.
+- **descriptive_names.tsv:** 22 notes end in `was:` and the name before this kit.
 - **Naming lines and earlier notes:** the lines `Naming (kit C_BANK_CLASS_1 ...): the self was ...` in the rows, one comment in libpk/CStreamSoundBank.h, and the notes of earlier dates in the journals.
 - **File names.** A row's file keeps its name when the class changes, as in every naming kit.
 
-The script class NScript::CQ_HobbeCaveScript::CHobbeTorrent and NUISystem::CChangingStateComponent are real classes; their rows are untouched. The descriptive lines of 0x00C09B10, 0x00C09B20 and 0x00C0E580 named the old class in their notes; the kit replaces the notes, not the names.
+The script class NScript::CQ_HobbeCaveScript::CHobbeTorrent and NUISystem::CChangingStateComponent are real classes; their rows are untouched. The unwind rows 0x01211DC1 and 0x01211E45 had the name of ReadDeferredBank 0x00C16F00 in self_symbols.tsv. Their parents are ProcessBankEntry 0x00C16D90 and ReadMetadataBank 0x00C17400, whose code stands in the same file; each has its parent's name now.
+
+The binding of the writer's class table 0x012B1AA0 keeps 0x00C09110 as its witness, the function that stores it (at 0x00C09177).
+
+The descriptive lines of 0x00C091A0, 0x00C09B10, 0x00C09B20, 0x00C0E580 and 0x00C308A0 named the old class or its header in their notes; the kit replaces the notes, not the names.
 
 **The visitor of 0x00C088C0.** 0x00C09B10 and 0x00C09B20, the destructor and the deleting destructor of `CPurgeOwnersVisitor`, keep their names. Their files write the class table 0x012B1B70, whose slot 0 (Visit, 0x00C088C0) has the bank as its parameter, so they set FABLE_RETAIL_BANK_CLASS and name the one class there.
 
@@ -381,9 +390,9 @@ libpk/CStreamSoundBank.h has the class now (`FABLE_RETAIL_BANK_CLASS`; `FABLE_RE
 
 A file that sets the switch must not reach libpk/CScriptHost.h: a declaration of the old class after the typedef stops VC7.1 with an internal error. I followed the includes of all changed sources and tests with their switches: none that sets it reaches the header. Three files that do not set it still do, through libpk/CBankProcessor.h, as at HEAD: 0x00C17820 with its test, and 0x00C196A0. No symbol of their objects has the old name.
 
-**No symbol has the old name after the kit.** 1,003 landed rows outside the kit read the word in their source or in a header. All were compiled with their flags, and every symbol of each object was searched. Two referred to it, 0x00C09B10 and 0x00C09B20, through slot 0 of the class table of `CPurgeOwnersVisitor`; both are rows of the kit now. The lines of self_symbols.tsv, reloc_bindings.tsv, descriptive_names.tsv and data_vas.tsv with the old name all belong to rows of the kit, but for one: the descriptive line of 0x00C308A0 names the file libpk/CScriptHost.h, not a symbol, and changes with C_BANK_CLASS_2.
+**No symbol has the old name after the kit.** "Where the old name stays" above has the check over all landed objects and the four oracle tables. A first run of it found two rows outside the kit that referred to the name, 0x00C09B10 and 0x00C09B20, through slot 0 of the class table of `CPurgeOwnersVisitor`; both are rows of the kit now.
 
-**Changed without a switch:** libpk/CSoundSystemOwner.h. The list of banks is `CSoundSystemList m_banks` (was `CVtable_012b1c98 Tree`), the dispatcher `CItemDispatcher m_items`, and DeleteBank and DeleteAllBanks are declared. 43 rows are in the kit only because the text of this header changes for them; their own code is the same: 0x00C089F0 0x00C08B70 0x00C08C50 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B5A 0x01210B6C 0x01211C18 0x01212460; and, as rows of the kits C_PKTABLES_7, C_EVENT_LISTS_1 and C_ATMOS_1, which land before this one, 0x00C088D0 0x00C08B80 0x00C09AD0 0x00C0AB60 0x00C0AF20 0x00C0B380 0x00C11180 0x00C111C0 0x00C14C30 0x00C15A70 0x00C15C00 0x00C16050 0x00C2CAD0 with the unwind rows 0x01210A00 0x01210A5A 0x01210A62 0x01210E3E 0x01210F03 0x01211C06 0x01211C72 0x01211C7A 0x012139B7.
+**Changed without a switch:** libpk/CSoundSystemOwner.h. The list of banks is `CSoundSystemList m_banks` (was `CVtable_012b1c98 Tree`), the dispatcher `CItemDispatcher m_items`, and DeleteBank and DeleteAllBanks are declared. 43 rows are in the kit only because the text of this header changes for them; their own code is the same: 0x00C089F0 0x00C08B70 0x00C08C50 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B5A 0x01210B6C 0x01211C18 0x01212460; and, as rows that landed with the kits C_PKTABLES_7, C_EVENT_LISTS_1 and C_ATMOS_1, 0x00C088D0 0x00C08B80 0x00C09AD0 0x00C0AB60 0x00C0AF20 0x00C0B380 0x00C11180 0x00C111C0 0x00C14C30 0x00C15A70 0x00C15C00 0x00C16050 0x00C2CAD0 with the unwind rows 0x01210A00 0x01210A5A 0x01210A62 0x01210E3E 0x01210F03 0x01211C06 0x01211C72 0x01211C7A 0x012139B7.
 
 Three more rows of C_PKTABLES_7 read libpk/PKCBinaryDataWriterStream.h, where the interface of the write stream takes its one name `PKSerialiseCWriter`: 0x00C088B0, 0x00C08D20 and 0x00C09AE0. The objects of 0x00C08D20, 0x00C09AD0 and 0x00C09AE0 hold the class table 0x012B1AA0 of that interface, so the name of the table changes in them; their code does not.
 
@@ -395,9 +404,11 @@ Off by default, and set by 0x00C17640 alone: `FABLE_RETAIL_LIBPK_WORD_MEMBERS`. 
 
 Off by default: `FABLE_RETAIL_CAUDIOFORMAT_CTOR` (libpk/CAudioFormat.h), `FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK` (libpk/CSoundEventManager.h), `FABLE_RETAIL_SAMPLE_CLASSES` (libpk/CCustomDriver.h) and `FABLE_RETAIL_PKSERIALISECPARSER_CONSTRUCTORS` (engine/PKSerialiseCParser.h: the two constructors, and the writer by its class).
 
-Headers that another kit of account C changes too, with the order: engine/PKSerialiseCParser.h (after C_BANKREC_1), libpk/CBankProcessor.h (after C_BANKREC_1), libpk/CItem.h (after C_PKTABLES_5), libpk/CDriverGroup.h (after C_PKLISTS_3), libpk/CSoundEventManager.h (after C_PKTABLES_4, C_PKTABLES_7), libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1, C_ATMOS_1), engine/CString.h (after C_PKTABLES_7), libpk/CSoundAtmos.h (after C_EVENT_LISTS_1), libpk/CAudioFormat.h (after C_DRIVERTAB_1), libpk/PKCBinaryDataWriterStream.h (after C_PKTABLES_7).
+Headers that another kit of account C changed before; all of these have landed: engine/PKSerialiseCParser.h (after C_BANKREC_1), libpk/CBankProcessor.h (after C_BANKREC_1), libpk/CItem.h (after C_PKTABLES_5), libpk/CDriverGroup.h (after C_PKLISTS_3), libpk/CSoundEventManager.h (after C_PKTABLES_4, C_PKTABLES_7), libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1, C_ATMOS_1), engine/CString.h (after C_PKTABLES_7), libpk/CSoundAtmos.h (after C_EVENT_LISTS_1), libpk/CAudioFormat.h (after C_DRIVERTAB_1), libpk/PKCBinaryDataWriterStream.h (after C_PKTABLES_7).
 
-**Four tables of base classes get a name.** Two belong to interface classes. The constructors of the kit hold them, and no row bound them: `LHA::CCustomDrivers` 0x012B2AA8 (two pure slots, stored at 0x00C16612 by its constructor 0x00C16610, which has no row; in the object of 0x00C165A0 and its unwind row 0x01211CE4) and `LHA::CDriver` 0x012B33DC (five pure slots, stored at 0x00C1E252 by its constructor 0x00C1E250, which has no row; in the object of 0x00C1E5A0). The other two belong to the list of the banks: `PKCTRList<CStreamSoundBank>` 0x012B1C00 (16 slots, the first four pure; stored at 0x00C09E28 by its constructor 0x00C09E20) and `PKCTRUnkeyedList<CStreamSoundBank>` 0x012B1DE0 (17 slots; stored at 0x00C0A51B by its constructor 0x00C0A510). Only a constructor or destructor that writes a table can bind it, and these two constructors have no row. The list's own constructor and destructors write both tables on the way, as do the unwind rows that include that code, so 20 rows hold the first and 19 the second. TABLE_CHANGES.tsv binds all four. Every slot was compared with Fable.exe, and behind each table the next one starts. @@VTACC@@
+**Four tables of base classes get a name.** Two belong to interface classes. The constructors of the kit hold them, and no row bound them: `LHA::CCustomDrivers` 0x012B2AA8 (two pure slots, stored at 0x00C16612 by its constructor 0x00C16610, which has no row; in the object of 0x00C165A0 and its unwind row 0x01211CE4) and `LHA::CDriver` 0x012B33DC (five pure slots, stored at 0x00C1E252 by its constructor 0x00C1E250, which has no row; in the object of 0x00C1E5A0). The other two belong to the list of the banks: `PKCTRList<CStreamSoundBank>` 0x012B1C00 (16 slots, the first four pure; stored at 0x00C09E28 by its constructor 0x00C09E20) and `PKCTRUnkeyedList<CStreamSoundBank>` 0x012B1DE0 (17 slots; stored at 0x00C0A51B by its constructor 0x00C0A510). Only a constructor or destructor that writes a table can bind it, and these two constructors have no row. The list's own constructor and destructors write both tables on the way, as do the unwind rows that include that code, so 20 rows hold the first and 19 the second. TABLE_CHANGES.tsv binds all four. Every slot was compared with Fable.exe, and behind each table the next one starts. 
+
+**VT_ACCEPT.tsv has 20 records,** one for each row that holds the two list tables: 0x00C094A0, 0x00C09DB0, 0x00C09F10, 0x00C0A160, 0x00C0A470, 0x00C0A530, 0x00C0A660, 0x01210BAE, 0x01210BB6, 0x01210BBE, 0x01210BC9, 0x01210BD4, 0x01210BDC, 0x01210BE7, 0x01210BF2, 0x01210BFD, 0x01210C08, 0x01210C13, 0x01210CE0 and 0x01210DA0 (0x00C09F10 holds the first table only). The reason is the same in all: no landed row binds the address, and libpk has no type descriptors. A allowed them for this reason only (2026-12-26 22:37 UTC). The three rows with the interface tables need no record, because their verdict is the one of HEAD.
 
 **0x00C0F010** (the deleting destructor of `CDriverVisitor`) makes the compiler write the table by a helper that calls the destructor. A first form with a derived class of its own would have left the table of that class in the object, which Fable.exe does not have.
 
@@ -447,26 +458,27 @@ These rows include the file that emits their function, and have no code of their
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Tables.** 96 objects of the kit hold class tables; step 6 refuses none. In 70 every slot and every length agrees with Fable.exe (vtgate2.py). 20 have a VT_ACCEPT record, as described above; there too every slot is equal (vtnortti.py). 6 have the verdict of HEAD: the three with the interface tables, and 0x00C30F60 with its unwind rows 0x0121406C and 0x01214077, where the tables of two local classes, `Callback` and `CriteriaCallback`, have no binding, as at HEAD. Slot 0 of each table was read apart (slot0.py). Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 23 homes, 0x00C098D0, 0x00C098F0, 0x00C09DB0, 0x00C09E40, 0x00C09E50, 0x00C09E60, 0x00C09EA0, 0x00C09F10, 0x00C0A160, 0x00C0A1B0, 0x00C0A220, 0x00C0A240, 0x00C0A250, 0x00C0A300, 0x00C0A470, 0x00C0A530, 0x00C0A660, 0x00C0F000, 0x00C0F4B0, 0x00C0FFA0, 0x00C1DD30, 0x00C1E230, 0x00C1EC40, go from strong to pick-any. 8 of them are deleting destructors (0x00C09F10 0x00C0A470 0x00C0A530 0x00C0F4B0 0x00C0FFA0 0x00C1DD30 0x00C1E230 0x00C1EC40), which VC7.1 always makes pick-any. 10 are members of class templates (0x00C098D0 0x00C098F0 0x00C09DB0 0x00C09E40 0x00C09E50 0x00C09E60 0x00C09EA0 0x00C0A1B0 0x00C0A220 0x00C0A240): the language rule makes them pick-any. 5 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (0x00C0A160 0x00C0A250 0x00C0A300 0x00C0A660 0x00C0F000). The 4 unwind rows of such a home change with it: 0x01210CE0 0x01210D00 0x01210D20 0x01210DA0. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 281 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers or a changed source (--headers).** 2374 landed rows outside the kit include one of the 16 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Local models.** local_models.py: 217 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 158 addresses that got a name: 93 end as agree_descriptive, 60 end as agree_std, 5 end as agree_unverified.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): 0 names have another signature in a PDB.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 281 rows proved.
 
 **Open work.**
 
 - C_BANK_CLASS_2 follows directly, with no kit between that uses these headers or the switch. After it the typedef, the switch and libpk/CScriptHost.h are gone and the old name stands nowhere under rebuild/src, include, tests and oracles; it changes no name and no byte.
+- The two local classes `Callback` and `CriteriaCallback` in the file of 0x00C30F60 are stand-ins; their tables have no name of their own yet.
 - 0x00C267E0, a row outside the kit, calls 0x00C0E7E0 and 0x00C0E870 by other names (OPEN_CALLERS.tsv).
 - 0x00C098E0, the constructor of PKCAutoDelete<CStreamSoundBank> (11 bytes), has no row; nothing in Fable.exe refers to it.
 - 0x00C09E20 and 0x00C0A510, the constructors of PKCTRList<CStreamSoundBank> and PKCTRUnkeyedList<CStreamSoundBank>, have no row. They store the tables 0x012B1C00 and 0x012B1DE0, which this kit binds by hand for that reason.

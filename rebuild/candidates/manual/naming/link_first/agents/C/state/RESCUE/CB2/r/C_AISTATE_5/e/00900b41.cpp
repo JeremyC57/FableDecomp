@@ -16,8 +16,8 @@
 //   and the GOTCHAS CTCHero::LastWeaponEquipped +0x1D line), while the class keeps 4-byte alignment (PDB size 36, not 35).
 //   vtable store after this class's own vtable store.
 // NF469 (r467a, ruling r469a): retail's ~CAIStateGroupBase is the implicit one, kept once at 0x008FD288 (Ego_r / FableWin flag it
-//   compiler-generated). This local model's implicit copy was not retail's (a lone jmp ~CBaseClass: the model gives Name (+0x0C) no destructor), so the destructor is declared here and the
-//   object references 0x008FD288's ??1CAIStateGroupBase@@UAE@XZ like the 640 landed local models; the row's own bytes are unchanged.
+//   compiler-generated).
+//   The local model of this row, which declared the destructor for that reason, is gone (account C, 2026-12-27).
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
 //   CAIStateGroup_MinionReactToCrimeFromSleep::Alloc 0x009028E3 writes it, together with the class table, so this row includes that file and has no code of its own.
 #include "../src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp"

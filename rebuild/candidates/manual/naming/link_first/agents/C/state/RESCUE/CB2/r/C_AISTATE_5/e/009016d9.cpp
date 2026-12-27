@@ -7,7 +7,7 @@
 // Member vtables (RTTI): CIntelligentPointer<CThingObject> 0x0125A858 (+0x14/+0x1c/+0x24/+0x2c, held in edi),
 // CIntelligentPointer<CThingBuilding> 0x01244344 (+0x34).
 // Layout from engine/CAIStateGroup_TavernServer.h (PJug, PBar, PTable, PTankard, PPub, then indices / positions /
-// right-handed sets left uninitialised). Local model with the real inheritance; the header flattens the bases.
+// right-handed sets left uninitialised). The class is engine/CAIStateGroup_TavernServer.h over engine/CAIStateGroupBase.h (before, a local model).
 // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
 #pragma optimize("s", on)
 

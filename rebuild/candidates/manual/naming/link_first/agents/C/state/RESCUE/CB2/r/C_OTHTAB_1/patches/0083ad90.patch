@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp b/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp
-index d0db225..b4bf8b7 100644
+index d0db225..96c0c01 100644
 --- a/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp
 +++ b/rebuild/src/compiled/00/83/NHeroStatModifierEventCBase_CBase_0083ad90.cpp
-@@ -1,22 +1,6 @@
+@@ -1,22 +1,14 @@
 -// NHeroStatModifierEvent::CBase::~CBase() -- the hero-stat event base's (non-virtual, empty) destructor: re-point the object at the base vtable
 +// NHeroStatModifierEvent::CBase::~CBase() -- the empty destructor of the hero-stat event base: stores the class table 0x0127232C.
  // Leaf: ??1CBase@NHeroStatModifierEvent@@QAE@XZ
@@ -21,13 +21,19 @@ index d0db225..b4bf8b7 100644
 -    ~CBase();
 -    virtual void ModifyHeroStats(CTCHeroStats& heroStats) const = 0;   // slot 0 (_purecall here)
 -};
--
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0083AD90, 7 bytes, thiscall. Name: FableWin.pdb (public, not virtual); RTTI .?AVCBase@NHeroStatModifierEvent@@.
++// The destructor is written in the class (engine/NHeroStatModifierEvent_CHitThing.h); CThingGameObject::OnHit 0x00839940 expands it at 0x0083A7BB. The class
++// table has one slot, ModifyHeroStats, pure in the base (_purecall).
++#include "rebuild_abi.h"
++#include "engine/NHeroStatModifierEvent_CHitThing.h"
+ 
 -CBase::~CBase()
 -{
--}
++namespace {
++#pragma inline_depth(0)
++void DestroyBase(NHeroStatModifierEvent::CBase* event) { event->~CBase(); }   // Fidelity: scaffolding, not retail; makes the compiler write the copy
++void (*g_destroy_base)(NHeroStatModifierEvent::CBase*) = &DestroyBase;        // Fidelity: scaffolding, not retail; keeps the helper
++#pragma inline_depth()
+ }
 -}
 \ No newline at end of file
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x0083AD90, 7 bytes, thiscall. Name: FableWin.pdb (public, not virtual); RTTI .?AVCBase@NHeroStatModifierEvent@@.
-+// Thin row: the destructor is written in the class (engine/NHeroStatModifierEvent_CHitThing.h) and stands in the unit of CThingGameObject::OnHit 0x00839940,
-+// which expands it at 0x0083A7BB; the class table has one slot, ModifyHeroStats, pure in the base (_purecall). No code of its own here.
-+#include "../src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp"

@@ -6,7 +6,7 @@
 // CCharString), CCharString::CCharString() @ 0x0099E4B0. Vtable 0x0129AFFC.
 // Shape: every zero store is an inline CCountedPointer ctor (one shared `xor edi,edi` after the vtable store), the string
 // members are out-of-line ctors in declaration order; nothing else is initialised.
-// Model: PDB CSystemManager (0x178) with the retail layout: one extra counted pointer at +0x84 (retail is 8 bytes larger from
+// Class: engine/CSystemManager.h with the retail layout: one counted pointer more than the PDB (0x178) at +0x7c, then PFontManager +0x84 (retail is 8 bytes larger from
 // there on: WinAppName +0xA0, ProfileManager +0xF8, TempPath +0x164, ApplicationName +0x168).
 #define FABLE_RETAIL_CSYSTEMMANAGER
 #define FABLE_RETAIL_CCHARSTRING

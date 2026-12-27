@@ -1,0 +1,4 @@
+00c3cea0.obj ??_7CCodaEnvironment@@6B@ retail 012b5a84 slots 1 OK notes 0
+00c3d970.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0

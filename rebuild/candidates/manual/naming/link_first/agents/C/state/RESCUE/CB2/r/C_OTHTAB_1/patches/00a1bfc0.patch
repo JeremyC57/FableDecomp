@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/a1/CNavigatorAStar_CreateLineList_00a1bfc0.cpp b/rebuild/src/compiled/00/a1/CNavigatorAStar_CreateLineList_00a1bfc0.cpp
-index f0cabf6..6081eae 100644
+index f0cabf6..1c5de1a 100644
 --- a/rebuild/src/compiled/00/a1/CNavigatorAStar_CreateLineList_00a1bfc0.cpp
 +++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_CreateLineList_00a1bfc0.cpp
 @@ -1,13 +1,18 @@
@@ -16,7 +16,8 @@ index f0cabf6..6081eae 100644
 -};
 -#pragma pack(pop)
 -void CNavigatorAStar::CreateLineList() { this->sub->Run_00a1b470(); }
- // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?CreateLineList@CNavigatorAStar@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z); evidence: RTTI vtable slot + PDB name set.
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?CreateLineList@CNavigatorAStar@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z); evidence: RTTI vtable slot + PDB name set.
++// Classes: engine/CNavigatorAStar.h (account C, 2026-12-27; before, a stand-in class with the real name); evidence for the name: RTTI vtable slot + PDB name set.
 +#define FABLE_RETAIL_VT_CNAVIGATORASTAR
 +#define FABLE_RETAIL_CSTEERINGAGENT_CREATELINELIST
 +#define FABLE_RETAIL_C2DVECTOR

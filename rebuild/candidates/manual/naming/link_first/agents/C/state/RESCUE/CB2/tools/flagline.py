@@ -17,6 +17,7 @@ for K in sys.argv[1:]:
         if not os.path.exists(f): print(K,r,'no text'); continue
         m=re.search(r'(?m)^// Flags:[ \t]*(.*)',open(f,encoding='latin-1').read()); k+=bool(m)
         c=E.get(r,C.get(r,''))
-        if m and {x for x in m[1].split() if x[0]=='/'}-D!=set(c.split())-D: n+=1; print(K,r,'line:',m[1].strip()[:100],'| catalog:',c)
+        st=lambda x:' '.join(y for y in x.split() if y not in ('/O2','/Oy','/W3','none','(none)'))   # respell_batch.py _flagstrip: words behind 'none' count too (00a44740, 2026-12-27)
+        if m and st(m[1])!=st(c): n+=1; print(K,r,'line:',m[1].strip()[:100],'| catalog:',c)
     print(K,'rows with a flag line',k,'flag rows edited',len(E),'differ',n); bad+=n
 sys.exit(1 if bad else 0)

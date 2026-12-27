@@ -6,6 +6,7 @@
 008fec45	??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z
 008fec9c	??0CAIStateGroup_MinionReactToCriminal@@QAE@XZ
 008fecd0	??_GCAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z
+008fecec	??1CAIStateGroup_MinionReactToCriminal@@UAE@XZ
 008fed07	??0CAIStateGroup_MinionGuardReactToCriminal@@QAE@XZ
 008fed2b	??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z
 008fed51	??0CAIStateGroup_MinionGuardReactToBribe@@QAE@XZ
@@ -55,6 +56,7 @@
 009000bc	??0CAIStateGroup_WanderAroundShops@@QAE@XZ
 009000ef	?AllowPriorityOverlap@CAIStateGroup_WanderAroundShops@@UAE_NXZ
 009000f2	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z
+0090010e	??1CAIStateGroup_WanderAroundShops@@UAE@XZ
 00900173	??0CAIStateGroup_GoToPub@@QAE@XZ
 009001d6	??_GCAIStateGroup_GoToPub@@UAEPAXI@Z
 00901f31	?Alloc@CAIStateGroup_MinionFindPersonalSpace@@SIPAVCAIStateGroupBase@@XZ

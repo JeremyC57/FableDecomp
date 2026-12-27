@@ -15,8 +15,8 @@
 //   LastKnownNavLayer +0xB8, then the eight bool/uchar flags +0xBC..+0xC3 (Initialised +0xBD).
 // Shape: the init list in member order; the STLport map and list constructors are inlined (header node malloc'd,
 //   colour red, root 0, leftmost/rightmost = header; list sentinel self-linked). Built without /EHsc, so no unwind.
-//   The generated engine/CNavigatorBase.h is a flat POD (void* vftable) and cannot host a constructor; the model
-//   keeps a local polymorphic base.
+//   Classes: engine/CNavigatorAStar.h over the polymorphic engine/CNavigatorBase.h
+//   (account C, 2026-12-27; before, a local model).
 #define FABLE_RETAIL_VT_CNAVIGATORASTAR
 #define FABLE_RETAIL_CNAVIGATORASTAR_CTOR_PASS23
 #define FABLE_RETAIL_C2DVECTOR

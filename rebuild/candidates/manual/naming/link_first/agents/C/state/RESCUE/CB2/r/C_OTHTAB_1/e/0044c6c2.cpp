@@ -35,7 +35,6 @@ class CDefinitionManager:public CResourceList {
  unsigned char unreadManagerState[sizeof(CDefinitionManagerFields)-sizeof(CResourceList)];
 public:
  CDefinitionManager(const CWideString&,void(__fastcall*)(const CCharString&));
- CDefinitionManager(const CDefinitionManager&);   // for the scaffold below: declared only, so this object holds no copy of the base classes
  virtual ~CDefinitionManager();
  virtual void InitAndCompile();
 };
@@ -43,7 +42,7 @@ class CGlobalDef;class CEngineDef;class CEnvironmentDef;class CHeroStatsDef;
 // Layout: InitAndCompile stores GLOBAL/ENGINE/ENVIRONMENT/HERO_STATS definitions
 // into d0/d4/d8/dc. Original GetDef template donor order proves their const types.
 // Member spellings do not survive either PDB; the four names are descriptive, as in engine/CGameDefinitionManager.h.
-// The destructor is the compiler's own: 0x00450BFF stores no class table. This object writes it (0x00450BFF) and the deleting destructor 0x00450BE3.
+// The destructor is the compiler's own: 0x00450BFF stores no class table. This object writes it and the deleting destructor 0x00450BE3.
 class CGameDefinitionManager:public CDefinitionManager {
  CDefPointer<const CGlobalDef> PGlobalDef;
  CDefPointer<const CEngineDef> PEngineDef;
@@ -54,11 +53,6 @@ public:
  CGameDefinitionManager();
  virtual void InitAndCompile();
 };
-namespace {
-// The first user of the class table. It has no frame pointer, so the compiler writes the deleting destructor 0x00450BE3 as in Fable.exe.
-void* FirstUse(const CGameDefinitionManager& other){return new CGameDefinitionManager(other);}   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
-}
-#pragma optimize("y",off)
 CGameDefinitionManager::CGameDefinitionManager():CDefinitionManager(L"game.bin",ErrorCallback){SetMaximumMemory(0x80000);}
 FABLE_STATIC_ASSERT(sizeof(CResourceList)==sizeof(CResourceListFields));
 FABLE_STATIC_ASSERT(sizeof(CDefinitionManager)==0xd0);

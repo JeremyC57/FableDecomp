@@ -11,7 +11,7 @@
 //   0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
 // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_KidPlayHopscotch: TookActionPoint bool
 //   +0x14, PHopscotchBoard +0x15 (the retail `lea edi,[esi+15h]'): engine/CIntelligentPointer.h's retail branch packs the pointer classes
-//   (alignment 1), so the member follows the bool directly; the members after it are not touched by the ctor and are left unmodelled.
+//   (alignment 1), so the member follows the bool directly; the ctor does not touch the members after it. The class is engine/CAIStateGroup_KidPlayHopscotch.h (before, a local model).
 //   call and its vtable store after this class's own vtable store.
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
 //   CAIStateGroup_KidPlayHopscotch::Alloc 0x0090243A writes it, together with the class table, so this row includes that file and has no code of its own.

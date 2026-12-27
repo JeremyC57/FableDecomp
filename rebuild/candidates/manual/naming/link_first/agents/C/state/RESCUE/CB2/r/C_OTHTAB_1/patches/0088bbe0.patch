@@ -1,9 +1,15 @@
 diff --git a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
-index 32669ff..efb310e 100644
+index 32669ff..975eb2e 100644
 --- a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
 +++ b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
-@@ -20,116 +20,26 @@
- //   the vptr and the base into data members, so a local polymorphic model is used (NOTES.md Header debt).
+@@ -16,120 +16,30 @@
+ //   `??1CSuspendableProcessMicrothread@@MAE@XZ`; reloc_bindings carries UAE). The brain def's last release is its slot 1.
+ // Layout: Ego_r.pdb CAIBrain with the retail 0x10-byte CVectorMap and 12-byte vector (as engine/CAIBrain.h's retail column
+ //   and the landed OnKill 0x0088B6F0): StateGroupList +0x28 (8-byte {key, group} pairs), Output +0x44 (CBrainOutput 0x48:
+-//   PAction +0x20, LookAtThing +0x40), PBrainDef +0x90, UpdateZones +0x94, OnKillCalled +0xa4. The engine header flattens
+-//   the vptr and the base into data members, so a local polymorphic model is used (NOTES.md Header debt).
++//   PAction +0x20, LookAtThing +0x40), PBrainDef +0x90, UpdateZones +0x94, OnKillCalled +0xa4. Classes:
++//   engine/CAIBrain.h over engine/CSuspendableProcessMicrothread.h (account C, 2026-12-27; before, a local model).
  // Shape: `while (!StateGroupList.empty()) { delete StateGroupList.back().second; StateGroupList.pop_back(); }`; the def
  //   pointer release reads the pointer once (`dec [ecx+4] ; jne`), the counted pointer re-reads Info after each step.
 -void __cdecl operator delete(void* block);                  // 0x00BFE9BC

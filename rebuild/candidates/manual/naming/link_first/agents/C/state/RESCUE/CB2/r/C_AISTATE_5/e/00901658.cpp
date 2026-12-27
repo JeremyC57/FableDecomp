@@ -7,7 +7,7 @@
 // Member vtable: CIntelligentPointer<CThing> 0x01238C6C for all three members (loaded once into edi).
 // Layout from engine/CAIStateGroup_CarryCrateAndFollow.h: PCrate +0x14, PPreviouslyCarriedItem +0x1c,
 // PThingToFollow +0x24, GotActionPoint +0x2c, ActionPointIndex +0x30, PickUpActionID +0x34 (the scalars are not
-// initialised by the constructor). Local model with the real inheritance; the header flattens the bases.
+// initialised by the constructor). The class is engine/CAIStateGroup_CarryCrateAndFollow.h over engine/CAIStateGroupBase.h (before, a local model).
 // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
 #pragma optimize("s", on)
 
