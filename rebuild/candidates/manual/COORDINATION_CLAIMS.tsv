@@ -6115,3 +6115,4 @@ date	account	item	kind	status	note
 2026-12-27	C	004aa360,005ec0f0,007d7520,007d7fd0,008c3a70,008c3a80,008c3a90,008ef390,008f1720,00e02950	naming	done	C_TESTS_2 landed
 2026-12-27	C	00e0f4e0,00e386e0,rebuild/include/engine/NScript_CQ_WaspBossScript.h	naming	claimed	after the NullCoord lines are out (A 403b5a8faa); B2/D1
 2026-12-27	C	00efeb60,rebuild/include/engine/CBenTestScriptsScript.h	naming	claimed	C_SCRIPTREST_2 (B2/D1)
+2026-12-27	C	rebuild/include/engine/QuadricOptimiserTypes.h,rebuild/include/engine/COptimisedPrimitive.h	naming	claimed	C_QUADRICS_2 (CB1)
