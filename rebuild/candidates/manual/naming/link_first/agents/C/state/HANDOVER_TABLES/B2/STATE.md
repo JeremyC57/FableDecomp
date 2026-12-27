@@ -70,10 +70,10 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
 | C_ANIMPHYS_1 | D2 | LANDED e1bf454bb9 |
 | C_INPUTCON_1 | D2 | KIT_C_INPUTCON_1_GATES_PASS at 301c18398e, sha fd3b66be16, in `kits/C_INPUTCON_1`; C stores it, A lands it |
-| C_FILEFONT_1 | D2 | 13 rows; first build 9e51386e77 read; rebuild with CBankFile.h / CFontDataBank.h in 00ab8e10 |
+| C_FILEFONT_1 | D2 | 13 rows; second build at 70f2076585, stage sha 2b363f9421, read; in `in/` for C's reading |
 | C_CWADFILE_1 | D2 | 22 rows; built at 70f2076585, stage sha 69be223543, read; in `in/` for C's reading |
 | (third handle kit) | D1 | 00dfb320 00d1e3e0 00da9c70 on the shared headers; each gains one unused copy (~CIsThingAlive / ~CIsThingConscious), declaring it only does not work |
-| C_GRAPHBANK_1 | D2 | 35 rows, 12 tables; list sent to C, waits for its yes, claims and three MAY lines (00a43580 00a2cfa0 00a2cfe0) |
+| C_GRAPHBANK_1 | D2 | 35 rows, 12 tables; C agrees, claims in; 00a73ae0 cured; question of the tenth header CMeshBankStateBlock.h to C; waits for three MAY lines (00a43580 00a2cfa0 00a2cfe0) |
 | C_NAVSOUND_1 | D2 | planned |
 | C_SCRIPTPRED_1 | D1 | stopped before the build: 13 of 14 rows had local classes of shared headers; nine are equal on the headers, 00da6d50 and 00da7830 open; one kit with the third handle kit is likely |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
@@ -85,3 +85,5 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
 - **Overlaps (C, 2026-12-27):** before a draft, look for its rows in `state/RESCUE` (CB1, CB2, CB4, coordinator/research/RESTING.md) beside claims and p7_inflight. A table kit goes before a resting name kit (C_SIG_*, C_R3HDR_*, C_R3PLAIN_4, C_R2PLAIN_*, C_CALLERNAMES_5, C_ALLOC_1..3, C_USENAMES_2, C_CONSOLE_1): take the row and its proven names, and write "row X taken from kit Y" into PLAN.md. Ask C for rows of the waiting table kits: C_CTCLIST_1 C_HEROCOMBAT_1 C_HEROEXP_1 C_STATICS_2 C_PGUIDEF_1 C_PSCTAB_1 C_CLOTHSIM_1 C_SHAPES_1 C_QUADRICS_2 C_IPRIM_3 C_BILLBOARD_1 C_PRIMHOMES_1. 00479574 004dcedd 004edf0a stay with C.
 - **README rule (C, 2026-12-27):** every home whose selection changes is named in the same line as the word "pick-any" (C's store step reads line by line).
+- **Count of right tables (A, 2026-12-27):** a table counts as right only when the names of all slots fit and no copy that the table uses differs from its home. Before an unused copy is called harmless, look up home and row in link_order.txt: the home must stand first.
+- **Open: `??_GCIsThingAlive` (home 0x00CDF160) wrong behind a right name** in 16 rows of C_SCRIPTHANDLE_1 and 7 of C_SCRIPTHANDLE_2; D1 tries one row after the predicate kit.

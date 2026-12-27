@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Dtor@CXMVPlayer@@QAEXXZ	009bdb40	009be1b0	respell_batch C_FILEFONT_1: every binder of this spelling is respelt (009be1b0)
+add	??1CXMVPlayer@@UAE@XZ	009bdb40	009be1b0	respell_batch C_FILEFONT_1: the PDB spelling, bound by 009be1b0
+add	??_GCXMVPlayer@@UAEPAXI@Z	009be1b0	009be1b0	respell_batch C_FILEFONT_1: the PDB spelling, bound by 009be1b0
+add	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ	00ab7a50	00ab7a50	respell_batch C_FILEFONT_1: the PDB spelling, bound by 00ab7a50
