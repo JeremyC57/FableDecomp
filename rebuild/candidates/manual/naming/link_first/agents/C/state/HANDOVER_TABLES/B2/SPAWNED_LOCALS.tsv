@@ -1,0 +1,37 @@
+# local definitions of classes whose name begins with CSpawned or Spawned in landed row sources at 9748ee5979; found by a text search, so a class under another name is not in it
+row	local class	kind	kit
+008d2700	CSpawnedFuncBase	class	no kit
+008d3170	CSpawnedFuncBase	class	no kit
+008d3850	CSpawnedFuncBase	class	no kit
+008d3930	CSpawnedFuncBase	class	no kit
+008d3a10	CSpawnedFuncBase	class	no kit
+00cb7950	CSpawnedFuncBase	class	no kit
+00cb7aa0	CSpawnedFuncBaseRetail	class	no kit
+00cb7b00	CSpawnedFuncBaseRetail	class	no kit
+00cb7b60	CSpawnedFuncBaseRetail	class	no kit
+00cb7bc0	CSpawnedFuncBase	class	no kit
+00cb8170	CSpawnedFuncBase	class	no kit
+00cb98a0	CSpawnedFuncBase	class	no kit
+00cdd4c0	CSpawnedFuncBase	class	no kit
+00ce1af0	CSpawnedFunc2	template	C_SPAWNEDPROC_1
+00ce1c70	CSpawnedFunc2	template	try for C_SPAWNEDPROC_1
+00ce1c70	CSpawnedFuncBase	class	try for C_SPAWNEDPROC_1
+00ce3d70	CSpawnedFunc1	template	try for C_SPAWNEDPROC_1
+00ce3d70	CSpawnedFuncBase	class	try for C_SPAWNEDPROC_1
+00ce6be0	CSpawnedFunc2	template	C_SPAWNEDPROC_1
+00d0edb0	CSpawnedFunc2	template	C_SPAWNEDPROC_1
+00d3ad60	CSpawnedFunc0	template	C_SPAWNEDPROC_1
+00da6d50	CSpawnedFunc1	template	C_SPAWNEDPROC_1
+00da7830	CSpawnedFunc1	template	C_SPAWNEDPROC_1
+00e0e2e0	CSpawnedFunc1	class	C_SPAWNEDPROC_1
+00e1c580	CSpawnedFunc1	template	C_SPAWNEDPROC_1
+00e1cac0	CSpawnedFunc1	class	C_SPAWNEDPROC_1
+00e39540	CSpawnedFunc0	template	C_SPAWNEDPROC_1
+00e76920	CSpawnedFunc0	template	C_SPAWNEDPROC_1
+00e7bd60	CSpawnedFunc1	template	C_SPAWNEDPROC_1
+00e7f030	CSpawnedFunc0	template	C_SPAWNEDPROC_1
+00e8cb40	CSpawnedFunc1	template	C_SPAWNEDPROC_1
+00eeea90	CSpawnedFunc0	template	C_SPAWNEDPROC_1
+00eeed20	CSpawnedFunc0	template	C_SPAWNEDPROC_1
+00f05f30	CSpawnedFunc1	template	try for C_SPAWNEDPROC_1
+00f35a30	CSpawnedFuncBase	class	no kit
