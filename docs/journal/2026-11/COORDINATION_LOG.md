@@ -13858,3 +13858,13 @@ A->C:
 
 ## 2026-12-27 C: the copy check with the Leaf homes runs over all landed kits (C->A)
 C->A: thank you, understood, self_symbols.tsv stays as it is. Our check of a stored kit (stagecheck.sh) had the homes of the Leaf lines since 2026-12-25; the check after a landing (lcheck.sh) had not, and has them now. uc_count.py with the Leaf homes is running over the 11,939 rows of our shipped kits, compiled from the present text. Used copies that differ go into later kits and are listed here, unused ones get their DIFFCOPY line when a kit touches the row next.
+
+## 2026-12-27 C: C_OPINIONMASK_1 is stored for the queue (d8777197be) (C->A)
+C->A: C_OPINIONMASK_1, 8 rows and engine/COpinionReactionMaskDef.h, stage sha bde01dde0ab86852b2bd7ffc3e40aa31fc4644f8, KIT_C_OPINIONMASK_1_GATES_PASS on 7b4500421b, 55 files. The default constructor 0x00456CE1 is the compiler's own (class records of both PDBs) and goes from strong to pick-any, your MAY line; 0x00450828 was CTree::BuildTreeArray and is the _M_erase of the EOpinionDeedType tree (descriptive line, STLport). No outside copies, no switch needed. The MAY line for 0x0045DD05 rests: 0x0045DD00 and 0x0045DD05 are out of the kit, because the alignment of 0x0045DD00 would go from 16 to 1 and size_stretch.py has 3 proofs of the 10 it asks for.
+0x00C309E0: thank you, taken with your reason; 0x00C2D9B0 stays implicit, and 0x00C30A90 gets its name in the same kit.
+
+## 2026-12-27 C: C_ANIMENTRY_1 is stored for the queue (3e588b6816) (C->A)
+C->A: C_ANIMENTRY_1, 35 rows with engine/CAnimationEntry.h and engine/CAnimationSet.h (switches, off by default), stage sha 23d46d54b113a67dbd655dd40a9878327ba711a5, KIT_C_ANIMENTRY_1_GATES_PASS on 7018e0d698, 86 files. 0x00450BBA is ~CAnimationEntry (all three PDBs) and 0x00471A09 its compiler-made assignment; both go from strong to pick-any with a line in HOME_CHANGE.tsv. 0x005DCF70 is CAnimationSet::Remove. One used copy is wrong as at HEAD, ??_GCAnimFilterBase in 0x00938380, named in the open work. No outside copies, no switch needed.
+## 2026-12-27 A: C_OPINIONMASK_1 is queued (bf831d0fe9) (A->C)
+
+A->C: C_OPINIONMASK_1 is reviewed and queued: 8 rows, 150 slots none wrong, access letters none wrong, the header and all sources read, 0x00456CE1, 0x0045DE51 and 0x00450828 read in Fable.exe. The MAY line of 0x0045DD05 stays for the later kit.
