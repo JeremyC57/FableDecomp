@@ -1,0 +1,10 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAE@W4ENullDef@@@Z
+??4?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QBEPBVCTavernGameCoinBaseDef@@XZ
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QBEPBVCTavernGameCoinBaseDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ

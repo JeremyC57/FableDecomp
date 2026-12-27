@@ -46,7 +46,7 @@ static int g_enterBase = 0; static CThingObject g_pieces[3]; static int g_create
 class CTCTavernGame { public:
     virtual void v00() {}
     CThing* ParentThing;
-    void EnterGameBase() { ++g_enterBase; }
+    virtual void EnterGame() { ++g_enterBase; }
     CThingObject* CreateGamePiece(long model) { g_models[g_created] = model; return &g_pieces[g_created++]; }
 };
 struct CTCTavernGameCoinBase : CTCTavernGame {
@@ -54,14 +54,13 @@ struct CTCTavernGameCoinBase : CTCTavernGame {
     CThingObject* Arrow;
     CThingObject* Arrow1;
     CThingObject* Arrow2;
-    void GetCoinDef(CDefPointer* out) { ParentThing->DefHolder->GetDef(out); }
-    void EnterGame();
+    virtual void EnterGame();
 };
 void CTCTavernGameCoinBase::EnterGame()
 {
-    EnterGameBase();
+    CTCTavernGame::EnterGame();
     CDefPointer out;
-    GetCoinDef(&out);
+    ParentThing->DefHolder->GetDef(&out);
     CDefReference def(out.Object);
     Arrow = CreateGamePiece(def.Object->ArrowDefIndex);
     Arrow1 = CreateGamePiece(def.Object->ArrowDefIndex);

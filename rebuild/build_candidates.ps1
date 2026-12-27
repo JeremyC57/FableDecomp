@@ -51474,7 +51474,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardPairs'
         Source = '00/7d/CTCTavernGameCardPairs_scalardeletingdestructor_007d79a0.cpp'
         TestSource = '00/7d/CTCTavernGameCardPairs_scalardeletingdestructor_007d79a0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007d79a0_TEST PASS'
+        PassPattern = '007d79a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007d9ed0'
@@ -51488,7 +51488,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardBlackjack'
         Source = '00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70.cpp'
         TestSource = '00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007dca70_TEST PASS'
+        PassPattern = '007dca70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007de420'
@@ -53000,7 +53000,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardBase'
         Source = '00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp'
         TestSource = '00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_008f2ac0_TEST PASS'
+        PassPattern = '008f2ac0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008f56a0'
@@ -80374,7 +80374,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardSorting'
         Source = '00/7d/CTCTavernGameCardSorting_scalardeletingdestructor_007d5f10.cpp'
         TestSource = '00/7d/CTCTavernGameCardSorting_scalardeletingdestructor_007d5f10_test.cpp'
-        PassPattern = 'PASS_007d5f10'
+        PassPattern = '007d5f10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007e0600'
