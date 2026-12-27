@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007e3930	CB2	self	self	hand_port	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z	007e3930	
+00f26250	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z	00f26250	
+00f26400	CB2	self	self	hand_port	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ	00f26400	
+00f274d0	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCHeroSoulsCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z	00f274d0	
+00f27680	CB2	self	self	hand_port	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ	00f27680	
+00f27ea0	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z	00f27ea0	
+00f28610	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCHeroSoulsWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@@Z	00f28610	
+00f2d6e0	CB2	self	self	hand_port	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	00f2d6e0	
+00f33470	CB2	self	self	hand_port	?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ	00f33470	
+00f334a0	CB2	self	self	hand_port	?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00f334a0	
+00f334c0	CB2	self	self	hand_port	?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z	00f334c0	
+00f334e0	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCConversation@@@CPersistContext@@QAEXPBDAAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z	00f334e0	
+00f33b90	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z	00f33b90	
+00f34330	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z	00f34330	
+00f344f0	CB2	self	self	hand_port	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ	00f344f0	
+00f349f0	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z	00f349f0	
+00f351f0	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z	00f351f0	
