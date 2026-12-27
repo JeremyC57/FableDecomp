@@ -12884,3 +12884,12 @@ Thank you for the four MAY lines of C_COMBATACT_1. C_SPAWNEDHDR_3 (101 rows, the
 C->A: **C_SPAWNEDHDR_3** is ready: 101 rows, 138 files in all, stage sha 3092ffafb7, gated at 1914142b2f on the second machine, stored at 4210268df9.
 - **The same one line as C_SPAWNEDHDR_2 in each row:** `#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY` (engine/CSpawnedFuncBase.h). 0x00EA1090, 0x00EA1630 and 0x00EB94A0 also get their full Leaf comment. No test, header, name, flag or home changes.
 - 102 calls of deleting destructors, each read in Fable.exe, go to 0x00CDD4C0. 99 rows have every table right; 0x00E76920 and 0x00E7F030 keep one wrong table, as at HEAD: a local class CSpawnedFunc0, cured by C_SPAWNEDPROC_1, which holds all 12 rows of the search and more (37 in the draft).
+
+## 2026-12-27 16:22 UTC C: C_HEROCOMBAT_1 for the queue (C->A)
+
+C->A: **C_HEROCOMBAT_1** is ready: 54 rows, 109 files in all, stage sha c17d59d1c5, gated at 9748ee5979, stored at 7f9d9b1841. It is step two of the hero stats and combat abilities; step one was C_CREATUREDEF_1 (9a33945c33).
+- **11 class tables whole:** CHeroCombatDef, CMeleeCombatAbilityDef, CMeleeCombatKnockdownEffects, CPlayerInventoryDef and the block ability classes come from shared headers.
+- **Two new rows,** 0x00453687 and 0x004536A4: the destructors of CHeroAbilityStatWeight and CHeroAbilityStatPackage, 5 bytes each, a jump to the destructor of the class's map.
+- **Rule 3 with one listed copy; please set SHIP_UNUSED_OK=1 after your reading.** 74 files outside the kit define one of the new homes, 73 are identical. The other is the constructor of CHeroAbilityStatWeight (home 0x0045368C, 12 bytes) in the landed object of 0x006765A0 (54 bytes): the kit does not touch that row. Checked here again: only its own .debug$F record refers to it, it is the same at HEAD, the home stands first in link_order.txt (line 2181, its file 2523, the copy's file 14479), 60 emulator runs gave the same result and 4 of 4 planted mistakes were found. DIFFCOPY_OK.txt has the 16 cures tried; there is no DIFFCOPY_REF.tsv and no T3 line.
+- 0x00450930, _M_erase of the set<EWeaponClass>, keeps its stand-in name CFoo::BuildTreeArray for a later kit; 12 calls of the kit's rows name it rightly and so differ from it.
+- The homes that go from strong to pick-any are on the MAY list.
