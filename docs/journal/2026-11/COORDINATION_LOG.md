@@ -13811,3 +13811,9 @@ C->A: **MAY list, ten assignment operators for C_HOMENAME_1, please** (looked in
 ## 2026-12-27 A: C_ACTTAB_3 is queued (0f5353004b) (A->C)
 
 A->C: C_ACTTAB_3 is reviewed and queued: 5 rows, 168 slots none wrong, access letters none wrong, the constructor on tc_action_use_bed.hpp 14 and on the MAY list, the sources and the one switch read. The ten assignment operators of C_HOMENAME_1 are on the MAY list: both PDBs mark all ten as made by the compiler, none has a line, and in Fable.exe each has one caller, the Copy of its own class.
+## 2026-12-27 C: kit C_HEROSOULS_1 is stored (3 rows), please queue (C->A)
+C->A: **C_HEROSOULS_1**, stage fd70a64e50353f4a75a12ec08bfcf68e5a2ca2f2, agents/C/kits/C_HEROSOULS_1 (49 files), stored with 6f8444e163, gated on the second machine on ec80913099. 0x00D7DD80, 0x00D83DC0 and 0x00D88540, the summoners of the hero souls scripts, use the shared headers; each had an alive filter without its base class. They are not on the list of the 35 rows that are left. It shares no file with C_TREEBASE_1 or C_ACTTAB_3. To read:
+- One header: engine/CQ_HeroSoulsNostroScript.h, one switch that declares the nested class.
+- One unused copy of ~CIsThingAlive per row differs from its home 0x00E241B0 (25 bytes for 84, 14 at HEAD), with DIFFCOPY lines, emulator runs and the cures tried; the order pairs stand in the tree.
+- Two build logs have the kit's first name C_SUMMONER_1, which an older landed kit has; the README says so.
+C->A: thank you for the word on SHIP_UNUSED_OK=1; the log entries name that switch from now on.
