@@ -1,0 +1,39 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	??_7CSpawnedFuncPhase3@@6B@	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	??_7CSpawnedFuncPhase3@@6B@	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+00d16dc0	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00d16dc0	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00d16dc0	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@
+00d16dc0	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	??_7CSpawnedFuncBounty@@6B@	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@
+00d16dc0	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+00e04bd0	?Init@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ	?Init@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
+00e38f80	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00e38f80	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00e38f80	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@
+00e38f80	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	??_7CSpawnedFuncPhase3@@6B@	??_7?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@6B@
+00e38f80	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+00f08a30	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00f08a30	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00f08a30	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@
+00f08a30	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	??_7CSpawnedFuncAmbush@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@
+00f08a30	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	??1CScriptThingRuntime@@UAE@XZ	??1CScriptThing@@UAE@XZ
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	??9CCharStringCmp@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	??_7CScriptThingRuntime@@6B@	??_7CScriptThing@@6B@
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	??_7CSpawnedFuncAmbush@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+00f08e90	?Init@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00f28f90	??0CScriptDef@@QAE@XZ	??0CScriptDef@@QAE@XZ
+00f344c0	??0CVtable_012fb778@@QAE@XZ	??0CFeatDef@@QAE@XZ	??0CPSCBase@@QAE@XZ	??0CDefClassBase@@AAE@XZ
+00f344c0	??0CVtable_012fb778@@QAE@XZ	??0CFeatDef@@QAE@XZ	??_7CVtable_012fb778@@6B@	??_7CFeatDef@@6B@
