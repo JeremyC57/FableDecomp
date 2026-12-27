@@ -674,8 +674,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 008c77f0	008c6ce0	??1?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ	same	False
 008cc500	008cbf00	??_GCCreatureAction_SheatheWeapons@@UAEPAXI@Z	differs	False
 008cfc00	008cf8f0	??_GCCreatureAction_TentacleStrikeGetHit@@UAEPAXI@Z	same	False
-008d4740	008cff60	??_GCGameScriptThing@@UAEPAXI@Z	differs	False
-008d4740	008d0250	??_GCGameScriptThing@@UAEPAXI@Z	differs	False
 008e3bb0	008dcb60	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVCThingFilter_IsNot@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	not decided	True
 008e8ac0	008e8060	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	same	True
 008f28a0	008f2280	??$_M_range_insert@PAPAVCCard@@@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEXPAPAVCCard@@00ABUforward_iterator_tag@1@@Z	not decided	True
@@ -742,11 +740,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009ef900	009ed190	?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__false_type@2@I_N@Z	same	True
 009f6ac0	009f5690	?_M_insert_overflow@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@IAEXPAVCInputEvent@@ABV3@ABU__false_type@2@I_N@Z	not decided	True
 009fbd00	009f9cd0	??_GCRenderTarget@@UAEPAXI@Z	differs	False
-009fc700	009fc570	??_GCResourceList@@UAEPAXI@Z	same	False
-009fc700	009fc5f0	??_GCResourceList@@UAEPAXI@Z	same	False
-00a03aa0	00a02d20	??_GCHandleBasedMemoryPool@@UAEPAXI@Z	differs	False
 00a07980	00a05970	??_GCRenderStateManager@@UAEPAXI@Z	same	False
-00a0b590	00a0afe0	??_GCRenderManagerCore@@UAEPAXI@Z	same	False
 00a0bd80	00a0bd00	??_GCASoundBank@@UAEPAXI@Z	same	False
 00a0d3d0	00a0d290	??_GCAInputProcess@@UAEPAXI@Z	differs	False
 00a0d950	00a0d4a0	??_GCInputProcessManager@@UAEPAXI@Z	differs	False
@@ -763,7 +757,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a4aa10	00a495f0	??$__uninitialized_copy@PAVCLipSyncFrameData@@PAV1@@std@@YIPAVCLipSyncFrameData@@PAV1@00ABU__false_type@0@@Z	same	True
 00a4aa70	00a495f0	??$uninitialized_fill_n@PAVCLipSyncFrameData@@IV1@@std@@YIPAVCLipSyncFrameData@@PAV1@IABV1@@Z	same	True
 00a4b020	00a495f0	?_M_fill_insert@?$vector@VCLipSyncFrameData@@V?$allocator@VCLipSyncFrameData@@@std@@@std@@QAEXPAVCLipSyncFrameData@@IABV3@@Z	same	True
-00a555a0	00a4eb00	??_GC3DAnimationStats@@UAEPAXI@Z	differs	False
 00a51180	00a4ee10	?DeleteData@?$CCountedPointer@VCSimpleMemoryPool@@@@SIXPAX@Z	differs	True
 00a5a910	00a593f0	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z	same	False
 00a5f800	00a5f110	??_GCStreamingFontDataBankEntry@@UAEPAXI@Z	differs	False
@@ -813,7 +806,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00aa94e0	00aa8830	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00aa94e0	00aa87e0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00ab4640	00ab3b40	?push_back@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXABVCStreamInfo@CVertexShaderInput@@@Z	same	False
-00ab6a50	00ab64e0	??_GCKeyboardDX@@UAEPAXI@Z	same	False
 00abfaa0	00abf7b0	??_GC3DMeshMaterial@@UAEPAXI@Z	differs	False
 00ac2070	00ac1ec0	??_GCIndexBuffer@@UAEPAXI@Z	differs	False
 00ac3fd0	00ac3e00	?DeleteData@?$CCountedPointer@VCParticleProgram@@@@SIXPAX@Z	differs	True
@@ -7213,12 +7205,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0044c0c0	004ee219	??_GCSubDefClassBase@@UAEPAXI@Z	same	False
 0044eafd	00450142	?DeleteData@?$CCountedPointer@VCGameDefinitionManager@@@@SIXPAX@Z	differs	True
 004664ff	007d24f0	??_GCResource@@UAEPAXI@Z	same	False
-004664ff	009fbec0	??_GCResource@@UAEPAXI@Z	same	False
-004664ff	009fc550	??_GCResource@@UAEPAXI@Z	same	False
-004664ff	009fc570	??_GCResource@@UAEPAXI@Z	same	False
-004664ff	009fc5f0	??_GCResource@@UAEPAXI@Z	same	False
 004664ff	009fc690	??_GCResource@@UAEPAXI@Z	same	False
-004664ff	009fc700	??_GCResource@@UAEPAXI@Z	same	False
 00450903	004f96d3	?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@Z	same	True
 00450903	006dbfe0	?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@Z	same	True
 00450903	006dc020	?_M_erase@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@Z	same	True
@@ -7412,9 +7399,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004657f2	00675e20	??$TransferVector@VCDefString@@@CPersistContext@@QAEXAAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	same	True
 0046591d	00f2d6e0	?erase@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEPAVCDefString@@PAV3@0@Z	same	True
 00466255	00472a05	?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@ABU?$pair@$$CBJVCCharString@@@2@@Z	same	True
-004664e0	009fbec0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	same	False
-004664e0	009fc570	??_GCIVCountedPointeeBase@@UAEPAXI@Z	same	False
-004664e0	009fc5f0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	same	False
+004664e0	009fc690	??_GCIVCountedPointeeBase@@UAEPAXI@Z	same	False
 004664e0	00a3cb90	??_GCIVCountedPointeeBase@@UAEPAXI@Z	same	False
 004664e0	00a3cbe0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	same	False
 004664e0	00a3cc30	??_GCIVCountedPointeeBase@@UAEPAXI@Z	same	False
@@ -7854,7 +7839,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004aa840	00704a80	??1CScriptThing@@UAE@XZ	differs	True
 004aa840	00896120	??1CScriptThing@@UAE@XZ	differs	True
 004aa840	008cff60	??1CScriptThing@@UAE@XZ	differs	True
-004aa840	008d0250	??1CScriptThing@@UAE@XZ	differs	True
 004aa840	00af69d0	??1CScriptThing@@UAE@XZ	same	True
 004aa840	00d1f610	??1CScriptThing@@UAE@XZ	same	True
 004aa840	00da6740	??1CScriptThing@@UAE@XZ	same	True
@@ -10566,7 +10550,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 006e7b40	00891d50	??0CScriptThing@@QAE@XZ	same	True
 006e7b40	00896120	??0CScriptThing@@QAE@XZ	same	True
 006e7b40	008cff60	??0CScriptThing@@QAE@XZ	differs	True
-006e7b40	008d0250	??0CScriptThing@@QAE@XZ	differs	True
 006e7b40	00dc8890	??0CScriptThing@@QAE@XZ	same	True
 006e7b40	00dcc140	??0CScriptThing@@QAE@XZ	same	True
 006e7b40	00df0200	??0CScriptThing@@QAE@XZ	same	True
@@ -11226,7 +11209,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0098ffa0	00990d60	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	same	True
 00991e00	00a42b80	?DeleteData@?$CCountedPointer@VCResourceBank@@@@SIXPAX@Z	differs	True
 0099a2f0	00a0a920	??_GCInitBaseClass@@UAEPAXI@Z	same	False
-0099a2f0	00a0b590	??_GCInitBaseClass@@UAEPAXI@Z	same	False
+0099a2f0	00a0afe0	??_GCInitBaseClass@@UAEPAXI@Z	same	False
 0099ca40	0099cc40	??0?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBGIABV?$allocator@G@1@@Z	same	False
 0099cb00	0099cc80	?append@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	same	True
 0099eaf0	0099ed10	?MakeOwnCopyOfData@CCharString@@IAEXXZ	same	True

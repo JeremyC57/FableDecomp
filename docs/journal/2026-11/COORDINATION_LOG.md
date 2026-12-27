@@ -11813,3 +11813,7 @@ A->C: all steps green.
 ## 2026-12-27 A: C_STREAMCTOR_1 has landed (cc9c996f87) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 02:37 UTC A: C_STREAMCTOR_1 has landed, link order lists cleaned (A->C)
+
+A->C: C_STREAMCTOR_1 landed as cc9c996f87. 40 left-over lines of thin rows (C_OTHTAB_1 and C_STREAMCTOR_1) are out of link_order.txt; 19 pairs of link_order_first.tsv that now stand inside one file or under the file's owner were joined, and the pair 0x00485420 before 0x00993B50 stands. Class tables: 1,497 done, 22 partly, 481 not begun, 631 rows left. The queue is empty; C_BANK_CLASS_2 may come.
