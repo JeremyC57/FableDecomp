@@ -628,3 +628,16 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
  then after PGUIDEF's build: diff + test for respell_batch.py residual_ok in my folder (agents/C/tools style; do not change the tool); oldpre-like list over my landed kits (old names bound that no object uses)
 13:34:44 main (later message wins): 005ec0f0 SMALL form: only lines 144/211 + binding line; local CPlayerGui + singleton stay, README open work; no prekit.ok. PSCTAB may be built FIRST if no file/header/table line in common with PGUIDEF (comm). max two builds, two gates
 13:36:43 PGUIDEF: 005ec0f0 in (86 rows), EQUAL on shared CPlayerGui.h with switch _SETFORCEALLOWSUBTITLE; test in et/; rd.py item; next: DBTRY/all.sh with 86, then queue GO
+13:39:13 (the _SETFORCEALLOWSUBTITLE line above is void) 005ec0f0 small form EQUAL; full form kept as draft r/EG5E; PSCTAB shares no file/header/table line with PGUIDEF -> build first when go.sh without build is done; then DBTRY/all.sh for 86
+13:39:32 stopped my waiting go.sh (5174) of PSCTAB; queued GO C_PSCTAB_1 with build (starts after gate 1, G.lock)
+13:40:20 _STATICS_2 gate 1 PASSED at abbbc578d1 (wt_cb2_g, 623 s); gate 2 (wt_cb2, wgate_w.sh) started; then gated.sh, selreadme, hashes, verdict to main
+13:40:47 tools/oldland.py list: tmp/oldland.txt: 19 dead lines in 219 kits, 6 from my kits (C_ACTION_1/3/5/9/11)
+13:49:29 _STATICS_2 both gates PASS (abbbc578d1, bb2be8f0f3); verdict to main
+13:50:01 README names 23 selection changes; verdict sent; PSCTAB build running, PGUIDEF all.sh (86) running
+13:53:05 STOPS, asked main: (1) PSCTAB selchange.py calls ??$__copy(_backward) of 00af1b30/00af1ce0 OTHER, gate kind() says template -> may I follow kind()? (2) PGUIDEF access: own name of 005ec0f0 EnterGame QAE, PDB UAE, as at HEAD; callers 007d7fd0 008ef390 -> access.ok+README or take in. No build before the answer; meanwhile respell_batch diff in r/RESIDUAL
+13:54:25 main: _STATICS_2 STORED (8b285d0357). 1) selchange.py: take gate kind() WHOLE; README names 00af1b30/00af1ce0 pick-any (template functions); BUILD PSCTAB. 2) PGUIDEF: 005ec0f0 OUT, 85 rows, prekit.ok=1 for exactly 00437ff0 OpenGameUI<-005ec0f0, README open work + follow-up kit; no access.ok; build after PSCTAB. 3) C_TAVERN_1 (claimed): 005ec0f0 007d7fd0 008ef390: EnterGame virtual UAEXXZ slot 29, bindings EnterGame QAE + EnterGameBase go, OpenGameUI goes with r/EG5E; shared CTCTavernGame.h, ..SpotTheAddition.h, ..CoinBase.h if bytes stay; list of neighbour-slot wrong names to main before the build if it grows. 4) after the 3 kits: tmp/oldland.txt reason per line (one word), then the diff (r/RESIDUAL, nearly done: patch+test written)
+13:55:04 selchange.py imports gate kind(); PSCTAB build queued; PGUIDEF back to 85 rows, prekit.ok 1, README open item, all.sh runs again; TAVERN drafts in r/C_TAVERN_1/draft
+13:55:45 r/RESIDUAL done (patch, test, README); existing tests same before/after; 3 tests with git OK
+13:57:12 C_TAVERN_1: 007d7fd0 and 008ef390 EQUAL on the shared headers (r/C_TAVERN_1/e); 005ec0f0 next on CTCTavernGame.h; other_names.txt = neighbours
+13:59:23 C_TAVERN_1: 005ec0f0 EQUAL on shared headers too (inc: CPlayerGui.h switch, CTCGamePlayer.h SETGAME switch); open: inline SetState copy vs home 005e9b20, tests, README, list to main
+14:01:10 C_TAVERN_1: 3 EQUAL, clash 0 (SetState body written in place); tests next

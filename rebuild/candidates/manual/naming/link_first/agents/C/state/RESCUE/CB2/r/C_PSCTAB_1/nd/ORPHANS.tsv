@@ -7,7 +7,3 @@ symbol	row	use	verdict
 ??1CPSCRenderMesh@NParticleEngine@@UAE@XZ	00b012e0	references	ORPHAN
 ??1CPSCRenderSprite@NParticleEngine@@UAE@XZ	00afb7c0	references	ORPHAN
 ?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	00ae89e0	references	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b3ecc0	references	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b423f0	references	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b43320	references	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b44440	references	ORPHAN

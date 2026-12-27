@@ -29,8 +29,4 @@ symbol	row	use	verdict
 ??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z	008f7f50	defines	ORPHAN
 ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z	00b012e0	defines	ORPHAN
 ??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z	00afb7c0	defines	ORPHAN
-??_GCParticle@NParticleEngine@@UAEPAXI@Z	00af7b60	defines	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b3ecc0	references	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b423f0	references	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b43320	references	ORPHAN
-?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00b44440	references	ORPHAN
+?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z	00af2170	references	ORPHAN

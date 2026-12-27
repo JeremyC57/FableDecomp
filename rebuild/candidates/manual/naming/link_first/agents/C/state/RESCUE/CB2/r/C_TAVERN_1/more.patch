@@ -1,0 +1,36 @@
+diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+index f07cef4..148ecab 100644
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -277,6 +277,16 @@ private:
+ public:
+     bool IsLiveGUIMode() const { return LiveGuiMode; }
+ private:
++#elif defined(FABLE_RETAIL_CPLAYERGUI_SETFORCEALLOWSUBTITLE)
++    // Retail opt-in (account C, 2026-12-27, row 0x005EC0F0): Ego_r.pdb bool ForceAllowSubtitleToRender at +0x2BD (the members list above) and
++    // FableWin.pdb ?SetForceAllowSubtitleToRender@CPlayerGui@@QAEX_N@Z (one PDB), inline in retail (`mov byte ptr [edx+2BDh],1` at 0x005EC207).
++    // Same layout as the pad it replaces.
++    unsigned char _pad_0x138[0x185];
++    bool ForceAllowSubtitleToRender;                                     // +0x2bd
++    unsigned char _pad_0x2be[0x7a];
++public:
++    void SetForceAllowSubtitleToRender(bool allow) { ForceAllowSubtitleToRender = allow; }
++private:
+ #else
+     unsigned char _pad_0x138[0x200];                                     // +0x138 PFont .. DisplayBottomHalfGUI
+ #endif
+diff --git a/rebuild/include/engine/CTCGamePlayer.h b/rebuild/include/engine/CTCGamePlayer.h
+index 77d3276..aeb9c74 100644
+--- a/rebuild/include/engine/CTCGamePlayer.h
++++ b/rebuild/include/engine/CTCGamePlayer.h
+@@ -13,6 +13,10 @@ class CTCGamePlayer : public CTCBase {
+ public:
+     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GAME_PLAYER; }
+     CTCTavernGame* GetGame() const; // 0x005EDC90
++#ifdef FABLE_RETAIL_CTCGAMEPLAYER_SETGAME
++    // Retail opt-in (account C, 2026-12-27, row 0x005EC0F0): ?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z, landed at 0x005EDC00. Declaration only.
++    void SetGame(CTCTavernGame* game);
++#endif
+ 
+ private:
+     CTCTavernGame* Game;

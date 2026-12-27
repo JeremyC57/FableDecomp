@@ -1,6 +1,8 @@
 # selchange.py KIT : homes whose COMDAT selection changes, HEAD's object (r/KIT/cmp/A.head.obj) against the trial object (e/A.obj, or its thin parent's) -> lines and the README sentence
 import sys,struct,os,subprocess,re,glob
 S='/tmp/claude-0/s/912842151751/scratchpad/'; L=S+'lanes/CB2/'; K=sys.argv[1]; R=L+'r/%s/'%K
+sys.path.insert(0,S+'wt_cb2_g/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit')
+from home_change import kind as KIND   # main, 2026-12-27 (C_PSCTAB_1, ??$__copy): the gate's own rule, not a copy of it
 def sels(p):
     b=open(p,'rb').read(); n=struct.unpack_from('<H',b,2)[0]; so,ns,oh=struct.unpack_from('<IIH',b,8); st=so+18*ns; D={}; sec={}; i=0; syms=[]
     while i<ns:
@@ -36,7 +38,7 @@ for a in open(R+'in.txt').read().split():
     if s0 not in H or s1 not in N: miss.append(a+(':head' if s0 not in H else ':new')); continue
     nm+=1
     same.append('%s %s'%(a,W.get(N[s1],N[s1]))) if H[s0]==N[s1] else None
-    if H[s0]!=N[s1]: ch.append((a,W.get(H[s0],H[s0]),W.get(N[s1],N[s1]),'deleting destructor' if s1.startswith(('??_G','??_E')) else ('template member' if '@?$' in s1.split('@@')[0] or s1.startswith(('??1?$','??0?$')) else 'OTHER'),s1))
+    if H[s0]!=N[s1]: ch.append((a,W.get(H[s0],H[s0]),W.get(N[s1],N[s1]),KIND(s1) or 'OTHER',s1))
 for c in ch: print(*c)
 _f=[x for x in (S+'lanes/CB2/extra/'+K+'/HOME_CHANGE.tsv',) if os.path.exists(x)]; _hc={l[:8] for x in _f for l in open(x) if l[:2]=='00'}   # 2026-12-26: the README cites the file, so it has to hold the lines
 _need={c[0] for c in ch if c[3]=='OTHER' and c[1]=='strong'}
@@ -49,10 +51,10 @@ g={}
 for c in ch: g.setdefault((c[1],c[2]),[]).append(c)
 def part(v):
     o=[]
-    for k,w in (('deleting destructor','deleting destructors'),('template member','members of class templates')):
+    for k,w in (('deleting destructor','deleting destructors'),('template','template functions and members of class templates')):
         c=sum(x[3]==k for x in v)
-        if c: o.append('%d %s'%(c,w if c>1 else {'deleting destructor':k,'template member':'member of a class template'}[k]))
-        if c and k=='template member': o[-1]+=' ('+', '.join('0x'+x[0].upper() for x in v if x[3]==k)+')'
+        if c: o.append('%d %s'%(c,w if c>1 else {'deleting destructor':k,'template':'template function or member of a class template'}[k]))
+        if c and k=='template': o[-1]+=' ('+', '.join('0x'+x[0].upper() for x in v if x[3]==k)+')'
     x=['0x'+c[0].upper() for c in v if c[3]=='OTHER']
     if x and v[0][2]=='strong': o.append('%s with the reason in TO_STRONG.tsv (%s)'%(len(x),', '.join(x)))
     elif x: o.append('%s with the reason in HOME_CHANGE.tsv (%s)'%(len(x),', '.join(x)))
