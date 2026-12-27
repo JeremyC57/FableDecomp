@@ -66,6 +66,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_SCRIPTBIND_1 | D1 | KIT_C_SCRIPTBIND_1_GATES_PASS at 215e173393, sha afe86a5666, in `kits/C_SCRIPTBIND_1`; C stores it, A lands it |
 | C_SCRIPTCTOR_1 | D1 | 61 rows, 9 headers, claimed; 00cd4490 on the MAY list; checks clean, build started |
 | C_BANKFILE_1 | D2 | built and read, sha 34b95336ef, `in/C_BANKFILE_1` (50 rows, 11 headers, 13 tables); waits for C, then full gate; C_PSCTAB_1 of C waits for it |
-| second engine family (graphic and mesh banks, textures) | D2 | measured, 9 tables; `STATE_D2.md` |
+| (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
+| C_LEVELWAD_1 | D2 | 00501d30 00502170, repairs a real difference in behaviour; asked C; after C_BANKFILE_1 has landed |
+| C_GRAPHBANK_1 C_INPUTCON_1 C_FILEFONT_1 C_ANIMPHYS_1 C_NAVSOUND_1 | D2 | planned |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
