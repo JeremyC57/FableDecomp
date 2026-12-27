@@ -6072,3 +6072,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CEnvironmentThemePriorityStack.h,rebuild/include/engine/CEnvironmentThemePriorityStackEntry.h,rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h,rebuild/include/engine/CEnvironmentSpellEffectInterface.h,rebuild/include/engine/CEnvironmentLookupTexture.h	naming	claimed	C_OPENTAB_6 (CB1): one opt-in each, off by default
 2026-12-27	C	00886430	naming	claimed	C_OPENTAB_6 (CB1): in one file with 0x00887A30, which expands it
 2026-12-27	C	rebuild/include/engine/CEnvironmentThemePriorityStackEntry.h	naming	released	C_OPENTAB_6 does not change it after all
+2026-12-27	C	00eeef70,00effcd0	naming	claimed	C_SCRIPTBASE_1 (B2/D1): 0x00EEEF70 takes the shared body of CScriptThing::IsAlive; 0x00EFFCD0 includes the changed header
