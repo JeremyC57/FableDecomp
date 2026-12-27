@@ -6010,3 +6010,4 @@ date	account	item	kind	status	note
 2026-12-27	C	kit C_HEROEXP_1 (72 rows and its headers)	naming	done	landed 13440b91a2
 2026-12-27	C	kit C_CREATUREDEF_1 (006765a0 006768f0 006768d0)	naming	done	landed 9a33945c33; C_HEROCOMBAT_1 follows
 2026-12-27	C	007d79a0,007d5f10	naming	claimed	C_TAVERN_1 (CB2): deleting destructors in slot 0 of 0x0126F6FC and 0x0126F5B4
+2026-12-27	C	kit C_SCRIPTPRED_1 (15 rows)	naming	done	landed ea15b0ec14
