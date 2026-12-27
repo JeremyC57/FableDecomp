@@ -20,7 +20,16 @@
 class CThing; class CThingObject; class CThingBuilding; class CThingAICreature;
 class CAIStateGroup_GoToPub : public CAIStateGroupBase {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900173), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_GoToPub();                                                // ??0CAIStateGroup_GoToPub@@QAE@XZ
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+protected:
+    virtual bool InitCreaturePosition();                                         // slot 3  0x00948060
+    virtual void OnReplace();                                                    // slot 10 0x009498B0
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature); // slot 13 0x00947DB0
+public:
+#endif
 protected:
     virtual bool IsRunnable();                                              // 0x00949AB0 ?IsRunnable@CAIStateGroup_GoToPub@@MAE_NXZ
     virtual void Update();                                                  // ?Update@CAIStateGroup_GoToPub@@MAEXXZ

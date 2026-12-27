@@ -19139,7 +19139,7 @@ $catalog = @(
         Module = 'CAIStateGroup_WanderAroundShops'
         Source = '00/90/CAIStateGroupWanderAroundShops_ScalarDeletingDestructor_009000f2.cpp'
         TestSource = '00/90/CAIStateGroupWanderAroundShops_ScalarDeletingDestructor_009000f2_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = 'AUTO_TINY_009000f2_TEST PASS'
     }
     [pscustomobject]@{
@@ -48174,7 +48174,7 @@ $catalog = @(
         Module = 'CAIStateGroup_WanderAroundShops'
         Source = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0090010e.cpp'
         TestSource = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0090010e_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = 'DESTROY_ORDER_OK 1c 14 00'
     }
     [pscustomobject]@{
@@ -357596,7 +357596,7 @@ $catalog = @(
         Module = 'CAIStateGroup_WanderAroundShops'
         Source = '00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc.cpp'
         TestSource = '00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009000bc_TEST PASS'
     }
     [pscustomobject]@{

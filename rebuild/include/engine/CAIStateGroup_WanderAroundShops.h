@@ -22,7 +22,9 @@ public:
     static CCharString FABLE_FASTCALL GetName();                         // ?GetName@CAIStateGroup_WanderAroundShops@@SI?AVCCharString@@XZ
     static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // ?Alloc@CAIStateGroup_WanderAroundShops@@SIPAVCAIStateGroupBase@@XZ
 #endif
+#ifndef FABLE_RETAIL_CAISTATEGROUP_WANDERAROUNDSHOPS_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009000BC), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_WanderAroundShops();                                   // ??0CAIStateGroup_WanderAroundShops@@QAE@XZ 0x009000BC
+#endif
     virtual bool InitCreaturePosition();                                 // slot 3  0x009473E0 ?InitCreaturePosition@CAIStateGroup_WanderAroundShops@@UAE_NXZ
     virtual bool AllowPriorityOverlap();                                 // slot 4  0x009000EF ?AllowPriorityOverlap@CAIStateGroup_WanderAroundShops@@UAE_NXZ
     virtual bool IsStillValid() const;                                   // slot 5  0x00946F30 ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ

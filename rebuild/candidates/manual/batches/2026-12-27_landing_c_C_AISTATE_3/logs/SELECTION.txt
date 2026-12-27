@@ -1,0 +1,55 @@
+SELECTION_CHANGE 008fd29b NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroupBase@@UAEPAXI@Z
+SELECTION_CHANGE 008fda12 NODUPLICATES -> ANY NOT STATED (template) ??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+SELECTION_CHANGE 008fda24 NODUPLICATES -> ANY NOT STATED (template) ??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+SELECTION_CHANGE 008fec21 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionFindPersonalSpace@@QAE@XZ
+SELECTION_CHANGE 008fec9c NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionReactToCriminal@@QAE@XZ
+SELECTION_CHANGE 008fecd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z
+SELECTION_CHANGE 008fed07 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionGuardReactToCriminal@@QAE@XZ
+SELECTION_CHANGE 008fed2b NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z
+SELECTION_CHANGE 008fed51 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionGuardReactToBribe@@QAE@XZ
+SELECTION_CHANGE 008fed75 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z
+SELECTION_CHANGE 008feed3 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionKidAnnoy@@QAE@XZ
+SELECTION_CHANGE 008feef7 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionKidAnnoy@@UAEPAXI@Z
+SELECTION_CHANGE 008fefb9 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionFaceHero@@QAE@XZ
+SELECTION_CHANGE 008fefdd NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionFaceHero@@UAEPAXI@Z
+SELECTION_CHANGE 008ff003 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionPutOutFires@@QAE@XZ
+SELECTION_CHANGE 008ff04d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionWatchFires@@QAE@XZ
+SELECTION_CHANGE 008ff074 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionWatchFires@@UAEPAXI@Z
+SELECTION_CHANGE 008ff09a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionReactToCorpse@@QAE@XZ
+SELECTION_CHANGE 008ff38b NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_SitRoundCampfire@@QAE@XZ
+SELECTION_CHANGE 008ff3b2 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z
+SELECTION_CHANGE 008ff418 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAE@XZ
+SELECTION_CHANGE 008ff43c NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z
+SELECTION_CHANGE 008ff4a2 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_BanditSitRoundCampfire@@QAE@XZ
+SELECTION_CHANGE 008ff4ec NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_SeekEnemy@@QAE@XZ
+SELECTION_CHANGE 008ff514 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_SeekEnemy@@UAEPAXI@Z
+SELECTION_CHANGE 008ff53a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_SeekScriptTarget@@QAE@XZ
+SELECTION_CHANGE 008ff562 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_SeekScriptTarget@@UAEPAXI@Z
+SELECTION_CHANGE 008ff588 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_StealthSeekEnemy@@QAE@XZ
+SELECTION_CHANGE 008ff5b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z
+SELECTION_CHANGE 008ff9f2 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_VillageTaskTorch@@QAE@XZ
+SELECTION_CHANGE 008ffa16 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_VillageTaskTorch@@UAEPAXI@Z
+SELECTION_CHANGE 008ffa3c NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_VillageTaskPatrol@@QAE@XZ
+SELECTION_CHANGE 008ffa60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_VillageTaskPatrol@@UAEPAXI@Z
+SELECTION_CHANGE 008ffa86 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_VillageTaskSecuritySweep@@QAE@XZ
+SELECTION_CHANGE 008ffaaa NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z
+SELECTION_CHANGE 008ffb1a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_VillageTaskHorn@@QAE@XZ
+SELECTION_CHANGE 008ffb3e NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z
+SELECTION_CHANGE 008ffba4 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_KidWatchHopscotch@@QAE@XZ
+SELECTION_CHANGE 008ffc78 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_KidReactToBlockage@@QAE@XZ
+SELECTION_CHANGE 008ffd3a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_WorkInWarehouse@@QAE@XZ
+SELECTION_CHANGE 008ffd5e NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z
+SELECTION_CHANGE 008ffd84 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_WorkSawingWood@@QAE@XZ
+SELECTION_CHANGE 008ffda8 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z
+SELECTION_CHANGE 008ffdce NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_WorkHammerAnvil@@QAE@XZ
+SELECTION_CHANGE 008ffdf2 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z
+SELECTION_CHANGE 008fff74 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_SitForMeal@@QAE@XZ
+SELECTION_CHANGE 008fff98 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z
+SELECTION_CHANGE 008fffbe NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_PrepareMeal@@QAE@XZ
+SELECTION_CHANGE 008fffe2 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_PrepareMeal@@UAEPAXI@Z
+SELECTION_CHANGE 009000bc NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_WanderAroundShops@@QAE@XZ
+SELECTION_CHANGE 009000f2 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z
+SELECTION_CHANGE 00900173 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_GoToPub@@QAE@XZ
+SELECTION_CHANGE 00918ee0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_Gaze@@UAEPAXI@Z
+SELECTION_CHANGE 0091a570 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z
+SELECTION_CHANGE summary: 105 rows measured, 51 unchanged, 54 changed, 0 not measured

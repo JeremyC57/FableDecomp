@@ -40,7 +40,15 @@ private:
     // override ?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ (Ego_r.pdb + FableWin.pdb; public virtual): CAIStateGroupBase::Update
     // is pure, so without it the class is abstract. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_BANDITSITROUNDCAMPFIRE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF4A2), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_BanditSitRoundCampfire();                               // 0x008FF4A2
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITSITROUNDCAMPFIRE_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void OnReplace();                                                    // slot 10 0x0093AFC0
+    virtual bool IsRunnable();                                                   // slot 11 0x0093AE80
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
     public: virtual void Update();
 #endif

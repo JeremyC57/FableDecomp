@@ -1,0 +1,148 @@
+addr       parity           behav  name
+008fd29b   WARN STANDIN_LEAF ??_GCAIStateGroupBase@@UAEPAXI@Z (catalog CAIStateGroupBase::`scalar_deleting_destructor'; names another function)
+008fd29b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fec9c   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToCriminal
+008fed51   RELOCATION_MATCH PASS   CAIStateGroup_MinionGuardReactToBribe
+008feef7   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionKidAnnoy@@UAEPAXI@Z (catalog CAIStateGroup_MinionKidAnnoy::`scalar_deleting_destructor'; names another function)
+008feef7   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff003   RELOCATION_MATCH PASS   CAIStateGroup_MinionPutOutFires
+008ff09a   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToCorpse
+008ff418   RELOCATION_MATCH PASS   CAIStateGroup_MinionGuardReactToPlayerWithWeapon
+008ff4ec   RELOCATION_MATCH PASS   CAIStateGroup_SeekEnemy
+008ff562   WARN STANDIN_LEAF ??_GCAIStateGroup_SeekScriptTarget@@UAEPAXI@Z (catalog CAIStateGroup_SeekScriptTarget::`scalar_deleting_destructor'; names another function)
+008ff562   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff9f2   RELOCATION_MATCH PASS   CAIStateGroup_VillageTaskTorch
+008ffa60   WARN STANDIN_LEAF ??_GCAIStateGroup_VillageTaskPatrol@@UAEPAXI@Z (catalog CAIStateGroup_VillageTaskPatrol::`scalar_deleting_destructor'; names another function)
+008ffa60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffb1a   RELOCATION_MATCH PASS   CAIStateGroup_VillageTaskHorn
+008ffc78   RELOCATION_MATCH PASS   CAIStateGroup_KidReactToBlockage
+008ffd84   RELOCATION_MATCH PASS   CAIStateGroup_WorkSawingWood
+008ffdf2   WARN STANDIN_LEAF ??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z (catalog CAIStateGroup_WorkHammerAnvil::`scalar_deleting_destructor'; names another function)
+008ffdf2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fffe2   WARN STANDIN_LEAF ??_GCAIStateGroup_PrepareMeal@@UAEPAXI@Z (catalog CAIStateGroup_PrepareMeal::`scalar_deleting_destructor'; names another function)
+008fffe2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902294   RELOCATION_MATCH PASS   Alloc
+00919a40   RELOCATION_MATCH PASS   CAIStateGroup_BuyFromSeller
+009445f0   RELOCATION_MATCH PASS   OnActivate
+00913490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 20
+  008fd29b RELOCATION_MATCH CAIStateGroupBase::??_GCAIStateGroupBase@@UAEPAXI@Z
+  008fec9c RELOCATION_MATCH CAIStateGroup_MinionReactToCriminal::??0CAIStateGroup_MinionReactToCriminal@@QAE@XZ
+  008fed51 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBribe::??0CAIStateGroup_MinionGuardReactToBribe@@QAE@XZ
+  008feef7 RELOCATION_MATCH CAIStateGroup_MinionKidAnnoy::??_GCAIStateGroup_MinionKidAnnoy@@UAEPAXI@Z
+  008ff003 RELOCATION_MATCH CAIStateGroup_MinionPutOutFires::??0CAIStateGroup_MinionPutOutFires@@QAE@XZ
+  008ff09a RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::??0CAIStateGroup_MinionReactToCorpse@@QAE@XZ
+  008ff418 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToPlayerWithWeapon::??0CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAE@XZ
+  008ff4ec RELOCATION_MATCH CAIStateGroup_SeekEnemy::??0CAIStateGroup_SeekEnemy@@QAE@XZ
+  008ff562 RELOCATION_MATCH CAIStateGroup_SeekScriptTarget::??_GCAIStateGroup_SeekScriptTarget@@UAEPAXI@Z
+  008ff9f2 RELOCATION_MATCH CAIStateGroup_VillageTaskTorch::??0CAIStateGroup_VillageTaskTorch@@QAE@XZ
+  008ffa60 RELOCATION_MATCH CAIStateGroup_VillageTaskPatrol::??_GCAIStateGroup_VillageTaskPatrol@@UAEPAXI@Z
+  008ffb1a RELOCATION_MATCH CAIStateGroup_VillageTaskHorn::??0CAIStateGroup_VillageTaskHorn@@QAE@XZ
+  008ffc78 RELOCATION_MATCH CAIStateGroup_KidReactToBlockage::??0CAIStateGroup_KidReactToBlockage@@QAE@XZ
+  008ffd84 RELOCATION_MATCH CAIStateGroup_WorkSawingWood::??0CAIStateGroup_WorkSawingWood@@QAE@XZ
+  008ffdf2 RELOCATION_MATCH CAIStateGroup_WorkHammerAnvil::??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z
+  008fffe2 RELOCATION_MATCH CAIStateGroup_PrepareMeal::??_GCAIStateGroup_PrepareMeal@@UAEPAXI@Z
+  00902294 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToPlayerWithWeapon::?Alloc@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@SIPAVCAIStateGroupBase@@XZ
+  00919a40 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::??0CAIStateGroup_BuyFromSeller@@QAE@XZ
+  009445f0 RELOCATION_MATCH CAIStateGroup_WorkSawingWood::?OnActivate@CAIStateGroup_WorkSawingWood@@MAEXXZ
+  00913490 RELOCATION_MATCH CAIStateGroup_FlyingThingBase::??_GCAIStateGroup_FlyingThingBase@@UAEPAXI@Z
+addr       parity           behav  name
+008fda12   RELOCATION_MATCH PASS   CAIStateGroup_WorkBase
+008fed07   RELOCATION_MATCH PASS   CAIStateGroup_MinionGuardReactToCriminal
+008fed75   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z (catalog CAIStateGroup_MinionGuardReactToBribe::`scalar_deleting_destructor'; names another function)
+008fed75   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fefb9   RELOCATION_MATCH PASS   CAIStateGroup_MinionFaceHero
+008ff04d   RELOCATION_MATCH PASS   CAIStateGroup_MinionWatchFires
+008ff38b   RELOCATION_MATCH PASS   CAIStateGroup_SitRoundCampfire
+008ff43c   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z (catalog CAIStateGroup_MinionGuardReactToPlayerWithWeapon::`scalar_deleting_destructor'; names another function)
+008ff43c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff514   WARN STANDIN_LEAF ??_GCAIStateGroup_SeekEnemy@@UAEPAXI@Z (catalog CAIStateGroup_SeekEnemy::`scalar_deleting_destructor'; names another function)
+008ff514   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff588   RELOCATION_MATCH PASS   CAIStateGroup_StealthSeekEnemy
+008ffa16   WARN STANDIN_LEAF ??_GCAIStateGroup_VillageTaskTorch@@UAEPAXI@Z (catalog CAIStateGroup_VillageTaskTorch::`scalar_deleting_destructor'; names another function)
+008ffa16   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffa86   RELOCATION_MATCH PASS   CAIStateGroup_VillageTaskSecuritySweep
+008ffb3e   WARN STANDIN_LEAF ??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z (catalog CAIStateGroup_VillageTaskHorn::`scalar_deleting_destructor'; names another function)
+008ffb3e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffd3a   RELOCATION_MATCH PASS   CAIStateGroup_WorkInWarehouse
+008ffda8   WARN STANDIN_LEAF ??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z (catalog CAIStateGroup_WorkSawingWood::`scalar_deleting_destructor'; names another function)
+008ffda8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fff74   RELOCATION_MATCH PASS   CAIStateGroup_SitForMeal
+009000bc   RELOCATION_MATCH PASS   CAIStateGroup_WanderAroundShops
+009126c0   RELOCATION_MATCH PASS   CAIStateGroup_FlyingThingBase
+0091a570   WARN STANDIN_LEAF ??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z (catalog CAIStateGroup_BuyFromSeller::`scalar_deleting_destructor'; names another function)
+0091a570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00944690   RELOCATION_MATCH PASS   OnReplace
+00918ee0   WARN STANDIN_LEAF ??_GCAIStateGroup_Gaze@@UAEPAXI@Z (catalog CAIStateGroup_Gaze::`scalar_deleting_destructor'; names another function)
+00918ee0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 20
+  008fda12 RELOCATION_MATCH CAIStateGroup_WorkBase::??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+  008fed07 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::??0CAIStateGroup_MinionGuardReactToCriminal@@QAE@XZ
+  008fed75 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBribe::??_GCAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z
+  008fefb9 RELOCATION_MATCH CAIStateGroup_MinionFaceHero::??0CAIStateGroup_MinionFaceHero@@QAE@XZ
+  008ff04d RELOCATION_MATCH CAIStateGroup_MinionWatchFires::??0CAIStateGroup_MinionWatchFires@@QAE@XZ
+  008ff38b RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::??0CAIStateGroup_SitRoundCampfire@@QAE@XZ
+  008ff43c RELOCATION_MATCH CAIStateGroup_MinionGuardReactToPlayerWithWeapon::??_GCAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z
+  008ff514 RELOCATION_MATCH CAIStateGroup_SeekEnemy::??_GCAIStateGroup_SeekEnemy@@UAEPAXI@Z
+  008ff588 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::??0CAIStateGroup_StealthSeekEnemy@@QAE@XZ
+  008ffa16 RELOCATION_MATCH CAIStateGroup_VillageTaskTorch::??_GCAIStateGroup_VillageTaskTorch@@UAEPAXI@Z
+  008ffa86 RELOCATION_MATCH CAIStateGroup_VillageTaskSecuritySweep::??0CAIStateGroup_VillageTaskSecuritySweep@@QAE@XZ
+  008ffb3e RELOCATION_MATCH CAIStateGroup_VillageTaskHorn::??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z
+  008ffd3a RELOCATION_MATCH CAIStateGroup_WorkInWarehouse::??0CAIStateGroup_WorkInWarehouse@@QAE@XZ
+  008ffda8 RELOCATION_MATCH CAIStateGroup_WorkSawingWood::??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z
+  008fff74 RELOCATION_MATCH CAIStateGroup_SitForMeal::??0CAIStateGroup_SitForMeal@@QAE@XZ
+  009000bc RELOCATION_MATCH CAIStateGroup_WanderAroundShops::??0CAIStateGroup_WanderAroundShops@@QAE@XZ
+  009126c0 RELOCATION_MATCH CAIStateGroup_FlyingThingBase::??0CAIStateGroup_FlyingThingBase@@QAE@XZ
+  0091a570 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z
+  00944690 RELOCATION_MATCH CAIStateGroup_WorkSawingWood::?OnReplace@CAIStateGroup_WorkSawingWood@@MAEXXZ
+  00918ee0 RELOCATION_MATCH CAIStateGroup_Gaze::??_GCAIStateGroup_Gaze@@UAEPAXI@Z
+addr       parity           behav  name
+008fec21   RELOCATION_MATCH PASS   CAIStateGroup_MinionFindPersonalSpace
+008fed2b   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z (catalog CAIStateGroup_MinionGuardReactToCriminal::`scalar_deleting_destructor'; names another function)
+008fed2b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008feed3   RELOCATION_MATCH PASS   CAIStateGroup_MinionKidAnnoy
+008fefdd   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionFaceHero@@UAEPAXI@Z (catalog CAIStateGroup_MinionFaceHero::`scalar_deleting_destructor'; names another function)
+008fefdd   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff074   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionWatchFires@@UAEPAXI@Z (catalog CAIStateGroup_MinionWatchFires::`scalar_deleting_destructor'; names another function)
+008ff074   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff3b2   WARN STANDIN_LEAF ??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z (catalog CAIStateGroup_SitRoundCampfire::`scalar_deleting_destructor'; names another function)
+008ff3b2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff4a2   RELOCATION_MATCH PASS   CAIStateGroup_BanditSitRoundCampfire
+008ff53a   RELOCATION_MATCH PASS   CAIStateGroup_SeekScriptTarget
+008ff5b0   WARN STANDIN_LEAF ??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z (catalog CAIStateGroup_StealthSeekEnemy::`scalar_deleting_destructor'; names another function)
+008ff5b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffa3c   RELOCATION_MATCH PASS   CAIStateGroup_VillageTaskPatrol
+008ffaaa   WARN STANDIN_LEAF ??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z (catalog CAIStateGroup_VillageTaskSecuritySweep::`scalar_deleting_destructor'; names another function)
+008ffaaa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffba4   RELOCATION_MATCH PASS   CAIStateGroup_KidWatchHopscotch
+008ffd5e   WARN STANDIN_LEAF ??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z (catalog CAIStateGroup_WorkInWarehouse::`scalar_deleting_destructor'; names another function)
+008ffd5e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffdce   RELOCATION_MATCH PASS   CAIStateGroup_WorkHammerAnvil
+008fffbe   RELOCATION_MATCH PASS   CAIStateGroup_PrepareMeal
+00900173   RELOCATION_MATCH PASS   CAIStateGroup_GoToPub
+00918190   RELOCATION_MATCH PASS   CAIStateGroup_Gaze
+00932980   RELOCATION_MATCH PASS   IsStillValid
+00944d10   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 19
+  008fec21 RELOCATION_MATCH CAIStateGroup_MinionFindPersonalSpace::??0CAIStateGroup_MinionFindPersonalSpace@@QAE@XZ
+  008fed2b RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z
+  008feed3 RELOCATION_MATCH CAIStateGroup_MinionKidAnnoy::??0CAIStateGroup_MinionKidAnnoy@@QAE@XZ
+  008fefdd RELOCATION_MATCH CAIStateGroup_MinionFaceHero::??_GCAIStateGroup_MinionFaceHero@@UAEPAXI@Z
+  008ff074 RELOCATION_MATCH CAIStateGroup_MinionWatchFires::??_GCAIStateGroup_MinionWatchFires@@UAEPAXI@Z
+  008ff3b2 RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z
+  008ff4a2 RELOCATION_MATCH CAIStateGroup_BanditSitRoundCampfire::??0CAIStateGroup_BanditSitRoundCampfire@@QAE@XZ
+  008ff53a RELOCATION_MATCH CAIStateGroup_SeekScriptTarget::??0CAIStateGroup_SeekScriptTarget@@QAE@XZ
+  008ff5b0 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z
+  008ffa3c RELOCATION_MATCH CAIStateGroup_VillageTaskPatrol::??0CAIStateGroup_VillageTaskPatrol@@QAE@XZ
+  008ffaaa RELOCATION_MATCH CAIStateGroup_VillageTaskSecuritySweep::??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z
+  008ffba4 RELOCATION_MATCH CAIStateGroup_KidWatchHopscotch::??0CAIStateGroup_KidWatchHopscotch@@QAE@XZ
+  008ffd5e RELOCATION_MATCH CAIStateGroup_WorkInWarehouse::??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z
+  008ffdce RELOCATION_MATCH CAIStateGroup_WorkHammerAnvil::??0CAIStateGroup_WorkHammerAnvil@@QAE@XZ
+  008fffbe RELOCATION_MATCH CAIStateGroup_PrepareMeal::??0CAIStateGroup_PrepareMeal@@QAE@XZ
+  00900173 RELOCATION_MATCH CAIStateGroup_GoToPub::??0CAIStateGroup_GoToPub@@QAE@XZ
+  00918190 RELOCATION_MATCH CAIStateGroup_Gaze::??0CAIStateGroup_Gaze@@QAE@XZ
+  00932980 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ
+  00944d10 RELOCATION_MATCH CAIStateGroup_WorkHammerAnvil::?OnActivate@CAIStateGroup_WorkHammerAnvil@@MAEXXZ

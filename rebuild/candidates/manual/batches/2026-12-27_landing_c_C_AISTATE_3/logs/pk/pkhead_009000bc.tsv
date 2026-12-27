@@ -1,0 +1,9 @@
+# leaf ??0CAIStateGroup_WanderAroundShops@@QAE@XZ  source_a=yes  
+EQ	EQ	008fda12	b,c	pickany	18	18	n	n	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+EQ	EQ	008fda24	b,c	pickany	5	5	n	n	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+EQ	EQ	008fda2e	b,c	pickany	28	28	n	n	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	004a9710	c	pickany	34	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	009000f2	b,c	pickany	28	28	n	y	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z

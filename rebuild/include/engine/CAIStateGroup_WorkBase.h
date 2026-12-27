@@ -16,6 +16,10 @@ class CThing;
 #endif
 // Complete original Ego_r0x535ab, same native20byte base, no own members.
 template<class Base> class CAIStateGroup_WorkBase:public Base {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKBASE_CTOR_DECL   // opt-in (account C, 2026-12-27, row 0x00919A40): scaffolding. FableWin.pdb marks the constructor compiler-generated; declared so that the row can write it for CAIStateGroupBase
+public:
+ CAIStateGroup_WorkBase();                             // 0x008FDA12
+#endif
 protected:
  bool IsInSchoolHours()const;
 #ifdef FABLE_RETAIL_CAISTATEGROUP_WORKBASE_ISINWORKHOURS

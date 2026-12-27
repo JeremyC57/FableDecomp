@@ -30,7 +30,9 @@ private:
     // default constructor 0x008FED51 ??0CAIStateGroup_MinionGuardReactToBribe@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public). Declarations
     // only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOBRIBE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FED51), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionGuardReactToBribe();                              // 0x008FED51
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(25, sizeof(CAIStateGroup_MinionGuardReactToBribe) == 0x24);

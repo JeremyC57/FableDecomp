@@ -52,7 +52,9 @@ public:
 #ifdef FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
     long GetPriority() const { return Priority; }
 #endif
+#ifndef FABLE_RETAIL_CAISTATEGROUPBASE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26, row 0x008FD255): Ego_r.pdb and FableWin.pdb mark the constructor compiler-generated; the switch leaves the declaration out
     CAIStateGroupBase();                                                 // 0x008FD255 ??0CAIStateGroupBase@@QAE@XZ
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority,
                             const CCharString& name);                    // slot 1  0x008FCEC0

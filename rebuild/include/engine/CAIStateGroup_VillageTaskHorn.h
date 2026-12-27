@@ -23,8 +23,10 @@ private:
  CTCVillageMember * PTCVillageMember;
  CIntelligentPointer<CVillageTaskHorn> PTask;
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKHORN_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFB1A), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
  CAIStateGroup_VillageTaskHorn();
  virtual ~CAIStateGroup_VillageTaskHorn();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(23, sizeof(CAIStateGroup_VillageTaskHorn)==32);
 #endif

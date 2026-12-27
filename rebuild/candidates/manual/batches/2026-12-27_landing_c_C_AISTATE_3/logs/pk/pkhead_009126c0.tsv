@@ -1,0 +1,4 @@
+# leaf ??0CAIStateGroup_FlyingThingBase@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd255	b,c	pickany	26	26	n	n	??0CAIStateGroupBase@@QAE@XZ
+NEQ	NEQ	008fd29b	b,c	pickany	30	28	n	y	??_GCAIStateGroupBase@@UAEPAXI@Z
+EQ	EQ	00913490	b,c	pickany	30	30	n	y	??_GCAIStateGroup_FlyingThingBase@@UAEPAXI@Z

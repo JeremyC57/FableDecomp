@@ -8,6 +8,11 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUP_WANDERAROUNDSHOPS
 #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+#define FABLE_RETAIL_CAISTATEGROUP_WANDERAROUNDSHOPS_IMPLICIT_CTOR   // R1
+// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_WanderAroundShops.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_WanderAroundShops::Alloc()

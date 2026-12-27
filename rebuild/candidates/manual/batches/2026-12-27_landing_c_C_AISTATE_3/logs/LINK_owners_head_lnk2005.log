@@ -1,0 +1,4 @@
+008fecec.obj : error LNK2005: "void * __fastcall CAIStateGroup_MinionReactToCriminal_ScalarDeletingDestructor(void *,int,unsigned int)" (?CAIStateGroup_MinionReactToCriminal_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 008fecd0.obj
+0090010e.obj : error LNK2005: "void * __fastcall CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor(void *,int,unsigned int)" (?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 009000f2.obj
+009001d6.obj : error LNK2005: "public: __thiscall CAIStateGroup_GoToPub::CAIStateGroup_GoToPub(void)" (??0CAIStateGroup_GoToPub@@QAE@XZ) already defined in 00900173.obj
+00913490.obj : error LNK2005: "public: __thiscall CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase(void)" (??0CAIStateGroup_FlyingThingBase@@QAE@XZ) already defined in 009126c0.obj

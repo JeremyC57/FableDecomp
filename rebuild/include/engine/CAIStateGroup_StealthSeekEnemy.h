@@ -14,6 +14,10 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
 #include "engine/CAIStateGroupBase.h"
 enum EAIStateGroupType;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_IMPLICIT_CTOR
+class CThing;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -31,7 +35,11 @@ public:
     virtual bool IsRunnable();                                            // slot 11 0x0093C2F0 ?IsRunnable@CAIStateGroup_StealthSeekEnemy@@UAE_NXZ
     virtual void Update();                                                // slot 12 0x0093C830 ?Update@CAIStateGroup_StealthSeekEnemy@@UAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PEnemy;
+#else
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThing>
+#endif
     float         DetectedPos_X;                             // +0x1c C3DVector::X
     float         DetectedPos_Y;                             // +0x20 C3DVector::Y
     float         DetectedPos_Z;                             // +0x24 C3DVector::Z
@@ -40,7 +48,9 @@ public:
     // constructor 0x008FF588 ??0CAIStateGroup_StealthSeekEnemy@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF588), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_StealthSeekEnemy();                                     // 0x008FF588
+#endif
 #endif
 };
 #pragma pack(pop)

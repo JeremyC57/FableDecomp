@@ -1,0 +1,7 @@
+008fec9c.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+  0 OK 0050f3a0 ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008fec9c.obj ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@ retail 01231c4c slots 1 OK notes 0
+  0 OK 0044aa60 ??_E?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008fec9c.obj ??_7CAIStateGroup_MinionReactToCriminal@@6B@ retail 0128b1f4 slots 14 OK notes 0
+  0 OK 008fecd0 ??_ECAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

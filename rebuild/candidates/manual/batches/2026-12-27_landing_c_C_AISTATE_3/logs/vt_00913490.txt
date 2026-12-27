@@ -1,0 +1,5 @@
+00913490.obj ??_7CAIStateGroupBase@@6B@ retail 01288c60 slots 14 OK notes 0
+  0 OK 008fd29b ??_ECAIStateGroupBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00913490.obj ??_7CAIStateGroup_FlyingThingBase@@6B@ retail 0128f9bc slots 14 OK notes 0
+  0 OK 00913490 ??_ECAIStateGroup_FlyingThingBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

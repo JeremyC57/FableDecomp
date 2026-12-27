@@ -1,0 +1,7 @@
+0091a570.obj ??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@ retail 01289890 slots 14 OK notes 0
+  0 OK 008fda2e ??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0091a570.obj ??_7CAIStateGroupBase@@6B@ retail 01288c60 slots 14 OK notes 0
+  0 OK 008fd29b ??_ECAIStateGroupBase@@UAEPAXI@Z ??_G bytes EQ (28)
+0091a570.obj ??_7CAIStateGroup_BuyFromSeller@@6B@ retail 0128ff0c slots 14 OK notes 0
+  0 OK 0091a570 ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

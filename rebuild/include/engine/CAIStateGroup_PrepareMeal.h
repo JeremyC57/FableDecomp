@@ -48,7 +48,19 @@ private:
     // ?Alloc@CAIStateGroup_PrepareMeal@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFFBE), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_PrepareMeal();                                          // 0x008FFFBE
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+protected:
+    virtual bool InitCreaturePosition();                                         // slot 3  0x009460C0
+public:
+    virtual void Cleanup();                                                      // slot 9  0x00946100
+protected:
+    virtual bool IsRunnable();                                                   // slot 11 0x00946400
+    virtual bool IsStillRunnable();                                              // slot 14 0x00946330
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

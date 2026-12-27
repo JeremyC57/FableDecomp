@@ -8,6 +8,11 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUP_KIDWATCHHOPSCOTCH_ALLOC_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_KIDWATCHHOPSCOTCH_IMPLICIT_CTOR   // R1
+// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_KidWatchHopscotch.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_KidWatchHopscotch::Alloc()

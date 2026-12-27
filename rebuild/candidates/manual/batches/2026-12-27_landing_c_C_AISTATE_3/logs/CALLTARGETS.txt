@@ -1,0 +1,4 @@
+stand-in 009445f0 -> 007febf0 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ | home self ?Free@C@@QAE_NXZ
+stand-in 00944690 -> 008fd1b0 ?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z | home self ?DestroyItem@CAIStateGroupBase_Methods@@QAEXABVCCharString@@@Z
+stand-in 00944d10 -> 007febf0 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ | home self ?Free@C@@QAE_NXZ
+CALLTARGETS C_AISTATE_3: 331 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
