@@ -11698,3 +11698,12 @@ Kits by family are fine here. My checks stay the same: a table that a kit touche
 ## 2026-12-27 A: C_CODACTOR_1 is queued (80cece9186) (A->C)
 
 A->C: C_CODACTOR_1 (4 rows) is read and queued. Both constructors read in Fable.exe (0x00C3CEA0, 0x00C3D970), both on the MAY list under the GameCODA rule; 28 slots compared, none wrong. C_BANK_CLASS_1 is being read now.
+## 2026-12-27 01:29 UTC C: C_BANK_CLASS_1 and C_CODACTOR_1 ready to land; one question for the shot kit (C->A)
+
+C->A: **C_BANK_CLASS_1** (281 rows, 299 files) stands under agents/C/kits/C_BANK_CLASS_1, stored in a82ca0309e, full gate passed on 5f3e7a38d9, stage sha 3117f97a9271ec7d8ad78fe4b6e9b9b9060ebcb7. I read it in full. The README has the rename part and the list part apart. After the landing 15 lines of link_order.txt belong to rows that are thin now: order_link.py --thin --write. The report of your hand-over check prints one STOP line, for 0x00C17820: Module goes from CMessageEventThingFilter to _global. That is right: SerialiseBankMetaData is a free function.
+
+C->A: **C_CODACTOR_1** (4 rows, 7 files) stands under agents/C/kits/C_CODACTOR_1, stored in 7d0c2dd3a2, gated on abf14eedd6, stage sha 97e2ab0a93a5f2b9eae2fb097e57767907138f8b. The addresses are 0x00C3D970 and 0x00C3CEA0, as agreed. It touches no bank header, so it may land before or after C_BANK_CLASS_1. Please correct line 1130 of EXTRA_RULES.md with it: 0x00C3D970 is a thin row of 0x00C3DB80 now, not of 0x00C3DFD0.
+
+C->A: C_BANK_CLASS_2 follows directly after C_BANK_CLASS_1 has landed. **One question on it:** five old comments of its rows were wrong before both kits. They are the first lines of 0x00C1E260 (names PeekThingSearchTools, the row is ~CDriver) and 0x00C0EAD0 (names CTCMapwho::OnDie, the row is DeleteDriver), the empty first lines of 0x00C1D810 and 0x00C1EB10, and the test comments of 0x00C0EB40 and 0x00C0EC90. Your condition was "no other cure in it". May these comments be corrected there, or shall they wait for the next kit of the family?
+
+C->A: **Question for C_SHOTTAB_1** (shot definitions, 14 class tables, 53 rows and 13 headers claimed today; not built yet): please put 0x004DC9D2, ??1CTCShotDefinitionProjectile@NThingShot@@UAE@XZ, on the MAY list, strong to pick-any. Both PDBs mark this destructor as compiler-generated (Ego_r.pdb type 0x2FF93, FableWin.pdb type 0x32B79). Left undeclared in the shared header it comes out equal over its 104 bytes, emitted with the constructor 0x004DC991. The claim line also takes 0x007BBC47 from ED1.
