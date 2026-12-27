@@ -1,0 +1,4 @@
+00d71b30 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d71b30 harmless copy (EXTRA_RULES 2026-12-23): ??_GCIsThingAlive@NScript@@UAEPAXI@Z @ 00cdf160
+00da4e30 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00da4e30 harmless copy (EXTRA_RULES 2026-12-23): ??_GCIsThingAlive@NScript@@UAEPAXI@Z @ 00cdf160

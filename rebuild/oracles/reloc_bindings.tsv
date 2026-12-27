@@ -28313,7 +28313,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?AreAllThingsInVectorDead@@YI_NABUCScriptThingVector@@@Z	00cbed00	00def3b0
 ?IsDistanceFromThingToPositionOver@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z	00cbe45c	00d701c0
 ?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	007e7360	00d71b30
-??1CScriptThing@@QAE@XZ	004aa840	00f051d0
 ?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z	00658e90	0093f3c0
 ?SetPatrolTaskAsAcceptedByThing@CTCVillage@@QAE_NAAVCVillageTaskPatrol@@ABVCThing@@@Z	0065852d	0093f3c0
 ?SetAttackerProngAsBlocked@CCombatWheel@CDefendingCombatantInfo@@QAEXABVCThingCreatureBase@@AAVCAttackingCombatantInfo@@@Z	006e9200	006e9e40

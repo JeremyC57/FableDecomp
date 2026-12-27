@@ -1,0 +1,6 @@
+00d71b30 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_SCRIPTREST_3/pk/debtcmp)
+00d71b30 debt copy changed: ??_GCIsThingAlive@NScript@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_SCRIPTREST_3/pk/debtcmp)
+00da4e30 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_SCRIPTREST_3/pk/debtcmp)
+00da4e30 debt copy changed: ??_GCIsThingAlive@NScript@@UAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_SCRIPTREST_3/pk/debtcmp)
+00f051d0 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00f051d0 no-home debt copy changed: ??1CPredicateBase@NScript@@UAE@XZ
