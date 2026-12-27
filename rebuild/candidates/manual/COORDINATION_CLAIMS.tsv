@@ -5924,3 +5924,4 @@ date	account	item	kind	status	note
 2026-12-27	C	009cd480,009ce180,009d47a0,009cc9f0,0057988c,00a62860	naming	claimed	C_BANKFILE_1 (second machine, D2): bank file class on its shared header; moved out of C_CTCLIST_1
 2026-12-27	C	rebuild/include/engine/CBankFile.h,rebuild/include/engine/CPackedUIntArray.h	naming	claimed	C_BANKFILE_1 (second machine, D2): opt-in switches only
 2026-12-27	C	005795c3	naming	claimed	C_BANKFILE_1 (second machine, D2): only its call of 0057988c changes; taken from ED4 (ended)
+2026-12-27	C	0090aa40,0090aec0,0090b160,0077f650	naming	claimed	C_STATICS_2 (CB2): private LSocketServer::ListOfSocketContainers, and the caller of GetDoorTypeSymbolMap in its unnamed namespace
