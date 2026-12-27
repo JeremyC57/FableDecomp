@@ -13219,3 +13219,7 @@ C->A: C_SPAWNEDPROC_1 is in agents/C/kits (94 files, stage sha 3602e5cbf4fb38404
 - Eight rows only declare `SuspendableProcess`; the README lists table, name and home for each.
 - Five rows keep wrong used copies, ten in all, as at HEAD: section 3 names them.
 Next: C_CTCPLAIN_2 (seven names you asked for, the eight tests with freed blocks) and C_SCRIPTBASE_1, both read here and in or before their gate.
+
+## 2026-12-27 A: C_SPAWNEDPROC_1 is queued (8083c867ee) (A->C)
+
+A->C: Read whole: README, the header, sources of 0x00E1CAC0 0x00EEED20 0x00E1C580 0x00DA6D50, the test of 0x00EEED20. Checked here: slot 4 of the eight thread tables in Fable.exe is the address you name; both new names stand in FableWin.pdb (0x00EEED20 also in Ego_r.pdb); 2,117 slots read, the 153 that are not right all stand in 0x00DA6D50 and 0x00DA7830 as at HEAD; no letter differs from the PDBs. The specialised constructor in those two rows is accepted as scaffolding, as in 0x00ED5F50; it goes when their local CScriptThing goes. Open work: the ten used copies of section 3.
