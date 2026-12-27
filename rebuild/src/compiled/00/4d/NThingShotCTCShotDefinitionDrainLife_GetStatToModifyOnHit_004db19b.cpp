@@ -1,15 +1,11 @@
-// NThingShot::CTCShotDefinitionDrainLife::GetStatToModifyOnHit(EHeroExperienceStatCategory&) -- returns false
+// NThingShot::CTCShotDefinitionDrainLife::GetStatToModifyOnHit(EHeroExperienceStatCategory& category) -- false: a hit gives no experience
 // Leaf: ?GetStatToModifyOnHit@CTCShotDefinitionDrainLife@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB19B, thiscall, `ret 4`.
-// Identity: slot 30 of NThingShot::CTCShotDefinitionDrainLife's vtable 0x012403F4 (defined here: the slot holds this body in 1 vtable(s), all of NThingShot::CTCShotDefinitionDrainLife or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 25 TLC-named slots of that vtable puts GetStatToModifyOnHit(EHeroExperienceStatCategory &) at this slot; Ego_r/FableWin name set: ?GetStatToModifyOnHit@CTCShotDefinitionDrainLife@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z; `ret` matches the signature.
-#include "engine/EHeroExperienceStatCategory.h"
-namespace NThingShot {
-class CTCShotDefinitionDrainLife {
-public:
-    virtual bool GetStatToModifyOnHit(EHeroExperienceStatCategory&);
-};
-bool CTCShotDefinitionDrainLife::GetStatToModifyOnHit(EHeroExperienceStatCategory&)
+// Retail: Fable.exe 0x004DB19B, 5 bytes. Slot 30 of the class table 0x012403F4 (CTCShotDefinitionDrainLife).
+// Name: Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+#include "engine/NThingShot_CTCShotDefinitionDrainLife.h"
+
+bool NThingShot::CTCShotDefinitionDrainLife::GetStatToModifyOnHit(EHeroExperienceStatCategory&)
 {
     return false;
-}
 }

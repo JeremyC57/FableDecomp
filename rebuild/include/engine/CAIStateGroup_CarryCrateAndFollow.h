@@ -57,7 +57,14 @@ protected:
     // ?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901658), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_CarryCrateAndFollow();                                  // 0x00901658
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual bool IsRunnable();                                                   // slot 11 0x00965FB0
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

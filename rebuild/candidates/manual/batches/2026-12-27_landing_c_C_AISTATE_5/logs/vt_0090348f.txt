@@ -1,0 +1,7 @@
+0090348f.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0090348f.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+0090348f.obj ??_7CAIStateGroup_WhisperPotionCombat@@6B@ retail 0128d5ec slots 22 OK notes 0
+  0 OK 0090348f ??_ECAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

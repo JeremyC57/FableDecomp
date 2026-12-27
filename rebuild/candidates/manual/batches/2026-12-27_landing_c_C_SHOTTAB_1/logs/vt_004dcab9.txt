@@ -1,0 +1,5 @@
+004dcab9.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dcab9.obj ??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@ retail 01240fac slots 44 OK notes 0
+  0 OK 004deb67 ??_ECTCShotDefinitionForcePushBall@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

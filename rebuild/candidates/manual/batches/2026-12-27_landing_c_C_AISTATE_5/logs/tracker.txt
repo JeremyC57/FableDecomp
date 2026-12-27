@@ -1,0 +1,32 @@
+moves 29 expected 29
+
+MOVE	008fe094	split_fixable	->	agree_pdb	1	??1CAIStateGroup_MinionReactToCrime@@UAE@XZ
+MOVE	008fe394	split_unknown	->	agree_pdb	1	??1CAIStateGroup_DeedReactionRoot@@UAE@XZ
+MOVE	008fe880	split_unknown	->	agree_pdb	1	??1CAIStateGroup_ApprenticeHero@@UAE@XZ
+MOVE	008feead	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionMotherProtectFamily@@UAEPAXI@Z
+MOVE	008ff5fa	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_NonVillageGuardPatrol@@UAEPAXI@Z
+MOVE	008ffc12	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_KidPlayHopscotch@@UAEPAXI@Z
+MOVE	0090014d	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_StayNearFoodHall@@UAEPAXI@Z
+MOVE	00900b93	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z
+MOVE	0090119c	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_DeedReactionRoot@@UAEPAXI@Z
+MOVE	009011ca	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z
+MOVE	0090169a	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_CarryCrateAndFollow@@UAEPAXI@Z
+MOVE	009016b6	split_unknown	->	agree_pdb	1	??1CAIStateGroup_CarryCrateAndFollow@@UAE@XZ
+MOVE	00901734	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_TavernServer@@UAEPAXI@Z
+MOVE	009017d6	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_TavernKeeper@@UAEPAXI@Z
+MOVE	00901892	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_WhisperRetreat@@UAEPAXI@Z
+MOVE	00901da9	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z
+MOVE	00901de9	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SkillPractice@@UAEPAXI@Z
+MOVE	0090292b	rtti_identified	->	agree_pdb	1	?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ
+MOVE	00902ed3	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z
+MOVE	00902f2d	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z
+MOVE	00903134	rtti_identified	->	agree_pdb	1	?IsCombatStateGroup@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+MOVE	00903137	rtti_identified	->	agree_pdb	1	?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ
+MOVE	00903312	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_Guildmaster@@UAEPAXI@Z
+MOVE	0090332e	split_unknown	->	agree_pdb	1	??1CAIStateGroup_Guildmaster@@UAE@XZ
+MOVE	0090348f	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z
+MOVE	0095aa00	split_unknown	->	agree_pdb	1	?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ
+MOVE	0095ab30	rtti_identified	->	agree_pdb	1	?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ
+MOVE	00966930	rtti_identified	->	agree_pdb	1	?InitStateGroup@CAIStateGroup_TavernServer@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+MOVE	009685c0	rtti_identified	->	agree_pdb	1	?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

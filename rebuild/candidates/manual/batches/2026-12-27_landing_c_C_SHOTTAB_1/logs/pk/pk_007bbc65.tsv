@@ -1,0 +1,4 @@
+# leaf ??0CTCShotDefinitionMultiArrow@NThingShot@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetMultiArrowShotType@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
+EQ	EQ	007be696	b,c	pickany	28	28	n	y	??_GCTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z

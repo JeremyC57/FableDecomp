@@ -22427,7 +22427,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007bf000	GetCreatureFirePosAndOrientation	NThingShot	__fastcall	void	3	CThing *,C3DVector *,CRightHandedSet *	1	yes	accepted									
 007bf2b0	~CTCShotDefinitionBase	NThingShot::CTCShotDefinitionBase	__thiscall	void	1	CTCShotDefinitionBase *	1	yes	accepted									
 007bf350	OnRemove	NThingShot::CTCShotDefinitionBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007bf3d0	HasPassedTarget	CTCShotDefinitionBase	__thiscall	bool	1	CTCShotDefinitionBase *	1	yes	accepted									
+007bf3d0	HasPassedTarget	NThingShot::CTCShotDefinitionBase	__thiscall	bool	1	CTCShotDefinitionBase *	1	yes	accepted									
 007bf460	CTCShotDefinitionBase	NThingShot::CTCShotDefinitionBase	__thiscall	undefined	2	CTCShotDefinitionBase *,CThing *	0	yes	accepted									
 007bf510	OnCollision	CTCShotDefinitionBase	__thiscall	void	5	CTCShotDefinitionBase *,ECollideType,C3DVector *,C3DVector *,CThing *	1	yes	accepted									
 007bf790	Init	CTCShotDefinitionBase	__thiscall	void	9	CTCShotDefinitionBase *,CDefPointer<CThingShotDef_const_>,CThing *,CThing *,C3DVector *,float,float,float,CDefPointer<CMeleeCombatAbilityDef_const_> *	1	yes	accepted									
@@ -22441,8 +22441,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007c1000	OnCollisionProper	CTCShotDefinitionBase	__thiscall	void	2	CTCShotDefinitionBase *,bool *	1	yes	accepted									
 007c21a0	Update	NThingShot::CTCShotDefinitionBase	__thiscall	void	1	CTCShotDefinitionBase *	1	yes	accepted									
 007c22f0	OnHitByMelee	NThingShot::CTCShotDefinitionBase	__thiscall	void	7	CTCShotDefinitionBase *,CThing *,CThing *,C3DVector *,C3DVector *,bool,bool	1	yes	accepted									
-007c2480	UpdateEffects	CTCShotDefinitionBase	__thiscall	void	1	CTCShotDefinitionBase *	1	yes	accepted									
-007c25a0	InitAttachedEffects	CTCShotDefinitionBase	__thiscall	void	1	CTCShotDefinitionBase *	1	yes	accepted									
+007c2480	UpdateEffects	NThingShot::CTCShotDefinitionBase	__thiscall	void	1	CTCShotDefinitionBase *	1	yes	accepted									
+007c25a0	InitAttachedEffects	NThingShot::CTCShotDefinitionBase	__thiscall	void	1	CTCShotDefinitionBase *	1	yes	accepted									
 007c2800	operator()<CThing>	CFilter_Bind3<CThingFilter_IsNot,_anon_6DCC4763::CThingFilter_ShotsToCheckForCollisionWith,CThingFilter_SolidToThing>	__thiscall	bool	2	const CFilter_Bind3<CThingFilter_IsNot,_anon_6DCC4763::CThingFilter_ShotsToCheckForCollisionWith,CThingFilter_SolidToThing> *,CThing const &	1	yes	accepted									
 007c2880	operator==<CThingBuilding>	_global	__fastcall	bool	2	CIntelligentPointer<CThingBuilding> *,CIntelligentPointer<CThingBuilding> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\global_operatorCThingBuilding_007c2880.cpp
 007c28a0	`scalar deleting destructor'	NEntityEvents::CEventShotStruck	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

@@ -1,0 +1,3 @@
+007be696.obj ??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@ retail 0126df34 slots 44 OK notes 0
+  0 OK 007be696 ??_ECTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

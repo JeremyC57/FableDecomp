@@ -1,0 +1,5 @@
+??D?$CDefPointer@$$CBVCThingShotDef@@@@QBEABVCThingShotDef@@XZ
+?GetPShooter@CTCShotDefinitionBase@NThingShot@@QBEPAVCThing@@XZ
+?GetShotDef@CTCShotDefinitionBase@NThingShot@@IBEABVCThingShotDef@@XZ
+?StatGetInterfaceType@CTCEntityEvents@@SI?AW4ETCInterfaceType@@XZ
+?StatGetInterfaceType@CTCSoundPlayer@@SI?AW4ETCInterfaceType@@XZ

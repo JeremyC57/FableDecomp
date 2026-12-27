@@ -1,7 +1,7 @@
 # RESUME: account C, read this first
 
 State of 2026-12-27, 08:25 UTC. **Work goes on (owner, new chat, 27 Dec: "continue work with 2 agents").** Lane checked: compilers, checksums, five rows equal.
-Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen527 runs; next number 528.
+Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen529 runs; next number 530.
 The paragraphs below were written at the pause of 07:10; the rules and the kit table still hold.
 
 State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand finish, and then clears the chat. The working folder stays.
@@ -16,12 +16,12 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 1. Read this file, then `$S/REFERENCE.md` (rules, paths, helper scripts, backlog; long, sections 2, 3 and 7). Where they differ, this file is newer.
 2. `bash $S/research/sync.sh`, then read A's new entries since 73d5bd81e0 in the log. Check `git ls-remote -q origin refs/heads/FullDecomp-C`.
 3. Look with ListAgents whether the old builders still exist. Do not count on it: start two fresh builders with the files below. **Wait for the owner's word before resuming work.**
-4. Start the watcher for A's messages (command in REFERENCE.md section 3, next number log_seen525).
+4. Start the watcher for A's messages (command in REFERENCE.md section 3, next number log_seen530).
 
 ## Owner's orders in force
 - Kits by family, with the open tables of the same family in them (27 Dec): `$S/lanes/FAMILY_KITS.md`. Two builders, readers paused.
 - A lands. C never lands, never edits landed sources, rebuild/oracles or tools; proposals go to A under agents/C/for_a/.
-- Report the table count in closing messages, in short plain language. Count now: **1,594 of 2,000 tables done, 2,135 of 2,661 rows** (`python3 $S/research/pe2/tcount.py`).
+- Report the table count in closing messages, in short plain language. Count now: **1,633 of 2,000 tables done, 2,178 of 2,661 rows** (after C_SHOTTAB_1; the script counts a table as done when every listed row has changed, so tables that land with slot 0 as at HEAD have to be taken off by hand; `python3 $S/research/pe2/tcount.py`).
 - No question to the owner is open.
 - The owner allowed taking the 99 name lines out of two old record files; done, findings unchanged.
 
@@ -29,19 +29,20 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | Kit | State |
 |---|---|
 | C_BANK_CLASS_2, C_OPINIONVEC_1 | landed 27 Dec (181deea25d, c17e26e1af), compared, claims closed |
-| C_AISTATE_5 (CB2, 81 rows) | queued by A (96e3234a28), no remark. After the landing: lcheck, tcount, claims line "done" |
-| C_AISTATE_2 (CB2, 73 rows) | A's size_stretch line for 0x008FF9C0 is in; to be built. At hand-over tell A about the leftover line g_AutoTinyReverseLoopObjects_013bb768 in reloc_bindings.tsv |
+| C_AISTATE_5 (CB2, 81 rows) | landed e059c78014, compared, claim closed |
+| C_AISTATE_2 (CB2, 73 rows) | built, tests pass; pre-check again with a tracker line for 0x0095EDE0 and without the outdated binding line of 0x0122A460 (claimed); then the sha comes |
 | C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; WAITS until C_BANKFILE_1 (B2, D2) has landed: both change engine/CResourceList.h and row 009cc9f0. Then it drops the row and puts its CResourceList switch on the new header |
 | later: SetStockState (from A, 09:17) | home 0x00773C00 becomes ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (all three PDBs) with callers 0x007751A0 0x00927DF0 0x00927EA0 0x00969470; read 0x00773E10 and 0x00927F30 too. No builder yet; claim first |
+| later: 0x006E2550 (from A, 09:23) | slot 0 of table 0x0125FFDC: make it a row of NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>; claimed by C; goes with a particle kit |
 | C_PGUIDEF_1 (CB2, 83 rows) | two findings cured in the trial (protected constructor by an opt-in in CTBaseSingletonNoDefaultAlloc.h, claimed; PeekGuiDef stays strong, 3 thin rows of 0x00438570); builds after C_AISTATE_2; open work 004387F0 00438AA0 0043A080 0043A380 |
-| C_STATICS_2 (CB2, 48 rows) | waits for A: MAY line for 0x009E1690; then build and two full gates from two root paths (wt_cb2_g, wt_cb2) |
-| C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | gated on df24c55c5f, stored 69b7b7f217, sha 073e1ff83844; A told. After the landing: lcheck, tcount (expect about 14 tables), claims "done" |
+| C_STATICS_2 (CB2, 48 rows) | A put 0x009E1690 on the MAY list (09:23); builds after C_AISTATE_2; two full gates from two root paths (wt_cb2_g, wt_cb2) |
+| C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | landed 06e0490ab7, compared, claim closed |
 | C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | building |
-| C_CTCLIST_1 (CB1, 36 rows) | trial passed; build after C_HEROCOMBAT_1 |
+| C_CTCLIST_1 (CB1, 38 rows) | trial passed; build after C_HEROCOMBAT_1 |
 | C_BANKFILE_1 (B2/D2, 50 rows with 0050f2b0) | builds when step 6b is clean; stage sha comes by message, fetch with readkit.sh KIT b2; watch the leftover line ?clear@list_T_0057988c 005795c3 0057988c |
 | C_SCRIPTBIND_1 (B2/D1, 46 script Main rows, 46 tables, no header) | claimed 09:27, may build when copy check, tests and census are clean |
 | C_SCRIPTCTOR_1 (B2/D1, 49 rows, 9 script headers, 45 tables) | in trial; row and header lists follow, claim them. Plan of six kits: FullDecomp-B 09a70076d2, HANDOVER_TABLES/B2/research/PLAN.md. Kit 3 needs a MAY line for 0x00F344C0 (??0CFeatDef@@QAE@XZ) from A |
-| C_HEROEXP_1 (CB1, 68 rows) | drafts equal; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
+| C_HEROEXP_1 (CB1, 72 rows; one file with six functions: 006d6510 006d6590 006d6770 006d6850 006d6f60 006d6fa0) | drafts equal, trial again with 72 rows; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 
 
 In REFERENCE.md section 3 the kit table is older than this one: this one counts. Details per kit stand in the builders' handover files.

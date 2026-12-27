@@ -1,0 +1,5 @@
+004dc9d2.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dc9d2.obj ??_7CTCShotDefinitionProjectile@NThingShot@@6B@ retail 01240ccc slots 44 OK notes 0
+  0 OK 004dea77 ??_ECTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

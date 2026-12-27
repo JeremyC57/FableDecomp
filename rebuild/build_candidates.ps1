@@ -62450,7 +62450,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007bbc47'
-        Module = 'CTCShotDefinitionProjectile'
+        Module = 'NThingShot::CTCShotDefinitionProjectile'
         Source = '00/7b/CTCShotDefinitionProjectile_UpdateMovement_007bbc47.cpp'
         TestSource = '00/7b/CTCShotDefinitionProjectile_UpdateMovement_007bbc47_test.cpp'
         PassPattern = 'BEHAVIOR_OK'
@@ -63352,7 +63352,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007bed10'
-        Module = 'CTCShotDefinitionBase'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/7b/CTCShotDefinitionBase_IsToDie_007bed10.cpp'
         TestSource = '00/7b/CTCShotDefinitionBase_IsToDie_007bed10_test.cpp'
         PassPattern = 'BEHAVIOR_PASS'
@@ -233713,7 +233713,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007bf3d0'
-        Module = 'CTCShotDefinitionBase'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/7b/CTCShotDefinitionBase_HasPassedTarget_007bf3d0.cpp'
         TestSource = '00/7b/CTCShotDefinitionBase_HasPassedTarget_007bf3d0_test.cpp'
         PassPattern = '007bf3d0_TEST PASS'
@@ -252025,7 +252025,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007c2480'
-        Module = 'CTCShotDefinitionBase'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/7c/CTCShotDefinitionBase_UpdateEffects_007c2480.cpp'
         TestSource = '00/7c/CTCShotDefinitionBase_UpdateEffects_007c2480_test.cpp'
         PassPattern = '007c2480_TEST PASS'
@@ -273890,7 +273890,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007c25a0'
-        Module = 'CTCShotDefinitionBase'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp'
         TestSource = '00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0_test.cpp'
         PassPattern = '007c25a0_TEST PASS'

@@ -15,9 +15,13 @@ CThing* FABLE_FASTCALL CreateShot(long,CThing*,CThing*,const CThing*,float,float
 #endif
 namespace NThingShot {
 class CTCShotDefinitionDrainLife : public CTCShotDefinitionBase {
-#ifdef FABLE_RETAIL_DRAIN_LIFE_CTOR_PASS33
+#if defined(FABLE_RETAIL_DRAIN_LIFE_CTOR_PASS33) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
 public:
     CTCShotDefinitionDrainLife(CThing&);
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCShotDefinitionDrainLife", -1); }
+#endif
     virtual ~CTCShotDefinitionDrainLife();
     virtual CCharString GetClassTypeName() const;
     virtual bool GetStatToModifyOnHit(EHeroExperienceStatCategory&);
@@ -27,13 +31,13 @@ protected:
     virtual bool IsNegatedHit() const;
     virtual bool IsCreateParticleEffectOnHit() const;
 #endif
-#ifdef FABLE_RETAIL_DRAIN_PULSE_PASS29
+#if defined(FABLE_RETAIL_DRAIN_PULSE_PASS29) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
 public:
     void SetAmountToHeal(float value) { AmountToHeal = value; }
     void SetSoulEffect(long effect);
 #endif
 protected:
-#ifdef FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26
+#if defined(FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // Both original PDBs protected virtual MAE; native caller's virtual slot.
     virtual void UpdateMovement();
 #endif

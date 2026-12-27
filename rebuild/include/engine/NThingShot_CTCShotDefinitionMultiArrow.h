@@ -7,11 +7,19 @@
 #include "engine/NThingShot_CTCShotDefinitionBase.h"
 namespace NThingShot {
 class CTCShotDefinitionMultiArrow : public CTCShotDefinitionBase {
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+public:   // both PDBs mark the destructor as made by the compiler, so none is declared
+    CTCShotDefinitionMultiArrow(CThing&);
+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCShotDefinitionMultiArrow", -1); }
+    virtual CCharString GetClassTypeName() const;
+    virtual float GetShotDamage() const;
+#endif
 #ifdef FABLE_RETAIL_MULTISHOT_LIFETIMES_PASS23
 // Both complete original PDB type records; real lifetimes for self-contained fixtures.
 public: CTCShotDefinitionMultiArrow(CThing&); virtual ~CTCShotDefinitionMultiArrow();
 #endif
-#ifdef FABLE_RETAIL_MULTIARROW_GRAPHICS
+#if defined(FABLE_RETAIL_MULTIARROW_GRAPHICS) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // Add-only opt-in (rows 0x007BD2A7 / 0x007BDD77): FableWin.pdb ?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ and
     // ?InitAttachedEffects@CTCShotDefinitionMultiArrow@NThingShot@@MAEXXZ, overrides of the base's virtuals (slots 32 and 34 of the retail vtable
     // 0x0126DF34). Declarations only; the slots are right only with every base virtual declared.
@@ -24,7 +32,7 @@ protected:
     virtual void InitAttachedEffects();                                  // 0x007BDD77
 #endif
 protected:
-#ifdef FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26
+#if defined(FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // Both original PDBs protected virtual MAE; native caller's virtual slot.
     virtual void UpdateMovement();
 #endif

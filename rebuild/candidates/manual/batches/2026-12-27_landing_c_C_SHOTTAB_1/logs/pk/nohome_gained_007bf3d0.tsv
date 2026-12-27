@@ -1,0 +1,11 @@
+??$PeekTC@$$CBVCTCPhysicsBase@@@CThing@@QBE_NPAPBVCTCPhysicsBase@@@Z
+??$PeekTC@$$CBVCTCPhysicsBase@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCPhysicsBase@@@Z
+?GetLastPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?StatGetInterfaceType@CTCPhysicsBase@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

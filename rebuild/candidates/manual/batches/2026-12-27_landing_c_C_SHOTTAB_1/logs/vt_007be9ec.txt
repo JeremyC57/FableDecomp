@@ -1,0 +1,5 @@
+007be9ec.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+007be9ec.obj ??_7CTCShotDefinitionQueenHornetShot@NThingShot@@6B@ retail 0126dfec slots 44 OK notes 0
+  0 OK 007be9ec ??_ECTCShotDefinitionQueenHornetShot@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

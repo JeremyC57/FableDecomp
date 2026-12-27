@@ -10,6 +10,9 @@
 
 class CThing;
 class CThingCreatureBase;
+#ifdef FABLE_RETAIL_CTCNYMPH_SUMMONED_IMMUNE_TO_TRAP
+class CTCTrapBase;
+#endif
 
 // Ego_r CTCNymph, 116 bytes with a debug array in FlightSpline. The
 // retail spline's twelve-byte array moves the tail four bytes earlier.
@@ -20,6 +23,10 @@ public:
     void StopFlyingAround(long frames);
 #endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_NYMPH; }
+#ifdef FABLE_RETAIL_CTCNYMPH_SUMMONED_IMMUNE_TO_TRAP
+    // Opt-in (kit C_SHOTTAB_1): public static, __fastcall, in Ego_r.pdb and FableWin.pdb.
+    static void FABLE_FASTCALL MakeSummonedCreaturesImmuneToTrap(CTCTrapBase* trap);   // 0x0080F240
+#endif
     CThingCreatureBase* GetTarget() const { return PTarget.Get(); }
     bool GetShouldSummon();
     bool IsDecentAttackRange(const C3DVector& pos) const;

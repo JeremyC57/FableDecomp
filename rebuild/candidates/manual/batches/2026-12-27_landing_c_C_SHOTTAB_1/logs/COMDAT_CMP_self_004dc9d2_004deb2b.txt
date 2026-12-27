@@ -1,0 +1,9 @@
+selection	2	2	same
+size	104	104	same
+value	0	0	same
+bytes	e523913c40ea361acb00099cfadc30398308d860	e523913c40ea361acb00099cfadc30398308d860	same
+relocs	3	3	same
+  reloc	+c	type 6	??_7CEnginePrimitiveHandle@@6B@
+  reloc	+5b	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+64	type 20	??1CTCShotDefinitionBase@NThingShot@@UAE@XZ
+IDENTICAL

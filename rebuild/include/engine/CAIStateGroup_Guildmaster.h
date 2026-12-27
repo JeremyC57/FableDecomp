@@ -59,6 +59,11 @@ class CCharString;
 class CThingAICreature;
 enum EAIStateGroupType;
 enum EScriptAIPriority;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
+class CThing; class CThingCreatureBase;
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -81,9 +86,21 @@ public:
     virtual void OnDeactivate();                                          // slot 14 0x00977A30 ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
 public:
     long          AttackNum;                                 // +0x14
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingCreatureBase> PEnemy;
+#else
     unsigned char PEnemy[0x8];                               // +0x18 CIntelligentPointer<CThingCreatureBase>
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PLastTeleportMarker;
+#else
     unsigned char PLastTeleportMarker[0x8];                  // +0x20 CIntelligentPointer<CThing>
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR
+    std::vector<CIntelligentPointer<CThing> > TeleportMarkers;
+#else
     unsigned char TeleportMarkers[0xc];                      // +0x28 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
+#endif
     long          LastWillFrame;                             // +0x34
     long          LastTeleportFrame;                         // +0x38
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_ALLOC_DECLS
@@ -91,7 +108,9 @@ public:
     // constructor 0x009030CB ??0CAIStateGroup_Guildmaster@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009030CB), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_Guildmaster();                                          // 0x009030CB
+#endif
 #endif
 };
 #pragma pack(pop)

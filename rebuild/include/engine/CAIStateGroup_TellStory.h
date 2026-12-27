@@ -10,10 +10,14 @@
 #endif
 #include "engine/CAIStateGroup_WorkAtSchool.h"
 class CAIStateGroup_TellStory : public CAIStateGroup_WorkAtSchool {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TELLSTORY_ALLOC_UNIT   // opt-in (account C, 2026-12-26), off by default: the other members that Ego_r.pdb and FableWin.pdb name and the Alloc file needs; declarations only, no layout change
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();          // 0x0090248A
+#endif
 protected:
     virtual bool IsRunnable();
     virtual void Update();
     void StandAndAct(float duration);
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_TellStory) == 0x14);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CAIStateGroup_TellStory) == 0x14);
 #endif

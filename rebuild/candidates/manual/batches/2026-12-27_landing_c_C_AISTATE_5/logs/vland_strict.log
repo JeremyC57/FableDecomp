@@ -1,0 +1,149 @@
+addr       parity           behav  name
+008fe105   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900b65   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009011ca   WARN STANDIN_LEAF ??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z (catalog CAIStateGroup_DeedReactionRootFromSleep::`scalar_deleting_destructor'; names another function)
+009011ca   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901dc5   RELOCATION_MATCH PASS   Alloc
+0090292b   MATCH            PASS   IsCombatStateGroup
+00902be4   RELOCATION_MATCH PASS   Alloc
+00902e5f   RELOCATION_MATCH PASS   Alloc
+00903134   MATCH            PASS   IsCombatStateGroup
+00903312   WARN STANDIN_LEAF ??_GCAIStateGroup_Guildmaster@@UAEPAXI@Z (catalog CAIStateGroup_Guildmaster::`scalar_deleting_destructor'; names another function)
+00903312   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0095ab30   WARN RELOC_NAME: ?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ -> 0095aa00 labelled 'CAIStateGroup_HoverHornetQueen::KillBossHelpers'
+0095ab30   RELOCATION_MATCH PASS   OnReplace
+008fe862   RELOCATION_MATCH PASS   CAIStateGroup_ApprenticeHero
+00900b41   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToCrime
+009011b8   RELOCATION_MATCH PASS   CAIStateGroup_DeedReactionRootFromSleep
+009016d9   RELOCATION_MATCH PASS   CAIStateGroup_TavernServer
+00901783   RELOCATION_MATCH PASS   CAIStateGroup_TavernKeeper
+00901867   RELOCATION_MATCH PASS   CAIStateGroup_WhisperRetreat
+0090292e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00902ed3   WARN STANDIN_LEAF ??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z (catalog CAIStateGroup_SummonerLightningAttack::`scalar_deleting_destructor'; names another function)
+00902ed3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902f49   RELOCATION_MATCH PASS   ~CAIStateGroup_SummonerCharge
+009031ba   RELOCATION_MATCH PASS   CAIStateGroup_WhisperPotionCombat
+00903383   RELOCATION_MATCH PASS   ~CAIStateGroup_HoverHornetQueen
+
+WINS: 21
+  008fe105 RELOCATION_MATCH CAIStateGroup_HoverMovementBase::??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z
+  00900b65 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z
+  009011ca RELOCATION_MATCH CAIStateGroup_DeedReactionRootFromSleep::??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z
+  00901dc5 RELOCATION_MATCH CAIStateGroup_SkillPractice::?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ
+  0090292b MATCH CAIStateGroup_HoverWanderAroundThing::?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ
+  00902be4 RELOCATION_MATCH CAIStateGroup_TavernServer::?Alloc@CAIStateGroup_TavernServer@@SIPAVCAIStateGroupBase@@XZ
+  00902e5f RELOCATION_MATCH CAIStateGroup_HoverWanderAroundThing::?Alloc@CAIStateGroup_HoverWanderAroundThing@@SIPAVCAIStateGroupBase@@XZ
+  00903134 MATCH CAIStateGroup_HoverHornetQueen::?IsCombatStateGroup@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+  00903312 RELOCATION_MATCH CAIStateGroup_Guildmaster::??_GCAIStateGroup_Guildmaster@@UAEPAXI@Z
+  0095ab30 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ
+  008fe862 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::??0CAIStateGroup_ApprenticeHero@@QAE@XZ
+  00900b41 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::??0CAIStateGroup_MinionReactToCrime@@QAE@XZ
+  009011b8 RELOCATION_MATCH CAIStateGroup_DeedReactionRootFromSleep::??0CAIStateGroup_DeedReactionRootFromSleep@@QAE@XZ
+  009016d9 RELOCATION_MATCH CAIStateGroup_TavernServer::??0CAIStateGroup_TavernServer@@QAE@XZ
+  00901783 RELOCATION_MATCH CAIStateGroup_TavernKeeper::??0CAIStateGroup_TavernKeeper@@QAE@XZ
+  00901867 RELOCATION_MATCH CAIStateGroup_WhisperRetreat::??0CAIStateGroup_WhisperRetreat@@QAE@XZ
+  0090292e RELOCATION_MATCH CAIStateGroup_HoverWanderAroundThing::??_GCAIStateGroup_HoverWanderAroundThing@@UAEPAXI@Z
+  00902ed3 RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z
+  00902f49 RELOCATION_MATCH CAIStateGroup_SummonerCharge::??1CAIStateGroup_SummonerCharge@@UAE@XZ
+  009031ba RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::??0CAIStateGroup_WhisperPotionCombat@@QAE@XZ
+  00903383 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::??1CAIStateGroup_HoverHornetQueen@@UAE@XZ
+addr       parity           behav  name
+008fedbf   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900b93   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToCrimeFromSleep::`scalar_deleting_destructor'; names another function)
+00900b93   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090169a   WARN STANDIN_LEAF ??_GCAIStateGroup_CarryCrateAndFollow@@UAEPAXI@Z (catalog CAIStateGroup_CarryCrateAndFollow::`scalar_deleting_destructor'; names another function)
+0090169a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901de9   WARN STANDIN_LEAF ??_GCAIStateGroup_SkillPractice@@UAEPAXI@Z (catalog CAIStateGroup_SkillPractice::`scalar_deleting_destructor'; names another function)
+00901de9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902acc   RELOCATION_MATCH PASS   Alloc
+00902bfd   RELOCATION_MATCH PASS   Alloc
+00902ebd   RELOCATION_MATCH PASS   Alloc
+00903137   MATCH            PASS   GetStateGroupType
+00903351   RELOCATION_MATCH PASS   Alloc
+008fe094   RELOCATION_MATCH PASS   ~CAIStateGroup_MinionReactToCrime
+008fe880   RELOCATION_MATCH PASS   ~CAIStateGroup_ApprenticeHero
+00900b81   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToCrimeFromSleep
+00901658   RELOCATION_MATCH PASS   CAIStateGroup_CarryCrateAndFollow
+00901734   WARN STANDIN_LEAF ??_GCAIStateGroup_TavernServer@@UAEPAXI@Z (catalog CAIStateGroup_TavernServer::`scalar_deleting_destructor'; names another function)
+00901734   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009017d6   WARN RELOC_NAME: ??1CAIStateGroup_TavernKeeper@@UAE@XZ -> 009017f2 labelled 'CAIStateGroup_CarryCrateAndFollow::~CAIStateGroup_CarryCrateAndFollow'
+009017d6   WARN STANDIN_LEAF ??_GCAIStateGroup_TavernKeeper@@UAEPAXI@Z (catalog CAIStateGroup_TavernKeeper::`scalar_deleting_destructor'; names another function)
+009017d6   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901892   WARN STANDIN_LEAF ??_GCAIStateGroup_WhisperRetreat@@UAEPAXI@Z (catalog CAIStateGroup_WhisperRetreat::`scalar_deleting_destructor'; names another function)
+00901892   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902d03   RELOCATION_MATCH PASS   CAIStateGroup_SummonerLightningAttack
+00902eef   RELOCATION_MATCH PASS   ~CAIStateGroup_SummonerLightningAttack
+009030cb   RELOCATION_MATCH PASS   CAIStateGroup_Guildmaster
+0090332e   RELOCATION_MATCH PASS   ~CAIStateGroup_Guildmaster
+0090348f   WARN STANDIN_LEAF ??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z (catalog CAIStateGroup_WhisperPotionCombat::`scalar_deleting_destructor'; names another function)
+0090348f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 21
+  008fedbf RELOCATION_MATCH CAIStateGroup_MinionGuardFollowPlayer::??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z
+  00900b93 RELOCATION_MATCH CAIStateGroup_MinionReactToCrimeFromSleep::??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z
+  0090169a RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::??_GCAIStateGroup_CarryCrateAndFollow@@UAEPAXI@Z
+  00901de9 RELOCATION_MATCH CAIStateGroup_SkillPractice::??_GCAIStateGroup_SkillPractice@@UAEPAXI@Z
+  00902acc RELOCATION_MATCH CAIStateGroup_DeedReactionRootFromSleep::?Alloc@CAIStateGroup_DeedReactionRootFromSleep@@SIPAVCAIStateGroupBase@@XZ
+  00902bfd RELOCATION_MATCH CAIStateGroup_TavernKeeper::?Alloc@CAIStateGroup_TavernKeeper@@SIPAVCAIStateGroupBase@@XZ
+  00902ebd RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::?Alloc@CAIStateGroup_SummonerLightningAttack@@SIPAVCAIStateGroupBase@@XZ
+  00903137 MATCH CAIStateGroup_HoverHornetQueen::?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ
+  00903351 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?Alloc@CAIStateGroup_HoverHornetQueen@@SIPAVCAIStateGroupBase@@XZ
+  008fe094 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::??1CAIStateGroup_MinionReactToCrime@@UAE@XZ
+  008fe880 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::??1CAIStateGroup_ApprenticeHero@@UAE@XZ
+  00900b81 RELOCATION_MATCH CAIStateGroup_MinionReactToCrimeFromSleep::??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ
+  00901658 RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::??0CAIStateGroup_CarryCrateAndFollow@@QAE@XZ
+  00901734 RELOCATION_MATCH CAIStateGroup_TavernServer::??_GCAIStateGroup_TavernServer@@UAEPAXI@Z
+  009017d6 RELOCATION_MATCH CAIStateGroup_TavernKeeper::??_GCAIStateGroup_TavernKeeper@@UAEPAXI@Z
+  00901892 RELOCATION_MATCH CAIStateGroup_WhisperRetreat::??_GCAIStateGroup_WhisperRetreat@@UAEPAXI@Z
+  00902d03 RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::??0CAIStateGroup_SummonerLightningAttack@@QAE@XZ
+  00902eef RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::??1CAIStateGroup_SummonerLightningAttack@@UAE@XZ
+  009030cb RELOCATION_MATCH CAIStateGroup_Guildmaster::??0CAIStateGroup_Guildmaster@@QAE@XZ
+  0090332e RELOCATION_MATCH _unattributed::??1CAIStateGroup_Guildmaster@@UAE@XZ
+  0090348f RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z
+addr       parity           behav  name
+008ffd02   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090119c   WARN STANDIN_LEAF ??_GCAIStateGroup_DeedReactionRoot@@UAEPAXI@Z (catalog CAIStateGroup_DeedReactionRoot::`scalar_deleting_destructor'; names another function)
+0090119c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901da9   WARN STANDIN_LEAF ??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z (catalog CAIStateGroup_ApprenticeHero::`scalar_deleting_destructor'; names another function)
+00901da9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009028e3   RELOCATION_MATCH PASS   Alloc
+00902bce   RELOCATION_MATCH PASS   Alloc
+00902c29   RELOCATION_MATCH PASS   Alloc
+00902f17   RELOCATION_MATCH PASS   Alloc
+009032fc   RELOCATION_MATCH PASS   Alloc
+00903479   RELOCATION_MATCH PASS   Alloc
+008fe394   RELOCATION_MATCH PASS   ~CAIStateGroup_DeedReactionRoot
+008fe8a6   RELOCATION_MATCH PASS   CAIStateGroup_SkillPractice
+00901178   RELOCATION_MATCH PASS   CAIStateGroup_DeedReactionRoot
+009016b6   RELOCATION_MATCH PASS   ~CAIStateGroup_CarryCrateAndFollow
+00901750   RELOCATION_MATCH PASS   ~CAIStateGroup_TavernServer
+009017f2   WARN STANDIN_LEAF ??1CAIStateGroup_TavernKeeper@@UAE@XZ (catalog CAIStateGroup_CarryCrateAndFollow::~CAIStateGroup_CarryCrateAndFollow; names another function)
+009017f2   RELOCATION_MATCH PASS   ~CAIStateGroup_CarryCrateAndFollow
+00902907   RELOCATION_MATCH PASS   CAIStateGroup_HoverWanderAroundThing
+00902d2f   RELOCATION_MATCH PASS   CAIStateGroup_SummonerCharge
+00902f2d   WARN STANDIN_LEAF ??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z (catalog CAIStateGroup_SummonerCharge::`scalar_deleting_destructor'; names another function)
+00902f2d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090310e   RELOCATION_MATCH PASS   CAIStateGroup_HoverHornetQueen
+00903367   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 20
+  008ffd02 RELOCATION_MATCH CAIStateGroup_TellStory::??_GCAIStateGroup_TellStory@@UAEPAXI@Z
+  0090119c RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::??_GCAIStateGroup_DeedReactionRoot@@UAEPAXI@Z
+  00901da9 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z
+  009028e3 RELOCATION_MATCH CAIStateGroup_MinionReactToCrimeFromSleep::?Alloc@CAIStateGroup_MinionReactToCrimeFromSleep@@SIPAVCAIStateGroupBase@@XZ
+  00902bce RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ
+  00902c29 RELOCATION_MATCH CAIStateGroup_WhisperRetreat::?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ
+  00902f17 RELOCATION_MATCH CAIStateGroup_SummonerCharge::?Alloc@CAIStateGroup_SummonerCharge@@SIPAVCAIStateGroupBase@@XZ
+  009032fc RELOCATION_MATCH CAIStateGroup_Guildmaster::?Alloc@CAIStateGroup_Guildmaster@@SIPAVCAIStateGroupBase@@XZ
+  00903479 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ
+  008fe394 RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::??1CAIStateGroup_DeedReactionRoot@@UAE@XZ
+  008fe8a6 RELOCATION_MATCH CAIStateGroup_SkillPractice::??0CAIStateGroup_SkillPractice@@QAE@XZ
+  00901178 RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::??0CAIStateGroup_DeedReactionRoot@@QAE@XZ
+  009016b6 RELOCATION_MATCH _unattributed::??1CAIStateGroup_CarryCrateAndFollow@@UAE@XZ
+  00901750 RELOCATION_MATCH CAIStateGroup_TavernServer::??1CAIStateGroup_TavernServer@@UAE@XZ
+  009017f2 RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::??1CAIStateGroup_TavernKeeper@@UAE@XZ
+  00902907 RELOCATION_MATCH CAIStateGroup_HoverWanderAroundThing::??0CAIStateGroup_HoverWanderAroundThing@@QAE@XZ
+  00902d2f RELOCATION_MATCH CAIStateGroup_SummonerCharge::??0CAIStateGroup_SummonerCharge@@QAE@XZ
+  00902f2d RELOCATION_MATCH CAIStateGroup_SummonerCharge::??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z
+  0090310e RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::??0CAIStateGroup_HoverHornetQueen@@QAE@XZ
+  00903367 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::??_GCAIStateGroup_HoverHornetQueen@@UAEPAXI@Z

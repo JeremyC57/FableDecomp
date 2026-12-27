@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/7b/NThingShotCTCShotDefinitionMultiArrow_scalardeletingdestructor_007be696_test.cpp: new local class CMultiArrow (no shared header)
+NOTE	rebuild/tests/00/7b/NThingShotCTCShotDefinitionMultiArrow_scalardeletingdestructor_007be696_test.cpp: new local class CShotBase (no shared header)

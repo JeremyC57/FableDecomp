@@ -38,7 +38,9 @@ protected:
     bool PracticeAgainstApprentice();
 public:
 #endif
+#ifndef FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FE862), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_ApprenticeHero();                                      // 0x008FE862
+#endif
 protected:
     virtual bool InitCreaturePosition();                                 // slot 3  0x00929EA0
     virtual bool IsTimingCritical() const;                               // slot 7  0x008FE87C

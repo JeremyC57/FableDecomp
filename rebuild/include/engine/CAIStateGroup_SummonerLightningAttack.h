@@ -54,7 +54,9 @@ public:
     // default constructor 0x00902D03 ??0CAIStateGroup_SummonerLightningAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself
     // comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00902D03), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_SummonerLightningAttack();                              // 0x00902D03
+#endif
 #endif
 };
 #pragma pack(pop)

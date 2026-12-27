@@ -170,7 +170,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a01c50	00902424	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00902450	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	009002c9	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
-00a01c50	00900b65	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
+00a01c50	009028e3	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00902a8a	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00902ced	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00918230	??_GCBaseIntelligentPointer@@UAEPAXI@Z	differs	False
@@ -682,9 +682,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 008fc430	008fadb0	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	same	True
 0090215c	008ff247	??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	same	False
 009002c9	009025b1	??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z	same	False
-00900b65	00900b41	??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z	same	False
-0090292e	00902907	??_GCAIStateGroup_HoverWanderAroundThing@@UAEPAXI@Z	same	False
-00903367	0090310e	??_GCAIStateGroup_HoverHornetQueen@@UAEPAXI@Z	same	False
 00908460	00908000	??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z	same	False
 0090df60	0090d030	??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QBE_NABVCMessageEvent@@@Z	same	False
 0090e120	0090d030	??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@QBE_NABVCMessageEvent@@@Z	same	False
@@ -7064,7 +7061,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004371f0	00902424	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	00902450	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	009002c9	??_GCBaseClass@@UAEPAXI@Z	same	False
-004371f0	00900b65	??_GCBaseClass@@UAEPAXI@Z	same	False
+004371f0	009028e3	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	00902a8a	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	00902ced	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	0099a300	??_GCBaseClass@@UAEPAXI@Z	same	False
@@ -8229,7 +8226,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004a9710	00902582	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	0090269c	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	009015b9	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
-004a9710	00901658	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
+004a9710	00902bce	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	00902ced	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	00901f0d	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	0090215c	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
@@ -8245,8 +8242,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004a9710	0090279b	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	009027bf	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	00902c83	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
-004a9710	00902d03	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
-004a9710	00902d2f	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
+004a9710	00902ebd	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
+004a9710	00902f17	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	00902d71	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	00902d95	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	00902e01	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
@@ -8657,7 +8654,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004d6915	009013fa	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	00902bb8	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	00902c3f	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
-004d6915	009030cb	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
+004d6915	009032fc	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	00903424	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	009032bc	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	0091c030	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
@@ -9038,10 +9035,9 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0050f3a0	0065b854	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
 0050f3a0	009020b4	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
 0050f3a0	00902582	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
-0050f3a0	00900b65	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
-0050f3a0	009016d9	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
-0050f3a0	00901783	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
 0050f3a0	009028e3	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
+0050f3a0	00902be4	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
+0050f3a0	00902bfd	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	same	False
 00511ce0	0051b880	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	same	True
 0050f360	00664a50	??1?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ	same	False
 0050f3f0	0065b854	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z	same	True
@@ -9944,7 +9940,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0065d863	007b7050	??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z	same	False
 0065d863	007b7140	??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z	same	False
 0065d7d6	009020b4	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z	differs	False
-0065d7d6	00900b65	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z	differs	False
+0065d7d6	009028e3	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z	differs	False
 0065d795	009022aa	??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z	differs	False
 006604eb	006c1e70	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	same	True
 006604eb	006dfa50	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	differs	True
@@ -9974,7 +9970,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0065e0f8	0093cb20	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	same	True
 0065e0f8	0093f3c0	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	same	True
 0065e117	00860950	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	same	False
-0065e117	008ff5d6	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	same	False
+0065e117	00902302	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	same	False
 0065e117	0093ca60	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	same	False
 0065e117	0093cab0	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	same	False
 0065e117	0093cb20	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	same	False
@@ -10078,7 +10074,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 006961f0	00845b10	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	same	True
 0069c8f0	0069d300	??$__uninitialized_copy@PAVCQuake@CGameCameraManager@@PAV12@@std@@YIPAVCQuake@CGameCameraManager@@PAV12@00ABU__false_type@0@@Z	same	True
 0069c970	0069d300	??$__uninitialized_fill_n@PAVCQuake@CGameCameraManager@@IV12@@std@@YIPAVCQuake@CGameCameraManager@@PAV12@IABV12@ABU__false_type@0@@Z	same	True
-0069baf0	0090292e	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z	same	False
+0069baf0	00902e5f	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z	same	False
 0069ce20	00836ad0	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	same	True
 0069f060	006a0c90	??_GCCreatureAction_SheatheItemToInventory_ForEnflame@@UAEPAXI@Z	same	False
 006a3950	0079d360	?_M_insert_overflow@?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEXPAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@ABU345@ABU__false_type@2@I_N@Z	not decided	True
@@ -11128,8 +11124,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 008adf10	00ee8870	??A?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEAA_NABVCCharString@@@Z	same	True
 008b3010	008b3180	??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z	same	True
 008b8590	008cc650	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	differs	False
-008cbf90	00902eef	??1?$CDefPointer@$$CBVCSummonerDef@@@@QAE@XZ	same	False
-008cbf90	00902f49	??1?$CDefPointer@$$CBVCSummonerDef@@@@QAE@XZ	same	False
+008cbf90	00902ebd	??1?$CDefPointer@$$CBVCSummonerDef@@@@QAE@XZ	same	False
+008cbf90	00902f17	??1?$CDefPointer@$$CBVCSummonerDef@@@@QAE@XZ	same	False
 008cc500	008cc6a0	??_GCCreatureAction_SheatheWeapons@@UAEPAXI@Z	differs	False
 008d8120	008e3a20	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	same	True
 008e3eb0	0095b820	??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	not decided	True

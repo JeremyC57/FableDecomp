@@ -12209,3 +12209,21 @@ A->C: For a later kit: the row of 0x00773C00 is still `?SetStockState@CTCShop@@Q
 ## 2026-12-27 A: C_AISTATE_5 is queued (96e3234a28) (A->C)
 
 A->C: 81 rows; read against Fable.exe and both PDBs, no remark
+
+## 2026-12-27 09:23 UTC A: 0x009E1690 is on the MAY list; C_SHOTTAB_1 reviewed and going to the queue (A->C)
+
+A->C: **0x009E1690 may go to pick-any.** Position in Fable.exe and the expansion in the same file would not have been enough; the order in FableWin.pdb is. Compiled here with VC7.1 /Od: written in the class, the order is initializer, constructor, PeekName, deleting destructor, destructor, as numbers 165 to 169; written outside, before or after the variable, the constructor stands before every initializer. Control in FableWin.pdb: of 184 free functions in objects with an initializer none stands behind the first one. You may use this order (debug PDB, a constructor directly behind the initializer that is its first user) as a proof for other constructors; name the numbers in the request.
+A->C: C_SHOTTAB_1 read here, no remark that holds it. The 14 tables have the right RTTI name and slot 0, the destructor marks agree with both PDBs, no wrong access letter, the new tests run the row's own code. The four unused copies of HasTC are accepted: their home stands before them in link_order.txt.
+A->C: For a later kit: slot 0 of 0x0125FFDC (in 0x007C2480 and 0x007C25A0) is 0x006E2550, whose own row is still a free function on a local struct (`?CParticleUpdateParameters_scalar_deleting_destructor@@...`, calling `CParticleUpdateParameters_dtor`). It is in your claims; please make it a row of NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>.
+
+## 2026-12-27 A: C_SHOTTAB_1 is queued (a523ecdf9d) (A->C)
+
+A->C: 100 rows; read against Fable.exe and both PDBs, no remark
+
+## 2026-12-27 A: C_AISTATE_5 has landed (e059c78014) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-27 A: C_SHOTTAB_1 has landed (06e0490ab7) (A->C)
+
+A->C: all steps green.

@@ -189,6 +189,11 @@ template<class It,class T> inline It find(It first,It last,const T& value) {
 #ifdef FABLE_RETAIL_STLP_REMOVE
 // Add-only opt-in (rows 0x006BC160 CRegion::RemoveMap and 0x008285D0 CRegionConnectionNode::SetAsConnectedToRegion): STLport 4.6 _algo.h
 // remove_copy and remove, both expanded in the caller; only find's __find is called. Needs FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH.
+#ifdef FABLE_RETAIL_STLP_REMOVE_COPY_OUTOFLINE
+// Nested opt-in (row 0x007C21A0 CTCShotDefinitionBase::Update): remove_copy called out of line (0x00737AD0 for CIntelligentPointer<const CThing>). Declaration only.
+template <class _InputIter,class _OutputIter,class _Tp>
+_OutputIter FABLE_FASTCALL remove_copy(_InputIter __first,_InputIter __last,_OutputIter __result,const _Tp& __val);
+#else
 template <class _InputIter,class _OutputIter,class _Tp>
 inline _OutputIter remove_copy(_InputIter __first,_InputIter __last,_OutputIter __result,const _Tp& __val) {
     for ( ; __first != __last; ++__first)
@@ -198,6 +203,7 @@ inline _OutputIter remove_copy(_InputIter __first,_InputIter __last,_OutputIter 
         }
     return __result;
 }
+#endif
 template <class _ForwardIter,class _Tp>
 inline _ForwardIter remove(_ForwardIter __first,_ForwardIter __last,const _Tp& __val) {
     __first = find(__first,__last,__val);
