@@ -6078,3 +6078,5 @@ date	account	item	kind	status	note
 2026-12-27	C	00eeee40,00d33280	naming	claimed	B2/D1: 0x00EEEE40 in C_SPAWNEDPROC_1 as an includer of a changed file; 0x00D33280 later, its copy of ??_GCIsThingAlive
 2026-12-27	C	00887b00	naming	claimed	C_OPENTAB_5 with C_OPENTAB_6 in it (CB1): one file with 0x00886430 and 0x00887A30
 2026-12-27	C	00cdbf70,00ddd030,00e3e720,00e68b20,00f045e0,00f14770,00f280a0,00f28810,00f2d6e0,00f33b90,00f33d00,00f33d20,00f33d40,00f33d70,00f342b0,00f34bf0,00f353f0	naming	done	C_SCRIPTHANDLE_3 landed (bd5d2b391f)
+2026-12-27	C	0089f9e0,0089f910,00890250,00896e60,0089dff0,008913c0	naming	claimed	C_GSITAB_1 (CB1): taken from ED1 by A's rule of 2026-12-27; ED1's planned calls go into the rows
+2026-12-27	C	0089fbb0,008985a0,0089df10,006e7180,rebuild/include/engine/CGameScriptInterfaceBase.h	naming	claimed	C_GSITAB_1 (CB1): the class table 0x01260F0C of CGameScriptInterface, 918 slots
