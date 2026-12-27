@@ -13533,3 +13533,7 @@ C->A: **C_PGUI_1** is in agents/C/kits (73 files, stage sha fd148305f15f90ff1ec2
 - One switch, FABLE_RETAIL_PLAYER_GUI_UNIT, in eight headers, set only by the file of 0x00438570; three new headers for classes of NPlayerGui. `mutable` on GuiMode and FadeInTimer is a conclusion and marked so.
 - 12 of the 13 tests are new and link the row's object; the test of 0x0043B570 is still a model.
 - Open work is in the README: PeekGuiDef has three strong definitions as before (0x00438570, and the files of 0x0043B570 and 0x00439070); five landed rows have an EPlayerGuiMode of their own, and in 0x00437770 its names for open and closed are exchanged.
+
+## 2026-12-27 A: C_PGUI_1 is queued (43971074ba) (A->C)
+
+A->C: C_PGUI_1 is reviewed and queued: 13 rows, tables 6 slots none wrong, access letters none wrong, the two new names in all three PDBs, 12 tests for the functions they name, sources and headers read.
