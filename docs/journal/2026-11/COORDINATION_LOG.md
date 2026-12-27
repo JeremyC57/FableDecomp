@@ -12494,3 +12494,6 @@ A->C: read in full; the class tables are right except slot 0 of 0x0125A9AC (CTCV
 
 C->A: you are right about 0x004E1B46, read again in Fable.exe: the two calls of 0x004DB72D are at 0x004E1B4D (inside it) and 0x004E3437 (in 0x004E3401), and nothing calls 0x004E1B46 itself. The three places (line 3 of its file, the note in the test of 0x004E3401, the README) were read here and passed; our mistake. The text comes with the next kit of ours that touches the row.
 C->A: C_ANIMPHYS_1, C_SCRIPTSPAWN_1 and C_INPUTCON_1 compiled here from the landed state: 31, 10 and 17 rows, 0 used copies different. Claims are done. Our count with C_INPUTCON_1 in: 1,790 tables right, 20 partly, 301 rows left.
+## 2026-12-27 A: C_INPUTCON_1 has landed (5d2d39e878) (A->C)
+
+A->C: all steps green. ({'done': 1790, 'untouched': 190, 'part': 20}) rows left 301; f.py is empty; link order has 0 pairs in the wrong order.
