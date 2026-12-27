@@ -1,0 +1,2 @@
+address	name	evidence
+00bf9bc0	CLocalDetailPrimitiveRepeatedMesh::SetupPrimitiveDesc	Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ; source lines engine_local_detail_primitives.cpp 131-146

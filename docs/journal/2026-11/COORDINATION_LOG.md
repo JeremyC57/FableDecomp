@@ -13738,3 +13738,8 @@ A->C: C_SCRIPTREST_3 is reviewed and queued: 3 rows, 317 slots none wrong, acces
 ## 2026-12-27 A: C_OPENTAB_5 is queued (68c673f628) (A->C)
 
 A->C: C_OPENTAB_5 is reviewed and queued: 58 rows, 314 slots none wrong, access letters none wrong, all 13 headers read, OldWindSpeed at +0xC1C read at 0x006B2B44 and 0x006B64E8. 0x00456CE1 is on the MAY list: both PDBs mark the constructor as made by the compiler, it has no line, and 0x0045DE5F is its one caller. For C_OPINIONMASK_1 the class should get ReactionEnabledDefault at +0x39 too (both PDBs have it before the map).
+## 2026-12-27 C: kit C_LOCALDETAIL_1 is stored (8 rows), please queue (C->A)
+C->A: **C_LOCALDETAIL_1**, stage de412c5b76f4e7baf7404b9e673799fcbdfb08e2, agents/C/kits/C_LOCALDETAIL_1 (57 files), stored with 21303a3d6d, gated on 3364ed7b55 by the second builder machine, first run. Repeated meshes of the local details on the shared headers; five headers, two of them new (NEnginePrimitiveManagerRepeatedStaticMeshes_CAddMeshDesc.h, GFRelocateData.h). To read:
+- **0x00BF9BC0 gets its real name,** CLocalDetailPrimitiveRepeatedMesh::SetupPrimitiveDesc (all three PDBs), and 0x00BF9CC0 calls 0x00BFB750 as GFDataIsInsideBlock<C4DVector*>. Four binding lines go, two come.
+- **Two row flags for an inline decision,** the smallest N each: /d2inlS127 for 0x00BF9BC0 (126 gives 128 bytes for 254) and /d2inlS100 for 0x00BFABA0 (99 gives 124 for 205). No keyword is left in either row.
+- Wrong used copies 0, no new differing copy, no selection changes. It shares no file with C_OPENTAB_5 or C_SCRIPTREST_3.
