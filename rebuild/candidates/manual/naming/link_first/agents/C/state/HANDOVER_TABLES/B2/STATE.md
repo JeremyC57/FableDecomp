@@ -76,13 +76,13 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, stored by C (da66820e33), A lands it. 0082cfd0 (new row, draft kept by D2) and 00778de0 (new row, not begun) wait for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before |
 | C_ACTPTR_3 | D2 | passed at 9ce61d1951, stored by C (6c8fecf60c), A lands it |
-| C_APPEAR_1 | D2 | 25 rows agreed by C, 0071ee70 is the 26th (yes from C; name in FableWin and Ego_d); CMultiStaticMeshDef.h comes unchanged from C_OPENTAB_2 (must be in the base); 007a6650 is on the MAY list, its rename needs a line in RENAMED.tsv; build on a base with the landing of C_OPENTAB_2 |
-| single engine rows | D1 | ONE kit agreed by C: 009e99c0 00b0f310 007876d0 00850410 00900241 004d483f 004d486f, three headers, scaffolding helper in 007876d0 (and 004d483f if needed); 004d483f is on the MAY list, may be built. Then 00415e50, then second ideas for 00ef6f40 00ef6fe0 00ef7060 and 00efeb60 00ef3f00 |
+| C_APPEAR_1 | D2 | 26 rows agreed by C (0071ee70 joined), C_OPENTAB_2 and the MAY line are in; waits at the build lock behind C_ACTPTR_1 |
+| C_ENGCLASS_1 | D1 | seven rows agreed by C: 009e99c0 00b0f310 007876d0 00850410 00900241 004d483f 004d486f; checks before the build are repeated after 00b0f310 became an explicit instantiation. Then 00415e50, then second ideas for 00ef6f40 00ef6fe0 00ef7060 and 00efeb60 00ef3f00 |
 | later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first); 00778de0 (CTCDNavigationSeed::Create by FableWin's list; no row yet?) with 007e8870, both to C for the claim first |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
 | C_COMBATACT_1 | D2 | LANDED (3ccba952da), 28 rows |
-| C_ACTPTR_1 | D2 | agreed by C as ONE kit with C_ACTBASE_1: 83 rows (0071a550 stood in both lists), because ~CActionBase leaves 0099a300 only with all its binders; two binding lines go with it, A removes two fold_list lines after landing. PK_DEBT lines and link-order pairs are NOT needed: the 23-byte constructor came from a novtable in CTCScriptedControl.h line 90; one more condition there cures it (agreed by C 27 Dec 18:58). After C_ACTPTR_2 and _3. NTCScriptedControl_CActionTalkBase.h is also changed by CB1 (C_GSITAB_1): whoever is stored second merges |
+| C_ACTPTR_1 | D2 | 83 rows (with C_ACTBASE_1), building since 27 Dec 19:27 at 7fd543415a; one condition in CTCScriptedControl.h line 90 (yes from C); two binding lines at 0099a300 go with it, A removes two fold_list lines after landing. NTCScriptedControl_CActionTalkBase.h is also changed by CB1 (C_GSITAB_1): whoever is stored second merges |
 | C_ACTBASE_1 | D2 | joined with C_ACTPTR_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
