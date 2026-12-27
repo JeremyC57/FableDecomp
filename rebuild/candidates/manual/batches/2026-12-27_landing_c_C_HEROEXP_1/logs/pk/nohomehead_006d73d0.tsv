@@ -1,0 +1,12 @@
+??$find_if@V?$reverse_iterator@PBJ@std@@VCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@@std@@YA?AV?$reverse_iterator@PBJ@0@V10@0VCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@@Z
+??0?$reverse_iterator@PBJ@std@@QAE@ABV01@@Z
+??0?$reverse_iterator@PBJ@std@@QAE@PBJ@Z
+??0CPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@QAE@M@Z
+??D?$reverse_iterator@PBJ@std@@QBEABJXZ
+??E?$reverse_iterator@PBJ@std@@QAEAAV01@XZ
+??Gstd@@YAHABV?$reverse_iterator@PBJ@0@0@Z
+??RCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@QBE_NJ@Z
+?begin@?$vector@J@std@@QBEPBJXZ
+?end@?$vector@J@std@@QBEPBJXZ
+?rbegin@?$vector@J@std@@QBE?AV?$reverse_iterator@PBJ@2@XZ
+?rend@?$vector@J@std@@QBE?AV?$reverse_iterator@PBJ@2@XZ

@@ -10,7 +10,11 @@ public:
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_HERO_RANGED_ATTACKS;}
  virtual ETCInterfaceType GetInterfaceType() const;
  static CTCBase * FABLE_FASTCALL Alloc(CThing & p0);
+#ifdef FABLE_RETAIL_CTCHERORANGEDATTACKS_CLASSTYPENAME   // opt-in (rows 0x004D4A30, 0x0078AF50): retail expands it in the class-name virtual; its copy is 0x004D4A30
+ static CCharString FABLE_FASTCALL StatGetClassTypeName(){return CCharString("CTCHeroRangedAttacks",-1);}
+#else
  static CCharString FABLE_FASTCALL StatGetClassTypeName();
+#endif
  virtual CCharString GetClassTypeName() const;
  CTCHeroRangedAttacks(const CTCHeroRangedAttacks & p0);
  CTCHeroRangedAttacks(CThing & p0);
@@ -29,8 +33,13 @@ public:
  void ResetProjectileWeaponMode();
  void SetBowDrawbackSoundID(unsigned long p0);
  bool IsAimingRangedWeapon() const;
+#ifdef FABLE_RETAIL_CTCHERORANGEDATTACKS_STATE_INLINE   // opt-in (row 0x0068EB20): both PDBs; Fable.exe has no copy and reads +0x17 and +0x14 in place
+ bool IsLoadingRangedWeapon() const { return Loading; }
+ bool IsInProcessOfFiringRangedWeapon() const { return FireCycleInProgress; }
+#else
  bool IsLoadingRangedWeapon() const;
  bool IsInProcessOfFiringRangedWeapon() const;
+#endif
 #ifdef FABLE_RETAIL_PROJECTILE_PRESSURE_PASS28
  bool IsProjectileTargetingZLock() const { return GetProjectileTargetingZLockPressure() > 0.0f; }
 #else
@@ -82,7 +91,9 @@ private:
  unsigned long BowDrawbackSoundID;
  static float AccuracyOverride;
 public:
+#ifndef FABLE_RETAIL_CTCHERORANGEDATTACKS_IMPLICIT_DTOR   // opt-in (row 0x0078AFC0): the compiler writes the destructor
  virtual ~CTCHeroRangedAttacks();
+#endif
  CTCHeroRangedAttacks & operator=(const CTCHeroRangedAttacks & p0);
 };
 FABLE_STATIC_ASSERT_AT(74, sizeof(CTCHeroRangedAttacks)==76);

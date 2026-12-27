@@ -1,0 +1,24 @@
+# leaf ?Initialise@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDefClassReference@@QAE@PAVCDefClassBase@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefClassReference@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefClassReference@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?insert@?$map@PAXMU?$less@PAX@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@_N@2@ABU?$pair@QAXM@2@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@QAXM@std@@QAE@ABQAXABM@Z
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQ	EQ	0048c5a0	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPAVCHeroCombatDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPAVCWeaponDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NEQ	NEQ	005812ae	b	pickany	54	49	n	n	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetCreature@CCreatureActionBase@@QBEPAVCThingCreatureBase@@XZ
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCHaste@@@CThing@@QAE_NPAPAVCTCHaste@@J@Z

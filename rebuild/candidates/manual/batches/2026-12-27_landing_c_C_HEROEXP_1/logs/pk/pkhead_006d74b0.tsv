@@ -1,0 +1,7 @@
+# leaf ?GetNextFlourishLevel@CTCHeroExperience@@ABEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCHeroExperienceDef@@@@QBEPAVCHeroExperienceDef@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCHeroCombatDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1?$CDefPointer@VCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCHeroCombatDef@@@@QBEPAVCHeroCombatDef@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetHeroCombatDef@CTCHeroExperience@@QBE?AV?$CDefPointer@VCHeroCombatDef@@@@XZ

@@ -232639,7 +232639,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007475c0'
-        Module = 'CTCHearabilityManager'
+        Module = 'CTCStealth'
         Source = '00/74/CTCHearabilityManager_GetSoundRadiusWithModifiers_007475c0.cpp'
         TestSource = '00/74/CTCHearabilityManager_GetSoundRadiusWithModifiers_007475c0_test.cpp'
         PassPattern = '007475c0_TEST PASS'

@@ -1,0 +1,6 @@
+# leaf ?OnCreate@CTCHeroRangedAttacks@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefObject@@QAEXXZ
+NEQ	NEQ	0048c5a0	b,c	pickany	25	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEAAV0@ABV0@@Z

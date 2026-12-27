@@ -1,26 +1,29 @@
-#include <cstdio>
+// Behaviour test for 0x006D6770 CTCHeroExperience::GetTrainableStatMaxLevel: links the row object. Tracks with six levels, one level and none.
+// No class body is defined here: the function is reached through an extern "C" __fastcall name mapped by /alternatename (ecx = this, edx unused, the
+//   arguments popped by the callee: the __thiscall frame); the offsets are those of Fable.exe.
+#include <stdio.h>
+#include <string.h>
 
-// Model of CTCHeroExperience::GetTrainableStatMaxLevel @ 0x006D6770: max(levels in the stat's ability track - 1, 0).
-class CAbilityTrackLevelDef { public: long ExperienceCost; long AbilityUnlocked; long Description; };
-class CAbilityTrackDef { public: long ExperienceStat; CAbilityTrackLevelDef* first; CAbilityTrackLevelDef* last; };
-class CHeroStatsDef { public: CAbilityTrackDef* StatLevels; };
-class CTCHeroExperience { public:
-    CHeroStatsDef* PHeroStatsDef;
-    long GetTrainableStatMaxLevel(long stat) const
-    {
-        const CAbilityTrackDef& track = PHeroStatsDef->StatLevels[stat];
-        long maxLevel = (long)(track.last - track.first) - 1;
-        if (maxLevel < 0) maxLevel = 0;
-        return maxLevel;
-    }
-};
+extern "C" long __fastcall row(void* self, int edx_unused, long stat);
+#pragma comment(linker, "/alternatename:@row@12=?GetTrainableStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z")
 
-int main()
+static void W32(void* base, int off, long v) { memcpy((char*)base + off, &v, 4); }
+static void WP(void* base, int off, void* p) { memcpy((char*)base + off, &p, 4); }
+static long R32(void* base, int off) { long v; memcpy(&v, (char*)base + off, 4); return v; }
+
+int main(void)
 {
-    CAbilityTrackLevelDef levels[4];
-    CAbilityTrackDef tracks[2]; tracks[0].first = levels; tracks[0].last = levels + 4; tracks[1].first = levels; tracks[1].last = levels;
-    CHeroStatsDef def; def.StatLevels = tracks; CTCHeroExperience e; e.PHeroStatsDef = &def;
-    if (e.GetTrainableStatMaxLevel(0) != 3 || e.GetTrainableStatMaxLevel(1) != 0) { std::printf("006d6770_TEST FAIL\n"); return 1; }
-    std::printf("006d6770_TEST PASS\n");
+    int bad = 0;
+    long self[24], def[80]; char tracks[3][80], levels[6 * 72];
+    memset(self, 0, sizeof(self)); memset(def, 0, sizeof(def)); memset(tracks, 0, sizeof(tracks)); memset(levels, 0, sizeof(levels));
+    WP(self, 0x5c, def); WP(def, 0xfc, tracks[0]); WP(def, 0x100, tracks[0] + sizeof(tracks));     // PHeroStatsDef, StatLevels
+    WP(tracks[0], 0x40, levels); WP(tracks[0], 0x44, levels + 6 * 72);                             // Abilities
+    WP(tracks[1], 0x40, levels); WP(tracks[1], 0x44, levels + 72);
+    WP(tracks[2], 0x40, levels); WP(tracks[2], 0x44, levels);
+    if (row(self, 0, 0) != 5) bad = 1;
+    if (row(self, 0, 1) != 0) bad = 2;
+    if (row(self, 0, 2) != 0) bad = 3;                       // no level: not -1
+    if (bad) { printf("006d6770_TEST FAIL %d\n", bad); return 1; }
+    printf("006d6770_TEST PASS\n");
     return 0;
 }

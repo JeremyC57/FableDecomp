@@ -1,0 +1,17 @@
+# leaf ?GetCostToUpgradeTrainableStat@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CRetailVector@VCAbilityTrackLevelDef@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@J@@QBEAAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@VCAbilityTrackLevelDef@@@@QBEAAVCAbilityTrackLevelDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@VCAbilityTrackDef@@@@QBEAAVCAbilityTrackDef@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@J@@QAE@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@VCAbilityTrackLevelDef@@@@QAE@PAVCAbilityTrackLevelDef@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@VCAbilityTrackDef@@@@QAE@PAVCAbilityTrackDef@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Begin@?$CRetailVector@J@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Begin@?$CRetailVector@VCAbilityTrackLevelDef@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Begin@?$CRetailVector@VCAbilityTrackDef@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@J@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??Hiterator@?$CRetailVector@VCAbilityTrackLevelDef@@@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??Hiterator@?$CRetailVector@VCAbilityTrackDef@@@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QBEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CRetailVector@VCAbilityTrackLevelDef@@@@QBEAAVCAbilityTrackLevelDef@@K@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CRetailVector@VCAbilityTrackDef@@@@QBEAAVCAbilityTrackDef@@K@Z

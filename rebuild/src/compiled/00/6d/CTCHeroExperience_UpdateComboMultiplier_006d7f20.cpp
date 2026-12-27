@@ -1,116 +1,80 @@
-// CTCHeroExperience::UpdateComboMultiplier(bool) -- after a combo-multiplier change: re-enables the melee flourish on a rise, records the best multiplier, reports it to the scoreboard and plays the lock / increase / running-hits sound
+// CTCHeroExperience::UpdateComboMultiplier(bool) -- the multiplier has changed: flourish, best multiplier, scoreboard, and the sound for a locked or a higher multiplier
 // Leaf: ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z
-// Name (2026-12-24): 0x006D7640 is the anonymous-namespace PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) of both PDBs; the map type comes from stlport/fable_map.h.
-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7F20, 435 bytes (+ int3 padding), `ret 4` (the bool parameter is unused;
-// its slot homes the interface-lookup keys).
-// Callees: __ftol2 0x00BFEA70, CVectorMap::LowerBound 0x0040F020 (inline lookups CTCCombat 0x30, CTCHeroStats 4,
-// CTCHeroOnlineScoreboard 0x10D), CTCCombat::SetMeleeFlourishValid 0x00733E10, UpdateScoreForActivity 0x0055F3B0,
-// CTCHeroExperience::GetExperienceFallbackMultiplierForMultiplier 0x006D73D0, the __fastcall PlayCombatMultiplierSound
-// (CThing&, const map<long,CDefString>&, long) 0x006D7640, and 0x006D63A0 (a `long () const` member computing a count from
-// the multiplier param; PDB name not pinned, modelled as GetRunningNumHits from the RunningHitsIncrease sound it feeds).
-// Shape: the current and last pickup multipliers are the inline GetExperiencePickupMultiplierForParam over the two params
-// (VC7.1 CSEs the shared `1 / PerUnitComboMultiplier` reciprocal: `fld 1.0 ; fdiv [def+64h]`); the multiplier is kept in a
-// frame word for the scoreboard fild. The fallback comparison uses the inline GetExperienceFallbackMultiplier (the pickup
-// multiplier recomputed after the calls); the three sounds are an if / else-if / else chain with the call in every arm.
-// Model: CTCHeroExperience in its retail layout (12-byte STLport vectors, 4-byte lists; engine/CTCHeroExperience.h has the
-// Ego_r.pdb debug-STL offsets), as in the landed 0x006D64B0. CTCHeroStats::MaximumMultiplier is +0x98 (PDB +0xA0, retail
-// CTCHeroStats sits 8 below the PDB as in the landed 0x0057B327).
-// Layout (supersedes any local-model note above): engine/CTCHeroStats.h now has the retail STLport 4.6 offsets, so the data
-//   members come from the shared header; the class below keeps only the declarations this body needs.
-#define CTCHeroStats CTCHeroStatsDonor
-#include "engine/CTCHeroStats.h"
-#undef CTCHeroStats
-struct CTCBaseComponent;
-
-class CTCBase;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006D7F20, 435 bytes, thiscall, `ret 4`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Calls: CTCCombat::SetMeleeFlourishValid 0x00733E10, CTCHeroOnlineScoreboard::UpdateScoreForActivity 0x0055F3B0, GetExperienceFallbackMultiplierForMultiplier 0x006D73D0 (twice),
+//   PlayCombatMultiplierSound 0x006D7640 (anonymous namespace), GetRunningNumHits 0x006D63A0, CVectorMap::lower_bound 0x0040F020, __ftol2. The argument is not used.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CATTACKHISTORYCOMBO
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_PICKUP_MULTIPLIER
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER_INLINE
+#define FABLE_RETAIL_CHEROEXPERIENCEDEF_TRANSFER
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_COMBODECREASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
+#define FABLE_RETAIL_CCOMBATABILITY
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_STLP_MULTIMAP_CONSTFIND
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CHeroExperienceDef.h"
+#include "engine/CTCHeroExperience.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCCombat { public: void SetMeleeFlourishValid(bool valid); };   // 0x00733E10
-class CTCHeroStats : public CTCHeroStatsDonor {
- public:
-};
-class CTCHeroOnlineScoreboard { public: enum EOnlineScoreboardActivity { };   /* NF35: nested enum, Ego_r + FableWin ?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z */
-    void UpdateScoreForActivity(EOnlineScoreboardActivity activity, float score, bool onlyIfBetter); };   // 0x0055F3B0
-
-class CDefString;
-#include "stlport/fable_map.h"
-typedef std::map<long, CDefString> CComboMultiplierSounds;   // 0xC bytes
-
-class CHeroExperienceDef { public:
-    unsigned char _base[0x64];
-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
-    CComboMultiplierSounds ComboMultiplierIncrease;         // +0x6c
-    CComboMultiplierSounds ComboMultiplierLock;             // +0x78
-    CComboMultiplierSounds ComboMultiplierLost;             // +0x84
-    CComboMultiplierSounds ComboMultiplierRunningHitsIncrease;  // +0x90
-};
+#include "engine/ECombatAbilityDataType.h"
+#include "engine/ECombatAbilityInterfaceType.h"
+#include "engine/EWeaponClass.h"
+#include "engine/CHitParameters.h"
+#include "engine/CTCCombat.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
 
 namespace {
-void __fastcall PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
+void FABLE_FASTCALL PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
 }
-
-class CTCHeroExperience {
-public:
-    virtual void v00();
-    CThing* ParentThing;                                    // +0x04
-    bool ToBeRemoved;                                       // +0x08
-    bool IsInGlobalUpdateTCs;                               // +0x09
-    long FishingLevel;                                      // +0x0c
-    long TotalExperiencePoints;                             // +0x10
-    long ExperiencePointsAvailableToSpend;                  // +0x14
-    long* StatExperiencePoints[3];                          // +0x18
-    long* TrainableStatLevels[3];                           // +0x24
-    float ExperienceMultiplierParam;                        // +0x30
-    float LastExperienceMultiplierParam;                    // +0x34
-    long ExperienceAttenuationTimer;                        // +0x38
-    bool AbleToGainExperience;                              // +0x3c
-    void* Pickups;                                          // +0x40
-    long* ExperienceSpentOnStats[3];                        // +0x44
-    void* AttackHistory;                                    // +0x50
-    CHeroExperienceDef* PDef;                               // +0x54
-
-    long GetExperiencePickupMultiplierForParam(float param) const
-    {
-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
-        if (multiplier < 1)
-            multiplier = 1;
-        return multiplier;
-    }
-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
-    long GetLastExperiencePickupMultiplier() const { return GetExperiencePickupMultiplierForParam(LastExperienceMultiplierParam); }
-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
-    long GetExperienceFallbackMultiplier() const { return GetExperienceFallbackMultiplierForMultiplier(GetExperiencePickUpMultiplier()); }
-    long GetRunningNumHits() const;                         // 0x006D63A0
-    private: void UpdateComboMultiplier(bool); public:
-};
 
 void CTCHeroExperience::UpdateComboMultiplier(bool)
 {
     long multiplier = GetExperiencePickUpMultiplier();
-    long lastMultiplier = GetLastExperiencePickupMultiplier();
-    if (multiplier > lastMultiplier) {
+    long last_multiplier = GetLastExperiencePickupMultiplier();
+    if (multiplier > last_multiplier) {
         CTCCombat* combat;
-        ParentThing->GetTC(TCI_COMBAT, &combat);
+        GetParentThing().GetTC(TCI_COMBAT, &combat);
         combat->SetMeleeFlourishValid(true);
     }
     CTCHeroStats* stats;
-    if (ParentThing->GetTC(TCI_HERO_STATS, &stats)) {
+    if (GetParentThing().GetTC(TCI_HERO_STATS, &stats)) {
         if (multiplier > stats->MaximumMultiplier)
             stats->MaximumMultiplier = multiplier;
     }
     CTCHeroOnlineScoreboard* scoreboard;
-    ParentThing->GetTC(TCI_HERO_ONLINE_SCOREBOARD, &scoreboard);
-    scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)2, (float)multiplier, false);
-    long fallback = GetExperienceFallbackMultiplier();
-    if (fallback > GetExperienceFallbackMultiplierForMultiplier(lastMultiplier))
-        PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierLock, fallback);
-    else if (multiplier > lastMultiplier)
-        PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierIncrease, multiplier);
-    else
-        PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierRunningHitsIncrease, GetRunningNumHits());
+    GetParentThing().GetTC(TCI_HERO_ONLINE_SCOREBOARD, &scoreboard);
+    scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)2, (float)multiplier, false);   // OSA_MULTIPLIER
+    long fallback_multiplier = GetExperienceFallbackMultiplier();
+    if (fallback_multiplier > GetExperienceFallbackMultiplierForMultiplier(last_multiplier))
+        PlayCombatMultiplierSound(GetParentThing(), PDef->ComboMultiplierLock, fallback_multiplier);
+    else if (multiplier > last_multiplier)
+        PlayCombatMultiplierSound(GetParentThing(), PDef->ComboMultiplierIncrease, multiplier);
+    else {
+        const long num_hits = GetRunningNumHits();
+        PlayCombatMultiplierSound(GetParentThing(), PDef->ComboMultiplierRunningHitsIncrease, num_hits);
+    }
 }

@@ -1,0 +1,7 @@
+??4?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEAAV0@ABV0@@Z
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetTypeFlags@CThing@@QBEKXZ
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ

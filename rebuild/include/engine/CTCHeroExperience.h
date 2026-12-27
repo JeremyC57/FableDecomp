@@ -243,6 +243,12 @@ public:
     bool IsAbleToBreakDownDoors() const;                                 // 0x006D6370
 #endif
 public: virtual ETCInterfaceType GetInterfaceType() const;
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_CLASSTYPENAME   // opt-in (rows 0x004D2F96, 0x006DB520): retail expands it in the class-name virtual; its copy is 0x004D2F96
+public: static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCHeroExperience", -1); }
+#endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_ALLOC   // opt-in (row 0x004D2F79): both PDBs, public static; needs CTOR_IMPLICIT_DTOR for the constructor
+public: static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);             // 0x004D2F79
+#endif
 public: virtual CCharString GetClassTypeName() const;
 public: virtual void OnCreate();
 public: virtual void OnInitialActivate();
@@ -285,6 +291,44 @@ private:long FishingLevel,TotalExperiencePoints,ExperiencePointsAvailableToSpend
 private:long FishingLevel,TotalExperiencePoints,ExperiencePointsAvailableToSpend;std::vector<long> StatExperiencePoints;unsigned char TrainableStatLevels[12];float ExperienceMultiplierParam,LastExperienceMultiplierParam;long ExperienceAttenuationTimer;bool AbleToGainExperience;unsigned long Pickups;unsigned char ExperienceSpentOnStats[12];unsigned long AttackHistory;CDefPointer<const CHeroExperienceDef> PDef;CDefPointer<const CHeroCombatDef> PHeroCombatDef;CDefPointer<const CHeroStatsDef> PHeroStatsDef;
 #else
 private:long FishingLevel,TotalExperiencePoints,ExperiencePointsAvailableToSpend;unsigned char StatExperiencePoints[12],TrainableStatLevels[12];float ExperienceMultiplierParam,LastExperienceMultiplierParam;long ExperienceAttenuationTimer;bool AbleToGainExperience;unsigned long Pickups;unsigned char ExperienceSpentOnStats[12];unsigned long AttackHistory;CDefPointer<const CHeroExperienceDef> PDef;CDefPointer<const CHeroCombatDef> PHeroCombatDef;CDefPointer<const CHeroStatsDef> PHeroStatsDef;
+#endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_SETABLETOGAIN
+public:
+    // Opt-in (kit C_HEROEXP_1, row 0x00899060): both PDBs' ?SetAsAbleToGainExperience@CTCHeroExperience@@QAEX_N@Z, expanded there. No layout change.
+    void SetAsAbleToGainExperience(bool able) { AbleToGainExperience = able; }
+#endif
+#if defined(FABLE_RETAIL_CTCHEROEXPERIENCE_STRIKEWITHHITPARAMS) && !defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT)
+public:
+    // Opt-in (kit C_HEROEXP_1): both PDBs, public. Declaration only.
+    void AddSuccessfulStrikeWithHitParams(const CHitParameters& params); // 0x006D8D00
+#endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
+    // Opt-in (kit C_HEROEXP_1): members that the class has in both PDBs, with their access; each row defines its own. Declarations only, no layout change.
+public:
+    long GetRunningNumHits() const;                                      // 0x006D63A0
+    float GetSoundRadiusMultiplier() const;                              // 0x006D65E0
+    float GetVisibilityMultiplier() const;                               // 0x006D6620
+    void SetExperienceStatus(const std::vector<long>& status);           // 0x006D8B50
+private:
+    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+    long GetNextFlourishLevel() const;                                   // 0x006D74B0
+    long GetNextExperienceFallbackMultiplier() const;                    // 0x006D7430
+    long GetOnHitSoundIntensity() const;                                 // 0x006D86D0
+#endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER
+public:
+    // Opt-in (kit C_HEROEXP_1, rows 0x006D7DE0, 0x006D7E10, 0x006D7F20, 0x006D80E0 and 0x006D86D0; needs FABLE_RETAIL_CTCHEROEXPERIENCE_PICKUP_MULTIPLIER and _OUT_OF_LINE_MEMBERS): both are
+    // public in both PDBs. _INLINE gives the first its body, which Fable.exe expands in the other four. No layout change.
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER_INLINE
+    long GetExperienceFallbackMultiplier() const { return GetExperienceFallbackMultiplierForMultiplier(GetExperiencePickUpMultiplier()); }
+private:
+    float GetExperienceMultiplierParamForMultiplier(long multiplier) const { return (multiplier-1)*PDef->ExperienceMultiplierParamPerUnitComboMultiplier; }   // private in the PDB files; expanded in 0x006D80E0
+    long GetLastExperiencePickupMultiplier() const { return GetExperiencePickupMultiplierForParam(LastExperienceMultiplierParam); }   // private in the PDB files; expanded in 0x006D7F20
+public:
+#else
+    long GetExperienceFallbackMultiplier() const;                        // 0x006D7DE0
+#endif
+    long GetExperienceMultiplierFallbackIndex() const;                   // 0x006D7E10
 #endif
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_ONREGIONLOAD
 public:

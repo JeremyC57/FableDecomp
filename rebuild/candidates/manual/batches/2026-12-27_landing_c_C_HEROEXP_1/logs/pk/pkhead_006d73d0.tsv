@@ -1,0 +1,14 @@
+# leaf ?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPredIsFallbackMultiplierForMultiplier@?A0xba6cf513@@QAE@M@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??RCPredIsFallbackMultiplierForMultiplier@?A0xba6cf513@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$reverse_iterator@PBJ@std@@QBEABJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@J@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@J@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$reverse_iterator@PBJ@std@@QAE@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$reverse_iterator@PBJ@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??E?$reverse_iterator@PBJ@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??Gstd@@YAHABV?$reverse_iterator@PBJ@0@0@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?rbegin@?$vector@J@std@@QBE?AV?$reverse_iterator@PBJ@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?rend@?$vector@J@std@@QBE?AV?$reverse_iterator@PBJ@2@XZ
+EQ	EQ	006dabe0	a	pickany	488	488	y	y	??$__find_if@V?$reverse_iterator@PBJ@std@@VCPredIsFallbackMultiplierForMultiplier@?A0xba6cf513@@@std@@YI?AV?$reverse_iterator@PBJ@0@V10@0VCPredIsFallbackMultiplierForMultiplier@?A0xba6cf513@@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$find_if@V?$reverse_iterator@PBJ@std@@VCPredIsFallbackMultiplierForMultiplier@?A0xba6cf513@@@std@@YA?AV?$reverse_iterator@PBJ@0@V10@0VCPredIsFallbackMultiplierForMultiplier@?A0xba6cf513@@@Z

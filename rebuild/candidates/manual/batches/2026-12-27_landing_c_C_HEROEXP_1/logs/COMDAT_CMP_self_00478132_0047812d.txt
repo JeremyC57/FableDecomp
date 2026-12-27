@@ -1,0 +1,17 @@
+selection	2	2	same
+size	507	507	same
+value	0	0	same
+bytes	ddce511e410376d37495b830870ba2ee437acb8d	ddce511e410376d37495b830870ba2ee437acb8d	same
+relocs	11	11	same
+  reloc	+a	type 20	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+  reloc	+64	type 20	??4?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+100	type 20	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+112	type 20	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+124	type 20	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+196	type 20	??4?$vector@MV?$allocator@M@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+1a8	type 20	??4?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+1ba	type 20	??4?$vector@MV?$allocator@M@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+1cc	type 20	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+1de	type 20	??4?$vector@MV?$allocator@M@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+1f0	type 20	??4?$vector@MV?$allocator@M@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

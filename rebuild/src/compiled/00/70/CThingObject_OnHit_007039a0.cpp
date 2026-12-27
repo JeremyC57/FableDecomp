@@ -4,7 +4,8 @@
 //   door -> alarm + shopkeeper witness) and docks morality, else a "BARREL" def posts vandalism or incomprehension; a damageable object
 //   that is not a door the hitter cannot break down, nor a door of a village in limbo, gets a CTCWobble component.
 // Leaf: ?OnHit@CThingObject@@MAEXAAVCHitParameters@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007039A0, 1848 bytes (protected virtual, `ret 4`).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007039A0, 1848 bytes, thiscall, `ret 4`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 // Callees: CThingGameObject::OnHit 0x00839940, CBaseIntelligentPointer::GetPItem 0x00A01B50, CHitParameters::IsMeleeStrike 0x00868860,
 //   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 / const 0x004365B0, NThingShot::CTCShotDefinitionBase::OnHitByMelee
 //   (vtable slot 29, [eax+74h]), CTCVillageMember::GetPVillage 0x007EE540, CTCDoor::PostVandalismCrimeIfDestroyed 0x007305F0,
@@ -64,19 +65,12 @@
 #include "engine/CTCBuyableHouse.h"
 #include "engine/CTCShop.h"
 #include "engine/CTCVillage.h"
+#include "engine/CHeroStatsDef.h"
 #include "engine/CTCHeroStats.h"
 #include "engine/CTCHeroExperience.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CDefString.h"
 #include "engine/CTCHeroOpinionDeedLog.h"
-
-// CHeroStatsDef: no shared header; Ego_r.pdb MoralityChangeOnVandalism (PDB +0x100; retail +0xEC: four STLport vectors 4 bytes smaller
-// each; OnHit `mov eax,[edx+0ECh]`). Partial model.
-class CHeroStatsDef {
-    unsigned char _pad_0x00[0xec];
-public:
-    long MoralityChangeOnVandalism;                                     // +0xec
-};
 
 template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);       // 0x0040DCE0 <CThing*>, 0x005C05C0 <CThingCreatureBase*>
 
@@ -111,7 +105,7 @@ void CThingObject::OnHit(CHitParameters& params)
                         CTCShop* shop;
                         if (HasTC(TCI_DOOR) && PeekTC(TCI_OWNED_ENTITY, &owned) && owned->GetPOwner()
                             && owned->GetPOwner()->PeekTC(TCI_VILLAGE_MEMBER, &ownerMember) && ownerMember->GetPVillage()
-                            && owned->GetPOwner()->GetTC(&shop) && IS_THING_ALIVE(shop->GetShopKeeper())) {
+                            && owned->GetPOwner()->GetTC(TCI_SHOP, &shop) && IS_THING_ALIVE(shop->GetShopKeeper())) {
                             shop->SetAlarm(true);
                             log->PostDeed(OPINION_DEED_TYPE_CRIME_VANDALISM, GetPos(), this, (CThingAICreature*)shop->GetShopKeeper(), (EOpinionPostDeedType)0x13, true, false, 0, false, 0);
                         } else {

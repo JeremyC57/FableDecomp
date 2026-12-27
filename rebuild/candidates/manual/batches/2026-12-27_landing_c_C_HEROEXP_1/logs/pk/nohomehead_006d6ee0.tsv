@@ -1,0 +1,5 @@
+??4?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CDefObject@@QAEXXZ

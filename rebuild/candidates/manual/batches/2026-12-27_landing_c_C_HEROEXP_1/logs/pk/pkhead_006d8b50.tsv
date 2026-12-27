@@ -1,0 +1,7 @@
+# leaf ?SetExperienceStatus@CTCHeroExperience@@QAEXABU?$CRetailVector@J@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@J@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@J@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@J@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@J@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QAEAAJI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QBEABJI@Z

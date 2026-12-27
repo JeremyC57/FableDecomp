@@ -1,0 +1,7 @@
+??0?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@ABV0@@Z
+??C?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPHeroCombatDef@CTCHeroExperience@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ
+?IsNull@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBE_NXZ

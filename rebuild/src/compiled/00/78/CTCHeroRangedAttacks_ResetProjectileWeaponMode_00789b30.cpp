@@ -1,45 +1,29 @@
-// CTCHeroRangedAttacks::ResetProjectileWeaponMode() -- leave the projectile-weapon player mode (0x19) and reset the first-person zoom index; while a fire cycle is in progress, make sure the aiming mode 0x22 is on unless mode 0x22 or 0x2E is already active
-// Leaf: ResetProjectileWeaponMode
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00789B30, length 97 bytes (+15 int3 padding).
-// Callees: CThing::GetPlayer() @ 0x004C7A30 (four times), CPlayer::RemoveMode(EPlayerMode) @ 0x00634190, CPlayer::HasMode
-// (EPlayerMode) @ 0x00634160, CPlayer::AddMode(EPlayerMode, bool) @ 0x006345C0.
-// Shape: each call pushes its mode before the GetPlayer() object expression; the -1 store is scheduled between that push and
-// the GetPlayer call.
-// Layout: Ego_r.pdb CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h, same offsets in retail): FireCycleInProgress +0x14,
-// ProjectileWeaponFirstPersonZoomModeIndex +0x44.
-enum EPlayerMode { PLAYER_MODE_NONE };
-class CPlayer {
-public:
-    void RemoveMode(EPlayerMode mode);              // 0x00634190
-    bool HasMode(EPlayerMode mode) const;                 // 0x00634160
-    void AddMode(EPlayerMode mode, bool b);         // 0x006345C0
-};
+// CTCHeroRangedAttacks::ResetProjectileWeaponMode() -- leaves the first-person mode; a fire cycle that is in progress goes on in the third-person mode
+// Leaf: ?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00789B30, 97 bytes, thiscall, plain `ret`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Calls: CThing::GetPlayer 0x004C7A30, CPlayer::RemoveMode 0x00634190, HasMode 0x00634160, AddMode 0x006345C0.
+#define FABLE_RETAIL_FIRE_RANGED_WEAPON
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_PLAYER_REMOVEMODE
 #include "engine/CThing.h"
-class CThingCreatureBase;
-class CTCHeroRangedAttacks {
-public:
-    virtual ~CTCHeroRangedAttacks();
-    CThing*             ParentThing;                // +0x04
-    unsigned char       _pad08[0x4];
-    CThingCreatureBase* PParentCreature;            // +0x0c
-    void*               PHeroCombatDef;             // +0x10
-    bool                FireCycleInProgress;        // +0x14
-    bool                Aiming;                     // +0x15
-    bool                FireQueued;                 // +0x16
-    bool                Loading;                    // +0x17
-    unsigned char       _pad18[0x44 - 0x18];
-    long                ProjectileWeaponFirstPersonZoomModeIndex;   // +0x44
-    void ResetProjectileWeaponMode();
-};
+#include "engine/CPlayer.h"
+#include "engine/EPlayerMode.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCHeroRangedAttacks.h"
 
 void CTCHeroRangedAttacks::ResetProjectileWeaponMode()
 {
     ProjectileWeaponFirstPersonZoomModeIndex = -1;
-    ParentThing->GetPlayer().RemoveMode((EPlayerMode)0x19);
+    GetParentThing().GetPlayer().RemoveMode(PLAYER_MODE_USE_PROJECTILE_WEAPON);
     if (FireCycleInProgress) {
-        if (!ParentThing->GetPlayer().HasMode((EPlayerMode)0x22) &&
-            !ParentThing->GetPlayer().HasMode((EPlayerMode)0x2e))
-            ParentThing->GetPlayer().AddMode((EPlayerMode)0x22, false);
+        if (!GetParentThing().GetPlayer().HasMode(PLAYER_MODE_USE_PROJECTILE_WEAPON_THIRD_PERSON) && !GetParentThing().GetPlayer().HasMode(PLAYER_MODE_PC_PROJECTILE_WEAPON_THIRD_PERSON_AIMING))
+            GetParentThing().GetPlayer().AddMode(PLAYER_MODE_USE_PROJECTILE_WEAPON_THIRD_PERSON, false);
     }
 }

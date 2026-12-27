@@ -1,0 +1,18 @@
+# leaf ?GetCategoryTrainableStatIsIn@CTCHeroExperience@@QBE?AW4EHeroExperienceStatCategory@@W4EHeroTrainableStatType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetExperiencePointsAvailableToSpend@CTCHeroExperience@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEPBVCAbilityTrackLevelDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEPBVCAbilityTrackLevelDef@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEABVCAbilityTrackLevelDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEPBVCAbilityTrackDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z
+EQ	EQ	0040f220	b,c	pickany	12	12	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEABVCAbilityTrackDef@@I@Z
+EQ	EQ	006d6510	b,c	strong	13	13	n	n	?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
+EQ	EQ	006d6590	b,c	strong	40	40	n	n	?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z
+EQ	EQ	006d6770	b,c	strong	57	57	n	n	?GetTrainableStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z
+EQ	EQ	006d6f60	b,c	strong	59	59	n	n	?SpendExperience@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+EQ	EQ	006d6fa0	b,c	strong	220	220	n	n	?GetTrainableStatPossibleLevelUpAmount@CTCHeroExperience@@QAEJW4EHeroTrainableStatType@@AAM@Z

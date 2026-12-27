@@ -1,0 +1,6 @@
+# leaf ?GetAccuracyPercentageFromThingAtBuildUpTime@?A0xe992c83a@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+NEQ	NEQ	0048c5a0	b,c	pickany	20	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$min@M@std@@YAABMABM0@Z

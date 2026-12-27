@@ -1,0 +1,8 @@
+# leaf ?AddSuccessfulStrikeWithHitParams@CTCHeroExperience@@QAEXABVCHitParameters@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Rb_tree_iterator@W4EDamageAttribute@@M@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$_Rb_tree_iterator@W4EDamageAttribute@@M@std@@QBEPAU?$_Rb_tree_node@W4EDamageAttribute@@M@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@W4EDamageAttribute@@M@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NEQ	NEQ	004292c0	b,c	pickany	54	44	n	n	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@W4EDamageAttribute@@M@std@@QBE?AU?$_Rb_tree_iterator@W4EDamageAttribute@@M@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4EDamageAttribute@@M@std@@QBE?AU?$_Rb_tree_iterator@W4EDamageAttribute@@M@2@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??E?$_Rb_tree_iterator@W4EDamageAttribute@@M@std@@QAEAAU01@XZ

@@ -1,0 +1,14 @@
+# leaf ?GetSoundRadiusMultiplier@CTCHeroExperience@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@M@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@J@@QBEAAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@M@@QBEAAMXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@J@@QAE@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@M@@QAE@PAM@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Min@J@@YAABJABJ0@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Begin@?$CRetailVector@J@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Begin@?$CRetailVector@M@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@J@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@M@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QBEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@M@@QBEAAMK@Z
+EQ	EQ	006d6520	b	pickany	13	13	n	n	?GetTrainableStatLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z

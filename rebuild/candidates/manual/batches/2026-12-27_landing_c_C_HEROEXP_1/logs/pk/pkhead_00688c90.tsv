@@ -1,0 +1,9 @@
+# leaf ?AddToInterface@CInputProcessTargetLockCycleTargets@@UAE_NAAVCInputProcessManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefObject@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CHeroCombatDefHolder@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CHeroCombatDefHolder@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CHeroCombatDefHolder@@QAEAAU0@ABV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCHeroCombatDefHolder@@QBEPAVCHeroCombatDef@@XZ
+NEQ	NEQ	0048c5a0	b,c	pickany	35	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ

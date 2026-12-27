@@ -1,0 +1,10 @@
+??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z
+??A?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEABVCAbilityTrackDef@@I@Z
+??A?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEABVCAbilityTrackLevelDef@@I@Z
+??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+?Get@?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+?GetExperiencePointsAvailableToSpend@CTCHeroExperience@@QBEJXZ
+?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+?begin@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEPBVCAbilityTrackDef@@XZ
+?begin@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEPBVCAbilityTrackLevelDef@@XZ
+?end@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEPBVCAbilityTrackLevelDef@@XZ

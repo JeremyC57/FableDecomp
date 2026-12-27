@@ -1,0 +1,4 @@
+# leaf ?GetTrainableStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCAbilityTrackLevelDef@@@@QBEPAVCAbilityTrackLevelDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@VCAbilityTrackLevelDef@@@@QBEPAVCAbilityTrackLevelDef@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CRetailVector@VCAbilityTrackDef@@@@QBEAAVCAbilityTrackDef@@K@Z

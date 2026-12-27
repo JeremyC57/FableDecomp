@@ -1,0 +1,7 @@
+??0CHeroCombatDefHolder@@QAE@XZ
+??1CHeroCombatDefHolder@@QAE@XZ
+??4CHeroCombatDefHolder@@QAEAAU0@ABV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z
+??CCHeroCombatDefHolder@@QBEPAVCHeroCombatDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CDefObject@@QAEXXZ

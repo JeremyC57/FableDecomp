@@ -1,0 +1,5 @@
+??$GetInterface@VCTCHeroExperience@@@CThing@@QAE_NPAPAVCTCHeroExperience@@J@Z
+??$GetInterface@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@J@Z
+??$GetInterface@VCTCQuestCard@@@CThing@@QAE_NPAPAVCTCQuestCard@@J@Z
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

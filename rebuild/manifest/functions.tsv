@@ -19971,7 +19971,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00747480	UpdateViewability	CTCStealth	__thiscall	void	1	CTCStealth *	1	yes	accepted									
 00747530	OnCreate	CTCStealth	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00747560	StartSneaking	CTCStealth	__thiscall	void	1	CTCStealth *	1	yes	accepted									
-007475c0	GetSoundRadiusWithModifiers	CTCHearabilityManager	unknown	undefined	0		0	yes	accepted									
+007475c0	GetAudibilityMultiplier	CTCStealth	unknown	undefined	0		0	yes	accepted									
 00747660	GetVisibilityMultiplier	CTCStealth	__thiscall	float	1	CTCStealth *	1	yes	accepted									
 00747790	IsAvailableToPerformStealthAttack	CTCStealth	__thiscall	bool	2	CTCStealth *,CThing *	1	yes	accepted									
 00747820	CTCStealth	CTCStealth	__thiscall	undefined	2	CTCStealth *,CThing *	0	yes	accepted									

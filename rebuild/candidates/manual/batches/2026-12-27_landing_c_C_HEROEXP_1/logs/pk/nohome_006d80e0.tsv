@@ -1,0 +1,7 @@
+??$GFLimitLower@JH@@YIXAAJABH@Z
+??C?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?Get@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetExperienceMultiplierParamForMultiplier@CTCHeroExperience@@ABEMJ@Z
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ

@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/74/CTCStealth_UpdateHearability_007479b0_test.cpp: new local class Vec (no shared header)

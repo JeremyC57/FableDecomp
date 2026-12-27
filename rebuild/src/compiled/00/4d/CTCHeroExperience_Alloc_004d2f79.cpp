@@ -1,26 +1,18 @@
-#pragma optimize("s",on)
-// CTCHeroExperience::Alloc(CThing& thing) -- the registry factory: a new CTCHeroExperience for `thing` (operator new(0x60) 0x00BFEA1A, null-checked, then
-//   the constructor 0x006D7170), returned as its CTCBase
+// CTCHeroExperience::Alloc(CThing& thing) -- a new component for the thing
 // Leaf: ?Alloc@CTCHeroExperience@@SIPAVCTCBase@@AAVCThing@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2F79, oracle length 29 bytes.
-// Retail bytes:  push esi ; push 0x60 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCHeroExperience::CTCHeroExperience ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// Identity: Ego_r.pdb and FableWin.pdb ?Alloc@CTCHeroExperience@@SIPAVCTCBase@@AAVCThing@@@Z (public static __fastcall); the constructor is
-//   ??0CTCHeroExperience@@QAE@AAVCThing@@@Z (0x006D7170, landed). (Landed earlier as a generated free function CTCHeroExperience_Alloc(CThing*) returning CTCHeroExperience*;
-//   re-authored 2026-11-16 on the shared engine/CTCBase.h, same bytes: CTCBase is the first base, so the upcast needs no adjustment.)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D2F79, 29 bytes, __fastcall, plain `ret`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Calls: operator new 0x00BFEA1A, the constructor 0x006D7170.
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_CTOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_ALLOC
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCHeroExperience.h"
 
-class CTCHeroExperience : public CTCBase {
-public:
-    CTCHeroExperience(CThing& thing);                        // 0x006D7170
-    static CTCBase* __fastcall Alloc(CThing& thing);
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-private:
-    unsigned char Members[0x60 - 0xC];              // the class's own members (not modelled); sizeof(CTCHeroExperience) = 0x60
-};
-
-CTCBase* __fastcall CTCHeroExperience::Alloc(CThing& thing)
+#pragma optimize("s", on)
+CTCBase* FABLE_FASTCALL CTCHeroExperience::Alloc(CThing& thing)
 {
     return new CTCHeroExperience(thing);
 }

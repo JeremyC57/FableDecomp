@@ -1,0 +1,20 @@
+# leaf ?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@QAE@M@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??RCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$reverse_iterator@PBJ@std@@QBEABJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$reverse_iterator@PBJ@std@@QAE@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$reverse_iterator@PBJ@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??E?$reverse_iterator@PBJ@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?base@?$reverse_iterator@PBJ@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?rbegin@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$reverse_iterator@PBJ@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?rend@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$reverse_iterator@PBJ@2@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$?GPBJ@std@@YIHABV?$reverse_iterator@PBJ@0@0@Z
+EQ	EQ	006dabe0	a	pickany	488	488	y	y	??$__find_if@V?$reverse_iterator@PBJ@std@@VCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@@std@@YI?AV?$reverse_iterator@PBJ@0@V10@0VCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$find_if@V?$reverse_iterator@PBJ@std@@VCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@@std@@YI?AV?$reverse_iterator@PBJ@0@V10@0VCPredIsFallbackMultiplierForMultiplier@?A0x6ded78ad@@@Z
