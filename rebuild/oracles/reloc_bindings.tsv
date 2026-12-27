@@ -2822,7 +2822,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ?Override_00a555c0@CMulti_00a555c0@@UAEXXZ	00a555c0	00a55400
 ??_7CCachedFile@@6B@	012724d4	00a5b590
 ??_7CMemoryBlock@CSimpleMemoryPool@@6B@	0129d568	00a5c670
-??_7CMemoryBlock@@6B@	0129d568	00a5c7e0
 ?Reset@CSimpleMemoryPool@@QAEXXZ	00a5c790	00a5c7e0
 ?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z	00a5c890	00a5c910
 ??_7CShaderResource@@6B@	0129d580	00a5d800
@@ -48549,3 +48548,7 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCTCInventoryBase@NInventory@@UAEPAXI@Z	005c2d16	005c2d16
 ??_GCTCInventoryWeapons@@UAEPAXI@Z	005cc512	005cc512
 ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	005d9320
+?UpdateSize@CAnimationData@C3DAnimationInfo@@QAEXXZ	00a26290	00a26290
+?Sizeof@C3DAnimationInfo@@UBEKXZ	00a265b0	00a265b0
+??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z	00a5c670	00a5c670
+??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z	00a5c9b0	00a5c9b0

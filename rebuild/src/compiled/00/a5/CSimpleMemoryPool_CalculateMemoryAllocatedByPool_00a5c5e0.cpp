@@ -1,14 +1,4 @@
+// CSimpleMemoryPool::CalculateMemoryAllocatedByPool() const -- the sum of the block sizes
 // Leaf: ?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CSIMPLEMEMORYPOOL
-#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE_ENUM_PASS23
-#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
-#include "engine/CSimpleMemoryPool.h"
-
-unsigned long CSimpleMemoryPool::CalculateMemoryAllocatedByPool() const
-{
-    unsigned long total = 0;
-    for (const CMemoryBlock* block = FirstMemoryBlock; block; block = block->NextBlock)
-        total += block->BlockSize;
-    return total;
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5C5E0. The file of 0x00A5C570 holds the code: retail has all functions of the pool in one source file.
+#include "../src/compiled/00/a5/CSimpleMemoryPool_CSimpleMemoryPool_00a5c570.cpp"

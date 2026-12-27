@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00a5c5c0 ANY -> NODUPLICATES stated in TO_STRONG.tsv (CSimpleMemoryPool::SetCapacity, a member function that both PDBs mark as written, not compiler-generated. In Fable.exe it stands at 0x00A5C5C0 behind the constructor 0x00A5C570, between other member functions of the same source file. The kit has it once, outside the class, in the file of the constructor. The inline definition at HEAD came from two rows that each held their own copy.) ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+SELECTION_CHANGE summary: 18 rows measured, 17 unchanged, 1 changed, 0 not measured

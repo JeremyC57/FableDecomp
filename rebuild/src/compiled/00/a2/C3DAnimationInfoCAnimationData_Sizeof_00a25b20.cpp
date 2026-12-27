@@ -1,4 +1,6 @@
+// C3DAnimationInfo::CAnimationData::Sizeof() const -- bytes of the shared animation, the file data and every animation of the map
 // Leaf: ?Sizeof@CAnimationData@C3DAnimationInfo@@QBEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A25B20, 161 bytes. Name: Ego_r.pdb and FableWin.pdb.
 #define FABLE_RETAIL_C3DANIMATIONINFO
 #define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
 #define FABLE_RETAIL_C3DANIMATION2

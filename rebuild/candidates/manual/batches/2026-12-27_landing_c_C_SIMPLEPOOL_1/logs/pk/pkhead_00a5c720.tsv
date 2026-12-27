@@ -1,0 +1,4 @@
+# leaf ?FreeAll@CSimpleMemoryPool@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?AddFreeArea@CSimpleMemoryPool@@QAEXPAUCArea@@K@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?AddBlockArea@CSimpleMemoryPool@@QAEXPAUCMemoryBlock@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?DeleteBlocks@CSimpleMemoryPool@@QAEXXZ

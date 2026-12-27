@@ -1,0 +1,5 @@
+??0CIVCountedPointeeBase@@QAE@XZ
+??0CMemoryBlock@@QAE@PAXK@Z
+??_GCMemoryBlock@@UAEPAXI@Z
+?AddBlockArea@CSimpleMemoryPool@@QAEXPAUCMemoryBlock@@@Z
+?AddFreeArea@CSimpleMemoryPool@@QAEXPAUCArea@@K@Z

@@ -19023,13 +19023,13 @@ address	symbol	status	leaf_given
 00a5c510	??$fill_n@PAVC4DVector@@IV1@@std@@YIPAVC4DVector@@PAV1@IABV1@@Z	MATCH	??$fill_n@
 00a5c5c0	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	MATCH	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
 00a5c5e0	?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ	MATCH	?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ
-00a5c670	??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z	RELOCATION_MATCH	??0CMemoryBlock@
-00a5c720	?FreeAll@CSimpleMemoryPool@@QAEXXZ	MATCH	FreeAll
-00a5c790	?Reset@CSimpleMemoryPool_Methods@@QAEXXZ	MATCH	Reset
-00a5c7e0	?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z	RELOCATION_MATCH	SetMemoryPool
-00a5c850	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool_Methods@@QAEKXZ	MATCH	CalculateMemoryAllocatedByClient
+00a5c670	??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z	RELOCATION_MATCH	??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z
+00a5c720	?FreeAll@CSimpleMemoryPool@@QAEXXZ	MATCH	?FreeAll@CSimpleMemoryPool@@QAEXXZ
+00a5c790	?Reset@CSimpleMemoryPool@@QAEXXZ	MATCH	?Reset@CSimpleMemoryPool@@QAEXXZ
+00a5c7e0	?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z	RELOCATION_MATCH	?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z
+00a5c850	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ	MATCH	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ
 00a5c890	?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z	RELOCATION_MATCH	?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z
-00a5c910	?Allocate@CSimpleMemoryPool@@QAEPAXK@Z	RELOCATION_MATCH	Allocate
+00a5c910	?Allocate@CSimpleMemoryPool@@QAEPAXK@Z	RELOCATION_MATCH	?Allocate@CSimpleMemoryPool@@QAEPAXK@Z
 00a5cab0	?Transpose@CMatrix4x4Aligned@@QAEXXZ	MATCH	Transpose
 00a5cb00	?SetAllPolys@CLayer@@QAEXABU1@@Z	RELOCATION_MATCH	SetAllPolys
 00a5d4f0	?AddExclusiveObserver@CObservable@@QAEXPAX@Z	MATCH	AddExclusiveObserver
@@ -35582,3 +35582,6 @@ address	symbol	status	leaf_given
 005d9b70	?GetTutorialCategory@CTCInventoryItem@@SI?AW4ETutorialCategory@@J@Z	RELOCATION_MATCH	?GetTutorialCategory@CTCInventoryItem@@SI?AW4ETutorialCategory@@J@Z
 01229030	_$E2	RELOCATION_MATCH	_$E2
 01229060	_$E2	RELOCATION_MATCH	_$E2
+00a5c570	??0CSimpleMemoryPool@@QAE@KK@Z	RELOCATION_MATCH	??0CSimpleMemoryPool@@QAE@KK@Z
+00a5c600	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ	RELOCATION_MATCH	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ
+00a5c9b0	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z
