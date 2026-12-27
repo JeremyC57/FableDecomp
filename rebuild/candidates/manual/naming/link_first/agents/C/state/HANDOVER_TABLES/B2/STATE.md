@@ -80,7 +80,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
 | C_COMBATACT_1 | D2 | KIT_C_COMBATACT_1_GATES_PASS at cc78c03793, sha 714d9c7e7f, in `kits/C_COMBATACT_1`; C stores it, A lands it |
-| C_ACTPTR_1 | D2 | agreed by C as ONE kit of 84 rows (59 and the 25 of C_ACTBASE_1), because ~CActionBase leaves 0099a300 only with all its binders; two binding lines go with it, A removes two fold_list lines after landing. 13 PK_DEBT lines, emitter 00903710 (conditions: only .debug$F refers to the copy in the built objects, IDENTICAL to HEAD's 00903710, a note per row, the nine variants in the README); 13 pairs 00905360:ROW for order_link.py in the landing part. After C_ACTPTR_2 and _3 |
+| C_ACTPTR_1 | D2 | agreed by C as ONE kit with C_ACTBASE_1: 83 rows (0071a550 stood in both lists), because ~CActionBase leaves 0099a300 only with all its binders; two binding lines go with it, A removes two fold_list lines after landing. PK_DEBT lines and link-order pairs are NOT needed: the 23-byte constructor came from a novtable in CTCScriptedControl.h line 90; one more condition there cures it (asked C 27 Dec 18:58). After C_ACTPTR_2 and _3 |
 | C_ACTBASE_1 | D2 | joined with C_ACTPTR_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
