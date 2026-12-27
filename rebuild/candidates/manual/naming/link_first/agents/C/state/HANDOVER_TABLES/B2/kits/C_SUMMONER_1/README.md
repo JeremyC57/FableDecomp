@@ -1,6 +1,6 @@
 # C_SUMMONER_1: the three summoners of the hero souls scripts on the shared headers, with their whole class tables
 
-Account C kit, made on C's second machine. 3 rows, 3 new tests, one shared header with a declaration behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at d88b53eec3, gated at GATEDSHA.
+Account C kit, made on C's second machine. 3 rows, 3 new tests, one shared header with a declaration behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at d88b53eec3, gated at 5eb9a6a18c.
 
 **On top: what needs reading**
 
