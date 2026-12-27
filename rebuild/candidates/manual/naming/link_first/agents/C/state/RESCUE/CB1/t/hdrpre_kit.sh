@@ -3,7 +3,7 @@
 source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; K=${1:?}; X=$L/pm/hpk_$K; rm -rf "${X:?}"; mkdir -p $X/i
 python3 - $K $X <<'P'
 import os,sys,subprocess,re
-K,X=sys.argv[1:]; L=os.environ['L']; W=os.environ['W']; kits=open(f'{L}/k/{K}/base.lst').read().split() if os.path.exists(f'{L}/k/{K}/base.lst') else []
+K,X=sys.argv[1:]; L=os.environ["L"]; W=os.environ["W"]; b=f"{L}/k/{K}/base.lst"; kits=os.environ["BASEKITS"].split() if os.environ.get("BASEKITS") else open(b).read().split() if os.path.exists(b) else []   # BASEKITS="KIT..." in the environment goes before base.lst
 if kits: print('NOTE base kits',*kits,'are part of the text')
 for k in kits+[K]:
     t=open(f'{L}/k/{k}.patch',encoding='latin-1',newline='').read(); ps=re.split(r'(?m)^(?=diff --git )',t); ps=[p for p in ps if re.match(r'diff --git a/rebuild/include/',p)]
@@ -20,4 +20,4 @@ for k in kits+[K]:
         q=open(n).read().split()
         for h in q[1:]: d=f'{X}/t/rebuild/include/{h}'; os.makedirs(os.path.dirname(d),exist_ok=True); open(d,'wb').write(open(f'{q[0]}/{h}','rb').read())
 P
-cat $2 $(for b in $(cat $L/k/$K/base.lst 2>/dev/null); do echo $L/pm/pt_$b.lst; done) > $X/rows.lst; find $X/t -type f | wc -l; bash $L/t/hdrpre.sh $K $X/rows.lst $X/t/rebuild/include
+cat $2 $(for b in ${BASEKITS:-$(cat $L/k/$K/base.lst 2>/dev/null)}; do echo $L/pm/pt_$b.lst; done) > $X/rows.lst; find $X/t -type f | wc -l; bash $L/t/hdrpre.sh $K $X/rows.lst $X/t/rebuild/include

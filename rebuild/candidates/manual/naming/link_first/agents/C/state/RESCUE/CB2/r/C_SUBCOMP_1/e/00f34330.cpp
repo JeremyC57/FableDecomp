@@ -1,5 +1,5 @@
 // CPersistContext::TransferVectorOfSubComponents<CFeatDef>(const char* name, std::vector<CFeatDef>& value) -- persist a vector of CFeatDef sub-component defs: CRC-check the key, then by mode text load (through the transferable-vector wrapper) / binary load (count, resize, each element's Transfer) / binary save (count, each element) / reset pass (each element)
-// Leaf: ??$TransferVectorOfSubComponents@
+// Leaf: ??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00F34330, 400 bytes incl. the 5-entry switch table at 0x00F344AC (entry 1 is 0: no
 //   text-save arm), `ret 8`. PDB spelling by the Ego_r pattern of its siblings (??$TransferVectorOfSubComponents@VCArenaRoundDef@@@...):
 //   ??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z

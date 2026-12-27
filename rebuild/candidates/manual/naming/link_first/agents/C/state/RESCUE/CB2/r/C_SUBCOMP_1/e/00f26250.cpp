@@ -1,5 +1,5 @@
 // CPersistContext::TransferVectorOfSubComponents<CArenaCreatureDef>(const char* name, std::vector<CArenaCreatureDef>& value) -- persist a vector of CArenaCreatureDef sub-component defs: CRC-check the key, then by mode text load (through the transferable-vector wrapper) / binary load (count, resize, each element's Transfer) / binary save (count, each element) / reset pass (each element)
-// Leaf: ??$TransferVectorOfSubComponents@
+// Leaf: ??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00F26250, 380 bytes incl. the 5-entry switch table at 0x00F263B8 (entry 1 is 0: no
 //   text-save arm), `ret 8`. PDB (Ego_r): ??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z
 // Identity (proven): (1) the sole caller is CArenaWaveDef::Transfer 0x00F261F0 (landed), which passes the key "Creatures"

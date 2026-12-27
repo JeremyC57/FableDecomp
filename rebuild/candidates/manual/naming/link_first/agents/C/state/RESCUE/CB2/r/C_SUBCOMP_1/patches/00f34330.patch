@@ -1,7 +1,14 @@
 diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp
-index f3cee11..2ea0855 100644
+index f3cee11..802dc0d 100644
 --- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp
 +++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::TransferVectorOfSubComponents<CFeatDef>(const char* name, std::vector<CFeatDef>& value) -- persist a vector of CFeatDef sub-component defs: CRC-check the key, then by mode text load (through the transferable-vector wrapper) / binary load (count, resize, each element's Transfer) / binary save (count, each element) / reset pass (each element)
+-// Leaf: ??$TransferVectorOfSubComponents@
++// Leaf: ??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F34330, 400 bytes incl. the 5-entry switch table at 0x00F344AC (entry 1 is 0: no
+ //   text-save arm), `ret 8`. PDB spelling by the Ego_r pattern of its siblings (??$TransferVectorOfSubComponents@VCArenaRoundDef@@@...):
+ //   ??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z
 @@ -18,188 +18,21 @@
  //   0x00F34580, CResource::~CResource 0x009FC550, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
  // Shape: as the landed TransferVectorOfSubComponents<CArenaRoundDef> 0x00F349F0 template with STLport's two-step resize(n) ->

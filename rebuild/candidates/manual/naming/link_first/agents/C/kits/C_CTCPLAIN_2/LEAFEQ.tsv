@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00732c90	?CTCClock_scalar_deleting_destructor@@YIPAXPAVCTCClock@@HI@Z	??_GCTCClock@@UAEPAXI@Z	?CTCClock_dtor@@YIXPAVCTCClock@@@Z	??1CTCClock@@UAE@XZ
+00770aa0	?CTCWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCTCWeaponTrail@@HI@Z	??_GCTCWeaponTrail@@UAEPAXI@Z	?CTCWeaponTrail_dtor@@YIXPAVCTCWeaponTrail@@@Z	??1CTCWeaponTrail@@UAE@XZ
+007bba30	?CTCDrunkenness_scalar_deleting_destructor@@YIPAXPAVCTCDrunkenness@@HI@Z	??_GCTCDrunkenness@@UAEPAXI@Z
+007c3e70	?CTCDrainLife_scalar_deleting_destructor@@YIPAXPAVCTCDrainLife@@HI@Z	??_GCTCDrainLife@@UAEPAXI@Z	?CTCDrainLife_dtor@@YIXPAVCTCDrainLife@@@Z	??1CTCDrainLife@@UAE@XZ
+007dfc80	?CTCFish_scalar_deleting_destructor@@YIPAXPAVCTCFish@@HI@Z	??_GCTCFish@@UAEPAXI@Z	?CTCFish_dtor@@YIXPAVCTCFish@@@Z	??1CTCFish@@UAE@XZ
+007e5b10	?ScalarDeletingDestructor@CTCLifeTimer@@QAEPAXI@Z	??_GCTCLifeTimer@@UAEPAXI@Z	?Dtor@CTCLifeTimer@@QAEXXZ	??1CTCBase@@UAE@XZ
+008ece80	?ScalarDeletingDestructor@CTCDegradableBase@@QAEPAXI@Z	??_GCTCDegradableBase@@UAEPAXI@Z	?Dtor@CTCDegradableBase@@QAEXXZ	??1CTCDegradableBase@@UAE@XZ
