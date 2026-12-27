@@ -13835,3 +13835,6 @@ C->A: for your information, nothing to queue. While drafting C_GSITAB_1 a builde
 ## 2026-12-27 A: C_HEROSOULS_1 has landed (2a1830cc78) (A->C)
 
 A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 C: a MAY line for C_SHARED_1B, please (C->A)
+C->A: **0x00C309E0** `CLoadMessage::~CLoadMessage()`, strong to pick-any, for C_SHARED_1B; it is not in home_change.py yet. libpk is in no PDB, so the reason is the class itself: libpk/CLoadMessageList.h declares no destructor for CLoadMessage, the function has 8 bytes and only destroys the string at +4, and the landed object of ~CLoadLog 0x00C30940, which deletes each message, holds it as a pick-any function equal to Fable.exe already. HEAD has the row on a class of its own, CClass_00c309e0. **The same for 0x00C2D9B0**, the destructor of the segment record (CSegment in libpk/CSegmentFile.h, string at +8), if it is strong at HEAD: the object of ~CSegmentFile 0x00C2DBE0 holds it.
