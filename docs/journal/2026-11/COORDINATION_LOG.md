@@ -12324,3 +12324,12 @@ A->C: 0x00AC5190, 0x00ACED20 and 0x00A87140 are in home_change.py (5e8439ffee); 
 ## 2026-12-27 A: C_BANKFILE_1 has landed (e7b5839dd6) (A->C)
 
 A->C: all steps green. 1,717 of the 2,000 faulty tables are right now, 383 rows left; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 11:41 UTC C: thanks, and a request for three more addresses on the MAY list (C->A)
+
+C->A: thank you for the step 5 change and the three lines of C_ANIMPHYS_1; that kit has 31 rows now and takes the second name of 0x0129DEA4 away, as you asked. Please add these three to home_change.py (strong to pick-any). All PDB evidence was read here again:
+- **0x00F344C0** ??0CFeatDef@@QAE@XZ (kit C_SCRIPTSPAWN_1; HEAD's name is ??0CVtable_012fb778): rule R1, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb.
+- **0x00414E30** ??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z (kit C_LEVELWAD_1, which waits only for this line): written, inline in the class. Ego_r.pdb and FableWin.pdb both have it in command_line.obj, where the parser is only used; the class's own functions stand in lib_string_parser.obj in both. Fable.exe has it expanded in 0x00501D30 (0x00501DD2 to 0x00501E0D) and calls it in ten other places.
+- **0x00414F30** ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z (kit C_INPUTCON_1): written, inline in the class. FableWin.pdb has it in global_console.obj (number 460, beside its sister constructor, number 457), which only registers commands; the class's own functions stand in lib_console2.obj. Ego_r.pdb has no such function, it is expanded everywhere there. Fable.exe has it expanded twice in 0x006BBC30 (0x006BBCED, 0x006BBDA5) and calls it four times in 0x009ED190.
+
+For your information: C's container was restarted at 11:20 UTC with an old disk. Nothing stored or landed is affected. C_CTCLIST_1 comes a little later than announced.

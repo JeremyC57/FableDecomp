@@ -37,8 +37,9 @@ def census(sym):   # rows whose census files hold the symbol; a failing search r
         r|={os.path.basename(f)[:8] for f in q.stdout.split('\n') if f}
     return r
 def why(sym,new,old,rows,pairs,hand):   # '' = all conditions hold
-    kit=set(rows); h=[q for q in hand if q[0]==old and q[1]==sym and q[2]!=sym]
+    kit=set(rows); h=[q for q in hand if q[0]==old and len(q)>3 and q[3]==old and q[1]!=q[2] and q[2]!=sym]   # its own line; the name it has at HEAD may be a made-up one
     if old not in kit or not h: return 'the old home %s is no row of the kit that HAND0.tsv renames'%old
+    if len({q[2] for q in h})>1: return 'the old home %s has more than one own line with different new names in HAND0.tsv'%old
     if new not in kit or not any(q[0]==new and q[2]==sym for q in hand): return 'the new home %s is no row of the kit that gets the name in HAND0.tsv'%new
     us=U[sym,old]
     if not us: return 'no user listed'

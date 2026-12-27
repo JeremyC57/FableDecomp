@@ -9,7 +9,7 @@
 // Size TU: `#pragma optimize("s", on)` only, as CDrawPerceivers::Draw 0x0064499C (no command-line flags; the catalog has no CompilerFlags).
 // Callees: CPlayerManager::GetMainPlayer 0x00449970, CPlayer::PeekPControlledCreature 0x00487DD0, IS_THING_ALIVE 0x0043DBF0 / 0x0040DCE0,
 //   CPlayerGui::PeekGuiDef 0x00438570, vector<CEnginePrimitiveHandle>::erase 0x00440D70 / resize 0x00443F90, bitset<274>::test 0x00410DE0,
-//   CVectorMap::LowerBound 0x004365B0, NPlayerGui::GFAnchorToBottomRight 0x00643D0C (real body, same source file), CDrawBase::ScaleAlpha
+//   CVectorMap::LowerBound 0x004365B0, NPlayerGui::GFAnchorToBottomRight 0x00643D0C (in this file), CDrawBase::ScaleAlpha
 //   0x00643D5D, CEnginePrimitive2DSprite ctor 0x00493AC2, CIEngine::SetPersistentPrimitive (vslot 23), CTCQuickAccessMenu::IsActive
 //   0x00625930, CBaseIntelligentPointer::GetPItem 0x00A01B50, CTCCarrying::GetThingInPrimarySlot 0x006A1440, CTCWeapon::GetWeaponType
 //   0x005DA7D0, CThing::GetDefName 0x004C7CC0, CDefString::operator== 0x005B3440, CTCInventoryItem::GetEngineGraphic 0x005D92D0,
@@ -24,7 +24,12 @@
 // Shape: `normal` set in both arms (`if (NTS || STN || !Show) normal = true; else { ...; if (menu->IsActive()) normal = true; }`) --
 //   this spelling alone gave retail's whole frame layout; CEnginePrimitiveHandle::Clear expanded in place (forceinline header opt-ins);
 //   the usable test as one `?:` condition with the not-able arm first.
-// Unit: DrawButton 0x00645099, DrawAbilityButton 0x0064AE80 and Draw 0x00651B04 in this file, in Fable.exe's order; the rows of the first two include it.
+// Unit: GFAnchorToBottomRight 0x00643D0C, DrawButton 0x00645099, CDrawMeleeActionButtonEffects::Draw 0x00646580, DrawAbilityButton 0x0064AE80 and Draw 0x00651B04
+//   in this file, in Fable.exe's order; the rows of the first four include it.
+// Copies: retail's homes of bitset<274>::test 0x00410DE0, CVectorMap::LowerBound 0x004365B0, CUserProfileManager::IsHUDTooltipEnabled 0x00548610
+//   and CEnginePrimitiveHandle::Clear 0x0041BE70 are speed-mode bodies, so their headers are read outside the size mode (or with their speed switch).
+// Pick-any: CThing::HasTC 0x004118C0 and vector<CAbilityButtonGuiDef>::size 0x0043CAC0 stay in size mode and are unused. VC7.1 expands neither
+//   of them in a size-mode caller when its body is in speed mode, and Fable.exe has both expanded (DrawAbilityButton gives 808 and 790 bytes then).
 // Match (agentC2): (1) DrawButton 0x00645099 defined out of line in the TU (retail defines it earlier in this source
 //   file; Ego_r.pdb has it in player_gui_draw_modules.obj, as DrawAbilityButton and Draw): with it visible VC7.1 knows the position temporaries do not escape, which folds the X / Y sums into direct stores and frees
 //   the loop-1 ControllerType load to issue before the copy stores; (2) the interact-border loop sits after `if (normal) { ... }`, not
@@ -36,7 +41,9 @@
 // (see the Retail / Flags lines above)
 // Name: NGlobalConsole::GCloverLeafAlpha (0x01375744, .data dword 255, read here as a byte): the Ego_d PUB32 name (one PDB).
 
-#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // erase(first, last) 0x00440D70 declared only: no copy of it, of __copy 0x00440260 or of the handle assignment 0x0043F9B0 here
+#define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CRIGHTHANDEDSET
@@ -112,6 +119,8 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#pragma optimize("s", on)
 #include "fable_string.h"
 #include "engine/C2DVector.h"
 #include "engine/C3DVector.h"
@@ -120,7 +129,9 @@
 #include "engine/CRightHandedSet.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CEnginePrimitive2DSprite.h"
+#pragma optimize("s", off)
 #include "engine/CEnginePrimitiveHandle.h"
+#pragma optimize("s", on)
 #include "engine/CEnginePrimitivePrepareInfo.h"
 #include "engine/CIEngine.h"
 #include "engine/CParticleEmitterManager.h"
@@ -132,7 +143,6 @@
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
 #include "engine/NPlayerGui_CDrawBase.h"
 #include "engine/NPlayerGui_CDrawAbilityButtons.h"
-#include "engine/NPlayerGui_Graphics.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/EHeroAbility.h"
 #include "engine/CThing.h"
@@ -154,7 +164,9 @@
 #include "engine/CTCSpecialAbilities.h"
 #include "engine/CTCHeroSpecialMovement.h"
 #include "engine/CActionInputControl.h"
+#pragma optimize("s", off)
 #include "engine/CUserProfileManager.h"
+#pragma optimize("s", on)
 #include "engine/CInputEvent.h"
 #include "engine/CInputManager.h"
 #include "engine/CFontBank.h"
@@ -166,9 +178,10 @@ namespace NGlobalConsole { extern long GCloverLeafAlpha; }   // 0x01375744 (Ego_
 void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
 using NParticleEngine::CParticleEmitter;
 extern CDisplayManager* GPDisplayManager;                             // 0x013B8390 ?GPDisplayManager@@3PAVCDisplayManager@@A
+namespace NParticleEngine { CParticleEmitterManager& __fastcall GetParticleEmitterManager(); }   // 0x00AEAAF0
 namespace NPlayerGui {
 #pragma auto_inline(off)
-C2DVector __fastcall GFAnchorToBottomRight(const C2DVector& pos)     // 0x00643D0C (landed; defined earlier in this source file)
+C2DVector __fastcall GFAnchorToBottomRight(const C2DVector& pos)     // 0x00643D0C
 {
     return C2DVector((float)GPDisplayManager->GetRenderTargetDimensions().X + pos.X - 640.0f,
                      (float)GPDisplayManager->GetRenderTargetDimensions().Y + pos.Y - 480.0f);
@@ -196,7 +209,7 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
             buttonAlpha = 160.0f;
         else if (PlayerGui.IsShowSpecialAbilityButtons() && guiAlpha < 255)
             buttonAlpha = special ? 255.0f : 0.0f;
-        CEnginePrimitive2DSprite sprite(0, GFToScreen(position), layer, graphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0,
+        CEnginePrimitive2DSprite sprite(0, C2DVector(position), layer, graphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0,
                                         0.0f, 0.0f, ScaleAlpha((unsigned char)(long)buttonAlpha), 0xff, 0xff, 0xff, 0,
                                         C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
         info.Engine.SetPersistentPrimitive((*handles)[index], sprite, 0xc0);
@@ -204,6 +217,45 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
 }
 #pragma auto_inline(on)
 
+class CDrawMeleeActionButtonEffects : public CDrawBase {
+public:
+    void Draw(const CEnginePrimitivePrepareInfo& info);
+protected:
+    std::vector<CIntelligentPointer<CParticleEmitter> > Effects;   // +0x28
+    long FlashTimer;                                               // +0x34
+    long ComboLoadingIconTimer;                                    // +0x38
+    long FlourishCounter;                                          // +0x3c
+    long FlourishEffect;                                           // +0x40
+};
+void CDrawMeleeActionButtonEffects::Draw(const CEnginePrimitivePrepareInfo& info)   // 0x00646580
+{
+    if (!PlayerGui.IsShowSpecialAbilityButtons()) {
+        if ((FlashTimer >= 0 || ComboLoadingIconTimer >= 0) && FlourishEffect > 0) {
+            SetAsDrawing(true);
+            const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
+            if (FlashTimer >= 0 && Effects[0].GetPItem() == 0) {
+                C2DVector position = GFAnchorToBottomRight(def.AbilityButtonFlourishEffectPos);
+                CIntelligentPointer<CParticleEmitter> emitter(NParticleEngine::GetParticleEmitterManager().Create2DEmitter(
+                    FlourishEffect, position, ENGINE_2D_LAYER_1, true,
+                    CRightHandedSet(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(0.0f, 1.0f, 0.0f))));
+                Effects[0] = emitter;
+            }
+            if (Effects[0].GetPItem() != 0) {
+                C2DVector anchored = GFAnchorToBottomRight(def.AbilityButtonFlourishEffectPos);
+                C2DVector position = def.AbilityButtonFlourishGraphicOffset + anchored;
+                CEnginePrimitive2DSprite sprite(0, C2DVector(position), ENGINE_2D_LAYER_0, def.AbilityButtonFlourishGraphic, 0,
+                    ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(0xff), 0xff, 0xff, 0xff, 0,
+                    C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+                info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], sprite, 0xc0);
+            }
+        }
+    } else {
+        FlourishEffect = 0;
+    }
+    if (FlourishEffect == 0)
+        ClearEffects(Effects);
+}
+// 0x0064AE80. The uncastable graphic is read at the sprite's constructor call, as in Fable.exe (0x0064B0F2).
 void CDrawAbilityButtons::DrawAbilityButton(const CEnginePrimitivePrepareInfo& info,std::vector<CDefPointer<const CHeroAbilityDef> >& ability_defs,long button_index,long ability_index,long level_offset,float alpha)
 {
  const CThingPlayerCreature* phero=GetPlayer().PeekPControlledCreature();
@@ -245,7 +297,7 @@ void CDrawAbilityButtons::DrawAbilityButton(const CEnginePrimitivePrepareInfo& i
       if((unsigned long)unusable_handle<PrimitiveHandles.size()){
        EEngine2DLayer layer=ENGINE_2D_LAYER_0;
        if(position_mapping[button_index]==1)layer=ENGINE_2D_LAYER_1;
-       CEnginePrimitive2DSprite unusable_sprite(0,GFToScreen(button_pos),layer,gui_def.ABXYAbilityUncastableGraphic,0,ENGINE_PRIMITIVE_BLEND_ALPHA,ENGINE_INTERPOLATION_SET_0,0.0f,0.0f,ScaleAlpha(128),255,255,255,0,C2DVector(0,0),C2DVector(0,0));
+       CEnginePrimitive2DSprite unusable_sprite(0,C2DVector(button_pos),layer,gui_def.ABXYAbilityUncastableGraphic,0,ENGINE_PRIMITIVE_BLEND_ALPHA,ENGINE_INTERPOLATION_SET_0,0.0f,0.0f,ScaleAlpha(128),255,255,255,0,C2DVector(0,0),C2DVector(0,0));
        info.Engine.SetPersistentPrimitive(PrimitiveHandles[unusable_handle],unusable_sprite,0x8c0);
       }
      }

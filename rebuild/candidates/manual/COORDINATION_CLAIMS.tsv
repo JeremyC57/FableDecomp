@@ -5949,3 +5949,8 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CIPhysicsFacesSegmentBase.h,rebuild/include/engine/C3DAnimFileXSequenceChunk.h,rebuild/include/engine/C3DAnimFileXAllocationSizeChunk.h	naming	claimed	C_ANIMPHYS_1 (second machine, D2): one switch each, off by default
 2026-12-27	C	00aa4990	naming	claimed	C_ANIMPHYS_1 (second machine, D2): thin row of 00aa4710 at HEAD already; 27 rows now
 2026-12-27	C	004fdab0,00502170,0050b420,0050b450,0050f070,0050f2b0,0057988c,009c79d0,009c85a0,009c87c0,009c8bf0,009cb710,009cb730,009cb840,009cc300,009cc9f0,009cd480,009ce180,009d47a0,009d5260,009d58d0,009d5f80,009d6490,009d6fa0,009d81a0,009fcca0,00a5ee90,00a5eea0,00a5f110,00a5f290,00a5f3a0,00a5f430,00a5f800,00a5f9c0,00a5f9d0,00a5fa30,00a62000,00a62020,00a620d0,00a62860,00a62980,00a63340,00a63420,00a63440,00a63630,00a63680,00a636c0,00a63970,00a63ac0,00a63b30	naming	done	C_BANKFILE_1 landed e7b5839dd6
+2026-12-27	C	00643be2	naming	released	stays strong in its own file; C_PGUIDEF_1 does without it
+2026-12-27	C	00a86b30,00a86f60	naming	claimed	C_ANIMPHYS_1 (second machine, D2): thin rows of 00a85ff0, their objects change; 31 rows now
+2026-12-27	C	00d005c0	naming	claimed	C_SCRIPTCTOR_1 (second machine, D1): thin row of 00cfad30, its object changes
+2026-12-27	C	rebuild/include/engine/CFeatDef.h	naming	claimed	C_SCRIPTSPAWN_1 (second machine, D1): constructor left implicit behind a switch
+2026-12-27	C	00a0d410,00a0d4a0,00a0d950,00a5fda0,00a673a0,00a673b0,00a0d2d0,00a0d3d0,rebuild/include/engine/CLinkedList.h,rebuild/include/engine/CAInputProcess.h,rebuild/include/engine/CConsoleVariable.h	naming	claimed	C_INPUTCON_1 (second machine, D2): input and console, 17 rows

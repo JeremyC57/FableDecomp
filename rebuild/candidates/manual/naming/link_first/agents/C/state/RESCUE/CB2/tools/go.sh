@@ -34,6 +34,7 @@ if [ "$3" = build ]; then
   python3 $T/selchange.py $K > $R/selchange.log 2>&1; grep "^HOMECHANGE" $R/selchange.log | cut -c1-400; grep -q "^HOMECHANGE $K .*-> OK$" $R/selchange.log || { echo "GO STOP selchange: HOME_CHANGE.tsv and the measured changes differ"; exit 1; }   # main, 2026-12-26 22:40
   for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; [ ! -f $R/anon.txt ] || python3 $L/tools/anonfix.py $R/anon.txt $R/b_pairs.tsv;   # A, 2026-12-25: table lines carry the hash of Fable.exe's RTTI
   [ ! -f $R/PAIRS_ADD.tsv ] || { cat $R/PAIRS_ADD.tsv >> $R/b_pairs.tsv; echo "PAIRS_ADD $K $(grep -c . $R/PAIRS_ADD.tsv) lines"; }   # 2026-12-27: a used copy whose name moves to another home in this kit: identity line (row, name, name, new home), form of the landed C_DSHOWTAB_1 (0x00CAFCE0)
+  python3 $T/basepair.py $R | cut -c1-200; [ ${PIPESTATUS[0]} = 0 ] || { echo "GO STOP basepair"; exit 1; }   # a variable and a member of it under one name: only the line of the variable
   cp $R/patch.final $R/b.patch
   [ ! -f $R/anon.txt ] || grep -q " " $R/anon.txt || python3 $L/tools/anonleaf.py $R/b.patch $(cat $R/anon.txt)
   bash $T/textcens.sh $K fill
@@ -42,7 +43,7 @@ if [ "$3" = build ]; then
   (. $L/e_g.sh; export L; cd $S/wt_cb2_g; mkdir -p $L/extra/$K; python3 $T/thinmodel.py $K)   # 2026-12-25: thin rows outside the kit whose parent the kit changes (respell_batch --model)
   flock -u 5; exec 5>&-
   (. $L/e_g.sh; python3 $T/oraadd.py $K)
-  CB2_ENV=$L/e.sh bash $T/bk.sh $K $R/b_all.txt $R/b_ren.txt $R/b_pairs.tsv $R/b.patch > $L/bk_$K.out 2>&1
+  CB2_ENV=$L/e.sh bash $T/bk.sh $K $R/b_all.txt $R/b_ren.txt $R/b_pairs.tsv $R/b.patch $([ -f $R/PKD.tsv ] && echo $R/PKD.tsv) > $L/bk_$K.out 2>&1
 fi
 [ "$3" = build ] || { flock -u 5; exec 5>&-; }
 bash $T/rk3.sh $K; echo "GO done $K $(date +%T)"
