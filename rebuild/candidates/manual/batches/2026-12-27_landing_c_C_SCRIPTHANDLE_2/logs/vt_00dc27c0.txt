@@ -1,0 +1,10 @@
+00dc27c0.obj ??_7?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@ retail 012da390 slots 2 OK notes 0
+  BOUND 012da390 from the landed bindings; stored by the instruction at 00dc2806, 00dc286a, 00dc28ce
+00dc27c0.obj ??_7?$CSpawnedFunc@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@ retail 012da140 slots 7 OK notes 0
+  BOUND 012da140 from the landed bindings; stored by the instruction at 00dc26f1, 00dc2dc6, 00dc3407
+  0 OK 00dc2750 ??_E?$CSpawnedFunc@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEPAXI@Z ??_G by name
+00dc27c0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00dc27c0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

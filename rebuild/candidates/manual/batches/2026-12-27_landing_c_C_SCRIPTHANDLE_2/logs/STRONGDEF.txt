@@ -1,0 +1,1 @@
+HEAD	00f0d630 (pickany) v 0x00F0D470 (strong): ??0TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ

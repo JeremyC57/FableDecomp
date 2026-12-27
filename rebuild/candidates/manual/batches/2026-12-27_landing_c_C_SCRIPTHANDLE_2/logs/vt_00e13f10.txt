@@ -1,0 +1,10 @@
+00e13f10.obj ??_7?$CEntityScriptBinding@VCQ_WhiteBalverineKnotholeGladeScript@NScript@@@@6B@ retail 012e09a0 slots 2 OK notes 0
+  BOUND 012e09a0 from the landed bindings; stored by the instruction at 00e140a0, 00e1410e, 00e1417a
+00e13f10.obj ??_7?$CSpawnedFunc@VCQ_WhiteBalverineKnotholeGladeScript@NScript@@@@6B@ retail 012e077c slots 7 OK notes 0
+  BOUND 012e077c from the landed bindings; stored by the instruction at 00e13e61, 00e14485
+  0 OK 00e13ec0 ??_E?$CSpawnedFunc@VCQ_WhiteBalverineKnotholeGladeScript@NScript@@@@UAEPAXI@Z ??_G by name
+00e13f10.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e13f10.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

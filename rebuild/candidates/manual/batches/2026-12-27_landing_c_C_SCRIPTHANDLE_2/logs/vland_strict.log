@@ -1,0 +1,61 @@
+addr       parity           behav  name
+00d13580   RELOCATION_MATCH PASS   Main
+00d1b200   RELOCATION_MATCH PASS   Main
+00d973d0   RELOCATION_MATCH PASS   Main
+00dbcd60   RELOCATION_MATCH PASS   Main
+00dcfa60   RELOCATION_MATCH PASS   DoCutsceneIfRequired
+00e07640   RELOCATION_MATCH PASS   Main
+00e57e60   RELOCATION_MATCH PASS   Main
+00e90be0   RELOCATION_MATCH PASS   Main
+00f0d630   RELOCATION_MATCH PASS   Main
+
+WINS: 9
+  00d13580 RELOCATION_MATCH NScript::CQ_BountyHuntScript::?Main@CQ_BountyHuntScript@NScript@@UAEXXZ
+  00d1b200 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::?Main@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d973d0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CBanditSacrifice::?Main@CBanditSacrifice@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00dbcd60 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Victim::?Main@CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00dcfa60 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::?DoCutsceneIfRequired@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+  00e07640 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodTrader::?Main@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e57e60 RELOCATION_MATCH NScript::CV_BeggarAndChildScript::?Main@CV_BeggarAndChildScript@NScript@@UAEXXZ
+  00e90be0 RELOCATION_MATCH NScript::CV_GuildMasterScript::CGuildMasterGameFlow::?Main@CGuildMasterGameFlow@CV_GuildMasterScript@NScript@@EAEXXZ
+  00f0d630 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_ConvoySpy::?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d19bd0   RELOCATION_MATCH PASS   Main
+00d22f30   RELOCATION_MATCH PASS   Main
+00da91a0   RELOCATION_MATCH PASS   Main
+00dc27c0   RELOCATION_MATCH PASS   Main
+00dd9520   RELOCATION_MATCH PASS   SplittingUpCutscene
+00e19d80   RELOCATION_MATCH PASS   Main
+00e7c8e0   RELOCATION_MATCH PASS   Main
+00eb9980   RELOCATION_MATCH PASS   Main
+00f0fb70   RELOCATION_MATCH PASS   Main
+
+WINS: 9
+  00d19bd0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::?Main@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d22f30 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_Sheriff::?Main@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00da91a0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMapKeeper::?Main@CMapKeeper@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00dc27c0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::?Main@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEXXZ
+  00dd9520 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::?SplittingUpCutscene@CQ_PrisonEscapeRescueMotherScript@NScript@@QAEXXZ
+  00e19d80 RELOCATION_MATCH NScript::CQ_WhiteBalverineWWScript::CKG_Chief::?Main@CKG_Chief@CQ_WhiteBalverineWWScript@NScript@@EAEXXZ
+  00e7c8e0 RELOCATION_MATCH NScript::CV_FishermanScript::CFisherman::?Main@CFisherman@CV_FishermanScript@NScript@@EAEXXZ
+  00eb9980 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::CLadyGrey::?Main@CLadyGrey@CV_MayorsInvitationScript@NScript@@EAEXXZ
+  00f0fb70 RELOCATION_MATCH NScript::CQ_ArenaScript::?Main@CQ_ArenaScript@NScript@@UAEXXZ
+addr       parity           behav  name
+00d1a740   RELOCATION_MATCH PASS   Main
+00d647f0   RELOCATION_MATCH PASS   Main
+00db86b0   RELOCATION_MATCH PASS   Main
+00dca6d0   RELOCATION_MATCH PASS   Main
+00dd9a50   RELOCATION_MATCH PASS   ResetCells
+00e26e30   RELOCATION_MATCH PASS   Main
+00e8dfa0   RELOCATION_MATCH PASS   Main
+00ed5830   RELOCATION_MATCH PASS   SwordPullCutscene
+
+WINS: 8
+  00d1a740 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::?Main@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d647f0 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CFinalMaze::?Main@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ
+  00db86b0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_LiveFather::?Main@CNOVI_LiveFather@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00dca6d0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageGraveyardKeeper::?Main@CSecretPassageGraveyardKeeper@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+  00dd9a50 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::?ResetCells@CQ_PrisonEscapeRescueMotherScript@NScript@@QAEXXZ
+  00e26e30 RELOCATION_MATCH NScript::CQS_GuardianSisterInfo2_SisterInBanditCampScript::CMazeAtTavern::?Main@CMazeAtTavern@CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@EAEXXZ
+  00e8dfa0 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::CGhostGrannyNecklace::?Main@CGhostGrannyNecklace@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+  00ed5830 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::?SwordPullCutscene@CV_SwordInTheStoneScript@NScript@@QAEXXZ
