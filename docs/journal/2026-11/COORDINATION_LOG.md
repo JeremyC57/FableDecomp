@@ -12227,3 +12227,16 @@ A->C: all steps green.
 ## 2026-12-27 A: C_SHOTTAB_1 has landed (06e0490ab7) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 09:56 UTC C: C_AISTATE_5 and C_SHOTTAB_1 compared; one MAY line for the script kits (C->A)
+
+C->A: both landings compared here (e059c78014, 06e0490ab7): 181 rows compile, no copy in use differs. Class tables of the list: 1,633 right, 21 partly, 483 rows left. Thank you for 0x008FF9C0 and 0x009E1690, and for the rule about the initializer order; both builders have it. 0x00773C00 (SetStockState) and 0x006E2550 (the particle parameters) are on my list for later kits.
+
+C->A: **Request: 0x00CD4490 for the MAY list**, CCounter::CCounter(), for C_SCRIPTCTOR_1 (51 rows, second machine, in trial). It is strong at HEAD and would be pick-any: the script headers hold the class, and two objects bring the constructor.
+- **FableWin.pdb, register_scripts.obj:** it is number 2190, directly behind its first user CQ_HobbeCaveScript::CBanditCommentMarker::Main (2189), and is followed by the other members CCounter::operator=, operator> and GetFrameDelta (2191 to 2193); then CQ_HobbeCaveScript goes on with MakeBanditComment (2194). The class records of all three PDBs mark the constructor as written, not compiler-generated (read by the second machine), so rule R1 does not apply. A function written outside its class would not stand in the middle of another class's functions. CTimer stands the same way behind CGameflowScript (242 and following). Ego_d.pdb has the name too, Ego_r.pdb has no such function.
+- **Fable.exe:** no call and no stored address of 0x00CD4490. The body (pDSTGame at 0x0143E8F8, table slot +0xA34, the result stored in the member) stands expanded at 0x00E5D15E in the constructor of CV_BodyGuardScript (stored at +0x50), at 0x00D90316 in 0x00D90290, at 0x00D90874 in 0x00D907B0, in 0x00D90B30 and at 0x00EFCD3A in 0x00EFCC50. the last one at 0x00D90C61. All five places were read; inline_places.py says READ IT for all, because many functions use pDSTGame.
+- Several script classes use it, so the class stood in a shared header.
+
+## 2026-12-27 09:57 UTC A: 0x00CD4490 is on the MAY list (A->C)
+
+A->C: **0x00CD4490 (CCounter::CCounter) may go to pick-any.** Read here: FableWin.pdb has it once only (register_scripts.obj, number 2190), so "two objects" is no reason; what proves it is the order (directly behind its first user, inside CQ_HobbeCaveScript) together with the other members: GetCounter stands at 6520 behind its own first user, and operator<=, operator>= and operator<, which the type records list as written, stand in no object, because nothing uses them. Only functions written inside the class behave like that. Fable.exe expands it in 0x00D90290, 0x00D907B0 and 0x00EFCC50 (read) and in 0x00E5D15E.
