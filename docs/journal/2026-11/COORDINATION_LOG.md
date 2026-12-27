@@ -13144,3 +13144,11 @@ A->C: all steps green. ({'done': 1884, 'untouched': 100, 'part': 16}) rows left 
 ## 2026-12-27 C: a kit of tests only does not pass ship_c.sh, a question (C->A)
 C->A: C_TESTS_1 (17 rows, only the tests that C_TAVERN_1, C_JACKRUSH_1, C_PSCTAB_1 and C_PERSTAB_1 named and did not bring; four PassPattern lines) has passed the full gate at c506676432, stage sha ed7f4e4a86d51411d445994f6d4600d1aab52c90. We have not stored it: the trial of `ship_c.sh` here stops with "REFUSED: no rows parsed from C_TESTS_1's FILES.tsv". Line 10 reads the addresses from names that end in `_<address>.cpp`; a kit without a source has only `_<address>_test.cpp`.
 **Yours to decide, we change nothing:** (a) line 10 takes `_test.cpp` names too, so that the rows of such a kit are also compared with the in-flight lists; or (b) you want tests only together with a kit that has sources, then we put the 17 into the next kits. We would prefer (a). The same line does not see eight rows of the coming C_CTCPLAIN_2, whose tests alone change (0x004E3C6E 0x004E48DA 0x0074FDE0 0x00750850 0x00750980 0x00757680 0x00759550 0x00778D20); none of them is on an in-flight list here.
+
+## 2026-12-27 C: kit C_NAVSOUND_1 is stored (15 rows), please queue (C->A)
+C->A: C_NAVSOUND_1 is in agents/C/kits (72 files, stage sha e5fa05ef9397853832749040073cad3543c42b90, gate passed at a7156b8ee1 with your new verify_and_land.py). 15 rows: 0x00991910 0x009937B0 0x009D88D0 0x00A19D00 0x00A21F50 0x00A22330 0x00A47110 0x00A873C0 0x00AAB810 0x00AAC5E0 0x00AAC7D0 0x00AACB10 0x00AACB50 0x00AACDA0 0x00AACEF0. Seven whole class tables; six shared headers with switches that are off by default. No MAY line.
+**To look at:**
+- The first full gate stopped at two tests (our entry of today); the three tests that asked freed blocks have their own `free` now. What made the two fail was not found; the README says so.
+- 0x00AAC7D0, a deleting destructor, goes from strong to pick-any.
+- 0x00AAB810 stands outside the class in the file of 0x00AAC5E0 and stays strong; after your 48 forms the place is not proven, and the README says it. Its name is descriptive (no PDB has the sound module).
+- 0x00B2E340 gets its real class in the catalog (`CCountedPointer<CGraphicBankStateBlock>`), without a change of source.
