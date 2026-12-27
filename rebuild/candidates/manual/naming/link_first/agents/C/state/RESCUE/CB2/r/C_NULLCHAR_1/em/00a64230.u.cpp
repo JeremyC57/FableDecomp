@@ -1,3 +1,7 @@
+// CGenericVar::ReadFromParserAsBool(CStringParser& parser) -- the words TRUE and FALSE, in any letters, set ValBool
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A64230. Callees: CStringParser::ReadNextItem 0x009BA080, CParsedItem::GetString 0x009B9880.
+// Name: protected (IAE) in the PDBs.
+// Leaf: ReadFromParserAsBool
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
 #define FABLE_RETAIL_CSTRINGPARSER

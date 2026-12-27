@@ -1,8 +1,8 @@
 # C_OPENTAB_5: in-game menu, quest screen, weapon component, the 3D views and CEnvironment from the shared headers
 
-Account C link-first kit, @@NALL@@ rows: 49 edited and eight that join without a change of their own (see "On top"; the build got them on its --model list). Part four; C_OPENTAB_1, C_OPENTAB_2 and C_OPENTAB_3 are the parts before it.
+Account C link-first kit, @@NALL@@ rows: 50 edited and eight that join without a change of their own (see "On top"; the build got them on its --model list). Part four; C_OPENTAB_1, C_OPENTAB_2 and C_OPENTAB_3 are the parts before it.
 
-**Two families in one kit.** They share no file, no header and no row. Family A has 36 rows: CTCInGameMenu, CTCQuestCompletionUI, CTCWeapon, CInputProcessControlSpirit, std::map<CWideString, bool> and the views of NDisplayView. Family B has 13 edited rows and the eight that join: CEnvironment and the classes that its constructor needs.
+**Two families in one kit.** They share no file, no header and no row. Family A has 36 rows: CTCInGameMenu, CTCQuestCompletionUI, CTCWeapon, CInputProcessControlSpirit, std::map<CWideString, bool> and the views of NDisplayView. Family B has 14 edited rows and the eight that join: CEnvironment and the classes that its constructor needs.
 
 **Claims.** The claim lines name family B's rows and headers under C_OPENTAB_6. That name is not used for a kit.
 
@@ -15,16 +15,16 @@ Account C link-first kit, @@NALL@@ rows: 49 edited and eight that join without a
 
 ## What to read
 
-- **12 rows have a body of more than one line, or helper text:** 0x0047DF8A 0x0047E07F 0x005DA6A0 0x005E4030 0x005E41E0 0x0069E870 0x006B3350 0x006B4900 0x006B84B0 0x00887330 0x00887380 0x00887A30
-- 22 rows are one function with a body of one line on the shared class.
-- 6 rows have no body of their own, only the instance of an STLport template: 0x004857BC 0x00485AC5 0x00486055 0x006B6F50 0x006B7130 0x006B7290
+- **13 rows have a body of more than one line, or helper text:** 0x0047DF8A 0x0047E07F 0x005DA6A0 0x005E4030 0x005E41E0 0x0069E870 0x0069E940 0x006B3350 0x006B4900 0x006B84B0 0x00887330 0x00887380 0x00887A30
+- 21 rows are one function with a body of one line on the shared class.
+- 7 rows have no body of their own, only the instance of an STLport template: 0x004857BC 0x00485AC5 0x00486055 0x006B6E10 0x006B6F50 0x006B7130 0x006B7290
 - 9 rows are thin: they include another row's file (table below).
 
 ## What changes
 
 - **Shared classes.** No row declares a class of its own any more. All 11 class tables in the objects have the length of Fable.exe and the right function in every slot, the pure slots included (tabchk.py; the list is under "Tables").
 - **Three headers are new** (family A): engine/NDisplayView_CViewBase.h, NDisplayView_CView3DBase.h and NDisplayView_CView3DThirdPerson.h. Base and class table come from the RTTI of Fable.exe, members and access from Ego_r.pdb and FableWin.pdb.
-- **CView3DBase's constructor has its body in the header.** Fable.exe has no copy of it, it stands expanded in CView3DThirdPerson's constructor 0x0069E940:
+- **CView3DBase's constructor stands in the file of 0x0069E940,** as an inline function. Both constructors were written in display_view_3d.cpp (lines 25 to 27 and 176 to 177 by the line table of FableWin.pdb). The first has its own copy at 0x0069E910, which no row has yet ("Open work"); in CView3DThirdPerson's constructor 0x0069E940 it stands expanded:
   - 0x0069E945 stores CView3DBase's class table 0x0125C7E0; 0x0069E968 stores CView3DThirdPerson's 0x0125C7F8 over it, as the last step. What lies between belongs to the base.
   - 0x0069E94B to 0x0069E95A set the members of CameraMovementInfo: NoUpdates, MovementVectorValid and two flags in each of the two cameras.
   - 0x0069E95D calls `GetDisplayEngine` 0x00640030; 0x0069E962 reads the 3D engine from the result at +0x2C, and 0x0069E965 stores it in PEngine at +4.
@@ -36,7 +36,7 @@ Account C link-first kit, @@NALL@@ rows: 49 edited and eight that join without a
 | A | engine/CTCQuestCompletionUI.h | FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME | constructor, destructor, factory, class name and the other overrides |
 | A | engine/CTCWeapon.h | FABLE_RETAIL_CTCWEAPON_LIFETIME | private constructor, factory, class name and the other overrides. It stops with an error beside FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27, which has its own constructor |
 | B | engine/CEnvironment.h | FABLE_RETAIL_CENVIRONMENT_LIFETIME | the base CIDrawEnvironment, the constructor's members under their types, `BuildThemes`; the destructor is not declared, it is the compiler's own |
-| B | engine/CEnvironmentLookupTexture.h | FABLE_RETAIL_CENVIRONMENTLOOKUPTEXTURE_LIFETIME | the constructor's declaration and the destructor with its body, expanded in 0x006B3350 |
+| B | engine/CEnvironmentLookupTexture.h | FABLE_RETAIL_CENVIRONMENTLOOKUPTEXTURE_LIFETIME | the constructor's declaration and the destructor with its body, expanded in 0x006B3350 (an inline function: environment_theme.hpp, line 22, by FableWin.pdb) |
 | B | engine/CIDrawEnvironment.h | FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_IMPLICIT | CThemeChannel's constructor and destructor are not declared: the compiler makes them (both PDBs) |
 | B | engine/CEnvironmentThemePriorityStack.h, CEnvironmentSpellEffectInterface.h, CEnvironmentSpellEffectInterpolator.h, NScreenEffect_CScreenEffectPriorityStack.h | ..._CTOR | the declaration of the constructor |
 
@@ -58,6 +58,8 @@ Account C link-first kit, @@NALL@@ rows: 49 edited and eight that join without a
 - **No scaffolding** is in the sources of this kit.
 
 **On top.** The offset of OldWindSpeed was wrong in the shared header engine/CEnvironment.h under the old switches _UPDATE and _TICKSTATES: +0xC19 in place of +0xC1C of the tick state. 0x006B2B44 in Fable.exe writes the member at +0xC70 of CEnvironment, and the tick state starts at +0x54. Ego_r.pdb has OldWindDirection at 3229 and OldWindSpeed at 3244 of the tick state, 15 bytes apart, and so has the header now: +0xC0D and +0xC1C. Fable.exe says the same: in the assignment of the tick state 0x006B63C0, `lea edx,[ebx+0C0Dh]` at 0x006B64CC and `lea eax,[esi+0C0Dh]` at 0x006B64D4 take OldWindDirection, `mov eax,[ebx+0C1Ch]` at 0x006B64E8 and `mov [esi+0C1Ch],eax` at 0x006B64EF copy OldWindSpeed. No instruction from 0x006B0000 to 0x006B9000 has the displacement +0xC19. No row reaches the member. Eight rows see the text of it, 0x006B2CA0 0x006B3FF0 0x006B42F0 0x006B7310 0x006B7320 0x006B7330 0x006B7340 0x006B7350; they are in the kit without a change of their own. The two that use it, 0x006B2B10 and 0x006B63C0, still have local classes (see "Open work").
+
+- **0x006B6E10 changes only in the comment.** `CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack&)` was a second name for 0x006B6840; the rows of the kit call that function by its own name now, the copy constructor of the vector. The object of 0x006B6E10 holds an unused pick-any copy under the old name, as at HEAD, and the binding line of the old name can only go when the row is in the kit.
 
 ## Names
 
@@ -112,7 +114,8 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 ## Tests
 
-- All tests are as at HEAD; the kit has no test file.
+- **One test changes, 0x006B7290.** The object holds the element's copy constructor and destructor now, which HEAD's test defined itself. The new test gives each stack two entries with weights and asks for: a copy at the end with storage of its own at both levels, the pointers after the spare room and after the growth, and each old block freed exactly once. It fails with seven wrong objects in place of the row's (shallow copy at either level, old elements never or twice freed, old block never or twice freed, wrong order); all seven were compiled and run.
+- The other tests are as at HEAD.
 
 ## Proof
 
@@ -140,8 +143,10 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 ## Open work
 
-- **0x006B3FF0** has a strong body of CEnvironment::GetRainStrength beside its home 0x006B2BD0, as at HEAD; the kit does not change it. Fable.exe calls 0x006B2BD0 at 0x006B227F and 0x007B1DB8 and expands it in 0x006B3FF0: a written function of the same source file.
+- **0x006B3FF0** has a strong body of CEnvironment::GetRainStrength beside its home 0x006B2BD0, as at HEAD; the kit does not change it. Fable.exe calls 0x006B2BD0 at 0x006B227F and 0x007B1DB8 and expands it in 0x006B3FF0. It was written in environment.cpp, lines 276 to 279 by FableWin.pdb, in line order, so the home is rightly strong; the cure is one unit with 0x006B3FF0.
+- **0x006B42F0** `CEnvironment::RenderUpdate` uses a copy of `vector<CThemeChannel>::resize(n, value)` that differs from its home 0x006B6D90: the copy calls `erase`, the home has it expanded (calls of 0x006B65C0 and 0x006B6610 at 0x006B6DCB and 0x006B6DDC). The row joins without a change; its whole object is the same as at HEAD (compared section by section), and the pair has its line in link_order_first.tsv, so the home is linked.
 - **0x006B2B10 and 0x006B63C0** of CEnvironment keep their local classes. The names of 0x006B63C0 and 0x006B5FB0 lack the outer class.
+- **0x0069E910 is a missing row:** `NDisplayView::CView3DBase::CView3DBase()`, 44 bytes, up to 0x0069E93B. It stores the class table 0x0125C7E0 at 0x0069E915 and stands right before 0x0069E940. No call goes to it, which is why no list has it. The cure is one unit with 0x0069E940: the function written out of line and VC7.1 expanding it there.
 - **0x0069E980** `CView3DBase::Render` stays out of the kit. It calls 0x0069E870 as a public member; both PDBs have it protected.
 - **Old names in rows outside the kit.** Their bindings stay valid: 0x0049166E calls 0x00485D30 as `CEnginePrimitiveHandleVector::CEnginePrimitiveHandleVector`, 0x009E2E30 calls 0x0099A2F0 as `N_0099a2f0::CBaseObject::CBaseObject`.
 

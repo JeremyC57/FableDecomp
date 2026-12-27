@@ -279,7 +279,7 @@ index 98b801a781..0fc67bee1b 100644
  
  template void CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>::push_back(const NEnvironmentInternal::CEnvironmentThemePriorityStack&);
 diff --git a/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp b/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp
-index 5975ace4f8..137e3330d3 100644
+index 5975ace4f8..c3c33cb801 100644
 --- a/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp
 +++ b/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp
 @@ -1,50 +1,10 @@
@@ -334,7 +334,7 @@ index 5975ace4f8..137e3330d3 100644
 -}
 -}
 \ No newline at end of file
-+// std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemePriorityStack*>(first, last, const __false_type&) -- the destructor of every priority stack of a range
++// std::__destroy_aux over a range of CEnvironmentThemePriorityStack -- the destructor of every priority stack of the range (STLport 4.6 _construct.h)
 +// Leaf: ??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@0ABU__false_type@0@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x006B6F50, 84 bytes, `ret 4`.
 +// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The element is that of CEnvironment::PriorityStackChannels; the callers are 0x006B7130 and 0x006B7380. Callee: free 0x00BFEA14.
@@ -344,6 +344,22 @@ index 5975ace4f8..137e3330d3 100644
 +#include "engine/CEnvironmentThemePriorityStack.h"
 +
 +template void __fastcall std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemePriorityStack*>(NEnvironmentInternal::CEnvironmentThemePriorityStack*, NEnvironmentInternal::CEnvironmentThemePriorityStack*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6b/std_uninitializedcopyNEnvironmentInternalCEnvironmentThemePriorityStackNEnvironmentInternalCEnvironmentThemePriorityStack_006b6e10.cpp b/rebuild/src/compiled/00/6b/std_uninitializedcopyNEnvironmentInternalCEnvironmentThemePriorityStackNEnvironmentInternalCEnvironmentThemePriorityStack_006b6e10.cpp
+index 2c2646a152..9ed941d4b0 100644
+--- a/rebuild/src/compiled/00/6b/std_uninitializedcopyNEnvironmentInternalCEnvironmentThemePriorityStackNEnvironmentInternalCEnvironmentThemePriorityStack_006b6e10.cpp
++++ b/rebuild/src/compiled/00/6b/std_uninitializedcopyNEnvironmentInternalCEnvironmentThemePriorityStackNEnvironmentInternalCEnvironmentThemePriorityStack_006b6e10.cpp
+@@ -2,8 +2,9 @@
+ // Leaf: ??$__uninitialized_copy@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+ // Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B6E10, 46 bytes, /Gr `__fastcall` TU (first argument ecx, second edx, the rest on the stack), `ret 8`.
+-// Identity: caller 006b7130 std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack, std::allocator<NEnvironmentInternal::CEnvironmentThemePriorityStack>>::_M_insert_overflow; callee 006b6840 std::vector::vector; binder ??$__uninitialized_copy@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+-// Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over NEnvironmentInternal::CEnvironmentThemePriorityStack.
++// Name: STLport 4.6 template; its one call is at 0x006B7209 in std::vector<CEnvironmentThemePriorityStack>::_M_insert_overflow 0x006B7130.
++// Callee: std::vector<CEnvironmentThemePriorityStackEntry>::vector(const vector&) 0x006B6840 at 0x006B6E27, through the compiler's own copy constructor of the
++// stack, whose one member is that vector. The object keeps an unused copy of the stack's constructor.
+ #include "stlport/fable_containers.h"
+ #include "engine/CEnvironmentThemePriorityStack.h"
+ template NEnvironmentInternal::CEnvironmentThemePriorityStack* std::__uninitialized_copy<NEnvironmentInternal::CEnvironmentThemePriorityStack*,NEnvironmentInternal::CEnvironmentThemePriorityStack* >(NEnvironmentInternal::CEnvironmentThemePriorityStack*, NEnvironmentInternal::CEnvironmentThemePriorityStack*, NEnvironmentInternal::CEnvironmentThemePriorityStack*, std::__false_type const&);
 diff --git a/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp b/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp
 index 8daf217c5e..a54422316c 100644
 --- a/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp

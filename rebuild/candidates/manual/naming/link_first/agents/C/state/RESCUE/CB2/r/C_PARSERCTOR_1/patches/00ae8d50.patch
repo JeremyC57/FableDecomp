@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_Load_00ae8d50.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_Load_00ae8d50.cpp
+index 9995faa..2fa5422 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_Load_00ae8d50.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_Load_00ae8d50.cpp
+@@ -3,6 +3,7 @@
+ // Flags: /Gr
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CSTRINGPARSER_INLINE_CTOR
+ #define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CAFILE
+ #define FABLE_RETAIL_BASE_OBJECT
+@@ -13,12 +14,6 @@
+ #include "engine/CPersistContext.h"
+ #include "engine/CAFile.h"
+ 
+-CStringParser::CStringParser(const CCharString& string,void (__fastcall* callback)(const CCharString&),const CCharString& filename,long base_line_offset)
+-{
+- TempCharString=string;
+- Init(string.GetAsCharArray(),callback,filename,base_line_offset);
+-}
+-
+ void NParticleEngine::CParticleEmitterDatabase::Load(CAFile& file,const CEmitterDatabaseSerialiseInfo& info)
+ {
+  CCharString script;

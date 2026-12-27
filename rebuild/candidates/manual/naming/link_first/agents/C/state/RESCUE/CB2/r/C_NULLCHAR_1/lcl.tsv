@@ -1,0 +1,7 @@
+007020d0	CArray CDataInputStream CMemoryDataInputStream	COpinionSet	-	engine/CArray.h engine/CMemoryDataInputStream.h fable_string.h
+00887830	CArray CBlendedEnvironmentTheme CIDrawEnvironmentTextureSet	-	-	engine/CBlendedEnvironmentTheme.h
+009eb2c0	CBaseClassLine CCharString CCharStringData CConsoleInputBase CConsole_Retail CParsedItem CStringParser	-	-	engine/CConsole.h engine/CStringParser.h fable_string.h
+009eb590	CCharString CCharStringData CConsole CConsoleInputBase CGenericVar Iterator Node vector	-	-	engine/CConsole.h fable_string.h
+00a63db0	CGenericVar CParsedItem CStringParser	CGenericVarRef	-	engine/CGenericVar.h
+00a64230	CGenericVar CGenericVarRef CParsedItem CStringParser	-	-	engine/CGenericVar.h
+00a64360	CCharString CGenericVar CStringParser	-	-	engine/CGenericVar.h engine/CStringParser.h

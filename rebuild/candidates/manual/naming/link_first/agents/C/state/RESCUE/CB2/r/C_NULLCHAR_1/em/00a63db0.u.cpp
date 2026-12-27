@@ -1,3 +1,6 @@
+// CGenericVarRef::ReadFromParserAsBool(CStringParser& parser) -- the words TRUE and FALSE, in any letters, set the bool this points to
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A63DB0. Callees: CStringParser::ReadNextItem 0x009BA080, CParsedItem::GetString 0x009B9880.
+// Leaf: ?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
 #define FABLE_RETAIL_CSTRINGPARSER

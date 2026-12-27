@@ -50,5 +50,5 @@ int main()
 
 // The other functions of the object do not run here; what they call ends the test.
 extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
+void __cdecl operator delete(void*) { NotReached(); }   // defined here: the library has one too, so /alternatename would not be taken
 #pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_NotReached")
-#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_NotReached")

@@ -23,6 +23,9 @@ for t,(b,m,K,V) in gen.P.items():
     if m: J+=[(t,'m.cpp',1,n,M) for M in ((0,1,2,3,4,5,6,7,8,9,10,11) if t=='00451957' else (0,1))]
 for a in ('00486055','0059b32a'): J+=[(a,'m.cpp',2,0x18,M) for M in range(12)]
 J+=[('00456cff','g.cpp',3,0,M) for M in range(10)]
+import sys as _s
+if len(_s.argv)>1: J=[(b,'m.cpp',0,gen.size(b),M) for b in ('00451135','00593351') for M in (0,12)]+[(t,'m.cpp',1,gen.size(gen.P[t][0]),M) for t in ('00451957','00593b3f') for M in (0,12)]
+else: J=[j for j in J if j[0] in open(D+'all.lst').read().split()]
 with cf.ThreadPoolExecutor(2) as x:
     R=list(x.map(lambda j: one(*j),J))
 for a,M,t in R:

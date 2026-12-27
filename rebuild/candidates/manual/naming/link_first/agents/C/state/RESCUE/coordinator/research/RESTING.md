@@ -1,3 +1,4 @@
+**27 Dec 21:40: C_CLOTHSIM_1, C_IPRIM_3, C_BILLBOARD_1, C_PRIMHOMES_1 have LANDED inside C_PRIMTAB_2/_3 (26 Dec); this list is history.**
 # Kits prepared before the pause of 24 Dec 04:50, resting since (found again 15:3x by main)
 Details: lanes/CB2/RESUME.md (nine kits + texts), lanes/CB3/STATE.md (C_RESLOT_3), CB1 STATE (C_ATEXIT_2, in CB1's plan).
 | Kit | Rows | State | Who |

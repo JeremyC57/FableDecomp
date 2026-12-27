@@ -2491,7 +2491,7 @@ index abc5b316b1..4caf8519d0 100644
 -} // namespace NDisplayView
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
-index 6ae4c311a9..f58918b66a 100644
+index 6ae4c311a9..80a81bd64d 100644
 --- a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
 +++ b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
 @@ -1,47 +1,19 @@
@@ -2547,7 +2547,7 @@ index 6ae4c311a9..f58918b66a 100644
 -
 -CView3DThirdPerson::CView3DThirdPerson()
 -    : CView3DBase()
-+// The base constructor, written in the same file (display_view_3d.cpp, lines 25 to 27 by FableWin.pdb); Fable.exe has no copy of its own, so it is inline here.
++// The base constructor 0x0069E910, written in the same file (display_view_3d.cpp, lines 25 to 27 by FableWin.pdb) and expanded here. inline: its own row is still missing.
 +inline NDisplayView::CView3DBase::CView3DBase()
  {
 +    PEngine = &GetDisplayEngine().Get3DEngine();

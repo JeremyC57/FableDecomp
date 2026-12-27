@@ -14,7 +14,8 @@
 #include "engine/CStringParser.h"
 #include "engine/CGenericVar.h"
 
-// lib_generic_var.cpp 152-154 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in ReadFromParser and holds no copy of its own.
+// lib_generic_var.cpp 152-154 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in
+// ReadFromParser; its own copy in Fable.exe is 0x00A64190, which has no row yet.
 inline bool CGenericVar::ReadFromParserAsString(CStringParser& parser)
 {
     return parser.ReadNextItemAsQuotedString(ValString);

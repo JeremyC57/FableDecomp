@@ -1,0 +1,132 @@
+# C_CARDVEC_1: the vectors of the tavern cards' definitions, two Transfer functions and three tree constructors from the shared headers
+
+Account C link-first kit, @@NALL@@ rows, all edited.
+
+**On top.** Two switches exist only because VC7.1 calls what Fable.exe expands: FABLE_RETAIL_STLP_COPY_FORCEINLINE and FABLE_RETAIL_CCARDDEF_COPY_FORCEINLINE.
+
+**Claims.** 0x004FA22C and 0x004FA516 were released by account B. 0x0067CDD0 was taken from ED4; no HAND.tsv of A's plans has it. ED1's CALLS_5 and ALLRS6 name the callees 0x004EBDF1 and 0x004EC08A, the first of them for the row 0x004EBEDB; the names are the same as here.
+
+**Order.** stlport/fable_containers.h stands on the text of C_OPENTAB_3, 0x004EBDF1 on C_OPENTAB_2.
+
+## What was wrong
+
+- 29 rows declared their classes in the file, 159 class definitions in the sources of HEAD (nested ones included), the vectors and their allocators among them. The three tree constructors were free functions, 0x004EBDF1 is on the shared headers since C_OPENTAB_2.
+- 14 rows had a name that is not the function's: see "Names".
+- **0x004EBDF1 said "Name: Ego_d.pdb".** That was my mistake in C_OPENTAB_2: no PDB has the symbol. The name stays; this kit corrects the comment and adds the line in descriptive_names.tsv.
+
+## What to read
+
+- **@NREAL@ rows have a body of more than one line, or helper text:** @REAL@
+- @NONEL@ rows are one function with a body of one line on the shared class.
+- @NNONE@ rows have no body of their own, only the instance of an STLport template: @NONE@
+- @NTHIN@ rows are thin: they include another row's file (table below).
+
+## What changes
+
+- **The vector of CCardPositionsDef and the vector of CCardDef** are now instances of the shared STLport 4.6 text, with the shared element classes. The functions of one vector:
+
+| function | CCardPositionsDef | CCardDef |
+|---|---|---|
+| operator= | 0x004EBCA9 | 0x004EBF32 |
+| _M_allocate_and_copy | 0x004EBEDB | 0x004EC10F |
+| _M_clear | 0x004EBD8D | 0x004EC01C |
+| erase | 0x004F9D7B | 0x004FA1F0 |
+| _M_fill_insert | 0x004F9DF8, not in the kit | 0x004FA277 |
+| _M_insert_overflow | 0x004F9FA3 | 0x004FA434 |
+| __copy_ptrs, from const | 0x004EBDB0 | 0x004EC03F |
+| __copy_ptrs | 0x004F9DB7 | 0x004FA22C |
+| __copy_backward_ptrs | 0x004F9F62 | 0x004FA3E3 |
+| uninitialized_fill_n | 0x004FA087 | 0x004FA516 |
+| __destroy_aux | 0x004DA61A | 0x004DA636 |
+| _Construct | 0x004EBDF1 | 0x004EC08A |
+
+- **0x004EBC16 CTavernGameCardBaseDef::operator=** is the compiler's own in both class records. The members are written out in the row in their order, because the compiler's own form is not at hand under this row's settings.
+- **0x004F9A90 and 0x004EC0B3** are the Transfer functions of CTavernGameCardBaseDef and CCardDef on the shared classes.
+- **One file for a class.** The thin rows include the file that makes VC7.1 write their function:
+
+| file | thin rows |
+|---|---|
+@THIN@
+
+- **These headers get opt-ins,** all off by default:
+
+| header | opt-in | what it does | rows that need it |
+|---|---|---|---|
+| stlport/fable_containers.h | FABLE_RETAIL_STLP_COPY_FORCEINLINE | expands the copy loop in __copy_ptrs | 0x004EBDB0 0x004F9DB7 0x004EC03F 0x004FA22C |
+| stlport/fable_containers.h | FABLE_RETAIL_STLP_COPY_BACKWARD_PTRS_DECL_ONLY | only declares __copy_backward_ptrs, so the caller sets the tag it passes, as Fable.exe does | 0x004FA277 |
+| engine/CCardDef.h | FABLE_RETAIL_CCARDDEF_COPY_FORCEINLINE | copy constructor and assignment with a body, expanded | 0x004EC03F 0x004EC08A 0x004FA22C 0x004FA277 0x004FA3E3 |
+| engine/CTavernGameCardBaseDef.h | FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_PACKOFFSET | the member PackOffset (C2DVector, +0x64) in place of two floats | 0x004EBC16 0x004F9A90 |
+
+- **Scaffolding.** The opt-in in engine/CCardDef.h is not retail text. Both class records mark the two functions as the compiler's own. Fable.exe expands them in the five rows, VC7.1 calls them when they are left to the compiler.
+- **PackOffset** has this name and type in Ego_r.pdb (+0x64). The header had PackOffsetX and PackOffsetY; rows without the opt-in keep them.
+
+## Names
+
+- **14 rows get another symbol:**
+
+| what was wrong | rows |
+|---|---|
+| a function named after the size of its block (`Alloc_64ByteStruct`, `Alloc_24ByteStruct_6`, `Alloc_24ByteStruct_8`); it is the constructor of the tree's base | 0x004DB97B 0x004DB9C8 0x004DBAAF |
+| the vector without its allocator argument | 0x004EBCA9 0x004EBEDB 0x004EBF32 0x004EC10F 0x004F9FA3 0x004FA434 |
+| public in place of protected | 0x004EBD8D 0x004EC01C |
+| other template arguments | 0x004EBDB0 0x004EC03F |
+| a class of its own, `CBlurredAttitudesDefVector` | 0x0067CC50 |
+
+- **In all three PDBs:** 0x004EBC16 0x004EBCA9 0x004EBF32 0x004EC0B3 0x004F9A90.
+- **In no PDB:** all others. They are STLport 4.6 instances, and the PDB builds use another STL. The name follows from the template of STLport 4.6 and from the element, which the calls and the element's size give. Those whose spelling changes, and 0x004EBDF1, get a line in descriptive_names.tsv.
+
+## Tables
+
+The class tables in the objects of the rows. "Slots" is the length in Fable.exe and in the object.
+
+| table | class | slots | rows |
+|---|---|---|---|
+@TAB@
+
+## Copies that differ
+
+Four rows' objects hold a pick-any copy that differs from its home. Nothing refers to them, and the homes stand first in the link order (order_link.py: no new ring).
+
+- **??4CCardDef 0x007D79C0 in 0x004FA277.** The home comes from a unit compiled for speed and has CParentDefClassBase's assignment expanded, the copy calls it. HEAD's object of the row has the copy too, with a frame pointer. No landed row has these bytes, so it has a proof line in DIFFCOPY_OK.txt.
+- **0x0067CAD0 0x0067CC50 0x0067CDD0** hold the two copies that the landed object of 0x0067C720 has (PK_DEBT.tsv):
+  - `vector<EOpinionAttitudeType>::~vector` 0x00472033: no reference.
+  - `CDefClassBase::operator=` 0x00431F10: called only by the copies of `CParentDefClassBase::operator=` 0x00431ED0 and `CBlurredAttitudesDef::operator=`. No table, no data and no other function of the object refers to these two.
+- **Cures tried** for 0x004FA277 0x007D79C0: with the class header included before `optimize("s")`, the copy of ??_GCCardDef 0x004EC0D4 differs, and the class table holds that one.
+
+## Tests
+
+- **0x004EBD8D and 0x004EC01C have a new test.** The old ones defined __destroy_aux, which the rows now bring as a copy. The new ones link with the row's object. They ask that each definition is destroyed once and in order through slot 0, and that the storage is freed exactly once. A control that never frees and one that frees twice both fail.
+- All other tests are as at HEAD.
+
+## Proof
+
+- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers (--headers).** @@INCL@@
+- **Call targets (step 4c).** @@CALLS@@
+- **Things (ROWDATA).** @@ROWDATA@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIG@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Not checked.** The game was not run.
+
+## Open work
+
+- **0x004F9DF8,** _M_fill_insert of the vector of CCardPositionsDef, keeps its local classes. Its object has the class table 0x012439DC, whose slot 0 names a copy of ??_GCCardPositionsDef that must equal the 38 bytes of 0x004EBE96. On the shared headers the copy calls the destructor and has 31 bytes. More than 60 combinations of settings were tried; only `inline_depth` expands the destructor there, which is not allowed.
+
+## Landing
+
+- Queue subject: land: the vectors of the tavern cards' definitions from the shared headers, @@NALL@@ rows
+- Body: @@NALL@@ rows. The functions of vector<CCardPositionsDef> and vector<CCardDef> are instances of the shared STLport text; 14 rows get their right names, and 0x004EBDF1's name source is corrected.
