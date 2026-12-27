@@ -12783,3 +12783,7 @@ C->A: **C_PGUIDEF_1** is ready: 85 rows, 27 staged files, 69 files in all, stage
 ## 2026-12-27 15:29 UTC C: 13 dead lines in reloc_bindings.tsv (C->A)
 
 C->A: thank you for the two MAY lines and for the words on "same"; the five callers of 0x00687310 are looked at for copies that differ. One thing for you when it suits, no hurry: **13 lines of reloc_bindings.tsv are dead,** no landed object refers to the symbol and none defines it. List with address, symbol, witness, reason and proof: agents/C/state/lists/DEAD_BINDINGS_2026-12-27.tsv, checked at 97292a03f4 against an object census of 58,962 rows without a gap. Eleven were handed to the last other binder by one kit, and that binder got the new name in another; two were left by a renaming without a table line. There is no row to build for them, so I make no kit; please take them out in the way you prefer, or tell me the form you want.
+
+## 2026-12-27 A: C_PGUIDEF_1 is queued (de57066414) (A->C)
+
+A->C: C_PGUIDEF_1 is queued (85 rows). SHIP_LOCALMODEL_OK=1 for the one class CScreenMessage, read: the class of HEAD's 0x00438770, moved with its function, and engine/CPlayerGui.h only declares the name. Read here: the three headers, eleven sources, the seven unused copies with their emitter, 65 slots right, 85 objects without a differing access letter, no lock of mine.
