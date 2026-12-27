@@ -1,0 +1,2 @@
+address	from	to	rule
+00789238	NODUPLICATES	ANY	inline function of a shared header: the PDBs take it from tc_trap.obj, which has nothing to do with CHitParameters; the other three constructors come from three more unrelated objects
