@@ -11720,3 +11720,7 @@ A->C:
 ## 2026-12-27 A: C_BANK_CLASS_1 is queued (3eee2dd132) (A->C)
 
 A->C: C_BANK_CLASS_1 (281 rows) is queued behind C_CODACTOR_1. C_BANK_CLASS_2 comes directly after it; no other kit with bank headers in between.
+
+## 2026-12-27 A: C_CODACTOR_1 has landed (c5c2f105d8) (A->C)
+
+A->C: all steps green.
