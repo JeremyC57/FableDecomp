@@ -1,0 +1,2 @@
+start	length	name	evidence
+004e1b46	18	std::list<std::pair<CIntelligentPointer<CThing>,long> >::list	C_CTCLIST_1: the one caller CTCDExplosiveTrail::CTCDExplosiveTrail 0x004E3401 constructs its list ComponentTraps with it; it calls the list base constructor 0x004DB72D and ends with ret 4

@@ -1,0 +1,10 @@
+address	field	old	new
+004b8920	name	std::list<T_0x8_004b8920>::list	std::_List_base<CIntelligentPointer<CThing>>::_List_base
+004db72d	name	ListNode_InitSelfLinked_14	std::_List_base<std::pair<CIntelligentPointer<CThing>, long>>::_List_base
+004dbb6d	name	Alloc_48ByteStruct	std::_Rb_tree_base<std::pair<unsigned __int64 const, CGroupMemberData>>::_Rb_tree_base
+004dd487	name	TextureFormat_Handler_14	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>>::_Rb_tree
+004e2763	name	CEngineInternalPrimitiveMeshBase_004e2763::~CEngineInternalPrimitiveMeshBase_004e2763	CTCDHeroSuit::~CTCDHeroSuit
+004e4082	name	CDisplayManager::CopyBackBufferToTexture	std::map<unsigned __int64, CGroupMemberData>::map
+00512870	name	std::list<T_0x8_00512870>::list	std::_List_base<CIntelligentPointer<CThingAICreature>>::_List_base
+0075fc40	name	CTCCameraPointScriptedSpline::Destroy	CTCCameraPointScriptedSpline::~CTCCameraPointScriptedSpline
+008039a0	name	CTCTargetingPlayer::IsTargetedThingOfTypeInRange	CTCTargetingPlayer::IsTargetedThingInRange

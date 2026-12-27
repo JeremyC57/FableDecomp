@@ -1,0 +1,41 @@
+address	head_leaf	new_leaf	map_old	map_new
+004b8920	??0list_T_0x8_004b8920@std@@QAE@UCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+004d7a76	??0CTargetPoint@@QAE@XZ	??0CTargetPoint@NPlayerTargeting@@QAE@XZ
+004db72d	?ListNode_InitSelfLinked_14@@YIPAPAXPAPAXPAX1@Z	??0?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z
+004dbb6d	?Alloc_48ByteStruct@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+004dd487	?TextureFormat_Handler_14@ListNodeOwner_004dd487@@QAEPAU1@KK@Z	??0?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABU?$less@_K@1@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z	?ListNode_AllocateNode_004dd487@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+004dda37	??0CTCTargetingAI@@QAE@AAVCThing@@@Z	??0CTCTargetingAI@@QAE@AAVCThing@@@Z	??0CRetailList_node0x10@@QAE@ABUCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+004ddaed	??0CTCThingOwner@@QAE@AAVCThing@@@Z	??0CTCThingOwner@@QAE@AAVCThing@@@Z	??0CRetailList_node0x10@@QAE@ABUCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+004debd4	??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z	??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z
+004ded6f	??0CTCParticleAttachmentTracker@@QAE@AAVCThing@@@Z	??0CTCParticleAttachmentTracker@@QAE@AAVCThing@@@Z	??0CRetailList_node0x10@@QAE@ABUCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+004defa7	??0CTCKraken@@QAE@AAVCThing@@@Z	??0CTCKraken@@QAE@AAVCThing@@@Z	??0CThingPointerList@@QAE@ABUCThingPointerAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+004df2d4	??0CTCAISummon@@QAE@AAVCThing@@@Z	??0CTCAISummon@@QAE@AAVCThing@@@Z	??0CRetailList_node0x10@@QAE@ABUCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+004e0064	?CTCTargetingAI_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCTargetingAI@@UAEPAXI@Z
+004e0080	??1CTCTargetingAI@@UAE@XZ	??1CTCTargetingAI@@UAE@XZ
+004e0122	?CTCThingOwner_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCThingOwner@@UAEPAXI@Z
+004e1023	?CTCTargetingSpirit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCTargetingSpirit@@UAEPAXI@Z
+004e1261	?CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCParticleAttachmentTracker@@UAEPAXI@Z
+004e1437	??1CTCKraken@@UAE@XZ	??1CTCKraken@@UAE@XZ
+004e1856	??1CTCAISummon@@UAE@XZ	??1CTCAISummon@@UAE@XZ
+004e2250	??0CTCTargetingPlayer@@QAE@AAVCThing@@@Z	??0CTCTargetingPlayer@@QAE@AAVCThing@@@Z
+004e2763	??1CEngineInternalPrimitiveMeshBase_004e2763@@QAE@XZ	??1CTCDHeroSuit@@UAE@XZ	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ
+004e3401	??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z	??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z	??0?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z	??0?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z
+004e37a3	?CTCTargetingPlayer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCTargetingPlayer@@UAEPAXI@Z
+004e3ee1	??1CTCDExplosion@@QAE@XZ	??1CTCDExplosion@@UAE@XZ	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ
+004e4082	?CDisplayManager_CopyBackBufferToTexture@@YIPAVCTexture@@PAVCDisplayManager@@PAX@Z	??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ	?CopyBackBuffer_FormatStep@@YGXPA_N0@Z	??0?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABU?$less@_K@1@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+004e748a	??0CTCCarrying@@QAE@AAVCThing@@@Z	??0CTCCarrying@@QAE@AAVCThing@@@Z	??0CRetailList_CIntelligentPointer@@QAE@ABUCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+004e74dc	?CTCCarrying_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCCarrying@@UAEPAXI@Z	?CTCCarrying_Destruct@@YIXPAX@Z	??1CTCCarrying@@UAE@XZ
+004e74f8	?_Dest_val_CSymbolInfo___@@YIXPAUPairType@@@Z	??1CTCCarrying@@UAE@XZ	??1MidObj@@QAE@XZ	??1?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+004e74f8	?_Dest_val_CSymbolInfo___@@YIXPAUPairType@@@Z	??1CTCCarrying@@UAE@XZ	??1HeadStr@@QAE@XZ	??1CTCBase@@UAE@XZ
+004e7578	??1CTCBoastingPodium@@UAE@XZ	??1CTCBoastingPodium@@UAE@XZ	??1?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAE@XZ	??1?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+00512870	??0list_T_0x8_00512870@std@@QAE@UCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+0065b400	??0CTCVillage@@QAE@AAVCThing@@@Z	??0CTCVillage@@QAE@AAVCThing@@@Z	??0CThingList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+0065b400	??0CTCVillage@@QAE@AAVCThing@@@Z	??0CTCVillage@@QAE@AAVCThing@@@Z	??0CCreatureList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+0075fc40	?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpline@@@Z	??1CTCCameraPointScriptedSpline@@UAE@XZ	?Clear98@@YIXPAX@Z	?clear@?$_List_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ
+00802420	?GetTargetedPos@CTCTargetingPlayer@@QAE_NAAVC3DVector@@M@Z	?GetTargetedPos@CTCTargetingPlayer@@UBE_NAAVC3DVector@@M@Z
+008039a0	?vfunc_38@CTCTargetingPlayer@@QAE_NK@Z	?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCTargetingDef@@@@@Z	??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTargetingDef@@@@@Z
+008039a0	?vfunc_38@CTCTargetingPlayer@@QAE_NK@Z	?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z	?GetTargetingRangeForTargetType@@YIMKPBVCTargetingDef@@PAVCThing@@1@Z	?GetTargetingRangeForTargetType@@YIMKABVCTargetingDef@@ABVCThing@@PBV2@@Z
+00804020	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ
+004e141b	??_GCTCKraken@@UAEPAXI@Z	??_GCTCKraken@@UAEPAXI@Z
+004e183a	??_GCTCAISummon@@UAEPAXI@Z	??_GCTCAISummon@@UAEPAXI@Z
+004e4029	??_GCTCDExplosiveTrail@@UAEPAXI@Z	??_GCTCDExplosiveTrail@@UAEPAXI@Z

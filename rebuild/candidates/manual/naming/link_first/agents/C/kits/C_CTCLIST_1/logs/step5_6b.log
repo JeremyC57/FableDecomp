@@ -1,0 +1,59 @@
+step4 regrade 50 / 50
+CALLTARGETS C_CTCLIST_1: 336 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_CTCLIST_1: 38 rows read, 7 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_CTCLIST_1 37 objects 004e1b46 no catalog row at HEAD
+0065b400 HEAD debt, unchanged 004ac8a0 ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+008039a0 STOP NEQ NEQ 0059422b c pickany 67 75 n n ??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00804020 HEAD debt, unchanged 006a7270 ??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z
+00804020 HEAD debt, unchanged 00807f20 ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0xd1c5ec4a@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0xd1c5ec4a@@ABUrandom_access_iterator_tag@0@@Z
+00804020 HEAD debt, unchanged 00434740 ??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+00804020 HEAD debt, unchanged 008060c0 ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCThingFilter_IsInFOV@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCThingFilter_IsInFOV@@ABUrandom_access_iterator_tag@0@@Z
+00804020 HEAD debt, unchanged 00806cf0 ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCThingFilter_IsInFOV@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCThingFilter_IsInFOV@@@Z
+00804020 HEAD debt, unchanged 0080a850 ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xd1c5ec4a@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xd1c5ec4a@@@std@@@@@Z
+00804020 HEAD debt, unchanged 00807b70 ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCTargetPointIsNotEnemyOfThing@?A0xd1c5ec4a@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCTargetPointIsNotEnemyOfThing@?A0xd1c5ec4a@@@Z
+00804020 HEAD debt, unchanged 0080a910 ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xd1c5ec4a@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xd1c5ec4a@@@std@@@@ABUrandom_access_iterator_tag@0@@Z
+00804020 HEAD debt, unchanged 008092d0 ?_M_insert_overflow@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXPAVCTargetPoint@NPlayerTargeting@@ABV34@ABU__false_type@2@I_N@Z
+00804020 HEAD debt, unchanged 00807a90 ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xd1c5ec4a@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xd1c5ec4a@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xd1c5ec4a@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xd1c5ec4a@@@std@@@@@Z
+00804020 HEAD debt, unchanged 00807c30 ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xd1c5ec4a@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xd1c5ec4a@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xd1c5ec4a@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xd1c5ec4a@@@std@@@@ABUrandom_access_iterator_tag@0@@Z
+00804020 HEAD debt, unchanged 0059422b ??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00804020 HEAD debt, unchanged 00809a70 ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind5@VCThingFilter_IsNot@@VCThingFilter_IsTargetable@@VCThingFilter_IsInTargetingRangeAndFOV@?A0xd1c5ec4a@@VCThingFilter_IsInSameVolumeContextAsThing@@VCThingFilter_IsValidTargetForPlayerCreature@4@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind5@VCThingFilter_IsNot@@VCThingFilter_IsTargetable@@VCThingFilter_IsInTargetingRangeAndFOV@?A0xd1c5ec4a@@VCThingFilter_IsInSameVolumeContextAsThing@@VCThingFilter_IsValidTargetForPlayerCreature@4@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+00804020 HEAD debt, unchanged 00809d60 ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xd1c5ec4a@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xd1c5ec4a@@@@@Z
+00804020 HEAD debt, unchanged 00809f80 ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xd1c5ec4a@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xd1c5ec4a@@@@ABUrandom_access_iterator_tag@0@@Z
+step5 C_CTCLIST_1 35 rows done
+new-self definers (N4_TOOLS3): 41 landed objects outside the kit define 10 of the 33 new selves (orphan cache census)
+strong-definition pre-check: 35 row objects, 174 self hits compiled, 0 clashes, 4 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 33 new selves (0 homes define no copy, 0 anonymous-namespace), 1139 candidate objects read (46 landed compiled, 0 not compilable), 38 define the self: 38 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 004b8920 NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+SELECTION_CHANGE 004d7a76 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CTargetPoint@NPlayerTargeting@@QAE@XZ
+SELECTION_CHANGE 004db72d NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z
+SELECTION_CHANGE 004dbb6d NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+SELECTION_CHANGE 004dd487 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABU?$less@_K@1@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+SELECTION_CHANGE 004e0064 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTargetingAI@@UAEPAXI@Z
+SELECTION_CHANGE 004e0122 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCThingOwner@@UAEPAXI@Z
+SELECTION_CHANGE 004e1023 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTargetingSpirit@@UAEPAXI@Z
+SELECTION_CHANGE 004e1261 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCParticleAttachmentTracker@@UAEPAXI@Z
+SELECTION_CHANGE 004e2763 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCDHeroSuit@@UAE@XZ
+SELECTION_CHANGE 004e37a3 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTargetingPlayer@@UAEPAXI@Z
+SELECTION_CHANGE 004e3ee1 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCDExplosion@@UAE@XZ
+SELECTION_CHANGE 004e4082 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 004e74dc NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCarrying@@UAEPAXI@Z
+SELECTION_CHANGE 004e74f8 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCCarrying@@UAE@XZ
+SELECTION_CHANGE 00512870 NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+SELECTION_CHANGE 0075fc40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCCameraPointScriptedSpline@@UAE@XZ
+SELECTION_CHANGE 004e1b46 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE summary: 34 rows measured, 17 unchanged, 17 changed, 1 not measured
+ 
+step6 C_CTCLIST_1: 29 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 1
+0065b400	004ac8a0	5	bytes	unused	DIFF at 0 CALL ??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V? not 46d6ba30	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+008039a0	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00804020	006a7270	263	bytes	USED by ??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeti, ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCThingFilter, ??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind2@VCThin	DIFF at 33	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z
+00804020	00434740	45	bytes	unused	DIFF at 1	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+00804020	008060c0	254	bytes	USED by ??$find_if@PAVCTargetPoint@NPlayerTargeting@@VCThingFilter_I	DIFF at 1 CALL ??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z not 006a7380 CALL ??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z not 1040e611 CALL ??RCT	??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCThingFilter_IsInFOV@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCThingFilter_IsInFOV
+00804020	00806cf0	132	bytes	USED by ??$remove_if@PAVCTargetPoint@NPlayerTargeting@@VCThingFilter	DIFF at 20 CALL ??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z not 006a7380	??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCThingFilter_IsInFOV@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCThingFi
+00804020	008092d0	257	bytes	USED by ?push_back@?$vector@VCTargetPoint@NPlayerTargeting@@V?$alloc, ?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	DIFF at 87 CALL ??$__uninitialized_copy@PAVCTargetPoint@NPlayerTar not 8c809360 CALL ??1CBaseIntelligentPointer@@UAE@XZ not 8b80b326 CALL _free not 83	?_M_insert_overflow@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXPAVCTargetPoint@NP
+00804020	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
