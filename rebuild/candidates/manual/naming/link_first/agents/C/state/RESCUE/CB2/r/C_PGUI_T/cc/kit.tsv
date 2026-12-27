@@ -1,0 +1,12 @@
+00438020	??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
+004381b0	?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
+00438570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+00438770	?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+004387f0	?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z
+00438990	?GetAbilityButton@CPlayerGui@@QAEJJ@Z
+00438a20	?SetAbilityButton@CPlayerGui@@QAEXJJ@Z
+00438aa0	?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z
+0043a080	?Update@CPlayerGui@@QAEX_N@Z
+0043a380	?InitialActivate@CPlayerGui@@QAEXXZ
+0043b570	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+0043cb60	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z

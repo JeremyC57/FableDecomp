@@ -1,0 +1,1 @@
+0071ac70	0071ac70	?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z	?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z	residual text hit with no census proof (rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_Update_00717450.cpp): table line kept

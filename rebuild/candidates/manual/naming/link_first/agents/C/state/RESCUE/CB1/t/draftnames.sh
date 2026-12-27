@@ -8,4 +8,5 @@ V,H=sys.argv[1:]; Q=[l.rstrip('\n').split('\t') for l in open(H) if l[0]!='#' an
 p=V+'/rebuild/oracles/self_symbols.tsv'; o=[l for l in open(p).read().split('\n') if l and l.split('\t')[0] not in new]+['%s\t%s\tMATCH\t%s'%(a,n,n) for a,n in new.items()]; open(p,'w').write('\n'.join(o)+'\n')
 p=V+'/rebuild/oracles/reloc_bindings.tsv'; o=[l for l in open(p).read().split('\n') if l and l.split('\t')[1] not in new]+['%s\t%s\t00000000'%(n,a) for a,n in new.items()]+['%s\t%s\t00000000'%x for x in sorted(T)]; open(p,'w').write('\n'.join(o)+'\n')
 P
-cd $S/wt_cb1; W=$V nice -n 19 python3 $L/t/usedcopies.py $D/obj $D/all.lst > $L/pm/usedcopies_$1.out 2>&1; echo "$1 exit $? lines $(grep -c . $L/pm/usedcopies_$1.out)"; cut -c1-330 $L/pm/usedcopies_$1.out; echo "$V"
+cd $S/wt_cb1; W=$V nice -n 19 python3 $L/t/usedcopies.py $D/obj $D/all.lst > $L/pm/usedcopies_$1.out 2>&1; echo "$1 exit $? lines $(grep -c . $L/pm/usedcopies_$1.out)"; cut -c1-330 $L/pm/usedcopies_$1.out
+cd /; case "$V" in /tmp/claude-0/s/912842151751/scratchpad/cb1tmp/dn_*) rm -rf "${V:?}";; esac   # its own mktemp folder

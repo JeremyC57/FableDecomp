@@ -25,3 +25,4 @@ order: C_DEL1_2 (CB3) after C_SIG_2 (CB4): 00880800
 
 - Movie handle ??_G (home 006e7bd0, 87 bytes): 00d732f0 00d823a0 00deb000 00e292c0 00e2a900 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00edf3a0 00edfa00 00ee2db0 00efc500 00ce15e0 00df4be0 00d22880 00d29db0 00d2a180: 006e7ab0 declared only = own function right, copy 46 bytes; body visible = copy right, own function wrong (CB2 20 compiles, D1 35, 2026-12-27). Needs whole script files.
 - 00f051d0: rests, four natural forms give 1272 1384 1416 1480 bytes for 1224 (CB2, 2026-12-27)
+00ef6f40 00ef6fe0 00ef7060: closed by D1 2026-12-27, B2/WIP/IDEAS

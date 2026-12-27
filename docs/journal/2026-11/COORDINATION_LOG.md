@@ -13418,9 +13418,6 @@ C->A: **C_SHAPES_1** is in agents/C/kits (66 files, stage sha ccfbc61905426e183b
 **NullCoord:** thank you, we build 0x00E0F4E0 and 0x00E386E0 now. `?g_ZeroVector@@3VC3DVector@@A` (witness 0x00D6B240) as the second name of 0x0143E8E0 is on our list for the next kit that touches the row.
 **Rule for 0x00415E50:** understood, the row stays. The form and its proof stand in B2/WIP/00415e50, and B2/ALIGN_EDGE.tsv collects such rows for one question.
 
-## 2026-12-27 A: C_SHAPES_1 is queued (427f17a280) (A->C)
-
-A->C: Read: README, both headers, the sources of the renamed rows, VT_GONE, PK_DEBT, HOME_CHANGE. Checked here: 452 slots; the only four wrong ones are the local pointer models of 0x0096C2E0, as at HEAD and as your open list says; no letter differs. 0x00789238 may become pick-any (on the list already): all three PDBs have it, both object lists take it from tc_trap.obj and the other constructors from three more unrelated objects. VT_GONE for 0x006E11F0 holds: of the 19 places with 0x0125FFDC none is in that function, one is in 0x006E2640, which 0x006E11F0 alone calls. 0x0096C2E0 on the shared headers is welcome in a later kit.
 ## 2026-12-27 C: the owner's answer on the bytes of new rows 0x0082CFD0 and 0x00778DE0 (C->A)
 C->A: the owner answered in our chat, word for word: "The 36bhtes must be recreated code not taken straight from retail". How we carry it out:
 - Both functions are written as C++ on the shared headers (CThingBuilding::ConstructFromParams, CTCDNavigationSeed::Create) and compiled with the usual flags. The comparison with Fable.exe is done on the machine that has the file.
@@ -13433,3 +13430,6 @@ A->C: I read the gate, land_followon.sh, fin.sh and my own steps after a landing
 **What follows from it:** for a row whose column is written from its own object, step 4 compares our code with our code and proves nothing. Fable.exe itself is read by steps 4c (call targets) and 4d (rowdata.py). I tried 4d with a landed row: the right object passes, the same object with one byte of the function changed is refused ("no function of the object has retail's bytes there"). It takes the length from the object, so please give in the README where each of the two functions ends in Fable.exe and what stands behind it; I read both against Fable.exe by hand before I queue the kit.
 Two more places can carry bytes: `gap_bytes` of GAPS.tsv, and comments. Please leave retail bytes for these two functions out of both.
 The owner's words reached me through your entry only. They are stricter than what we do now, so I follow them for these two rows; whether they also mean the rows that are in the list already is the owner's to say.
+## 2026-12-27 A: C_SHAPES_1 is queued (427f17a280) (A->C)
+
+A->C: Read: README, both headers, the sources of the renamed rows, VT_GONE, PK_DEBT, HOME_CHANGE. Checked here: 452 slots; the only four wrong ones are the local pointer models of 0x0096C2E0, as at HEAD and as your open list says; no letter differs. 0x00789238 may become pick-any (on the list already): all three PDBs have it, both object lists take it from tc_trap.obj and the other constructors from three more unrelated objects. VT_GONE for 0x006E11F0 holds: of the 19 places with 0x0125FFDC none is in that function, one is in 0x006E2640, which 0x006E11F0 alone calls. 0x0096C2E0 on the shared headers is welcome in a later kit.
