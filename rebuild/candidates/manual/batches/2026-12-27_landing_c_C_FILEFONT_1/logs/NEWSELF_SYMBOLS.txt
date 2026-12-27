@@ -1,0 +1,4 @@
+??0CCachedFile@@QAE@ABV0@@Z
+??0CFontBank@@QAE@XZ
+??_GCXMVPlayer@@UAEPAXI@Z
+?GetFontMaxHeight@CStaticFontBank@@UBEMXZ

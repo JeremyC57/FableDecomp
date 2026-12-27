@@ -1,0 +1,7 @@
+# leaf ??1CXMVPlayer@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThreadedFileCallback@@UAE@XZ
+EQ	EQ	009a9c40	b	pickany	53	53	n	n	??1?$CCountedPointer@VCThreadedFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@UCSubTitle@@@std@@@std@@QAEXPAU?$_List_node@UCSubTitle@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE@XZ
+EQ	EQ	009be1b0	b,c	pickany	30	30	n	y	??_GCXMVPlayer@@UAEPAXI@Z

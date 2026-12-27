@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+009a4140.obj : error LNK2005: "public: __thiscall CFontBank::CFontBank(void)" (??0CFontBank@@QAE@XZ) already defined in 009a0b30.obj
+00ab9990.obj : error LNK2005: "public: __thiscall CStaticFontBank::CStaticFontBank(class CFontDataBank *,unsigned long)" (??0CStaticFontBank@@QAE@PAVCFontDataBank@@K@Z) already defined in 00ab8e10.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_FILEFONT_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

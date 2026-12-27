@@ -1,106 +1,112 @@
-// Complete production constructor; typed host input fixture with native32 glyph records/flag words.
+// Behaviour test for 0x009A3C20: CStreamingFontBank::CStreamingFontBank(CStreamingFontDataBank*, unsigned long) -- load font metadata and glyph banks, initialize glyph presence and caches.
+// It includes the row's source, because functions of its anonymous namespace are called. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <string>
-#include <vector>
 #include <new>
-void* operator new[](size_t);
-void operator delete[](void*) throw();
-static bool bad;static int events[16],nevents,reads,textureCount,decompressions;static unsigned long wantedIndex;static void Event(int x){if(nevents>=16)bad=true;else events[nevents++]=x;}
-class CCharString {public:std::string text;CCharString(){}CCharString(const CCharString&v):text(v.text){}CCharString&operator=(const CCharString&v){text=v.text;return *this;}};
-class CFontBank {public:unsigned int FontHeight;CCharString Name;void* PManager;};
-class CTexture {public:void*p,*q;CTexture():p(0),q(0){++textureCount;Event(8);}};
-class CStreamingGlyph {public:unsigned int GlyphIndex:24;unsigned int AdjustmentIndex:8;};
-template<class T>class CArray {std::vector<T> a;public:explicit CArray(unsigned int n):a(n){}T*GetAsCArray(){return a.empty()?(T*)this:&a[0];}};
-class CBankFile {public:std::vector<unsigned char>data;unsigned long GetEntryDataSize(unsigned long i){Event(4);if(i!=wantedIndex)bad=true;return(unsigned long)data.size();}void ReadEntryData(unsigned long i,unsigned long off,void*out,unsigned long n){Event(5);if(i!=wantedIndex||off!=0||n!=data.size())bad=true;if(n<=data.size())memcpy(out,&data[0],n);}};
-class CStreamingFontDataBank:public CBankFile{};static CStreamingFontDataBank*wantedBank;
-class CMemoryDataInputStream {const unsigned char*p;unsigned long n,pos;public:CMemoryDataInputStream(const void*d,unsigned long size):p((const unsigned char*)d),n(size),pos(0){Event(6);}~CMemoryDataInputStream(){if(pos!=n)bad=true;Event(9);}void Read(void*out,unsigned long size){++reads;if(size>n-pos){bad=true;memset(out,0,size);return;}memcpy(out,p+pos,size);pos+=size;}unsigned long ReadULONG(){unsigned int x=0;Read(&x,4);return x;}long ReadSLONG(){int x=0;Read(&x,4);return x;}bool ReadEBOOL(){unsigned char x=0;Read(&x,1);return x!=0;}CCharString ReadNullTerminatedString(){CCharString x;while(pos<n&&p[pos])x.text+=(char)p[pos++];if(pos>=n)bad=true;else++pos;return CCharString(x);}};
-class CStreamingFontBank:public CFontBank {public:struct GlyphBank {unsigned short FirstGlyph,NoGlyphs;CStreamingGlyph Glyphs[64];};CStreamingFontDataBank*data_bank;GlyphBank*glyphBankCache;unsigned long glyphBankCacheIndex;unsigned int MaxHeight;int Weight;bool Italics;void*GlyphBankMemory;const void*GlyphBanks[1024];unsigned int GlyphFlags[2048];unsigned long fontIndex;CTexture*PTexture;CStreamingFontBank(CStreamingFontDataBank*,unsigned long);};
-typedef char GlyphSize[(sizeof(CStreamingGlyph)==4)?1:-1];typedef char BankSize[(sizeof(CStreamingFontBank::GlyphBank)==260)?1:-1];
-static CStreamingFontBank* expectedRegistered;static unsigned long expectedSlot;
-namespace {struct StreamingFontCacheBufferData {int id;};template<int W,int H>struct StreamingFontCacheBufferData_static:StreamingFontCacheBufferData{};StreamingFontCacheBufferData_static<32,32>g_StreamingFontCacheBufferData;StreamingFontCacheBufferData_static<64,64>g_StreamingFontCacheBufferData2;CStreamingFontBank*streamingFontBankList[8];void InitializeStreamingFontTextureCache(CStreamingFontDataBank*b){Event(1);if(b!=wantedBank||streamingFontBankList[expectedSlot]!=expectedRegistered)bad=true;}void InitializeStreamingFontCacheEntries(StreamingFontCacheBufferData&v){Event(&v==&g_StreamingFontCacheBufferData?2:3);if(&v!=&g_StreamingFontCacheBufferData&&&v!=&g_StreamingFontCacheBufferData2)bad=true;}}
-static std::vector<const unsigned char*>compressedInputs;
-extern "C" int lzo1x_decompress_safe(const unsigned char*src,unsigned int n,unsigned char*out,unsigned int*outn,void*wrk){if(n!=260||*outn!=260||wrk||!out)bad=true;compressedInputs.push_back(src);++decompressions;memcpy(out,src,260);*outn=260;return 0;}
+#define FABLE_RETAIL_STREAMING_FONT_CACHE_STORAGE_PASS31
+#include "../src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a3c20.cpp"
 
-CStreamingFontBank::CStreamingFontBank(CStreamingFontDataBank* data_bank_, unsigned long index)
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
 {
-    data_bank = data_bank_;
-    fontIndex = 0;
-    while (fontIndex < 8 && streamingFontBankList[fontIndex] != this)
-        ++fontIndex;
-    if (fontIndex == 8) {
-        for (fontIndex = 0; fontIndex < 8; ++fontIndex)
-            if (streamingFontBankList[fontIndex] == 0)
-                break;
-        streamingFontBankList[fontIndex] = this;
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
+}
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+static char g_big[0x3034]; static char* Big(int fill) { memset(g_big, fill, sizeof g_big); g_obj = g_big; g_log[0] = 0; g_quiet = false; return g_big; }
+static char g_entry[0x3000]; static long g_size, g_left; static const char* g_name = "Courier";
+static void Put(const void* data, long size) { memcpy(g_entry + g_size, data, size); g_size += size; }
+static void PutLong(long value) { Put(&value, 4); }
+// Stand-ins.
+namespace {
+StreamingFontCacheBufferData_static<32, 32> g_StreamingFontCacheBufferData(0, 0); StreamingFontCacheBufferData_static<64, 64> g_StreamingFontCacheBufferData2(0, 0);
+CStreamingFontBank* streamingFontBankList[8];
+void __fastcall InitializeStreamingFontTextureCache(CStreamingFontDataBank* bank) { CHECK((void*)bank == g_blob); strcat(g_log, "TextureCache "); }
+void __fastcall InitializeStreamingFontCacheEntries(StreamingFontCacheBufferData& data) { strcat(g_log, &data == (void*)&g_StreamingFontCacheBufferData ? "Small " : &data == (void*)&g_StreamingFontCacheBufferData2 ? "Large " : "?? "); }
+}
+CBaseClass::CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { Log("CBaseClassNonCopyable::CBaseClassNonCopyable", this); }
+CCharString::CCharString(const CCharString& other) { *(void**)this = *(void* const*)&other; }
+CCharString::CCharString() { *(void**)this = 0; }
+// A stream over one block: position, length, next byte, start of the block, bytes left, block.
+CDataInputStream::CDataInputStream() { }
+CMemoryDataInputStream::CMemoryDataInputStream(const void* data, unsigned long size) { long* raw = (long*)this; raw[1] = 0; raw[2] = size; raw[3] = (long)data; raw[4] = 0; raw[5] = size; raw[6] = (long)data; strcat(g_log, "Stream "); }
+static const char* Take(void* stream, long bytes) { long* raw = (long*)stream; CHECK(bytes <= raw[5]); const char* at = (const char*)raw[3]; raw[1] += bytes; raw[3] += bytes; raw[5] -= bytes; g_left = raw[5]; return at; }
+CWideString::CWideString(const CWideString&) { *(void**)this = 0; }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { if (g_quiet) { if (this == g_whole) g_quiet = false; } else Log("CBaseClassNonCopyable::~CBaseClassNonCopyable", this); }
+CCharString::~CCharString() { }
+CDataStream::~CDataStream() { strcat(g_log, "~Stream "); }
+CStreamingFontBank::~CStreamingFontBank() { Log("CStreamingFontBank::~CStreamingFontBank", this); }
+const CCharString& CCharString::operator=(const CCharString& other) { *(void**)this = *(void* const*)&other; Log("Name", this); return *this; }
+void* __cdecl operator new[](unsigned int bytes) { return malloc(bytes); }
+void CDataInputStream::Close() { Log("CDataInputStream::Close", this); }
+unsigned long CBankFile::GetEntryDataSize(unsigned long index) const { CHECK((void*)this == g_blob && index == 5); strcat(g_log, "Size "); return g_size; }
+float CStreamingFontBank::GetFontMaxHeight() const { Log("CStreamingFontBank::GetFontMaxHeight", this); return 0.0f; }
+C2DExtentsF CStreamingFontBank::GetStringExtents(unsigned short const *, bool) const { Log("CStreamingFontBank::GetStringExtents", this); return *(const C2DExtentsF*)g_blob; }
+void CDataInputStream::InternalReadNextSourceChunk(unsigned char const *&, long &) { Log("CDataInputStream::InternalReadNextSourceChunk", this); }
+void CDataInputStream::InternalReadUnbuffered(unsigned char *, long) { Log("CDataInputStream::InternalReadUnbuffered", this); }
+bool CDataInputStream::NeedsBufferedRead(long) { Log("CDataInputStream::NeedsBufferedRead", this); return false; }
+bool CFontBank::Preload(CWideString const &, bool) const { Log("CFontBank::Preload", this); return false; }
+bool CStreamingFontBank::Preload(CWideString const &, bool) const { Log("CStreamingFontBank::Preload", this); return false; }
+void CStreamingFontBank::PrepareToRender(bool) const { Log("CStreamingFontBank::PrepareToRender", this); }
+void CDataInputStream::ReadCompressed(void *, long) { Log("CDataInputStream::ReadCompressed", this); }
+void CMemoryDataInputStream::ReadCompressed(void *, long) { Log("CMemoryDataInputStream::ReadCompressed", this); }
+void CBankFile::ReadEntryData(unsigned long index, unsigned long offset, void* buffer, unsigned long size) { CHECK((void*)this == g_blob && index == 5 && offset == 0 && size == (unsigned long)g_size); memcpy(buffer, g_entry, size); strcat(g_log, "Data "); }
+CCharString CDataInputStream::ReadNullTerminatedString() { Log("CDataInputStream::ReadNullTerminatedString", this); return *(const CCharString*)g_blob; }
+CCharString CMemoryDataInputStream::ReadNullTerminatedString() { const char* text = (const char*)((long*)this)[3]; Take(this, strlen(text) + 1); return *(const CCharString*)&g_name; }
+CWideString CDataInputStream::ReadNullTerminatedWString() { Log("CDataInputStream::ReadNullTerminatedWString", this); return *(const CWideString*)g_blob; }
+CWideString CMemoryDataInputStream::ReadNullTerminatedWString() { Log("CMemoryDataInputStream::ReadNullTerminatedWString", this); return *(const CWideString*)g_blob; }
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) { CHECK(!"the entry is read past its end"); }
+void CDataInputStream::ReadZlibCompressed(void *, long) { Log("CDataInputStream::ReadZlibCompressed", this); }
+void CStreamingFontBank::Render(CWideString const &, C3DVector const &, float, CRGBColour const &, unsigned long, CTexture const *) const { Log("CStreamingFontBank::Render", this); }
+void CDataInputStream::SetPosition(unsigned long) { Log("CDataInputStream::SetPosition", this); }
+extern "C" int __cdecl lzo1x_decompress_safe(const unsigned char* from, unsigned int size, unsigned char* to, unsigned int* length, void* work)   // the packed bank holds its text as it is here
+{ CHECK(size == 260 && *length == 260 && work == 0); memcpy(to, from, size); strcat(g_log, "Unpack "); return 0; }
+
+static void Test()
+{
+    unsigned long bank[65]; long offsets[0x401];                                  // two banks of glyphs: number 0 as it is, number 7 packed
+    static char glyphs[2 * 262]; memset(bank, 0, sizeof bank); bank[0] = 3 << 16; bank[1] = 1; bank[3] = 0xFFFFFF; memcpy(glyphs + 2, bank, 260);
+    memset(bank, 0, sizeof bank); bank[0] = 10 | 2 << 16; bank[1] = 5; bank[2] = 6; *(unsigned short*)(glyphs + 262) = 0x8000; memcpy(glyphs + 264, bank, 260);
+    for (int i = 0; i <= 0x400; ++i) offsets[i] = i == 0 ? 0 : i <= 7 ? 262 : 524;
+    g_size = 0; Put(g_name, 8); PutLong(21); PutLong(-400); Put("\1", 1); PutLong(33); Put(offsets, sizeof offsets); Put(glyphs, sizeof glyphs);
+    for (int run = 0; run < 3; ++run) {                                           // the list of fonts: empty; one place free; this font is in the list already
+        char* memory = Big(0xAB); for (int i = 0; i < 8; ++i) streamingFontBankList[i] = run ? (CStreamingFontBank*)(0x1000 + i) : 0; if (run) streamingFontBankList[3] = 0; if (run == 2) streamingFontBankList[6] = (CStreamingFontBank*)memory;
+        g_left = -1; new (memory) CStreamingFontBank((CStreamingFontDataBank*)g_blob, 5); unsigned long place = run == 0 ? 0 : run == 1 ? 3 : 6;
+        EXPECT("CBaseClassNonCopyable::CBaseClassNonCopyable0 TextureCache Small Large Size Data CBaseClassNonCopyable::CBaseClassNonCopyable- Stream Name8 Unpack ~Stream CBaseClassNonCopyable::~CBaseClassNonCopyable- ");
+        for (int i = 0; i < 8; ++i) CHECK(streamingFontBankList[i] == (i == (int)place ? (CStreamingFontBank*)memory : run == 0 || i == 3 ? 0 : (CStreamingFontBank*)(0x1000 + i)));
+        CHECK(At<int>(memory, 4) == 21 && At<const char*>(memory, 8) == g_name && At<int>(memory, 0xC) == (int)0xABABABAB && At<void*>(memory, 0x10) == g_blob && At<int>(memory, 0x18) == 7 && At<int>(memory, 0x1C) == 33 && At<int>(memory, 0x20) == -400 && At<unsigned char>(memory, 0x24) == 1);
+        char* own = At<char*>(memory, 0x28); CHECK(memcmp(own, glyphs, sizeof glyphs) == 0 && memcmp(At<void*>(memory, 0x14), glyphs + 264, 260) == 0 && At<unsigned long>(memory, 0x302C) == place);
+        for (int i = 0; i < 0x400; ++i) CHECK(At<char*>(memory, 0x2C + 4 * i) == (i == 0 ? own : i == 7 ? own + 262 : 0));
+        for (int i = 0; i < 0x800; ++i) CHECK(At<unsigned long>(memory, 0x102C + 4 * i) == (i == 0 ? 5 : i == 14 ? 0xC00 : 0));      // characters 0 and 2; 458 and 459
+        int* texture = At<int*>(memory, 0x3030); CHECK(texture && texture[0] == 0 && texture[1] == 0 && texture[2] == 0);
     }
-    InitializeStreamingFontTextureCache(data_bank);
-    InitializeStreamingFontCacheEntries(g_StreamingFontCacheBufferData);
-    InitializeStreamingFontCacheEntries(g_StreamingFontCacheBufferData2);
-    memset(GlyphBanks, 0, sizeof(GlyphBanks));
-    memset(GlyphFlags, 0, sizeof(GlyphFlags));
-    // CStreamingFontDataBank : CBankFile at offset 0 (RTTI); the shared header is the flattened Ego_r layout.
-    CBankFile* file = (CBankFile*)data_bank;
-    unsigned long data_size = file->GetEntryDataSize(index);
-    CArray<char> data_buffer(data_size);
-    ((CBankFile*)data_bank)->ReadEntryData(index, 0, data_buffer.GetAsCArray(), data_size);
-    CMemoryDataInputStream stream(data_buffer.GetAsCArray(), data_size);
-    glyphBankCache = new GlyphBank;
-    glyphBankCacheIndex = 0xffffffff;
-    Name = stream.ReadNullTerminatedString();
-    FontHeight = stream.ReadULONG();
-    Weight = stream.ReadSLONG();
-    Italics = stream.ReadEBOOL();
-    MaxHeight = stream.ReadULONG();
-    unsigned long BankOffsets[0x401];
-    stream.Read(BankOffsets, sizeof(BankOffsets));
-    GlyphBankMemory = operator new[](BankOffsets[0x400]);
-    stream.Read(GlyphBankMemory, BankOffsets[0x400]);
-    for (unsigned long bankIndex = 0; bankIndex < 0x400; ++bankIndex) {
-        const unsigned long bankSize = BankOffsets[bankIndex + 1] - BankOffsets[bankIndex];
-        if (bankSize != 0) {
-            GlyphBanks[bankIndex] = (const unsigned char*)GlyphBankMemory + BankOffsets[bankIndex];
-            const GlyphBank* bank = (const GlyphBank*)((const unsigned char*)GlyphBanks[bankIndex] + 2);
-            if (*(const unsigned short*)GlyphBanks[bankIndex] & 0x8000) {
-                unsigned int output_size = sizeof(GlyphBank);
-                lzo1x_decompress_safe((const unsigned char*)GlyphBanks[bankIndex] + 2, bankSize - 2, (unsigned char*)glyphBankCache, &output_size, 0);
-                bank = glyphBankCache;
-                glyphBankCacheIndex = bankIndex;
-            }
-            for (unsigned long c1 = 0; c1 < bank->NoGlyphs; ++c1) {
-                if (bank->Glyphs[c1].GlyphIndex != 0) {
-                    const unsigned short ch = (unsigned short)((bankIndex << 6) + c1 + bank->FirstGlyph);
-                    GlyphFlags[ch >> 5] |= 1 << (ch & 31);
-                }
-            }
-        }
-    }
-    PTexture = new CTexture;
 }
 
-
-template<class T>static void Append(std::vector<unsigned char>&out,const T&v){const unsigned char*p=(const unsigned char*)&v;out.insert(out.end(),p,p+sizeof(v));}
-static int Fail(int n,const char*s){printf("009a3c20_TEST FAIL %d %s\n",n,s);return 1;}
-int main(){int cases=0;const unsigned int bankIds[5]={0,1,15,511,1023};const int counts[4]={0,1,7,64};
- for(int registry=0;registry<3;++registry)for(int slot=0;slot<8;++slot)for(int seed=0;seed<8;++seed)for(int pattern=0;pattern<4;++pattern)for(int packed=0;packed<3;++packed,++cases){
-  bad=false;nevents=reads=textureCount=decompressions=0;compressedInputs.clear();CStreamingFontDataBank file;wantedBank=&file;wantedIndex=13+seed;std::vector<unsigned char>memory;unsigned long offsets[1025];unsigned int expectedFlags[2048];memset(expectedFlags,0,sizeof(expectedFlags));bool present[1024];memset(present,0,sizeof(present));CStreamingFontBank::GlyphBank lastPacked;unsigned long lastIndex=0xffffffffUL;int expectedPacked=0;
-  for(unsigned int i=0;i<1024;++i){offsets[i]=(unsigned long)memory.size();int which=-1;for(int k=0;k<5;++k)if(bankIds[k]==i)which=k;if(which<0)continue;present[i]=true;CStreamingFontBank::GlyphBank b;memset(&b,0,sizeof(b));b.FirstGlyph=(unsigned short)((seed*11+which*7)&63);b.NoGlyphs=(unsigned short)counts[pattern];for(unsigned int j=0;j<64;++j){b.Glyphs[j].GlyphIndex=((j+seed+which)%3)?(17+j*31):0;b.Glyphs[j].AdjustmentIndex=(unsigned char)(seed*29+j);if(j<b.NoGlyphs&&b.Glyphs[j].GlyphIndex){unsigned int code=(i*64+j+b.FirstGlyph)&65535;expectedFlags[code/32]|=1u<<(code%32);}}bool compressed=packed==1||(packed==2&&(which&1));unsigned short header=(unsigned short)(260|(compressed?0x8000:0));Append(memory,header);const unsigned char*p=(const unsigned char*)&b;memory.insert(memory.end(),p,p+260);if(compressed){lastPacked=b;lastIndex=i;++expectedPacked;}}
-  offsets[1024]=(unsigned long)memory.size();char name[32];sprintf(name,"font-bank-%d",seed);file.data.insert(file.data.end(),(const unsigned char*)name,(const unsigned char*)name+strlen(name)+1);unsigned int height=9+seed,maxHeight=33+seed;int weight=-21+seed;unsigned char italics=(unsigned char)(seed%3?255:0);Append(file.data,height);Append(file.data,weight);Append(file.data,italics);Append(file.data,maxHeight);for(int k=0;k<1025;++k)Append(file.data,offsets[k]);file.data.insert(file.data.end(),memory.begin(),memory.end());
-  void*storage=::operator new(sizeof(CStreamingFontBank));CStreamingFontBank*address=(CStreamingFontBank*)storage;CStreamingFontBank*before[8];unsigned long chosen=0;
-  for(int k=0;k<8;++k)streamingFontBankList[k]=(CStreamingFontBank*)(size_t)(0x1000+k*16);
-  if(registry==0){for(int k=0;k<8;++k)streamingFontBankList[k]=0;chosen=0;}else if(registry==1){streamingFontBankList[slot]=0;chosen=(unsigned long)slot;}else{streamingFontBankList[slot]=address;chosen=(unsigned long)slot;}
-  memcpy(before,streamingFontBankList,sizeof(before));expectedRegistered=address;expectedSlot=chosen;CStreamingFontBank*b=new(storage)CStreamingFontBank(&file,wantedIndex);
-  if(bad||b!=address||b->data_bank!=&file||b->fontIndex!=chosen||b->Name.text!=name||b->FontHeight!=height||b->Weight!=weight||b->Italics!=(italics!=0)||b->MaxHeight!=maxHeight)return Fail(cases,"registration/scalar/name");
-  if(nevents!=8||textureCount!=1||reads!=6||decompressions!=expectedPacked)return Fail(cases,"event/read/decompression counts");if(nevents!=8||events[0]!=1||events[1]!=2||events[2]!=3||events[3]!=4||events[4]!=5||events[5]!=6||events[6]!=8||events[7]!=9)return Fail(cases,"external order");
-  for(int k=0;k<8;++k)if(streamingFontBankList[k]!=(k==(int)chosen?b:before[k]))return Fail(cases,"table neighbours");
-  if(!b->PTexture||b->PTexture->p||b->PTexture->q||!b->glyphBankCache||!b->GlyphBankMemory||b->glyphBankCacheIndex!=lastIndex)return Fail(cases,"owned allocation/cache");
-  if(memcmp(b->GlyphFlags,expectedFlags,sizeof(expectedFlags)))return Fail(cases,"all65536glyph presence bits");
-  if(memcmp(b->GlyphBankMemory,&memory[0],memory.size()))return Fail(cases,"bank memory read");
-  for(unsigned int i=0;i<1024;++i){const void*expected=present[i]?(const unsigned char*)b->GlyphBankMemory+offsets[i]:0;if(b->GlyphBanks[i]!=expected)return Fail(cases,"all1024bank pointers");}
-  if(expectedPacked&&memcmp(b->glyphBankCache,&lastPacked,260))return Fail(cases,"last decompressed cache");
-  for(unsigned int k=0;k<compressedInputs.size();++k){const unsigned char*p=compressedInputs[k];if(p<(const unsigned char*)b->GlyphBankMemory+2||p>(const unsigned char*)b->GlyphBankMemory+memory.size()-260)return Fail(cases,"decompress source range");}
-  delete b->glyphBankCache;::operator delete[](b->GlyphBankMemory);delete b->PTexture;b->~CStreamingFontBank();::operator delete(storage);
- }
- if(cases!=2304)return Fail(cases,"coverage");
- puts("009a3c20_TEST PASS");return 0;}
+int main()
+{
+    Test();
+    printf(g_fails ? "009a3c20_TEST FAIL\n" : "009a3c20_TEST PASS\n");
+    return g_fails ? 1 : 0;
+}

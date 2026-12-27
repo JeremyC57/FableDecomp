@@ -37315,7 +37315,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCTurncoat@@QAEXXZ	007c7960	007c8100
 ?Dtor@CText@@QAEXXZ	0054f6e0	00550030
 ?Dtor@CVertexShaderInput@@QAEXXZ	00a5eb70	00ab4690
-?Dtor@CXMVPlayer@@QAEXXZ	009bdb40	009be1b0
 ?Dtor@T@@QAEXXZ	00f35b40	00ecca10
 ?Dtor_004aa840@T@@QAEXXZ	004aa840	00cd2ccc
 ?Dtor_004d799a@T@@QAEXXZ	004d799a	004dbee7
@@ -48627,3 +48626,6 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ?Clone@CWADFile@@UBEPAVCAFile@@XZ	00a39c80	00a39c80
 ?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z	00a39cc0	00a39cc0
 ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	00a39dc0	00a39dc0
+??1CXMVPlayer@@UAE@XZ	009bdb40	009be1b0
+??_GCXMVPlayer@@UAEPAXI@Z	009be1b0	009be1b0
+?GetFontMaxHeight@CStaticFontBank@@UBEMXZ	00ab7a50	00ab7a50

@@ -17468,7 +17468,7 @@ address	symbol	status	leaf_given
 009be150	??1list_T_009be150@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009be150@std@@
 009be170	??0list_T_0x1c_009be170@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x1c_009be170@std@@
 009be190	??1list_T_009be190@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009be190@std@@
-009be1b0	?ScalarDeletingDestructor@CXMVPlayer@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009be1b0	??_GCXMVPlayer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCXMVPlayer@@UAEPAXI@Z
 009be1e0	??1CVertexShader@@UAE@XZ	RELOCATION_MATCH	??1CVertexShader@@UAE@XZ
 009be210	?CountReferences@CVertexShader@@EAEKXZ	MATCH	?CountReferences@CVertexShader@@EAEKXZ
 009be2d0	?CalculateD3DPresentationInterval@CDisplayManager@@QAEKABUCPresentationIntervalDesc@@@Z	RELOCATION_MATCH	CalculateD3DPresentationInterval
@@ -19939,7 +19939,7 @@ address	symbol	status	leaf_given
 00ab7920	?PeekRumbleWithID@CJoystickDX@@UBEPBVCActiveRumble@CJoystick@@J@Z	MATCH	?PeekRumbleWithID@CJoystickDX@@UBEPBVCActiveRumble@CJoystick@@J@Z
 00ab7930	?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z	MATCH	?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z
 00ab7940	?ClearAllRumbles@CJoystickDX@@UAEXXZ	MATCH	?ClearAllRumbles@CJoystickDX@@UAEXXZ
-00ab7a50	?GetFontMaxHeight@@YIMPAUCStaticFontBank@@@Z	RELOCATION_MATCH	GetFontMaxHeight
+00ab7a50	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ	RELOCATION_MATCH	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ
 00ab96b0	?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z
 00ab9940	?MakeRenderKey_00ab9940@@YI?AUSRenderKey_00ab9940@@PBUSKey4_00ab9940@@JJJ@Z	MATCH	MakeRenderKey_00ab9940
 00ab9a70	??0C3DMeshFileSubMeshChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFileSubMeshChunk@@QAE@XZ

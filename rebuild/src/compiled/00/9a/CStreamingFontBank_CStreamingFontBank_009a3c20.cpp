@@ -5,6 +5,7 @@
 // Layout: original nested GlyphBank260 and CStreamingGlyph4, original private cache types/globals and shared font base.
 // Shape: original BankOffsets unsigned-long table and CArray<char> data_buffer; real STLport char fill overload.
 // Layout: data bank header is flattened; RTTI proves CBankFile at zero, so its explicit base cast preserves the native access.
+// Class table: ~CFontBank stands in the class, so the deleting destructor 0x009A0B30 that comes with the class table 0x0129AB38 expands it, as in Fable.exe.
 #define FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
 #define FABLE_RETAIL_STLP_FILL_CHAR
 #define FABLE_RETAIL_CARRAY
@@ -15,6 +16,7 @@
 #define FABLE_RETAIL_CTEXTURE
 #define FABLE_RETAIL_CFONTBANK
 #define FABLE_RETAIL_CFONTBANK_BASE
+#define FABLE_RETAIL_CFONTBANK_DTOR_INLINE
 #define FABLE_RETAIL_CSTREAMINGFONTBANK
 #define FABLE_RETAIL_CSTREAMINGFONTBANK_CTOR
 #define FABLE_RETAIL_CBANKFILE_READENTRYDATA

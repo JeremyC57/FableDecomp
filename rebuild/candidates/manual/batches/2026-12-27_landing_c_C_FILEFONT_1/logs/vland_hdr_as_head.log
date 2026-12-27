@@ -1,0 +1,31 @@
+addr       parity           behav  name
+009a0b30   WARN STANDIN_LEAF ??_GCFontBank@@UAEPAXI@Z (catalog CFontBank::`scalar_deleting_destructor'; names another function)
+009a0b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009bdb40   RELOCATION_MATCH PASS   ~CXMVPlayer
+00a5b760   RELOCATION_MATCH PASS   CCachedFile
+00ab9990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  009a0b30 RELOCATION_MATCH CFontBank::??_GCFontBank@@UAEPAXI@Z
+  009bdb40 RELOCATION_MATCH CXMVPlayer::??1CXMVPlayer@@UAE@XZ
+  00a5b760 RELOCATION_MATCH CCachedFile::??0CCachedFile@@QAE@ABV0@@Z
+  00ab9990 RELOCATION_MATCH CStaticFontBank::??_GCStaticFontBank@@UAEPAXI@Z
+addr       parity           behav  name
+009a4140   RELOCATION_MATCH PASS   CFontBank
+009be1b0   WARN STANDIN_LEAF ??_GCXMVPlayer@@UAEPAXI@Z (catalog CXMVPlayer::`scalar_deleting_destructor'; names another function)
+009be1b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00ab7a70   RELOCATION_MATCH PASS   ~CStaticFontBank
+
+WINS: 3
+  009a4140 RELOCATION_MATCH CFontBank::??0CFontBank@@QAE@XZ
+  009be1b0 RELOCATION_MATCH CXMVPlayer::??_GCXMVPlayer@@UAEPAXI@Z
+  00ab7a70 RELOCATION_MATCH CStaticFontBank::??1CStaticFontBank@@UAE@XZ
+addr       parity           behav  name
+009bdb00   RELOCATION_MATCH PASS   CXMVPlayer
+00a5b590   RELOCATION_MATCH PASS   CCachedFile
+00ab8e10   RELOCATION_MATCH PASS   CStaticFontBank
+
+WINS: 3
+  009bdb00 RELOCATION_MATCH CXMVPlayer::??0CXMVPlayer@@QAE@_NK@Z
+  00a5b590 RELOCATION_MATCH CCachedFile::??0CCachedFile@@QAE@J@Z
+  00ab8e10 RELOCATION_MATCH CStaticFontBank::??0CStaticFontBank@@QAE@PAVCFontDataBank@@K@Z

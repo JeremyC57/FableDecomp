@@ -1,0 +1,2 @@
+HOME_CHANGE 009a4140 NODUPLICATES -> ANY, as measured (compiler-generated constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); Fable.exe expands it in 0x009A3C20 (0x009A3C35 to 0x009A3C43) and 0x00AB8E10 (0x00AB8E2C to 0x00AB8E3C) and never calls it)
+HOME_CHANGE 00a5b760 NODUPLICATES -> ANY, as measured (written in the class: FableWin.pdb's lib_cached_file.obj has it directly behind Clone, its first user, and before Copy; Ego_r.pdb has no such function, Clone expands it)

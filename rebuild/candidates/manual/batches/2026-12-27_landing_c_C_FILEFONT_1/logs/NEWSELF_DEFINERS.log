@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 25711 landed candidate objects
+orphan check: preprocessor cache 27263 hits, 71 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25682 hits (1623 of them thin rows read from their unit), 29 compiled ($S/orphan_cache)
+  ??0CCachedFile@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CFontBank@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCXMVPlayer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFontMaxHeight@CStaticFontBank@@UBEMXZ: 0 landed objects define or reference it, 0 not cleared

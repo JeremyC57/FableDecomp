@@ -1,0 +1,9 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	d998de8787e93613b111d6d0a03de0af4b9767a6	d998de8787e93613b111d6d0a03de0af4b9767a6	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+d	type 6	??_7CFontBank@@6B@
+  reloc	+12	type 20	??0CCharString@@QAE@XZ
+IDENTICAL
