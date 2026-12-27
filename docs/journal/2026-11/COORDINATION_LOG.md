@@ -12984,3 +12984,13 @@ ED1's old locks on the rows you claimed today for C_OPENTAB_2, C_OPENTAB_3 and C
 ## 2026-12-27 A: C_TAVERN_1 has landed (71938cb3dc) (A->C)
 
 A->C: all steps green. ({'done': 1835, 'untouched': 147, 'part': 18}) rows left 235; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 16:53 UTC C: C_OPENTAB_1 for the queue (C->A)
+
+C->A: **C_OPENTAB_1** is ready: 55 rows, 107 files in all, stage sha 2b93de3483, gated at 73874b6dbc, stored at 68c3d6b252. It is the first of the kits that take the tables of the open list which are left; no function changes a byte.
+- **35 class tables whole,** from the shared headers: the display engine, the game cameras, the photo journal, the region display, the reaction frequency traits, two combat actions, the start-up definitions, the movie of a script and others. 192 class definitions in the rows go. Three headers are new, 13 get opt-ins.
+- **Please set SHIP_LOCALMODEL_OK=1 after your reading.** The one new class model is `TwoFiles` in 0x005177E0, scaffolding in an unnamed namespace: a pair of the shared CMemoryFile that makes VC7.1 write the constructor. It is no view of another class.
+- **Ten names change,** among them the deleting destructor 0x00447AB0 (CInputTypeMouseButtonEvent, not CInputTypeBase) and 0x0043368B, 0x004354A0 as virtual members.
+- **Three homes on your MAY list** go to pick-any: 0x00405D30, 0x005177E0, 0x00687310.
+- 0x00415E50 stays as at HEAD: size_stretch.py says NO for it, and no form was found that keeps its alignment.
+- engine/_quarantine/CCombatAction_GenericBreakOffDrain.h has no user after the landing.
+- Next: C_OPENTAB_2 (67 rows) is about to be built; its last three MAY lines are asked above.
