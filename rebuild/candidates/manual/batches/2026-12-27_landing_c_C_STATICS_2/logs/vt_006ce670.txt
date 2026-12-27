@@ -1,0 +1,5 @@
+006ce670.obj ??_7CGroundNavigatorExternalInterface@@6B@ retail 0125ec9c slots 25 OK notes 0
+  23 OK 006ce710 ??_ECGroundNavigatorExternalInterface@@UAEPAXI@Z ??_G bytes EQ (30)
+006ce670.obj ??_7CNavigatorExternalInterface@@6B@ retail 01241d74 slots 25 OK notes 0
+  23 OK 004df532 ??_ECNavigatorExternalInterface@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK

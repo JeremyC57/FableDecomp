@@ -1,0 +1,7 @@
+??0CDistMapIterator@@QAE@PAUSRbNodeBase@@@Z
+??9CDistMapIterator@@QBE_NABU0@@Z
+??CCDistMapIterator@@QBEPAUSDistNode@@XZ
+??ECDistMapIterator@@QAEAAU0@XZ
+?_M_increment@CDistMapIterator@@SAPAUSRbNodeBase@@PAU2@@Z
+?begin@CDistMap@@QAE?AUCDistMapIterator@@XZ
+?end@CDistMap@@QAE?AUCDistMapIterator@@XZ

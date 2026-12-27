@@ -1,5 +1,5 @@
 // CTCHeroCentreDoorMarker::OnSerialise(CPersistContext& context, bool transfer) -- persist the radius and the door type; when loading, an old save's door type name ("DoorType") is translated through the door-type symbol map
-// Leaf: OnSerialise
+// Leaf: ?OnSerialise@CTCHeroCentreDoorMarker@@UAEXAAVCPersistContext@@_N@Z
 //
 // Retail 0x0077F650, 256 bytes incl. padding (`ret 8`). Callees: CPersistContext::Transfer<float> @ 0x00410620 ("Radius",
 // default 0), CPersistContext::Transfer<EHeroCentreDoorType> @ 0x0077FDE0 ("DoorType2", default 0; twice), CCharString::CCharString()
@@ -36,10 +36,9 @@ class CPersistContext { public:
     //   instances here: float 0x00410620; EHeroCentreDoorType 0x0077FDE0; CCharString 0x004109A0
 };
 
-class CSymbolMap { public:
-    bool FindSymbol(const CCharString& name, long& value) const;   // 0x009E5170
-};
-CSymbolMap* __fastcall GetDoorTypeSymbolMap();              // 0x0077F510
+#define FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS                 // CSymbolMap::FindSymbol 0x009E5170
+#include "engine/CSymbolMap.h"
+namespace { const CSymbolMap& __fastcall GetDoorTypeSymbolMap(); }   // 0x0077F510, ?GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ in all three PDBs
 
 class CThing;
 // NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
@@ -66,8 +65,8 @@ void CTCHeroCentreDoorMarker::OnSerialise(CPersistContext& context, bool transfe
         context.Transfer("DoorType", doorTypeName, EmptyCCharString());
         if (doorTypeName != "") {
             long value;
-            CSymbolMap* doorTypes = GetDoorTypeSymbolMap();
-            doorTypes->FindSymbol(doorTypeName, value);
+            const CSymbolMap& doorTypes = GetDoorTypeSymbolMap();
+            doorTypes.FindSymbol(doorTypeName, value);
             DoorType = (EHeroCentreDoorType)value;
         }
     }

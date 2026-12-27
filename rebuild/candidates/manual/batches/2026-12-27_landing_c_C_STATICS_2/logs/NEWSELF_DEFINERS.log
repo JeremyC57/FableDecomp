@@ -1,0 +1,40 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: operator ??F?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@QAEAAU01@XZ: 18438 class-token rows, 1402 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 47737 landed candidate objects
+orphan check: 1478 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _$E1 _$E2
+orphan check: preprocessor cache 69707 hits, 59 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 47711 hits (4143 of them thin rows read from their unit), 26 compiled ($S/orphan_cache)
+  ??0?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@D@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexShaderConstantLayoutEmpty@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$set@CU?$less@C@std@@V?$allocator@C@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??F?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@QAEAAU01@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDoorTypeSymbolMap@?A0x@@YIABVCSymbolMap@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundThemesUsedInCurrentRegion@CWorldMap@@QBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CSubtitledMessage@@SIXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Think@LSocketServer@LHNetworkLib@@SIX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?_M_copy@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEPAU?$_Rb_tree_node@D@2@PAU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAEXPAU?$_Rb_tree_node@C@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAE?AU?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@2@PAU_Rb_tree_node_base@2@0ABC0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@_N@2@ABC@Z: 0 landed objects define or reference it, 0 not cleared
+  _$E1: 875 landed objects define or reference it, 875 not cleared
+  _$E2: 794 landed objects define or reference it, 794 not cleared

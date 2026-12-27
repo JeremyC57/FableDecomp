@@ -1,0 +1,62 @@
+orphan check: 55 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13708 live self addresses added)
+orphan check: 55 symbols lose their last address
+orphan check: operator ??F?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@QAEAAU01@XZ: 18438 class-token rows, 1605 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 33994 landed candidate objects
+orphan check: 4 names no text rule can read, candidates from the symbol cache only: ?s_loaded@?1??GetDoorTypeSymbolMap@@YIPAVCSymbolMap@@XZ@4_NA _g_Cleanup_LTextTreeWalker_0_01229e80 _g_Cleanup_LTextTreeWalker_5_0122a4f0 _g_Cleanup_LTextTreeWalker_6_0122a7c0
+orphan check: preprocessor cache 51109 hits, 3325 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33903 hits (2554 of them thin rows read from their unit), 91 compiled ($S/orphan_cache)
+  ??0CStatic_009e5200@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CStatic_00a38500@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0_Rb_tree_base_node0x14_00999f90@std@@QAE@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00510da0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00999e50@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase009d8460@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??F?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@QAEAAU01@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A: 0 landed objects define or reference it, 0 not cleared
+  ?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?CUnprovenGlobal_013CA8A8@@3VCVertexShaderConstantLayoutEmpty@@A: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00510da0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00999e50@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_009d8460@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DistMap@CTCAvoidRegionExit@@2UCDistMap@@A: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00510da0@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00999e50@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase009d8460@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_007e8fe0@CRetailTree@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_00999e50@CRetailTree@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_009d8460@CRetailTree@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeTree_CTreeOwner_00510da0@CTreeOwner_00510da0@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeTree_CTreeOwner_00999e50@CTreeOwner_00999e50@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeTree_CTreeOwner_009d8460@CTreeOwner_009d8460@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDoorTypeSymbolMap@@YIPAVCSymbolMap@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_004d1d50@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_0090b750@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_0098d710@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_00a47ef0@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ListOfSocketContainers@LSocketServer@LHNetworkLib@@2V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?_M_copy@?$_Rb_tree@UCUnprovenKey_00999e50@@UCUnprovenValue_00999e50@@UCUnprovenKeyOfValue_00999e50@@U?$less@UCUnprovenKey_00999e50@@@std@@V?$allocator@UCUnprovenValue_00999e50@@@5@@std@@AAEPAU?$_Rb_tree_node@UCUnprovenValue_00999e50@@@2@PAU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@UCUnprovenKey_00999e50@@UCUnprovenValue_00999e50@@UCUnprovenKeyOfValue_00999e50@@U?$less@UCUnprovenKey_00999e50@@@std@@V?$allocator@UCUnprovenValue_00999e50@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00999e50@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAE?AU?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@2@PAU_Rb_tree_node_base@2@0ABD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_00512aa0@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_00999f50@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_009d84a0@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_0090b750@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_00a47ef0@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013b8a54@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013badb4@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bb664@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013ca8a8@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013d2834@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CStatic_00a38500_013b8a54@@3UCStatic_00a38500@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_DoorTypeSymbolMap@@3VCSymbolMap@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_MiscDefTypesSymbolMap@@3VCCRCSymbolMap@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_list_013bb664@@3UCRetailList_node0xc@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_tree_013baf00@@3UCRetailTree_node0x18@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_tree_013bca04@@3UCRetailTree_node0x14@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_tree_013ca86c@@3UCRetailTree_node0x28@@A: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@_N@2@ABD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?s_loaded@?1??GetDoorTypeSymbolMap@@YIPAVCSymbolMap@@XZ@4_NA: 0 landed objects define or reference it, 0 not cleared
+  _g_Cleanup_LTextTreeWalker_0_01229e80: 0 landed objects define or reference it, 0 not cleared
+  _g_Cleanup_LTextTreeWalker_5_0122a4f0: 0 landed objects define or reference it, 0 not cleared
+  _g_Cleanup_LTextTreeWalker_6_0122a7c0: 0 landed objects define or reference it, 0 not cleared

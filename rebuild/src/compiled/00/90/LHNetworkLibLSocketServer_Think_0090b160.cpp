@@ -280,7 +280,7 @@ struct DatagrammPacket {                           // retail 0x28 bytes
 };
 
 class LSocketServer {
-public:
+private:
     LSocket*                          ListenerSocket;            // +0x00
     unsigned long                     MaxConnections;            // +0x04
     bool                              Paused;                    // +0x08
@@ -289,6 +289,7 @@ public:
     std::list<DatagrammPacket*>       ListOfUDPDatagramms;       // +0x14
     LAddress                          UDPListenerAddress;        // +0x18
     static std::list<LSocketServer*>  ListOfSocketContainers;    // 0x013BB664
+public:
     static void __fastcall Think(bool checkForActivity);
 };
 

@@ -1,7 +1,7 @@
 // LHNetworkLib::LSocketServer::LSocketServer() -- an idle socket server (no listener, 2048 max connections, not paused, three empty socket/packet lists, a default UDP listener address) registered in the static ListOfSocketContainers list
 // Leaf: ??0LSocketServer@LHNetworkLib@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0090AEC0, 181 bytes (192 with padding), __fastcall, returns this.
-// Identity: Ego_r.pdb ??0LSocketServer@LHNetworkLib@@QAE@XZ; the only caller is the factory at 0x0090B120 (`new` 0x34
+// Identity: ??0LSocketServer@LHNetworkLib@@QAE@XZ in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the only caller is the factory at 0x0090B120 (`new` 0x34
 //   bytes = retail sizeof(LSocketServer), then RequestListener 0x0090B080 -- landed). In its PDB namespace. The catalog label "Manager_ConstructAndRegister_0090aec0" is an autoname.
 // Callees: malloc 0x00BFEA0E (the three list sentinels, the string's 8-byte initial block and the registration node),
 //   STLport basic_string<char>::assign(const char*, const char*) 0x005693B0 (the "" literal 0x0122D70E as both bounds).
@@ -25,7 +25,7 @@ namespace LHNetworkLib {
 struct DatagrammPacket;
 
 class LSocketServer {                           // retail 0x34 bytes
-public:
+private:
     LSocket*          ListenerSocket;             // +0x00
     unsigned long                   MaxConnections;             // +0x04
     bool                            Paused;                     // +0x08
@@ -34,6 +34,7 @@ public:
     std::list<DatagrammPacket*>     ListOfUDPDatagramms;        // +0x14
     LAddress          UDPListenerAddress;         // +0x18
     static std::list<LSocketServer*> ListOfSocketContainers;    // 0x013BB664
+public:
     LSocketServer();
 };
 

@@ -1,0 +1,105 @@
+addr       parity           behav  name
+004ce550   RELOCATION_MATCH PASS   CSubtitledMessage
+00513880   RELOCATION_MATCH PASS   _M_insert
+005159e0   RELOCATION_MATCH PASS   ~set
+006cdd50   RELOCATION_MATCH PASS   ~CGroundNavigatorExternalInterface
+0090aec0   RELOCATION_MATCH PASS   LSocketServer
+00999f90   RELOCATION_MATCH PASS   _Rb_tree_base
+0099a0b0   RELOCATION_MATCH PASS   set
+0099a1f0   RELOCATION_MATCH PASS   operator=
+009d8530   RELOCATION_MATCH PASS   map
+00a47d10   RELOCATION_MATCH PASS   RemoveAgentFromLists
+0121ef30   WARN RELOC_NAME: _$E2 -> 01229b20 labelled '_global::`dynamic atexit destructor for 'DoorTypeSymbolMap'''
+0121ef30   RELOCATION_MATCH PASS   `dynamic initializer for 'DoorTypeSymbolMap''
+01223d40   WARN RELOC_NAME: _$E2 -> 0122a4f0 labelled 'CAFile::`dynamic atexit destructor for 'DebugReadOnlyDrives'''
+01223d40   RELOCATION_MATCH PASS   `dynamic initializer for 'DebugReadOnlyDrives''
+01229b20   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'DoorTypeSymbolMap''
+0122a4f0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'DebugReadOnlyDrives''
+0122aaa0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'AgentLists''
+
+WINS: 15
+  004ce550 RELOCATION_MATCH CSubtitledMessage::??0CSubtitledMessage@@QAE@ABVCTextEntry@NGameText@@@Z
+  00513880 RELOCATION_MATCH std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::?_M_insert@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAE?AU?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@2@PAU_Rb_tree_node_base@2@0ABC0@Z
+  005159e0 RELOCATION_MATCH std::set<signed char, std::less<signed char>, std::allocator<signed char>>::??1?$set@CU?$less@C@std@@V?$allocator@C@2@@std@@QAE@XZ
+  006cdd50 RELOCATION_MATCH CGroundNavigatorExternalInterface::??1CGroundNavigatorExternalInterface@@UAE@XZ
+  0090aec0 RELOCATION_MATCH LHNetworkLib::LSocketServer::??0LSocketServer@LHNetworkLib@@QAE@XZ
+  00999f90 RELOCATION_MATCH std::_Rb_tree_base<char, std::allocator<char>>::??0?$_Rb_tree_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
+  0099a0b0 RELOCATION_MATCH std::set<char, std::less<char>, std::allocator<char>>::??0?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+  0099a1f0 RELOCATION_MATCH std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+  009d8530 RELOCATION_MATCH std::map<long, NProfileTimer::CProfilingInfo, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::??0?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ
+  00a47d10 RELOCATION_MATCH CNavigatorExternalInterface::?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z
+  0121ef30 RELOCATION_MATCH _global::_$E1
+  01223d40 RELOCATION_MATCH CAFile::_$E1
+  01229b20 RELOCATION_MATCH _global::_$E2
+  0122a4f0 RELOCATION_MATCH CAFile::_$E2
+  0122aaa0 RELOCATION_MATCH CNavigatorExternalInterface::_$E2
+addr       parity           behav  name
+0050df80   MATCH            PASS   operator--
+00514620   RELOCATION_MATCH PASS   ~_Rb_tree
+006cd7b0   RELOCATION_MATCH PASS   GetPNavigatorObstacles
+006ce670   RELOCATION_MATCH PASS   CGroundNavigatorExternalInterface
+0090b750   RELOCATION_MATCH PASS   ~_List_base
+00999fe0   RELOCATION_MATCH PASS   _Rb_tree
+0099a0f0   RELOCATION_MATCH PASS   ~set
+009d8460   RELOCATION_MATCH PASS   _M_erase
+009d8570   RELOCATION_MATCH PASS   ~map
+00a47ef0   WARN STANDIN_LEAF ??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ (catalog std::_List_base<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*, std::allocator<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*>>::~_List_base; names another function)
+00a47ef0   RELOCATION_MATCH PASS   ~_List_base
+0121f430   WARN RELOC_NAME: _$E2 -> 01229e80 labelled 'CTCAvoidRegionExit::`dynamic atexit destructor for 'DistMap'''
+0121f430   RELOCATION_MATCH PASS   `dynamic initializer for 'DistMap''
+012240c0   WARN RELOC_NAME: _$E2 -> 0122a7c0 labelled 'NProfileTimer::`dynamic atexit destructor for 'ProfilingInfo'''
+012240c0   RELOCATION_MATCH PASS   `dynamic initializer for 'ProfilingInfo''
+01229e80   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'DistMap''
+0122a7c0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ProfilingInfo''
+009e1850   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 15
+  0050df80 MATCH std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char>>::??F?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@QAEAAU01@XZ
+  00514620 RELOCATION_MATCH std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::??1?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE@XZ
+  006cd7b0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+  006ce670 RELOCATION_MATCH CGroundNavigatorExternalInterface::??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z
+  0090b750 RELOCATION_MATCH std::_List_base<LHNetworkLib::LSocketServer*, std::allocator<LHNetworkLib::LSocketServer*>>::??1?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ
+  00999fe0 RELOCATION_MATCH std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::??0?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@D@1@@Z
+  0099a0f0 RELOCATION_MATCH std::set<char, std::less<char>, std::allocator<char>>::??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+  009d8460 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@Z
+  009d8570 RELOCATION_MATCH std::map<long, NProfileTimer::CProfilingInfo, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::??1?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ
+  00a47ef0 RELOCATION_MATCH std::_List_base<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*, std::allocator<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*>>::??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ
+  0121f430 RELOCATION_MATCH CTCAvoidRegionExit::_$E1
+  012240c0 RELOCATION_MATCH NProfileTimer::_$E1
+  01229e80 RELOCATION_MATCH CTCAvoidRegionExit::_$E2
+  0122a7c0 RELOCATION_MATCH NProfileTimer::_$E2
+  009e1850 RELOCATION_MATCH CVertexShaderConstantLayoutEmpty::??_GCVertexShaderConstantLayoutEmpty@@UAEPAXI@Z
+addr       parity           behav  name
+00510da0   RELOCATION_MATCH PASS   _M_erase
+00514b50   RELOCATION_MATCH PASS   insert_unique
+006cd890   RELOCATION_MATCH PASS   CGroundNavigatorExternalInterface
+006ce710   WARN STANDIN_LEAF ??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z (catalog CGroundNavigatorExternalInterface::`scalar_deleting_destructor'; names another function)
+006ce710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00999e50   RELOCATION_MATCH PASS   _M_erase
+0099a020   RELOCATION_MATCH PASS   ~_Rb_tree
+0099a140   RELOCATION_MATCH PASS   _M_copy
+009d84e0   RELOCATION_MATCH PASS   ~_Rb_tree
+009e1690   RELOCATION_MATCH PASS   CVertexShaderConstantLayoutEmpty
+0121a630   WARN RELOC_NAME: _$E2 -> 01228dd0 labelled '_global::`dynamic atexit destructor for 'AttitudeSymbols'''
+0121a630   RELOCATION_MATCH PASS   `dynamic initializer for 'AttitudeSymbols''
+01221840   WARN RELOC_NAME: _$E2 -> 0122a230 labelled 'LHNetworkLib::LSocketServer::`dynamic atexit destructor for 'ListOfSocketContainers'''
+01221840   RELOCATION_MATCH PASS   `dynamic initializer for 'ListOfSocketContainers''
+01228dd0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'AttitudeSymbols''
+0122a230   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ListOfSocketContainers''
+0122a820   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty''
+
+WINS: 14
+  00510da0 RELOCATION_MATCH std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::?_M_erase@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAEXPAU?$_Rb_tree_node@C@2@@Z
+  00514b50 RELOCATION_MATCH std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::?insert_unique@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@_N@2@ABC@Z
+  006cd890 RELOCATION_MATCH CGroundNavigatorExternalInterface::??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z
+  006ce710 RELOCATION_MATCH CGroundNavigatorExternalInterface::??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z
+  00999e50 RELOCATION_MATCH std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z
+  0099a020 RELOCATION_MATCH std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::??1?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@XZ
+  0099a140 RELOCATION_MATCH std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::?_M_copy@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEPAU?$_Rb_tree_node@D@2@PAU32@0@Z
+  009d84e0 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::??1?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAE@XZ
+  009e1690 RELOCATION_MATCH CVertexShaderConstantLayoutEmpty::??0CVertexShaderConstantLayoutEmpty@@QAE@XZ
+  0121a630 RELOCATION_MATCH _global::_$E1
+  01221840 RELOCATION_MATCH LHNetworkLib::LSocketServer::_$E1
+  01228dd0 RELOCATION_MATCH _global::_$E2
+  0122a230 RELOCATION_MATCH LHNetworkLib::LSocketServer::_$E2
+  0122a820 RELOCATION_MATCH _global::_$E2

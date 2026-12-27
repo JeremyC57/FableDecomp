@@ -43,7 +43,7 @@
 #include "engine/CSubtitledMessage.h"
 #include "engine/CCRCSymbolMap.h"
 
-extern CCRCSymbolMap g_MiscDefTypesSymbolMap;
+namespace { extern CCRCSymbolMap AttitudeSymbols; }
 
 CSubtitledMessage::CSubtitledMessage(const NGameText::CTextEntry& entry)
     : PSpeechBank(0), SpeechIndex(0), Speech3D(true), Text(entry.GetText()), Narrator(entry.GetNarrator())
@@ -76,7 +76,7 @@ CSubtitledMessage::CSubtitledMessage(const NGameText::CTextEntry& entry)
             }
         } else {
             long attitude = 0;
-            if (g_MiscDefTypesSymbolMap.FindSymbol(tags[i].Name, attitude))
+            if (AttitudeSymbols.FindSymbol(tags[i].Name, attitude))
                 AttitudeTags.Insert(time, (EConversationAttitude)attitude);
         }
     }

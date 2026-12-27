@@ -1,0 +1,16 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAEPAU?$_List_node@PAVLSocketServer@LHNetworkLib@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAEXPAU?$_List_node@PAVLSocketServer@LHNetworkLib@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@U12@V?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@U12@V?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVLSocketServer@LHNetworkLib@@@std@@@1@PAU?$_List_node@PAVLSocketServer@LHNetworkLib@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@ABV?$allocator@PAVLSocketServer@LHNetworkLib@@@1@@Z
+EQ	EQ	0090b750	a2,b,c	pickany	62	62	n	y	??1?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@ABV?$allocator@PAVLSocketServer@LHNetworkLib@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ
+EQ	EQ	0122a230	a	static	10	10	y	y	_$E2

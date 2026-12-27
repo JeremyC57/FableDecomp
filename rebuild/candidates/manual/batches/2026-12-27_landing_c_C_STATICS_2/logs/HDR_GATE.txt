@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp: new local class LSocketServer (no shared header)
