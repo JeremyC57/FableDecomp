@@ -1,0 +1,17 @@
+004e3c6e | editor: - | C: claimed C_CTCPLAIN_2 (B2/D2): the tests only; they ask the size of a freed block | WIP: ED1/ALLRS6/HAND.tsv ED1/ALLRS6/modck_all.txt ED1/CONTAINER/a_004e3c6e.cpp ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv ED4/DOUBLE_NAMES/functions_1.tsv ED4/own_pdb_rows.tsv
+004e48da | editor: ED1 | C: claimed C_CTCPLAIN_2 (B2/D2): the tests only; they ask the size of a freed block | WIP: ED1/ALLRS6/HAND.tsv ED1/ALLRS6/modck_all.txt ED1/CALLS_4/WHY.tsv ED1/CONTAINER/c_004e48da.cpp ED1/DEL_1/cand.txt ED1/DEL_1/rows.txt ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv ED4/DOUBLE_NAMES/functions_1.tsv
+00732c90 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+0074e240 | editor: ED1 | C: claimed C_CTCPLAIN_1 (B2/D2): taken from ED1 by A's rule of 2026-12-27 (claims that name ED1 to ED | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/E1_CALLS_4.tsv ED1/CALLS_4/HAND.tsv ED1/CALLS_4/WHY.tsv ED3/HDR_kit_rows.tsv ED3/HDR_objects.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00750010 | editor: - | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_objects.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00750980 | editor: ED2 | C: claimed C_CTCPLAIN_2 (B2/D2): the tests only; they ask the size of a freed block | WIP: -
+00757680 | editor: ED3 | C: claimed C_CTCPLAIN_2 (B2/D2): the tests only; they ask the size of a freed block | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00759550 | editor: ED3 | C: claimed C_CTCPLAIN_2 (B2/D2): the tests only; they ask the size of a freed block | WIP: ED1/TABDTOR_1/NOHOME_BOOK.tsv ED1/TABDTOR_2/NOHOME_BOOK_all.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00770aa0 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00778d20 | editor: - | C: claimed C_CTCPLAIN_2 (B2/D2): the tests only; they ask the size of a freed block | WIP: ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv
+007bba30 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+007c3e70 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+007dfc80 | editor: ED1 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/WHY.tsv
+007e5b10 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00812370 | editor: ED1 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/E1_CALLS_4.tsv ED1/CALLS_4/HAND.tsv ED1/CALLS_4/groups.txt ED1/CALLS_4/rows.txt ED4/DOUBLE_NAMES/functions_2.tsv
+008ece80 | editor: ED1 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED1/ALLRS6/HAND.tsv ED1/ALLRS6/modck_all.txt ED1/CALLS_4/WHY.tsv ED1/DEL_1/cand.txt ED1/DEL_1/rows.txt ED1/DEL_3/pairs.txt ED1/DEL_3/trial1.patch ED1/TABDTOR_2/NOHOME_BOOK_all.tsv ED1/TABDTOR_2/rows_all.txt ED4/DOUBLE_NAMES/functions_2.tsv
+rows 18 hits 16
