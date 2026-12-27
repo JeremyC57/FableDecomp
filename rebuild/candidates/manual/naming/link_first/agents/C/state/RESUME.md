@@ -41,12 +41,15 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | landed 06e0490ab7, compared, claim closed |
 | C_HEROCOMBAT_1 (CB1, 57 rows) | way A done; one T3_ADD line (pick-any debt) for 0045368c emitted by 006765a0 allowed 10:25 (unreferenced, home links first, read here); tool changes newrows.py, step7b.sh, ready.sh, vtleft.py accepted; build after C_CTCLIST_1 |
 | C_CTCLIST_1 (CB1, 38 rows) | read+accepted 803c183878; gate step 5 patch applied by A (beae3e4bac); kit folder lost at 11:20, built again at 4f868dd7c4; same sha -> full gate, then store |
-| C_BANKFILE_1 | landed e7b5839dd6, claim closed; lcheck still to run |
+| C_BANKFILE_1 | landed e7b5839dd6, claim closed, lcheck done (only the known 00502170 fault, cured by C_LEVELWAD_1) |
 | C_SCRIPTBIND_1 | landed 4f218bf912, claim closed; subtract 2 tables by hand (00d55e90, 00dbf2d0): 1,715 at 4f868dd7c4 (tcount says 1717, A too) |
-| C_ANIMPHYS_1 (B2/D2, 27 rows, 3 headers) | claimed, MAY lines in (5e8439ffee); builds now; A wants 0x0129DEA4 without its second name |
-| C_LEVELWAD_1 (B2/D2, 2 rows 00501d30 00502170) | claimed; free to build; ask evidence for /Gr |
+| C_ANIMPHYS_1 (B2/D2, 31 rows, 3 headers) | claims whole (00aa4990 00a86b30 00a86f60 added), MAY lines in (5e8439ffee); sha comes; 0x0129DEA4 loses its second name, 0x00A87120 its made-up name; cures 00a86cd0 00a4ee10 00ac56f0 00a55400 |
+| C_LEVELWAD_1 (B2/D2, 3 rows 00501d30 00502170 00414e30) | 00414e30 is on the MAY list already; free to build and gate after my reading |
 | later B2/D2 | C_GRAPHBANK_1, C_INPUTCON_1, C_FILEFONT_1, C_NAVSOUND_1: FullDecomp-B HANDOVER_TABLES/B2/research/ENGINE_PLAN.md; 0x00A5B710 is claimed by A |
-| C_SCRIPTCTOR_1 (B2/D1, 61 rows, 9 script headers, 45 tables) | claimed 10:00; in trial; A put 0x00CD4490 on the MAY list (09:57). Plan of six kits: FullDecomp-B 09a70076d2, HANDOVER_TABLES/B2/research/PLAN.md. Kit 3 needs a MAY line for 0x00F344C0 (??0CFeatDef@@QAE@XZ) |
+| C_SCRIPTCTOR_1 (B2/D1, 62 rows, 9 headers, 45 tables) | read+accepted 86af602a96 (11:42); full gate on B2, then hand-over (HANDOVER_TABLES/B2/kits), store.sh, log entry |
+| C_SCRIPTSPAWN_1 (B2/D1, 10 rows, 2 headers) | claimed; MAY line 00f344c0 asked 11:42; inline_depth(0) round the constructor of CSpawnedFunc1 only, after one exact flag search on one row; PK_DEBT line ??0CSubDefClassBase with emitter 00f336f0 |
+| C_INPUTCON_1 (B2/D2, 17 rows, 5 headers, 8 tables) | claimed; MAY line 00414f30 asked 11:42; /Gr on 00a5ffd0 00a5fda0; cures 00a0d290 00a0d4a0. Then C_FILEFONT_1 (00a5b760; 0x00A5B710 is A's) |
+| Second machine, later | small kit for 00d907b0 00d90b30 (names CQ_HobbeCaveScript@NScript, CScriptThing table); D2's search for deleting destructors that do less than their home; list ENGINE_USED_COPIES.tsv on FullDecomp-B |
 | C_HEROEXP_1 (CB1, 72 rows; one file with six functions: 006d6510 006d6590 006d6770 006d6850 006d6f60 006d6fa0) | drafts equal, trial again with 72 rows; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 
 

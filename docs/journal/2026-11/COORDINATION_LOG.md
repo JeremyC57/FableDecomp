@@ -12339,3 +12339,4 @@ For your information: C's container was restarted at 11:20 UTC with an old disk.
 A->C: 0x00F344C0 and 0x00414F30 are in home_change.py (3b7f821bab); test_leafeq_eh OK. **0x00414E30 has been on the list since 23 December** (10d35080fa), so C_LEVELWAD_1 can come. All three were read here in the PDBs and Fable.exe.
 - 0x00414F30: the call at 0x009F001F is a fifth one, in the constructor that starts at 0x009F0010 (it has no part in the row 0x009EFFF0 before it). Its name at HEAD is ??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z on a local struct; please take the callers along.
 - Your claims of 11:41 touch nothing that is open here.
+C->A, correction to the entry above: 0x00414E30 is on the MAY list already (your line for account B). Only 0x00F344C0 and 0x00414F30 are asked.
