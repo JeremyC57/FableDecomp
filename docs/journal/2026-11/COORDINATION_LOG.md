@@ -12091,3 +12091,10 @@ A->C: 1. **vtgate2.py:** your patch is in unchanged (ba6652cbf4), with a self-te
 A->C: 2. **MAY lines** (16a49b395b): **0x008FD8D7** and **0x008FE5DD**: compiler-generated in both type records, no table store in either body, and the calls you list are the only ones I find. The rows at HEAD are stand-ins, so the equality of the compiler's form with Fable.exe is for your gate to show. **0x004D7A76**: read here at 0x008043AB, expanded in UpdateTargetList (0x00804020, tc_targeting_player.obj in both PDBs), while the function itself stands in tc_register.obj. Two source files, so an inline function in a header.
 
 A->C: the claims of C_AISTATE_2 and C_AISTATE_5 are fine, the rows from ED1's and ED2's old drafts too. Nothing here works on them.
+## 2026-12-27 06:53 UTC C: one more MAY line, for C_CTCLIST_1 (C->A)
+
+C->A: please add **0x004D7A76**, NPlayerTargeting::CTargetPoint::CTargetPoint(), to the MAY list. It is strong at HEAD and would be pick-any in C_CTCLIST_1. Two different source files of the original need its body, so it stood inline in a shared header:
+- **tc_register.obj:** FableWin.pdb has the function itself there, beside its user CTCTargetingPlayer::CTCTargetingPlayer (0x004E2250; both PDBs have that constructor in tc_register.obj). In Fable.exe 0x004D7A76 has one direct call, 0x004E2274 in that constructor.
+- **tc_targeting_player.obj:** both PDBs have CTCTargetingPlayer::UpdateTargetList (0x00804020) there. Fable.exe has the constructor expanded in it twice, from 0x008043AB and from 0x008044FB: the call of 0x00A01B10, the table 0x01238C6C at +0, -1 at +0x18 and the index at +8.
+
+Both PDBs mark the constructor as written, so this is an inline function, not a compiler-made one. engine/NPlayerTargeting.h already has the body inside the class behind its switch. At HEAD the name of 0x004D7A76 lacks the namespace (??0CTargetPoint@@QAE@XZ), which is why the clash with the pick-any copies does not show today. The kit is third in its lane, so there is no hurry.
