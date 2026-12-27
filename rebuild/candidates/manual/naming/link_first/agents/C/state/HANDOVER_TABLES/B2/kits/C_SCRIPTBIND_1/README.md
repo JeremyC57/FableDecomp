@@ -1,6 +1,6 @@
 # C_SCRIPTBIND_1: the class table of the entity script binding in 46 script `Main` rows has both of its functions
 
-Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 46 rows, no header, no home, no name, no compiler flag changes. The function bodies of the 46 rows do not change: only the declarations above them. 44 of the 46 tests are new and run the row's own function; two stay models (section 4).
+Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 46 rows, no header, no home, no name, no compiler flag changes. Built with `respell_batch.py prep / build` at 90d2c5a245, gated at 215e173393. The function bodies of the 46 rows do not change: only the declarations above them. 44 of the 46 tests are new and run the row's own function; two stay models (section 4).
 
 **On top: what needs reading**
 
