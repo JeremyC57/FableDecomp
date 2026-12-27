@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00437500	CB2	self	self	hand_port	?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z	00437500	
+00438020	CB2	self	self	hand_port	??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z	00438020	
+004381b0	CB2	self	self	hand_port	?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ	004381b0	
+00438570	CB2	self	self	hand_port	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	00438570	
+00438770	CB2	self	self	hand_port	?Update@CScreenMessage@NPlayerGui@@QAEXXZ	00438770	
+004387f0	CB2	self	self	hand_port	?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z	004387f0	
+00438990	CB2	self	self	hand_port	?GetAbilityButton@CPlayerGui@@QAEJJ@Z	00438990	
+00438a20	CB2	self	self	hand_port	?SetAbilityButton@CPlayerGui@@QAEXJJ@Z	00438a20	
+00438aa0	CB2	self	self	hand_port	?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z	00438aa0	
+0043a080	CB2	self	self	hand_port	?Update@CPlayerGui@@QAEX_N@Z	0043a080	
+0043a380	CB2	self	self	hand_port	?InitialActivate@CPlayerGui@@QAEXXZ	0043a380	
+0043b570	CB2	self	self	hand_port	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	0043b570	
+0043cb60	CB2	self	self	hand_port	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	
