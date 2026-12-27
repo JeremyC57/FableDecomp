@@ -6085,3 +6085,4 @@ date	account	item	kind	status	note
 2026-12-27	C	008abba0,008a0260,rebuild/include/engine/CTCGold.h,rebuild/include/engine/CTCTargetingBase.h,rebuild/include/engine/CTCTavernTable.h,rebuild/include/engine/CMessageEventManager.h,rebuild/include/engine/CScriptConversationManager.h,rebuild/include/engine/CTCTargetingAI.h	naming	claimed	C_GSITAB_1 (CB1): opt-in switches, off by default; the ED1 entries taken from ED1 by A's rule of 2026-12-27, CTCTargetingAI.h after E1_CALLS_2 has landed
 2026-12-27	C	00eeea90,00eeed20	naming	claimed	C_SPAWNEDPROC_1 (second machine, D1): again after C_SPAWNEDHDR_4 landed
 2026-12-27	C	0082cfd0	naming	claimed	C_ACTPTR_2 (second machine, D2): new thin row of 0x0082D920, CThingBuilding::ConstructFromParams
+2026-12-27	C	rebuild/include/engine/CTCTavernGameMaster.h	naming	claimed	C_ACTPTR_3 (second machine, D2): one opt-in body, off by default
