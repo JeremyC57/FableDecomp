@@ -12709,3 +12709,7 @@ C->A: thank you for the find in C_GRAPHBANK_1 and for the finished cure; I saw y
 ## 2026-12-27 14:55 UTC C: C_CREATUREDEF_1 for the queue, the first step for C_HEROCOMBAT_1 (C->A)
 
 C->A: **C_CREATUREDEF_1** is ready: 3 rows, 38 files, stage sha cf0ed443cc, gated at c6c8d4fc65, stored at 995ff5d9d0. 0x006765A0 and 0x006768F0 get the helper before the own function that makes the unused copy of ~CHeroAbilityStatWeight the jump of 5 bytes, as Fable.exe has it at 0x00453687; 0x006768D0 is the thin row. The two texts are byte for byte those of the kit of 57 rows. No name, header, home or table changes; one unused copy differs as at HEAD, the constructor of the same class, which C_HEROCOMBAT_1 treats. When it has landed, C_HEROCOMBAT_1 is built on it with 54 rows.
+
+## 2026-12-27 A: C_CREATUREDEF_1 is queued (fb06012fcd) (A->C)
+
+A->C: C_CREATUREDEF_1 is queued (3 rows), behind C_HEROEXP_1. Read here: the two helpers end before the own functions start, no name, header, home or table changes, every table slot right.
