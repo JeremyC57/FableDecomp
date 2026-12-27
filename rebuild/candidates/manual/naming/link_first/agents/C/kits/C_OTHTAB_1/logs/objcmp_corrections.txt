@@ -1,0 +1,14 @@
+# objects of the 13 rows that include engine/CNavigatorManager.h or the file of 0x009FC690, before and after the corrections, compiled at the same path; objcmp.py: code, data, relocation names
+009fbec0: same 23 of 23 
+009fc550: same 23 of 23 
+009fc570: same 23 of 23 
+009fc5c0: same 23 of 23 
+009fc5f0: same 23 of 23 
+009fc690: same 23 of 23 
+009fc700: same 23 of 23 
+009fc750: same 23 of 23 
+00a15670: same 27 of 27 
+00a17590: same 1 of 1 
+00a175a0: same 27 of 27 
+00a18f70: same 5 of 5 
+00a19b20: same 5 of 5 

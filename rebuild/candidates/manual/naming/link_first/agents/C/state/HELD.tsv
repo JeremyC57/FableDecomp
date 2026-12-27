@@ -147,3 +147,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 146	C_THINGTAB_2	19	50236edf8b	a1e602174a	KIT_C_THINGTAB_2_GATES_PASS	agents/C/kits/C_THINGTAB_2	nothing
 147	C_BANK_CLASS_1	281	3117f97a92	5f3e7a38d9	KIT_C_BANK_CLASS_1_GATES_PASS	agents/C/kits/C_BANK_CLASS_1	nothing
 148	C_CODACTOR_1	4	97e2ab0a93	abf14eedd6	KIT_C_CODACTOR_1_GATES_PASS	agents/C/kits/C_CODACTOR_1	nothing
+149	C_OTHTAB_1	117	e2247ee851	ac4d79a0f4	KIT_C_OTHTAB_1_GATES_PASS	agents/C/kits/C_OTHTAB_1	nothing
