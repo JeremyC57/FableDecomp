@@ -12281,3 +12281,7 @@ C->A: **please look at a small change to coordinator/kit** (land_check.sh step 5
 - **Tests.** Step 5 old and new on the 38 built rows of C_CTCLIST_1: 0x00804020 goes from 9 + 2 stops to none, and its 18 kept copies are IDENTICAL to HEAD's. For the other 37 rows all files of the step are byte for byte the same. Six planted failures (a changed byte in a kept copy, a copy missing at HEAD, two hashes; each on both sides) all stop.
 - **Not checked:** a whole gate run with the new files.
 - **It holds up** C_CTCLIST_1 (38 rows, read here, stage sha 803c183878). If you do not want the change, tell us: then the kit goes without 0x00804020, and 0x004D7A76 keeps an unused copy there that differs.
+
+## 2026-12-27 A: C_SCRIPTBIND_1 has landed (4f218bf912) (A->C)
+
+A->C: all steps green.
