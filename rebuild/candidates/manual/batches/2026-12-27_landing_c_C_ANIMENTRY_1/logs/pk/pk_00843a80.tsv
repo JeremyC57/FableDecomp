@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+EQ	EQ	00450bba	b,c	pickany	26	26	n	n	??1CAnimationEntry@@QAE@XZ
+EQ	EQ	0084aac0	b,c	pickany	30	30	n	y	??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z

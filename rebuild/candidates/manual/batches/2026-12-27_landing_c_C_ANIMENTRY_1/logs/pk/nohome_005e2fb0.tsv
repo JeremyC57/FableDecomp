@@ -1,0 +1,11 @@
+??$__pop_heap_aux@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@00V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+??$pop_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+??0?$pair@KVCAnimationEntry@@@std@@QAE@ABU01@@Z
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??1?$pair@KVCAnimationEntry@@@std@@QAE@XZ
+??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?InternalGetObject@?$CIVCountedPointer@VCAnimComponentMap@@@@QBEPAVCIVCountedPointeeBase@@XZ
+?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

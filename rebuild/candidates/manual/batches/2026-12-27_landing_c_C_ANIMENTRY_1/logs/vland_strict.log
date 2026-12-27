@@ -1,0 +1,50 @@
+addr       parity           behav  name
+005e0e70   MATCH            PASS   __copy_backward
+005e1cb0   WARN STANDIN_LEAF ??$__adjust_heap@PAU?$pair@KVCAnimationEntry@@@std@@HU12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@HHU10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z (catalog std::__adjust_heap<std::pair<unsigned long,CAnimationEntry> *,int,std::pair<unsigned long,CAnim; names another function)
+005e1cb0   RELOCATION_MATCH PASS   pair<unsigned long,CAnim
+005e2770   RELOCATION_MATCH PASS   __linear_insert
+005e3550   RELOCATION_MATCH PASS   __partial_sort
+0069f0f0   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheItemFromInventory
+006a08b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00938380   RELOCATION_MATCH PASS   SitInSeat
+
+WINS: 7
+  005e0e70 MATCH std::??$__copy_backward@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  005e1cb0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@KVCAnimationEntry@@@std@@HU12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@HHU10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+  005e2770 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+  005e3550 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@000V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+  0069f0f0 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventory::??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z
+  006a08b0 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventory::??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z
+  00938380 RELOCATION_MATCH CAIStateGroup_UsesSeat::?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ
+addr       parity           behav  name
+005e10b0   MATCH            PASS   __unguarded_linear_insert
+005e21f0   WARN RELOC_NAME: ??$__adjust_heap@PAU?$pair@KVCAnimationEntry@@@std@@HU12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@HHU10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z -> 005e1cb0 labelled 'std::__adjust_heap<std::pair<unsigned long,CAnimationEntry> *,int,std::pair<unsigned long,CAnim'
+005e21f0   RELOCATION_MATCH PASS   __pop_heap
+005e2c20   RELOCATION_MATCH PASS   _M_range_insert
+005e36b0   RELOCATION_MATCH PASS   push_back
+0069ffd0   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory
+006a08f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  005e10b0 MATCH std::??$__unguarded_linear_insert@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+  005e21f0 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@H@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@00U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@PAH@Z
+  005e2c20 RELOCATION_MATCH std::vector::??$_M_range_insert@PAU?$pair@KVCAnimationEntry@@@std@@@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@1@00ABUforward_iterator_tag@1@@Z
+  005e36b0 RELOCATION_MATCH vector<pair<unsigned long, CAnimationEntry> >::?push_back@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXABU?$pair@KVCAnimationEntry@@@2@@Z
+  0069ffd0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
+  006a08f0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z
+addr       parity           behav  name
+005e16f0   MATCH            PASS   __uninitialized_copy
+005e2320   WARN RELOC_NAME: ??$__adjust_heap@PAU?$pair@KVCAnimationEntry@@@std@@HU12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@HHU10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z -> 005e1cb0 labelled 'std::__adjust_heap<std::pair<unsigned long,CAnimationEntry> *,int,std::pair<unsigned long,CAnim'
+005e2320   RELOCATION_MATCH PASS   __make_heap
+005e2fb0   RELOCATION_MATCH PASS   sort_heap
+0069ef80   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory
+006a0150   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheItemFromInventory
+0084aac0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  005e16f0 MATCH std::??$__uninitialized_copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABU__false_type@0@@Z
+  005e2320 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@U12@H@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@0PAH@Z
+  005e2fb0 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+  0069ef80 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z
+  006a0150 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventory::??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@AAVCThing@@PAVCCreatureActionBase@@J@Z
+  0084aac0 RELOCATION_MATCH CCreatureAction_PlayAnimation::??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z

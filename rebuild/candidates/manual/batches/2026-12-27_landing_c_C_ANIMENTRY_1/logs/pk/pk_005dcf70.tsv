@@ -1,0 +1,27 @@
+# leaf ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	00415d70	b,c	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+EQ	EQ	00450bba	a2,b,c	pickany	26	26	n	n	??1CAnimationEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@KVCAnimationEntry@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?GetDefaultGroupName@CAnimationSet@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEPAU?$pair@KVCAnimationEntry@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEPAU?$pair@KVCAnimationEntry@@@2@XZ
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	00471a09	b,c	pickany	70	70	n	n	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+EQ	EQ	00451c83	b,c	pickany	31	31	n	n	??_G?$pair@KVCAnimationEntry@@@std@@QAEPAXI@Z
+EQ	EQ	005e0e20	b,c	pickany	79	79	n	n	??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@KVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@@Z
+EQ	EQ	005e18b0	a,b,c	pickany	148	148	y	y	??$__copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YAPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?erase@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEPAU?$pair@KVCAnimationEntry@@@2@PAU32@@Z

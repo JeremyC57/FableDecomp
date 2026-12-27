@@ -1,156 +1,65 @@
-// Behaviour test of std::__unguarded_partition(pair<unsigned long, CAnimationEntry>* first, pair<unsigned long, CAnimationEntry>* last, pair<unsigned long, CAnimationEntry> pivot, CKeyPairCompareLess<unsigned long, CAnimationEntry> comp) (retail 0x005E2100)
-// The model and the function body are the source's own; the retail callees are given test bodies below.
-#include "fable_compiler.h"
+// Behaviour test for 0x005E2100, std::__unguarded_partition over pair<unsigned long, CAnimationEntry>. It links the row's object.
+// The entries below the pivot come in front (keys without a sign), the place where the rest begins comes back; the pivot's own count is given back, all others stay.
 #include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __forceinline inline
-#endif
+#include <cstdlib>
+#include <cstring>
 
-class CAnimComponentMap { public:                                 // intrusively counted (CIVCountedPointeeBase): vptr, count at +4
-    virtual void v00();
-    virtual void Delete();                                 // slot 1 (+0x04): destroy on the last reference
-    long IVRefCount;                                       // +0x04
-};
+#pragma comment(linker, "/alternatename:@Partition@32=??$__unguarded_partition@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z")
 
-template <class T> class CIVCountedPointer { public:              // one word: the intrusively counted object
-    T* Object;
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->IVRefCount;
-    }
-    FABLE_FORCEINLINE void Release()
-    {
-        T* object = Object;
-        if (object) {
-            if (--object->IVRefCount == 0)
-                object->Delete();
-            Object = 0;
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Components { void** Table; long Count; int Deleted; };
+struct Entry { unsigned long Key; long BankIndex, AnimName, GroupName; Components* Parts; };
+static int g_bad;
+static void __fastcall NotCalled(Components*) { g_bad = 1; }
+static void __fastcall Delete(Components* parts) { if (parts->Count != 0) g_bad = 1; ++parts->Deleted; }
+static void* g_table[] = { (void*)&NotCalled, (void*)&Delete };
+static Components g_parts[40];
+static void Fresh() { g_bad = 0; for (int i = 0; i < 40; ++i) { Components c = { g_table, 0, 0 }; g_parts[i] = c; } }
+// entry number id with this key; it holds one count of component map number id (id 39: an entry without one)
+static Entry Make(unsigned long key, int id)
+{
+    Entry e = { key, 100 + id, 200 + id, 300 + id, id == 39 ? 0 : &g_parts[id] };
+    if (e.Parts) ++e.Parts->Count;
+    return e;
+}
+static bool Is(const Entry& e, unsigned long key, int id)
+{
+    return e.Key == key && e.BankIndex == 100 + id && e.AnimName == 200 + id && e.GroupName == 300 + id && e.Parts == (id == 39 ? 0 : &g_parts[id]);
+}
+static bool Held(int id, long count, int deleted) { return g_parts[id].Count == count && g_parts[id].Deleted == deleted; }
+static bool Untouched(const void* p, unsigned n) { for (unsigned i = 0; i < n; ++i) if (((const unsigned char*)p)[i] != 0xCD) return false; return true; }
+extern "C" Entry* __fastcall Partition(Entry* first, Entry* last, Entry pivot, int less);
+
+static int Run()
+{
+    static const unsigned long keys[4] = { 0, 5, 0x80000000UL, 0xF0000000UL };
+    for (int n = 3; n < 7; ++n) for (int c = 0; c < (1 << 2 * n); ++c) {
+        Entry e[8]; Fresh(); std::memset(e, 0xCD, sizeof e);
+        int count[4] = { 0, 0, 0, 0 }, low = 0;
+        for (int i = 0; i < n; ++i) { int k = c >> 2 * i & 3; ++count[k]; e[1 + i] = Make(keys[k], i); }
+        int p = c >> 2 & 3;                       // the pivot is the key of entry 1; the scan needs one entry on each side that stops it
+        if (count[p] + (p == 3 ? 0 : p == 2 ? count[3] : p == 1 ? count[2] + count[3] : count[1] + count[2] + count[3]) < 1) continue;
+        for (int k = 0; k < p; ++k) low += count[k];
+        Entry pivot = Make(keys[p], 20);
+        Entry* cut = Partition(&e[1], &e[1 + n], pivot, 0);
+        if (cut < &e[1] || cut > &e[1 + n] || cut - &e[1] < low || cut - &e[1] > low + count[p]) return 1;
+        int seen = 0;
+        for (int i = 0; i < n; ++i) {
+            int id = e[1 + i].BankIndex - 100;
+            if (id < 0 || id >= n || !Is(e[1 + i], keys[c >> 2 * id & 3], id) || !Held(id, 1, 0)) return 2;
+            if (&e[1 + i] < cut ? e[1 + i].Key > keys[p] : e[1 + i].Key < keys[p]) return 3;
+            seen |= 1 << id;
         }
+        if (seen != (1 << n) - 1 || !Held(20, 0, 1)) return 4;
+        if (!Untouched(&e[0], sizeof e[0]) || !Untouched(&e[1 + n], sizeof e[0])) return 5;
     }
-    ~CIVCountedPointer() { Release(); }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                ++Object->IVRefCount;
-        }
-        return *this;
-    }
-};
-
-class CDefString { public:                                        // one word: the def string table position
-    long TablePos;                                         // +0x00
-};
-
-class CAnimationEntry { public:                                   // Ego_r.pdb, 0x10 bytes
-    long                                 BankIndex;        // +0x00
-    CDefString                           AnimName;         // +0x04
-    CDefString                           GroupName;        // +0x08
-    CIVCountedPointer<CAnimComponentMap> Components;       // +0x0c
-};
-
-template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
-    T1 first;
-    T2 second;
-    pair(const pair& other) : first(other.first), second(other.second) { }
-};
-typedef pair<unsigned long, CAnimationEntry> SAnimationEntryPair;   // 0x14 bytes: CRC key + entry
-
-template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
-};
-typedef CKeyPairCompareLess<unsigned long, CAnimationEntry> TAnimationEntryLess;
-
-void __fastcall swap(SAnimationEntryPair& a, SAnimationEntryPair& b);   // 0x005E1020
-
-inline void iter_swap(SAnimationEntryPair* a, SAnimationEntryPair* b)
-{
-    swap(*a, *b);
-}
-
-SAnimationEntryPair* __fastcall __unguarded_partition(SAnimationEntryPair* first, SAnimationEntryPair* last, SAnimationEntryPair pivot, TAnimationEntryLess comp)
-{
-    for (;;) {
-        while (comp(*first, pivot))
-            ++first;
-        --last;
-        while (comp(pivot, *last))
-            --last;
-        if (!(first < last))
-            return first;
-        iter_swap(first, last);
-        ++first;
-    }
-}
-
-// ---- test bodies of the retail callees ----
-static int g_deleted = 0;                                  // component maps whose last reference went away
-void CAnimComponentMap::v00() { }
-void CAnimComponentMap::Delete() { ++g_deleted; }
-
-struct SRawP20 { unsigned long first; long bank; long name; long group; CAnimComponentMap* comps; };   // viewed as SAnimationEntryPair
-static CAnimComponentMap g_maps[64];
-static SRawP20 g_rawp20[64];
-static SAnimationEntryPair* ArrangeEntries(const int* keys, int n)   // entry i = { CRC keys[i], bank/name/group derived from it, one map reference }
-{
-    for (int i = 0; i < n; ++i) {
-        int k = keys[i];
-        g_rawp20[i].first = (unsigned long)k;
-        g_rawp20[i].bank = 100 + k;
-        g_rawp20[i].name = 200 + k;
-        g_rawp20[i].group = 300 + k;
-        g_maps[k].IVRefCount = 1;
-        g_rawp20[i].comps = &g_maps[k];
-    }
-    return (SAnimationEntryPair*)g_rawp20;
-}
-static SAnimationEntryPair* MakeEntries(int n, int mul)   // a permutation of the keys 0..n-1 (gcd(mul, n) == 1)
-{
-    int keys[64];
-    for (int i = 0; i < n; ++i)
-        keys[i] = (i * mul + 5) % n;
-    return ArrangeEntries(keys, n);
-}
-static int EKey(const SAnimationEntryPair& p) { return (int)p.first; }
-static bool EntriesIntact(const SAnimationEntryPair* a, int n)   // a key permutation, every field moved with its key, one reference each
-{
-    int seen[64] = { 0 };
-    for (int i = 0; i < n; ++i) {
-        int k = EKey(a[i]);
-        if (k < 0 || k >= n || seen[k] || a[i].second.BankIndex != 100 + k || a[i].second.AnimName.TablePos != 200 + k
-            || a[i].second.GroupName.TablePos != 300 + k || a[i].second.Components.Object != &g_maps[k] || g_maps[k].IVRefCount != 1)
-            return false;
-        seen[k] = 1;
-    }
-    return g_deleted == 0;
-}
-static bool ESorted(const SAnimationEntryPair* a, int n) { for (int i = 1; i < n; ++i) if (EKey(a[i]) < EKey(a[i - 1])) return false; return true; }
-static bool EHeap(const SAnimationEntryPair* a, int n) { for (int i = 1; i < n; ++i) if (EKey(a[(i - 1) / 2]) < EKey(a[i])) return false; return true; }
-
-void __fastcall swap(SAnimationEntryPair& a, SAnimationEntryPair& b)   // 0x005E1020
-{
-    SAnimationEntryPair tmp = a;
-    a = b;
-    b = tmp;
+    return 0;
 }
 
 int main()
 {
-    SAnimationEntryPair* a = MakeEntries(9, 2);
-    SAnimationEntryPair* pivot = a;
-    while (EKey(*pivot) != 4)
-        ++pivot;
-    SAnimationEntryPair* cut = __unguarded_partition(a, a + 9, *pivot, TAnimationEntryLess());
-    bool ok = cut > a && cut < a + 9 && EntriesIntact(a, 9);
-    for (SAnimationEntryPair* p = a; ok && p != a + 9; ++p)
-        if (p < cut ? EKey(*p) > 4 : EKey(*p) < 4)
-            ok = false;
-    if (!ok) { std::printf("005e2100_TEST FAIL\n"); return 1; }
+    int failed = Run();
+    if (failed || g_bad) { std::printf("005e2100_TEST FAIL at %d, bad call %d\n", failed, g_bad); return 1; }
     std::printf("005e2100_TEST PASS\n");
     return 0;
 }

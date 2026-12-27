@@ -1,210 +1,94 @@
-// Behaviour test for 0x005E3B50: std::__introsort_loop(pair<unsigned long, CAnimationEntry>* first, pair<unsigned long, CAnimationEntry>* last, pair<unsigned long, CAnimationEntry>*, int depth_limit, CKeyPairCompareLess comp) -- STLport introsort recursion over CRC-keyed animation entries: median-of-three partition, recurse on the right part until ranges reach 16 entries; at depth zero fall back to partial_sort
-// A copy of the source model and logic (compiled separately from src/005e3b50.cpp) with test stand-ins for the callees.
+// Behaviour test for 0x005E3B50, std::__introsort_loop over pair<unsigned long, CAnimationEntry>. It links the row's object.
+// More than 16 entries are cut at the middle one of first, middle and last, the right part first, until 16 are left; at depth zero __partial_sort does the rest.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <new>
-#if !defined(_MSC_VER)
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#define __cdecl
-#define __fastcall
-#define __int64 long long
-#endif
 
-class CAnimComponentMap { public:                                 // intrusively counted (CIVCountedPointeeBase): vptr, count at +4
-    virtual void v00();
-    virtual void Delete();                                 // slot 1 (+0x04)
-    long IVRefCount;                                       // +0x04
-};
+#pragma comment(linker, "/alternatename:@Loop@20=??$__introsort_loop@PAU?$pair@KVCAnimationEntry@@@std@@U12@HV?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@00HV?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z")
 
-template <class T> class CIVCountedPointer { public:              // one word: the intrusively counted object
-    T* Object;
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->IVRefCount;
-    }
-    ~CIVCountedPointer()
-    {
-        T* object = Object;
-        if (object) {
-            if (--object->IVRefCount == 0)
-                object->Delete();
-            Object = 0;
-        }
-    }
-};
-
-class CDefString { public:                                        // one word: the def string table position
-    long TablePos;
-};
-
-class CAnimationEntry {                                    // Ego_r.pdb, 0x10 bytes
-public:
-    long                                 BankIndex;        // +0x00
-    CDefString                           AnimName;         // +0x04
-    CDefString                           GroupName;        // +0x08
-    CIVCountedPointer<CAnimComponentMap> Components;       // +0x0c
-};
-
-namespace std {
-template <class _T1, class _T2> struct pair {              // STLport 4.6 pair: explicit memberwise copy constructor
-    _T1 first;
-    _T2 second;
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess {
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-
-typedef std::pair<unsigned long, CAnimationEntry> CAnimPair;
-typedef CKeyPairCompareLess<unsigned long, CAnimationEntry> CAnimLess;
-
-namespace std {
-template <class _RandomAccessIter, class _Tp, class _Compare>
-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp);   // 0x005E2100
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*, _Compare __comp);   // 0x005E3550
-
-template <class _Tp>
-inline _Tp* __value_type(const _Tp*) { return (_Tp*)0; }
-
-template <class _RandomAccessIter, class _Compare>
-inline void partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Compare __comp)
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Components { void** Table; long Count; int Deleted; };
+struct Entry { unsigned long Key; long BankIndex, AnimName, GroupName; Components* Parts; };
+static int g_bad;
+static void __fastcall NotCalled(Components*) { g_bad = 1; }
+static void __fastcall Delete(Components* parts) { if (parts->Count != 0) g_bad = 1; ++parts->Deleted; }
+static void* g_table[] = { (void*)&NotCalled, (void*)&Delete };
+static Components g_parts[40];
+static void Fresh() { g_bad = 0; for (int i = 0; i < 40; ++i) { Components c = { g_table, 0, 0 }; g_parts[i] = c; } }
+// entry number id with this key; it holds one count of component map number id (id 39: an entry without one)
+static Entry Make(unsigned long key, int id)
 {
-    __partial_sort(__first, __middle, __last, __value_type(__first), __comp);
+    Entry e = { key, 100 + id, 200 + id, 300 + id, id == 39 ? 0 : &g_parts[id] };
+    if (e.Parts) ++e.Parts->Count;
+    return e;
 }
-
-template <class _Tp, class _Compare>
-inline const _Tp& __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
+static bool Is(const Entry& e, unsigned long key, int id)
 {
-    if (__comp(__a, __b))
-        if (__comp(__b, __c))
-            return __b;
-        else if (__comp(__a, __c))
-            return __c;
-        else
-            return __a;
-    else if (__comp(__a, __c))
-        return __a;
-    else if (__comp(__b, __c))
-        return __c;
-    else
-        return __b;
+    return e.Key == key && e.BankIndex == 100 + id && e.AnimName == 200 + id && e.GroupName == 300 + id && e.Parts == (id == 39 ? 0 : &g_parts[id]);
 }
+static bool Held(int id, long count, int deleted) { return g_parts[id].Count == count && g_parts[id].Deleted == deleted; }
+static bool Untouched(const void* p, unsigned n) { for (unsigned i = 0; i < n; ++i) if (((const unsigned char*)p)[i] != 0xCD) return false; return true; }
+extern "C" void __fastcall Loop(Entry* first, Entry* last, Entry*, int depth, int less);
 
-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp)
-{
-    while (__last - __first > 16) {
-        if (__depth_limit == 0) {
-            partial_sort(__first, __last, __last, __comp);
-            return;
-        }
-        --__depth_limit;
-        _RandomAccessIter __cut =
-            __unguarded_partition(__first, __last,
-                                  _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
-                                  __comp);
-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
-        __last = __cut;
-    }
-}
-}
-
-template void __fastcall std::__introsort_loop<CAnimPair*, CAnimPair, int, CAnimLess>(CAnimPair*, CAnimPair*, CAnimPair*, int, CAnimLess);
-
-// ---- test stand-ins ----
-static int g_deletes = 0, g_partialSorts = 0;
-void CAnimComponentMap::v00() { }
-void CAnimComponentMap::Delete() { ++g_deletes; }
-
+static int g_cuts, g_partial;
+static unsigned long Middle(unsigned long a, unsigned long b, unsigned long c) { return a < b ? (b < c ? b : a < c ? c : a) : (a < c ? a : b < c ? c : b); }
+class CAnimationEntry { public: long BankIndex, AnimName, GroupName; Components* Parts; };
+template<class K, class V> class CKeyPairCompareLess { };
 namespace std {
-template <class _RandomAccessIter, class _Tp, class _Compare>
-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
-{                                                         // STLport body, iter_swap through a copy
+    template<class A, class B> struct pair { A first; B second; };
+    template<class I, class T, class C> I __fastcall __unguarded_partition(I first, I last, T pivot, C less);
+    template<class I, class T, class C> void __fastcall __partial_sort(I first, I middle, I last, T*, C less);
+}
+typedef std::pair<unsigned long, CAnimationEntry> Pair;
+typedef CKeyPairCompareLess<unsigned long, CAnimationEntry> Less;
+template<> Pair* __fastcall std::__unguarded_partition(Pair* from, Pair* to, Pair copy, Less)
+{
+    Entry* first = (Entry*)from; Entry* last = (Entry*)to; Entry& pivot = (Entry&)copy;
+    ++g_cuts;
+    if (last - first <= 16 || pivot.Key != Middle(first->Key, first[(last - first) / 2].Key, last[-1].Key) || !pivot.Parts || pivot.Parts->Count != 2) g_bad = 1;
+    --pivot.Parts->Count;
     for (;;) {
-        while (__comp(*__first, __pivot))
-            ++__first;
-        --__last;
-        while (__comp(__pivot, *__last))
-            --__last;
-        if (!(__first < __last))
-            return __first;
-        _Tp __tmp = *__first;
-        *__first = *__last;
-        *__last = __tmp;
-        ++__first;
+        while (first->Key < pivot.Key) ++first;
+        --last;
+        while (pivot.Key < last->Key) --last;
+        if (!(first < last)) return (Pair*)first;
+        Entry t = *first; *first = *last; *last = t; ++first;
     }
 }
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter, _RandomAccessIter __last, _Tp*, _Compare __comp)
-{                                                         // test stand-in: selection sort of the whole range
-    ++g_partialSorts;
-    for (_RandomAccessIter i = __first; i != __last; ++i)
-        for (_RandomAccessIter j = i + 1; j != __last; ++j)
-            if (__comp(*j, *i)) { _Tp __tmp = *i; *i = *j; *j = __tmp; }
-}
+template<> void __fastcall std::__partial_sort(Pair* from, Pair* middle, Pair* to, Pair*, Less)
+{
+    Entry* first = (Entry*)from; Entry* last = (Entry*)to;
+    ++g_partial;
+    if (middle != to || last - first <= 16) g_bad = 1;
+    for (Entry* i = first; i != last; ++i) for (Entry* j = i; j != first && j->Key < j[-1].Key; --j) { Entry t = *j; *j = j[-1]; j[-1] = t; }
 }
 
-static int Fail() { std::printf("005e3b50_TEST FAIL\n"); return 1; }
-static void Fill(CAnimPair* p, int n, unsigned long seed, CAnimComponentMap* comp)
+static int Run()
 {
-    for (int i = 0; i < n; ++i) {
-        seed = seed * 1103515245u + 12345u;
-        p[i].first = (seed >> 8) % 1000u;
-        p[i].second.BankIndex = (long)p[i].first + 5;
-        p[i].second.AnimName.TablePos = i; p[i].second.GroupName.TablePos = -i;
-        p[i].second.Components.Object = (i == 7) ? comp : 0;
-    }
-}
-static void InsertionSort(CAnimPair* p, int n)
-{
-    for (int i = 1; i < n; ++i)
-        for (int j = i; j > 0 && p[j].first < p[j - 1].first; --j) {
-            CAnimPair tmp = p[j]; p[j] = p[j - 1]; p[j - 1] = tmp;
+    static const int sizes[] = { 0, 1, 16, 17, 30, 39 };
+    for (int s = 0; s < 6; ++s) for (int depth = 0; depth < 12; depth += depth < 2 ? 1 : 5) for (int step = 1; step < 38; step += 5) {
+        Entry e[41]; Fresh(); std::memset(e, 0xCD, sizeof e); g_cuts = g_partial = 0;
+        int n = sizes[s];
+        for (int i = 0; i < n; ++i) e[1 + i] = Make((unsigned long)(i * step % 13) * 0x13000000UL, i);
+        Loop(&e[1], &e[1 + n], 0, depth, 0);
+        if (n <= 16 ? g_cuts || g_partial : depth == 0 ? g_cuts != 0 || g_partial != 1 : g_cuts == 0) return 1;
+        if (depth == 11 && g_partial) return 2;
+        if (n > 16 && depth == 1 && g_cuts != 1) return 6;
+        unsigned char seen[40] = { 0 };
+        for (int i = 0; i < n; ++i) {
+            int id = e[1 + i].BankIndex - 100;
+            if (id < 0 || id >= n || seen[id]++ || !Is(e[1 + i], (unsigned long)(id * step % 13) * 0x13000000UL, id) || !Held(id, 1, 0)) return 3;
+            for (int j = i + 16; j < n; ++j) if (e[1 + j].Key < e[1 + i].Key) return 4;
         }
-}
-static bool SortedAndIntact(CAnimPair* p, int n, unsigned long sum)
-{
-    unsigned long s = 0;
-    for (int i = 0; i < n; ++i) {
-        if (i && p[i].first < p[i - 1].first) return false;
-        if (p[i].second.BankIndex != (long)p[i].first + 5) return false;
-        s += p[i].first;
+        if (!Untouched(&e[0], sizeof e[0]) || !Untouched(&e[1 + n], sizeof e[0])) return 5;
     }
-    return s == sum;
+    return 0;
 }
 
 int main()
 {
-    CAnimComponentMap comp; comp.IVRefCount = 1;
-    const int n = 300;
-    CAnimPair* p = (CAnimPair*)std::malloc(n * sizeof(CAnimPair));
-    Fill(p, n, 77, &comp);
-    unsigned long sum = 0;
-    for (int i = 0; i < n; ++i) sum += p[i].first;
-    std::__introsort_loop(p, p + n, (CAnimPair*)0, 16, CAnimLess());
-    // every element must already sit in a block of at most 16 whose keys are bounded by its neighbours
-    InsertionSort(p, n);
-    if (!SortedAndIntact(p, n, sum) || g_partialSorts != 0 || comp.IVRefCount != 1 || g_deletes != 0) return Fail();
-
-    Fill(p, 40, 5, &comp);                                  // depth limit 0: falls back to partial_sort at once
-    sum = 0;
-    for (int i = 0; i < 40; ++i) sum += p[i].first;
-    std::__introsort_loop(p, p + 40, (CAnimPair*)0, 0, CAnimLess());
-    if (g_partialSorts != 1 || !SortedAndIntact(p, 40, sum)) return Fail();
-
-    Fill(p, 16, 9, &comp);                                  // 16 or fewer: untouched
-    unsigned long before = p[0].first, last = p[15].first;
-    std::__introsort_loop(p, p + 16, (CAnimPair*)0, 4, CAnimLess());
-    if (p[0].first != before || p[15].first != last || g_partialSorts != 1 || comp.IVRefCount != 1) return Fail();
-    std::free(p);
+    int failed = Run();
+    if (failed || g_bad) { std::printf("005e3b50_TEST FAIL at %d, bad call %d\n", failed, g_bad); return 1; }
     std::printf("005e3b50_TEST PASS\n");
     return 0;
 }

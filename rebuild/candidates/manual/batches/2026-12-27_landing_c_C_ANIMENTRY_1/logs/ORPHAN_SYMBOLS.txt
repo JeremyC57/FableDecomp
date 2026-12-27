@@ -1,0 +1,12 @@
+??$__copy@Urandom_access_iterator_tag@NErase005dcf70@@@NErase005dcf70@@YIPAUEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@H@Z	005e18b0
+??0CCharString@NErase005dcf70@@QAE@ABU01@@Z	0099ec30
+??1CCharString@NErase005dcf70@@QAE@XZ	0099eae0
+??4?$pair@KVCAnimationEntry@@@@QAEAAU0@ABU0@@Z	005e0e20
+??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z	004b7980
+?Empty@NErase005dcf70@@3QBDB	0129aaf4
+?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z	009d49b0
+?__unguarded_partition@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@0U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e2100
+?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A	013ca828
+?resize@CAnimVector@@QAEXIABUCAnimPair@@@Z	005e39e0
+?resize@CAnimationPairVector@@QAEXKABUSAnimationPair@@@Z	005e39e0
+?swap@@YIXAAU?$pair@KVCAnimationEntry@@@@0@Z	005e1020

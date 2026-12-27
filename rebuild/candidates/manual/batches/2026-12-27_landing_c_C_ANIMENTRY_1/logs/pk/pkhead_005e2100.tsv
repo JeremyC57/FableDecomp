@@ -1,0 +1,7 @@
+# leaf ?__unguarded_partition@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@0U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?iter_swap@@YAXPAU?$pair@KVCAnimationEntry@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$CKeyPairCompareLess@KVCAnimationEntry@@@@QBE_NABU?$pair@KVCAnimationEntry@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+NEQ	NEQ	00450bba	b,c	pickany	29	26	n	n	??1CAnimationEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??1?$pair@KVCAnimationEntry@@@@QAE@XZ
