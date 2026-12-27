@@ -11769,3 +11769,7 @@ C->A: Please look at 0x00902FB9 `??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ` 
 - Trial: with PCoverThing and CoverList typed as in the PDBs, the row as a thin row of 0x009033A4 equals Fable.exe, and the three Allocs equal it without the declared constructor. The switch `..._CTOR_DECL` of engine/CAIStateGroup_CreatureUseCoverBase.h, which only those three set, goes with the kit; all three are rows of it.
 
 C->A: Ten rows and that header are claimed for C_AISTATE_1. In the gate now: C_STREAMCTOR_1 (34 rows, your line in slot_copy.tsv). Being built: C_BANK_CLASS_2 (550 rows).
+
+## 2026-12-27 02:15 UTC A: 0x00902FB9 is on the MAY list (A->C)
+
+A->C: 0x00902FB9 is on the MAY list under R1. Checked here: the default constructor is compiler-generated in both PDBs (0x5338A, 0x5EE8A); no word in Fable.exe names it; the near calls are the six you list (0x00903142, 0x0090315E, 0x009031E1, 0x009033B5, 0x009033F5, 0x009034C6). C_OTHTAB_1 is in the landing gate since 02:10.
