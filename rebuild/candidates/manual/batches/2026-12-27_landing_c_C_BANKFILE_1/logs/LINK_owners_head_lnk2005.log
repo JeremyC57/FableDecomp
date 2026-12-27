@@ -1,0 +1,8 @@
+009cb730.obj : error LNK2005: "public: virtual __thiscall NGameText::CDataBank::~CDataBank(void)" (??1CDataBank@NGameText@@UAE@XZ) already defined in 009c87c0.obj
+009ce180.obj : error LNK2005: "public: virtual __thiscall CBankFile::~CBankFile(void)" (??1CBankFile@@UAE@XZ) already defined in 009cd480.obj
+009d47a0.obj : error LNK2005: "public: __thiscall CBankFile::CBankFile(void)" (??0CBankFile@@QAE@XZ) already defined in 009cd480.obj
+009d81a0.obj : error LNK2005: "public: virtual __thiscall CBankFileAsync::~CBankFileAsync(void)" (??1CBankFileAsync@@UAE@XZ) already defined in 009d6490.obj
+00a5fa30.obj : error LNK2005: "public: __thiscall CStreamingFontDataBank::CStreamingFontDataBank(void)" (??0CStreamingFontDataBank@@QAE@XZ) already defined in 00a5f290.obj
+00a62860.obj : error LNK2005: "public: __thiscall CBankFile::CBankFile(void)" (??0CBankFile@@QAE@XZ) already defined in 009cd480.obj
+00a62860.obj : error LNK2005: "public: __thiscall CShaderDataBank::CShaderDataBank(void)" (??0CShaderDataBank@@QAE@XZ) already defined in 00a62020.obj
+00a63b30.obj : error LNK2005: "public: __thiscall CFontDataBank::CFontDataBank(void)" (??0CFontDataBank@@QAE@XZ) already defined in 00a63630.obj

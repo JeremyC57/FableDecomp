@@ -70077,7 +70077,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057988c'
-        Module = 'std'
+        Module = 'std::_Rb_tree<CCharString,std::pair<const CCharString,unsigned long>,std::_Select1st<std::pair<const CCharString,unsigned long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,unsigned long> > >'
         Source = '00/57/std_list_T_0057988c_dtor_0057988c.cpp'
         TestSource = '00/57/std_list_T_0057988c_dtor_0057988c_test.cpp'
         PassPattern = '0057988c_TEST PASS'

@@ -1,0 +1,12 @@
+??$_Destroy@PAPAVCStreamingFontDataBankEntry@@@std@@YAXPAPAVCStreamingFontDataBankEntry@@0@Z
+??$__destroy@PAPAVCStreamingFontDataBankEntry@@PAV1@@std@@YAXPAPAVCStreamingFontDataBankEntry@@00@Z
+??$__destroy_aux@PAPAVCStreamingFontDataBankEntry@@@std@@YAXPAPAVCStreamingFontDataBankEntry@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@PAVCStreamingFontDataBankEntry@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCStreamingFontDataBankEntry@@PAV1@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCStreamingFontDataBankEntry@@@std@@QAE@XZ
+??1?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@QAE@XZ
+??1CBankStateBlock@@UAE@XZ
+??1CStreamingFontBankStateBlock@@UAE@XZ
+?deallocate@?$allocator@PAVCStreamingFontDataBankEntry@@@std@@QAEXPAPAVCStreamingFontDataBankEntry@@I@Z

@@ -10,6 +10,13 @@
 // Ego_r ?GetSize@CPackedUIntArray@@QBEKXZ.
 class CPackedUIntArray {
 public:
+#ifdef FABLE_RETAIL_CPACKEDUINTARRAY_CTOR
+    CPackedUIntArray();                                             // 0x00A629C0, Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public; opt-in of row 0x009CD480
+#endif
+#ifdef FABLE_RETAIL_CPACKEDUINTARRAY_DTOR
+    // Opt-in (row 0x009CE180 ~CBankFile, which calls it four times): Ego_r.pdb, FableWin.pdb and Ego_d.pdb ??1CPackedUIntArray@@QAE@XZ. Declaration only.
+    ~CPackedUIntArray();                                            // 0x00A62AC0
+#endif
     unsigned long operator[](unsigned long index) const;            // 0x00A629F0
     unsigned long GetSize() const { return Size; }
 #ifdef FABLE_RETAIL_CPACKEDUINTARRAY_PACK

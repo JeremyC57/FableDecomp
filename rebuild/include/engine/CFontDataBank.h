@@ -11,6 +11,33 @@
 
 class CCharStringData;
 
+#ifdef FABLE_RETAIL_VT_CFONTDATABANK
+// Opt-in (kit C_BANKFILE_1, rows 0x00A63630, 0x00A63680, 0x00A63B30): the retail class, RTTI CFontDataBank : CBankFile, class table 0x0129DA84 with its 20 slots;
+// functions and members from Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Needs FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS, FABLE_RETAIL_CBANKFILE_CTOR_DECL and FABLE_RETAIL_CFONTBANKSTATEBLOCK.
+#include "engine/CBankFile.h"
+#include "engine/CFontBankStateBlock.h"
+class CFontDataBankEntry;
+class CFontDataBank : public CBankFile {
+public:
+    CFontDataBank();                                                                  // 0x00A63630
+    virtual ~CFontDataBank();                                                         // 0x00A63680
+    virtual void Close();                                                             // slot 5  0x00A635C0
+protected:
+    virtual unsigned long GetDataFormatVersion();                                     // slot 8  0x00A63340
+    virtual void NotifyEntryAdded(unsigned long,unsigned long,const CArray<char>&);   // slot 12  0x00A636C0
+    virtual void NotifyEntryRemoved(unsigned long);                                   // slot 14  0x00A635F0
+    virtual void PrepareDataForInclusion(unsigned long,const CArray<CCharString>&,unsigned long,const CCountedPointer<CBankStateBlock>,CDataOutputStream&,CDataOutputStream&);   // slot 16  0x00A63420
+    virtual bool IsDiskFile(unsigned long,unsigned long);                             // slot 17  0x00A63AC0
+    virtual CDateAndTime GetLastModifiedTime(const CCharString&);                     // slot 18  0x00A63AD0
+    virtual CCharString GetEnumerationType(unsigned long) const;                      // slot 19  0x00A63380
+private:
+    void CloseFonts();                                                                // 0x00A633A0
+    CFontBankStateBlock         StateBlock;                                           // +0x110
+    CArray<CFontDataBankEntry*> Fonts;                                                // +0x120
+    CCharString                 Filename;                                             // +0x12c
+};
+FABLE_STATIC_ASSERT_AT(78, sizeof(CFontDataBank) == 0x130);
+#else
 #pragma pack(push, 1)
 class CFontDataBank {
 public:
@@ -75,12 +102,13 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CFontDataBank) == 0x130);
+FABLE_STATIC_ASSERT_AT(78, sizeof(CFontDataBank) == 0x130);
 #ifndef FABLE_RETAIL_CFONTDATABANK_VIRTUAL_DTOR
-FABLE_STATIC_ASSERT(offsetof(CFontDataBank, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(80, offsetof(CFontDataBank, __vftable) == 0x0);
 #endif
-FABLE_STATIC_ASSERT(offsetof(CFontDataBank, StateBlock) == 0x110);
-FABLE_STATIC_ASSERT(offsetof(CFontDataBank, Fonts) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CFontDataBank, Filename_PStringData) == 0x12c);
+FABLE_STATIC_ASSERT_AT(82, offsetof(CFontDataBank, StateBlock) == 0x110);
+FABLE_STATIC_ASSERT_AT(83, offsetof(CFontDataBank, Fonts) == 0x120);
+FABLE_STATIC_ASSERT_AT(84, offsetof(CFontDataBank, Filename_PStringData) == 0x12c);
+#endif // FABLE_RETAIL_VT_CFONTDATABANK
 
 #endif // FABLE_ENGINE_CFONTDATABANK_H

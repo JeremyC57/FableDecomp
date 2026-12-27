@@ -1,45 +1,72 @@
-// Behaviour test for 0x009d58d0 CBankFileAsync::CreateEntry
-#include <cstdio>
-static int g_deleted = 0;
-class CBankFileAsync;
-class CBankFileAsyncEntry { public:
-    CBankFileAsync* m_pBank; unsigned long m_index; unsigned long m_alignedSize;
-    inline CBankFileAsyncEntry(CBankFileAsync* bank, unsigned long index);
-    virtual ~CBankFileAsyncEntry() { ++g_deleted; }
-};
-static void DeleteEntry(void* e) { delete static_cast<CBankFileAsyncEntry*>(e); }
-struct SCountBlock {
-    long m_references; void (*m_pfnDestroy)(void*); void* m_pObject;
-    SCountBlock(void* o, void (*d)(void*)) : m_references(1), m_pfnDestroy(d), m_pObject(o) {}
-};
-template <class T> class CCountedPointer { public:
-    T* m_pObject; SCountBlock* m_pCount;
-    CCountedPointer(T* o, void (*d)(void*)) : m_pObject(o) { if (o) m_pCount = new SCountBlock(o, d); else m_pCount = 0; }
-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
-    ~CCountedPointer() { if (m_pCount) { if (--m_pCount->m_references == 0) { m_pCount->m_pfnDestroy(m_pCount->m_pObject); delete m_pCount; } } }
-};
-class CBankFileAsync { public:
-    unsigned long GetEntryDataSize(unsigned long index) const { return index * 10 + 3; }
-    unsigned long Align(unsigned long size) const { return (size + 15) & ~15UL; }
-    CCountedPointer<CBankFileAsyncEntry> GetAsyncEntry(unsigned long index)
-    {
-        CCountedPointer<CBankFileAsyncEntry> entry(new CBankFileAsyncEntry(this, index), DeleteEntry);
-        return entry;
-    }
-};
-inline CBankFileAsyncEntry::CBankFileAsyncEntry(CBankFileAsync* bank, unsigned long index) : m_pBank(bank), m_index(index)
+// Behaviour test for 0x009D58D0: CBankFileAsync::GetAsyncEntry(unsigned long index) -- a new entry object for one entry of the bank, in a counted pointer
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
+#define FABLE_RETAIL_CBANKFILE_ALIGN
+#define FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER
+#define FABLE_RETAIL_CBANKFILEASYNCENTRY_INLINE_DTOR
+#define FABLE_RETAIL_CBANKFILEASYNC_GETASYNCENTRY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#include "fable_string.h"
+#include "engine/CBankFileAsyncEntry.h"
+#include "engine/CDateAndTime.h"
+
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
 {
-    m_alignedSize = m_pBank->Align(m_pBank->GetEntryDataSize(index));
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
 }
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+static void* g_entry;
+// Stand-ins.
+CBaseClass::CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { Log("CBaseClassNonCopyable::CBaseClassNonCopyable", this); }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { if (g_quiet) { if (this == g_whole) g_quiet = false; } else Log("CBaseClassNonCopyable::~CBaseClassNonCopyable", this); }
+unsigned long CBankFile::Align(unsigned long size) const { CHECK((void*)this == (void*)g_blob && size == 0x123); Log("Align", this); return 0x200; }
+template<> void __fastcall CCountedPointer<CBankFileAsyncEntry>::DeleteData(void* data) { CHECK(data == g_entry); strcat(g_log, "DeleteData "); }
+unsigned long CBankFile::GetEntryDataSize(unsigned long index) const { CHECK((void*)this == (void*)g_blob && index == 7); Log("Size", this); return 0x123; }
+
+static void Test()
+{
+    Memory(0); { CCountedPointer<CBankFileAsyncEntry> entry = ((CBankFileAsync*)g_blob)->GetAsyncEntry(7);
+    EXPECT("CBaseClassNonCopyable::CBaseClassNonCopyable- Size- Align- ");
+    CHECK(entry.Data && At<void*>(entry.Data, 4) == g_blob && At<long>(entry.Data, 8) == 7 && At<long>(entry.Data, 12) == 0x200);
+    CHECK(entry.Info && entry.Info->RefCount == 1 && entry.Info->Data == entry.Data); g_entry = entry.Data; }
+    EXPECT("DeleteData delete ");                                                 // the last owner deletes the entry through the kept function
+}
+
 int main()
 {
-    CBankFileAsync bank; bool ok;
-    {
-        CCountedPointer<CBankFileAsyncEntry> e = bank.GetAsyncEntry(5);
-        ok = e.m_pObject->m_pBank == &bank && e.m_pObject->m_index == 5 && e.m_pObject->m_alignedSize == 64 && e.m_pCount->m_references == 1;
-    }
-    ok = ok && g_deleted == 1;
-    if (!ok) { std::printf("009d58d0_TEST FAIL\n"); return 1; }
-    std::printf("009d58d0_TEST PASS\n");
-    return 0;
+    Test();
+    printf(g_fails ? "009d58d0_TEST FAIL\n" : "009d58d0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

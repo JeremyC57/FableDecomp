@@ -724,7 +724,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009c6730	009c4f20	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ	same	True
 009c67d0	009c4f20	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ	same	True
 009d4010	009ceae0	?resize@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXIABVCRuntimeData@CBankFile@@@Z	differs	True
-009d6fa0	009d5260	??_GCBankFileAsyncEntry@@UAEPAXI@Z	differs	False
 009ea230	009ea150	??_GCGenericVar@@UAEPAXI@Z	same	False
 009ef900	009ed190	?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__false_type@2@I_N@Z	same	True
 009f6ac0	009f5690	?_M_insert_overflow@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@IAEXPAVCInputEvent@@ABV3@ABU__false_type@2@I_N@Z	not decided	True
@@ -748,10 +747,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a4b020	00a495f0	?_M_fill_insert@?$vector@VCLipSyncFrameData@@V?$allocator@VCLipSyncFrameData@@@std@@@std@@QAEXPAVCLipSyncFrameData@@IABV3@@Z	same	True
 00a51180	00a4ee10	?DeleteData@?$CCountedPointer@VCSimpleMemoryPool@@@@SIXPAX@Z	differs	True
 00a5a910	00a593f0	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z	same	False
-00a5f800	00a5f110	??_GCStreamingFontDataBankEntry@@UAEPAXI@Z	differs	False
-00a5f800	00a5f430	??_GCStreamingFontDataBankEntry@@UAEPAXI@Z	same	False
-00a63970	00a63440	??_GCFontDataBankEntry@@UAEPAXI@Z	differs	False
-00a63b30	00a63630	??_GCFontDataBank@@UAEPAXI@Z	same	False
 00a69590	00a67dd0	??_GCVolumeTexture@@UAEPAXI@Z	differs	False
 00a6af40	00a69ad0	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z	differs	False
 00a6bfc0	00a6a330	??_GCPreallocTexturePool@@UAEPAXI@Z	same	False

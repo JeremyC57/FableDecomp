@@ -1,0 +1,25 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 38241 landed candidate objects
+orphan check: preprocessor cache 41319 hits, 20 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38231 hits (3098 of them thin rows read from their unit), 10 compiled ($S/orphan_cache)
+  ??0CFontDataBankEntry@@QAE@KKPAVCFontDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CStreamingFontDataBankEntry@@QAE@KKPAVCStreamingFontDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_GCDataBank@NGameText@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCWADBank@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Close@CDataBank@NGameText@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EntrySetUpdate@CBankFile@@QAE_NK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CDataBank@NGameText@@MAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CFontDataBank@@MAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CWADBank@@MAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDiskFile@CFontDataBank@@MAE_NKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Lock@CCriticalSectionLock@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z: 4 landed objects define or reference it, 4 not cleared
+  ?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z: 0 landed objects define or reference it, 0 not cleared

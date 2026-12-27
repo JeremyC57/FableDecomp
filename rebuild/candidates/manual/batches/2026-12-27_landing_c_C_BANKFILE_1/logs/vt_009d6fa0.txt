@@ -1,0 +1,3 @@
+009d6fa0.obj ??_7CBankFileAsyncEntry@@6B@ retail 0129b880 slots 1 OK notes 0
+  0 OK 009d6fa0 ??_ECBankFileAsyncEntry@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

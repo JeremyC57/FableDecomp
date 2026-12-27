@@ -1,0 +1,10 @@
+# leaf ??0CBankFileAsync@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CRbTreeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CPointerSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CDisposalList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCThreadedFile@@@@QAE@XZ
+EQ	EQ	009a9c40	b	pickany	53	53	n	n	??1?$CCountedPointer@VCThreadedFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAE@XZ

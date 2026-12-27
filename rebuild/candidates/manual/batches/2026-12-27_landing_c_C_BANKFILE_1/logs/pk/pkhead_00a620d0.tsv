@@ -1,0 +1,15 @@
+# leaf ??1CShaderDataBank@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBankStateBlock@@UAE@XZ
+EQ	EQ	009fcca0	c	pickany	31	31	n	y	??_GCBankStateBlock@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBankStateBlock@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCShaderBankEntry@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCShaderBankEntry@@@std@@QAEXPAPAVCShaderBankEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCShaderBankEntry@@@std@@YAXPAPAVCShaderBankEntry@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCShaderBankEntry@@PAV1@V?$allocator@PAVCShaderBankEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCShaderBankEntry@@PAV1@@std@@YAXPAPAVCShaderBankEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCShaderBankEntry@@V?$allocator@PAVCShaderBankEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCShaderBankEntry@@@std@@YAXPAPAVCShaderBankEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCShaderBankEntry@@V?$allocator@PAVCShaderBankEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAVCShaderBankEntry@@@@QAE@XZ
+EQ	EQ	00a62860	c	pickany	72	72	n	y	??_GCShaderDataBank@@UAEPAXI@Z

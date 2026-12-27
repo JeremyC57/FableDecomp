@@ -1,33 +1,12 @@
-// CCountedPointer::Reset(T* data) -- (CCountedPointer<CWADBank>) drop the current share (destroying the pointee on the last reference), then adopt data with a fresh count block
+// CCountedPointer<CWADBank>::Reset(CWADBank* data) -- gives up the present object (and deletes it when this was the last owner), then takes over data with a new count block
 // Leaf: ?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0050F2B0, 103 bytes, thiscall, `ret 4`. Stores DeleteData 0x0050BCC0.
-// Names (NF428, 2026-11-25; was the stand-in CCountedPointer_0050bcc0::Reset with a local count-block model, self
-//   ?Reset@CCountedPointer_0050bcc0@@QAEXPAX@Z): T from two sources: (1) the retail callers bind the PDB name (table, at 004fdab0), a whole
-//   FableWin.pdb entry; (2) retail RTTI: a retail call site passes a freshly constructed CWADBank (its vftable RTTI or ??0 call
-//   just before the call; NF428 rtti428). The deleter the body stores, 0x0050BCC0, is bound to
-//   ?DeleteData@?$CCountedPointer@VCWADBank@@@@SIXPAX@Z, a name derived from (1), consistent with it.
-// Form (NF371, landed 0x00447D90): a strong explicit specialization of engine/CCountedPointer.h's member with the landed body
-//   (ReleaseData written out; Data = data; for a non-null data the count block re-reads Data through `this`; a failed new leaves Info 0).
-//   FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL keeps the in-class body out, so the specialization is emitted as a plain function
-//   (COMDAT selection 1) like the stand-in; FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter an external
-//   reference to its owner row.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0050F2B0, 103 bytes. Only caller: CWorldMap::SetAsUsingWAD 0x004FDAB0, which has it expanded in two other places (Reset(0)).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Form: SetAsUsingWAD expands this function in two places and calls it in a third, so its body stood in the header: the text of engine/CCountedPointer.h, instantiated here.
+//   As a member of a class template it is a pick-any function; it was landed as a specialization that is written out.
+// Callees: the delete function of the count block, operator new 0x00BFEA1A, operator delete 0x00BFE9BC; keeps the address of DeleteData 0x0050BCC0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 class CWADBank;
-
-template <>
-void CCountedPointer<CWADBank>::Reset(CWADBank* data)
-{
-    if (Info) {
-        --Info->RefCount;
-        if (Info->RefCount == 0) {
-            Info->DeleteFunc(Info->Data);
-            delete Info;
-        }
-    }
-    Info = 0;
-    Data = data;
-    if (data)
-        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);   // re-read through `this` (retail loads [esi] for the block), not the argument
-}
+template void CCountedPointer<CWADBank>::Reset(CWADBank*);

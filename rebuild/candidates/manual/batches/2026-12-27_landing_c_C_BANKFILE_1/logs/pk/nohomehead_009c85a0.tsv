@@ -1,0 +1,6 @@
+??0?$CArray@PAVCDataBankEntry@NGameText@@@@QAE@XZ
+??0?$CArray@VCCharString@@@@QAE@XZ
+??0?$CArray@VCDataBankGroupEntry@NGameText@@@@QAE@XZ
+??0?$CArray@VCDataBankTextEntry@NGameText@@@@QAE@XZ
+?GetResourceList@CResourceBank@@QAEAAVCResourceList@@XZ
+?SetResourceUnloadDelay@CResourceList@@QAEXK@Z

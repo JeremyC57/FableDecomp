@@ -1,125 +1,80 @@
-// Behaviour test for 00a5f430: src/00a5f430.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CStreamingFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data)
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CStreamingFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data) -- grow the font table to cover the new entry, create a streaming font entry for font data types 0..2, then let the bank file record it
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5F430, 213 bytes, `ret 0Ch` (protected virtual).
-// Callees: STLport vector<CStreamingFontDataBankEntry*>::_M_insert_overflow @ 0x00A5F8E0, operator new @ 0x00BFEA1A,
-//   CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CBankFile::NotifyEntryAdded @ 0x009CBC20.
-// Shape: the CShaderDataBank::NotifyEntryAdded twin (0x00A623D0) with the 0x18-byte entry constructor inlined (base ctor,
-//   vtable 0x0129D5B4, zeroed CCountedPointer<CFontBank>, then bank/index/type). Retail Fonts +0x178 (base 0x164 + StateBlock).
-// Leaf: ?NotifyEntryAdded@CStreamingFontDataBank
-template <class T> class vector;
-class CStreamingFontDataBank;
-struct __true_type { __true_type() { } };
-class CBaseClass { public: virtual ~CBaseClass(); };
-struct CBaseClassNonCopyable : CBaseClass {
-    CBaseClassNonCopyable();                                 // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                        // 0x0099A300
-};
-class CCPPointerInfo;
-class CFontBank;
-template <class T> class CCountedPointer { public:
-    T* Data; CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) { }
-};
-class CStreamingFontDataBankEntry : public CBaseClassNonCopyable {   // vtable 0x0129D5B4, 0x18 bytes
-public:
-    CCountedPointer<CFontBank> Font;                        // +0x04
-    CStreamingFontDataBank*    Bank;                        // +0x0c
-    unsigned long              Index;                       // +0x10
-    unsigned long              DataType;                    // +0x14
-    CStreamingFontDataBankEntry(CStreamingFontDataBank* bank, unsigned long index, unsigned long type)
-        : Bank(bank), Index(index), DataType(type) { }
-    virtual bool IsLoaded() const;                          // slot 1 (0x00A5F220)
-};
-template <class T> class vector { public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    T* begin() { return _M_start; }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-    void _M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend);   // 0x00A5F8E0
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
+// Behaviour test for 0x00A5F430: CStreamingFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info) -- makes room in the font table and puts a new entry there
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_VT_CSTREAMINGFONTDATABANKENTRY
+#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
+#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
+#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_IMPLICIT_DTOR
+#define FABLE_RETAIL_VT_CSTREAMINGFONTDATABANK
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "fable_string.h"
+#include "engine/CStreamingFontDataBank.h"
+#include "engine/CStreamingFontDataBankEntry.h"
+#include "engine/CDateAndTime.h"
+
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
+{
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
+}
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+static unsigned long g_type, g_index;
+// Stand-ins.
+CBaseClass::CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { Log("CBaseClassNonCopyable::CBaseClassNonCopyable", this); }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { if (g_quiet) { if (this == g_whole) g_quiet = false; } else Log("CBaseClassNonCopyable::~CBaseClassNonCopyable", this); }
+CStreamingFontDataBankEntry::~CStreamingFontDataBankEntry() { Whole("CStreamingFontDataBankEntry::~CStreamingFontDataBankEntry", this); }
+bool CStreamingFontDataBankEntry::CanUnload() const { Log("CStreamingFontDataBankEntry::CanUnload", this); return false; }
+bool CStreamingFontDataBankEntry::IsLoaded() const { Log("CStreamingFontDataBankEntry::IsLoaded", this); return false; }
+void CBankFile::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info) { CHECK(type == g_type && index == g_index && (void*)&info == (void*)g_blob); Log("CBankFile::NotifyEntryAdded", this); }
+void CStreamingFontDataBankEntry::Unload() { Log("CStreamingFontDataBankEntry::Unload", this); }
+
+struct Probe : CStreamingFontDataBank { Probe(); void Added(unsigned long type, unsigned long index) { CStreamingFontDataBank::NotifyEntryAdded(type, index, *(CArray<char>*)g_blob); } };      // reaches the protected functions; never constructed
+static void Test()
+{
+    char* memory = Memory(0); Probe* bank = (Probe*)memory;
+    for (unsigned long type = 0; type < 4; ++type) {
+        unsigned long index = 2 + type; g_type = type; g_index = index; bank->Added(type, index); g_quiet = false;
+        void** fonts = At<void**>(memory, 0x178); CHECK(At<void**>(memory, 0x17c) == fonts + index + 1 && fonts[0] == 0 && fonts[1] == 0);
+        void* entry = fonts[index]; bool made = type < 3; CHECK((entry != 0) == made);
+        if (made) { EXPECT("CBaseClassNonCopyable::CBaseClassNonCopyable- CBankFile::NotifyEntryAdded0 "); CHECK(At<long>(entry, 4) == 0 && At<long>(entry, 8) == 0 && At<void*>(entry, 12) == memory && At<unsigned long>(entry, 16) == index && At<unsigned long>(entry, 20) == type); }
+        else EXPECT("CBankFile::NotifyEntryAdded0 ");
     }
-};
-template <class T> class CArray : public vector<T> { };   // the message data argument
-
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-template <class T>
-__declspec(noinline) void vector<T>::_M_insert_overflow(T* pos, const T& x, const __true_type& tag, unsigned long fill_len, bool atend)
-{
-    T* p = (T*)GrowVectorStorage_s7(this, fill_len);
-    if (p)
-        *p = x;
-    
-}
-#pragma auto_inline(on)
-inline void* operator new(unsigned int, void* p) { return p; }
-class CBankFile {
-protected:
-    virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);   // 0x009CBC20
-    unsigned char _body[0x174];
-};
-class CStreamingFontDataBank : public CBankFile {
-protected:
-    vector<CStreamingFontDataBankEntry*> Fonts;             // +0x178
-    virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);
-};
-void CStreamingFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data)
-{
-    while (index >= Fonts.size())
-        Fonts.push_back(0);
-    CStreamingFontDataBankEntry* entry = 0;
-    if (type == 0 || type == 1 || type == 2)
-        entry = new CStreamingFontDataBankEntry(this, index, type);
-    Fonts[index] = entry;
-    CBankFile::NotifyEntryAdded(type, index, data);
+    g_type = 9; g_index = 0; bank->Added(9, 0); CHECK(At<void**>(memory, 0x178)[0] == 0 && At<void**>(memory, 0x17c) == At<void**>(memory, 0x178) + 6);   // room enough already
 }
 
-// ---- stubs and driver ----
-typedef CStreamingFontDataBankEntry E;
-static E* g_store[8]; static int g_grow = 0, g_base = 0, g_nc = 0; static unsigned long g_baseType = 99, g_baseIndex = 99; static const CArray<char>* g_baseData = 0;
-void* GrowVectorStorage_s7(void* storage, unsigned long count)
-{
-    ++g_grow; vector<E*>* v = (vector<E*>*)storage; E** p = v->_M_finish; v->_M_finish += count; if (v->_M_end_of_storage < v->_M_finish) v->_M_end_of_storage = v->_M_finish; return p;
-}
-CBaseClass::~CBaseClass() {}
-CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_nc; }
-CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
-bool E::IsLoaded() const { return false; }
-void CBankFile::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data) { ++g_base; g_baseType = type; g_baseIndex = index; g_baseData = &data; }
-struct TBank : CStreamingFontDataBank {
-    void Call(unsigned long type, unsigned long index, const CArray<char>& data) { CStreamingFontDataBank::NotifyEntryAdded(type, index, data); }
-    vector<E*>& V() { return Fonts; }
-};
 int main()
 {
-    static TBank b; b.V()._M_start = g_store; b.V()._M_finish = g_store; b.V()._M_end_of_storage = g_store + 2;
-    CArray<char> data; data._M_start = data._M_finish = data._M_end_of_storage = 0;
-    g_store[2] = (E*)1;
-    b.Call(2, 2, data);
-    CHECK(b.V().size() == 3 && g_grow == 1 && g_store[0] == 0 && g_store[1] == 0);
-    CHECK(g_store[2] != 0 && g_store[2] != (E*)1 && g_nc == 1); CHECK(g_store[2]->Bank == (CStreamingFontDataBank*)&b && g_store[2]->Index == 2 && g_store[2]->DataType == 2 && g_store[2]->Font.Data == 0 && g_store[2]->Font.Info == 0);
-    CHECK(g_base == 1 && g_baseType == 2 && g_baseIndex == 2 && g_baseData == &data);
-    b.Call(0, 0, data); CHECK(g_nc == 2 && g_store[0] != 0 && g_store[0]->DataType == 0 && g_store[0]->Index == 0 && g_base == 2);
-    b.Call(1, 1, data); CHECK(g_nc == 3 && g_store[1] != 0 && g_store[1]->DataType == 1);
-    b.Call(3, 2, data); CHECK(g_nc == 3 && g_store[2] == 0 && g_base == 4 && g_baseType == 3);
-    b.V()._M_end_of_storage = g_store + 8; b.Call(9, 4, data); CHECK(b.V().size() == 5 && g_grow == 1 && g_store[3] == 0 && g_store[4] == 0);
-    if (fails == 0) printf("00a5f430_TEST PASS\n"); else printf("00a5f430_TEST FAIL\n");
-    return fails;
+    Test();
+    printf(g_fails ? "00a5f430_TEST FAIL\n" : "00a5f430_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

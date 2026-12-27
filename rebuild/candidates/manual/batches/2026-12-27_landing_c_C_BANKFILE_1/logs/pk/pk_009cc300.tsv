@@ -1,0 +1,4 @@
+# leaf ?EntrySetUpdate@CBankFile@@QAE_NK_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UCRuntimeData@CBankFile@@@@QAEAAUCRuntimeData@CBankFile@@I@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@UCRuntimeData@CBankFile@@V?$allocator@UCRuntimeData@CBankFile@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCBankFileEntryUpdateData@@@@QAEAAPAVCBankFileEntryUpdateData@@I@Z

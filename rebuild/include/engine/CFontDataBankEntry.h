@@ -12,7 +12,25 @@ class CCPPointerInfo;
 class CFontBank;
 class CFontDataBank;
 
-#ifdef FABLE_RETAIL_CFONTDATABANKENTRY_VIRTUAL_MODEL
+#ifdef FABLE_RETAIL_VT_CFONTDATABANKENTRY
+// Opt-in (kit C_BANKFILE_1): the retail class with its constructor and destructor, class table 0x0129DA70 with its 4 slots; functions and members from Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CBaseClassNonCopyable.h"
+#include "engine/CCountedPointer.h"
+class CFontDataBankEntry : public CBaseClassNonCopyable {
+public:
+    CFontDataBankEntry(unsigned long type, unsigned long index, CFontDataBank* bank);   // 0x00A63440
+    virtual ~CFontDataBankEntry();                                       // slot 0; 0x00A63480
+    virtual bool IsLoaded() const;                                        // slot 1  0x00A63550
+    virtual bool CanUnload() const;                                       // slot 2  0x00A63560
+    virtual void Unload();                                                // slot 3  0x00A63580
+private:
+    CCountedPointer<CFontBank> Font;                                      // +0x04
+    CFontDataBank* Bank;                                             // +0x0c
+    unsigned long Index;                                                  // +0x10
+    unsigned long DataType;                                               // +0x14
+};
+FABLE_STATIC_ASSERT_AT(34, sizeof(CFontDataBankEntry) == 0x18);
+#elif defined(FABLE_RETAIL_CFONTDATABANKENTRY_VIRTUAL_MODEL)
 // Opt-in (NF322, 2026-11-23): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
 // 0x0129DA70 (RTTI .?AVCFontDataBankEntry@@ : CBaseClassNonCopyable), 4 slots; the declared slots are this class's overrides (RTTI-port labels name CFontDataBankEntry); every other slot stays the base's.
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
@@ -31,12 +49,12 @@ public:
     unsigned long   DataType;                                // +0x14
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CFontDataBankEntry) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CFontDataBankEntry, Font_Data) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CFontDataBankEntry, Font_Info) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CFontDataBankEntry, Bank) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CFontDataBankEntry, Index) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CFontDataBankEntry, DataType) == 0x14);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CFontDataBankEntry) == 0x18);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CFontDataBankEntry, Font_Data) == 0x4);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CFontDataBankEntry, Font_Info) == 0x8);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CFontDataBankEntry, Bank) == 0xc);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CFontDataBankEntry, Index) == 0x10);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CFontDataBankEntry, DataType) == 0x14);
 #else
 #pragma pack(push, 1)
 class CFontDataBankEntry {

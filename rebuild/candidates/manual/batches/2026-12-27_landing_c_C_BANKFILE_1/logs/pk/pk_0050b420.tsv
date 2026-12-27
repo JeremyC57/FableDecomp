@@ -1,0 +1,4 @@
+# leaf ??0CWADBank@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ReferenceConstructor@?A0x2276a400@@YAPAXXZ
+NOADDR	NOADDR	-	-	strong	41	-	n	n	?MakeOne@?A0x2276a400@@YAPAXXZ
+EQ	EQ	0050f070	b,c	pickany	30	30	n	y	??_GCWADBank@@UAEPAXI@Z

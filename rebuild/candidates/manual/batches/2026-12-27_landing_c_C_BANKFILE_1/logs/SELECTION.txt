@@ -1,0 +1,5 @@
+SELECTION_CHANGE 0050f070 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCWADBank@@UAEPAXI@Z
+SELECTION_CHANGE 0050f2b0 NODUPLICATES -> ANY NOT STATED (template) ?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z
+SELECTION_CHANGE 0057988c NODUPLICATES -> ANY NOT STATED (template) ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 009cb840 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDataBank@NGameText@@UAEPAXI@Z
+SELECTION_CHANGE summary: 50 rows measured, 46 unchanged, 4 changed, 0 not measured

@@ -17,6 +17,36 @@ class CBankFileAsyncEntry;
 class CCPPointerInfo;
 class CCharStringData;
 
+#ifdef FABLE_RETAIL_VT_CSTREAMINGFONTDATABANK
+// Opt-in (kit C_BANKFILE_1, rows 0x00A5F290, 0x00A5F3A0, 0x00A5FA30): the retail class, RTTI CStreamingFontDataBank : CBankFileAsync, class table 0x0129D5CC with its 20
+// slots; functions and members from Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Needs FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS, FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33 (the base's
+// constructor) and FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK.
+#include "engine/CBankFileAsync.h"
+#include "engine/CStreamingFontBankStateBlock.h"
+class CStreamingFontDataBankEntry;
+class CStreamingFontDataBank : public CBankFileAsync {
+public:
+    CStreamingFontDataBank();                                                         // 0x00A5F290
+    virtual ~CStreamingFontDataBank();                                                // 0x00A5F3A0
+    virtual void Close();                                                             // slot 5  0x00A5F420
+protected:
+    virtual unsigned long GetDataFormatVersion();                                     // slot 8  0x00A5EE90
+    virtual unsigned long AdjustUpdateEntries();                                      // slot 9  0x00A5EEA0
+    virtual void NotifyEntryAdded(unsigned long,unsigned long,const CArray<char>&);   // slot 12  0x00A5F430
+    virtual void NotifyEntryRemoved(unsigned long);                                   // slot 14  0x00A5F0B0
+    virtual void PrepareDataForInclusion(unsigned long,const CArray<CCharString>&,unsigned long,const CCountedPointer<CBankStateBlock>,CDataOutputStream&,CDataOutputStream&);   // slot 16  0x00A5F0F0
+    virtual bool IsDiskFile(unsigned long,unsigned long);                             // slot 17  0x00A5F9C0
+    virtual CDateAndTime GetLastModifiedTime(const CCharString&);                     // slot 18  0x00A5F9D0
+    virtual CCharString GetEnumerationType(unsigned long) const;                      // slot 19  0x00A5EF10
+private:
+    void CloseFonts();                                                                // 0x00A5F2F0
+    CStreamingFontBankStateBlock         StateBlock;                                  // +0x164
+    CArray<CStreamingFontDataBankEntry*> Fonts;                                       // +0x178
+    CCharString                          Filename;                                    // +0x184
+    CCountedPointer<CBankFileAsyncEntry> streamingEntry;                              // +0x188
+};
+FABLE_STATIC_ASSERT_AT(109, sizeof(CStreamingFontDataBank) == 0x190);
+#else
 #pragma pack(push, 1)
 class CStreamingFontDataBank {
 public:
@@ -106,14 +136,15 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CStreamingFontDataBank) == 0x190);
+FABLE_STATIC_ASSERT_AT(109, sizeof(CStreamingFontDataBank) == 0x190);
 #ifndef FABLE_RETAIL_CSTREAMINGFONTDATABANK_VIRTUAL_DTOR
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(111, offsetof(CStreamingFontDataBank, __vftable) == 0x0);
 #endif
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, StateBlock) == 0x164);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, Fonts) == 0x178);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, Filename_PStringData) == 0x184);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, streamingEntry_Data) == 0x188);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBank, streamingEntry_Info) == 0x18c);
+FABLE_STATIC_ASSERT_AT(113, offsetof(CStreamingFontDataBank, StateBlock) == 0x164);
+FABLE_STATIC_ASSERT_AT(114, offsetof(CStreamingFontDataBank, Fonts) == 0x178);
+FABLE_STATIC_ASSERT_AT(115, offsetof(CStreamingFontDataBank, Filename_PStringData) == 0x184);
+FABLE_STATIC_ASSERT_AT(116, offsetof(CStreamingFontDataBank, streamingEntry_Data) == 0x188);
+FABLE_STATIC_ASSERT_AT(117, offsetof(CStreamingFontDataBank, streamingEntry_Info) == 0x18c);
+#endif // FABLE_RETAIL_VT_CSTREAMINGFONTDATABANK
 
 #endif // FABLE_ENGINE_CSTREAMINGFONTDATABANK_H
