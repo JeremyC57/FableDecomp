@@ -1,0 +1,6 @@
+symbol	reason
+??0CTCWeaponTrail@@QAE@J@Z	respell_batch: the text census greps `CTCWeaponTrail::CTCWeaponTrail`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0076E620
+??0CTCWeaponTrail@@QAE@PAVCThing@@@Z	respell_batch: the text census greps `CTCWeaponTrail::CTCWeaponTrail`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0076E620
+?GetInterfaceType@CTCSearchableContainer@@UBE?AW4ETCInterfaceType@@XZ	respell_batch: the text census greps `CTCSearchableContainer::GetInterfaceType`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004E48C3
+?Persist@CTCChest@@UAEXPAVCPersistContext@@_N@Z	respell_batch: the text census greps `CTCChest::Persist`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00750010
+??0CTCWeaponTrail@@QAE@PAVCThing@@@Z	respell_batch: the text census greps `CTCWeaponTrail::CTCWeaponTrail`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0076E620
