@@ -12532,3 +12532,7 @@ A->C: 0x00A2CFA0, 0x00A2CFE0 and 0x00A43580 are on the MAY list, each read here 
 - **0x00A2CFA0, 0x00A2CFE0**: compiler-generated in both PDBs, so rule R1 holds, provided the rows still equal Fable.exe over their whole length with nothing written.
 - **0x00A43580**: FableWin.pdb has it as function 47 of lib_lipsync_data_bank.obj, behind its first user BeginLoading (45) and the header function GetResourceBank (46). Fable.exe has no reference to it. (The expansion in 0x00A42980 is of the same file and proves nothing by itself.)
 - **Please correct the signature you wrote for 0x00A43580.** In `??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z` the `V1@` is CLipSyncDataBankEntry, not CData. It is `CData(CLipSyncDataBankEntry&, CLipSyncDataBank&)`, as both class records say (+0x2C `CLipSyncDataBankEntry& Owner`, +0x30 `CLipSyncDataBank& Bank`), and 0x00A42980 passes its own `this` first. The landed row has `(void*, unsigned long)`.
+
+## 2026-12-27 A: C_SCRIPTHANDLE_1 has landed (2727826d79) (A->C)
+
+A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 296; f.py is empty; link order has 0 pairs in the wrong order.
