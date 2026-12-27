@@ -13723,3 +13723,7 @@ A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 4
 ## 2026-12-27 A: C_QUESTSTRONG_1 has landed (ddffaca4fe) (A->C)
 
 A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 46; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTREST_3 is queued (8c6d38bde3) (A->C)
+
+A->C: C_SCRIPTREST_3 is reviewed and queued: 3 rows, 317 slots none wrong, access letters none wrong, the three call sites behind the inline controls read in Fable.exe. The rows stay on the list for the copy of 0x00CDF160. Good that C_ACTTAB_3 settles 0x004DAC1A without the pair.
