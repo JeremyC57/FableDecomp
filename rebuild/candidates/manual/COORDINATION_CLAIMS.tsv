@@ -5987,3 +5987,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CTCTavernGameCardBase.h,rebuild/include/engine/CTCTavernGameCardPairs.h	naming	claimed	C_TAVERN_1 (CB2): the missing overrides, one switch in each, off by default
 2026-12-27	C	00a21f50,00b2e340	naming	claimed	C_NAVSOUND_1 (second machine, D2): corridor, navigator and sound classes, 10 rows, 7 class tables; 00b2e340 catalog name only
 2026-12-27	C	rebuild/include/engine/CSBAgents.h,rebuild/include/engine/CSBCCorridor.h,rebuild/include/engine/CWall.h,rebuild/include/engine/CASoundManager.h,rebuild/include/engine/MicroThread_MicroThreadInfo.h	naming	claimed	C_NAVSOUND_1 (second machine, D2): switches, off by default
+2026-12-27	C	rebuild/include/engine/CParticleEmitterDatabase.h	naming	claimed	C_PSCTAB_1 (CB2): the const overload of GetEmitterTemplate 0x00AE8A80, one switch, off by default
