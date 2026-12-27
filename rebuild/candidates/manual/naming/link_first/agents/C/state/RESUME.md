@@ -35,13 +35,13 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | later: SetStockState (from A, 09:17) | home 0x00773C00 becomes ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (all three PDBs) with callers 0x007751A0 0x00927DF0 0x00927EA0 0x00969470; read 0x00773E10 and 0x00927F30 too. No builder yet; claim first |
 | later: 0x006E2550 (from A, 09:23) | slot 0 of table 0x0125FFDC: make it a row of NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>; claimed by C; goes with a particle kit |
 | C_PGUIDEF_1 (CB2, 83 rows) | two findings cured in the trial (protected constructor by an opt-in in CTBaseSingletonNoDefaultAlloc.h, claimed; PeekGuiDef stays strong, 3 thin rows of 0x00438570); builds after C_AISTATE_2; open work 004387F0 00438AA0 0043A080 0043A380 |
-| C_STATICS_2 (CB2, 48 rows) | A put 0x009E1690 on the MAY list (09:23); builds after C_AISTATE_2; two full gates from two root paths (wt_cb2_g, wt_cb2) |
+| C_STATICS_2 (CB2, 55 rows: +004fe7f0 00514b50 00513880 00510da0 00512aa0 00514620 005159e0, maybe 0050df80) | A put 0x009E1690 on the MAY list (09:23); builds after C_AISTATE_2; two full gates from two root paths (wt_cb2_g, wt_cb2) |
 | C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | landed 06e0490ab7, compared, claim closed |
-| C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | building |
-| C_CTCLIST_1 (CB1, 38 rows) | trial passed; build after C_HEROCOMBAT_1 |
+| C_HEROCOMBAT_1 (CB1, 57 rows: +006765a0 006768f0 006768d0, a size helper cures two copies of CHeroAbilityStatWeight; 11 tables) | first build of 54 rows clean; builds again after C_CTCLIST_1; read the differences of vtleft.py, step7b.sh and the selection line with the sha |
+| C_CTCLIST_1 (CB1, 38 rows) | building since about 10:00 |
 | C_BANKFILE_1 (B2/D2, 50 rows) | building since 09:55; stage sha comes by message, fetch with readkit.sh KIT b2; watch the leftover line ?clear@list_T_0057988c 005795c3 0057988c |
 | C_SCRIPTBIND_1 (B2/D1, 46 script Main rows, 46 tables, no header) | checks clean, builds after C_BANKFILE_1 |
-| C_SCRIPTCTOR_1 (B2/D1, 51 rows, 9 script headers, 45 tables) | claimed 10:00; in trial; A put 0x00CD4490 on the MAY list (09:57). Plan of six kits: FullDecomp-B 09a70076d2, HANDOVER_TABLES/B2/research/PLAN.md. Kit 3 needs a MAY line for 0x00F344C0 (??0CFeatDef@@QAE@XZ) |
+| C_SCRIPTCTOR_1 (B2/D1, 61 rows, 9 script headers, 45 tables) | claimed 10:00; in trial; A put 0x00CD4490 on the MAY list (09:57). Plan of six kits: FullDecomp-B 09a70076d2, HANDOVER_TABLES/B2/research/PLAN.md. Kit 3 needs a MAY line for 0x00F344C0 (??0CFeatDef@@QAE@XZ) |
 | C_HEROEXP_1 (CB1, 72 rows; one file with six functions: 006d6510 006d6590 006d6770 006d6850 006d6f60 006d6fa0) | drafts equal, trial again with 72 rows; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 
 

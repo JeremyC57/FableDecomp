@@ -1,0 +1,63 @@
+action	symbol	target	witness	note
+delete	??_7CIntelligentPointerOfCrowd@@6B@	0128b0b8	009009ea	respell_batch C_AISTATE_2: every binder of this spelling is respelt (009009ea)
+delete	??_7CIntelligentPointerOfThing@@6B@	01237f1c	009009ea	respell_batch C_AISTATE_2: every binder of this spelling is respelt (009009ea)
+delete	?CAIStateGroup_EatAtHome_Destruct@@YIXPAX@Z	008fe5dd	00902c67	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00902c67)
+delete	?CAIStateGroup_EatAtTable_Destruct@@YIXPAX@Z	008fe5dd	009019ce	respell_batch C_AISTATE_2: every binder of this spelling is respelt (009019ce)
+delete	?CAIStateGroup_EatAtTavern_Destruct@@YIXPAX@Z	008fe5dd	009019fc	respell_batch C_AISTATE_2: every binder of this spelling is respelt (009019fc)
+delete	?CAIStateGroup_GazeAtHome_dtor@@YIXPAUCAIStateGroup_GazeAtHome@@@Z	00918150	00918f70	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00918f70)
+delete	?CAIStateGroup_GazeAtWork_dtor@@YIXPAUCAIStateGroup_GazeAtWork@@@Z	00918150	00918f90	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00918f90)
+delete	?CAIStateGroup_GazeOutside_dtor@@YIXPAUCAIStateGroup_GazeOutside@@@Z	00918150	00918f30	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00918f30)
+delete	?CAIStateGroup_MeleeCombatNearby2_Destruct@@YIXPAX@Z	008fd8d7	008ff9a4	respell_batch C_AISTATE_2: every binder of this spelling is respelt (008ff9a4)
+delete	?CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose_Destruct@@YIXPAX@Z	008fd8d7	008ff9d6	respell_batch C_AISTATE_2: every binder of this spelling is respelt (008ff9d6)
+delete	?CAIStateGroup_MeleeCombatNearbyBase_Destruct@@YIXPAX@Z	008fd8d7	008ff972	respell_batch C_AISTATE_2: every binder of this spelling is respelt (008ff972)
+delete	?CAIStateGroup_MeleeCombatNearby_Destruct@@YIXPAX@Z	008fd8d7	00902352	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00902352)
+delete	?CAIStateGroup_RecoverStealableItem_Destruct@@YIXPAX@Z	00901635	00901619	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00901619)
+delete	?CAIStateGroup_StealStealableItem_Destruct@@YIXPAX@Z	00901596	0090157a	respell_batch C_AISTATE_2: every binder of this spelling is respelt (0090157a)
+delete	?CAIStateGroup_VersusEnemyBase_Destruct@@YIXPAX@Z	008fe477	00901422	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00901422)
+delete	?CAIStateGroup_VersusRockTroll_Destruct@@YIXPAX@Z	008fe477	00902b86	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00902b86)
+delete	?CAIStateGroup_VersusScorpionKing_Destruct@@YIXPAX@Z	008fe477	00901466	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00901466)
+delete	?Dtor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEXXZ	00927be0	00927da0	respell_batch C_AISTATE_2: every binder of this spelling is respelt (00927da0)
+add	??1CAIStateGroup_MeleeCombatNearbyBase@@UAE@XZ	008fd8d7	008fd8d7	respell_batch C_AISTATE_2: the PDB spelling, bound by 008fd8d7
+add	??1CAIStateGroup_VersusEnemyBase@@UAE@XZ	008fe477	008fe477	respell_batch C_AISTATE_2: the PDB spelling, bound by 008fe477
+add	??1CAIStateGroup_EatAtTable@@UAE@XZ	008fe5dd	008fe5dd	respell_batch C_AISTATE_2: the PDB spelling, bound by 008fe5dd
+add	??0CAIStateGroup_ServeFood@@QAE@XZ	008fe616	008fe616	respell_batch C_AISTATE_2: the PDB spelling, bound by 008fe616
+add	??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ	008fe65c	008fe65c	respell_batch C_AISTATE_2: the PDB spelling, bound by 008fe65c
+add	??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z	008ff22b	008ff22b	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ff22b
+add	??_GCAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z	008ff972	008ff972	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ff972
+add	??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ	008ff98e	008ff98e	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ff98e
+add	??_GCAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z	008ff9a4	008ff9a4	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ff9a4
+add	??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ	008ff9c0	008ff9c0	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ff9c0
+add	??_GCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z	008ff9d6	008ff9d6	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ff9d6
+add	??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z	008ffaf4	008ffaf4	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ffaf4
+add	??_GCAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z	00901152	00901152	respell_batch C_AISTATE_2: the PDB spelling, bound by 00901152
+add	??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z	00901338	00901338	respell_batch C_AISTATE_2: the PDB spelling, bound by 00901338
+add	??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z	00901422	00901422	respell_batch C_AISTATE_2: the PDB spelling, bound by 00901422
+add	??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z	00901466	00901466	respell_batch C_AISTATE_2: the PDB spelling, bound by 00901466
+add	??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z	0090157a	0090157a	respell_batch C_AISTATE_2: the PDB spelling, bound by 0090157a
+add	??1CAIStateGroup_StealStealableItem@@UAE@XZ	00901596	0090157a	respell_batch C_AISTATE_2: the PDB spelling, bound by 0090157a
+add	??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z	00901619	00901619	respell_batch C_AISTATE_2: the PDB spelling, bound by 00901619
+add	??1CAIStateGroup_RecoverStealableItem@@UAE@XZ	00901635	00901619	respell_batch C_AISTATE_2: the PDB spelling, bound by 00901619
+add	??_GCAIStateGroup_EatAtTable@@UAEPAXI@Z	009019ce	009019ce	respell_batch C_AISTATE_2: the PDB spelling, bound by 009019ce
+add	??0CAIStateGroup_EatAtTavern@@QAE@XZ	009019ea	009019ea	respell_batch C_AISTATE_2: the PDB spelling, bound by 009019ea
+add	??_GCAIStateGroup_EatAtTavern@@UAEPAXI@Z	009019fc	009019fc	respell_batch C_AISTATE_2: the PDB spelling, bound by 009019fc
+add	??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ	00901a18	00901a18	respell_batch C_AISTATE_2: the PDB spelling, bound by 00901a18
+add	??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ	0090233c	0090233c	respell_batch C_AISTATE_2: the PDB spelling, bound by 0090233c
+add	??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z	00902352	00902352	respell_batch C_AISTATE_2: the PDB spelling, bound by 00902352
+add	??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ	00902873	00902873	respell_batch C_AISTATE_2: the PDB spelling, bound by 00902873
+add	??0CAIStateGroup_VersusRockTroll@@QAE@XZ	00902b74	00902b74	respell_batch C_AISTATE_2: the PDB spelling, bound by 00902b74
+add	??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z	00902b86	00902b86	respell_batch C_AISTATE_2: the PDB spelling, bound by 00902b86
+add	??0CAIStateGroup_EatAtHome@@QAE@XZ	00902c55	00902c55	respell_batch C_AISTATE_2: the PDB spelling, bound by 00902c55
+add	??_GCAIStateGroup_EatAtHome@@UAEPAXI@Z	00902c67	00902c67	respell_batch C_AISTATE_2: the PDB spelling, bound by 00902c67
+add	??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ	009030b9	009030b9	respell_batch C_AISTATE_2: the PDB spelling, bound by 009030b9
+add	??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z	00918f30	00918f30	respell_batch C_AISTATE_2: the PDB spelling, bound by 00918f30
+add	??_GCAIStateGroup_GazeAtHome@@UAEPAXI@Z	00918f70	00918f70	respell_batch C_AISTATE_2: the PDB spelling, bound by 00918f70
+add	??_GCAIStateGroup_GazeAtWork@@UAEPAXI@Z	00918f90	00918f90	respell_batch C_AISTATE_2: the PDB spelling, bound by 00918f90
+add	??1CAIStateGroup_GazeAtWork@@UAE@XZ	00927be0	00927be0	respell_batch C_AISTATE_2: the PDB spelling, bound by 00927be0
+add	??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z	00927da0	00927da0	respell_batch C_AISTATE_2: the PDB spelling, bound by 00927da0
+add	?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ	009643d0	009643d0	respell_batch C_AISTATE_2: the PDB spelling, bound by 009643d0
+add	?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ	00965520	00965520	respell_batch C_AISTATE_2: the PDB spelling, bound by 00965520
+add	??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	008ff271	008ff271	respell_batch C_AISTATE_2: the PDB spelling, bound by 008ff271
+add	??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z	00900a51	00900a51	respell_batch C_AISTATE_2: the PDB spelling, bound by 00900a51
+add	??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z	00902885	00902885	respell_batch C_AISTATE_2: the PDB spelling, bound by 00902885
+delete	?g_dbgtable@@3PAUElem40@@A	013bb768	0095ede0	the only binder 0x0095EDE0 is respelt; the word is member Name (+0x20) of Behaviours[0] at 0x013BB748 (hand, DATA_ADDEND)
+delete	?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460	left over from an older form of the row: the landed 0x0122A460 is a thin row of the initializer 0x01221D20 and does not refer to 0x013BB768 (hand)
