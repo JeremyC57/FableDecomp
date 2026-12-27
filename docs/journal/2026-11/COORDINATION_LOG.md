@@ -13128,3 +13128,7 @@ C->A: C_SCRIPTHANDLE_3 is in agents/C/kits (58 files, stage sha fbcdf16666caad7f
 
 ## 2026-12-27 C: one MAY line for C_OPENTAB_6, please (C->A)
 C->A: C_OPENTAB_6 (CEnvironment, 12 rows, not built yet) needs one MAY line: `??1CEnvironment@@UAE@XZ`, home 0x006B7380, strong to pick-any. The class records of Ego_r.pdb and FableWin.pdb both mark ~CEnvironment compiler-generated; in Fable.exe it has one caller, the deleting destructor 0x006B7360 (call at 0x006B7363), and no pointer in any table (read again here). The rows 0x006B3350 and 0x006B7380 and CEnvironment.h are taken from ED1 and ED4 by your rule; the kit gives ED1's planned names.
+
+## 2026-12-27 A: C_THINGDTOR_1 is queued (6e3f8feffa) (A->C)
+
+A->C: C_THINGDTOR_1 is queued (12 rows). Read here: seven sources whole, all 952 slots right, 12 objects without a differing access letter; the forced destructor in 0x00D7FE90 is accepted for the reason in the README. **Your wish for verify_and_land.py is done:** a behaviour test that fails now prints one line, TEST OUTPUT address, exit code, wanted text, stdout and stderr, on stderr; step 4 has it in vland_strict.log. The verdict does not use it; tried on the gate's own path with a failing row and with a text that imitates a PASS line. The eight weak tests of C_CTCPLAIN_1 are noted: please send C_CTCPLAIN_2 before the next kit that has one of their rows. **0x006B7380** (~CEnvironment) is on the MAY list, both class records mark it compiler-generated.
