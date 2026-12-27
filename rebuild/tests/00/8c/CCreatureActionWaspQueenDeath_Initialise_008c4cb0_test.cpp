@@ -1,263 +1,88 @@
-// CCreatureAction_WaspQueenDeath::Initialise() -- names the "FALL_TO_DEATH" animation, runs the base Initialise, then when the creature definition's special-effects sub-def maps "DEATH" to an effect, spawns it at the creature, keeps it as PDeathEffect and attaches its particle emitter to the creature's "TARGET_CURSOR_POINT" helper
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008C4CB0, length 364 bytes (+ int3 padding).
-// Callees: CCharString ctor/dtor @ 0x0099EBF0 / 0x0099EAE0, CCombatActionBase::SetCombatAnimation @ 0x008574D0 and Initialise @ 0x00857520,
-// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature +8), CDefClassBase::GetSubDef<CSpecialEffectsDef> @ 0x00669580 on a by-value
-// copy of the thing's def (+0x70, add-ref / release around the call), CSpecialEffectsDef::GetEffectFromString @ 0x00669D30, CThing::
-// GetPosition @ 0x004C73D0, CreateEffectThing @ 0x006E0880 (`__fastcall`), CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem
-// @ 0x00A01B90 / dtor @ 0x00A01C10 (the `PDeathEffect = CIntelligentPointer<CThing>(effect)` temporary, vtable 0x01238C6C),
-// CTCDParticleEmitter::AttachToThing @ 0x006E0BE0.
-// Layout: retail CCombatActionBase is 0x114 bytes (PCreature +8): PDeathEffect is this class's +0x114. CThing +0x70 the def pointer,
-// +0x91 dead bit, +0x28 present bits (type 0x4B = bit 11) with the particle-emitter component cached at +0x5c.
-// Shape: the GetSubDef out-slot is a plain counted slot (the TeleportIn 0x008B9F20 model) copied into a named pointer and released by
-// hand inside the `if (effects)` block (null test folded); the effect name is a named string in its own block with the result in bl.
-// GetSubDef and GetEffectFromString get same-TU stand-in bodies (write the out slot / `long&` only), so VC7.1 knows neither the def
-// slot nor the effect-type word escapes: the `PDeathEffect = CIntelligentPointer<CThing>(effect)` temporary (forceinline ctor: base
-// ctor, vtable store, SetPItem) then overlays the dead effect-type word as in retail.
-#include "fable_compiler.h"
-class C3DVector { public: float X, Y, Z; };
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-struct CDefBase : CDefVirtual {
-    long m_refCount;                            // +0x04
-};
-class CSpecialEffectsDef : public CDefBase { public:
-    bool GetEffectFromString(const CCharString& name, long& type) const;   // 0x00669D30
-};
-template <class T> struct CDefSlot {         // the out-slot GetSubDef fills (counted reference handed over)
-    T* m_p;
-    CDefSlot() : m_p(0) { }
-};
-template <class T> FABLE_FORCEINLINE void ReleaseDef(T* def)
+// Behaviour test for 0x008C4CB0: CCreatureAction_WaspQueenDeath::Initialise() -- the animation FALL_TO_DEATH, the base class, then the effect DEATH of the creature definition, attached to the
+// It links the row's own object. Expected from the code of Fable.exe: the animation, the initialisation of the base class, then the effect DEATH at the place of the creature: a living one becomes PEmitter and is attached to the creature.
+// The callees are stand-ins that note their turn.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[1024];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* action);
+#pragma comment(linker, "/alternatename:@Function@4=?Initialise@CCreatureAction_WaspQueenDeath@@UAEXXZ")
+// Pointers to things: here the pointer holds the thing itself. Temporary ones are counted, and each has to carry the right class table when it is filled.
+struct Pointer { void** Table; void* Item; }; static int g_temporary; static Pointer* g_last;
+extern "C" void* PointerTable[];
+#pragma comment(linker, "/alternatename:_PointerTable=??_7?$CIntelligentPointer@VCThing@@@@6B@")
+extern "C" void* __fastcall PointerCreated(Pointer* p) { ++g_temporary; g_last = p; p->Table = 0; p->Item = 0; return p; }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@PointerCreated@4")
+extern "C" void __fastcall PointerDestroyed(Pointer* p) { --g_temporary; CHECK(p == g_last); p->Item = (void*)0xDDDDDDDD; }
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PointerDestroyed@4")
+extern "C" void* __fastcall GetPItem(const Pointer* p) { return p->Item; }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetPItem@4")
+extern "C" void __fastcall SetPItem(Pointer* p, void*, void* item) { if (p == g_last && g_temporary) CHECK(p->Table == PointerTable); p->Item = item; }
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetPItem@12")
+// A thing: the bits of its components at +0x20, the sorted list of them at +0x44, the flag of the dead at +0x91.
+struct Entry { long type; void* component; };
+struct Thing { char Head[0x20]; unsigned long Bits[9]; Entry* First; Entry* Last; char Rest[0x400 - 0x4C]; Entry Entries[8]; };
+static void Clear(Thing& thing) { memset(&thing, 0, sizeof thing); thing.First = thing.Last = thing.Entries; }
+static void Add(Thing& thing, long type, void* component) { thing.Bits[type >> 5] |= 1UL << (type & 31); Entry* e = thing.Last++; for (; e > thing.First && e[-1].type > type; --e) *e = e[-1]; e->type = type; e->component = component; }
+static void Kill(Thing& thing) { At<char>(&thing, 0x91) |= 1; }
+static void __fastcall Wrong(void*) { CHECK(false); }
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+typedef std::_Rb_tree<unsigned long, std::pair<const unsigned long, long>, std::_Select1st<std::pair<const unsigned long, long> >, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, long> > > EffectTree;
+// The effect that the definition knows or not: the map finds a node with the value 77 behind the key, or its end.
+static bool g_known; static void* g_end[8]; static struct { void* Tree[4]; unsigned long Key; long Value; } g_node = { { 0 }, 4711, 77 };
+template<> EffectTree::const_iterator EffectTree::find(const unsigned long& key) const { Log("find"); CHECK(key == 4711 && *(void* const*)this == g_end); EffectTree::const_iterator result; *(void**)&result = g_known ? (void*)&g_node : (void*)g_end; return result; }
+// Texts: the first word of a CCharString points to the characters and their number.
+struct Chars { const char* Text; long Length; }; static Chars g_chars[8]; static int g_texts, g_live; static const char* g_effectName;
+extern "C" void* __fastcall TextCreated(Chars** text, void*, const char* source, long length) { CHECK(length == -1); Chars* c = &g_chars[g_texts++ & 7]; c->Text = source; c->Length = strlen(source); *text = c; ++g_live; return text; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@TextCreated@16")
+extern "C" char NullText = 0;
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_NullText")
+extern "C" void __fastcall TextDestroyed(Chars** text) { --g_live; *text = 0; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@TextDestroyed@4")
+extern "C" unsigned long __fastcall Calc(unsigned long seed, const void* data, unsigned long length) { Log((const char*)data); CHECK(seed == 0 && length == strlen(g_effectName) && !strcmp((const char*)data, g_effectName)); return 4711; }
+#pragma comment(linker, "/alternatename:?Calc@CCRC@@SIKKPBXK@Z=@Calc@12")
+// The definition of the creature, which gives the one of its effects, or none.
+struct Definition { void** Table; long References; char Rest[0x40]; }; static Definition g_base, g_effects; static char g_manager[4]; static long g_index = 12; static bool g_has;
+static long* __fastcall GetSubDefIndex(void* def, void*, Chars** name) { Log("index"); CHECK(def == &g_base && !strcmp((*name)->Text, "CSpecialEffectsDef")); return g_has ? &g_index : 0; }
+extern "C" void* __fastcall GetFromGlobalIndex(void* manager, void*, void** result, long index) { CHECK(manager == g_manager && index == 12); *result = &g_effects; ++g_effects.References; return result; }
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetFromGlobalIndex@16")
+static void* g_defTable[24]; static float g_position[3] = { 1.5f, -2.25f, 300.0f };
+extern "C" const float* __fastcall GetPos(void* thing) { Log("pos"); return g_position; }
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@4")
+static Thing g_creature, g_effect; static char g_emitter[4], g_action[0x120]; static bool g_created;
+static void Prepare()
 {
-    if (def && --def->m_refCount == 0)
-        def->Destroy();
+    for (int i = 0; i < 24; ++i) g_defTable[i] = (void*)Wrong; g_defTable[14] = (void*)GetSubDefIndex; g_base.Table = g_effects.Table = g_defTable; g_base.References = g_effects.References = 1;
+    At<void*>(&g_base, 0x1C) = g_manager; At<void*>(&g_effects, 0x28) = g_end; g_texts = g_live = 0; g_log[0] = 0;
+    memset(g_action, 0, sizeof g_action); Clear(g_creature); Clear(g_effect); At<void*>(&g_creature, 0x70) = &g_base; At<Pointer>(g_action, 8).Item = &g_creature;
 }
-long Find_CSpecialEffectsDef_GetEffectFromString(const CSpecialEffectsDef* def, const CCharString& name);   // stand-in callee
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::GetEffectFromString(const CCharString& name, long& type) const
+static void After() { CHECK(g_live == 0 && g_temporary == 0 && g_base.References == 1 && g_effects.References == 1); }                 // every text, pointer and reference is given back
+extern "C" void* __fastcall CreateEmitter(long effect, const float* position, bool last) { Log("create"); CHECK(effect == 77 && !memcmp(position, g_position, 12) && !last); return g_created ? &g_effect : 0; }
+#pragma comment(linker, "/alternatename:?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z=@CreateEmitter@12")
+extern "C" void __fastcall SetCombatAnimation(void* action, void*, Chars** name) { Log("animation"); CHECK(action == g_action && !strcmp((*name)->Text, "FALL_TO_DEATH")); }
+#pragma comment(linker, "/alternatename:?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z=@SetCombatAnimation@12")
+extern "C" void __fastcall BaseInitialise(void* action) { Log("base"); CHECK(action == g_action); }
+#pragma comment(linker, "/alternatename:?Initialise@CCombatActionBase@@UAEXXZ=@BaseInitialise@4")
+extern "C" void __fastcall Attach(void* emitter, void*, void* thing, long type, Chars** helper, long index, float offset)
 {
-    long found = Find_CSpecialEffectsDef_GetEffectFromString(this, name);
-    if (found < 0)
-        return false;
-    type = found;
-    return true;
+    Log("attach"); CHECK(emitter == g_emitter && thing == &g_creature && type == 12 && !strcmp((*helper)->Text, "TARGET_CURSOR_POINT") && index == 0 && offset == 0.0f);
 }
-#pragma auto_inline(on)
-class CDefClassBase : public CDefBase { public:
-    bool GetSubDef(CDefSlot<CSpecialEffectsDef>& out);   // 0x00669580
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefSlot<CSpecialEffectsDef>& out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out.m_p = (CSpecialEffectsDef*)def;
-    return true;
-}
-#pragma auto_inline(on)
-struct CDefPointer {                            // CDefPointer<const CDefClassBase> by value
-    CDefClassBase* Object;
-    CDefPointer(const CDefPointer& o) : Object(o.Object)
-    {
-        if (Object)
-            ++Object->m_refCount;
-    }
-    ~CDefPointer()
-    {
-        if (Object && --Object->m_refCount == 0)
-            Object->Destroy();
-    }
-    CDefClassBase* operator->() const { return Object; }
-};
-class CThing;
-class CTCDParticleEmitter { public:
-    void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
-};
-class CThing { public:
-    unsigned char _pad0[0x28];
-    unsigned long m_presentBits2;               // +0x28 (interface types 0x40..0x5f)
-    unsigned char _pad2c[0x5c - 0x2c];
-    CTCDParticleEmitter* m_pParticleEmitter;    // +0x5c cached component
-    unsigned char _pad60[0x70 - 0x60];
-    CDefPointer PDef;                           // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    const C3DVector& GetPosition() const;       // 0x004C73D0
-    CDefPointer GetDef() const { return PDef; }
-    bool GetTCParticleEmitter(CTCDParticleEmitter** out)
-    {
-        if (m_presentBits2 & (1UL << 11)) {
-            *out = m_pParticleEmitter;
-            return true;
-        }
-        return false;
-    }
-};
-CThing* __fastcall CreateEffectThing(long type, const C3DVector* position, bool flag);   // 0x006E0880
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* PItem;                              // +4
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-};
-struct CIntelligentThingPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentThingPointer() : CBaseIntelligentPointer() { }
-    FABLE_FORCEINLINE CIntelligentThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentThingPointer& operator=(const CIntelligentThingPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
-class CCombatActionBase { public:                      // retail sizeof 0x114
-    virtual void v00();
-    virtual void Initialise();                  // 0x00857520
-    unsigned char           _pad04[4];
-    CBaseIntelligentPointer PCreature;          // +0x08
-    unsigned char           _pad10[0x114 - 0x10];
-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
-};
-class CCreatureAction_WaspQueenDeath : public CCombatActionBase { public:
-    CIntelligentThingPointer PDeathEffect;      // +0x114
-    virtual void Initialise();
-};
-
-void CCreatureAction_WaspQueenDeath::Initialise()
-{
-    SetCombatAnimation("FALL_TO_DEATH");
-    CCombatActionBase::Initialise();
-    CDefSlot<CSpecialEffectsDef> effectsSlot;
-    long effectType = 0;
-    PCreature.GetPItem()->GetDef()->GetSubDef(effectsSlot);
-    CSpecialEffectsDef* effects = effectsSlot.m_p;
-    if (effects) {
-        bool found;
-        {
-            CCharString name("DEATH");
-            found = effects->GetEffectFromString(name, effectType);
-        }
-        if (found) {
-            CThing* effect = CreateEffectThing(effectType, &PCreature.GetPItem()->GetPosition(), false);
-            if (effect && !(effect->m_flags91 & 1)) {
-                PDeathEffect = CIntelligentThingPointer(effect);
-                CTCDParticleEmitter* emitter;
-                if (effect->GetTCParticleEmitter(&emitter)) {
-                    CCharString helper("TARGET_CURSOR_POINT");
-                    emitter->AttachToThing(*PCreature.GetPItem(), 0xc, helper, 0, 0.0f);
-                }
-            }
-        }
-        ReleaseDef(effectsSlot.m_p);
-    }
-}
-
-// ---- harness ----
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-static int g_strLive = 0, g_destroyed = 0, g_lookups = 0, g_creates = 0, g_baseInit = 0, g_attaches = 0;
-static long g_effectType = 5, g_lastType = 0, g_lastAttachType = 0;
-static bool g_haveEffects = true;
-static char g_anim[32], g_helper[32];
-static CThing* g_effectThing = 0;
-static CThing* g_lastAttachThing = 0;
-static C3DVector g_pos = { 1.0f, 2.0f, 3.0f };
-CCharString::CCharString(const char* text, long) : m_pData((void*)text) { ++g_strLive; }
-CCharString::~CCharString() { --g_strLive; }
-void CDefVirtual::v00() { }
-void CDefVirtual::Destroy() { ++g_destroyed; }
-static CSpecialEffectsDef g_effects;
-long Find_CSpecialEffectsDef_GetEffectFromString(const CSpecialEffectsDef* def, const CCharString& name)
-{
-    ++g_lookups;
-    CHECK(def == &g_effects);
-    return strcmp((const char*)name.m_pData, "DEATH") == 0 ? g_effectType : -1;
-}
-void* Find_CDefClassBase_GetSubDef(const void*)
-{
-    if (!g_haveEffects)
-        return 0;
-    ++g_effects.m_refCount;
-    return &g_effects;
-}
-const C3DVector& CThing::GetPosition() const { return g_pos; }
-CThing* __fastcall CreateEffectThing(long type, const C3DVector* position, bool flag)
-{
-    ++g_creates; g_lastType = type;
-    CHECK(position == &g_pos && !flag);
-    return g_effectThing;
-}
-void CTCDParticleEmitter::AttachToThing(CThing& thing_ref, long attachType, const CCharString& helperName, long helperIndex, float offset)
-{ CThing* thing = &thing_ref;
-    ++g_attaches; g_lastAttachThing = thing; g_lastAttachType = attachType;
-    strcpy(g_helper, (const char*)helperName.m_pData);
-    CHECK(helperIndex == 0 && offset == 0.0f);
-}
-void CBaseIntelligentPointer::v00() { }
-CBaseIntelligentPointer::CBaseIntelligentPointer() : PItem(0) { }
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
-CThing* CBaseIntelligentPointer::GetPItem() const { return PItem; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { PItem = item; }
-void CIntelligentThingPointer::v00() { }
-void CCombatActionBase::v00() { }
-void CCombatActionBase::Initialise() { ++g_baseInit; }
-void CCombatActionBase::SetCombatAnimation(const CCharString& name) { strcpy(g_anim, (const char*)name.m_pData); }
-static unsigned char creatureMem[0x100], effectMem[0x100];
-static CTCDParticleEmitter g_particles;
+#pragma comment(linker, "/alternatename:?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z=@Attach@28")
 int main()
 {
-    static CDefClassBase defClass;
-    defClass.m_refCount = 1;
-    CThing* creature = (CThing*)creatureMem;
-    *(CDefClassBase**)&creature->PDef = &defClass;
-    CThing* effect = (CThing*)effectMem;
-    effect->m_presentBits2 = 1UL << 11;
-    effect->m_pParticleEmitter = &g_particles;
-    g_effectThing = effect;
-    g_effects.m_refCount = 1;
-    {
-        CCreatureAction_WaspQueenDeath action;
-        action.PCreature.SetPItem(creature);
-        action.Initialise();                           // effect spawned, kept and attached
-        CHECK(strcmp(g_anim, "FALL_TO_DEATH") == 0 && g_baseInit == 1);
-        CHECK(g_lookups == 1 && g_creates == 1 && g_lastType == 5);
-        CHECK(action.PDeathEffect.GetPItem() == effect);
-        CHECK(g_attaches == 1 && g_lastAttachThing == creature && g_lastAttachType == 0xc && strcmp(g_helper, "TARGET_CURSOR_POINT") == 0);
-        CHECK(g_strLive == 0 && defClass.m_refCount == 1 && g_effects.m_refCount == 1 && g_destroyed == 0);
+    g_effectName = "DEATH";
+    for (int k = 0; k < 32; ++k) {
+        Prepare(); g_has = (k & 1) != 0; g_known = (k & 2) != 0; g_created = (k & 4) != 0; bool dead = (k & 8) != 0, driver = (k & 16) != 0;
+        if (dead) Kill(g_effect); if (driver) Add(g_effect, 75, 0); At<void*>(&g_effect, 0x5C) = g_emitter; At<Pointer>(g_action, 0x114).Item = g_manager;
+        Function(g_action); After(); bool set = g_has && g_known && g_created && !dead;
+        char want[256]; sprintf(want, "animation base index %s%s%s", g_has ? "DEATH find " : "", g_has && g_known ? "pos create " : "", set && driver ? "attach " : ""); EXPECT(want);
+        CHECK(At<Pointer>(g_action, 0x114).Item == (set ? (void*)&g_effect : g_manager));
     }
-    {
-        CCreatureAction_WaspQueenDeath action;
-        action.PCreature.SetPItem(creature);
-        effect->m_flags91 = 1;                         // spawned dead: not kept
-        action.Initialise();
-        CHECK(g_creates == 2 && action.PDeathEffect.GetPItem() == 0 && g_attaches == 1 && g_effects.m_refCount == 1);
-        effect->m_flags91 = 0; effect->m_presentBits2 = 0;   // no particle emitter: kept, not attached
-        action.Initialise();
-        CHECK(g_creates == 3 && action.PDeathEffect.GetPItem() == effect && g_attaches == 1);
-        g_effectThing = 0; action.PDeathEffect.SetPItem(0);  // spawn failed
-        action.Initialise();
-        CHECK(g_creates == 4 && action.PDeathEffect.GetPItem() == 0 && g_attaches == 1);
-        g_effectType = -1;                             // name not mapped: no spawn
-        action.Initialise();
-        CHECK(g_lookups == 5 && g_creates == 4 && g_effects.m_refCount == 1);
-        g_haveEffects = false;                         // no sub-def: no lookup
-        action.Initialise();
-        CHECK(g_lookups == 5 && g_baseInit == 6 && defClass.m_refCount == 1 && g_strLive == 0);
-        g_haveEffects = true; g_effects.m_refCount = 0;    // the slot owns the last reference
-        action.Initialise();
-        CHECK(g_destroyed == 1 && g_effects.m_refCount == 0);
-    }
-    if (fails == 0) printf("008c4cb0_TEST PASS\n");
-    return fails;
+    printf(g_fails ? "008c4cb0_TEST FAIL\n" : "008c4cb0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

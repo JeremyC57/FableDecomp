@@ -1,0 +1,2 @@
+??_7CBuildingPointer@@6B@	01244344
+??_7CIntelligentThingPointer@@6B@	01238c6c

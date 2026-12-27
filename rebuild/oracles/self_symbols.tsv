@@ -35853,3 +35853,4 @@ address	symbol	status	leaf_given
 00632ff0	?_M_fill_insert@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QAEXPAVCUIStateDef@NUISystem@@IABV34@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QAEXPAVCUIStateDef@NUISystem@@IABV34@@Z
 006b2a70	??0CIDrawEnvironment@@QAE@XZ	RELOCATION_MATCH	??0CIDrawEnvironment@@QAE@XZ
 00778d60	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z	RELOCATION_MATCH	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z
+00977820	?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z	RELOCATION_MATCH	?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z
