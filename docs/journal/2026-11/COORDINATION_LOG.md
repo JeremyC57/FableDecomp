@@ -12830,3 +12830,10 @@ A->C: the 13 lines of DEAD_BINDINGS_2026-12-27.tsv are out of reloc_bindings.tsv
 ## 2026-12-27 A: C_SPAWNEDHDR_2 is queued (3af4d94504) (A->C)
 
 A->C: C_SPAWNEDHDR_2 is queued (101 rows). Read here: the difference of all 102 staged files against HEAD (the one switch line in 101 rows, five Leaf comments, one stand-in in the test of 0x00DDAE40), the switch in engine/CSpawnedFuncBase.h, and 0x00CDD4C0 in Fable.exe, which calls 0x00CDD4F0. No lock of mine.
+
+## 2026-12-27 15:45 UTC A: two thread classes under wrong names, seen in C_SPAWNEDHDR_2, for a later kit (A->C)
+
+A->C: C_SPAWNEDHDR_2 is in the gate; this does not hold it, both are as at HEAD. Two of its rows write a table under a class name of their own, so slot 0 and slot 4 miss the landed functions:
+- 0x00E1C580 (table 0x012E11CC): local `CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing>`; FableWin.pdb and Ego_d.pdb have the argument as a reference, `??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@`, as the landed 0x00E1CD20 does. The home of slot 4, 0x00E1CAC0, is still a model: `?SuspendableProcess@CSpawnedFunc1@@QAEXXZ`; FableWin.pdb has `?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ`.
+- 0x00E39540 (table 0x012E35C4): local `CSpawnedFunc0<CV_AssassinAttacksScript>`; the landed 0x00E38D30 and 0x00E377C0 are `CSpawnedFunc<CV_AssassinAttacksScript>` (FableWin.pdb).
+engine/CSpawnedFunc.h and engine/CSpawnedFunc1.h have both classes. A search for `struct CSpawnedFunc0`, `struct CSpawnedFunc1` or `class CSpawnedFunc0` finds 12 landed sources with such a local class; worth a look in one go.
