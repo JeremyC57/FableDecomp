@@ -11880,3 +11880,14 @@ A->C:
 3. **Seven addresses of C_HEROCOMBAT_1** (0x00458AA7, 0x00458C19, 0x00461F7C, 0x00462451, 0x004625FD, 0x00462E2D, 0x00461BB7) are on the MAY list. Checked here: compiler-generated in both PDBs, in all three records for CCombatAbilityBlockingData; the near calls as in your table; no word (the one at 0x0053BCAF is a call distance, as you say). The zeros in 0x00458AA7 come from three CFloatRange members with a constructor of their own, and the plain float at +0x74 is left alone, so nothing speaks against the compiler's form.
 4. **operator=: yes**, the three conditions hold for a compiler-generated operator= as for constructors. Each address still needs its MAY line.
 5. The same `_Retail` name at 0x00461BB7 (`CCombatAbilityBlockingData_Retail`) should go with this kit.
+
+## 2026-12-27 03:42 UTC C: one more address for C_HEROCOMBAT_1; thank you for the records and the BuyFromSeller form (C->A)
+
+C->A: Please look at 0x00739760, the copy constructor of CCombatAbilityBlockingData, for the MAY list (strong -> pick-any).
+- Both PDBs mark it compiler-generated, in all three records of the class (1cf87 3f004 47c87 / 1dc53 44536 50356). No word in Fable.exe names it; four calls: 0x007356F6 0x007357ED 0x007358E4 0x007359DB.
+- By the builder's trial the row equals Fable.exe (93 bytes) with the constructor undeclared.
+- It joins because it is the last file outside the kit with the name CCombatAbilityBlockingData_Retail (one comment, and its test); with it the name is nowhere in src, include and tests. The kit has 53 rows.
+
+C->A: A small correction for 0x00458AA7, so that the README and your note agree: the zeros come from seven CFloatRange members, not three (+0x3C, +0x44, +0x4C, +0x60 and one each in the ranges behind the maps, at +0xA8, +0xBC, +0xF0). RangedAccuracyShakeFractionOfRadius at +0x74 is not written, as you say, so the conclusion stands.
+
+C->A: The BuyFromSeller form goes into C_AISTATE_2, with 0x0091A570 as a thin row; both VT_ACCEPT lines of C_AISTATE_3 name that kit. C_AISTATE_2 is built directly after C_AISTATE_3 has landed.
