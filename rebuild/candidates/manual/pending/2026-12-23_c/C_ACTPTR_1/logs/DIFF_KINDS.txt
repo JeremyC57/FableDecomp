@@ -1,0 +1,1388 @@
+# C_ACTPTR_1: every changed line against 0a6d988277: 50 source files, 1897 lines. X is the class the row declares.
+# lines	files	pattern
+74	28	- (empty line)
+72	31	- };
+38	30	- }
+28	28	- {
+24	24	+ #define FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE
+17	17	+ (empty line)
+12	12	+ #define FABLE_RETAIL_BASE_OBJECT
+12	12	+ #define FABLE_RETAIL_CCHARSTRING
+12	12	+ #define FABLE_RETAIL_CCLASS
+12	12	+ #define FABLE_RETAIL_CTCBASE
+12	12	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+12	12	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+12	12	+ #define FABLE_RETAIL_CTHING
+12	12	+ #define FABLE_RETAIL_CTHING_STATEACCESS
+12	12	+ #include "engine/CThing.h"
+12	4	- public:
+11	11	+ #include "fable_string.h"
+11	11	+ }
+11	10	- protected:
+10	8	- virtual ~X(); // ...
+9	9	+ #define FABLE_RETAIL_NSCRIPT
+9	9	+ #include "../src/compiled/00/90/CScriptGameResourceObjectScriptedThing_CScriptGameResourceObjectScriptedThing_00903710.cpp"
+8	8	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+8	8	+ #include "engine/CCountedPointer.h"
+8	8	+ #include "engine/CScriptThing.h"
+7	7	+ namespace NTCScriptedControl {
+7	7	- #include "engine/CCountedPointer.h"
+7	7	- #include "engine/CScriptThing.h"
+6	6	- #define FABLE_RETAIL_NSCRIPT
+5	5	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+5	5	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+5	5	+ #define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+5	5	+ #define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+5	5	+ #define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+5	5	- class CThing;
+4	4	+ #include "engine/NTCScriptedControl_CActionTalkedTo.h"
+4	4	+ #include "engine/NTCScriptedControl_CScriptConversation.h"
+4	4	- namespace NTCScriptedControl {
+4	3	- virtual void v00();
+4	4	- virtual ~X();
+3	3	+ #include "../src/compiled/00/71/CActionTalkedTo_CActionTalkedTo_00712df0.cpp"
+3	3	- #define FABLE_RETAIL_CTHING
+3	3	- #define FABLE_RETAIL_CTHING_STATEACCESS
+3	3	- #include "engine/CThing.h"
+3	3	- class CBaseObject;
+3	3	- class CBaseObjectPointer;
+2	2	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+2	2	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+2	2	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+2	2	+ #include "../src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnAdd_00714d30.cpp"
+2	2	+ #include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
+2	2	+ #include "engine/NTCScriptedControl_CActionOverheadTalkToThing.h"
+2	2	+ #include "engine/NTCScriptedControl_CActionPlayAnimation.h"
+2	2	+ #include "engine/NTCScriptedControl_CActionPlayCombatAnimation.h"
+2	2	+ #include "engine/NTCScriptedControl_CActionTalkBase.h"
+2	2	- #define FABLE_RETAIL_BASE_OBJECT
+2	2	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	- #include "engine/CIntelligentPointer.h"
+2	2	- class CCreatureActionBase;
+2	2	- class CTCScriptedControl;
+2	2	- namespace CTCScriptedControl {
+2	2	- private:
+1	1	+ #define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+1	1	+ #define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+1	1	+ #define FABLE_RETAIL_CBASECLASS_INLINE_DESTRUCTOR_PASS32
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_GETACTIONID
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_AIMMISSILEWEAPON
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_RELOADMISSILEWEAPON
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+1	1	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+1	1	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST
+1	1	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+1	1	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+1	1	+ #define FABLE_RETAIL_CTCCARRYING
+1	1	+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+1	1	+ #define FABLE_RETAIL_CTCENTITYEVENTS
+1	1	+ #define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+1	1	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+1	1	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CREATURE
+1	1	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISACTIONLISTEMPTY
+1	1	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+1	1	+ #define FABLE_RETAIL_CTCWEAPON
+1	1	+ #define FABLE_RETAIL_CTCWEAPON_LOADING
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+1	1	+ #define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_IS_THING_ALIVE
+1	1	+ #define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+1	1	+ #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+1	1	+ #define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_C
+1	1	+ #define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+1	1	+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+1	1	+ #include "../src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp"
+1	1	+ #include "../src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp"
+1	1	+ #include "../src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_CActionOverheadTalkToThing_00717bc0.cpp"
+1	1	+ #include "../src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp"
+1	1	+ #include "../src/compiled/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_CActionSummonerLightningAttackTarget_00713180.cpp"
+1	1	+ #include "../src/compiled/00/71/NTCScriptedControlCActionTalkBase_CActionTalkBase_00717950.cpp"
+1	1	+ #include "../src/compiled/00/71/NTCScriptedControlCActionTalkToThing_CActionTalkToThing_00717c50.cpp"
+1	1	+ #include "../src/compiled/00/7e/NTCScriptedControlCActionMoveTo_CActionMoveTo_007e71d0.cpp"
+1	1	+ #include "../src/compiled/00/90/CActionFollowCreature_CActionFollowCreature_00905180.cpp"
+1	1	+ #include "../src/compiled/00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp"
+1	1	+ #include "../src/compiled/00/90/NTCScriptedControlCActionPlayAnimation_CActionPlayAnimation_009034f0.cpp"
+1	1	+ #include "engine/CASuspendableProcess.h"
+1	1	+ #include "engine/CBaseClassNonCopyable.h"
+1	1	+ #include "engine/CCombatActionBase.h"
+1	1	+ #include "engine/CCreatureAction_AimMissileWeapon.h"
+1	1	+ #include "engine/CCreatureAction_FireMissileWeapon.h"
+1	1	+ #include "engine/CCreatureAction_ReloadMissileWeapon.h"
+1	1	+ #include "engine/CCreatureAction_UnsheatheWeapons.h"
+1	1	+ #include "engine/CExpressionDef.h"
+1	1	+ #include "engine/CGameDefinitionManager.h"
+1	1	+ #include "engine/CMainGameComponent.h"
+1	1	+ #include "engine/CScriptGameResourceObjectScriptedThing.h"
+1	1	+ #include "engine/CTCCarrying.h"
+1	1	+ #include "engine/CTCCreatureModeManager.h"
+1	1	+ #include "engine/CTCEntityEvents.h"
+1	1	+ #include "engine/CTCWeapon.h"
+1	1	+ #include "engine/CThingAICreature.h"
+1	1	+ #include "engine/EAIStateGroupType.h"
+1	1	+ #include "engine/EUnsheatheWeaponType.h"
+1	1	+ #include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionFollowCreature.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionMoveTo.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionPerformExpression.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionStopScripting.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionTalkToThing.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionWait.h"
+1	1	+ #include "engine/NTCScriptedControl_CActionWaitForThingToFinishPerformingTasks.h"
+1	1	+ #include "engine/ThingAlive.h"
+1	1	+ #include "engine/fable_ai_action_enums.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	- #define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+1	1	- #define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CCLASS
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+1	1	- #define FABLE_RETAIL_CTCBASE
+1	1	- #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+1	1	- #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+1	1	- #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+1	1	- #define FABLE_RETAIL_STLP_LIST
+1	1	- #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CActionDoCreatureAction.h"
+1	1	- #include "engine/CBaseClassNonCopyable.h"
+1	1	- #include "engine/CBaseObject.h" // ...
+1	1	- #include "engine/CVectorMap.h"
+1	1	- #include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+1	1	- #include "engine/NTCScriptedControl_CActionMoveTo.h"
+1	1	- #include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #include "fable_string.h"
+1	1	- #include "stlport/fable_containers.h"
+1	1	- #undef CScriptThing
+1	1	- class CActionBase;
+1	1	- class CScriptConversation;
+1	1	- class CSubtitledMessage;
+1	1	- class CTCBase;
+1	1	- virtual CCharString GetActionName() const;
+1	1	- virtual CThing* GetThing() const; // ...
+1	1	- virtual unsigned char HasFinishedTalking(); // ...
+1	1	- virtual unsigned char IsResolved(); // ...
+1	1	- virtual void OnActivate(); // ...
+1	1	- virtual void OnAdd();
+1	1	- virtual void OnAdd(); // ...
+1	1	- virtual void Resolve(); // ...
+1	1	- virtual void Update(); // ...
+1	1	- virtual void v00(); // ...
+1	1	- virtual void v000();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+1	1	- virtual void v001();
+1	1	- virtual void v002();
+1	1	- virtual void v003();
+1	1	- virtual void v004();
+1	1	- virtual void v005();
+1	1	- virtual void v006();
+1	1	- virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010();
+1	1	- virtual void v007();
+1	1	- virtual void v008();
+1	1	- virtual void v009();
+1	1	- virtual void v010();
+1	1	- virtual void v011();
+1	1	- virtual void v012();
+1	1	- virtual void v013();
+1	1	- virtual void v014();
+1	1	- virtual void v015();
+1	1	- virtual void v016();
+1	1	- virtual void v017();
+1	1	- virtual void v018();
+1	1	- virtual void v019();
+1	1	- virtual void v020();
+1	1	- virtual void v021();
+1	1	- virtual void v022();
+1	1	- virtual void v023();
+1	1	- virtual void v024();
+1	1	- virtual void v025();
+1	1	- virtual void v026();
+1	1	- virtual void v027();
+1	1	- virtual void v028();
+1	1	- virtual void v029();
+1	1	- virtual void v030();
+1	1	- virtual void v031();
+1	1	- virtual void v032();
+1	1	- virtual void v033();
+1	1	- virtual void v034();
+1	1	- virtual void v035();
+1	1	- virtual void v036();
+1	1	- virtual void v037();
+1	1	- virtual void v038();
+1	1	- virtual void v039();
+1	1	- virtual void v040();
+1	1	- virtual void v041();
+1	1	- virtual void v042();
+1	1	- virtual void v043();
+1	1	- virtual void v044();
+1	1	- virtual void v045();
+1	1	- virtual void v046();
+1	1	- virtual void v047();
+1	1	- virtual void v048();
+1	1	- virtual void v049();
+1	1	- virtual void v050();
+1	1	- virtual void v051();
+1	1	- virtual void v052();
+1	1	- virtual void v053();
+1	1	- virtual void v054();
+1	1	- virtual void v055();
+1	1	- virtual void v056();
+1	1	- virtual void v057();
+1	1	- virtual void v058();
+1	1	- virtual void v059();
+1	1	- virtual void v060();
+1	1	- virtual void v061();
+1	1	- virtual void v062();
+1	1	- virtual void v063();
+1	1	- virtual void v064();
+1	1	- virtual void v065();
+1	1	- virtual void v066();
+1	1	- virtual void v067();
+1	1	- virtual void v068();
+1	1	- virtual void v069();
+1	1	- virtual void v070();
+1	1	- virtual void v072();
+1	1	- virtual void v073();
+1	1	- virtual void v074();
+1	1	- virtual void v075();
+1	1	- virtual void vfunc_2();
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 1107
+00711fd0	- // CClass_00711fd0::vfunc_2() -- sets the byte flag at +0x8
+00711fd0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00711FD0, oracle length 5 bytes.
+00711fd0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00711fd0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00711fd0	- //
+00711fd0	- // Retail bytes:  mov byte ptr [ecx+0x8],1 ; ret
+00711fd0	- // Virtual setter: writes 1 into the one-byte member at +0x8 and returns. The class comes
+00711fd0	- // from the vtable-slot label of this address; the flag's name is descriptive. One of 8 bodies.
+00711fd0	- struct CClass_00711fd0 {
+00711fd0	-     unsigned char _pad[0x4];
+00711fd0	-     bool m_flag;                           // +0x8
+00711fd0	+ // CTCScriptedControl::CActionBase::OnActivate() -- the action is active
+00711fd0	+ // Leaf: ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+00711fd0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00711FD0, 5 bytes.
+00711fd0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00711fd0	+ // Unit: include-only row (Option S) of 0x00712DF0, whose object has this function, because it is written in the class; in FableWin.pdb it stands behind the same
+00711fd0	+ //   constructor, too (tc_scripted_control.obj, 40 and 42).
+00711fd0	- void CClass_00711fd0::vfunc_2()
+00711fd0	-     m_flag = true;
+00712000	- inline CTCScriptedControl::CActionBase::~CActionBase() { }
+00712bb0	- // NTCScriptedControl::CActionDoCreatureAction::Update() -- hand the creature action to the creature once, then watch for it to end
+00712bb0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712BB0, length 112 bytes.
+00712bb0	- // Callees: CThingCreatureBase::IsPerformingAnyAction @ 0x006622A0, the creature's action queue (+0x100)
+00712bb0	- // current-action id getter @ 0x00692620 (manifest label "CWorld::DrawGetEnvironment" is propagated),
+00712bb0	- // CThingCreatureBase::SetCurrentAction(CCreatureActionBase*) @ 0x006644F0 (landed name).
+00712bb0	- //
+00712bb0	- // Shape: the creature is the scripted-control component's thing (PTCScript +0x04 -> +0x04), kept in edi. Not
+00712bb0	- // yet set: if the creature is busy with this very action id nothing happens, if it is busy with another one
+00712bb0	- // the action is flagged terminated first; then the counted action's object is handed over, its id recorded
+00712bb0	- // and ActionSet raised. Already set: the action is over (Terminated, +0x09) when the creature is idle or runs
+00712bb0	- // another id. `this` is the PDB header layout; the CActionBase words (PTCScript +0x04, Activated +0x08,
+00712bb0	- // Terminated +0x09, landed 0x00711FA0 names) sit in its flattened pads.
+00712bb0	+ // NTCScriptedControl::CActionDoCreatureAction::Update() -- hands the creature action to the creature once, then ends when the creature is idle or runs another action
+00712bb0	+ // Leaf: ?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ
+00712bb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00712BB0, 112 bytes.
+00712bb0	+ // Name: Ego_r.pdb and FableWin.pdb.
+00712bb0	+ // Callees: CThingCreatureBase::IsPerformingAnyAction 0x006622A0, CCreatureActionBase::GetActionID 0x00692620, CThingCreatureBase::SetCurrentAction 0x006644F0.
+00712bb0	- class CCreatureActionBase { public:
+00712bb0	-     long GetActionID() const;   // 0x00692620
+00712bb0	+ inline CThingCreatureBase& CTCScriptedControl::GetParentCreature() { return static_cast<CThingCreatureBase&>(GetParentThing()); }
+00712bb0	+ inline CThingCreatureBase& CTCScriptedControl::CActionBase::GetParentCreature() { return PTCScript->GetParentCreature(); }
+00712bb0	- class CThingCreatureBase { public:
+00712bb0	-     unsigned char _pad[0x100];
+00712bb0	-     CCreatureActionBase* PActionQueue;         // +0x100
+00712bb0	-     bool IsPerformingAnyAction() const;               // 0x006622A0
+00712bb0	-     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+00712bb0	- class CTCScriptedControl { public:
+00712bb0	-     void* __vftable;
+00712bb0	-     CThingCreatureBase* PThing;                 // +0x04
+00712bb0	- struct CActionDoCreatureAction_Methods : CActionDoCreatureAction {
+00712bb0	-     CTCScriptedControl* PTCScript() const { return *(CTCScriptedControl* const*)_pad_0x04; }   // CActionBase +0x04
+00712bb0	-     bool& Terminated() { return *(bool*)&_pad_0x08[1]; }                                    // CActionBase +0x09
+00712bb0	-     void Update();
+00712bb0	- void CActionDoCreatureAction_Methods::Update()
+00712bb0	+ void CActionDoCreatureAction::Update()
+00712bb0	-     CThingCreatureBase* creature = PTCScript()->PThing;
+00712bb0	+     CThingCreatureBase& creature = GetParentCreature();
+00712bb0	-         if (creature->IsPerformingAnyAction()) {
+00712bb0	-             if (creature->PActionQueue->GetActionID() == ActionID)
+00712bb0	+         if (creature.IsPerformingAnyAction()) {
+00712bb0	+             if (creature.PeekPCurrentAction()->GetActionID() == ActionID)
+00712bb0	-             Terminated() = true;
+00712bb0	+             Terminated = true;
+00712bb0	-         creature->SetCurrentAction(*Action_Data);
+00712bb0	-         ActionID = creature->PActionQueue->GetActionID();
+00712bb0	+         creature.SetCurrentAction(*Action.Get());
+00712bb0	+         ActionID = creature.PeekPCurrentAction()->GetActionID();
+00712bb0	-         if (!creature->IsPerformingAnyAction() || creature->PActionQueue->GetActionID() != ActionID)
+00712bb0	-             Terminated() = true;
+00712bb0	+         if (!creature.IsPerformingAnyAction() || creature.PeekPCurrentAction()->GetActionID() != ActionID)
+00712bb0	+             Terminated = true;
+00712df0	- // NTCScriptedControl::CActionTalkedTo::CActionTalkedTo(CThing* talker, CBaseObject* target) -- constructor: CBase(), the common action members zeroed, own vtable, CIntelligentPointer at +0xc set to target, CScriptThing at +0x14 from talker->GetScriptThing()
+00712df0	- // Leaf: ??0CActionTalkedTo@
+00712df0	- // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+00712df0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712DF0, length 80 bytes.
+00712df0	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10,
+00712df0	- // CBaseIntelligentPointer::SetPItem @ 0x00A01B90, CThing::GetScriptThing @ 0x004C7E50 (by-value
+00712df0	- // CScriptThing through the hidden result pointer, built straight into the member at +0x14).
+00712df0	- // Vtables: 0x0126580C = NTCScriptedControl::CActionTalkedTo, 0x01265804 = CIntelligentPointer
+00712df0	- // (rtti-vtables.tsv). Shape: base constructor, zero stores (+4, +8, +9) sharing eax, the action's
+00712df0	- // vtable store sunk to just before the member constructors; the intelligent pointer at +0xc is the
+00712df0	- // inlined family-44 shape (base ctor, its vtable, SetPItem(target)); then GetScriptThing on the
+00712df0	- // first argument with &m_talker pushed (ret 8).
+00712df0	+ // NTCScriptedControl::CActionTalkedTo::CActionTalkedTo(CThing& talker, CScriptConversation& conversation) -- a scripted action: a pointer to the conversation and the script thing of the talker
+00712df0	+ // Leaf: ??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z
+00712df0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00712DF0, 74 bytes.
+00712df0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00712df0	+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, CBaseIntelligentPointer::SetPItem
+00712df0	+ //   0x00A01B90, CThing::GetScriptThing 0x004C7E50.
+00712df0	+ // Class tables: 0x0126580C, 0x01265804.
+00712df0	+ // Unit: the file also has 0x007190C0, 0x00711FD0, 0x007185B0, as in Fable.exe.
+00712df0	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+00712df0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00712df0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00712df0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00712df0	-     CBaseObjectPointer* PData;                           // +0x04
+00712df0	- namespace NTCScriptedControl { class CScriptConversation; }
+00712df0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01265804
+00712df0	-     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+00712df0	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+00712df0	- class CBaseClassNonCopyable {
+00712df0	-     CBaseClassNonCopyable();                                // 0x0099A2F0
+00712df0	- struct __declspec(novtable) CAction : CBaseClassNonCopyable {   // NTCScriptedControl::CAction: abstract, its own vtable store is dead
+00712df0	-     CThing* m_pThing;                       // +0x04
+00712df0	-     bool    m_active;                       // +0x08
+00712df0	-     bool    m_finished;                     // +0x09
+00712df0	-     CAction() : CBaseClassNonCopyable(), m_pThing(0), m_active(false), m_finished(false) { }
+00712df0	- struct CActionTalkedTo : CAction {            // vtable 0x0126580C
+00712df0	-     CIntelligentPointer<NTCScriptedControl::CScriptConversation> m_target;           // +0x0c
+00712df0	-     CScriptThing        m_talker;           // +0x14
+00712df0	-     CActionTalkedTo(CThing* talker, CBaseObject* target);
+00712df0	- CActionTalkedTo::CActionTalkedTo(CThing* talker, CBaseObject* target)
+00712df0	-     : CAction()
+00712df0	-     , m_target(target)
+00712df0	-     , m_talker(talker->GetScriptThing())
+00712df0	+ CActionTalkedTo::CActionTalkedTo(CThing& talker, CScriptConversation& conversation)
+00712df0	+     : Conversation(&conversation)
+00712df0	+     , Talker(talker.GetScriptThing())
+00713240	- // NTCScriptedControl::CActionTalkedTo::Update() -- keeps the talker's script thing resolved, then finishes the action when the talker is no longer talking or the target intelligent pointer has dropped
+00713240	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00713240	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00713240, length 65 bytes.
+00713240	- // Callees: CScriptThing virtual slots 77 (`call [eax+0x134]`, byte), 71 (`call [edx+0x11c]`) and 76
+00713240	- // (`call [eax+0x130]`, byte) on the member at +0x14; CBaseIntelligentPointer::GetPItem @ 0x00A01B50 on
+00713240	- // the member at +0xc. The finished flag is the byte at +9 of the CAction base.
+00713240	- // Shape: the script-thing address is formed once (`lea esi,[edi+0x14]`) and reused for the three
+00713240	- // virtual calls; the second condition is an `||` (slot 76 true, or a null target) whose true paths
+00713240	- // both reach the flag store.
+00713240	+ // NTCScriptedControl::CActionTalkedTo::Update() -- ends the action when the talker is dead or the conversation is gone; the talker looks its thing up again first, unless it is null
+00713240	+ // Leaf: ?Update@CActionTalkedTo@NTCScriptedControl@@UAEXXZ
+00713240	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00713240, 65 bytes.
+00713240	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00713240	+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50.
+00713240	- class CScriptThing { public:
+00713240	-     void* PImp_Data;                                    // +0x04
+00713240	-     void* PImp_Info;                                    // +0x08
+00713240	- struct CActionTalkedTo {
+00713240	-     void*               m_pThing;                       // +0x04
+00713240	-     bool                m_active;                       // +0x08
+00713240	-     bool                m_finished;                     // +0x09
+00713240	-     unsigned char       _pad[0x2];
+00713240	-     CBaseIntelligentPointer m_target;                       // +0x0c
+00713240	-     CScriptThing        m_talker;                       // +0x14
+00713240	-     void Update();
+00713240	-     if (!m_talker.IsResolved())
+00713240	-         m_talker.Resolve();
+00713240	-     if (m_talker.HasFinishedTalking() || m_target.GetPItem() == 0)
+00713240	-         m_finished = true;
+00713240	+     if (!Talker.IsNull())
+00713240	+         Talker.UpdateThingAttachment();
+00713240	+     if (Talker.IsDead() || !Conversation.GetPItem())
+00713240	+         Terminated = true;
+00714d30	- // NTCScriptedControl::CActionTalkBase::OnAdd() -- when the talk should make its target listen and the target is another thing under scripted control, open a new conversation and queue a matching talked-to action on the target
+00714d30	+ // NTCScriptedControl::CActionTalkBase::OnAdd() -- when the target has to listen and is another thing with a scripted control, a new conversation starts and the target gets a CActionTalkedTo
+00714d30	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00714d30	- // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+00714d30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00714D30, 205 bytes (+3 int3 padding); vtable 0x012659A8 slot 3.
+00714d30	- // FableWin.pdb: ?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ (slot 3 = OnAdd, as the landed
+00714d30	- //          CActionFireProjectileWeapon::OnAdd @ 0x00715110).
+00714d30	- // Callees: CScriptThing virtual slot 11 GetThing (+0x2c), CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface,
+00714d30	- //          interface 0x1F = CTCScriptedControl, the sign bit of the bitset dword +0x20), operator new @ 0x00BFEA1A,
+00714d30	- //          CBaseObject() @ 0x0099A380 (manifest "CBaseIntelligentPointer" is a byte twin; landed rows name it CBaseObject),
+00714d30	- //          CScriptConversation vtable 0x01265520 (rtti-vtables; slot 0 = 0x00718840), CCountedPointer::Reset @ 0x00718940,
+00714d30	- //          CActionTalkedTo::CActionTalkedTo(CThing*, CBaseObject*) @ 0x00712DF0, CTCScriptedControl::AddAction @ 0x007137D0.
+00714d30	- // Layout: retail CActionTalkBase PTargetThing (CScriptThing) +0x0C, Conversation (CCountedPointer, Ego_r.pdb +0x44) +0x40,
+00714d30	- //          MakeTargetListen (PDB +0x72) +0x6E -- the debug CArray Messages is 4 bytes larger; the NTCScriptedControl
+00714d30	- //          CScriptConversation is an 8-byte CBaseObject {vptr, +4}; CActionTalkedTo is 0x20 bytes.
+00714d30	- // Shape: the inline conversation ctor (base ctor, then its vtable store) under the usual new-null test; the action's
+00714d30	- //          new-expression arguments (ParentThing, Conversation.Get()) are read after its allocation; the parent thing is
+00714d30	- //          read into a local before the GetThing() compare; the inline Get() accessor (not a raw `.Data` read) keeps the
+00714d30	- //          conversation pointer in esi.
+00714d30	- class CBaseObject {
+00714d30	-     void* Info;                                    // +0x04
+00714d30	-     CBaseObject();                                       // 0x0099A380
+00714d30	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+00714d30	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+00714d30	- class CThing { public:
+00714d30	-     void*         __vftable;
+00714d30	-     unsigned char _pad04[0x20 - 0x04];
+00714d30	-     unsigned long UsingComponents[9];              // +0x20
+00714d30	-     CInterfaceMap Components;                      // +0x44
+00714d30	-     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+00714d30	-         if (UsingComponents[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+00714d30	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+00714d30	-             CInterfaceMap* map = &Components;
+00714d30	-             CInterfaceMap::value_type* it = map->LowerBound(type);
+00714d30	-             if (it == map->end() || interfaceType < it->first)
+00714d30	-                 it = map->end();
+00714d30	-             *ppOut = (T*)it->second;
+00714d30	-             return true;
+00714d30	-         return false;
+00714d30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00714D30, 205 bytes.
+00714d30	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00714d30	+ // Callees: CBaseObject::CBaseObject 0x0099A380, CTCScriptedControl::AddAction 0x007137D0.
+00714d30	+ // Class table: 0x01265520.
+00714d30	+ // Unit: the file also has 0x00718840, 0x00717E60, as in Fable.exe.
+00714d30	- class CScriptThing { public:
+00714d30	-     CScriptThing*   PImp_Data;                     // +0x04
+00714d30	-     CCPPointerInfo* PImp_Info;                     // +0x08
+00714d30	- class CScriptConversation : public CBaseObject {   // vtable 0x01265520, 8 bytes
+00714d30	-     CScriptConversation() { }
+00714d30	- class CTCScriptedControl { public:                        // interface 0x1F
+00714d30	-     void*   __vftable;
+00714d30	-     CThing* ParentThing;                           // +0x04 (CTCBase)
+00714d30	-     // NF374 (NF300 Q2): the action base is nested in CTCScriptedControl (Ego_r + FableWin ?AddAction@CTCScriptedControl@@QAEXPAVCActionBase@1@@Z,
+00714d30	-     // ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ; RTTI .?AVCActionBase@CTCScriptedControl@@); the concrete actions stay in NTCScriptedControl.
+00714d30	-     void AddAction(CActionBase* action);           // 0x007137D0
+00714d30	- class CTCScriptedControl::CActionBase {
+00714d30	-     CTCScriptedControl* PTCScript;                 // +0x04
+00714d30	-     bool                Activated;                 // +0x08
+00714d30	-     bool                Terminated;                // +0x09
+00714d30	- class CActionTalkedTo : public CTCScriptedControl::CActionBase {       // 0x20 bytes
+00714d30	-     CActionTalkedTo(CThing* talker, CBaseObject* conversation);   // 0x00712DF0
+00714d30	-     unsigned char _pad0c[0x20 - 0x0c];
+00714d30	- class CActionTalkBase : public CTCScriptedControl::CActionBase {
+00714d30	-     CScriptThing  PTargetThing;                    // +0x0C
+00714d30	-     unsigned char _pad18[0x40 - 0x18];             // UpdateCounter, line times, Messages, CurrentMessageIndex
+00714d30	-     CCountedPointer<CScriptConversation> Conversation;   // +0x40
+00714d30	-     unsigned char _pad48[0x6e - 0x48];             // GameTurnDuration .. PreviousConversationAttitude, AddedConversationMode, FarEnoughAwayForFacingCamera
+00714d30	-     bool          MakeTargetListen;                // +0x6E
+00714d30	-     CThing* parent = PTCScript->ParentThing;
+00714d30	-     if (PTargetThing.GetThing() == parent)
+00714d30	+     CThing& parent = GetParentThing();
+00714d30	+     if (PTargetThing.GetPThing() == &parent)
+00714d30	-     if (!PTargetThing.GetThing()->GetInterface(&control, 0x1f))
+00714d30	+     if (!PTargetThing.GetPThing()->GetTC(TCI_SCRIPTED_CONTROL, &control))
+00714d30	-     control->AddAction(new CActionTalkedTo(PTCScript->ParentThing, Conversation.Get()));
+00714d30	+     control->AddAction(new CActionTalkedTo(GetParentThing(), *Conversation.Get()));
+00717950	- // NTCScriptedControl::CActionTalkBase::CActionTalkBase(CThing& target, bool makeTargetListen, bool useCameraTags,
+00717950	- // bool soundIn2D) -- constructor: the common action members zeroed, own vtable, the target's script thing, the
+00717950	- // conversation state reset (times zero, tag indices -1, attitude 1), and the one-time morph table set-up.
+00717950	- // Grade: RELOCATION_MATCH under /Oa (retry wave 2 sec2: the lander's flag sweep -- /Oa lets VC7.1 keep the UpdateCounter store after the two time copies as retail; was DIFFER(198v198) at plain /O2). Respelled to the PDB: NTCScriptedControl::CActionTalkBase protected ctor taking CThing& (Ego_r ??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z), CThing::GetScriptThing const, InitialiseDefaultCameraTags (0x007167E0); shared CBaseClassNonCopyable / CScriptThing / CCountedPointer headers.
+00717950	+ // NTCScriptedControl::CActionTalkBase::CActionTalkBase(CThing& target, bool make_target_listen, bool use_camera_tags, bool sound_in_2d) -- the script thing of the target, all counters and indices at their start; the first call sets up the default camera tags
+00717950	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00717950	- // Flags: /Oa
+00717950	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00717950, length 198 bytes, `ret 10h`.
+00717950	- // Callees: CBase::CBase @ 0x0099A2F0, CThing::GetScriptThing @ 0x004C7E50 (constructed straight into PTargetThing
+00717950	- // through the hidden result pointer), CActionTalkBase::InitMorphs @ 0x007167E0 (static; manifest
+00717950	- // "CActionTalkBase_InitMorphs_Hardcoded") guarded by the static flag byte @ 0x01380FB9; the zero time @ 0x0122ED70
+00717950	- // (a double loaded with `fld qword`, so an extern constant rather than a 0.0 literal). Vtable 0x012659A8 =
+00717950	- // NTCScriptedControl::CActionTalkBase.
+00717950	- // Layout: Ego_r.pdb CActionTalkBase with the retail 12-byte CArray (every member from Messages on sits 4 lower):
+00717950	- // PTargetThing +0x0c, UpdateCounter +0x18, TimeCurrentLineStarted +0x20, TimeCurrentLineLasts +0x28, Messages +0x30,
+00717950	- // CurrentMessageIndex +0x3c, Conversation +0x40, GameTurnDuration +0x48, the six tag/gesture indices +0x4c..+0x60,
+00717950	- // CameraToBeMovedDueToMovedSetupPositionsCount +0x64, PreviousConversationAttitude +0x68, the eight flags +0x6c..+0x73,
+00717950	- // ThingLookingFromPos +0x74, ThingLookingAtPos +0x80, the four flags +0x8c..+0x8f.
+00717950	- // Shape: the landed NTCScriptedControl ctor model (novtable CAction intermediate, ebx-zero stores, -1 from one
+00717950	- // `or eax,-1`); the static flag cleared before the call.
+00717950	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00717950, 198 bytes.
+00717950	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00717950	+ // The flag is FirstTimeInit, a static of this function (Ego_r.pdb, tc_scripted_control.obj). VC7.1 knows that no store through a pointer reaches it, so the row needs
+00717950	+ //   no /Oa.
+00717950	+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CThing::GetScriptThing 0x004C7E50,
+00717950	+ //   NTCScriptedControl::CActionTalkBase::InitialiseDefaultCameraTags 0x007167E0.
+00717950	+ // Class table: 0x012659A8.
+00717950	+ // Unit: the file also has 0x0071A530, as in Fable.exe.
+00717950	- class CThing {
+00717950	-     CScriptThing GetScriptThing() const;            // 0x004C7E50 (Ego_r ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ)
+00717950	- template <class T> class CArray {                   // retail CArray<T>: first, last, end (12 bytes)
+00717950	-     T* m_first;
+00717950	-     T* m_last;
+00717950	-     T* m_end;
+00717950	-     CArray() : m_first(0), m_last(0), m_end(0) { }
+00717950	- // The 0.0 time inits read the merged double constant __real@0000000000000000 @ 0x0122ED70 (three conflicting
+00717950	- //   descriptive bindings exist for that address; a literal needs no name).
+00717950	+ inline CScriptThing::~CScriptThing() { }
+00717950	- class __declspec(novtable) CActionBase : public CBaseClassNonCopyable {   // abstract: its own vtable store is dead
+00717950	-     CTCScriptedControl* PTCScript;                  // +0x04
+00717950	-     bool                Activated;                  // +0x08
+00717950	-     bool                Terminated;                 // +0x09
+00717950	-     CActionBase() : PTCScript(0), Activated(false), Terminated(false) { }
+00717950	- class CActionTalkBase : public CActionBase {        // vtable 0x012659A8
+00717950	-     CScriptThing                          PTargetThing;            // +0x0c
+00717950	-     long                                  UpdateCounter;           // +0x18
+00717950	-     double                                TimeCurrentLineStarted;  // +0x20
+00717950	-     double                                TimeCurrentLineLasts;    // +0x28
+00717950	-     CArray<CSubtitledMessage>             Messages;                // +0x30
+00717950	-     long                                  CurrentMessageIndex;     // +0x3c
+00717950	-     CCountedPointer<CScriptConversation>  Conversation;            // +0x40
+00717950	-     long                   GameTurnDuration;        // +0x48
+00717950	-     long                   NextAttitudeTagIndex;    // +0x4c
+00717950	-     long                   NextAnimationTagIndex;   // +0x50
+00717950	-     long                   NextCameraTagIndex;      // +0x54
+00717950	-     long                   LastActionPriority;      // +0x58
+00717950	-     long                   FramesUntilNextGesture;  // +0x5c
+00717950	-     long                   LastGestureAnimIndex;    // +0x60
+00717950	-     long                   CameraToBeMovedDueToMovedSetupPositionsCount;   // +0x64
+00717950	-     long                   PreviousConversationAttitude;   // +0x68 EConversationAttitude
+00717950	-     bool                   AddedConversationMode;   // +0x6c
+00717950	-     bool                   FarEnoughAwayForFacingCamera;   // +0x6d
+00717950	-     bool                   MakeTargetListen;        // +0x6e
+00717950	-     bool                   UseCameraTags;           // +0x6f
+00717950	-     bool                   CameraTagsWereUsed;      // +0x70
+00717950	-     bool                   LookingAtListener;       // +0x71
+00717950	-     bool                   SoundIn2D;               // +0x72
+00717950	-     bool                   SoundStartedPlaying;     // +0x73
+00717950	-     C3DVector              ThingLookingFromPos;     // +0x74
+00717950	-     C3DVector              ThingLookingAtPos;       // +0x80
+00717950	-     bool                   ThingLookingPosSet;      // +0x8c
+00717950	-     bool                   ParentIsDemonDoor;       // +0x8d
+00717950	-     bool                   GettingUp;               // +0x8e
+00717950	-     bool                   SkippedCurrentLine;      // +0x8f
+00717950	-     static bool DefaultCameraTagsNeedInitialising;  // 0x01380FB9 (descriptive: no PDB name)
+00717950	-     CActionTalkBase(CThing& target, bool makeTargetListen, bool useCameraTags, bool soundIn2D);
+00717950	-     static void __fastcall InitialiseDefaultCameraTags();   // 0x007167E0 (Ego_r ?InitialiseDefaultCameraTags@CActionTalkBase@NTCScriptedControl@@CIXXZ)
+00717950	- CActionTalkBase::CActionTalkBase(CThing& target, bool makeTargetListen, bool useCameraTags, bool soundIn2D)
+00717950	+ CActionTalkBase::CActionTalkBase(CThing& target, bool make_target_listen, bool use_camera_tags, bool sound_in_2d)
+00717950	-     , Messages()
+00717950	-     , Conversation()
+00717950	-     , PreviousConversationAttitude(1)
+00717950	+     , PreviousConversationAttitude((EConversationAttitude)1)
+00717950	-     , MakeTargetListen(makeTargetListen)
+00717950	-     , UseCameraTags(useCameraTags)
+00717950	+     , MakeTargetListen(make_target_listen)
+00717950	+     , UseCameraTags(use_camera_tags)
+00717950	-     , SoundIn2D(soundIn2D)
+00717950	+     , SoundIn2D(sound_in_2d)
+00717950	-     if (DefaultCameraTagsNeedInitialising) {
+00717950	-         DefaultCameraTagsNeedInitialising = false;
+00717950	+     static bool FirstTimeInit = true;
+00717950	+     if (FirstTimeInit) {
+00717950	+         FirstTimeInit = false;
+00717bc0	- // NTCScriptedControl::CActionOverheadTalkToThing::CActionOverheadTalkToThing(CThing*, const char*, long) -- overhead talk action: load the subtitled lines of a text group
+00717bc0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00717BC0, length 143 bytes (`ret 0Ch`).
+00717bc0	- // Callees: CActionTalkBase::CActionTalkBase(CThing*, bool, bool, bool) @ 0x00717950,
+00717bc0	- // GetMessagesFromTextName(CArray<CSubtitledMessage>*, const char*, const char*, ETextGroupSelectionMethod)
+00717bc0	- // @ 0x004CEBB0 (__fastcall: array in ecx, name in edx), CArray<CSubtitledMessage>::operator= @ 0x0071A160
+00717bc0	- // (manifest label "CCombatWheel::CopyAssign" is propagated), CSubtitledMessage::~CSubtitledMessage @ 0x004D1DB0
+00717bc0	- // (manifest label "~CPatchTesselationEdgeStrip" is propagated), free @ 0x00BFEA14 (MSVCR71 free thunk, not operator delete).
+00717bc0	- // Label: the manifest's "CActionTalkBase::CActionTalkBase" is wrong: the body calls the CActionTalkBase
+00717bc0	- // constructor (0x00717950) and stores vtable 0x012659FC = NTCScriptedControl::CActionOverheadTalkToThing.
+00717bc0	- //
+00717bc0	- // Shape: base constructor with three false flags (pushed from the ebx zero register), the vtable, ScrollText
+00717bc0	- // (+0x90) and FinishedScroll (+0x91) cleared (PDB names; the retail CArray is 12 bytes, so the PDB offsets
+00717bc0	- // sit 8 bytes high), then the body: a local CArray<CSubtitledMessage> (three zeroed words in the frame) is
+00717bc0	- // filled from the text group and assigned to Messages (+0x30); its inline destructor runs the 0x44-byte
+00717bc0	- // element destructors over [first, last) with `last` cached in ebp, then frees the re-read buffer.
+00717bc0	- // Leaf: ??0CActionOverheadTalkToThing
+00717bc0	- extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+00717bc0	- class CSubtitledMessage { public:                      // 0x44 bytes in retail
+00717bc0	-     unsigned char _body[0x44];
+00717bc0	-     ~CSubtitledMessage();                       // 0x004D1DB0
+00717bc0	- struct CSubtitledMessageArray {                 // CArray<CSubtitledMessage>: {first, last, end of storage}
+00717bc0	-     CSubtitledMessage* m_pFirst;
+00717bc0	-     CSubtitledMessage* m_pLast;
+00717bc0	-     CSubtitledMessage* m_pEnd;
+00717bc0	-     CSubtitledMessageArray() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+00717bc0	-     ~CSubtitledMessageArray()
+00717bc0	-         CSubtitledMessage* last = m_pLast;
+00717bc0	-         for (CSubtitledMessage* p = m_pFirst; p != last; ++p)
+00717bc0	-             p->~CSubtitledMessage();
+00717bc0	-         if (m_pFirst != 0)
+00717bc0	-             free(m_pFirst);
+00717bc0	-     CSubtitledMessageArray& operator=(const CSubtitledMessageArray& other);   // 0x0071A160
+00717bc0	- void __fastcall GetMessagesFromTextName(CSubtitledMessageArray* messages, const char* textName,
+00717bc0	-                                         const char* altTextName, long selectionMethod);   // 0x004CEBB0
+00717bc0	+ // NTCScriptedControl::CActionOverheadTalkToThing::CActionOverheadTalkToThing(CThing& target, const char* text_name, ETextGroupSelectionMethod selection_method) -- a talk action over the head: the messages of the text
+00717bc0	+ // Leaf: ??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBDW4ETextGroupSelectionMethod@@@Z
+00717bc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00717BC0, 143 bytes.
+00717bc0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00717bc0	+ // Callees: CSubtitledMessage::GetMessagesFromTextName 0x004CEBB0, CSubtitledMessage::~CSubtitledMessage 0x004D1DB0, free 0x00BFEA14.
+00717bc0	+ // Class table: 0x012659FC.
+00717bc0	+ // Unit: the file also has 0x0071A5A0, as in Fable.exe.
+00717bc0	+ inline CScriptThing::~CScriptThing() { }
+00717bc0	- struct CActionTalkBase {                        // retail 0x90 bytes
+00717bc0	-     unsigned char _base[0x2c];                  // +0x04 CActionBase words, PTargetThing, UpdateCounter, times
+00717bc0	-     CSubtitledMessageArray Messages;            // +0x30
+00717bc0	-     unsigned char _talk[0x54];                  // +0x3c .. +0x8f
+00717bc0	- protected: CActionTalkBase(CThing& target, bool a, bool b, bool c); public:   // 0x00717950; NF294: Ego_r + FableWin ??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z
+00717bc0	- struct CActionOverheadTalkToThing : CActionTalkBase {   // vtable 0x012659FC
+00717bc0	-     bool ScrollText;                            // +0x90
+00717bc0	-     bool FinishedScroll;                        // +0x91
+00717bc0	-     CActionOverheadTalkToThing(CThing* target, const char* textName, long selectionMethod);
+00717bc0	- CActionOverheadTalkToThing::CActionOverheadTalkToThing(CThing* target, const char* textName, long selectionMethod)
+00717bc0	-     : CActionTalkBase(*target, false, false, false)
+00717bc0	+ CActionOverheadTalkToThing::CActionOverheadTalkToThing(CThing& target, const char* text_name, ETextGroupSelectionMethod selection_method)
+00717bc0	+     : CActionTalkBase(target, false, false, false)
+00717bc0	-     CSubtitledMessageArray messages;
+00717bc0	-     GetMessagesFromTextName(&messages, textName, 0, selectionMethod);
+00717bc0	+     CArray<CSubtitledMessage> messages;
+00717bc0	+     CSubtitledMessage::GetMessagesFromTextName(messages, text_name, 0, selection_method);
+00717e60	- // CScriptConversation::CScriptConversation() -- base CBaseIntelligentPointer() then this class's vtable
+00717e60	- // Leaf: ??0CScriptConversation@@QAE@XZ
+00717e60	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00717E60, oracle length 18 bytes.
+00717e60	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00717e60	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00717e60	- //
+00717e60	- // Retail bytes:  push esi ; mov esi,ecx ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov dword ptr [esi],offset CScriptConversation::`vftable' ; mov eax,esi ; pop esi ; ret
+00717e60	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+00717e60	- // constructor @ 0x0099A380 runs, then the compiler stores this class's vtable (0x01265520
+00717e60	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+00717e60	- // bodies of this shape.
+00717e60	+ // NTCScriptedControl::CScriptConversation::CScriptConversation() -- the compiler's constructor: CBaseObject
+00717e60	+ // Leaf: ??0CScriptConversation@NTCScriptedControl@@QAE@XZ
+00717e60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00717E60, 18 bytes.
+00717e60	+ // Name: FableWin.pdb and Ego_d.pdb.
+00717e60	+ // Unit: include-only row (Option S) of 0x00714D30, whose object has the compiler's constructor; Fable.exe expands it in 0x00714D30 and never calls it. Ego_r.pdb and
+00717e60	+ //   FableWin.pdb mark it as the compiler's.
+00717e60	- class CScriptConversation : public CBaseObject { public:
+00717e60	-     CScriptConversation();
+00717e60	- CScriptConversation::CScriptConversation()
+00717e60	-     : CBaseObject()
+007185b0	- struct CActionBase {
+007185b0	-     void* vftable;
+007185b0	+ // CTCScriptedControl::CActionBase's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007185b0	+ // Leaf: ??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+007185b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007185B0, 30 bytes.
+007185b0	+ // Name: FableWin.pdb and Ego_d.pdb.
+007185b0	+ // Unit: include-only row (Option S) of 0x00712DF0, whose file writes the class table 0x01265504; the compiler makes this function with it (FableWin.pdb:
+007185b0	+ //   tc_scripted_control.obj, 45).
+007185b0	- void __fastcall CActionBase_dtor(CActionBase* action);
+007185b0	- void operator delete(void*);
+007185b0	- void* __fastcall CActionBase_scalar_deleting_destructor(CActionBase* action, int edx_unused, unsigned int flags)
+007185b0	-     CActionBase_dtor(action);
+007185b0	-     if (flags & 1)
+007185b0	-         operator delete(action);
+007185b0	-     return action;
+00718630	- struct CActionTurnToFacePosition {
+00718630	-     void* vftable;
+00718630	+ // NTCScriptedControl::CActionTurnToFacePosition's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00718630	+ // Leaf: ??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z
+00718630	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00718630, 30 bytes.
+00718630	+ // Name: Ego_d.pdb.
+00718630	+ // Unit: include-only row (Option S) of 0x00713180, whose file writes the class table; the compiler makes this function with it.
+00718630	- void __fastcall CActionTurnToFacePosition_dtor(CActionTurnToFacePosition* action);
+00718630	- void operator delete(void*);
+00718630	- void* __fastcall CActionTurnToFacePosition_scalar_deleting_destructor(CActionTurnToFacePosition* action, int edx_unused, unsigned int flags)
+00718630	-     CActionTurnToFacePosition_dtor(action);
+00718630	-     if (flags & 1)
+00718630	-         operator delete(action);
+00718630	-     return action;
+00718840	- class CScriptConversation { public:
+00718840	-     void* vftable;
+00718840	+ // NTCScriptedControl::CScriptConversation's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00718840	+ // Leaf: ??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z
+00718840	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00718840, 30 bytes.
+00718840	+ // Name: Ego_d.pdb.
+00718840	+ // Unit: include-only row (Option S) of 0x00714D30, whose file writes the class table; the compiler makes this function with it.
+00718840	- void __fastcall CScriptConversation_dtor(CScriptConversation* conversation);
+00718840	- void operator delete(void*);
+00718840	- void* __fastcall CScriptConversation_scalar_deleting_destructor(CScriptConversation* conversation, int edx_unused, unsigned int flags)
+00718840	-     CScriptConversation_dtor(conversation);
+00718840	-     if (flags & 1)
+00718840	-         operator delete(conversation);
+00718840	-     return conversation;
+00718d90	- // NTCScriptedControl::CActionTalkedTo::GetActionName() -- the scripted action's name for logging: "CActionTalkedTo"
+00718d90	+ // NTCScriptedControl::CActionTalkedTo::GetActionName() const -- "CActionTalkedTo"
+00718d90	- // Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/71/CActionDoCreatureAction_GetActionName_00718d90.cpp: vtable slot 4 of NTCScriptedControl::CActionTalkedTo (the slot CActionDoCreatureAction::GetActionName occupies, Ego_r.pdb); the returned literal is the class name "CActionTalkedTo"
+00718d90	- class CCharString { public:
+00718d90	-     // real member ctor => this in ECX, (lit,-1) pushed, callee-cleaned.
+00718d90	-     CCharString(const char* lit, long len);
+00718d90	-     int dummy;
+00718d90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00718D90, 25 bytes.
+00718d90	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00718d90	+ // Callees: CCharString::CCharString 0x0099EBF0.
+00718d90	- struct CActionTalkedTo {
+00718d90	- CCharString NTCScriptedControl::CActionTalkedTo::GetActionName() const
+00718d90	+ CCharString CActionTalkedTo::GetActionName() const
+00718db0	- // CActionDoCreatureAction::GetActionName  @ 00718db0
+00718db0	- // Native __fastcall member: this in ECX (ignored), struct return via hidden
+00718db0	- // stack pointer, ret 4. Constructs CCharString(0x1265850, -1) into the slot.
+00718db0	+ // NTCScriptedControl::CActionDoCreatureAction::GetActionName() const -- "CActionDoCreatureAction"
+00718db0	+ // Leaf: ?GetActionName@CActionDoCreatureAction@NTCScriptedControl@@UBE?AVCCharString@@XZ
+00718db0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00718DB0, 25 bytes.
+00718db0	+ // Name: Ego_r.pdb and FableWin.pdb.
+00718db0	+ // Callees: CCharString::CCharString 0x0099EBF0.
+00718db0	- class CCharString { public:
+00718db0	-     char* buf;
+00718db0	-     CCharString(const char* s, long n);
+00718db0	-     CCharString(const CCharString&);   // forces return-in-memory ABI
+00718db0	- struct CActionDoCreatureAction {
+00718db0	-     int _pad;
+00718db0	-     CCharString GetActionName();
+00718db0	- CCharString CActionDoCreatureAction::GetActionName()
+00718db0	+ CCharString CActionDoCreatureAction::GetActionName() const
+007190c0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+007190c0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007190c0	- #pragma optimize("t", on)
+007190c0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+007190c0	- extern void __fastcall CActionTalkedTo_Destruct(void* action);
+007190c0	- void* __fastcall CActionTalkedTo_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+007190c0	-     ((CScriptThing*)(static_cast<unsigned char*>(action) + 20))->CScriptThing::~CScriptThing();
+007190c0	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 12))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+007190c0	-     CActionTalkedTo_Destruct(action);
+007190c0	-     if (flags & 1)
+007190c0	-         operator delete(action);
+007190c0	-     return action;
+007190c0	+ // NTCScriptedControl::CActionTalkedTo's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007190c0	+ // Leaf: ??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z
+007190c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007190C0, 48 bytes.
+007190c0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007190c0	+ // Unit: include-only row (Option S) of 0x00712DF0, whose file writes the class table; the compiler makes this function with it.
+007190f0	- #pragma optimize("t", on)
+007190f0	- // Naming (NF423, 2026-11-25): the member release 0x0048C5C0 now binds its PDB spelling ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ (FableWin.pdb name set; the self row's
+007190f0	- //   Leaf), called on the member through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?DestructMember_0048c5c0@@YIXPAX@Z. Object otherwise unchanged.
+007190f0	- extern void __fastcall CActionDoCreatureAction_Destruct(void* action);
+007190f0	- void* __fastcall CActionDoCreatureAction_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+007190f0	-     reinterpret_cast<CCountedPointer<CCreatureActionBase>*>(static_cast<unsigned char*>(action) + 20)->CCountedPointer<CCreatureActionBase>::~CCountedPointer();
+007190f0	-     CActionDoCreatureAction_Destruct(action);
+007190f0	-     if (flags & 1)
+007190f0	-         operator delete(action);
+007190f0	-     return action;
+007190f0	+ // NTCScriptedControl::CActionDoCreatureAction's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007190f0	+ // Leaf: ??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z
+007190f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007190F0, 40 bytes.
+007190f0	+ // Name: the compiler's own name for slot 0 of the class table; Ego_r.pdb and FableWin.pdb have the ??_E form.
+007190f0	+ // Unit: include-only row (Option S) of 0x00713140, whose file writes the class table; the compiler makes this function with it.
+00719150	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00719150	- #pragma optimize("t", on)
+00719150	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00719150	- extern void __fastcall CActionPickUpGenericBox_Destruct(void* action);
+00719150	- void* __fastcall CActionPickUpGenericBox_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+00719150	-     ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+00719150	-     CActionPickUpGenericBox_Destruct(action);
+00719150	-     if (flags & 1)
+00719150	-         operator delete(action);
+00719150	-     return action;
+00719150	+ // NTCScriptedControl::CActionPickUpGenericBox's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00719150	+ // Leaf: ??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z
+00719150	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00719150, 40 bytes.
+00719150	+ // Name: Ego_d.pdb.
+00719150	+ // Unit: include-only row (Option S) of 0x00713200, whose file writes the class table; the compiler makes this function with it.
+00719cb0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00719cb0	- // Leaf: ?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+00719cb0	- // B_SH_SORT_SKELMORPH (2026-12-22): the member is std::_List_base<CCountedPointer<CCreatureActionBase> >, so the call binds 0x0066A1C0 by its name. Bytes unchanged.
+00719cb0	- #pragma optimize("t", on)
+00719cb0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00719cb0	- typedef std::_List_base<CCountedPointer<CCreatureActionBase>, std::allocator<CCountedPointer<CCreatureActionBase> > > CActionListBase;   // ~_List_base 0x0066A1C0
+00719cb0	- extern void __fastcall CActionFireProjectileWeapon_Destruct(void* action);
+00719cb0	- void* __fastcall CActionFireProjectileWeapon_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+00719cb0	-     ((CActionListBase*)(static_cast<unsigned char*>(action) + 24))->~CActionListBase();
+00719cb0	-     ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+00719cb0	-     CActionFireProjectileWeapon_Destruct(action);
+00719cb0	-     if (flags & 1)
+00719cb0	-         operator delete(action);
+00719cb0	-     return action;
+00719cb0	+ // NTCScriptedControl::CActionFireProjectileWeapon's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00719cb0	+ // Leaf: ??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z
+00719cb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00719CB0, 48 bytes.
+00719cb0	+ // Name: Ego_r.pdb and Ego_d.pdb.
+00719cb0	+ // Unit: include-only row (Option S) of 0x00716790, whose file writes the class table; the compiler makes this function with it.
+0071a500	- // CActionOverheadTalkToThing::GetTypeAsString() -- returns "CActionOverheadTalkToThing" as a CCharString
+0071a500	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071A500, oracle length 25 bytes.
+0071a500	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+0071a500	- //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+0071a500	- //
+0071a500	- // Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "CActionOverheadTalkToThing" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+0071a500	- // A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+0071a500	- // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+0071a500	- // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is a class name, so this is that class's override of the virtual that returns the type as a string
+0071a500	- // (the same shape as the PDB-named CConsoleVariable::GetTypeAsString @ 0x00413700); the manifest's
+0071a500	- // `CActionDoCreatureAction::GetActionName` is the propagated family label and is NOT trusted.
+0071a500	+ // NTCScriptedControl::CActionOverheadTalkToThing::GetActionName() const -- "CActionOverheadTalkToThing"
+0071a500	+ // Leaf: ?GetActionName@CActionOverheadTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ
+0071a500	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0071A500, 25 bytes.
+0071a500	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0071a500	+ // Callees: CCharString::CCharString 0x0099EBF0.
+0071a500	- struct CActionOverheadTalkToThing_Methods {
+0071a500	-     CCharString GetTypeAsString();
+0071a500	- CCharString CActionOverheadTalkToThing_Methods::GetTypeAsString()
+0071a500	+ CCharString CActionOverheadTalkToThing::GetActionName() const
+0071a530	- struct CActionTalkBase {
+0071a530	-     void* vftable;
+0071a530	+ // NTCScriptedControl::CActionTalkBase's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+0071a530	+ // Leaf: ??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z
+0071a530	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0071A530, 30 bytes.
+0071a530	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0071a530	+ // Unit: include-only row (Option S) of 0x00717950, whose file writes the class table; the compiler makes this function with it.
+0071a530	- void __fastcall CActionTalkBase_dtor(CActionTalkBase* action);
+0071a530	- void operator delete(void*);
+0071a530	- void* __fastcall CActionTalkBase_scalar_deleting_destructor(CActionTalkBase* action, int edx_unused, unsigned int flags)
+0071a530	-     CActionTalkBase_dtor(action);
+0071a530	-     if (flags & 1)
+0071a530	-         operator delete(action);
+0071a530	-     return action;
+0071a550	- struct CActionTalkToThing {
+0071a550	-     void* vftable;
+0071a550	+ // NTCScriptedControl::CActionTalkToThing's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+0071a550	+ // Leaf: ??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+0071a550	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0071A550, 30 bytes.
+0071a550	+ // Name: Ego_d.pdb.
+0071a550	+ // Unit: include-only row (Option S) of 0x00717C50, whose file writes the class table; the compiler makes this function with it.
+0071a550	- void __fastcall CActionTalkToThing_dtor(CActionTalkToThing* action);
+0071a550	- void operator delete(void*);
+0071a550	- void* __fastcall CActionTalkToThing_scalar_deleting_destructor(CActionTalkToThing* action, int edx_unused, unsigned int flags)
+0071a550	-     CActionTalkToThing_dtor(action);
+0071a550	-     if (flags & 1)
+0071a550	-         operator delete(action);
+0071a550	-     return action;
+0071a5a0	- struct CActionOverheadTalkToThing {
+0071a5a0	-     void* vftable;
+0071a5a0	+ // NTCScriptedControl::CActionOverheadTalkToThing's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+0071a5a0	+ // Leaf: ??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+0071a5a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0071A5A0, 30 bytes.
+0071a5a0	+ // Name: Ego_d.pdb.
+0071a5a0	+ // Unit: include-only row (Option S) of 0x00717BC0, whose file writes the class table; the compiler makes this function with it.
+0071a5a0	- void __fastcall CActionOverheadTalkToThing_dtor(CActionOverheadTalkToThing* action);
+0071a5a0	- void operator delete(void*);
+0071a5a0	- void* __fastcall CActionOverheadTalkToThing_scalar_deleting_destructor(CActionOverheadTalkToThing* action, int edx_unused, unsigned int flags)
+0071a5a0	-     CActionOverheadTalkToThing_dtor(action);
+0071a5a0	-     if (flags & 1)
+0071a5a0	-         operator delete(action);
+0071a5a0	-     return action;
+007e7280	- inline CTCScriptedControl::CActionBase::~CActionBase() { }
+007e7e40	- // NTCScriptedControl::CActionMoveTo::`scalar deleting destructor' @ 0x007E7E40 (retail, 48 bytes) -- a scalar deleting destructor body (`??_G`, flags in the
+007e7e40	- // stack slot, __thiscall shape modelled as __fastcall with a dead edx): destroys the members last-to-first,
+007e7e40	- // +0x38 CScriptThing (~ @ 0x004AA840), +0x24 CScriptThing (~ @ 0x004AA840), then the base CBaseClassNonCopyable (~ @ 0x0099A300), and frees the block with operator delete
+007e7e40	- // (MSVCR71 thunk 0x00BFE9BC) when flags & 1. Each callee is declared under its own identity (vtable RTTI /
+007e7e40	- // retail labels); the class itself is not attributed, so it is named by address.
+007e7e40	- // Engine headers for the callee classes (PDB data layouts, renamed out of the way): the local declarations
+007e7e40	- // below carry the retail identities the relocations bind.
+007e7e40	- #define CScriptThing CScriptThingPdb
+007e7e40	- #pragma optimize("t", on)
+007e7e40	- struct CBaseClassNonCopyable {              // vtable 0x0129A7C4 (.?AVCBaseClassNonCopyable@@); ctor 0x0099A2F0
+007e7e40	-     void* _vptr;
+007e7e40	-     ~CBaseClassNonCopyable();               // 0x0099A300 (re-points to the CBaseClass vtable)
+007e7e40	- class CScriptThing { public:                       // vtable 0x01238C8C (.?AVCScriptThing@@)
+007e7e40	- void __cdecl operator delete(void* block);  // MSVCR71 import thunk 0x00BFE9BC
+007e7e40	+ // NTCScriptedControl::CActionMoveTo's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007e7e40	+ // Leaf: ??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z
+007e7e40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E7E40, 48 bytes.
+007e7e40	+ // Name: Ego_r.pdb and Ego_d.pdb.
+007e7e40	+ // Unit: include-only row (Option S) of 0x007E71D0, whose file writes the class table; the compiler makes this function with it.
+007e7e40	- #pragma pack(push, 1)
+007e7e40	- struct CObject_007e7e40 : CBaseClassNonCopyable {
+007e7e40	-     unsigned char _pad24[0x20];
+007e7e40	-     CScriptThing Member24;                      // +0x24
+007e7e40	-     unsigned char _pad38[0x10];
+007e7e40	-     CScriptThing Member38;                      // +0x38
+007e7e40	- #pragma pack(pop)
+007e7e40	- void* __fastcall CActionMoveTo_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+007e7e40	-     CObject_007e7e40* object = static_cast<CObject_007e7e40*>(action);
+007e7e40	-     object->Member38.CScriptThing::~CScriptThing();
+007e7e40	-     object->Member24.CScriptThing::~CScriptThing();
+007e7e40	-     object->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+007e7e40	-     if (flags & 1)
+007e7e40	-         operator delete(object);
+007e7e40	-     return action;
+009034f0	- // NTCScriptedControl::CActionPlayAnimation::CActionPlayAnimation(const CCharString&, bool, bool, long, bool, long, bool, bool, bool, bool, bool) -- scripted "play animation" action
+009034f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009034F0, length 117 bytes (`ret 2Ch`).
+009034f0	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString::CCharString(const CCharString&) @ 0x0099EC30 (out of line,
+009034f0	- // so CCharString is modelled locally). Vtable 0x0128D6F4 = NTCScriptedControl::CActionPlayAnimation
+009034f0	- // (rtti-vtables.tsv).
+009034f0	- //
+009034f0	- // Shape: the landed scripted-action shape (0x00716790): a `__declspec(novtable)` CActionBase intermediate whose
+009034f0	- // init list zeroes PTCScript (+0x04), Activated (+0x08), Terminated (+0x09) from one `xor eax,eax`, the
+009034f0	- // derived PlayedAnim (+0x0c) zeroed with them before the vtable store, the Animation string copy-constructed
+009034f0	- // after it, then the ten scalar arguments stored in member order (VC interleaves the loads). The argument
+009034f0	- // order differs from the member order: UsePhysics (+0x1d) is the 8th scalar argument (PDB member names).
+009034f0	- // Leaf: ??0CActionPlayAnimation
+009034f0	- class CCharString { public:
+009034f0	-     void* m_pData;
+009034f0	-     CCharString(const CCharString& other);      // 0x0099EC30
+009034f0	- class CBaseClassNonCopyable {
+009034f0	-     CBaseClassNonCopyable();                                    // 0x0099A2F0
+009034f0	+ // NTCScriptedControl::CActionPlayAnimation::CActionPlayAnimation(animation, stay_on_last_frame, looping, num_loops, use_movement, priority, ...) -- a scripted action that plays an animation: the arguments, not played yet
+009034f0	+ // Leaf: ??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z
+009034f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009034F0, 117 bytes.
+009034f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009034f0	+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CCharString::CCharString 0x0099EC30.
+009034f0	+ // Class table: 0x0128D6F4.
+009034f0	+ // Unit: the file also has 0x00905070, as in Fable.exe.
+009034f0	- struct __declspec(novtable) CActionBase : CBaseClassNonCopyable {   // abstract: its own vtable store is dead
+009034f0	-     void* PTCScript;                            // +0x04 CTCScriptedControl*
+009034f0	-     bool  Activated;                            // +0x08
+009034f0	-     bool  Terminated;                           // +0x09
+009034f0	-     CActionBase() : CBaseClassNonCopyable(), PTCScript(0), Activated(false), Terminated(false) { }
+009034f0	- struct CActionPlayAnimation : CActionBase {     // vtable 0x0128D6F4
+009034f0	-     bool        PlayedAnim;                     // +0x0c
+009034f0	-     CCharString Animation;                      // +0x10
+009034f0	-     bool        StayOnLastFrame;                // +0x14
+009034f0	-     bool        Looping;                        // +0x15
+009034f0	-     long        NumLoops;                       // +0x18
+009034f0	-     bool        UseMovement;                    // +0x1c
+009034f0	-     bool        UsePhysics;                     // +0x1d
+009034f0	-     long        Priority;                       // +0x20
+009034f0	-     bool        AddAsQueuedAction;              // +0x24
+009034f0	-     bool        WaitForAnimationToFinish;       // +0x25
+009034f0	-     bool        AnimMayNeedCameraPositionUpdatedInSpeakAndWait;   // +0x26
+009034f0	-     bool        AllowLooking;                   // +0x27
+009034f0	-     CActionPlayAnimation(const CCharString& animation, bool stayOnLastFrame, bool looping, long numLoops,
+009034f0	-                          bool useMovement, long priority, bool addAsQueuedAction, bool waitForAnimationToFinish,
+009034f0	-                          bool usePhysics, bool animMayNeedCameraPositionUpdated, bool allowLooking);
+009034f0	- CActionPlayAnimation::CActionPlayAnimation(const CCharString& animation, bool stayOnLastFrame, bool looping,
+009034f0	-                                            long numLoops, bool useMovement, long priority, bool addAsQueuedAction,
+009034f0	-                                            bool waitForAnimationToFinish, bool usePhysics,
+009034f0	-                                            bool animMayNeedCameraPositionUpdated, bool allowLooking)
+009034f0	-     : CActionBase()
+009034f0	-     , PlayedAnim(false)
+009034f0	+ CActionPlayAnimation::CActionPlayAnimation(const CCharString& animation, bool stay_on_last_frame, bool looping, long num_loops,
+009034f0	+                                            bool use_movement, long priority, bool add_as_queued_action, bool wait_for_animation_to_finish,
+009034f0	+                                            bool use_physics, bool anim_may_need_camera_position_updated, bool allow_looking)
+009034f0	+     : PlayedAnim(false)
+009034f0	-     , StayOnLastFrame(stayOnLastFrame)
+009034f0	+     , StayOnLastFrame(stay_on_last_frame)
+009034f0	-     , NumLoops(numLoops)
+009034f0	-     , UseMovement(useMovement)
+009034f0	-     , UsePhysics(usePhysics)
+009034f0	+     , NumLoops(num_loops)
+009034f0	+     , UseMovement(use_movement)
+009034f0	+     , UsePhysics(use_physics)
+009034f0	-     , AddAsQueuedAction(addAsQueuedAction)
+009034f0	-     , WaitForAnimationToFinish(waitForAnimationToFinish)
+009034f0	-     , AnimMayNeedCameraPositionUpdatedInSpeakAndWait(animMayNeedCameraPositionUpdated)
+009034f0	-     , AllowLooking(allowLooking)
+009034f0	+     , AddAsQueuedAction(add_as_queued_action)
+009034f0	+     , WaitForAnimationToFinish(wait_for_animation_to_finish)
+009034f0	+     , AnimMayNeedCameraPositionUpdatedInSpeakAndWait(anim_may_need_camera_position_updated)
+009034f0	+     , AllowLooking(allow_looking)
+00903590	- // NTCScriptedControl::CActionPlayCombatAnimation::CActionPlayCombatAnimation(const CCharString& animation, bool a, bool b, bool c, bool d, bool e) -- constructor: CBase(), the common action members zeroed, flag a at +0xd, own vtable, CCharString copy at +0x10, four flags at +0x14..+0x17
+00903590	- // Leaf: ??0CActionPlayCombatAnimation@
+00903590	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00903590, length 96 bytes.
+00903590	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+00903590	- // Vtable 0x0128D728 = NTCScriptedControl::CActionPlayCombatAnimation (rtti-vtables.tsv). Shape:
+00903590	- // base constructor; the zero stores (+4 dword, +8/+9/+0xc bytes) share eax; the second argument
+00903590	- // (a byte) is stored at +0xd and the vtable store sinks to just before the string copy constructor
+00903590	- // (ecx = &m_animation, the source reference pushed); the last four byte arguments are loaded and
+00903590	- // stored in declaration order (ret 0x18 = six arguments).
+00903590	- class CCharString { public:                         // the string copy runs out of line (0x0099EC30), so the copy constructor is declared only
+00903590	-     void* m_pData;
+00903590	-     CCharString(const CCharString& other);  // 0x0099EC30
+00903590	+ // NTCScriptedControl::CActionPlayCombatAnimation::CActionPlayCombatAnimation(animation, use_physics, add_as_queued_action, ...) -- a scripted action that plays a combat animation: the arguments, not played yet
+00903590	+ // Leaf: ??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z
+00903590	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00903590, 82 bytes.
+00903590	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00903590	+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CCharString::CCharString 0x0099EC30.
+00903590	+ // Class table: 0x0128D728.
+00903590	+ // Unit: the file also has 0x009050A0, as in Fable.exe.
+00903590	- class CBaseClassNonCopyable {
+00903590	-     CBaseClassNonCopyable();                                // 0x0099A2F0
+00903590	- struct __declspec(novtable) CAction : CBaseClassNonCopyable {   // NTCScriptedControl::CAction: abstract, its own vtable store is dead
+00903590	-     CThing* m_pThing;                       // +0x04
+00903590	-     bool    m_active;                       // +0x08
+00903590	-     bool    m_finished;                     // +0x09
+00903590	-     CAction() : CBaseClassNonCopyable(), m_pThing(0), m_active(false), m_finished(false) { }
+00903590	- struct CActionPlayCombatAnimation : CAction { // vtable 0x0128D728
+00903590	-     bool        m_playing;                  // +0x0c
+00903590	-     bool        m_loop;                     // +0x0d
+00903590	-     CCharString m_animation;                // +0x10
+00903590	-     bool        m_interruptible;            // +0x14
+00903590	-     bool        m_blendIn;                  // +0x15
+00903590	-     bool        m_blendOut;                 // +0x16
+00903590	-     bool        m_holdLastFrame;            // +0x17
+00903590	-     CActionPlayCombatAnimation(const CCharString& animation, bool loop, bool interruptible, bool blendIn, bool blendOut, bool holdLastFrame);
+00903590	- CActionPlayCombatAnimation::CActionPlayCombatAnimation(const CCharString& animation, bool loop, bool interruptible, bool blendIn, bool blendOut, bool holdLastFrame)
+00903590	-     : CAction()
+00903590	-     , m_playing(false)
+00903590	-     , m_loop(loop)
+00903590	-     , m_animation(animation)
+00903590	-     , m_interruptible(interruptible)
+00903590	-     , m_blendIn(blendIn)
+00903590	-     , m_blendOut(blendOut)
+00903590	-     , m_holdLastFrame(holdLastFrame)
+00903590	+ CActionPlayCombatAnimation::CActionPlayCombatAnimation(const CCharString& animation, bool use_physics, bool add_as_queued_action,
+00903590	+                                                        bool wait_for_animation_to_finish, bool anim_may_need_camera_position_updated,
+00903590	+                                                        bool allow_looking)
+00903590	+     : PlayedAnim(false)
+00903590	+     , UsePhysics(use_physics)
+00903590	+     , Animation(animation)
+00903590	+     , AddAsQueuedAction(add_as_queued_action)
+00903590	+     , WaitForAnimationToFinish(wait_for_animation_to_finish)
+00903590	+     , AnimMayNeedCameraPositionUpdatedInSpeakAndWait(anim_may_need_camera_position_updated)
+00903590	+     , AllowLooking(allow_looking)
+00903610	- // NTCScriptedControl::CActionWait::CActionWait(long) -- inlined CActionBase part (no script, not activated, not terminated), a zero update counter, own vtable, then the frame count to wait
+00903610	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00903610, length 41 bytes.
+00903610	- // Leaf: ??0CActionWait
+00903610	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0.
+00903610	- // Identity: the stored vtable 0x0128D760 is NTCScriptedControl::CActionWait (rtti-vtables.tsv; its slot 4
+00903610	- // is 0x00903640, right after this body); the manifest label "CPSCSpline::CPSCSpline" is propagated.
+00903610	- // Layout (Ego_r.pdb): CActionBase {PTCScript +4, Activated +8, Terminated +9}, CActionWait
+00903610	- // {NoFramesToWait +0xc, UpdateCounter +0x10}; the CActionBase constructor is inline (its vtable store is
+00903610	- // dead), as in the landed sibling CActionWaitForThingToFinishPerformingTasks (0x00905130).
+00903610	- // Shape: the argument is loaded first, the zero stores (base members, then UpdateCounter) precede the
+00903610	- // vtable store, the argument store follows it.
+00903610	- class CBaseClassNonCopyable {
+00903610	-     CBaseClassNonCopyable();                                // 0x0099A2F0
+00903610	+ // NTCScriptedControl::CActionWait::CActionWait(long frames) -- a scripted action that waits: the number of frames and a counter at 0
+00903610	+ // Leaf: ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+00903610	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00903610, 41 bytes.
+00903610	+ // Name: FableWin.pdb and Ego_d.pdb.
+00903610	+ // Unit: include-only row (Option S) of 0x00903710, whose file has this constructor in the class, as FableWin.pdb has it in script_resource_object_scripted_thing.obj
+00903610	+ //   (number 31).
+00903610	- struct CActionBase : CBaseClassNonCopyable {
+00903610	-     CTCScriptedControl* PTCScript;          // +0x04
+00903610	-     bool                Activated;          // +0x08
+00903610	-     bool                Terminated;         // +0x09
+00903610	-     CActionBase() : PTCScript(0), Activated(false), Terminated(false) { }
+00903610	- struct CActionWait : CActionBase {          // vtable 0x0128D760
+00903610	-     long NoFramesToWait;                    // +0x0c
+00903610	-     long UpdateCounter;                     // +0x10
+00903610	-     CActionWait(long noFramesToWait);
+00903610	- CActionWait::CActionWait(long noFramesToWait)
+00903610	-     : NoFramesToWait(noFramesToWait)
+00903610	-     , UpdateCounter(0)
+00903660	- // NTCScriptedControl::CActionStopScripting::CActionStopScripting() -- the inlined CTCScriptedControl::CActionBase constructor (CBase root + three zeroed members) with only the derived vtable stored
+00903660	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00903660, length 32 bytes.
+00903660	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x0128D788 (NTCScriptedControl::CActionStopScripting, rtti-vtables.tsv).
+00903660	- // Manifest label "CGameJoystickManager::CGameJoystickManager" is propagated; the vtable names the class.
+00903660	- // Shape: same stores as CActionBase::CActionBase (0x00711FA0) but a different vtable: the base constructor is inline here and
+00903660	- // its own vtable store is dead (overwritten by the derived one), so only the derived store survives.
+00903660	- // Leaf: ??0CActionStopScripting
+00903660	- class CBaseClassNonCopyable {
+00903660	-     CBaseClassNonCopyable();                                        // 0x0099A2F0
+00903660	+ // NTCScriptedControl::CActionStopScripting::CActionStopScripting() -- a scripted action without members of its own
+00903660	+ // Leaf: ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+00903660	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00903660, 29 bytes.
+00903660	+ // Name: FableWin.pdb and Ego_d.pdb.
+00903660	+ // Unit: include-only row (Option S) of 0x00903710, whose file has this constructor in the class, as FableWin.pdb has it in script_resource_object_scripted_thing.obj
+00903660	+ //   (number 10).
+00903660	- class CActionBase : public CBaseClassNonCopyable { public:
+00903660	-     long m_actionState;                             // +0x04
+00903660	-     bool m_started;                                 // +0x08
+00903660	-     bool m_finished;                                // +0x09
+00903660	-     CActionBase() : m_actionState(0), m_started(false), m_finished(false) {}
+00903660	- struct CActionStopScripting : CTCScriptedControl::CActionBase {
+00903660	-     CActionStopScripting();
+00903660	- CActionStopScripting::CActionStopScripting()
+009036a0	- // NTCScriptedControl::CActionDropGenericBox::CActionDropGenericBox() -- default constructor.
+009036a0	- // Leaf: ??0CActionDropGenericBox@
+009036a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009036A0, length 39 bytes.
+009036a0	- // Manifest label "CAIStateGroup_GazeAtHome" is propagated; the vtable stored, 0x0128D7BC, is
+009036a0	- // NTCScriptedControl::CActionDropGenericBox (rtti-vtables.tsv). Callee: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0.
+009036a0	- //
+009036a0	- // Shape: base ctor, then the initialiser list in declaration order: a null pointer at +4, three false
+009036a0	- // flags at +8/+9/+0x10 and a -1 index at +0xc; the retail scheduler shares one zero register for the
+009036a0	- // four zero stores and sinks the vtable store below them (the -1 store follows it). Member names are
+009036a0	- // descriptive (no PDB header for this scripted-control action).
+009036a0	+ // NTCScriptedControl::CActionDropGenericBox::CActionDropGenericBox() -- a scripted action: no action id (-1), nothing plugged in
+009036a0	+ // Leaf: ??0CActionDropGenericBox@NTCScriptedControl@@QAE@XZ
+009036a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009036A0, 39 bytes.
+009036a0	+ // Name: FableWin.pdb and Ego_d.pdb.
+009036a0	+ // Unit: include-only row (Option S) of 0x00903710, whose file has this constructor in the class, as FableWin.pdb has it in script_resource_object_scripted_thing.obj
+009036a0	+ //   (number 65).
+009036a0	- class CBaseClassNonCopyable {
+009036a0	-     CBaseClassNonCopyable();                                    // 0x0099A2F0
+009036a0	- struct CActionDropGenericBox : CBaseClassNonCopyable {
+009036a0	-     CThing* m_pBox;                             // +0x04
+009036a0	-     bool m_dropped;                             // +0x08
+009036a0	-     bool m_started;                             // +0x09
+009036a0	-     long m_frame;                               // +0x0c = -1
+009036a0	-     bool m_finished;                            // +0x10
+009036a0	-     CActionDropGenericBox();
+009036a0	- CActionDropGenericBox::CActionDropGenericBox()
+009036a0	-     : CBaseClassNonCopyable()
+009036a0	-     , m_pBox(0)
+009036a0	-     , m_dropped(false)
+009036a0	-     , m_started(false)
+009036a0	-     , m_frame(-1)
+009036a0	-     , m_finished(false)
+00903710	-     CTCScriptedControl* ptc_script_control; PThing->GetTC(&ptc_script_control); ptc_script_control->SetLocked(*this, priority);
+00903710	+     CTCScriptedControl* ptc_script_control; PThing->GetTC(TCI_SCRIPTED_CONTROL, &ptc_script_control); ptc_script_control->SetLocked(*this, priority);
+00903710	-     if (PThing->GetTC(&modes)) {
+00903710	+     if (PThing->GetTC(TCI_ENTITY_MODE_MANAGER, &modes)) {
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-             PThing->GetTC(&control);
+00903710	+             PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-                 PThing->GetTC(&control);
+00903710	+                 PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-             PThing->GetTC(&control);
+00903710	+             PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-         PThing->GetTC(&control);
+00903710	+         PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-             me->GetTC(&control);
+00903710	+             me->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-             me->GetTC(&control);
+00903710	+             me->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00903710	-             me->GetTC(&control);
+00903710	+             me->GetTC(TCI_SCRIPTED_CONTROL, &control);
+00905070	- #pragma optimize("t", on)
+00905070	- class CCharString { public:
+00905070	-     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+00905070	- extern void __fastcall CActionPlayAnimation_Destruct(void* action);
+00905070	- void* __fastcall CActionPlayAnimation_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+00905070	-     ((CCharString*)(static_cast<unsigned char*>(action) + 16))->~CCharString();
+00905070	-     CActionPlayAnimation_Destruct(action);
+00905070	-     if (flags & 1)
+00905070	-         operator delete(action);
+00905070	-     return action;
+00905070	+ // NTCScriptedControl::CActionPlayAnimation's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00905070	+ // Leaf: ??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z
+00905070	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00905070, 40 bytes.
+00905070	+ // Name: Ego_d.pdb.
+00905070	+ // Unit: include-only row (Option S) of 0x009034F0, whose file writes the class table; the compiler makes this function with it.
+009050a0	- #pragma optimize("t", on)
+009050a0	- class CCharString { public:
+009050a0	-     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+009050a0	- extern void __fastcall CActionPlayCombatAnimation_Destruct(void* action);
+009050a0	- void* __fastcall CActionPlayCombatAnimation_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+009050a0	-     ((CCharString*)(static_cast<unsigned char*>(action) + 16))->~CCharString();
+009050a0	-     CActionPlayCombatAnimation_Destruct(action);
+009050a0	-     if (flags & 1)
+009050a0	-         operator delete(action);
+009050a0	-     return action;
+009050a0	+ // NTCScriptedControl::CActionPlayCombatAnimation's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+009050a0	+ // Leaf: ??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z
+009050a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009050A0, 40 bytes.
+009050a0	+ // Name: FableWin.pdb and Ego_d.pdb.
+009050a0	+ // Unit: include-only row (Option S) of 0x00903590, whose file writes the class table; the compiler makes this function with it.
+009050d0	- struct CActionWait {
+009050d0	-     void* vftable;
+009050d0	+ // NTCScriptedControl::CActionWait's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+009050d0	+ // Leaf: ??_GCActionWait@NTCScriptedControl@@UAEPAXI@Z
+009050d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009050D0, 30 bytes.
+009050d0	+ // Name: FableWin.pdb and Ego_d.pdb.
+009050d0	+ // Unit: include-only row (Option S) of 0x00903710, whose file writes the class table; the compiler makes this function with it.
+009050d0	- void __fastcall CActionWait_dtor(CActionWait* action);
+009050d0	- void operator delete(void*);
+009050d0	- void* __fastcall CActionWait_scalar_deleting_destructor(CActionWait* action, int edx_unused, unsigned int flags)
+009050d0	-     CActionWait_dtor(action);
+009050d0	-     if (flags & 1)
+009050d0	-         operator delete(action);
+009050d0	-     return action;
+009050f0	- struct CActionStopScripting {
+009050f0	-     void* vftable;
+009050f0	+ // NTCScriptedControl::CActionStopScripting's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+009050f0	+ // Leaf: ??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z
+009050f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009050F0, 30 bytes.
+009050f0	+ // Name: Ego_d.pdb.
+009050f0	+ // Unit: include-only row (Option S) of 0x00903710, whose file writes the class table; the compiler makes this function with it.
+009050f0	- void __fastcall CActionStopScripting_dtor(CActionStopScripting* action);
+009050f0	- void operator delete(void*);
+009050f0	- void* __fastcall CActionStopScripting_scalar_deleting_destructor(CActionStopScripting* action, int edx_unused, unsigned int flags)
+009050f0	-     CActionStopScripting_dtor(action);
+009050f0	-     if (flags & 1)
+009050f0	-         operator delete(action);
+009050f0	-     return action;
+00905110	- struct CActionDropGenericBox {
+00905110	-     void* vftable;
+00905110	+ // NTCScriptedControl::CActionDropGenericBox's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00905110	+ // Leaf: ??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z
+00905110	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00905110, 30 bytes.
+00905110	+ // Name: FableWin.pdb and Ego_d.pdb.
+00905110	+ // Unit: include-only row (Option S) of 0x00903710, whose file writes the class table; the compiler makes this function with it.
+00905110	- void __fastcall CActionDropGenericBox_dtor(CActionDropGenericBox* action);
+00905110	- void operator delete(void*);
+00905110	- void* __fastcall CActionDropGenericBox_scalar_deleting_destructor(CActionDropGenericBox* action, int edx_unused, unsigned int flags)
+00905110	-     CActionDropGenericBox_dtor(action);
+00905110	-     if (flags & 1)
+00905110	-         operator delete(action);
+00905110	-     return action;
+00905130	- // NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks::CActionWaitForThingToFinishPerformingTasks(const CScriptThing& thing) -- inlined CActionBase constructor, then the thing member (+0xc) built in place from the script-thing manager
+00905130	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00905130, length 48 bytes.
+00905130	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CScriptThing-returning helper @ 0x004C7E50 (`this` = the argument thing, hidden result =
+00905130	- // &m_thing; it forwards to CGameScriptThingManager::CreateScriptThing @ 0x00704860). Vtable 0x0128D7F0 (rtti-vtables.tsv).
+00905130	- // Manifest label "CGameJoystickManager::CGameJoystickManager" is propagated; the vtable names the class.
+00905130	- // Shape: the three base members are zeroed before the vtable store (inline base constructor, dead base vtable store), the
+00905130	- // member object is constructed after it through the hidden result pointer (`lea eax,[esi+0Ch] ; push eax`).
+00905130	- // Leaf: ??0CActionWaitForThingToFinishPerformingTasks
+00905130	- class CBaseClassNonCopyable {
+00905130	-     CBaseClassNonCopyable();                                        // 0x0099A2F0
+00905130	+ // NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks::CActionWaitForThingToFinishPerformingTasks(CThing& target) -- a scripted action: the script thing of the target
+00905130	+ // Leaf: ??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@AAVCThing@@@Z
+00905130	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00905130, 44 bytes.
+00905130	+ // Name: FableWin.pdb and Ego_d.pdb.
+00905130	+ // Unit: include-only row (Option S) of 0x00903710, whose file has this constructor in the class, as FableWin.pdb has it in script_resource_object_scripted_thing.obj
+00905130	+ //   (number 37).
+00905130	- class CScriptThing { public:
+00905130	-     void* m_pVtable;                                // +0 (CScriptThing is polymorphic, 0xc bytes)
+00905130	-     void* m_pImpData;                               // +4 CCountedPointer<CScriptThing>::Data
+00905130	-     void* m_pImpInfo;                               // +8 CCountedPointer<CScriptThing>::Info
+00905130	-     CScriptThing(const CScriptThing& other);        // out of line (not emitted here)
+00905130	- class CActionBase : public CBaseClassNonCopyable { public:
+00905130	-     long m_actionState;                             // +0x04
+00905130	-     bool m_started;                                 // +0x08
+00905130	-     bool m_finished;                                // +0x09
+00905130	-     CActionBase() : m_actionState(0), m_started(false), m_finished(false) {}
+00905130	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00905130	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00905130	- //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?MakeScriptThing@CScriptThing@@QBE?AV1@XZ)
+00905130	- class CThing { public: CScriptThing GetScriptThing() const; };
+00905130	- struct CActionWaitForThingToFinishPerformingTasks : CTCScriptedControl::CActionBase {
+00905130	-     CScriptThing m_thing;                           // +0x0c
+00905130	-     CActionWaitForThingToFinishPerformingTasks(const CScriptThing& thing);
+00905130	- CActionWaitForThingToFinishPerformingTasks::CActionWaitForThingToFinishPerformingTasks(const CScriptThing& thing)
+00905130	-     : m_thing(reinterpret_cast<const CThing*>(&(thing))->GetScriptThing())
+00905180	- // NTCScriptedControl::CActionFollowCreature::CActionFollowCreature(CThing* creature, long distance, bool run) -- constructor: CBase(), the common action members zeroed, own vtable, CScriptThing at +0xc from creature->GetScriptThing(), then the follow parameters
+00905180	- // Leaf: ??0CActionFollowCreature@
+00905180	- // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+00905180	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00905180, length 80 bytes.
+00905180	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CThing::GetScriptThing @ 0x004C7E50 (by-value CScriptThing
+00905180	- // through the hidden result pointer, constructed straight into the member at +0xc).
+00905180	- // Vtable 0x0128D838 = NTCScriptedControl::CActionFollowCreature (rtti-vtables.tsv). Shape: the
+00905180	- // base constructor, then the action's own init list in declaration order: a null pointer at +4
+00905180	- // and two false flags at +8/+9 share one zero register (ebx) and the vtable store sinks below them
+00905180	- // to just before the GetScriptThing call; the remaining zeroed members (+0x18, +0x1c, +0x24, +0x27)
+00905180	- // use the same register and the two arguments land at +0x20 and +0x25 (ret 0xc).
+00905180	+ // NTCScriptedControl::CActionFollowCreature::CActionFollowCreature(CThing& target, float follow_range, bool avoid_dynamic_obstacles) -- a scripted action: the script thing of the target, the range, no old physics, not sneaking and not running
+00905180	+ // Leaf: ??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z
+00905180	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00905180, 72 bytes.
+00905180	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00905180	+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CThing::GetScriptThing 0x004C7E50.
+00905180	+ // Class table: 0x0128D838.
+00905180	+ // Unit: the file also has 0x009054A0, as in Fable.exe.
+00905180	- class CBaseClassNonCopyable {
+00905180	-     CBaseClassNonCopyable();                                // 0x0099A2F0
+00905180	- struct __declspec(novtable) CAction : CBaseClassNonCopyable {   // NTCScriptedControl::CAction: abstract, its own vtable store is dead
+00905180	-     CThing* m_pThing;                       // +0x04
+00905180	-     bool    m_active;                       // +0x08
+00905180	-     bool    m_finished;                     // +0x09
+00905180	-     CAction() : CBaseClassNonCopyable(), m_pThing(0), m_active(false), m_finished(false) { }
+00905180	- struct CActionFollowCreature : CAction {      // vtable 0x0128D838
+00905180	-     CScriptThing m_creature;                // +0x0c
+00905180	-     long         m_frameCount;              // +0x18
+00905180	-     bool         m_arrived;                 // +0x1c
+00905180	-     long         m_distance;                // +0x20
+00905180	-     bool         m_moving;                  // +0x24
+00905180	-     bool         m_run;                     // +0x25
+00905180	-     bool         m_unused26;                // +0x26 (left uninitialised by retail)
+00905180	-     bool         m_lost;                    // +0x27
+00905180	-     CActionFollowCreature(CThing* creature, long distance, bool run);
+00905180	- CActionFollowCreature::CActionFollowCreature(CThing* creature, long distance, bool run)
+00905180	-     : CAction()
+00905180	-     , m_creature(creature->GetScriptThing())
+00905180	-     , m_frameCount(0)
+00905180	-     , m_arrived(false)
+00905180	-     , m_distance(distance)
+00905180	-     , m_moving(false)
+00905180	-     , m_run(run)
+00905180	-     , m_lost(false)
+00905180	+ CActionFollowCreature::CActionFollowCreature(CThing& target, float follow_range, bool avoid_dynamic_obstacles)
+00905180	+     : PTargetThing(target.GetScriptThing())
+00905180	+     , PTCOldPhysics(0)
+00905180	+     , Sneaking(false)
+00905180	+     , FollowRange(follow_range)
+00905180	+     , AddedStealthTC(false)
+00905180	+     , AvoidDynamicObstacles(avoid_dynamic_obstacles)
+00905180	+     , Running(false)
+00905470	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00905470	- #pragma optimize("t", on)
+00905470	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00905470	- extern void __fastcall CActionWaitForThingToFinishPerformingTasks_Destruct(void* action);
+00905470	- void* __fastcall CActionWaitForThingToFinishPerformingTasks_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+00905470	-     ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+00905470	-     CActionWaitForThingToFinishPerformingTasks_Destruct(action);
+00905470	-     if (flags & 1)
+00905470	-         operator delete(action);
+00905470	-     return action;
+00905470	+ // NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00905470	+ // Leaf: ??_GCActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z
+00905470	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00905470, 40 bytes.
+00905470	+ // Name: FableWin.pdb and Ego_d.pdb.
+00905470	+ // Unit: include-only row (Option S) of 0x00903710, whose file writes the class table; the compiler makes this function with it.
+009054a0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+009054a0	- #pragma optimize("t", on)
+009054a0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+009054a0	- extern void __fastcall CActionFollowCreature_Destruct(void* action);
+009054a0	- void* __fastcall CActionFollowCreature_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+009054a0	-     ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+009054a0	-     CActionFollowCreature_Destruct(action);
+009054a0	-     if (flags & 1)
+009054a0	-         operator delete(action);
+009054a0	-     return action;
+009054a0	+ // NTCScriptedControl::CActionFollowCreature's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+009054a0	+ // Leaf: ??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z
+009054a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009054A0, 40 bytes.
+009054a0	+ // Name: Ego_d.pdb.
+009054a0	+ // Unit: include-only row (Option S) of 0x00905180, whose file writes the class table; the compiler makes this function with it.
+009054d0	- class CScriptGameResourceObjectScriptedThing { public:
+009054d0	-     void* vftable;
+009054d0	+ // CScriptGameResourceObjectScriptedThing's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+009054d0	+ // Leaf: ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z
+009054d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009054D0, 30 bytes.
+009054d0	+ // Name: the compiler's own name for slot 0 of the class table; Ego_r.pdb and FableWin.pdb have the ??_E form.
+009054d0	+ // Unit: include-only row (Option S) of 0x00903710, whose file writes the class table; the compiler makes this function with it.
+009054d0	- void __fastcall CScriptGameResourceObjectScriptedThing_dtor(CScriptGameResourceObjectScriptedThing* thing);
+009054d0	- void operator delete(void*);
+009054d0	- void* __fastcall CScriptGameResourceObjectScriptedThing_scalar_deleting_destructor(CScriptGameResourceObjectScriptedThing* thing, int edx_unused, unsigned int flags)
+009054d0	-     CScriptGameResourceObjectScriptedThing_dtor(thing);
+009054d0	-     if (flags & 1)
+009054d0	-         operator delete(thing);
+009054d0	-     return thing;
+0099a300	+ // CBaseClassNonCopyable::~CBaseClassNonCopyable() -- the class table of CBaseClass back in place, and nothing else
+0099a300	- CBaseClass::~CBaseClass()
+0099a300	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0099A300, 7 bytes.
+0099a300	+ // Name: Ego_r.pdb (0x00B01F50).
+0099a300	+ // Class table: 0x01231710 (CBaseClass); the store of the class's own table is dropped by the compiler, because that of the base class follows.
+0099a300	- inline CTCScriptedControl::CActionBase::~CActionBase() { }
+0099a300	- NTCScriptedControl::CActionDropGenericBox::~CActionDropGenericBox() { }
+0099a300	- NTCScriptedControl::CActionTurnToFacePosition::~CActionTurnToFacePosition() { }
+CTCScriptedControl.h	(header) see README
+NTCScriptedControl_CActionDoCreatureAction.h	(header) see README
+NTCScriptedControl_CActionDropGenericBox.h	(header) see README
+NTCScriptedControl_CActionPlayAnimation.h	(header) see README
+NTCScriptedControl_CActionPlayCombatAnimation.h	(header) see README
+NTCScriptedControl_CActionTalkBase.h	(header) see README
+NTCScriptedControl_CActionTurnToFacePosition.h	(header) see README
+NTCScriptedControl_CScriptConversation.h	(header) see README
+NTCScriptedControl_CActionOverheadTalkToThing.h	(header) see README
+NTCScriptedControl_CActionTalkedTo.h	(header) see README

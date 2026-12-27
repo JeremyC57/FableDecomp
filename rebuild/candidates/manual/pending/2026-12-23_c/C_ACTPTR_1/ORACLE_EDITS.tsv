@@ -1,0 +1,6 @@
+address	field	old	new
+00712df0	name	CActionTalkedTo::CActionTalkedTo	NTCScriptedControl::CActionTalkedTo::CActionTalkedTo
+00717e60	name	CScriptConversation::CScriptConversation	NTCScriptedControl::CScriptConversation::CScriptConversation
+0071a500	name	CActionOverheadTalkToThing::GetTypeAsString	NTCScriptedControl::CActionOverheadTalkToThing::GetActionName
+00903590	name	CActionPlayCombatAnimation::CActionPlayCombatAnimation	NTCScriptedControl::CActionPlayCombatAnimation::CActionPlayCombatAnimation
+00905180	name	CActionFollowCreature::CActionFollowCreature	NTCScriptedControl::CActionFollowCreature::CActionFollowCreature

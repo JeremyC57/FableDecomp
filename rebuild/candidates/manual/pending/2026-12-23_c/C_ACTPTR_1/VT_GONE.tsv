@@ -1,0 +1,7 @@
+address	head_table	emitter	emitter_table
+00712df0	??_7CActionTalkedTo@@6B@	00712df0	??_7CActionTalkedTo@NTCScriptedControl@@6B@
+00717e60	??_7CScriptConversation@@6B@	00717e60	??_7CScriptConversation@NTCScriptedControl@@6B@
+00903590	??_7CActionPlayCombatAnimation@@6B@	00903590	??_7CActionPlayCombatAnimation@NTCScriptedControl@@6B@
+00903610	??_7CActionBase@NTCScriptedControl@@6B@	00905360	??_7CActionBase@CTCScriptedControl@@6B@
+009036a0	??_7CActionDropGenericBox@@6B@	009036a0	??_7CActionDropGenericBox@NTCScriptedControl@@6B@
+00905180	??_7CActionFollowCreature@@6B@	00905180	??_7CActionFollowCreature@NTCScriptedControl@@6B@

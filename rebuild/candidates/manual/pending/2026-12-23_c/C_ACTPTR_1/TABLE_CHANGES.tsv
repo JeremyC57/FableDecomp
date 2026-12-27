@@ -1,0 +1,65 @@
+action	symbol	target	witness	note
+delete	??0CActionTalkedTo@NTCScriptedControl@@QAE@PAVCThing@@PAVCBaseObject@@@Z	00712df0	00714d30	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00714d30)
+delete	??1CActionBase@CTCScriptedControl@@UAE@XZ	0099a300	00719120	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00719120,0071a430,00905440)
+delete	??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ	0099a300	00719120	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00719120)
+delete	??4CSubtitledMessageArray@@QAEAAU0@ABU0@@Z	0071a160	00717bc0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00717bc0)
+delete	??_7CActionDropGenericBox@@6B@	0128d7bc	009036a0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (009036a0)
+delete	??_7CActionFollowCreature@@6B@	0128d838	00905180	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00905180)
+delete	??_7CActionPlayCombatAnimation@@6B@	0128d728	00903590	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00903590)
+delete	??_7CActionTalkedTo@@6B@	0126580c	00712df0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00712df0)
+delete	??_7CScriptConversation@@6B@	01265520	00717e60	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00717e60)
+delete	?CActionBase_dtor@@YIXPAUCActionBase@@@Z	0099a300	007185b0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (007185b0)
+delete	?CActionDoCreatureAction_Destruct@@YIXPAX@Z	0099a300	007190f0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (007190f0)
+delete	?CActionDropGenericBox_dtor@@YIXPAUCActionDropGenericBox@@@Z	0099a300	00905110	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00905110)
+delete	?CActionFireProjectileWeapon_Destruct@@YIXPAX@Z	0099a300	00719cb0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00719cb0)
+delete	?CActionFollowCreature_Destruct@@YIXPAX@Z	0099a300	009054a0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (009054a0)
+delete	?CActionOverheadTalkToThing_dtor@@YIXPAUCActionOverheadTalkToThing@@@Z	0071a430	0071a5a0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (0071a5a0)
+delete	?CActionPickUpGenericBox_Destruct@@YIXPAX@Z	0099a300	00719150	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00719150)
+delete	?CActionPlayAnimation_Destruct@@YIXPAX@Z	0099a300	00905070	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00905070)
+delete	?CActionPlayCombatAnimation_Destruct@@YIXPAX@Z	0099a300	009050a0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (009050a0)
+delete	?CActionStopScripting_dtor@@YIXPAUCActionStopScripting@@@Z	0099a300	009050f0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (009050f0)
+delete	?CActionTalkBase_dtor@@YIXPAUCActionTalkBase@@@Z	0071a430	0071a530	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (0071a530)
+delete	?CActionTalkToThing_dtor@@YIXPAUCActionTalkToThing@@@Z	0071a570	0071a550	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (0071a550)
+delete	?CActionTalkedTo_Destruct@@YIXPAX@Z	0099a300	007190c0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (007190c0)
+delete	?CActionTurnToFacePosition_dtor@@YIXPAUCActionTurnToFacePosition@@@Z	0099a300	00718630	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00718630)
+delete	?CActionWaitForThingToFinishPerformingTasks_Destruct@@YIXPAX@Z	0099a300	00905470	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00905470)
+delete	?CActionWait_dtor@@YIXPAUCActionWait@@@Z	0099a300	009050d0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (009050d0)
+delete	?CScriptConversation_dtor@@YIXPAVCScriptConversation@@@Z	0099a430	00718840	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00718840)
+delete	?CScriptGameResourceObjectScriptedThing_dtor@@YIXPAVCScriptGameResourceObjectScriptedThing@@@Z	00903ac0	009054d0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (009054d0)
+delete	?DefaultCameraTagsNeedInitialising@CActionTalkBase@NTCScriptedControl@@2_NA	01380fb9	00717950	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00717950)
+delete	?GetMessagesFromTextName@@YIXPAUCSubtitledMessageArray@@PBD1J@Z	004cebb0	00717bc0	respell_batch C_ACTPTR_1: every binder of this spelling is respelt (00717bc0)
+add	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ	00711fd0	00711fd0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00711fd0
+add	?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ	00712bb0	00712bb0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00712bb0
+add	??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z	00712df0	00712df0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00712df0
+add	??_7CActionTalkedTo@NTCScriptedControl@@6B@	0126580c	00712df0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00712df0
+add	?Update@CActionTalkedTo@NTCScriptedControl@@UAEXXZ	00713240	00713240	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00713240
+add	?FirstTimeInit@?1???0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z@4_NA	01380fb9	00717950	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00717950
+add	??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBDW4ETextGroupSelectionMethod@@@Z	00717bc0	00717bc0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00717bc0
+add	??0CScriptConversation@NTCScriptedControl@@QAE@XZ	00717e60	00717e60	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00717e60
+add	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z	007185b0	007185b0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 007185b0
+add	??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z	00718630	00718630	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00718630
+add	??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z	00718840	00718840	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00718840
+add	?GetActionName@CActionDoCreatureAction@NTCScriptedControl@@UBE?AVCCharString@@XZ	00718db0	00718db0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00718db0
+add	??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z	007190c0	007190c0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 007190c0
+add	??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z	007190f0	007190f0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 007190f0
+add	??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z	00719150	00719150	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00719150
+add	??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z	00719cb0	00719cb0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00719cb0
+add	?GetActionName@CActionOverheadTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ	0071a500	0071a500	respell_batch C_ACTPTR_1: the PDB spelling, bound by 0071a500
+add	??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z	0071a530	0071a530	respell_batch C_ACTPTR_1: the PDB spelling, bound by 0071a530
+add	??1CActionTalkToThing@NTCScriptedControl@@UAE@XZ	0071a570	0071a550	respell_batch C_ACTPTR_1: the PDB spelling, bound by 0071a550
+add	??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z	0071a550	0071a550	respell_batch C_ACTPTR_1: the PDB spelling, bound by 0071a550
+add	??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z	0071a5a0	0071a5a0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 0071a5a0
+add	??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z	007e7e40	007e7e40	respell_batch C_ACTPTR_1: the PDB spelling, bound by 007e7e40
+add	??_7CActionPlayCombatAnimation@NTCScriptedControl@@6B@	0128d728	00903590	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00903590
+add	??0CActionDropGenericBox@NTCScriptedControl@@QAE@XZ	009036a0	009036a0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 009036a0
+add	??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z	00905070	00905070	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00905070
+add	??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z	009050a0	009050a0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 009050a0
+add	??_GCActionWait@NTCScriptedControl@@UAEPAXI@Z	009050d0	009050d0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 009050d0
+add	??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z	009050f0	009050f0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 009050f0
+add	??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z	00905110	00905110	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00905110
+add	??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@AAVCThing@@@Z	00905130	00905130	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00905130
+add	??_7CActionFollowCreature@NTCScriptedControl@@6B@	0128d838	00905180	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00905180
+add	??_GCActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z	00905470	00905470	respell_batch C_ACTPTR_1: the PDB spelling, bound by 00905470
+add	??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z	009054a0	009054a0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 009054a0
+add	??1CScriptGameResourceObjectScriptedThing@@UAE@XZ	00903ac0	009054d0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 009054d0
+add	??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z	009054d0	009054d0	respell_batch C_ACTPTR_1: the PDB spelling, bound by 009054d0

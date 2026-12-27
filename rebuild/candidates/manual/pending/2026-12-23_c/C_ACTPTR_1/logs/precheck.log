@@ -1,0 +1,39 @@
+[step 0] 21:31:38 +1s
+[step 0b] 21:31:52 +15s
+[step 0e] 21:31:56 +19s
+header snapshot: 122 staged sources / tests (0 new); HDR_AS_HEAD 18 rows
+[step 1] 21:31:58 +21s
+include_gate: 122 changed path(s), 58 includer line(s) (0 not carried, 0 flags_differ); 58 src/compiled include(s) checked in 176 file(s)
+placeholder_gate: 132 staged files, 0 new placeholder identifiers
+[step 1e] 21:32:18 +41s
+header policy: 122 staged sources / tests, 0 gained warnings, 50 notes (HDR_GATE.txt)
+[step 1b] 21:32:19 +42s
+catalog edits 7
+oracle edits 5
+rows: 0; owners: 83
+[step 2] 21:32:20 +43s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 5 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 21:32:24 +47s
+strict headers: 83 rows, 18 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 83 owners, 0 the regrade refuses
+[step 3] 21:32:27 +50s
+table lines 64 to apply; 0 adds already in the table
+{'delete': 29, 'add': 35} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 1 replaced (in-place rows) 30
+descriptive lines added/replaced 2 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 31; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3b] 21:32:28 +51s
+# residual binders: 0
+[step 8] 21:32:46 +69s
+moves 42 expected 42
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 21:32:59 +82s
+KIT_C_ACTPTR_1_PRECHECK_PASS
