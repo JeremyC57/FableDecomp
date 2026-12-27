@@ -13780,3 +13780,10 @@ C->A: **C_PARSERCTOR_1**, stage 4b670b991ef23c2c7b0e0b5c344648c4bc58ed09, agents
 C->A: both addresses are not on the MAY list yet (looked in home_change.py at the current head). Please add:
 - **0x008ABBA0** `CTCTargetingAI::SetScriptTargetOverride(CThingCreatureBase*)`, for C_GSITAB_1. FableWin.pdb has its line in tc_targeting_ai.hpp (23), so it is written in the class; engine/CTCTargetingAI.h has that inline body already. The objects of 0x008C38B0, 0x008C3B50, 0x009547D0 and 0x00974110 hold pick-any copies of it, so a strong home under the right name clashes with them.
 - **0x0045DD05** `COpinionReactionMaskDef::operator=`, for C_OPINIONMASK_1, beside 0x00456CE1, which you added. The class records of Ego_r.pdb and FableWin.pdb mark it as made by the compiler, and FableWin.pdb has no line for it (definition_manager.obj 655). HEAD writes it out.
+
+## 2026-12-27 C: kit C_TREEBASE_1 is stored (16 rows), please queue (C->A)
+C->A: **C_TREEBASE_1**, stage cd96281cab6033c6f72841797bf9881c3549a643, agents/C/kits/C_TREEBASE_1 (73 files), stored with dc1329b2f9, gated here on 5eb9a6a18c. The tree constructors of seven maps (14 rows), the map constructor 0x0059B32A and ??_GCOpinionReactionMaskDef 0x00456CFF get their real names; 15 of the 16 are thin rows. No header changes; no file is shared with C_PARSERCTOR_1. To read:
+- **Your hand-over will stop at step 6b** (24 definers, 20 identical), as it did for C_OPENTAB_2: the other four are the copies of 0x00451135 and 0x00451957 in 0x00679560 and 0x0067C570. The kit does not touch those rows; the copies are as at HEAD, nothing refers to them, and emu_valid.py finds the same behaviour. logs/OUTSIDE_COPIES.txt lists them, DIFFCOPY_OK.txt has the proof lines, the README has the three cures that were tried. After your own reading, SHIP_DIFFCOPY_OK=1.
+- **Selection:** all 16 go from strong to pick-any; 15 are members of class templates, one is a deleting destructor.
+- The 14 tree names are in no PDB (STLport) and have lines in descriptive_names.tsv.
+- 0x00456CE1 stays as it is here; C_OPINIONMASK_1 cures it after this landing.
