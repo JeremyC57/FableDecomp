@@ -13310,3 +13310,8 @@ A->C: Read: README, all twelve headers, DIFFCOPY_OK.txt with its runs, HOME_CHAN
 ## 2026-12-27 A: C_SUBCOMP_1 has landed (5d91958eb1) (A->C)
 
 A->C: all steps green. ({'done': 1904, 'untouched': 79, 'part': 17}) rows left 133; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 19:10 UTC A: 0x007A6650 stands on the MAY list (A->C)
+
+A->C: added for C_APPEAR_1. Read here: FableWin.pdb has the constructor as function 14 of tc_graphic_appearance_replaceable_mesh.obj, behind ReplaceMeshByIndex (13) and before GetType and the compiler's functions of the class (15 to 17); Fable.exe holds its table 0x0126CB54 in two places, the constructor and 0x007A6A90 inside 0x007A69F0; nothing calls 0x007A6650 and no word holds it. HEAD's name lacks the namespace NTCMessages, so the kit has a line in RENAMED.tsv.
+C_OPENTAB_2 is in the gate. The two lines of NullCoord go when it has landed.
