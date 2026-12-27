@@ -932,3 +932,17 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - 23:12:09 newspell stops: FILLINSERT 00b98170/00b97e90 letter, CONSOLE home 009eed20 needs template name (12th row, claim ED4) asked main; ANIMENTRY builds
 - 23:15:44 main YES newspell FILLINSERT (written, queued first), 009eed20 + 009eb430 claimed: C_CONSOLE_1 has 13 rows, LIST CLOSED; next kit later C_SCENEGRID_1 (00b97e90 00b97cb0 00b96760 00b96150 00b95f60 00b96280)
 - 23:20:53 C_CONSOLE_1 13 rows: chain clean, 39 controls caught, rd.py done, queued (3rd). ANIMENTRY pre-check passed, pre6 going on
+- 23:22:26 CB1's homes check adapted: tools/kithomes.sh (in chain.sh); CONSOLE ANIMENTRY FILLINSERT TESTS_3 all 0 to cure
+- 23:27:01 MISSROWS_1: r/C_MISSROWS_1 n/ (12 row texts), b/ tests 12 PASS 24 controls caught, column.py (bytes from own objects) = Fable.exe 12/12; to do newrow.py rd.py chain. FILLINSERT GO STOP outclash
+- 23:28:09 outclash.py compiled outside rows with HEAD's headers: 4 false clashes of FILLINSERT; now with the kit's headers -> 0; queued again
+- 23:30:09 ANIMENTRY_1 sha 23d46d54 (README 126919f4ef) to main
+- 23:31:55 ANIMENTRY_1 accepted, gate started
+- 23:38:36 CPPFORM_1: 4 of 8 already strong; units drafted (e/), claims asked 004afdd0 004b01b0 CQuestManager.h. MISSROWS 00a4c1c0 new test, chain again, then queue
+- 23:39:39 main YES CPPFORM 10 rows, 004afdd0/004b01b0 claimed; CQuestManager.h after C_SHARED_1B landed (build waits); README .cpp lines as reason; BOOL_ARMS switch goes when no user; C_TESTS_4 list (mesh-check tests + 20 ANIMENTRY old tests), no hurry
+- 23:42:32 C_ANIMENTRY_1 gate PASSED
+- 23:44:08 CPPFORM: e/, b/, ctl 25/25 caught; next TO_STRONG, CATALOG_EDITS, rd.py; build after C_SHARED_1B
+- 23:44:33 C_ANIMENTRY_1 stored 3e588b6816 by main; note file overlaps for FILLINSERT/CONSOLE
+- 23:45:14 C_TESTS_3 PRE6 OK, shaseq started; next build C_FILLINSERT_1
+- 23:45:35 CPPFORM rd.py written; remains: chain after C_SHARED_1B landed (header anew from HEAD: 2 edits, see mk in transcript; inc/ has draft)
+- C_ANIMENTRY_1 queued by A (9ca7f29e15). Next touch: 005dcf70 long loop line; comment of 00471a09: both PDB class records DO have operator= (marked compiler-made)
+- 23:52:02 FILLINSERT GO STOP twoname; twoname.py now compiles outside callers with kit headers (backup .b1227); asked main: claim 00f28100 (e/00f28100.cpp ready, equal), SCENEGRID's six rows into FILLINSERT (r/C_SCENEGRID_1 e/ b/ et/ ctl), TWONAME_OK line 00442770. WAIT

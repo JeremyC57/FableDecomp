@@ -27,10 +27,33 @@ def apply(own,P):
         t=t.lower().replace('0x',''); b=B.setdefault(t,{})
         if o in b: b[o].discard(r); b[o] or b.pop(o)
         b.setdefault(n,set()).add(r)
+def header(k,own):   # 2026-12-27, C_FILLINSERT_1: a kit with headers. An outside row whose binding has the old name of a home of the kit is compiled with the kit's headers (outclash.py's folder and way);
+    # its line moves to the new name only when the object refers to the new name and not to the old one. Without an object, or with both names, the line stays and the address is reported as before.
+    import hashlib,shutil,struct
+    H=sorted(os.path.join(d,f) for d,_,fs in os.walk(R+k+'/inc') for f in fs if f.endswith('.h'))
+    if not H: return
+    h=hashlib.sha1(b''.join(f.encode()+open(f,'rb').read() for f in H)).hexdigest()[:10]; L=R[:-2]; base=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout[:10]
+    C=f'{L}sdcache/{k}_{base}_h{h}'; os.makedirs(C,exist_ok=True); V=f'{L}tmp/ovtwo_{k}'; I=set(open(R+k+'/in.txt').read().split())
+    W=[(t,o,x) for t in own for o in list(B.get(t,{})) if N(o)!=N(S.get(t,'')) for x in sorted(B[t][o]) if x not in I and x in FILES]
+    if not W: return
+    shutil.rmtree(V,ignore_errors=True); shutil.copytree('rebuild/include',V); shutil.copytree(R+k+'/inc',V,dirs_exist_ok=True); ps=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read()
+    for t,o,x in W:
+        ob=f'{C}/{x}.obj'
+        if not os.path.exists(ob):
+            i=ps.index("Address = '%s'"%x); m=re.search(r"CompilerFlags = '([^']*)'",ps[i:ps.index('\n    }',i)]); fl=[f for f in (m[1].split() if m else []) if f not in ('/O2','/Oy','/W3')]
+            subprocess.run(['python3','-I','tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py',FILES[x],ob]+fl+['-I'+V],capture_output=True)
+        if not os.path.exists(ob): print('HEADER',k,t,x,'no object'); continue
+        d=open(ob,'rb').read(); sy,ns=struct.unpack_from('<II',d,8); st=sy+18*ns; Q=set(); i=0
+        while i<ns:
+            r=d[sy+18*i:sy+18*i+18]; n=d[st+struct.unpack_from('<I',r,4)[0]:].split(b'\0',1)[0] if r[:4]==b'\0\0\0\0' else r[:8].rstrip(b'\0'); Q.add(n.decode('latin1')); i+=1+r[17]
+        if S[t] in Q and o not in Q: B[t][o].discard(x); B[t][o] or B[t].pop(o); B[t].setdefault(S[t],set()).add(x); print('HEADER',k,t,x,'has the new name with the header of the kit')
+        else: print('HEADER',k,t,x,'keeps',o[:90])
+    shutil.rmtree(V,ignore_errors=True)
 for k in base: own,P,I=load(k); apply(own,P)
 for k in a:
     import copy
     s0,b0=dict(S),copy.deepcopy(B); own,P,I=load(k); apply(own,P); n=0
+    header(k,own)
     for t in sorted({q[3].lower().replace('0x','') for q in P}|set(own)):
         if not S.get(t) and t in FILES:   # 2026-12-27, C_TAVERN_1 007d5e80: a row without a line in self_symbols.tsv has its name in the Leaf line
             m=re.search(r'(?m)^// Leaf:\s*(\?\S+)',open(FILES[t],errors='replace').read())

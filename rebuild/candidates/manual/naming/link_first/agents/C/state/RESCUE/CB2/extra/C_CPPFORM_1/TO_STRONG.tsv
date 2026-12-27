@@ -1,0 +1,5 @@
+address	reason
+004afd80	written in quest_manager.cpp, lines 2867-2874 in FableWin.pdb (srclines.py), between other members of CQuestManager; no other source file of Fable.exe expands it
+00aa7590	written in lib_chunked_file.cpp, lines 161-164 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it
+00aa75c0	written in lib_chunked_file.cpp, lines 170-171 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it
+00aa76d0	written in lib_chunked_file.cpp, lines 655-658 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it

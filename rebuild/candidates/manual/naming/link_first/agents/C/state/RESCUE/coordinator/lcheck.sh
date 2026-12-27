@@ -1,6 +1,6 @@
 #!/bin/bash
 # lcheck.sh KIT : compiles the rows of a landed kit from the present text (wt_coord) and reads every copy with a home against Fable.exe
-S=/tmp/claude-0/s/912842151751/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; export S W=$S/wt_coord FABLE_ROOT=$S/wt_coord L=$S/research/gs CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t; cd $W; K=$1; O=$L/$K; mkdir -p $O; export K
+S=/tmp/claude-0/s/912842151751/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; export LEAFHOMES=$S/research/gs/leafhomes_new.tsv S W=$S/wt_coord FABLE_ROOT=$S/wt_coord L=$S/research/gs CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t; cd $W; K=$1; O=$L/$K; mkdir -p $O; export K
 grep -oE '^[0-9a-f]{8}' rebuild/candidates/manual/naming/link_first/agents/C/kits/$K/rows.txt | sort -u > $O.txt
 python3 - <<'P'
 import os

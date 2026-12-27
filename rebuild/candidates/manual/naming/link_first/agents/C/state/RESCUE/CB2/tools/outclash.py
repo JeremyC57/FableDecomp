@@ -29,6 +29,12 @@ for b in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}",ps,re.S):
     kv=dict(re.findall(r"(\w+) = '([^']*)'",b))
     if 'Address' in kv: ent[kv['Address'].lower()]=kv
 KR=set(open(R+'/in.txt').read().split()) if os.path.exists(R+'/in.txt') else set()
+INC=[]   # 2026-12-27: a kit with headers: the outside rows are compiled with the kit's headers (a whole copy of the include tree, because a quote include finds HEAD's neighbour first), in a cache of its own; pre6 does it in the kit's tree
+_h=sorted(os.path.join(d,f) for d,_,fs in os.walk(R+'/inc') for f in fs if f.endswith('.h'))
+if _h:
+    import hashlib,shutil
+    k=hashlib.sha1(b''.join(f.encode()+open(f,'rb').read() for f in _h)).hexdigest()[:10]; C=f'{C}_h{k}'; os.makedirs(C,exist_ok=True); V=f'{L}/tmp/ovinc_{K}'
+    shutil.rmtree(V,ignore_errors=True); shutil.copytree('rebuild/include',V); shutil.copytree(R+'/inc',V,dirs_exist_ok=True); INC=['-I'+V]; print(f'HEADERS {len(_h)} of the kit, include copy {V}')
 def comp(x):
     o=f'{C}/{x}.obj'; kv=ent.get(x)
     if kv and x not in KR:   # 2026-12-26: a landed thin row on a source of the kit (respell_batch --model builds it again): its object is the new one of the parent
@@ -36,7 +42,7 @@ def comp(x):
         if m and m[1] in KR and os.path.exists(f'{R}/cmp/{m[1]}.new.obj'): print(f'THROUGH {x} -> {m[1]}'); return f'{R}/cmp/{m[1]}.new.obj'
     if kv and not os.path.exists(o):
         fl=[f for f in kv.get('CompilerFlags','').split() if f not in ('/O2','/Oy','/W3')]
-        subprocess.run(['nice','-n','10','python3','-I',LTr+'/c32x/fx/cc.py','rebuild/src/compiled/'+kv['Source'],o]+fl,capture_output=True,env=E)
+        subprocess.run(['nice','-n','10','python3','-I',LTr+'/c32x/fx/cc.py','rebuild/src/compiled/'+kv['Source'],o]+fl+INC,capture_output=True,env=E)
     return o if os.path.exists(o) else None
 def coff(p):
     d=open(p,'rb').read(); _,nsec,_,symp,nsym,opt,_=struct.unpack_from('<HHIIIHH',d,0); strt=symp+nsym*18; nm={}; own={}; sel={}; weak=[]; i=0
@@ -82,3 +88,4 @@ for a,xs in sorted(todo.items()):
             u=used(n)
             print(f"{'CLASH' if u else 'unused'} {a} v {x} other bytes, {'used in '+u[:80] if u else 'not used'}: {n[:110]}"); bad+=bool(u)
 print(f'OUTCLASH {K} base {base} names {len(set(ren.values()))} objects read {seen} clashes {bad}')
+if INC: shutil.rmtree(V,ignore_errors=True)

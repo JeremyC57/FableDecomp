@@ -825,10 +825,10 @@ index 215cb80..0632f0d 100644
 -}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp b/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
-index 8f5b20e..9341f28 100644
+index 8f5b20e..4febcbd 100644
 --- a/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
 +++ b/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
-@@ -1,55 +1,23 @@
+@@ -1,55 +1,52 @@
 -// CConsole::GetRegisteredConsoleInput(const CCharString&) -- look up a registered console input by its lower-cased name (null when absent)
 -// Naming (agentNF31, 2026-11-12): CCharString::ToLower (0x0099ED10) respelled GetAsLowerCase: Ego_r.pdb 0x00AFA690 + FableWin.pdb
 -//   0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ (fable_string.h declares it at 0x0099ED10).
@@ -852,6 +852,7 @@ index 8f5b20e..9341f28 100644
 +// Name: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z stands in all three PDBs; private; lib_console2.cpp 1357-1364 in
 +//   FableWin.pdb.
 +// Callees: CCharString::GetAsLowerCase 0x0099ED10 (its result lies in the argument's place), the map's _M_find 0x009EED20, ~CCharString 0x0099EAE0.
++// CConsole::RunCommandLine 0x009EB430 stands behind it: retail has both in one source file and expands this function there.
 +// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
 +// Leaf: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z
 +#define FABLE_RETAIL_CCHARSTRING
@@ -859,8 +860,16 @@ index 8f5b20e..9341f28 100644
 +#define FABLE_RETAIL_CGENERICVAR_PASS27
 +#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
 +#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
++#define FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
 +#define FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++#define FABLE_RETAIL_CCONSOLE_RUNCOMMANDLINE
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_SYMBOLMAP_ENUM_PASS29
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30   // the destructor of the parser's list of comments, 0x004046B0, is only declared
 +#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#include "engine/CStringParser.h"
 +#include "engine/CConsole.h"
  
 -class CConsoleInputBase { public:
@@ -904,6 +913,26 @@ index 8f5b20e..9341f28 100644
      return 0;
 -}
 \ No newline at end of file
++}
++
++// CConsole::RunCommandLine() -- the first item of the front command line must be the name of a registered input, which gets the whole line; otherwise a
++// message says what is wrong. An empty line does nothing.
++// Retail: 0x009EB430, 345 bytes (row file CConsole_RunCommandLine_009eb430.cpp).
++void CConsole::RunCommandLine()
++{
++    CStringParser parser(FrontCommandLine.GetString());
++    CParsedItem item;
++    if (parser.ReadNextItem(item)) {
++        if (item.GetType() == PARSED_ITEM_STRING) {
++            CCharString name = item.GetString();
++            CConsoleInputBase* input = GetRegisteredConsoleInput(name);
++            if (!input)
++                SendMessageToUser("unknown input - " + name);
++            else
++                input->ProcessCommandLine(FrontCommandLine.GetString(), *this);
++        } else
++            SendMessageToUser("command line was not a string");
++    }
 +}
 diff --git a/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp b/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
 index 6acb3b0..8b2c1ba 100644
@@ -978,6 +1007,157 @@ index 6acb3b0..8b2c1ba 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp b/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp
+index 6532dfa..49732a5 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_RunCommandLine_009eb430.cpp
+@@ -1,136 +1,10 @@
++// CConsole::RunCommandLine() -- the first item of the front command line must be the name of a registered input, which gets the whole line; otherwise a
++// message says what is wrong. An empty line does nothing.
+ // Leaf: ?RunCommandLine@CConsole@@AAEXXZ
+-// CConsole::RunCommandLine() -- parse the front command line and run it: the first item must be a string naming a registered input (looked up lower-cased), which is executed with a copy of the whole line; otherwise report "unknown input - <name>" or "command line was not a string" to the user
+-// Naming (agentNF31, 2026-11-12): CCharString::ToLower (0x0099ED10) respelled GetAsLowerCase: Ego_r.pdb 0x00AFA690 + FableWin.pdb
+-//   0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ (fable_string.h declares it at 0x0099ED10).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009EB430, 345 bytes (352 with padding).
+-// Callees: CCharString copy ctor 0x0099EC30, CCharString(const char*, long) 0x0099EBF0, default ctor 0x0099E4B0,
+-//          dtor 0x0099EAE0, ToLower 0x0099ED10, `__fastcall` operator+(const char*, const CCharString&) 0x0099F690;
+-//          CStringParser(const CCharString&, callback, const CCharString&, long) 0x00404720 and its inlined dtor
+-//          (~_List_base 0x004046B0, two ~CCharString, CBaseClass::~CBaseClass 0x0099A2E0); CStringParser::ReadNextItem
+-//          0x009BA080; CParsedItem::GetString 0x009B9880; the input map's find 0x009EED20; CConsole::SendMessageToUser
+-//          0x009EB260; the input's virtual slot 1 (+0x04, Execute(const CCharString&, CConsole*)).
+-//          Literals: "" 0x0122D70E, "unknown input - " 0x0129C4C8, "command line was not a string" 0x0129C4A8.
+-//
+-// Shape: the parser reads a by-value copy of the front entry; the input name is a named copy of the item's
+-// string (alive across both arms) looked up through a ToLower temporary passed to an inline FindInput wrapper (a
+-// direct `RegisteredConsoleInputs.find(...)` hoists the map's `lea` above the ToLower call); the counted pointer's
+-// object is loaded once for the null test and the call.
+-// Layout: the retail CConsole offsets of the landed rows (0x009EA660): FrontCommandLine +0x1c,
+-// RegisteredConsoleInputs +0x40; CStringParser as the landed 0x00CB7CB0 (0x28 bytes).
+-#include "fable_compiler.h"
+-extern const char g_emptyText_0129aaf4[];  // 0x0129AAF4 ("", CCharString's empty text)
+-class CCharStringData { public:
+-    const char*   PData;                    // +0
+-    unsigned long StringLength;             // +4
+-};
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                          // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    CCharString(const CCharString& other);  // 0x0099EC30
+-    CCharString GetAsLowerCase() const;            // 0x0099ED10
+-    ~CCharString();                         // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);     // 0x0099EFE0
+-    const char* GetData() const
+-    {
+-        if (PStringData == 0)
+-            return g_emptyText_0129aaf4;
+-        return PStringData->PData;
+-    }
+-};
+-CCharString __fastcall operator+(const char* text, const CCharString& string);    // 0x0099F690
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CStringParserCommentBoundaries;
+-// NF245 (2026-11-22, the 0x004046B0 family; nf243 ruling 2 (a)): the row-local std::allocator / std::list stand-ins replaced by the
+-//   shared STLport list (declaration-only _List_base ctor / dtor): the comment list's destructor call
+-//   binds ??1?$_List_base@VCStringParserCommentBoundaries@@..@std@@QAE@XZ (0x004046B0; list's own ~list is the 5-byte jmp 0x00404710).
+-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-class CStringParser : public CBaseClass { public:         // retail 0x28 bytes
+-    char*                    String;        // +0x04
+-    unsigned long            BaseLineOffset;    // +0x08
+-    CCharString              Filename;      // +0x0c
+-    CCharString              TempCharString;    // +0x10
+-    std::list<CStringParserCommentBoundaries> Comments;      // +0x14
+-    void (*ErrorCallback)(CCharString*);    // +0x18
+-    long                     CursorPos[3];  // +0x1c CCursorPos
+-    CStringParser(const CCharString& text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename,
+-                  long baseLineOffset);     // 0x00404720
+-    bool ReadNextItem(class CParsedItem& item);    // 0x009BA080
+-};
+-class CParsedItem { public:                        // 12 bytes
+-    long        Type;                       // +0x00 (1 = symbol, 2 = identifier, 3 = number)
+-    long        Value;                      // +0x04
+-    CCharString Text;                       // +0x08
+-    const CCharString& GetString() const;         // 0x009B9880
+-    const CCharString& GetSymbol();         // 0x009B9870
+-};
+-class CConsole;
+-class CConsoleInputBase { public:
+-    virtual void v00();
+-    virtual void Execute(const CCharString& commandLine, CConsole* console);  // slot 1 (+0x04)
+-};
+-struct CInputPointer {                      // CCountedPointer<CConsoleInputBase>
+-    CConsoleInputBase* Object;
+-    void*              Info;
+-    CConsoleInputBase* operator->() const { return Object; }
+-};
+-struct SInputNode {                         // STLport _Rb_tree_node<pair<const CCharString, CCountedPointer<..>>>
+-    unsigned char  _M_color;
+-    SInputNode*    _M_parent;
+-    SInputNode*    _M_left;
+-    SInputNode*    _M_right;
+-    CCharString    first;                   // +0x10
+-    CInputPointer  second;                  // +0x14
+-};
+-struct CInputIterator {
+-    SInputNode* _M_node;
+-    SInputNode* operator->() const { return _M_node; }
+-};
+-struct CInputMap {                          // map<CCharString, CCountedPointer<CConsoleInputBase>> (12 bytes)
+-    SInputNode*   _M_header;
+-    unsigned long _M_node_count;
+-    unsigned char _M_compare;
+-    SInputNode* find(const CCharString& key);       // 0x009EED20 (labelled CStringMap::FindLowerBound; the iterator in eax)
+-};
+-struct CBaseClassLine : CBaseClass {        // CConsoleCommandLine, vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;               // +0x04
+-    bool        UserEntry;                  // +0x08
+-    long        CursorPosition;             // +0x0c
+-    virtual void v00();
+-    CCharString GetEntry() const { return CurrentEntry; }
+-};
+-class CConsole { public:
+-    virtual void v00();
+-    unsigned char  _maps[0x18];             // +0x04 KeyBindingMap, +0x10 StringBindingMap
+-    CBaseClassLine FrontCommandLine;        // +0x1c
+-    CBaseClassLine BackCommandLine;         // +0x2c
+-    CCharString    HelpBarString;           // +0x3c
+-    CInputMap      RegisteredConsoleInputs; // +0x40
+-    private:
+-    void RunCommandLine();
+-    public:
+-    FABLE_FORCEINLINE SInputNode* FindInput(const CCharString& key) { return RegisteredConsoleInputs.find(key); }
+-public:
+-    void SendMessageToUser(const CCharString&);   // 0x009EB260
+-};
+-
+-void CConsole::RunCommandLine()
+-{
+-    CStringParser parser(FrontCommandLine.GetEntry(), 0, CCharString(""), 0);
+-    CParsedItem item;
+-    if (parser.ReadNextItem(item)) {
+-        if (item.Type == 2) {
+-            CCharString name = item.GetString();
+-            SInputNode* it = FindInput(name.GetAsLowerCase());
+-            CConsoleInputBase* input = it != RegisteredConsoleInputs._M_header ? it->second.Object : 0;
+-            if (!input)
+-                SendMessageToUser("unknown input - " + name);
+-            else
+-                input->Execute(FrontCommandLine.GetEntry(), this);
+-        } else
+-            SendMessageToUser("command line was not a string");
+-    }
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EB430, 345 bytes. The file of 0x009EB220 holds the code: retail has both functions in one source file.
++// Name: stands in all three PDBs; private; lib_console2.cpp 1326-1351 in FableWin.pdb. GetRegisteredConsoleInput (1357-1364) is expanded in it,
++//   and so is CConsoleCommandLine::GetString, twice.
++// Callees: CCharString 0x0099EC30 0x0099EBF0 0x0099E4B0 0x0099EAE0, GetAsLowerCase 0x0099ED10, operator+ 0x0099F690; CStringParser 0x00404720, its
++//   destructor expanded (0x004046B0, ~CBaseClass 0x0099A2E0), ReadNextItem 0x009BA080; CParsedItem::GetString 0x009B9880; the map's _M_find 0x009EED20;
++//   SendMessageToUser 0x009EB260; CConsoleInputBase::ProcessCommandLine by the table, slot 1.
++#include "../src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp"
 diff --git a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
 index 779d0f2..f9f2da4 100644
 --- a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
@@ -1012,6 +1192,180 @@ index 779d0f2..f9f2da4 100644
 +namespace {
 +void EmitTextConstructor(void* where, const CCharString& entry) { new (where) CConsoleCommandLine(entry); }
  }
+diff --git a/rebuild/src/compiled/00/9e/stdRbtree_Mfind_009eed20.cpp b/rebuild/src/compiled/00/9e/stdRbtree_Mfind_009eed20.cpp
+index 46d7590..02c2a9e 100644
+--- a/rebuild/src/compiled/00/9e/stdRbtree_Mfind_009eed20.cpp
++++ b/rebuild/src/compiled/00/9e/stdRbtree_Mfind_009eed20.cpp
+@@ -1,148 +1,20 @@
+-// std::_Rb_tree::_M_find(const key_type& k) const -- (map<CCharString, CCountedPointer<CConsoleInputBase> >) STLport exact-key lookup over CCharString keys: walk from the root keeping the last node whose key is not less than k, then return it unless it is the header or k is less than its key (then the header, i.e. end())
+-// Leaf: ?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@2@ABVCCharString@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EED20, 112 bytes (+ int3 padding), thiscall, `ret 4`; returns the node pointer.
+-// Identity: `map<CCharString, CCountedPointer<CConsoleInputBase> >`; evidence: the landed CConsole::GetRegisteredConsoleInput 0x009EB220 and RunCommandLine 0x009EB430 call it on RegisteredConsoleInputs (Ego_r CConsole +72: map<CCharString, CCountedPointer<CConsoleInputBase> >).
+-//   Family F012 (17 byte-identical bodies, one COMDAT per tree type): the manifest label "FindLowerBound" is behavioural.
+-//   STLport 4.6 _tree.h `_Rb_tree::_M_find` (the out-of-line node lookup behind set/map/multimap find; map and multimap
+-//   share one `_Rb_tree<K, pair<const K, V>, _Select1st<...>, less<K>, allocator<...> >` instantiation).
+-// Callee: CBasicString<char>::operator< 0x00429950 (thiscall `ret 4`), reached through the inline CCharString::operator<
+-//   (equal data pointers -> false, null this -> true, null other -> false), once per step of the walk (node key vs k)
+-//   and once for the final test (k vs the candidate's key). Its same-TU noinline body under auto_inline(off) keeps
+-//   VC7.1's register allocation as retail (header in ebp, candidate in esi, node in edi, k in ebx).
+-// Node layout: color +0, parent +4, left +8, right +0xC, key at +0x10 (first word of the value); tree: header node
+-//   pointer +0, node count +4, comparator +8.
+-// Value: pair<const CCharString, CCountedPointer<CConsoleInputBase>> (_Select1st); only the key is read, the mapped type
+-//   only names the instantiation.
+-#include "fable_compiler.h"
+-template <class T> class CBasicString {
+-public:
+-    T* m_pData;
+-    FABLE_FORCEINLINE long Compare(const CBasicString& other) const
+-    {
+-        const T* b = other.m_pData;
+-        const T* a = m_pData;
+-        for (;;) {
+-            if (*a == 0 && *b == 0)
+-                return 0;
+-            if (*a < *b)
+-                return -1;
+-            if (*a > *b)
+-                return 1;
+-            ++a;
+-            ++b;
+-        }
+-    }
+-    bool operator<(const CBasicString& other) const;
+-};
+-#pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool CBasicString<T>::operator<(const CBasicString& other) const    // 0x00429950
+-{
+-    return Compare(other) < 0;
+-}
+-#pragma auto_inline(on)
+-
+-class CCharStringData { public:
+-    CBasicString<char> Data;
+-};
+-
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return PStringData->Data < other.PStringData->Data;
+-    }
+-};
+-
+-namespace std {
+-
+-template <class _Tp> class allocator { };
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-
+-} // namespace std
+-#include "engine/CCountedPointer.h"
+-class CConsoleInputBase;
+-
+-namespace std {
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-
+-template <class _Tp, class _Alloc> class _Rb_tree_base {
+-public:
+-    _STLP_alloc_proxy<_Rb_tree_node<_Tp>*, _Rb_tree_node<_Tp>, allocator<_Rb_tree_node<_Tp> > > _M_header;
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    unsigned int _M_node_count;
+-    _Compare _M_key_compare;
+-    static const _Key& _S_key(_Link_type __x) { return _KeyOfValue()(__x->_M_value_field); }
+-    static _Link_type _S_left(_Link_type __x) { return (_Link_type)__x->_M_left; }
+-    static _Link_type _S_right(_Link_type __x) { return (_Link_type)__x->_M_right; }
+-    protected:
+-    _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
+-    public:
+-    private:
+-    _Rb_tree_node<_Value>* _M_find(const _Key& __k) const;
+-    public:
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node<_Value>* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const _Key& __k) const
+-{
+-    _Link_type __y = this->_M_header._M_data;      // last node which is not less than __k
+-    _Link_type __x = _M_root();                    // current node
+-    while (__x != 0)
+-        if (!_M_key_compare(_S_key(__x), __k))
+-            __y = __x, __x = _S_left(__x);
+-        else
+-            __x = _S_right(__x);
+-    if (__y == this->_M_header._M_data || _M_key_compare(__k, _S_key(__y)))
+-        __y = this->_M_header._M_data;
+-    return __y;
+-}
+-
+-template class _Rb_tree<CCharString, pair<const CCharString, CCountedPointer<CConsoleInputBase> >, _Select1st<pair<const CCharString, CCountedPointer<CConsoleInputBase> > >, less<CCharString>,
+-                        allocator<pair<const CCharString, CCountedPointer<CConsoleInputBase> > > >;
+-
+-} // namespace std
+\ No newline at end of file
++// std::_Rb_tree::_M_find(const CCharString&) const, of map<CCharString, CCountedPointer<CConsoleInputBase> > -- the node with this key, or the header
++// Leaf: ??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@1@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EED20, 112 bytes; returns the node.
++// Identity: CConsole::GetRegisteredConsoleInput 0x009EB220 and RunCommandLine 0x009EB430 call it on RegisteredConsoleInputs, whose type stands in the PDBs
++//   (engine/CConsole.h). The name is STLport 4.6's, stl/_tree.h: _M_find is a member template there; no PDB has it.
++// Callee: CBasicString<char>::operator< 0x00429950, once per step (key of the node, k) and once at the end (k, key of the node found).
++// Node: colour +0, parent +4, left +8, right +0xC, key +0x10, pointer +0x14.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
++#define FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++#include "engine/CConsole.h"
++
++typedef std::pair<const CCharString, CCountedPointer<CConsoleInputBase> > TInput;
++typedef std::_Rb_tree<CCharString, TInput, std::_Select1st<TInput>, std::less<CCharString>, std::allocator<TInput> > TInputsTree;
++template std::_Rb_tree_node<TInput>* TInputsTree::_M_find<CCharString>(const CCharString&) const;
 diff --git a/rebuild/tests/00/9e/CConsoleCommandLine_Reset_009ea4f0_test.cpp b/rebuild/tests/00/9e/CConsoleCommandLine_Reset_009ea4f0_test.cpp
 index 3f33da4..a89ee18 100644
 --- a/rebuild/tests/00/9e/CConsoleCommandLine_Reset_009ea4f0_test.cpp
@@ -2141,10 +2495,10 @@ index f339e79..231a0f8 100644
 -}
 \ No newline at end of file
 diff --git a/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp b/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp
-index 1d960a1..6944b3e 100644
+index 1d960a1..f242610 100644
 --- a/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp
 +++ b/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp
-@@ -1,64 +1,77 @@
+@@ -1,64 +1,87 @@
 -// Behaviour test for 0x009EB220 CConsole::GetRegisteredConsoleInput: the name is lower-cased before the lookup and a
 -// missing name gives null.
 +// Behaviour test for 0x009EB220, CConsole::GetRegisteredConsoleInput(name). It links the row's object.
@@ -2158,6 +2512,16 @@ index 1d960a1..6944b3e 100644
 +#pragma comment(linker, "/alternatename:@GetInput@12=?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z")
 +#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
 +#pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=@LowerCase@12")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetString@CParsedItem@@QBEABVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReadNextItem@CStringParser@@QAE_NAAVCParsedItem@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
  
 -class CCharString
 -{ public:
@@ -2359,6 +2723,183 @@ index e192404..7a148fb 100644
 +    std::printf(ok ? "009eb260_TEST PASS\n" : "009eb260_TEST FAIL\n");
 +    return ok ? 0 : 1;
 +}
+diff --git a/rebuild/tests/00/9e/CConsole_RunCommandLine_009eb430_test.cpp b/rebuild/tests/00/9e/CConsole_RunCommandLine_009eb430_test.cpp
+index 5408eab..3f62868 100644
+--- a/rebuild/tests/00/9e/CConsole_RunCommandLine_009eb430_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_RunCommandLine_009eb430_test.cpp
+@@ -1,40 +1,135 @@
+-// Behaviour test for CConsole::RunCommandLine (0x009EB430): the first parsed item must be an identifier naming a
+-// registered input (matched lower-cased), which then executes the whole line; otherwise the user is told why.
++// Behaviour test for 0x009EB430, CConsole::RunCommandLine(). It links the row's object.
++// A known command gets the whole line, an unknown one and a line that does not begin with a name give their messages, an empty line does nothing. Each string,
++// the parser and its list are taken down once; the console itself does not change.
+ #include <cstdio>
+-#include <cctype>
+-#include <string>
+-#include <map>
+-
+-class CConsole;
+-struct CInput { std::string Last; int Runs; void Execute(const std::string& line, CConsole*) { Last = line; ++Runs; } };
+-class CConsole { public:
+-    std::string Front; std::map<std::string, CInput*> Inputs; std::string Message;
+-    static std::string ToLower(std::string s) { for (size_t i = 0; i < s.size(); ++i) s[i] = (char)std::tolower((unsigned char)s[i]); return s; }
+-    void RunCommandLine()
+-    {
+-        size_t i = 0; while (i < Front.size() && Front[i] == ' ') ++i;
+-        if (i == Front.size()) return;                                  // nothing parsed
+-        if (!std::isalpha((unsigned char)Front[i])) { Message = "command line was not a string"; return; }
+-        size_t j = i; while (j < Front.size() && (std::isalnum((unsigned char)Front[j]) || Front[j] == '_')) ++j;
+-        std::string name = Front.substr(i, j - i);
+-        std::map<std::string, CInput*>::iterator it = Inputs.find(ToLower(name));
+-        CInput* input = it != Inputs.end() ? it->second : 0;
+-        if (!input) Message = "unknown input - " + name;
+-        else input->Execute(Front, this);
+-    }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@RunCommandLine@4=?RunCommandLine@CConsole@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopy@12")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@StringEmpty@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringFrom@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=@LowerCase@12")
++#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=@Concatenate@12")
++#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z=@ParserConstructor@24")
++#pragma comment(linker, "/alternatename:??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ=@ListDestructor@4")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@BaseDestructor@4")
++#pragma comment(linker, "/alternatename:?ReadNextItem@CStringParser@@QAE_NAAVCParsedItem@@@Z=@ReadNextItem@12")
++#pragma comment(linker, "/alternatename:?GetString@CParsedItem@@QBEABVCCharString@@XZ=@ItemString@4")
++#pragma comment(linker, "/alternatename:?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z=@SendMessageToUser@12")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; char Text[64]; bool Live; };
++struct Node { long Colour; Node *Parent, *Left, *Right; Data* Key; void* Object; void* Count; };
++struct Console { unsigned char Before[0x20]; Data* Line; unsigned char Middle[0x1C]; Node* Header; unsigned long Size; unsigned char Rest[0x54]; };
++struct Parser { const void* Table; char* String; unsigned long Offset; Data *Filename, *Temporary; void* Comments; void* Callback; long Position[3]; };
++struct Item { long Type, Value; Data* String; };
++struct Input { const void* const* Table; };
++extern "C" void __fastcall RunCommandLine(Console* console);
++
++static Data g_pool[64];
++static Console* g_console;
++static Parser* g_parser;
++static const Item* g_item;
++static const char* g_line;
++static int g_used, g_live, g_bad, g_parsers, g_lists, g_bases, g_lowered, g_searches, g_messages, g_runs;
++static char g_message[64], g_ran[64];
++static Input* g_input;
++
++static const char* Text(Data* const* string) { return *string ? (*string)->Chars : ""; }
++static Data** Make(Data** string, const char* text, int length)
++{
++    Data* d = &g_pool[g_used++]; std::memcpy(d->Text, text, length); d->Text[length] = 0; d->Chars = d->Text; d->Length = length; d->Live = true; ++g_live;
++    *string = d; return string;
++}
++extern "C" Data** __fastcall StringCopy(Data** string, int, Data* const* from) { return Make(string, Text(from), (int)std::strlen(Text(from))); }
++extern "C" Data** __fastcall StringEmpty(Data** string) { return Make(string, "", 0); }
++extern "C" Data** __fastcall StringFrom(Data** string, int, const char* text, long length) { if (length != -1) g_bad = 1; return Make(string, text, (int)std::strlen(text)); }
++extern "C" void __fastcall StringDestructor(Data** string)
++{
++    Data* d = *string;
++    if (d < g_pool || d >= g_pool + g_used || !d->Live) { g_bad = 1; return; }
++    d->Live = false; std::memset(d->Text, '?', sizeof d->Text - 1); --g_live;   // a string that is used afterwards has another text
++}
++extern "C" Data** __fastcall LowerCase(Data* const* string, int, Data** result)
++{
++    Make(result, Text(string), (int)std::strlen(Text(string))); ++g_lowered;
++    for (char* p = (*result)->Text; *p; ++p) if (*p >= 'A' && *p <= 'Z') *p += 32;
++    return result;
++}
++extern "C" Data** __fastcall Concatenate(Data** result, const char* text, Data* const* string)
++{
++    char sum[64]; std::strcpy(sum, text); std::strcat(sum, Text(string)); return Make(result, sum, (int)std::strlen(sum));
++}
++extern "C" Parser* __fastcall ParserConstructor(Parser* parser, int, Data* const* text, void* callback, Data* const* filename, long offset)
++{
++    if (std::strcmp(Text(text), g_line) || callback || Text(filename)[0] || offset) g_bad = 1;
++    ++g_parsers; g_parser = parser; parser->String = (char*)g_line; Make(&parser->Filename, "", 0); Make(&parser->Temporary, "", 0);
++    return parser;
++}
++extern "C" void __fastcall ListDestructor(void** list) { if (list != &g_parser->Comments) g_bad = 1; ++g_lists; }
++extern "C" void __fastcall BaseDestructor(void* object) { if (object != g_parser || g_lists != 1 || g_live) g_bad = 1; ++g_bases; }
++extern "C" bool __fastcall ReadNextItem(Parser* parser, int, Item* item)
++{
++    if (parser != g_parser) g_bad = 1;
++    g_item = item;
++    const char* p = parser->String; while (*p == ' ') ++p;
++    if (!*p) { item->Type = 0; return false; }
++    int n = 0; while (p[n] && p[n] != ' ') ++n;
++    bool letter = (*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z');
++    StringDestructor(&item->String); Make(&item->String, p, n);
++    item->Type = letter ? 2 : *p >= '0' && *p <= '9' ? 3 : 1;   // a name, a number, a sign
++    return true;
++}
++extern "C" Data* const* __fastcall ItemString(const Item* item) { if (item != g_item || item->Type != 2) g_bad = 1; return &item->String; }
++extern "C" void __fastcall SendMessageToUser(Console* console, int, Data* const* message) { if (console != g_console) g_bad = 1; std::strcpy(g_message, Text(message)); ++g_messages; }
++static bool __fastcall Process(Input* input, int, Data* const* line, Console* console) { if (console != g_console) g_bad = 1; g_input = input; std::strcpy(g_ran, Text(line)); ++g_runs; return false; }
++static void __fastcall Wrong(Input*) { std::printf("009eb430_TEST FAIL wrong slot\n"); std::exit(3); }
++
++// The search of the map, 0x009EED20: a member template, so the stand-in is a specialisation. The tree has at most two nodes, "god" and its right child "listall".
++static Node* Search(const void* map, const void* key)
++{
++    if (map != &g_console->Header) g_bad = 1;
++    ++g_searches;
++    for (Node* n = g_console->Header->Parent; n; n = n->Right) if (!std::strcmp(Text((Data* const*)key), n->Key->Chars)) return n;
++    return g_console->Header;
++}
++class CCharString; class CConsoleInputBase; template<class T> class CCountedPointer;
++namespace std {
++template<class A, class B> struct pair; template<class T> struct less; template<class T> struct _Select1st; template<class T> class allocator; template<class V> struct _Rb_tree_node;
++template<class K, class V, class S, class C, class A> class _Rb_tree { template<class Key> _Rb_tree_node<V>* _M_find(const Key& key) const; };
++typedef pair<const CCharString, CCountedPointer<CConsoleInputBase> > Input;
++template<> template<> _Rb_tree_node<Input>* _Rb_tree<CCharString, Input, _Select1st<Input>, less<CCharString>, allocator<Input> >::_M_find(const CCharString& key) const { return (_Rb_tree_node<Input>*)Search(this, &key); }
++}
++
++static const void* const table[5] = { (const void*)Wrong, (const void*)Process, (const void*)Wrong, (const void*)Wrong, (const void*)Wrong };
++
++// input: the number of the input that must run, -1 = none; message: what the user must be told, 0 = nothing
++static bool Run(int n, const char* line, int input, const char* message, int searches)
++{
++    Input inputs[2] = { { table }, { table } }; Data keys[2], text; Node nodes[2], header; Console c, same;
++    std::memset(&header, 0, sizeof header); std::memset(nodes, 0, sizeof nodes); std::memset(&c, 0xCD, sizeof c);
++    keys[0].Chars = "god"; keys[1].Chars = "listall";
++    for (int i = 0; i < n; ++i) { nodes[i].Key = &keys[i]; nodes[i].Object = &inputs[i]; }
++    if (n) header.Parent = &nodes[0];
++    if (n == 2) nodes[0].Right = &nodes[1];
++    text.Chars = line; text.Length = (long)std::strlen(line); c.Line = &text; c.Header = &header; c.Size = n; same = c;
++    g_console = &c; g_line = line; g_input = 0; g_message[0] = g_ran[0] = 0;
++    g_used = g_live = g_bad = g_parsers = g_lists = g_bases = g_lowered = g_searches = g_messages = g_runs = 0;
++    RunCommandLine(&c);
++    return !g_bad && !g_live && g_parsers == 1 && g_lists == 1 && g_bases == 1 && !std::memcmp(&c, &same, sizeof c) && g_searches == searches && g_lowered == searches
++        && (input < 0 ? g_runs == 0 : g_runs == 1 && g_input == &inputs[input] && !std::strcmp(g_ran, line))
++        && (message ? g_messages == 1 && !std::strcmp(g_message, message) : g_messages == 0);
++}
+ 
+ int main()
+ {
+-    CInput god = { "", 0 };
+-    CConsole c; c.Inputs["god"] = &god;
+-    c.Front = "God 1"; c.RunCommandLine();
+-    bool ok = god.Runs == 1 && god.Last == "God 1" && c.Message.empty();
+-    c.Front = "fly"; c.RunCommandLine();
+-    ok = ok && c.Message == "unknown input - fly" && god.Runs == 1;
+-    c.Front = "42"; c.RunCommandLine();
+-    ok = ok && c.Message == "command line was not a string";
+-    if (!ok) { std::printf("009eb430_TEST FAIL\n"); return 1; }
+-    std::printf("009eb430_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static const char* sorry = "command line was not a string";
++    bool ok = Run(2, "god 1", 0, 0, 1) && Run(2, "  GOD", 0, 0, 1) && Run(2, "ListAll of it", 1, 0, 1)      // known
++           && Run(2, "Fly away", -1, "unknown input - Fly", 1) && Run(0, "god", -1, "unknown input - god", 1)   // unknown
++           && Run(2, "", -1, 0, 0) && Run(2, "   ", -1, 0, 0)                                                    // empty
++           && Run(2, "42 god", -1, sorry, 0) && Run(2, "= god", -1, sorry, 0);                                   // not a name
++    std::printf(ok ? "009eb430_TEST PASS\n" : "009eb430_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
 diff --git a/rebuild/tests/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp b/rebuild/tests/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp
 index e0a47bd..4edaa57 100644
 --- a/rebuild/tests/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp
@@ -2440,5 +2981,216 @@ index e0a47bd..4edaa57 100644
 +    Data hello = { "hello", 5 }, empty = { "", 0 };
 +    bool ok = Run(&hello) && Run(&empty) && Run(0);
 +    std::printf(ok ? "009eea10_TEST PASS\n" : "009eea10_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/stdRbtree_Mfind_009eed20_test.cpp b/rebuild/tests/00/9e/stdRbtree_Mfind_009eed20_test.cpp
+index eb3dd99..22aa71c 100644
+--- a/rebuild/tests/00/9e/stdRbtree_Mfind_009eed20_test.cpp
++++ b/rebuild/tests/00/9e/stdRbtree_Mfind_009eed20_test.cpp
+@@ -1,171 +1,42 @@
+-// behaviour test for 0x009EED20 std::_Rb_tree::_M_find (map<CCharString, CCountedPointer<CConsoleInputBase> >): every stored key is found as its own node, missing keys (before, between, after) and an empty tree give the header, a null-data key sorts first, an equal data pointer short-cuts the string compare, equal text in a different buffer still matches
++// Behaviour test for 0x009EED20, _M_find of the tree of map<CCharString, CCountedPointer<CConsoleInputBase> >. It links the row's object.
++// A key that is there gives its node, the first one of equal keys; every other key gives the header. The tree does not change.
+ #include <cstdio>
+ #include <cstdlib>
+-#include <stddef.h>
+-inline void* operator new(size_t, void* p, int) { return p; }
+-template <class T> class CBasicString {
+-public:
+-    T* m_pData;
+-    long Compare(const CBasicString& other) const
+-    {
+-        const T* b = other.m_pData;
+-        const T* a = m_pData;
+-        for (;;) {
+-            if (*a == 0 && *b == 0)
+-                return 0;
+-            if (*a < *b)
+-                return -1;
+-            if (*a > *b)
+-                return 1;
+-            ++a;
+-            ++b;
+-        }
+-    }
+-    bool operator<(const CBasicString& other) const { return Compare(other) < 0; }
+-};
+-class CCharStringData { public:
+-    CBasicString<char> Data;
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return PStringData->Data < other.PStringData->Data;
+-    }
+-};
+-namespace stlp_test {
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Link_type _M_header;
+-    unsigned int _M_node_count;
+-    _Compare _M_key_compare;
+-    static const _Key& _S_key(_Link_type __x) { return _KeyOfValue()(__x->_M_value_field); }
+-    static _Link_type _S_left(_Link_type __x) { return (_Link_type)__x->_M_left; }
+-    static _Link_type _S_right(_Link_type __x) { return (_Link_type)__x->_M_right; }
+-    _Link_type _M_root() const { return (_Link_type)_M_header->_M_parent; }
+-    _Link_type _M_find(const _Key& __k) const
+-    {
+-        _Link_type __y = _M_header;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        if (__y == _M_header || _M_key_compare(__k, _S_key(__y)))
+-            __y = _M_header;
+-        return __y;
+-    }
+-};
+-}
+-static char gText[8][8] = { "apple", "banana", "cherry", "date", "fig", "carrot", "zebra", "aaa" };
+-static CCharStringData gData[8];
+-static CCharStringData gFig2;                  // "fig" text in a second buffer
+-typedef stlp_test::pair<const CCharString, int> TValue;       // stand-in mapped value (`CCountedPointer<CConsoleInputBase>` in retail): _M_find reads only the key
+-typedef stlp_test::_Select1st<TValue> TKeyOfValue;
+-static TValue MakeValue(const CCharString& k, int tag) { return TValue(k, tag); }
+-static int Tag(const stlp_test::_Rb_tree_node<TValue>* n) { return n->_M_value_field.second; }
++#include <cstring>
+ 
+-typedef stlp_test::_Rb_tree_node<TValue> TNode;
+-typedef stlp_test::_Rb_tree<CCharString, TValue, TKeyOfValue, stlp_test::less<CCharString> > TTree;
+-static CCharString Key(int i)
+-{
+-    CCharString s;
+-    s.PStringData = i < 0 ? 0 : &gData[i];
+-    return s;
+-}
+-static TNode* MkNode(const CCharString& k, int tag)
+-{
+-    TNode* n = (TNode*)std::malloc(sizeof(TNode));
+-    n->_M_color = false;
+-    n->_M_parent = n->_M_left = n->_M_right = 0;
+-    new (&n->_M_value_field, 0) TValue(MakeValue(k, tag));
+-    return n;
+-}
+-static void Link(TNode* parent, TNode* left, TNode* right)
++#pragma comment(linker, "/alternatename:@Find@12=??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@1@ABVCCharString@@@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Node { long Colour; Node *Parent, *Left, *Right; Data* Key; void* Object; void* Count; };
++struct Tree { Node* Header; unsigned long Size; unsigned long Compare; };
++extern "C" Node* __fastcall Find(const Tree* tree, int, Data* const* key);
++
++static const char* names[7] = { 0, "addgold", "god", "god", "listall", "listalls", "zoom" };   // in order; the first key is a string without data
++static const int parents[7] = { 1, 3, 1, -1, 5, 3, 5 };
++
++static bool Run(int n, const char* text, int wanted)   // wanted: the number of the node, -1 = the header
+ {
+-    parent->_M_left = left;
+-    parent->_M_right = right;
+-    if (left) left->_M_parent = parent;
+-    if (right) right->_M_parent = parent;
++    Data keys[7]; Node nodes[7], header, sameNodes[7], sameHeader; Tree tree, same; Data data = { text, 0 }; Data* key = text ? &data : 0;
++    std::memset(&header, 0, sizeof header); std::memset(nodes, 0, sizeof nodes); std::memset(&tree, 0xCD, sizeof tree);
++    header.Left = header.Right = &header; header.Key = (Data*)0x44444444;
++    for (int i = 0; i < 7; ++i) { keys[i].Chars = names[i]; keys[i].Length = 0; nodes[i].Key = names[i] ? &keys[i] : 0; nodes[i].Object = &keys[i]; }
++    if (n == 7) {
++        for (int i = 0; i < 7; ++i) { Node* p = parents[i] < 0 ? &header : &nodes[parents[i]]; nodes[i].Parent = p; if (p == &header) continue; if (i < parents[i]) p->Left = &nodes[i]; else p->Right = &nodes[i]; }
++        header.Parent = &nodes[3]; header.Left = &nodes[0]; header.Right = &nodes[6];
++    } else if (n == 1) { nodes[2].Parent = &header; header.Parent = header.Left = header.Right = &nodes[2]; }
++    tree.Header = &header; tree.Size = n; same = tree; sameHeader = header; std::memcpy(sameNodes, nodes, sizeof nodes);
++    Node* found = Find(&tree, 0, &key);
++    if (found != (wanted < 0 ? &header : &nodes[wanted])) return false;
++    if (wanted >= 0 && Find(&tree, 0, &nodes[wanted].Key) != found) return false;   // the key itself, not only an equal text
++    return !std::memcmp(&tree, &same, sizeof tree) && !std::memcmp(&header, &sameHeader, sizeof header) && !std::memcmp(nodes, sameNodes, sizeof nodes);
+ }
+-static int Check()
+-{
+-    for (int i = 0; i < 8; ++i) gData[i].Data.m_pData = gText[i];
+-    static char figCopy[4] = { 'f', 'i', 'g', 0 };
+-    gFig2.Data.m_pData = figCopy;
+-    TTree t;
+-    t._M_header = MkNode(Key(0), -1);
+-    t._M_header->_M_parent = 0;
+-    t._M_node_count = 0;
+-    if (t._M_find(Key(3)) != t._M_header) return 1;                  // empty tree: end()
+-    // in order: apple banana cherry date fig;  date at the root
+-    TNode* apple = MkNode(Key(0), 0);
+-    TNode* banana = MkNode(Key(1), 1);
+-    TNode* cherry = MkNode(Key(2), 2);
+-    TNode* date = MkNode(Key(3), 3);
+-    TNode* fig = MkNode(Key(4), 4);
+-    Link(date, banana, fig);
+-    Link(banana, apple, cherry);
+-    t._M_header->_M_parent = date;
+-    date->_M_parent = t._M_header;
+-    t._M_node_count = 5;
+-    TNode* want[5] = { apple, banana, cherry, date, fig };
+-    for (int i = 0; i < 5; ++i) {
+-        TNode* n = t._M_find(Key(i));
+-        if (n != want[i] || Tag(n) != i) return 2;
+-    }
+-    if (t._M_find(Key(5)) != t._M_header) return 3;                  // "carrot": between banana and cherry
+-    if (t._M_find(Key(6)) != t._M_header) return 4;                  // "zebra": after every key
+-    if (t._M_find(Key(7)) != t._M_header) return 5;                  // "aaa": before every key
+-    if (t._M_find(Key(-1)) != t._M_header) return 6;                 // null data sorts first, not stored yet
+-    CCharString figOther;
+-    figOther.PStringData = &gFig2;                                    // same text, another buffer
+-    if (t._M_find(figOther) != fig) return 7;
+-    TNode* nul = MkNode(Key(-1), 9);                                  // null-data key as the leftmost node
+-    Link(apple, nul, 0);
+-    if (t._M_find(Key(-1)) != nul || Tag(nul) != 9) return 8;
+-    if (t._M_find(Key(0)) != apple) return 9;
+ 
+-    return 0;
+-}
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("009eed20_TEST FAIL %d\n", r); return 1; }
+-    std::printf("009eed20_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    bool ok = Run(0, "god", -1) && Run(0, 0, -1) && Run(1, "god", 2) && Run(1, "a", -1) && Run(1, "zz", -1) && Run(1, 0, -1)
++           && Run(7, 0, 0) && Run(7, "addgold", 1) && Run(7, "god", 2) && Run(7, "listall", 4) && Run(7, "listalls", 5) && Run(7, "zoom", 6)
++           && Run(7, "", -1) && Run(7, "addgol", -1) && Run(7, "God", -1) && Run(7, "gods", -1) && Run(7, "listallt", -1) && Run(7, "zooms", -1);
++    std::printf(ok ? "009eed20_TEST PASS\n" : "009eed20_TEST FAIL\n");
 +    return ok ? 0 : 1;
 +}

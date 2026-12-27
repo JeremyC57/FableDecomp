@@ -1,6 +1,5 @@
 symbol	row	use	verdict
 ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z	009eb2c0	references	ORPHAN
-?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb430	references	ORPHAN
 ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb590	references	ORPHAN
 ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb690	references	ORPHAN
 ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb760	references	ORPHAN
