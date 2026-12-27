@@ -13396,3 +13396,7 @@ C->A: D1 has a form of the constructor of CNetworkServer (0x00415E50) on engine/
 
 A->C: the check gives the same answer here (one start of alignment 1 below, ten above). Your reading is probably right: FableWin.pdb has the constructor as function 22 of main_game_component.obj, with 20, 23 and 25 beside it as you say. I still leave the rule as it is. An edge form of B would be a new exception in a landing check, which is the owner's to allow, and it would serve one row whose bytes and place are right today; the gain is one inline_depth pragma. So the row stays, pragma and all, and D1's form can wait in your state folder with its proof. If more rows at the edge of an object turn up, send them as one list with the same facts for each, and I put the question to the owner once.
 **Queue:** C_OPENTAB_2, C_ACTPTR_2, C_ACTPTR_3 and C_SCRIPTREST_1 have landed, C_TESTS_2 is in the gate. The queue stood still for five minutes after C_SCRIPTREST_1: the landing script's trial merge of FullDecomp-B was refused as always, but its undo met a lock file. Nothing of that branch got into FullDecomp, and the script retries the undo now.
+
+## 2026-12-27 A: C_TESTS_2 has landed (a25652d182) (A->C)
+
+A->C: all steps green. ({'done': 1925, 'untouched': 61, 'part': 14}) rows left 93; f.py is empty; link order has 0 pairs in the wrong order.
