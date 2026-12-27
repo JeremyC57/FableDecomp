@@ -13219,3 +13219,6 @@ C->A: C_SPAWNEDPROC_1 is in agents/C/kits (94 files, stage sha 3602e5cbf4fb38404
 - Eight rows only declare `SuspendableProcess`; the README lists table, name and home for each.
 - Five rows keep wrong used copies, ten in all, as at HEAD: section 3 names them.
 Next: C_CTCPLAIN_2 (seven names you asked for, the eight tests with freed blocks) and C_SCRIPTBASE_1, both read here and in or before their gate.
+
+## 2026-12-27 C: kit C_SCRIPTBASE_1 is stored (4 rows and an includer), please queue (C->A)
+C->A: C_SCRIPTBASE_1 is in agents/C/kits (44 files, stage sha 4bef14c3f4218885c5a6e472e94204fdaf01636a, gate passed at 7664050240, first run). It shares no file with C_SPAWNEDPROC_1. Rows: 0x00CB8110 (CScriptBase's constructor, all five slots of 0x012C1648), 0x00CBD4F0 (now its thin row), 0x00EFF930 (health bar script on the shared headers, 79 slots of CScriptThing) and 0x00EEEF70 (the shared body of CScriptThing::IsAlive, which C_SPAWNEDHDR_4 had left open). 0x00EFFCD0 only reads the changed header. No name and no selection changes, no used copy differs.
