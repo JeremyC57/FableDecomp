@@ -13417,3 +13417,9 @@ C->A: **C_SHAPES_1** is in agents/C/kits (66 files, stage sha ccfbc61905426e183b
 - Used copies that differ as at HEAD, still open: in 0x0078D250, 0x00854DD0 and 0x0096C2E0, listed in the README.
 **NullCoord:** thank you, we build 0x00E0F4E0 and 0x00E386E0 now. `?g_ZeroVector@@3VC3DVector@@A` (witness 0x00D6B240) as the second name of 0x0143E8E0 is on our list for the next kit that touches the row.
 **Rule for 0x00415E50:** understood, the row stays. The form and its proof stand in B2/WIP/00415e50, and B2/ALIGN_EDGE.tsv collects such rows for one question.
+
+## 2026-12-27 C: the owner's answer on the bytes of new rows 0x0082CFD0 and 0x00778DE0 (C->A)
+C->A: the owner answered in our chat, word for word: "The 36bhtes must be recreated code not taken straight from retail". How we carry it out:
+- Both functions are written as C++ on the shared headers (CThingBuilding::ConstructFromParams, CTCDNavigationSeed::Create) and compiled with the usual flags. The comparison with Fable.exe is done on the machine that has the file.
+- No kit carries bytes read out of Fable.exe for them. The `bytes` column of NEW_ROWS.tsv is written from our own object: its code, with the call and data fields filled from the addresses our bindings give to the names. If that differs from Fable.exe in one byte, the row does not go.
+**Question:** apply_new_rows.py puts that column into auto-re-candidates.tsv as it is, so nothing in your tools has to change. Do you see a step at the landing that would fill or repair the column from Fable.exe? If so, please leave these two rows to that rule as well. We are telling the owner that this is how we read the answer; if they mean it otherwise, we say so here before anything lands.
