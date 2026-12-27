@@ -1,0 +1,2147 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
+index 40e87f1..de3262c 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
+@@ -15,234 +15,82 @@
+ // +0x18. CQ_PrisonRaceScript HeroWonRace / RaceEnded PDB +0x5c / +0x5e = retail +0x48 / +0x4a (quest-script base 0x14
+ // smaller, as the parked sibling CPrisonRaceWinningPostGuard::Main 0x00DDC070); CQ_SunnyvaleMasterData
+ // WasPrisonRaceEverWonByHero +0xed (PDB, unshifted).
+-// Shape: the landed CBowerstoneIntroGuard::Main 0x00D246C0 model (destructor-less handle views destroyed by hand at every
+-// exit, the guard handle's destructor inline only at the first loop's return); the hero handle is built out of line, so it
+-// is a storage view with an out-of-line Construct; Game is cached in a local for the paired PauseAllNonScriptedEntities;
+-// the terminate test duplicated in both cut-scene arms is hoisted by VC; the final idle loop is a do-while.
++// Shape: every early return is `return _Fail_Val.Return();` (TRetVoid), and the handles, the cast map, the movie handle and the pause
++//   object are ordinary locals of the shared headers; VC7.1 expands the guard handle's destructor only at the first loop's return.
+ // Naming wave 35: identity reg 00ddaf6b "PrisonRaceWarden" in 00ddae40; Alloc 00ddc2d0; vtable 012dca10 slot 1; PDB ?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CPrisonRaceWarden::Main (wave3/labels_alloc.tsv); PDB ?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Main@CPrisonRaceWarden@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_PrisonRaceScript moved into NScript); same bytes.
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+-class CCPPointerInfo { public:
+-    long RefCount;
+-    void (__fastcall* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-struct CCountedPointerWords {
+-    void*           Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointerWords& operator=(const CCountedPointerWords& other);   // 0x008AB1E0
+-    FABLE_FORCEINLINE void ReleaseInline()
+-    {
+-        if (Info) {
+-            --Info->RefCount;
+-            if (Info->RefCount == 0) {
+-                Info->DeleteFunc(Info->Data);
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-class CScriptThing { public:                                  // vtable 0x01238C8C
+-    virtual ~CScriptThing();                           // slot 0, out-of-line 0x004AA840
+-    virtual void t001() const; virtual void t002() const; virtual void t003() const; virtual void t004() const;
+-    virtual void t005() const; virtual void t006() const; virtual void t007() const; virtual void t008() const; virtual void t009() const;
+-    virtual float GetAngleXY() const;                  // slot 10 (+0x28)
+-    CCountedPointerWords PImp;
+-};
+-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+-class CBaseObject { public:
+-    virtual void b000();
+-    void* IntelligentPointer;
+-protected:
+-    CBaseObject();                                     // 0x0099A380
+-    CBaseObject& operator=(const CBaseObject& other);  // 0x0099A3B0
+-public:
+-};
+-struct CBaseObjectDtor {
+-    void* IntelligentPointer;
+-    virtual ~CBaseObjectDtor();                        // 0x0099A430
+-};
+-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+-};
+-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+-    CCountedPointerWords PImp;
+-    CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void s001();
+-    CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
+-    bool IsValid() const;                                // 0x00CD23B9
+-    void Release();                                    // 0x00CD2770
+-    void Destroy();                                    // 0x007E74D0
+-    FABLE_FORCEINLINE void DestroyInline()
+-    {
+-        PImp.ReleaseInline();
+-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+-    }
+-};
+-struct CScriptedThingStorage {                         // a scripted-thing handle built out of line (0x10 bytes)
+-    void* _body[4];
+-    void Construct();                                  // 0x007E72A0 (CScriptGameResourceObjectScriptedThingBase ctor, out of line)
+-    CScriptGameResourceObjectScriptedThingBase& Object() { return *reinterpret_cast<CScriptGameResourceObjectScriptedThingBase*>(this); }
+-};
+-class CScriptGameResourceObjectMovieBase { public:            // vtable 0x01260EF4, 0x10 bytes
+-    void* _body[4];
+-    CScriptGameResourceObjectMovieBase();              // 0x006E7B60 (out-of-line ctor; Ego_r/FableWin ??0CScriptGameResourceObjectMovieBase@@QAE@XZ)
+-    void Destroy();                                    // 0x006E7B80 (out-of-line dtor)
+-};
+-struct CCutsceneCastMap {                              // map<CCharString, CScriptGameResourceObjectScriptedThingBase>
+-    void* _body[3];
+-    void Construct();                                  // 0x00CDBF70
+-    void Destroy();                                    // 0x00CDBFB0
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
+-struct CCutsceneFlagMap;                               // map<CCharString, bool>
+-struct CCutsceneArgMap;                                // map<CCharString, CCharString>
+-// PDB ?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@...@PAV?$map@VCCharString@@_N...@PAV?$map@VCCharString@@V1@...@_N4@Z
+-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+-#define VPAD1(a) virtual void a() const;
+-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
+-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
+-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
+-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
+-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
+-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
+-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
+-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+-class CEntityScriptBase { public:
+-    virtual void e00();
+-    CGameScriptInterface* Game;                        // +0x04
+-    CScriptThing          Me;                          // +0x08
+-    bool IsActiveThreadTerminating() const;            // 0x00F35B30
+-};
+-namespace NScript {
+-class CQ_PrisonRaceScript {
+-public:
+-    unsigned char _pad[0x48];
+-    bool HeroWonRace;                                  // +0x48 (PDB +0x5c)
+-    bool RaceStarted;                                  // +0x49
+-    bool RaceEnded;                                    // +0x4a
+-public:
+-    class CPrisonRaceWarden;         // the entity class below (naming wave 35)
+-};
+-}
+-using NScript::CQ_PrisonRaceScript;
+-struct CQ_SunnyvaleMasterData {
+-    unsigned char _pad[0xed];
+-    bool WasPrisonRaceEverWonByHero;                   // +0xed
+-};
+-namespace NScript {
+-class CQ_PrisonRaceScript::CPrisonRaceWarden : public CEntityScriptBase {
+-public:
+-    CQ_PrisonRaceScript*    ParentClass;               // +0x14
+-    CQ_SunnyvaleMasterData* PMasterData;               // +0x18
+-private:
+-    virtual void Main();                          // PDB ?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ
+-};
+-}
++#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CQ_PRISONRACESCRIPT_MAIN
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CQ_PrisonRaceScript.h"
++#include "engine/CQ_SunnyvaleMasterData.h"
++#include "engine/CGameScriptInterfaceBase.h"
++#include "engine/CScriptGameResourceObjectMovieBase.h"
++#include "engine/CWideScreenMagicPauseEntities.h"
++#include "engine/fable_script_cutscene.h"
++#include "engine/TRetVoid.h"
++template<> std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::map();   // 0x00CDBF70
++bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+ 
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x00CBFB7D ?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z (was ?RunCutsceneMacro@@YIXABVCCharString@@AAUCCutsceneCastMap@@PAUCCutsceneFlagMap@@PAUCCutsceneArgMap@@_N4@Z)
+-void __fastcall RunCutsceneMacro(CCharString const&, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase, std::less<CCharString>, std::allocator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >&, std::map<CCharString, bool, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool> > >*, std::map<CCharString, CCharString, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCharString> > >*, bool, bool);
+ void NScript::CQ_PrisonRaceScript::CPrisonRaceWarden::Main()
+ {
+-    CScriptGameResourceObjectScriptedThingBase scripted;
+-    if (scripted.IsValid())
+-        scripted.Release();
+-    while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating()) {
+-            scripted.DestroyInline();
+-            return;
+-        }
++    TRetVoid _Fail_Val;
++    CScriptGameResourceObjectScriptedThingBase seh_me;
++    if (seh_me.IsValid()) seh_me.Release();
++    while (!Game.StartScriptingEntity(Me, seh_me, (EScriptAIPriority)4)) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+     }
+-    if (IsActiveThreadTerminating()) {
+-        scripted.Destroy();
+-        return;
+-    }
+-    Game->NewScriptFrame();
+-    if (IsActiveThreadTerminating()) {
+-        scripted.Destroy();
+-        return;
+-    }
+-    Game->EntitySheatheWeapons(Me, false);
+-    Game->EntityTeleportToThing(Me, Game->GetNearestWithScriptName(Me, "GuardPosition"), false);
+-    Game->EntitySetFacingAngle(Me, Game->GetNearestWithScriptName(Me, "GuardPosition").GetAngleXY(), true);
+-    Game->EntityForceToLookAtNothing(Me);
+-    if (IsActiveThreadTerminating()) {
+-        scripted.Destroy();
+-        return;
+-    }
+-    while (ParentClass->RaceEnded || !IsDistanceBetweenThingsUnder(Me, Game->GetHero(), 5.0f)) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating()) {
+-            scripted.Destroy();
+-            return;
+-        }
+-    }
+-    if (IsActiveThreadTerminating()) {
+-        scripted.Destroy();
+-        return;
++    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    Game.NewScriptFrame();
++    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    Game.EntitySheatheWeapons(Me, false);
++    Game.EntityTeleportToThing(Me, Game.GetNearestWithScriptName(Me, "GuardPosition"), false);
++    Game.EntitySetFacingAngle(Me, Game.GetNearestWithScriptName(Me, "GuardPosition").GetAngleXY(), true);
++    Game.EntityForceToLookAtNothing(Me);
++    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    while (ParentClass.RaceEnded || !IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 5.0f)) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+     }
++    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+     bool firstTime = !PMasterData->WasPrisonRaceEverWonByHero;
+-    ParentClass->HeroWonRace = true;
+-    Game->StopOverrideMusic(false);
++    ParentClass.HeroWonRace = true;
++    Game.StopOverrideMusic(false);
+     {
+-        CScriptedThingStorage heroStorage;
+-        heroStorage.Construct();
+-        CScriptGameResourceObjectScriptedThingBase& hero = heroStorage.Object();
+-        Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+-        CCutsceneCastMap cast;
+-        cast.Construct();
+-        cast["HERO"] = hero;
+-        cast["GUARD"] = scripted;
+-        CScriptGameResourceObjectMovieBase movie;
+-        Game->StartMovieSequence("", movie);
+-        CGameScriptInterface* game = Game;
+-        game->PauseAllNonScriptedEntities(true);
+-        Game->FixMovieSequenceCamera(true);
++        CScriptGameResourceObjectScriptedThingBase seh_hero;
++        Game.StartScriptingEntity(Game.GetHero(), seh_hero, (EScriptAIPriority)4);
++        std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
++        mymap["HERO"] = seh_hero;
++        mymap["GUARD"] = seh_me;
++        CScriptGameResourceObjectMovieBase speech_movie;
++        Game.StartMovieSequence("", speech_movie);
++        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++        Game.FixMovieSequenceCamera(true);
+         if (firstTime) {
+-            if (IsActiveThreadTerminating()) {
+-                game->PauseAllNonScriptedEntities(false);
+-                movie.Destroy();
+-                cast.Destroy();
+-                hero.Destroy();
+-                scripted.Destroy();
+-                return;
+-            }
+-            RunCutsceneMacro("CS_PRISON_RACE_END", *reinterpret_cast<std::map<CCharString, CScriptGameResourceObjectScriptedThingBase, std::less<CCharString>, std::allocator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >*>(&(cast)), reinterpret_cast<std::map<CCharString, bool, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool> > >*>(0), reinterpret_cast<std::map<CCharString, CCharString, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCharString> > >*>(0), false, true);
++            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++            RunCutsceneMacro("CS_PRISON_RACE_END", mymap, 0, 0, false, true);
+         } else {
+-            if (IsActiveThreadTerminating()) {
+-                game->PauseAllNonScriptedEntities(false);
+-                movie.Destroy();
+-                cast.Destroy();
+-                hero.Destroy();
+-                scripted.Destroy();
+-                return;
+-            }
+-            RunCutsceneMacro("CS_PRISON_RACE_END_REPEAT", *reinterpret_cast<std::map<CCharString, CScriptGameResourceObjectScriptedThingBase, std::less<CCharString>, std::allocator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >*>(&(cast)), reinterpret_cast<std::map<CCharString, bool, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool> > >*>(0), reinterpret_cast<std::map<CCharString, CCharString, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCharString> > >*>(0), false, true);
++            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++            RunCutsceneMacro("CS_PRISON_RACE_END_REPEAT", mymap, 0, 0, false, true);
+         }
+-        Game->FixMovieSequenceCamera(false);
+-        game->PauseAllNonScriptedEntities(false);
+-        movie.Destroy();
+-        cast.Destroy();
+-        hero.Destroy();
++        Game.FixMovieSequenceCamera(false);
++    }
++    ParentClass.RaceEnded = true;
++    while (true) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+     }
+-    ParentClass->RaceEnded = true;
+-    do
+-        Game->NewScriptFrame();
+-    while (!IsActiveThreadTerminating());
+-    scripted.Destroy();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp b/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp
+index 6c50312..d4ba704 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp
+@@ -8,7 +8,7 @@
+ //   0x00CB7940; GameCalls slots 8 StartScriptingEntity, 70 GetHero, 371 FixMovieSequenceCamera, 388
+ //   SetCutsceneSkippableWhilePaused. Strings "HERO", "BOSS", "GUARD", "MADAM", "WHORE".
+ // Layout: Ego_r.pdb CV_BordelloScript minus 0x14 (retail CScriptBase): CutscenePlaying +0x4b, seh_Boss +0x74, seh_Guard
+-//   +0x84, seh_Madam +0x94, seh_Whore +0xa4, csargs +0xb4 (STLport map, 12 bytes). Cast map = local STLport map (12 bytes,
++//   +0x84, seh_Madam +0x94, seh_Whore +0xa4, csargs +0xb4 (STLport map, 12 bytes). Cast map = STLport map, a local variable (12 bytes,
+ //   0x24-byte nodes).
+ // Shape: the cut-scene recipe of the landed CQ_WizardBattleScript::CutsceneScreamers 0x00E1CD40 (implicit handle destructor,
+ //   plain inline map destructor: VC7.1 expands both at the normal exit and calls them on the terminating returns).
+@@ -16,153 +16,46 @@
+ //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+ //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
+ // Pick-any: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ (the cast map's tree clear() (home 0x00CD3699, a size copy)) is emitted here but not referenced; the copy is the one the landed 0x00D32630 emits (PK_DEBT).
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CScriptThing;
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-
+-class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
+-    virtual FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() {}
+-};
+-
+-struct CScriptThingImp;
+-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
+-    CCountedPointer<CScriptThingImp> PImp;              // +0x08
+-    CScriptGameResourceObjectScriptedThingBase() {}
+-    FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+-    {
+-        CBaseObject::operator=(other);
+-        PImp = other.PImp;
+-        return *this;
+-    }
+-    // implicit destructor (no vptr store of its own); out of line 0x007E74D0
+-};
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+ #define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY            // operator[] 0x00CD3D2E
+-#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY          // _M_erase 0x00CD344A
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
+ #include "stlport/fable_map.h"
+-extern template void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
+-typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+-typedef std::map<CCharString, bool> CCutsceneFlagMap;
+-typedef std::map<CCharString, CCharString> CCutsceneArgMap;
+-void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneCastMap& cast, CCutsceneFlagMap* flags, CCutsceneArgMap* args, bool a5, bool a6);   // 0x00CBFB7D
+-
+-typedef long EScriptAIPriority;
+-struct GameCalls {                                       // CGameScriptInterface, retail vtable 0x01260F0C
+- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+- virtual bool StartScriptingEntity(CScriptThing const &, CScriptGameResourceObjectScriptedThingBase &, EScriptAIPriority); //slot8 0x0089b5b0
+- virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016();
+- virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024();
+- virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032();
+- virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040();
+- virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048();
+- virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056();
+- virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064();
+- virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+- virtual CScriptThing & GetHero(void); //slot70 0x00891ca0
+- virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078();
+- virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086();
+- virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094();
+- virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102();
+- virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110();
+- virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+- virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126();
+- virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134();
+- virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142();
+- virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150();
+- virtual void v151(); virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158();
+- virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166();
+- virtual void v167(); virtual void v168(); virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174();
+- virtual void v175(); virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182();
+- virtual void v183(); virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190();
+- virtual void v191(); virtual void v192(); virtual void v193(); virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198();
+- virtual void v199(); virtual void v200(); virtual void v201(); virtual void v202(); virtual void v203(); virtual void v204(); virtual void v205(); virtual void v206();
+- virtual void v207(); virtual void v208(); virtual void v209(); virtual void v210(); virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214();
+- virtual void v215(); virtual void v216(); virtual void v217(); virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221(); virtual void v222();
+- virtual void v223(); virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228(); virtual void v229(); virtual void v230();
+- virtual void v231(); virtual void v232(); virtual void v233(); virtual void v234(); virtual void v235(); virtual void v236(); virtual void v237(); virtual void v238();
+- virtual void v239(); virtual void v240(); virtual void v241(); virtual void v242(); virtual void v243(); virtual void v244(); virtual void v245(); virtual void v246();
+- virtual void v247(); virtual void v248(); virtual void v249(); virtual void v250(); virtual void v251(); virtual void v252(); virtual void v253(); virtual void v254();
+- virtual void v255(); virtual void v256(); virtual void v257(); virtual void v258(); virtual void v259(); virtual void v260(); virtual void v261(); virtual void v262();
+- virtual void v263(); virtual void v264(); virtual void v265(); virtual void v266(); virtual void v267(); virtual void v268(); virtual void v269(); virtual void v270();
+- virtual void v271(); virtual void v272(); virtual void v273(); virtual void v274(); virtual void v275(); virtual void v276(); virtual void v277(); virtual void v278();
+- virtual void v279(); virtual void v280(); virtual void v281(); virtual void v282(); virtual void v283(); virtual void v284(); virtual void v285(); virtual void v286();
+- virtual void v287(); virtual void v288(); virtual void v289(); virtual void v290(); virtual void v291(); virtual void v292(); virtual void v293(); virtual void v294();
+- virtual void v295(); virtual void v296(); virtual void v297(); virtual void v298(); virtual void v299(); virtual void v300(); virtual void v301(); virtual void v302();
+- virtual void v303(); virtual void v304(); virtual void v305(); virtual void v306(); virtual void v307(); virtual void v308(); virtual void v309(); virtual void v310();
+- virtual void v311(); virtual void v312(); virtual void v313(); virtual void v314(); virtual void v315(); virtual void v316(); virtual void v317(); virtual void v318();
+- virtual void v319(); virtual void v320(); virtual void v321(); virtual void v322(); virtual void v323(); virtual void v324(); virtual void v325(); virtual void v326();
+- virtual void v327(); virtual void v328(); virtual void v329(); virtual void v330(); virtual void v331(); virtual void v332(); virtual void v333(); virtual void v334();
+- virtual void v335(); virtual void v336(); virtual void v337(); virtual void v338(); virtual void v339(); virtual void v340(); virtual void v341(); virtual void v342();
+- virtual void v343(); virtual void v344(); virtual void v345(); virtual void v346(); virtual void v347(); virtual void v348(); virtual void v349(); virtual void v350();
+- virtual void v351(); virtual void v352(); virtual void v353(); virtual void v354(); virtual void v355(); virtual void v356(); virtual void v357(); virtual void v358();
+- virtual void v359(); virtual void v360(); virtual void v361(); virtual void v362(); virtual void v363(); virtual void v364(); virtual void v365(); virtual void v366();
+- virtual void v367(); virtual void v368(); virtual void v369(); virtual void v370();
+- virtual void FixMovieSequenceCamera(bool) const; //slot371 0x0088e500
+- virtual void v372(); virtual void v373(); virtual void v374(); virtual void v375(); virtual void v376(); virtual void v377(); virtual void v378(); virtual void v379();
+- virtual void v380(); virtual void v381(); virtual void v382(); virtual void v383(); virtual void v384(); virtual void v385(); virtual void v386(); virtual void v387();
+- virtual void SetCutsceneSkippableWhilePaused(bool) const; //slot388 0x008922a0
+-};
+-namespace NScript {
+-}   // namespace NScript (CScriptBase is global in retail)
+-class CScriptBase { public:                                    // retail 0x40 bytes
+-    unsigned char _body[0x40];
+-    bool IsActiveThreadTerminating();                   // 0x00CB7940
+-};
+-namespace NScript {
+-class CV_BordelloScript : public CScriptBase {
+-public:
+-    GameCalls*            Game;                         // +0x40
+-    void*                 PMasterData;                  // +0x44
+-    unsigned char         _pad48[0x4b - 0x48];
+-    bool                  CutscenePlaying;              // +0x4b
+-    unsigned char         _pad4c[0x74 - 0x4c];
+-    CScriptGameResourceObjectScriptedThingBase seh_Boss;    // +0x74
+-    CScriptGameResourceObjectScriptedThingBase seh_Guard;   // +0x84
+-    CScriptGameResourceObjectScriptedThingBase seh_Madam;   // +0x94
+-    CScriptGameResourceObjectScriptedThingBase seh_Whore;   // +0xa4
+-    CCutsceneArgMap       csargs;                       // +0xb4
+-    void PlayCutscene(CCharString name, bool skippable);
+-};
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/CV_BordelloScript.h"
++#include "engine/CGameScriptInterfaceBase.h"
++#include "engine/fable_script_cutscene.h"
++template<> void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
+ 
+-void CV_BordelloScript::PlayCutscene(CCharString name, bool skippable)
++void NScript::CV_BordelloScript::PlayCutscene(CCharString name, bool skippable)
+ {
+     CutscenePlaying = true;
+-    CScriptGameResourceObjectScriptedThingBase hero;
+-    Game->StartScriptingEntity(Game->GetHero(), hero, 4);
+-    CCutsceneCastMap cast;
+-    cast["HERO"] = hero;
+-    cast["BOSS"] = seh_Boss;
+-    cast["GUARD"] = seh_Guard;
+-    cast["MADAM"] = seh_Madam;
+-    cast["WHORE"] = seh_Whore;
++    CScriptGameResourceObjectScriptedThingBase seh_hero;
++    Game->StartScriptingEntity(Game->GetHero(), seh_hero, (EScriptAIPriority)4);
++    std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
++    mymap["HERO"] = seh_hero;
++    mymap["BOSS"] = seh_Boss;
++    mymap["GUARD"] = seh_Guard;
++    mymap["MADAM"] = seh_Madam;
++    mymap["WHORE"] = seh_Whore;
+     Game->FixMovieSequenceCamera(true);
+     if (skippable) {
+-        if (IsActiveThreadTerminating())
+-            return;
++        if (IsActiveThreadTerminating()) return;
+         Game->SetCutsceneSkippableWhilePaused(true);
+     }
+-    RunCutsceneMacro(name, cast, 0, &csargs, false, true);
++    RunCutsceneMacro(name, mymap, 0, &csargs, false, true);
+     if (skippable) {
+-        if (IsActiveThreadTerminating())
+-            return;
++        if (IsActiveThreadTerminating()) return;
+         Game->SetCutsceneSkippableWhilePaused(false);
+     }
+     Game->FixMovieSequenceCamera(false);
+     CutscenePlaying = false;
+     csargs.clear();
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
+index 549fe84..ccace9e 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
+@@ -13,194 +13,33 @@
+ //   "ORGANISER" 0x012E7E88.
+ // Layout (retail = Ego_r.pdb - 0x14): csargs +0x64 (12-byte STLport map), seh_Chicken +0x70, seh_ChickenMaster +0x80.
+ // Shape: as 0x00DA2CA0 without the movie / pause, passing &csargs and clearing it afterwards.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-void operator delete(void* block);                      // 0x00BFE9BC
+-class CCharStringData;
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;                       // +0x00
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-#include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-#include "engine/CLevelScriptBase.h"
++#include "stlport/fable_map.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/NScript_CV_ChickenKickingScript.h"
+ #include "engine/CGameScriptInterfaceBase.h"
++#include "engine/fable_script_cutscene.h"
++template<> void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
+ 
+-class CBaseObjectPointer;
+-class CBaseObject : public CBaseClass {                 // vtable 0x0129A7D8 (RTTI .?AVCBaseObject@@)
+-protected:
+-    CBaseObject();                                      // 0x0099A380
+-    virtual ~CBaseObject();                             // 0x0099A430
+-    CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
+-public:
+-    CBaseObjectPointer* IntelligentPointer;             // +0x04
+-};
+-class CScriptGameResourceObjectBase : public CBaseObject {   // vtable 0x0126008C
+-public:
+-    CScriptGameResourceObjectBase() { }
+-    virtual ~CScriptGameResourceObjectBase() { }
+-};
+-#include "engine/fable_slot_types.h"
+-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase {   // vtable 0x0127094C, 0x10 bytes
+-public:
+-    CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;   // +0x08
+-    FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+-    {
+-        CBaseObject::operator=(other);
+-        PImp = other.PImp;
+-        return *this;
+-    }
+-public:
+-#define FABLE_SLOT_FIRST 1
+-#define FABLE_SLOT_LAST 29
+-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+-};
+-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase {   // vtable 0x01260EF4, 0x10 bytes
+-public:
+-    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;   // +0x08
+-};
+-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0 (out of line in retail)
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    template <class _Tp1> allocator(const allocator<_Tp1>&) { }
+-    _Tp* allocate(unsigned int __n) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const;
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    _Rb_tree_base(const allocator_type& __a) : _M_header(allocator<_Node>(__a), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;   // +0x00
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-    typedef _Rb_tree_base<_Value, _Alloc> _Base;
+-protected:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-public:
+-    typedef _Alloc allocator_type;
+-    typedef unsigned int size_type;
+-protected:
+-    size_type _M_node_count;                            // +0x04
+-    _Compare  _M_key_compare;                           // +0x08
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    static bool& _S_color(_Link_type __x) { return (bool&)(__x->_M_color); }
+-private:
+-    void _M_erase(_Link_type __x);                      // 0x00CD344A
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = false;      // _S_rb_tree_red: tells the header from the root
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-public:
+-    _Rb_tree(const _Compare& __comp, const allocator_type& __a)
+-        : _Base(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef _Key key_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Compare key_compare;
+-    typedef _Alloc allocator_type;
+-private:
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-public:
+-    map() : _M_t(_Compare(), allocator_type()) { }
+-    _Tp& operator[](const key_type& __k);               // 0x00CD3D2E
+-    void clear();                                       // 0x009AACE0 for <CCharString, CCharString>
+-};
+-}   // namespace std
+-
+-void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast,
+-                                 std::map<CCharString, bool>* flags, std::map<CCharString, CCharString>* args, bool a5, bool a6);   // 0x00CBFB7D
+-
+-namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CV_ChickenKickingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+-public:
+-    bool          ChickenLanded;                        // +0x48
+-    long          FinalSector;                          // +0x4c
+-    long          DistanceBand;                         // +0x50
+-    bool          KnowGhostHasGone;                     // +0x54
+-    bool          SpectatorsCreated;                    // +0x55
+-    bool          RanOff;                               // +0x56
+-    bool          TalkedTo;                             // +0x57
+-    bool          SpectatorsUnderAttack;                // +0x58
+-    unsigned long PrizesWon;                            // +0x5c
+-    bool          InfoDisplayed;                        // +0x60
+-    std::map<CCharString, CCharString> csargs;          // +0x64
+-    CScriptGameResourceObjectScriptedThingBase seh_Chicken;         // +0x70
+-    CScriptGameResourceObjectScriptedThingBase seh_ChickenMaster;   // +0x80
+-    void PlayCutscene(CCharString name);
+-};
+-
+-void CV_ChickenKickingScript::PlayCutscene(CCharString name)
++void NScript::CV_ChickenKickingScript::PlayCutscene(CCharString name)
+ {
+-    CScriptGameResourceObjectScriptedThingBase hero;
+-    Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+-    std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
+-    cast["HERO"] = hero;
+-    cast["CHICKEN"] = seh_Chicken;
+-    cast["ORGANISER"] = seh_ChickenMaster;
++    CScriptGameResourceObjectScriptedThingBase seh_hero;
++    Game->StartScriptingEntity(Game->GetHero(), seh_hero, (EScriptAIPriority)4);
++    std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
++    mymap["HERO"] = seh_hero;
++    mymap["CHICKEN"] = seh_Chicken;
++    mymap["ORGANISER"] = seh_ChickenMaster;
+     Game->FixMovieSequenceCamera(true);
+-    RunCutsceneMacro(name, cast, 0, &csargs, false, true);
++    RunCutsceneMacro(name, mymap, 0, &csargs, false, true);
+     Game->FixMovieSequenceCamera(false);
+     csargs.clear();
+ }
+-}   // namespace NScript
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
+index bed0c8d..9bcda14 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
+@@ -1,7 +1,6 @@
+ // NScript::CQ_AmbushTradersScript::CAT_Sentry::Main() -- Arena sentry: find "AT_ConvoySpy"; each frame until the thread ends: when the phase ends take scripted control, walk to the nearest REGION_EXIT_POINT and fade out; once alerted (flag) or seen by the hero, attack (state group 0, the hero as best target unless the spy is fleeing), make the hero follow it and idle; when the spy comes within the def's range scare it; on the first frame the spy is scared, turn on the spy and the hero and ally the spy with every live guard
+ // Leaf: ?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F045E0, 1520 bytes; entity-script vtable slot 1 (Main).
+ // Callees: ~CScriptThing 0x004AA840, ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC, IsActiveThreadTerminating
+ //   0x00F35B30, CBaseObject ctor 0x0099A380 / dtor 0x0099A430, scripted-thing handle IsValid 0x00CD23B9 / Release
+@@ -9,391 +8,101 @@
+ //   IsDistanceBetweenThingsUnder 0x00CBE2FF, FadeOutAndKillEntity 0x00CBE716; GameCalls slots 7, 8, 70, 72, 81, 451,
+ //   480 SetEntityAsRegionFollowing, 496 EntitySetAsScared, 597, 599, 632 CanThingBe_Seen_ByOtherThing, 784.
+ // Data: "AT_ConvoySpy" 0x012F7CE8, "REGION_EXIT_POINT" 0x012CA510, zero vector 0x0143E8E0, script def 0x0143E90C.
+-// Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14, PMasterData +0x18, Attacked +0x1c.
+-// Shape: the frame loop is `for (;;) { if (IsActiveThreadTerminating()) return; ... }` -- the first three exits expand the
+-//   locals' (implicit handle / __forceinline CScriptThing) destructors inline and share one tail; later exits sit under
+-//   in-body inline_depth(0). A `while (!IsActiveThreadTerminating())` loop places the shared tail at the first exit.
++// Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14, PMasterData +0x18, SentrySeenSpy +0x1c.
++// Shape: the frame loop is `while (true) { if (IsActiveThreadTerminating()) return ...; ... }` -- the first three exits expand the
++//   locals' destructors inline and share one tail. A `while (!IsActiveThreadTerminating())` loop places the shared tail at the first exit.
+ // Naming wave 35: identity reg 00f028a7 "AT_Sentry" in 00f024c0; Alloc 00f04510; vtable 012f7e30 slot 1; PDB ?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@; refs=1; was under-qualified CAT_Sentry::Main (wave3/labels_alloc.tsv); PDB ?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Main@CAT_Sentry@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes.
+ #include "fable_compiler.h"
+-namespace NScript { class CPredicateBase; }
+-#include "engine/C3DVector.h"
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
+-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+-struct CScriptThingImp {
+-    virtual void i000(); virtual void i001(); virtual void i002(); virtual void i003(); virtual void i004(); virtual void i005();
+-    virtual const C3DVector& GetPosition() const;   // slot 6 (+0x18)
+-    virtual void i007(); virtual void i008(); virtual void i009(); virtual void i010(); virtual void i011(); virtual void i012(); virtual void i013(); virtual void i014();
+-    virtual void i015(); virtual void i016(); virtual void i017(); virtual void i018(); virtual void i019(); virtual void i020(); virtual void i021(); virtual void i022();
+-    virtual void i023(); virtual void i024(); virtual void i025(); virtual void i026(); virtual void i027(); virtual void i028(); virtual void i029(); virtual void i030();
+-    virtual void i031(); virtual void i032(); virtual void i033(); virtual void i034(); virtual void i035(); virtual void i036(); virtual void i037(); virtual void i038();
+-    virtual void i039(); virtual void i040(); virtual void i041(); virtual void i042(); virtual void i043(); virtual void i044(); virtual void i045(); virtual void i046();
+-    virtual void i047(); virtual void i048(); virtual void i049(); virtual void i050(); virtual void i051(); virtual void i052(); virtual void i053(); virtual void i054();
+-    virtual void i055(); virtual void i056(); virtual void i057(); virtual void i058(); virtual void i059(); virtual void i060(); virtual void i061(); virtual void i062();
+-    virtual void i063(); virtual void i064(); virtual void i065(); virtual void i066(); virtual void i067(); virtual void i068(); virtual void i069(); virtual void i070();
+-    virtual void i071(); virtual void i072(); virtual void i073(); virtual void i074();
+-    virtual bool IsAlive() const;   // slot 75 (+0x12c)
+-};
+-struct CCountBlock { long References; void (__fastcall* DeleteFunc)(void* data); void* Data; };
+-template <class T> class CCountedPointer { public:
+-    T*           Data;
+-    CCountBlock* Info;
+-    CCountedPointer() : Data(0), Info(0) { }
+-    FABLE_FORCEINLINE CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->References; }
+-    FABLE_FORCEINLINE ~CCountedPointer()
+-    {
+-        if (Info) {
+-            --Info->References;
+-            if (Info->References == 0) {
+-                Info->DeleteFunc(Info->Data);
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-class CBaseClass { public:                                    // vtable 0x01231710
+-    virtual ~CBaseClass();                             // 0x0099A2E0
+-    FABLE_FORCEINLINE CBaseClass() { }
+-};
+-#include "engine/fable_slot_types.h"
+-class CScriptThing : public CBaseClass { public:                     // vtable 0x01238C8C, 12 bytes
+-protected:
+-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+-public:
+-    
+-#define FABLE_SLOT_FIRST 1
+-#define FABLE_SLOT_LAST 5
+-#include "engine/CScriptThingSlots.h"
+-    // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+-    virtual FABLE_FORCEINLINE const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPosition(); }   // slot 6
+-#define FABLE_SLOT_FIRST 7
+-#define FABLE_SLOT_LAST 74
+-#include "engine/CScriptThingSlots.h"
+-    virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c), out of line 0x004AB130
+-#define FABLE_SLOT_FIRST 76
+-#define FABLE_SLOT_LAST 78
+-#include "engine/CScriptThingSlots.h"
+-    CCountedPointer<CScriptThingImp> PImp;             // +0x04
+-    struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
+-    FABLE_FORCEINLINE CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+-    FABLE_FORCEINLINE ~CScriptThing() { }                  // out of line 0x004AA840
+-};
+-class CBaseObject { public:                                   // vtable 0x0129A7D8
+-    void* m_pIntelligentPointer;
+-protected:
+-    CBaseObject();                                       // 0x0099A380
+-    virtual ~CBaseObject();                              // 0x0099A430
+-};
+-class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+-    CScriptGameResourceObjectBase() { }
+-    FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+-};
+-enum EScriptEntityMoveType { };
+-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+-    CCountedPointer<void> PImp;                        // +0x08
+-    CScriptGameResourceObjectScriptedThingBase() { }
+-    // implicit destructor; out-of-line copy 0x007E74D0
+-    bool IsValid() const;                                // 0x00CD23B9
+-    void Release();                                    // 0x00CD2770
+-#define FABLE_SLOT_FIRST 1
+-#define FABLE_SLOT_LAST 29
+-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+-
+-};
+-class CGameScriptInterface { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
+-    virtual void NewScriptFrame() const;   // slot 7 (+0x1c)
+-    virtual bool StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& object, long priority);   // slot 8 (+0x20)
+-    virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016();
+-    virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024();
+-    virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032();
+-    virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040();
+-    virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048();
+-    virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056();
+-    virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064();
+-    virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual CScriptThing& GetHero();   // slot 70 (+0x118)
+-    virtual void v071();
+-    virtual CScriptThing GetThingWithScriptName(const CCharString& name) const;   // slot 72 (+0x120)
+-    virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080();
+-    virtual CScriptThing GetNearestWithDefName(const CScriptThing& thing, const CCharString& defName) const;   // slot 81 (+0x144)
+-    virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089();
+-    virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097();
+-    virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105();
+-    virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113();
+-    virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121();
+-    virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129();
+-    virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137();
+-    virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145();
+-    virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151(); virtual void v152(); virtual void v153();
+-    virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158(); virtual void v159(); virtual void v160(); virtual void v161();
+-    virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167(); virtual void v168(); virtual void v169();
+-    virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174(); virtual void v175(); virtual void v176(); virtual void v177();
+-    virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182(); virtual void v183(); virtual void v184(); virtual void v185();
+-    virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190(); virtual void v191(); virtual void v192(); virtual void v193();
+-    virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198(); virtual void v199(); virtual void v200(); virtual void v201();
+-    virtual void v202(); virtual void v203(); virtual void v204(); virtual void v205(); virtual void v206(); virtual void v207(); virtual void v208(); virtual void v209();
+-    virtual void v210(); virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214(); virtual void v215(); virtual void v216(); virtual void v217();
+-    virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223(); virtual void v224(); virtual void v225();
+-    virtual void v226(); virtual void v227(); virtual void v228(); virtual void v229(); virtual void v230(); virtual void v231(); virtual void v232(); virtual void v233();
+-    virtual void v234(); virtual void v235(); virtual void v236(); virtual void v237(); virtual void v238(); virtual void v239(); virtual void v240(); virtual void v241();
+-    virtual void v242(); virtual void v243(); virtual void v244(); virtual void v245(); virtual void v246(); virtual void v247(); virtual void v248(); virtual void v249();
+-    virtual void v250(); virtual void v251(); virtual void v252(); virtual void v253(); virtual void v254(); virtual void v255(); virtual void v256(); virtual void v257();
+-    virtual void v258(); virtual void v259(); virtual void v260(); virtual void v261(); virtual void v262(); virtual void v263(); virtual void v264(); virtual void v265();
+-    virtual void v266(); virtual void v267(); virtual void v268(); virtual void v269(); virtual void v270(); virtual void v271(); virtual void v272(); virtual void v273();
+-    virtual void v274(); virtual void v275(); virtual void v276(); virtual void v277(); virtual void v278(); virtual void v279(); virtual void v280(); virtual void v281();
+-    virtual void v282(); virtual void v283(); virtual void v284(); virtual void v285(); virtual void v286(); virtual void v287(); virtual void v288(); virtual void v289();
+-    virtual void v290(); virtual void v291(); virtual void v292(); virtual void v293(); virtual void v294(); virtual void v295(); virtual void v296(); virtual void v297();
+-    virtual void v298(); virtual void v299(); virtual void v300(); virtual void v301(); virtual void v302(); virtual void v303(); virtual void v304(); virtual void v305();
+-    virtual void v306(); virtual void v307(); virtual void v308(); virtual void v309(); virtual void v310(); virtual void v311(); virtual void v312(); virtual void v313();
+-    virtual void v314(); virtual void v315(); virtual void v316(); virtual void v317(); virtual void v318(); virtual void v319(); virtual void v320(); virtual void v321();
+-    virtual void v322(); virtual void v323(); virtual void v324(); virtual void v325(); virtual void v326(); virtual void v327(); virtual void v328(); virtual void v329();
+-    virtual void v330(); virtual void v331(); virtual void v332(); virtual void v333(); virtual void v334(); virtual void v335(); virtual void v336(); virtual void v337();
+-    virtual void v338(); virtual void v339(); virtual void v340(); virtual void v341(); virtual void v342(); virtual void v343(); virtual void v344(); virtual void v345();
+-    virtual void v346(); virtual void v347(); virtual void v348(); virtual void v349(); virtual void v350(); virtual void v351(); virtual void v352(); virtual void v353();
+-    virtual void v354(); virtual void v355(); virtual void v356(); virtual void v357(); virtual void v358(); virtual void v359(); virtual void v360(); virtual void v361();
+-    virtual void v362(); virtual void v363(); virtual void v364(); virtual void v365(); virtual void v366(); virtual void v367(); virtual void v368(); virtual void v369();
+-    virtual void v370(); virtual void v371(); virtual void v372(); virtual void v373(); virtual void v374(); virtual void v375(); virtual void v376(); virtual void v377();
+-    virtual void v378(); virtual void v379(); virtual void v380(); virtual void v381(); virtual void v382(); virtual void v383(); virtual void v384(); virtual void v385();
+-    virtual void v386(); virtual void v387(); virtual void v388(); virtual void v389(); virtual void v390(); virtual void v391(); virtual void v392(); virtual void v393();
+-    virtual void v394(); virtual void v395(); virtual void v396(); virtual void v397(); virtual void v398(); virtual void v399(); virtual void v400(); virtual void v401();
+-    virtual void v402(); virtual void v403(); virtual void v404(); virtual void v405(); virtual void v406(); virtual void v407(); virtual void v408(); virtual void v409();
+-    virtual void v410(); virtual void v411(); virtual void v412(); virtual void v413(); virtual void v414(); virtual void v415(); virtual void v416(); virtual void v417();
+-    virtual void v418(); virtual void v419(); virtual void v420(); virtual void v421(); virtual void v422(); virtual void v423(); virtual void v424(); virtual void v425();
+-    virtual void v426(); virtual void v427(); virtual void v428(); virtual void v429(); virtual void v430(); virtual void v431(); virtual void v432(); virtual void v433();
+-    virtual void v434(); virtual void v435(); virtual void v436(); virtual void v437(); virtual void v438(); virtual void v439(); virtual void v440(); virtual void v441();
+-    virtual void v442(); virtual void v443(); virtual void v444(); virtual void v445(); virtual void v446(); virtual void v447(); virtual void v448(); virtual void v449();
+-    virtual void v450();
+-    virtual void GiveThingBestEnemyTarget(const CScriptThing& thing, const CScriptThing& target) const;   // slot 451 (+0x70c)
+-    virtual void v452(); virtual void v453(); virtual void v454(); virtual void v455(); virtual void v456(); virtual void v457(); virtual void v458(); virtual void v459();
+-    virtual void v460(); virtual void v461(); virtual void v462(); virtual void v463(); virtual void v464(); virtual void v465(); virtual void v466(); virtual void v467();
+-    virtual void v468(); virtual void v469(); virtual void v470(); virtual void v471(); virtual void v472(); virtual void v473(); virtual void v474(); virtual void v475();
+-    virtual void v476(); virtual void v477(); virtual void v478(); virtual void v479();
+-    virtual void SetEntityAsRegionFollowing(const CScriptThing& thing, const CScriptThing& follower, bool follow) const;   // slot 480 (+0x780)
+-    virtual void v481(); virtual void v482(); virtual void v483(); virtual void v484(); virtual void v485(); virtual void v486(); virtual void v487(); virtual void v488();
+-    virtual void v489(); virtual void v490(); virtual void v491(); virtual void v492(); virtual void v493(); virtual void v494(); virtual void v495();
+-    virtual void EntitySetAsScared(const CScriptThing& thing, bool scared) const;   // slot 496 (+0x7c0)
+-    virtual void v497(); virtual void v498(); virtual void v499(); virtual void v500(); virtual void v501(); virtual void v502(); virtual void v503(); virtual void v504();
+-    virtual void v505(); virtual void v506(); virtual void v507(); virtual void v508(); virtual void v509(); virtual void v510(); virtual void v511(); virtual void v512();
+-    virtual void v513(); virtual void v514(); virtual void v515(); virtual void v516(); virtual void v517(); virtual void v518(); virtual void v519(); virtual void v520();
+-    virtual void v521(); virtual void v522(); virtual void v523(); virtual void v524(); virtual void v525(); virtual void v526(); virtual void v527(); virtual void v528();
+-    virtual void v529(); virtual void v530(); virtual void v531(); virtual void v532(); virtual void v533(); virtual void v534(); virtual void v535(); virtual void v536();
+-    virtual void v537(); virtual void v538(); virtual void v539(); virtual void v540(); virtual void v541(); virtual void v542(); virtual void v543(); virtual void v544();
+-    virtual void v545(); virtual void v546(); virtual void v547(); virtual void v548(); virtual void v549(); virtual void v550(); virtual void v551(); virtual void v552();
+-    virtual void v553(); virtual void v554(); virtual void v555(); virtual void v556(); virtual void v557(); virtual void v558(); virtual void v559(); virtual void v560();
+-    virtual void v561(); virtual void v562(); virtual void v563(); virtual void v564(); virtual void v565(); virtual void v566(); virtual void v567(); virtual void v568();
+-    virtual void v569(); virtual void v570(); virtual void v571(); virtual void v572(); virtual void v573(); virtual void v574(); virtual void v575(); virtual void v576();
+-    virtual void v577(); virtual void v578(); virtual void v579(); virtual void v580(); virtual void v581(); virtual void v582(); virtual void v583(); virtual void v584();
+-    virtual void v585(); virtual void v586(); virtual void v587(); virtual void v588(); virtual void v589(); virtual void v590(); virtual void v591(); virtual void v592();
+-    virtual void v593(); virtual void v594(); virtual void v595(); virtual void v596();
+-    virtual void EntitySetThingAsEnemyOfThing(const CScriptThing& thing, const CScriptThing& enemy) const;   // slot 597 (+0x954)
+-    virtual void v598();
+-    virtual void EntitySetThingAsAllyOfThing(const CScriptThing& thing, const CScriptThing& ally) const;   // slot 599 (+0x95c)
+-    virtual void v600(); virtual void v601(); virtual void v602(); virtual void v603(); virtual void v604(); virtual void v605(); virtual void v606(); virtual void v607();
+-    virtual void v608(); virtual void v609(); virtual void v610(); virtual void v611(); virtual void v612(); virtual void v613(); virtual void v614(); virtual void v615();
+-    virtual void v616(); virtual void v617(); virtual void v618(); virtual void v619(); virtual void v620(); virtual void v621(); virtual void v622(); virtual void v623();
+-    virtual void v624(); virtual void v625(); virtual void v626(); virtual void v627(); virtual void v628(); virtual void v629(); virtual void v630(); virtual void v631();
+-    virtual bool CanThingBe_Seen_ByOtherThing(const CScriptThing& thing, const CScriptThing& other) const;   // slot 632 (+0x9e0)
+-    virtual void v633(); virtual void v634(); virtual void v635(); virtual void v636(); virtual void v637(); virtual void v638(); virtual void v639(); virtual void v640();
+-    virtual void v641(); virtual void v642(); virtual void v643(); virtual void v644(); virtual void v645(); virtual void v646(); virtual void v647(); virtual void v648();
+-    virtual void v649(); virtual void v650(); virtual void v651(); virtual void v652(); virtual void v653(); virtual void v654(); virtual void v655(); virtual void v656();
+-    virtual void v657(); virtual void v658(); virtual void v659(); virtual void v660(); virtual void v661(); virtual void v662(); virtual void v663(); virtual void v664();
+-    virtual void v665(); virtual void v666(); virtual void v667(); virtual void v668(); virtual void v669(); virtual void v670(); virtual void v671(); virtual void v672();
+-    virtual void v673(); virtual void v674(); virtual void v675(); virtual void v676(); virtual void v677(); virtual void v678(); virtual void v679(); virtual void v680();
+-    virtual void v681(); virtual void v682(); virtual void v683(); virtual void v684(); virtual void v685(); virtual void v686(); virtual void v687(); virtual void v688();
+-    virtual void v689(); virtual void v690(); virtual void v691(); virtual void v692(); virtual void v693(); virtual void v694(); virtual void v695(); virtual void v696();
+-    virtual void v697(); virtual void v698(); virtual void v699(); virtual void v700(); virtual void v701(); virtual void v702(); virtual void v703(); virtual void v704();
+-    virtual void v705(); virtual void v706(); virtual void v707(); virtual void v708(); virtual void v709(); virtual void v710(); virtual void v711(); virtual void v712();
+-    virtual void v713(); virtual void v714(); virtual void v715(); virtual void v716(); virtual void v717(); virtual void v718(); virtual void v719(); virtual void v720();
+-    virtual void v721(); virtual void v722(); virtual void v723(); virtual void v724(); virtual void v725(); virtual void v726(); virtual void v727(); virtual void v728();
+-    virtual void v729(); virtual void v730(); virtual void v731(); virtual void v732(); virtual void v733(); virtual void v734(); virtual void v735(); virtual void v736();
+-    virtual void v737(); virtual void v738(); virtual void v739(); virtual void v740(); virtual void v741(); virtual void v742(); virtual void v743(); virtual void v744();
+-    virtual void v745(); virtual void v746(); virtual void v747(); virtual void v748(); virtual void v749(); virtual void v750(); virtual void v751(); virtual void v752();
+-    virtual void v753(); virtual void v754(); virtual void v755(); virtual void v756(); virtual void v757(); virtual void v758(); virtual void v759(); virtual void v760();
+-    virtual void v761(); virtual void v762(); virtual void v763(); virtual void v764(); virtual void v765(); virtual void v766(); virtual void v767(); virtual void v768();
+-    virtual void v769(); virtual void v770(); virtual void v771(); virtual void v772(); virtual void v773(); virtual void v774(); virtual void v775(); virtual void v776();
+-    virtual void v777(); virtual void v778(); virtual void v779(); virtual void v780(); virtual void v781(); virtual void v782(); virtual void v783();
+-    virtual void SetScriptingStateGroup(CScriptThing thing, long group);   // slot 784 (+0xc40)
+-};
+-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+-void __fastcall FadeOutAndKillEntity(const CScriptThing& thing, float seconds, bool kill, bool removeOnFade);   // Naming NF194 (q6466 / q6518): Ego_r / FableWin ?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z (engine/fable_script_fade.h order)   // 0x00CBE716
+-// agentNF60: the local CScriptDef model named these members descriptively; engine/CScriptDef.h (Ego_r / FableWin names at the
+-//   retail offsets) names them: ArenaSentryScareDistance -> AmbushTradersSpySentryProximity (+0x9f4).
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
+-struct CScriptThingVector {                            // STLport vector<CScriptThing> (12 bytes)
+-    CScriptThing* _M_start;
+-    CScriptThing* _M_finish;
+-    CScriptThing* _M_end_of_storage;
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    CScriptThing& operator[](unsigned long i) { return *(_M_start + i); }
+-};
+-struct CArenaConvoyScript {
+-    unsigned char _pad[0x48];
+-    bool PhaseOver;                                    // +0x48
+-    bool PhaseFailed;                                  // +0x49
+-    unsigned char _pad4a[0x59 - 0x4a];
+-    bool SentryAlerted;                                // +0x59
+-    bool SpyScared;                                    // +0x5a
+-    unsigned char _pad5b[0xa8 - 0x5b];
+-    CScriptThingVector Guards;                         // +0xa8
+-};
+-class CEntityScriptBase
+-{
+-    virtual ~CEntityScriptBase();   // retail slot 0 (the stand-in is polymorphic, as retail: the vptr moves here)
+-
+-public:
+-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
+-};
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_SENTRY_CLASS
++#define FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31
++#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/CQ_AmbushTradersScript.h"
++#include "engine/fable_script_def_global.h"
++#include "engine/CIsThingAlive.h"
++#include "engine/CGameScriptInterfaceBase.h"
++#include "engine/TRetVoid.h"
++inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
++bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
++void FABLE_FASTCALL FadeOutAndKillEntity(const CScriptThing& thing, float seconds, bool killAfterFade, bool killPersistent);   // 0x00CBE716
+ 
+-namespace NScript {
+-class CQ_AmbushTradersScript {    // the PDB owner script; only its nested entity class is modelled here
+-public:
+-    class CAT_Sentry;
+-};
+-}
+-using NScript::CQ_AmbushTradersScript;
+-namespace NScript {
+-class CQ_AmbushTradersScript::CAT_Sentry : public CEntityScriptBase {
+-public:
+-        CGameScriptInterface* Game;                        // +0x04
+-    CScriptThing Me;                                   // +0x08
+-    CArenaConvoyScript* ParentClass;                   // +0x14
+-    void* PMasterData;                                 // +0x18
+-    bool Attacked;                                     // +0x1c
+-private:
+-    virtual void Main();                          // PDB ?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+-};
+-}
+ void NScript::CQ_AmbushTradersScript::CAT_Sentry::Main()
+ {
+-    CScriptGameResourceObjectScriptedThingBase handle;
+-    CScriptThing spy = Game->GetThingWithScriptName("AT_ConvoySpy");
+-    for (;;) {
+-        if (IsActiveThreadTerminating())
+-            return;
+-        if (ParentClass->PhaseOver || ParentClass->PhaseFailed) {
+-            if (IsActiveThreadTerminating())
+-                return;
+-            if (handle.IsValid())
+-                handle.Release();
+-            while (!Game->StartScriptingEntity(Me, handle, 4)) {
+-                Game->NewScriptFrame();
+-                if (IsActiveThreadTerminating())
+-                    return;
++    TRetVoid _Fail_Val;
++    CScriptGameResourceObjectScriptedThingBase seh_me;
++    CScriptThing spy = Game.GetThingWithScriptName("AT_ConvoySpy");
++    while (true) {
++        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++        if (ParentClass.QuestFailed || ParentClass.QuestFinished) {
++            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++            if (seh_me.IsValid()) seh_me.Release();
++            while (!Game.StartScriptingEntity(Me, seh_me, (EScriptAIPriority)4)) {
++                Game.NewScriptFrame();
++                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+             }
+-            if (IsActiveThreadTerminating())
+-                {
+-#pragma inline_depth(0)
+-                    return;
+-#pragma inline_depth()
+-                }
+-            CScriptThing exitPoint = Game->GetNearestWithDefName(Me, "REGION_EXIT_POINT");
++            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++            CScriptThing exitPoint = Game.GetNearestWithDefName(Me, "REGION_EXIT_POINT");
+             if (exitPoint.IsAlive()) {
+-                if (IsActiveThreadTerminating())
+-                    {
+-#pragma inline_depth(0)
+-                        return;
+-#pragma inline_depth()
+-                    }
+-                if (handle.IsValid()) {
+-                    if (IsActiveThreadTerminating())
+-                        {
+-#pragma inline_depth(0)
+-                            return;
+-#pragma inline_depth()
+-                        }
+-                    handle.MoveToPosition(exitPoint.GetPos(), 1.0f, (EScriptEntityMoveType)1, false, true);
++                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++                if (seh_me.IsValid()) {
++                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++                    seh_me.MoveToPosition(exitPoint.GetPos(), 1.0f, ENTITY_MOVE_RUN, false, true);
+                 }
+                 while (!IsDistanceBetweenThingsUnder(Me, exitPoint, 2.0f)) {
+-                    Game->NewScriptFrame();
+-                    if (IsActiveThreadTerminating())
+-                        {
+-#pragma inline_depth(0)
+-                            return;
+-#pragma inline_depth()
+-                        }
++                    Game.NewScriptFrame();
++                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                 }
+-                if (IsActiveThreadTerminating())
+-                    {
+-#pragma inline_depth(0)
+-                        return;
+-#pragma inline_depth()
+-                    }
++                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                 FadeOutAndKillEntity(Me, 1.0f, true, true);
+             }
+-#pragma inline_depth(0)
+         }
+-#pragma inline_depth()
+-        if (ParentClass->SentryAlerted || Game->CanThingBe_Seen_ByOtherThing(Game->GetHero(), Me)) {
+-            if (IsActiveThreadTerminating())
+-                {
+-#pragma inline_depth(0)
+-                    return;
+-#pragma inline_depth()
+-                }
+-            Game->SetScriptingStateGroup(CScriptThing(Me, CScriptThing::InlineCopy()), 0);
+-            if (!ParentClass->SpyScared) {
+-                if (IsActiveThreadTerminating())
+-                    {
+-#pragma inline_depth(0)
+-                        return;
+-#pragma inline_depth()
+-                    }
+-                Game->GiveThingBestEnemyTarget(Me, Game->GetHero());
++        if (ParentClass.SentryAttackedByHero || Game.CanThingBe_Seen_ByOtherThing(Game.GetHero(), Me)) {
++            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++            Game.SetScriptingStateGroup(Me, (EScriptingStateGroups)0);
++            if (!ParentClass.SpySeenBySentry) {
++                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++                Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+             }
+-            Game->SetEntityAsRegionFollowing(Game->GetHero(), Me, true);
+-            if (handle.IsValid())
+-                handle.Release();
+-            do {
+-                Game->NewScriptFrame();
+-            } while (!IsActiveThreadTerminating());
+-            {
+-#pragma inline_depth(0)
+-                return;
+-#pragma inline_depth()
++            Game.SetEntityAsRegionFollowing(Game.GetHero(), Me, true);
++            if (seh_me.IsValid()) seh_me.Release();
++            while (true) {
++                Game.NewScriptFrame();
++                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+             }
+         }
+-        if (IsDistanceBetweenThingsUnder(Me, spy, pGlobalScriptDef->AmbushTradersSpySentryProximity) && !ParentClass->SpyScared) {
+-            if (IsActiveThreadTerminating())
+-                {
+-#pragma inline_depth(0)
+-                    return;
+-#pragma inline_depth()
+-                }
+-            ParentClass->SpyScared = true;
+-            Game->EntitySetAsScared(spy, true);
++        if (IsDistanceBetweenThingsUnder(Me, spy, pGlobalScriptDef->AmbushTradersSpySentryProximity) && !ParentClass.SpySeenBySentry) {
++            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++            ParentClass.SpySeenBySentry = true;
++            Game.EntitySetAsScared(spy, true);
+         }
+-        if (!Attacked && ParentClass->SpyScared) {
+-            if (IsActiveThreadTerminating())
+-                {
+-#pragma inline_depth(0)
+-                    return;
+-#pragma inline_depth()
+-                }
+-            Game->EntitySetThingAsEnemyOfThing(Me, spy);
+-            Game->EntitySetThingAsEnemyOfThing(spy, Me);
+-            Game->EntitySetThingAsEnemyOfThing(Me, Game->GetHero());
+-            Game->EntitySetThingAsEnemyOfThing(Game->GetHero(), Me);
+-            Game->GiveThingBestEnemyTarget(Me, spy);
+-            for (unsigned long i = 0; i < ParentClass->Guards.size(); ++i) {
+-                if (ParentClass->Guards[i].IsAlive()) {
+-                    if (IsActiveThreadTerminating())
+-                        {
+-#pragma inline_depth(0)
+-                            return;
+-#pragma inline_depth()
+-                        }
+-                    Game->EntitySetThingAsAllyOfThing(spy, ParentClass->Guards[i]);
+-                    Game->EntitySetThingAsAllyOfThing(ParentClass->Guards[i], spy);
++        if (!SentrySeenSpy && ParentClass.SpySeenBySentry) {
++            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++            Game.EntitySetThingAsEnemyOfThing(Me, spy);
++            Game.EntitySetThingAsEnemyOfThing(spy, Me);
++            Game.EntitySetThingAsEnemyOfThing(Me, Game.GetHero());
++            Game.EntitySetThingAsEnemyOfThing(Game.GetHero(), Me);
++            Game.GiveThingBestEnemyTarget(Me, spy);
++            for (unsigned long i = 0; i < ParentClass.AllBandits.size(); ++i) {
++                if (ParentClass.AllBandits[i].IsAlive()) {
++                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++                    Game.EntitySetThingAsAllyOfThing(spy, ParentClass.AllBandits[i]);
++                    Game.EntitySetThingAsAllyOfThing(ParentClass.AllBandits[i], spy);
+                 }
+             }
+-            Attacked = true;
++            SentrySeenSpy = true;
+         }
+-        Game->NewScriptFrame();
++        Game.NewScriptFrame();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp
+index 4f20936..3a1c990 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp
+@@ -15,148 +15,47 @@
+ //   PMasterData +0x18; CQ_ArenaScript::ChamLeaving PDB +0xcc = retail +0xb4 (CScriptBase is 0x14 smaller in retail).
+ // Shape: the inline-once destructor band (landed 0x00EDD060 idiom): the first wait loop's terminating return expands the
+ //   handle's generated destructor, every other exit calls the out-of-line copy 0x007E74D0 (tail-merged with the normal end);
+-//   the handle is a destructor-less view destroyed by hand per exit.
++//   the handle is an ordinary local of the shared header.
+ // Naming wave 35: identity reg 00f0fc46 "Cham" in 00f0fb70; Alloc 00f14670; vtable 012f8fb4 slot 1; PDB ?Main@CCham@CQ_ArenaScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CCham::Main (wave3/labels_alloc.tsv); PDB ?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was already this symbol, with a bare `// Leaf:` line and the old file name; this source now defines the PDB member (class model unchanged); same bytes.
+-#include "fable_compiler.h"
+-#include "engine/C3DVector.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+-class CCPPointerInfo { public:                                // CCountedPointer's shared block
+-    long RefCount;                                     // +0
+-    void (__fastcall* DeleteFunc)(void* data);         // +4
+-    void* Data;                                        // +8
+-};
+-template <class T> class CCountedPointer { public:                          // CCountedPointer<T> {Data, Info}
+-    void*           Data;
+-    CCPPointerInfo* Info;
+-    FABLE_FORCEINLINE void ReleaseInline()                 // ~CCountedPointer body
+-    {
+-        if (Info) {
+-            --Info->RefCount;
+-            if (Info->RefCount == 0) {
+-                Info->DeleteFunc(Info->Data);
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (the row's local CBase)
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31
++#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-enum EScriptEntityMoveType { SCRIPT_ENTITY_MOVE_TYPE_WALK };
+-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+-class CBaseObject { public:                                   // vtable 0x0129A7D8 {vptr, intelligent-pointer link}
+-    virtual void b000();
+-    void* IntelligentPointer;                          // +0x04
+-protected:
+-    CBaseObject();                                     // 0x0099A380
+-public:
+-};
+-struct CBaseObjectDtor {                               // the same root, as its destructor sees it
+-    void* IntelligentPointer;
+-    virtual ~CBaseObjectDtor();                        // 0x0099A430
+-};
+-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+-};
+-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 16 bytes
+-    CCountedPointer<CScriptThing> PImp;                         // +0x08
+-    CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void s001(); virtual void s002(); virtual void s003();
+-    virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType type, bool a, bool b);   // slot 4 (+0x10), 0x007E72F0
+-    virtual void s005(); virtual void s006(); virtual void s007(); virtual void s008(); virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012();
+-    virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016(); virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020();
+-    virtual void s021(); virtual void s022(); virtual void s023(); virtual void s024(); virtual void s025();
+-    virtual bool IsPerformingScriptTask() const;       // slot 26 (+0x68), 0x007E7450
+-    bool IsValid() const;                                // 0x00CD23B9
+-    void Release();                                    // 0x00CD2770
+-    void Destroy();                                    // ~CScriptGameResourceObjectScriptedThingBase, out of line 0x007E74D0
+-    FABLE_FORCEINLINE void DestroyInline()                 // the compiler-generated destructor: member release, then the base
+-    {
+-        PImp.ReleaseInline();
+-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+-    }
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+-#include "engine/CEntityScriptBase.h"
+-namespace NScript {
+-class CQ_ArenaScript {
+-public:
+-    char _pad[0xb4];
+-    bool ChamLeaving;                                  // +0xb4
+-public:
+-    class CCham;                        // the entity class below (naming wave 11)
+-};
+-}
+-using NScript::CQ_ArenaScript;
+-namespace NScript {
+-class CQ_ArenaScript::CCham : public CEntityScriptBase {
+-public:
+-    CQ_ArenaScript* ParentClass;                       // +0x14
+-    void*           PMasterData;                       // +0x18 CQ_SunnyvaleMasterData*
+-private:
+-    virtual void Main();   // PDB ?Main@<entity>@..@@EAEXXZ: every entity override is private (slot 1)
+-public:
+-};
+-}
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/CQ_ArenaScript.h"
++#include "engine/CGameScriptInterfaceBase.h"
++#include "engine/TRetVoid.h"
+ 
+ void NScript::CQ_ArenaScript::CCham::Main()
+ {
+-    CScriptGameResourceObjectScriptedThingBase scripted;
+-    Game->EntityUnsetAsOpinionSource(Me, false);
+-    Game->EntitySetInFaction(Me, "FACTION_HERO");
+-    Game->EntitySetAsKillable(Me, false, false);
+-    Game->EntitySetAsToAddToComboMultiplierWhenHit(Me, false);
+-    while (!ParentClass->ChamLeaving) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating()) {
+-            scripted.DestroyInline();
+-            return;
+-        }
+-    }
+-    if (IsActiveThreadTerminating()) {
+-        scripted.Destroy();
+-        return;
+-    }
+-    if (scripted.IsValid())
+-        scripted.Release();
+-    while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating()) {
+-            scripted.Destroy();
+-            return;
+-        }
+-    }
+-    if (IsActiveThreadTerminating()) {
+-        scripted.Destroy();
+-        return;
+-    }
+-    scripted.MoveToPosition(Game->GetThingWithScriptName("GuardingDoorMarkerLeft").GetPos(), 1.0f, (EScriptEntityMoveType)1, false, true);
+-    while (scripted.IsPerformingScriptTask()) {
+-        Game->NewScriptFrame();
+-        if (IsActiveThreadTerminating()) {
+-            scripted.Destroy();
+-            return;
+-        }
+-    }
+-    if (IsActiveThreadTerminating()) {
+-        scripted.Destroy();
+-        return;
+-    }
+-    Game->RemoveThing(Me, false, true);
+-    scripted.Destroy();
+-}
+\ No newline at end of file
++    TRetVoid _Fail_Val;
++    CScriptGameResourceObjectScriptedThingBase seh_me;
++    Game.EntityUnsetAsOpinionSource(Me, false);
++    Game.EntitySetInFaction(Me, "FACTION_HERO");
++    Game.EntitySetAsKillable(Me, false, false);
++    Game.EntitySetAsToAddToComboMultiplierWhenHit(Me, false);
++    while (!ParentClass.ChamLeaving) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    }
++    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    if (seh_me.IsValid()) seh_me.Release();
++    while (!Game.StartScriptingEntity(Me, seh_me, (EScriptAIPriority)4)) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    }
++    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    seh_me.MoveToPosition(Game.GetThingWithScriptName("GuardingDoorMarkerLeft").GetPos(), 1.0f, ENTITY_MOVE_RUN, false, true);
++    while (seh_me.IsPerformingScriptTask()) {
++        Game.NewScriptFrame();
++        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    }
++    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
++    Game.RemoveThing(Me, false, true);
++}
+diff --git a/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDef_resize_00f28810.cpp b/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDef_resize_00f28810.cpp
+index bdbff88..582bcff 100644
+--- a/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDef_resize_00f28810.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDef_resize_00f28810.cpp
+@@ -6,41 +6,14 @@
+ //   CResource::~CResource 0x009FC550 (after the inline CDefPointeeBase vtable store 0x01230BA0).
+ // Shape (family L148): the temporary's implicit destructor is inline: the member vector's destructor out of line, the
+ //   dead derived vtable stores dropped, CDefPointeeBase's kept before the out-of-line CResource destructor.
+-class CResource {                                   // RTTI base of CDefPointeeBase
+-public:
+-    virtual ~CResource();                            // 0x009FC550
+-    unsigned char _res[0x18];
+-};
+-class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+-public:
+-    virtual ~CDefPointeeBase() { }
+-};
+-class CDefinitionManager;
+-class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+-public:
+-    CDefinitionManager* PDefManager;                 // +0x1c
+-    unsigned long       GlobalIndex;                 // +0x20
+-    unsigned char       Flags;                       // +0x24 (Setup / Template / DefaultValsApplied bits)
+-};
+-class CHeroSoulsCreatureDef;
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {
+-public:
+-    typedef unsigned int size_type;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    ~vector();                                        // out of line
+-    void resize(size_type __new_size, const _Tp& __x);   // out of line
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-}
+-class CHeroSoulsWaveDef : public CDefClassBase {                 // retail 0x38 bytes
+-public:
+-    long  NumWaveCreatures;                                   // +0x28
+-    std::vector<CHeroSoulsCreatureDef> Creatures;                     // +0x2c
+-    CHeroSoulsWaveDef();                                        // 0x00F28850
+-};
+-template void std::vector<CHeroSoulsWaveDef>::resize(unsigned int);
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#include "engine/CHeroSoulsCreatureDef.h"
++#include "engine/CHeroSoulsWaveDef.h"
++
++template void std::vector<CHeroSoulsWaveDef>::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_resize_00f280a0.cpp b/rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_resize_00f280a0.cpp
+index fc01013..e60280e 100644
+--- a/rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_resize_00f280a0.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_resize_00f280a0.cpp
+@@ -6,42 +6,13 @@
+ //   CResource::~CResource 0x009FC550 (after the inline CDefPointeeBase vtable store 0x01230BA0).
+ // Shape (family L148): the temporary's implicit destructor is inline: the member vector's destructor out of line, the
+ //   dead derived vtable stores dropped, CDefPointeeBase's kept before the out-of-line CResource destructor.
+-class CResource {                                   // RTTI base of CDefPointeeBase
+-public:
+-    virtual ~CResource();                            // 0x009FC550
+-    unsigned char _res[0x18];
+-};
+-class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+-public:
+-    virtual ~CDefPointeeBase() { }
+-};
+-class CDefinitionManager;
+-class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+-public:
+-    CDefinitionManager* PDefManager;                 // +0x1c
+-    unsigned long       GlobalIndex;                 // +0x20
+-    unsigned char       Flags;                       // +0x24 (Setup / Template / DefaultValsApplied bits)
+-};
+-class CArenaCreatureDef;
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {
+-public:
+-    typedef unsigned int size_type;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    ~vector();                                        // out of line
+-    void resize(size_type __new_size, const _Tp& __x);   // out of line
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-}
+-class CArenaWaveDef : public CDefClassBase {                 // retail 0x3c bytes
+-public:
+-    long  NumWaveCreatures;                                   // +0x28
+-    std::vector<CArenaCreatureDef> Creatures;                     // +0x2c
+-    bool  ShortWave;                                  // +0x38
+-    CArenaWaveDef();                                        // 0x00F280E0
+-};
+-template void std::vector<CArenaWaveDef>::resize(unsigned int);
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CARENAWAVEDEF_IMPLICIT_DTOR
++#include "engine/CArenaCreatureDef.h"
++#include "engine/CArenaWaveDef.h"
++
++template void std::vector<CArenaWaveDef>::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
+index 8d598fd..11bb24a 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long count) -- `TransVector->resize(count)`: build a default CFireHeartPatternDef, hand it to the out-of-line vector resize(n, x), destroy it
+-// Leaf: ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXJ@Z
++// Leaf: ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F342B0, 114 bytes (+ int3 padding), __fastcall `ret 4`; slot 1 of the no-RTTI
+ //   vtable 0x01301C40 (slots Size 0x00F33D00, Resize, AreDefaultValsApplied 0x00F33D20, SetDefaultValsApplied 0x00F33D40,
+ //   Transfer 0x00F33D70 -- all landed). Catalog "CRandomAppearanceMorph_TextureMorphs_Init" and the manifest's
+@@ -12,102 +12,39 @@
+ //   (landed 0x0042D9E0 model: CResource <- CDefPointeeBase <- CDefClassBase) and PadActive, the retail 12-byte
+ //   vector<bool> (byte storage, landed CPlayerInventoryDef::operator= 0x00462E2D), at +0x28; the allocator temporary is
+ //   the byte at the top of the frame's first word (`lea eax,[esp+0Bh]`).
+-// Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`, `__forceinline` (plain inline, VC7.1 keeps it out of line and
+-//   Resize becomes a `jmp`); the temporary's implicit default constructor calls the
++// Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`, written in place; the temporary's default constructor calls the
+ //   out-of-line CDefClassBase(), stores its vtable and zeroes _M_start/_M_finish around the proxy call; its implicit
+ //   destructor frees the vector storage and runs the inline user ~CDefPointeeBase() { } (vtable 0x01230BA0 store, then
+ //   ~CResource) -- the implicit destructors of CDefClassBase/CFireHeartPatternDef store no vtable.
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTOR_DECL
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
++#define FABLE_RETAIL_CFIREHEARTPATTERNDEF_IMPLICIT_DTOR
+ #include "fable_compiler.h"
+-extern "C" void __cdecl free(void* p);                   // 0x00BFEA14
+-
+-class CDefinitionManager;
+-class CPersistContext;
+-
+-class CResource { public:
+-    unsigned char _resource[0x18];                       // +0x04 resource list links, size, last used frame
+-    CResource();                                         // 0x009FBEC0
+-    virtual ~CResource();                                // 0x009FC550
+-};
+-
+-class CDefPointeeBase : public CResource { public:                     // vtable 0x01230BA0
+-    CDefPointeeBase() { }
+-    virtual ~CDefPointeeBase() { }
+-};
+-
+-#pragma pack(push, 1)                                    // def classes are byte packed (the bits at +0x24)
+-class CDefClassBase : public CDefPointeeBase { public:                 // vtable 0x01230BCC, 0x25 bytes
+-    CDefinitionManager* PDefManager;                     // +0x1c
+-    unsigned long       GlobalIndex;                     // +0x20
+-    unsigned char       Setup : 1;                       // +0x24 bit 0
+-    unsigned char       Template : 1;                    // +0x24 bit 1
+-    unsigned char       DefaultValsApplied : 1;          // +0x24 bit 2
+-    CDefClassBase();                                     // 0x0042D9E0
+-};
+-#pragma pack(pop)
++#include "engine/CFireHeartPatternDef.h"
++#include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
+ 
+ namespace std {
++template <> _STLP_alloc_proxy<bool*, bool, allocator<bool> >::_STLP_alloc_proxy(const allocator<bool>&, bool*);   // 0x0045036F
++// Inline-budget, FITTED: the body of ~_Vector_base with allocator::deallocate written in place (same test, same call, same bytes). With the
++// two-step body of stlport/fable_containers.h VC7.1 calls ~CFireHeartPatternDef here; Fable.exe expands it.
++template <> inline _Vector_base<bool, allocator<bool> >::~_Vector_base() { if (_M_start != 0) free(_M_start); }
++}
+ 
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p);   // 0x0045036F (out of line in this TU)
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Alloc allocator_type;
+-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    void resize(size_type __new_size, const _Tp& __x);   // 0x00F33DE0 for CFireHeartPatternDef
+-    FABLE_FORCEINLINE void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-
+-}   // namespace std
+-
+-class CFireHeartPatternDef : public CDefClassBase {      // vtable 0x012CCC50, 0x34 bytes in retail
+-public:
+-    std::vector<bool> PadActive;                        // +0x28
+-};
+-
+-class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual bool AreDefaultValsApplied(long index) = 0;
+-    virtual void SetDefaultValsApplied(long index, bool applied) = 0;
+-    virtual void Transfer(CPersistContext& context, long index) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+-    std::vector<T>* TransVector;                        // +0x4
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual bool AreDefaultValsApplied(long index);
+-    virtual void SetDefaultValsApplied(long index, bool applied);
+-    virtual void Transfer(CPersistContext& context, long index);
+-};
++// Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
++FABLE_FORCEINLINE CFireHeartPatternDef::CFireHeartPatternDef() { }
+ 
+-template <class T>
+-void CPersistContext_TransferableVectorOfSubComponents<T>::Resize(long count)
++template <> inline void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size)
+ {
+-    TransVector->resize(count);
++    std::vector<CFireHeartPatternDef>* vector = TransVector;
++    vector->resize(size, CFireHeartPatternDef());
+ }
+ 
+-template void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long);
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
++void* ReferenceConstructor(std::vector<CFireHeartPatternDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>(value); }
++}
+diff --git a/rebuild/src/compiled/00/f3/stdvectorCArenaRoundDef_resize_00f34bf0.cpp b/rebuild/src/compiled/00/f3/stdvectorCArenaRoundDef_resize_00f34bf0.cpp
+index 23bacff..42a45ee 100644
+--- a/rebuild/src/compiled/00/f3/stdvectorCArenaRoundDef_resize_00f34bf0.cpp
++++ b/rebuild/src/compiled/00/f3/stdvectorCArenaRoundDef_resize_00f34bf0.cpp
+@@ -6,41 +6,13 @@
+ //   CResource::~CResource 0x009FC550 (after the inline CDefPointeeBase vtable store 0x01230BA0).
+ // Shape (family L148): the temporary's implicit destructor is inline: the member vector's destructor out of line, the
+ //   dead derived vtable stores dropped, CDefPointeeBase's kept before the out-of-line CResource destructor.
+-class CResource {                                   // RTTI base of CDefPointeeBase
+-public:
+-    virtual ~CResource();                            // 0x009FC550
+-    unsigned char _res[0x18];
+-};
+-class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+-public:
+-    virtual ~CDefPointeeBase() { }
+-};
+-class CDefinitionManager;
+-class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+-public:
+-    CDefinitionManager* PDefManager;                 // +0x1c
+-    unsigned long       GlobalIndex;                 // +0x20
+-    unsigned char       Flags;                       // +0x24 (Setup / Template / DefaultValsApplied bits)
+-};
+-class CArenaWaveDef;
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {
+-public:
+-    typedef unsigned int size_type;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    ~vector();                                        // out of line
+-    void resize(size_type __new_size, const _Tp& __x);   // out of line
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-}
+-class CArenaRoundDef : public CDefClassBase {                 // retail 0x38 bytes
+-public:
+-    long  NumWaves;                                   // +0x28
+-    std::vector<CArenaWaveDef> Waves;                     // +0x2c
+-    CArenaRoundDef();                                        // 0x00F34C30
+-};
+-template void std::vector<CArenaRoundDef>::resize(unsigned int);
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CARENAROUNDDEF_IMPLICIT_DTOR
++#include "engine/CArenaWaveDef.h"
++#include "engine/CArenaRoundDef.h"
++
++template void std::vector<CArenaRoundDef>::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/f3/stdvectorCHeroSoulsRoundDef_resize_00f353f0.cpp b/rebuild/src/compiled/00/f3/stdvectorCHeroSoulsRoundDef_resize_00f353f0.cpp
+index f3065a3..2049e6f 100644
+--- a/rebuild/src/compiled/00/f3/stdvectorCHeroSoulsRoundDef_resize_00f353f0.cpp
++++ b/rebuild/src/compiled/00/f3/stdvectorCHeroSoulsRoundDef_resize_00f353f0.cpp
+@@ -6,41 +6,14 @@
+ //   CResource::~CResource 0x009FC550 (after the inline CDefPointeeBase vtable store 0x01230BA0).
+ // Shape (family L148): the temporary's implicit destructor is inline: the member vector's destructor out of line, the
+ //   dead derived vtable stores dropped, CDefPointeeBase's kept before the out-of-line CResource destructor.
+-class CResource {                                   // RTTI base of CDefPointeeBase
+-public:
+-    virtual ~CResource();                            // 0x009FC550
+-    unsigned char _res[0x18];
+-};
+-class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
+-public:
+-    virtual ~CDefPointeeBase() { }
+-};
+-class CDefinitionManager;
+-class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+-public:
+-    CDefinitionManager* PDefManager;                 // +0x1c
+-    unsigned long       GlobalIndex;                 // +0x20
+-    unsigned char       Flags;                       // +0x24 (Setup / Template / DefaultValsApplied bits)
+-};
+-class CHeroSoulsWaveDef;
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {
+-public:
+-    typedef unsigned int size_type;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    ~vector();                                        // out of line
+-    void resize(size_type __new_size, const _Tp& __x);   // out of line
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-}
+-class CHeroSoulsRoundDef : public CDefClassBase {                 // retail 0x38 bytes
+-public:
+-    long  NumWaves;                                   // +0x28
+-    std::vector<CHeroSoulsWaveDef> Waves;                     // +0x2c
+-    CHeroSoulsRoundDef();                                        // 0x00F35430
+-};
+-template void std::vector<CHeroSoulsRoundDef>::resize(unsigned int);
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#include "engine/CHeroSoulsWaveDef.h"
++#include "engine/CHeroSoulsRoundDef.h"
++
++template void std::vector<CHeroSoulsRoundDef>::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
+index a42ddfa..9f2e83d 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
+@@ -1,61 +1,25 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Size() -- the element count `TransVector->size()` (signed (last - first) / sizeof(T))
+-// Leaf: Size
++// Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33D00, a slot of the no-RTTI vtable at 0x01301C40
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@...`).
+ // The wrapper is the one the "FHPatterns" vector (Transfer 0x00F33B90 builds this wrapper for its text-load arm).
+ // Element: CFireHeartPatternDef, 0x34 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+ // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+-// Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+-// group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+-// bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
++// Layout: engine/CDefClassBase.h (Ego_r.pdb): three one-bit members Setup, Template, DefaultValsApplied at +0x24; DefaultValsApplied is bit 2
++//   (the retail `shr al,2` / `and dl,4`).
+ // Shape: `mov eax,[ecx+4] ; mov ecx,[eax+4] ; sub ecx,[eax]` then the magic-number signed division by sizeof(T).
+-class CPersistContext;
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CFireHeartPatternDef.h"
++#include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
+ 
+-class CFireHeartPatternDef {                                  // 0x34 bytes; CDefClassBase-derived sub-component def
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void Transfer(CPersistContext& context);     // slot 18 (+0x48)
+-    unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+-    void*              PDefManager;                  // +0x1C
+-    unsigned long      GlobalIndex;                  // +0x20
+-    unsigned char      Setup : 1;                    // +0x24 bit 0
+-    unsigned char      Template : 1;                 // +0x24 bit 1
+-    unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+-    unsigned char      _body[0x34 - 0x25];
+-};
++// 0x00F342B0 has a file of its own.
++template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
+ 
+-template <class T> struct vector {                 // STLport, 12 bytes in retail
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long index) { return _M_start[index]; }
+-};
+-
+-class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual bool AreDefaultValsApplied(long index) = 0;
+-    virtual void SetDefaultValsApplied(long index, bool applied) = 0;
+-    virtual void Transfer(CPersistContext& context, long index) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+-    vector<T>* TransVector;                          // +0x4
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual bool AreDefaultValsApplied(long index);
+-    virtual void SetDefaultValsApplied(long index, bool applied);
+-    virtual void Transfer(CPersistContext& context, long index);
+-};
+-
+-template <class T>
+-long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
+-{
+-    return TransVector->size();
++namespace {
++// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table 0x01301C40 and with it the four functions as pick-any copies.
++void* ReferenceConstructor(std::vector<CFireHeartPatternDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>(value); }
+ }
+-
+-template long CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Size();
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_AreDefaultValsApplied_00f33d20.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_AreDefaultValsApplied_00f33d20.cpp
+index c56f715..fd10710 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_AreDefaultValsApplied_00f33d20.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_AreDefaultValsApplied_00f33d20.cpp
+@@ -1,61 +1,13 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::AreDefaultValsApplied(long index) -- reads element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+-// Leaf: AreDefaultValsApplied
++// Leaf: ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33D20, a slot of the no-RTTI vtable at 0x01301C40
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@...`).
+ // The wrapper is the one the "FHPatterns" vector (Transfer 0x00F33B90 builds this wrapper for its text-load arm).
+ // Element: CFireHeartPatternDef, 0x34 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+ // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+-// Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+-// group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+-// bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
++// Layout: engine/CDefClassBase.h (Ego_r.pdb): three one-bit members Setup, Template, DefaultValsApplied at +0x24; DefaultValsApplied is bit 2
++//   (the retail `shr al,2` / `and dl,4`).
+ // Shape: an `unsigned char` bitfield read (`mov al ; shr al,2 ; and al,1`) returned as bool.
+-class CPersistContext;
+-
+-class CFireHeartPatternDef {                                  // 0x34 bytes; CDefClassBase-derived sub-component def
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void Transfer(CPersistContext& context);     // slot 18 (+0x48)
+-    unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+-    void*              PDefManager;                  // +0x1C
+-    unsigned long      GlobalIndex;                  // +0x20
+-    unsigned char      Setup : 1;                    // +0x24 bit 0
+-    unsigned char      Template : 1;                 // +0x24 bit 1
+-    unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+-    unsigned char      _body[0x34 - 0x25];
+-};
+-
+-template <class T> struct vector {                 // STLport, 12 bytes in retail
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long index) { return _M_start[index]; }
+-};
+-
+-class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual bool AreDefaultValsApplied(long index) = 0;
+-    virtual void SetDefaultValsApplied(long index, bool applied) = 0;
+-    virtual void Transfer(CPersistContext& context, long index) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+-    vector<T>* TransVector;                          // +0x4
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual bool AreDefaultValsApplied(long index);
+-    virtual void SetDefaultValsApplied(long index, bool applied);
+-    virtual void Transfer(CPersistContext& context, long index);
+-};
+-
+-template <class T>
+-bool CPersistContext_TransferableVectorOfSubComponents<T>::AreDefaultValsApplied(long index)
+-{
+-    return (*TransVector)[index].DefaultValsApplied;
+-}
+-
+-template bool CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::AreDefaultValsApplied(long index);
+\ No newline at end of file
++// TU: Option S thin row of 0x00F33D00 Size, whose file writes the class table 0x01301C40 and with it this function. Included below with no code of its own.
++#include "../src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_SetDefaultValsApplied_00f33d40.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_SetDefaultValsApplied_00f33d40.cpp
+index 30ae8b8..f4d10b5 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_SetDefaultValsApplied_00f33d40.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_SetDefaultValsApplied_00f33d40.cpp
+@@ -1,64 +1,14 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::SetDefaultValsApplied(long index, bool applied) -- stores `applied` into element `index`'s CDefClassBase::DefaultValsApplied bit (+0x24 bit 2)
+-// Leaf: SetDefaultValsApplied
++// Leaf: ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33D40, a slot of the no-RTTI vtable at 0x01301C40
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@...`).
+ // The wrapper is the one the "FHPatterns" vector (Transfer 0x00F33B90 builds this wrapper for its text-load arm).
+ // Element: CFireHeartPatternDef, 0x34 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+ // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+-// Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+-// group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+-// bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+-// Shape: the element is bound to a named reference first, so VC forms the element address (`add eax,edx`)
+-// and addresses the bitfield byte as [eax+0x24]; the direct `(*TransVector)[index].DefaultValsApplied = applied`
+-// folds +0x24 into a `lea` and loads the vector before the index (37 bytes v 38).
+-class CPersistContext;
+-
+-class CFireHeartPatternDef {                                  // 0x34 bytes; CDefClassBase-derived sub-component def
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void Transfer(CPersistContext& context);     // slot 18 (+0x48)
+-    unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+-    void*              PDefManager;                  // +0x1C
+-    unsigned long      GlobalIndex;                  // +0x20
+-    unsigned char      Setup : 1;                    // +0x24 bit 0
+-    unsigned char      Template : 1;                 // +0x24 bit 1
+-    unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+-    unsigned char      _body[0x34 - 0x25];
+-};
+-
+-template <class T> struct vector {                 // STLport, 12 bytes in retail
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long index) { return _M_start[index]; }
+-};
+-
+-class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual bool AreDefaultValsApplied(long index) = 0;
+-    virtual void SetDefaultValsApplied(long index, bool applied) = 0;
+-    virtual void Transfer(CPersistContext& context, long index) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+-    vector<T>* TransVector;                          // +0x4
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual bool AreDefaultValsApplied(long index);
+-    virtual void SetDefaultValsApplied(long index, bool applied);
+-    virtual void Transfer(CPersistContext& context, long index);
+-};
+-
+-template <class T>
+-void CPersistContext_TransferableVectorOfSubComponents<T>::SetDefaultValsApplied(long index, bool applied)
+-{
+-    T& def = (*TransVector)[index];
+-    def.DefaultValsApplied = applied;
+-}
+-
+-template void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::SetDefaultValsApplied(long index, bool applied);
+\ No newline at end of file
++// Layout: engine/CDefClassBase.h (Ego_r.pdb): three one-bit members Setup, Template, DefaultValsApplied at +0x24; DefaultValsApplied is bit 2
++//   (the retail `shr al,2` / `and dl,4`).
++// Shape: the bit is set through the element's inline `SetDefaultValsApplied(bool)` (FableWin.pdb): VC7.1 forms the element address and addresses
++//   the byte as [eax+0x24]. A direct store into the member folds +0x24 into a `lea` (37 bytes for 38).
++// TU: Option S thin row of 0x00F33D00 Size, whose file writes the class table 0x01301C40 and with it this function. Included below with no code of its own.
++#include "../src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Transfer_00f33d70.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Transfer_00f33d70.cpp
+index 11fa51f..cdefbbb 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Transfer_00f33d70.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Transfer_00f33d70.cpp
+@@ -1,61 +1,13 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+-// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
++// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33D70, a slot of the no-RTTI vtable at 0x01301C40
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@...`).
+ // The wrapper is the one the "FHPatterns" vector (Transfer 0x00F33B90 builds this wrapper for its text-load arm).
+ // Element: CFireHeartPatternDef, 0x34 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+ // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+-// Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+-// group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+-// bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
++// Layout: engine/CDefClassBase.h (Ego_r.pdb): three one-bit members Setup, Template, DefaultValsApplied at +0x24; DefaultValsApplied is bit 2
++//   (the retail `shr al,2` / `and dl,4`).
+ // Shape: plain virtual call through the element (thiscall, context pushed, `ret 8`).
+-class CPersistContext;
+-
+-class CFireHeartPatternDef {                                  // 0x34 bytes; CDefClassBase-derived sub-component def
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void Transfer(CPersistContext& context);     // slot 18 (+0x48)
+-    unsigned char      _resourceBase[0x18];          // +0x04 CResource / CDefPointeeBase body
+-    void*              PDefManager;                  // +0x1C
+-    unsigned long      GlobalIndex;                  // +0x20
+-    unsigned char      Setup : 1;                    // +0x24 bit 0
+-    unsigned char      Template : 1;                 // +0x24 bit 1
+-    unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
+-    unsigned char      _body[0x34 - 0x25];
+-};
+-
+-template <class T> struct vector {                 // STLport, 12 bytes in retail
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long index) { return _M_start[index]; }
+-};
+-
+-class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual bool AreDefaultValsApplied(long index) = 0;
+-    virtual void SetDefaultValsApplied(long index, bool applied) = 0;
+-    virtual void Transfer(CPersistContext& context, long index) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+-    vector<T>* TransVector;                          // +0x4
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual bool AreDefaultValsApplied(long index);
+-    virtual void SetDefaultValsApplied(long index, bool applied);
+-    virtual void Transfer(CPersistContext& context, long index);
+-};
+-
+-template <class T>
+-void CPersistContext_TransferableVectorOfSubComponents<T>::Transfer(CPersistContext& context, long index)
+-{
+-    (*TransVector)[index].Transfer(context);
+-}
+-
+-template void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Transfer(CPersistContext& context, long index);
+\ No newline at end of file
++// TU: Option S thin row of 0x00F33D00 Size, whose file writes the class table 0x01301C40 and with it this function. Included below with no code of its own.
++#include "../src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp"
+diff --git a/rebuild/src/compiled/00/f2/CScriptDef_Transfer_00f2d6e0.cpp b/rebuild/src/compiled/00/f2/CScriptDef_Transfer_00f2d6e0.cpp
+index f3a1d88..ecd541e 100644
+--- a/rebuild/src/compiled/00/f2/CScriptDef_Transfer_00f2d6e0.cpp
++++ b/rebuild/src/compiled/00/f2/CScriptDef_Transfer_00f2d6e0.cpp
+@@ -56,6 +56,7 @@
+ // Scaffolding, not retail. Slot 1 of the two wrapper tables are the homes 0x00F35170 and 0x00F35970: declared only, so this object holds no copy of them.
+ template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size);
+ template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size);
++template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
+ 
+ // Compiled ahead of the row (retail 0x0049B8D0, landed): see the header comment.
+ template void CPersistContext::TransferVector<CCharString>(const char*, std::vector<CCharString,std::allocator<CCharString> >&);
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+index 88a5a07..3bc1539 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+@@ -30,4 +30,5 @@
+ #include "engine/CFireHeartPatternDef.h"
+ #include "engine/CPersistContext.h"
+ 
++template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
+ template void CPersistContext::TransferVectorOfSubComponents<CFireHeartPatternDef>(const char* name, std::vector<CFireHeartPatternDef>& value);
+diff --git a/rebuild/tests/00/f2/CScriptDef_Transfer_00f2d6e0_test.cpp b/rebuild/tests/00/f2/CScriptDef_Transfer_00f2d6e0_test.cpp
+index 124f982..ead59a2 100644
+--- a/rebuild/tests/00/f2/CScriptDef_Transfer_00f2d6e0_test.cpp
++++ b/rebuild/tests/00/f2/CScriptDef_Transfer_00f2d6e0_test.cpp
+@@ -99,6 +99,7 @@
+ #pragma comment(linker,"/alternatename:?_M_fill_insert@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXPAVCHeroSoulsRoundDef@@IABV3@@Z=_unused_dep")
+ #pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z=_unused_dep")
+ #pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ@Z=_unused_dep")
++#pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z=_unused_dep")
+ #pragma comment(linker,"/alternatename:?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z=@erase_for_fixture@16")
+ #pragma comment(linker,"/alternatename:@run_transfer@12=?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z")
+ #pragma comment(linker,"/alternatename:__purecall=_unused_dep")
+diff --git a/rebuild/include/engine/CFireHeartPatternDef.h b/rebuild/include/engine/CFireHeartPatternDef.h
+index 643ac3a..398894e 100644
+--- a/rebuild/include/engine/CFireHeartPatternDef.h
++++ b/rebuild/include/engine/CFireHeartPatternDef.h
+@@ -11,7 +11,9 @@ class CFireHeartPatternDef : public CSubDefClassBase { public:
+     CFireHeartPatternDef(const CFireHeartPatternDef&);
+ #endif  // Opt-in (kit C_FILLN_1, row 0x00D34EC0 std::_Construct): the implicit copy constructor, which that row expands.
+     CFireHeartPatternDef& operator=(const CFireHeartPatternDef&);
++#ifndef FABLE_RETAIL_CFIREHEARTPATTERNDEF_IMPLICIT_DTOR
+     virtual ~CFireHeartPatternDef();
++#endif  // Opt-in (kit C_SCRIPTHANDLE_3, row 0x00F342B0): no user-declared destructor. The class records of Ego_r.pdb and FableWin.pdb mark ~CFireHeartPatternDef as compiler-generated, and Fable.exe stores only CDefPointeeBase's table 0x01230BA0 before ~CResource.
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+     static CDefClassBase* __fastcall Alloc();
+@@ -19,5 +21,5 @@ class CFireHeartPatternDef : public CSubDefClassBase { public:
+     virtual void Transfer(CPersistContext&);
+     std::vector<bool,std::allocator<bool> > PadActive; // +0x0028
+ };
+-FABLE_STATIC_ASSERT(sizeof(CFireHeartPatternDef) == 0x34);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CFireHeartPatternDef) == 0x34);
+ #endif
+diff --git a/rebuild/include/engine/CQ_AmbushTradersScript.h b/rebuild/include/engine/CQ_AmbushTradersScript.h
+index 9ae4feb..fcc18b6 100644
+--- a/rebuild/include/engine/CQ_AmbushTradersScript.h
++++ b/rebuild/include/engine/CQ_AmbushTradersScript.h
+@@ -328,4 +328,26 @@ protected:
+ }
+ FABLE_STATIC_ASSERT_AT(317, sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
+ #endif
++#if defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_SENTRY_CLASS) && defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN)
++// Retail opt-in (row 0x00F045E0): the nested entity script CAT_Sentry (Ego_r.pdb: 32 bytes, the last member SentrySeenSpy), class table 0x012F7E30. Names: Ego_r.pdb and FableWin.pdb,
++// the virtual functions private.
++#include "engine/CEntityScriptBase.h"
++namespace NScript {
++class CQ_AmbushTradersScript::CAT_Sentry : public CEntityScriptBase {
++public:
++    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AmbushTradersScript&, CScriptDataBase*, const CScriptThing&); // 0x00F04510
++    virtual CScriptBase* GetParentScript() const;                        // 0x00F045B0
++private:
++    virtual void Main();                                                 // 0x00F045E0
++    virtual void Init();                                                 // 0x00F08E90
++    virtual void OnPersist(CPersistContext&);                            // 0x00F0A930
++protected:
++    CQ_AmbushTradersScript& ParentClass;                                 // +0x14
++    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
++private:
++    bool SentrySeenSpy;                                                  // +0x1c
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_Sentry)==0x20);
++#endif
+ #endif

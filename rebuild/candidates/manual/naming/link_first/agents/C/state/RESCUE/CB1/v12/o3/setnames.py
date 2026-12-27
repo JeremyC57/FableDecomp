@@ -8,6 +8,7 @@ for l in open(L+'/pm/rawname_o3.out'):
     n='// Name: '+((', '.join(h[:-1])+' and '+h[-1] if len(h)>1 else h[0]) if h else 'no PDB lists it, because the PDB builds use another STL; STLport 4.6 source')
     t=re.sub(r'(?m)^// Names?: Ego_r\.pdb and FableWin\.pdb; both list',n+'; Ego_r.pdb and FableWin.pdb list',t)
     t=re.sub(r'(?m)^// Names?: Ego_r\.pdb and FableWin\.pdb\.',n+'.',t)
+    if h: t=re.sub(r'(?m)^// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb\.$',n+'.',t)
     if not re.search(r'(?m)^// Name: ',t):
         q=t.split('\n'); i=max(i for i,x in enumerate(q[:12]) if x.startswith('// Retail:'))
         q.insert(i+1,n+'.'); t='\n'.join(q)

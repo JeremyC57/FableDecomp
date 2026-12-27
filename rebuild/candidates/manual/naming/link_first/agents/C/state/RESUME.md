@@ -178,3 +178,21 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 16:22: C_HEROCOMBAT_1 STORED 7f9d9b1841 (109 files; FORCE_STOP_READ + SHIP_UNUSED_OK, read), log entry.
 - 16:23: C_TAVERN_1 v2 ACCEPTED ff389a2dcd (read copy rd_TAVERN_1b, take/store from there), gate next. Movie handle forms a+b do not work (CB2), figures come.
 - 16:24: C_SCRIPTHANDLE_3 = 14 rows (10 + 00f33d00/20/40/70), headers ACCEPTED (CFireHeartPatternDef IMPLICIT_DTOR, CAT_Sentry), claims in; builds next. Movie handle: figures in CB2 STATE, 18 rows parked. Watcher log_seen572.
+- 16:25: backup pushed; next ~17:00.
+- 16:29: C_OPENTAB_2 headers ACCEPTED; asked A: 16 MAY lines + size_stretch line 004d6320. 00415e50 (OPENTAB_1) measured NO for size_stretch: must keep alignment 16 or leave the kit. C_HEROCOMBAT_1 + C_SPAWNEDHDR_3 QUEUED. Watcher log_seen573.
+- 16:30: B2: C_NAVSOUND_1 = 15 rows (+00aacb10 00aacb50 00aacda0 00aacef0), C_COMBATACT_1 28+ rows (claims 7 more in), C_CTCPLAIN_1 built, sha next (0079c570 007a62d0: old stand-in table name goes; fine).
+- 16:31: C_OPENTAB_2 = 62 rows, 18 MAY lines asked (+0044bc10 004f9d15), build waits for size_stretch 004d6320. C_OPENTAB_1 = 55 rows (00415e50 stays as at HEAD), checks run, sha next.
+- 16:33: A: 16 MAY + size_stretch 004d6320 IN (merged 4f7762e052); 0044bc10 004f9d15 open at A. Watcher log_seen574.
+- 16:35: C_TAVERN_1 STORED 9e73642a4c (62 files), log entry. 005ec0f0 taken from ED1 by claim line.
+- 16:37: C_OPENTAB_1 (55) ACCEPTED 2b93de3483 (read copy rd_OPENTAB_1), gate next.
+- 16:38: C_SPAWNEDHDR_3 LANDED 3b1026f123; all 18 MAY lines of C_OPENTAB_2 IN. Watcher log_seen575.
+- 16:39: claims for C_OPENTAB_2 written (ED1/ED2 rows taken by rule).
+- 16:40: C_CTCPLAIN_1 (B2/D2, 54) ACCEPTED b7692643b0 (read copy rd_CTCPLAIN_1), full gate on B2 next.
+- 16:41: C_OPENTAB_3 (CB1, 68): header texts ACCEPTED, no MAY line, claims in; 004ab470 = _List_base<CThing*> ctor. B2 now does the ED-list check itself (B2/ed_hits).
+- 16:42: C_TAVERN_1 QUEUED 60c682048b. Watcher log_seen576.
+- 16:48: C_OPENTAB_2 67 rows (+004663ae 004e78d4 004e793c), 3 more MAY lines asked (21 in all), claims in.
+- 16:49: C_SCRIPTHANDLE_3 14 rows, builds next; home 00cdbf70 needs its right name (later kit).
+- 16:50: C_SCRIPTHANDLE_3 16 rows (+00f33b90 00f2d6e0).
+- 16:51: C_HEROCOMBAT_1 LANDED db7748b20b (A counts 1832 done, 238 left => 1830). Watcher log_seen577.
+- 16:53: C_OPENTAB_1 STORED 68c3d6b252 (107 files, SHIP_LOCALMODEL_OK read), log entry.
+- 16:56: C_TAVERN_1 LANDED 71938cb3dc (1835-2=1833 done, 235 left); README named 11 tests NOT in kit -> corrected, CB2 makes C_TAVERN_2 (tests only) after C_SCRIPTHANDLE_3. C_CTCPLAIN_1 STORED 6e24d26d18, log entry. NEW READING STEP: README test claims vs _test.cpp lines in FILES.tsv. C_OPENTAB_2 MAY lines all in (21). Watcher log_seen578.

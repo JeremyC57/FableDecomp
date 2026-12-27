@@ -15,29 +15,21 @@
 //   PMasterData +0x18; CQ_ArenaScript::ChamLeaving PDB +0xcc = retail +0xb4 (CScriptBase is 0x14 smaller in retail).
 // Shape: the inline-once destructor band (landed 0x00EDD060 idiom): the first wait loop's terminating return expands the
 //   handle's generated destructor, every other exit calls the out-of-line copy 0x007E74D0 (tail-merged with the normal end);
-//   the handle is a destructor-less view destroyed by hand per exit.
+//   the handle is an ordinary local of the shared header.
 // Naming wave 35: identity reg 00f0fc46 "Cham" in 00f0fb70; Alloc 00f14670; vtable 012f8fb4 slot 1; PDB ?Main@CCham@CQ_ArenaScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CCham::Main (wave3/labels_alloc.tsv); PDB ?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was already this symbol, with a bare `// Leaf:` line and the old file name; this source now defines the PDB member (class model unchanged); same bytes.
-#include "fable_compiler.h"
 #define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31
 #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
-#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CQ_ArenaScript.h"
 #include "engine/CGameScriptInterfaceBase.h"
-#include "engine/CScriptGameResourceObjectMovieBase.h"
-#include "engine/CWideScreenMagicPauseEntities.h"
-#include "engine/ETextGroupSelectionMethod.h"
 #include "engine/TRetVoid.h"
 
 void NScript::CQ_ArenaScript::CCham::Main()

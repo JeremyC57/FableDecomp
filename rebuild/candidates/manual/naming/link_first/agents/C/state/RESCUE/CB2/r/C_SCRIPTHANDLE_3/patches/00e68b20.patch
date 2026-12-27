@@ -1,11 +1,12 @@
 diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
-index 549fe84..789bc41 100644
+index 549fe84..ccace9e 100644
 --- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
 +++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
-@@ -14,193 +14,40 @@
+@@ -13,194 +13,33 @@
+ //   "ORGANISER" 0x012E7E88.
  // Layout (retail = Ego_r.pdb - 0x14): csargs +0x64 (12-byte STLport map), seh_Chicken +0x70, seh_ChickenMaster +0x80.
  // Shape: as 0x00DA2CA0 without the movie / pause, passing &csargs and clearing it afterwards.
- #include "fable_compiler.h"
+-#include "fable_compiler.h"
 -extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
 -extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 -void operator delete(void* block);                      // 0x00BFE9BC
@@ -18,17 +19,12 @@ index 549fe84..789bc41 100644
 -};
 -#include "engine/CCountedPointer.h"
  #define FABLE_RETAIL_NSCRIPT
-+#define FABLE_RETAIL_CLEVELSCRIPTBASE
-+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 +#define FABLE_RETAIL_BASE_OBJECT
 +#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CDEFSTRINGTABLE
-+#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
 +#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 +#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 +#define FABLE_RETAIL_STLP_MAP
-+#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 +#include "fable_string.h"
 +#include "engine/CCountedPointer.h"
  #include "engine/CScriptThing.h"
@@ -37,8 +33,6 @@ index 549fe84..789bc41 100644
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 +#include "engine/NScript_CV_ChickenKickingScript.h"
  #include "engine/CGameScriptInterfaceBase.h"
-+#include "engine/CScriptGameResourceObjectMovieBase.h"
-+#include "engine/CWideScreenMagicPauseEntities.h"
 +#include "engine/fable_script_cutscene.h"
 +template<> void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
  

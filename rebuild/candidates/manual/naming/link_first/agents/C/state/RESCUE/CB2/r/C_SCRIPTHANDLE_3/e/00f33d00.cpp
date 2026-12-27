@@ -6,8 +6,20 @@
 // The wrapper is the one the "FHPatterns" vector (Transfer 0x00F33B90 builds this wrapper for its text-load arm).
 // Element: CFireHeartPatternDef, 0x34 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
 // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
-// Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
-// group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
-// bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+// Layout: engine/CDefClassBase.h (Ego_r.pdb): three one-bit members Setup, Template, DefaultValsApplied at +0x24; DefaultValsApplied is bit 2
+//   (the retail `shr al,2` / `and dl,4`).
 // Shape: `mov eax,[ecx+4] ; mov ecx,[eax+4] ; sub ecx,[eax]` then the magic-number signed division by sizeof(T).
-#include "../src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp"
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "engine/CFireHeartPatternDef.h"
+#include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
+
+// 0x00F342B0 has a file of its own.
+template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
+
+namespace {
+// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table 0x01301C40 and with it the four functions as pick-any copies.
+void* ReferenceConstructor(std::vector<CFireHeartPatternDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>(value); }
+}

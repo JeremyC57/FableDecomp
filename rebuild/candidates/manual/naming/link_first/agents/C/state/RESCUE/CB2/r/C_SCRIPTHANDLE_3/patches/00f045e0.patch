@@ -1,8 +1,26 @@
 diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
-index bed0c8d..81708ea 100644
+index bed0c8d..9bcda14 100644
 --- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
 +++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
-@@ -16,384 +16,101 @@
+@@ -1,7 +1,6 @@
+ // NScript::CQ_AmbushTradersScript::CAT_Sentry::Main() -- Arena sentry: find "AT_ConvoySpy"; each frame until the thread ends: when the phase ends take scripted control, walk to the nearest REGION_EXIT_POINT and fade out; once alerted (flag) or seen by the hero, attack (state group 0, the hero as best target unless the spy is fleeing), make the hero follow it and idle; when the spy comes within the def's range scare it; on the first frame the spy is scared, turn on the spy and the hero and ally the spy with every live guard
+ // Leaf: ?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F045E0, 1520 bytes; entity-script vtable slot 1 (Main).
+ // Callees: ~CScriptThing 0x004AA840, ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC, IsActiveThreadTerminating
+ //   0x00F35B30, CBaseObject ctor 0x0099A380 / dtor 0x0099A430, scripted-thing handle IsValid 0x00CD23B9 / Release
+@@ -9,391 +8,101 @@
+ //   IsDistanceBetweenThingsUnder 0x00CBE2FF, FadeOutAndKillEntity 0x00CBE716; GameCalls slots 7, 8, 70, 72, 81, 451,
+ //   480 SetEntityAsRegionFollowing, 496 EntitySetAsScared, 597, 599, 632 CanThingBe_Seen_ByOtherThing, 784.
+ // Data: "AT_ConvoySpy" 0x012F7CE8, "REGION_EXIT_POINT" 0x012CA510, zero vector 0x0143E8E0, script def 0x0143E90C.
+-// Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14, PMasterData +0x18, Attacked +0x1c.
+-// Shape: the frame loop is `for (;;) { if (IsActiveThreadTerminating()) return; ... }` -- the first three exits expand the
+-//   locals' (implicit handle / __forceinline CScriptThing) destructors inline and share one tail; later exits sit under
+-//   in-body inline_depth(0). A `while (!IsActiveThreadTerminating())` loop places the shared tail at the first exit.
++// Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14, PMasterData +0x18, SentrySeenSpy +0x1c.
++// Shape: the frame loop is `while (true) { if (IsActiveThreadTerminating()) return ...; ... }` -- the first three exits expand the
++//   locals' destructors inline and share one tail. A `while (!IsActiveThreadTerminating())` loop places the shared tail at the first exit.
  // Naming wave 35: identity reg 00f028a7 "AT_Sentry" in 00f024c0; Alloc 00f04510; vtable 012f7e30 slot 1; PDB ?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@; refs=1; was under-qualified CAT_Sentry::Main (wave3/labels_alloc.tsv); PDB ?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
  //   Was `?Main@CAT_Sentry@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes.
  #include "fable_compiler.h"
@@ -245,22 +263,16 @@ index bed0c8d..81708ea 100644
 -};
 +#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN
 +#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_SENTRY_CLASS
-+#define FABLE_RETAIL_STLP_MAP
 +#define FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31
 +#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
-+#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 +#include "fable_string.h"
 +#include "engine/CCountedPointer.h"
 +#include "engine/CScriptThing.h"
 +#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-+#include "stlport/fable_map.h"
 +#include "engine/CQ_AmbushTradersScript.h"
 +#include "engine/fable_script_def_global.h"
 +#include "engine/CIsThingAlive.h"
 +#include "engine/CGameScriptInterfaceBase.h"
-+#include "engine/CScriptGameResourceObjectMovieBase.h"
-+#include "engine/CWideScreenMagicPauseEntities.h"
-+#include "engine/ETextGroupSelectionMethod.h"
 +#include "engine/TRetVoid.h"
 +inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 +bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
