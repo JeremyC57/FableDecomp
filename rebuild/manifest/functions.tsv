@@ -7657,7 +7657,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e3c20	GetSizeofClass	CBalverineBattleDef	__thiscall	ulong	1	CBalverineBattleDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CBalverineBattleDef_GetSizeofClass_004e3c20.cpp
 004e3c24	Transfer	CBalverineBattleDef	__thiscall	bool	2	CEngine *,C3DBoundingBox *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CBalverineBattleDef_TransferCBalverineBattleDefUAEXAAVCPersistContex_004e3c24.cpp
 004e3c52	`scalar_deleting_destructor'	CBalverineBattleDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e3c52.cpp
-004e3c6e	~CTCContainerRewardHero	CTCContainerRewardHero	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004e3c6e.cpp
+004e3c6e	~CTCContainer	CTCContainer	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004e3c6e.cpp
 004e3c97	`scalar_deleting_destructor'	CContainerRewardHeroDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e3c97.cpp
 004e3cb3	~CContainerRewardHeroDef	CContainerRewardHeroDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 004e3cd7	CTCEntityEvents	CTCEntityEvents	__thiscall	undefined	2	CCardPositionsDef *,CCardPositionsDef *	0	yes	accepted									
@@ -7727,7 +7727,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e4857	Copy	CBalverineBattleDef	__thiscall	void	2	CBalverineBattleDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CBalverineBattleDef_Copy_004e4857.cpp
 004e485c	operator=	CBalverineBattleDef	unknown	undefined	0		0	yes	accepted									
 004e48a7	CTCSearchableContainer	CTCSearchableContainer	__thiscall	undefined	2	CCrimeStatBar *,CPlayerGuiDef *	0	yes	accepted									
-004e48c3	GetInterfaceType	CTCSearchableContainer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+004e48c3	GetInterfaceType	CTCContainer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004e48c7	GetClassTypeName	CTCSearchableContainer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004e48d7	IsComponentSerialisable	CTCSearchableContainer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004e48da	`scalar_deleting_destructor'	CTCSearchableContainer	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CAssoc_scalardeletingdestructor_004e48da.cpp
@@ -20130,7 +20130,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0074dfd0	Clone	CCreatureAction_UndeadIdleUnderground	__thiscall	CCreatureActionBase *	1	CCreatureAction_UndeadIdleUnderground *	1	yes	accepted									
 0074e080	AdjustTrajectoryVector	CTCContainerRewardHero	__thiscall	void	3	CTCContainerRewardHero *,long,C3DVector *	1	yes	accepted									
 0074e140	Projectile_CalculateTrajectory	_global	unknown	undefined	0		0	yes	accepted									
-0074e240	Persist	CTCContainerRewardHero	__thiscall	void	3	CTCContainerRewardHero *,CPersistContext *,bool	1	yes	accepted									
+0074e240	OnSerialise	CTCContainerRewardHero	__thiscall	void	3	CTCContainerRewardHero *,CPersistContext *,bool	1	yes	accepted									
 0074e280	GetDynamicPotionDefIndex	CTCContainerRewardHero	__thiscall	long	1	CTCContainerRewardHero *	1	yes	accepted									
 0074e460	GetDynamicResurrectionDefIndex	CTCContainerRewardHero	__thiscall	long	1	CTCContainerRewardHero *	1	yes	accepted									
 0074e500	HasReward	CTCContainerRewardHero	__thiscall	bool	1	CTCContainerRewardHero *	1	yes	accepted									
@@ -20163,11 +20163,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0074fca0	IsComponentSerialisable	CTCContainer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0074fcb0	GetClassTypeName	CTCContainerRewardHero	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0074fce0	_M_insert_overflow	std::vector<std::pair<long,CCharString>>	unknown	undefined	0		0	yes	accepted									
-0074fde0	ScalarDeletingDestructor	CTCContainer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0074fde0	`scalar deleting destructor'	CTCContainer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0074fe30	`scalar_deleting_destructor'	CTCContainerRewardHero	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CLandscapeBackgroundPatch_vectordeletingdestructor_0074fe30.cpp
 0074fe50	push_back	std::vector<std::pair<long, CCharString>, std::allocator<std::pair<long, CCharString>>>	unknown	undefined	0		0	yes	accepted									
 0074ff60	FrameUpdate	COpenCloseHelper	__thiscall	void	2	COpenCloseHelper *,float	1	yes	accepted									
-00750010	Persist	CTCChest	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00750010	OnSerialise	CTCChest	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00750050	GetNumberOfKeysToUnlock	CTCChest	__thiscall	long	2	CTCChest *,CCharString *	1	yes	accepted									
 00750110	DisplayLockedMessage	CTCChest	__thiscall	void	1	CTCChest *	1	yes	accepted									
 00750240	GetOpenAnimNameForCreature	CTCChest	__thiscall	bool	2	CTCSinglePersonOccupiable *,EOccupyType	1	yes	accepted									
@@ -20354,7 +20354,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007588a0	__unguarded_insertion_sort_aux	std	__fastcall	void	3	CHeroMarriageInfo *,CHeroMarriageInfo *,CHeroMarriageInfo *	1	yes	accepted									
 00758910	__adjust_heap	std	__fastcall	void	4	CDebugBox *,int,int,CDebugBox *	1	yes	accepted									
 00758ae0	list	std::list<T_0x44_00758ae0>	unknown	undefined	0		0	yes	review-medium									
-00758b00	~list	std::list<CWound>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CGuiControlTreePane_SortTreeRecursively_00758b00.cpp
+00758b00	~_List_base	std::_List_base<CTCWound::CWound>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\75\CGuiControlTreePane_SortTreeRecursively_00758b00.cpp
 00758b70	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00758c50	copy_backward	std	__fastcall	pair<unsigned_long,C3DDummyObject> *	3	pair<unsigned_long,class_C3DDummyObject> *,pair<unsigned_long,class_C3DDummyObject> *,pair<unsigned_long,class_C3DDummyObject> *	1	yes	accepted									
 00758c90	__make_heap	std	unknown	undefined	0		0	yes	accepted									

@@ -18317,6 +18317,7 @@ $catalog = @(
         Module = 'CTCSearchableContainer'
         Source = '00/4e/CTCSearchableContainer_scalardeletingdestructor_004e48da.cpp'
         TestSource = '00/4e/CTCSearchableContainer_scalardeletingdestructor_004e48da_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_004e48da_TEST PASS'
     }
     [pscustomobject]@{
@@ -51121,6 +51122,7 @@ $catalog = @(
         Module = 'CTCContainerRewardHero'
         Source = '00/74/CTCContainerRewardHero_scalardeletingdestructor_0074fe30.cpp'
         TestSource = '00/74/CTCContainerRewardHero_scalardeletingdestructor_0074fe30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CLandscapeBackgroundPatch_0074fe30_TEST PASS'
     }
     [pscustomobject]@{
@@ -51128,6 +51130,7 @@ $catalog = @(
         Module = 'CTCChest'
         Source = '00/75/CTCChest_scalardeletingdestructor_00750980.cpp'
         TestSource = '00/75/CTCChest_scalardeletingdestructor_00750980_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CLandscapeBackgroundPatch_00750980_TEST PASS'
     }
     [pscustomobject]@{
@@ -77513,9 +77516,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e3c6e'
-        Module = 'CTCContainerRewardHero'
+        Module = 'CTCContainer'
         Source = '00/4e/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004e3c6e.cpp'
         TestSource = '00/4e/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004e3c6e_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_004e3c6e'
     }
     [pscustomobject]@{
@@ -88081,7 +88085,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00758b00'
-        Module = 'std::list<CWound>'
+        Module = 'std::_List_base<CTCWound::CWound>'
         Source = '00/75/stdlistCWound_list_00758b00.cpp'
         TestSource = '00/75/stdlistCWound_list_00758b00_test.cpp'
         PassPattern = 'PASS_00758b00'
@@ -120725,7 +120729,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e48c3'
-        Module = 'CTCSearchableContainer'
+        Module = 'CTCContainer'
         Source = '00/4e/CTCSearchableContainer_GetInterfaceType_004e48c3.cpp'
         TestSource = '00/4e/CTCSearchableContainer_GetInterfaceType_004e48c3_test.cpp'
         PassPattern = '004e48c3_TEST PASS'
@@ -212648,6 +212652,7 @@ $catalog = @(
         Module = 'CTCContainerRewardHero'
         Source = '00/74/CTCContainerRewardHero_CTCContainerRewardHero_0074e6b0.cpp'
         TestSource = '00/74/CTCContainerRewardHero_CTCContainerRewardHero_0074e6b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0074e6b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -213453,6 +213458,7 @@ $catalog = @(
         Module = 'CTCContainer'
         Source = '00/74/CTCContainer_ScalarDeletingDestructor_0074fde0.cpp'
         TestSource = '00/74/CTCContainer_ScalarDeletingDestructor_0074fde0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0074fde0_TEST PASS'
     }
     [pscustomobject]@{
@@ -213474,6 +213480,7 @@ $catalog = @(
         Module = 'CTCChest'
         Source = '00/75/CTCChest_CTCChest_007508d0.cpp'
         TestSource = '00/75/CTCChest_CTCChest_007508d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007508d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -327318,6 +327325,7 @@ $catalog = @(
         Module = 'CTCSearchableContainer'
         Source = '00/4e/CTCSearchableContainer_CTCSearchableContainer_004e48a7.cpp'
         TestSource = '00/4e/CTCSearchableContainer_CTCSearchableContainer_004e48a7_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '004e48a7_TEST PASS'
     }
     [pscustomobject]@{
@@ -363384,6 +363392,7 @@ $catalog = @(
         Module = 'CTCChest'
         Source = '00/75/CTCChest_CTCChest_00750850.cpp'
         TestSource = '00/75/CTCChest_CTCChest_00750850_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00750850_TEST PASS'
     }
     [pscustomobject]@{

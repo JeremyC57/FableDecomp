@@ -1,0 +1,24 @@
+addr       parity           behav  name
+004e48da   WARN STANDIN_LEAF ??_GCTCSearchableContainer@@UAEPAXI@Z (catalog CTCSearchableContainer::`scalar_deleting_destructor'; names another function)
+004e48da   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0077cd30   RELOCATION_MATCH PASS   ~CTCHighlightItem
+009a4e40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  004e48da RELOCATION_MATCH CTCSearchableContainer::??_GCTCSearchableContainer@@UAEPAXI@Z
+  0077cd30 RELOCATION_MATCH CTCHighlightItem::??1CTCHighlightItem@@UAE@XZ
+  009a4e40 RELOCATION_MATCH CStreamingFontBank::??_GCStreamingFontBank@@UAEPAXI@Z
+addr       parity           behav  name
+00750e20   RELOCATION_MATCH PASS   OnDie
+0077cde0   RELOCATION_MATCH PASS   HandleMessage
+
+WINS: 2
+  00750e20 RELOCATION_MATCH CTCExplodingObject::?OnDie@CTCExplodingObject@@UAEXXZ
+  0077cde0 RELOCATION_MATCH CTCHighlightItem::?HandleMessage@CTCHighlightItem@@UAEXABVCMessageBase@NTCMessages@@@Z
+addr       parity           behav  name
+00758b00   RELOCATION_MATCH PASS   ~_List_base
+009002c9   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00758b00 RELOCATION_MATCH std::_List_base<CTCWound::CWound>::??1?$_List_base@VCWound@CTCWound@@V?$allocator@VCWound@CTCWound@@@std@@@std@@QAE@XZ
+  009002c9 RELOCATION_MATCH CAIStateGroup_SellToBuyer::??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z

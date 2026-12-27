@@ -1,0 +1,1 @@
+HOME_CHANGE 004e3c6e NODUPLICATES -> ANY, as measured (compiler-generated destructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); Fable.exe calls it at 0x004E48DD and 0x0074FE33 and expands it in 0x0074FDE0 and 0x00750850)

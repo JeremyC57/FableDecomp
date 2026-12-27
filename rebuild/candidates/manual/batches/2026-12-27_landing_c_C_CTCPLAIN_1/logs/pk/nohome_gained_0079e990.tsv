@@ -1,0 +1,7 @@
+??$GetTC@VCTCDParticleEmitter@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCDParticleEmitter@@@Z
+??$_Destroy@PAVCThing@@@std@@YAXPAPAVCThing@@@Z
+??1?$_Rb_tree_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@PAVCThing@@@std@@U12@V?$allocator@U?$_Rb_tree_node@PAVCThing@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@PAVCThing@@@std@@@std@@QAE@XZ
+?FadeOutEffect@CTCPhysicalShieldSpell@@IAEXPAVCThing@@@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@PAVCThing@@@std@@@std@@QAEXPAU?$_Rb_tree_node@PAVCThing@@@2@I@Z

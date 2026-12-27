@@ -51,6 +51,8 @@ Account C link-first kit, from A's list of wrong class tables. No function chang
 
 **Header.** engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h gets one switch, off by default: FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSEJACKOFBLADESINTORUSH, with the constructor and the other virtual functions of the class. Only the rows of the kit set it.
 
+**CORRECTION, 2026-12-27, after the landing (a78e2a2f6f): the next paragraph is wrong.** The kit has no test file; the tests of 0x008C3A70, 0x008C3A80 and 0x008C3A90 are the old ones. "0 not passed" is their result. The new texts were written and not taken into the build; they come in C_TESTS_1.
+
 **Tests.** The tests of 0x008C3A70, 0x008C3A80 and 0x008C3A90 call a virtual member function in place of the free function; they check the same value as before. The other three are not changed. All six pass.
 
 ## 2. Evidence

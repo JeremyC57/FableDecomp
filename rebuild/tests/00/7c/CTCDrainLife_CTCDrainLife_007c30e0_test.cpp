@@ -1,181 +1,186 @@
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#endif
-#include <cstdio>
-#include <cstring>
-class CThing;
-class CBaseObject;
-class CTCBase;
+// Behaviour test for 0x007C30E0: CTCDrainLife::CTCDrainLife(CThing& thing) -- the definition of the ability, the hero's level of it and the delay of the spell in frames
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CDRAINLIFEDEF_PASS22
+#define FABLE_RETAIL_CTCDRAINLIFE_PASS22
+#define FABLE_RETAIL_VT_CTCDRAINLIFE
+#include "engine/CThingCreatureBase.h"
+#include "engine/EHeroAbility.h"
+#include "engine/CTCInventoryAbilities.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CTCDrainLife.h"
+#include "engine/CDateAndTime.h"
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length);     // 0x0099EBF0
-    ~CCharString();                                 // 0x0099EAE0
-};
-
-class CSpecialAbilitiesDrainLifeDef {
-public:
-    virtual void v00();
-    long RefCount;                                  // +0x04
-    unsigned char _pad08[0x6c - 0x08];
-    float SpellDelaySecs;                           // +0x6C
-};
-
-template<class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-    T* operator->() const { return Object; }
-};
-
-class CDefinitionManager {
-public:
-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
-    template<class T> bool GetDef(long index, CDefPointer<const T>* out) const;            // 0x007C3A60 for the drain-life def
-};
-class CGameDefinitionManager : public CDefinitionManager {
-public:
-    static CGameDefinitionManager& __fastcall Get();                                     // 0x0044C6B0
-};
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-
-template <class T> struct SRetailAllocProxy {       // STLport _STLP_alloc_proxy
-    T* _M_data;
-    SRetailAllocProxy(T* data) : _M_data(data) {}
-};
-template <class T> struct CRetailVector {           // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    SRetailAllocProxy<T> _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-};
-
-struct CInterfaceMap {                              // CVectorMap<ETCInterfaceType, CTCBase*> {first, last}
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const;     // 0x004365B0
-};
-
-class CTCInventoryAbilities {
-public:
-    long GetAbilityLevel(long ability);             // 0x005EDE93 (EHeroAbility)
-};
-
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                     // +0x44
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            const CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-
-extern long g_framesPerSecond;                      // 0x01375550
-
-class CTCBase {
-public:
-    CTCBase(CThing* parent);                        // 0x00686800
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04
-    unsigned char _pad08[0x4];                      // ToBeRemoved, IsInGlobalUpdateTCs
-};
-
-class CTCDrainLife : public CTCBase {               // vtable 0x0126E284
-public:
-    CDefPointer<const CSpecialAbilitiesDrainLifeDef> PDef;   // +0x0C
-    long SpellLevel;                                // +0x10
-    CIntelligentPointer<CThing> PItemRemoved;       // +0x14
-    CRetailVector< CIntelligentPointer<CThing> > Shots;      // +0x1C
-    bool JustReleased;                              // +0x28
-    long SpellDelayFrames;                          // +0x2C
-    CTCDrainLife(CThing& parent);
-    virtual void v00();
-};
-
-CTCDrainLife::CTCDrainLife(CThing& parent)
-    : CTCBase(&parent), SpellLevel(0), PItemRemoved(0), JustReleased(true)
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
 {
-    long index;
-    {
-        CCharString name("SPECIAL_ABILITIES_DRAIN_LIFE_DEF", -1);
-        index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex(name, 1);
-    }
-    CGameDefinitionManager::Get().GetDef(index, &PDef);
-    CTCInventoryAbilities* abilities;
-    if (ParentThing->GetInterface(&abilities, 0x6f))
-        SpellLevel = abilities->GetAbilityLevel(6);
-    SpellDelayFrames = (long)(g_framesPerSecond * PDef->SpellDelaySecs);
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
 }
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+// Calls one function of a class table with zeros for its arguments (the first one a place for a result).
+static void CallSlot(void* object, int slot, int words)
+{
+    union { void* at; void (Any::*f0)(); void (Any::*f1)(void*); void (Any::*f2)(void*, int); void (Any::*f3)(void*, int, int); void (Any::*f4)(void*, int, int, int); void (Any::*f5)(void*, int, int, int, int); void (Any::*f6)(void*, int, int, int, int, int); void (Any::*f7)(void*, int, int, int, int, int, int); } u;
+    u.at = (*(void***)object)[slot]; Any* any = (Any*)object; g_last = "";
+    switch (words) {
+    case 0: (any->*u.f0)(); break;
+    case 1: (any->*u.f1)(g_blob); break;
+    case 2: (any->*u.f2)(g_blob, 0); break;
+    case 3: (any->*u.f3)(g_blob, 0, 0); break;
+    case 4: (any->*u.f4)(g_blob, 0, 0, 0); break;
+    case 5: (any->*u.f5)(g_blob, 0, 0, 0, 0); break;
+    case 6: (any->*u.f6)(g_blob, 0, 0, 0, 0, 0); break;
+    case 7: (any->*u.f7)(g_blob, 0, 0, 0, 0, 0, 0); break;
+    }
+}
+struct Slot { int index; int words; const char* function; };
+static void CheckTable(void* object, const Slot* slots)
+{
+    for (; slots->function; ++slots) { CallSlot(object, slots->index, slots->words); if (strcmp(g_last, slots->function)) { ++g_fails; printf("slot %d: %s, expected %s\n", slots->index, g_last, slots->function); } }
+    g_log[0] = 0;
+}
+static char g_thing[0x400]; static void** g_table;                                 // a thing; the class table that the object had at the first call
+static int g_pair[4];
+static void Component(int type, void* component) { memset(g_thing + 0x20, 0, 0x24); if (component) *(unsigned long*)(g_thing + 0x20 + 4 * (type >> 5)) = 1UL << (type & 31); g_pair[0] = type; g_pair[1] = (int)component; At<void*>(g_thing, 0x44) = g_pair; At<void*>(g_thing, 0x48) = g_pair + 2; }   // CThing::UsingComponents and Components: one component or none
+static void Seen(const char* what, const void* where) { if (!g_table) g_table = *(void***)g_obj; Log(what, where); }
+static int g_level, g_asked, g_get;                                                // the level that the inventory gives; the ability that it was asked for
+static char g_manager[16], g_inventory[16];
+static char g_def[0x200];                                                          // the definition
+// Stand-ins.
+template<> bool CDefinitionManager::GetDef<CSpecialAbilitiesDrainLifeDef>(long index, CDefPointer<const CSpecialAbilitiesDrainLifeDef>* def) const { CHECK((char*)this == g_manager && index == 4711 && *(void**)def == 0); Log("def", def); *(void**)def = g_def; return true; }
+CBaseClass::CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseIntelligentPointer::CBaseIntelligentPointer() : PData((CBaseObjectPointer*)0x55) { Log("ptr+", this); }
+CCharString::CCharString(const CCharString&) { *(void**)this = 0; }
+CCharString::CCharString(const char* text, long length) { CHECK(length == -1); PStringData = 0; sprintf(g_log + strlen(g_log), "%s ", text); }
+CTCBase::CTCBase(CThing& thing) : ParentThing(&thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { CHECK((char*)&thing == g_thing); Log("base+", this); }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Seen("ptr-", this); }
+CCharString::~CCharString() { Seen("text-", this); }
+CTCBase::~CTCBase() { Log("base-", this); }
+CTCDrainLife::~CTCDrainLife() { Log("CTCDrainLife::~CTCDrainLife", this); }
+void CTCBase::BulletTimeFrameUpdate() { Log("CTCBase::BulletTimeFrameUpdate", this); }
+long CMainGameComponent::ConstantFPS = 30;
+void CTCBase::ConstructFromParams(CTCParamsBase const &) { Log("CTCBase::ConstructFromParams", this); }
+void CTCBase::Copy(CTCBase const &) { Log("CTCBase::Copy", this); }
+void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) { Log("CTCBase::DrawPreparePrimitivesForRendering", this); }
+void CTCBase::FrameUpdate() { Log("CTCBase::FrameUpdate", this); }
+void CTCDrainLife::FrameUpdate() { Log("CTCDrainLife::FrameUpdate", this); }
+CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { ++g_get; return *(CGameDefinitionManager*)g_manager; }
+long CTCInventoryAbilities::GetAbilityLevel(EHeroAbility ability) const { CHECK((char*)this == g_inventory); g_asked = ability; return g_level; }
+CCharString CTCDrainLife::GetClassTypeName() const { Log("CTCDrainLife::GetClassTypeName", this); return *(const CCharString*)g_blob; }
+long CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString&, long index) const { CHECK((char*)this == g_manager && index == 1); strcat(g_log, "index "); return 4711; }
+ETCInterfaceType CTCDrainLife::GetInterfaceType() const { Log("CTCDrainLife::GetInterfaceType", this); return (ETCInterfaceType)0; }
+void CTCBase::GlobalUpdate(bool) { Log("CTCBase::GlobalUpdate", this); }
+void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) { Log("CTCBase::HandleMessage", this); }
+bool CTCBase::HasFrameUpdate() const { Log("CTCBase::HasFrameUpdate", this); return false; }
+bool CTCDrainLife::HasFrameUpdate() const { Log("CTCDrainLife::HasFrameUpdate", this); return false; }
+void CTCBase::InitialActivate() { Log("CTCBase::InitialActivate", this); }
+bool CTCBase::IsComponentSerialisable() const { Log("CTCBase::IsComponentSerialisable", this); return false; }
+bool CTCBase::IsCopyable() const { Log("CTCBase::IsCopyable", this); return false; }
+bool CTCBase::IsDriver() const { Log("CTCBase::IsDriver", this); return false; }
+bool CTCBase::IsFreeForDeletion() const { Log("CTCBase::IsFreeForDeletion", this); return false; }
+bool CTCBase::IsSerialisableForHeroState() const { Log("CTCBase::IsSerialisableForHeroState", this); return false; }
+bool CTCBase::IsSerialiseCreatable() const { Log("CTCBase::IsSerialiseCreatable", this); return false; }
+void CTCBase::OnCreate() { Log("CTCBase::OnCreate", this); }
+void CTCBase::OnDie() { Log("CTCBase::OnDie", this); }
+void CTCBase::OnInitialActivate() { Log("CTCBase::OnInitialActivate", this); }
+void CTCBase::OnKill() { Log("CTCBase::OnKill", this); }
+void CTCDrainLife::OnKill() { Log("CTCDrainLife::OnKill", this); }
+void CTCBase::OnLevelUnload() { Log("CTCBase::OnLevelUnload", this); }
+void CTCBase::OnRemove() { Log("CTCBase::OnRemove", this); }
+void CTCDrainLife::OnRemove() { Log("CTCDrainLife::OnRemove", this); }
+void CTCBase::OnSerialise(CPersistContext &, bool) { Log("CTCBase::OnSerialise", this); }
+void CTCBase::OnSetInLimbo(bool) { Log("CTCBase::OnSetInLimbo", this); }
+void CTCBase::RenderUpdate(float) { Log("CTCBase::RenderUpdate", this); }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { PData = (CBaseObjectPointer*)item; Log("set", this); }
+bool CTCBase::Validate(CCharString &) const { Log("CTCBase::Validate", this); return false; }
 
-// ---- test stubs for the retail callees ----
-static const char* g_lastName; static long g_lastClassIndex; static long g_defIndex;
-static CSpecialAbilitiesDrainLifeDef g_def;
-static CGameDefinitionManager g_manager;
-static long g_ability; static long g_abilityLevel = 3;
-CCharString::CCharString(const char* text, long) : PStringData((void*)text) {}
-CCharString::~CCharString() {}
-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { return g_manager; }
-long CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString& n, long ci) const
-{ g_lastName = (const char*)n.PStringData; g_lastClassIndex = ci; return 42; }
-template<class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{ g_defIndex = index; out->Object = &g_def; return true; }
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem((CThing*)1) {}
-void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { m_pItem = (CThing*)item; }
-void CBaseIntelligentPointer::v00() {}
-template<class T> void CIntelligentPointer<T>::v00() {}
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{ SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-long CTCInventoryAbilities::GetAbilityLevel(long ability) { g_ability = ability; return g_abilityLevel; }
-long g_framesPerSecond = 30;
-CTCBase::CTCBase(CThing* parent) : ParentThing(parent) {}
-void CTCBase::v00() {}
-void CSpecialAbilitiesDrainLifeDef::v00() {}
-void CTCDrainLife::v00() {}
+static const Slot g_slots[] = {                       // class table 0x0126E284 of Fable.exe
+    { 1, 2, "CTCBase::OnSerialise" },
+    { 2, 0, "CTCDrainLife::OnRemove" },
+    { 3, 1, "CTCBase::ConstructFromParams" },
+    { 4, 0, "CTCBase::OnCreate" },
+    { 5, 0, "CTCBase::InitialActivate" },
+    { 6, 0, "CTCBase::OnInitialActivate" },
+    { 7, 1, "CTCBase::RenderUpdate" },
+    { 8, 0, "CTCDrainLife::HasFrameUpdate" },
+    { 9, 0, "CTCDrainLife::FrameUpdate" },
+    { 10, 0, "CTCBase::BulletTimeFrameUpdate" },
+    { 11, 1, "CTCBase::DrawPreparePrimitivesForRendering" },
+    { 12, 1, "CTCBase::Copy" },
+    { 13, 0, "CTCBase::OnDie" },
+    { 14, 0, "CTCDrainLife::OnKill" },
+    { 15, 0, "CTCBase::OnLevelUnload" },
+    { 16, 1, "CTCBase::OnSetInLimbo" },
+    { 17, 1, "CTCBase::Validate" },
+    { 18, 0, "CTCBase::IsFreeForDeletion" },
+    { 19, 0, "CTCBase::IsSerialiseCreatable" },
+    { 20, 0, "CTCBase::IsSerialisableForHeroState" },
+    { 21, 0, "CTCDrainLife::GetInterfaceType" },
+    { 22, 1, "CTCDrainLife::GetClassTypeName" },
+    { 23, 0, "CTCBase::IsComponentSerialisable" },
+    { 24, 0, "CTCBase::IsDriver" },
+    { 25, 0, "CTCBase::IsCopyable" },
+    { 26, 1, "CTCBase::GlobalUpdate" },
+    { 27, 1, "CTCBase::HandleMessage" },
+    { 0, 0, 0 } };
+static void Test()
+{
+    At<float>(g_def, 0x6C) = 1.99f;                                               // 59.7 frames at 30 frames a second, cut to 59
+    for (int run = 0; run < 3; ++run) {                                           // a thing without the inventory of abilities, then two levels
+        Component(0x6F, run ? g_inventory : 0); g_level = run * 2; g_asked = g_get = 0; char* memory = Memory(0xAB); new (memory) CTCDrainLife(*(CThing*)g_thing);
+        CHECK(strncmp(g_log, "base+0 ptr+14 set14 SPECIAL_ABILITIES_DRAIN_LIFE_DEF index text-- defc ", 71) == 0 && g_get == 2); if (g_fails) printf("ran %s\n", g_log);
+        CHECK(g_asked == (run ? 6 : 0) && At<int>(memory, 0x10) == run * 2 && At<int>(memory, 0x2C) == 59 && At<void*>(memory, 0xC) == g_def && At<int>(memory, 0x18) == 0);
+        CHECK(At<int>(memory, 0x1C) == 0 && At<int>(memory, 0x20) == 0 && At<int>(memory, 0x24) == 0 && At<unsigned char>(memory, 0x28) == 1 && At<unsigned char>(memory, 0x29) == 0xAB);
+        if (run == 0) CheckTable(memory, g_slots);
+    }
+}
 
 int main()
 {
-    int ok = 1;
-    g_def.SpellDelaySecs = 1.5f;
-    CTCInventoryAbilities abilities;
-    CInterfaceMap::SEntry e; e.type = 0x6f; e.component = (CTCBase*)&abilities;
-    CThing thing; std::memset(&thing, 0, sizeof(thing));
-    thing.m_interfaces.first = &e; thing.m_interfaces.last = &e + 1;
-    thing.m_presentBits[3] = 1u << 15;
-    CTCDrainLife a(thing);
-    if (a.ParentThing != &thing || a.PDef.Object != &g_def || a.SpellLevel != 3 || g_ability != 6) ok = 0;
-    if (a.PItemRemoved.m_pItem != 0 || a.Shots._M_start || a.Shots._M_finish || a.Shots._M_end_of_storage._M_data) ok = 0;
-    if (!a.JustReleased || a.SpellDelayFrames != 45 || g_defIndex != 42 || g_lastClassIndex != 1) ok = 0;
-    if (std::strcmp(g_lastName, "SPECIAL_ABILITIES_DRAIN_LIFE_DEF") != 0) ok = 0;
-    thing.m_presentBits[3] = 0;   // no ability inventory -> level 0
-    CTCDrainLife b(thing);
-    if (b.SpellLevel != 0 || b.SpellDelayFrames != 45) ok = 0;
-    if (!ok) { std::printf("007c30e0_TEST FAIL\n"); return 1; }
-    std::printf("007c30e0_TEST PASS\n");
-    return 0;
+    Test();
+    printf(g_fails ? "007c30e0_TEST FAIL\n" : "007c30e0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

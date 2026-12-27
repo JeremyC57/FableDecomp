@@ -1,0 +1,5 @@
+0076e620.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0076e620.obj ??_7CTCWeaponTrail@@6B@ retail 0126a5b4 slots 28 OK notes 0
+  0 OK 00770aa0 ??_ECTCWeaponTrail@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CTCWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCTCWeaponTrail@@HI@Z
+GATE2 OK

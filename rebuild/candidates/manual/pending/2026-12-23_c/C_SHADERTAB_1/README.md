@@ -234,6 +234,8 @@ Account C link-first kit, from A's list of wrong and short class tables. No func
 
 **11 landed rows run with the kit.** 0x009E2B20, 0x009E3560, 0x00B56690, 0x00B8EBC0, 0x00B8F930, 0x00BAC970, 0x00BB1DF0, 0x00BB9980, 0x00BBBBA0, 0x00BBBBC0 and 0x00BC2260 are thin rows of files that the kit changes (0x009E2830, 0x009E2E30, 0x00B52250, 0x00B8DCD0, 0x00B8D780, 0x00BABB50, 0x00BB1DB0, 0x00BB6E00, 0x00BBA480, 0x00BBA480, 0x00BC14E0). Their own texts stay as they are, and their functions keep Fable.exe's bytes. So the checks below count 86 rows, not 75.
 
+**CORRECTION, 2026-12-27, after the landing (b63de6329e): one test changes, that of 0x00A62FB0.** It uses engine/CVertexShader.h in place of a class of its own and checks slots 0, 1 and 2 of the class table. The next paragraph says that none changes.
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 
 ## 2. Evidence

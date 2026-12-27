@@ -1,14 +1,6 @@
-class CTCWound { public:
-    void* vftable;
-};
-
-void __fastcall CTCWound_dtor(CTCWound* wound);
-void operator delete(void*);
-
-void* __fastcall CTCWound_scalar_deleting_destructor(CTCWound* wound, int edx_unused, unsigned int flags)
-{
-    CTCWound_dtor(wound);
-    if (flags & 1)
-        operator delete(wound);
-    return wound;
-}
+// CTCWound's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+// Leaf: ??_GCTCWound@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00759550, 30 bytes.
+// Name: Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x00757680, whose file writes the class table; the compiler makes this function with it.
+#include "../src/compiled/00/75/CTCWound_CTCWound_00757680.cpp"

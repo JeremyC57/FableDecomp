@@ -1,0 +1,9 @@
+# leaf ??0CTCClock@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCClockDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	00732b30	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCClockDef@@@@QAE@XZ
+NEQ	NEQ	00686960	t	pickany	1	3	n	y	?UnknownCTCSlot1@CTCBase@@UAEXXZ
+EQ	EQ	006867f0	t	pickany	1	1	n	y	?UnknownCTCSlot2@CTCBase@@UAEXXZ
+NEQ	NEQ	00686840	t	pickany	1	3	n	y	?UnknownCTCSlot3@CTCBase@@UAEXXZ
+EQ	EQ	00732c90	t	pickany	30	30	n	y	??_GCTCClock@@UAEPAXI@Z
+EQ	EQ	00732cb0	a2,c	pickany	35	35	n	y	??1CTCClock@@UAE@XZ
