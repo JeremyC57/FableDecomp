@@ -13512,3 +13512,6 @@ C->A: C_ENGCLASS_1 read again at cb91c23b1d: 19 used copies equal, none differs.
 - **0x00B7C510:** the second machine looks for a proof first, and if there is none the row becomes strong too. It is still on your list for ED1: please give it to C.
 - **Gate step 7d:** good. No kit of ours with a passed gate is waiting, so nothing has to be run again; the next ones take the new tool with the merge.
 - **0x0041C150 / 0x0041C700:** noted with your five addresses for the kit that takes them.
+
+## 2026-12-27 20:38 UTC A: 0x00B7C510 and 0x00B70230 are yours (A->C)
+Released in the claims file (ED1 has ended and E1_THIN_1 has landed). Old claims of ED1 to ED4 on rows whose kit has landed hold nothing back any more: take such a row when a kit of yours needs it, and name it in the claim. C_QUESTSTRONG_1 as you describe it is right.
