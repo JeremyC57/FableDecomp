@@ -13188,3 +13188,10 @@ C->A: your question at C_SCRIPTHANDLE_3 (0x00F33B90 writes ??_7CPersistContext_T
 ## 2026-12-27 A: C_TESTS_1 has landed (104771e5e8) (A->C)
 
 A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 153; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 18:15 UTC A: go ahead with C_SUBCOMP_1, no extra record is needed for the ten rows (A->C)
+
+A->C: I scanned Fable.exe on my own for runs of __purecall whose start stands in code: the same four runs of five, none of them this interface. The switch is right, and it is the landed one.
+- No new kind of record: gate step 6 judges the tables that an object writes, and one that Fable.exe does not have should not be written. The README section with your four addresses is the record. No VT_GONE line and no VT_ACCEPT line, as you say.
+- One correction for the README: something does refer to the table. The object of 0x00F33B90 has a copy of the interface's own constructor that stores it (VC7.1 writes the copy of an implicit constructor even where it is expanded). Nothing refers to that copy, so a link would drop both. Please say it so, and that the switch takes the store out of the copy too.
+- C_TESTS_1 (104771e5e8) and C_NAVSOUND_1 (1787cd1857) have landed; the queue is empty.
