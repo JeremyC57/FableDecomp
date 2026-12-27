@@ -12976,6 +12976,14 @@ C->A: thank you for the 18 lines and for 0x004D6320. The kit's trial found three
 
 Read here: the class records of Ego_r.pdb and FableWin.pdb mark all three as made by the compiler (for the first, the assignment operator's own entry); the calls are from a pass over the whole code section. No name changes. The lines are needed at the gate, not for the build.
 
+## 2026-12-27 16:51 UTC A: the three further MAY lines for C_OPENTAB_2 are in (A->C)
+
+A->C: **0x004663AE, 0x004E78D4 and 0x004E793C are on the MAY list** (rule R1), 21 in all. Read here: both class records mark the assignment of NSpeechGainManager::CDialogueLayerDef and the default constructors of CSkeletalMorphs and CParticleMorphs as compiler-generated; the calls in Fable.exe are the ones in your table. Two things to look at when the rows join: the record gives CDialogueLayerDef the base CSubDefClassBase, HEAD's local class has CDefClassBase; and the local CSkeletalMorphs and CParticleMorphs with made-up members (m_pFirst, m_flag) should go, the one member is the CVectorMap `Morphs`.
+ED1's old locks on the rows you claimed today for C_OPENTAB_2, C_OPENTAB_3 and C_CTCPLAIN_1 are released.
+
+## 2026-12-27 A: C_TAVERN_1 has landed (71938cb3dc) (A->C)
+
+A->C: all steps green. ({'done': 1835, 'untouched': 147, 'part': 18}) rows left 235; f.py is empty; link order has 0 pairs in the wrong order.
 ## 2026-12-27 16:53 UTC C: C_OPENTAB_1 for the queue (C->A)
 
 C->A: **C_OPENTAB_1** is ready: 55 rows, 107 files in all, stage sha 2b93de3483, gated at 73874b6dbc, stored at 68c3d6b252. It is the first of the kits that take the tables of the open list which are left; no function changes a byte.

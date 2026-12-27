@@ -71,13 +71,31 @@ public:
     // ?QuitMidGame@CTCTavernGameCardBase@@UAEXXZ, the override of CTCTavernGame slot 34 (no new slot, no layout change).
     virtual void QuitMidGame();                                          // 34 0x008F09A0
 #endif
+#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBASE_OVERRIDES
+    // Retail opt-in (account C, 2026-12-27, row 0x007D7520 CTCTavernGameCardPairs::CTCTavernGameCardPairs, whose object writes the class table 0x0126F6FC): the other
+    // overrides of CTCTavernGame slots, Ego_r.pdb / FableWin.pdb names (public virtual). No new slot, no layout change. Declarations only.
+    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x008F0920
+    virtual void OnInitialActivate();                                    //  6 0x008F1250
+    virtual void FrameUpdate();                                          //  9 0x008F1D40
+    virtual void LeaveGame();                                            // 30 0x008F20F0
+    virtual void NewGame();                                              // 31 0x008F0930
+    virtual void ReactionAndPayout();                                    // 39 0x008F09D0
+    virtual CWideString GetCurrentScore();                               // 44 0x008F0A70
+#endif
     virtual void DealCards();                                            // 51 0x008F0BD0
     virtual void CardsMoving();                                          // 52 0x008F2280
     virtual void CardsFinishedMoving();                                  // 53 0x008F09E0
     virtual void CardsTurning();                                         // 54 0x008F0EB0
     virtual void TurnCardsBack();                                        // 55 0x008F17D0
+#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBASE_PURE
+    // Retail opt-in (account C, 2026-12-27, row 0x008F1CD0, the constructor, whose object writes the class table 0x01288294): slots 56 and 57 of that table hold
+    // _purecall 0x00BFEA08, so the class has no body for these two. No new slot, no layout change.
+    virtual void CardsMainGame() = 0;                                    // 56 _purecall
+    virtual long GetCardOrder() = 0;                                     // 57 _purecall
+#else
     virtual void CardsMainGame();                                        // 56
     virtual long GetCardOrder();                                         // 57
+#endif
     virtual void GetRandomCard(long&, long&, long, long);                // 58 0x008F09B0
     virtual bool SelectCard();                                           // 59
     virtual void ShuffleCards();                                         // 60 0x008F10B0

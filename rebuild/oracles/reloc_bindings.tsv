@@ -3732,7 +3732,6 @@ __aullshr	00bfecf0	00779340
 ?AddDefaultHandle_005ed940@CHandleVector@@QAEXXZ	005ed940	005ec7c0
 ?Trigger@CTCTrapBase@@IAEXXZ	00788229	007887be
 ?g_bCheckVillageMembers_013b86d8@@3_NA	013b86d8	007ee5a0
-?EndRound@CTCTavernGame@@QAEXXZ	005e9aa0	008f1720
 ?IsUpdateNeeded@CThingBodyReorienter@@QBE_NXZ	00863250	006622d0
 ?SetFlag_00863260@CThingBodyReorienter@@QAEX_N@Z	00863260	006622d0
 ?UpdateBodyReorienation@CThingBodyReorienter@@QAEXXZ	00863e10	006622d0
@@ -24244,7 +24243,6 @@ _wcscpy	00bfed76	00999850
 ?RemoveEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z	007cc9e0	007ccb00
 ?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z	005ebfa0	007d7fd0
 ?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0	007d7fd0
-?EnterGame@CTCTavernGame@@QAEXXZ	005ec0f0	007d7fd0
 ??$GetSubDef@VCKrakenTentacleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z	007f16b0	007f08b0
 ?Died@CTCWife@@QAEXXZ	006d0020	00832e60
 ?Murdered@CTCWife@@QAEXXZ	006d00a0	00832e60
@@ -27716,13 +27714,11 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?EnableCourse@CTCTavernGameCoinGolf@@QAEXJ@Z	007d2cc0	007d2ef0
 ?SetupForNewRound@CTCTavernGameCoinGolf@@AAEXXZ	007d2ef0	007d3510
 ?NewRound@CTCTavernGame@@UAEXXZ	005e9a90	007d7b80
-?GetHeroStats@CTCTavernGame@@QAEXPAPAUCHeroStats@@@Z	005eb4b0	007d7ba0
 ?NewGame@CTCTavernGame@@UAEXXZ	005e9a70	007d80c0
 ?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z	007d7f10	007d80c0
 ?GetPosition@CTCTavernGameCardBlackjack@@QAE?AVC3DVector@@JJ@Z	007da760	007da810
 ?Move@CCard@@QAEXABVC3DVector@@_N@Z	008f0660	007da810
 ??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073fce0	00848730
-?EnterGameBase@CTCTavernGame@@QAEXXZ	005ec0f0	008ef390
 ?SaveStackMemoryTrackerLog@CMemoryAllocator@@QAEXPBD@Z	009f2080	00415e85
 ?g_LastMemLogTime@@3NA	01375600	00415e85
 ?g_MemLogIndex@@3JA	013b86a8	00415e85
@@ -27926,7 +27922,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?g_BetRepeatDelayFrames@@3JA	0137d38c	005eb810
 ?g_BetRepeatFastPeriod@@3JA	0137d394	005eb810
 ?g_BetRepeatSlowPeriod@@3JA	0137d390	005eb810
-?OpenGameUI@CPlayerGui@@QAEXXZ	00437ff0	005ec0f0
 ?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z	005edc00	005ec0f0
 ??$?RVCThingDeadCreature@@@CThingCompare_Nearest@@QBEPAVCThingDeadCreature@@PAV1@0@Z	00914130	009142b0
 ??_7?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@6B@	012c2ec4	00cdca70
@@ -28489,7 +28484,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?g_bParticlesEnabled@@3_NA	01375754	006e13e0
 ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z	008f1cd0	007d5ad0
 ??_7CTCTavernGameCardSorting@@6B@	0126f5b4	007d5ad0
-?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z	005ea000	007d5ad0
 ??_7CTCTavernGameCardPairs@@6B@	0126f6fc	007d7520
 ??_7CTCTavernGameCardBlackjack@@6B@	0126f8f4	007db280
 ??0CAIBrain@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCThingManager@@AAVCPlayerManager@@AAVCThingAICreature@@V?$CDefPointer@$$CBVCBrainDef@@@@@Z	0088c160	00833010
@@ -37149,9 +37143,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCShop_dtor@@YIXPAVCTCShop@@@Z	007783f0	007783d0
 ?CTCSpecialAbilities_dtor@@YIXPAVCTCSpecialAbilities@@@Z	0072da60	0072da40
 ?CTCStealth_dtor@@YIXPAVCTCStealth@@@Z	007495d0	007495b0
-?CTCTavernGameCardBase_dtor@@YIXPAUCTCTavernGameCardBase@@@Z	007d5e80	008f2ac0
-?CTCTavernGameCardBlackjack_dtor@@YIXPAUCTCTavernGameCardBlackjack@@@Z	007dca90	007dca70
-?CTCTavernGameCardPairs_dtor@@YIXPAUCTCTavernGameCardPairs@@@Z	007d5e80	007d79a0
 ?CTCTavernGameCoinBase_dtor@@YIXPAUCTCTavernGameCoinBase@@@Z	007d1aa0	007d2200
 ?CTCTavernGameShoveHaPenny_dtor@@YIXPAUCTCTavernGameShoveHaPenny@@@Z	007d1aa0	007d2240
 ?CTCTavernGame_dtor@@YIXPAVCTCTavernGame@@@Z	005eda50	005eda30
@@ -37234,7 +37225,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCQuickAccessMenu@@QAEXXZ	00625a20	00628610
 ?Dtor@CTCRandomAppearanceMorph@@QAEXXZ	00727b40	00728590
 ?Dtor@CTCShapeManager@@QAEXXZ	00762110	00765810
-?Dtor@CTCTavernGameCardSorting@@QAEXXZ	007d5e80	007d5f10
 ?Dtor@CTCTavernGameCoinGolf@@QAEXXZ	007d1aa0	007d4d90
 ?Dtor@CTCTeleporter@@QAEXXZ	007dfe20	007e0600
 ?Dtor@CTCTrespassable@@QAEXXZ	00686830	007bad80
@@ -48654,3 +48644,10 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	00463bdb	00463bdb
 ?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	00467553	00467553
 ??1CHeroAbilityStatWeight@@QAE@XZ	00453687	00453687
+??_GCTCTavernGameCardSorting@@UAEPAXI@Z	007d5f10	007d5f10
+??_GCTCTavernGameCardPairs@@UAEPAXI@Z	007d79a0	007d79a0
+?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ	007d7ba0	007d7ba0
+?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ	007d7fd0	007d7fd0
+??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z	007dca70	007dca70
+??1CTCTavernGameCardBlackjack@@UAE@XZ	007dca90	007dca70
+??_GCTCTavernGameCardBase@@UAEPAXI@Z	008f2ac0	008f2ac0
