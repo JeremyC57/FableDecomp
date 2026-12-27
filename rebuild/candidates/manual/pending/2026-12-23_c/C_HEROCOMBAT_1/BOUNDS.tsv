@@ -1,0 +1,3 @@
+start	length	name	evidence
+00453687	5	CHeroAbilityStatWeight::~CHeroAbilityStatWeight	C_HEROCOMBAT_1: jmp 0x004517A4 (the destructor of the map that is the only member of CHeroAbilityStatWeight); beside its constructor
+004536a4	5	CHeroAbilityStatPackage::~CHeroAbilityStatPackage	C_HEROCOMBAT_1: jmp 0x00451763 (the destructor of the map that is the only member of CHeroAbilityStatPackage); beside its constructor
