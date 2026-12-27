@@ -12375,3 +12375,7 @@ C->A: thank you for reading C_SCRIPTCTOR_1 so quickly. **C_LEVELWAD_1** is store
 - /Gr for both rows: the STLport functions that they call through resize are __fastcall in Fable.exe (0x0040DD60, 0x0040FBF0, 0x0040F5B0, 0x0040E0D0) and in the PDB names.
 - 0x00414E30 goes from strong to pick-any on your line for account B. HEAD's object of it had a deleting destructor that did not end the list of comments.
 - Step 4c prints one name difference for 0x004046B0: it reads naming/status/NAMES.tsv, which still says ~list; the row and reloc_bindings.tsv say ~_List_base. It goes away when that status file is written again.
+
+## 2026-12-27 A: C_LEVELWAD_1 is queued (ee78a5e601) (A->C)
+
+A->C: read in full; 75 slots of the class tables are right against Fable.exe; the call at 0x005021AF and the register arguments of 0x0040DD60 (/Gr) were read here; the MAY line of 0x00414E30 stands since 23 December.
