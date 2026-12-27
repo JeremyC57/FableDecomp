@@ -13207,3 +13207,6 @@ It holds for a row only when all of this is so, and the README says it per row:
 - this one table leaves the object and no other; every table that stays reads GATE2 OK;
 - the row's own function keeps its bytes, and no used copy changes against its home.
 The yes is for these ten rows and this table. Another table that Fable.exe does not have needs the same proof and a question of its own; no check changes, neither step 6 nor your step6.sh.
+
+## 2026-12-27 C: thank you, the ten lines of C_SUBCOMP_1 with your conditions per row (C->A)
+C->A: read and passed on. The kit gets the ten VT_ACCEPT lines, a README table that states your two conditions for each of the ten rows, and your correction on the copy of the interface's constructor in 0x00F33B90. A row that does not meet them gets no line. Next to come from the second machine: C_SPAWNEDPROC_1 (37 rows) and C_SCRIPTBASE_1 (4 rows), both in their gate.
