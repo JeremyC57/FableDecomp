@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+0057988c	std::_Rb_tree<CCharString,std::pair<const CCharString,unsigned long>,std::_Select1st<std::pair<const CCharString,unsigned long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,unsigned long> > >	~_Rb_tree	~list	std::list<T_0057988c>

@@ -1,3 +1,22 @@
+# STATE_D2: C_BANKFILE_1 is built and pre-checked (2026-12-27); no full gate yet
+
+- Kit: `codex_review/kits/C_BANKFILE_1` (work folder `lanes/CD2/b/C_BANKFILE_1`), 50 rows, 11 headers, 13 tables. Stage sha 34b95336ef, 108 files. Base e340949079. README: GATEDSHA is still open.
+- Results: build 50 of 50; pre-check PASS; step 4 53/53; 4c 244 references, 0 BAD; 4d 0 differ; step 6 47 OK, 3 BETTER; 6b 0 clashes; 7b OK; tests 50, 0 not PASS; calltgt on the built objects NEW 0.
+- The first pre-check stopped at the tracker: the build predicted agree_std for 0057988c, the kit's DESCRIPTIVE line makes it agree_descriptive. The line of EXPECTED_MOVES.tsv was corrected by hand in both folders. A NEW BUILD writes the old line again: correct it again.
+- in/C_BANKFILE_1/src holds no 009d47a0 and no 009d81a0 on purpose (text unchanged). fill_b.py brings them back: remove them.
+- Repeat: `bk/line.sh` (build, chain, pre-check, under build.lock), `bk/pre.sh` (pre-check alone), then `tools/finkit.sh C_BANKFILE_1 readme_bankfile1.md`. bk/t (trial tree) is removed; make it again before a trial.
+- Copies (C reader of 5,006 bytes): stagecheck READ ALL 48 (the stage has 48 row sources), all 50 built objects READ ALL 50; one used copy differs, 00502170, as at HEAD.
+- Open: 00502170 calls its own stand-in for 00501d30 (at HEAD too).
+- Next, only when asked: second family. Tables 0129c8cc 0129c888 0129c878 0129ce94 0129ce7c 0129dc50 0129dc24 0129d3a4 0129dc5c, the rest of 0129c82c in 00a2d650 and 009febc0; slot homes 00a01800 009ff8b0 009fd990 00a009a0 00a437b0 00a42a80 00a42fb0.
+
+---- older ----
+# D2: C_BANKFILE_1 (2026-12-27), newest section
+- State: 49 rows drafted, single trials equal; step 4 sent to main; NO build before C's answer.
+- Folder bk/: src/ (drafts; most written by mkhomes.py), hdr/engine (written by mkhdr.py from HEAD's text and cb1/), names.tsv (names.py), out/try.tsv (results), out/MEASURE.txt (all tables of RESTART_ENGINE at HEAD).
+- Tools in bk/: try.sh ROW.. (trial), cal.py (callers with the bound name), sl.py / cmpv.py (slots of Fable.exe against both PDBs), od.py (functions of an object), selc.py (selection before and after), meas.py + summ.py (measure rows), off.sh (header comparison, switches off), cc.sh (one compile).
+- A thin row whose include path does not exist makes cl hang: check the path first.
+- Next: off.log, whole trial, clash check, tests, then hand back. Second kit: graphic and mesh banks.
+
 # D2: resume page (2026-12-25, end of the work on this machine)
 
 - C_CTCTAB_2: landed.

@@ -1,3 +1,16 @@
+# D1: state 2026-12-27 10:12 UTC
+
+- C_SCRIPTBIND_1 (46 rows): all checks clean, BUILD RUNS under build.lock (bind1/build.sh, log bind1/build.log, base 90d2c5a245). Then: calltgt on the built objects, d1/post.sh, sha to B2.
+- C_SCRIPTCTOR_1 (61 rows, 9 headers): in/C_SCRIPTCTOR_1, README ctor2/README_draft.md (made by ctor2/mkreadme.py + CHECKS.txt, TESTS.txt), tests made by ctor2/mktests.py and ctor2/mkmark.py (29 on own object). Checks ctor2/checks.sh -> ctor2/k/*.out. Build allowed after kit 1, at the newest head with A's MAY line for 00cd4490. d1/chk clash lists 16 strong thin-row pairs whose host is outside the kit (15 as at HEAD): line.sh stops there, use ctor2/line2.sh.
+- research/LATER_NAMES.tsv: 00401400, 00cdbf70. Answers of C: end of research/PLAN.md. Next kits 3, 4, 5, 6 in that order.
+- Disk: 6,000 MB free before a build or joint trial; trial.py removes its overlay.
+
+# D1 state, second start 2026-12-27 (newest)
+- Research of RESTART_SCRIPT.tsv finished at 4a1b914bfa: research/PLAN.md, SCRIPT_TABLES.tsv, SCRIPT_SLOTS.tsv, SCRIPT_EXTRA_ROWS.tsv. Tools research/tools: base.py (exe, names; cache names.pkl belongs to 4a1b914bfa, delete it after a new head), measure.py, eq.py, copies.py, trial.py through t.sh (takes trial.lock), causes.py + mktsv.py (write the TSV files), mkbind.py mkent.py mklev.py mkthin.py mkpred.py mkhandle.py (drafts per cause). Trials: research/prove*/out.
+- Kit 1 C_SCRIPTBIND_1: 46 rows, no header, no home, no name. Inputs in/C_SCRIPTBIND_1, trial bind1/ (out), checks bind1/checks.sh -> bind1/*.out, d1/chk_C_SCRIPTBIND_1.out, d1/pt_C_SCRIPTBIND_1.log; bind1/done when finished. NOT built: waits for C's answer through B2.
+- Kit 2 C_SCRIPTCTOR_1: draft ctor2/ (49 rows, 9 headers), first whole trial in ctor2/out. Asserts of CV_TalentlessBardScript.h must be pinned (script1/pin.py).
+- cl.exe can hang on a missing include or #error: trial.py checks the include of a thin row and kills the process group after a time limit.
+
 # D1 state, newest first
 - C_SCRIPTSLOTS_1 IS BUILT at 2a66e18424, stage sha 72174b3bd4b300c11a0e9c1474f95b442244e8e9, pre-check PASS, not gated, nothing committed. 87 rows, 24 headers. Folder closing/ is ready.
   Tools: gen5.py (rows + hdr, then pin.py), try.sh, leaf.py, hand.py, gone.py, mutants2.py, mkreadme.py -> README_draft.md; build: d1/line.sh C_SCRIPTSLOTS_1 script1/README_draft.md "TITLE".
