@@ -1,0 +1,12 @@
+# leaf ??0CActionBase@CTCScriptedControl@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+EQ	EQ	00711fd0	b,c	pickany	5	5	n	y	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+EQ	EQ	007185b0	b,c	pickany	30	30	n	y	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	0040dce0	b	pickany	21	21	n	n	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004aa840	a2,b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	00905360	b,c	strong	190	190	n	n	??0CActionPerformExpression@NTCScriptedControl@@QAE@PAVCThing@@ABVCCharString@@JJ@Z
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	00905440	c	pickany	48	48	n	n	??_GCActionPerformExpression@NTCScriptedControl@@UAEPAXI@Z

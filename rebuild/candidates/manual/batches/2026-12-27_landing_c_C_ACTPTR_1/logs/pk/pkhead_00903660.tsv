@@ -1,0 +1,5 @@
+# leaf ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ  source_a=yes  
+EQ	EQ	00711fa0	c	pickany	29	29	n	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+EQ	EQ	007185b0	b,c	pickany	30	30	n	n	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+EQ	EQ	009050f0	b,c	pickany	30	30	n	y	??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z

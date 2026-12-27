@@ -45044,7 +45044,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00718db0'
-        Module = 'CActionDoCreatureAction'
+        Module = 'NTCScriptedControl::CActionDoCreatureAction'
         Source = '00/71/CActionDoCreatureAction_GetActionName_00718db0.cpp'
         TestSource = '00/71/CActionDoCreatureAction_GetActionName_00718db0_test.cpp'
         PassPattern = '00718db0_TEST PASS'
@@ -129013,7 +129013,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0071a500'
-        Module = 'CActionOverheadTalkToThing'
+        Module = 'NTCScriptedControl::CActionOverheadTalkToThing'
         Source = '00/71/CActionOverheadTalkToThing_GetTypeAsString_0071a500.cpp'
         TestSource = '00/71/CActionOverheadTalkToThing_GetTypeAsString_0071a500_test.cpp'
         PassPattern = '0071a500_TEST PASS'
@@ -140672,7 +140672,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00717e60'
-        Module = 'CScriptConversation'
+        Module = 'NTCScriptedControl::CScriptConversation'
         Source = '00/71/CScriptConversation_CScriptConversation_00717e60.cpp'
         TestSource = '00/71/CScriptConversation_CScriptConversation_00717e60_test.cpp'
         PassPattern = '00717e60_TEST PASS'
@@ -191255,7 +191255,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00905180'
-        Module = 'CActionFollowCreature'
+        Module = 'NTCScriptedControl::CActionFollowCreature'
         Source = '00/90/CActionFollowCreature_CActionFollowCreature_00905180.cpp'
         TestSource = '00/90/CActionFollowCreature_CActionFollowCreature_00905180_test.cpp'
         PassPattern = '00905180_TEST PASS'
@@ -191269,14 +191269,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00903590'
-        Module = 'CActionPlayCombatAnimation'
+        Module = 'NTCScriptedControl::CActionPlayCombatAnimation'
         Source = '00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp'
         TestSource = '00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590_test.cpp'
         PassPattern = '00903590_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00712df0'
-        Module = 'CActionTalkedTo'
+        Module = 'NTCScriptedControl::CActionTalkedTo'
         Source = '00/71/CActionTalkedTo_CActionTalkedTo_00712df0.cpp'
         TestSource = '00/71/CActionTalkedTo_CActionTalkedTo_00712df0_test.cpp'
         PassPattern = '00712df0_TEST PASS'
@@ -369956,7 +369956,7 @@ $catalog = @(
         Module = 'NTCScriptedControl::CActionTalkBase'
         Source = '00/71/NTCScriptedControlCActionTalkBase_CActionTalkBase_00717950.cpp'
         TestSource = '00/71/NTCScriptedControlCActionTalkBase_CActionTalkBase_00717950_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Oa'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00717950_TEST PASS'
     }
     [pscustomobject]@{

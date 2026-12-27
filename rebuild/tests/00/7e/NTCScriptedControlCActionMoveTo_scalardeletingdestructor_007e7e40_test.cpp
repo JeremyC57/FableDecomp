@@ -1,52 +1,111 @@
-#include <cstdio>
-static int g_AutoTinySequence[6] = {0};
-static int g_AutoTinySequenceCount = 0;
-static void* g_AutoTinyFirstMember = 0;
-static void* g_AutoTinySecondMember = 0;
-static int g_AutoTinyCompositeDeleteCalls = 0;
-void __fastcall AutoTinyFirstMemberDestructor(void* member)
-{
-    g_AutoTinyFirstMember = member;
-    g_AutoTinySequence[g_AutoTinySequenceCount++] = 1;
-}
-void __fastcall AutoTinySecondMemberDestructor(void* member)
-{
-    g_AutoTinySecondMember = member;
-    g_AutoTinySequence[g_AutoTinySequenceCount++] = 2;
-}
-void __fastcall AutoTinyCompositeDestructor(void*)
-{
-    g_AutoTinySequence[g_AutoTinySequenceCount++] = 3;
-}
-void __cdecl AutoTinyCompositeDelete(void*)
-{
-    ++g_AutoTinyCompositeDeleteCalls;
-}
-void* __fastcall CActionMoveTo_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
-{
-    AutoTinyFirstMemberDestructor(static_cast<unsigned char*>(action) + 56);
-    AutoTinySecondMemberDestructor(static_cast<unsigned char*>(action) + 36);
-    AutoTinyCompositeDestructor(action);
-    if (flags & 1)
-        AutoTinyCompositeDelete(action);
-    return action;
-}
+// Behaviour test for 0x007E7E40, the deleting destructor of NTCScriptedControl::CActionMoveTo (slot 0 of its class table). It links the row's own object.
+// Expected from the code of Fable.exe: the destructors of the script things at +0x38 and +0x24, then that of the base class; then operator delete when bit 0 of the flags is set, whatever the other bits are;
+// the object as result. The callees are stand-ins that note their turn and for which offset of the object they ran.
+#include <stdio.h>
+#include <string.h>
+static char g_object[0x50], g_log[128]; static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Log(const char* who, const void* where) { sprintf(g_log + strlen(g_log), "%s%X ", who, (unsigned)((const char*)where - g_object)); }
+extern "C" void* __fastcall Function(void* object, void* edx, unsigned int flags);
+#pragma comment(linker, "/alternatename:@Function@12=??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z")
+extern "C" void __fastcall Thing(void* object) { Log("thing", object); }
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@Thing@4")
+extern "C" void __fastcall Base(void* object) { Log("base", object); }
+#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@Base@4")
+void operator delete(void* memory) { CHECK(memory == g_object); strcat(g_log, "delete "); }
+extern "C" void __cdecl Unused() { CHECK(false); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnCleanup@CActionBase@CTCScriptedControl@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetActionName@CActionMoveTo@NTCScriptedControl@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetAngleXY@CScriptThing@@UBEMXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPThing@CScriptThing@@UBEPAVCThing@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPThingUniqueID@CScriptThing@@UBE_KXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPos@CScriptThing@@UBEABVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsAlive@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsAwareOfHero@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSneaking@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKicked@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOpenedChest@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedFlourish@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnActivate@CActionMoveTo@NTCScriptedControl@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnAdd@CActionBase@CTCScriptedControl@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnCleanup@CActionMoveTo@NTCScriptedControl@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Update@CActionMoveTo@NTCScriptedControl@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateThingAttachment@CScriptThing@@UAEXXZ=_Unused")
 int main()
 {
-    unsigned char object[256] = {0};
-    if (CActionMoveTo_CompositeScalarDeletingDestructor(object, 0, 0) != object ||
-        g_AutoTinyFirstMember != object + 56 ||
-        g_AutoTinySecondMember != object + 36 ||
-        g_AutoTinySequenceCount != 3 ||
-        g_AutoTinySequence[0] != 1 ||
-        g_AutoTinySequence[1] != 2 ||
-        g_AutoTinySequence[2] != 3 ||
-        g_AutoTinyCompositeDeleteCalls != 0)
-        return 1;
-    CActionMoveTo_CompositeScalarDeletingDestructor(object, 0, 1);
-    if (g_AutoTinySequenceCount != 6 ||
-        g_AutoTinyCompositeDeleteCalls != 1)
-        return 1;
-    std::printf("AUTO_TINY_007e7e40_TEST PASS\n");
-    return 0;
+    for (unsigned int flags = 0; flags < 8; ++flags) {
+        g_log[0] = 0; CHECK(Function(g_object, 0, flags) == g_object);
+        CHECK(strcmp(g_log, (flags & 1) ? "thing38 thing24 base0 delete " : "thing38 thing24 base0 ") == 0);
+    }
+    printf(g_fails ? "007e7e40_TEST FAIL\n" : "AUTO_TINY_007e7e40_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

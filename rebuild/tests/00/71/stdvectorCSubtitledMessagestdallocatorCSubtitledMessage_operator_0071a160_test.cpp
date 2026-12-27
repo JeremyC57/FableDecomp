@@ -137,8 +137,8 @@ extern "C" void __cdecl UnusedActionBoundary1(){ printf("Unexpected ??0CCharStri
 #pragma comment(linker,"/alternatename:??0CCharString@@QAE@XZ=_UnusedActionBoundary1")
 extern "C" void __cdecl UnusedActionBoundary2(){ printf("Unexpected ??0CSubtitledMessage@@QAE@XZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??0CSubtitledMessage@@QAE@XZ=_UnusedActionBoundary2")
-extern "C" void __cdecl UnusedActionBoundary3(){ printf("Unexpected ??1CActionBase@CTCScriptedControl@@UAE@XZ\n"); fflush(stdout); exit(16); }
-#pragma comment(linker,"/alternatename:??1CActionBase@CTCScriptedControl@@UAE@XZ=_UnusedActionBoundary3")
+extern "C" void __cdecl UnusedActionBoundary3(){ printf("Unexpected ??1CBaseClassNonCopyable@@MAE@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=_UnusedActionBoundary3")
 extern "C" void __cdecl UnusedActionBoundary4(){ printf("Unexpected ??1CBaseClass@@UAE@XZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??1CBaseClass@@UAE@XZ=_UnusedActionBoundary4")
 extern "C" void __cdecl UnusedActionBoundary5(){ printf("Unexpected ??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z\n"); fflush(stdout); exit(16); }

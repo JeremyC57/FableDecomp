@@ -1,0 +1,13 @@
+??0?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@1@PAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@1@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ
+??0?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
+??0?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@1@@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
+??_G?$CCountedPointer@VCCreatureActionBase@@@@QAEPAXI@Z
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@2@I@Z

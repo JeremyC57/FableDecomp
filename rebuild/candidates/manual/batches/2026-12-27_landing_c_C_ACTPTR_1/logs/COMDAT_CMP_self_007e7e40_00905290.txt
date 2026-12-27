@@ -1,0 +1,10 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	eb956a4e2fd6bf56d10eca5ebd74362562ed995b	eb956a4e2fd6bf56d10eca5ebd74362562ed995b	same
+relocs	4	4	same
+  reloc	+7	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+f	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+16	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+23	type 20	??3@YAXPAX@Z
+IDENTICAL

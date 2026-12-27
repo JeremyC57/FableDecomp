@@ -1,0 +1,26 @@
+SELECTION_CHANGE 00711fd0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+SELECTION_CHANGE 00717e60 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CScriptConversation@NTCScriptedControl@@QAE@XZ
+SELECTION_CHANGE 007185b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00718630 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00718840 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 007190c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 007190f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00719150 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00719cb0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 0071a530 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 0071a550 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 0071a5a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 007e7e40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00903610 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+SELECTION_CHANGE 00903660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+SELECTION_CHANGE 009036a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionDropGenericBox@NTCScriptedControl@@QAE@XZ
+SELECTION_CHANGE 00905070 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 009050a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 009050d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionWait@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 009050f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00905110 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00905130 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@AAVCThing@@@Z
+SELECTION_CHANGE 00905470 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 009054a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 009054d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z
+SELECTION_CHANGE summary: 83 rows measured, 58 unchanged, 25 changed, 0 not measured

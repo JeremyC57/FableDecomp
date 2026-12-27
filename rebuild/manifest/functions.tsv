@@ -18528,7 +18528,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00712c80	ClearLocked	CTCScriptedControl	__thiscall	void	1	CTCScriptedControl *	1	yes	accepted									
 00712ce0	TerminateActionByName	CTCScriptedControl	__thiscall	bool	2	CTCScriptedControl *,CCharString *	1	yes	accepted									
 00712d70	IsActionRunning	CTCScriptedControl	__thiscall	bool	2	CTCScriptedControl *,CCharString *	1	yes	accepted									
-00712df0	CActionTalkedTo	CActionTalkedTo	__thiscall	undefined	3	CActionTalkedTo *,CThing *,CScriptConversation *	0	yes	accepted									
+00712df0	CActionTalkedTo	NTCScriptedControl::CActionTalkedTo	__thiscall	undefined	3	CActionTalkedTo *,CThing *,CScriptConversation *	0	yes	accepted									
 00712e40	GetNextCameraTagIndex	NTCScriptedControl::CActionTalkBase	__thiscall	long	2	CActionTalkBase *,long	1	yes	accepted									
 00713010	IsCameraToBeSetupDueToMovedSetupPositions	CActionTalkBase	__thiscall	bool	2	CActionTalkBase *,CCameraTag *	1	yes	accepted									
 00713140	CActionDoCreatureAction	NTCScriptedControl::CActionDoCreatureAction	__thiscall	undefined	2	CActionDoCreatureAction *,CCreatureActionBase *	0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\71\0x00713140_NTCScriptedControl_CActionDoCreatureAction_CActionDoCreatureAction.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp
@@ -18577,7 +18577,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00717bc0	CActionOverheadTalkToThing	NTCScriptedControl::CActionOverheadTalkToThing	unknown	undefined	0		0	yes	accepted									
 00717c50	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	void	7	CThing &,unsigned long,char const *,ETextGroupSelectionMethod,bool,bool,bool	1	yes	accepted									
 00717d40	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	void	8	CThing &,char const *,char const *,CCharString const &,CCharString const &,CCharString const &,bool,bool	1	yes	accepted									
-00717e60	CScriptConversation	CScriptConversation	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00717e60	CScriptConversation	NTCScriptedControl::CScriptConversation	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00717eb0	CIntelligentPointer	CIntelligentPointer<CScriptGameResourceObjectScriptedThing>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00717f90	CIntelligentPointer	CIntelligentPointer<CThingObject>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00718020	`scalar deleting destructor'	CIntelligentPointer<CScriptGameResourceObjectScriptedThing>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CLandscapeBackgroundPatch_vectordeletingdestructor_00718020.cpp
@@ -18665,7 +18665,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0071a2f0	_M_fill_insert	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	__thiscall	void	3	CSubtitledMessage *,unsigned int,CSubtitledMessage const &	1	yes	accepted									
 0071a430	~CActionTalkBase	NTCScriptedControl::CActionTalkBase	__thiscall	void	0		1	yes	accepted									
 0071a4e0	GetActionName	NTCScriptedControl::CActionTalkToThing	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_0071a4e0.cpp
-0071a500	GetTypeAsString	CActionOverheadTalkToThing	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
+0071a500	GetActionName	NTCScriptedControl::CActionOverheadTalkToThing	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0071a530	`scalar_deleting_destructor'	NTCScriptedControl::CActionTalkBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CLandscapeBackgroundPatch_vectordeletingdestructor_0071a530.cpp
 0071a550	`scalar_deleting_destructor'	NTCScriptedControl::CActionTalkToThing	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CLandscapeBackgroundPatch_vectordeletingdestructor_0071a550.cpp
 0071a570	~CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
@@ -30797,7 +30797,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0090348f	`scalar_deleting_destructor'	CAIStateGroup_WhisperPotionCombat	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_0090348f.cpp
 009034f0	CActionPlayAnimation	NTCScriptedControl::CActionPlayAnimation	__thiscall	undefined	12	CActionPlayAnimation *,CCharString *,bool,bool,long,bool,long,bool,bool,bool,bool,bool	0	yes	accepted									
 00903570	GetActionName	NTCScriptedControl::CActionPlayAnimation	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00903570.cpp
-00903590	CActionPlayCombatAnimation	CActionPlayCombatAnimation	__thiscall	undefined	7	CActionPlayCombatAnimation *,CCharString *,bool,bool,bool,bool,bool	0	yes	accepted									
+00903590	CActionPlayCombatAnimation	NTCScriptedControl::CActionPlayCombatAnimation	__thiscall	undefined	7	CActionPlayCombatAnimation *,CCharString *,bool,bool,bool,bool,bool	0	yes	accepted									
 009035f0	GetActionName	NTCScriptedControl::CActionPlayCombatAnimation	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_009035f0.cpp
 00903610	CActionWait	NTCScriptedControl::CActionWait	__thiscall	undefined	1	CPSCSpline *	0	yes	accepted									
 00903640	GetActionName	NTCScriptedControl::CActionWait	__thiscall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00903640.cpp
@@ -30844,7 +30844,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00905110	`scalar_deleting_destructor'	NTCScriptedControl::CActionDropGenericBox	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_00905110.cpp
 00905130	CActionWaitForThingToFinishPerformingTasks	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks	__thiscall	undefined	1	CGameJoystickManager *	0	yes	accepted									
 00905160	GetActionName	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks	__thiscall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00905160.cpp
-00905180	CActionFollowCreature	CActionFollowCreature	__thiscall	undefined	4	CActionFollowCreature *,CThing *,float,bool	0	yes	accepted									
+00905180	CActionFollowCreature	NTCScriptedControl::CActionFollowCreature	__thiscall	undefined	4	CActionFollowCreature *,CThing *,float,bool	0	yes	accepted									
 009051d0	GetActionName	NTCScriptedControl::CActionFollowCreature	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_009051d0.cpp
 009051f0	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	void	9	CThing &,EMovementType,float,bool,bool,bool,bool,bool,bool	1	yes	accepted									
 00905290	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	void	4	CThing const &,EMovementType,bool,bool	1	yes	accepted									

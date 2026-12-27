@@ -486,3 +486,4 @@ extern "C" void __cdecl UnusedActionBoundary168(){ printf("Unexpected ?WaitForEn
 #pragma comment(linker,"/alternatename:?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z=_UnusedActionBoundary168")
 extern "C" void __cdecl UnusedActionBoundary169(){ printf("Unexpected ?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_UnusedActionBoundary169")
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }                          // stand-in: the actions of this file have the compiler's destructors now

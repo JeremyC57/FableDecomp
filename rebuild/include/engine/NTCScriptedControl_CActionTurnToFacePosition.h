@@ -12,7 +12,9 @@ public:
 #ifdef FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
     CActionTurnToFacePosition(const C3DVector& position, float required_fov);
 #endif
+#ifndef FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE   // both PDBs mark the destructor as the compiler's
     virtual ~CActionTurnToFacePosition();
+#endif
     virtual void Update();                                               //  1 0x00714CC0
     virtual CCharString GetActionName() const;                           //  4 0x00718610
 private:
@@ -20,5 +22,5 @@ private:
     float RequiredFOV;                                                   // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionTurnToFacePosition) == 0x1c);
+FABLE_STATIC_ASSERT_AT(23, sizeof(NTCScriptedControl::CActionTurnToFacePosition) == 0x1c);
 #endif

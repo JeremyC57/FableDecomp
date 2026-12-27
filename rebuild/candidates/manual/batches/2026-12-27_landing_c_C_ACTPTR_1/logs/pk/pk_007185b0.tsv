@@ -1,0 +1,10 @@
+# leaf ??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00711fa0	c	pickany	29	29	n	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
+EQ	EQ	00711fd0	b,c	pickany	5	5	n	n	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@AAEXPBVCScriptConversation@NTCScriptedControl@@@Z
+EQ	EQ	007189c0	c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@PAVCScriptConversation@NTCScriptedControl@@@Z
+EQ	EQ	007189e0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z
+EQ	EQ	00712df0	b,c	strong	74	74	n	n	??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z
+EQ	EQ	007190c0	b,c	pickany	48	48	n	n	??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z

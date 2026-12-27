@@ -1,0 +1,6 @@
+# leaf ??1CBaseClassNonCopyable@@MAE@XZ  source_a=yes  
+EQ	EQ	0099a2e0	b,c	strong	7	7	n	n	??1CBaseClass@@UAE@XZ
+NEQ	NEQ	004371f0	c	pickany	31	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	7	-	n	n	??1CActionDropGenericBox@NTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	7	-	n	n	??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ

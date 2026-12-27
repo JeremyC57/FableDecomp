@@ -1,0 +1,45 @@
+moves 42 expected 42
+
+MOVE	004cebb0	split_fixable	->	agree_pdb	1	?GetMessagesFromTextName@CSubtitledMessage@@SIXAAV?$CArray@VCSubtitledMessage@@@@PBD1W4ETextGroupSelectionMethod@@@Z
+MOVE	00711fd0	standin	->	agree_pdb	1	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+MOVE	00712bb0	standin	->	agree_pdb	1	?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ
+MOVE	00712df0	split_unknown	->	agree_pdb	1	??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z
+MOVE	00713240	agree_unverified	->	agree_pdb	1	?Update@CActionTalkedTo@NTCScriptedControl@@UAEXXZ
+MOVE	00717bc0	agree_unverified	->	agree_pdb	1	??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBDW4ETextGroupSelectionMethod@@@Z
+MOVE	00717e60	agree_unverified	->	agree_pdb	1	??0CScriptConversation@NTCScriptedControl@@QAE@XZ
+MOVE	007185b0	agree_unverified	->	agree_pdb	1	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+MOVE	00718630	agree_unverified	->	agree_pdb	1	??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z
+MOVE	00718840	agree_unverified	->	agree_pdb	1	??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z
+MOVE	00718db0	agree_unverified	->	agree_pdb	1	?GetActionName@CActionDoCreatureAction@NTCScriptedControl@@UBE?AVCCharString@@XZ
+MOVE	007190c0	agree_unverified	->	agree_pdb	1	??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z
+MOVE	007190f0	agree_unverified	->	agree_pdb	1	??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z
+MOVE	00719150	agree_unverified	->	agree_pdb	1	??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z
+MOVE	00719cb0	agree_unverified	->	agree_pdb	1	??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z
+MOVE	0071a160	split_fixable	->	agree_pdb	1	??4?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	0071a430	split_fixable	->	agree_pdb	1	??1CActionTalkBase@NTCScriptedControl@@UAE@XZ
+MOVE	0071a500	standin	->	agree_pdb	1	?GetActionName@CActionOverheadTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ
+MOVE	0071a530	agree_unverified	->	agree_pdb	1	??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z
+MOVE	0071a550	agree_unverified	->	agree_pdb	1	??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+MOVE	0071a570	split_fixable	->	agree_pdb	1	??1CActionTalkToThing@NTCScriptedControl@@UAE@XZ
+MOVE	0071a5a0	agree_unverified	->	agree_pdb	1	??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+MOVE	007e7e40	agree_unverified	->	agree_pdb	1	??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z
+MOVE	00903590	split_fixable	->	agree_pdb	1	??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z
+MOVE	009036a0	agree_descriptive	->	agree_pdb	1	??0CActionDropGenericBox@NTCScriptedControl@@QAE@XZ
+MOVE	00903ac0	split_fixable	->	agree_pdb	1	??1CScriptGameResourceObjectScriptedThing@@UAE@XZ
+MOVE	00905070	agree_unverified	->	agree_pdb	1	??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z
+MOVE	009050a0	agree_unverified	->	agree_pdb	1	??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z
+MOVE	009050d0	agree_unverified	->	agree_pdb	1	??_GCActionWait@NTCScriptedControl@@UAEPAXI@Z
+MOVE	009050f0	agree_unverified	->	agree_pdb	1	??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z
+MOVE	00905110	agree_unverified	->	agree_pdb	1	??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z
+MOVE	00905130	agree_unverified	->	agree_pdb	1	??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@AAVCThing@@@Z
+MOVE	00905180	split_fixable	->	agree_pdb	1	??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z
+MOVE	00905470	agree_unverified	->	agree_pdb	1	??_GCActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z
+MOVE	009054a0	agree_unverified	->	agree_pdb	1	??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z
+MOVE	009054d0	rtti_identified	->	agree_pdb	1	??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z
+MOVE	01265520	split_fixable	->	agree_pdb	1	
+MOVE	0126580c	rtti_conflict	->	agree_pdb	1	
+MOVE	0128d728	rtti_conflict	->	agree_pdb	1	
+MOVE	0128d7bc	split_fixable	->	agree_pdb	1	
+MOVE	0128d838	rtti_conflict	->	agree_pdb	1	
+MOVE	01380fb9	agree_descriptive	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

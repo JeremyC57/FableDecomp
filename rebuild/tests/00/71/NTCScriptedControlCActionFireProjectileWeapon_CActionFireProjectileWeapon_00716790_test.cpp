@@ -46,6 +46,8 @@ CScriptThing CThing::GetScriptThing() const { if(this!=expectedThing)abort();++h
 typedef NTCScriptedControl::CActionFireProjectileWeapon Action;
 int main(){for(int i=0;i<6;++i){union{double align;unsigned char b[sizeof(CThing)];} receiver;expectedThing=reinterpret_cast<CThing*>(receiver.b);coordinates.X=float(i);coordinates.Y=-float(i+1);coordinates.Z=float(i+3);union{double align;unsigned char b[sizeof(Action)];} slot;memset(slot.b,0xcb,sizeof slot.b);Action* a=reinterpret_cast<Action*>(slot.b);if(CallSelected(a,0,*reinterpret_cast<CThing*>(receiver.b))!=a || !cleanBase(*a) || handles!=i+1)return 1;if(ReadField<long>(a,28)!=-1 || !ReadField<void*>(a,24) || ReadField<void*>(ReadField<void*>(a,24),0)!=ReadField<void*>(a,24) || ReadField<void*>(ReadField<void*>(a,24),4)!=ReadField<void*>(a,24) || baseCalls!=i+1)return 2; free(ReadField<void*>(a,24));}puts("00716790_TEST PASS");return 0;}
 // Uncalled sibling service and virtual-table boundaries in this production object.
+extern "C" void __cdecl UnusedActionTableSlot(){ printf("Unexpected ?OnAdd@CActionBase@CTCScriptedControl@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?OnAdd@CActionBase@CTCScriptedControl@@UAEXXZ=_UnusedActionTableSlot")
 extern "C" void __cdecl UnusedActionBoundary0(){ printf("Unexpected ??0CBaseClassNonCopyable@@IAE@XZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_UnusedActionBoundary0")
 extern "C" void __cdecl UnusedActionBoundary1(){ printf("Unexpected ??1CActionBase@CTCScriptedControl@@UAE@XZ\n"); fflush(stdout); exit(16); }
@@ -228,3 +230,5 @@ extern "C" void __cdecl UnusedActionBoundary89(){ printf("Unexpected ??_GCBaseCl
 #pragma comment(linker,"/alternatename:??_GCBaseClass@@UAEPAXI@Z=_UnusedActionBoundary89")
 extern "C" void __cdecl UnusedActionBoundary90(){ printf("Unexpected ??_GCBaseClassNonCopyable@@MAEPAXI@Z\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??_GCBaseClassNonCopyable@@MAEPAXI@Z=_UnusedActionBoundary90")
+extern "C" void __cdecl UnusedListBase(){ printf("Unexpected ~_List_base\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??1?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ=_UnusedListBase")

@@ -1,0 +1,38 @@
+orphan check: 34 symbols to census (--symbols)
+orphan check: 27534 landed candidate objects
+orphan check: preprocessor cache 29985 hits, 18 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27518 hits (2469 of them thin rows read from their unit), 16 compiled ($S/orphan_cache)
+  ??0CActionDropGenericBox@NTCScriptedControl@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBDW4ETextGroupSelectionMethod@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionWait@NTCScriptedControl@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptConversation@NTCScriptedControl@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBaseClass@@UAE@XZ: 2374 landed objects define or reference it, 2374 not cleared
+  ??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionWait@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionDoCreatureAction@NTCScriptedControl@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionOverheadTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CActionTalkedTo@NTCScriptedControl@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

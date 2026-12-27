@@ -1,0 +1,4 @@
+# leaf ??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CActionBase@NTCScriptedControl@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@NTCScriptedControl@@UAE@XZ
+NEQ	NEQ	00905070	b,c	pickany	30	40	n	y	??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z

@@ -4726,7 +4726,7 @@ va	section	kind	evidence
 0x01380C34	.data	bound	?CurrentCameraTagIndex@CActionTalkBase@NTCScriptedControl@@1JA (witness 00716b30)
 0x01380C38	.data	bound	?g_CameraTorsoOffset@@3VC3DVector@@A (witness 00715a70)
 0x01380C44	.data	bound	?g_CameraHeadOffset@@3VC3DVector@@A (witness 00712340)
-0x01380FB9	.data	bound	?DefaultCameraTagsNeedInitialising@CActionTalkBase@NTCScriptedControl@@2_NA (witness 00717950)
+0x01380FB9	.data	bound	?FirstTimeInit@?1???0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z@4_NA (witness 00717950)
 0x01381044	.data	bound	?g_EmoteTextHeight@@3MA (witness 0071ab20)
 0x01381194	.data	bound	?DISTANCE_AWAY_TO_ALLOW_ONSURFACE_UPDATE_FOR_NAVIGATORS@?A0xcdab7e05@@3MA (witness 00726ce0)
 0x01381198	.data	bound	?tolerance_band@?1??GetToleranceBand@CApplyAdditionalImpulseIfInCombatAndTooClose@@SIMXZ@4MA (witness 00727220)

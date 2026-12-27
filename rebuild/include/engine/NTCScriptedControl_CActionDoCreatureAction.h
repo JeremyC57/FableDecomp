@@ -16,7 +16,9 @@ namespace NTCScriptedControl {
 class CActionDoCreatureAction : public CTCScriptedControl::CActionBase {
 public:
     CActionDoCreatureAction(const CCreatureActionBase& action);         // 0x00713140
+#ifndef FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE   // both PDBs mark the destructor as the compiler's
     virtual ~CActionDoCreatureAction();
+#endif
     virtual void Update();                                               //  1 0x00712BB0
     virtual void OnActivate();                                           //  2 0x00712B60
     virtual CCharString GetActionName() const;                           //  4 0x00718DB0
@@ -26,5 +28,5 @@ private:
     CCountedPointer<CCreatureActionBase> Action;                         // +0x14
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionDoCreatureAction) == 0x1c);
+FABLE_STATIC_ASSERT_AT(29, sizeof(NTCScriptedControl::CActionDoCreatureAction) == 0x1c);
 #endif

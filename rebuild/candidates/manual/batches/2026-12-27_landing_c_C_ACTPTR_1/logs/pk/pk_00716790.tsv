@@ -1,0 +1,20 @@
+# leaf ??0CActionFireProjectileWeapon@NTCScriptedControl@@QAE@ABVCThing@@@Z  source_a=yes  
+EQ	EQ	00711fa0	c	pickany	29	29	n	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
+EQ	EQ	00711fd0	b,c	pickany	5	5	n	y	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@ABV01@@Z
+EQ	EQ	007185b0	b,c	pickany	30	30	n	n	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+EQ	EQ	004aa840	a2,b,c	pickany	66	66	n	y	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@1@PAU?$_List_node@V?$CCountedPointer@VCCreatureActionBase@@@@@1@@Z
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@1@@Z
+EQ	EQ	00719cb0	b,c	pickany	48	48	n	y	??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z

@@ -11,7 +11,9 @@ namespace NTCScriptedControl {
 class CActionPlayCombatAnimation : public CTCScriptedControl::CActionBase {
 public:
     CActionPlayCombatAnimation(const CCharString&, bool, bool, bool, bool, bool);
+#ifndef FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE   // both PDBs mark the destructor as the compiler's
     virtual ~CActionPlayCombatAnimation();
+#endif
     virtual void Update();                                               //  1 0x00712A80
     virtual void OnActivate();                                           //  2 0x00712A70
     virtual CCharString GetActionName() const;                           //  4 0x009035F0
@@ -25,5 +27,5 @@ private:
     bool AllowLooking;                                                   // +0x17
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionPlayCombatAnimation) == 0x18);
+FABLE_STATIC_ASSERT_AT(28, sizeof(NTCScriptedControl::CActionPlayCombatAnimation) == 0x18);
 #endif

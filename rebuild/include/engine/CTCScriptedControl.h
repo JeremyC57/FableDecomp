@@ -87,7 +87,7 @@ FABLE_STATIC_ASSERT_AT(57, sizeof(CTCScriptedControl)==0x24);
 class CCharString;
 class CThingCreatureBase;
 class
-#if defined(FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS) && defined(_MSC_VER) && !defined(FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE)
     __declspec(novtable)
 #endif
 CTCScriptedControl::CActionBase : public CBaseClassNonCopyable {
@@ -100,7 +100,11 @@ public:
 #else
     CActionBase();
 #endif
+#ifndef FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE
     virtual ~CActionBase();                                              // slot 0  0x007185B0 (scalar deleting)
+#endif
+    // Opt-in (kit C_ACTPTR_1) FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE, for this class and the actions of NTCScriptedControl: Ego_r.pdb and FableWin.pdb mark
+    // the destructors as the compiler's, so they are not declared.
     virtual void Update() = 0;                                           //  1 _purecall
     virtual void OnActivate() { Activated = true; }                      //  2 0x00711FD0
     virtual void OnAdd();                                                //  3 0x00711FE0

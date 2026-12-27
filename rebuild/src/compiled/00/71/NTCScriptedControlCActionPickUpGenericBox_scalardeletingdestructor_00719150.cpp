@@ -1,15 +1,6 @@
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-#pragma optimize("t", on)
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-extern void __fastcall CActionPickUpGenericBox_Destruct(void* action);
-void* __fastcall CActionPickUpGenericBox_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
-{
-    ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
-    CActionPickUpGenericBox_Destruct(action);
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// NTCScriptedControl::CActionPickUpGenericBox's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+// Leaf: ??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00719150, 40 bytes.
+// Name: Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x00713200, whose file writes the class table; the compiler makes this function with it.
+#include "../src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp"

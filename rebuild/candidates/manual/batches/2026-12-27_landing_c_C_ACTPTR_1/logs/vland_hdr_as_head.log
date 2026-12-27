@@ -1,0 +1,71 @@
+addr       parity           behav  name
+00712bb0   RELOCATION_MATCH PASS   Update
+00714d30   RELOCATION_MATCH PASS   OnAdd
+00717e60   RELOCATION_MATCH PASS   CScriptConversation
+007e7e40   WARN STANDIN_LEAF ??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CActionMoveTo::`scalar_deleting_destructor'; names another function)
+007e7e40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00903610   RELOCATION_MATCH PASS   CActionWait
+00905130   RELOCATION_MATCH PASS   CActionWaitForThingToFinishPerformingTasks
+00711fd0   MATCH            PASS   OnActivate
+0071a530   WARN STANDIN_LEAF ??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CActionTalkBase::`scalar_deleting_destructor'; names another function)
+0071a530   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009050a0   WARN STANDIN_LEAF ??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CActionPlayCombatAnimation::`scalar_deleting_destructor'; names another function)
+009050a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  00712bb0 RELOCATION_MATCH NTCScriptedControl::CActionDoCreatureAction::?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ
+  00714d30 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ
+  00717e60 RELOCATION_MATCH NTCScriptedControl::CScriptConversation::??0CScriptConversation@NTCScriptedControl@@QAE@XZ
+  007e7e40 RELOCATION_MATCH NTCScriptedControl::CActionMoveTo::??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z
+  00903610 RELOCATION_MATCH NTCScriptedControl::CActionWait::??0CActionWait@NTCScriptedControl@@QAE@J@Z
+  00905130 RELOCATION_MATCH NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks::??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@AAVCThing@@@Z
+  00711fd0 MATCH CTCScriptedControl::CActionBase::?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+  0071a530 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z
+  009050a0 RELOCATION_MATCH NTCScriptedControl::CActionPlayCombatAnimation::??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z
+addr       parity           behav  name
+00712df0   RELOCATION_MATCH PASS   CActionTalkedTo
+00717950   RELOCATION_MATCH PASS   CActionTalkBase
+00718840   WARN STANDIN_LEAF ??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CScriptConversation::`scalar_deleting_destructor'; names another function)
+00718840   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009034f0   RELOCATION_MATCH PASS   CActionPlayAnimation
+00903660   RELOCATION_MATCH PASS   CActionStopScripting
+00905180   RELOCATION_MATCH PASS   CActionFollowCreature
+007185b0   WARN STANDIN_LEAF ??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z (catalog CTCScriptedControl::CActionBase::`scalar_deleting_destructor'; names another function)
+007185b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0071a5a0   WARN STANDIN_LEAF ??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CActionOverheadTalkToThing::`scalar_deleting_destructor'; names another function)
+0071a5a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009054a0   WARN STANDIN_LEAF ??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CActionFollowCreature::`scalar_deleting_destructor'; names another function)
+009054a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  00712df0 RELOCATION_MATCH NTCScriptedControl::CActionTalkedTo::??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z
+  00717950 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z
+  00718840 RELOCATION_MATCH NTCScriptedControl::CScriptConversation::??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z
+  009034f0 RELOCATION_MATCH NTCScriptedControl::CActionPlayAnimation::??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z
+  00903660 RELOCATION_MATCH NTCScriptedControl::CActionStopScripting::??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+  00905180 RELOCATION_MATCH NTCScriptedControl::CActionFollowCreature::??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z
+  007185b0 RELOCATION_MATCH CTCScriptedControl::CActionBase::??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+  0071a5a0 RELOCATION_MATCH NTCScriptedControl::CActionOverheadTalkToThing::??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+  009054a0 RELOCATION_MATCH NTCScriptedControl::CActionFollowCreature::??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z
+addr       parity           behav  name
+00713240   RELOCATION_MATCH PASS   Update
+00717bc0   RELOCATION_MATCH PASS   CActionOverheadTalkToThing
+00718db0   RELOCATION_MATCH PASS   GetActionName
+00903590   RELOCATION_MATCH PASS   CActionPlayCombatAnimation
+009036a0   RELOCATION_MATCH PASS   CActionDropGenericBox
+009054d0   WARN STANDIN_LEAF ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z (catalog CScriptGameResourceObjectScriptedThing::`scalar_deleting_destructor'; names another function)
+009054d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007190c0   WARN STANDIN_LEAF ??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CActionTalkedTo::`scalar_deleting_destructor'; names another function)
+007190c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00905070   WARN STANDIN_LEAF ??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z (catalog NTCScriptedControl::CActionPlayAnimation::`scalar_deleting_destructor'; names another function)
+00905070   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 8
+  00713240 RELOCATION_MATCH NTCScriptedControl::CActionTalkedTo::?Update@CActionTalkedTo@NTCScriptedControl@@UAEXXZ
+  00717bc0 RELOCATION_MATCH NTCScriptedControl::CActionOverheadTalkToThing::??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBDW4ETextGroupSelectionMethod@@@Z
+  00718db0 RELOCATION_MATCH NTCScriptedControl::CActionDoCreatureAction::?GetActionName@CActionDoCreatureAction@NTCScriptedControl@@UBE?AVCCharString@@XZ
+  00903590 RELOCATION_MATCH NTCScriptedControl::CActionPlayCombatAnimation::??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z
+  009036a0 RELOCATION_MATCH NTCScriptedControl::CActionDropGenericBox::??0CActionDropGenericBox@NTCScriptedControl@@QAE@XZ
+  009054d0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z
+  007190c0 RELOCATION_MATCH NTCScriptedControl::CActionTalkedTo::??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z
+  00905070 RELOCATION_MATCH NTCScriptedControl::CActionPlayAnimation::??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z

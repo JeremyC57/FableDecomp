@@ -485,3 +485,4 @@ extern "C" void __cdecl UnusedActionBoundary171(){ printf("Unexpected ?WaitWhile
 #pragma comment(linker,"/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_UnusedActionBoundary171")
 extern "C" void __cdecl UnusedActionBoundary172(){ printf("Unexpected ??_GCBaseIntelligentPointer@@UAEPAXI@Z\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??_GCBaseIntelligentPointer@@UAEPAXI@Z=_UnusedActionBoundary172")
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }                          // stand-in: the actions of this file have the compiler's destructors now

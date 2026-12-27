@@ -1,0 +1,64 @@
+orphan check: 59 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13721 live self addresses added)
+orphan check: 59 symbols lose their last address
+orphan check: 13138 landed candidate objects
+orphan check: preprocessor cache 14341 hits, 70 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 13137 hits (1273 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CActionDropGenericBox@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionFollowCreature@@QAE@PAVCThing@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@PAVCThing@@PBDJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionPlayCombatAnimation@@QAE@ABVCCharString@@_N1111@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionTalkedTo@@QAE@PAVCThing@@PAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionTalkedTo@NTCScriptedControl@@QAE@PAVCThing@@PAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@ABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CActionBase@CTCScriptedControl@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CSubtitledMessageArray@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionDropGenericBox@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionFollowCreature@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionPlayCombatAnimation@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionTalkedTo@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CScriptConversation@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CActionBase_dtor@@YIXPAUCActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionBase_scalar_deleting_destructor@@YIPAXPAUCActionBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionDoCreatureAction_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionDoCreatureAction_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionDropGenericBox_dtor@@YIXPAUCActionDropGenericBox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionDropGenericBox_scalar_deleting_destructor@@YIPAXPAUCActionDropGenericBox@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionFireProjectileWeapon_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionFollowCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionFollowCreature_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionMoveTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionOverheadTalkToThing_dtor@@YIXPAUCActionOverheadTalkToThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionOverheadTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionOverheadTalkToThing@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionPickUpGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionPickUpGenericBox_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionPlayAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionPlayAnimation_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionPlayCombatAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionPlayCombatAnimation_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionStopScripting_dtor@@YIXPAUCActionStopScripting@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionStopScripting_scalar_deleting_destructor@@YIPAXPAUCActionStopScripting@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTalkBase_dtor@@YIXPAUCActionTalkBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTalkBase_scalar_deleting_destructor@@YIPAXPAUCActionTalkBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTalkToThing_dtor@@YIXPAUCActionTalkToThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionTalkToThing@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTalkedTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTalkedTo_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTurnToFacePosition_dtor@@YIXPAUCActionTurnToFacePosition@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionTurnToFacePosition_scalar_deleting_destructor@@YIPAXPAUCActionTurnToFacePosition@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionWaitForThingToFinishPerformingTasks_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionWaitForThingToFinishPerformingTasks_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionWait_dtor@@YIXPAUCActionWait@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionWait_scalar_deleting_destructor@@YIPAXPAUCActionWait@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptConversation_dtor@@YIXPAVCScriptConversation@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptConversation_scalar_deleting_destructor@@YIPAXPAVCScriptConversation@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptGameResourceObjectScriptedThing_dtor@@YIXPAVCScriptGameResourceObjectScriptedThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptGameResourceObjectScriptedThing_scalar_deleting_destructor@@YIPAXPAVCScriptGameResourceObjectScriptedThing@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DefaultCameraTagsNeedInitialising@CActionTalkBase@NTCScriptedControl@@2_NA: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionName@CActionDoCreatureAction@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMessagesFromTextName@@YIXPAUCSubtitledMessageArray@@PBD1J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTypeAsString@CActionOverheadTalkToThing_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CActionDoCreatureAction_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CActionTalkedTo@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_2@CClass_00711fd0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

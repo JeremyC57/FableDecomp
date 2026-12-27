@@ -1,14 +1,6 @@
-struct CActionDropGenericBox {
-    void* vftable;
-};
-
-void __fastcall CActionDropGenericBox_dtor(CActionDropGenericBox* action);
-void operator delete(void*);
-
-void* __fastcall CActionDropGenericBox_scalar_deleting_destructor(CActionDropGenericBox* action, int edx_unused, unsigned int flags)
-{
-    CActionDropGenericBox_dtor(action);
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// NTCScriptedControl::CActionDropGenericBox's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+// Leaf: ??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00905110, 30 bytes.
+// Name: FableWin.pdb and Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x00903710, whose file writes the class table; the compiler makes this function with it.
+#include "../src/compiled/00/90/CScriptGameResourceObjectScriptedThing_CScriptGameResourceObjectScriptedThing_00903710.cpp"

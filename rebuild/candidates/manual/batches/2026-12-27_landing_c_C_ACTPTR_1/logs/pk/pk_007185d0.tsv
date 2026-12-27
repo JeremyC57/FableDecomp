@@ -1,0 +1,13 @@
+# leaf ??0CActionTurnToFacePosition@NTCScriptedControl@@QAE@ABVC3DVector@@M@Z  source_a=yes  
+EQ	EQ	00711fa0	c	pickany	29	29	n	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
+EQ	EQ	00711fd0	b,c	pickany	5	5	n	y	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	007185b0	b,c	pickany	30	30	n	n	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+EQ	EQ	004aa840	a2,b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	00718630	b,c	pickany	30	30	n	y	??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z
+EQ	EQ	00713180	b,c	strong	117	117	n	n	??0CActionSummonerLightningAttackTarget@NTCScriptedControl@@QAE@ABVCThing@@@Z
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	00719120	c	pickany	48	48	n	n	??_GCActionSummonerLightningAttackTarget@NTCScriptedControl@@UAEPAXI@Z
