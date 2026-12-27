@@ -61,6 +61,7 @@ With the shared classes 0x00C0EDF0 and 0x00C0ECE0 still compile to retail's byte
   - **VT_GONE.tsv.** 0x00C0ECE0, and with it its eleven unwind rows (0x01211091 to 0x012110F3), no longer emits its eight stand-in tables; the shared classes' tables at the same addresses, which it emits now, take their place (0x012B2560, 0x012B2350, 0x012B23A0, 0x012B23F0, and 0x012B1AB0 for the four roots).
 - **Copies.** usedcopies.py finds no used copy in the objects that differs from its home. NONAME lines for the kit's own rows: none.
 - **Copies outside the kit (step 6b).** None.
+- **Correction, 2026-12-27, after the landing (2e965dd0d4), to the next line:** the kit has new test files for 59 rows and 8 unwind rows. 0x00C0F8E0 and 0x01211200 have none: their tests are the old ones, models with classes of their own.
 - **Tests.** The tests of 0x00C0ECE0 and 0x00C0EDF0 are unchanged, models of their own. The other 60 rows and 0x01211200 have tests that run their own code with one small container and plain items; before, most only printed their line or tested a model. A's agent tried 121 wrong bodies on them, and none passed (agents/A/WIP/NE4/BANK_LISTS_1/mutants.log; not repeated here). All 93 rows of the kit pass.
 - **Including rows (--headers).** The builder compiled the 744 rows that include one of the 17 changed headers and sources with the old and the new texts. The objects of 76 differ, all of rows of this kit, and all are proven; the others are unchanged.
 - **Local models.** 71 row sources, no new model.
