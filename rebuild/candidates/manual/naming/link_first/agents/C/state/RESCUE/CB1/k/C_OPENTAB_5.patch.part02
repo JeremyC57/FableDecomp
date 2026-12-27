@@ -1,0 +1,777 @@
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-}
+-
+-template <class T> class CArray : public std::vector<T> { };
+-
+-template <class T> class scoped_ptr {
+-    T* ptr;
+-public:
+-    ~scoped_ptr() { delete ptr; }
+-};
+-
+-class CRGBFloatColour {
+-public:
+-    float R, G, B, A;
+-};
+-#include "engine/C3DVector.h"
+-
+-struct CIDrawEnvironmentTextureSet {
+-public:
+-    CArray<long>  Textures;                                 // +0x00
+-    CArray<float> Blends;                                   // +0x0C
+-    ~CIDrawEnvironmentTextureSet();                         // 0x006B5B00
+-};
+-
+-class CBlendedEnvironmentTheme {                            // 0x1F4 bytes
+-public:
+-    float                       TimeOfDay;                  // +0x000
+-    CRGBFloatColour             Colours[19];                // +0x004
+-    float                       Scalers[30];                // +0x134
+-    CIDrawEnvironmentTextureSet TextureSets[3];             // +0x1AC
+-};
+-
+-class CEnvironmentGameTickState {                           // 0xC20 bytes
+-public:
+-    CBlendedEnvironmentTheme BlendedTheme[6];               // +0x000
+-    float     Time;                                         // +0xBB8
+-    float     WindSpeed;                                    // +0xBBC
+-    C3DVector WindDirection;                                // +0xBC0
+-    float     ThemeWindSpeed;                               // +0xBCC
+-    C3DVector ThemeWindDirection;                           // +0xBD0
+-    C3DVector SunVector;                                    // +0xBDC
+-    C3DVector MoonVector;                                   // +0xBE8
+-    C3DVector DiffuseVector;                                // +0xBF4
+-    C3DVector ShadowVector;                                 // +0xC00
+-    bool      OverrideWindDirection;                        // +0xC0C
+-    C3DVector OldWindDirection;                             // +0xC10 (PDB +0xC0D: packed in the debug build)
+-    float     OldWindSpeed;                                 // +0xC1C
+-};
+-
+-struct CIDrawEnvironmentParams {                             // 0xC0 bytes
+-public:
+-    struct CThemeChannel {                                   // 0x1F0 bytes
+-    public:
+-        CRGBFloatColour             Colours[19];            // +0x000
+-        float                       Scalers[30];            // +0x130
+-        CIDrawEnvironmentTextureSet TextureSets[3];         // +0x1A8
+-    };
+-    float     Time;                                         // +0x00
+-    C3DVector WindDirection;                                // +0x04
+-    float     WindSpeed;                                    // +0x10
+-    C3DVector ThemeWindDirection;                           // +0x14
+-    float     ThemeWindSpeed;                               // +0x20
+-    C3DVector SunVector;                                    // +0x24
+-    C3DVector MoonVector;                                   // +0x30
+-    C3DVector DiffuseVector;                                // +0x3C
+-    C3DVector ShadowVector;                                 // +0x48
+-    CArray<CThemeChannel> ThemeChannels;                    // +0x54
+-    unsigned char ScreenEffectParams[0x60];                 // +0x60 CIDrawEnvironmentScreenEffectParams (plain floats)
+-};
+-
+-namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStackEntry {                 // 48 bytes (destroyed inside 0x006B6F50)
+-public:
+-    unsigned char _data[0x30];
+-};
+-class CEnvironmentThemePriorityStack {
+-public:
+-    CArray<CEnvironmentThemePriorityStackEntry> Entries;    // +0x00
+-};
+-class CEnvironmentThemeSetDay {                             // 12 bytes (destroyed inside 0x006B6FF0)
+-public:
+-    unsigned char _data[0xC];
+-};
+-}
+-
+-class CEnvironmentThemeResourcePallette {
+-public:
+-    CArray<NEnvironmentInternal::CEnvironmentThemeSetDay> DaySets;   // +0x00
+-};
+-
+-namespace NScreenEffect {
+-class CScreenEffectPriorityStack {
+-public:
+-    virtual ~CScreenEffectPriorityStack();                          // 0x008814C0
+-};
+-}
+-
+-class CEnvironmentSpellEffectInterface {                    // trivially destructible
+-public:
+-    unsigned char _data[0xF8];
+-};
+-
+-class CEnvironmentSpellEffectInterpolator {
+-public:
+-    unsigned char _pad00[0x90];
+-    NScreenEffect::CScreenEffectPriorityStack ScreenEffectPriorityStack;   // +0x90
+-};
+-
+-class CGameDefinitionManager;
+-
+-class __declspec(novtable) CEnvironment : public CBaseClassNonCopyable {
+-public:
+-    CGameDefinitionManager* DefinitionManager;              // +0x04
+-    float  SunlightAttenuatorAngleFadeStart;                // +0x08
+-    float  SunlightAttenuatorAngleFadeEnd;                  // +0x0C
+-    long   RegionTheme;                                     // +0x10
+-    double LightningStartTime;                              // +0x18
+-    float  LightningFadeInDuration;                         // +0x20
+-    float  LightningFadeOutDuration;                        // +0x24
+-    float  LightningFlashDuration;                          // +0x28
+-    float  LightningRainThreshold;                          // +0x2C
+-    long   LightningTheme;                                  // +0x30
+-    float  LightningCurrentFlashChance;                     // +0x34
+-    unsigned long LightningRandomSeed;                      // +0x38
+-    bool   ForcedColours;                                   // +0x3C
+-    bool   ForcedNonColourValues;                           // +0x3D
+-    bool   ForcedEnvironmentTheme;                          // +0x3E
+-    float  DiffuseClampAngle;                               // +0x40
+-    bool   PassedFirstUpdate;                               // +0x44
+-    bool   RainEnabled;                                     // +0x45
+-    CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack> PriorityStackChannels;   // +0x48
+-    CEnvironmentGameTickState GameTickState;                // +0x54
+-    CEnvironmentGameTickState PrevGameTickState;            // +0xC74
+-    CIDrawEnvironmentParams InterpolatedEnvironmentParams;  // +0x1894
+-    CEnvironmentThemeResourcePallette ThemeSet;             // +0x1954
+-    scoped_ptr<CEnvironmentSpellEffectInterface> SpellEffectInterface;         // +0x1960
+-    scoped_ptr<CEnvironmentSpellEffectInterpolator> SpellEffectInterpolator;   // +0x1964
+-    CIntelligentPointer<CThing> PRainSplashParticle;        // +0x1968
+-    virtual ~CEnvironment();
+-};
+-
+-CEnvironment::~CEnvironment()
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B7380, 263 bytes. It stores no class table, as a destructor does that the class does not declare.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x006B4900: VC7.1 writes the destructor beside the class table, and the constructor's file holds the table.
++#include "../src/compiled/00/6b/CEnvironment_CEnvironment_006b4900.cpp"
+diff --git a/rebuild/src/compiled/00/6b/CEnvironment_scalardeletingdestructor_006b7360.cpp b/rebuild/src/compiled/00/6b/CEnvironment_scalardeletingdestructor_006b7360.cpp
+index e65a202784..4f2f89f4bc 100644
+--- a/rebuild/src/compiled/00/6b/CEnvironment_scalardeletingdestructor_006b7360.cpp
++++ b/rebuild/src/compiled/00/6b/CEnvironment_scalardeletingdestructor_006b7360.cpp
+@@ -1,14 +1,6 @@
+-class CEnvironment { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEnvironment_dtor(CEnvironment* environment);
+-void operator delete(void*);
+-
+-void* __fastcall CEnvironment_scalar_deleting_destructor(CEnvironment* environment, int edx_unused, unsigned int flags)
+-{
+-    CEnvironment_dtor(environment);
+-    if (flags & 1)
+-        operator delete(environment);
+-    return environment;
+-}
+\ No newline at end of file
++// CEnvironment::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0125D53C
++// Leaf: ??_GCEnvironment@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B7360, 30 bytes, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x006B4900: VC7.1 writes the deleting destructor beside the class table, and the constructor's file holds the table.
++#include "../src/compiled/00/6b/CEnvironment_CEnvironment_006b4900.cpp"
+diff --git a/rebuild/src/compiled/00/6b/CScreenEffectOwner006b84b0_CScreenEffectOwner006b84b0_006b84b0.cpp b/rebuild/src/compiled/00/6b/CScreenEffectOwner006b84b0_CScreenEffectOwner006b84b0_006b84b0.cpp
+index b6e6e873c7..9c56b1de69 100644
+--- a/rebuild/src/compiled/00/6b/CScreenEffectOwner006b84b0_CScreenEffectOwner006b84b0_006b84b0.cpp
++++ b/rebuild/src/compiled/00/6b/CScreenEffectOwner006b84b0_CScreenEffectOwner006b84b0_006b84b0.cpp
+@@ -1,29 +1,18 @@
+-// CScreenEffectOwner_006b84b0::CScreenEffectOwner_006b84b0(long id, void* pOwner) -- a non-polymorphic record: the id word at +4 from the initialiser list, the priority stack at +0x90 constructed, then two flag bytes (+0x78, +0x79) cleared and the owner pointer stored at +0 in the body
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B84B0, length 39 bytes (+ int3 padding).
+-// Callees: CScreenEffectPriorityStack::CScreenEffectPriorityStack @ 0x00881370 (on the member at +0x90).
+-// The chunk label "CInputProcessGameBase::AddToInterface" is propagated; the body returns `this` (`mov eax,esi ; ret 8`) and stores the
+-// second argument into the first word, so this is a constructor of a non-polymorphic class. Shape: the id is stored before the member
+-// constructor call (initialiser), the bytes and the owner after it (body), the bytes through one `xor al,al`.
+-// Leaf: ??0CScreenEffectOwner_006b84b0
+-namespace NScreenEffect { struct CScreenEffectPriorityStack {   // both PDBs: NScreenEffect::CScreenEffectPriorityStack
+-    unsigned char _body[0x10];
+-    CScreenEffectPriorityStack();                   // 0x00881370
+-}; }
+-struct CScreenEffectOwner_006b84b0 {
+-    void*                      m_pOwner;            // +0x00
+-    long                       m_id;                // +0x04
+-    unsigned char              _pad08[0x70];        // +0x08
+-    bool                       m_active;            // +0x78
+-    bool                       m_dirty;             // +0x79
+-    unsigned char              _pad7a[0x16];        // +0x7a
+-    NScreenEffect::CScreenEffectPriorityStack m_priorityStack;     // +0x90
+-    CScreenEffectOwner_006b84b0(long id, void* pOwner);
+-};
++// CEnvironmentSpellEffectInterpolator::CEnvironmentSpellEffectInterpolator(CEnvironmentSpellEffectInterface*, CEnvironment*) -- no fade and no theme transition is running
++// Leaf: ??0CEnvironmentSpellEffectInterpolator@@QAE@PAVCEnvironmentSpellEffectInterface@@PAVCEnvironment@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B84B0, 41 bytes, `ret 8`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Callee: CScreenEffectPriorityStack::CScreenEffectPriorityStack 0x00881370.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_CTOR
++#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CTOR
++#include "engine/CEnvironmentSpellEffectInterpolator.h"
+ 
+-CScreenEffectOwner_006b84b0::CScreenEffectOwner_006b84b0(long id, void* pOwner)
+-    : m_id(id), m_priorityStack()
++CEnvironmentSpellEffectInterpolator::CEnvironmentSpellEffectInterpolator(CEnvironmentSpellEffectInterface* spell_interface, CEnvironment* environment)
++    : SpellInterface(spell_interface)
+ {
+-    m_active = false;
+-    m_dirty = false;
+-    m_pOwner = pOwner;
+-}
+\ No newline at end of file
++    RadialBlurFadeActive = false;
++    ThemeTransitionActive = false;
++    Environment = environment;
++}
+diff --git a/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp b/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp
+index 98b801a781..d61ec4c3de 100644
+--- a/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp
++++ b/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp
+@@ -1,15 +1,15 @@
+ // CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>::push_back(const CEnvironmentThemePriorityStack& x) -- copy x at the end, or grow through _M_insert_overflow
+ // Leaf: ?push_back@?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEXABVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B7290, 59 bytes, thiscall, `ret 4`.
+-// Identity: FableWin.pdb ?push_back@?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEXABV... (environment.obj).
++// Identity: FableWin.pdb and Ego_d.pdb ?push_back@?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEXABV... (environment.obj).
+ //   It grows through 0x006B7130, landed under this element's vector (CEnvironment::PriorityStackChannels, Ego_r.pdb).
+-// Callees: the element's copy constructor 0x006B6840, _M_insert_overflow 0x006B7130.
++// Callees: vector<CEnvironmentThemePriorityStackEntry>::vector(const vector&) 0x006B6840 (the element's copy constructor is the compiler's own and only calls it), _M_insert_overflow 0x006B7130.
++#include "rebuild_abi.h"
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CARRAY_PUSHBACK
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+-#define FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_COPY_DECL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+ #include "engine/CEnvironmentThemePriorityStack.h"
+ 
+ template void CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>::push_back(const NEnvironmentInternal::CEnvironmentThemePriorityStack&);
+diff --git a/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp b/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp
+index 5975ace4f8..137e3330d3 100644
+--- a/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp
++++ b/rebuild/src/compiled/00/6b/std_destroyaux_006b6f50.cpp
+@@ -1,50 +1,10 @@
+-// std::__destroy_aux(SRecord30Vector* first, SRecord30Vector* last, const __false_type&) -- destroy a range of vectors of 48-byte records (each record frees its inner block at +8)
+-// Leaf: ?__destroy_aux@std@@YIXPAU?$CRetailVector@USRecord30@FableDestroy_006b6f50@@@FableDestroy_006b6f50@@0ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B6F50, length 84 bytes, `ret 4`.
+-// Element: a 12-byte STLport vector of 48-byte records, each holding a vector of plain values at +8 (freed per
+-// record) among trivially destructible words. The record is not established (callers 0x006B6FE6 / 0x006B7036, small
+-// vector helpers after it, 0x006B7130 and 0x006B7380, manifest "CGameWorld_Destructor"): descriptive names.
+-// Callees: free @ 0x00BFEA14.
+-// Shape: STLport 4.x `__destroy_aux(first, last, const __false_type&)` from a /Gr TU (`__fastcall`: first in ecx, last
+-// in edx, the empty tag reference on the stack, `ret 4`): `for (; first != last; ++first) _Destroy(&*first);` with the
+-// element's implicit destructor inlined.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 4` (no destination), the element stride and the inline destructor calls name this body.
+-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+-struct __false_type { __false_type() { } };
+-namespace FableDestroy_006b6f50 {
+-template <class T>
+-inline void DestroyRange(T* first, T* last)             // STLport _Destroy(first, last) -> __destroy_aux, inlined
+-{
+-    for (; first != last; ++first)
+-        first->~T();
+-}
+-template <class T>
+-struct CRetailVector {                                  // STLport vector<T>: 12 bytes (start, finish, end of storage)
+-    T* _M_start;                                        // +0
+-    T* _M_finish;                                       // +4
+-    T* _M_end_of_storage;                               // +8
+-    ~CRetailVector()
+-    {
+-        DestroyRange(_M_start, _M_finish);
+-        if (_M_start)
+-            free(_M_start);                             // _Vector_base: deallocate through the malloc allocator
+-    }
+-};
+-struct SRecord30 {                                      // 48 bytes
+-    long                        m_word0;                // +0x00
+-    long                        m_word4;                // +0x04
+-    CRetailVector<unsigned long> m_values;              // +0x08
+-    long                        m_rest[7];              // +0x14 .. +0x30
+-};
+-typedef CRetailVector<SRecord30> SRecord30Vector;
+-}
+-namespace std {
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-void __fastcall __destroy_aux(FableDestroy_006b6f50::SRecord30Vector* first, FableDestroy_006b6f50::SRecord30Vector* last, const __false_type&)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
+-}
+-}
+\ No newline at end of file
++// std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemePriorityStack*>(first, last, const __false_type&) -- the destructor of every priority stack of a range
++// Leaf: ??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@0ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B6F50, 84 bytes, `ret 4`.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The element is that of CEnvironment::PriorityStackChannels; the callers are 0x006B7130 and 0x006B7380. Callee: free 0x00BFEA14.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "engine/CEnvironmentThemePriorityStack.h"
++
++template void __fastcall std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemePriorityStack*>(NEnvironmentInternal::CEnvironmentThemePriorityStack*, NEnvironmentInternal::CEnvironmentThemePriorityStack*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp b/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp
+index 8daf217c5e..aa46fa1f1f 100644
+--- a/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp
++++ b/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp
+@@ -1,107 +1,12 @@
+-// std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack>::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- STLport growth insert: allocate size + max(size, fill_len) elements, copy the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
++// std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack>::_M_insert_overflow(iterator, const value_type&, const __false_type&, size_type, bool) -- the growth of CEnvironment::PriorityStackChannels
+ // Leaf: ?_M_insert_overflow@?$vector@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006b7130, 286 bytes, thiscall, `ret 14h` (five arguments).
+-// Identity (proven): callers CEnvironment::CEnvironment 0x006B4900 (landed) and the push_back 0x006B7290 grow Ego_r.pdb CEnvironment::PriorityStackChannels (CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>); its destroy callee is bound __destroy_aux<NEnvironmentInternal::CEnvironmentThemePriorityStack*>; stride 12.
+-// Callees: malloc 0x00BFEA0E, free 0x00BFEA14; the element copy NEnvironmentInternal::CEnvironmentThemePriorityStack::CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack&) 0x006B6840 (bound only as the stand-in ??0CEnvironmentThemePriorityStack@@QAE@ABU0@@Z; real namespace and class key used here) (head, x and fill copies);
+-//   __uninitialized_copy<T*, T*>(first, last, result, const __false_type&) 0x006B6E10 (unbound) (the tail, __fastcall);
+-//   __destroy_aux<T*>(first, last, const __false_type&) 0x006B6F50 (bound ??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@...) (_M_clear's _Destroy, __fastcall).
+-// Shape (family L003, landed twin 0x0051C470): STLport 4.6 vector.c verbatim (no EH): the head copy and the fill are inline
+-//   loops around the out-of-line element copy (placement new's null test), the tail copy stays out of line, and every
+-//   __false_type tag shares the live atend slot (an empty class with a user constructor); stride 12.
+-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);
+-template <class _ForwardIterator>
+-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { __destroy_aux(__first, __last, __false_type()); }
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                         // +0x00
+-    _Tp* _M_finish;                                        // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;  // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    vector(const vector<_Tp, _Alloc>& __x);               // out of line
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);
+-};
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                             size_type __fill_len, bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B7130, 286 bytes, `ret 14h`.
++// Callees: malloc 0x00BFEA0E, free 0x00BFEA14, vector<CEnvironmentThemePriorityStackEntry>::vector(const vector&) 0x006B6840 for each stack,
++//   __uninitialized_copy 0x006B6E10 for the tail, __destroy_aux 0x006B6F50.
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "engine/CEnvironmentThemePriorityStack.h"
+ 
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    // handle insertion
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        // copy remainder
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-} // namespace std
+-
+-namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStack {                     // Ego_r.pdb; retail 12 bytes (one STLport vector of stack entries)
+-public:
+-    void* Entries[3];
+-    CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack& other);   // 0x006B6840
+-};
+-}
+-template void std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack >::_M_insert_overflow(NEnvironmentInternal::CEnvironmentThemePriorityStack*, const NEnvironmentInternal::CEnvironmentThemePriorityStack&, const std::__false_type&, unsigned int, bool);
+\ No newline at end of file
++template void std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack>::_M_insert_overflow(NEnvironmentInternal::CEnvironmentThemePriorityStack*, const NEnvironmentInternal::CEnvironmentThemePriorityStack&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/88/CBrainBehaviourSet00887330_Init_00887330.cpp b/rebuild/src/compiled/00/88/CBrainBehaviourSet00887330_Init_00887330.cpp
+index 416ebd0cd1..37035ec7cb 100644
+--- a/rebuild/src/compiled/00/88/CBrainBehaviourSet00887330_Init_00887330.cpp
++++ b/rebuild/src/compiled/00/88/CBrainBehaviourSet00887330_Init_00887330.cpp
+@@ -1,51 +1,16 @@
+-// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetOnlyTheme(long themeID) -- one zeroed theme weight, its id set, weight 1.0, then the entry's state cleared
+-// Leaf: SetOnlyTheme
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00887330, length 73 bytes (+ int3 padding).
+-// Callees: vector<CBrainBehaviour>::resize(unsigned long, const CBrainBehaviour&) @ 0x00889440 on
+-// the retail vector at +0x08 (first/last/end).
+-// Shape: a 12-byte CBrainBehaviour local (Ego_r.pdb: Name +0, Priority +4, ScriptAIPriority +8)
+-// is zero-constructed in the frame and passed by reference to resize(1, value); the first element
+-// is then named from the argument and given priority 1.0f (retail stores 0x3F800000, so Priority
+-// is a float in TLC where the PDB says long); the vector's `first` is re-read after each store
+-// (no type-based aliasing in VC7.1). Finally the dword at +0 and the byte at +0x1c are cleared.
+-// The manifest label "CBrainBehaviour::Init" is kept as the leaf; the owning class (0x1d bytes
+-// or more) is named by what the body does.
++// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetTheme(long) -- one theme at full weight, nothing of the base theme, no transition
++// Leaf: ?SetTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00887330, 73 bytes, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; none of them has a SetOnlyTheme, the name this row had. Callee: vector<CThemeWeight>::resize 0x00889440.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared: resize is 0x00889440
++#include "engine/CEnvironmentThemePriorityStackEntry.h"
+ 
+-#include <string.h>
+-
+-namespace std {
+-template <class T> class allocator { };
+-template <class T, class A = allocator<T> > class vector {        // STLport, 12 bytes
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    void resize(unsigned int __new_size, const T& __x);           // 0x00889440 ?resize@?$vector@UCThemeWeight@...@std@@QAEXIABU...@@Z
+-};
+-}
+-namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStackEntry { public:
+-    struct CThemeWeight {                                        // Ego_r.pdb, 12 bytes
+-        long  ThemeID;                                           // +0x00
+-        float Weight;                                            // +0x04
+-        bool  LockWeight;                                        // +0x08
+-        CThemeWeight() { memset(this, 0, sizeof(*this)); }
+-    };
+-    long                       m_current;                        // +0x00
+-    long                       m_04;                             // +0x04
+-    std::vector<CThemeWeight>  Themes;                           // +0x08 (Ego_r.pdb CArray<CThemeWeight> Themes)
+-    unsigned char              _pad[8];                          // +0x14..+0x1b
+-    bool                       m_dirty;                          // +0x1c
+-    void SetOnlyTheme(long themeID);
+-};
+-}
+-
+-void NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetOnlyTheme(long themeID)
++void NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetTheme(long theme)
+ {
+-    CThemeWeight value;
+-    Themes.resize(1, value);
+-    Themes._M_start->ThemeID = themeID;
+-    Themes._M_start->Weight = 1.0f;
+-    m_current = 0;
+-    m_dirty = false;
+-}
+\ No newline at end of file
++    Themes.resize(1);
++    Themes[0].ThemeID = theme;
++    Themes[0].Weight = 1.0f;
++    BaseWeight = 0.0f;
++    ThemeTransitionActive = false;
++}
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_ProcessTransitions_00887a30.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_ProcessTransitions_00887a30.cpp
+index 682a0e762b..c2b4204ec8 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_ProcessTransitions_00887a30.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_ProcessTransitions_00887a30.cpp
+@@ -1,32 +1,47 @@
+-// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::ProcessTransitions() -- advance active theme weights from elapsed time.
+-// Retail 00887a30, 203 bytes. GFGetTime 009e1bc0, SetOnlyTheme 00887330,
+-// RestoreDefaultTheme 00887380, SetThemeWeight 00886d70, RebalanceWeights 00886200.
+-// PDB names retained; no generated class header. Native CArray is 12 bytes rather than donor16.
+-#include "fable_compiler.h"
++// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::ProcessTransitions() -- move the running theme transition on by the time gone
++// Leaf: ?ProcessTransitions@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00887A30, 203 bytes.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: GFGetTime 0x009E1BC0, SetTheme 0x00887330, RestoreDefaultTheme 0x00887380, SetThemeWeight 0x00886D70, RebalanceWeights 0x00886200; SetDefaultThemeWeight 0x00886430 is expanded.
++// The rows 0x00886430 and 0x00887B00 are this source: with the three functions in one file VC7.1 expands the calls as Fable.exe has them.
++#include "engine/CEnvironmentThemePriorityStack.h"
+ double __fastcall GFGetTime();   // 0x009E1BC0
+-namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStackEntry { public:
+- float BaseWeight; bool BaseWeightLocked;
+- struct CThemeWeight; CThemeWeight* ThemesFirst; CThemeWeight* ThemesLast; CThemeWeight* ThemesCapacity;
+- long ThemeTransitionTargetID; float ThemeTransitionInitialWeight; bool ThemeTransitionActive;
+- double ThemeTransitionStartTime; float ThemeTransitionDuration;
+- void SetOnlyTheme(long); void RestoreDefaultTheme(); void SetThemeWeight(long,float,bool); void RebalanceWeights();
+- FABLE_FORCEINLINE void SetDefaultThemeWeight(float weight,bool locked) {
+-   if(weight < 0.0f) weight=0.0f; else if(weight > 1.0f) weight=1.0f;
+-   BaseWeight=weight; BaseWeightLocked=locked; RebalanceWeights();
+- }
+- void ProcessTransitions();
+-};
+-void CEnvironmentThemePriorityStackEntry::ProcessTransitions() {
+- if(ThemeTransitionActive) {
+-  double now=GFGetTime();
+-  if(now > ThemeTransitionStartTime+ThemeTransitionDuration) {
+-   if(ThemeTransitionTargetID>=0) SetOnlyTheme(ThemeTransitionTargetID); else RestoreDefaultTheme();
+-   ThemeTransitionActive=false;
+-  } else {
+-   float weight=ThemeTransitionInitialWeight+(1.0f-ThemeTransitionInitialWeight)*((now-ThemeTransitionStartTime)/ThemeTransitionDuration);
+-   if(ThemeTransitionTargetID>=0) SetThemeWeight(ThemeTransitionTargetID,weight,true); else SetDefaultThemeWeight(weight,true);
+-  }
+- }
++
++void NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetDefaultThemeWeight(float weight, bool rebalance)   // 0x00886430
++{
++    if (weight < 0.0f)
++        weight = 0.0f;
++    else if (weight > 1.0f)
++        weight = 1.0f;
++    BaseWeight = weight;
++    BaseWeightLocked = true;
++    if (rebalance)
++        RebalanceWeights();
++}
++
++void NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::ProcessTransitions()
++{
++    if (ThemeTransitionActive) {
++        double now = GFGetTime();
++        if (now > ThemeTransitionStartTime + ThemeTransitionDuration) {
++            if (ThemeTransitionTargetID >= 0)
++                SetTheme(ThemeTransitionTargetID);
++            else
++                RestoreDefaultTheme();
++            ThemeTransitionActive = false;
++        } else {
++            float weight = ThemeTransitionInitialWeight + (1.0f - ThemeTransitionInitialWeight) * ((now - ThemeTransitionStartTime) / ThemeTransitionDuration);
++            if (ThemeTransitionTargetID >= 0)
++                SetThemeWeight(ThemeTransitionTargetID, weight, true);
++            else
++                SetDefaultThemeWeight(weight, true);
++        }
++    }
++}
++
++void NEnvironmentInternal::CEnvironmentThemePriorityStack::ProcessTransitions()   // 0x00887B00
++{
++    for (unsigned long i = 0; i < Ents.size(); ++i)
++        Ents[i].ProcessTransitions();
++    Ents[0].SetDefaultThemeWeight(0.0f, true);
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp
+index a935b64de6..10203d77e2 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_RestoreDefaultTheme_00887380.cpp
+@@ -1,36 +1,14 @@
+-// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::RestoreDefaultTheme() -- drop every theme weight, stop any theme transition and give the base theme full weight
++// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::RestoreDefaultTheme() -- drop every theme weight, stop any transition, give the base theme full weight
+ // Leaf: ?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe @ 0x00887380, 49 bytes, thiscall `ret`.
+-// Identity (proven): the landed ProcessTransitions 0x00887A30 calls this as RestoreDefaultTheme (and 0x00887330 as
+-//   SetOnlyTheme); FableWin.pdb ?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ.
+-// Layout (Ego_r.pdb, the CArray 12 bytes in retail): BaseWeight +0x00, BaseWeightLocked +0x04, Themes +0x08,
+-//   ThemeTransitionTargetID +0x14, ThemeTransitionInitialWeight +0x18, ThemeTransitionActive +0x1c.
+-// Callees: std::vector<CThemeWeight>::resize(size_type, const CThemeWeight&) 0x00889440 (STLport; the inline resize(n)
+-//   passes a value-initialised CThemeWeight). The landed 0x00889440 is bound as vector<CBrainBehaviour>::resize (the
+-//   hand953 J112 correction: it is vector<CThemeWeight>::resize).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00887380, 49 bytes.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Callee: vector<CThemeWeight>::resize 0x00889440.
++#define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared: resize is 0x00889440
+-#include "engine/CArray.h"
+-namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStackEntry {
+-public:
+-    struct CThemeWeight {
+-        long ThemeID;                                    // +0x00
+-        float Weight;                                    // +0x04
+-        bool LockWeight;                                 // +0x08
+-    };
+-    float BaseWeight;                                    // +0x00
+-    bool BaseWeightLocked;                               // +0x04
+-    CArray<CThemeWeight> Themes;                         // +0x08
+-    long ThemeTransitionTargetID;                        // +0x14
+-    float ThemeTransitionInitialWeight;                  // +0x18
+-    bool ThemeTransitionActive;                          // +0x1c
+-    void RestoreDefaultTheme();
+-};
+-}
++#include "engine/CEnvironmentThemePriorityStackEntry.h"
++
+ void NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::RestoreDefaultTheme()
+ {
+     ThemeTransitionActive = false;
+     Themes.resize(0);
+     BaseWeight = 1.0f;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_SetDefaultThemeWeight_00886430.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_SetDefaultThemeWeight_00886430.cpp
+index d5b1ed4a6b..f3d9a49a42 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_SetDefaultThemeWeight_00886430.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_SetDefaultThemeWeight_00886430.cpp
+@@ -1,35 +1,6 @@
+-// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetDefaultThemeWeight(float, bool) -- clamp and lock the base weight, optionally rebalance the theme weights
++// NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetDefaultThemeWeight(float, bool) -- the weight of the base theme, held between 0 and 1 and locked
+ // Leaf: ?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z
+-// Retail: Fable.exe @ 0x00886430, 70 bytes, thiscall `ret 8`.
+-// Identity (proven): Ego_r.pdb ?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z is the
+-// class's only (float, bool) member; the body writes Ego_r.pdb BaseWeight (+0, clamped to [0, 1]: pool constants 0x0122DEDC
+-// = 0.0f, 0x0122DED8 = 1.0f) and BaseWeightLocked (+4 = true) and calls RebalanceWeights 0x00886200 (bound, landed) when the
+-// flag is set. It sits between the class's TransitionToDefaultTheme (0x00886400) and CBlendedEnvironmentTheme's constructor.
+-// Label correction: catalog "_gapscan::sub_00886430".
+-// Callees: 0x00886200 ?RebalanceWeights@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ.
+-// Layout: Ego_r.pdb CEnvironmentThemePriorityStackEntry (BaseWeight +0, BaseWeightLocked +4, Themes +8 ...); only the first
+-// two members are used. No engine header: local model.
+-// Shape: `x < 0 ? 0 : (x > 1 ? 1 : x)` on the FPU (`test ah,5 ; jp` then `test ah,41h ; jne`), the constants reloaded
+-// from the float pool.
+-namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStackEntry {
+-public:
+-    void SetDefaultThemeWeight(float weight, bool rebalance);
+-    void RebalanceWeights();                                // 0x00886200
+-
+-    float BaseWeight;                                       // +0x00
+-    bool BaseWeightLocked;                                  // +0x04
+-};
+-
+-void CEnvironmentThemePriorityStackEntry::SetDefaultThemeWeight(float weight, bool rebalance)
+-{
+-    if (weight < 0.0f)
+-        weight = 0.0f;
+-    else if (weight > 1.0f)
+-        weight = 1.0f;
+-    BaseWeight = weight;
+-    BaseWeightLocked = true;
+-    if (rebalance)
+-        RebalanceWeights();
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00886430, 70 bytes, `ret 8`. Callee: RebalanceWeights 0x00886200.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x00887A30, where the call of this function is expanded.
++#include "../src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_ProcessTransitions_00887a30.cpp"
+diff --git a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStack_ProcessTransitions_00887b00.cpp b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStack_ProcessTransitions_00887b00.cpp
+index 6dd774f95f..c7168ad4a7 100644
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStack_ProcessTransitions_00887b00.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStack_ProcessTransitions_00887b00.cpp
+@@ -1,61 +1,6 @@
+-// NEnvironmentInternal::CEnvironmentThemePriorityStack::ProcessTransitions() -- advance the theme transitions of every priority-stack entry, then give the bottom entry a locked zero base weight and rebalance it
++// NEnvironmentInternal::CEnvironmentThemePriorityStack::ProcessTransitions() -- every entry moves its transition on; the first entry's base theme gets the weight 0
+ // Leaf: ?ProcessTransitions@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEXXZ
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00887B00, 99 bytes, tail jump to RebalanceWeights.
+-// Identity (proven): Ego_r.pdb / FableWin.pdb ?ProcessTransitions@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEXXZ;
+-//   the sole caller 0x006B4045 walks CEnvironment::PriorityStackChannels (+0x48, 12-byte stride) calling it per stack; the body
+-//   calls CEnvironmentThemePriorityStackEntry::ProcessTransitions 0x00887A30 per 0x30-byte entry. The catalog label is right.
+-// Callees: CEnvironmentThemePriorityStackEntry::ProcessTransitions 0x00887A30, RebalanceWeights 0x00886200 (tail jump).
+-// Layout: Ego_r.pdb CEnvironmentThemePriorityStack Ents (CArray<CEnvironmentThemePriorityStackEntry>, a 12-byte STLport vector in
+-//   retail) +0x00; the entry (retail 0x30) BaseWeight +0x00, BaseWeightLocked +0x04, Themes +0x08 .. ThemeTransitionDuration +0x28.
+-// Shape: `for (i < Ents.size()) Ents[i].ProcessTransitions(); Ents[0].SetDefaultThemeWeight(0.0f, true);` -- size() re-read every
+-//   pass (signed /0x30, unsigned compare); SetDefaultThemeWeight (out of line at 0x00886430, landed) is a plain member defined
+-//   above, which VC7.1 expands with the clamp folded to `BaseWeight = 0; BaseWeightLocked = true; jmp RebalanceWeights`.
+-#include "engine/CArray.h"
+-
+-namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStackEntry {                 // retail 0x30 bytes (Ego_r 0x38 less the 16 -> 12 byte CArray)
+-public:
+-    struct CThemeWeight {
+-        long  ThemeID;                                      // +0x00
+-        float Weight;                                       // +0x04
+-        bool  LockWeight;                                   // +0x08
+-    };
+-    void RebalanceWeights();                                // 0x00886200
+-    void SetDefaultThemeWeight(float weight, bool rebalance);   // 0x00886430
+-    void ProcessTransitions();                              // 0x00887A30
+-    float                   BaseWeight;                     // +0x00
+-    bool                    BaseWeightLocked;               // +0x04
+-    CArray<CThemeWeight>    Themes;                         // +0x08
+-    long                    ThemeTransitionTargetID;        // +0x14
+-    float                   ThemeTransitionInitialWeight;   // +0x18
+-    bool                    ThemeTransitionActive;          // +0x1C
+-    double                  ThemeTransitionStartTime;       // +0x20
+-    float                   ThemeTransitionDuration;        // +0x28
+-};
+-
+-void CEnvironmentThemePriorityStackEntry::SetDefaultThemeWeight(float weight, bool rebalance)
+-{
+-    if (weight < 0.0f)
+-        weight = 0.0f;
+-    else if (weight > 1.0f)
+-        weight = 1.0f;
+-    BaseWeight = weight;
+-    BaseWeightLocked = true;
+-    if (rebalance)
+-        RebalanceWeights();
+-}
+-
+-class CEnvironmentThemePriorityStack {
+-public:
+-    void ProcessTransitions();
+-    CArray<CEnvironmentThemePriorityStackEntry> Ents;       // +0x00
+-};
+-
+-void CEnvironmentThemePriorityStack::ProcessTransitions()
+-{
+-    for (unsigned long i = 0; i < Ents.size(); ++i)
+-        Ents[i].ProcessTransitions();
+-    Ents[0].SetDefaultThemeWeight(0.0f, true);
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00887B00, 99 bytes, tail jump to RebalanceWeights 0x00886200. One call, at 0x006B4045 in 0x006B3FF0.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x00887A30, where SetDefaultThemeWeight stands: Fable.exe has it expanded here too.
++#include "../src/compiled/00/88/NEnvironmentInternalCEnvironmentThemePriorityStackEntry_ProcessTransitions_00887a30.cpp"

@@ -58,3 +58,4 @@ C_OPENTAB_3 README, name of 0x004AB470 (main 27 Dec): best guess, descriptive li
 - 0x00C0F8E0, 0x01211200 (C_BANK_LISTS_1): their tests are still models with classes of their own; write tests that run the row's code (main, 2026-12-27).
 note: a missing #include makes the wine cl hang (rc 124), it is not a compiler loop
 006b5fb0 (??0CThemeChannel@@), 006b63c0 (??4CEnvironmentGameTickState@@ U): names lack the outer class; could be rebased on CEnvironment.h/CIDrawEnvironment.h; CEnvironment.h OldWindSpeed +0xc19 in the TICKSTATES branch is wrong (PDB gap 15 -> +0xc1c)
+- 004db97b 004db9c8 004dbaaf (main, 27 Dec): _Rb_tree_base constructors, landed as Alloc_64ByteStruct / Alloc_24ByteStruct_6 / _8; one caller each: 004dd2d7, 004dd301, 004dd3c4. Names from self calls of C_OPENTAB_2. Also 00679560 (+0067c570): per-tree size settings so its unused tree copies equal their homes.
