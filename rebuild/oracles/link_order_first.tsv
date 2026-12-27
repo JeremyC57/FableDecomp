@@ -3163,7 +3163,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004118c0	0064a060	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064a1ae	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064a639	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	0064ae80	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
+004118c0	00651b04	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064be45	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064bfba	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064c869	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
@@ -3171,7 +3171,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004118c0	0064db2b	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064dd9a	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064e978	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	00651b04	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	00652fa4	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	00659800	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	00659c7e	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
@@ -3343,7 +3342,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004365b0	00649e8b	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064a060	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064a639	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
-004365b0	0064ae80	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
+004365b0	00651b04	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064b5c1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064be45	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064c869	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
@@ -3353,7 +3352,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004365b0	0064e0da	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064e978	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0065196c	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
-004365b0	00651b04	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	006563cf	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0065641b	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	00656467	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
@@ -7047,7 +7045,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00436500	00971530	?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	same	True
 004371a0	005f05e5	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
 004371a0	0064a639	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
-004371a0	0064ae80	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
+004371a0	00651b04	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
 004371f0	00901f31	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	009020b4	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	009020e0	??_GCBaseClass@@UAEPAXI@Z	same	False
@@ -7084,11 +7082,10 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0043cac0	0047652b	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0047662a	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	00476816	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
-0043cac0	0064ae80	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
+0043cac0	00651b04	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0064b1ac	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0064b8b3	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0064d7a6	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
-0043cac0	00651b04	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 00440590	0047fe83	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	not decided	True
 00440590	005813bc	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	not decided	True
 00440590	005bedcb	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	not decided	True
