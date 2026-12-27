@@ -1,0 +1,5 @@
+address	from	to	rule
+0085c360	NODUPLICATES	ANY	compiler-generated copy constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); Fable.exe calls it at 0x0085C347
+00868430	NODUPLICATES	ANY	compiler-generated copy constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); Fable.exe calls it at 0x00868417
+008e48d0	NODUPLICATES	ANY	constructor written in the class: Fable.exe expands it in 0x008E20F0; FableWin.pdb has it in creature_modes.obj directly behind that user (274, 275)
+008e4940	NODUPLICATES	ANY	constructor written in the class: Fable.exe expands it in 0x008E24F0; FableWin.pdb has it in creature_modes.obj directly behind that user (284, 285)

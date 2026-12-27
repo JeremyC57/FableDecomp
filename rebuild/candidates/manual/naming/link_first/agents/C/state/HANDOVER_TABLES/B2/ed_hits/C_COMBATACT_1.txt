@@ -8,6 +8,7 @@
 008e43a0 | editor: ED2 | C: claimed given by A: rows of ED2's list of differing copies, for the cure work of C | WIP: -
 008e48d0 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
 008e4940 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+008e4d20 | editor: - | C: claimed C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
 008e4d40 | editor: - | C: claimed C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
 008e4d60 | editor: - | C: claimed C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
 008e4e00 | editor: - | C: claimed second machine (D2): neighbours of C_ACTPTR_1, C_APPEAR_1 and C_COMBATACT_1 | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
@@ -18,4 +19,9 @@
 00978650 | editor: - | C: claimed second machine (D2): neighbours of C_ACTPTR_1, C_APPEAR_1 and C_COMBATACT_1 | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
 00978680 | editor: - | C: claimed second machine (D2): neighbours of C_ACTPTR_1, C_APPEAR_1 and C_COMBATACT_1 | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
 009786b0 | editor: - | C: claimed second machine (D2): neighbours of C_ACTPTR_1, C_APPEAR_1 and C_COMBATACT_1 | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
-rows 28 hits 20
+008c3b70 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+008e4be0 | editor: - | C: claimed C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+009785f0 | editor: - | C: claimed C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00978610 | editor: - | C: claimed C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00978630 | editor: - | C: claimed C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+rows 34 hits 26
