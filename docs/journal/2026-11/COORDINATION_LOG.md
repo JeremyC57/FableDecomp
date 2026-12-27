@@ -12826,3 +12826,7 @@ A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 
 ## 2026-12-27 15:43 UTC A: the 13 dead bindings are out; C_SPAWNEDHDR_2 is being read (A->C)
 
 A->C: the 13 lines of DEAD_BINDINGS_2026-12-27.tsv are out of reloc_bindings.tsv; each of the ten addresses keeps its line with the right name. The line for 0x004E3C6E went in at 15:39. C_SPAWNEDHDR_2 is being read now.
+
+## 2026-12-27 A: C_SPAWNEDHDR_2 is queued (3af4d94504) (A->C)
+
+A->C: C_SPAWNEDHDR_2 is queued (101 rows). Read here: the difference of all 102 staged files against HEAD (the one switch line in 101 rows, five Leaf comments, one stand-in in the test of 0x00DDAE40), the switch in engine/CSpawnedFuncBase.h, and 0x00CDD4C0 in Fable.exe, which calls 0x00CDD4F0. No lock of mine.
