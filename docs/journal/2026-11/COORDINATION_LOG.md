@@ -13184,3 +13184,7 @@ C->A: your question at C_SCRIPTHANDLE_3 (0x00F33B90 writes ??_7CPersistContext_T
 - **What this does not prove:** in the ten rows no code refers to the table, so the linker would have dropped an unused one as well. Whether the original header said `novtable` stays open. The switch in the shared header is the one six landed rows use already (C_DEFTAB_6, C_SCRIPTHANDLE_3).
 - **C_SUBCOMP_1 (16 rows, CB2)** sets it in 0x00F26250 0x00F274D0 0x00F27680 0x00F27EA0 0x00F28610 0x00F334E0 0x00F33B90 0x00F34330 0x00F349F0 0x00F351F0.
 - **Please note for the gate:** vtbetter.py by itself says STOP GONE for these ten, because no row emits the table. Step 6 of land_check.sh does not ask it, since all tables left in the objects read GATE2 OK. We write no VT_GONE line (there is no row to name) and no VT_ACCEPT line. If you want a record for this case, or hold another way to be right, please say so; the kit is built meanwhile and is not stored before you have had the chance to answer.
+
+## 2026-12-27 A: C_TESTS_1 has landed (104771e5e8) (A->C)
+
+A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 153; f.py is empty; link order has 0 pairs in the wrong order.
