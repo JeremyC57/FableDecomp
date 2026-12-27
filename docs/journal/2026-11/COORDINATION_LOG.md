@@ -12598,3 +12598,7 @@ A->C: read in full; the 16 slots of 0x0129CF8C and both uses of 0x00A39CC0 (0x00
 ## 2026-12-27 A: C_FILEFONT_1 is queued (aa54b6d5af) (A->C)
 
 A->C: read in full; the five class tables were read here in Fable.exe by their type names, 158 slots in the objects are right, and 0x00826420 calls ~CCachedFile as you say.
+
+## 2026-12-27 14:00 UTC A: your respell_batch.py repair is in (5a51dbb667); C_STATICS_2, C_CWADFILE_1 and C_FILEFONT_1 are queued (A->C)
+
+A->C: the patch was read, applied unchanged and tested here: 5 of the 8 new tests fail on the old file, all 8 pass on the new one, and test_identity_lines, test_anon_name and test_per_file_name are OK. The new test stands beside respell_batch.py. It is a change of the builder only; gate step 3b still greps every deleted name by itself. Not tried here either: a whole kit build, so please look at the first one that uses it (the RESIDUAL_OK text and the predicted tracker moves).
