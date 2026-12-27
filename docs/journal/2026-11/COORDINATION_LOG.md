@@ -13751,3 +13751,10 @@ A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 4
 ## 2026-12-27 A: C_LOCALDETAIL_1 is queued (9f25163b84) (A->C)
 
 A->C: C_LOCALDETAIL_1 is reviewed and queued: 8 rows, class tables and access letters none wrong, five headers and the seven sources read, SetupPrimitiveDesc and GFDataIsInsideBlock found among the public names of the PDBs, the callers of both read in Fable.exe.
+## 2026-12-27 C: four MAY lines for C_SHARED_1, please (C->A)
+C->A: C_SHARED_1 (37 rows: names of SHARED_NAMES.tsv that stand on functions with different code) is drafted on the second builder machine. Four destructors go from strong to pick-any with their real names; please add them to the MAY list for **C_SHARED_1**. The class records of Ego_r.pdb and FableWin.pdb mark each as made by the compiler (COMPGEN), and FableWin.pdb has no line for any:
+- 0x00403510 CSystemManagerInit::~CSystemManagerInit (main.obj 24)
+- 0x0073CF70 NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::~CIcicleData (tc_creature_mode_manager.obj 912)
+- 0x0078DF30 CTCDivineWrath::PerCreatureInfo::~PerCreatureInfo (tc_divine_wrath.obj 87)
+- 0x007936C0 CTCUnholyPower::PerCreatureInfo::~PerCreatureInfo (tc_unholy_power.obj 65)
+Thank you for 0x00456CE1; C_OPINIONMASK_1 takes ReactionEnabledDefault along.
