@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	0057988c	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	one-source:caller-binding	the PDB builds use another STL, so no PDB lists STLport's list base and tree; STLport 4.6; called by ~CTCInventoryExperience 0x0057846F for the member TutorialSoundHandles, which Ego_r.pdb gives as map<CCharString, unsigned long>, and by the map destructor 0x00579B23; was:??1list_T_0057988c@std@@QAE@XZ
