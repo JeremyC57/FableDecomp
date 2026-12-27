@@ -1,0 +1,6 @@
+old_symbol	target
+??1CIVPointerRecord@@QAE@XZ	00450bba
+?RemoveMatching@Manager@NErase005dcf70@@QAEXABUCCharString@2@@Z	005dcf70
+?swap@@YIXAAU?$pair@KVCAnimationEntry@@@@0@Z	005e1020
+?__unguarded_partition@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@0U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e2100
+?resize@CAnimationPairVector@@QAEXK@Z	005e3c60
