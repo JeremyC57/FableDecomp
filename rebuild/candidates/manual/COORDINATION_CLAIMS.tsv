@@ -6065,3 +6065,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CTCInGameMenu.h,rebuild/include/engine/CTCQuestCompletionUI.h,rebuild/include/engine/NDisplayView_CViewBase.h,rebuild/include/engine/NDisplayView_CView3DBase.h,rebuild/include/engine/NDisplayView_CView3DThirdPerson.h	naming	claimed	C_OPENTAB_5 (CB1): three new headers, two with an opt-in, off by default
 2026-12-27	C	00712000,007e7280	naming	claimed	C_ACTBASE_1 (B2/D2): the two other sources that write ~CActionBase by hand (named by A, 2026-12-27)
 2026-12-27	C	rebuild/include/engine/CShowTargetedThingHealthScript.h	naming	claimed	C_SCRIPTBASE_1 (B2/D1): one declaration behind an opt-in, off by default
+2026-12-27	C	004e3c6e,004e48da,0074fde0,00750850,00750980,00757680,00759550,00778d20	naming	claimed	C_CTCPLAIN_2 (B2/D2): the tests only; they ask the size of a freed block
