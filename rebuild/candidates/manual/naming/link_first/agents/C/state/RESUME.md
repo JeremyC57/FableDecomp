@@ -49,6 +49,7 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 ## Care
 - Disk about 5.3 GB free; folders that must stay are named in REFERENCE.md section 3. After C_BANK_CLASS_2 has landed, section 8 of the CB1 handover lists folders that can go.
 - The RESCUE backup keeps equal text only once: a draft that is not in its kit folder there can stand elsewhere in the repository with the same content. Until 27 Dec 07:12 it left out inc/engine headers and in.txt of the CB2 kits; corrected.
+- agents/C/state/CB1_LISTS holds the row lists pt_*.lst of the three CB1 kits. k/C_CTCLIST_1/newrow.py stays only in the working folder, because it quotes machine code.
 - Backup: `S=$S python3 $S/research/rescue.py`, look at what is deleted, then cpush. It now also saves the coordinator's scripts and notes. research/{rescue,handover,pause,shipkit}*.py hold a private search pattern and stay out of the repository.
 - cpush.sh writes the commit trailer of the present session; compare it with the system reminder of the new one.
 - Refused steps that nobody may do another way: a_ok.py; gated.sh C_NAVTAB_1; removal of stray `/hand_new.tsv`.
