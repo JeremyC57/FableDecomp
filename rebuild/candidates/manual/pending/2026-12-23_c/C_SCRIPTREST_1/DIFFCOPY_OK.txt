@@ -1,0 +1,2 @@
+A copy of the destructor of a predicate that nothing in its object refers to. The same copy (sha1 below) was run with emu_valid.py --mut against its home, output in logs/control/.
+- home 0x00E241B0 ??1CIsThingAlive@NScript@@UAE@XZ (84 bytes, link_order.txt line 49110); copy in 0x00D33280 (25 bytes, line 49150). Same behaviour: 89 runs, blocks run in home and copy 4/4 1/1, mistakes found 2 / 2. Copy sha1 5257228aa63aa96abeee5df41b85b34d213d7d12.
