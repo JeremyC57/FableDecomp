@@ -1,0 +1,9 @@
+00e0f4e0,00efeb60	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e0f4e0,00efeb60	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e0f4e0	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)
+00e0f4e0,00efeb60	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00e0f4e0	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	listed: unbooked, unreached
+00e386e0	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)
+00e386e0	??0CPredicateBase@NScript@@QAE@XZ	listed: unbooked, unreached
+00efeb60	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00efeb60	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)

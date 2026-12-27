@@ -21,9 +21,12 @@ public:
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game); // 0x00EFF000
     virtual void RegisterMain();                            // slot 1  0x00EFE410
     virtual void Main();                                    // slot 2  0x00EFE4B0
+#ifdef FABLE_RETAIL_CBENTESTSCRIPTSSCRIPT_BALVMARKER
+    class CBalvMarker;                                      // Alloc 0x00EFEA80
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CBenTestScriptsScript) == 0x48);
+FABLE_STATIC_ASSERT_AT(26, sizeof(NScript::CBenTestScriptsScript) == 0x48);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CBENTESTSCRIPTSSCRIPT_H

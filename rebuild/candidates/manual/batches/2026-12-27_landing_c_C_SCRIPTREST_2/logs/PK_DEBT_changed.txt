@@ -1,0 +1,2 @@
+00e0f4e0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_SCRIPTREST_2/pk/debtcmp)
+00e386e0 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
