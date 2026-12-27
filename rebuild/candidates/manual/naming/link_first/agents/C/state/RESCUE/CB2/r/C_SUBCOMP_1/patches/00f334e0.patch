@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp
+index e8f03f1..184a1e5 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp
+@@ -24,6 +24,8 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CConversation.h"

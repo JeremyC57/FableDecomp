@@ -1,0 +1,731 @@
+diff --git a/rebuild/src/compiled/00/f2/CPersistContext_TransferVectorOfSubComponentsCArenaCreatureDef_00f26250.cpp b/rebuild/src/compiled/00/f2/CPersistContext_TransferVectorOfSubComponentsCArenaCreatureDef_00f26250.cpp
+index 6ddb15c..6feaac0 100644
+--- a/rebuild/src/compiled/00/f2/CPersistContext_TransferVectorOfSubComponentsCArenaCreatureDef_00f26250.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContext_TransferVectorOfSubComponentsCArenaCreatureDef_00f26250.cpp
+@@ -17,178 +17,20 @@
+ // Shape: the landed TransferVectorOfSubComponents<CArenaRoundDef> 0x00F349F0 template (closed-enum switch, `default: __assume(0)`,
+ //   cases in source order 4,3,2,0; the binary-load count read inline into the dead key-argument slot) with STLport's two-step
+ //   resize(n) -> resize(n, _Tp()) and the retail CDefClassBase chain from engine/CDefClassBase.h.
+-#include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefClassBase.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-
+-class CPersistContext;
+-class CDataInputStream { friend class CMemoryDataInputStream;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+-};
+-class CMemoryDataInputStream : public CDataInputStream { public:
+-    void* m_pVtable;                       // +0
+-    unsigned long m_position;              // +4
+-    long StreamSize;
+-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
+-    long SourceChunkStreamPos;
+-    long m_remaining;                      // +0x14 bytes left in the current chunk
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (m_remaining >= size) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE long ReadLong()
+-    {
+-        long value;
+-        Read(&value, sizeof(value));
+-        return value;
+-    }
+-};
+-class CDataOutputStream { public:
+-    void WriteSLONG(long value);            // 0x00993EB0
+-};
+-
+-namespace std {
+-template <class _Tp> class allocator { public:
+-    typedef _Tp value_type;
+-    typedef unsigned int size_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base { public:
+-    typedef _Alloc allocator_type;
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-protected:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> {   // STLport 4.6, 12 bytes
+-public:
+-    typedef _Tp value_type;
+-    typedef _Tp* iterator;
+-    typedef unsigned int size_type;
+-    typedef _Alloc allocator_type;
+-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    _Tp& operator[](size_type __n) { return *(begin() + __n); }
+-    void resize(size_type __new_size, const _Tp& __x);     // out of line in retail (stl/_vector.h: erase / insert)
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-}
+-
+-class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:   // Ego_r ??0...GenericType@@QAE@XZ
+-    CPersistContext_TransferableVectorOfSubComponentsGenericType() { }
+-private:
+-    virtual long Size() = 0;                                              // slot 0
+-    virtual void Resize(long) = 0;                                        // slot 1
+-    virtual bool AreDefaultValsApplied(long) = 0;                         // slot 2
+-    virtual void SetDefaultValsApplied(long, bool) = 0;                   // slot 3
+-    virtual void Transfer(CPersistContext&, long) = 0;                    // slot 4
+-};
+-template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+-    CPersistContext_TransferableVectorOfSubComponents(std::vector<T>& v) : TransVector(&v) { }
+-private:
+-    virtual long Size();                                                  // EAEJXZ
+-    virtual void Resize(long);                                            // EAEXJ@Z
+-    virtual bool AreDefaultValsApplied(long);                             // EAE_NJ@Z
+-    virtual void SetDefaultValsApplied(long, bool);                       // EAEXJ_N@Z
+-    virtual void Transfer(CPersistContext&, long);                        // EAEXAAVCPersistContext@@J@Z
+-    std::vector<T>* TransVector;                                          // +4 (Ego_r layout)
+-};
+-
+-class CDefinitionManager; class CSymbolMap; class CStringParser; class CCharString;
+-class CPersistContext { public:                                           // Ego_r layout, 0x2c
+-    enum EMode { MODE_LOAD_TEXT = 0, MODE_SAVE_TEXT = 1, MODE_LOAD_BINARY = 2, MODE_SAVE_BINARY = 3, MODE_RESET = 4 };
+-    CDefinitionManager*     PDefinitionManager;   // +0x00
+-    CSymbolMap*             PSymbolMap;           // +0x04
+-    CStringParser*          PParser;              // +0x08
+-    void (__cdecl* ErrorCallback)(CCharString*);  // +0x0c
+-    CCharString*            PStringToClean;       // +0x10
+-    bool                    UseDefaults;          // +0x14
+-    bool                    UseCRCCheck;          // +0x15
+-    bool                    SingleTransfer;       // +0x16
+-    bool                    Finished;             // +0x17
+-    EMode                   Mode;                 // +0x18
+-    bool                    Binary;               // +0x1c
+-    CCharString*            PStringToSaveTo;      // +0x20
+-    CMemoryDataInputStream* PLoadStream;          // +0x24
+-    CDataOutputStream*      PSaveStream;          // +0x28
+-    template <class T> void TransferVectorOfSubComponents(const char* name, std::vector<T>& value);
+-protected:
+-    void CheckCRC(const char* name);                                                                                    // 0x00404500
+-    void TransferVectorOfSubComponentsLoadText(const char* name, CPersistContext_TransferableVectorOfSubComponentsGenericType& item);   // 0x009BC120
+-};
+-
+-template <class T>
+-void CPersistContext::TransferVectorOfSubComponents(const char* name, std::vector<T>& value)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case MODE_RESET: {
+-        long count = value.size();
+-        for (long i = 0; i < count; ++i)
+-            value[i].Transfer(*this);
+-        break;
+-    }
+-    case MODE_SAVE_BINARY: {
+-        long count = value.size();
+-        PSaveStream->WriteSLONG(count);
+-        for (long i = 0; i < count; ++i)
+-            value[i].Transfer(*this);
+-        break;
+-    }
+-    case MODE_LOAD_BINARY: {
+-        long count = PLoadStream->ReadLong();
+-        value.resize(count);
+-        for (long i = 0; i < count; ++i)
+-            value[i].Transfer(*this);
+-        break;
+-    }
+-    case MODE_LOAD_TEXT: {
+-        CPersistContext_TransferableVectorOfSubComponents<T> item(value);
+-        TransferVectorOfSubComponentsLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-
+-class CCharStringData;
+-class CCharString { public:                                   // one pointer in retail
+-    CCharStringData* PStringData;
+-};
+-class CArenaCreatureDef : public CDefClassBase { public:      // Ego_r.pdb, 0x38 bytes
+-    CArenaCreatureDef();                                      // 0x00F263D0
+-    virtual ~CArenaCreatureDef();                             // 0x00F25E40 (landed)
+-    virtual void Transfer(CPersistContext& context);          // slot 18, 0x00F25E70 (landed)
+-    virtual void Copy(const CDefClassBase* other);            // slot 19, 0x00F25F10 (landed)
+-    virtual unsigned long GetSizeofClass();                   // slot 20
+-    CCharString CreatureType;                                 // +0x28
+-    long        NumCreatures;                                 // +0x2c
+-    CCharString HUDType;                                      // +0x30
+-    long        DeathScore;                                   // +0x34
+-};
+-FABLE_STATIC_ASSERT(sizeof(CArenaCreatureDef) == 0x38);
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CArenaCreatureDef.h"
++#include "engine/CPersistContext.h"
+ 
+ template void CPersistContext::TransferVectorOfSubComponents<CArenaCreatureDef>(const char* name, std::vector<CArenaCreatureDef>& value);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/f2/CPersistContext_TransferCCreatureEntry_00f274d0.cpp b/rebuild/src/compiled/00/f2/CPersistContext_TransferCCreatureEntry_00f274d0.cpp
+index c715fe4..4d8d3cc 100644
+--- a/rebuild/src/compiled/00/f2/CPersistContext_TransferCCreatureEntry_00f274d0.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContext_TransferCCreatureEntry_00f274d0.cpp
+@@ -35,6 +35,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CHeroSoulsCreatureDef.h"
+diff --git a/rebuild/src/compiled/00/f2/CPersistContextTransferableVector_Size_00f27680.cpp b/rebuild/src/compiled/00/f2/CPersistContextTransferableVector_Size_00f27680.cpp
+index a23ee2a..424905c 100644
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVector_Size_00f27680.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVector_Size_00f27680.cpp
+@@ -22,6 +22,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CHeroSoulsCreatureDef.h"
+diff --git a/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord3C_00f27ea0.cpp b/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord3C_00f27ea0.cpp
+index 6ab4cbe..62d73db 100644
+--- a/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord3C_00f27ea0.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord3C_00f27ea0.cpp
+@@ -28,6 +28,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+diff --git a/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp b/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp
+index 56234b5..4b2cec0 100644
+--- a/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp
+@@ -28,6 +28,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+ #include "fable_string.h"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_Size_00f33470.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_Size_00f33470.cpp
+index 2f8276f..87810a3 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_Size_00f33470.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_Size_00f33470.cpp
+@@ -1,54 +1,5 @@
+-// CPersistContext_TransferableVector<CDefString>::Size() -- the element count `TransVector->size()` ((last - first) >> 2)
+-// Leaf: ?Size@?$CPersistContext_TransferableVector
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33470, a slot of the no-RTTI vtable at 0x01301C1C (slots: Size
+-// 0x00F33470, Resize, TransferOut 0x00F334A0, TransferIn 0x00F33480 -- the PDB method set of
+-// CPersistContext_TransferableVector<CDefString>, `?Size@?$CPersistContext_TransferableVector@VCDefString@@@@...`).
+-// The wrapper is built by CPersistContext::Transfer<CDefString>(name, vector<CDefString>&) 0x00F333B0 for its
+-// text-load (0x009BB110) and text-save (0x009BAC80) arms. CDefString is one long (4-byte elements, `lea eax,[ecx+edx*4]`).
+-// The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+-// Shape: `mov ecx,[ecx+4] ; mov eax,[ecx+4] ; sub eax,[ecx] ; sar eax,2`.
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-class CDefString {
+-public:
+-    long Index;
+-};
+-
+-template <class T> struct CPersistTraits;
+-template <> struct CPersistTraits<CDefString> {      // no members: retail never builds a DefaultVal for it here
+-    void TransferIn(CPersistContext& context, CStringParser& parser, CDefString* value);   // 0x007E3820
+-    void TransferOut(CPersistContext& context, CCharString& out, CDefString* value);       // 0x007E3930
+-};
+-
+-template <class T> struct vector {                   // STLport, 12 bytes in retail
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long index) { return _M_start[index]; }
+-};
+-
+-class CPersistContext_TransferableVectorGenericType { public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index) = 0;
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {
+-    vector<T>* TransVector;                          // +0x4
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index);
+-};
+-
+-template <class T>
+-long CPersistContext_TransferableVector<T>::Size()
+-{
+-    return TransVector->size();
+-}
+-
+-template long CPersistContext_TransferableVector<CDefString>::Size();
+\ No newline at end of file
++// CPersistContext_TransferableVector<CDefString>::Size()
++// Leaf: ?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
++// Retail: Fable.exe 0x00F33470, 12 bytes, slot 0 of the class table 0x01301C1C
++// Option S thin row: the body is in the unit owner 0x00F333B0.
++#include "../src/compiled/00/f3/CPersistContext_TransferVector_00f333b0.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_TransferOut_00f334a0.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_TransferOut_00f334a0.cpp
+index aea08e5..deda28d 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_TransferOut_00f334a0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_TransferOut_00f334a0.cpp
+@@ -1,68 +1,5 @@
+-// CPersistContext_TransferableVector<CDefString>::TransferOut(CPersistContext& context, CCharString& out, long index) -- writes element `index` of the CDefString vector through an empty CPersistTraits<CDefString> (tail-jumps to 0x007E3930)
+-// Leaf: ?TransferOut@?$CPersistContext_TransferableVector
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F334A0, a slot of the no-RTTI vtable at 0x01301C1C (slots: Size
+-// 0x00F33470, Resize, TransferOut 0x00F334A0, TransferIn 0x00F33480 -- the PDB method set of
+-// CPersistContext_TransferableVector<CDefString>, `?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@...`).
+-// The wrapper is built by CPersistContext::Transfer<CDefString>(name, vector<CDefString>&) 0x00F333B0 for its
+-// text-load (0x009BB110) and text-save (0x009BAC80) arms. CDefString is one long (4-byte elements, `lea eax,[ecx+edx*4]`).
+-// The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+-// Shape: retail TAIL-JUMPS (`mov [esp+0Ch],eax ; lea ecx,[esp+0Ch] ; jmp`): the empty traits object is homed in the
+-// dead index slot, which also becomes the callee's third argument. VC7.1 only emits that tail jump when the traits
+-// writer's body sits EARLIER in the same TU (an out-of-line `#pragma auto_inline(off)` stand-in that never touches
+-// `this`); with the writer only declared it keeps `push ; push ; push ; call ; ret 0Ch` (35 bytes v 25).
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-
+-class CDefString {
+-public:
+-    long Index;
+-};
+-
+-template <class T> struct CPersistTraits;
+-template <> struct CPersistTraits<CDefString> {      // no members: retail never builds a DefaultVal for it here
+-    void TransferIn(CPersistContext& context, CStringParser& parser, CDefString* value);   // 0x007E3820
+-    void TransferOut(CPersistContext& context, CCharString& out, CDefString* value);       // 0x007E3930
+-};
+-
+-// Same-TU stand-in for the retail writer 0x007E3930 (it formats the def name of the index); the lander binds the
+-// call to the retail address.
+-void FormatDefStringValue(CPersistContext& context, CCharString& out, CDefString* value);
+-#pragma auto_inline(off)
+-void CPersistTraits<CDefString>::TransferOut(CPersistContext& context, CCharString& out, CDefString* value)
+-{
+-    FormatDefStringValue(context, out, value);
+-}
+-#pragma auto_inline(on)
+-
+-template <class T> struct vector {                   // STLport, 12 bytes in retail
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long index) { return _M_start[index]; }
+-};
+-
+-class CPersistContext_TransferableVectorGenericType { public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index) = 0;
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;
+-};
+-
+-template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {
+-    vector<T>* TransVector;                          // +0x4
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index);
+-};
+-
+-template <class T>
+-void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
+-{
+-    CPersistTraits<T> traits;
+-    traits.TransferOut(context, out, &(*TransVector)[index]);
+-}
+-
+-template void CPersistContext_TransferableVector<CDefString>::TransferOut(CPersistContext& context, CCharString& out, long index);
+\ No newline at end of file
++// CPersistContext_TransferableVector<CDefString>::TransferOut(CPersistContext&, CCharString&, long)
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
++// Retail: Fable.exe 0x00F334A0, 25 bytes, slot 2 of the class table 0x01301C1C
++// Option S thin row: the body is in the unit owner 0x00F333B0.
++#include "../src/compiled/00/f3/CPersistContext_TransferVector_00f333b0.cpp"
+diff --git a/rebuild/src/compiled/00/f3/vectorEWeaponClass_UmoveEWeaponClass_00f334c0.cpp b/rebuild/src/compiled/00/f3/vectorEWeaponClass_UmoveEWeaponClass_00f334c0.cpp
+index f5c824c..8beabdc 100644
+--- a/rebuild/src/compiled/00/f3/vectorEWeaponClass_UmoveEWeaponClass_00f334c0.cpp
++++ b/rebuild/src/compiled/00/f3/vectorEWeaponClass_UmoveEWeaponClass_00f334c0.cpp
+@@ -1,16 +1,5 @@
+-struct EWeaponClass { int v; };
+-
+-struct Alloc {
+-    EWeaponClass* mv(EWeaponClass* first, unsigned int* marker);
+-};
+-
+-struct VecBase {
+-    void*  _m0;
+-    Alloc* _al;
+-};
+-
+-EWeaponClass* __fastcall _Umove_EWeaponClass(VecBase* self, void* /*edx*/, EWeaponClass* first)
+-{
+-    unsigned int marker = 0xffffffff;
+-    return self->_al->mv(first, &marker);
+-}
+\ No newline at end of file
++// CPersistContext_TransferableVector<CDefString>::Resize(long)
++// Leaf: ?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z
++// Retail: Fable.exe 0x00F334C0, 31 bytes, slot 1 of the class table 0x01301C1C
++// Option S thin row: the body is in the unit owner 0x00F333B0.
++#include "../src/compiled/00/f3/CPersistContext_TransferVector_00f333b0.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp
+index e8f03f1..184a1e5 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCConversation_00f334e0.cpp
+@@ -24,6 +24,8 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CConversation.h"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+index 88a5a07..4729280 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+@@ -24,6 +24,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp
+index f3cee11..2ea0855 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp
+@@ -18,188 +18,21 @@
+ //   0x00F34580, CResource::~CResource 0x009FC550, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
+ // Shape: as the landed TransferVectorOfSubComponents<CArenaRoundDef> 0x00F349F0 template with STLport's two-step resize(n) ->
+ //   resize(n, _Tp()) over a def with an implicit destructor (engine/CDefClassBase.h retail chain).
+-#include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefClassBase.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-
+-class CPersistContext;
+-class CDataInputStream { friend class CMemoryDataInputStream;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+-};
+-class CMemoryDataInputStream : public CDataInputStream { public:
+-    void* m_pVtable;                       // +0
+-    unsigned long m_position;              // +4
+-    long StreamSize;
+-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
+-    long SourceChunkStreamPos;
+-    long m_remaining;                      // +0x14 bytes left in the current chunk
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (m_remaining >= size) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE long ReadLong()
+-    {
+-        long value;
+-        Read(&value, sizeof(value));
+-        return value;
+-    }
+-};
+-class CDataOutputStream { public:
+-    void WriteSLONG(long value);            // 0x00993EB0
+-};
+-
+-namespace std {
+-template <class _Tp> class allocator { public:
+-    typedef _Tp value_type;
+-    typedef unsigned int size_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base { public:
+-    typedef _Alloc allocator_type;
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-protected:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> {   // STLport 4.6, 12 bytes
+-public:
+-    typedef _Tp value_type;
+-    typedef _Tp* iterator;
+-    typedef unsigned int size_type;
+-    typedef _Alloc allocator_type;
+-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    _Tp& operator[](size_type __n) { return *(begin() + __n); }
+-    void resize(size_type __new_size, const _Tp& __x);     // out of line in retail (stl/_vector.h: erase / insert)
+-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-};
+-}
+-
+-class CPersistContext_TransferableVectorOfSubComponentsGenericType { public:   // Ego_r ??0...GenericType@@QAE@XZ
+-    CPersistContext_TransferableVectorOfSubComponentsGenericType() { }
+-private:
+-    virtual long Size() = 0;                                              // slot 0
+-    virtual void Resize(long) = 0;                                        // slot 1
+-    virtual bool AreDefaultValsApplied(long) = 0;                         // slot 2
+-    virtual void SetDefaultValsApplied(long, bool) = 0;                   // slot 3
+-    virtual void Transfer(CPersistContext&, long) = 0;                    // slot 4
+-};
+-template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorOfSubComponentsGenericType { public:
+-    CPersistContext_TransferableVectorOfSubComponents(std::vector<T>& v) : TransVector(&v) { }
+-private:
+-    virtual long Size();                                                  // EAEJXZ
+-    virtual void Resize(long);                                            // EAEXJ@Z
+-    virtual bool AreDefaultValsApplied(long);                             // EAE_NJ@Z
+-    virtual void SetDefaultValsApplied(long, bool);                       // EAEXJ_N@Z
+-    virtual void Transfer(CPersistContext&, long);                        // EAEXAAVCPersistContext@@J@Z
+-    std::vector<T>* TransVector;                                          // +4 (Ego_r layout)
+-};
+-
+-class CDefinitionManager; class CSymbolMap; class CStringParser; class CCharString;
+-class CPersistContext { public:                                           // Ego_r layout, 0x2c
+-    enum EMode { MODE_LOAD_TEXT = 0, MODE_SAVE_TEXT = 1, MODE_LOAD_BINARY = 2, MODE_SAVE_BINARY = 3, MODE_RESET = 4 };
+-    CDefinitionManager*     PDefinitionManager;   // +0x00
+-    CSymbolMap*             PSymbolMap;           // +0x04
+-    CStringParser*          PParser;              // +0x08
+-    void (__cdecl* ErrorCallback)(CCharString*);  // +0x0c
+-    CCharString*            PStringToClean;       // +0x10
+-    bool                    UseDefaults;          // +0x14
+-    bool                    UseCRCCheck;          // +0x15
+-    bool                    SingleTransfer;       // +0x16
+-    bool                    Finished;             // +0x17
+-    EMode                   Mode;                 // +0x18
+-    bool                    Binary;               // +0x1c
+-    CCharString*            PStringToSaveTo;      // +0x20
+-    CMemoryDataInputStream* PLoadStream;          // +0x24
+-    CDataOutputStream*      PSaveStream;          // +0x28
+-    template <class T> void TransferVectorOfSubComponents(const char* name, std::vector<T>& value);
+-protected:
+-    void CheckCRC(const char* name);                                                                                    // 0x00404500
+-    void TransferVectorOfSubComponentsLoadText(const char* name, CPersistContext_TransferableVectorOfSubComponentsGenericType& item);   // 0x009BC120
+-};
+-
+-template <class T>
+-void CPersistContext::TransferVectorOfSubComponents(const char* name, std::vector<T>& value)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case MODE_RESET: {
+-        long count = value.size();
+-        for (long i = 0; i < count; ++i)
+-            value[i].Transfer(*this);
+-        break;
+-    }
+-    case MODE_SAVE_BINARY: {
+-        long count = value.size();
+-        PSaveStream->WriteSLONG(count);
+-        for (long i = 0; i < count; ++i)
+-            value[i].Transfer(*this);
+-        break;
+-    }
+-    case MODE_LOAD_BINARY: {
+-        long count = PLoadStream->ReadLong();
+-        value.resize(count);
+-        for (long i = 0; i < count; ++i)
+-            value[i].Transfer(*this);
+-        break;
+-    }
+-    case MODE_LOAD_TEXT: {
+-        CPersistContext_TransferableVectorOfSubComponents<T> item(value);
+-        TransferVectorOfSubComponentsLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-
+-class CDefString { public:                                    // Ego_r.pdb: one long (a string-table position)
+-    long TablePos;
+-};
+-enum EFeatAttackType { FEAT_ATTACK_TYPE_NONE };
+-class CFeatDef : public CDefClassBase { public:               // Ego_r.pdb, 0x64 bytes, no user destructor
+-    CFeatDef();                                               // 0x00F344C0
+-    virtual void Transfer(CPersistContext& context);          // slot 18 (Ego_r ?Transfer@CFeatDef@@UAEXAAVCPersistContext@@@Z)
+-    virtual void Copy(const CDefClassBase* other);            // slot 19 (Ego_r ?Copy@CFeatDef@@UAEXPBVCDefClassBase@@@Z)
+-    virtual unsigned long GetSizeofClass();                   // slot 20 (Ego_r ?GetSizeofClass@CFeatDef@@UAEKXZ)
+-    CDefString      FeatName;                                 // +0x28
+-    CDefString      Verb;                                     // +0x2c
+-    float           TimeLimit;                                // +0x30
+-    long            TargetNumber;                             // +0x34
+-    long            GoldReward;                               // +0x38
+-    long            XPReward;                                 // +0x3c
+-    CDefString      ItemReward;                               // +0x40
+-    bool            NoBlocking;                               // +0x44
+-    EFeatAttackType KN_AttackType;                            // +0x48
+-    bool            KN_Perfect;                               // +0x4c
+-    long            KN_CreatureType;                          // +0x50
+-    CDefString      GF_FromRegion;                            // +0x54
+-    CDefString      GF_ToRegion;                              // +0x58
+-    bool            GF_NoTeleporting;                         // +0x5c
+-    CDefString      CO_ItemName;                              // +0x60
+-};
+-FABLE_STATIC_ASSERT(sizeof(CFeatDef) == 0x64);
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
++#define FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CFeatDef.h"
++#include "engine/CPersistContext.h"
+ 
+ template void CPersistContext::TransferVectorOfSubComponents<CFeatDef>(const char* name, std::vector<CFeatDef>& value);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVector_Size_00f344f0.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVector_Size_00f344f0.cpp
+index e40ae30..05107b0 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVector_Size_00f344f0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVector_Size_00f344f0.cpp
+@@ -1,45 +1,5 @@
+-// CPersistContext_TransferableVector::Size() -- (<CFeatDef>) the number of elements in the wrapped vector
+-// Leaf: ?Size@?$CPersistContext_TransferableVector@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00F344F0, 26 bytes, thiscall, plain `ret`.
+-// Identity (proven): slot 0 of the RTTI-less vtable 0x01301C54, which the vector transfer 0x00F34330 stores; its only caller passes the key "Feats" (0x012FBA04) and the member at +0x1038 from the CScriptDef transfer 0x00F2D6E0: Ego_r.pdb CScriptDef::Feats is vector<CFeatDef> (0x64 bytes, the 100-byte stride here).
+-// Shape (family M166, representative 0x00614210; the M012 model): `return (long)TransferableVector->size();` -- STLport size() is the
+-//   pointer difference `_M_finish - _M_start` (signed divide by 100 through the reciprocal multiply), returned as long.
+-class CPersistContext;
+-class CStringParser;
+-class CCharString;
+-class CFeatDef {                                         // Ego_r.pdb, 0x64 bytes
+-public:
+-    unsigned long Members[25];
+-};
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    _Tp* _M_start;                                        // +0x00
+-    _Tp* _M_finish;                                       // +0x04
+-    _Tp* _M_end_of_storage;                               // +0x08
+-};
+-}
+-class CPersistContext_TransferableVectorGenericType {
+-public:
+-    virtual long Size() = 0;
+-    virtual void Resize(long count) = 0;
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index) = 0;
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;
+-};
+-template <class T> class CPersistContext_TransferableVector : public CPersistContext_TransferableVectorGenericType {
+-public:
+-    CPersistContext_TransferableVector(std::vector<T>& v) : TransferableVector(&v) { }
+-private:
+-    virtual long Size();
+-    virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index);
+-    std::vector<T>* TransferableVector;                   // +0x4
+-};
+-template <class T> long CPersistContext_TransferableVector<T>::Size()
+-{
+-    return (long)TransferableVector->size();
+-}
+-template long CPersistContext_TransferableVector<CFeatDef>::Size();
+\ No newline at end of file
++// CPersistContext_TransferableVectorOfSubComponents<CFeatDef>::Size()
++// Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
++// Retail: Fable.exe 0x00F344F0, 26 bytes, slot 0 of the class table 0x01301C54
++// Option S thin row: the body is in the unit owner 0x00F34330.
++#include "../src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFeatDef_00f34330.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCArenaRoundDef_00f349f0.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCArenaRoundDef_00f349f0.cpp
+index 2d44f70..89be155 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCArenaRoundDef_00f349f0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCArenaRoundDef_00f349f0.cpp
+@@ -24,6 +24,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCHeroSoulsRoundDef_00f351f0.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCHeroSoulsRoundDef_00f351f0.cpp
+index 0f7901c..4754a53 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCHeroSoulsRoundDef_00f351f0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCHeroSoulsRoundDef_00f351f0.cpp
+@@ -24,6 +24,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"

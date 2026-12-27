@@ -1,8 +1,18 @@
 diff --git a/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp b/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp
-index cc343f1..e53a8c9 100644
+index cc343f1..0031be4 100644
 --- a/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp
 +++ b/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp
-@@ -62,8 +62,14 @@
+@@ -30,6 +30,9 @@
+ //   fastcall tail copy 0x0066DDF0); without them the leaf is unchanged (p14 RELOCATION_MATCH) but the copy is 254 bytes, NEQ retail 0x0066E370.
+ //   Every emitted copy with a retail address is EQ under both checkers (22 table-bound + 6 by hand).
+ // Headers (overlay hdr/, hdr/README.md): FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS, FABLE_RETAIL_NSHAPE_CBASICSHAPE_CTOR_BODY, FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE.
++// Unit (C_SHAPES_1): this file is retail's tc_geometric_shapes object as far as it is landed: 0x00761200, 0x00761F40, 0x00762440, 0x007624E0,
++//   this function, 0x00762AB0 and 0x00762E10 in the order of their addresses. 0x00762E10 needs the bodies of both constructors in its file:
++//   with declarations only it has 305 bytes, not 311.
+ // Names: CTrack modelled row-locally as the landed 0x00761F40 / 0x007650D0 rows do (no engine header). NAME_FIXES.tsv: AddNewShape 0x00762580
+ //   and LEGACY_SHAPE_TYPE 0x013BAD94 landed spellings.
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -62,8 +65,14 @@
  #define FABLE_RETAIL_NSHAPE_CSHAPE_STATONSERIALISE
  #define FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS
  #define FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTSLIST
@@ -17,7 +27,7 @@ index cc343f1..e53a8c9 100644
  #include <math.h>
  #pragma intrinsic(sqrt)
  #include "fable_string.h"
-@@ -94,6 +100,7 @@ inline NShape::CClosedShapeBase::~CClosedShapeBase()
+@@ -94,6 +103,7 @@ inline NShape::CClosedShapeBase::~CClosedShapeBase()
  {
  }
  namespace NShape {
@@ -25,7 +35,7 @@ index cc343f1..e53a8c9 100644
  class CTrack : public CShape {                                              // vtable 0x0126A288, 0x28 bytes
  public:
      CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points);  // 0x00761F40
-@@ -105,6 +112,16 @@ public:
+@@ -105,6 +115,16 @@ public:
      float TrackLength;                                                                  // +0x24
  };
  }
@@ -42,7 +52,7 @@ index cc343f1..e53a8c9 100644
  // Same-TU body: retail 0x00761F40 (see the header note).
  NShape::CTrack::CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points)
      : CShape(owner, points), TrackTraverser(0), TrackLength(0)
-@@ -128,6 +145,21 @@ NShape::CBasicShape::CBasicShape(CTCShapeManager& owner, const std::vector<C3DVe
+@@ -128,6 +148,21 @@ NShape::CBasicShape::CBasicShape(CTCShapeManager& owner, const std::vector<C3DVe
      : CClosedShapeBase(owner, pnts)
  {
  }
@@ -64,7 +74,7 @@ index cc343f1..e53a8c9 100644
  void FABLE_FASTCALL NShape::CShape::StatOnSerialise(CTCShapeManager& owner, CPersistContext& context, long shape_number, const C2DCoordI& offset, C2DBoxF& bounds)
  {
      CCharString shape_def = CCharString("Shape[") + GFIntToCharString(shape_number) + CCharString("]");
-@@ -172,3 +204,22 @@ void CTCShapeManager::InitialiseFrom(CTCShapeManager& other)
+@@ -172,3 +207,22 @@ void CTCShapeManager::InitialiseFrom(CTCShapeManager& other)
          AddNewShape(CCountedPointer<NShape::CShape>(new NShape::CBasicShape(*this, points)));
      }
  }

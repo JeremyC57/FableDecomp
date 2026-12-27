@@ -989,3 +989,16 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 17:27 main: o5 headers accepted, claims written (004d3c91 too). To do: #error in CTCWeapon.h; README notes (map ctors pick-any, CView3DBase body evidence, ED1 same name 004d3c91). After o2 sha: mkkit + strongdef of _3 _4 _5; look whether _3+_4 fit in one build (tell main first). CEnvironment kit: draft, text to main before claim
 17:28 asked main: merge _3+_4 into one kit (111 rows); wait for yes
 17:28 main: YES to merge: C_OPENTAB_3 = _3+_4 (111 rows, 17 headers; _4 dropped as a name) if mkkit+strongdef of each half alone are clean first; if a stop takes > 1/2 h, split. README: one part per family, one common On top, list rows with REAL source changes by address. _5 alone afterwards.
+17:36 main RULE: a test asks nothing of freed memory (_msize/content of a freed block); show freeing by a heap walk (tests/00/75/stdlistCWound_list_00758b00_test.cpp) or by counting calls of the test's own delete
+17:37 o2 build through (exit 0, stale 0), chain runs; tests of o2-o5 read: no freed-memory tests; told main
+17:41 o6 (CEnvironment, 11 rows, 8 headers) drafted all EQUAL; header patch pm/o6_headers.patch sent to main; waits for claims
+17:43 main: o6 headers ACCEPTED, claims written (006b3350, 006b7380 too; README: ED1 planned the same names). To do: (1) CThemeChannel ctor/dtor copies v 006b5b80/006b5fb0 pick-any?; (2) SetDefaultThemeWeight v 00886430; (3) OldWindSpeed correct in all switches if no row uses it, tell main before build; (4) callers of SetTheme. Order: o2 sha, _3(111), then _5+_6 maybe one build
+17:44 o6: 12 rows, 7 headers (Entry.h dropped), OldWindSpeed corrected, answers sent; MAY line ??1CEnvironment asked. o2 chain runs
+17:44 o2: STOP6 (table of scaffolding class CDrawn in 006b2a70/006b2ad0) cured with novtable in v12/o2/src/006b2a70.cpp (EQUAL both); after chain end: copy into k/, rebuild b3
+17:44 main: o6 7 headers ACCEPTED, claims ok (00886430), MAY ??1CEnvironment asked of A. README On top: OldWindSpeed offset wrong for _UPDATE/_TICKSTATES (+C19 for +C1C), no landed function changes, 006b2b10+006b63c0 local classes = open work. mkkit after o2 sha
+17:46 RULE tests (main): no _heapwalk; own free/operator delete that notes the block, 'freed exactly once'; controls: never frees / frees twice must fail. My open kits have no test files. README merged _3 = pm/rd_m3.txt/.py (o3 o4), t/anontab.py new in pretrial
+17:47 README _5 merged (o5+o6, 48 rows) pm/rd_m5.txt; t/mergeo.sh NEW KIT O1 O2 makes m3/m5 (after each half alone went through mkkit+trial6b)
+17:51 o2: mkkit again with novtable, README line; build 4 starts (chain of build 3: only stop was CDrawn table)
+17:52 main: MAY ??1CEnvironment 006b7380 IN (A, tree a7156b8ee1). C_CTCPLAIN_2 repairs tests of 004e3c6e 004e48da 0074fde0 00750850 00750980 00757680 00759550 00778d20: tell main if a kit of mine has one
+17:56 strongdef halves alone: _3 _4 _5 clean (0 clashes); _6 4 clashes (read t6b_C_OPENTAB_6). packleft: 0 for all (0047df8a extern template dtors; retired names)
+17:58 m3 (o3+o4, 111 rows), m5 (o5+o6, 49 rows incl. new 00887b00 which needs a claim) merged; READMEs k/C_OPENTAB_3, _5; _6 clash left only 006b2a70 (cured by o2)

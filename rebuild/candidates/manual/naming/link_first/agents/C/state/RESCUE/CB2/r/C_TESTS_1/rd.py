@@ -20,6 +20,8 @@ ITEMS=['''**Tests that link the row's object (8).**
   - The four deleting destructors have no text of their own. One error serves for all four: in a copy of engine/CTCTavernGameCardBase.h the member `ParticleEffects` has plain pointers, so nothing releases the effects.
   - 0x007DB280 writes one member more (`CurrentPlayerCards`), 0x008F1CD0 leaves out `HighlightedCard(0)`.
   - 0x00AE89E0 does not test handle 0, 0x00AE8A80 does.
-  The nine other tests had no such trial.''']
+  The nine other tests had no such trial.
+
+The four destructor tests do not check that the vectors' own blocks (Cards, Pack and the others) are freed; they count only the deletes of the object itself.''']
 TESTS='See above.'; COMMENTS=''
 OPEN='- The nine tests that hold a copy of the text could link their rows.'

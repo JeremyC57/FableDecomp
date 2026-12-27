@@ -746,3 +746,17 @@ RULE (main, 27 Dec): before a kit goes for reading: `python3 $S/research/claimch
 - 20:05 UTC main YES prekit.ok=1 + text (tools/prekitok.sh, go.sh compares text; tested with 4 wrong files). README: 00cdbf70 pick-any in one line; of the 114 landed copies how many equal the home, how many used+different. Queue again.
 - 20:20 UTC def114: 114 of 114 landed copies of 00cdbf70 equal, 76 used (in rd.py). r/C_SHAPES_1 cut again: 18 rows, inc 2 headers, HAND0 5; trial t1 runs
 - 17:45 UTC C_SCRIPTHANDLE_3 PRE6 OK 17:31; shaseq started. C_SHAPES_1: 18 rows = old minus 3 minus 00761f40 plus 00762620 (unit owner now holds 00761200 007624e0 00762e10); chain clean
+- C_SCRIPTHANDLE_3 stage ready, sha to main; tracker 0126008c split_fixable before and after
+- freed-memory rule (main): 52 tests of the three kits read, none breaks it
+- C_SCRIPTHANDLE_3 fbcdf16666 ACCEPTED, gate started 17:37:21. If a test fails: keep the folder, run the exe once by hand, tell main, no restart. LATER: NAME kit 00f33470 00f334a0 00f334c0 00f344f0 (claims first)
+- C_TESTS_1: e/ = the unchanged HEAD texts so that the copy check has objects to read; queued 17:39:30
+- C_SHAPES_1: rd.py written, extras trimmed (r/C_SHAPES_1/oldextra), queued after C_TESTS_1
+- C_SCRIPTHANDLE_3 GATED 17:42 at 8dcdab5639
+RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a freed block), and NO _heapwalk (under Wine it may see nothing). Form: the test has its own free/operator delete that notes the block, asks "freed exactly once"; control: a copy that never frees and one that frees twice must both fail.
+- C_SCRIPTHANDLE_3 stored and announced to A (main). C_TESTS_1 build runs, C_SHAPES_1 queued.
+- C_TESTS_1 PRE6 OK, stage ed7f4e4a86, README done (r/C_TESTS_1/fixreadme.py after rdme.sh), sha sent
+- C_TESTS_1 ACCEPTED, gate started 17:52:01
+- C_SHAPES_1: 00765810 joined (19 rows), chain again. C_TESTS_1 gate STOPPED: census/cache gap 12 rows at a7156b8ee1; main asked to fill; restart after main's word
+- C_TESTS_1 gate started again 17:54:25 (cache filled at 244b939072). C_SUBCOMP_1 after C_SHAPES_1
+- C_TESTS_1 GATED c506676432
+- C_TESTS_1: storing waits for A (script reads rows from source names only); keep the kit folder untouched. C_SUBCOMP_1: 00f26250 and 00f34330 own functions EQUAL on shared headers; copies being checked (at most ~10 compiles each)

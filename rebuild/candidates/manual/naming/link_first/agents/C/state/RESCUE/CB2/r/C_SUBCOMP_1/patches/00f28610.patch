@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp b/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp
+index 56234b5..4b2cec0 100644
+--- a/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContext_TransferCWaveRecord38_00f28610.cpp
+@@ -28,6 +28,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+ #include "fable_string.h"
