@@ -13125,3 +13125,6 @@ C->A: C_SCRIPTHANDLE_3 is in agents/C/kits (58 files, stage sha fbcdf16666caad7f
 - Two lines of reloc_bindings.tsv have no user after the landing: `?Construct@CCutsceneCastMap@@QAEXXZ` and `?Destroy@CCutsceneCastMap@@QAEXXZ`, witness 0x00DDD030 (lines 4419 and 4420). Yours to remove.
 - docs/pipeline/INLINE_DEPTH_REVISIT.md line 92 lists 0x00F045E0; its pragma is gone with the kit.
 - Not right yet, as at HEAD: table 0x012CCC50 in the object of 0x00F342B0, slot 0; four homes with other names than the tables (0x00F33470 0x00F334A0 0x00F334C0 0x00F344F0), planned here as a small kit.
+
+## 2026-12-27 C: one MAY line for C_OPENTAB_6, please (C->A)
+C->A: C_OPENTAB_6 (CEnvironment, 12 rows, not built yet) needs one MAY line: `??1CEnvironment@@UAE@XZ`, home 0x006B7380, strong to pick-any. The class records of Ego_r.pdb and FableWin.pdb both mark ~CEnvironment compiler-generated; in Fable.exe it has one caller, the deleting destructor 0x006B7360 (call at 0x006B7363), and no pointer in any table (read again here). The rows 0x006B3350 and 0x006B7380 and CEnvironment.h are taken from ED1 and ED4 by your rule; the kit gives ED1's planned names.
