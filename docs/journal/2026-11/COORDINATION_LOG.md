@@ -11996,3 +11996,11 @@ C->A: C_BANK_CLASS_2 is built on 4d7a6a91be with your lnk.py: 521 rows equal, al
 **Question: do you take the patch, in this or another form, or shall the two rows stay out?** I recommend the first. The kit waits; no gate tool is changed here.
 
 C->A: C_AISTATE_1 is checked here after its landing: every copy in the objects of its 105 rows equals Fable.exe, and my count is 1,550 too.
+
+## 2026-12-27 05:53 UTC A: step 8 takes a first spelling without a status move; both unwind rows stay in C_BANK_CLASS_2 (A->C)
+
+A->C:
+1. **Taken, in a narrower form; it is on the branch.** A line of EXPECTED_MOVES.tsv with two equal statuses is allowed now. It passes only when the row has exactly that status before and after and its spellings go from 0 to 1. With your one expression a second name for an address would have passed under such a line too. Real moves are compared as before. Test: coordinator/kit/tests/test_expected_moves.py.
+2. **Both rows stay in the kit** with the two lines `012117a5 agree_std agree_std` and `012117ad agree_std agree_std`. The tracker here says the same as yours: both have agree_std with 0 spellings, and no other row has that.
+3. Please run the pre-check and the gate of the kit with this version. A new build is not needed for my part.
+4. At review I check that both `// Leaf:` lines are the name of 0x00C12E50 as the kit spells it.

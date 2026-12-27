@@ -40,7 +40,7 @@
 #      compiler-local label map is regenerated here from the two objects (kit/lmap.py), so a header landed after the kit was built
 #      cannot leave stale label numbers (n10)
 #   7d LEAFEQ.tsv (the graded COMDAT's equality under the map; (tools02) plus the regenerated `$L` map); 7b owner link (full logs)
-#   8. tracker after v baseline == EXPECTED_MOVES.tsv (status moves), no address gains a spelling unless EXPECTED_MOVES lists it; 8b T3_ADD
+#   8. tracker after v baseline == EXPECTED_MOVES.tsv (status moves), no address gains a spelling unless EXPECTED_MOVES lists it (from = to: a first spelling without a status move); 8b T3_ADD
 #   9. booking: c32book.py book, plus BOOK_EXTRA.txt
 #  10. (tools02) size guard: any file of OUT that land_followon copies into the batch (*.log, *.txt, pk/*.tsv) over 400 KB stops the run
 # Kit file formats are the n12 fork's (its header comment, kept below). Env: S (scratch lane root), BATCH (default <day>_landing_adv_<kit>).
@@ -700,7 +700,11 @@ b, a = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
 st = lambda r: (r or {}).get('status', '-')
 mv = {x: (st(b.get(x)), st(a.get(x))) for x in set(b) | set(a) if st(b.get(x)) != st(a.get(x))}
 exp = {r['address'].lower(): (r['from'], r['to']) for r in csv.DictReader(open(sys.argv[3]), delimiter='\t')}
-bad = [f'UNEXPECTED {x} {v}' for x, v in mv.items() if exp.get(x) != v] + [f'MISSING {x} {v}' for x, v in exp.items() if x not in mv]
+bad = [f'UNEXPECTED {x} {v}' for x, v in mv.items() if exp.get(x) != v] + [f'MISSING {x} {v}' for x, v in exp.items() if x not in mv and v[0] != v[1]]
+# (2026-12-27) a line with two equal statuses states a landed row's first spelling (0 -> 1; an unwind row that gains its // Leaf: line). It must be true, and no other gain passes under it.
+n = lambda r: (r or {}).get('n_spellings') or 0
+bad += [f'NOT A FIRST SPELLING {x} {v}: status {st(b.get(x))} -> {st(a.get(x))}, spellings {n(b.get(x))} -> {n(a.get(x))}' for x, v in exp.items() if v[0] == v[1] and
+        ((st(b.get(x)), st(a.get(x))) != v or (n(b.get(x)), n(a.get(x))) != (0, 1))]
 print(f'moves {len(mv)} expected {len(exp)}'); print(*bad, sep='\n')
 for x, v in sorted(mv.items()): print('MOVE', x, v[0], '->', v[1], (a.get(x) or {}).get('n_spellings'), (a.get(x) or {}).get('self_leaf'), sep='\t')
 g = [x for x in a if x in b and (a[x].get('n_spellings') or 0) > (b[x].get('n_spellings') or 0) and x not in exp]
