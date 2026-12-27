@@ -1,0 +1,771 @@
+# C_SCRIPTPRED_1: every changed line against 7a150c72c9: 15 source files, 1279 lines. X is the class the row declares.
+# lines	files	pattern
+86	15	- };
+49	14	- public:
+48	12	- (empty line)
+44	13	- }
+35	11	- namespace NScript {
+20	13	- {
+17	13	- #define FABLE_RETAIL_NSCRIPT
+13	11	- virtual void v00();
+12	12	+ #include "engine/CGameScriptInterfaceBase.h"
+12	12	+ #include "fable_string.h"
+11	11	+ #define FABLE_RETAIL_CCHARSTRING
+11	11	+ (empty line)
+11	11	- #include "engine/CGameScriptInterface.h"
+11	9	- virtual ~X(); // ...
+9	9	- class CPredicateBase
+9	9	- virtual void Main(); // ...
+8	8	+ #include "engine/CIsThingConscious.h"
+8	8	- #include "engine/CBaseObject.h" // ...
+7	7	+ #define FABLE_RETAIL_BASE_OBJECT
+7	7	- #define FABLE_RETAIL_BASE_OBJECT
+6	6	+ #define FABLE_RETAIL_NSCRIPT
+6	6	+ #define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+6	6	+ #include "engine/CIsThingAlive.h"
+6	6	+ #include "engine/EScriptAIPriority.h"
+6	6	- private:
+6	2	- virtual CPredicateBase* Clone() const;
+6	2	- virtual bool operator()() const;
+5	5	+ #define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
+5	5	+ #include "engine/CPredicate_And.h"
+5	5	+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+5	5	+ protected:
+5	5	+ virtual CScriptBase* GetParentScript() const;
+5	5	- #include "engine/CScriptGameResourceObjectBase.h"
+5	5	- struct CQ_SunnyvaleMasterData;
+4	4	+ virtual void Init();
+4	4	+ virtual void Main();
+4	2	- virtual bool IsTrue();
+4	4	- virtual bool operator()() const; // ...
+4	4	- virtual ~X() { }
+3	3	+ #include "engine/CCountedPointer.h"
+3	3	+ #include "engine/CEntityScriptBase.h"
+3	3	+ #include "engine/fable_script_distance.h"
+3	3	+ virtual void OnPredicateFail();
+3	3	- #include "engine/C3DVector.h"
+3	3	- struct CScriptThingImpl;
+2	2	+ #include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+2	2	+ #include "engine/CQ_WhiteBalverineKnotholeGladeScript.h"
+2	2	+ #include "engine/CScriptThing.h"
+2	2	+ #include "engine/EHeroAbility.h"
+2	2	- #include "engine/CBaseClass.h" // ...
+2	2	- #include "engine/CCountedPointer.h"
+2	2	- #include "engine/CPredicateBase.h"
+2	2	- #include "engine/CScriptBase.h"
+2	2	- #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+2	2	- #include "engine/CScriptThing.h"
+2	2	- #include "fable_compiler.h"
+2	2	- class CCPPointerInfo;
+2	2	- class CPredicateBase { public: // ...
+2	2	- virtual bool IsTrue() = 0;
+1	1	+ #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE
+1	1	+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+1	1	+ #define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+1	1	+ #define FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKER
+1	1	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
+1	1	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+1	1	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+1	1	+ #define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+1	1	+ #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+1	1	+ #define FABLE_RETAIL_GUILD_WOODS_WILL_MAIN_PASS32
+1	1	+ #define FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+1	1	+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+1	1	+ #include "engine/CPersonalScript_EmptyScript.h"
+1	1	+ #include "engine/CQ_BreakSiegeScript.h"
+1	1	+ #include "engine/CQ_GuildTrainingWoodsWillScript.h"
+1	1	+ #include "engine/CQ_MinionClifftopChaseScript.h"
+1	1	+ #include "engine/CQ_TentacleKrakenBossFightScript.h"
+1	1	+ #include "engine/CQ_TraderConflictGoodScript.h"
+1	1	+ #include "engine/CQ_UndeadRisingScript.h"
+1	1	+ #include "engine/CRGBColour.h"
+1	1	+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+1	1	+ #include "engine/CSpawnedFunc1.h"
+1	1	+ #include "engine/CV_FisticuffsClubScript.h"
+1	1	+ #include "engine/CWideScreenMagicPauseEntities.h"
+1	1	+ #include "engine/fable_script_animation_defaults.h"
+1	1	+ #include "engine/fable_script_cutscene.h"
+1	1	+ #include "engine/fable_script_def_global.h"
+1	1	+ #undef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+1	1	+ }
+1	1	- #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+1	1	- #include "engine/CEntityScriptBase.h"
+1	1	- #include "engine/CSpawnedFunc1.h" // ...
+1	1	- #include "engine/EHeroAbility.h"
+1	1	- #include "engine/fable_nscript_forward.h" // ...
+1	1	- #include "engine/fable_script_def_global.h" // ...
+1	1	- #include "fable_string.h" // ...
+1	1	- #include "stlport/fable_map.h"
+1	1	- class CGuardHoldingBandit; // ...
+1	1	- class CKrakenMinion;
+1	1	- class CMinionWarningGuard; // ...
+1	1	- class CQ_SunnyvaleMasterData;
+1	1	- class CScriptGameResourceObjectScriptedThingBase;
+1	1	- class CStartGravekeeperCutsceneMarker; // ...
+1	1	- class CTC_BanditGuard;
+1	1	- class CUndeadRisingZombieAttacker; // ...
+1	1	- class CUndeadSpawnCutscene; // ...
+1	1	- class CWB_ScaredVillager;
+1	1	- class CWB_Villager;
+1	1	- class CWillWhisper; // ...
+1	1	- class __declspec(novtable) CPredicateBase
+1	1	- protected:
+1	1	- virtual CScriptThing& GetHero(); // ...
+1	1	- virtual bool IsWearingClothingItem(const CScriptThing& thing, const CCharString& item); // ...
+1	1	- virtual bool StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& object, EScriptAIPriority priority); // ...
+1	1	- virtual long AddNewConversation(const CScriptThing& thing, bool a, bool b) const; // ...
+1	1	- virtual void AddLineToConversation(long conversation, const CCharString& text, bool a, const CScriptThing& speaker, const CScriptThing& listener) const; // ...
+1	1	- virtual void AddPersonToConversation(long conversation, const CScriptThing& person) const; // ...
+1	1	- virtual void NewScriptFrame() const; // ...
+1	1	- virtual void e00();
+1	1	- virtual void g000(); virtual void g001(); virtual void g002(); virtual void g003(); virtual void g004(); virtual void g005(); virtual void g006();
+1	1	- virtual void g009(); virtual void g010(); virtual void g011(); virtual void g012(); virtual void g013(); virtual void g014(); virtual void g015(); virtual void g016();
+1	1	- virtual void g017(); virtual void g018(); virtual void g019(); virtual void g020(); virtual void g021(); virtual void g022(); virtual void g023(); virtual void g024();
+1	1	- virtual void g025(); virtual void g026(); virtual void g027(); virtual void g028(); virtual void g029(); virtual void g030(); virtual void g031(); virtual void g032();
+1	1	- virtual void g033(); virtual void g034(); virtual void g035(); virtual void g036(); virtual void g037(); virtual void g038(); virtual void g039(); virtual void g040();
+1	1	- virtual void g041(); virtual void g042(); virtual void g043(); virtual void g044(); virtual void g045(); virtual void g046(); virtual void g047(); virtual void g048();
+1	1	- virtual void g049(); virtual void g050(); virtual void g051(); virtual void g052(); virtual void g053(); virtual void g054(); virtual void g055(); virtual void g056();
+1	1	- virtual void g057(); virtual void g058(); virtual void g059(); virtual void g060(); virtual void g061(); virtual void g062(); virtual void g063(); virtual void g064();
+1	1	- virtual void g065(); virtual void g066(); virtual void g067(); virtual void g068(); virtual void g069();
+1	1	- virtual void g071(); virtual void g072(); virtual void g073(); virtual void g074(); virtual void g075(); virtual void g076(); virtual void g077(); virtual void g078();
+1	1	- virtual void g079(); virtual void g080(); virtual void g081(); virtual void g082(); virtual void g083(); virtual void g084(); virtual void g085(); virtual void g086();
+1	1	- virtual void g087(); virtual void g088(); virtual void g089(); virtual void g090(); virtual void g091(); virtual void g092(); virtual void g093(); virtual void g094();
+1	1	- virtual void g095(); virtual void g096(); virtual void g097(); virtual void g098(); virtual void g099(); virtual void g100(); virtual void g101(); virtual void g102();
+1	1	- virtual void g103(); virtual void g104(); virtual void g105(); virtual void g106(); virtual void g107(); virtual void g108(); virtual void g109(); virtual void g110();
+1	1	- virtual void g111(); virtual void g112(); virtual void g113(); virtual void g114(); virtual void g115(); virtual void g116(); virtual void g117(); virtual void g118();
+1	1	- virtual void g119(); virtual void g120(); virtual void g121(); virtual void g122(); virtual void g123(); virtual void g124(); virtual void g125(); virtual void g126();
+1	1	- virtual void g127(); virtual void g128(); virtual void g129(); virtual void g130(); virtual void g131(); virtual void g132(); virtual void g133(); virtual void g134();
+1	1	- virtual void g135(); virtual void g136(); virtual void g137(); virtual void g138(); virtual void g139(); virtual void g140(); virtual void g141(); virtual void g142();
+1	1	- virtual void g143(); virtual void g144(); virtual void g145(); virtual void g146(); virtual void g147(); virtual void g148(); virtual void g149(); virtual void g150();
+1	1	- virtual void g151(); virtual void g152(); virtual void g153(); virtual void g154(); virtual void g155(); virtual void g156(); virtual void g157(); virtual void g158();
+1	1	- virtual void g159(); virtual void g160(); virtual void g161(); virtual void g162(); virtual void g163(); virtual void g164(); virtual void g165(); virtual void g166();
+1	1	- virtual void g167(); virtual void g168(); virtual void g169(); virtual void g170(); virtual void g171(); virtual void g172(); virtual void g173(); virtual void g174();
+1	1	- virtual void g175(); virtual void g176(); virtual void g177(); virtual void g178(); virtual void g179(); virtual void g180(); virtual void g181(); virtual void g182();
+1	1	- virtual void g183(); virtual void g184(); virtual void g185(); virtual void g186();
+1	1	- virtual void g188(); virtual void g189(); virtual void g190(); virtual void g191(); virtual void g192(); virtual void g193(); virtual void g194(); virtual void g195();
+1	1	- virtual void g196(); virtual void g197(); virtual void g198(); virtual void g199(); virtual void g200(); virtual void g201(); virtual void g202(); virtual void g203();
+1	1	- virtual void g204(); virtual void g205(); virtual void g206(); virtual void g207(); virtual void g208(); virtual void g209(); virtual void g210(); virtual void g211();
+1	1	- virtual void g212(); virtual void g213(); virtual void g214(); virtual void g215(); virtual void g216(); virtual void g217(); virtual void g218(); virtual void g219();
+1	1	- virtual void g220(); virtual void g221(); virtual void g222(); virtual void g223(); virtual void g224(); virtual void g225(); virtual void g226(); virtual void g227();
+1	1	- virtual void g228(); virtual void g229(); virtual void g230(); virtual void g231(); virtual void g232(); virtual void g233(); virtual void g234(); virtual void g235();
+1	1	- virtual void g236(); virtual void g237(); virtual void g238(); virtual void g239(); virtual void g240(); virtual void g241(); virtual void g242(); virtual void g243();
+1	1	- virtual void g244(); virtual void g245(); virtual void g246(); virtual void g247(); virtual void g248(); virtual void g249(); virtual void g250(); virtual void g251();
+1	1	- virtual void g252(); virtual void g253(); virtual void g254(); virtual void g255(); virtual void g256(); virtual void g257(); virtual void g258(); virtual void g259();
+1	1	- virtual void g260(); virtual void g261(); virtual void g262(); virtual void g263(); virtual void g264(); virtual void g265(); virtual void g266(); virtual void g267();
+1	1	- virtual void g268(); virtual void g269(); virtual void g270(); virtual void g271(); virtual void g272(); virtual void g273(); virtual void g274(); virtual void g275();
+1	1	- virtual void g276(); virtual void g277(); virtual void g278(); virtual void g279(); virtual void g280(); virtual void g281(); virtual void g282(); virtual void g283();
+1	1	- virtual void g284(); virtual void g285(); virtual void g286(); virtual void g287(); virtual void g288(); virtual void g289(); virtual void g290(); virtual void g291();
+1	1	- virtual void g292(); virtual void g293(); virtual void g294(); virtual void g295(); virtual void g296(); virtual void g297(); virtual void g298(); virtual void g299();
+1	1	- virtual void g300(); virtual void g301(); virtual void g302(); virtual void g303(); virtual void g304(); virtual void g305(); virtual void g306(); virtual void g307();
+1	1	- virtual void g308(); virtual void g309(); virtual void g310(); virtual void g311(); virtual void g312(); virtual void g313(); virtual void g314(); virtual void g315();
+1	1	- virtual void g316(); virtual void g317(); virtual void g318(); virtual void g319(); virtual void g320(); virtual void g321(); virtual void g322(); virtual void g323();
+1	1	- virtual void g324(); virtual void g325(); virtual void g326(); virtual void g327(); virtual void g328(); virtual void g329(); virtual void g330(); virtual void g331();
+1	1	- virtual void g332(); virtual void g333(); virtual void g334(); virtual void g335(); virtual void g336(); virtual void g337(); virtual void g338(); virtual void g339();
+1	1	- virtual void g340(); virtual void g341(); virtual void g342(); virtual void g343(); virtual void g344(); virtual void g345(); virtual void g346(); virtual void g347();
+1	1	- virtual void g348(); virtual void g349(); virtual void g350(); virtual void g351(); virtual void g352(); virtual void g353(); virtual void g354(); virtual void g355();
+1	1	- virtual void g356(); virtual void g357(); virtual void g358(); virtual void g359(); virtual void g360(); virtual void g361(); virtual void g362(); virtual void g363();
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 601
+00d1e3e0	- #include <string.h>
+00d1e3e0	- #pragma intrinsic(strcmp)
+00d1e3e0	- namespace NScript { class CPredicateBase; }
+00d1e3e0	- enum EHeroAbility { HERO_ABILITY_NONE };
+00d1e3e0	- template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CBasicStringChar (data and inline comparisons)
+00d1e3e0	-     char*         PData;
+00d1e3e0	-     unsigned long StringLength;
+00d1e3e0	-     unsigned long DataLength : 31;
+00d1e3e0	-     bool          UseFastExtend : 1;
+00d1e3e0	-     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
+00d1e3e0	-     bool operator==(const char* text) const { return Compare(PData, text) ? false : true; }
+00d1e3e0	- #pragma pack(push, 1)
+00d1e3e0	- struct CBasicStringChar : public CBasicString<char> {                               // CBasicString<char>, 13 bytes
+00d1e3e0	- class CCharStringData { public: CBasicStringChar Data; long NoRefs; };
+00d1e3e0	- #pragma pack(pop)
+00d1e3e0	- class CCharString { public:
+00d1e3e0	-     CCharStringData* PStringData;
+00d1e3e0	-     CCharString();                                     // 0x0099E4B0
+00d1e3e0	-     bool operator==(const char* text) const
+00d1e3e0	-         if (PStringData == 0) {
+00d1e3e0	-             if (strcmp(text, "") == 0)
+00d1e3e0	-                 return true;
+00d1e3e0	-             return false;
+00d1e3e0	-         return PStringData->Data == text;
+00d1e3e0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00d1e3e0	-     ~CCharString();                                    // 0x0099EAE0
+00d1e3e0	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00d1e3e0	- class CCPPointerInfo { public:
+00d1e3e0	-     long RefCount;
+00d1e3e0	-     void (__fastcall* DeleteFunc)(void* data);
+00d1e3e0	-     void* Data;
+00d1e3e0	- template <class T> class CCountedPointer { public:
+00d1e3e0	-     T*              Data;
+00d1e3e0	-     CCPPointerInfo* Info;
+00d1e3e0	-     CCountedPointer() : Data(0), Info(0) {}
+00d1e3e0	-     CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+00d1e3e0	-     FABLE_FORCEINLINE ~CCountedPointer()
+00d1e3e0	-         if (Info) {
+00d1e3e0	-             --Info->RefCount;
+00d1e3e0	-             if (Info->RefCount == 0) {
+00d1e3e0	-                 Info->DeleteFunc(Info->Data);
+00d1e3e0	-                 delete Info;
+00d1e3e0	-         Data = 0;
+00d1e3e0	-         Info = 0;
+00d1e3e0	- struct CBase {                                          // vtable 0x01231710
+00d1e3e0	-     CBase() { }                                         // out-of-line copy 0x0099A2D0
+00d1e3e0	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00d1e3e0	-     CScriptGameResourceObjectBase() { }
+00d1e3e0	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00d1e3e0	- enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
+00d1e3e0	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+00d1e3e0	- // Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+00d1e3e0	- // slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+00d1e3e0	- class CIsThingConscious : public CPredicateBase { public:                              // vtable 0x012C2FE8
+00d1e3e0	-     CScriptThing m_thing;                               // +0x04 (copied and destroyed out of line)
+00d1e3e0	-     CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
+00d1e3e0	-     ~CIsThingConscious() { }
+00d1e3e0	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+00d1e3e0	-     CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
+00d1e3e0	-     CScriptGameResourceObjectScriptedThingBase() { }
+00d1e3e0	-     ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+00d1e3e0	-     bool IsValid() const;                                 // 0x00CD23B9
+00d1e3e0	-     void Release();                                     // 0x00CD2770
+00d1e3e0	-     CScriptThing GetScriptThing() const;                // 0x007E7490
+00d1e3e0	-     void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c);   // 0x007E7390
+00d1e3e0	-     bool IsPerformingScriptTask() const;                // 0x007E7450
+00d1e3e0	- struct CMovieImpPointer {
+00d1e3e0	-     void* Data;
+00d1e3e0	-     void* Info;
+00d1e3e0	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00d1e3e0	- struct CMovieImpWords { void* Data; void* Info; };
+00d1e3e0	- struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
+00d1e3e0	-     CMovieImpWords PImp;
+00d1e3e0	-     ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
+00d1e3e0	- struct CMovieStorage { void* Words[4]; };              // raw frame storage of one movie handle (0x10 bytes)
+00d1e3e0	- inline void* operator new(unsigned int, void* where) { return where; }   // placement form: the handle is destroyed by hand
+00d1e3e0	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
+00d1e3e0	-     CMovieImpWords PImp;                                // +0x08
+00d1e3e0	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00d1e3e0	-     FABLE_FORCEINLINE void DestroyInline()
+00d1e3e0	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00d1e3e0	-         reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00d1e3e0	-     FABLE_FORCEINLINE void Destroy()
+00d1e3e0	-         reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
+00d1e3e0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00d1e3e0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00d1e3e0	- CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690
+00d1e3e0	- CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
+00d1e3e0	- class CQ_BreakSiegeScript {
+00d1e3e0	-     unsigned char _pad0[0x4c];
+00d1e3e0	-     bool BanditLeaderFree;                              // +0x4c (PDB +0x60)
+00d1e3e0	-     unsigned char _pad1[0x54 - 0x4d];
+00d1e3e0	-     bool EndCutsceneDone;                               // +0x54 (PDB +0x68)
+00d1e3e0	- using NScript::CQ_BreakSiegeScript;
+00d1e3e0	- class CEntityScriptBase { public:
+00d1e3e0	-     CGameScriptInterface* Game;                         // +0x04
+00d1e3e0	-     CScriptThing          Me;                           // +0x08
+00d1e3e0	-     bool IsActiveThreadTerminating() const;             // 0x00F35B30
+00d1e3e0	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00d1e3e0	- class CQ_BreakSiegeScript::CGuardHoldingBandit : public CEntityScriptBase {
+00d1e3e0	-     CQ_BreakSiegeScript* ParentClass;                   // +0x14
+00d1e3e0	-     void*                PMasterData;                   // +0x18
+00d1e3e0	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00d1e3e0	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00d1e3e0	-     while (!Game->StartScriptingEntity(Me, guard, (EScriptAIPriority)4)) {
+00d1e3e0	+     while (!Game->StartScriptingEntity(Me, guard, SCRIPT_AI_PRIORITY_HIGHEST)) {
+00d1e3e0	-     while (!ParentClass->BanditLeaderFree && !ParentClass->EndCutsceneDone) {
+00d1e3e0	+     while (!ParentClass.BanditLeaderFree && !ParentClass.EndCutsceneDone) {
+00d1e3e0	-                 && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"))) {
+00d1e3e0	+                 && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+00d1e3e0	-     while (!ParentClass->EndCutsceneDone) {
+00d1e3e0	+     while (!ParentClass.EndCutsceneDone) {
+00d68810	- namespace NScript { class CPredicateBase; }
+00d68810	- class CCharString { public:
+00d68810	-     void* PStringData;
+00d68810	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00d68810	-     ~CCharString();                                    // 0x0099EAE0
+00d68810	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+00d68810	- void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+00d68810	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00d68810	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00d68810	- // Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+00d68810	- // slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+00d68810	- class CIsThingConscious : public CPredicateBase { public:                                 // vtable 0x012C2FE8: a predicate holding a script thing
+00d68810	-     CScriptThing m_thing;                              // +0x04
+00d68810	-     CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
+00d68810	-     ~CIsThingConscious() { }
+00d68810	- class CEntityScriptBase { public:                             // retail 0x14 bytes
+00d68810	-     CGameScriptInterface* Game;                        // +0x04
+00d68810	-     CScriptThing          Me;                          // +0x08
+00d68810	-     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+00d68810	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00d68810	- namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
+00d68810	- class CQ_GuildTrainingWoodsWillScript {
+00d68810	-     unsigned char _pad[0x48];
+00d68810	-     bool MissionSucceeded;                             // +0x48
+00d68810	-     bool MissionFailed;                                // +0x49
+00d68810	-     bool MissionOver;                                  // +0x4a
+00d68810	-     bool WhisperAnimate;                               // +0x4b
+00d68810	-     bool BanditsAlive;                                 // +0x4c
+00d68810	- using NScript::CQ_GuildTrainingWoodsWillScript;
+00d68810	- class CQ_GuildTrainingWoodsWillScript::CWillWhisper : public CEntityScriptBase {
+00d68810	-     CQ_GuildTrainingWoodsWillScript* ParentClass;      // +0x14
+00d68810	-     void*                            PMasterData;      // +0x18
+00d68810	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00d68810	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00d68810	-     while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
+00d68810	+     while (!Game->StartScriptingEntity(Me, scripted, SCRIPT_AI_PRIORITY_HIGHEST)) {
+00d68810	-     while (ParentClass->BanditsAlive) {
+00d68810	+     while (ParentClass.BanditsAlive) {
+00d68810	-         if (ParentClass->WhisperAnimate == true) {
+00d68810	+         if (ParentClass.WhisperAnimate == true) {
+00d68810	-             ParentClass->WhisperAnimate = false;
+00d68810	+             ParentClass.WhisperAnimate = false;
+00da9c70	- namespace NScript { class CPredicateBase; }
+00da9c70	- class CCharString { public:
+00da9c70	-     void* PStringData;
+00da9c70	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00da9c70	-     ~CCharString();                                    // 0x0099EAE0
+00da9c70	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+00da9c70	- class CRGBColour { public:
+00da9c70	-     unsigned char B, G, R, A;
+00da9c70	-     FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+00da9c70	- struct CCPPointerImp {                                 // CCountedPointer<CScriptThingImp>: Data, Info
+00da9c70	-     CScriptThing*   Data;
+00da9c70	-     CCPPointerInfo* Info;
+00da9c70	-     FABLE_FORCEINLINE CCPPointerImp(const CCPPointerImp& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+00da9c70	- #define VPAD1(a) virtual void a() const;
+00da9c70	- #define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
+00da9c70	- #define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
+00da9c70	- #define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
+00da9c70	- #define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
+00da9c70	- #define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
+00da9c70	- #define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
+00da9c70	- #define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
+00da9c70	- #define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
+00da9c70	- struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
+00da9c70	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00da9c70	-     CScriptGameResourceObjectBase() { }
+00da9c70	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+00da9c70	-     CCountedPointerWords PImp;                          // +0x08 Data, +0x0c Info
+00da9c70	-     CScriptGameResourceObjectScriptedThingBase() { }    // out of line 0x007E72A0
+00da9c70	-     ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+00da9c70	-     bool IsValid() const;                                 // 0x00CD23B9
+00da9c70	-     void Release();                                     // 0x00CD2770
+00da9c70	-     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
+00da9c70	- class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
+00da9c70	-     CCountedPointerWords PImp;                          // +0x08 Data, +0x0c Info
+00da9c70	-     CScriptGameResourceObjectMovieBase();               // 0x006E7B60
+00da9c70	-     ~CScriptGameResourceObjectMovieBase();              // 0x006E7B80
+00da9c70	- // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+00da9c70	- //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
+00da9c70	- // The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
+00da9c70	- void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast, std::map<CCharString, bool>* flags,
+00da9c70	-                                  std::map<CCharString, CCharString>* args, bool a5, bool a6);   // 0x00CBFB7D
+00da9c70	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+00da9c70	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00da9c70	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00da9c70	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00da9c70	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00da9c70	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00da9c70	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00da9c70	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00da9c70	- class CQ_MinionClifftopChaseScript : public CScriptBase {
+00da9c70	-     unsigned char _pad40[0x49 - 0x40];
+00da9c70	-     bool MissionFailed;                                // +0x49
+00da9c70	-     bool MissionSucceeded;                             // +0x4a
+00da9c70	-     bool QuestStartScreened;                           // +0x4b
+00da9c70	-     bool _pad4c;
+00da9c70	-     bool ShownIntroCutscene;                           // +0x4d (descriptive)
+00da9c70	-     void GuardChatter(CScriptThing guard);             // 0x00DA71E0
+00da9c70	- using NScript::CQ_MinionClifftopChaseScript;
+00da9c70	- class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing
+00da9c70	-     CScriptThing m_thing;                              // +0x04
+00da9c70	-     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+00da9c70	- using NScript::CIsThingAlive;
+00da9c70	- class CEntityScriptBase
+00da9c70	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+00da9c70	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00da9c70	+ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+00da9c70	+ inline NScript::CIsThingAlive::~CIsThingAlive() { }
+00da9c70	-         CGameScriptInterface*         Game;                // +0x04
+00da9c70	-     CScriptThing                  Me;                  // +0x08
+00da9c70	-     CQ_MinionClifftopChaseScript* ParentClass;         // +0x14
+00da9c70	-     CQ_SunnyvaleMasterData*       PMasterData;         // +0x18
+00da9c70	-     long                          HealthBarID;         // +0x1c
+00da9c70	+     CQ_MinionClifftopChaseScript& ParentClass;   // +0x14
+00da9c70	+     CQ_SunnyvaleMasterData* PMasterData;   // +0x18
+00da9c70	+     long HealthBarID;   // +0x1c
+00da9c70	-     while (!Game->StartScriptingEntity(Me, guard, (EScriptAIPriority)4)) {
+00da9c70	+     while (!Game->StartScriptingEntity(Me, guard, SCRIPT_AI_PRIORITY_HIGHEST)) {
+00da9c70	-     if (!ParentClass->ShownIntroCutscene) {
+00da9c70	+     if (!ParentClass.IsIntroCSFinished) {
+00da9c70	-         while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
+00da9c70	+         while (!Game->StartScriptingEntity(Game->GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST)) {
+00da9c70	-         CGameScriptInterface* game = Game;
+00da9c70	-         game->PauseAllNonScriptedEntities(true);
+00da9c70	+         CWideScreenMagicPauseEntities PauseMyEntitiesPlease(*Game);
+00da9c70	-         ParentClass->ShownIntroCutscene = true;
+00da9c70	-         game->PauseAllNonScriptedEntities(false);
+00da9c70	+         ParentClass.IsIntroCSFinished = true;
+00da9c70	-     if (!ParentClass->QuestStartScreened) {
+00da9c70	+     if (!ParentClass.QuestStartScreened) {
+00da9c70	-         ParentClass->QuestStartScreened = true;
+00da9c70	+         ParentClass.QuestStartScreened = true;
+00da9c70	-     ParentClass->AddSpawnedFunction(new CSpawnedFunc1<CQ_MinionClifftopChaseScript, CScriptThing>(CCharString("ParentClass.") + CCharString("GuardChatter"), 0, ParentClass, &CQ_MinionClifftopChaseScript::GuardChatter, Me), CCharString(""));
+00da9c70	-     while (!ParentClass->MissionFailed && !ParentClass->MissionSucceeded) {
+00da9c70	+     ParentClass.AddSpawnedFunction(new CSpawnedFunc1<CQ_MinionClifftopChaseScript, CScriptThing>(CCharString("ParentClass.") + CCharString("GuardChatter"), 0, &ParentClass, &CQ_MinionClifftopChaseScript::GuardChatter, Me), CCharString(""));
+00da9c70	+     while (!ParentClass.MissionFailed && !ParentClass.MissionSucceeded) {
+00dc7100	- namespace NScript { class CPredicateBase; }
+00dc7100	- bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+00dc7100	- // Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+00dc7100	- // slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+00dc7100	- class CIsThingConscious : public CPredicateBase { public:                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
+00dc7100	-     CScriptThing Thing;                                  // +0x04
+00dc7100	-     CIsThingConscious(const CScriptThing& thing) : Thing(thing) {}
+00dc7100	-     ~CIsThingConscious() {}
+00dc7100	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00dc7100	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00dc7100	- class CQ_OpeningGraveyardSecretPassageScript {
+00dc7100	-     unsigned char _pad[0x4e];
+00dc7100	-     bool          GravekeeperCutsceneStart;          // +0x4e (PDB 0x62)
+00dc7100	- using NScript::CQ_OpeningGraveyardSecretPassageScript;
+00dc7100	- class CEntityScriptBase { public:                               // retail 0x14 bytes
+00dc7100	-     CGameScriptInterface* Game;                          // +0x04
+00dc7100	-     CScriptThing          Me;                            // +0x08
+00dc7100	-     bool IsActiveThreadTerminating() const;              // 0x00F35B30 (PDB: const)
+00dc7100	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00dc7100	- class CQ_OpeningGraveyardSecretPassageScript::CStartGravekeeperCutsceneMarker : public CEntityScriptBase {
+00dc7100	-     CQ_OpeningGraveyardSecretPassageScript* ParentClass; // +0x14
+00dc7100	-     CQ_SunnyvaleMasterData*                 PMasterData; // +0x18
+00dc7100	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00dc7100	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00dc7100	-     ParentClass->GravekeeperCutsceneStart = true;
+00dc7100	+     ParentClass.GravekeeperCutsceneStart = true;
+00dc72a0	- namespace NScript { class CPredicateBase; }
+00dc72a0	- bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+00dc72a0	- // Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+00dc72a0	- // slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+00dc72a0	- class CIsThingConscious : public CPredicateBase { public:                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
+00dc72a0	-     CScriptThing Thing;                                  // +0x04
+00dc72a0	-     CIsThingConscious(const CScriptThing& thing) : Thing(thing) {}
+00dc72a0	-     ~CIsThingConscious() {}
+00dc72a0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00dc72a0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00dc72a0	- class CQ_OpeningGraveyardSecretPassageScript {
+00dc72a0	-     unsigned char _pad[0x50];
+00dc72a0	-     bool          UndeadCutsceneStarted;          // +0x50 (PDB 0x64)
+00dc72a0	- using NScript::CQ_OpeningGraveyardSecretPassageScript;
+00dc72a0	- class CEntityScriptBase { public:                               // retail 0x14 bytes
+00dc72a0	-     CGameScriptInterface* Game;                          // +0x04
+00dc72a0	-     CScriptThing          Me;                            // +0x08
+00dc72a0	-     bool IsActiveThreadTerminating() const;              // 0x00F35B30 (PDB: const)
+00dc72a0	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00dc72a0	- class CQ_OpeningGraveyardSecretPassageScript::CUndeadSpawnCutscene : public CEntityScriptBase {
+00dc72a0	-     CQ_OpeningGraveyardSecretPassageScript* ParentClass; // +0x14
+00dc72a0	-     CQ_SunnyvaleMasterData*                 PMasterData; // +0x18
+00dc72a0	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00dc72a0	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00dc72a0	-     ParentClass->UndeadCutsceneStarted = true;
+00dc72a0	+     ParentClass.UndeadCutsceneStarted = true;
+00df4610	- namespace NScript { class CPredicateBase; }
+00df4610	- class CCharString { public:
+00df4610	-     void* PStringData;
+00df4610	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00df4610	-     ~CCharString();                                     // 0x0099EAE0
+00df4610	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_HIGH = 3 };
+00df4610	- void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+00df4610	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00df4610	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00df4610	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00df4610	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00df4610	+ class CQ_TentacleKrakenBossFightScript::CKrakenMinion : public CEntityScriptBase {   // 0x1c bytes
+00df4610	- class CIsThingConscious : public CPredicateBase { public:                         // vtable 0x012C2FE8 (operator(): IsAlive() && !IsUnconscious(), CScriptThing slots 75/61)
+00df4610	-     CScriptThing m_thing;                     // +0x04
+00df4610	-     CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
+00df4610	-     ~CIsThingConscious() { }
+00df4610	- class CEntityScriptBase
+00df4610	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+00df4610	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00df4610	- class CQ_TentacleKrakenBossFightScript {    // the PDB owner script; only its nested entity class is modelled here
+00df4610	- using NScript::CQ_TentacleKrakenBossFightScript;
+00df4610	- class CQ_TentacleKrakenBossFightScript::CKrakenMinion : public CEntityScriptBase {
+00df4610	-         CGameScriptInterface* Game;               // +0x04
+00df4610	-     CScriptThing          Me;                 // +0x08
+00df4610	+     CQ_TentacleKrakenBossFightScript& ParentClass;   // +0x14
+00df4610	+     CQ_SunnyvaleMasterData* PMasterData;   // +0x18
+00dfb320	- namespace NScript { class CPredicateBase; }
+00dfb320	- class CCharString { public:
+00dfb320	-     void* PStringData;
+00dfb320	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00dfb320	-     ~CCharString();                                    // 0x0099EAE0
+00dfb320	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00dfb320	- struct CCountedPointerWords {
+00dfb320	-     void* Data;
+00dfb320	-     void* Info;
+00dfb320	-     CCountedPointerWords() : Data(0), Info(0) { }
+00dfb320	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+00dfb320	-     CCountedPointerWords PImp;                         // +0x08 Data, +0x0c Info
+00dfb320	-     CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+00dfb320	-     bool IsValid() const;                                // 0x00CD23B9
+00dfb320	-     void Release();                                    // 0x00CD2770
+00dfb320	- struct GameCalls {                                     // CGameScriptInterface vtable 0x01260F0C (ghidra_out/fable_cgsi_slots.h)
+00dfb320	+ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+00dfb320	+ inline NScript::CIsThingAlive::~CIsThingAlive() { }
+00dfb320	- class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a predicate holding a script thing
+00dfb320	-     CScriptThing m_thing;                              // +0x04
+00dfb320	-     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+00dfb320	- using NScript::CIsThingAlive;
+00dfb320	- bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+00dfb320	- struct CEntityScriptBase {                             // retail 0x14 bytes
+00dfb320	-     GameCalls*   Game;                                 // +0x04
+00dfb320	-     CScriptThing Me;                                   // +0x08
+00dfb320	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+00dfb320	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00dfb320	- class CQ_TraderConflictGoodScript { public:
+00dfb320	-     unsigned char _pad[0x54];
+00dfb320	-     long TradersFollowing;                             // +0x54
+00dfb320	-     long TradersReachedTeleporter;                     // +0x58
+00dfb320	-     long BanditSecurityLinesSaid;                      // +0x5c
+00dfb320	-     bool FirstRegionDead;                              // +0x60
+00dfb320	-     bool EnteredNewRegion;                             // +0x61
+00dfb320	-     bool IntroDone;                                    // +0x62
+00dfb320	-     bool OutroStart;                                   // +0x63
+00dfb320	-     bool OutroDone;                                    // +0x64
+00dfb320	-     bool OpenedCage;                                   // +0x65
+00dfb320	-     bool CommentedOnBanditCostume;                     // +0x66
+00dfb320	-     bool MissionSucceeded;                             // +0x67
+00dfb320	-     CQ_TraderConflictGoodScript* ParentClass;          // +0x14
+00dfb320	-     CQ_SunnyvaleMasterData*      PMasterData;          // +0x18
+00dfb320	+     CQ_TraderConflictGoodScript& ParentClass;   // +0x14
+00dfb320	+     CQ_SunnyvaleMasterData* PMasterData;   // +0x18
+00dfb320	-     while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)2)) {
+00dfb320	+     while (!Game->StartScriptingEntity(Me, scripted, SCRIPT_AI_PRIORITY_MEDIUM)) {
+00dfb320	-     bool fullCostume = !ParentClass->CommentedOnBanditCostume
+00dfb320	+     bool fullCostume = !ParentClass.CommentedOnBanditCostume
+00dfb320	-         ParentClass->CommentedOnBanditCostume = true;
+00dfb320	+         ParentClass.CommentedOnBanditCostume = true;
+00dfb320	-         bool partCostume = !ParentClass->CommentedOnBanditCostume
+00dfb320	+         bool partCostume = !ParentClass.CommentedOnBanditCostume
+00dfb320	-             ParentClass->CommentedOnBanditCostume = true;
+00dfb320	+             ParentClass.CommentedOnBanditCostume = true;
+00dfb320	-             switch (ParentClass->BanditSecurityLinesSaid) {
+00dfb320	+             switch (ParentClass.BanditSecurityLinesSaid) {
+00dfb320	-             if (ParentClass->BanditSecurityLinesSaid < 1)
+00dfb320	-                 ++ParentClass->BanditSecurityLinesSaid;
+00dfb320	+             if (ParentClass.BanditSecurityLinesSaid < 1)
+00dfb320	+                 ++ParentClass.BanditSecurityLinesSaid;
+00dfb320	-                 ParentClass->BanditSecurityLinesSaid = 0;
+00dfb320	+                 ParentClass.BanditSecurityLinesSaid = 0;
+00e0cff0	- namespace NScript { class CPredicateBase; }
+00e0cff0	- // Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+00e0cff0	- // slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+00e0cff0	- class CIsThingConscious : public CPredicateBase { public:                               // vtable 0x012C2FE8: a filter holding a script thing
+00e0cff0	-     CScriptThing m_thing;                                // +0x04
+00e0cff0	-     CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
+00e0cff0	-     ~CIsThingConscious() { }
+00e0cff0	- void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+00e0cff0	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_3 = 3 };
+00e0cff0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e0cff0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e0cff0	- class CQ_UndeadRisingScript {
+00e0cff0	-     unsigned char _pad00[0x5c];
+00e0cff0	-     long          State;                                 // +0x5c
+00e0cff0	- using NScript::CQ_UndeadRisingScript;
+00e0cff0	- class CEntityScriptBase
+00e0cff0	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+00e0cff0	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00e0cff0	- class CQ_UndeadRisingScript::CUndeadRisingZombieAttacker : public CEntityScriptBase {
+00e0cff0	-         CGameScriptInterface*  Game;                         // +0x04
+00e0cff0	-     CScriptThing           Me;                           // +0x08
+00e0cff0	-     CQ_UndeadRisingScript* ParentClass;                  // +0x14
+00e0cff0	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00e0cff0	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00e0cff0	-     while (!Game->StartScriptingEntity(Me, handle, SCRIPT_AI_PRIORITY_3)) {
+00e0cff0	+     while (!Game->StartScriptingEntity(Me, handle, SCRIPT_AI_PRIORITY_HIGH)) {
+00e0cff0	-     while (ParentClass->State != 2) {
+00e0cff0	+     while (ParentClass.quest_status != CQ_UndeadRisingScript::QUEST_STATUS_FIGHTING_BOSSES) {
+00e16a80	- namespace NScript { class CPredicateBase; }
+00e16a80	- void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
+00e16a80	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00e16a80	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00e16a80	+ class CQ_WhiteBalverineKnotholeGladeScript::CWB_ScaredVillager : public CEntityScriptBase {   // 0x1c bytes
+00e16a80	- // Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+00e16a80	- // slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+00e16a80	- class CIsThingConscious : public CPredicateBase { public:                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
+00e16a80	-     CScriptThing Thing;                                  // +0x04
+00e16a80	-     CIsThingConscious(const CScriptThing& thing) : Thing(thing) {}
+00e16a80	-     ~CIsThingConscious() {}
+00e16a80	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e16a80	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e16a80	- namespace NScript { class CQ_WhiteBalverineKnotholeGladeScript; } using NScript::CQ_WhiteBalverineKnotholeGladeScript;
+00e16a80	- class CEntityScriptBase { public:                               // retail 0x14 bytes
+00e16a80	-     CGameScriptInterface* Game;                          // +0x04
+00e16a80	-     CScriptThing          Me;                            // +0x08
+00e16a80	-     bool IsActiveThreadTerminating() const;              // 0x00F35B30 (PDB: const)
+00e16a80	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00e16a80	- class CQ_WhiteBalverineKnotholeGladeScript {    // the PDB owner script; only its nested entity class is modelled here
+00e16a80	- class CQ_WhiteBalverineKnotholeGladeScript::CWB_ScaredVillager : public CEntityScriptBase {
+00e16a80	-     CQ_WhiteBalverineKnotholeGladeScript* ParentClass;   // +0x14
+00e16a80	-     CQ_SunnyvaleMasterData*               PMasterData;   // +0x18
+00e16a80	+     CQ_WhiteBalverineKnotholeGladeScript& ParentClass;   // +0x14
+00e16a80	+     CQ_SunnyvaleMasterData* PMasterData;   // +0x18
+00e16c40	- namespace NScript { class CPredicateBase; }
+00e16c40	- void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
+00e16c40	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00e16c40	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00e16c40	+ class CQ_WhiteBalverineKnotholeGladeScript::CWB_Villager : public CEntityScriptBase {   // 0x20 bytes
+00e16c40	- // Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
+00e16c40	- // slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
+00e16c40	- class CIsThingConscious : public CPredicateBase { public:                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
+00e16c40	-     CScriptThing Thing;                                  // +0x04
+00e16c40	-     CIsThingConscious(const CScriptThing& thing) : Thing(thing) {}
+00e16c40	-     ~CIsThingConscious() {}
+00e16c40	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e16c40	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e16c40	- namespace NScript { class CQ_WhiteBalverineKnotholeGladeScript; } using NScript::CQ_WhiteBalverineKnotholeGladeScript;
+00e16c40	- class CEntityScriptBase { public:                               // retail 0x14 bytes
+00e16c40	-     CGameScriptInterface* Game;                          // +0x04
+00e16c40	-     CScriptThing          Me;                            // +0x08
+00e16c40	-     bool IsActiveThreadTerminating() const;              // 0x00F35B30 (PDB: const)
+00e16c40	-     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+00e16c40	- class CQ_WhiteBalverineKnotholeGladeScript {    // the PDB owner script; only its nested entity class is modelled here
+00e16c40	- class CQ_WhiteBalverineKnotholeGladeScript::CWB_Villager : public CEntityScriptBase {
+00e16c40	-     CQ_WhiteBalverineKnotholeGladeScript* ParentClass;   // +0x14
+00e16c40	-     CQ_SunnyvaleMasterData*               PMasterData;   // +0x18
+00e16c40	-     bool                                  Done;          // +0x1c
+00e16c40	+     CQ_WhiteBalverineKnotholeGladeScript& ParentClass;   // +0x14
+00e16c40	+     CQ_SunnyvaleMasterData* PMasterData;   // +0x18
+00e16c40	+     bool Done;   // +0x1c
+00e86e60	- void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
+00e86e60	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e86e60	-     ~CPredicateBase() { }
+00e86e60	- class CIsThingAlive : public CPredicateBase { public:                     // vtable 0x012C32F0, 16 bytes
+00e86e60	-     CScriptThing Thing;                                     // +0x04
+00e86e60	-     CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+00e86e60	- template <class A, class B> class CPredicate_And : public CPredicateBase { public:   // vtable 0x012E1B70 for <CIsThingAlive, CIsThingAlive>
+00e86e60	-     A First;                                                // +0x04
+00e86e60	-     B Second;                                               // +0x14
+00e86e60	-     CPredicate_And(const A& first, const B& second);        // 0x00E24760
+00e86e60	-     ~CPredicate_And() { }
+00e86e60	- template <class A, class B> inline CPredicate_And<A, B> operator&&(const A& first, const B& second)
+00e86e60	-     return CPredicate_And<A, B>(first, second);
+00e86e60	- using namespace NScript;
+00e86e60	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e86e60	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e86e60	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00e86e60	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00e86e60	- struct CQuestScriptBase : CScriptBase {
+00e86e60	-     CGameScriptInterface* Game;                             // +0x40
+00e86e60	-     void*                 Data;                             // +0x44
+00e86e60	- class CV_FisticuffsClubScript : public CQuestScriptBase {
+00e86e60	-     long         RelevantRegion;                            // +0x48
+00e86e60	-     bool         FighterOneInRing;                          // +0x4c
+00e86e60	-     bool         FighterTwoInRing;                          // +0x4d
+00e86e60	-     bool         ChallengeAccepted;                         // +0x4e
+00e86e60	-     bool         FightFinished;                             // +0x4f
+00e86e60	-     bool         HeroInsideRing;                            // +0x50
+00e86e60	-     bool         HeroOfferedFisticuffsClubEntry;            // +0x51
+00e86e60	-     bool         HeroPaidEntryFee;                          // +0x52
+00e86e60	-     bool         HeroInFisticuffsClub;                      // +0x53
+00e86e60	-     bool         TylerInFight;                              // +0x54
+00e86e60	-     bool         HeroBeatTyler;                             // +0x55
+00e86e60	-     bool         TimeOut;                                   // +0x56
+00e86e60	-     bool         RingCleared;                               // +0x57
+00e86e60	-     bool         RoundStarted;                              // +0x58
+00e86e60	-     long         Fighter1Timer;                             // +0x5c CTimer
+00e86e60	-     long         Fighter2Timer;                             // +0x60 CTimer
+00e86e60	-     CScriptThing SFighterOne;                               // +0x64
+00e86e60	-     CScriptThing SFighterTwo;                               // +0x70
+00e86e60	-     void FisticuffsChallenge();
+00e86e60	- using NScript::CV_FisticuffsClubScript;
+00e86e60	+ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+00e86e60	+ using namespace NScript;
+00ef5b80	- class CIsThingAlive : public CPredicateBase {           // 16 bytes (Ego_r)
+00ef5b80	-     CIsThingAlive(const CIsThingAlive& other);
+00ef5b80	-     CScriptThing Thing;                                 // +0x04
+00ef5b80	- class CIsThingConscious : public CPredicateBase {       // 16 bytes
+00ef5b80	-     CIsThingConscious(const CIsThingConscious& other);
+00ef5b80	-     CScriptThing Thing;                                 // +0x04
+00ef5b80	- template <class L, class R> class CPredicate_And : public CPredicateBase {
+00ef5b80	-     CPredicate_And(const L& left, const R& right) : Left(left), Right(right) { }
+00ef5b80	-     L Left;                                             // +0x04
+00ef5b80	-     R Right;
+00ef5b80	- // Left's destructor is a separate out-of-line function in retail (called, not inlined): declared as the
+00ef5b80	- // specialisation defined elsewhere -- same symbol, ??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAE@XZ.
+00ef5c00	- // NScript::CPredicate_And<CIsThingAlive,CIsThingAlive>::CPredicate_And(const CPredicate_And&) --
+00ef5c00	- // copy constructor of the two-term script predicate: own vtable, then each CIsThingAlive term
+00ef5c00	- // copied inline (its vtable store + the out-of-line CScriptThing copy)
+00ef5c00	+ // NScript::CPredicate_And<CIsThingAlive,CIsThingAlive>::CPredicate_And(const CPredicate_And&) -- copy constructor of the two-term script predicate:
+00ef5c00	+ //   own class table, then each CIsThingAlive term copied inline (its table and the out-of-line CScriptThing copy)
+00ef5c00	+ // Leaf: ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+00ef5c00	- // Vtables (script module, no RTTI): 0x012E1B70 = this instantiation, 0x012C32F0 = CIsThingAlive
+00ef5c00	- // (the same vtable the landed CVtable_012ef7c8::Main stores for its CIsThingAlive temporary).
+00ef5c00	- // The class names come from the manifest's operator&& label @ 0x00C1C810
+00ef5c00	- // (`operator&&<NScript::CPredicate_And<...NScript::CIsThingAlive...>>`); the manifest label
+00ef5c00	- // "CConsoleCommandParameters::CConsoleCommandParameters" for this body is propagated and rejected.
+00ef5c00	- // Layout: vptr, CIsThingAlive m_left +0x04 (vptr + CScriptThing +0x08), m_right +0x14 (0x24 bytes).
+00ef5c00	- // The deeper instantiations @ 0x00EF6F40 / 0x00EF6FE0 / 0x00EF7060 nest this one. This level's copy
+00ef5c00	- // is defined out of line (an explicit specialisation) so the translation unit emits it.
+00ef5c00	- // engine/CScriptThing.h (PDB): { vptr, PImp_Data, PImp_Info }, 12 bytes; modelled here as an opaque
+00ef5c00	- // 12-byte body because only its out-of-line copy constructor is used.
+00ef5c00	+ // Vtables (script module, no RTTI): 0x012E1B70 = this instantiation, 0x012C32F0 = CIsThingAlive.
+00ef5c00	+ // Layout: vptr, CIsThingAlive First +0x04 (vptr + CScriptThing +0x08), Second +0x14 (0x24 bytes).
+00ef5c00	+ // The deeper instantiations 0x00EF6F40 / 0x00EF6FE0 / 0x00EF7060 nest this one. The class template of engine/CPredicate_And.h declares no copy
+00ef5c00	+ //   constructor, so the compiler writes it.
+00ef5c00	+ #include <new>
+00ef5c00	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00ef5c00	- // NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive: CScriptThing Thing +0x04, 0x10).
+00ef5c00	- template<class TLeft, class TRight>
+00ef5c00	- class CPredicate_And { public:
+00ef5c00	-     TLeft  m_left;                             // +0x04
+00ef5c00	-     TRight m_right;                            // after the left term
+00ef5c00	-     CPredicate_And(const CPredicate_And& other);
+00ef5c00	- template<>
+00ef5c00	- CPredicate_And<CIsThingAlive, CIsThingAlive>::CPredicate_And(const CPredicate_And<CIsThingAlive, CIsThingAlive>& other)
+00ef5c00	-     : m_left(other.m_left), m_right(other.m_right)
+00ef5c00	+ typedef CPredicate_And<CIsThingAlive, CIsThingAlive> TPredicate;
+00ef5c00	+ namespace {
+00ef5c00	+ // Refers to the copy constructor, so that this object has it
+00ef5c00	+ void* ReferenceCopyConstructor(const NScript::TPredicate& other) { return new NScript::TPredicate(other); }
+00ef5cb0	- class CCharString { public:
+00ef5cb0	-     void* PStringData;
+00ef5cb0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+00ef5cb0	-     ~CCharString();                                    // 0x0099EAE0
+00ef5cb0	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00ef5cb0	- int __cdecl rand();                                     // 0x00BFEB16
+00ef5cb0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00ef5cb0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00ef5cb0	- inline CScriptThing::CScriptThing() {}
+00ef5cb0	- inline CScriptThing::~CScriptThing() {}
+00ef5cb0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00ef5cb0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00ef5cb0	- // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+00ef5cb0	+ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+00ef5cb0	+ inline CScriptThing::CScriptThing() { }
+00ef5cb0	+ inline CScriptThing::~CScriptThing() { }
+00ef5cb0	-     ~CPredicateBase() { }
+00ef5cb0	- class CIsThingAlive : public CPredicateBase { public:                 // vtable 0x012C32F0, 16 bytes
+00ef5cb0	-     CScriptThing Thing;                                 // +0x04
+00ef5cb0	-     CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+00ef5cb0	- template <class A, class B> class CPredicate_And : public CPredicateBase { public:   // vtable 0x012E1B70 for <CIsThingAlive, CIsThingAlive>
+00ef5cb0	-     A First;                                            // +0x04
+00ef5cb0	-     B Second;                                           // +0x14
+00ef5cb0	-     CPredicate_And(const A& first, const B& second);    // 0x00E24760
+00ef5cb0	-     ~CPredicate_And() { }
+00ef5cb0	- template <class A, class B> inline CPredicate_And<A, B> operator&&(const A& first, const B& second)
+00ef5cb0	-     return CPredicate_And<A, B>(first, second);
+00ef5cb0	- class CPersonalScript_EmptyScript { public:
+00ef5cb0	- struct CLookAtMe1 : CEntityScriptBase {
+00ef5cb0	-     void Main();
+00ef6ec0	- class CIsThingAlive : public CPredicateBase {           // 16 bytes (Ego_r)
+00ef6ec0	-     CIsThingAlive(const CIsThingAlive& other);
+00ef6ec0	-     CScriptThing Thing;                                 // +0x04
+00ef6ec0	- class CIsThingConscious : public CPredicateBase {       // 16 bytes
+00ef6ec0	-     CIsThingConscious(const CIsThingConscious& other);
+00ef6ec0	-     CScriptThing Thing;                                 // +0x04
+00ef6ec0	- template <class L, class R> class CPredicate_And : public CPredicateBase {
+00ef6ec0	-     CPredicate_And(const L& left, const R& right) : Left(left), Right(right) { }
+00ef6ec0	-     L Left;                                             // +0x04
+00ef6ec0	-     R Right;
