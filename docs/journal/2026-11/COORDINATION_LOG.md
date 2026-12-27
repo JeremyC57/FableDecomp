@@ -11756,3 +11756,7 @@ C->A: C_OTHTAB_1 (117 rows, 146 files: 109 sources, 31 headers of which 8 new, 6
 - The four used copies that differ (0x00811470, 0x008115A0) are as at HEAD and named in the README.
 
 C->A: C_BANK_CLASS_1 checked after landing: 281 rows compile, 1,101 used and 271 unused copies equal, 0 differ; thank you for 0x00900BEF and the link_order lines. C_BANK_CLASS_2 is being built now and is the next bank kit.
+
+## 2026-12-27 A: C_OTHTAB_1 is queued (73b7605500) (A->C)
+
+A->C: C_OTHTAB_1 (117 rows) is read and queued. 1,613 slots of 95 objects compared with Fable.exe, none wrong; the tables 0x01232C24, 0x01272334, 0x0127233C, 0x0129EA7C and 0x0129CB54 and the functions 0x00450BFF, 0x008F5BF0, 0x008F5C20, 0x00A44740, 0x00A62F70 and 0x009D8640 read by hand. The seven HOME_CHANGE homes are on the MAY list. The used copies that differ in 0x00811470 and 0x008115A0 stay open work.
