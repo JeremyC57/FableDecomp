@@ -1,6 +1,6 @@
 row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size of ??_GCScriptGameResourceObjectMovieBase at HEAD (retail 87)	tried	result
 006e7630	0	0	neither is called	30	no	
-00ce15e0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (937 bytes); the same with the handle in a local struct: not equal (937 bytes)
+00ce15e0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (937 bytes); the same with the handle in a local struct: not equal (937 bytes); never-called helper that destroys one movie handle: ??_G 87 and ~Movie 66 right, but the own function calls ~Movie instead of expanding it (937 bytes for 954): helper behind
 00ce7670	0	0	neither is called	46	no	
 00cf18d0	11	0	only ~CCountedPointer is called	46	no	
 00cf2b70	11	0	only ~CCountedPointer is called	46	no	
@@ -33,7 +33,7 @@ row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size
 00d1b200	7	0	only ~CCountedPointer is called	46	no	
 00d1fd30	2	0	only ~CCountedPointer is called	46	no	
 00d21b40	2	0	only ~CCountedPointer is called	46	no	
-00d22880	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (1694 bytes); the same with the handle in a local struct: not equal (1742 bytes)
+00d22880	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (1694 bytes); the same with the handle in a local struct: not equal (1742 bytes); never-called helper that destroys one movie handle: ??_G 87 and ~Movie 66 right, but the own function calls ~Movie instead of expanding it (1694 bytes for 1711): helper behind
 00d22f30	7	0	only ~CCountedPointer is called	46	no	
 00d24a40	4	0	only ~CCountedPointer is called	46	no	
 00d27050	1	0	only ~CCountedPointer is called	46	no	
@@ -98,7 +98,7 @@ row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size
 00df0b70	1	0	only ~CCountedPointer is called	46	no	
 00df2d30	1	0	only ~CCountedPointer is called	46	no	
 00df3e50	1	0	only ~CCountedPointer is called	46	no	
-00df4be0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (515 bytes); the same with the handle in a local struct: not equal (515 bytes); Main inline in the class form: ??_G 46, not equal (592)
+00df4be0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (515 bytes); the same with the handle in a local struct: not equal (515 bytes); Main inline in the class form: ??_G 46, not equal (592); never-called helper that destroys one movie handle: ??_G 87 and ~Movie 66 right, but the own function calls ~Movie instead of expanding it (515 bytes for 531): helper before, behind, and with optimize("s"); with Main in the class form, so that it is compiled first, the own function has other bytes in five more forms (539 to 595)
 00df5000	1	0	only ~CCountedPointer is called	46	no	
 00df80b0	2	1	both are called	46	yes	equal only with the declared-only switch (then ??_G 46); without it, and with SCOPED_MOVIE_PASS33: ??_G right, 1970 bytes; Main inline in the class form: ??_G 46, 2054 bytes
 00df9e00	1	0	only ~CCountedPointer is called	46	no	
