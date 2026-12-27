@@ -1,5 +1,5 @@
 // CEngineLandscapeMemoryManager::CEngineLandscapeMemoryManager(const CEngineMemoryInit& init) -- construct the landscape memory manager: its two base subobjects, the three-deep texture / vertex-buffer / index-buffer disposal lists (each STLport list with a self-linked sentinel), and cleared defragment, allocation and delayed-destruction state
-// Leaf: ??0CEngineLandscapeMemoryManager
+// Leaf: ??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BD9FD0, 151 bytes, thiscall, `ret 4`, returns this.
 // Identity: Ego_r.pdb ??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z; RTTI of vtables 0x012A7CBC (+0) and
 //   0x012A7CA8 (+4): CEngineLandscapeMemoryManager : CFailedAllocationHandler (+0), CMovableResource (+4). One caller
@@ -84,7 +84,7 @@ public:
     virtual ~CMovableResource() { }
     virtual void RelocateData(long offset, void* oldBase, void* newBase, long size) = 0;
     virtual bool CanRelocateData(long offset) const;                     // 0x009D50F0
-    virtual void v003();                                                 // 0x009D5100
+    virtual unsigned long Verify() const;                                // 0x009D5100
 };
 
 class CEngineLandscapeMemoryManager : public CFailedAllocationHandler, public CMovableResource {

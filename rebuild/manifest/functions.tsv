@@ -37328,7 +37328,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a55190	_M_fill_insert	std::vector<CQuaternion, std::allocator<CQuaternion>>	unknown	undefined	0		0	yes	accepted									
 00a552b0	_M_fill_insert	std::vector<C3DAnimationSequenceData::C3DVectorWord, std::allocator<C3DAnimationSequenceData::C3DVectorWord>>	unknown	undefined	0		0	yes	accepted									
 00a553f0	CanRelocateData	C3DAnimation2	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00a55400	Override_00a555c0	_unattributed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00a55400	`vector deleting destructor'`adjustor{44}'	C3DAnimation2	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00a55420	~C3DAnimFileSequenceChunk	C3DAnimFileSequenceChunk	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 00a55500	reserve	std::vector<pair<CCharString, long> >	unknown	undefined	0		0	yes	accepted									
 00a555a0	`scalar deleting destructor'	C3DAnimationStats	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a5\CLandscapeBackgroundPatch_vectordeletingdestructor_00a555a0.cpp
@@ -39891,7 +39891,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad8770	`scalar_deleting_destructor'	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CLandscapeBackgroundPatch_vectordeletingdestructor_00ad8770.cpp
 00ad87a0	resize	std::vector	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 00ad8810	DeleteData	CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CTCMapwho_OnDie_00ad8810.cpp
-00ad88c0	`scalar deleting destructor'	CLoadedMesh_00ad88c0	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
+00ad88c0	`scalar deleting destructor'	QuadricOptimiserInternals::COptimisedMesh	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 00ad89b0	CalcMinimumBlocks	CVertexGroupBlockOptimiser	__thiscall	ulong	6	CVertexGroupBlockOptimiser *,CArray<unsigned_long> *,ulong *,CArray<bool> *,ulong,ulong	1	yes	accepted									
 00ad8af0	SharesGroupWith	CVertexGroupBlock	unknown	undefined	0		0	yes	accepted									
 00ad8c30	IsSubsetOf	CVertexGroupBlock	__thiscall	bool	2	CVertexGroupBlock *,CVertexGroupBlock *	1	yes	accepted									

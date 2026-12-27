@@ -8,14 +8,22 @@ class C3DVector;class CQuaternion;class CMatrix3x4;class C3DAnimFile;class CData
 // Layout: original raw PDB fields and bases; retail sizes reconciled by native accesses and 12-byte vectors.
 class C3DAnimFileXSequenceChunk:public CChunkedFileChunk{public:
 C3DAnimFileXSequenceChunk(const C3DAnimFileXSequenceChunk&);
+#ifdef FABLE_RETAIL_C3DANIMFILEX_CHUNK_CTORS
+// Opt-in (kit C_ANIMPHYS_1, rows 0x00AA46B0, 0x00AA4710, 0x00AA49F0): Fable.exe has the constructor expanded in CreateNewInstance and in the loader's constructor 0x00AA4710;
+// Ego_r.pdb and FableWin.pdb mark the destructor as the compiler's, so the class declares none.
+C3DAnimFileXSequenceChunk() : CChunkedFileChunk("XSEQ") { }
+#else
 C3DAnimFileXSequenceChunk();
+#endif
 virtual const CCharString GetChunkDescription() const;
 virtual void ReadFromFile(CDataInputStream&,unsigned long,CChunkedFileLoader&);
 virtual void WriteToFile(CDataOutputStream&,CChunkedFileSaver&) const;
 virtual CChunkedFileChunk* CreateNewInstance() const;
+#ifndef FABLE_RETAIL_C3DANIMFILEX_CHUNK_CTORS
 virtual ~C3DAnimFileXSequenceChunk();
+#endif
 public:unsigned long GetDataSize()const{return CompressedData.size();}const void* PeekData()const{return CompressedData.GetAsCArray();}static const char* __fastcall GetStaticChunkType(){return "XSEQ";}private:CArray<unsigned char> CompressedData;};
-FABLE_STATIC_ASSERT(sizeof(C3DAnimFileXSequenceChunk)==0x1c);
+FABLE_STATIC_ASSERT_AT(18, sizeof(C3DAnimFileXSequenceChunk)==0x1c);
 #endif
 #else
 #ifndef FABLE_ENGINE_C3DANIMFILEXSEQUENCECHUNK_H
@@ -40,9 +48,9 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(C3DAnimFileXSequenceChunk) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(C3DAnimFileXSequenceChunk, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(C3DAnimFileXSequenceChunk, CompressedData) == 0x10);
+FABLE_STATIC_ASSERT_AT(43, sizeof(C3DAnimFileXSequenceChunk) == 0x1c);
+FABLE_STATIC_ASSERT_AT(44, offsetof(C3DAnimFileXSequenceChunk, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(45, offsetof(C3DAnimFileXSequenceChunk, CompressedData) == 0x10);
 
 #endif // FABLE_ENGINE_C3DANIMFILEXSEQUENCECHUNK_H
 

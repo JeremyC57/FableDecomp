@@ -1,0 +1,16 @@
+# leaf ?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??ZC3DVector@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??YC3DVector@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??_0C3DVector@@QAEABV0@M@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetVertexIndex@C3DTriangle2@@QBEKK@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CPlane@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@G@@QBEABGI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@?$vector@GV?$allocator@G@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VC3DTriangle2@@@@QBEABVC3DTriangle2@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VC3DVector@@@@QBEABVC3DVector@@I@Z

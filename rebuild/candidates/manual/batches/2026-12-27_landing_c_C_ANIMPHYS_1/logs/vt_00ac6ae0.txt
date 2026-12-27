@@ -1,0 +1,5 @@
+00ac6ae0.obj ??_7C3DOptimisedMeshBase@@6B@ retail 0129f048 slots 3 OK notes 0
+  0 OK 00ac6ae0 ??_EC3DOptimisedMeshBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00ac6ae0.obj ??_7COptimisedMesh@QuadricOptimiserInternals@@6B@ retail 0129f05c slots 3 OK notes 0
+  0 OK 00ad88c0 ??_ECOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z ??_G bytes EQ (46)
+GATE2 OK

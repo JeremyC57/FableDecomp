@@ -1,0 +1,13 @@
+??1CMember_00ad83a0@@QAE@XZ	00ad83a0
+??1CPhysicsFacesSegmentLeaf_Retail@@UAE@XZ	00a87140
+??_7CPhysicsFacesSegmentLeaf_Retail@@6B@	0129dea4
+?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z	00a9d270
+?C3DMeshFileEngineMaterialChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileEngineMaterialChunk@@HI@Z	00ac6290
+?C3DSkeletalMorph_dtor@@YIXPAVC3DSkeletalMorph@@@Z	00a44eb0
+?C3DSkeletalMorph_scalar_deleting_destructor@@YIPAXPAVC3DSkeletalMorph@@HI@Z	00a47020
+?CMapFilenames_dtor@@YIXPAUCMapFilenames@@@Z	00ac6210
+?CMapFilenames_scalar_deleting_destructor@@YIPAXPAUCMapFilenames@@HI@Z	00ac61f0
+?CPhysicsFacesSegmentLeaf_dtor@@YIXPAUCPhysicsFacesSegmentLeaf@@@Z	00a87140
+?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z	00a87120
+?Override_00a555c0@CMulti_00a555c0@@UAEXXZ	00a555c0
+?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ	00a55400

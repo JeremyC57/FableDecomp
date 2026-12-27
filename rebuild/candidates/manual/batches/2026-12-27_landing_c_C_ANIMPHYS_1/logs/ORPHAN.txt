@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13725 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CMember_00ad83a0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPhysicsFacesSegmentLeaf_Retail@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPhysicsFacesSegmentLeaf_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DMeshFileEngineMaterialChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileEngineMaterialChunk@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DSkeletalMorph_dtor@@YIXPAVC3DSkeletalMorph@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DSkeletalMorph_scalar_deleting_destructor@@YIPAXPAVC3DSkeletalMorph@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMapFilenames_dtor@@YIXPAUCMapFilenames@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMapFilenames_scalar_deleting_destructor@@YIPAXPAUCMapFilenames@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPhysicsFacesSegmentLeaf_dtor@@YIXPAUCPhysicsFacesSegmentLeaf@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00a555c0@CMulti_00a555c0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ: 0 landed objects define or reference it, 0 not cleared

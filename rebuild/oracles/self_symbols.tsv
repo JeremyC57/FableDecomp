@@ -18899,7 +18899,7 @@ address	symbol	status	leaf_given
 00a46d90	??1CShared@C3DSkeletalMorphParameter@@QAE@XZ	RELOCATION_MATCH	??1CShared@C3DSkeletalMorphParameter@@QAE@XZ
 00a46e00	??$__introsort_loop@PAVC3DSkeletalBoneMorph@@V1@HP6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@00HP6I_NABV1@1@Z@Z	RELOCATION_MATCH	??$__introsort_loop@PAVC3DSkeletalBoneMorph@@
 00a46f30	??0SNamedListPair_00a46f30@@QAE@XZ	RELOCATION_MATCH	??0SNamedListPair_00a46f30
-00a47020	?C3DSkeletalMorph_scalar_deleting_destructor@@YIPAXPAVC3DSkeletalMorph@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a47020	??_GC3DSkeletalMorph@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DSkeletalMorph@@UAEPAXI@Z
 00a47040	?DeleteData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@SIXPAX@Z
 00a47060	?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z
 00a470e0	?CSteeringAgent_scalar_deleting_destructor@@YIPAXPAVCSteeringAgent@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -18974,7 +18974,7 @@ address	symbol	status	leaf_given
 00a54b50	?insert_equal@CTimingEventMap_00a54b50@@QAE?AUiterator@1@ABU?$pair@$$CBVCCharString@@M@std@@@Z	RELOCATION_MATCH	insert_equal
 00a54e50	??1?$map@VCCharString@@MU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@VCCharString@@MU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE@XZ
 00a54fa0	?_M_insert_overflow@?$vector@VCQuaternion@@V?$allocator@VCQuaternion@@@std@@@std@@IAEXPAVCQuaternion@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
-00a55400	?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ	RELOCATION_MATCH	Override_00a555c0
+00a55400	??_EC3DAnimation2@@WCM@AEPAXI@Z	RELOCATION_MATCH	??_EC3DAnimation2@@WCM@AEPAXI@Z
 00a55420	??1C3DAnimFileSequenceChunk@@UAE@XZ	RELOCATION_MATCH	??1C3DAnimFileSequenceChunk
 00a55500	?reserve@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXI@Z
 00a55670	?resize@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@@std@@QAEXIABVC3DVectorWord@C3DAnimationSequenceData@@@Z	RELOCATION_MATCH	?resize@?$vector@
@@ -19520,8 +19520,8 @@ address	symbol	status	leaf_given
 00a86f60	??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z
 00a87090	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@G
 00a87110	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ	MATCH	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ
-00a87120	?CPhysicsFacesSegmentLeaf_scalar_deleting_destructor@@YIPAXPAUCPhysicsFacesSegmentLeaf@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00a87140	??1CPhysicsFacesSegmentLeaf_Retail@@UAE@XZ	RELOCATION_MATCH	??1CPhysicsFacesSegmentLeaf
+00a87120	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z
+00a87140	??1CPhysicsFacesSegmentLeaf@@MAE@XZ	RELOCATION_MATCH	??1CPhysicsFacesSegmentLeaf@@MAE@XZ
 00a873c0	??0CSBAgents@@QAE@PAX0@Z	RELOCATION_MATCH	??0CSBAgents@
 00a87580	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z	RELOCATION_MATCH	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z
 00a88910	?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	MATCH	?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
@@ -20074,10 +20074,10 @@ address	symbol	status	leaf_given
 00ac56f0	??0C3DMeshFileEngineMaterialChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFileEngineMaterialChunk@
 00ac5740	?DiscardDeviceIndependentResources@CPrimitiveBlock_00ac5740@@QAEXXZ	MATCH	DiscardDeviceIndependentResources
 00ac6180	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ
-00ac61f0	?CMapFilenames_scalar_deleting_destructor@@YIPAXPAUCMapFilenames@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00ac61f0	??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
 00ac6210	??1CMapFilenames@C3DMeshFileEngineMaterialChunk@@UAE@XZ	RELOCATION_MATCH	??1CMapFilenames
 00ac6270	?GetChunkDescription@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ
-00ac6290	?C3DMeshFileEngineMaterialChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileEngineMaterialChunk@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00ac6290	??_GC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
 00ac62b0	?GetChunkInfo@C3DMeshFileClothChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkInfo@C3DMeshFileClothChunk@@UBE?BVCCharString@@XZ
 00ac6600	?WriteToFile@C3DMeshFileClothChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
 00ac66a0	??0C3DMeshFileClothChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFileClothChunk@@QAE@XZ
@@ -35686,3 +35686,4 @@ address	symbol	status	leaf_given
 00a5f9c0	?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z	RELOCATION_MATCH	?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z
 00a62000	?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	RELOCATION_MATCH	?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
 00a63ac0	?IsDiskFile@CFontDataBank@@MAE_NKK@Z	RELOCATION_MATCH	?IsDiskFile@CFontDataBank@@MAE_NKK@Z
+00ad88c0	??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z	RELOCATION_MATCH	??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z

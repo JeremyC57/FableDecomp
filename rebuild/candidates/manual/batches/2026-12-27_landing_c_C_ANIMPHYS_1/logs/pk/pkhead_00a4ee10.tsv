@@ -1,0 +1,14 @@
+# leaf ??0C3DAnimation2@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CInstanceList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCSimpleMemoryPool@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSimpleMemoryPool@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DAnimationSequence@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimationSequence@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DAnimationSequenceData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimationSequenceData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCSimpleMemoryPool@@@@QAEXXZ
+NEQ	NEQ	00a51180	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCSimpleMemoryPool@@@@SIXPAX@Z
+EQ	EQ	00a52be0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCSimpleMemoryPool@@@@QAEXPAVCSimpleMemoryPool@@@Z
+EQ	EQ	00a555c0	c	pickany	30	30	n	y	??_GC3DAnimation2@@UAEPAXI@Z

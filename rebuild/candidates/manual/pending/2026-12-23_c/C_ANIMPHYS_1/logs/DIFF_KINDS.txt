@@ -1,0 +1,1060 @@
+# C_ANIMPHYS_1: every changed line against c872c59974: 26 source files, 1344 lines. X is the class the row declares.
+# lines	files	pattern
+71	22	- };
+40	16	- (empty line)
+35	19	- }
+23	10	- public:
+20	18	- {
+13	8	+ (empty line)
+12	9	- protected:
+11	7	- virtual ~X();
+9	8	- virtual ~X(); // ...
+7	2	+ }
+6	6	- #include "engine/CArray.h"
+4	4	+ #define FABLE_RETAIL_CCHARSTRING
+4	4	+ #include "fable_string.h"
+4	4	- #include "engine/C3DVector.h"
+4	4	- #include "engine/CCountedPointer.h"
+4	4	- virtual void v00();
+3	3	+ #include "../src/compiled/00/a8/CPhysicsFacesSegmentBranch_CPhysicsFacesSegmentBranch_00a85ff0.cpp"
+3	3	+ #include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_COptimisedMesh_00ace600.cpp"
+3	2	+ {
+3	3	- class CChunkedFileSuperChunk;
+3	1	- virtual void Override_00a555c0();
+2	2	+ #define FABLE_RETAIL_C3DANIMATION2
+2	2	+ #define FABLE_RETAIL_C3DANIMATION2_INSTANCELIST
+2	2	+ #define FABLE_RETAIL_C3DANIMATIONSTATS_MOVEMENTVECTOR
+2	2	+ #define FABLE_RETAIL_C3DANIMATIONSTATS_TIMINGEVENTS
+2	2	+ #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR // ...
+2	2	+ #define FABLE_RETAIL_CMOVABLERESOURCE
+2	2	+ #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+2	2	+ #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_FREERESOURCE
+2	2	+ #define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	+ #include "../src/compiled/00/a8/CIPhysicsFacesSegmentBase_Calculate_00a868c0.cpp"
+2	2	+ #include "../src/compiled/00/aa/C3DAnimFileXLoader_C3DAnimFileXLoader_00aa4710.cpp"
+2	2	+ #include "../src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_ReadFromFile_00ac5770.cpp"
+2	2	+ #include "engine/C3DAnimation2.h"
+2	2	+ #include "engine/CMovableResourceMemoryPool.h"
+2	2	+ #include "engine/CSimpleMemoryPool.h"
+2	2	+ #include "stlport/fable_containers.h"
+2	2	- class C3DAnimationSequence;
+2	2	- class C3DAnimationSequenceData;
+2	2	- namespace std {
+2	1	- virtual C3DVector GetMovementAtTime(float) const;
+2	1	- virtual C3DVector GetMovementOffsetAtTime(float) const;
+2	1	- virtual CQuaternion GetRotationAtTime(float) const;
+2	1	- virtual bool CanRelocateData(long) const;
+2	1	- virtual bool HasRotation() const;
+2	1	- virtual void GetDeltaMovement(CMatrix3x4&, float, float) const;
+2	1	- virtual void RelocateData();
+2	2	- virtual ~X() { }
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_C3DANIMFILEXALLOCATIONSIZECHUNK
+1	1	+ #define FABLE_RETAIL_C3DANIMFILEXLOADER_COMPGEN_DTOR
+1	1	+ #define FABLE_RETAIL_C3DANIMFILEXSEQUENCECHUNK
+1	1	+ #define FABLE_RETAIL_C3DANIMFILEX_CHUNK_CTORS
+1	1	+ #define FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
+1	1	+ #define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
+1	1	+ #define FABLE_RETAIL_CCHUNKEDFILECHUNK
+1	1	+ #define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+1	1	+ #define FABLE_RETAIL_CPHYSICSFACESSEGMENTBRANCH_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CPHYSICSFACESSEGMENTLEAF_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CPLANE_LINE
+1	1	+ #define FABLE_RETAIL_CPLANE_THREEPOINT_CONSTRUCTOR_PASS22
+1	1	+ #define FABLE_RETAIL_FACE_LEAF_MEMBERS_PASS33
+1	1	+ #define FABLE_RETAIL_FACE_LEAF_MEMBERS_PASS33 // ...
+1	1	+ #define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+1	1	+ #define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CREATE
+1	1	+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL // ...
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_C
+1	1	+ #define FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+1	1	+ #include "../src/compiled/00/a4/C3DAnimation2_C3DAnimation2_00a4eec0.cpp"
+1	1	+ #include "../src/compiled/00/a4/C3DSkeletalMorph_C3DSkeletalMorph_00a44eb0.cpp"
+1	1	+ #include "../src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_C3DMeshFileEngineMaterialChunk_00ac53f0.cpp"
+1	1	+ #include "../src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_C3DMeshFileEngineMaterialChunk_00ac56f0.cpp"
+1	1	+ #include "engine/C3DAnimFileXAllocationSizeChunk.h"
+1	1	+ #include "engine/C3DAnimFileXLoader.h"
+1	1	+ #include "engine/C3DAnimFileXSequenceChunk.h"
+1	1	+ #include "engine/C3DMeshFileEngineMaterialChunk.h"
+1	1	+ #include "engine/C3DSkeletalMorph.h"
+1	1	+ #include "engine/C3DTriangle2.h"
+1	1	+ #include "engine/C3DVector.h"
+1	1	+ #include "engine/CArray.h"
+1	1	+ #include "engine/CBaseObject.h"
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ #include "engine/CIVCountedPointeeBase.h" // ...
+1	1	+ #include "engine/CIntelligentPointer.h"
+1	1	+ #include "engine/CPhysicsFacesSegmentBranch.h"
+1	1	+ #include "engine/CPhysicsFacesSegmentLeaf.h"
+1	1	+ #include "engine/CPlane.h"
+1	1	+ #include "fable_assert.h"
+1	1	+ virtual unsigned long Verify() const; // ...
+1	1	+ virtual ~X();
+1	1	+ };
+1	1	- #define FABLE_RETAIL_C3DVECTOR
+1	1	- #define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
+1	1	- #define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+1	1	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	- #define FABLE_RETAIL_CIPHYSICS_DIVIDING_PLANE_PASS24
+1	1	- #define FABLE_RETAIL_CPLANE_NORMAL_CTOR_PASS23
+1	1	- #include "engine/C3DTriangle2.h"
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- #include "engine/CBaseClassNonCopyable.h"
+1	1	- #include "engine/CIPhysicsFacesSegmentBase.h"
+1	1	- #include "engine/CPlane.h"
+1	1	- #include "fable_assert.h"
+1	1	- class C3DSkeletalMorph;
+1	1	- class C3DSkeletalMorphTarget;
+1	1	- class C3DVector;
+1	1	- class C3DVertex2;
+1	1	- class CBaseObjectPointer;
+1	1	- class CCharStringData;
+1	1	- class CChunkedFileSaver;
+1	1	- class CIVCountedPointeeBase;
+1	1	- class CMatrix3x4;
+1	1	- class CMovableResourceMemoryPool;
+1	1	- class CQuaternion;
+1	1	- class CSimpleMemoryPool;
+1	1	- namespace C3DMeshFileEngineMaterialChunk {
+1	1	- private:
+1	1	- virtual CChunkedFileChunk* CreateNewInstance() const = 0; // ...
+1	1	- virtual CChunkedFileChunk* CreateNewInstance() const;
+1	1	- virtual CChunkedFileChunk* InitNewInstance(CChunkedFileChunk* chunk) const; // ...
+1	1	- virtual CChunkedFileSuperChunk* RegisterNewChunk(CChunkedFileSuperChunk* chunk); // ...
+1	1	- virtual bool HasChildren() const = 0; // ...
+1	1	- virtual bool HasChildren() const;
+1	1	- virtual const CCharString GetChunkInfo() const;
+1	1	- virtual const CCharString GetChunkInfo() const; // ...
+1	1	- virtual int IsSuperChunk() const; // ...
+1	1	- virtual int IsUnknownType() const; // ...
+1	1	- virtual long GetNoChildren() const = 0; // ...
+1	1	- virtual long GetNoChildren() const;
+1	1	- virtual long GetNoFaces() const = 0; // ...
+1	1	- virtual long GetNoFaces() const;
+1	1	- virtual unsigned long Verify() const;
+1	1	- virtual void RelocateData(long, void*, void*, long) = 0;
+1	1	- virtual void RelocateData(long, void*, void*, long);
+1	1	- virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const; // ...
+1	1	- virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+1	1	- virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+1	1	- virtual void v00(); // ...
+1	1	- virtual void v003(); // ...
+1	1	- virtual void v01(); virtual void v02();
+1	1	- virtual void v05(); virtual void v06();
+1	1	- virtual void v07(); virtual void v08();
+1	1	- virtual void v1();
+1	1	- virtual void v3();
+1	1	- virtual void v4();
+1	1	- virtual void v5();
+1	1	- virtual void v6();
+1	1	- virtual void v7();
+1	1	- virtual ~X() { } // ...
+1	1	- virtual ~X() {} // ...
+1	1	- { // ...
+
+# lines that fit no pattern, in full: 898
+00a44eb0	- // C3DSkeletalMorph::~C3DSkeletalMorph() -- detaches every morph parameter from this morph, then releases the combined morph, destroys and frees the parameter array and runs the base destructor
+00a44eb0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A44EB0, length 138 bytes.
+00a44eb0	- // Leaf: ??1C3DSkeletalMorph
+00a44eb0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00a44eb0	- // Callees: the counted block's destroy thunk (`call [info+4]`, data in ecx) and 0x00BFE9BC operator delete,
+00a44eb0	- // 0x00A464E0 _Destroy_range(first, last, tag&) (`__fastcall`, releases each counted pointer; the by-reference
+00a44eb0	- // tag is a 1-byte temporary in the high byte of the `push ecx` slot, `lea ecx,[esp+0Bh]`), 0x00BFEA14 free
+00a44eb0	- // (null-tested), 0x0099A300 ~CBaseClassNonCopyable (manifest label "CBase").
+00a44eb0	- // Layout: as the landed constructor 0x00A44E80 (PDB with the retail 12-byte CArray): MorphParameters +4
+00a44eb0	- // (CArray<CCountedPointer<C3DSkeletalMorphParameter>>, 8-byte elements), CombinedMorph +0x10 (CCountedPointer:
+00a44eb0	- // data +0x10, count block +0x14). C3DSkeletalMorphParameter (PDB) keeps its owning SkeletalMorph at +8.
+00a44eb0	- // Shape: the body loop clears each parameter's back pointer (index in eax, size re-read every iteration);
+00a44eb0	- // the members are destroyed in reverse order: the counted pointer's inline destructor (release, then both
+00a44eb0	- // words nulled -- kept because code follows), then the CArray's (the landed 0x00AA8490 CRetailArray form).
+00a44eb0	- extern "C" void __cdecl free(void* block);                      // 0x00BFEA14
+00a44eb0	- void __cdecl operator delete(void* p);                           // 0x00BFE9BC
+00a44eb0	- struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
+00a44eb0	- class C3DSkeletalMorphParameter { public:
+00a44eb0	-     float             CurrentValue;                              // +0x04
+00a44eb0	-     C3DSkeletalMorph* SkeletalMorph;                             // +0x08
+00a44eb0	- struct __false_type { __false_type() { } };
+00a44eb0	- template <class _ForwardIterator>
+00a44eb0	- void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x00A464E0 (std::__destroy_aux<T*>)
+00a44eb0	- template<class T> struct CRetailArray {                          // retail CArray: {first, last, end}
+00a44eb0	-     T* first; T* last; T* end_of_storage;
+00a44eb0	-     unsigned long Size() const { return (unsigned long)(last - first); }
+00a44eb0	-     T& operator[](unsigned long index) { return first[index]; }
+00a44eb0	-     ~CRetailArray()
+00a44eb0	-         std::__destroy_aux(first, last, std::__false_type());
+00a44eb0	-         if (first != 0)
+00a44eb0	-             free(first);
+00a44eb0	- struct CBaseClassNonCopyable {
+00a44eb0	+ // C3DSkeletalMorph::~C3DSkeletalMorph() -- takes itself out of every parameter, then the combined morph, the parameter list and the base class end
+00a44eb0	+ // Leaf: ??1C3DSkeletalMorph@@UAE@XZ
+00a44eb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A44EB0, 138 bytes; class table 0x0129D498.
+00a44eb0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a44eb0	+ // Callees: the release function in the count block of CombinedMorph, operator delete 0x00BFE9BC, std::__destroy_aux 0x00A464E0 (releases each counted pointer of the list), free 0x00BFEA14,
+00a44eb0	+ //   ~CBaseClassNonCopyable 0x0099A300.
+00a44eb0	+ // Layout: Ego_r.pdb. A parameter keeps its morph at +8; MorphParameters +0x04 is a CArray of counted pointers (8 bytes each), CombinedMorph stands at +0x10.
+00a44eb0	+ class C3DSkeletalMorphParameter : public CBaseClassNonCopyable {   // Ego_r.pdb: the first two members
+00a44eb0	- class C3DSkeletalMorph : public CBaseClassNonCopyable { public:
+00a44eb0	-     CRetailArray<CCountedPointer<C3DSkeletalMorphParameter> > MorphParameters;   // +0x04
+00a44eb0	-     CCountedPointer<C3DSkeletalMorphTarget>                   CombinedMorph;     // +0x10   sizeof == 0x18
+00a44eb0	-     ~C3DSkeletalMorph();
+00a44eb0	+     float             CurrentValue;                                // +0x04
+00a44eb0	+     C3DSkeletalMorph* SkeletalMorph;                               // +0x08
+00a44eb0	-     for (unsigned long i = 0; i < MorphParameters.Size(); ++i)
+00a44eb0	+     for (unsigned long i = 0; i < MorphParameters.size(); ++i)
+00a47020	- class C3DSkeletalMorph { public:
+00a47020	-     void* vftable;
+00a47020	+ // C3DSkeletalMorph's deleting destructor -- calls the destructor 0x00A44EB0, then frees the memory
+00a47020	+ // Leaf: ??_GC3DSkeletalMorph@@UAEPAXI@Z
+00a47020	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A47020, 30 bytes.
+00a47020	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a47020	+ // Unit: the compiler makes it with the class table 0x0129D498 in the file of the destructor 0x00A44EB0.
+00a47020	- void __fastcall C3DSkeletalMorph_dtor(C3DSkeletalMorph* morph);
+00a47020	- void operator delete(void*);
+00a47020	- void* __fastcall C3DSkeletalMorph_scalar_deleting_destructor(C3DSkeletalMorph* morph, int edx_unused, unsigned int flags)
+00a47020	-     C3DSkeletalMorph_dtor(morph);
+00a47020	-     if (flags & 1)
+00a47020	-         operator delete(morph);
+00a47020	-     return morph;
+00a4ee10	- // C3DAnimation2::C3DAnimation2() -- zero the animation state, create the instance list sentinel and a 256-entry x 4096 CSimpleMemoryPool allocator
+00a4ee10	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A4EE10, length 176 bytes.
+00a4ee10	- // Identity: stores the C3DAnimation2 vtables 0x0129D548 (+0) and 0x0129D534 (the CMovableResource subobject at +0x2c,
+00a4ee10	- // after that base's inline 0x0129B860 store); Ego_r.pdb ??0C3DAnimation2@@QAE@XZ.
+00a4ee10	- // Callees: C3DAnimationStats::C3DAnimationStats @ 0x00A4EB00 (stores vtable 0x0129D514; catalog "CRegionDef" is
+00a4ee10	- // propagated), the STLport node allocator @ 0x00BFEA0E (0x10-byte list node), operator new @ 0x00BFEA1A,
+00a4ee10	- // CSimpleMemoryPool::CSimpleMemoryPool(256, 4096) @ 0x00A5C570, CCountedPointer<CSimpleMemoryPool>::Reset(T*) @ 0x00A52BE0
+00a4ee10	- // (catalog "CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset" is a byte twin).
+00a4ee10	- // Layout: retail offsets are the PDB's minus 4 (C3DAnimationStats base 0x2c): Allocator +0x30, MemoryPool +0x38,
+00a4ee10	- // MemoryHandle +0x3c, MovementTrack +0x40, MovementTrackData +0x48, SamplesPerSecond +0x50, FrameCount +0x54,
+00a4ee10	- // SequenceCount +0x58 .. RigidBonePositions +0x70, LockedFromMemMemoryRelocation +0x74, InstanceList +0x78.
+00a4ee10	- // Shape: init-list zeroes in member order (one zero register), FrameCount / SamplesPerSecond / the base word +8
+00a4ee10	- // assigned in the body, then `Allocator.Reset(new CSimpleMemoryPool(256, 4096))`.
+00a4ee10	- // Leaf: ??0C3DAnimation2
+00a4ee10	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00a4ee10	- class CSimpleMemoryPool { public:
+00a4ee10	-     CSimpleMemoryPool(unsigned long count, unsigned long size);   // 0x00A5C570
+00a4ee10	-     unsigned char _body[0x1c];
+00a4ee10	- struct CIntelligentPointerNode {                    // list<CIntelligentPointer<C3DAnimation2> > node (0x10)
+00a4ee10	-     CIntelligentPointerNode* _M_next;
+00a4ee10	-     CIntelligentPointerNode* _M_prev;
+00a4ee10	-     unsigned char _M_data[8];
+00a4ee10	- extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (MSVCR71)
+00a4ee10	- struct CInstanceList {                              // STLport list: the sentinel node pointer
+00a4ee10	-     CIntelligentPointerNode* _M_node;
+00a4ee10	-     CInstanceList() : _M_node(0)
+00a4ee10	-         CIntelligentPointerNode* node = (CIntelligentPointerNode*)malloc(sizeof(CIntelligentPointerNode));
+00a4ee10	-         node->_M_next = node;
+00a4ee10	-         node->_M_prev = node;
+00a4ee10	-         _M_node = node;
+00a4ee10	- class C3DAnimationStats { public:
+00a4ee10	-     C3DAnimationStats();                            // 0x00A4EB00
+00a4ee10	-     long _04;
+00a4ee10	-     long m_08;                                      // +0x08
+00a4ee10	-     unsigned char _0c[0x20];
+00a4ee10	- class CMovableResource { public:
+00a4ee10	-     CMovableResource() {}
+00a4ee10	- class C3DAnimation2 : public C3DAnimationStats, public CMovableResource { public:
+00a4ee10	-     CCountedPointer<CSimpleMemoryPool> Allocator;               // +0x30
+00a4ee10	-     CMovableResourceMemoryPool* MemoryPool;                     // +0x38
+00a4ee10	-     long MemoryHandle;                                          // +0x3c
+00a4ee10	-     CCountedPointer<C3DAnimationSequence> MovementTrack;        // +0x40
+00a4ee10	-     CCountedPointer<C3DAnimationSequenceData> MovementTrackData;// +0x48
+00a4ee10	-     float SamplesPerSecond;                                     // +0x50
+00a4ee10	-     unsigned long FrameCount;                                   // +0x54
+00a4ee10	-     unsigned long SequenceCount;                                // +0x58
+00a4ee10	-     C3DAnimationSequence* Sequences;                            // +0x5c
+00a4ee10	-     unsigned long SequenceDataBufferSize;                       // +0x60
+00a4ee10	-     C3DAnimationSequenceData* SequenceDataBuffer;               // +0x64
+00a4ee10	-     bool* BoneMask;                                             // +0x68
+00a4ee10	-     bool* RigidBoneMask;                                        // +0x6c
+00a4ee10	-     C3DVector* RigidBonePositions;                              // +0x70
+00a4ee10	-     bool LockedFromMemMemoryRelocation;                         // +0x74
+00a4ee10	-     CInstanceList InstanceList;                                 // +0x78
+00a4ee10	-     C3DAnimation2();
+00a4ee10	+ // C3DAnimation2::C3DAnimation2() -- an empty animation without data, with a memory pool of its own (256 blocks, 4096 bytes)
+00a4ee10	+ // Leaf: ??0C3DAnimation2@@QAE@XZ
+00a4ee10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A4EE10, 175 bytes; class tables 0x0129D548 (C3DAnimationStats) and 0x0129D534 (CMovableResource, +0x2C).
+00a4ee10	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a4ee10	+ // Callees: C3DAnimationStats's constructor 0x00A4EB00, malloc 0x00BFEA0E (the end node of InstanceList), operator new 0x00BFEA1A, CSimpleMemoryPool's constructor
+00a4ee10	+ //   0x00A5C570, CCountedPointer<CSimpleMemoryPool>::Reset 0x00A52BE0.
+00a4ee10	+ // Shape: FrameCount, SamplesPerSecond and AnimType are set in the body, after the members' zeros.
+00a4ee10	-     m_08 = 0;
+00a4ee10	+     AnimType = ANIMTYPE_BASE;
+00a4eec0	- // C3DAnimation2::~C3DAnimation2() -- free the animation's movable-resource block back to its memory pool, then destroy InstanceList, MovementTrackData, MovementTrack and Allocator, the inline ~CMovableResource and ~C3DAnimationStats
+00a4eec0	+ // C3DAnimation2::~C3DAnimation2() -- gives the animation's memory back to the pool, then the instance list, the counted pointers and both base classes end
+00a4eec0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00a4eec0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00a4eec0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A4EEC0, 203 bytes, tail jump to ~C3DAnimationStats 0x00A4EB50; sole caller the scalar
+00a4eec0	- //   deleting dtor 0x00A555C0 (slot 0 of C3DAnimation2's primary vtable 0x0129D548; the CMovableResource-in-C3DAnimation2
+00a4eec0	- //   vtable 0x0129D534 slot 0 is the -0x2C thunk 0x00A55400 that jumps to it).
+00a4eec0	- // Identity (proven): rtti-vtables.tsv / the RTTI COL at 0x0129D548-4 (.?AVC3DAnimation2@@: C3DAnimationStats : CBaseObject :
+00a4eec0	- //   CBaseClass at 0, CMovableResource at mdisp 0x2C); the body stores both C3DAnimation2 vtables first (user dtor) and resets
+00a4eec0	- //   CMovableResource's own vtable 0x0129B860 before the tail jump. Ego_r.pdb carries ??1C3DAnimation2@@UAE@XZ. The tail target
+00a4eec0	- //   0x00A4EB50 stores C3DAnimationStats' vtable 0x0129D514 (slot 0 ??_G 0x00A555A0) = ??1C3DAnimationStats@@UAE@XZ.
+00a4eec0	- //   The catalog label (CEditWorld::~CEditWorld) is propagated and wrong.
+00a4eec0	- // Layout: Ego_r.pdb C3DAnimation2 with retail STLport sizes (engine/C3DAnimation2.h has the same offsets but is a flattened
+00a4eec0	- //   pack(1) record with no bases or methods, so it cannot model the two-vtable class; local model, NOTES.md "Header debt"):
+00a4eec0	- //   C3DAnimationStats 0x2c, CMovableResource vptr +0x2c, Allocator +0x30, MemoryPool +0x38, MemoryHandle +0x3c,
+00a4eec0	- //   MovementTrack +0x40, MovementTrackData +0x48, ... InstanceList +0x78 (STLport list, 4 bytes), 0x7c.
+00a4eec0	- // Layout: engine/CMovableResource.h and engine/CMovableResourceMemoryPool.h are flattened pack(1) records (a void* vptr slot /
+00a4eec0	- //   byte arrays, no virtual functions or methods), so CMovableResource (polymorphic, own vtable 0x0129B860, inline dtor) and
+00a4eec0	- //   the FreeResource member are restated locally (NOTES.md "Header debt").
+00a4eec0	- // Callees: CMovableResourceMemoryPool::FreeResource(long) 0x00A62ED0 (Ego_r ?FreeResource@CMovableResourceMemoryPool@@QAEXJ@Z),
+00a4eec0	- //   STLport _List_base<CIntelligentPointer<C3DAnimation2> >::clear 0x00A53300 (out of line, _list.c), free 0x00BFEA14,
+00a4eec0	- //   CCountedPointer releases inline (DeleteFunc fastcall, operator delete 0x00BFE9BC), ~C3DAnimationStats 0x00A4EB50.
+00a4eec0	- extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+00a4eec0	- void operator delete(void* p);                          // 0x00BFE9BC
+00a4eec0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A4EEC0, 203 bytes; class tables 0x0129D548 (C3DAnimationStats) and 0x0129D534 (CMovableResource, +0x2C).
+00a4eec0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a4eec0	+ // Callees: CMovableResourceMemoryPool::FreeResource 0x00A62ED0, the end of the instance list, the release functions of the three counted pointers, ~C3DAnimationStats 0x00A4EB50.
+00a4eec0	+ // Unit: the compiler's thunk 0x00A55400 (slot 0 of the table 0x0129D534) comes from this file; its row includes it.
+00a4eec0	- // STLport 4.6 stl/_alloc.h, stl/_construct.h, stl/_pair.h, stl/_function_base.h, stl/_tree.h, stl/_list.h + _list.c (the
+00a4eec0	- // members this row needs; the malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+00a4eec0	- template <class _Tp> class allocator {
+00a4eec0	-     allocator() { }
+00a4eec0	-     allocator(const allocator<_Tp>&) { }
+00a4eec0	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00a4eec0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00a4eec0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00a4eec0	-     _Value _M_data;
+00a4eec0	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00a4eec0	- template <class _T1, class _T2> struct pair {
+00a4eec0	-     _T1 first;
+00a4eec0	-     _T2 second;
+00a4eec0	- template <class _Tp> struct less {
+00a4eec0	-     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+00a4eec0	- template <class _Pair> struct _Select1st { };
+00a4eec0	- struct _Rb_tree_node_base {
+00a4eec0	-     bool                _M_color;
+00a4eec0	-     _Rb_tree_node_base* _M_parent;
+00a4eec0	-     _Rb_tree_node_base* _M_left;
+00a4eec0	-     _Rb_tree_node_base* _M_right;
+00a4eec0	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+00a4eec0	-     _Value _M_value_field;
+00a4eec0	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+00a4eec0	- class _Rb_tree {
+00a4eec0	-     _STLP_alloc_proxy<_Rb_tree_node<_Value>*, _Rb_tree_node<_Value>, allocator<_Rb_tree_node<_Value> > > _M_header;
+00a4eec0	-     unsigned int _M_node_count;
+00a4eec0	-     _Compare _M_key_compare;
+00a4eec0	- template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+00a4eec0	- class multimap {
+00a4eec0	-     typedef pair<const _Key, _Tp> value_type;
+00a4eec0	-     _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
+00a4eec0	- struct _List_node_base {
+00a4eec0	-     _List_node_base* _M_next;
+00a4eec0	-     _List_node_base* _M_prev;
+00a4eec0	- template <class _Tp> struct _List_node : public _List_node_base {
+00a4eec0	-     _Tp _M_data;
+00a4eec0	- template <class _Tp, class _Alloc> class _List_base {
+00a4eec0	-     typedef _List_node<_Tp> _Node;
+00a4eec0	-     _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+00a4eec0	-     ~_List_base()
+00a4eec0	-         clear();
+00a4eec0	-         _M_node.deallocate((_Node*)_M_node._M_data, 1);
+00a4eec0	-     void clear();
+00a4eec0	- template <class _Tp, class _Alloc>
+00a4eec0	- void _List_base<_Tp, _Alloc>::clear()
+00a4eec0	-     _List_node<_Tp>* __cur = (_List_node<_Tp>*)this->_M_node._M_data->_M_next;
+00a4eec0	-     while (__cur != this->_M_node._M_data) {
+00a4eec0	-         _List_node<_Tp>* __tmp = __cur;
+00a4eec0	-         __cur = (_List_node<_Tp>*)__cur->_M_next;
+00a4eec0	-         _Destroy(&__tmp->_M_data);
+00a4eec0	-         this->_M_node.deallocate(__tmp, 1);
+00a4eec0	-     this->_M_node._M_data->_M_next = this->_M_node._M_data;
+00a4eec0	-     this->_M_node._M_data->_M_prev = this->_M_node._M_data;
+00a4eec0	- template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+00a4eec0	- class CCharString { public:
+00a4eec0	-     ~CCharString();                                                      // 0x0099EAE0
+00a4eec0	-     bool operator<(const CCharString&) const;
+00a4eec0	-     CCharStringData* PStringData;
+00a4eec0	- enum EAnimationType { };
+00a4eec0	- class C3DAnimationStats : public CBaseObject {
+00a4eec0	-     EAnimationType                       AnimType;                       // +0x08
+00a4eec0	-     float                                Duration;                       // +0x0c
+00a4eec0	-     bool                                 LoopFlag;                       // +0x10
+00a4eec0	-     bool                                 MovementFlag;                   // +0x11
+00a4eec0	-     C3DVector                            MovementVector;                 // +0x14
+00a4eec0	-     std::multimap<CCharString, float>    TimingEvents;                   // +0x20
+00a4eec0	- class CMovableResource {
+00a4eec0	- class CMovableResourceMemoryPool {
+00a4eec0	-     void FreeResource(long);                                             // 0x00A62ED0
+00a4eec0	- class C3DAnimation2 : public C3DAnimationStats, public CMovableResource {
+00a4eec0	-     C3DAnimation2();
+00a4eec0	-     CCountedPointer<CSimpleMemoryPool>        Allocator;                 // +0x30
+00a4eec0	-     CMovableResourceMemoryPool*               MemoryPool;                // +0x38
+00a4eec0	-     long                                      MemoryHandle;              // +0x3c
+00a4eec0	-     CCountedPointer<C3DAnimationSequence>     MovementTrack;             // +0x40
+00a4eec0	-     CCountedPointer<C3DAnimationSequenceData> MovementTrackData;         // +0x48
+00a4eec0	-     float                                     SamplesPerSecond;          // +0x50
+00a4eec0	-     unsigned long                             FrameCount;                // +0x54
+00a4eec0	-     unsigned long                             SequenceCount;             // +0x58
+00a4eec0	-     C3DAnimationSequence*                     Sequences;                 // +0x5c
+00a4eec0	-     unsigned long                             SequenceDataBufferSize;    // +0x60
+00a4eec0	-     C3DAnimationSequenceData*                 SequenceDataBuffer;        // +0x64
+00a4eec0	-     bool*                                     BoneMask;                  // +0x68
+00a4eec0	-     bool*                                     RigidBoneMask;             // +0x6c
+00a4eec0	-     C3DVector*                                RigidBonePositions;        // +0x70
+00a4eec0	-     bool                                      LockedFromMemMemoryRelocation; // +0x74
+00a4eec0	-     std::list<CIntelligentPointer<C3DAnimation2> > InstanceList;         // +0x78
+00a55400	- // Leaf: ?Override_00a555c0@CMulti_00a555c0@@WCM@AEXXZ
+00a55400	- // [thunk] CMulti_00a555c0::Override_00a555c0 `adjustor{44}' -- second-base override entry: this -= 44, jump to CMulti_00a555c0::Override_00a555c0 @ 0x00A555C0
+00a55400	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A55400, oracle length 8 bytes.
+00a55400	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00a55400	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00a55400	- //
+00a55400	- // Retail bytes:  sub ecx,44 ; jmp CMulti_00a555c0::Override_00a555c0
+00a55400	- // Compiler-generated adjustor thunk: CMulti_00a555c0 inherits two polymorphic bases that both declare the
+00a55400	- // virtual; the override sits in the primary vtable and the SECOND base's vtable (at +44) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+00a55400	- // the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+00a55400	- // @ 0x00A555C0 (named from the manifest when its label is unique). The override itself is a
+00a55400	- // separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+00a55400	- // Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+00a55400	- // and the second base's vtable gets this adjustor thunk.
+00a55400	- struct CFirstBase {
+00a55400	-     unsigned char _body[0x28];           // the second base sits at +0x2c
+00a55400	+ // the compiler's thunk to C3DAnimation2's deleting destructor for a pointer to the CMovableResource part (this - 0x2C, then a jump to 0x00A555C0)
+00a55400	+ // Leaf: ??_EC3DAnimation2@@WCM@AEPAXI@Z
+00a55400	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A55400, 8 bytes.
+00a55400	+ // Name: the compiler's, for the class at Fable.exe's offsets; Ego_r.pdb, FableWin.pdb and Ego_d.pdb have the thunk with the offset of their larger class.
+00a55400	+ // Unit: slot 0 of the class table 0x0129D534, which this file writes.
+00a55400	- struct CSecondBase {
+00a55400	- struct CMulti_00a555c0 : CFirstBase, CSecondBase {
+00a55400	- void CMulti_00a555c0::Override_00a555c0()
+00a55400	- // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+00a55400	- // constructs the object; this helper is that construction, nothing more. The lander grades the
+00a55400	- // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+00a55400	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00a55400	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00a55400	- namespace {
+00a55400	- void* MakeOne()
+00a55400	-     return new CMulti_00a555c0;
+00a6da40	- class CIVCountedBase {                                  // intrusive counted base: vptr + the +4 word
+00a6da40	-     long BaseCount;                                     // +0x04
+00a6da40	-     CIVCountedBase() : BaseCount(1) {}
+00a6da40	- class CPhysicsMesh : public CIVCountedBase {            // vtable 0x0129DC68
+00a6da40	+ class CPhysicsMesh : public CIVCountedPointeeBase {            // vtable 0x0129DC68
+00a85f90	+ // CIPhysicsFacesSegmentBase's deleting destructor -- the empty destructor, then the memory
+00a85f90	- // CIPhysicsFacesSegmentBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+00a85f90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A85F90, oracle length 31 bytes.
+00a85f90	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00a85f90	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00a85f90	- //
+00a85f90	- // Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CIPhysicsFacesSegmentBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+00a85f90	- // The compiler-generated deleting destructor for an empty inline `virtual ~CIPhysicsFacesSegmentBase() {}`: it
+00a85f90	- // restores the class's vtable (0x0129DE70, named through rtti-vtables.tsv), frees the object when
+00a85f90	- // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+00a85f90	- // inline destructor is re-emitted in every translation unit that needs it, which is why 94
+00a85f90	- // byte-identical copies exist; this file is the copy at this address.
+00a85f90	- class CIPhysicsFacesSegmentBase { public:
+00a85f90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A85F90, 31 bytes.
+00a85f90	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a85f90	+ // Unit: the compiler makes it with the class table 0x0129DE70 in the file of the segment classes, 0x00A85FF0.
+00a85f90	- // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+00a85f90	- // unit that constructs the object; this helper is that construction, nothing more.
+00a85f90	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00a85f90	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00a85f90	- namespace {
+00a85f90	- void* MakeOne()
+00a85f90	-     return new CIPhysicsFacesSegmentBase;
+00a85ff0	- //   0x00A86B10 (Leaf ctor), 0x00A86B30 (Branch ctor), 0x00A86F60 (Branch `??_G`) and 0x00A870F0 (CArray<unsigned short> copy) include it. Measured:
+00a85ff0	+ //   0x00A85F90 (base `??_G`), 0x00A86B10 (Leaf ctor), 0x00A86B30 (Branch ctor), 0x00A86F60 (Branch `??_G`), 0x00A870F0 (CArray<unsigned short> copy), 0x00A87120 (Leaf `??_G`)
+00a85ff0	+ //   and 0x00A87140 (Leaf destructor) include it. The static functions 0x00A86110, 0x00A868C0 and 0x00A86CD0 stand in the row of 0x00A868C0, which has a flag. Measured:
+00a86110	- // 00a86110 CIPhysicsFacesSegmentBase::CalculateDividingPlane
+00a86110	- // Flags: none
+00a86110	+ // CIPhysicsFacesSegmentBase::CalculateDividingPlane(...) -- the plane that halves the faces of a segment
+00a86110	- // Retail: 0x00A86110, 1967 bytes, static fastcall.
+00a86110	+ // Flags: /O2 /Oy /W3 /d2inlT52
+00a86110	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A86110, 1967 bytes.
+00a86110	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a86110	+ // Unit: it stands in one source file with Calculate 0x00A868C0, which calls it, and Create 0x00A86CD0.
+00a86110	- namespace {
+00a86110	- C3DVector SDividingPlaneNormalTable[3] = {
+00a86110	-     C3DVector(0.0f, 0.0f, 1.0f),
+00a86110	-     C3DVector(1.0f, 0.0f, 0.0f),
+00a86110	-     C3DVector(0.0f, 1.0f, 0.0f)
+00a86110	- CPlane FABLE_FASTCALL CIPhysicsFacesSegmentBase::CalculateDividingPlane(const CArray<C3DVector>& point_list, const CArray<C3DTriangle2>& faces_list, const CArray<unsigned short>& triangle_indices, long level)
+00a86110	-     const C3DVector& first = point_list[faces_list[triangle_indices[0]].GetVertexIndex(0)];
+00a86110	-     C3DVector min_vector(first);
+00a86110	-     C3DVector max_vector(first);
+00a86110	-     C3DVector plane_normal;
+00a86110	-     plane_normal = SDividingPlaneNormalTable[level];
+00a86110	-     long index_size = triangle_indices.size();
+00a86110	-     for (long c1 = 0; c1 < index_size; ++c1) {
+00a86110	-         const long tri_index = triangle_indices[c1];
+00a86110	-         const C3DTriangle2& triangle = faces_list[tri_index];
+00a86110	-         const long vert_a_index = triangle.GetVertexIndex(0);
+00a86110	-         const long vert_b_index = triangle.GetVertexIndex(1);
+00a86110	-         const long vert_c_index = triangle.GetVertexIndex(2);
+00a86110	-         const C3DVector face_coords[3] = { point_list[vert_a_index], point_list[vert_b_index], point_list[vert_c_index] };
+00a86110	-         for (const C3DVector* loop_pos = face_coords; loop_pos < face_coords + 3; ++loop_pos) {
+00a86110	-             if (loop_pos->X < min_vector.X) min_vector.X = loop_pos->X;
+00a86110	-             if (loop_pos->Y < min_vector.Y) min_vector.Y = loop_pos->Y;
+00a86110	-             if (loop_pos->Z < min_vector.Z) min_vector.Z = loop_pos->Z;
+00a86110	-             if (loop_pos->X > max_vector.X) max_vector.X = loop_pos->X;
+00a86110	-             if (loop_pos->Y > max_vector.Y) max_vector.Y = loop_pos->Y;
+00a86110	-             if (loop_pos->Z > max_vector.Z) max_vector.Z = loop_pos->Z;
+00a86110	-     C3DVector to_centre = (min_vector + max_vector) * 0.5f;
+00a86110	-     C3DVector average_pos(0.0f, 0.0f, 0.0f);
+00a86110	-     for (long c1 = 0; c1 < index_size; ++c1) {
+00a86110	-         const long tri_index = triangle_indices[c1];
+00a86110	-         const C3DTriangle2& triangle = faces_list[tri_index];
+00a86110	-         const long vert_b_index = triangle.GetVertexIndex(1);
+00a86110	-         const long vert_c_index = triangle.GetVertexIndex(2);
+00a86110	-         C3DVector face_coord_b = point_list[vert_b_index];
+00a86110	-         C3DVector face_coord_c = point_list[vert_c_index];
+00a86110	-         face_coord_b -= to_centre;
+00a86110	-         face_coord_c -= to_centre;
+00a86110	-         average_pos += (face_coord_c + face_coord_b + face_coord_c) * 0.333333f;
+00a86110	-     average_pos /= (float)index_size;
+00a86110	-     average_pos += to_centre;
+00a86110	-     const float plane_distance = (average_pos.Dot(plane_normal));
+00a86110	-     return CPlane(plane_normal, plane_distance);
+00a868c0	- // Inline-budget: VC7.1 scores the four original CArray appends at 51, 61, 61, 61.
+00a868c0	+ // CIPhysicsFacesSegmentBase::CalculateDividingPlane, Calculate and Create -- how the faces of a mesh are split into a tree of segments
+00a868c0	+ // Leaf: ?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+00a868c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A86110 (1967 bytes), 0x00A868C0 (585) and 0x00A86CD0 (331); static __fastcall functions.
+00a868c0	+ // Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a868c0	+ // Unit: the three functions stand in one source file here; the rows 0x00A86110 and 0x00A86CD0 include this file. In 0x00A86CD0 Fable.exe keeps the end of the face list
+00a868c0	+ //   in a register while the list is filled: the compiler saw that neither Calculate nor what it calls keeps the list's address. With declarations only the function
+00a868c0	+ //   has 335 bytes instead of 331.
+00a868c0	+ // Inline-budget: VC7.1 scores the four original CArray appends of Calculate at 51, 61, 61, 61.
+00a868c0	- // Leaf: ?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+00a868c0	+ // 0x00A86110: the plane that halves the faces of a segment, across the axis of its level.
+00a868c0	+ namespace {
+00a868c0	+ C3DVector SDividingPlaneNormalTable[3] = {
+00a868c0	+     C3DVector(0.0f, 0.0f, 1.0f),
+00a868c0	+     C3DVector(1.0f, 0.0f, 0.0f),
+00a868c0	+     C3DVector(0.0f, 1.0f, 0.0f)
+00a868c0	+ CPlane FABLE_FASTCALL CIPhysicsFacesSegmentBase::CalculateDividingPlane(const CArray<C3DVector>& point_list, const CArray<C3DTriangle2>& faces_list, const CArray<unsigned short>& triangle_indices, long level)
+00a868c0	+     const C3DVector& first = point_list[faces_list[triangle_indices[0]].GetVertexIndex(0)];
+00a868c0	+     C3DVector min_vector(first);
+00a868c0	+     C3DVector max_vector(first);
+00a868c0	+     C3DVector plane_normal;
+00a868c0	+     plane_normal = SDividingPlaneNormalTable[level];
+00a868c0	+     long index_size = triangle_indices.size();
+00a868c0	+     for (long c1 = 0; c1 < index_size; ++c1) {
+00a868c0	+         const long tri_index = triangle_indices[c1];
+00a868c0	+         const C3DTriangle2& triangle = faces_list[tri_index];
+00a868c0	+         const long vert_a_index = triangle.GetVertexIndex(0);
+00a868c0	+         const long vert_b_index = triangle.GetVertexIndex(1);
+00a868c0	+         const long vert_c_index = triangle.GetVertexIndex(2);
+00a868c0	+         const C3DVector face_coords[3] = { point_list[vert_a_index], point_list[vert_b_index], point_list[vert_c_index] };
+00a868c0	+         for (const C3DVector* loop_pos = face_coords; loop_pos < face_coords + 3; ++loop_pos) {
+00a868c0	+             if (loop_pos->X < min_vector.X) min_vector.X = loop_pos->X;
+00a868c0	+             if (loop_pos->Y < min_vector.Y) min_vector.Y = loop_pos->Y;
+00a868c0	+             if (loop_pos->Z < min_vector.Z) min_vector.Z = loop_pos->Z;
+00a868c0	+             if (loop_pos->X > max_vector.X) max_vector.X = loop_pos->X;
+00a868c0	+             if (loop_pos->Y > max_vector.Y) max_vector.Y = loop_pos->Y;
+00a868c0	+             if (loop_pos->Z > max_vector.Z) max_vector.Z = loop_pos->Z;
+00a868c0	+     C3DVector to_centre = (min_vector + max_vector) * 0.5f;
+00a868c0	+     C3DVector average_pos(0.0f, 0.0f, 0.0f);
+00a868c0	+     for (long c1 = 0; c1 < index_size; ++c1) {
+00a868c0	+         const long tri_index = triangle_indices[c1];
+00a868c0	+         const C3DTriangle2& triangle = faces_list[tri_index];
+00a868c0	+         const long vert_b_index = triangle.GetVertexIndex(1);
+00a868c0	+         const long vert_c_index = triangle.GetVertexIndex(2);
+00a868c0	+         C3DVector face_coord_b = point_list[vert_b_index];
+00a868c0	+         C3DVector face_coord_c = point_list[vert_c_index];
+00a868c0	+         face_coord_b -= to_centre;
+00a868c0	+         face_coord_c -= to_centre;
+00a868c0	+         average_pos += (face_coord_c + face_coord_b + face_coord_c) * 0.333333f;
+00a868c0	+     average_pos /= (float)index_size;
+00a868c0	+     average_pos += to_centre;
+00a868c0	+     const float plane_distance = (average_pos.Dot(plane_normal));
+00a868c0	+     return CPlane(plane_normal, plane_distance);
+00a868c0	+ // 0x00A868C0: false when the segment stays whole (at most 40 faces, or level 9).
+00a868c0	+ // 0x00A86CD0: the root of the tree. The three lists end in one place for both ways.
+00a868c0	+ const CIPhysicsFacesSegmentBase* FABLE_FASTCALL CIPhysicsFacesSegmentBase::Create(const CArray<C3DTriangle2>& triangles,
+00a868c0	+                                                                             const CArray<C3DVector>& vertices)
+00a868c0	+     CArray<unsigned short> faces;
+00a868c0	+     for (unsigned long i = 0; i < triangles.size(); ++i)
+00a868c0	+         faces.push_back((unsigned short)i);
+00a868c0	+     CArray<unsigned short> positive;
+00a868c0	+     CArray<unsigned short> negative;
+00a868c0	+     CPlane plane;
+00a868c0	+     const CIPhysicsFacesSegmentBase* result;
+00a868c0	+     if (Calculate(triangles, vertices, faces, 0, plane, positive, negative))
+00a868c0	+         result = new CPhysicsFacesSegmentBranch(triangles, vertices, plane, positive, negative, 0);
+00a868c0	+     else
+00a868c0	+         result = new CPhysicsFacesSegmentLeaf(faces);
+00a868c0	+     return result;
+00a86cd0	- // CIPhysicsFacesSegmentBase::Create(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices) -- builds the root of a mesh's face segmentation tree: index every triangle, then either split the set by a dividing plane into a branch or keep it whole in a leaf
+00a86cd0	+ // CIPhysicsFacesSegmentBase::Create(const CArray<C3DTriangle2>&, const CArray<C3DVector>&) -- the root of a mesh's tree of face segments
+00a86cd0	- // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00a86cd0	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00a86cd0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A86CD0, 331 bytes, static `__fastcall` (triangles in ecx, vertices in edx),
+00a86cd0	- //   `ret`, returns the new segment.
+00a86cd0	- // Identity (proven): Ego_r.pdb ?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z
+00a86cd0	- //   (the only static of the class with that signature; the donor order is Calculate, ..., the two constructors, Create).
+00a86cd0	- //   Callers: CPhysicsMesh::CalculateSegmentation 0x00A6C850 and the CPhysicsMesh constructor 0x00A6DA40 (RootSegment).
+00a86cd0	- //   Its callees are CIPhysicsFacesSegmentBase::Calculate 0x00A868C0, the CPhysicsFacesSegmentBranch constructor
+00a86cd0	- //   0x00A86B30 (landed, PDB spelling) and the inlined CPhysicsFacesSegmentLeaf constructor (vtable 0x0129DEA4,
+00a86cd0	- //   .?AVCPhysicsFacesSegmentLeaf@@). The catalog's bare "Create" had no class.
+00a86cd0	- // Callees: vector<unsigned short>::_M_insert_overflow(pos, x, const __true_type&, 1, true) 0x005135D0 (push_back),
+00a86cd0	- //   Calculate 0x00A868C0 (protected static __fastcall, Ego_r.pdb spelling KI... with references; the landed binding is an
+00a86cd0	- //   invented CPhysicsFacesSegmentBranch / pointer spelling -- NAME_FIXES), operator new 0x00BFEA1A, the branch
+00a86cd0	- //   constructor 0x00A86B30, vector<unsigned short>::vector(const vector&) 0x00A87090 (the leaf's member copy), free 0x00BFEA14.
+00a86cd0	- // Shape: STLport push_back inline in the index loop (finish cached in ebx, the converted index temporary in a frame word;
+00a86cd0	- //   same-TU noinline bodies of _M_insert_overflow, the vector copy constructor and a Calculate STAND-IN keep the face
+00a86cd0	- //   array from escaping, else VC reloads finish after the element store);
+00a86cd0	- //   one result variable so the three CArray destructors (inline frees) are shared by both arms.
+00a86cd0	- extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+00a86cd0	- extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+00a86cd0	- extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int n);   // 0x00BFEAE6
+00a86cd0	- void* __cdecl operator new(unsigned int size);             // 0x00BFEA1A
+00a86cd0	+ // Flags: /O2 /Oy /W3 /d2inlT52
+00a86cd0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A86CD0, 331 bytes.
+00a86cd0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a86cd0	+ // Unit: it stands in one source file with Calculate 0x00A868C0, which it calls.
+00a86cd0	- class C3DTriangle2 { public: unsigned short VertexIndex[3]; };
+00a86cd0	- class CPlane {
+00a86cd0	-     C3DVector Normal;                                      // +0x00
+00a86cd0	-     float Distance;                                        // +0x0C
+00a86cd0	- class CIPhysicsFacesSegmentBase {
+00a86cd0	-     static const CIPhysicsFacesSegmentBase* __fastcall Create(const CArray<C3DTriangle2>& triangles,
+00a86cd0	-                                                              const CArray<C3DVector>& vertices);
+00a86cd0	-     static inline __declspec(noinline) bool __fastcall Calculate(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices,
+00a86cd0	-                                      const CArray<unsigned short>& faces, long depth, CPlane& plane,
+00a86cd0	-                                      CArray<unsigned short>& positive, CArray<unsigned short>& negative)   // 0x00A868C0
+00a86cd0	-         return faces.size() > (unsigned int)depth;
+00a86cd0	- class CPhysicsFacesSegmentLeaf : public CIPhysicsFacesSegmentBase {      // vtable 0x0129DEA4, 0x10 bytes
+00a86cd0	-     CPhysicsFacesSegmentLeaf(const CArray<unsigned short>& faces) : TriangleListIndex(faces) { }
+00a86cd0	-     CArray<unsigned short> TriangleListIndex;              // +0x04
+00a86cd0	- class CPhysicsFacesSegmentBranch : public CIPhysicsFacesSegmentBase {    // vtable 0x0129DE88, 0x1C bytes
+00a86cd0	-     CPhysicsFacesSegmentBranch(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices,
+00a86cd0	-                                const CPlane& plane, const CArray<unsigned short>& positive,
+00a86cd0	-                                const CArray<unsigned short>& negative, long depth);   // 0x00A86B30
+00a86cd0	-     CPlane ChildDividingPlane;                             // +0x04
+00a86cd0	-     CIPhysicsFacesSegmentBase* PositiveChild;              // +0x14
+00a86cd0	-     CIPhysicsFacesSegmentBase* NegativeChild;              // +0x18
+00a86cd0	- const CIPhysicsFacesSegmentBase* __fastcall CIPhysicsFacesSegmentBase::Create(const CArray<C3DTriangle2>& triangles,
+00a86cd0	-                                                                             const CArray<C3DVector>& vertices)
+00a86cd0	-     CArray<unsigned short> faces;
+00a86cd0	-     for (unsigned long i = 0; i < triangles.size(); ++i)
+00a86cd0	-         faces.push_back((unsigned short)i);
+00a86cd0	-     CArray<unsigned short> positive;
+00a86cd0	-     CArray<unsigned short> negative;
+00a86cd0	-     CPlane plane;
+00a86cd0	-     const CIPhysicsFacesSegmentBase* result;
+00a86cd0	-     if (Calculate(triangles, vertices, faces, 0, plane, positive, negative))
+00a86cd0	-         result = new CPhysicsFacesSegmentBranch(triangles, vertices, plane, positive, negative, 0);
+00a86cd0	-     else
+00a86cd0	-         result = new CPhysicsFacesSegmentLeaf(faces);
+00a86cd0	-     return result;
+00a87120	- struct CPhysicsFacesSegmentLeaf {
+00a87120	-     void* vftable;
+00a87120	+ // CPhysicsFacesSegmentLeaf's deleting destructor -- calls the destructor 0x00A87140, then frees the memory
+00a87120	+ // Leaf: ??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z
+00a87120	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A87120, 30 bytes.
+00a87120	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a87120	+ // Unit: the compiler makes it with the class table 0x0129DEA4 in the file of the segment classes, 0x00A85FF0.
+00a87120	- void __fastcall CPhysicsFacesSegmentLeaf_dtor(CPhysicsFacesSegmentLeaf* leaf);
+00a87120	- void operator delete(void*);
+00a87120	- void* __fastcall CPhysicsFacesSegmentLeaf_scalar_deleting_destructor(CPhysicsFacesSegmentLeaf* leaf, int edx_unused, unsigned int flags)
+00a87120	-     CPhysicsFacesSegmentLeaf_dtor(leaf);
+00a87120	-     if (flags & 1)
+00a87120	-         operator delete(leaf);
+00a87120	-     return leaf;
+00a87140	- // CPhysicsFacesSegmentLeaf::~CPhysicsFacesSegmentLeaf() -- free the triangle index array, fall back to the base vtable
+00a87140	- // Leaf: ??1CPhysicsFacesSegmentLeaf
+00a87140	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00a87140	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A87140, length 33 bytes.
+00a87140	- // Callee: free @ 0x00BFEA14 (the CArray<unsigned short> buffer).
+00a87140	- // Identity: the manifest label "CSystemRegistry::~CSystemRegistry" is propagated over a byte-identical
+00a87140	- // shape; the body stores vtable 0x0129DEA4 (CPhysicsFacesSegmentLeaf, rtti-vtables.tsv) and 0x0129DE70
+00a87140	- // (CIPhysicsFacesSegmentBase), and its only caller is the leaf's deleting destructor 0x00A87120 (slot 3).
+00a87140	- //
+00a87140	- // Shape: own vtable store, the member CArray's inline destructor (`if (first) free(first)`, the PDB
+00a87140	- // member TriangleListIndex at +0x04 -- the landed GetNoFaces 0x00A860F0 reads its first/last at +4/+8),
+00a87140	- // then the base's empty inline destructor, which only re-stores the base vtable. The retail CArray is
+00a87140	- // three pointers (0x0c bytes). No engine header exists for either class.
+00a87140	- // Header note: engine/CPhysicsFacesSegmentLeaf.h is the flattened PDB layout (vptr as data, the 16-byte PDB
+00a87140	- // CArray) and cannot carry a virtual destructor, so the class is modelled locally as
+00a87140	- // CPhysicsFacesSegmentLeaf_Retail (retail CArray = 12 bytes).
+00a87140	- extern "C" void __cdecl free(void* block);       // 0x00BFEA14
+00a87140	+ // CPhysicsFacesSegmentLeaf::~CPhysicsFacesSegmentLeaf() -- the list of faces and the base class end
+00a87140	+ // Leaf: ??1CPhysicsFacesSegmentLeaf@@MAE@XZ
+00a87140	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A87140, 33 bytes.
+00a87140	+ // Name: FableWin.pdb and Ego_d.pdb.
+00a87140	+ // Unit: the destructor stands in the class (engine/CPhysicsFacesSegmentLeaf.h); this copy comes from the file of the segment classes, 0x00A85FF0.
+00a87140	- class CIPhysicsFacesSegmentBase {
+00a87140	- class CPhysicsFacesSegmentLeaf_Retail : public CIPhysicsFacesSegmentBase {
+00a87140	-     CArray<unsigned short> TriangleListIndex;    // +0x04
+00a87140	- CPhysicsFacesSegmentLeaf_Retail::~CPhysicsFacesSegmentLeaf_Retail()
+00aa46b0	- // C3DAnimFileXSequenceChunk::CreateNewInstance() const -- a new "XSEQ" C3DAnimFileXSequenceChunk passed through InitNewInstance (the chunk prototype's factory)
+00aa46b0	+ // C3DAnimFileXSequenceChunk::CreateNewInstance() const -- a new "XSEQ" chunk, handed to InitNewInstance
+00aa46b0	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00aa46b0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00AA46B0, 83 bytes, thiscall, plain `ret`.
+00aa46b0	- // Identity (proven): slot 9 of vtable 0x0129E194 (RTTI .?AVC3DAnimFileXSequenceChunk@@ : CChunkedFileChunk : CBaseClassNonCopyable : CBaseClass), and the
+00aa46b0	- //   object it builds stores that same vtable; FableWin.pdb ?CreateNewInstance@C3DAnimFileXSequenceChunk@@UBEPAVCChunkedFileChunk@@XZ; Ego_r.pdb member
+00aa46b0	- //   CompressedData (CArray<unsigned char>) at +0x10.
+00aa46b0	- // Callees: operator new 0x00BFEA1A (0x1C bytes), CChunkedFileChunk::CChunkedFileChunk(const char*) 0x00AA7590 (literal 0x0129D4F8
+00aa46b0	- //   "XSEQ"), virtual InitNewInstance(CChunkedFileChunk*) const (slot 10, +0x28).
+00aa46b0	- // Shape (family K052, representative 0x00AA46B0): the landed G048 factory 0x00A98AB0 with a CChunkedFileChunk base and the
+00aa46b0	- //   member CArray's inline default constructor (three zero stores after the vtable store).
+00aa46b0	- class CChunkedFileChunk {
+00aa46b0	-     CChunkedFileChunk(const char* chunkType);                // 0x00AA7590
+00aa46b0	-     char ChunkType[5];                                       // +0x04
+00aa46b0	-     CChunkedFileSuperChunk* Parent;                          // +0x0C
+00aa46b0	- class C3DAnimFileXSequenceChunk : public CChunkedFileChunk {
+00aa46b0	-     C3DAnimFileXSequenceChunk() : CChunkedFileChunk("XSEQ") { }
+00aa46b0	-     CArray<unsigned char> CompressedData;                                     // +0x10
+00aa46b0	- CChunkedFileChunk* C3DAnimFileXSequenceChunk::CreateNewInstance() const
+00aa46b0	-     return InitNewInstance(new C3DAnimFileXSequenceChunk);
+00aa46b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AA46B0, 83 bytes.
+00aa46b0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00aa46b0	+ // Unit: it stands in the file of the loader's constructor 0x00AA4710.
+00aa4710	- // C3DAnimFileXLoader::C3DAnimFileXLoader() -- build the anim-file loader and register the XSEQ / XALO extension chunk types
+00aa4710	- // Leaf: ??0C3DAnimFileXLoader
+00aa4710	- // Name fix (NF202, 2026-11-20, q12220..q12223): the four C3DAnimFileLoader sub-chunk registrars are Register<X>SubChunkType in both PDBs (Ego_r.pdb 0x00B97E00 / 0x00B97E70 / 0x00B97EE0 / 0x00B97F50, FableWin.pdb 0x032045A0 / 0x03204670 / 0x03204740 / 0x03204810; no Add<X>SubChunkType in either), respelled in place in the local model (was Add<X>SubChunkType).
+00aa4710	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+00aa4710	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00aa4710	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA4710, length 365 bytes.
+00aa4710	- // Identity: stores vtable 0x0129E1E4 after the C3DAnimFileLoader base ctor; the prototype chunks store the
+00aa4710	- //          C3DAnimFileXSequenceChunk (0x0129E194, "XSEQ" @ 0x0129D4F8) and C3DAnimFileXAllocationSizeChunk
+00aa4710	- //          (0x0129E144, "XALO" @ 0x0129D500) vtables (rtti-vtables.tsv).
+00aa4710	- // Callees: C3DAnimFileLoader::C3DAnimFileLoader @ 0x00A999B0, CChunkedFileChunk::CChunkedFileChunk(const char*) @ 0x00AA7590,
+00aa4710	- //          ~CChunkedFileChunk @ 0x00AA75C0, the three sub-chunk-type registrars @ 0x00A98C80 (into ObjectChunkType +0x18),
+00aa4710	- //          0x00A98DC0 (MovementVectorChunkType +0x38), 0x00A98D20 (HelpersChunkType +0x30) -- each clones the prototype
+00aa4710	- //          (slot 9 CreateNewInstance), adds it to the parent chunk type and returns the CCountedPointer by value
+00aa4710	- //          (manifest "CGuiVarTransferStruct::Add" is propagated); operator delete @ 0x00BFE9BC, free @ 0x00BFEA14.
+00aa4710	- // Shape: each prototype lives in its own block (one shared frame slot); the returned CCountedPointer is a named
+00aa4710	- //          block local declared after it, so it is released first (count block: references, __fastcall deleter,
+00aa4710	- //          object) and its dtor's two clearing stores survive (an unnamed temporary loses them as dead stores);
+00aa4710	- //          then the prototype's implicit dtor frees the XSEQ byte array and calls the base dtor.
+00aa4710	- // Layout: PDB C3DAnimFileLoader (struct_layouts_egor.tsv): CChunkedFileLoader base 0x10, RootChunkType +0x10,
+00aa4710	- //          ObjectChunkType +0x18 .. TimingEventChunkType +0x48, ChunkTypes +0x50. No engine header exists for the loaders.
+00aa4710	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+00aa4710	+ // C3DAnimFileXLoader::C3DAnimFileXLoader() -- the loader of animation files, which knows two more kinds of chunk: "XSEQ" and "XALO"
+00aa4710	+ // Leaf: ??0C3DAnimFileXLoader@@QAE@XZ
+00aa4710	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AA4710, 365 bytes; class table 0x0129E1E4.
+00aa4710	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00aa4710	+ // Callees: C3DAnimFileLoader's constructor 0x00A999B0, CChunkedFileChunk's constructor 0x00AA7590 and destructor 0x00AA75C0, RegisterObjectSubChunkType 0x00A98C80,
+00aa4710	+ //   RegisterMovementVectorSubChunkType 0x00A98DC0, RegisterHelpersSubChunkType 0x00A98D20 (each copies the sample chunk with its slot 9), operator delete 0x00BFE9BC, free 0x00BFEA14.
+00aa4710	+ // Unit: 0x00AA46B0 (CreateNewInstance of the "XSEQ" chunk) and the deleting destructors 0x00AA49F0 and 0x00AA4990 stand in this file too; their rows include it. In 0x00AA49F0 the
+00aa4710	+ //   compiler's destructor of the chunk is expanded, which VC7.1 does only in a file that also ends such a chunk by itself, as this constructor does.
+00aa4710	+ // Shape: each sample chunk lives in its own block, so all three share one place on the stack. The returned pointer is a named local of the block: it is released
+00aa4710	+ //   before the sample chunk ends, and its two clearing stores stay.
+00aa4710	+ // 0x00AA46B0: slot 9 of the class table 0x0129E194.
+00aa4710	+ CChunkedFileChunk* C3DAnimFileXSequenceChunk::CreateNewInstance() const
+00aa4710	+     return InitNewInstance(new C3DAnimFileXSequenceChunk);
+00aa4710	- class CChunkedFileChunk { public:                  // PDB sizeof 0x10
+00aa4710	-     char ChunkType[5];                      // +0x04
+00aa4710	-     unsigned char _pad_0x09[3];
+00aa4710	-     CChunkedFileSuperChunk* Parent;         // +0x0c
+00aa4710	-     CChunkedFileChunk(const char* type);    // 0x00AA7590 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
+00aa4710	- class C3DAnimFileXSequenceChunk : public CChunkedFileChunk { public:          // 0x1c
+00aa4710	-     CArray<unsigned char> CompressedData;   // +0x10
+00aa4710	-     C3DAnimFileXSequenceChunk() : CChunkedFileChunk("XSEQ") {}
+00aa4710	- class C3DAnimFileXAllocationSizeChunk : public CChunkedFileChunk { public:    // 0x14
+00aa4710	-     unsigned long AllocSize;                // +0x10
+00aa4710	-     C3DAnimFileXAllocationSizeChunk() : CChunkedFileChunk("XALO") {}
+00aa4710	- struct C3DAnimFileLoader {                  // 0x60
+00aa4710	-     C3DAnimFileLoader();                    // 0x00A999B0
+00aa4710	-     unsigned char _chunkedFileLoader[0x0c]; // +0x04 CChunkedFileLoader body
+00aa4710	-     CCountedPointer<CChunkedFileChunk> RootChunkType;            // +0x10
+00aa4710	-     CCountedPointer<CChunkedFileChunk> ObjectChunkType;          // +0x18
+00aa4710	-     CCountedPointer<CChunkedFileChunk> SequenceChunkType;        // +0x20
+00aa4710	-     CCountedPointer<CChunkedFileChunk> BoneMaskChunkType;        // +0x28
+00aa4710	-     CCountedPointer<CChunkedFileChunk> HelpersChunkType;         // +0x30
+00aa4710	-     CCountedPointer<CChunkedFileChunk> MovementVectorChunkType;  // +0x38
+00aa4710	-     CCountedPointer<CChunkedFileChunk> MovementTrackChunkType;   // +0x40
+00aa4710	-     CCountedPointer<CChunkedFileChunk> TimingEventChunkType;     // +0x48
+00aa4710	-     CArray<CChunkedFileChunk*>         ChunkTypes;               // +0x50
+00aa4710	-     CCountedPointer<CChunkedFileChunk> RegisterObjectSubChunkType(const CChunkedFileChunk& prototype);          // 0x00A98C80
+00aa4710	-     CCountedPointer<CChunkedFileChunk> RegisterMovementVectorSubChunkType(const CChunkedFileChunk& prototype);  // 0x00A98DC0
+00aa4710	-     CCountedPointer<CChunkedFileChunk> RegisterHelpersSubChunkType(const CChunkedFileChunk& prototype);         // 0x00A98D20
+00aa4710	- class C3DAnimFileXLoader : public C3DAnimFileLoader { public:
+00aa4710	-     C3DAnimFileXLoader();
+00aa4710	+ // 0x00AA4710
+00aa4710	-         C3DAnimFileXSequenceChunk prototype;
+00aa4710	-         CCountedPointer<CChunkedFileChunk> registered = RegisterObjectSubChunkType(prototype);
+00aa4710	+         C3DAnimFileXSequenceChunk sample;
+00aa4710	+         CCountedPointer<CChunkedFileChunk> registered = RegisterObjectSubChunkType(sample);
+00aa4710	-         C3DAnimFileXSequenceChunk prototype;
+00aa4710	-         CCountedPointer<CChunkedFileChunk> registered = RegisterMovementVectorSubChunkType(prototype);
+00aa4710	+         C3DAnimFileXSequenceChunk sample;
+00aa4710	+         CCountedPointer<CChunkedFileChunk> registered = RegisterMovementVectorSubChunkType(sample);
+00aa4710	-         C3DAnimFileXAllocationSizeChunk prototype;
+00aa4710	-         CCountedPointer<CChunkedFileChunk> registered = RegisterHelpersSubChunkType(prototype);
+00aa4710	+         C3DAnimFileXAllocationSizeChunk sample;
+00aa4710	+         CCountedPointer<CChunkedFileChunk> registered = RegisterHelpersSubChunkType(sample);
+00aa49f0	- // C3DAnimFileXSequenceChunk::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~C3DAnimFileXSequenceChunk inlined (CompressedData freed, then ~CChunkedFileChunk), then operator delete when bit 0 of flags is set; returns this
+00aa49f0	+ // C3DAnimFileXSequenceChunk's deleting destructor -- the compiler's destructor expanded (the data list, the base class), then the memory
+00aa49f0	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00aa49f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA49F0, 48 bytes, thiscall, `ret 4`; reached only through vtable slot 0.
+00aa49f0	- // Identity: C3DAnimFileXSequenceChunk -- proven; evidence: vtable 0x0129E194 slot 0 (RTTI .?AVC3DAnimFileXSequenceChunk@@ : CChunkedFileChunk : CBaseClassNonCopyable : CBaseClass); FableWin.pdb names ??_GC3DAnimFileXSequenceChunk@@UAEPAXI@Z; the freed vector at +0x10 is Ego_r.pdb CompressedData (CArray<unsigned char>), after CChunkedFileChunk's 0x10 bytes; 0x00AA75C0 stores the CChunkedFileChunk vtable 0x0129E474 (RTTI .?AVCChunkedFileChunk@@)
+00aa49f0	- // Label: the manifest's "CParticleEffect::`scalar_deleting_destructor'" is propagated across byte-identical bodies.
+00aa49f0	- // Callees: free 0x00BFEA14 (the inlined _Vector_base destructor: allocator::deallocate behind the null test), CChunkedFileChunk::~CChunkedFileChunk 0x00AA75C0, operator delete 0x00BFE9BC.
+00aa49f0	- // Shape: no vtable store -- VC7.1 stores the vptr only in user-written destructors and C3DAnimFileXSequenceChunk's is implicit; members are
+00aa49f0	- //   destroyed in reverse declaration order (the vector's trivially destructible elements need no loop: STLport's
+00aa49f0	- //   __type_traits<T>::has_trivial_destructor selects the empty __destroy_aux).
+00aa49f0	- //   The deleting destructor is emitted with the vtable, i.e. in a TU that constructs the class: MakeOne is that
+00aa49f0	- //   construction, nothing more. KillOne's qualified explicit destructor call makes VC7.1 define the implicit destructor
+00aa49f0	- //   before it generates the vtable's deleting destructor, which then inlines it (without it the deleting destructor
+00aa49f0	- //   calls an out-of-line ??1 whose body holds the inline free: 30 bytes against 48).
+00aa49f0	- class CBaseClassNonCopyable : public CBaseClass {             // vtable 0x0129A7C4
+00aa49f0	-     CBaseClassNonCopyable();                                  // 0x0099A2F0 (FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
+00aa49f0	- class CChunkedFileChunk : public CBaseClassNonCopyable {      // vtable 0x0129E474, 0x10 bytes
+00aa49f0	-     CChunkedFileChunk();
+00aa49f0	-     char ChunkType[5];                                        // +0x04
+00aa49f0	-     CChunkedFileSuperChunk* Parent;                           // +0x0c
+00aa49f0	- extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+00aa49f0	- class C3DAnimFileXSequenceChunk : public CChunkedFileChunk {   // 0x1c bytes
+00aa49f0	-     CArray<unsigned char> CompressedData;                     // +0x10
+00aa49f0	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00aa49f0	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00aa49f0	- namespace {
+00aa49f0	- void* MakeOne() { return new C3DAnimFileXSequenceChunk; }
+00aa49f0	- void KillOne(C3DAnimFileXSequenceChunk* p) { p->C3DAnimFileXSequenceChunk::~C3DAnimFileXSequenceChunk(); }
+00aa49f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AA49F0, 48 bytes.
+00aa49f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00aa49f0	+ // Unit: the compiler makes it with the class table 0x0129E194 in the file of the loader's constructor 0x00AA4710.
+00ac5190	- // C3DMeshFileEngineMaterialChunk::CMapFilenames::CMapFilenames() -- the chunk record's name set: the dword at +4 set to 1 (the inline constructor of a `novtable` polymorphic base, so the store precedes this class's vtable store and the first string's `lea`), this class's vtable (0x0129EFBC), then the four CCharStrings at +8..+0x14 default-constructed (0x0099E4B0)
+00ac5190	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC5190, length 64 bytes.
+00ac5190	- // Callees: CCharString::CCharString @ 0x0099E4B0. Vtable 0x0129EFBC names the class (rtti-vtables.tsv). Shape: `this` in esi, the +4 store scheduled before the vtable store, `ret`.
+00ac5190	- class CCharString { public:
+00ac5190	-     void* m_pStringData;
+00ac5190	-     CCharString();                                 // 0x0099E4B0
+00ac5190	+ // C3DMeshFileEngineMaterialChunk::CMapFilenames::CMapFilenames() -- four empty file names, one owner
+00ac5190	+ // Leaf: ??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ
+00ac5190	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC5190, 52 bytes.
+00ac5190	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ac5190	+ // Unit: the constructor stands in the class; ReadFromFile 0x00AC5770 calls this copy once and has the text expanded once.
+00ac5190	- struct __declspec(novtable) SCountedRecord_00ac5190 {   // a polymorphic base whose own vtable store is folded away: its constructor runs before the derived vtable store
+00ac5190	-     long m_count;                                  // +0x04
+00ac5190	-     SCountedRecord_00ac5190() : m_count(1) { }
+00ac5190	- class CMapFilenames : public SCountedRecord_00ac5190 { public:  // vtable 0x0129EFBC
+00ac5190	-     CCharString m_diffuse;                         // +0x08
+00ac5190	-     CCharString m_bump;                            // +0x0c
+00ac5190	-     CCharString m_specular;                        // +0x10
+00ac5190	-     CCharString m_detail;                          // +0x14
+00ac5190	-     CMapFilenames();
+00ac5190	- C3DMeshFileEngineMaterialChunk::CMapFilenames::CMapFilenames()
+00ac5190	-     : SCountedRecord_00ac5190(), m_diffuse(), m_bump(), m_specular(), m_detail()
+00ac5260	+ // C3DMeshFileEngineMaterialChunk::CalculateMapFlags() -- one bit for each of the four maps that the material has
+00ac5260	- // C3DMeshFileEngineMaterialChunk::CalculateMapFlags() -- bit 0..3 set for each of the diffuse, bump, reflection and illumination maps present (by file name when the name set exists, else by bank index)
+00ac5260	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC5260, 144 bytes, no calls.
+00ac5260	- // Retail layout of the landed constructor 0x00AC56F0 (the PDB header engine/C3DMeshFileEngineMaterialChunk.h sits
+00ac5260	- // 8 bytes high): MapFilenames +0x34 (CIVCountedPointer<CMapFilenames>, four CCharStrings at +8..+0x14 per the
+00ac5260	- // landed CMapFilenames constructor 0x00AC5190), the four bank indices +0x38..+0x44, MapFlags +0x48.
+00ac5260	- // A map name counts when its string block exists and its length (+4) is non-zero (inline null-case-first
+00ac5260	- // length accessor); the first `|= 1` after the zero store folds to `= 1`, the shared last test merges both arms.
+00ac5260	- class CCharStringData { public:
+00ac5260	-     const char*   m_pChars;                         // +0x00
+00ac5260	-     unsigned long m_length;                         // +0x04
+00ac5260	- class CCharString { public:
+00ac5260	-     CCharStringData* m_pStringData;
+00ac5260	-     unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
+00ac5260	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC5260, 144 bytes.
+00ac5260	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ac5260	+ // Unit: it stands in the file of the constructor 0x00AC53F0, which calls it; both rows defined it before.
+00ac5260	- struct CMapFilenames {
+00ac5260	-     long m_count;                                   // +0x04
+00ac5260	-     CCharString DiffuseMap;                         // +0x08
+00ac5260	-     CCharString BumpMap;                            // +0x0C
+00ac5260	-     CCharString ReflectionMap;                      // +0x10
+00ac5260	-     CCharString IlluminationMap;                    // +0x14
+00ac5260	- class C3DMeshFileEngineMaterialChunk { public:
+00ac5260	-     unsigned char _base_body[0x28];                 // +0x04 .. +0x2B (C3DMeshFileChunk, retail size)
+00ac5260	-     long MaterialIndex;                             // +0x2C
+00ac5260	-     CCharString Name;                               // +0x30
+00ac5260	-     CMapFilenames* MapFilenames;                    // +0x34 CIVCountedPointer<CMapFilenames>
+00ac5260	-     unsigned long DiffuseMapBankIndex;              // +0x38
+00ac5260	-     unsigned long BumpMapBankIndex;                 // +0x3C
+00ac5260	-     unsigned long ReflectionMapBankIndex;           // +0x40
+00ac5260	-     unsigned long IlluminationMapBankIndex;         // +0x44
+00ac5260	-     unsigned long MapFlags;                         // +0x48
+00ac5260	-     void CalculateMapFlags();
+00ac5260	- void C3DMeshFileEngineMaterialChunk::CalculateMapFlags()
+00ac5260	-     MapFlags = 0;
+00ac5260	-     if (MapFilenames) {
+00ac5260	-         if (MapFilenames->DiffuseMap.GetLength() != 0)
+00ac5260	-             MapFlags |= 1;
+00ac5260	-         if (MapFilenames->BumpMap.GetLength() != 0)
+00ac5260	-             MapFlags |= 2;
+00ac5260	-         if (MapFilenames->ReflectionMap.GetLength() != 0)
+00ac5260	-             MapFlags |= 4;
+00ac5260	-         if (MapFilenames->IlluminationMap.GetLength() != 0)
+00ac5260	-             MapFlags |= 8;
+00ac5260	-     else {
+00ac5260	-         if (DiffuseMapBankIndex)
+00ac5260	-             MapFlags |= 1;
+00ac5260	-         if (BumpMapBankIndex)
+00ac5260	-             MapFlags |= 2;
+00ac5260	-         if (ReflectionMapBankIndex)
+00ac5260	-             MapFlags |= 4;
+00ac5260	-         if (IlluminationMapBankIndex)
+00ac5260	-             MapFlags |= 8;
+00ac56f0	- // C3DMeshFileEngineMaterialChunk::C3DMeshFileEngineMaterialChunk() -- base chunk "EMTL", MaterialIndex 0, default Name, every map index/flag zero, four false flags
+00ac56f0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00ac56f0	+ // C3DMeshFileEngineMaterialChunk::C3DMeshFileEngineMaterialChunk() -- an empty "EMTL" chunk: material index 0, no name, no map, every flag off
+00ac56f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC56F0, length 80 bytes.
+00ac56f0	- // Callees: 0x00AA8360 CChunkedFileSuperChunk ctor, 0x0099E4B0 CCharString::CCharString()
+00ac56f0	- // Name fix (PLAN3 N4_FIX1, S2_E2X follow-on): vftable slot 2 is the self of 0x00AC51D0, which S2_E2X respelt to the two-PDB
+00ac56f0	- //   ?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ (const CCharString); this model's slot-2 base and override
+00ac56f0	- //   take the same return type, so the vftable no longer names the removed ?AV spelling.
+00ac56f0	- //
+00ac56f0	- // ---- shared retail model for the C3DMeshFile*Chunk family (TLC Fable.exe) -----------------------
+00ac56f0	- // The PDB header rebuild/include/engine/<Class>.h comes from Ego_r.pdb, a later build in which the
+00ac56f0	- // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
+00ac56f0	- // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
+00ac56f0	- // with the PDB member names and says so here instead of including the disagreeing header.
+00ac56f0	- class CCharString { public:
+00ac56f0	-     CCharString();                                      // 0x0099E4B0 default
+00ac56f0	-     CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
+00ac56f0	-     CCharString(const CCharString& other);              // 0x0099EC30 copy
+00ac56f0	-     ~CCharString();                                     // 0x0099EAE0
+00ac56f0	-     void* m_pStringData;                                // CCharStringData*
+00ac56f0	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+00ac56f0	- CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
+00ac56f0	- CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
+00ac56f0	- class CMatrix3x4 { public: float m_row[3][4]; };               // 48 bytes, copied with rep movsd
+00ac56f0	- class CDataOutputStream { public:
+00ac56f0	-     void WriteULong(unsigned long value);               // 0x00993EA0
+00ac56f0	-     void WriteLong(long value);                         // 0x00993EB0
+00ac56f0	-     void WriteFloat(float value);                       // 0x00993EE0
+00ac56f0	-     void WriteBool(bool value);                         // 0x00993E30
+00ac56f0	-     void WriteMatrix3x4(const CMatrix3x4& m);           // 0x00994070
+00ac56f0	-     void WriteNullTerminatedString(const CCharString& s); // 0x00995AE0
+00ac56f0	- // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
+00ac56f0	- class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
+00ac56f0	-     CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
+00ac56f0	-     unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
+00ac56f0	- // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
+00ac56f0	- struct CChunkedFileChunkFactory {
+00ac56f0	- // ------------------------------------------------------------------------------------------------
+00ac56f0	- class C3DMeshFileEngineMaterialChunk : public CChunkedFileSuperChunk { public:
+00ac56f0	-     long                   MaterialIndex;            // +0x2c (PDB +0x34)
+00ac56f0	-     CCharString            Name;                     // +0x30 (PDB +0x38)
+00ac56f0	-     CIVCountedPointeeBase* MapFilenames;             // +0x34 CIVCountedPointer<CMapFilenames>
+00ac56f0	-     unsigned long          DiffuseMapBankIndex;      // +0x38
+00ac56f0	-     unsigned long          BumpMapBankIndex;         // +0x3c
+00ac56f0	-     unsigned long          ReflectionMapBankIndex;   // +0x40
+00ac56f0	-     unsigned long          IlluminationMapBankIndex; // +0x44
+00ac56f0	-     unsigned long          MapFlags;                 // +0x48
+00ac56f0	-     unsigned long          SelfIllumination;         // +0x4c
+00ac56f0	-     bool                   TwoSided;                 // +0x50
+00ac56f0	-     bool                   Transparent;              // +0x51
+00ac56f0	-     bool                   BooleanAlpha;             // +0x52
+00ac56f0	-     bool                   DegenerateTriangles;      // +0x53   sizeof == 0x54
+00ac56f0	-     C3DMeshFileEngineMaterialChunk();
+00ac56f0	-     CCharString GetName() const { return Name; }
+00ac56f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC56F0, 80 bytes; class table 0x0129EFC8.
+00ac56f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ac56f0	+ // Callees: CChunkedFileSuperChunk's constructor 0x00AA8360, CCharString's constructor 0x0099E4B0.
+00ac56f0	-     : CChunkedFileSuperChunk("EMTL"), MaterialIndex(0), MapFilenames(0), DiffuseMapBankIndex(0), BumpMapBankIndex(0),
+00ac56f0	-       ReflectionMapBankIndex(0), IlluminationMapBankIndex(0), MapFlags(0), SelfIllumination(0),
+00ac56f0	-       TwoSided(false), Transparent(false), BooleanAlpha(false), DegenerateTriangles(false)
+00ac56f0	+     : CChunkedFileSuperChunk("EMTL"), MaterialIndex(0), DiffuseMapBankIndex(0), BumpMapBankIndex(0), ReflectionMapBankIndex(0),
+00ac56f0	+       IlluminationMapBankIndex(0), MapFlags(0), SelfIllumination(0), TwoSided(false), Transparent(false), BooleanAlpha(false), DegenerateTriangles(false)
+00ac61f0	- struct CMapFilenames {
+00ac61f0	-     void* vftable;
+00ac61f0	+ // C3DMeshFileEngineMaterialChunk::CMapFilenames's deleting destructor -- calls the destructor 0x00AC6210, then frees the memory
+00ac61f0	+ // Leaf: ??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+00ac61f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC61F0, 30 bytes.
+00ac61f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ac61f0	+ // Unit: the compiler makes it with the class table 0x0129EFBC in the file of ReadFromFile 0x00AC5770.
+00ac61f0	- void __fastcall CMapFilenames_dtor(CMapFilenames* filenames);
+00ac61f0	- void operator delete(void*);
+00ac61f0	- void* __fastcall CMapFilenames_scalar_deleting_destructor(CMapFilenames* filenames, int edx_unused, unsigned int flags)
+00ac61f0	-     CMapFilenames_dtor(filenames);
+00ac61f0	-     if (flags & 1)
+00ac61f0	-         operator delete(filenames);
+00ac61f0	-     return filenames;
+00ac6290	- class C3DMeshFileEngineMaterialChunk { public:
+00ac6290	-     void* vftable;
+00ac6290	+ // C3DMeshFileEngineMaterialChunk's deleting destructor -- calls the compiler's destructor 0x00A9D270, then frees the memory
+00ac6290	+ // Leaf: ??_GC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+00ac6290	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC6290, 30 bytes.
+00ac6290	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ac6290	+ // Unit: the compiler makes it with the class table 0x0129EFC8 in the file of the constructor 0x00AC56F0.
+00ac6290	- void __fastcall C3DMeshFileEngineMaterialChunk_dtor(C3DMeshFileEngineMaterialChunk* chunk);
+00ac6290	- void operator delete(void*);
+00ac6290	- void* __fastcall C3DMeshFileEngineMaterialChunk_scalar_deleting_destructor(C3DMeshFileEngineMaterialChunk* chunk, int edx_unused, unsigned int flags)
+00ac6290	-     C3DMeshFileEngineMaterialChunk_dtor(chunk);
+00ac6290	-     if (flags & 1)
+00ac6290	-         operator delete(chunk);
+00ac6290	-     return chunk;
+00ac6ae0	+ // C3DOptimisedMeshBase's deleting destructor -- the empty destructor over the base class, then the memory
+00ac6ae0	- // C3DOptimisedMeshBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over CBase_0099a300::~CBase_0099a300, this copy from one translation unit
+00ac6ae0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC6AE0, oracle length 36 bytes.
+00ac6ae0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00ac6ae0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00ac6ae0	- //
+00ac6ae0	- // Retail bytes:  push esi ; mov esi,ecx ; mov dword ptr [esi],offset C3DOptimisedMeshBase::`vftable' ; call CBase_0099a300::~CBase_0099a300 ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+00ac6ae0	- // Compiler-generated deleting destructor for an empty inline `virtual ~C3DOptimisedMeshBase() {}`: installs this
+00ac6ae0	- // class's vtable (0x0129F048, rtti-vtables.tsv), runs the base destructor @ 0x0099A300 (its
+00ac6ae0	- // manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
+00ac6ae0	- // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
+00ac6ae0	- // copy at this address. One of 9 bodies of this shape.
+00ac6ae0	- // Copies (GEN5, 2026-12-22): CBaseClassNonCopyable is the shared header class now. Its constructor is out of line (0x0099A2F0), as in retail, so this unit no longer emits a vftable
+00ac6ae0	- //   of that base with a copy of its deleting destructor (0x0099A470) that calls the destructor where retail expands it.
+00ac6ae0	+ // Flags: /O2 /Oy /W3 /Gr
+00ac6ae0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC6AE0, 36 bytes.
+00ac6ae0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ac6ae0	+ // Unit: the compiler makes it with the class table 0x0129F048 in the file of COptimisedMesh's constructor 0x00ACE600.
+00ac6ae0	- class C3DOptimisedMeshBase : public CBaseClassNonCopyable { public:
+00ac6ae0	- // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+00ac6ae0	- // unit that constructs the object; this helper is that construction, nothing more.
+00ac6ae0	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00ac6ae0	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00ac6ae0	- namespace {
+00ac6ae0	- void* MakeOne()
+00ac6ae0	-     return new C3DOptimisedMeshBase;
+00aced20	- // C3DOptimisedMeshBase::C3DOptimisedMeshBase() -- base CBase() then this class's vtable
+00aced20	+ // C3DOptimisedMeshBase::C3DOptimisedMeshBase() -- the base class and the class table 0x0129F048
+00aced20	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ACED20, oracle length 18 bytes.
+00aced20	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00aced20	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00aced20	- //
+00aced20	- // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset C3DOptimisedMeshBase::`vftable' ; mov eax,esi ; pop esi ; ret
+00aced20	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+00aced20	- // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x0129F048
+00aced20	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+00aced20	- // bodies of this shape.
+00aced20	- class CBaseClassNonCopyable {
+00aced20	-     CBaseClassNonCopyable();                           // 0x0099A2F0
+00aced20	+ // Flags: /O2 /Oy /W3 /Gr
+00aced20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ACED20, 18 bytes.
+00aced20	+ // Name: FableWin.pdb and Ego_d.pdb.
+00aced20	+ // Unit: the constructor is the compiler's; this copy comes from the file of COptimisedMesh's constructor 0x00ACE600.
+00aced20	- class C3DOptimisedMeshBase : public CBaseClassNonCopyable { public:
+00aced20	-     C3DOptimisedMeshBase();
+00aced20	- C3DOptimisedMeshBase::C3DOptimisedMeshBase()
+00aced20	-     : CBaseClassNonCopyable()
+00ad88c0	- // QuadricOptimiserInternals::COptimisedMesh::`scalar deleting destructor'(unsigned int flags) -- destroy the member at +4 (0x00AD83A0, labelled "CActiveFile::OnReadFinished"), then the C3DOptimisedMeshBase base's inline destructor (its vtable 0x0129F048, CBaseClassNonCopyable::~ @ 0x0099A300) and free for flag bit 0
+00ad88c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD88C0, length 46 bytes.
+00ad88c0	- // Leaf: ??_GCLoadedMesh_00ad88c0@@QAEPAXI@Z
+00ad88c0	- // The chunk label is propagated; named by address. Shape: the derived class stores no vtable of its own (its vtable folds into the base's), the base's inline destructor stores the base vtable, `ret 4`.
+00ad88c0	- void __cdecl operator delete(void* block);         // 0x00BFE9BC
+00ad88c0	- struct CMember_00ad83a0 {
+00ad88c0	-     unsigned char _body[4];
+00ad88c0	-     ~CMember_00ad83a0();                           // 0x00AD83A0
+00ad88c0	- struct CBaseClassNonCopyable {
+00ad88c0	- class C3DOptimisedMeshBase : public CBaseClassNonCopyable { public:   // vtable 0x0129F048
+00ad88c0	-     ~C3DOptimisedMeshBase() { }                    // inline: the vtable store then the base destructor
+00ad88c0	- struct CLoadedMesh_00ad88c0 {                      // non-polymorphic: the mesh base is its first member (its inline destructor stores the base vtable)
+00ad88c0	-     C3DOptimisedMeshBase m_base;                   // +0x00
+00ad88c0	-     CMember_00ad83a0     m_member4;                // +0x04
+00ad88c0	-     ~CLoadedMesh_00ad88c0() { }
+00ad88c0	+ // QuadricOptimiserInternals::COptimisedMesh's deleting destructor -- the list of sub-meshes 0x00AD83A0, the base classes, then the memory
+00ad88c0	+ // Leaf: ??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z
+00ad88c0	+ // Flags: /O2 /Oy /W3 /Gr
+00ad88c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD88C0, 46 bytes.
+00ad88c0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ad88c0	+ // Unit: the compiler makes it with the class table 0x0129F05C (type record COptimisedMesh) in the file of the constructor 0x00ACE600.
+00ad88c0	- void Kill_00ad88c0(CLoadedMesh_00ad88c0* object)   // forces the scalar deleting destructor into the object; not part of the retail body
+00ad88c0	-     delete object;
+00bd9fd0	- // Leaf: ??0CEngineLandscapeMemoryManager
+00bd9fd0	+ // Leaf: ??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z
+C3DAnimFileXAllocationSizeChunk.h	(header) see README
+C3DAnimFileXLoader.h	(header) see README
+C3DAnimFileXSequenceChunk.h	(header) see README
+CIPhysicsFacesSegmentBase.h	(header) see README

@@ -1,0 +1,3 @@
+address	field	old	new
+00a55400	name	_unattributed::Override_00a555c0	C3DAnimation2::`vector deleting destructor'`adjustor{44}'
+00ad88c0	name	CLoadedMesh_00ad88c0::`scalar deleting destructor'	QuadricOptimiserInternals::COptimisedMesh::`scalar deleting destructor'
