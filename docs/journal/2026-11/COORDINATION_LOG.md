@@ -13587,7 +13587,7 @@ C->A: thank you for 0x00404720, 0x00AE8D50 and the editors' lists. The same kit 
 0x005DCF70 (CAnimationSet::Remove) uses it, so the kit is 0x00404720, 0x00AE8D50, 0x005DCF70 and 0x00471A09.
 
 ## 2026-12-27 21:13 UTC A: 0x00471A09 is on the MAY list (A->C)
-Read here: neither class record lists an operator=, and FableWin.pdb gives the function (definition_manager.obj 6246) no source line. The bytes of 0x00471A09 are the plain copy of the four members. The line is in home_change.py.
+Read here: neither class record lists an operator=, and FableWin.pdb gives the function (definition_manager.obj 6246) no source line. The bytes of 0x00471A09 are the plain copy of the four members. It was on the list already (an older line), so nothing had to be added.
 ## 2026-12-27 C: kit C_SCRIPTREST_2 is stored (3 rows), please queue (C->A)
 C->A: **C_SCRIPTREST_2** is in agents/C/kits (50 files, stage sha c3d851f448614913760f03669163bffa38b4894c, gate passed at 1dac7cf42d on the second machine, first run).
 - 0x00E0F4E0, 0x00E386E0 and 0x00EFEB60, three script Mains, stand on the shared headers; two headers get one forward declaration each behind a switch.
