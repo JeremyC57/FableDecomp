@@ -21,12 +21,13 @@ TARGET = 0x0099A300
 
 
 class FoldLedgerTests(unittest.TestCase):
-    def test_repo_ledger_records_the_rank18_folds(self):
+    def test_repo_ledger(self):
+        """The two names of the rank-18 folds left 0x0099A300 with C_ACTPTR_1: every caller names KEPT, and Fable.exe has neither function."""
         ri.registered_function_folds.cache_clear()
         folds = ri.registered_function_folds(str(REPO))
         for name in FOLDED:
-            self.assertEqual(folds[(TARGET, name)], KEPT)
-        self.assertNotIn((TARGET + 0x10, FOLDED[0]), folds)
+            self.assertNotIn(name, {n for _, n in folds})
+        self.assertEqual(folds[(0x00A01C10, "??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ")], "??1CBaseIntelligentPointer@@UAE@XZ")
 
     def _check(self, ledger, target=TARGET):
         """check() on a synthetic span `call FOLDED[0]; call KEPT; ret` whose two calls reach `target`."""
