@@ -7,6 +7,7 @@
 #include <new>
 #define FABLE_RETAIL_STLP_VECTOR                        // the bodies of resize 0x00412B70 and _M_fill_insert 0x004126E0
 #define FABLE_RETAIL_STLP_FILL_CHAR                     // vector<char>(n) fills through memset
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD   // STLport 4.6 _algobase.h: the helper of _M_fill_insert has the name and the loop of 0x0040FBF0
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY          // the bodies of 0x004115A0 are visible, the calls stay
 #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
