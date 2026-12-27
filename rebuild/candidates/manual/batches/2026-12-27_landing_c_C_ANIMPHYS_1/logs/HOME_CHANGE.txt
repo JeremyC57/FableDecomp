@@ -1,0 +1,3 @@
+HOME_CHANGE 00a87140 NODUPLICATES -> ANY, as measured (written in the class: lib_physics_mesh_segment.obj of Ego_r.pdb keeps the unused destructor of the sister class CPhysicsFacesSegmentBranch as function 3 and has no destructor of the leaf)
+HOME_CHANGE 00ac5190 NODUPLICATES -> ANY, as measured (compiler-generated constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so))
+HOME_CHANGE 00aced20 NODUPLICATES -> ANY, as measured (compiler-generated constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so))

@@ -1,0 +1,8 @@
+SELECTION_CHANGE 00a47020 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DSkeletalMorph@@UAEPAXI@Z
+SELECTION_CHANGE 00a87120 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z
+SELECTION_CHANGE 00a87140 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CPhysicsFacesSegmentLeaf@@MAE@XZ
+SELECTION_CHANGE 00ac5190 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ
+SELECTION_CHANGE 00ac61f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+SELECTION_CHANGE 00ac6290 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+SELECTION_CHANGE 00aced20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0C3DOptimisedMeshBase@@QAE@XZ
+SELECTION_CHANGE summary: 31 rows measured, 24 unchanged, 7 changed, 0 not measured

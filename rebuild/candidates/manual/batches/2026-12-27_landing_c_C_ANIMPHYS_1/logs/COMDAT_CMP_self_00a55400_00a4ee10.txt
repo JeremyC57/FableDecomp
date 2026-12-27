@@ -1,0 +1,7 @@
+selection	2	2	same
+size	8	8	same
+value	0	0	same
+bytes	a906b8cf356d008f0bd8bdc2a5b2ff87748117c7	a906b8cf356d008f0bd8bdc2a5b2ff87748117c7	same
+relocs	1	1	same
+  reloc	+4	type 20	??_EC3DAnimation2@@UAEPAXI@Z
+IDENTICAL

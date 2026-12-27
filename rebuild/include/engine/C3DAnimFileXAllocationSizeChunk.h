@@ -7,14 +7,22 @@ class C3DVector;class CQuaternion;class CMatrix3x4;class C3DAnimFile;class CData
 // Layout: original raw PDB fields and bases; retail sizes reconciled by native accesses and 12-byte vectors.
 class C3DAnimFileXAllocationSizeChunk:public CChunkedFileChunk{public:
 C3DAnimFileXAllocationSizeChunk(const C3DAnimFileXAllocationSizeChunk&);
+#ifdef FABLE_RETAIL_C3DANIMFILEX_CHUNK_CTORS
+// Opt-in (kit C_ANIMPHYS_1, rows 0x00AA4710): Fable.exe has the constructor expanded in CreateNewInstance and in the loader's constructor 0x00AA4710;
+// Ego_r.pdb and FableWin.pdb mark the destructor as the compiler's, so the class declares none.
+C3DAnimFileXAllocationSizeChunk() : CChunkedFileChunk("XALO") { }
+#else
 C3DAnimFileXAllocationSizeChunk();
+#endif
 virtual const CCharString GetChunkDescription() const;
 virtual void ReadFromFile(CDataInputStream&,unsigned long,CChunkedFileLoader&);
 virtual void WriteToFile(CDataOutputStream&,CChunkedFileSaver&) const;
 virtual CChunkedFileChunk* CreateNewInstance() const;
+#ifndef FABLE_RETAIL_C3DANIMFILEX_CHUNK_CTORS
 virtual ~C3DAnimFileXAllocationSizeChunk();
+#endif
 public:unsigned long GetAllocSize()const{return AllocSize;}static const char* __fastcall GetStaticChunkType(){return "XALO";}private:unsigned long AllocSize;};
-FABLE_STATIC_ASSERT(sizeof(C3DAnimFileXAllocationSizeChunk)==0x14);
+FABLE_STATIC_ASSERT_AT(17, sizeof(C3DAnimFileXAllocationSizeChunk)==0x14);
 #endif
 #else
 #ifndef FABLE_ENGINE_C3DANIMFILEXALLOCATIONSIZECHUNK_H
@@ -38,9 +46,9 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(C3DAnimFileXAllocationSizeChunk) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(C3DAnimFileXAllocationSizeChunk, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(C3DAnimFileXAllocationSizeChunk, AllocSize) == 0x10);
+FABLE_STATIC_ASSERT_AT(41, sizeof(C3DAnimFileXAllocationSizeChunk) == 0x14);
+FABLE_STATIC_ASSERT_AT(42, offsetof(C3DAnimFileXAllocationSizeChunk, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(43, offsetof(C3DAnimFileXAllocationSizeChunk, AllocSize) == 0x10);
 
 #endif // FABLE_ENGINE_C3DANIMFILEXALLOCATIONSIZECHUNK_H
 

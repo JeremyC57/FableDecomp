@@ -1,0 +1,11 @@
+??$ReadType@E@CDataInputStream@@QAEEXZ
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??$ReadType@K@CDataInputStream@@QAEKXZ
+??0CIVCountedPointeeBase@@QAE@XZ
+??C?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QBEPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@XZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadEBOOL@CDataInputStream@@QAE_NXZ
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?ReadULONG@CDataInputStream@@QAEKXZ
+?Release@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

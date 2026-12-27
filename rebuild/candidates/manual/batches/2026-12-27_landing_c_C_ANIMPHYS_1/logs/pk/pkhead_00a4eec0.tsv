@@ -1,0 +1,13 @@
+# leaf ??1C3DAnimation2@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	009d5110	b,c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSimpleMemoryPool@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimationSequence@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DAnimationSequenceData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VC3DAnimation2@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@YAXPAV?$CIntelligentPointer@VC3DAnimation2@@@@@Z
+EQ	EQ	00a53300	a,b	pickany	58	58	y	y	?clear@?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAE@XZ
+EQ	EQ	00a55400	b,c	pickany	8	8	n	y	??_EC3DAnimation2@@WCM@AEPAXI@Z
+EQ	EQ	00a555c0	c	pickany	30	30	n	y	??_GC3DAnimation2@@UAEPAXI@Z

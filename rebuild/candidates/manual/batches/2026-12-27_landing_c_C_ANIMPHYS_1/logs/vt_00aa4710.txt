@@ -1,0 +1,7 @@
+00aa4710.obj ??_7C3DAnimFileXAllocationSizeChunk@@6B@ retail 0129e144 slots 11 OK notes 0
+  0 OK 00aa4990 ??_EC3DAnimFileXAllocationSizeChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa4710.obj ??_7C3DAnimFileXLoader@@6B@ retail 0129e1e4 slots 1 OK notes 0
+  0 OK 00aa4a20 ??_EC3DAnimFileXLoader@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?ScalarDeletingDestructor@C3DAnimFileXLoader@@QAEPAXI@Z
+00aa4710.obj ??_7C3DAnimFileXSequenceChunk@@6B@ retail 0129e194 slots 11 OK notes 0
+  0 OK 00aa49f0 ??_EC3DAnimFileXSequenceChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

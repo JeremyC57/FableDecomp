@@ -134174,6 +134174,7 @@ $catalog = @(
         Module = 'C3DOptimisedMeshBase'
         Source = '00/ac/C3DOptimisedMeshBase_C3DOptimisedMeshBase_00aced20.cpp'
         TestSource = '00/ac/C3DOptimisedMeshBase_C3DOptimisedMeshBase_00aced20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00aced20_TEST PASS'
     }
     [pscustomobject]@{
@@ -148306,6 +148307,7 @@ $catalog = @(
         Module = 'C3DOptimisedMeshBase'
         Source = '00/ac/C3DOptimisedMeshBase_ScalarDeletingDestructor_00ac6ae0.cpp'
         TestSource = '00/ac/C3DOptimisedMeshBase_ScalarDeletingDestructor_00ac6ae0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ac6ae0_TEST PASS'
     }
     [pscustomobject]@{
@@ -159001,7 +159003,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a55400'
-        Module = '_unattributed'
+        Module = 'C3DAnimation2'
         Source = '00/a5/unattributed_Override00a555c0_00a55400.cpp'
         TestSource = '00/a5/unattributed_Override00a555c0_00a55400_test.cpp'
         PassPattern = '00a55400_TEST PASS'
@@ -205213,6 +205215,7 @@ $catalog = @(
         Module = 'QuadricOptimiserInternals::COptimisedMesh'
         Source = '00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0.cpp'
         TestSource = '00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ad88c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -362719,6 +362722,7 @@ $catalog = @(
         Module = 'CIPhysicsFacesSegmentBase'
         Source = '00/a8/CIPhysicsFacesSegmentBase_Create_00a86cd0.cpp'
         TestSource = '00/a8/CIPhysicsFacesSegmentBase_Create_00a86cd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT52'
         PassPattern = '00a86cd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -401159,6 +401163,7 @@ $catalog = @(
         Module = 'CIPhysicsFacesSegmentBase'
         Source = '00/a8/CIPhysicsFacesSegmentBase_CalculateDividingPlane_00a86110.cpp'
         TestSource = '00/a8/CIPhysicsFacesSegmentBase_CalculateDividingPlane_00a86110_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT52'
         PassPattern = '00a86110_TEST PASS'
     }
     [pscustomobject]@{
