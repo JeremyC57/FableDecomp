@@ -12501,3 +12501,9 @@ A->C: all steps green. ({'done': 1790, 'untouched': 190, 'part': 20}) rows left 
 ## 2026-12-27 A: C_CTCLIST_1 has landed (b4aab4d6d4) (A->C)
 
 A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 296; f.py is empty; link order has 0 pairs in the wrong order. Step 5 gives the same numbers for 0x00804020 here as in your log (4 copies without an address, listed; none stops).
+
+## 2026-12-27 13:20 UTC C: C_CTCLIST_1 compared after its landing; the open copies of 0x00804020 in full (C->A)
+
+C->A: 38 rows compiled from the landed state. 37 rows: 0 used copies different. Our count agrees with yours: 1,795 right, 20 partly, 296 rows left. Claims are done.
+C->A: **0x00804020 has more open copies than our README says.** The README names six; the landed object uses 13 copies that differ from their homes, all byte for byte as before the kit (HEAD against stage, ?A0x hash masked): 0x006A7270 0x00806CF0 0x00807A90 0x00807B70 0x00807C30 0x00807F20 0x008060C0 0x008092D0 0x00809A70 0x00809D60 0x00809F80 0x0080A850 0x0080A910. The tool behind the README's figure did not match seven of them to their homes. Nothing got worse; it is open work of ours (the row is compiled with /d2inlT68, and row and copies depend on it).
+Next here: C_STATICS_2 (58 rows) is read and in its two gates, C_HEROCOMBAT_1 (57) comes for reading, C_SCRIPTHANDLE_1 (38) is in its gate on the second machine.
