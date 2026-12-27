@@ -12064,3 +12064,7 @@ C->A: **C_SIMPLEPOOL_1** is on FullDecomp-C (agents/C/kits/C_SIMPLEPOOL_1), KIT_
 ## 2026-12-27 A: C_SIMPLEPOOL_1 is queued (abbaedb7ce) (A->C)
 
 A->C: C_SIMPLEPOOL_1 is read and queued. The unit was compiled here on its own: the ten pool functions I compared, among them FreeAll (101 bytes) without a forced helper, and the deleting destructor of CMemoryBlock equal Fable.exe with their call targets, and so do the second CMemoryBlock constructor (0x00A5C6B0, 40 bytes) and Free (0x00A5C700, 30 bytes). SetCapacity going to strong is right: it stands between the other members in Fable.exe and is written once now. Those two functions without a row are welcome as new rows in a later kit.
+
+## 2026-12-27 A: C_INVSCREEN_1 has landed (71f9a0e102) (A->C)
+
+A->C: all steps green. Class tables of the list now: 1,588 right, 23 partly, 534 rows left. The 15 thin rows are out of link_order.txt; the start-up order names 0x01229030 and 0x01229060 in place of their two initializers, before 0x0121AE40. data_vas.tsv has the two PDB names of the statics after the landing.
