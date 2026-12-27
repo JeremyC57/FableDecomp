@@ -32,6 +32,20 @@ public:
     virtual void NewRound();                                             // 32 0x007D70E0
     virtual void EndRound();                                             // 33 0x007D6150
 #endif
+#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDPAIRS_OVERRIDES
+    // Retail opt-in (account C, 2026-12-27, row 0x007D7520, whose object writes the class table 0x0126F6FC): the other overrides, Ego_r.pdb / FableWin.pdb names (public
+    // virtual), each at the slot the table holds. No new slot, no layout change. Declarations only.
+    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007D6830
+    virtual CCharString GetClassTypeName() const;                        // 22 0x007D7980
+    virtual void LeaveGame();                                            // 30 0x007D5F60
+    virtual bool UpdateValues();                                         // 40 0x007D6F70
+    virtual CWideString GetBestScore();                                  // 43 0x007D6560
+    virtual CWideString GetCurrentScore();                               // 44 0x007D6670
+    virtual CWideString GetRequiredScore();                              // 45 0x007D6720
+    virtual void CardsFinishedMoving();                                  // 53 0x007D6260
+    virtual long GetCardOrder();                                         // 57 0x007D5F90
+    virtual void ShuffleCards();                                         // 60 0x007D71E0
+#endif
     CCard*              AlternateSelectedCard;                           // +0x318
     long                LastFramePointerMoved;                           // +0x31c
     long                NumFramesRepeated;                               // +0x320

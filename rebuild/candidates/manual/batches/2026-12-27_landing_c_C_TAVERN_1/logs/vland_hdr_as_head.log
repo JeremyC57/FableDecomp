@@ -1,0 +1,41 @@
+addr       parity           behav  name
+005eb080   RELOCATION_MATCH PASS   SetStateAfterOK
+007d5f10   WARN STANDIN_LEAF ??_GCTCTavernGameCardSorting@@UAEPAXI@Z (catalog CTCTavernGameCardSorting::`scalar_deleting_destructor'; names another function)
+007d5f10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007d7ba0   RELOCATION_MATCH PASS   EndRound
+007dca70   WARN STANDIN_LEAF ??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z (catalog CTCTavernGameCardBlackjack::`scalar_deleting_destructor'; names another function)
+007dca70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008f1cd0   RELOCATION_MATCH PASS   CTCTavernGameCardBase
+
+WINS: 5
+  005eb080 RELOCATION_MATCH CTCTavernGame::?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z
+  007d5f10 RELOCATION_MATCH CTCTavernGameCardSorting::??_GCTCTavernGameCardSorting@@UAEPAXI@Z
+  007d7ba0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ
+  007dca70 RELOCATION_MATCH CTCTavernGameCardBlackjack::??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
+  008f1cd0 RELOCATION_MATCH CTCTavernGameCardBase::??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+005ec0f0   RELOCATION_MATCH PASS   EnterGame
+007d7520   RELOCATION_MATCH PASS   CTCTavernGameCardPairs
+007d7fd0   RELOCATION_MATCH PASS   EnterGame
+008ef390   RELOCATION_MATCH PASS   EnterGame
+008f2ac0   WARN STANDIN_LEAF ??_GCTCTavernGameCardBase@@UAEPAXI@Z (catalog CTCTavernGameCardBase::`scalar_deleting_destructor'; names another function)
+008f2ac0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  005ec0f0 RELOCATION_MATCH CTCTavernGame::?EnterGame@CTCTavernGame@@UAEXXZ
+  007d7520 RELOCATION_MATCH CTCTavernGameCardPairs::??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z
+  007d7fd0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+  008ef390 RELOCATION_MATCH CTCTavernGameCoinBase::?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
+  008f2ac0 RELOCATION_MATCH CTCTavernGameCardBase::??_GCTCTavernGameCardBase@@UAEPAXI@Z
+addr       parity           behav  name
+007d5ad0   RELOCATION_MATCH PASS   CTCTavernGameCardSorting
+007d79a0   WARN STANDIN_LEAF ??_GCTCTavernGameCardPairs@@UAEPAXI@Z (catalog CTCTavernGameCardPairs::`scalar_deleting_destructor'; names another function)
+007d79a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007db280   RELOCATION_MATCH PASS   CTCTavernGameCardBlackjack
+008f1720   RELOCATION_MATCH PASS   EndRound
+
+WINS: 4
+  007d5ad0 RELOCATION_MATCH CTCTavernGameCardSorting::??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z
+  007d79a0 RELOCATION_MATCH CTCTavernGameCardPairs::??_GCTCTavernGameCardPairs@@UAEPAXI@Z
+  007db280 RELOCATION_MATCH CTCTavernGameCardBlackjack::??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z
+  008f1720 RELOCATION_MATCH CTCTavernGameCardBase::?EndRound@CTCTavernGameCardBase@@UAEXXZ

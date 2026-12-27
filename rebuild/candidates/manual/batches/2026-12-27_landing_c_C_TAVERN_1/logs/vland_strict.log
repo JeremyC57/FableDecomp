@@ -1,0 +1,22 @@
+addr       parity           behav  name
+005e9b20   RELOCATION_MATCH PASS   SetState
+01229150   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+
+WINS: 2
+  005e9b20 RELOCATION_MATCH CTCTavernGame::?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z
+  01229150 RELOCATION_MATCH CTCTavernGame::_$E2
+addr       parity           behav  name
+005eb180   WARN RELOC_NAME: _$E2 -> 01229150 labelled 'CTCTavernGame::SetStateAfterInstructions'::`5'::`dynamic atexit destructor for 'no_text_entry'''
+005eb180   RELOCATION_MATCH PASS   SetStateAfterInstructions
+005eb080   RELOCATION_MATCH PASS   SetStateAfterOK
+
+WINS: 2
+  005eb180 RELOCATION_MATCH CTCTavernGame::?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z
+  005eb080 RELOCATION_MATCH CTCTavernGame::?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z
+addr       parity           behav  name
+005eb9e0   RELOCATION_MATCH PASS   FrameUpdate
+005ec0f0   RELOCATION_MATCH PASS   EnterGame
+
+WINS: 2
+  005eb9e0 RELOCATION_MATCH CTCTavernGame::?FrameUpdate@CTCTavernGame@@UAEXXZ
+  005ec0f0 RELOCATION_MATCH CTCTavernGame::?EnterGame@CTCTavernGame@@UAEXXZ

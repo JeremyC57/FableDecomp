@@ -1,0 +1,5 @@
+SELECTION_CHANGE 007d5f10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTavernGameCardSorting@@UAEPAXI@Z
+SELECTION_CHANGE 007d79a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTavernGameCardPairs@@UAEPAXI@Z
+SELECTION_CHANGE 007dca70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
+SELECTION_CHANGE 008f2ac0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTavernGameCardBase@@UAEPAXI@Z
+SELECTION_CHANGE summary: 18 rows measured, 14 unchanged, 4 changed, 0 not measured

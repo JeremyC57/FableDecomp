@@ -1,0 +1,3 @@
+007d79a0.obj ??_7CTCTavernGameCardPairs@@6B@ retail 0126f6fc slots 62 OK notes 0
+  0 OK 007d79a0 ??_ECTCTavernGameCardPairs@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

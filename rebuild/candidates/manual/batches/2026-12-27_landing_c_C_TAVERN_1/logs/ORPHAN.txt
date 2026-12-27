@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13707 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 166 landed candidate objects
+orphan check: preprocessor cache 131 hits, 41 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 166 hits (6 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CTCTavernGameCardBase_dtor@@YIXPAUCTCTavernGameCardBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameCardBase_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameCardBlackjack_dtor@@YIXPAUCTCTavernGameCardBlackjack@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameCardBlackjack_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardBlackjack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameCardPairs_dtor@@YIXPAUCTCTavernGameCardPairs@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameCardPairs_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardPairs@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCTavernGameCardSorting@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EndRound@CTCTavernGame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EnterGame@CTCTavernGame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EnterGameBase@CTCTavernGame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHeroStats@CTCTavernGame@@QAEXPAPAUCHeroStats@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OpenGameUI@CPlayerGui@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCTavernGameCardSorting@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetStateAfterOK@CTCTavernGame@@QAEXVCWideString@@0J@Z: 0 landed objects define or reference it, 0 not cleared

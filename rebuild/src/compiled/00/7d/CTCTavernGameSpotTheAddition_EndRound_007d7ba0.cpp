@@ -10,42 +10,37 @@
 // Shape: the stats out pointer is UNinitialised (no zero store); `GameWon == true` compares against the dl=1 that is
 //        reused for the `true` store; `best == 0.0f` is `fld [0.0] ; fld best ; fucompp ; test ah,44h ; jnp`,
 //        `time < best` is `fld time ; fcomp best ; test ah,5 ; jp`.
-struct CHeroStats {
-    unsigned char _pad[0x190];
-    float m_bestSpotTheAdditionTime;    // +0x190
-};
-
-class CTCTavernGame { public:
-    virtual void v00();
-    unsigned char _pad[0x1d];
-    bool GameWon;                       // +0x21
-    unsigned char _pad_0x22[0xa];
-    float Score;                        // +0x2c
-    unsigned char _pad_0x30[0x70];
-    bool NewBestScore;                  // +0xa0
-    unsigned char _pad_0xa1[0x53];
-    void EndRound();                    // 0x005E9AA0
-    void GetHeroStats(CHeroStats** stats);      // 0x005EB4B0
-    // NF159 (q4271): Ego_r.pdb / FableWin.pdb ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z: the state is the nested enum
-    //   CTCTavernGame::ETavernGameStates (enumerator names unproven: values passed as numbers); was SetState(long).
-    enum ETavernGameStates { };
-    void SetState(ETavernGameStates state);          // 0x005E9B20
-};
-
-struct CTCTavernGameSpotTheAddition : CTCTavernGame {
-    float CurrentTime;                  // +0xf4
-    virtual void EndRound();
-};
+// Account C (2026-12-27): the local CHeroStats, CTCTavernGame and CTCTavernGameSpotTheAddition are gone; the classes come from the shared headers. Names: ?EndRound@CTCTavernGame@@UAEXXZ and
+//   ?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z (Ego_r.pdb, Ego_d.pdb).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCTAVERNGAME
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CTCTavernGameSpotTheAddition.h"
+#include "engine/CTCHeroStats.h"
 
 void CTCTavernGameSpotTheAddition::EndRound()
 {
     CTCTavernGame::EndRound();
-    CHeroStats* stats;
+    CTCHeroStats* stats;
     GetHeroStats(&stats);
     Score = CurrentTime;
     if (GameWon == true) {
-        if (stats->m_bestSpotTheAdditionTime == 0.0f || CurrentTime < stats->m_bestSpotTheAdditionTime)
+        if (stats->BestTimeGuessTheAddition == 0.0f || CurrentTime < stats->BestTimeGuessTheAddition)
             NewBestScore = true;
     }
-    SetState((ETavernGameStates)8);
+    SetState(ETGS_REACTION_AND_PAYOUT);
 }

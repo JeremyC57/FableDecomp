@@ -285,6 +285,16 @@ private:
 public:
     bool IsLiveGUIMode() const { return LiveGuiMode; }
 private:
+#elif defined(FABLE_RETAIL_CPLAYERGUI_SETFORCEALLOWSUBTITLE)
+    // Retail opt-in (account C, 2026-12-27, row 0x005EC0F0): Ego_r.pdb bool ForceAllowSubtitleToRender at +0x2BD (the members list above) and
+    // FableWin.pdb and Ego_d.pdb ?SetForceAllowSubtitleToRender@CPlayerGui@@QAEX_N@Z, inline in retail (`mov byte ptr [edx+2BDh],1` at 0x005EC207).
+    // Same layout as the pad it replaces.
+    unsigned char _pad_0x138[0x185];
+    bool ForceAllowSubtitleToRender;                                     // +0x2bd
+    unsigned char _pad_0x2be[0x7a];
+public:
+    void SetForceAllowSubtitleToRender(bool allow) { ForceAllowSubtitleToRender = allow; }
+private:
 #else
     unsigned char _pad_0x138[0x200];                                     // +0x138 PFont .. DisplayBottomHalfGUI
 #endif

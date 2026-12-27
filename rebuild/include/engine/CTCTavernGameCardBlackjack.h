@@ -37,6 +37,25 @@ public:
     virtual void DealCards();
 #endif
     virtual void NewRound();                                             // 32 0x007DB2E0
+#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBLACKJACK_OVERRIDES
+    // Retail opt-in (account C, 2026-12-27, row 0x007DB280, the constructor, whose object writes the class table 0x0126F8F4): the overrides that no other switch
+    // declares. Names and access: Ego_r.pdb, FableWin.pdb. No new slot, no layout change. Declarations only.
+    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007DAA60
+    virtual void FrameUpdate();                                          //  9 0x007DA360
+    virtual void ProcessInput(const CInputEvent&, CProcessedInput&, CInputProcessTavernGame*);   // 28 0x007DA010
+    virtual void EnterGame();                                            // 29 0x007DA020
+    virtual void LeaveGame();                                            // 30 0x007DAAA0
+    virtual void NewGame();                                              // 31 0x007DA050
+    virtual void EndRound();                                             // 33 0x007DAAE0
+    virtual bool UpdateValues();                                         // 40 0x007DAB60
+    virtual CWideString GetWinPhrase();                                  // 42 0x007DA3A0
+    virtual CWideString GetAdditionalInfo();                             // 46 0x007DA0E0
+    virtual void DrawBetAndMoney(const CEnginePrimitivePrepareInfo&, float, float, float, float, float, float);   // 50 0x007DA110
+    virtual void CardsMoving();                                          // 52 0x007DA070
+    virtual void CardsFinishedMoving();                                  // 53 0x007DA120
+    virtual long GetCardOrder();                                         // 57 0x007DA080
+    virtual bool SelectCard();                                           // 59 0x007DA090
+#endif
 #ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBLACKJACK_TURNPLAYERCARDS
     // NF159 opt-in (q4271 / q4273, row 0x007DA290): Ego_r.pdb 0x007D7350 / FableWin.pdb 0x0275B760
     // ?TurnPlayerCards@CTCTavernGameCardBlackjack@@QAEXXZ (public, non-virtual). Declaration only.

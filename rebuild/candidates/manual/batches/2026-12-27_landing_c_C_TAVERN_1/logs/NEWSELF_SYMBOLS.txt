@@ -1,0 +1,14 @@
+??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z
+??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z
+??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z
+??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z
+??_GCTCTavernGameCardBase@@UAEPAXI@Z
+??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
+??_GCTCTavernGameCardPairs@@UAEPAXI@Z
+??_GCTCTavernGameCardSorting@@UAEPAXI@Z
+?EnterGame@CTCTavernGame@@UAEXXZ
+?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
+?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z
+?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z
+?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z
+_$E2
