@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00437500   RELOCATION_MATCH PASS   UpdateTimer
+00438a20   RELOCATION_MATCH PASS   SetAbilityButton
+
+WINS: 2
+  00437500 RELOCATION_MATCH CPlayerGui::?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z
+  00438a20 RELOCATION_MATCH CPlayerGui::?SetAbilityButton@CPlayerGui@@QAEXJJ@Z
+addr       parity           behav  name
+00438770   RELOCATION_MATCH PASS   Update
+0043cb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00438770 RELOCATION_MATCH NPlayerGui::CScreenMessage::?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+  0043cb60 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CPlayerGui>::??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+addr       parity           behav  name
+00438990   RELOCATION_MATCH PASS   GetAbilityButton
+
+WINS: 1
+  00438990 RELOCATION_MATCH CPlayerGui::?GetAbilityButton@CPlayerGui@@QAEJJ@Z

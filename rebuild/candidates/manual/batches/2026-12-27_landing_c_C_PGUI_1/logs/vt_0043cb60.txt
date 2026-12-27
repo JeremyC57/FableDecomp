@@ -1,0 +1,3 @@
+0043cb60.obj ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@ retail 01231720 slots 1 OK notes 0
+  0 OK 0043cb60 ??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

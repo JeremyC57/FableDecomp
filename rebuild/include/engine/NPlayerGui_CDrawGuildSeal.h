@@ -15,6 +15,9 @@ public:
  ~CDrawGuildSeal();
 #endif // HP23 opt-in: retail 0x00444ED0 is the implicit destructor (no vptr store); rows 0x00444ED0 / 0x00445390 define the macro
  void Draw(const CEnginePrimitivePrepareInfo&);
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT   // kit C_PGUI_1, row 0x0043A080: public in Ego_r.pdb and FableWin.pdb; declaration only
+ void Update();                                                         // 0x0065196C
+#endif
  void SetEnabled(bool);
  bool IsEnabled()const;
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_HP16_DECLS

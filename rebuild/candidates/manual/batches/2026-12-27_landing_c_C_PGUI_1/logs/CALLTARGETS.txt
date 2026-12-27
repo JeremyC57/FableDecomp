@@ -1,0 +1,5 @@
+stand-in 0043a380 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 0043a380 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 0043b570 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 0043b570 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+CALLTARGETS C_PGUI_1: 391 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

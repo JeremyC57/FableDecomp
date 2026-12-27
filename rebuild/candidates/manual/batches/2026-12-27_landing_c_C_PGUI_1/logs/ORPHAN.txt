@@ -1,0 +1,9 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13710 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 373 landed candidate objects
+orphan check: preprocessor cache 22 hits, 380 preprocessed, 22 hits repeated in full, 0 differ
+orphan check: symbol cache 373 hits (29 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CPlayerGui_UpdateTimer_00437500@@YGXPBMMMPAHPAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateGuiTimer@CPlayerGui@@QAEXMMMPAW4EPlayerGuiMode@@PAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CFloatVector@@QAEXKABM@Z: 0 landed objects define or reference it, 0 not cleared

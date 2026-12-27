@@ -317,6 +317,9 @@ public:
     bool IsWaitingForClickPast() const;                                  // 0x0048DB46
     void SetAsUpdatingTimer(bool update) { UpdateTimer = update; }
 #endif
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT   // kit C_PGUI_1, row 0x0043A080: public in Ego_r.pdb and FableWin.pdb; declaration only
+    void Update(bool paused);                                            // 0x004930D7
+#endif
 #ifdef FABLE_RETAIL_CSUBTITLERENDERER_CLEAR
     // Retail opt-in (chunk 800, row 0x007D8E20 CTCTavernGameSpotTheAddition::FrameUpdate): Ego_r.pdb / FableWin.pdb
     // ?Clear@CSubtitleRenderer@@QAEX_N@Z, out of line in retail at 0x00492BAB (the call `mov ecx,[0x013B8790] ; push 0 ; add ecx,18h ;

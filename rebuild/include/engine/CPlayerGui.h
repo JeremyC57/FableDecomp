@@ -39,6 +39,9 @@ class CEnginePrimitivePrepareInfo;
 #include "engine/CTexture.h"
 #include "engine/C2DBoxF.h"
 #include "engine/NHeroInformationScreens_CManager.h"
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
+#include "engine/CInterpolationInfo.h"                           // parameter type of UpdateTimer and RenderUpdateGuiTimers (nested class)
+#endif
 #include "stlport/fable_containers.h"
 #include "boost/scoped_ptr.h"
 class CFontBank; class CPlayerGuiDef;
@@ -52,7 +55,11 @@ class CDrawMeleeActionButtonEffects; class CDrawSpiritScores; class CDrawSpiritT
 class CDrawNPCName; class CDrawBase; class CStatBar; class CCrimeStatBar; class CMultiStatBar; class CAutoPickupBar;
 class CScriptScreenText; class CScreenMessage;
 }
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
+enum EPlayerGuiMode { PLAYER_GUI_OPEN, PLAYER_GUI_CLOSED, PLAYER_GUI_OPENING, PLAYER_GUI_CLOSING };   // Ego_r.pdb and FableWin.pdb
+#else
 enum EPlayerGuiMode { };                                             // W4EPlayerGuiMode@@ (enumerators not needed here)
+#endif
 #endif
 #if defined(FABLE_RETAIL_CPLAYERGUI_GUIMODE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
 // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw reads its own EPlayerGuiMode GuiMode): the enum alone, for TUs
@@ -210,8 +217,15 @@ private: unsigned char _pad_0x04[0x14];                              // +0x04 Wo
     C2DBoxF VWindow;                                                     // +0x280
     bool DrawGui;                                                        // +0x290
     bool OldDrawGui;                                                     // +0x291
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
+    // mutable is a conclusion, no PDB records it: RenderUpdateGuiTimers and UpdateTimer are const in both PDBs, and the first passes these two members
+    // to the second by non-const reference (Fable.exe 0x004387FD..0x00438818).
+    mutable EPlayerGuiMode GuiMode;                                      // +0x294
+    mutable float FadeInTimer;                                           // +0x298
+#else
     EPlayerGuiMode GuiMode;                                              // +0x294
     float FadeInTimer;                                                   // +0x298
+#endif
     bool ForcedClosed;                                                   // +0x29c
     bool ShowTime;                                                       // +0x29d
     bool ShowMoneyBag;                                                   // +0x29e
@@ -520,6 +534,23 @@ public:
     // CWorld 0x004A0220) -- NAME_FIXES. Declarations only.
     void Close(bool);                                                    // 0x00438400
     void ForceClearGui();                                                // 0x004382C0
+#endif
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
+    // Opt-in (account C, 2026-12-27, kit C_PGUI_1; needs FABLE_RETAIL_CPLAYERGUI_MEMBERS): the functions of player_gui.obj that stand in the file of
+    // PeekGuiDef (0x00438570) and those they call, spelling, const and access as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    void ClearGui();                                                     // 0x00438230
+    void InitialActivate();                                              // 0x0043A380
+    void AddScreenMessage(const CWideString& text);                      // 0x00438AA0
+private:
+    void UpdateRenown();                                                 // 0x00439E00
+    void UpdateMorality();                                               // 0x00439F20
+    void UpdateCrime();                                                  // 0x004385F0
+    void UpdateTimer(const CInterpolationInfo::CInterpolationInfoSet& set, float opening_time, float closing_time,
+                     EPlayerGuiMode& mode, float& timer) const;          // 0x00437500
+#ifndef FABLE_RETAIL_CPLAYERGUI_DRAWPREPAREPRIMITIVES
+    void RenderUpdateGuiTimers(const CInterpolationInfo::CInterpolationInfoSet& set) const;   // 0x004387F0
+#endif
+public:
 #endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_DRAWPREPAREPRIMITIVES
     // Retail opt-in (wfA2, row 0x00439070): Ego_r.pdb / FableWin.pdb ?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 3051 landed candidate objects
+orphan check: preprocessor cache 3322 hits, 29 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3049 hits (300 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z: 0 landed objects define or reference it, 0 not cleared
