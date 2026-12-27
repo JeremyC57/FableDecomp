@@ -1,3 +1,0 @@
-old	new	address	note
-?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	00b8b600	the self (respell_batch)
-?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ	00b8b600	the call / reference to 0x0099A300 (respell_batch)
