@@ -903,3 +903,8 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 13:05 CTC STORED by main (f4c6018a7b). next: HERO sha + README, then HEROEXP
 13:11 correction 0x004E1B46 (no caller) noted in NOTES_LATER.md
 13:13 HERO built, 57 rows, sha 5de3ea3b48 = the lost build; chain runs
+13:44 HERO READY, sha 5de3ea3b48 + README to main, waits for yes; next HEROEXP build (72 rows)
+13:45 HEROEXP build STARTED at bc115f6703
+13:46 main: YES for HERO gate (sha 5de3ea3b48); gate STARTED. Before each build from now on: CB2's oldpre.py check (dropped deletes)
+13:47 CTC LANDED (b4aab4d6d4). New check t/olddel.py KIT (after each build: stale table lines that nothing deletes): HERO 23 stale = 23 deletes, open 0; CTC open 0
+13:55 HEROEXP first build: 71 of 72, 0x00789D90 left out (anonymous-namespace name; KIT.tsv had the hash of self_symbols.tsv, the census has another). Cure: KIT.tsv hash as in the census + model.tsv (documented --model case). Built AGAIN. olddel: 2 stale, 2 deletes, open 0
