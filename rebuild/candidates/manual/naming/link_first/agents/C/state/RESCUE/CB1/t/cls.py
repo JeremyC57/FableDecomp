@@ -11,3 +11,10 @@ for c in a:
     e=lines(P[0],c); f=lines(P[1],c); print('=====',c,'' if e else 'NO Ego_r record','' if f else 'NO FableWin record')
     for l in (e or f or [[]])[0]: print('  ',l)
     if e and f: [print('   FableWin only:',l) for l in f[0] if l not in e[0]]; [print('   Ego_r only:',l) for l in e[0] if l not in f[0]]
+if F:
+    from pdbtypes import u4,ACC
+    for c in a:
+        for n,p in zip(('Ego_r','FableWin'),P):
+            if c not in p.full: continue
+            k,b=p.t[p.full[c]]
+            print('--',c,n,'data',' | '.join('%s %s +%x %s'%(ACC[x[4]],p.ty(x[3]),x[2],x[1]) for x in p.fields(u4(b,4)) if x[0]=='member'))

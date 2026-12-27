@@ -3,6 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0048D390, 48 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01238050 (RTTI: CInputProcessJumpingAndRolling : CInputProcessGameBase : CAInputProcess).
 // Callees: ~_List_base<C3DVector> 0x0048CA60, ~_List_base<pair<C2DVector,long> > 0x0048CA00, CAInputProcess::~CAInputProcess 0x00A0D3D0, operator delete 0x00BFE9BC.
 // No class table is stored: the destructor of the class and that of its base CInputProcessGameBase are made by the compiler.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_INPUTPROCESS
 #define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
 #define FABLE_RETAIL_CAINPUTPROCESS_INIT

@@ -2,6 +2,7 @@
 // Leaf: ??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00447AB0, 31 bytes, thiscall, `ret 4`; slot 0 of the class table 0x012318C8 (RTTI: CInputTypeMouseButtonEvent : CInputTypeBase).
 // Both destructors are expanded: only the store of CInputTypeBase's table 0x01231784 is left. Callee: operator delete 0x00BFE9BC.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_CONTROL_SCHEME_PASS32
 #include "engine/CInputTypeMouseButtonEvent.h"
 #include <new>

@@ -1,6 +1,8 @@
 # C_HEROCOMBAT_1: hero stats and combat abilities as one family, with 11 class tables
 
-Account C link-first kit, 57 rows: 53 edited, two new (0x00453687, 0x004536A4) and two that join without a change (0x00458B81 includes the file of 0x00458AA7, 0x006768D0 that of 0x006768F0). The build got these two on its --model list: their own text and names stay, but the file behind them changes, so the objects can only be proved with their unchanged names (leafeq.py), not by a rename.
+Account C link-first kit, @@NALL@@ rows: 51 edited, two new (0x00453687, 0x004536A4) and one that joins without a change (0x00458B81 includes the file of 0x00458AA7). The build got it on its --model list: its own text and name stay, but the file behind it changes, so the object can only be proved with its unchanged name (leafeq.py), not by a rename.
+
+Step two of two. Step one was C_CREATUREDEF_1 (landed as 9a33945c33): the three rows of CCreatureDef 0x006765A0, 0x006768F0 and 0x006768D0, whose files held a copy of the destructor of CHeroAbilityStatWeight that would differ from its new home here.
 
 ## What was wrong
 
@@ -28,13 +30,11 @@ Account C link-first kit, 57 rows: 53 edited, two new (0x00453687, 0x004536A4) a
 - **The made-up class name `CCombatAbilityBlockingData_Retail`** is gone from src, include and tests. No code outside the kit called it.
 - **Tests.** Two tests are new (the new rows): they fill the map and check that every node and the header are freed once. Three tests (0x00453E2D, 0x00461BB7, 0x00739760) change only the names of their model classes. The tests of three `Copy` rows (0x0046244C, 0x004625F8, 0x00462E28) are written again: 0x0046244C is a member of its class now, and the objects of the other two hold the assignment of the class, written by the compiler, which their tests had supplied. These two check now that the base class and each vector are assigned in order and that the other members are copied. All others are as at HEAD.
 
-## Two copies in the files of CCreatureDef
+## The copy in the file of CCreatureDef
 
-The new row 0x00453687 and the row 0x0045368C are the homes of the destructor and the constructor of CHeroAbilityStatWeight. The files of CCreatureDef's constructor 0x006765A0 and destructor 0x006768F0 had unused copies of them that differ from the homes. So these two rows join the kit, and the thin row 0x006768D0 (the file of 0x006768F0) with them.
+0x0045368C is the home of the constructor of CHeroAbilityStatWeight. The file of CCreatureDef's constructor 0x006765A0, a landed row outside this kit, has an unused copy of it that differs from the home. The copy is as at HEAD: this kit does not change that row, and its object has the same bytes before and after. (The copies of the destructor, home 0x00453687, equal the home since C_CREATUREDEF_1.)
 
-- **The destructor, cured in both files.** The copy had 66 bytes, the home is a jump of 5 bytes. A helper directly before the row's own function (marked as scaffolding, as BuildCreatureStats in 0x006765A0 at HEAD) uses the destructor first in a region that is compiled for size, and the region ends before the own function starts. The copy is the same as the home now (comdat_cmp.py: IDENTICAL). The helper cannot stand behind the own function: the compiler writes the copy at its first use.
-- **What else changes.** One function in each object: the destructor of the map<EHeroTrainableStatType, float> inside the class, 66 bytes before, a jump of 5 bytes to the destructor of the tree 0x004517A4 now. It has no home row, Fable.exe has no separate function for it that we know, and nothing refers to the copy. It is IDENTICAL to the copy in the object of 0x00458AA7. The tree destructor that it jumps to is in the objects too, and is IDENTICAL to its home 0x004517A4, as at HEAD. The own functions (381, 352 and 30 bytes) equal Fable.exe and the class tables are as at HEAD.
-- **The constructor in 0x006765A0, not cured.** The copy (54 bytes) builds the map in line, the home (12 bytes) calls the map constructor 0x0045326D. The owner's rule of 2026-12-23 on unused copies (EXTRA_RULES.md, points a to e) holds: (a) nothing in the object refers to it; (b) it stands there at HEAD, with the same bytes; (c) home and copy did the same in 60 runs of the emulator, and all 4 planted mistakes were found (DIFFCOPY_OK.txt, logs/control); (d) the home stands first in the link order, line 2184 (its file, that of 0x00458AA7, line 2526) against 14486; (e) removing it fails, see the next line. As a row of the kit it is booked with one line in T3_ADD.tsv ("pick-any debt (copy)"), the way of step 6b for an unreferenced copy whose home links first:
+- **Why it may stay.** The copy (54 bytes) builds the map in line, the home (12 bytes) calls the map constructor 0x0045326D. The owner's rule of 2026-12-23 on unused copies (EXTRA_RULES.md, points a to e) holds: (a) nothing in the object refers to it; (b) it stands there at HEAD, with the same bytes; (c) home and copy did the same in 60 runs of the emulator, and all 4 planted mistakes were found (DIFFCOPY_OK.txt, logs/control); (d) the home stands first in the link order, line 2184 (its file, that of 0x00458AA7, line 2526) against 14486; (e) removing it fails, see the next line.
 - Cures tried for 0x006765A0 0x0045368C: a helper before the constructor of CCreatureDef that builds one stat weight first, 16 variants. In a region compiled for size the row equals Fable.exe, but the copy (25 bytes) still expands the constructor of the map, which the home calls. With inline_depth(2) for size it is the same. With inline_depth 0 or 1 around the helper, for size and for speed, and with the depth put back in five ways, the copy calls a constructor of the map (with an allocator as argument, not 0x0045326D), and the row no longer equals Fable.exe. The reason: the own function 0x006765A0 takes in the same compiled constructor, so the two always have one form, and Fable.exe has the constructor of the map expanded there. inline_depth(0) and inline_depth() without a helper change nothing. Helpers behind the constructor of CCreatureDef (5 variants) change nothing either: the compiler writes the copy at its first use.
 
 ## Functions that the compiler made
@@ -74,29 +74,29 @@ The class records of Ego_r.pdb and FableWin.pdb mark these functions compiler-ge
 
 ## Names
 
-Every name stands in a PDB name list letter for letter, or is STLport's. Every name was searched in the raw bytes of the three PDB files: 39 of the 53 edited rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb, 10 in FableWin.pdb and Ego_d.pdb, as do the two new rows. The heads of the rows do not name every file: 18 name Ego_r.pdb and FableWin.pdb only, and those of 0x00461BB7, 0x00461B98, 0x00461D0D, 0x00461D2C and 0x00463BDB name none. Four names are descriptive and stand in DESCRIPTIVE.tsv: the constructors of the two trees and of their bases (0x00451739, 0x0045177A, 0x00450EBB, 0x00450F08). The PDB builds use another STL, so no PDB lists STLport's tree. The map constructors that call them have their names in FableWin.pdb and Ego_d.pdb.
+Every name stands in a PDB name list letter for letter, or is STLport's. Every name was searched in the raw bytes of the three PDB files: 37 of the 51 edited rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb, 10 in FableWin.pdb and Ego_d.pdb, as do the two new rows. The heads of the rows do not name every file: 18 name Ego_r.pdb and FableWin.pdb only, and those of 0x00461BB7, 0x00461B98, 0x00461D0D, 0x00461D2C and 0x00463BDB name none. Four names are descriptive and stand in DESCRIPTIVE.tsv: the constructors of the two trees and of their bases (0x00451739, 0x0045177A, 0x00450EBB, 0x00450F08). The PDB builds use another STL, so no PDB lists STLport's tree. The map constructors that call them have their names in FableWin.pdb and Ego_d.pdb.
 - **Against the open drafts** (C_R4NAMES_08, C_BLOCKDEF_1, C_DEFTAB_2/_3/_4/_7, C_MAPCTOR_2, C_R2PLAIN_4 have 32 of the rows too): every row has the same name there. C_R4NAMES_08 writes only the short form `??4CHeroCombatDef` for 0x00461F7C.
 
 ## Proof
 
-- **Bytes.** All 57 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** 29 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
-- **Copies that the rows use.** usedcopies.py: 0 used copies differ from their home. Two unused copies differ, both the same as in the HEAD objects (comdat_cmp.py: IDENTICAL): the constructor 0x0045368C in 0x006765A0 (above) and the assignment of CHeroAbilityStatWeight 0x0046230E in 0x00461F7C.
+- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
 - **Called functions with another name at home (calltgt.py).** One function: 12 rows (0x00739760 as at HEAD; new are 0x00453E2D, 0x00453E51, 0x00453E6A, 0x00453E84, 0x00453E9E, 0x00453EB8, 0x004549CE, 0x00454A00, 0x00454A32, 0x00454A64 and 0x00454A96) have a copy of `_M_erase` of set<EWeaponClass>. Its home 0x00450930 still has the stand-in name `CFoo::BuildTreeArray`. The copy is the same function: the 45 bytes are equal, and its two references are too, the call to itself and `free` 0x00BFEA14. The landed row 0x004512DA calls this address by the right name.
-- **Copies outside the kit (step 6b).** 0 clashes and 0 copies outside the kit that differ. 44 homes are new to the check; 73 copies in other files are identical to them, one is the booked line of T3_ADD.tsv (0x0045368C in 0x006765A0, above).
-- **Selection change (step 7d).** 24 homes go from strong to pick-any. 6 are functions of STLport templates (0x00450EBB 0x00450F08 0x00451739 0x0045177A 0x0045324F 0x0045326D), 7 are deleting destructors (0x004549CE 0x00454A00 0x00454A32 0x00454A64 0x00454A96 0x00458D23 0x00459B57), which VC7.1 always makes pick-any, and 11 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py: the functions of the table above (0x00458AA7 0x00461F7C 0x00458C19 0x00462451 0x004625FD 0x00462E2D 0x00461BB7 0x00739760 0x0045368C 0x00453698 0x00453E51). No other home changes. The two new rows have no HEAD object to compare with.
-- **Step 7b (owner link).** No unresolved name and no double definition is gained.
-- **Tests.** 57 rows have a test and pass it with the text of the kit (kit_tests.log).
-- **Rows that include the headers (--headers).** 33931 landed rows outside the kit include one of the 5 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
-- **Local models.** local_models.py: 55 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers (--headers).** @@INCL@@
+- **Local models.** @@LOCALS@@
 
-**Names closed.** EXPECTED_MOVES.tsv has 28 addresses that got a name: 24 end as agree_pdb, 4 end as agree_descriptive.
+**Names closed.** @@MOVES@@
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
 
-**Signature check** (pdb_sig_check.py): no name with another PDB signature.
+**Signature check** (pdb_sig_check.py): @@SIGS@@
 
-**LEFT.tsv.** No line: the build proved all 55 rows that have a HEAD object; the two new rows have none and are compared with Fable.exe only.
+**LEFT.tsv.** @@LEFTX@@
 
 **Not checked.** The game was not run.
 
@@ -107,9 +107,7 @@ Every name stands in a PDB name list letter for letter, or is STLport's. Every n
 - About thirty rows that only read these classes (0x006D6370 to 0x006D7E70, 0x00789CC0, 0x008E7040 and others) have local copies of them. They store no class table of these classes.
 - 0x00450930, `_M_erase` of set<EWeaponClass>, still has the stand-in name `CFoo::BuildTreeArray` and a local class. The row is not in this kit.
 
-**Gate.** The full gate passed on FullDecomp-C bc115f6703; stage sha 5de3ea3b487743c8d73d16b9d7a2dcbd7bd5324e.
-
 ## Landing
 
-- Queue subject: land: hero stats and combat abilities as one family, with their 11 class tables, 57 rows
-- Body: 57 rows, two of them new. CHeroCombatDef, CMeleeCombatAbilityDef, CMeleeCombatKnockdownEffects, CPlayerInventoryDef and the block ability classes come from shared headers, the functions made by the compiler are left to it, and all 11 class tables equal Fable.exe slot for slot.
+- Queue subject: land: hero stats and combat abilities as one family, with their 11 class tables, @@NALL@@ rows
+- Body: @@NALL@@ rows, two of them new. CHeroCombatDef, CMeleeCombatAbilityDef, CMeleeCombatKnockdownEffects, CPlayerInventoryDef and the block ability classes come from shared headers, the functions made by the compiler are left to it, and all 11 class tables equal Fable.exe slot for slot.

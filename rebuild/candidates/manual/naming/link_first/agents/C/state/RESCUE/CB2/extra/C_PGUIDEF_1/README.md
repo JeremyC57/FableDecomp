@@ -25,6 +25,11 @@ Account C link-first kit, from two drafts of A (E4_GUIDEF_1) with six more rows.
 
 **Not a plain rename.** `CPlayerGui` keeps its definition in the private static `PGuiDef` (0x013B878C). The shared header declared it public, so its symbol had another access letter than in the PDBs, and seven rows called it `g_PlayerGuiDef` with a made-up pointer type and reached `GetDef<CPlayerGuiDef>` (0x0043FF30) by a wrong signature. The singleton itself, `PClass` of `CTBaseSingletonNoDefaultAlloc<CPlayerGui>` (0x013B8790), had four other names in five rows: `g_GlobalCountedPointer`, `g_pPlayerGui`, `g_pGameUI_013b8790` (two rows) and `g_MovieTransitionState`. The kit has 85 rows.
 
+**Class tables, slots before and after.** The length was read in Fable.exe. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe's.
+
+| Table | Class | Slots in Fable.exe | Slots at HEAD | Wrong slots at HEAD | Slots now | Wrong slots now | Rows |
+|---|---|---|---|---|---|---|---|
+
 **Callees and data under their right names.** The rows of the kit reach these addresses by another name than before.
 
 | Address | Name before | Name now | Rows |
@@ -41,6 +46,29 @@ Account C link-first kit, from two drafts of A (E4_GUIDEF_1) with six more rows.
 | 0x013B8790 | `?g_MovieTransitionState@@3PAUMovieTransitionState@@A` | `?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A` | 0x0089B110 |
 | 0x013B8790 | `?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A` | `?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A` | 0x00891AD0 0x00891FA0 |
 | 0x013B8790 | `?g_pPlayerGui@@3PAVCPlayerGui@@A` | `?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A` | 0x00636E90 |
+
+**Local classes replaced by shared headers.** These rows wrote their own copies of classes that have a shared header, or that more than one row needs.
+
+| Row | Local classes at HEAD that are gone | Local classes that stay |
+|---|---|---|
+| 0x004175E5 | Name | CConsole CDisplayManager CFrameRateSmoother CGameDefinitionManager CLSocketServer CMainGameComponent CPolymorphic CWorld scoped_ptr |
+| 0x00438770 | CCharString CDefinitionManager CGameDefinitionManager CPlayerGuiDef CPlayerGuiDefPointer CScreenMessage CWideString | none |
+| 0x004387F0 | CCharString CDefinitionManager CGameDefinitionManager CPlayerGuiDef CPlayerGuiDefPointer | CDrawQuestInfo CPlayerGui CStatBase |
+| 0x00438990 | CCharString CDefinitionManager CGameDefinitionManager CLongVector CPlayerGui CPlayerGuiDef CPlayerGuiDefPointer SAbilityButtonEntry | none |
+| 0x00438A20 | CCharString CDefinitionManager CGameDefinitionManager CLongVector CPlayerGui CPlayerGuiDef CPlayerGuiDefPointer SAbilityButtonEntry | none |
+| 0x00438AA0 | CCharString CDefinitionManager CGameDefinitionManager CPlayerGuiDef CPlayerGuiDefPointer CWideString | C2DBoxF CDisplayManager CMainGameComponent CPlayerGui CScreenMessage CScreenMessageList SScreenMessageNode |
+| 0x0043A080 | CDefinitionManager CGameDefinitionManager CPlayerGuiDef CPlayerGuiDefPointer | CDrawAutoPickups CDrawDamage CDrawGuildSeal CDrawMeleeActionButtonEffects CDrawPerceivers CDrawQuestInfo CDrawQuickAccessIcons CList CManager CPlayer CPlayerGui CScreenMessage CScriptScreenText CSubtitleRenderer CWorld SListNode |
+| 0x0043A380 | CCharString CDefinitionManager CGameDefinitionManager CPlayerGuiDef CPlayerGuiDefPointer SAbilityButtonEntry | CDrawQuestInfo CDrawStatUpdates CFloatVector CPlayerGui CStatBar CSubtitleRenderer |
+| 0x00636E90 | CPlayerGui | CAInputProcess |
+| 0x00643D0C | C2DBoxF C2DExtentsI C2DVector CDisplayManager | none |
+| 0x00645099 | CDrawAbilityButtons | none |
+| 0x00646580 | CDrawMeleeActionButtonEffects | none |
+| 0x00651B04 | CDrawAbilityButtons | none |
+| 0x00891AD0 | CCharString CCharStringData_Retail CDrawQuestInfo_Retail CGameUI_Retail CInterfaceMap_Retail CMainGameComponent_Retail CMiniMapDisplay_Retail CSubtitleRenderer_Retail CThing_Retail CWideString SEntry | none |
+| 0x00891FA0 | CCharStringData_Retail CDrawQuestInfo_Retail CGameUI_Retail CInterfaceMap_Retail CMainGameComponent_Retail CMiniMapDisplay_Retail CSubtitleRenderer_Retail CThing_Retail SEntry | none |
+| 0x0089B110 | MovieTransitionState | BoastMethods CGameScriptInterfaceMethods CPlayer CScriptGameResourceObjectMovie CTCBoastUI CThingNative CThingPlayerCreature |
+| 0x0121A360 | CStatic_01228b70 | none |
+| 0x01228B70 | CDefPointeeBase CDefPointer CPlayerGui CPlayerGuiDef | none |
 
 **Edited headers and new switches** (off by default, no change for a row that does not set them):
 
@@ -65,7 +93,7 @@ Account C link-first kit, from two drafts of A (E4_GUIDEF_1) with six more rows.
   - `GetPlayer()` is the PDB's helper. In DrawAbilityButton the uncastable graphic is read at the constructor call and no longer into a local first. Draw writes `CDrawBase::ClearEffects(Effects)`, because the class has a `ClearEffects()` of its own.
   - The body of GFAnchorToBottomRight has to be visible: with a declaration only, Draw has 5,129 bytes and DrawAbilityButton differs. The head of 0x00646580 says the same of that row.
 
-**Other copies in that object.** At HEAD nine functions in the object of 0x00651B04 differed from their homes. Seven are cured with switches that the headers have already: `std::bitset<274>::test`, `CVectorMap::LowerBound`, `IsHUDTooltipEnabled` and `CEnginePrimitiveHandle::Clear` equal their homes now, and `erase`, `__copy` and the assignment of `std::vector<CEnginePrimitiveHandle>` are no longer in the object. Two are left, `CThing::HasTC` (0x004118C0) and `std::vector<CAbilityButtonGuiDef>::size` (0x0043CAC0). Nothing uses them, and their homes come first in link_order.txt. The four rows that include the file have the same copies (PK_DEBT.tsv, emitter 0x00651B04): 0x00643D0C, 0x00645099 and 0x00646580 have HasTC and `size` new; 0x0064AE80 had a wrong HasTC of its own at HEAD (12 bytes) and has the one of the file now (8 bytes). All are identical to the copies in HEAD's object of 0x00651B04, and no relocation in any of the objects refers to them.
+**Other copies in that object.** At HEAD nine functions in the object of 0x00651B04 differed from their homes. Seven are cured with switches that the headers have already: `std::bitset<274>::test`, `CVectorMap::LowerBound`, `IsHUDTooltipEnabled` and `CEnginePrimitiveHandle::Clear` equal their homes now, and `erase`, `__copy` and the assignment of `std::vector<CEnginePrimitiveHandle>` are no longer in the object. Two are left, `CThing::HasTC` (0x004118C0) and `std::vector<CAbilityButtonGuiDef>::size` (0x0043CAC0). Nothing uses them, and their homes come first in link_order.txt. The four rows that include the file have the same copies (PK_DEBT.tsv, emitter 0x00651B04): 0x00643D0C, 0x00645099 and 0x00646580 have HasTC and `size` new; 0x0064AE80 had a wrong HasTC of its own at HEAD (12 bytes) and has the one of the file now (8 bytes). All are identical to the copies in HEAD's object of 0x00651B04, and nothing but their own debug records (.debug$F) refers to them.
   - Cures tried for HasTC: declared only, compiled in speed mode, and the size mode ended at the end of the file. For `size`: the last of these, an explicit instantiation and a specialization in speed mode. The explicit instantiation changed nothing. In every other case VC7.1 no longer expanded the function, and DrawAbilityButton had 808 or 790 bytes in place of 812.
 
 **The static's own functions.** 0x01228B70, the exit destructor, defines the variable through the shared header. The initializer 0x0121A360 is a thin row that includes the same file. Their symbols `_$E2` and `_$E1` are the compiler's numbers within one file (SELF_MULTI_OK.tsv).
@@ -106,7 +134,18 @@ Account C link-first kit, from two drafts of A (E4_GUIDEF_1) with six more rows.
 
 ## 4. Checks
 
-CHECKS?
+- Each row was compiled at HEAD and with the kit; the row's own function is byte-equal to Fable.exe in all 85.
+- Behaviour tests (`logs/kit_tests.log`): 85 rows, 0 not passed.
+- Class tables (gate step 6, run ahead on the built objects): 85 rows pass, 0 stop.
+- Call targets (step 4c): C_PGUIDEF_1: 1490 references, 0 BAD, 0 BAD VALUE, 28 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 2 funclet rows left out
+- Row data (step 4d): C_PGUIDEF_1: 85 rows read, 173 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+- Copies (step 6b, run ahead): 85 row objects, 0 clashes; 21 new self names, 0 identical pick-any copies elsewhere, 0 outside copies that differ.
+- Stage files compiled again on the present head and every copy read against Fable.exe: COPIES DIFFERENT, NEW 6; NONAME lines 0.
+- Call sites of the renamed homes in Fable.exe (`callkit.py`): C_PGUIDEF_1 renamed homes 21 call sites 146 groups to look at 0
+- Local classes (`local_models.py`): 21 sources, 1 new models, OK.
+- Access letters against the PDBs (`access.py`): 1383 names, 0 wrong.
+- Pre-check with all steps (1 to 4, 3d, 5, 4c, 4d, 6b, 6, 7b): passed on this build (`logs/precheck.log`, last line).
+- **Selection change (step 7d).** No home changes.
 
 ## Landing
 
