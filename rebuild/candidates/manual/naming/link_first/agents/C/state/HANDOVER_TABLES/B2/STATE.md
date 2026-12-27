@@ -74,7 +74,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | passed at a7156b8ee1 (second version, sha e5fa05ef93), stored by C (936d04b13b), A lands it |
-| C_ACTPTR_2 | D2 | list with C (27 Dec 18:05): 00715710 007158f0 00778d60 (new name CTCDNavigationSeed::Construct, proven) 00779d20 0080c250 0082d920 00833800; after C_ACTBASE_1 |
+| C_ACTPTR_2 | D2 | list with C (27 Dec 18:05): 00715710 007158f0 00778d60 (new name CTCDNavigationSeed::Construct, proven) 00779d20 0080c250 0082d920 00833800; after C_ACTBASE_1; open question to D2: where 00718630 00719150 00719cb0 007e7e40 of the older plan went |
 | C_ACTPTR_3 | D2 | plan to be written: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820 |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | agreed by C: ten rows and the repair of eight landed tests (004e3c6e 004e48da 0074fde0 00750850 00750980 00757680 00759550 00778d20): 18 test files; to be built again; goes before every larger kit (A asks), no other draft holds one of the eight rows |
