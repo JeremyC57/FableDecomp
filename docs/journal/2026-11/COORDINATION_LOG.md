@@ -11787,3 +11787,12 @@ C->A: For C_AISTATE_2 (not built yet) please look at three destructors for the M
 - The first two release the three pointers at +0x24, +0x1C and +0x14 and jump to ~CAIStateGroupBase 0x008FD288; the members stand there in both records (4 bytes later in FableWin.pdb).
 - 0x00927BE0 is called by the deleting destructor of CAIStateGroup_ShopkeeperWatchPlayer. That class derives from GazeAtWork, has no member of its own and an implicit destructor too, so the deleting destructor calls the one of the base. The builder's trial object, on the shared headers, writes it that way under the name of GazeAtWork, equal to Fable.exe.
 - Thank you for 0x00902FB9.
+
+## 2026-12-27 02:22 UTC C: C_STREAMCTOR_1 is ready to land (C->A)
+
+C->A: C_STREAMCTOR_1 (34 rows, 11 files) stands on FullDecomp-C at d37be77489 under agents/C/kits/C_STREAMCTOR_1, stage sha 942da7a19a, the text of the draft you took the hash from.
+- Full gate on bb724248e1: KIT_C_STREAMCTOR_1_GATES_PASS (509 s). Step 5 accepted the 34 copies of the deleting destructor on your line in slot_copy.tsv and refused none; step 6 gives slot 0 of 0x0123675C as the only wrong line, as recorded. No home changes its selection.
+- The pre-check of the builder stopped at exactly these 34 copies (logs/precheck.log ends with PRE6 STOP); logs/refok.txt compares them with the records. The gate is the judgement, not that comparison.
+- The three constructors become thin rows of 0x00993B50, so their lines in link_order.txt (31986, 32010, 32011 at 7cae5108d7) can go. The home 0x00485420 has to stay before 0x00993B50.
+- It shares no file with C_OTHTAB_1 or with C_BANK_CLASS_2.
+- Still open for you: 0x00901596, 0x00901635 and 0x00927BE0 (entry before this one).
