@@ -4,7 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A360, 219 bytes.
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 // Callees: the constructor of CBaseClassNonCopyable 0x0099A2F0, CResourceList::CResourceList 0x009FC570.
-// Unit: the functions of the texture manager's file that the class tables need: 0x00A69980, 0x00A6A330, 0x00A6A440, 0x00A6A540. The compiler adds the deleting destructors
+// Unit: the functions of the texture manager's file that the class tables need: 0x00A696D0, 0x00A69980, 0x00A6A330, 0x00A6A440, 0x00A6A540. The compiler adds the deleting destructors
 //   0x00A6B590, 0x00A6BFC0, 0x00A6C000 and the destructor 0x00A6B5B0 of CManagedTextureData, as in Fable.exe. The class tables are 0x0129DC24, 0x0129DC50 and 0x0129DC5C.
 // Class tables: Ego_r.pdb and FableWin.pdb mark the destructors of CManagedTextureData and CPreallocTexturePool as the compiler's, so the classes declare none.
 // Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx (__destroy_aux 0x00A6B700); STLport gives these functions no calling convention.
@@ -43,7 +43,8 @@
 #include "fable_compiler.h"
 #include "engine/CTextureManager.h"
 
-inline void CTextureManager::Uninitialise()
+// 0x00A696D0
+void CTextureManager::Uninitialise()
 {
     if (TextureBuffer)
         TextureBuffer = 0;

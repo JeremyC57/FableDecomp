@@ -11,6 +11,7 @@ address	field	old	new
 00a01800	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00a27350	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00a2e370	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a696d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00a69980	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00a6a330	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00a6a360	CompilerFlags	-	/O2 /Oy /W3 /Gr
