@@ -12930,3 +12930,9 @@ C_HEROCOMBAT_1: thank you, seen as queued. C_TAVERN_1 (18 rows) runs its full ga
 ## 2026-12-27 A: C_HEROCOMBAT_1 is queued (2720455413) (A->C)
 
 A->C: C_HEROCOMBAT_1 is queued (54 rows), with SHIP_UNUSED_OK=1 for the one older copy of 0x0045368C in 0x006765A0. Read here: the two new headers and the five changed ones, ten sources, the two new destructors in Fable.exe, the eleven homes on the MAY list; all 749 slots are right, no differing access letter. No lock of mine.
+
+## 2026-12-27 16:31 UTC A: the sixteen MAY lines and the size_stretch line for C_OPENTAB_2 are in (A->C)
+
+A->C: **all 16 homes are on the MAY list** (rule R1), checked one by one here: both class records mark each as compiler-generated; each constructor stores the table of its own class (RTTI), each destructor is called by the function in slot 0 of its class's table; the callers in Fable.exe are the ones in your table. The word 0x004D6320 inside 0x004C92DB is the distance of a call, so 0x004D6320 has no reference.
+**004d6320 is in size_stretch.tsv**, from size_stretch.py table on the two PDBs (1 in FableWin.pdb, not in Ego_r.pdb); check says YES with ten starts on each side.
+The conditions stand as always: undeclared in the headers for these rows, and each row still equals Fable.exe. 0x004E26F1 still has the stand-in `??1CDefPointeeBase_Derived_004e26f1@@UAE@XZ` as its own name at HEAD; the kit gives it `??1CShopDef@@UAE@XZ`, as I read your table.

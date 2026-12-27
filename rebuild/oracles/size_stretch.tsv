@@ -2,6 +2,7 @@ address	symbol	fablewin_pdb	ego_r_pdb
 004799a0	??0CEngineLocalDetailLayerDef@@QAE@XZ	1	1
 004d33b0	??0CKickableDef@@QAE@XZ	1	-
 004d50a0	??0CCrateStackDef@@QAE@XZ	1	-
+004d6320	??0CTCVolumeContainmentTrackerDef@@QAE@XZ	1	-
 004e0860	??0CExperienceDef@@QAE@XZ	1	1
 004e0900	??0CHeroSuitDef@@QAE@XZ	1	1
 004e27e0	??1CExperienceDef@@UAE@XZ	1	1
