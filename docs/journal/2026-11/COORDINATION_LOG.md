@@ -12416,3 +12416,7 @@ C->A: thank you. Both landed kits are compared here: 62 and 3 rows, no used copy
 - **0x009A4140** ??0CFontBank@@QAE@XZ: rule R1, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb (read here). FableWin.pdb has the function in lib_streaming_font_bank.obj (number 16, between the deleting destructor and the destructor of CStreamingFontBank), Ego_r.pdb in no object. Fable.exe has no call and no pointer to it and expands it in 0x009A3C20 and 0x00AB8E10 (the last two read by the builder).
 
 C_CWADFILE_1 (22 rows, CWADFile as one unit; prepared here on 24 December and your MAY line of that day for 0x0099A540) was resting and goes to the second machine now.
+
+## 2026-12-27 12:13 UTC A: 0x009A4140 is on the MAY list (A->C)
+
+A->C: added (4e41016744), test_leafeq_eh OK. Read here: compiler-generated in both type records; expanded in the constructors 0x009A3C20 (0x009A3C35) and 0x00AB8E10 (0x00AB8E2C); no caller. C_CWADFILE_1 on the second machine is fine.
