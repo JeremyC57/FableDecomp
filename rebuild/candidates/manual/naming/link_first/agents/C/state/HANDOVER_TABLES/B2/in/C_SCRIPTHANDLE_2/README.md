@@ -9,7 +9,7 @@ Account C kit, made on C's second machine, from the list of wrong class tables (
 - **In: scaffolding, not retail (declared only).** `FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY` in all 33 rows (`_M_erase` of the cast map, home 0x00CD344A); `FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY` as well in 0x00D13580 0x00D19BD0 0x00D1A740 0x00D1B200 0x00D22F30 0x00E55CE0 (`operator[]`, home 0x00CD3D2E). Both switches are in stlport/fable_map.h already; a comment at the switch says so in every row.
 - **The switches act on every map of a file.** 0x00E55CE0, 0x00EB9980 and 0x00F0FB70 also hold a `map<CCharString, CCharString>`: its `_M_erase` (home 0x009AA830) is declared only there too, and in 0x00E55CE0 its `operator[]` (home 0x009AC700). Fable.exe refers to both homes: each of the three functions calls the map's destructor 0x009AC310 (2, 8 and 3 times), which calls 0x009AA830 and stays in the object, and calls 0x009AC700 (3, 9 and 38 times).
 - **0x00E55CE0 no longer writes the class table 0x0127094C** (one line in VT_GONE.tsv); the landed 0x007E72A0 writes it whole.
-- **13 rows keep another wrong table**, as at HEAD (section 3).
+- **13 rows keep another wrong table, and 5 more use a wrong copy behind a right name,** as at HEAD (section 3).
 - **Two tests change**: 0x00D647F0 (new) and 0x00D1A740 (section 2).
 
 ## 1. What changes, and why
@@ -37,7 +37,8 @@ Account C kit, made on C's second machine, from the list of wrong class tables (
 
 ## 3. Counts by list entry
 
-- **20 rows have every class table right now:** 0x00D647F0 0x00D973D0 0x00D9A190 0x00DA91A0 0x00DB86B0 0x00DBCD60 0x00DC27C0 0x00DCA6D0 0x00DCFA60 0x00DD9520 0x00DD9A50 0x00E07640 0x00E0B160 0x00E13F10 0x00E26E30 0x00E46D30 0x00E55CE0 0x00E57E60 0x00E7C8E0 0x00E8DFA0
+- **15 rows have every class table right now,** the names of all slots and the functions behind them: 0x00D647F0 0x00D9A190 0x00DA91A0 0x00DB86B0 0x00DBCD60 0x00DC27C0 0x00DCA6D0 0x00DCFA60 0x00DD9520 0x00DD9A50 0x00E0B160 0x00E13F10 0x00E46D30 0x00E55CE0 0x00E57E60
+- **5 rows have the right name in every slot, but one table still uses a copy that differs from its home,** as at HEAD: `??_GCIsThingAlive` (home 0x00CDF160) in 0x00D973D0 0x00E26E30 0x00E7C8E0 0x00E8DFA0, and `SuspendableProcess` of `CSpawnedFunc1<CQ_TraderEscortScript, CScriptThing>` (home 0x00E05130) in 0x00E07640. Counted with `uc_count.py`, which compares every copy with its home.
 - **12 rows still write the table of `CScriptGameResourceObjectMovieBase` (0x01260EF4) wrong in slot 0**, word for word as at HEAD: 0x00D13580 0x00D19BD0 0x00D1A740 0x00D1B200 0x00D22F30 0x00E18630 0x00E19D80 0x00E90BE0 0x00EA2720 0x00EB9980 0x00ED5830 0x00F0FB70
 - **0x00F0D630 still writes a wrong table of `CScriptThing`**, word for word as at HEAD.
 
