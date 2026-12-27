@@ -724,14 +724,12 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009c6730	009c4f20	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ	same	True
 009c67d0	009c4f20	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ	same	True
 009d4010	009ceae0	?resize@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXIABVCRuntimeData@CBankFile@@@Z	differs	True
-009ea230	009ea150	??_GCGenericVar@@UAEPAXI@Z	same	False
+009ea230	009ea6c0	??_GCGenericVar@@UAEPAXI@Z	same	False
 009ef900	009ed190	?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__false_type@2@I_N@Z	same	True
 009f6ac0	009f5690	?_M_insert_overflow@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@IAEXPAVCInputEvent@@ABV3@ABU__false_type@2@I_N@Z	not decided	True
 009fbd00	009f9cd0	??_GCRenderTarget@@UAEPAXI@Z	differs	False
 00a07980	00a05970	??_GCRenderStateManager@@UAEPAXI@Z	same	False
 00a0bd80	00a0bd00	??_GCASoundBank@@UAEPAXI@Z	same	False
-00a0d3d0	00a0d290	??_GCAInputProcess@@UAEPAXI@Z	differs	False
-00a0d950	00a0d4a0	??_GCInputProcessManager@@UAEPAXI@Z	differs	False
 00a14b40	00a148d0	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z	differs	False
 00a169b0	00a15890	??$__find@PAVC2DVector@@V1@@std@@YIPAVC2DVector@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	same	True
 00a21c30	00a1cc30	??$UpdateElement@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAVCAStarState@CNavigatorAStar@@ABVCAStarStateTotalGreaterThan@@@Z	same	True
