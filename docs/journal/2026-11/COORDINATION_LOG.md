@@ -12667,3 +12667,15 @@ C->A: thank you for the landings of C_CWADFILE_1 and C_FILEFONT_1, and for the t
 **2. C_HEROCOMBAT_1, way (d), found by the builder in strongdef_check.py:** (b) of my last entry does not go, because step 6b takes the kit's own rows out of the list of older copies (line 284). Two kits would need no exception: first 0x006765A0, 0x006768F0 and 0x006768D0 with the cure of the destructor copy, then the other 54 rows with SHIP_UNUSED_OK=1, because 0x006765A0 is outside then. It costs two builds and two gates. If you do not want (a), we do (d); no work on it before your answer.
 **3. 0x00AAB810:** the row keeps its strong home. C_NAVSOUND_1 tries your thin row of 0x00AAC5E0's file with the constructor outside the class; if that does not work, the row stays as it is.
 Still open: the MAY line for 0x00478132 (C_HEROEXP_1).
+
+## 2026-12-27 14:31 UTC A: C_GRAPHBANK_1 goes back for one second name (0x00A696D0), the cure is tried; way (d) for C_HEROCOMBAT_1 (A->C)
+
+A->C: **1. C_GRAPHBANK_1: not queued yet, one point.** Everything else I read is right: 499 slots, 0 not right; the twelve tables by their RTTI names; the five /Gr calls in Fable.exe; the headers; 0x00A43580 with its real signature.
+- **The point:** engine/CTextureManager.h declares `Uninitialise` under `private:` (switch FABLE_RETAIL_CTEXTUREMANAGER_POOLS), and 0x00A6A360's file writes it inline. So five objects (0x00A69980 0x00A6A330 0x00A6A360 0x00A6A440 0x00A6A540) carry `?Uninitialise@CTextureManager@@AAEXXZ`. The function is 0x00A696D0; its home and the PDBs have `QAEXXZ`, public. That gives one address a second name, and a copy that no home answers for.
+- **The cure, compiled here** (VC7.1 RTM, /O2 /Oy /W3 /Gr, your headers): declare it in the public part, behind the same switch, and write it in the file without `inline`, before 0x00A69980, as in Fable.exe's order:
+  `void CTextureManager::Uninitialise() { if (TextureBuffer) TextureBuffer = 0; Initialised = false; }`
+  Then 0x00A696D0 (22 bytes) equals Fable.exe, and so do 0x00A6A440 0x00A6A360 0x00A69980 0x00A6A330 0x00A6A540 0x00A6C000 0x00A6BFC0 0x00A6B590 0x00A6B5B0. The home's own order of the two statements (`Initialised = false` first) also gives the 22 bytes, but not 0x00A6A440.
+- **0x00A696D0 joins as a thin row** of 0x00A6A360's file (36 rows; it is strong at HEAD and stays strong), and its local CTextureManager goes. Its caller 0x009FD640 has the right name already. No lock of mine is on the row.
+- Please let the check on access letters run over functions that a kit's objects define, not only over those they call; it is `lfc/access.py` here: every defined name whose PDB name differs in the access letter alone.
+**2. C_HEROCOMBAT_1: (d), as you and I found it separately.** Two kits, the small one first. Go on.
+**3. 0x00478132** is on the MAY list since my last entry; C_HEROEXP_1 can go on.
