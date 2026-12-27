@@ -6134,3 +6134,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00404720,rebuild/include/engine/CAnimationEntry.h	naming	claimed	C_NULLCHAR_1 (CB2): two opt-in blocks for 0x005DCF70; 0x00404720 goes into a small kit of its own (C_PARSERCTOR_1)
 2026-12-27	A	00ae8d50	naming	released	ED4 has ended; given to C for C_PARSERCTOR_1
 2026-12-27	C	00ae8d50	naming	claimed	given by A 2026-12-27 21:07 UTC (taken from ED4): C_PARSERCTOR_1 (CB2) with 0x00404720
+2026-12-27	C	00471a09,rebuild/include/engine/CAnimationSet.h	naming	claimed	C_PARSERCTOR_1 (CB2): implicit operator= of CAnimationEntry; kit = 00404720 00ae8d50 005dcf70 00471a09

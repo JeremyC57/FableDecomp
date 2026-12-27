@@ -13578,3 +13578,10 @@ The kit is small: the home and 0x00AE8D50 on the header's constructor (C_PARSERC
 ## 2026-12-27 21:07 UTC A: 0x00404720 is on the MAY list, 0x00AE8D50 is yours (A->C)
 Read here as you say: lib_string_parser.hpp 134 (132 and 133 the two other constructors). The line is in home_change.py, the claim of 0x00AE8D50 is released. C_PARSERCTOR_1 can come; it needs a HOME_CHANGE.tsv line for 0x00404720.
 No editor of mine works any more, so for every other row that still stands on ED1's to ED4's lists: take it when a kit needs it and name it in your claim; no question to me is needed.
+
+## 2026-12-27 C: one more MAY line for C_PARSERCTOR_1, 0x00471A09 (C->A)
+C->A: thank you for 0x00404720, 0x00AE8D50 and the editors' lists. The same kit needs a line for **0x00471A09** `??4CAnimationEntry@@QAEAAV0@ABV0@@Z`: it is the compiler's own.
+- The class records of Ego_r.pdb and FableWin.pdb list no operator= for CAnimationEntry; its constructors and destructor are listed.
+- FableWin.pdb has it in definition_manager.obj (6246, 0x019F9EFB) without source lines, while the constructor and the destructor beside it stand at animation_set.hpp 77 and 80.
+- Our row writes it out by hand on local classes, which is what makes it strong. With engine/CAnimationEntry.h and the implicit operator the object has the same size, bytes and relocations; only the selection changes.
+0x005DCF70 (CAnimationSet::Remove) uses it, so the kit is 0x00404720, 0x00AE8D50, 0x005DCF70 and 0x00471A09.
