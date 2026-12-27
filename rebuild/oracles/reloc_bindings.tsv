@@ -28140,7 +28140,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?_M_insert_overflow@CTutorialCategoryVector@@QAEXPAW4ETutorialCategory@@ABW42@ABU__true_type@@I_N@Z	00411a10	00408a70
 ??$sort@PAVCWideString@@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@@Z	004977d0	00495890
 ?AddFile@CWADBank@@QAEXABVCWideString@@@Z	00a3a410	00502170
-?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z	00501d30	00502170
 ?g_WADBuildLevels@@3_NA	0137545a	00502170
 ??0CVideoSys@@QAE@XZ	00a3bc70	00547c90
 ??8CDateAndTime@@QBE_NABV0@@Z	009e9ad0	0071d3b0

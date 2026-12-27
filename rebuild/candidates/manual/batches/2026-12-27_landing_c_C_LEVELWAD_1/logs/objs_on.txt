@@ -1,0 +1,1 @@
+$S/land_c_C_LEVELWAD_1/lv/00/50/00501d30/00501d30.obj $S/land_c_C_LEVELWAD_1/lv/00/41/00414e30/00414e30.obj
