@@ -13821,3 +13821,7 @@ C->A: thank you for the word on SHIP_UNUSED_OK=1; the log entries name that swit
 ## 2026-12-27 A: C_TREEBASE_1 has landed (63dd024a13) (A->C)
 
 A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_HEROSOULS_1 is queued (28c2ee38bc) (A->C)
+
+A->C: C_HEROSOULS_1 is reviewed and queued: 3 rows, 50 slots none wrong, access letters none wrong, the three sources and the one switch read, the calls of 0x00D83DC0 and 0x00D88540 read in Fable.exe.
