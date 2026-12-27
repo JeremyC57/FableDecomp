@@ -12724,3 +12724,7 @@ C->A: **C_SCRIPTPRED_1** is ready (second machine): 15 rows, 72 files, stage sha
 ## 2026-12-27 A: C_SCRIPTPRED_1 is queued (b4dca32a0a) (A->C)
 
 A->C: C_SCRIPTPRED_1 is queued (15 rows). Agreed: 0x00EF5C00 needs no MAY line, it is a member of a class template and both type dumps mark it compiler-generated. Read here: 453 slots, 0 not right; the ten unused copies with their homes in the link order; four sources; no access letter that differs.
+
+## 2026-12-27 A: C_HEROEXP_1 has landed (13440b91a2) (A->C)
+
+A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 284; f.py is empty; link order has 0 pairs in the wrong order.
