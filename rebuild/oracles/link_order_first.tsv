@@ -1167,7 +1167,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ce6c80	00ce6c40	??_GCHeroBoastsScript@NScript@@UAEPAXI@Z	differs	False
 00ce1c70	00ce1af0	?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ	differs	True
 00cef9a0	00ce6cb0	??_GCGameflowScript@NScript@@UAEPAXI@Z	differs	False
-00cef9a0	00cef950	??_GCGameflowScript@NScript@@UAEPAXI@Z	differs	False
 00cf0680	00cef9d0	??_GCGameflowAssistanceScript@NScript@@UAEPAXI@Z	same	False
 00cf88a0	00cf06a0	??_GCQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z	same	False
 00cf0c20	00cf0b60	??_GCEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z	differs	False
@@ -1606,7 +1605,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00db8270	00db8250	??_GCOVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z	differs	False
 00db8270	00db8260	??_GCOVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z	differs	False
 00dc2540	00dbf190	??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z	differs	False
-00dc2540	00dc24e0	??_GCQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z	differs	False
 00dc0150	00dc0090	??_GCM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z	differs	False
 00dcc000	00dc2570	??_GCQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z	differs	False
 00dc3fa0	00dc3ee0	??_GCGraveyardDemon@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z	differs	False
@@ -1787,7 +1785,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00e04950	00e04890	??_GCDW5_Balv@CQ_TraderEscortScript@NScript@@UAEPAXI@Z	differs	False
 00e04b30	00e04a30	??_GCEndTrader@CQ_TraderEscortScript@NScript@@UAEPAXI@Z	differs	False
 00e0e7b0	00e0afe0	??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z	differs	False
-00e0e7b0	00e0e760	??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z	differs	False
 00e0ca30	00e0c970	??_GCUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@UAEPAXI@Z	differs	False
 00e0ca30	00e0ca10	??_GCUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@UAEPAXI@Z	differs	False
 00e0cf20	00e0cfc0	??_GCUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@UAEPAXI@Z	differs	False
@@ -1881,7 +1878,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00e29020	00e29010	??_GCMeetSisterMessenger@CQS_MeetSisterScript@NScript@@UAEPAXI@Z	differs	False
 00e290f0	00e29040	??_GCMeetSisterSister@CQS_MeetSisterScript@NScript@@UAEPAXI@Z	differs	False
 00e290f0	00e290e0	??_GCMeetSisterSister@CQS_MeetSisterScript@NScript@@UAEPAXI@Z	differs	False
-00e2ab30	00e299f0	??_GCQS_ScytheInfoScript@NScript@@UAEPAXI@Z	differs	False
 00e29f30	00e29e80	??_GCScytheMarker@CQS_ScytheInfoScript@NScript@@UAEPAXI@Z	differs	False
 00e29f30	00e29f20	??_GCScytheMarker@CQS_ScytheInfoScript@NScript@@UAEPAXI@Z	differs	False
 00e2a0d0	00e2a020	??_GCScytheNearOracle@CQS_ScytheInfoScript@NScript@@UAEPAXI@Z	differs	False
@@ -1936,7 +1932,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00e62780	00e5d140	??1CV_BodyGuardScript@NScript@@UAE@XZ	same	True
 00e5e0a0	00e5dff0	??_GCM_BodyGuardRespawn@CV_BodyGuardScript@NScript@@UAEPAXI@Z	differs	False
 00e5e0a0	00e5e090	??_GCM_BodyGuardRespawn@CV_BodyGuardScript@NScript@@UAEPAXI@Z	differs	False
-00e68e90	00e62830	??_GCV_ChickenKickingScript@NScript@@UAEPAXI@Z	same	False
+00e68eb0	00e62830	??_GCV_ChickenKickingScript@NScript@@UAEPAXI@Z	same	False
 00e63570	00e634b0	??_GCChickenMaster@CV_ChickenKickingScript@NScript@@UAEPAXI@Z	differs	False
 00e63570	00e63550	??_GCChickenMaster@CV_ChickenKickingScript@NScript@@UAEPAXI@Z	differs	False
 00e63640	00e63590	??_GCKickedChicken@CV_ChickenKickingScript@NScript@@UAEPAXI@Z	differs	False
@@ -2159,7 +2155,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ee14e0	00ee1400	??_GCTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	differs	False
 00ee1bc0	00ee1af0	??_GCTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	differs	False
 00ee1bc0	00ee1bb0	??_GCTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	differs	False
-00ee6c30	00ee41f0	??_GCV_TourGuideScript@NScript@@UAEPAXI@Z	differs	False
 00ee4cd0	00ee4bb0	??_GCTourGuideGuide@CV_TourGuideScript@NScript@@UAEPAXI@Z	differs	False
 00ee4cd0	00ee4c50	??_GCTourGuideGuide@CV_TourGuideScript@NScript@@UAEPAXI@Z	differs	False
 00ee4cd0	00ee4cc0	??_GCTourGuideGuide@CV_TourGuideScript@NScript@@UAEPAXI@Z	differs	False
@@ -7942,7 +7937,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004ab170	00db8630	??_GCScriptThing@@UAEPAXI@Z	same	False
 004ab170	00dbf190	??_GCScriptThing@@UAEPAXI@Z	same	False
 004ab170	00dc0280	??_GCScriptThing@@UAEPAXI@Z	same	False
-004ab170	00dc24e0	??_GCScriptThing@@UAEPAXI@Z	same	False
 004ab170	00dc8030	??_GCScriptThing@@UAEPAXI@Z	same	False
 004ab170	00dc8810	??_GCScriptThing@@UAEPAXI@Z	same	False
 004ab170	00dc8890	??_GCScriptThing@@UAEPAXI@Z	same	False
@@ -11555,7 +11549,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00cbe09a	00cbf6dc	??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	same	True
 00cd202e	01224c99	?Release@?$CDefPointer@$$CBVCScriptDef@@@@QAEXXZ	same	False
 00cd3699	00ce7670	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	same	True
-00cd3699	00d005e0	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	same	True
+00cd3699	00cfad30	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	same	True
 00cd3699	00d0f640	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	same	True
 00cd3699	00d11930	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	same	True
 00cd3699	00d13580	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	same	True
@@ -11817,11 +11811,11 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00cdbfb0	00d0f640	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	same	True
 00cdbfb0	00d45060	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	same	True
 00cdd0d0	00f0c140	??1?$vector@UTeleportData@CQ_AmbushTradersScript@NScript@@V?$allocator@UTeleportData@CQ_AmbushTradersScript@NScript@@@std@@@std@@QAE@XZ	same	True
-00cdd160	00cef950	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
+00cdd160	00ce6cb0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
 00cdd160	00cfad30	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
 00cdd160	00d7acb0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
 00cdd160	00d84b50	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
-00cdd160	00dc24e0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
+00cdd160	00dbf190	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
 00cdd160	00ee41f0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	differs	False
 00cdd250	00cdd330	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
 00cdd250	00cdd5b0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
@@ -11880,7 +11874,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00cdd250	00dfa0b0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
 00cdd250	00e00610	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
 00cdd250	00e0af60	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
-00cdd250	00e0e760	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
+00cdd250	00e0afe0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
 00cdd250	00e0e7e0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
 00cdd250	00e0e9f0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
 00cdd250	00e13c20	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	same	False
