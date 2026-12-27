@@ -6021,3 +6021,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00713240,00718d90,0071a500,007a6650,007a66f0,007e1510,00867a70,008c3cb0,008e4e00,008e5070,008e50a0,008e50d0,00978650,00978680,009786b0	naming	claimed	second machine (D2): neighbours of C_ACTPTR_1, C_APPEAR_1 and C_COMBATACT_1
 2026-12-27	C	00485d30,005177e0	naming	claimed	C_OPENTAB_1 (CB1): 56th row, and the default constructor of CMemoryFile to a pick-any home
 2026-12-27	C	004e48a7,rebuild/include/engine/CTCSearchableContainer.h,rebuild/include/engine/CTCContainer.h,rebuild/include/engine/CTCContainerRewardHero.h	naming	claimed	C_CTCPLAIN_1 (D2), added rows
+2026-12-27	C	007b6c90	naming	claimed	C_CTCPLAIN_1 (D2): deleting destructor of CTCCrateStack as a thin row of 0x007B6610
