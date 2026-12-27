@@ -87,8 +87,15 @@ public:
     virtual void CardsFinishedMoving();                                  // 53 0x008F09E0
     virtual void CardsTurning();                                         // 54 0x008F0EB0
     virtual void TurnCardsBack();                                        // 55 0x008F17D0
+#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBASE_PURE
+    // Retail opt-in (account C, 2026-12-27, row 0x008F1CD0, the constructor, whose object writes the class table 0x01288294): slots 56 and 57 of that table hold
+    // _purecall 0x00BFEA08, so the class has no body for these two. No new slot, no layout change.
+    virtual void CardsMainGame() = 0;                                    // 56 _purecall
+    virtual long GetCardOrder() = 0;                                     // 57 _purecall
+#else
     virtual void CardsMainGame();                                        // 56
     virtual long GetCardOrder();                                         // 57
+#endif
     virtual void GetRandomCard(long&, long&, long, long);                // 58 0x008F09B0
     virtual bool SelectCard();                                           // 59
     virtual void ShuffleCards();                                         // 60 0x008F10B0

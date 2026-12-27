@@ -1,4 +1,7 @@
 symbol	row	use	verdict
+??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z	004d5aaa	references	ORPHAN
+??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z	004d5a44	references	ORPHAN
+??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z	004d5a11	references	ORPHAN
 ?EnterGame@CTCTavernGame@@UAEXXZ	005ec8a0	references	ORPHAN
 ?EnterGame@CTCTavernGame@@UAEXXZ	008f1e30	references	ORPHAN
 ?FrameUpdate@CTCTavernGame@@UAEXXZ	005ec8a0	references	ORPHAN

@@ -1,3 +1,384 @@
+-    SMessageNode* m_pNext;
+-    SMessageNode* m_pPrev;
+-    CMessageEvent m_value;                              // +0x08
+-};
+-struct CMessageList {                                   // STLport list<CMessageEvent>: the sentinel pointer only
+-    SMessageNode* m_pHead;
+-    FABLE_FORCEINLINE void push_front(const CMessageEvent& value)
+-    {
+-        SMessageNode* position = m_pHead->m_pNext;
+-        SMessageNode* node = (SMessageNode*)malloc(sizeof(SMessageNode));
+-        new (&node->m_value) CMessageEvent(value);
+-        SMessageNode* prev = position->m_pPrev;
+-        node->m_pNext = position;
+-        node->m_pPrev = prev;
+-        node->m_pPrev->m_pNext = node;
+-        position->m_pPrev = node;
+-    }
+-    struct iterator {
+-        SMessageNode* m_pNode;
+-        iterator(SMessageNode* node) : m_pNode(node) {}
+-        CMessageEvent& operator*() const { return m_pNode->m_value; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-};
+-extern unsigned long g_NextMessageID;                   // 0x0137EDB8
+-class CMessageEventDef { public:
+-    unsigned char _pad00[0x3c];
+-    long          SightRadius;                          // +0x3c
+-    long          HearingRadius;                        // +0x40
+-    unsigned long Lifespan;                             // +0x44
+-    EReactionSpeechType ReactionSpeechType;             // +0x48
+-    EMessageEventType Type;                             // +0x4c
+-};
+-class CWorld { public:
+-    static long __fastcall GetFrame();                  // 0x0049D870
+-};
+-class CMessageEventManager { public:
+-    CWorld*      World;                                 // +0x00
+-    CMessageList Messages;                              // +0x04
+-    CMessageEvent* AddMessage(EMessageEventType type, unsigned long lifespan, const C3DVector& pos, CThing* originator,
+-        CThing* target, float sightRadius, float hearingRadius, long extraData);
+-    CMessageEvent* AddMessage(const CMessageEventDef& def, const C3DVector& pos, CThing* originator, CThing* target, long extraData);
+-};
++#include "engine/CThing.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventDef.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CTCEnemy.h"
++#include "engine/CWorld.h"
++
++extern unsigned long g_NextMessageID;                                    // 0x0137EDB8
+ 
+ CMessageEvent* CMessageEventManager::AddMessage(const CMessageEventDef& def, const C3DVector& pos, CThing* originator, CThing* target,
+     long extraData)
+@@ -135,8 +36,8 @@ CMessageEvent* CMessageEventManager::AddMessage(const CMessageEventDef& def, con
+     CMessageEvent event;
+     event.TimeStamp = CWorld::GetFrame();
+     event.Pos = pos;
+-    event.HearingRadius = (float)def.HearingRadius;
+-    event.SightRadius = (float)def.SightRadius;
++    event.HearingRadius = (float)def.MaxHeardRadius;
++    event.SightRadius = (float)def.MaxSeenRadius;
+     event.Lifespan = def.Lifespan;
+     event.POriginator = originator;
+     event.PTarget = target;
+@@ -144,15 +45,18 @@ CMessageEvent* CMessageEventManager::AddMessage(const CMessageEventDef& def, con
+     event.MessageID = g_NextMessageID++;
+     event.ReactionSpeechType = def.ReactionSpeechType;
+     event.PTargetFaction = 0;
+-    event.OriginatorUID = originator ? originator->UID : 0;
++    if (originator)
++        event.OriginatorUID = originator->GetUniqueID();
++    else
++        event.OriginatorUID = 0;
+     if (target) {
+-        event.TargetUID = target->UID;
+-        CTCEnemy* enemy;
++        event.TargetUID = target->GetUniqueID();
++        const CTCEnemy* enemy;
+         if (target->PeekTC(TCI_ENEMY, &enemy))
+-            event.PTargetFaction = enemy->PFaction;
++            event.PTargetFaction = const_cast<CFaction*>(enemy->GetPFaction());
+     } else
+         event.TargetUID = 0;
+     event.ExtraData = extraData;
+     Messages.push_front(event);
+     return &*Messages.begin();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/68/CMessageEvent_CMessageEvent_00687310.cpp b/rebuild/src/compiled/00/68/CMessageEvent_CMessageEvent_00687310.cpp
+index fb211e6dc1..945457ed8f 100644
+--- a/rebuild/src/compiled/00/68/CMessageEvent_CMessageEvent_00687310.cpp
++++ b/rebuild/src/compiled/00/68/CMessageEvent_CMessageEvent_00687310.cpp
+@@ -1,54 +1,8 @@
+-// Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test exercises a hand-written stand-in, not the candidate)
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// CMessageEvent::CMessageEvent(const CMessageEvent&) -- member-wise copy: CBaseObject copy, the message fields, then the
+-//   two counted CIntelligentPointer<CThing> members re-registered on the same items
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00687310, 189 bytes.
+-// Callees: CBaseObject::CBaseObject(const CBaseObject&) @ 0x0099A390 (stores vtable 0x0129A7D8 = CBaseObject, clears the
+-//   object's pointer record, ret 4; the manifest label "CBaseIntelligentPointer" is propagated),
+-//   CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10, GetPItem() const 0x00A01B50, SetPItem(CBaseObject*)
+-//   0x00A01B90. Vtable stores: 0x0125BE8C = CMessageEvent, 0x01238C6C = CIntelligentPointer (rtti-vtables.tsv).
+-// Layout: PDB (Ego_r) CMessageEvent (0x58) names/types; retail offsets equal the PDB. Local model: no engine/ header
+-//   exists for CMessageEvent / CBaseObject / CBaseIntelligentPointer.
+-struct CBaseObjectPointer;
+-class CThing;
+-class CFaction;
+-#include "engine/C3DVector.h"
+-enum EMessageEventType { EMessageEventType_Force32 = 0x7fffffff };
+-enum EReactionSpeechType { EReactionSpeechType_Force32 = 0x7fffffff };
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-struct CBaseIntelligentPointer {
+-    virtual ~CBaseIntelligentPointer();
+-    CBaseObjectPointer* PData;                          // +0x04
+-    CBaseIntelligentPointer();                          // 0x00A01B10
+-    CBaseObject* GetPItem() const;                      // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+-};
+-class CMessageEvent : public CBaseObject { public:
+-    EMessageEventType Type;                             // +0x08
+-    C3DVector Pos;                                      // +0x0c
+-    float SightRadius;                                  // +0x18
+-    float HearingRadius;                                // +0x1c
+-    unsigned __int64 OriginatorUID;                     // +0x20
+-    unsigned __int64 TargetUID;                         // +0x28
+-    CFaction* PTargetFaction;                           // +0x30
+-    long TimeStamp;                                     // +0x34
+-    unsigned long Lifespan;                             // +0x38
+-    long ExtraData;                                     // +0x3c
+-    unsigned long MessageID;                            // +0x40
+-    EReactionSpeechType ReactionSpeechType;             // +0x44
+-    CIntelligentPointer<CThing> POriginator;            // +0x48
+-    CIntelligentPointer<CThing> PTarget;                // +0x50
+-    CMessageEvent(const CMessageEvent& other);
+-    virtual ~CMessageEvent();
+-};
+-CMessageEvent::CMessageEvent(const CMessageEvent& o)
+-    : CBaseObject(o), Type(o.Type), Pos(o.Pos), SightRadius(o.SightRadius), HearingRadius(o.HearingRadius),
+-      OriginatorUID(o.OriginatorUID), TargetUID(o.TargetUID), PTargetFaction(o.PTargetFaction), TimeStamp(o.TimeStamp),
+-      Lifespan(o.Lifespan), ExtraData(o.ExtraData), MessageID(o.MessageID), ReactionSpeechType(o.ReactionSpeechType),
+-      POriginator(o.POriginator), PTarget(o.PTarget)
+-{
+-}
+\ No newline at end of file
++// CMessageEvent::CMessageEvent(const CMessageEvent&) -- the copy constructor the compiler makes: the base, the message fields and the two counted pointers
++// Thin row of 0x00687730: CMessageEventManager::AddMessage, which copies an event into its list and so makes the compiler write the constructor.
++// Leaf: ??0CMessageEvent@@QAE@ABV0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00687310, 189 bytes, thiscall, `ret 4`; six calls, at 0x006874A5, 0x006876E7, 0x006878CE, 0x00687949, 0x00687979 and 0x006879BE.
++// Callees: CBaseObject::CBaseObject(const CBaseObject&) 0x0099A390, CBaseIntelligentPointer constructor 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90.
++// Class tables stored: 0x0125BE8C (CMessageEvent) and 0x01238C6C (CIntelligentPointer<CThing>).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the class records mark it as made by the compiler.
++#include "../src/compiled/00/68/CMessageEventManager_AddMessage_00687730.cpp"
+diff --git a/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp b/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp
+index c25d1192a7..249fb4b9d1 100644
+--- a/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp
++++ b/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp
+@@ -1,26 +1,6 @@
++// CAIGameCameraBase::`scalar deleting destructor'(unsigned int) -- stores the class table, then operator delete when bit 0 of the flags is set
+ // Leaf: ??_GCAIGameCameraBase@@UAEPAXI@Z
+-// CAIGameCameraBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006971A0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CAIGameCameraBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CAIGameCameraBase() {}`: it
+-// restores the class's vtable (0x0125C1F4, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-class CAIGameCameraBase { public:
+-    virtual ~CAIGameCameraBase() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CAIGameCameraBase;
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006971A0; slot 24 of the class table 0x0125C1F4 (RTTI: CAIGameCameraBase, no base). The destructor is inline and empty.
++// The constructor of the derived camera 0x006FD8C0 stores the class table of its base first; its file therefore writes this function, and this row includes it.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "../src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp"
+diff --git a/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_CCombatActionGenericBreakOffDrain_00690db0.cpp b/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_CCombatActionGenericBreakOffDrain_00690db0.cpp
+index c0001568ec..2fe4fb7a39 100644
+--- a/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_CCombatActionGenericBreakOffDrain_00690db0.cpp
++++ b/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_CCombatActionGenericBreakOffDrain_00690db0.cpp
+@@ -1,36 +1,45 @@
+-// CCombatAction_GenericBreakOffDrain::CCombatAction_GenericBreakOffDrain(CThingCreatureBase&) -- base CCombatActionBase(owner, 250, zeroed CSoundPair)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00690DB0, oracle length 53 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub esp,8 ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[esp+14h] ; push 0xfa ; push ecx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset vftable ; mov eax,esi ; pop esi ; add esp,8 ; ret 4
+-// Combat-action constructor: the base @ 0x00858030 takes the owner, the action code 250 (0xfa)
+-// and a two-dword sound pair built zeroed on the stack by its inline constructor (register-zeroed
+-// stores: an embedded object's inline ctor), then this class's vtable (0x0125BF6C,
+-// rtti-vtables.tsv).
+-// One of 13 bodies of this shape.
+-// Naming (NF459, r454b): the constructor takes `CThingCreatureBase&`, ??0CCombatAction_GenericBreakOffDrain@@QAE@AAVCThingCreatureBase@@@Z as FableWin.pdb (Ego_r inlines it: a best guess, BEST_GUESS.tsv) spell it (was ??0CCombatAction_GenericBreakOffDrain@@QAE@PAVCThingCreatureBase@@@Z); a reference passes the same pointer, so the object is unchanged.
++// CCombatAction_GenericBreakOffDrain::CCombatAction_GenericBreakOffDrain(CThingCreatureBase&) -- a combat action of priority 250 without a sound
++// Leaf: ??0CCombatAction_GenericBreakOffDrain@@QAE@AAVCThingCreatureBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00690DB0, thiscall, `ret 4`; stores the class table 0x0125BF6C
++// (RTTI: CCombatAction_GenericBreakOffDrain : CCombatActionBase). Names: FableWin.pdb and Ego_d.pdb.
++// Callee: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CCombatAction_GenericBreakOffDrain.h"
+ 
+-class CThingCreatureBase;
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
+-
+-class CCombatAction_GenericBreakOffDrain : public CCombatActionBase { public:
+-    virtual void v00();
+-    CCombatAction_GenericBreakOffDrain(CThingCreatureBase& owner);
+-};
+-
+-CCombatAction_GenericBreakOffDrain::CCombatAction_GenericBreakOffDrain(CThingCreatureBase& owner)
+-    : CCombatActionBase(owner, 250, CSoundPair())
++CCombatAction_GenericBreakOffDrain::CCombatAction_GenericBreakOffDrain(CThingCreatureBase& creature)
++    : CCombatActionBase(creature, 250, CSoundPair())
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_Clone_00690e30.cpp b/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_Clone_00690e30.cpp
+index d1eef10b36..09e11eb176 100644
+--- a/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_Clone_00690e30.cpp
++++ b/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_Clone_00690e30.cpp
+@@ -7,11 +7,8 @@
+ //   opt-in).
+ // Respell (NF425; NF427 retail override set): was the stand-in self ?Clone@CCombatAction_GenericBreakOffDrain@@QAEPAVCCombatActionBase@@XZ (non-virtual,
+ //   non-const); now the real virtual member, so the RTTI-placed name is defined.
+-// Overrides (NF427): no engine/CCombatAction_GenericBreakOffDrain.h exists, so the local class declares the class's retail override
+-//   set: every slot of retail vftable 0x0125BF6C that differs from CCombatActionBase's (evidence/slotdiff.tsv), each RTTI-placed and in
+-//   a PDB name set; the emitted ??_7CCombatAction_GenericBreakOffDrain@@6B@ names all 81 of retail's slots (0 DIFF, 0 WRONG).
+-// Header: no engine header defines CCombatAction_GenericBreakOffDrain (header debt); a local class over its RTTI direct base
+-//   CCombatActionBase (engine/CCombatActionBase.h).
++// Header: engine/CCombatAction_GenericBreakOffDrain.h (class table 0x0125BF6C, 81 slots; own slots 0, 11, 12 and 47).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CTHING
+@@ -46,15 +43,7 @@
+ #include "engine/CCombatActionBase.h"
+ #include "engine/CSoundPair.h"
+ #include "engine/CTCPhysicsBase.h"
+-
+-class CCreatureActionBase;
+-class CCombatAction_GenericBreakOffDrain : public CCombatActionBase
+-{
+-public:
+-    virtual CCreatureActionBase* Clone() const;                       // slot 11 ?Clone@CCombatAction_GenericBreakOffDrain@@UBEPAVCCreatureActionBase@@XZ (egor+fablewin)
+-    virtual void Initialise();                                        // slot 12 ?Initialise@CCombatAction_GenericBreakOffDrain@@UAEXXZ (egor+fablewin)
+-    virtual bool IsAbleToBeAttacked() const;                          // slot 47 ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ (fablewin)
+-};
++#include "engine/CCombatAction_GenericBreakOffDrain.h"
+ 
+ CCreatureActionBase* CCombatAction_GenericBreakOffDrain::Clone() const
+ {
+diff --git a/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_IsAbleToBeAttacked_00690df0.cpp b/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_IsAbleToBeAttacked_00690df0.cpp
+index 593c4d8c54..9cd3ddeb74 100644
+--- a/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_IsAbleToBeAttacked_00690df0.cpp
++++ b/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_IsAbleToBeAttacked_00690df0.cpp
+@@ -1,6 +1,41 @@
+ // CCombatAction_GenericBreakOffDrain::IsAbleToBeAttacked() const: vftable slot of CCombatAction_GenericBreakOffDrain (retail RTTI); answers false.
+ // Leaf: ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+-// Naming (PLAN5 agent A, E3): was an extern "C" fastcall stand-in (@CCombatAction_GenericBreakOffDrain_IsAbleToBeAttacked@4); now the member on a local polymorphic model of the retail
+-// class (no engine header for CCombatAction_GenericBreakOffDrain; the leaf touches no member or base).
+-class CCombatAction_GenericBreakOffDrain { public: virtual bool IsAbleToBeAttacked() const; };
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00690DF0; slot 47 of the class table 0x0125BF6C. Header: engine/CCombatAction_GenericBreakOffDrain.h.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CCombatAction_GenericBreakOffDrain.h"
++
+ bool CCombatAction_GenericBreakOffDrain::IsAbleToBeAttacked() const { return false; }
+diff --git a/rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddae0.cpp b/rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddae0.cpp
+index 3a16d72001..a30a905e97 100644
+--- a/rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddae0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddae0.cpp
+@@ -1,82 +1,25 @@
+-// CTCTrophy::CTCTrophy(CThing*) -- trophy thing component: CTCBase(parent), null def pointer, no deed handle, zeroed minigame counters, two empty witness lists, cleared wait flags, Mountable = true; then force a frame update on a parent that is not yet flagged
++// CTCTrophy::CTCTrophy(CThing&) -- a trophy without a running game that can be mounted; its thing gets a frame update
+ // Leaf: ??0CTCTrophy@@QAE@AAVCThing@@@Z
+-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+-//   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+-//   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006DDAE0, length 148 bytes (+ int3 padding). Catalogued as
+-// "CEngineSubPrimitive2DClockSprite::Constructor" (a propagated label); the vtable it stores, 0x0125FC54, is CTCTrophy's
+-// (rtti-vtables.tsv), and the member layout is the PDB CTCTrophy with retail 4-byte lists.
+-// Callees: CTCBase::CTCBase(CThing*) @ 0x00686800, malloc @ 0x00BFEA0E (twice, one 0x10-byte sentinel node per list),
+-// CThing::SetForceFrameUpdate(bool) @ 0x004C7C60.
+-// Layout (PDB names): PDef +0x0c (CDefPointer, null), NonMinigameDeedHandle +0x10 (-1), MinigameInProgress +0x14,
 -// six counters +0x18..+0x2c, FrameForNextGainedWitnessSound +0x30, AvailableWitnesses +0x34 and WitnessesAchieved
 -// +0x38 (retail single-pointer sentinel lists; PDB 12 bytes each, so everything after sits 16 bytes lower than the PDB),
 -// four Waiting* flags +0x3c..+0x3f, IsGlobalTC +0x40, CurrentInstructionsPage +0x44, Mountable +0x48.

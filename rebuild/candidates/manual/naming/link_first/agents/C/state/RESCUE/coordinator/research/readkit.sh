@@ -1,7 +1,7 @@
 #!/bin/bash
-# readkit.sh KIT [b2]: the checks of main before a stage sha is accepted (b2: fetch the kit from the second machine first). Parallel; about a minute.
+# readkit.sh KIT [b2|b2in]: (b2in: the folder B2/in even when B2/kits has an older version) the checks of main before a stage sha is accepted (b2: fetch the kit from the second machine first). Parallel; about a minute.
 S=/tmp/claude-0/s/912842151751/scratchpad; export S; K=${1:?}; W=$S/wt_coord; cd $W || exit 1; D=$S/codex_review/kits/$K; O=$S/research/rk_$K; mkdir -p $O
-if [ "$2" = b2 ]; then git fetch -q origin FullDecomp-B 2>/dev/null; P=rebuild/candidates/manual/naming/link_first/agents/C/state/HANDOVER_TABLES/B2/kits/$K; git cat-file -e origin/FullDecomp-B:$P 2>/dev/null || P=${P/B2\/kits/B2\/in}; X=$(mktemp -d $S/x_fb.XXXX); git archive origin/FullDecomp-B $P | tar -x -C $X || exit 1
+if [ "$2" = b2 ] || [ "$2" = b2in ]; then git fetch -q origin FullDecomp-B 2>/dev/null; P=rebuild/candidates/manual/naming/link_first/agents/C/state/HANDOVER_TABLES/B2/kits/$K; git cat-file -e origin/FullDecomp-B:$P 2>/dev/null || P=${P/B2\/kits/B2\/in}; [ "$2" = b2in ] && P=${P/B2\/kits/B2\/in}; echo "folder $P"; X=$(mktemp -d $S/x_fb.XXXX); git archive origin/FullDecomp-B $P | tar -x -C $X || exit 1
   [ -d $D ] && mv $D $S/x_old_${K}_$(date +%H%M%S); cp -r $X/$P $D; fi
 echo "sha $(KITS=$S/codex_review/kits bash $S/lanes/CB1/t/stagesha.sh $K | head -1)"
 ( timeout 540 bash $S/research/stagecheck.sh $K 400 > $O/sc 2>&1; timeout 400 bash $S/research/vtkit.sh $K 400 > $O/vt 2>&1 ) &   # one after the other: both use gs/stage_KIT

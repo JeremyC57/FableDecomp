@@ -685,3 +685,19 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 15:11:40 PGUIDEF ACCEPTED 34578f3024, gate after PSCTAB (check headers of HEROEXP_1 CREATUREDEF_1 SCRIPTPRED_1 against the 85 rows); later kits: 0x0043CB60 + four CPlayerGui views; TAVERN 14 rows YES (claims b00b91d393)
 15:12:46 TAVERN 14 rows chain clean, queued; PGUIDEF gate waits behind PSCTAB's (only opt-in CTCHeroStats.h reaches 2 rows, switch off)
 15:15:20 PSCTAB gate PASS at fd6a97b46b, sent to main
+15:25:02 PGUIDEF gate PASS at bc9e42eab7; w_ folders of both removed
+15:25:21 extra/OLDLAND/TABLE_CHANGES.tsv: 13 delete lines, checked at bc9e42eab7; asked main own kit or file for A
+15:26:00 twoname.py: home name from Leaf too; TAVERN queued again
+15:28:39 DEAD_BINDINGS.tsv final sent; resting kits hold 2 open rows (SHAPES_1); proposed C_TAVERN_2 (007db280 007dca70 008f1cd0 008f2ac0) then SHAPES_1; TAVERN_1 builds at 39ddfaff0c
+15:29:36 MAIN'S ORDER (after TAVERN_1): (1) C_TAVERN_2 YES: 007db280 007dca70 008f1cd0 008f2ac0 + what the trial adds; (2) C_SCRIPTRES_x: 27 script rows with short tables 0126008c/0127094c: 00d29db0 00d2a180 00d732f0 00d823a0 00ddd030 00deb000 00e02950 00e292c0 00e2a900 00e3e720 00e68b20 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00edf3a0 00edfa00 00ee2db0 00ef3f00 00efc500 00eff930 00f045e0 00f051d0 00f14770; pattern C_SCRIPTHANDLE_1/_2 (lanes/CB1/k/C_SCRIPTHANDLE_2); trial only, no kit before main says D1 has nothing (C_SPAWNEDHDR_3/_4 may hold some -> then after theirs); (3) 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0 table 01230ba0 CDefPointeeBase (CB1 has header in C_OPENTAB_2, ask through main); (4) C_SHAPES_1 cut again. PSCTAB LANDED 820f2e037e. DEAD_BINDINGS taken.
+15:30:53 main: 27 script rows are mine = C_SCRIPTHANDLE_3 (r/C_SCRIPTHANDLE_3/NOTES_D1.md + in.txt); 007db280 free too. TAVERN_2 drafts in r/C_TAVERN_2/e, first trial t1
+15:32:07 TAVERN_1: pre-check stopped at self_multi (_$E2 01229150); extra/C_TAVERN_1/SELF_MULTI_OK.tsv written (same reason as earlier kits), pre6only running; selfmulti.py in chain.sh+go.sh
+15:34:27 TAVERN_2's 4 rows merged into C_TAVERN_1 (18 rows, backup r/C_TAVERN_1/b14; told main); waits for PGUIDEF landing (00437ff0 catalog name, CPlayerGui.h); then GO
+15:35:07 main: YES one kit C_TAVERN_1 18 rows; main tells PGUIDEF landing; README para for third game+base+_purecall done; script trial may run (CB1 HEROCOMBAT gate goes first)
+15:38:04 SCRIPTHANDLE_3 trial: 6 murder-twist rows EQUAL on shared headers (e/, draft/v1); movie ??_G no cure (NOTES_D1.md). Next: 00deb000 00f14770 00d29db0 00d2a180 00e292c0 00e96660 00d732f0 ...
+15:38:13 C_TAVERN_1 18-row chain CHAIN_DONE clean; waits for C_PGUIDEF_1
+15:40:52 SCRIPTHANDLE_3 8/27 EQUAL (00d29db0 00d2a180 at T400)
+15:42:06 SCRIPTHANDLE_3 12/27 EQUAL (+00e292c0 00e96660 00deb000 00ddd030; generator r/C_SCRIPTHANDLE_3/gen/lib.py, header CQS_MeetSisterScript.h)
+15:44:32 SCRIPTHANDLE_3 17/27 EQUAL (+00d823a0 00e68b20 00ee2db0 00e3e720 00e2a900, no flags; gen/g2.py, gen/rg.sh = variant grid)
+15:44:56 C_PGUIDEF_1 landed c6e286f6a8; C_TAVERN_1 (18 rows) queued for the build on head e382447a31
+15:48:04 SCRIPTHANDLE_3 21/27 EQUAL (+00f14770 00efc500 00d732f0 00f045e0 pragma-free; open 00ef3f00 00edf3a0 00edfa00 00f051d0 00eff930 00e02950; gen/g3.py)

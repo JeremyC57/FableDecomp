@@ -6026,3 +6026,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CVillageDef.h,rebuild/include/engine/CPlayer.h,rebuild/include/engine/CTCHeroMorph.h	naming	claimed	C_OPENTAB_2 (CB1): opt-ins only; the editors' rows are free (A, 2026-12-24)
 2026-12-27	C	00d7fe90,00d374a0	naming	claimed	C_THINGDTOR_1 (second machine, D1): copies of the deleting destructor of CScriptThing
 2026-12-27	C	rebuild/include/engine/CTestTheInventoryScript.h	naming	claimed	C_SPAWNEDPROC_1 (second machine, D1): two declarations behind a switch
+2026-12-27	C	00ce1c70,00ce3d70	naming	claimed	C_SPAWNEDPROC_1 (second machine, D1): homes of SuspendableProcess with templates of their own
