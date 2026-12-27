@@ -1,0 +1,8 @@
+??0CAllocProxy@CArrayUChar@@QAE@PAE@Z
+??0CArrayUChar@@QAE@XZ
+??0back_insert_iterator@@QAE@AAUCArrayUChar@@@Z
+??0random_access_iterator_tag@@QAE@XZ
+?back_inserter@@YA?AUback_insert_iterator@@AAUCArrayUChar@@@Z
+?begin@CArrayUChar@@QBEPBEXZ
+?copy@@YA?AUback_insert_iterator@@PBE0U1@@Z
+?end@CArrayUChar@@QBEPBEXZ

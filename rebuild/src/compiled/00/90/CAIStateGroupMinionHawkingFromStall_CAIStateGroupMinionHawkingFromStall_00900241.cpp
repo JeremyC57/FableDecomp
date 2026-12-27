@@ -12,27 +12,15 @@
 // size 0x20. `and dword ptr [esi+14h],0` marks the size-optimised TU; the long's zero store is
 // scheduled above the derived vtable store, the member's constructor (out-of-line base call, then
 // its vtable) below it.
+// Model: engine/CAIStateGroup_MinionHawkingFromStall.h.
 #pragma optimize("s", on)
+#include "fable_compiler.h"
 #define FABLE_RETAIL_CAISTATEGROUPBASE
-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
-template <class T> class CAIStateGroup_WorkBase : public T { };     // RTTI CAIStateGroup_WorkBase<CAIStateGroupBase> (no ctor of its own)
-
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-class CThingCreatureBase;
-
-class CAIStateGroup_MinionHawkingFromStall : public CAIStateGroup_WorkBase<CAIStateGroupBase> {   // own vtable 0x0128BF48
-public:
-    long                NextHawkFrame;                      // +0x14
-    CIntelligentPointer<CThingCreatureBase> Customer;                           // +0x18
-    CAIStateGroup_MinionHawkingFromStall();
-};
+#include "engine/CAIStateGroup_MinionHawkingFromStall.h"
 
 CAIStateGroup_MinionHawkingFromStall::CAIStateGroup_MinionHawkingFromStall()
     : NextHawkFrame(0)
-    , Customer()
 {
 }

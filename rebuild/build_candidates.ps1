@@ -221698,7 +221698,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b0f310'
-        Module = 'CParticleUpdateParamDesc'
+        Module = 'NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>'
         Source = '00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310.cpp'
         TestSource = '00/b0/CParticleUpdateParamDesc_CParticleUpdateParamDesc_00b0f310_test.cpp'
         PassPattern = '00b0f310_TEST PASS'

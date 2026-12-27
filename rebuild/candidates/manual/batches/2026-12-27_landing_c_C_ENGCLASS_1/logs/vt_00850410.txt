@@ -1,0 +1,2 @@
+00850410.obj ??_7CPhysicsForceModelBase@NCameraModes@@6B@ retail 0127592c slots 8 OK notes 0
+GATE2 OK

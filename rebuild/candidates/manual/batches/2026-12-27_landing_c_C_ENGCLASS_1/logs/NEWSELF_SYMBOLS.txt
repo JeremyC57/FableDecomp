@@ -1,0 +1,4 @@
+??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z
+??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+??_GCTCSwitchableNavigation@@UAEPAXI@Z

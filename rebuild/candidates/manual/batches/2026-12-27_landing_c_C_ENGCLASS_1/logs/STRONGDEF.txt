@@ -1,0 +1,6 @@
+SAME	0x004D486F new self (pickany) v 0x007876D0 (pickany): ??_GCTCSwitchableNavigation@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B0F310 new self (pickany) v 0x00B0F210 (pickany): ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z [comdat_cmp IDENTICAL]
+SAME	0x00B0F310 new self (pickany) v 0x00B158A0 (pickany): ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z [comdat_cmp IDENTICAL]
+SAME	0x00B0F310 new self (pickany) v 0x00B17410 (pickany): ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z [comdat_cmp IDENTICAL]
+SAME	0x00B0F310 new self (pickany) v 0x00B1B380 (pickany): ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z [comdat_cmp IDENTICAL]
+SAME	0x004D483F selection 1 -> 2 (pickany) v 0x007876D0 (pickany): ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z [comdat_cmp IDENTICAL]

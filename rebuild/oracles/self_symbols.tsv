@@ -2932,7 +2932,7 @@ address	symbol	status	leaf_given
 004d4759	?CTCBoastingCrowdControl_Alloc@@YIPAVCTCBoastingCrowdControl@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d479c	?Alloc@CTCCreatureGroupBoastingCrowd@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d485f	?GetClassTypeName@CTCSwitchableNavigation@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCSwitchableNavigation@@UBE?AVCCharString@@XZ
-004d486f	?CTCSwitchableNavigation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+004d486f	??_GCTCSwitchableNavigation@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCSwitchableNavigation@@UAEPAXI@Z
 004d488b	??0CShipDef@@QAE@XZ	RELOCATION_MATCH	??0CShipDef@
 004d489d	?GetSizeofClass@CShipDef@@UAEKXZ	MATCH	?GetSizeofClass@CShipDef@@UAEKXZ
 004d48a1	?Alloc@CTCBob@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
@@ -12390,7 +12390,7 @@ address	symbol	status	leaf_given
 00850280	?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ
 008502f0	??1list_T_008502f0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_008502f0@std@@
 00850310	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@H@Z	RELOCATION_MATCH	OnReadFinished
-00850410	??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z	RELOCATION_MATCH	??0CPhysicsForceModelBase@
+00850410	??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z	RELOCATION_MATCH	??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
 00850510	??$checked_delete@VCPhysicsForceModelBase@NCameraModes@@@boost@@YIXPAVCPhysicsForceModelBase@NCameraModes@@@Z	RELOCATION_MATCH	??$checked_delete@VCPhysicsForceModelBase@NCameraModes@@@boost@@YIXPAVCPhysicsForceModelBase@NCameraModes@@@Z
 00850530	??1?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@XZ	RELOCATION_MATCH	??1?$scoped_ptr@
 00850580	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	RELOCATION_MATCH	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
@@ -20531,7 +20531,7 @@ address	symbol	status	leaf_given
 00b0c730	?KillAllDecalEmitters@CPSCUpdateNormal@NParticleEngine@@IAEXXZ	RELOCATION_MATCH	KillAllDecalEmitters
 00b0c7b0	?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	RELOCATION_MATCH	?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
 00b0c9c0	??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ
-00b0f310	??0CParticleUpdateParamDesc@@QAE@PAX0@Z	RELOCATION_MATCH	??0CParticleUpdateParamDesc@
+00b0f310	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z	RELOCATION_MATCH	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z
 00b0f3a0	??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z	RELOCATION_MATCH	??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z
 00b0f670	?UninitCopy_ParamDescPair_00b0f670@@YIPAUCParamDescPair@@PBU1@0PAU1@ABU__false_type@@@Z	RELOCATION_MATCH	UninitCopy_ParamDescPair_00b0f670
 00b0f6b0	??$__uninitialized_fill_n@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@IU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@IABU10@ABU__false_type@0@@Z	RELOCATION_MATCH	__uninitialized_fill_n

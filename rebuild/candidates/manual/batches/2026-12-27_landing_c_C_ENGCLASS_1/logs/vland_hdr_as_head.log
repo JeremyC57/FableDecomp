@@ -1,0 +1,22 @@
+addr       parity           behav  name
+004d483f   RELOCATION_MATCH PASS   CTCSwitchableNavigation
+00900241   RELOCATION_MATCH PASS   CAIStateGroup_MinionHawkingFromStall
+
+WINS: 2
+  004d483f RELOCATION_MATCH CTCSwitchableNavigation::??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+  00900241 RELOCATION_MATCH CAIStateGroup_MinionHawkingFromStall::??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ
+addr       parity           behav  name
+004d486f   WARN STANDIN_LEAF ??_GCTCSwitchableNavigation@@UAEPAXI@Z (catalog CTCSwitchableNavigation::`scalar_deleting_destructor'; names another function)
+004d486f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009e99c0   RELOCATION_MATCH PASS   CMemoryFile
+
+WINS: 2
+  004d486f RELOCATION_MATCH CTCSwitchableNavigation::??_GCTCSwitchableNavigation@@UAEPAXI@Z
+  009e99c0 RELOCATION_MATCH CMemoryFile::??0CMemoryFile@@QAE@ABV0@@Z
+addr       parity           behav  name
+007876d0   RELOCATION_MATCH PASS   ~CTCSwitchableNavigation
+0090027f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  007876d0 RELOCATION_MATCH CTCSwitchableNavigation::??1CTCSwitchableNavigation@@UAE@XZ
+  0090027f RELOCATION_MATCH CAIStateGroup_MinionHawkingFromStall::??_GCAIStateGroup_MinionHawkingFromStall@@UAEPAXI@Z
