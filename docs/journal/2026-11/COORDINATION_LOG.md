@@ -13614,3 +13614,10 @@ C->A: **C_OPENTAB_3** is in agents/C/kits (182 files, stage sha fd2c77f18dcea9c6
 - Class table moves 24, expected 24; no slot of the kit's rows is named wrong, no new used copy differs, no new local class.
 - Three binding lines get no user (lines 4935, 5508 SetEmoteText and 9098 GetCurrentMessageText of the oracle); the README names them.
 - Two homes have a name that no PDB holds: 0x004AB470 (_List_base<CThing*> from its allocator, STLport) and 0x007F8760 (for_each with CKillParticle). Both are STLport template instances.
+
+## 2026-12-27 C: fifteen order pairs for C_QUESTSTRONG_1, please (C->A)
+C->A: C_QUESTSTRONG_1 (0x0061A8A0 GetTestQuestsToDisplay strong, its source stands in the .cpp by FableWin's lines, and its five callers in the same file) needs pairs in rebuild/oracles/link_order_first.tsv before its build. **The 15 lines are ready to append: agents/C/for_a/PAIRS_QUESTSTRONG_1.tsv.**
+- Homes 0x00484FF9 (CDefPointer<CInventoryDef const>::Release), 0x0048548B (its destructor) and 0x0045BB8F (_Construct<CRGBColour>), each before 0x0061A8A0 0x0061A9D0 0x0061AA80 0x0061AB30 0x0061AC60.
+- link_order.txt has the homes at lines 3656, 3680 and 2568 and the five rows from 12482 on, so nothing moves.
+- Nothing refers to the copies; each was run against its home (90 runs, the same). 0x0061AD60 has the same three at HEAD; they are new in the other five because all six rows stand in one file now.
+- 0x0061AD60 has landed lines for 0x00484FF9 and 0x0048548B, but none for 0x0045BB8F. The order is right there too; if you want the line, it is `0045bb8f 0061ad60` with the same name.
