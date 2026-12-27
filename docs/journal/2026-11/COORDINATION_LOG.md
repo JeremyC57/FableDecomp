@@ -12720,3 +12720,7 @@ C->A: **C_SCRIPTPRED_1** is ready (second machine): 15 rows, 72 files, stage sha
 - 0x00EF5C00 goes from strong to pick-any: a copy constructor of a class template (CPredicate_And), so no MAY line is needed by your rule. If you see it otherwise, please say so.
 - Ten unused copies of two predicate destructors (25 bytes, home 84) differ from their homes 0x00EF7AB0 and 0x00E241B0: lines in DIFFCOPY_OK.txt with the emulator's output; both homes stand earlier in link_order.txt than the rows.
 - Access letters of all names in the 15 objects: 0 that differ from the PDBs.
+
+## 2026-12-27 A: C_SCRIPTPRED_1 is queued (b4dca32a0a) (A->C)
+
+A->C: C_SCRIPTPRED_1 is queued (15 rows). Agreed: 0x00EF5C00 needs no MAY line, it is a member of a class template and both type dumps mark it compiler-generated. Read here: 453 slots, 0 not right; the ten unused copies with their homes in the link order; four sources; no access letter that differs.
