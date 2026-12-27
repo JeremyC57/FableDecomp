@@ -2,7 +2,7 @@
 
 Account C link-first kit, @@NALL@@ rows, all edited. Part three; C_OPENTAB_1 and C_OPENTAB_2 are the parts before it.
 
-**Two families in one kit.** They share no file, no header and no row, and neither calls a row of the other. Family A has 68 rows in ten components, family B 43 rows in four. The one contact: three files of family B include stlport/fable_containers.h, which family A edits with an opt-in that is off for them.
+**Two families in one kit.** They share no file, no header and no row, and neither calls a row of the other. Family A has 68 rows in ten components, family B 46: 43 in four components and three rows that call `CTCEmoteIcon::SetEmoteText` ("The three callers"). The one contact: three files of family B include stlport/fable_containers.h, which family A edits with an opt-in that is off for them.
 
 **Claims.** The claim lines name family B's rows and headers under C_OPENTAB_4. That name is not used for a kit.
 
@@ -10,19 +10,19 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part three; C_OPENTAB_1 and
 
 ## What was wrong
 
-- The rows declared their classes in the file, 214 class definitions in all: 104 in family A, 110 in family B (counted in the sources of HEAD, nested ones included). The class tables in the objects had only the slots that a row needed.
+- The rows declared their classes in the file, 232 class definitions in all: 104 in family A, 128 in family B (counted in the sources of HEAD, nested ones included). The class tables in the objects had only the slots that a row needed.
 - 21 rows had a name that is not the function's: see "Names".
 
 ## What to read
 
-- **23 rows have a body of more than one line, or helper text:** 0x004DAEE9 0x004DB3DB 0x004DE6B6 0x004E3325 0x00702AA0 0x00702AC0 0x00702B10 0x0071AA50 0x0071AB10 0x0071AC20 0x0071AC70 0x0071AE90 0x0071AF30 0x0071AFE0 0x0071B040 0x007F8860 0x007F8B50 0x007F8B60 0x007FFD60 0x0080F130 0x0080F210 0x0080FD30 0x0080FD90
+- **26 rows have a body of more than one line, or helper text:** 0x004DAEE9 0x004DB3DB 0x004DE6B6 0x004E3325 0x00702AA0 0x00702AC0 0x00702B10 0x00714F60 0x00717450 0x0071AA50 0x0071AB10 0x0071AC20 0x0071AC70 0x0071AE90 0x0071AF30 0x0071AFE0 0x0071B040 0x007F8860 0x007F8B50 0x007F8B60 0x007FFD60 0x0080F130 0x0080F210 0x0080FD30 0x0080FD90 0x00864580
 - 54 rows are one function with a body of one line on the shared class.
 - 2 rows have no body of their own, only the instance of an STLport template: 0x004AB470 0x007F8760
 - 32 rows are thin: they include another row's file (table below).
 
 ## What changes
 
-- **Shared classes.** No row declares a class of its own any more. All 17 class tables in the objects have the length of Fable.exe and the right function in every slot (tabchk.py; the list is under "Tables").
+- **Shared classes.** No row declares a class that has a shared header. One class is still declared in the row, in 0x00714F60 and 0x00717450: CActionOverheadTalkToThing, which has none; it stands on the shared CActionTalkBase now. All 17 class tables in the objects have the length of Fable.exe and the right function in every slot (tabchk.py; the list is under "Tables").
 - **Family A, ten components:** CTCActionUseReadable, CTCVillageMember, CTCDiceGame, CTCPlot, CTCCreatureItemLevitationBase, CTCCreatureItemLevitationHero, CTCSingleUserActionPoints, CTCNamedUserActionPoints, CTCGatherPointBuilding and CTCGatherPointRadialArea.
 - **Family B, four components:** CTCParticleAttacher, CTCNymph, CTCDayOrNightOnlySupport and CTCEmoteIcon.
 - Constructor, factory, class name, interface type and the small overrides stand as members of the class. The destructors are the compiler's own by the class records of Ego_r.pdb and FableWin.pdb, so none is declared.
@@ -46,6 +46,10 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part three; C_OPENTAB_1 and
 | B | engine/CCardinalSpline.h | FABLE_RETAIL_CCARDINALSPLINE_SETCONTROLPOINTSIZE | `SetControlPointSize`, expanded in 0x0080FD90 |
 | B | engine/CQuestManager.h | FABLE_RETAIL_CQUESTMANAGER_DAYORNIGHTONLYSTRING | the string that CTCDayOrNightOnlySupport asks for |
 
+- **The three callers.** 0x00714F60, 0x00717450 and 0x00864580 call `SetEmoteText` and named its first parameter `long` or an enum of their own. They came in because the renamed 0x0071AC70 would have left their calls on the old names.
+  - 0x00714F60 and 0x00717450 (`CActionOverheadTalkToThing::DisplayText` and `Update`) stand on the shared CActionTalkBase, CThing, CMainGameComponent and CTCEmoteIcon; the statements are those of HEAD. The priority 7 is `EMOTE_PRIORITY_DEBUG_LOW` of the shared enum.
+  - Both used a getter of their own for the text of the current message. It is `CActionTalkBase::GetText` of the shared header: expanded in 0x00714F60, called four times in 0x00717450. The copy in 0x00717450's object equals its home 0x00713290, whose own name is open work.
+  - 0x00864580 (`NCreatureAI::StopSpeaking`) stands on engine/CThingCreatureBase.h, CTCEmoteIcon.h and NCreatureAI.h.
 - **One file for a class.** The thin rows include the file that makes VC7.1 write their function:
 
 | file | thin rows |
@@ -76,7 +80,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part three; C_OPENTAB_1 and
 | 0x00702AA0 `CTCDayOrNightOnlySupport::CTCDayOrNightOnlySupport(CThing&)` | 0x00702BF0 |
 | 0x0071AFE0 `CTCEmoteIcon::CTCEmoteIcon(CThing&)` | 0x0071B100 0x0071B120 |
 
-- **No written function changes its selection,** so the kit has no HOME_CHANGE.tsv. The 14 deleting destructors become pick-any by the language's rule.
+- **Selection.** No function that is written in a source file changes its selection, so the kit has no HOME_CHANGE.tsv. The 14 deleting destructors become pick-any by the language's rule.
 - **Scaffolding, family A.** `DestroyDiceGame` in 0x004DB3DB and `DestroyLevitation` in 0x004DE6B6 are never called and are marked "Fidelity: scaffolding, not retail". Each is a second use of the destructor and keeps VC7.1 from expanding it in the deleting destructor.
 - **Scaffolding, family B.** 0x004E3325 has helper text marked "Fidelity: scaffolding, not retail": explicit specialisations with the bodies of the shared headers. VC7.1 compiles a member of a class template with the setting at the end of the file, and the copies in this object have two: `CIntelligentPointer<CThing>`'s deleting destructor 0x004A9710 is compiled for speed, `CIntelligentPointer<CThingCreatureBase>`'s 0x004D6915 and the two of `CDefPointer<const CNymphDef>` (0x004D6B90, 0x004D9B27) for size.
 
@@ -116,7 +120,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part three; C_OPENTAB_1 and
   - 0x004DE7FD: no plan.
 - **Search.** Every name was searched in the raw bytes of the three PDB files; the head of each row names the files that have its name.
   - Family A: 52 rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; 15 stand in FableWin.pdb and Ego_d.pdb (0x004D2B8D 0x004D31D8 0x004D34DA 0x004D34ED 0x004D45A1 0x004D4901 0x004D4914 0x004D6069 0x004D607C 0x004D608F 0x004DB433 0x004DE742 0x004E0350 0x004E0AFB 0x004E0B23); 0x004AB470 stands in none.
-  - Family B: 40 rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; two stand in FableWin.pdb and Ego_d.pdb (0x004D4A43, 0x004D617B); 0x007F8760 stands in none.
+  - Family B: 43 rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; two stand in FableWin.pdb and Ego_d.pdb (0x004D4A43, 0x004D617B); 0x007F8760 stands in none.
 
 ## Tables
 
@@ -144,7 +148,10 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 ## Tests
 
-- All tests are as at HEAD; the kit has no test file.
+- **12 tests change.** Each links the row's object, and each fails with wrong objects in place of it (the controls; compiled and run for every one of the 12).
+  - 11 class names: 0x004DA9FB 0x004DAF1B 0x004DB407 0x004DB451 0x004DE75A 0x004DE829 0x004E036C 0x004E03BF 0x004E0B13 0x004E0B3B 0x004E338C. The object holds the inline StatGetClassTypeName now, so the test no longer defines it. It defines the string constructor and asks for one call, on the caller's result, with the name and the length -1 (HEAD asked for no length). Controls: another text, length 0, two calls.
+  - 0x004DE6ED: the object holds the class table, so the test defines the functions that the table names. It asks what HEAD's test asks (the list at +0x0C first, then the base, each once) and that nothing else runs and the words behind the list stay. Controls: no list, the list twice, the list at a wrong place, a changed count.
+- The other tests are as at HEAD.
 
 ## Proof
 
@@ -166,6 +173,8 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 **Signature check** (pdb_sig_check.py): @@SIG@@
 
+**Binding lines without a user after this kit.** @@NOUSER@@
+
 **LEFT.tsv.** @@LEFTX@@
 
 **Not checked.** The game was not run.
@@ -174,10 +183,12 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 - 0x0071AB20 of CTCEmoteIcon keeps its own classes: it needs another spelling of the squared length in engine/C3DVector.h.
 - CTCInGameMenu and CTCQuestCompletionUI are not in this kit. Their destructors are written functions.
-- **Old names in rows outside the kit.** Their bindings stay valid; they get the right name when they are rows of a kit: 0x00714F60 and 0x00717450 call 0x0071AC70 with a `long` for the priority, 0x00864580 (`NCreatureAI::StopSpeaking`) calls it with a local enum outside the class (`W4EEmotePriority@@`, a binding line of its own); 0x00B18110 and 0x00B18390 call 0x0075C040 as `CVector3D::resize`.
+- **Old names in rows outside the kit.** 0x00B18110 and 0x00B18390 call 0x0075C040 as `CVector3D::resize`. Their binding stays valid; they get the right name when they are rows of a kit.
+- **0x00713290** is `NTCScriptedControl::CActionTalkBase::GetText() const` by all three PDBs and still lands as the free function `CCategory_GetHighlightedItemCountInCategory`. It was written in tc_scripted_control.cpp, not in the class (account A): in FableWin.exe an inline function stands right behind its first user, and GetText (function 85 of its object) stands before its first caller (112). The shared header has it in the class. The cure is one unit with GetText written out of line, holding 0x007132C0, 0x00713290, 0x00714F60 and 0x00717450; that is a later kit, C_TALKBASE_1.
+- **CActionOverheadTalkToThing** has no shared header; its constructor 0x00717BC0 is not in this kit.
 - **0x007F8890** (CTCNymph) calls 0x007F8760 too, at 0x007F8B2A. It is not in this kit.
 
 ## Landing
 
 - Queue subject: land: fourteen thing components from the shared headers, @@NALL@@ rows
-- Body: @@NALL@@ rows. 214 local class definitions are gone. Constructors, factories, class names, small overrides and destructors of fourteen components stand on their shared classes, with the class tables of Fable.exe. 21 functions get their right names.
+- Body: @@NALL@@ rows. 230 local class definitions are gone. Constructors, factories, class names, small overrides and destructors of fourteen components stand on their shared classes, with the class tables of Fable.exe. 21 functions get their right names, and the three callers of CTCEmoteIcon::SetEmoteText call it by its own.

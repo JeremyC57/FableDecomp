@@ -314,3 +314,29 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 19:52: OWNER (chat): 'The 36 bytes must be recreated code not taken straight from retail' = 0082CFD0/00778DE0: write C++ that compiles to it; NO retail bytes copied into the repo.
 - 19:53: way for 0082cfd0/00778de0: C++ (B2/D2), NEW_ROWS bytes column from OUR object, never from Fable.exe; log entry to A; told the owner how I read it, correct if they object.
 - 19:53: B2 leaves the bytes column EMPTY and asks the owner there directly whether filling it from our own object is meant. Do not fill it here before the owner's answer.
+- 19:55: C_SHAPES_1 QUEUED 427f17a280. C_OPENTAB_3 = 115 rows (+00713290 CActionTalkBase::GetText), build 3 next, all 115 tests pass on trial. C_QUADRICS_2 headers ACCEPTED+claimed. Backup pushed 20dbc1f54e; next ~20:30. Watcher log_seen608.
+- 19:55: CORRECTION B2: 00efeb60 is NOT whole: used ??_GCIsThingAlive 30 for 45 bytes as at HEAD (THING_ALIVE_LEFT.tsv). May go into C_SCRIPTREST_2 named in the top list, stays on functions left. Reopened rows whose Main calls ~CIsThingAlive/~Movie = natural text only, not whole.
+- 19:58: C_SCRIPTREST_2 pre-build clean, header CBenTestScriptsScript.h ACCEPTED, waits for lock at B2 behind C_ENGCLASS_1. Screen: most movie rows have NO loop head; with heads: 00ef87d0 00d2a180 00dc93f0 00dd4ad0 00e06440 00f0a960. C_ACTPTR_1: 01380fb9 -> agree_unverified YES (Ego_r local static FirstTimeInit), pre-check again.
+- 19:59: C_SHAPES_1 LANDED 9a5a8611af, claims done. A: no landing step fills the bytes column (apply_new_rows copies it as is). Count 1924/2000, 91 functions left. Watcher bv0doe9q5 log_seen609.
+- 20:00: census full after C_SHAPES_1.
+- 20:01: deleted CB2 run_/w_ of C_SHAPES_1, C_TESTS_2 (landed, owner's rule). C_PGUI_1: pre-build stop vector<float>::resize (0x00442770) cured by the existing switch; build queued again.
+- 20:04: SCREEN DONE: loop form cures no further row (B2/WIP/DONOR); movie rows rest, cause = nested member call in expanded member; D1 looks at class records once. The 91 left sorted: 25 RESTING, rest in kits (OPENTAB_3/_5, GSITAB_1, CARDVEC_1, ACTPTR_1, APPEAR_1, ENGCLASS_1, SCRIPTREST_2) except 007ebdd0 + 00693c70 (D1 next, C_ACTTAB_3), then 00f051d0 loop head, 00415e50 waits.
+- 20:04: B2: 007ebdd0 = ~CTCActionUseBed (??_G 83 for 28); D1 tries 007876d0's form with 004dac1a thin; + 00693c70 = C_ACTTAB_3, plan to me first (maybe MAY line for 004dabbc). Then 00f051d0.
+- 20:06: asked A MAY lines 004dabbc (C_ACTTAB_3, plan YES) + 00713290. C_OPENTAB_3 = 114 rows again (00713290 out; proposed to CB1: strong row under PDB name via declared-only switch). C_APPEAR_1 building at B2.
+- 20:07: class records compared, no cure: movie rows REST for good, CScriptThing.h untouched (B2/WIP/DONOR/METHOD_DONOR.md). D1 drafts C_ACTTAB_3.
+- 20:10: C_PGUI_1: 0043cb60 own small file (explicit instantiation), all 12 tests link; PeekGuiDef 3 definitions as HEAD = open work; build next.
+- 20:11: A: MAY 004dabbc YES (87c72ea6c0); 00713290 stays STRONG. Watcher bbnfnlit9 log_seen610.
+- 20:12: NEW later kit C_TALKBASE_1 (CB1, after C_QUADRICS_2): 007132c0 00713290 00714f60 00717450 one unit, GetText strong out of line (A's proof 20:08; coordinator/fwcallers.py = inline or written).
+- 20:16: C_ACTTAB_3 (B2/D1) trials equal, now 5 rows: 004dabbc 004dac1a 007ebdd0 00693c70 +00696830; DIFFCOPY 3 unused copies YES, optimize s at file end YES; header text awaited. C_ENGCLASS_1 building.
+- 20:17: 00711fd0 MAY line stands (4 objects in Ego_r); fwcallers.py blind for virtual inline functions, told A. C_ACTPTR_1 being BUILT AGAIN (test 009054d0, access letters 00717bc0 0071a5a0), C_APPEAR_1 follows (two flag lines were missing).
+- 20:18: C_ENGCLASS_1 ACCEPTED 554ab2e9 (gate on B2, rd_ saved). C_SCRIPTREST_2 next at B2's lock, then D2's two.
+- 20:18: checked landed kits without HOME_CHANGE.tsv for silent strong->any (see output)
+- 20:19: 00711fd0: proof 'four objects' WRONG (folded address; compare proc_name in egor_obj_functions.tsv); asked A whether the MAY line stays on the place alone. C_ACTPTR_1 gate only after A's answer.
+- 20:20: asked A for 3 pairs in link_order_first.tsv (00ef7ab0:00e386e0; 00450e6e, 0045170f:00693c70). C_SCRIPTREST_2 waits for it. CTCActionUseBed.h header YES. C_ENGCLASS_1 gate running.
+- 20:20: C_OPENTAB_3 BUILD 3 started 20:21 (114 rows). C_TALKBASE_1 drafted, header one-line change YES (GetText declared only).
+- 20:21: C_PGUI_1: twoname stop 004387f0 = row's own old binding line; per-kit TWONAME_OK.txt with exact text allowed (no general rule); proofs with sha: delete line in TABLE_CHANGES.tsv + old name in no new object.
+- 20:22: C_PGUI_1 TWONAME_OK: 3 exact lines (004387f0, 00442770, 0129aaf4). LATER names kit: 0129aaf4 = CCharString::NullChar in 00404720 005dcf70 009eb2c0 009eb590 00a63db0; 00442770 in 007020d0 00bcd660.
+- 20:24: C_ENGCLASS_1 STORED a0b84c5bd2, log entry to A; queue awaited.
+- 20:26: 00f051d0: equal only with a switch holding inline_depth(0) = NO (owner's note 2026-11-02); one compile left without the pragma, else rests for good (B2/WIP).
+- 20:26: C_PGUI_1 BUILDING since 20:24. NEW: C_MISSROWS_1 (CB2, 12 functions without a row, all equal as C++; bytes column EMPTY until owner answers, like 0082cfd0/00778de0 = 14 functions); C_NULLCHAR_1 (CB2, 7 rows, names) goes FIRST. Claims in.
+- 20:28: A: 00711fd0 STAYS; 3 order pairs IN; C_ENGCLASS_1 QUEUED 5cf930a5c9; home 009e9900 to be respelt to CArray by a later kit. B2 told. Watcher bb7hrf2zq log_seen611. Backup now, next ~21:00. OWNER QUESTION open: list bytes from our own object for 14 new functions (0082cfd0 00778de0 + 12 of C_MISSROWS_1).

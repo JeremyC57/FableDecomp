@@ -1,8 +1,14 @@
 diff --git a/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp b/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp
-index 470dd46..1edaef3 100644
+index 470dd46..651f7a9 100644
 --- a/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp
 +++ b/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp
-@@ -9,49 +9,6 @@
+@@ -1,4 +1,5 @@
+ // Leaf: ?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
+ // CScreenMessage::IsHardCoded() const -- true when the message text starts with the "(HC)" hard-coded marker
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004381B0, length 117 bytes (+11 int3 padding).
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("(HC)" @ 0x0123172C, length -1),
+@@ -9,49 +10,6 @@
  // arguments are read, the temporary gets its own frame word (+8, live for the whole full expression) and is read through
  // the returned pointer (`mov eax,[eax]`), and it dies before the marker. GetPString/GetLength are the inline null-safe
  // accessors (`p == 0 ? 0 : p->len` shares the tested zero); `!strncmp(...)` returns through `neg ; sbb ; inc`.

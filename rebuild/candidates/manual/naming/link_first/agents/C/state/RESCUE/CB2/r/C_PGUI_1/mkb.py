@@ -494,7 +494,7 @@ B['0043a380']='''// Behaviour test for 0x0043A380 CPlayerGui::InitialActivate. I
 //@T ?InitialActivate@CPlayerGui@@QAEXXZ @InitialActivate@4
 //@S ?Clear@CSubtitleRenderer@@QAEX_N@Z @ClearSubtitles@12
 //@S ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ @ClearQuestInfo@4
-//@S ?_M_fill_insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z @FillInsert@20
+//@S ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z @Resize@16
 '''+DEFS+'''struct Floats { float* Start; float* Finish; float* End; };
 extern "C" void __fastcall InitialActivate(void* gui);
 
@@ -504,10 +504,10 @@ static long g_quest;
 static int g_subtitles, g_questInfos;
 extern "C" void __fastcall ClearSubtitles(void* subtitles, int, bool now) { ++g_subtitles; if (subtitles != (char*)g_gui + 0x18 || now) g_bad = 1; }
 extern "C" void __fastcall ClearQuestInfo(void* quest) { ++g_questInfos; if (quest != &g_quest || g_subtitles != g_questInfos) g_bad = 1; }
-extern "C" void __fastcall FillInsert(Floats* floats, int, float* position, unsigned int count, const float* value)
+extern "C" void __fastcall Resize(Floats* floats, int, unsigned int count, const float* value)
 {
-    if (position != floats->Finish) g_bad = 1;
-    while (count--) *floats->Finish++ = *value;
+    if (floats->Finish - floats->Start > (long)count) floats->Finish = floats->Start + count;
+    while (floats->Finish - floats->Start < (long)count) *floats->Finish++ = *value;
 }
 
 int main()
@@ -539,7 +539,6 @@ B['0043cb60']='''// Behaviour test for 0x0043CB60, the deleting destructor of CT
 //@T ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z @Destroy@12
 extern "C" void* __fastcall Destroy(void* object, int, unsigned int flags);
 
-'''+NODEF+'''
 static void* g_freed;
 static int g_frees;
 void operator delete(void* block) { ++g_frees; g_freed = block; }
@@ -556,5 +555,4 @@ int main()
     return 0;
 }
 '''
-del B['0043cb60']
 for a,t in B.items(): open(R+'b/%s.cpp'%a,'w').write(t)

@@ -8,7 +8,7 @@
 #pragma comment(linker, "/alternatename:@InitialActivate@4=?InitialActivate@CPlayerGui@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=@ClearSubtitles@12")
 #pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=@ClearQuestInfo@4")
-#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z=@FillInsert@20")
+#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@Resize@16")
 #pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
 #pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
 #pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
@@ -76,10 +76,10 @@ static long g_quest;
 static int g_subtitles, g_questInfos;
 extern "C" void __fastcall ClearSubtitles(void* subtitles, int, bool now) { ++g_subtitles; if (subtitles != (char*)g_gui + 0x18 || now) g_bad = 1; }
 extern "C" void __fastcall ClearQuestInfo(void* quest) { ++g_questInfos; if (quest != &g_quest || g_subtitles != g_questInfos) g_bad = 1; }
-extern "C" void __fastcall FillInsert(Floats* floats, int, float* position, unsigned int count, const float* value)
+extern "C" void __fastcall Resize(Floats* floats, int, unsigned int count, const float* value)
 {
-    if (position != floats->Finish) g_bad = 1;
-    while (count--) *floats->Finish++ = *value;
+    if (floats->Finish - floats->Start > (long)count) floats->Finish = floats->Start + count;
+    while (floats->Finish - floats->Start < (long)count) *floats->Finish++ = *value;
 }
 
 int main()

@@ -1,10 +1,11 @@
 diff --git a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
-index 2de70c4..b5bca4f 100644
+index 2de70c4..e1e4fdf 100644
 --- a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
 +++ b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
-@@ -1,100 +1,12 @@
+@@ -1,100 +1,13 @@
  // Leaf: ?InitialActivate@CPlayerGui@@QAEXXZ
 -// CPlayerGui::InitialActivate() -- first activation of the player GUI: clear the subtitle renderer and the quest-info illustrator, hide the five stat bars, size the ability- and quick-access-button alpha arrays to the GUI definition's ability-button table (all fully opaque), clear the stat-update illustrator's flag and mark the GUI as drawn
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
 +// CPlayerGui::InitialActivate() -- first activation of the player GUI: clear the subtitle renderer and the quest-info illustrator, mark the values of the five stat bars as not initialised, size the ability- and quick-access-button alpha arrays to the GUI definition's ability-button table (all fully opaque), clear the stat-update illustrator's flag and mark the GUI as drawn
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A380, length 332 bytes (+ int3 padding), plain `ret`.
  // Callees: CSubtitleRenderer::Clear(bool) 0x00492BAB, NPlayerGui::CDrawQuestInfo::Clear 0x00647319, CCharString(const
