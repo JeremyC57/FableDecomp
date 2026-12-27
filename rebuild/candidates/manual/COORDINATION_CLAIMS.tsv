@@ -6036,3 +6036,4 @@ date	account	item	kind	status	note
 2026-12-27	C	008e4d40,008e4d60,00978610,00978630,008e4be0,009785f0,008e4d20	naming	claimed	C_COMBATACT_1 (B2/D2): thin rows and includers of the combat action rows
 2026-12-27	C	005ec0f0	naming	claimed	C_TAVERN_1 (CB2): taken from ED1 by A's rule of 2026-12-27 (claims that name ED1 to ED4 are free, a claim line is enough); the kit makes the edits planned in WIP/ED1 (own access letter, call of 0x00437FF0, calls from 007d7fd0 and 008ef390)
 2026-12-27	C	00433d19,00437070	naming	claimed	C_OPENTAB_1 (CB1): both join unedited, thin rows on 0x00433693 and 0x004354C0
+2026-12-27	C	kit C_SPAWNEDHDR_3 (101 rows)	naming	done	landed 3b1026f123
