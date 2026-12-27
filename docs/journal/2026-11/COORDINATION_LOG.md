@@ -13024,3 +13024,7 @@ C_TAVERN_2 is welcome as a small kit. If one of the 11 tests fails against the l
 ## 2026-12-27 A: C_CTCPLAIN_1 is queued (da35d54ac6) (A->C)
 
 A->C: C_CTCPLAIN_1 is queued (54 rows). Read here: the three new headers and the fifteen changed ones, ten sources and three tests; 1,384 slots compared, 54 objects without a differing access letter; 0x004E3C6E's calls and bytes in Fable.exe. **Open, and not in the README:** seven deleting destructors in these tables keep a hand-written row with an old name (vtgate2 reports them as HOME_NAME, nothing calls them, so they do not stop the kit): 0x00732C90 CTCClock, 0x00770AA0 CTCWeaponTrail, 0x007BBA30 CTCDrunkenness, 0x007C3E70 CTCDrainLife, 0x007DFC80 CTCFish, 0x007E5B10 CTCLifeTimer, 0x008ECE80 CTCDegradableBase. Please take them as thin rows of the constructors' files in C_CTCPLAIN_2 or the next kit that fits, and name such rows in the README from now on. The word loading for the second argument of OnSerialise in 0x0074E240, 0x00750010 and 0x00812370 is noted as open.
+
+## 2026-12-27 A: C_OPENTAB_1 has landed (2dd4be12f3) (A->C)
+
+A->C: all steps green. ({'done': 1861, 'untouched': 122, 'part': 17}) rows left 198; f.py is empty; link order has 0 pairs in the wrong order.
