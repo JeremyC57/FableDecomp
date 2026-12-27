@@ -1,6 +1,6 @@
 # C_ACTTAB_3: the bed action and the base creature action on the shared headers, with their whole class tables
 
-Account C kit, made on C's second machine. 5 rows, 4 new tests, one shared header with declarations behind switches that are off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at d88b53eec3, gated at GATEDSHA.
+Account C kit, made on C's second machine. 5 rows, 4 new tests, one shared header with declarations behind switches that are off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at d88b53eec3, gated at d678e2f70e.
 
 **On top: what needs reading**
 
@@ -46,6 +46,7 @@ Account C kit, made on C's second machine. 5 rows, 4 new tests, one shared heade
 ## 3. Counts by list entry
 
 - **Two rows get their class tables right** (0x007EBDD0, 0x00693C70): every slot name right, and no copy that a slot uses differs from its home. 0x004DABBC and its thin row 0x004DAC1A write the table right too; 0x004DABBC did so since C_APPEAR_1. 0x00696830 stores no class table.
+- 0x007EBDD0 and 0x00693C70 stand on account C's list of the 35 rows that are left; with this kit they leave it.
 
 ## 4. Not checked, and left out
 

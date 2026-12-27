@@ -89,7 +89,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_HOMENAME_1, _2 ... | D1 | new list from C 27 Dec: `../TO_B2/HOME_WRONG.tsv`, 581 addresses whose landed home has a name that no PDB has; kits of about 40 rows, row list to C before the drafts. C, 27 Dec 22:53: count again at the current head, drop claimed rows and those of C_SHARED kits, sort by class family (one header, one kit), about 40 proven rows, list to C before the build. Row list `WIP/HOMENAME_1.tsv` (42 rows, no header edited) with C 27 Dec 23:1x; rest of the free addresses in `WIP/HOMENAME_REST.tsv` |
 | C_ENGCLASS_1 | D1 | LANDED (8a7ca3c84c), 7 rows. 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv). Later: the home of 009e9900 gets the CArray spelling in a kit that touches it |
 | C_SCRIPTREST_2 | D1 | LANDED (ca8a895e8e), 3 rows; 00efeb60 is not whole |
-| C_ACTTAB_3 | D1 | 5 rows, sha cc5f4c306ef0b20fee35f97ad19078821d03d96a, base d88b53eec3, accepted by C 22:57; full gate runs. Wrong used copies 0 (HEAD 2) |
+| C_ACTTAB_3 | D1 | KIT_C_ACTTAB_3_GATES_PASS at d678e2f70e, sha cc5f4c306e, in `kits/C_ACTTAB_3`; C stores it, A lands it |
 | C_QUESTSTRONG_1 | D1 | LANDED (ddffaca4fe), 6 rows |
 | later rows | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 007e8870 (local parameter classes). 00778de0 (CTCDNavigationSeed::Create) has no row and waits for the owner like 0082cfd0 |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
