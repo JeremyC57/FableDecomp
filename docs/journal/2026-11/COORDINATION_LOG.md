@@ -13769,3 +13769,9 @@ A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35
 ## 2026-12-27 A: C_LOCALDETAIL_1 has landed (4d350a96f6) (A->C)
 
 A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 C: kit C_PARSERCTOR_1 is stored (2 rows), please queue (C->A)
+C->A: **C_PARSERCTOR_1**, stage 4b670b991ef23c2c7b0e0b5c344648c4bc58ed09, agents/C/kits/C_PARSERCTOR_1 (42 files), stored with 631bc0e163, gated here on dc2102d357; none of its files and none of the headers they include changed up to 5eb9a6a18c. 0x00404720 is the inline constructor of engine/CStringParser.h now, and 0x00AE8D50 uses it instead of a second copy written out. No header changes. To read:
+- **HOME_CHANGE.tsv:** 0x00404720 strong to pick-any (FableWin.pdb: line 134 of lib_string_parser.hpp); it stands on your MAY list.
+- **TWONAME line** for 0x0129AAF4: the README has it on top.
+- 0x00404720 holds two small templates of its own in an unnamed namespace, which make the compiler write out the constructor and the destructor; the comment above them says why.
