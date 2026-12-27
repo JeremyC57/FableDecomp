@@ -1,6 +1,6 @@
 # C_OPENTAB_3: fourteen thing components from the shared headers
 
-Account C link-first kit, @@NALL@@ rows, all edited. Part three; C_OPENTAB_1 and C_OPENTAB_2 are the parts before it.
+Account C link-first kit, 114 rows, all edited. Part three; C_OPENTAB_1 and C_OPENTAB_2 are the parts before it.
 
 **Two families in one kit.** They share no file, no header and no row, and neither calls a row of the other. Family A has 68 rows in ten components, family B 46: 43 in four components and three rows that call `CTCEmoteIcon::SetEmoteText` ("The three callers"). The one contact: three files of family B include stlport/fable_containers.h, which family A edits with an opt-in that is off for them.
 
@@ -155,27 +155,27 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 ## Proof
 
-- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Call targets (step 4c).** @@CALLS@@
-- **Things (ROWDATA).** @@ROWDATA@@
-- **Local models.** @@LOCALS@@
+- **Bytes.** All 114 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** 35 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py). Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 15 homes, 0x004AB470, 0x004DB417, 0x004DB461, 0x004DC021, 0x004DC63D, 0x004E037C, 0x004E0968, 0x004E09E4, 0x004E0BDA, 0x004E241C, 0x004E290E, 0x004E2947, 0x004E339F, 0x00702BF0, 0x0071B100, go from strong to pick-any. 14 of them are deleting destructors (0x004DB417 0x004DB461 0x004DC021 0x004DC63D 0x004E037C 0x004E0968 0x004E09E4 0x004E0BDA 0x004E241C 0x004E290E 0x004E2947 0x004E339F 0x00702BF0 0x0071B100), which VC7.1 always makes pick-any. 0x004AB470 is a member of a class template: the language rule makes it pick-any. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 114 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 34282 landed rows outside the kit include one of the 12 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Call targets (step 4c).** 238 references to landed or bound functions, 0 to a wrong address or value. Four go to a function whose own row still has a wrong name: 0x00717450 calls 0x00713290 as `CActionTalkBase::GetText` (see "Open work").
+- **Things (ROWDATA).** 114 rows read, 22 things compared, 0 rows differ, 0 not read.
+- **Local models.** local_models.py: 114 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 24 addresses that got a name: 20 end as agree_pdb, 2 end as agree_descriptive, 1 end as agree_std, 1 end as split_fixable.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIG@@
+**Signature check** (pdb_sig_check.py): Two names, both members of std::vector whose signature depends on the STL. 0x004AC0F0 `erase` takes and returns plain pointers in STLport 4.6; the PDB builds use another STL with iterator classes. 0x0075C040 is `resize(n, value)`; Ego_r.pdb and FableWin.pdb have only `resize(n)` for vector<C3DVector>.
 
-**Binding lines without a user after this kit.** @@NOUSER@@
+**Binding lines without a user after this kit.** Three lines of reloc_bindings.tsv (numbers at 1dac7cf42d): 4935 `?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z` and 5508 `?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@@ABVCWideString@@MM@Z`, both to 0x0071AC70, and 9098 `?GetCurrentMessageText@CActionTalkBase@NTCScriptedControl@@QAE?AVCWideString@@XZ` to 0x00713290. Their last users were 0x00714F60, 0x00717450 and 0x00864580. The kit does not edit the oracle.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: the build proved all 114 rows that have a HEAD object.
 
 **Not checked.** The game was not run.
 
@@ -184,11 +184,11 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 - 0x0071AB20 of CTCEmoteIcon keeps its own classes: it needs another spelling of the squared length in engine/C3DVector.h.
 - CTCInGameMenu and CTCQuestCompletionUI are not in this kit. Their destructors are written functions.
 - **Old names in rows outside the kit.** 0x00B18110 and 0x00B18390 call 0x0075C040 as `CVector3D::resize`. Their binding stays valid; they get the right name when they are rows of a kit.
-- **0x00713290** is `NTCScriptedControl::CActionTalkBase::GetText() const` by all three PDBs and still lands as the free function `CCategory_GetHighlightedItemCountInCategory`. It was written in tc_scripted_control.cpp, not in the class (account A): in FableWin.exe an inline function stands right behind its first user, and GetText (function 85 of its object) stands before its first caller (112). The shared header has it in the class. The cure is one unit with GetText written out of line, holding 0x007132C0, 0x00713290, 0x00714F60 and 0x00717450; that is a later kit, C_TALKBASE_1.
+- **0x00713290** is `NTCScriptedControl::CActionTalkBase::GetText() const` by all three PDBs and still lands as the free function `CCategory_GetHighlightedItemCountInCategory`. It was written in tc_scripted_control.cpp, not in the class: the line table of FableWin.pdb gives lines 1415 to 1417 of that file (coordinator/srclines.py). The shared header has it in the class. The cure is one unit with GetText written out of line, holding 0x007132C0, 0x00713290, 0x00714F60 and 0x00717450; that is a later kit, C_TALKBASE_1.
 - **CActionOverheadTalkToThing** has no shared header; its constructor 0x00717BC0 is not in this kit.
 - **0x007F8890** (CTCNymph) calls 0x007F8760 too, at 0x007F8B2A. It is not in this kit.
 
 ## Landing
 
-- Queue subject: land: fourteen thing components from the shared headers, @@NALL@@ rows
-- Body: @@NALL@@ rows. 230 local class definitions are gone. Constructors, factories, class names, small overrides and destructors of fourteen components stand on their shared classes, with the class tables of Fable.exe. 21 functions get their right names, and the three callers of CTCEmoteIcon::SetEmoteText call it by its own.
+- Queue subject: land: fourteen thing components from the shared headers, 114 rows
+- Body: 114 rows. 230 local class definitions are gone. Constructors, factories, class names, small overrides and destructors of fourteen components stand on their shared classes, with the class tables of Fable.exe. 21 functions get their right names, and the three callers of CTCEmoteIcon::SetEmoteText call it by its own.

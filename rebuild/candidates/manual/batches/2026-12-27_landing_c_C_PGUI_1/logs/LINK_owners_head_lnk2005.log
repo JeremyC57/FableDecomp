@@ -1,0 +1,13 @@
+00438770.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00438570.obj
+00438770.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00438570.obj
+00438770.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00438570.obj
+00438770.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00438570.obj
+00438990.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00438570.obj
+00438990.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00438570.obj
+00438990.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00438570.obj
+00438990.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00438570.obj
+00438a20.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00438570.obj
+00438a20.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00438570.obj
+00438a20.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00438570.obj
+00438a20.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00438570.obj
+0043b570.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00438570.obj

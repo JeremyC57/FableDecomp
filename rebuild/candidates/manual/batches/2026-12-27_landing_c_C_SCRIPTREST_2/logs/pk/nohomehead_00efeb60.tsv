@@ -1,0 +1,9 @@
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+??1CScriptThingInline@@UAE@XZ
+?Destroy@CScriptThingLocal@@QAEXXZ
+?DestroyInline@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+?DestroyInline@CScriptThingLocal@@QAEXXZ
+?ReleaseInline@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+?Thing@CScriptThingLocal@@QBEABVCScriptThing@@XZ

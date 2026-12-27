@@ -1,0 +1,50 @@
+addr       parity           behav  name
+00438020   RELOCATION_MATCH PASS   CScreenMessage
+004387f0   RELOCATION_MATCH PASS   RenderUpdateGuiTimers
+0043a380   RELOCATION_MATCH PASS   InitialActivate
+00438770   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  00438020 RELOCATION_MATCH CScreenMessage::??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
+  004387f0 RELOCATION_MATCH CPlayerGui::?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z
+  0043a380 RELOCATION_MATCH CPlayerGui::?InitialActivate@CPlayerGui@@QAEXXZ
+  00438770 RELOCATION_MATCH NPlayerGui::CScreenMessage::?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+addr       parity           behav  name
+004381b0   RELOCATION_MATCH PASS   IsHardCoded
+00438aa0   RELOCATION_MATCH PASS   AddScreenMessage
+0043b570   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawCombatMultiplier (engine/NPlayerGui_CDrawCombatMultiplier.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawSpiritsHealth (engine/NPlayerGui_CDrawSpiritsHealth.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawScreenFade (engine/NPlayerGui_CDrawScreenFade.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawExperience (engine/NPlayerGui_CDrawExperience.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawReceivedItems (engine/NPlayerGui_CDrawReceivedItems.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawFishingGame (engine/NPlayerGui_CDrawFishingGame.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIconsPC (engine/NPlayerGui_CDrawQuickAccessIconsPC.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawScriptScreenText (engine/NPlayerGui_CDrawScriptScreenText.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawTargetInfo (engine/NPlayerGui_CDrawTargetInfo.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawWorldTime (engine/NPlayerGui_CDrawWorldTime.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawLetterBoxBlackBars (engine/NPlayerGui_CDrawLetterBoxBlackBars.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawBettingHUD (engine/NPlayerGui_CDrawBettingHUD.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawProjectileTargetingCentre (engine/NPlayerGui_CDrawProjectileTargetingCentre.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawSpiritScores (engine/NPlayerGui_CDrawSpiritScores.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawMouseCursor (engine/NPlayerGui_CDrawMouseCursor.h)
+0043b570   RELOCATION_MATCH PASS   CPlayerGui
+00438990   RELOCATION_MATCH PASS   GetAbilityButton
+
+WINS: 4
+  004381b0 RELOCATION_MATCH CScreenMessage::?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
+  00438aa0 RELOCATION_MATCH CPlayerGui::?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z
+  0043b570 RELOCATION_MATCH CPlayerGui::??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+  00438990 RELOCATION_MATCH CPlayerGui::?GetAbilityButton@CPlayerGui@@QAEJJ@Z
+addr       parity           behav  name
+00438570   RELOCATION_MATCH PASS   PeekGuiDef
+0043a080   WARN RELOC_NAME: ?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ -> 00643eb1 labelled '_global::Nop_ret0_00643eb1'
+0043a080   RELOCATION_MATCH PASS   Update
+00437500   RELOCATION_MATCH PASS   UpdateTimer
+00438a20   RELOCATION_MATCH PASS   SetAbilityButton
+
+WINS: 4
+  00438570 RELOCATION_MATCH _global::?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+  0043a080 RELOCATION_MATCH CPlayerGui::?Update@CPlayerGui@@QAEX_N@Z
+  00437500 RELOCATION_MATCH CPlayerGui::?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z
+  00438a20 RELOCATION_MATCH CPlayerGui::?SetAbilityButton@CPlayerGui@@QAEXJJ@Z

@@ -1,0 +1,1 @@
+0043b570.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00438570.obj

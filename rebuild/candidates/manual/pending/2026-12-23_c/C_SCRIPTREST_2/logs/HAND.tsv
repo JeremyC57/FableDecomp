@@ -1,0 +1,6 @@
+owner	old	new	target
+00e0f4e0	?g_ZeroVector@@3VC3DVector@@A	?NullCoord@CScriptThing@@1VC3DVector@@A	0143e8e0
+00efeb60	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	0099a430
+00efeb60	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	0126008c
+00efeb60	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	01238c8c
+00efeb60	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0

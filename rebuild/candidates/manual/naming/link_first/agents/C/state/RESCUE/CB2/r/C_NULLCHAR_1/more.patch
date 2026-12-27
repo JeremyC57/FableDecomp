@@ -1,0 +1,152 @@
+diff --git a/rebuild/include/engine/CAnimationSet.h b/rebuild/include/engine/CAnimationSet.h
+index e3f8e50..818c199 100644
+--- a/rebuild/include/engine/CAnimationSet.h
++++ b/rebuild/include/engine/CAnimationSet.h
+@@ -40,6 +40,14 @@ public:
+     // Opt-in (row 0x0047367A): Ego_r.pdb / FableWin.pdb ?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
+     void TransferBinaryOut(class CDataOutputStream&) const;  // 0x005DC070
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_REMOVE
++    // Opt-in (row 0x005DCF70): all three PDBs ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z. Declaration only.
++    void Remove(const CCharString& name);                    // 0x005DCF70
++    // All three PDBs ?GetDefaultGroupName@CAnimationSet@@QBE?AVCCharString@@XZ, inline in retail. The form with the local `name` is a reading of the
++    // code and not from a PDB: 0x005DCFD9 gets the string of DefaultGroup, 0x005DCFE7 makes a second CCharString from it, 0x005DCFF0 destroys the first.
++    // Needs FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN for the CDefString member.
++    CCharString GetDefaultGroupName() const { CCharString name = DefaultGroup.GetString(); return name; }
++#endif
+ #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
+ #endif
+diff --git a/rebuild/include/engine/CConsole.h b/rebuild/include/engine/CConsole.h
+index bd81f39..88f7a53 100644
+--- a/rebuild/include/engine/CConsole.h
++++ b/rebuild/include/engine/CConsole.h
+@@ -14,6 +14,13 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CGenericVar.h"
+ #endif
++#ifdef FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++// (opt-in below: RegisteredConsoleInputs as the map of all three PDBs; engine/CConsoleCommandBase.h with FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29 and
++// FABLE_RETAIL_CCONSOLECOMMAND_CTORS has CConsoleInputBase)
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CConsoleCommandBase.h"
++#endif
+ class CFontBank;
+ 
+ // FableWin complete TPI record 0xBCAD. Retail 009ECD80 gives the STLport
+@@ -54,7 +61,19 @@ private:
+     CConsoleCommandLine FrontCommandLine;       // +0x1C
+     CConsoleCommandLine BackCommandLine;        // +0x2C
+     CCharString HelpBarString;                  // +0x3C
++#ifdef FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++    // Opt-in (rows 0x009EB2C0, 0x009EB590): the PDBs' type of the member, same offset, and the members of CConsole that go with it. Declarations only.
++    typedef std::map<CCharString, CCountedPointer<CConsoleInputBase> > TInputsMap;
++    TInputsMap RegisteredConsoleInputs;         // +0x40
++    void SetHelpBarString();                                                                          // 0x009EB2C0
++    CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name);                            // 0x009EB220
++public:
++    void SendMessageToUser(const CCharString& message);                                               // 0x009EB260
++    static void FABLE_FASTCALL ConsoleConsoleListContainingString(CConsole&, const std::vector<CGenericVar>&);   // 0x009EB590
++private:
++#else
+     unsigned char RegisteredConsoleInputs[0xC]; // +0x40 TInputsMap
++#endif
+     unsigned char CommandLineHistory[4];        // +0x4C STLport list
+     void* VisibleHistoryStart;       // +0x50 STLport list iterator
+     void* VisibleHistoryFinish;      // +0x54 STLport list iterator
+diff --git a/rebuild/include/engine/CConsoleCommandBase.h b/rebuild/include/engine/CConsoleCommandBase.h
+index 6eccdba..5ead89f 100644
+--- a/rebuild/include/engine/CConsoleCommandBase.h
++++ b/rebuild/include/engine/CConsoleCommandBase.h
+@@ -65,6 +65,11 @@ public:
+ protected:
+ #endif
+ private:
++#ifdef FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
++    // Opt-in (rows 0x009EB2C0, 0x009EB590). A PDB does not record friends. In both PDBs GetHelp and GetName are protected and CConsole does not derive
++    // from this class, yet CConsole::SetHelpBarString calls GetHelp (slot 4, 0x009EB3D8) and the list command 0x009EB590 reads Name.
++    friend class CConsole;
++#endif
+     CCharString Name;
+ };
+ class CConsoleCommandBase : public CConsoleInputBase {
+diff --git a/rebuild/include/engine/CConsoleCommandLine.h b/rebuild/include/engine/CConsoleCommandLine.h
+index 01f75d3..eb0ab28 100644
+--- a/rebuild/include/engine/CConsoleCommandLine.h
++++ b/rebuild/include/engine/CConsoleCommandLine.h
+@@ -29,6 +29,13 @@ private:
+     void SetString(const CCharString& string) { CurrentEntry = string; CursorPosition = string.GetLength(); }
+     void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+ #endif
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
++    // Opt-in (row 0x009EB2C0 CConsole::SetHelpBarString): all three PDBs ?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ (private; CConsole is the
++    // caller, so a friend). lib_console2.cpp 383-385 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in
++    // SetHelpBarString (0x009EB2C8..0x009EB2D0) and holds no copy of its own. No layout change.
++    friend class CConsole;
++    CCharString GetString() const { return CurrentEntry; }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(16, sizeof(CConsoleCommandLine)==0x10);
+ #ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
+diff --git a/b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h
+new file mode 100644
+index 0000000..1a13541
+--- /dev/null
++++ b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEWEAPONTRAIL_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEWEAPONTRAIL_H
++// Ego_r.pdb and FableWin.pdb class record of CEngineInternalPrimitiveWeaponTrail, all members public in both. The offsets are retail's: the two arrays
++// take 12 bytes each there (16 in Ego_r.pdb). Class table 0x012A6B24. The destructor is compiler-generated in both records, so it is not declared
++// (0x00BCDE40, deleting form 0x00BCDE20). FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED and what it needs come from the row.
++#include "engine/CEngineInternalPrimitiveBase.h"
++#include "engine/CArray.h"
++#include "engine/C3DVector.h"
++#include "engine/CEnginePrimitiveWeaponTrail.h"
++class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase {
++public:
++    CEngineInternalPrimitiveWeaponTrail();
++    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);    // 0x00BCD660
++    CEnginePrimitiveWeaponTrail::EWeaponTrailType TrailType;    // +0x48
++    unsigned long GraphicIndex;                                 // +0x4C
++    unsigned long GraphicFrame;                                 // +0x50
++    unsigned char Alpha;                                        // +0x54
++    float SkipPoints;                                           // +0x58
++    CArray<CArray<C3DVector> > Trail;                           // +0x5C
++    CArray<float> TrailElementCreationTime;                     // +0x68
++    float CurrentTime;                                          // +0x74
++    float FallOffTime;                                          // +0x78
++};
++FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7C);
++#endif
+diff --git a/rebuild/include/engine/CGenericVar.h b/rebuild/include/engine/CGenericVar.h
+index 744a83b..ba8b925 100644
+--- a/rebuild/include/engine/CGenericVar.h
++++ b/rebuild/include/engine/CGenericVar.h
+@@ -23,6 +23,9 @@ public:
+     bool ReadFromParser(class CStringParser&);
+ #else
+     virtual ~CGenericVar();
++#endif
++#if defined(FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS) && !defined(FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29)
++    bool ReadFromParser(class CStringParser& parser);                      // 0x00A64360, all three PDBs (public)
+ #endif
+     float GetFloat() const { return ValFloat; }
+ #ifdef FABLE_RETAIL_CGENERICVAR_GETULONG
+@@ -51,6 +54,15 @@ public:
+     bool GetBool() const { return ValBool; }
+ #endif
+ protected:
++#ifdef FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS
++    // Opt-in (rows 0x00A64230, 0x00A64360): the five protected readers, one per type, as all three PDBs have them. ReadFromParserAsString is
++    // inline in 0x00A64360 and has no address of its own; it needs FABLE_RETAIL_CSTRINGPARSER_READQUOTED. The others are declarations only.
++    bool ReadFromParserAsFloat(class CStringParser& parser);               // 0x00A641A0
++    bool ReadFromParserAsBool(class CStringParser& parser);                // 0x00A64230
++    bool ReadFromParserAsSLONG(class CStringParser& parser);               // 0x00A640D0
++    bool ReadFromParserAsULONG(class CStringParser& parser);               // 0x00A64130
++    bool ReadFromParserAsString(class CStringParser& parser);
++#endif
+     EGenericVarType Type;
+     CCharString ValString;
+     long ValSLONG;

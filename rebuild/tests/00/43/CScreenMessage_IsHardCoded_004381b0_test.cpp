@@ -1,87 +1,91 @@
-// Behaviour test for 004381b0: src/004381b0.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. CScreenMessage::IsHardCoded() const
+// Behaviour test for 0x004381B0 NPlayerGui::CScreenMessage::IsHardCoded. It links the row's object.
+// True only when the text starts with "(HC)". The marker and the converted text are each destroyed once, the converted text first.
 #include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CScreenMessage::IsHardCoded() const -- true when the message text starts with the "(HC)" hard-coded marker
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004381B0, length 117 bytes (+11 int3 padding).
-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("(HC)" @ 0x0123172C, length -1),
-// CWideString::ConvertToCharString() const @ 0x0099B2C0 (hidden result pointer), strncmp @ 0x00BFEAF8,
-// ~CCharString @ 0x0099EAE0 (temporary first, then the marker). "" = 0x0129AAF4.
-// Shape: the marker (frame +4) is a named local; the converted text is the temporary OBJECT of an inline
-// StartsWith(const CCharString&) member call in the return expression, so the conversion runs before the strncmp
-// arguments are read, the temporary gets its own frame word (+8, live for the whole full expression) and is read through
-// the returned pointer (`mov eax,[eax]`), and it dies before the marker. GetPString/GetLength are the inline null-safe
-// accessors (`p == 0 ? 0 : p->len` shares the tested zero); `!strncmp(...)` returns through `neg ; sbb ; inc`.
-#include <string.h>
-
-class CCharStringData { public:
-    const char* m_pText;                             // +0x00
-    long        m_Length;                            // +0x04
-};
-
-class CCharString { public:
-    CCharStringData* m_pData;
-    CCharString(const char* text, long length = -1); // 0x0099EBF0
-    ~CCharString();                                  // 0x0099EAE0
-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pText; }
-    long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_Length; }
-    bool StartsWith(const CCharString& prefix) const
-    {
-        return !strncmp(GetPString(), prefix.GetPString(), prefix.GetLength());
-    }
-};
-
-class CWideString { public:
-    void* m_pData;
-    CCharString ConvertToCharString() const;         // 0x0099B2C0
-};
-
-class CScreenMessage {
-public:
-    bool IsHardCoded() const;
-private:
-    CWideString Text;                                // +0x00
-    long        FramesToShowFor;                     // +0x04
-    long        NumberOfCharactersShowing;           // +0x08
-    long        LinesInText;                         // +0x0C
-};
-
-bool CScreenMessage::IsHardCoded() const
-{
-    CCharString marker("(HC)");
-    return Text.ConvertToCharString().StartsWith(marker);
-}
-
-// ---- stubs and driver ----
 #include <cstdlib>
-static int g_live = 0, g_ctors = 0, g_dtors = 0;
-CCharString::CCharString(const char* text, long length)
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@IsHardCoded@4=?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
+#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=@ToCharString@12")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Data { const char* Chars; long Length; };
+struct Message { Data* Text; long Frames, Characters, Lines; };
+// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
+class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
+class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
+template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
 {
-    ++g_ctors; ++g_live; CHECK(length == -1);
-    m_pData = (CCharStringData*)malloc(sizeof(CCharStringData));
-    m_pData->m_pText = text; m_pData->m_Length = (long)strlen(text);
+    Unexpected();
+    return false;
 }
-CCharString::~CCharString() { ++g_dtors; --g_live; free(m_pData); }
-CCharString CWideString::ConvertToCharString() const { return CCharString((const char*)m_pData); }
+template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
+extern "C" bool __fastcall IsHardCoded(const Message* message);
+
+static Message g_message;
+static Data g_marker;
+static int g_markers, g_converted, g_destroyed, g_bad;
+extern "C" const char g_nullChar = 0;
+extern "C" void* __fastcall StringConstructor(Data** string, int, const char* text, long length)
+{
+    ++g_markers;
+    if (length != -1 || std::strcmp(text, "(HC)") != 0) g_bad = 1;
+    g_marker.Chars = text; g_marker.Length = 4; *string = &g_marker;
+    return string;
+}
+extern "C" Data** __fastcall ToCharString(Data** text, int, Data** result) { ++g_converted; if (text != &g_message.Text) g_bad = 1; *result = *text; return result; }
+extern "C" void __fastcall StringDestructor(Data** string) { if (*string != (g_destroyed ? &g_marker : g_message.Text)) g_bad = 1; ++g_destroyed; }
+
+static bool Run(const char* chars, bool expected)
+{
+    Data data = { chars, chars ? (long)std::strlen(chars) : 0 };
+    g_message.Text = chars ? &data : 0;
+    g_markers = g_converted = g_destroyed = 0;
+    return IsHardCoded(&g_message) == expected && g_markers == 1 && g_converted == 1 && g_destroyed == 2 && !g_bad;
+}
+
 int main()
 {
-    static unsigned char raw[sizeof(CScreenMessage)];
-    CScreenMessage* m = (CScreenMessage*)raw;
-    CWideString* text = (CWideString*)raw;   // Text at +0x00
-    text->m_pData = (void*)"(HC)Quest complete";
-    CHECK(m->IsHardCoded());
-    text->m_pData = (void*)"(HC)";
-    CHECK(m->IsHardCoded());
-    text->m_pData = (void*)"Quest (HC)";
-    CHECK(!m->IsHardCoded());
-    text->m_pData = (void*)"(H";
-    CHECK(!m->IsHardCoded());
-    text->m_pData = (void*)"";
-    CHECK(!m->IsHardCoded());
-    CHECK(g_live == 0 && g_ctors == 10 && g_dtors == 10);
-    if (fails == 0) printf("004381b0_TEST PASS\n");
-    return fails;
+    static const struct { const char* Text; bool HardCoded; } cases[] = { { "(HC)Press a button", true }, { "(HC)", true }, { "(HC", false }, { " (HC)", false }, { "(hc)", false }, { "Hello", false }, { "", false }, { 0, false } };
+    for (int i = 0; i < 8; ++i) if (!Run(cases[i].Text, cases[i].HardCoded)) { std::printf("004381b0_TEST FAIL case %d\n", i); return 1; }
+    std::printf("004381b0_TEST PASS\n");
+    return 0;
 }

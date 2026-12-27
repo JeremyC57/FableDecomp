@@ -1,36 +1,81 @@
-// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef: on first use loads the definition "PLAYER_GUI_PC" (retail 0x0123173C, length -1)
-// through the game's definition manager into CPlayerGui::PGuiDef, then returns the cached definition without loading again.
-// The row function is declared here, not defined: the test links the row object, and defines its callees under their real names.
+// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef. It links the row's object.
+// The first call loads the definition "PLAYER_GUI_PC" into CPlayerGui::PGuiDef; the second gives it back without a load.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-class CPlayerGuiDef { public: int v; };
-class CCharString { public: const char* Text; CCharString(const char* text, long length); ~CCharString(); };
-template <class T> class CDefPointer { public: T* PDef; };
+
+#pragma comment(linker, "/alternatename:@PeekGuiDef@0=?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
+#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
+#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
+#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+extern "C" void* __fastcall PeekGuiDef();
+
+// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
+static long g_def[0xA00 / 4];
+extern "C" void* g_guiDef = 0;
+static int g_manager, g_loads, g_strings, g_bad;
+extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
+extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
+extern "C" void* __fastcall GetManager() { return &g_manager; }
+// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
+class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
 class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
-class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };
-class CPlayerGui { friend class CDefinitionManager; static CDefPointer<const CPlayerGuiDef> PGuiDef; public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
-CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
-static CPlayerGuiDef g_def; static CGameDefinitionManager g_manager;
-static const char* g_s = 0; static long g_n = 0; static int g_ctor = 0, g_dtor = 0, g_get = 0, g_load = 0; static const CCharString* g_name = 0;
-CCharString::CCharString(const char* text, long length) { Text = text; g_s = text; g_n = length; ++g_ctor; g_name = this; }
-CCharString::~CCharString() { ++g_dtor; }
-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { ++g_get; return g_manager; }
-template <> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString& name, CDefPointer<const CPlayerGuiDef>* out) const
+template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
 {
-    ++g_load; if (&name != g_name || out != &CPlayerGui::PGuiDef || g_dtor != 0) g_load += 100;
-    out->PDef = &g_def; return true;
+    ++g_loads;
+    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
+    *(void**)out = g_def;
+    return true;
 }
-// The row's file also holds 0x00438770, which calls this one; it is not reached from here.
-class CWideString { public: long GetLength() const; };
-long CWideString::GetLength() const { return 0; }
+template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
+
 int main()
 {
-    const CPlayerGuiDef& d = CPlayerGui::PeekGuiDef();
-    if (&d != &g_def || g_ctor != 1 || g_dtor != 1 || g_get != 1 || g_load != 1 || g_n != -1 || g_s == 0 || std::strcmp(g_s, "PLAYER_GUI_PC") != 0) {
-        std::printf("FAIL first ctor=%d get=%d load=%d s=%s\n", g_ctor, g_get, g_load, g_s ? g_s : "(null)"); return 1;
-    }
-    const CPlayerGuiDef& d2 = CPlayerGui::PeekGuiDef();
-    if (&d2 != &g_def || g_ctor != 1 || g_load != 1) { std::printf("FAIL cached\n"); return 1; }
+    if (PeekGuiDef() != g_def || g_loads != 1 || g_strings != 0 || g_guiDef != g_def || g_bad) { std::printf("FAIL first call\n"); return 1; }
+    if (PeekGuiDef() != g_def || g_loads != 1 || g_bad) { std::printf("FAIL second call\n"); return 1; }
+    int other;
+    g_guiDef = &other;
+    if (PeekGuiDef() != &other || g_loads != 1) { std::printf("FAIL other definition\n"); return 1; }
     std::printf("_global_00438570_TEST PASS\n");
     return 0;
 }

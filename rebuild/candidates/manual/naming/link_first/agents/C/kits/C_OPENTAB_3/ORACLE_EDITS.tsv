@@ -1,0 +1,5 @@
+address	field	old	new
+004ab470	name	ListNode_AllocateSelfLinked	std::_List_base<CThing*, std::allocator<CThing*> >::_List_base
+007f8760	name	std::for_each	std::for_each over a range of CIntelligentPointer<CThing> with CKillParticle
+007ffd60	name	CTCGatherPointRadialArea::vfunc_28	CTCGatherPointRadialArea::IsPointInside
+007ffe80	name	CTCGatherPointRadialArea::vfunc_1	CTCGatherPointRadialArea::OnSerialiseLeaf

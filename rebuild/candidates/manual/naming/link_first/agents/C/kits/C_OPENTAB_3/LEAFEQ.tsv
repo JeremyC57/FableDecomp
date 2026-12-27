@@ -1,0 +1,85 @@
+address	head_leaf	new_leaf	map_old	map_new
+004ab470	?ListNode_AllocateSelfLinked@@YIPAPAXPAPAXPAX1@Z	??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+004d2b8d	?StatGetClassTypeName@CTCActionUseReadable@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCActionUseReadable@@SI?AVCCharString@@XZ
+004d31d8	?StatGetClassTypeName@CTCVillageMember@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCVillageMember@@SI?AVCCharString@@XZ
+004d34da	?StatGetClassTypeName@CTCSingleUserActionPoints@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCSingleUserActionPoints@@SI?AVCCharString@@XZ
+004d34ed	?StatGetClassTypeName@CTCNamedUserActionPoints@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCNamedUserActionPoints@@SI?AVCCharString@@XZ
+004d45a1	?StatGetClassTypeName@CTCCreatureItemLevitationHero@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCCreatureItemLevitationHero@@SI?AVCCharString@@XZ
+004d4901	?StatGetClassTypeName@CTCGatherPointBuilding@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCGatherPointBuilding@@SI?AVCCharString@@XZ
+004d4914	?StatGetClassTypeName@CTCGatherPointRadialArea@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCGatherPointRadialArea@@SI?AVCCharString@@XZ
+004d4a43	?StatGetClassTypeName@CTCParticleAttacher@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCParticleAttacher@@SI?AVCCharString@@XZ
+004d6069	?StatGetClassTypeName@CTCDiceGame@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCDiceGame@@SI?AVCCharString@@XZ
+004d607c	??1CTCDiceGame@@UAE@XZ	??1CTCDiceGame@@UAE@XZ
+004d608f	?StatGetClassTypeName@CTCPlot@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCPlot@@SI?AVCCharString@@XZ
+004d617b	?StatGetClassTypeName@CTCNymph@@SI?AVCCharString@@XZ	?StatGetClassTypeName@CTCNymph@@SI?AVCCharString@@XZ
+004da9d7	??0CTCActionUseReadable@@QAE@AAVCThing@@@Z	??0CTCActionUseReadable@@QAE@AAVCThing@@@Z
+004da9fb	?GetClassTypeName@CTCActionUseReadable@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCActionUseReadable@@UBE?AVCCharString@@XZ
+004daa0b	?IsComponentSerialisable@CTCActionUseReadable@@UBE_NXZ	?IsComponentSerialisable@CTCActionUseReadable@@UBE_NXZ
+004daee9	??0CTCVillageMember@@QAE@AAVCThing@@@Z	??0CTCVillageMember@@QAE@AAVCThing@@@Z
+004daf1b	?GetClassTypeName@CTCVillageMember@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCVillageMember@@UBE?AVCCharString@@XZ
+004db3db	??0CTCDiceGame@@QAE@AAVCThing@@@Z	??0CTCDiceGame@@QAE@AAVCThing@@@Z
+004db401	?GetInterfaceType@CTCDiceGame@@UBE?AW4ETCInterfaceType@@XZ	?GetInterfaceType@CTCDiceGame@@UBE?AW4ETCInterfaceType@@XZ
+004db407	?GetClassTypeName@CTCDiceGame@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCDiceGame@@UBE?AVCCharString@@XZ
+004db417	?CTCDiceGame_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDiceGame@@UAEPAXI@Z
+004db433	??0CTCPlot@@QAE@AAVCThing@@@Z	??0CTCPlot@@QAE@AAVCThing@@@Z
+004db44b	?GetInterfaceType@CTCPlot@@UBE?AW4ETCInterfaceType@@XZ	?GetInterfaceType@CTCPlot@@UBE?AW4ETCInterfaceType@@XZ
+004db451	?GetClassTypeName@CTCPlot@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCPlot@@UBE?AVCCharString@@XZ
+004db461	?CTCPlot_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCPlot@@UAEPAXI@Z
+004dc021	?CTCActionUseReadable_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCActionUseReadable@@UAEPAXI@Z
+004dc03d	??1CTCActionUseReadable@@UAE@XZ	??1CTCActionUseReadable@@UAE@XZ
+004dc63d	?CTCVillageMember_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCVillageMember@@UAEPAXI@Z
+004dc659	??1CTCVillageMember@@UAE@XZ	??1CTCVillageMember@@UAE@XZ
+004de6b6	??0CTCCreatureItemLevitationBase@@QAE@AAVCThing@@@Z	??0CTCCreatureItemLevitationBase@@QAE@AAVCThing@@@Z	??0CLevitatedItemList@@QAE@ABUSAllocator@@@Z	??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+004de6e9	?HasFrameUpdate@CTCCreatureItemLevitationBase@@UBE_NXZ	?HasFrameUpdate@CTCCreatureItemLevitationBase@@UBE_NXZ
+004de6ec	?LeafUpdate@CTCCreatureItemLevitationBase@@MAEXXZ	?LeafUpdate@CTCCreatureItemLevitationBase@@MAEXXZ
+004de6ed	??1CTCCreatureItemLevitationBase@@UAE@XZ	??1CTCCreatureItemLevitationBase@@UAE@XZ
+004de742	??0CTCCreatureItemLevitationHero@@QAE@AAVCThing@@@Z	??0CTCCreatureItemLevitationHero@@QAE@AAVCThing@@@Z
+004de75a	?GetClassTypeName@CTCCreatureItemLevitationHero@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCCreatureItemLevitationHero@@UBE?AVCCharString@@XZ
+004de771	?DropItems@CTCCreatureItemLevitationHero@@MAEXXZ	?DropItems@CTCCreatureItemLevitationHero@@MAEXXZ
+004de7fd	??0CTCParticleAttacher@@QAE@AAVCThing@@@Z	??0CTCParticleAttacher@@QAE@AAVCThing@@@Z
+004de823	?GetInterfaceType@CTCParticleAttacher@@UBE?AW4ETCInterfaceType@@XZ	?GetInterfaceType@CTCParticleAttacher@@UBE?AW4ETCInterfaceType@@XZ
+004de829	?GetClassTypeName@CTCParticleAttacher@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCParticleAttacher@@UBE?AVCCharString@@XZ
+004e0350	??0CTCSingleUserActionPoints@@QAE@AAVCThing@@@Z	??0CTCSingleUserActionPoints@@QAE@AAVCThing@@@Z
+004e036c	?GetClassTypeName@CTCSingleUserActionPoints@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCSingleUserActionPoints@@UBE?AVCCharString@@XZ
+004e037c	?CTCSingleUserActionPoints_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCSingleUserActionPoints@@UAEPAXI@Z
+004e0398	??0CTCNamedUserActionPoints@@QAE@AAVCThing@@@Z	??0CTCNamedUserActionPoints@@QAE@AAVCThing@@@Z
+004e03bf	?GetClassTypeName@CTCNamedUserActionPoints@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCNamedUserActionPoints@@UBE?AVCCharString@@XZ
+004e0968	?CTCCreatureItemLevitationBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z
+004e09e4	?CTCCreatureItemLevitationHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCCreatureItemLevitationHero@@UAEPAXI@Z
+004e0afb	??0CTCGatherPointBuilding@@QAE@AAVCThing@@@Z	??0CTCGatherPointBuilding@@QAE@AAVCThing@@@Z
+004e0b13	?GetClassTypeName@CTCGatherPointBuilding@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCGatherPointBuilding@@UBE?AVCCharString@@XZ
+004e0b23	??0CTCGatherPointRadialArea@@QAE@AAVCThing@@@Z	??0CTCGatherPointRadialArea@@QAE@AAVCThing@@@Z
+004e0b3b	?GetClassTypeName@CTCGatherPointRadialArea@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCGatherPointRadialArea@@UBE?AVCCharString@@XZ
+004e0bda	?CTCParticleAttacher_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCParticleAttacher@@UAEPAXI@Z
+004e0bf6	??1CTCParticleAttacher@@UAE@XZ	??1CTCParticleAttacher@@UAE@XZ
+004e241c	?CTCNamedUserActionPoints_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCNamedUserActionPoints@@UAEPAXI@Z	?DestructMember_00414ea0@@YIXPAX@Z	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+004e290e	?CTCGatherPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCGatherPointBuilding@@UAEPAXI@Z
+004e2947	?CTCGatherPointRadialArea_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCGatherPointRadialArea@@UAEPAXI@Z
+004e3325	??0CTCNymph@@QAE@AAVCThing@@@Z	??0CTCNymph@@QAE@AAVCThing@@@Z
+004e3386	?GetInterfaceType@CTCNymph@@UBE?AW4ETCInterfaceType@@XZ	?GetInterfaceType@CTCNymph@@UBE?AW4ETCInterfaceType@@XZ
+004e338c	?GetClassTypeName@CTCNymph@@UBE?AVCCharString@@XZ	?GetClassTypeName@CTCNymph@@UBE?AVCCharString@@XZ
+004e339c	?HasFrameUpdate@CTCNymph@@UBE_NXZ	?HasFrameUpdate@CTCNymph@@UBE_NXZ
+004e339f	?CTCNymph_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCNymph@@UAEPAXI@Z
+004e33bb	??1CTCNymph@@UAE@XZ	??1CTCNymph@@UAE@XZ
+00702aa0	??0CTCDayOrNightOnlySupport@@QAE@AAVCThing@@@Z	??0CTCDayOrNightOnlySupport@@QAE@AAVCThing@@@Z
+00702b10	?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ	?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ
+00702bf0	?ScalarDeletingDestructor@CTCDayOrNightOnlySupport@@QAEPAXI@Z	??_GCTCDayOrNightOnlySupport@@UAEPAXI@Z	?Dtor@CTCDayOrNightOnlySupport@@QAEXXZ	??1CTCBase@@UAE@XZ
+00714f60	?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ	?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ	?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z	?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z
+00717450	?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	?GetCurrentMessageText@CActionTalkBase@NTCScriptedControl@@QAE?AVCWideString@@XZ	?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ
+00717450	?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z	?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z
+0071ac20	?SetAsDrawable@CTCEmoteIcon@@QAEX_N@Z	?SetAsDrawable@CTCEmoteIcon@@QAEX_N@Z
+0071ac70	?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z	?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z
+0071ae90	?DrawPreparePrimitivesForRendering@CTCEmoteIcon@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CTCEmoteIcon@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0071af30	?FrameUpdate@CTCEmoteIcon@@UAEXXZ	?FrameUpdate@CTCEmoteIcon@@UAEXXZ
+0071afe0	??0CTCEmoteIcon@@QAE@PAVCThing@@@Z	??0CTCEmoteIcon@@AAE@AAVCThing@@@Z
+0071b040	?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z	?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z
+0071b100	?CTCEmoteIcon_scalar_deleting_destructor@@YIPAXPAVCTCEmoteIcon@@HI@Z	??_GCTCEmoteIcon@@UAEPAXI@Z	?CTCEmoteIcon_dtor@@YIXPAVCTCEmoteIcon@@@Z	??1CTCEmoteIcon@@UAE@XZ
+0071b120	??1CTCEmoteIcon@@UAE@XZ	??1CTCEmoteIcon@@UAE@XZ
+007f8760	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@USKillThing@@@std@@YI?AUSKillThing@@PAV?$CIntelligentPointer@VCThing@@@@0U1@@Z	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@VCKillParticle@@@std@@YI?AVCKillParticle@@PAV?$CIntelligentPointer@VCThing@@@@0V1@@Z
+007f8860	?DetachParticles@CTCParticleAttacher@@QAEXXZ	?DetachParticles@CTCParticleAttacher@@QAEXXZ
+007f8b60	?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z	?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z	?erase@CParticleVector@@QAEPAUCParticlePointer@@PAU2@0@Z	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z
+007f8b60	?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z	?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z	?for_each@@YI?AVCKillParticle@@PAUCParticlePointer@@0V1@@Z	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@VCKillParticle@@@std@@YI?AVCKillParticle@@PAV?$CIntelligentPointer@VCThing@@@@0V1@@Z
+0080f130	?GetRandomFlightHeight@CTCNymph@@IAEMXZ	?GetRandomFlightHeight@CTCNymph@@IAEMXZ
+0080f210	?CheckIfCanAttack@CTCNymph@@QAEXJ@Z	?CheckIfCanAttack@CTCNymph@@QAEXJ@Z
+0080fd30	?GetShouldSummon@CTCNymph@@QAE_NXZ	?GetShouldSummon@CTCNymph@@QAE_NXZ
+0080fd90	?OnInitialActivate@CTCNymph@@UAEXXZ	?OnInitialActivate@CTCNymph@@UAEXXZ	?resize@CVector3D@@QAEXIABVC3DVector@@@Z	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z

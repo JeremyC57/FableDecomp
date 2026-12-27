@@ -4010,7 +4010,6 @@ __CIacos	00bfeba2	0084cdf0
 __imp__WaitMessage@0	01440380	009a6370
 ?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	00b49010	00b480e0
 ?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z	00c27bc0	00c44ab0
-?resize@CFloatVector@@QAEXKABM@Z	00442770	0043a380
 ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00802650	00635840
 ?SetBoneIndex@C3DGroup2@@QAEXJ@Z	00ac4070	00ae37d0
 ?MonitorEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXXZ	00d6be20	00d6be20
@@ -4159,7 +4158,6 @@ __imp__TranslateMessage@4	0144036c	009a4f20
 ?GetNonLoopingDuration@C3DAnimationInfo@@QBEMXZ	00a23ce0	0070c800
 ?SetAICast@CTCMultiArrow@@QAEXJ@Z	007cbf20	008cdc40
 __CItanh	00bfece2	008ee790
-?UpdateGuiTimer@CPlayerGui@@QAEXMMMPAW4EPlayerGuiMode@@PAM@Z	00437500	004387f0
 ?InitInterfaces@CPlayer@@AAEXXZ	00488d10	0048a210
 ?InitModes@CPlayer@@AAEXXZ	00636e50	0048a210
 ?InitPlayerGui@CPlayer@@AAEXXZ	00487fb0	0048a210
@@ -4399,7 +4397,7 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??1CBaseObjectDtor@@UAE@XZ	0099a430	00ce15e0
 ??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00ce15e0
 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80
-??_7CScriptThingInline@@6B@	01238c8c	00efeb60
+??_7CScriptThingInline@@6B@	01238c8c	00d907b0
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
 ?GlobalConsolePlayCutscene@@3_NA	0143e8fc	00f01480
 __imp__waveOutOpen@24	014404b8	00c5d7f0
@@ -48487,7 +48485,6 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCPSCSingleSprite@NParticleEngine@@UAEPAXI@Z	00b0a140	00b0a140
 ??1CPSCSingleSprite@NParticleEngine@@UAE@XZ	00b0a160	00b0a140
 ?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	00438570
-?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z	004387f0	004387f0
 ?ClearPrimitivesIfNecessary@CDrawMoney@NPlayerGui@@UAEXXZ	00644263	00644263
 ?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ	0064427c	0064427c
 ?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ	00644295	00644295
@@ -48684,3 +48681,5 @@ __real@3f666666	0125fedc	006e11f0
 ??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z	008fb170	00850410
 ??_7CPhysicsForceModelBase@NCameraModes@@6B@	0127592c	00850410
 ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z	00b0f310	00b0f310
+?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z	00437500	00437500
+??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	0043cb60

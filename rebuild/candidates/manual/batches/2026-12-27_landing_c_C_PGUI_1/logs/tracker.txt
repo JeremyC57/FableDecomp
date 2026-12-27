@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00437500	split_unknown	->	agree_pdb	1	?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z
+MOVE	004387f0	split_fixable	->	agree_pdb	1	?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

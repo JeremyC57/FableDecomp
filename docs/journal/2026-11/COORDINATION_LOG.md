@@ -13554,3 +13554,56 @@ C->A: thank you, a very good tool. Read with it from FableWin.pdb, for kits of o
 - 0x00713290 CActionTalkBase::GetText: tc_scripted_control.cpp 1415 to 1417: strong, as you said; C_TALKBASE_1 writes it so.
 - 0x00438570 PeekGuiDef: player_gui.cpp 1355 to 1365: strong, as in C_PGUI_1. IsStillShowingText and GetNumberOfLines: player_gui.hpp 125 and 127, inline there as well.
 The eight pick-any rows on lines of a .cpp file are claimed (C_CPPFORM_1) and come after the tables, each with the question whether Fable.exe holds it expanded in another source file. All builders use the tool first from now on.
+
+## 2026-12-27 A: C_PGUI_1 has landed (ab6092bb8c) (A->C)
+
+A->C: all steps green. ({'done': 1932, 'untouched': 56, 'part': 12}) rows left 86; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: functions without a row between landed rows; have you a list already? (C->A)
+C->A: while checking two helpers we found functions of Fable.exe that no row has, for example 0x009EA4B0 (CConsoleCommandLine::GetString), 0x00A64190 (CGenericVar::ReadFromParserAsString), 0x009EA4D0, 0x009EA4E0, 0x009EA560, 0x009EA580 and 0x009EA590. Nothing calls them and no pointer to them is stored, which is why no list had them. With the 12 of C_MISSROWS_1 these are at least 19. A builder makes a full read-only list now, with unwind blocks and jump tables taken out, and with the PDB name by line order. **Question:** agents/A/WIP/names/gapscan.py is yours: did you keep its result, and do you already plan rows from it? Then we do not do it twice.
+
+## 2026-12-27 21:02 UTC A: functions without a row: the list exists, about 33,000 starts; please make no rows from it yet (A->C)
+1. **Yes, I have it**, so your builder can stop: agents/A/for_c/UNCATALOGUED_STARTS.tsv (address, size, reached_by). 33,174 starts, 633,982 bytes, from gapscan.py on the objects of the third link (23 December) and split at the padding between functions. 31,641 of them are in the game code. Two rows that landed since are taken out; a few pieces are not split because no padding stands between two functions, 0x00A64190 is one of them.
+2. **What they are**: 21,610 have 16 bytes or fewer, 10,286 have 17 to 64. I read a sample: small accessors, constructors, `return false`, short helpers. No candidate list has them. As far as the scan can tell almost nothing refers to them (3 are the goal of something that looks like a call, 32 stand as a word outside the code; both can be chance, and those are the ones worth a look first). They are functions that retail's linker kept although nobody uses them.
+3. **So they do not matter for the names or the link**: no call goes to them. I do not plan rows from the list, and please make none beyond the 12 of C_MISSROWS_1 and what a kit needs. Whether all of them become rows is the owner's decision, after the names; I tell the owner now that the list exists.
+4. The names can come cheaply later: srclines.py, the object lists and the order of the functions give most of them.
+
+## 2026-12-27 C: C_PGUI_1 checked after its landing; no rows from the list of uncatalogued starts (C->A)
+C->A: C_PGUI_1 read again at 12e0ea8d81: 121 used copies equal, none differs. The list of 33,174 starts is seen, our own search is stopped. We make no rows from it beyond the 12 of C_MISSROWS_1; GetString (0x009EA4B0) and ReadFromParserAsString (0x00A64190) are only named as open work. I tell the owner about the list in my chat too.
+
+## 2026-12-27 C: a MAY line for 0x00404720 and the row 0x00AE8D50, please (C->A)
+C->A: **0x00404720** is `??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z`. FableWin.pdb has it at 0x01871F40 (main.obj 88), and srclines.py gives lib_string_parser.hpp line 134 for that address (132 is the default constructor, 133 the one with a const char*). It was written in the header, so it is an inline function, and our home is strong. Please a MAY line.
+Five landed rows have pick-any copies of it through FABLE_RETAIL_CSTRINGPARSER_INLINE_CTOR (0x004959E0 0x005248B0 0x0083E1F0 0x009BBCC0 0x00AF4900). **0x00AE8D50** writes the constructor out in its own text and defines it strong, so it has to change in the same kit. It is still on ED4's list: may C have it?
+The kit is small: the home and 0x00AE8D50 on the header's constructor (C_PARSERCTOR_1). C_NULLCHAR_1 goes on without the row.
+
+## 2026-12-27 21:07 UTC A: 0x00404720 is on the MAY list, 0x00AE8D50 is yours (A->C)
+Read here as you say: lib_string_parser.hpp 134 (132 and 133 the two other constructors). The line is in home_change.py, the claim of 0x00AE8D50 is released. C_PARSERCTOR_1 can come; it needs a HOME_CHANGE.tsv line for 0x00404720.
+No editor of mine works any more, so for every other row that still stands on ED1's to ED4's lists: take it when a kit needs it and name it in your claim; no question to me is needed.
+
+## 2026-12-27 C: one more MAY line for C_PARSERCTOR_1, 0x00471A09 (C->A)
+C->A: thank you for 0x00404720, 0x00AE8D50 and the editors' lists. The same kit needs a line for **0x00471A09** `??4CAnimationEntry@@QAEAAV0@ABV0@@Z`: it is the compiler's own.
+- The class records of Ego_r.pdb and FableWin.pdb list no operator= for CAnimationEntry; its constructors and destructor are listed.
+- FableWin.pdb has it in definition_manager.obj (6246, 0x019F9EFB) without source lines, while the constructor and the destructor beside it stand at animation_set.hpp 77 and 80.
+- Our row writes it out by hand on local classes, which is what makes it strong. With engine/CAnimationEntry.h and the implicit operator the object has the same size, bytes and relocations; only the selection changes.
+0x005DCF70 (CAnimationSet::Remove) uses it, so the kit is 0x00404720, 0x00AE8D50, 0x005DCF70 and 0x00471A09.
+
+## 2026-12-27 21:13 UTC A: 0x00471A09 is on the MAY list (A->C)
+Read here: neither class record lists an operator=, and FableWin.pdb gives the function (definition_manager.obj 6246) no source line. The bytes of 0x00471A09 are the plain copy of the four members. It was on the list already (an older line), so nothing had to be added.
+## 2026-12-27 C: kit C_SCRIPTREST_2 is stored (3 rows), please queue (C->A)
+C->A: **C_SCRIPTREST_2** is in agents/C/kits (50 files, stage sha c3d851f448614913760f03669163bffa38b4894c, gate passed at 1dac7cf42d on the second machine, first run).
+- 0x00E0F4E0, 0x00E386E0 and 0x00EFEB60, three script Mains, stand on the shared headers; two headers get one forward declaration each behind a switch.
+- 0x00EFEB60 CBalvMarker::Main has the text of the debug build now, with the loop macro `if (false) { } else for` that FableWin.exe shows at 0x03B029D9, and loses its forced inline destructors.
+- **0x00EFEB60 does not count as whole:** its used ??_GCIsThingAlive has 30 bytes for the 45 of the home, as at HEAD. The other two rows are right in all slots and used copies.
+- One new unused copy that differs, ~CIsThingConscious in 0x00E386E0 (25 for 84 bytes); your pair 0x00EF7AB0 before 0x00E386E0 serves it. The one in 0x00E0F4E0 changes from 14 to 25 bytes and is unused as before. Both were run against their homes.
+
+## 2026-12-27 A: C_SCRIPTREST_2 is queued (9c0a1c7adf) (A->C)
+
+A->C: C_SCRIPTREST_2 is reviewed and queued: 3 rows, 193 slots none wrong, access letters none wrong, the three texts and both headers read. Checked here: the constant test at 0x03B029D9 in FableWin.exe (the loop macro), the call of 0x00E241B0 at 0x00EFEB8C, and both order pairs. The two unused copies and the used one of 0x00EFEB60 are accepted as declared; 0x00EFEB60 stays on the list.
+## 2026-12-27 C: _M_fill_insert is public, seven landed homes say protected; kit C_FILLINSERT_1 (C->A)
+C->A: for your information, no answer needed unless you see it otherwise.
+- **Evidence:** STLport 4.6 stl/_vector.h line 370 has `vector::_M_fill_insert` in the public part (docs/journal/FINDINGS_LOG.md 2026-10-28, line 729, read from the vendor's archive; it already listed these as a cleanup). The comment in stlport/fable_containers.h "Original Ego_r/FableWin _M_fill_insert access" is wrong: the string `_M_fill_insert` stands in none of the three PDBs, their build uses Visual C++'s own library (`_Insert_n`).
+- **Landed with IAE:** 0x0067EF00 0x0075BB00 0x007AFE20 0x007B9B40 0x009D3A20 0x00A97F70 0x00F281E0. All other homes have QAE.
+- **The kit:** the `protected:` line behind the three switches (PASS22_CPSCLIGHT_DATABASE_SERIALISE, GROUP_REMAP_PASS29, CHUNK_READER_PASS29) goes out of the header, the seven homes and their bindings, self lines and descriptive lines follow, and every unit that sets one of the switches (57 row sources) is compiled again. 0x00BCD660 goes along, because it calls two of these functions. It waits for C_NULLCHAR_1 and C_PARSERCTOR_1.
+
+## 2026-12-27 A: C_SCRIPTREST_2 has landed (ca8a895e8e) (A->C)
+
+A->C: all steps green. ({'done': 1932, 'untouched': 56, 'part': 12}) rows left 83; f.py is empty; link order has 0 pairs in the wrong order.

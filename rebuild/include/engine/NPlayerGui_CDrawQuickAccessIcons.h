@@ -16,6 +16,9 @@ class CDrawQuickAccessIcons : public CDrawBase
 {
 public:
     virtual void Draw(const CEnginePrimitivePrepareInfo& info);
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT   // kit C_PGUI_1, row 0x0043A080: public in Ego_r.pdb and FableWin.pdb; declaration only
+    void Update();                                                       // 0x0064D6A8
+#endif
 #ifdef FABLE_RETAIL_QUICK_ACCESS_CONSTRUCTION_PASS33
     CDrawQuickAccessIcons(CPlayerGui&, std::vector<CDrawBase*>&);
     virtual void ClearPrimitivesIfNecessary();

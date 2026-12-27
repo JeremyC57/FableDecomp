@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+00e386e0	??_7CScriptThing@@6B@	004aa840	??_7CScriptThing@@6B@
+00efeb60	??_7CScriptThingInline@@6B@	00efeb60	??_7CScriptThing@@6B@
+00efeb60	??_7CScriptGameResourceObjectBaseDtor@@6B@	00efeb60	??_7CScriptGameResourceObjectBase@@6B@

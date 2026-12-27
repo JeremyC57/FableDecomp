@@ -1,0 +1,4 @@
+?CPlayerGui_UpdateTimer_00437500@@YGXPBMMMPAHPAM@Z	00437500
+?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z	004387f0
+?UpdateGuiTimer@CPlayerGui@@QAEXMMMPAW4EPlayerGuiMode@@PAM@Z	00437500
+?resize@CFloatVector@@QAEXKABM@Z	00442770

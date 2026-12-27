@@ -253,6 +253,13 @@ private:
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDELEMENT
     void AddElement(CCountedPointer<CQuestInfoElement> pelement);
 #endif
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
+    // Opt-in (account C, 2026-12-27, kit C_PGUI_1): both functions, and the data GuiMode .. OraclePrimitiveHandles, are public in the class records of
+    // Ego_r.pdb and FableWin.pdb; Name, Text and Elements are private there.
+public:
+    void Clear();                                                        // 0x00647319
+    void Update();                                                       // 0x0064A32E
+#endif
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_HP28_GUIMODE
     // HP28 opt-in (2026-11-30, F520-1; for the ctor 0x0064F659, whose `mov [esi+28h],ebx` is GuiMode's mem-initializer): Ego_r.pdb's type
     // of CDrawQuestInfo::GuiMode, EPlayerGuiMode (struct_layouts_egor.tsv), in the same 4 bytes at +0x28. The includer declares the enum
@@ -266,6 +273,9 @@ private:
     long FramesUntilMiniMode,MiniGameElementIndex;
     std::list<long> OracleSymbols;
     std::vector<CEnginePrimitiveHandle> OraclePrimitiveHandles;
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
+private:
+#endif
     CWideString Name,Text;
     std::list<CCountedPointer<CQuestInfoElement> > Elements;
 };

@@ -28,4 +28,5 @@ order: C_DEL1_2 (CB3) after C_SIG_2 (CB4): 00880800
 00ef6f40 00ef6fe0 00ef7060: closed by D1 2026-12-27, B2/WIP/IDEAS
 movie rows 2026-12-27: loop-head screen negative, B2/WIP/DONOR/LOOP_HEADS.tsv
 class records 2026-12-27: no cure either (B2/WIP/DONOR/METHOD_DONOR.md); movie rows rest for good
-00f051d0 2026-12-27: donor text + macro loop = 1,224 equal only with FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY (inline_depth(0)): refused; natural form 1,240
+REOPENED (owner decision 2026-11-08 allows it): 00f051d0 2026-12-27: donor text + macro loop = 1,224 equal only with FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY (inline_depth(0)): refused; natural form 1,240
+REOPENED (owner decision 2026-11-08 allows it): 00f051d0 2026-12-27: also without the pragma 1,240 of 1,224: closed, B2/WIP/00f051d0

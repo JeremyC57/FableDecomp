@@ -1,36 +1,107 @@
-// Behaviour test for 0043a380 (CPlayerGui::InitialActivate): the subtitles and quest info are cleared, all five stat
-// bars hidden, both alpha arrays sized to the GUI def's ability-button count and filled with 1.0, the stat-update
-// flag cleared and OldDrawGui set; the def is loaded once.
+// Behaviour test for 0x0043A380 CPlayerGui::InitialActivate. It links the row's object.
+// The subtitles and the quest info are cleared, the values of the five stat bars (+0x2CC .. +0x2EC) are marked as not initialised (+8), the two lists of alphas (+0x260,
+// +0x26C) get one value for each button of the definition (0x5C bytes each), 1.0 for the new ones, the stat updates are marked as not initialised (+0x30), OldDrawGui is true.
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-static int g_defLoads = 0;
-struct Def { unsigned long buttons; };
-static Def* g_def = 0;
-static Def g_theDef = { 6 };
-static const Def* GetDef() { if (!g_def) { ++g_defLoads; g_def = &g_theDef; } return g_def; }
-struct Bar { bool Active; };
-struct FloatVec { float v[16]; unsigned long n; void resize(unsigned long count, const float& x) { for (unsigned long i = n; i < count; ++i) v[i] = x; n = count; } };
-struct Gui {
-    int subtitleClears, questClears; bool updating, oldDrawGui; Bar bars[5]; FloatVec alpha, quick;
-    void InitialActivate()
-    {
-        ++subtitleClears; ++questClears;
-        for (int i = 0; i < 5; ++i) bars[i].Active = false;
-        alpha.resize(GetDef()->buttons, 1.0f);
-        quick.resize(GetDef()->buttons, 1.0f);
-        updating = false; oldDrawGui = true;
-    }
-};
+#pragma comment(linker, "/alternatename:@InitialActivate@4=?InitialActivate@CPlayerGui@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=@ClearSubtitles@12")
+#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=@ClearQuestInfo@4")
+#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@Resize@16")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
+#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
+#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
+#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
+#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Floats { float* Start; float* Finish; float* End; };
+extern "C" void __fastcall InitialActivate(void* gui);
+
+// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
+static long g_def[0xA00 / 4];
+extern "C" void* g_guiDef = 0;
+static int g_manager, g_loads, g_strings, g_bad;
+extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
+extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
+extern "C" void* __fastcall GetManager() { return &g_manager; }
+// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
+class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
+class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
+template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
+{
+    ++g_loads;
+    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
+    *(void**)out = g_def;
+    return true;
+}
+template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
+static long g_gui[0x340 / 4];
+static unsigned char g_bars[5][0x40], g_statUpdates[0x40];
+static long g_quest;
+static int g_subtitles, g_questInfos;
+extern "C" void __fastcall ClearSubtitles(void* subtitles, int, bool now) { ++g_subtitles; if (subtitles != (char*)g_gui + 0x18 || now) g_bad = 1; }
+extern "C" void __fastcall ClearQuestInfo(void* quest) { ++g_questInfos; if (quest != &g_quest || g_subtitles != g_questInfos) g_bad = 1; }
+extern "C" void __fastcall Resize(Floats* floats, int, unsigned int count, const float* value)
+{
+    if (floats->Finish - floats->Start > (long)count) floats->Finish = floats->Start + count;
+    while (floats->Finish - floats->Start < (long)count) *floats->Finish++ = *value;
+}
+
 int main()
 {
-    Gui g; g.subtitleClears = g.questClears = 0; g.updating = true; g.oldDrawGui = false;
-    for (int i = 0; i < 5; ++i) g.bars[i].Active = true;
-    g.alpha.n = 0; g.quick.n = 0;
-    g.InitialActivate();
-    int ok = g.subtitleClears == 1 && g.questClears == 1 && !g.updating && g.oldDrawGui && g.alpha.n == 6 && g.quick.n == 6 &&
-             g.alpha.v[5] == 1.0f && g.quick.v[0] == 1.0f && g_defLoads == 1;
-    for (int i = 0; i < 5; ++i) if (g.bars[i].Active) ok = 0;
-    if (!ok) { std::printf("0043a380_TEST FAIL\n"); return 1; }
+    static float alphas[2][8];
+    static const int bars[5] = { 0x2CC, 0x2D4, 0x2DC, 0x2E4, 0x2EC };
+    std::memset(g_gui, 0xAB, sizeof g_gui); std::memset(g_bars, 0xAB, sizeof g_bars); std::memset(g_statUpdates, 0xAB, sizeof g_statUpdates);
+    for (int i = 0; i < 5; ++i) g_gui[bars[i] / 4] = (long)g_bars[i];
+    g_gui[0x1C8 / 4] = (long)&g_quest; g_gui[0x1A8 / 4] = (long)g_statUpdates;
+    Floats* ability = (Floats*)&g_gui[0x260 / 4];
+    Floats* quick = (Floats*)&g_gui[0x26C / 4];
+    ability->Start = alphas[0]; ability->Finish = alphas[0] + 1; ability->End = alphas[0] + 8; alphas[0][0] = 0.25f;    // one value: two more are needed
+    quick->Start = alphas[1]; quick->Finish = alphas[1] + 5; quick->End = alphas[1] + 8;                                 // five values: two too many
+    for (int i = 0; i < 5; ++i) alphas[1][i] = 0.5f;
+    g_def[0x7FC / 4] = 0x10000; g_def[0x800 / 4] = 0x10000 + 3 * 0x5C;
+    InitialActivate(g_gui);
+    if (g_subtitles != 1 || g_questInfos != 1 || g_loads != 1 || g_strings != 0 || g_bad) { std::printf("0043a380_TEST FAIL calls\n"); return 1; }
+    for (int i = 0; i < 5; ++i) for (int k = 0; k < 0x40; ++k) if (g_bars[i][k] != (k == 8 ? 0 : 0xAB)) { std::printf("0043a380_TEST FAIL stat bar %d byte %d\n", i, k); return 1; }
+    for (int k = 0; k < 0x40; ++k) if (g_statUpdates[k] != (k == 0x30 ? 0 : 0xAB)) { std::printf("0043a380_TEST FAIL stat updates\n"); return 1; }
+    if (ability->Start != alphas[0] || ability->Finish != alphas[0] + 3 || alphas[0][0] != 0.25f || alphas[0][1] != 1.0f || alphas[0][2] != 1.0f || alphas[0][3] != 0) { std::printf("0043a380_TEST FAIL ability alphas\n"); return 1; }
+    if (quick->Start != alphas[1] || quick->Finish != alphas[1] + 3 || alphas[1][0] != 0.5f || alphas[1][2] != 0.5f) { std::printf("0043a380_TEST FAIL quick access alphas\n"); return 1; }
+    if (((unsigned char*)g_gui)[0x291] != 1 || ((unsigned char*)g_gui)[0x290] != 0xAB) { std::printf("0043a380_TEST FAIL OldDrawGui\n"); return 1; }
     std::printf("0043a380_TEST PASS\n");
     return 0;
 }

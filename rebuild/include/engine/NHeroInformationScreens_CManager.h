@@ -21,6 +21,9 @@ class CManager {
 public:
     const CBase* GetCurrentScreen();                    // 0x0066E7BD
     void SelectScreenOfType(EScreenType type);          // 0x0066E799
+#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT   // kit C_PGUI_1, row 0x0043A080: public in Ego_r.pdb and FableWin.pdb; declaration only
+    void Update();                                      // 0x0066E8EE
+#endif
 #ifdef FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_REGIONLOAD
     // Opt-in (wfE11, row 0x004A3740 CWorld::UpdateRegionLoad): Ego_r.pdb ?RemoveAllPlayerModes@CManager@NHeroInformationScreens@@QBEXXZ
     // (0x0066E985) and ?Close@CManager@NHeroInformationScreens@@QAEXXZ (0x0066E73D), called; FableWin.pdb ?IsOpen@CManager@NHeroInformationScreens@@QBE_NXZ,

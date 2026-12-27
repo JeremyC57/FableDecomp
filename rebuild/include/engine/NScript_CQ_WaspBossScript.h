@@ -50,6 +50,11 @@ public:
     // Main 0x00E0F8A0). A row defines the class body after the include.
     class CWaspHelper;
 #endif
+#ifdef FABLE_RETAIL_CQ_WASPBOSSSCRIPT_FLEEINGWOMAN
+    // Opt-in (row 0x00E0F4E0): the nested entity script CQ_WaspBossScript::CFleeingWoman (Ego_r.pdb, FableWin.pdb). A row defines the class body
+    // after the include.
+    class CFleeingWoman;
+#endif
 #ifdef FABLE_RETAIL_CQ_WASPBOSSSCRIPT_HORNETDRONE
     class CHornetDrone;   // opt-in, body at the end of this header
 #endif
