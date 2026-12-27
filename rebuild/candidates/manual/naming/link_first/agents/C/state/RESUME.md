@@ -35,7 +35,8 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | C_PGUIDEF_1 (CB2, 83 rows), C_STATICS_2 (CB2, 43 rows) | claimed; drafts equal, tests outstanding |
 | C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | third build running |
 | C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | header comparison outside 0; repeated trial running |
-| C_CTCLIST_1 (CB1, 37 rows + 00804020 009ce180 009cd480 009d47a0 009cc9f0) | bank file rows added to cure a clash; trial and header comparison to be repeated; may split off the four bank rows |
+| C_CTCLIST_1 (CB1, 36 rows) | header comparison and trial running |
+| C_BANKFILE_1 (second machine, D2) | bank file class and the bank class tables; section 5 of RESTART_2026-12-27.md |
 | C_HEROEXP_1 (CB1, 63 rows) | drafts, 55 equal |
 
 
