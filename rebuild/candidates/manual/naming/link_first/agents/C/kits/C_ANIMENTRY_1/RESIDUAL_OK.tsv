@@ -1,0 +1,4 @@
+symbol	reason
+??0CCharString@NErase005dcf70@@QAE@ABU01@@Z	respell_batch: the text census greps `CCharString::CCharString`, which also matches 2121 other landed rows and 2713 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099EC30
+??1CCharString@NErase005dcf70@@QAE@XZ	respell_batch: the text census greps `CCharString::~CCharString`, which also matches 1271 other landed rows and 2631 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099EAE0
+?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z	respell_batch: the text census greps `CDefStringTable::GetString`, which also matches 111 other landed rows and 45 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009D49B0

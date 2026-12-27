@@ -1,0 +1,3 @@
+address	from	to	rule
+00450bba	NODUPLICATES	ANY	destructor written in the header: animation_set.hpp line 80 in FableWin.pdb (srclines.py), exact name at FableWin 0x019F5FC4, definition_manager.obj
+00471a09	NODUPLICATES	ANY	compiler-generated operator=: neither class record has one, FableWin.pdb has no source lines for it in definition_manager.obj (home_change.py MAY list)
