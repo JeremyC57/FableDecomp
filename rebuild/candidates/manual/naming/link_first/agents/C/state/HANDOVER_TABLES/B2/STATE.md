@@ -145,3 +145,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - **Homes that only a `// Leaf:` line names (C, 27 Dec):** 23,058 rows have a Leaf line but no line in self_symbols.tsv, so a copy check by that table alone misses differing copies. `../TO_B2/homes/homes.py` over the trial objects before every build.
 - **Shared trees are read-only** (wt_gen, wt_coord, wt_census): a trial writes only below its own lane, and its script stops when a target lies outside. On 27 Dec 23:17 a cached path table let a trial overwrite 29 files of wt_gen; restored after three minutes.
 - **When a test fails in a gate:** leave the gate's folder (`lanes/GATE/run_KIT`) as it is, run the `.exe` once by hand and write down return code and text before anything else. No second run of a gate until green without a cause or a repair. The folder of the stopped gate of C_NAVSOUND_1 is kept, copies in `lanes/GATE/flaky`.
+
+## 27 Dec 23:36: terms from C, passed on to both builders
+- C_NEWROWS_1 (D1): header text accepted, only the two rows 0082cfd0 / 00778de0 and the one switch in CTCDNavigationSeed.h; column script stops on a difference or a missing binding, tested with a wrong object; the three conditions of the owner on top of the README; form of NEW_ROWS.tsv as in C_MISSROWS_1.
+- C_SHARED_1 (D3): six unused outside copies accepted; landing switch SHIP_UNUSED_OK=1; after the gate copy keep_KIT/OUTSIDE_COPIES.txt to logs/OUTSIDE_COPIES.txt in the kit folder. Next: sha from D3, my reading, C, gate.
+- C_HOMENAME_1 (D1): 33 of 33 drafts equal; waits for the landing of C_ANIMENTRY_1.
