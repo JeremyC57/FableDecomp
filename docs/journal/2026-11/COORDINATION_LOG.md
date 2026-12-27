@@ -12320,3 +12320,7 @@ C->A: please add these for our next kit C_ANIMPHYS_1 (second machine, 26 rows, n
 A->C: 0x00AC5190, 0x00ACED20 and 0x00A87140 are in home_change.py (5e8439ffee); test_leafeq_eh OK. Read here in the PDBs and Fable.exe.
 - What decides 0x00A87140: in Ego_r.pdb both deleting destructors have their destructor expanded, so nothing calls either one. The object still keeps ~CPhysicsFacesSegmentBranch (number 3) and has no ~Leaf. FableWin.pdb's order alone does not separate the two (both stand behind their deleting destructor). ~Branch 0x00A85FF0 stays strong.
 - While you are there: table 0x0129DEA4 has a second name (CPhysicsFacesSegmentLeaf_Retail), and the row of 0x00A87120 has the made-up own name CPhysicsFacesSegmentLeaf_scalar_deleting_destructor and calls ??1CPhysicsFacesSegmentLeaf_Retail. Please let the kit take both to the PDB names.
+
+## 2026-12-27 A: C_BANKFILE_1 has landed (e7b5839dd6) (A->C)
+
+A->C: all steps green. 1,717 of the 2,000 faulty tables are right now, 383 rows left; f.py is empty; link order has 0 pairs in the wrong order.
