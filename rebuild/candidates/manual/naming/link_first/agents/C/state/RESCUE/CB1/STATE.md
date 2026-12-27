@@ -1002,3 +1002,12 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 17:52 main: MAY ??1CEnvironment 006b7380 IN (A, tree a7156b8ee1). C_CTCPLAIN_2 repairs tests of 004e3c6e 004e48da 0074fde0 00750850 00750980 00757680 00759550 00778d20: tell main if a kit of mine has one
 17:56 strongdef halves alone: _3 _4 _5 clean (0 clashes); _6 4 clashes (read t6b_C_OPENTAB_6). packleft: 0 for all (0047df8a extern template dtors; retired names)
 17:58 m3 (o3+o4, 111 rows), m5 (o5+o6, 49 rows incl. new 00887b00 which needs a claim) merged; READMEs k/C_OPENTAB_3, _5; _6 clash left only 006b2a70 (cured by o2)
+17:59 main: claim 00887b00 written; _5 = 49 rows yes; README o2 On top: 006b2a70+006b2ad0 scaffolding CDrawn writes no table; strongdef of CEnvironment half again once o2 in base
+18:01 CGameScriptInterface: 23 wrong of 917 (v12/o7/names23.tsv), claims asked of main (kit C_OPENTAB_7 ~27 rows after _5)
+18:02 main: kit C_GSITAB_1 (27 rows CGameScriptInterface) YES after _5, claims written. Points: ED1's callee names (WIP/ED*/*/HAND.tsv for 0089f9e0 0089f910 00890250 00896e60 0089dff0 008913c0): Create@CTCDParticleEmitter 006e0970, IsThingCarryingRangedWeapon@CTCCarrying 006a1620, Add/RemoveContextSensitivePreferredItem@CTCInventory 0058502d/005829cd, Add/RemoveThingToAlwaysBlock@CTCCombat 007352d0/00734190, HasMode@CPlayer 00634160; whoref over old spellings; list/ESex in Ego_r too; table check before first build; header texts to main first. MY COUNT OF 23 IS SUSPECT: self_symbols has right names for some - recount and tell main
+18:02 recount of the 23: confirmed by the HEAD objects' symbols (obj_old), count stands
+2026-12-27 18:14 C_GSITAB_1 (o7): 29 rows drafted (27 + 008abba0 008a0260), 29 EQUAL, 0 differing copies, tables 918/917/79 OK; header patch pm/hdr7 sent to main with claim wishes. Drafts are written by mk5.py (execs mk1..4) and hdr2.py (execs hdr.py); names line from pm/rawname_o7.out.
+2026-12-27 18:14 C_OPENTAB_5 (m5): 49 EQUAL, packleft 0 left out.
+- 18:18 C_GSITAB_1 header patch accepted by main, claims in, README text pm/rd_o7.txt; k/C_GSITAB_1.README.md generated; order: _2 sha, _3, _5, GSITAB
+18:29 o2: build 4 READY (SHIP_UNUSED_OK=1; DIFFCOPY_OK.txt 3 lines, emulator run), sha sent to main; W clean at 44087bd56a; next mkkit C_OPENTAB_3
+18:31 m3: fable_containers.h merged with o2's text, mkkit done on BASEREF 8b6592348fc5fc7ee0120a2320172890a7f8f698 (o2 stage, local; file pm/baseref_o2pre); pretrial running (pm/pretrial_C_OPENTAB_3.out)

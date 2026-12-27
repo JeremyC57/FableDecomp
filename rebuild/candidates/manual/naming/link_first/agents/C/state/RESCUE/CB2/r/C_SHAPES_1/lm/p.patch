@@ -301,6 +301,7 @@ index 1ea2de8..a8dfe0c 100644
 +// Leaf: ?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z
 +// Option S thin row: the body is in the unit owner 0x00762620.
 +#include "../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp"
+
 diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp
 index a764a8d..bbc64ba 100644
 --- a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp
@@ -633,6 +634,7 @@ index 6bb0c2e..5db7a2e 100644
 -}
 \ No newline at end of file
 +}
+
 diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp
 index 3092bdd..50b519e 100644
 --- a/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp
@@ -817,6 +819,7 @@ index cc343f1..0031be4 100644
 +        AddNewShape(GetInstantiationFromEnum(type, points));
 +    }
 +}
+
 diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp
 index 1c7e15d..5c05a9a 100644
 --- a/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp
@@ -1270,6 +1273,8 @@ index 07c6a76..d478b0c 100644
 +namespace NShape { class CSubdivisionTriangle; }
 +typedef CCountedPointer<NShape::CSubdivisionTriangle> CTrianglePtr;
 +template CTrianglePtr* __fastcall std::__copy<CTrianglePtr*, CTrianglePtr*, int>(CTrianglePtr*, CTrianglePtr*, CTrianglePtr*, const std::random_access_iterator_tag&, int*);
+
+
 diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_scalardeletingdestructor_00765810.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_scalardeletingdestructor_00765810.cpp
 index c5950f4..bec2674 100644
 --- a/rebuild/src/compiled/00/76/CTCShapeManager_scalardeletingdestructor_00765810.cpp
@@ -1289,6 +1294,7 @@ index c5950f4..bec2674 100644
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00765810, 30 bytes, slot 0 of the class table 0x0126A2A4.
 +// The compiler writes it beside the class table; the file of the destructor 0x00762110 has both.
 +#include "../src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762110.cpp"
+
 diff --git a/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp b/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp
 index 1bfa633..90513f2 100644
 --- a/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp

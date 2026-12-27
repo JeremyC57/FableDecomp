@@ -1,0 +1,5 @@
+00f26400	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+00f33470	?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+00f334a0	?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+00f334c0	?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z
+00f344f0	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ

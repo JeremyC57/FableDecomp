@@ -51,7 +51,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part four; C_OPENTAB_1, C_O
 | 0x006B4900 `CEnvironment::CEnvironment(const CGameDefinitionManager&)` | 0x006B7360 0x006B7380 |
 | 0x00887A30 `NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::ProcessTransitions()` | 0x00886430 0x00887B00 |
 
-- **0x00886430, 0x00887A30 and 0x00887B00 are one file.** Fable.exe expands `SetDefaultThemeWeight` 0x00886430 in both `ProcessTransitions` functions, the entry's 0x00887A30 and the stack's 0x00887B00. With the three functions in one file VC7.1 does the same, and the header needs no body. At HEAD 0x00887B00 has a second strong definition of `SetDefaultThemeWeight`; that is gone.
+- **0x00886430, 0x00887A30 and 0x00887B00 are one file.** Fable.exe expands `SetDefaultThemeWeight` 0x00886430 in both `ProcessTransitions` functions, the entry's 0x00887A30 and the stack's 0x00887B00. With the three functions in one file VC7.1 does the same, and the header needs no body. At HEAD `SetDefaultThemeWeight` has two strong definitions, in 0x00886430's object and in 0x00887B00's; now it has one.
 - **One function goes from strong to pick-any** (HOME_CHANGE.tsv): `CEnvironment::~CEnvironment()` 0x006B7380. Both PDBs mark it as the compiler's own. Its one caller is the deleting destructor 0x006B7360, call at 0x006B7363; no table points to it.
 - **pick-any, as members of a class template:** the three constructors of std::map<CWideString, bool>, 0x004857BC, 0x00485AC5 and 0x00486055. The five deleting destructors become pick-any by the language's rule.
 - **No scaffolding** is in the sources of this kit.
