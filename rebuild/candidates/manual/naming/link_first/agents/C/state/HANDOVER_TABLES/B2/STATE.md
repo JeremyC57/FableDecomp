@@ -91,7 +91,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_THINGDTOR_1 | D1 | LANDED (d1cae12243), 12 rows |
 | C_SCRIPTBASE_1 | D1 | LANDED (54424843b0), 4 rows |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; (006e7150 006e7740 006e7d50 went to CB1, 27 Dec 18:02); a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
-| C_SCRIPTREST_1 | D1 | accepted by C (sha 7db8f00539), full gate running since 27 Dec 19:20. 00e0f4e0 waits until A has taken the two member bindings of NullCoord out, then goes with 00e386e0 (header needs a new claim) |
+| C_SCRIPTREST_1 | D1 | KIT_C_SCRIPTREST_1_GATES_PASS at e14e9c6636, sha 7db8f00539, in `kits/C_SCRIPTREST_1`; C stores it, A lands it |
 | 00e386e0 CChestHidingAssassin::Main | D1 | own function equal, 4 tables right, test written; waits for a pair in link_order_first.tsv (home 00ef7ab0 before 00e386e0; asked C 27 Dec 19:00) and for company (00e0f4e0). The other free script rows are out: SCRIPT_LEFT.tsv |
 | second kit of free rows (plan) | D1 | one proper try each: 00d22880 00df80b0 00efeb60 00d71b30 00da4e30 00e386e0. Open, not in a kit: 00d29db0 00d2a180 (movie handle destructor), 00ef87d0 00ef3f00, 00d9feb0 00e7f1f0 (their constructor rows 00d9e930 00e7ef70 must go to the shared headers first) |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |

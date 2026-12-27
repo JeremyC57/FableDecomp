@@ -1,6 +1,6 @@
 # C_SCRIPTREST_1: complete class tables for the sword in the Void, Briar Rose and the fishing organiser
 
-Account C kit, made on C's second machine. 7 rows, 7 new tests, no change to a shared header. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at b0aa5ecb72, gated at GATEDSHA.
+Account C kit, made on C's second machine. 7 rows, 7 new tests, no change to a shared header. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at b0aa5ecb72, gated at e14e9c6636.
 
 **On top: what needs reading**
 
