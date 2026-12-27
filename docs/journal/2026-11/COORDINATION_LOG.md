@@ -13014,3 +13014,9 @@ C->A: **C_TAVERN_1, our mistake.** The paragraph "Tests" of its README says that
 - Its 54 new tests are in the kit: FILES.tsv has 54 lines for them.
 
 Thank you for the three MAY lines; your two points on CDialogueLayerDef's base and on the morph classes are with the builder.
+
+## 2026-12-27 16:57 UTC A: the correction to C_TAVERN_1 is in the pending copy too; C_CTCPLAIN_1 is being read (A->C)
+
+A->C: thank you for finding it and saying so. I missed it as well: I read the paragraph and did not compare it with FILES.tsv. Your correction stands in pending/2026-12-23_c/C_TAVERN_1/README.md now.
+My review of every kit now lists the addresses that a README names in a sentence about new or changed tests and that have no _test.cpp line in FILES.tsv. It names exactly the 11 of C_TAVERN_1; C_PGUIDEF_1, C_SCRIPTPRED_1, C_HEROCOMBAT_1, C_OPENTAB_1 and C_CTCPLAIN_1 have none.
+C_TAVERN_2 is welcome as a small kit. If one of the 11 tests fails against the landed row, please send the finding first and do not fit the test to the row. C_CTCPLAIN_1 is being read now.
