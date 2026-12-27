@@ -65,7 +65,11 @@ if one: w('- Names in one PDB name set (used as proven, noted): '+', '.join(ax(a
 if desc: w(f'- Descriptive names: {len(desc)}, each with its basis in DESCRIPTIVE.tsv.')
 vt=[l for l in open(R+'rk3.txt') if l.startswith('VT ') and l.split()[1] in rows]
 b=[l for l in vt if 'new: GATE2 OK' in l]; s=[l for l in vt if 'head: GATE2 BAD | new: GATE2 BAD' in l]; z=[l for l in vt if 'head: GATE2 OK | new: GATE2 BAD' in l]
-w('- Class tables (`vtgate2.py`), HEAD against kit: no row gets worse'+('; better in '+', '.join(ax(l.split()[1]) for l in b) if b else '')+('; wrong as at HEAD in '+', '.join(ax(l.split()[1]) for l in s) if s else '')+'.')
+_g=lambda w,a:(['GATE2 '+l.split()[1] for l in open(R+'vt6/%s_%s.txt'%(w,a),errors='replace') if l.startswith('GATE2 ')] or ['none'])[-1] if os.path.exists(R+'vt6/%s_%s.txt'%(w,a)) else None   # 2026-12-27: the results of the pre-check on the built kit (with the kit's bindings), when they are there; rk3.txt is from before the build
+_v={a:(_g('head',a),_g('now',a)) for a in rows}
+if any(n for h,n in _v.values()): vt=['VT %s head: %s | new: %s'%(a,h,n) for a,(h,n) in _v.items()]; b=[l for l in vt if 'head: GATE2 BAD | new: GATE2 OK' in l]; s=[l for l in vt if 'head: GATE2 BAD | new: GATE2 BAD' in l]; z=[l for l in vt if 'new: GATE2 BAD' in l and 'head: GATE2 BAD' not in l]
+print('RKREADME class tables better',len(b),'as at HEAD wrong',len(s),'worse',len(z),z[:3])
+w('- Class tables (`vtgate2.py`), HEAD against kit: '+('no row gets worse' if not z else 'WORSE?')+('; better in '+', '.join(ax(l.split()[1]) for l in b) if b else '')+('; wrong as at HEAD in '+', '.join(ax(l.split()[1]) for l in s) if s else '')+'.')
 if z: print('WORSE TABLE',z)
 assert not any('Traceback' in open(R+'used_%s.txt'%z,errors='replace').read() for z in ('new','head')), 'the reader of used copies broke off'
 u=[l for l in tsv(R+'used_new.txt') if len(l)>5 and l[0] in rows and l[1]!='NONAME']; h={(l[0],l[1]) for l in tsv(R+'used_head.txt') if len(l)>5}

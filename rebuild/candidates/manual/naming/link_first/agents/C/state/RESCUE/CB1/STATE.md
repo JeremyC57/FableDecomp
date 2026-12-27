@@ -930,3 +930,16 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 14:52 o1: 17 drafts EQUAL (tables OK); headers in o1/inc/engine (ed.py)
 14:54 C_CREATUREDEF_1 GATES_PASS at c6c8d4fc65 reported; ready.sh runs accessdef.sh (0 finds on CREATUREDEF_1, HEROEXP_1, HEROCOMBAT_1)
 14:56 main stored C_CREATUREDEF_1 (995ff5d9d0); moved KITS/C_HEROCOMBAT_1 to S/codex_review/held/C_HEROCOMBAT_1_57rows; claims for 0055d590 00639900 + 7 headers written; README: for each of the 3 default ctors of CreateFromType give class, access letter, caller
+15:01 OPENTAB_1: 43 drafts EQUAL in v12/o1 (cameras, components, movie, combat, thing manager, message manager done); rest: 01230BA0 group 6, 0046644c, singletons 11
+15:04 C_OPENTAB_1: 47 drafts equal (0052e360 00433693 0043368b new); main accepted headers, claims 8a8484047a; CPlayer/CEnvironment ctor+dtor go to kit 2; now 01230BA0 group, CDisplayEngine
+15:05 C_OPENTAB_1: CDisplayEngine 00434e10 004354c0 004354a0 equal, new CDisplayEngineInit.h; 51 rows; containers+0046644c+CPlayer+CEnvironment to kit 2
+15:07 main: C_CREATUREDEF_1 landed 9a33945c33; build C_HEROCOMBAT_1 54 rows NOW (before OPENTAB_1), send sha + list of staged files differing from the 57-row kit (sha1)
+15:07 HEROCOMBAT_1 54-row build started (pm/b3.sh); 57-row inputs in pm/bk_hero57
+15:12 C_OPENTAB_1 list closed 52 = 49 edited + thin 00437070 00433d19 00690e10; drafts equal, 49 tests PASS, header check runs (pm/hpk_op.sh); claims asked: CDisplayEngine.h CStartupDefinitionManager.h CDisplayEngineInit.h; moved to OPENTAB_2: 004304a0 00472c2a 004edfdc 004f9df8 00632ff0 0067cc50 0046644c 0044bc10 00488020 006b2a70 006b4900 006b7360. NEXT: mkkit.sh C_OPENTAB_1 $L/v12/o1 when W is free, pretrial, README
+15:12 main agreed 52 rows + CDisplayEngine/CStartup/CDisplayEngineInit claims (bc9e42eab7); 006af570 clash: only way = declare ctor in 006e0500 or ask; selection change NOT without main. OPENTAB build after HEROCOMBAT pre-check with --headers + 6b clean
+15:14 OPENTAB README template written (k/C_OPENTAB_1/README.template.md); hpk header check done, see pm/hpk_C_OPENTAB_1.out
+15:17 OPENTAB header check 2364 rows, 0 outside (after pinning 4 asserts); mkkit done, desc.py, model.tsv; HEROCOMBAT spec/LABELS evidence texts corrected (t/labelev.py); pretrial OPENTAB -> pm/pretrial_C_OPENTAB_1.out
+15:19 o2 drafts: 00472c2a 004edfdc 004304a0 EQUAL (fable_containers.h switches FILL_FORCEINLINE COPY_BACKWARD_FORCEINLINE). OPENTAB_1 pretrial clash: NEW 00687310 in 00687730, 00405d30 in 0040a740 -> cure; callers of 004413c0 (00442350 005ed860 005ed940) spell old name
+15:20 asked main: claims 00442350 00687310 00405d30, MAY 00687310(made) 00405d30(written); fable_containers.h claim for OPENTAB_2. Drafts of the three in o1/src (not in all.lst yet)
+15:21 TODO after next mkkit OPENTAB_1: VT_GONE line 0048d390 ??_7CInputProcessGameBase@@6B@ emitter 00687a30 (see gone1 in pretrial)
+15:23 main: YES to 55 rows of OPENTAB_1 (claims 00687310 00405d30 00442350, fable_containers.h for OPENTAB_2); A asked for 2 MAY lines (wait with the gate, not the build). README: IsOpen evidence = user_profile_manager.obj in Ego_r+FableWin, script_resource_object_scripted_thing.obj in Ego_r. o2: 004f9df8 + 00632ff0 EQUAL

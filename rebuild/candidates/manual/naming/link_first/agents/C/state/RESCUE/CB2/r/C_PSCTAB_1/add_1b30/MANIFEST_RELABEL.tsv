@@ -1,6 +1,0 @@
-address	module	name	manifest_name_now	manifest_module_now
-00af07a0	CRightHandedSet	SetIdentity	SetDefault	CRightHandedSet
-00af1200	NParticleEngine::CParticleDataBank	PrepareDataForInclusion	vfunc_20	NParticleEngine::CParticleDataBank
-00af1280	NParticleEngine::CParticleDataBank	GetParticleEmitterInfo	GetEmitterInfo	NParticleEngine::CParticleDataBank
-00af1b30	std	__copy_backward	CopyBackward_ParticleEmitterInfo_00af1b30	_global
-00af1ce0	std	__copy	Copy_ParticleEmitterInfo_00af1ce0	_global

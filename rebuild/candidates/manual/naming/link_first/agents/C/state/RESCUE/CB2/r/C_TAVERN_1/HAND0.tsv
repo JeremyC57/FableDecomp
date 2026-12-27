@@ -1,0 +1,4 @@
+005eb080	?SetStateAfterOK@CTCTavernGame@@QAEXVCWideString@@0J@Z	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z	005eb080
+005ec0f0	?EnterGame@CTCTavernGame@@QAEXXZ	?EnterGame@CTCTavernGame@@UAEXXZ	005ec0f0
+007d79a0	?CTCTavernGameCardPairs_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardPairs@@HI@Z	??_GCTCTavernGameCardPairs@@UAEPAXI@Z	007d79a0
+007d5f10	?ScalarDeletingDestructor@CTCTavernGameCardSorting@@QAEPAXI@Z	??_GCTCTavernGameCardSorting@@UAEPAXI@Z	007d5f10

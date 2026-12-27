@@ -2,6 +2,7 @@
 // Leaf: ??0CNetworkServer@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00415E50, thiscall; stores the class table of CNetworkServer (RTTI: CNetworkServer : CInitBaseClass : CBaseClass).
 // Callee: CInitBaseClass::CInitBaseClass 0x0099A310.
+// Name: FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_CINITBASECLASS_VALIDATE
 #include "engine/CNetworkServer.h"
 

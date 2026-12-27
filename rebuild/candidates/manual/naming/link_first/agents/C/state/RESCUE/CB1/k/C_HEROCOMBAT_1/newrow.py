@@ -17,7 +17,7 @@ for a,cls,byt,to in (('00453687','CHeroAbilityStatWeight','e918e1ffff','0x004517
     add('NEW_ROWS.tsv','\t'.join([a,cls,'~'+cls,'5',byt,b+'.cpp',b+'_test.cpp',a+'_TEST PASS','','','add']),'\t'.join('address module name length bytes source test pass flags compiler manifest'.split()))
     add('BOUNDS.tsv','\t'.join([a,'5','%s::~%s'%(cls,cls),why]),'start\tlength\tname\tevidence')
     add('ROWS.txt',a); add('rows.txt',a); add('SELF_SYMBOLS.tsv','\t'.join([a,sym,'RELOCATION_MATCH',sym])); add('OPTION_S.tsv',a+'\t00458aa7','thin\tparent')
-    add('LABELS.tsv','\t'.join([a,'%s::~%s'%(cls,cls),'FableWin.pdb (one PDB); 5 bytes, jmp %s'%to]),'address\tname\tevidence')
+    add('LABELS.tsv','\t'.join([a,'%s::~%s'%(cls,cls),'Name: FableWin.pdb and Ego_d.pdb; 5 bytes, jmp %s'%to]),'address\tname\tevidence')
     if a=='00453687': add('TABLE_CHANGES.tsv','\t'.join(['add',sym,a,a,K+': the address of the destructor, by the new row']),'action\tsymbol\ttarget\twitness\tnote')   # ~CHeroAbilityStatPackage has its line at HEAD (witness 0x00458B9D)
     add('EXPECTED_MOVES.tsv',a+'\t-\tagree_pdb','address\tfrom\tto')
 print('new rows added 2')

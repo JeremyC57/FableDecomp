@@ -678,3 +678,10 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 14:53:44 C_TAVERN_1 chain clean (NEW 8 = PKD), queued; PSCTAB built 33+1 rows, pre6 runs
 14:54:05 access_def.py in chain.sh and shaseq.sh; TAVERN 12/12, 0 names
 14:56:57 PSCTAB PRE6 OK 14:56:48, shaseq 34
+15:02:45 PSCTAB sha b41f43b775 + README sent to main, waits for accepted. rkreadme.py: tables from vt6, worse list printed
+15:04:57 PGUIDEF PRE6 OK 15:04:41, shaseq 85 runs; PSCTAB ACCEPTED by main b41f43b775: settle FINDINGS (old: built kit agree_pdb), README counts, then gate
+15:07:56 PSCTAB full gate started (README 34 rows/16 homes/13 tables, FINDINGS old line removed); TAVERN go.sh stopped g0: 007d79a0 007d5f10 deleting destructors have other names
+15:09:08 PGUIDEF sha 34578f3024 sent; PSCTAB gate runs; TAVERN: asked main for 007d79a0 007d5f10 (thin rows of ctors), preparing
+15:11:40 PGUIDEF ACCEPTED 34578f3024, gate after PSCTAB (check headers of HEROEXP_1 CREATUREDEF_1 SCRIPTPRED_1 against the 85 rows); later kits: 0x0043CB60 + four CPlayerGui views; TAVERN 14 rows YES (claims b00b91d393)
+15:12:46 TAVERN 14 rows chain clean, queued; PGUIDEF gate waits behind PSCTAB's (only opt-in CTCHeroStats.h reaches 2 rows, switch off)
+15:15:20 PSCTAB gate PASS at fd6a97b46b, sent to main

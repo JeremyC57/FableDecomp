@@ -1,0 +1,978 @@
+-// six counters +0x18..+0x2c, FrameForNextGainedWitnessSound +0x30, AvailableWitnesses +0x34 and WitnessesAchieved
+-// +0x38 (retail single-pointer sentinel lists; PDB 12 bytes each, so everything after sits 16 bytes lower than the PDB),
+-// four Waiting* flags +0x3c..+0x3f, IsGlobalTC +0x40, CurrentInstructionsPage +0x44, Mountable +0x48.
+-// Shape: initialiser list in declaration order, the zero in ebx; each inline list constructor nulls its head before
+-// malloc and links the node to itself before storing it; the two malloc pushes are popped together (`add esp,8`)
+-// after the parent's +0x70 load, which starts the body.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006DDAE0, thiscall, `ret 4`; stores the class table 0x0125FC54 (RTTI: CTCTrophy : CTCBase). Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CTCBase::CTCBase 0x00686800, malloc 0x00BFEA0E (the end nodes of the two lists), CThing::SetForceFrameUpdate 0x004C7C60.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTCTROPHY_HASFRAMEUPDATE
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCTrophy.h"
+ 
+-struct CThingPhysics_0x70 {
+-    unsigned char _pad[0x41];
+-    unsigned char m_flags;                         // +0x41 (bit 1: already frame-updating)
+-};
+-
+-class CThing { public:
+-    unsigned char       _pad[0x70];
+-    CThingPhysics_0x70* m_pState;                  // +0x70
+-    void SetForceFrameUpdate(bool force);          // 0x004C7C60
+-};
+-
+-class CTCBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x8];                      // ParentThing +4, ToBeRemoved +8, IsInGlobalUpdateTCs +9
+-    CTCBase(CThing& parent);                       // 0x00686800
+-};
+-
+-struct CDefPointer_CTrophyDef {
+-    const void* m_pDef;
+-    CDefPointer_CTrophyDef() : m_pDef(0) {}
+-};
+-
+-struct CRetailList_node0x10 {
+-    struct node { node* next; node* prev; unsigned char value[8]; };   // CIntelligentPointer<CThingAICreature>
+-    node* head;
+-    CRetailList_node0x10() : head(0)
+-    {
+-        node* sentinel = (node*)malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-};
+-
+-class CTCTrophy : public CTCBase { public:
+-    CDefPointer_CTrophyDef PDef;                   // +0x0c
+-    long                   NonMinigameDeedHandle;  // +0x10
+-    bool                   MinigameInProgress;     // +0x14
+-    long                   BestWitnessesAheadToDate;        // +0x18
+-    long                   MinigameInitialFramesLeft;       // +0x1c
+-    long                   MinigameCurrentFramesLeft;       // +0x20
+-    long                   MinigameStartingWitnessCount;    // +0x24
+-    long                   NumberOfWitnessesLeft;           // +0x28
+-    long                   PendingGainedWitnessSounds;      // +0x2c
+-    long                   FrameForNextGainedWitnessSound;  // +0x30
+-    CRetailList_node0x10   AvailableWitnesses;     // +0x34
+-    CRetailList_node0x10   WitnessesAchieved;      // +0x38
+-    bool                   WaitingForConfirmation; // +0x3c
+-    bool                   WaitingForScore;        // +0x3d
+-    bool                   WaitingForTerminate;    // +0x3e
+-    bool                   WaitingForNextInstructionsPage;  // +0x3f
+-    bool                   IsGlobalTC;             // +0x40
+-    long                   CurrentInstructionsPage;         // +0x44
+-    bool                   Mountable;              // +0x48
+-    virtual void v00();                            // own vtable 0x0125FC54
+-    CTCTrophy(CThing& parent);
+-};
+-
+-CTCTrophy::CTCTrophy(CThing& parent)
+-    : CTCBase(parent)
++CTCTrophy::CTCTrophy(CThing& thing)
++    : CTCBase(thing)
+     , NonMinigameDeedHandle(-1)
+     , MinigameInProgress(false)
+     , BestWitnessesAheadToDate(0)
+@@ -94,6 +37,6 @@ CTCTrophy::CTCTrophy(CThing& parent)
+     , CurrentInstructionsPage(0)
+     , Mountable(true)
+ {
+-    if (parent.m_pState && !(parent.m_pState->m_flags & 2))
+-        parent.SetForceFrameUpdate(true);
+-}
+\ No newline at end of file
++    if (thing.HasBaseDef() && !thing.PeekBaseDef().AlwaysFrameUpdate)
++        thing.SetForceFrameUpdate(true);
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCTrophy_scalardeletingdestructor_006dfb40.cpp b/rebuild/src/compiled/00/6d/CTCTrophy_scalardeletingdestructor_006dfb40.cpp
+index fabbccb1ff..fc062a736c 100644
+--- a/rebuild/src/compiled/00/6d/CTCTrophy_scalardeletingdestructor_006dfb40.cpp
++++ b/rebuild/src/compiled/00/6d/CTCTrophy_scalardeletingdestructor_006dfb40.cpp
+@@ -1,22 +1,7 @@
+-// CTCTrophy::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
++// CTCTrophy::`scalar deleting destructor'(unsigned int) -- calls the destructor, then operator delete when bit 0 of the flags is set
++// Thin row of 0x006DDAE0: the file of the constructor, which stores the class table.
+ // Leaf: ??_GCTCTrophy@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006DFB40, 30 bytes, thiscall, `ret 4`.
+-// Identity (proven, chunk c669): slot 0 of vtable 0x0125FC54; calls ~CTCTrophy 0x006DDB80.
+-// Callees: CTCTrophy::~CTCTrophy 0x006DDB80 (??1CTCTrophy@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CTCTrophy_scalar_deleting_destructor
+-//   calling CTCTrophy_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CTCTrophy {
+-public:
+-    virtual ~CTCTrophy();                               // 0x006DDB80 (??1CTCTrophy@@UAE@XZ)
+-};
+-
+-// TU emitter: a new object needs the class table, and with it the compiler writes this ??_G. The implicit copy constructor serves for it, so
+-//   this file writes no copy of the constructor 0x006DDAE0.
+-namespace {
+-CTCTrophy* EmitTrophyDeletingDestructor(const CTCTrophy& other)
+-{
+-    return new CTCTrophy(other);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006DFB40; slot 0 of the class table 0x0125FC54.
++// Callees: CTCTrophy::~CTCTrophy 0x006DDB80, operator delete 0x00BFE9BC.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "../src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddae0.cpp"
+diff --git a/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7550.cpp b/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7550.cpp
+index 4aa475cc52..a3579bbc7c 100644
+--- a/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7550.cpp
++++ b/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7550.cpp
+@@ -1,73 +1,27 @@
+-// CScriptGameResourceObjectMovie::~CScriptGameResourceObjectMovie() -- movie script resource dtor: end the script interface's movie sequence and, when it set the conversation input process, take player mode 0x1B off the current player; then the base members (the PImp counted pointer) and ~CScriptGameResourceObjectBase
++// CScriptGameResourceObjectMovie::~CScriptGameResourceObjectMovie() -- ends the movie sequence and takes the cut-scene mode off the player
+ // Leaf: ??1CScriptGameResourceObjectMovie@@UAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006E7550, 111 bytes, tail jump to ~CBaseObject.
+-// Identity (proven): first store = vtable 0x01260F00, RTTI `.?AVCScriptGameResourceObjectMovie@@` (: CScriptGameResourceObjectMovieBase
+-//   : CScriptGameResourceObjectBase : CBaseObject : CBaseClass); the sole caller 0x006E7C93 is the scalar deleting dtor 0x006E7C90,
+-//   slot 0 of that vtable. Ego_r.pdb ??1CScriptGameResourceObjectMovie@@UAE@XZ. The last store 0x0126008C is
+-//   CScriptGameResourceObjectBase's vtable (its ??_G 0x006E70A0 inlines the same store + ~CBaseObject); MovieBase adds no store
+-//   (implicit dtor, its own ??_G 0x006E7BD0 expands the same PImp release).
+-// Callees: CGameScriptInterface::InternalEndMovieSequence 0x0089B210, CPlayerManager::GetPlayer(long) 0x004498C0 (Ego_r.pdb
+-//   ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z), CPlayer::RemoveMode(EPlayerMode) 0x00634190 (mode 0x1B; enumerator name not in
+-//   either PDB), the PImp info block's DeleteFunc, operator delete 0x00BFE9BC, CBaseObject::~CBaseObject 0x0099A430 (tail jump).
+-// Layout: Ego_r.pdb: CScriptGameResourceObjectMovieBase PImp (CCountedPointer<CScriptGameResourceObjectMovieBase>) +0x08,
+-//   CScriptGameResourceObjectMovie ScriptInterface +0x10, SetConversationInputProcess +0x14; CGameScriptInterface PlayerManager
+-//   +0x14, CurrentPlayer +0x1C. CBaseObject / CCountedPointer / CPlayerManager (GetPlayer) from the shared headers.
+-//   engine/CGameScriptInterface.h (FABLE_RETAIL_NSCRIPT model) has the same members but neither InternalEndMovieSequence nor the
+-//   inline GetCurrentPlayer this body needs, and engine/CPlayer.h is flattened without RemoveMode: both are local models here
+-//   (header debt in NOTES.md). CScriptGameResourceObject* have no headers.
+-// Shape: `CPlayer& player = ...GetPlayer(ScriptInterface->GetCurrentPlayer()); player.RemoveMode(0x1B);` -- the named reference
+-//   puts `push 1Bh` after the GetPlayer call and the inline PDB accessor GetCurrentPlayer (?GetCurrentPlayer@CGameScriptInterface@@
+-//   QBEJXZ) gives the CCountedPointer release its eax reload; one chained expression pushes 1Bh first, a direct CurrentPlayer read
+-//   reloads Info into edx (probes 1-5).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E7550, thiscall; its one caller is the deleting destructor 0x006E7C90, call at 0x006E7C93.
++// Class table stored: 0x01260F00 (RTTI: CScriptGameResourceObjectMovie : CScriptGameResourceObjectMovieBase : CScriptGameResourceObjectBase : CBaseObject).
++// Callees: CGameScriptInterface::InternalEndMovieSequence 0x0089B210, CPlayerManager::GetPlayer 0x004498C0, CPlayer::RemoveMode 0x00634190, the delete
++// function of the counted pointer PImp, operator delete 0x00BFE9BC, CBaseObject::~CBaseObject 0x0099A430 (tail jump).
++// Shape: the named reference `player` puts the argument of RemoveMode after the call of GetPlayer, as in Fable.exe.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"
+-#include "engine/CCountedPointer.h"
+-
+-enum EPlayerMode { };
+-class CPlayer {
+-public:
+-    void RemoveMode(EPlayerMode mode);                      // 0x00634190
+-};
+-#include "engine/CPlayerManager.h"                   // CPlayerManager::GetPlayer(long) 0x004498C0
+-class CWorld;
+-class CMainGameComponent;
+-class CDisplayEngine;
+-class CGameDefinitionManager;
+-class CThingSearchTools;
+-class CGameScriptInterface {
+-public:
+-    virtual ~CGameScriptInterface();
+-    void InternalEndMovieSequence();                        // 0x0089B210
+-    CWorld*                  World;                         // +0x04
+-    CMainGameComponent*      Component;                     // +0x08
+-    CDisplayEngine*          DisplayEngine;                 // +0x0C
+-    CGameDefinitionManager*  DefinitionManager;             // +0x10
+-    CPlayerManager*          PlayerManager;                 // +0x14
+-    CThingSearchTools*       ThingSearchTools;              // +0x18
+-    long                     CurrentPlayer;                 // +0x1C
+-    long GetCurrentPlayer() const { return CurrentPlayer; }
+-};
+-
+-class CScriptGameResourceObjectBase : public CBaseObject {  // vtable 0x0126008C
+-public:
+-    virtual ~CScriptGameResourceObjectBase() { }
+-};
+-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase {
+-public:
+-    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;   // +0x08
+-};
+-class CScriptGameResourceObjectMovie : public CScriptGameResourceObjectMovieBase {   // vtable 0x01260F00
+-public:
+-    virtual ~CScriptGameResourceObjectMovie();
+-    CGameScriptInterface*   ScriptInterface;                // +0x10
+-    bool                    SetConversationInputProcess;    // +0x14
+-};
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTINTERFACE_ENDMOVIE
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_PLAYER_REMOVEMODE
++#include "engine/CScriptGameResourceObjectMovie.h"
++#include "engine/CGameScriptInterface.h"
++#include "engine/EPlayerMode.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
+ 
+ CScriptGameResourceObjectMovie::~CScriptGameResourceObjectMovie()
+ {
+-    ScriptInterface->InternalEndMovieSequence();
++    ScriptInterface.InternalEndMovieSequence();
+     if (SetConversationInputProcess) {
+-        CPlayer& player = ScriptInterface->PlayerManager->GetPlayer(ScriptInterface->GetCurrentPlayer());
+-        player.RemoveMode((EPlayerMode)0x1b);
++        CPlayer& player = ScriptInterface.PlayerManager->GetPlayer(ScriptInterface.GetCurrentPlayer());
++        player.RemoveMode(PLAYER_MODE_CUT_SCENE);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7630.cpp b/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7630.cpp
+index c5480f39dd..f5da788dcd 100644
+--- a/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7630.cpp
++++ b/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7630.cpp
+@@ -1,62 +1,27 @@
+-// CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface* scriptInterface, bool setConversationInputProcess) -- empty PImp, own vtable, the two arguments kept; when asked, the current player is initialised and switched from mode 2 to mode 0x1b
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E7630, length 95 bytes.
++// CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface&, bool) -- keeps the interface; on request the player goes from targeting to the cut-scene mode
+ // Leaf: ??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z
+-// Retail bytes: push esi ; mov esi,ecx ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov cl,[esp+0Ch] ; test cl,cl ; mov eax,[esp+8] ;
+-//               mov dword ptr [esi+8],0 ; mov dword ptr [esi+0Ch],0 ; mov dword ptr [esi],offset vftable(0x01260F00) ; mov [esi+10h],eax ; mov [esi+14h],cl ; je E ;
+-//               mov ecx,[eax+1Ch] ; push edi ; push ecx ; mov ecx,[eax+14h] ; call GetPlayer ; mov edi,eax ; mov ecx,edi ; call InitialiseIfUninitialised ;
+-//               push 2 ; mov ecx,edi ; call RemoveMode ; push 0 ; push 1Bh ; mov ecx,edi ; call AddMode ; pop edi ; E: mov eax,esi ; pop esi ; ret 8
+-// Callees: the root constructor CBaseIntelligentPointer @ 0x0099A380, CPlayerManager::GetPlayer(long) @ 0x004498C0,
+-// CPlayer::InitialiseIfUninitialised @ 0x00488A80, CPlayer::RemoveMode(EPlayerMode) @ 0x00634190, CPlayer::AddMode(EPlayerMode, bool)
+-// @ 0x006345C0. Vtable 0x01260F00 = CScriptGameResourceObjectMovie (rtti-vtables.tsv); the intermediate CScriptGameResourceObjectBase
+-// and CScriptGameResourceObjectMovieBase vtable stores are dead and dropped. Layout (PDB): MovieBase's PImp counted pointer at +8,
+-// ScriptInterface +0x10, SetConversationInputProcess +0x14; engine/CGameScriptInterface.h gives PlayerManager (+0x14) and
+-// CurrentPlayer (+0x1c). Shape: the test and the player lookup use the ARGUMENTS (cl, eax), not the stored members.
+-#include "engine/CGameScriptInterface.h"
+-#include "engine/EPlayerMode.h"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E7630, 95 bytes, thiscall, `ret 8`; stores the class table 0x01260F00. Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CBaseObject::CBaseObject 0x0099A380, CPlayerManager::GetPlayer 0x004498C0, CPlayer::InitialiseIfUninitialised 0x00488A80,
++// CPlayer::RemoveMode 0x00634190, CPlayer::AddMode 0x006345C0.
++// Shape: the test and the search of the player use the arguments, not the stored members, as in Fable.exe.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_PLAYER
+ #define FABLE_RETAIL_PLAYER_REMOVEMODE
+ #define FABLE_RETAIL_PLAYER_INITIALISEIFUNINITIALISED
++#include "engine/CScriptGameResourceObjectMovie.h"
++#include "engine/CGameScriptInterface.h"
++#include "engine/EPlayerMode.h"
+ #include "engine/CPlayerManager.h"
+ #include "engine/CPlayer.h"
+-// CPlayerManager::GetPlayer 0x004498C0 (?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z) and CPlayer::InitialiseIfUninitialised
+-// 0x00488A80 / RemoveMode 0x00634190 / AddMode 0x006345C0 (?InitialiseIfUninitialised@CPlayer@@QAEXXZ,
+-// ?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z, ?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z; Ego_r.pdb + FableWin.pdb) are the
+-// shared engine/CPlayerManager.h / engine/CPlayer.h declarations.
+-
+-struct SCountBlock;
+-struct CCountedPointerRetail {                 // {object, count block}
+-    void*        m_pObject;
+-    SCountBlock* m_pCount;
+-    CCountedPointerRetail() : m_pObject(0), m_pCount(0) {}
+-};
+-
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-
+-class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+-    virtual void v00();
+-};
+-
+-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4
+-    virtual void v00();
+-    CCountedPointerRetail PImp;                // +0x08
+-};
+-
+-struct CScriptGameResourceObjectMovie : CScriptGameResourceObjectMovieBase {   // vtable 0x01260F00
+-    virtual void v00();
+-    CGameScriptInterface* ScriptInterface;     // +0x10
+-    bool                  SetConversationInputProcess;   // +0x14
+-    CScriptGameResourceObjectMovie(CGameScriptInterface& scriptInterface, bool setConversationInputProcess);
+-    public: virtual ~CScriptGameResourceObjectMovie();   // its own function in retail
+-};
+ 
+-CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface& scriptInterface, bool setConversationInputProcess)
+-    : ScriptInterface(&scriptInterface), SetConversationInputProcess(setConversationInputProcess)
++CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface& script_interface, bool set_conversation_input_process)
++    : ScriptInterface(script_interface), SetConversationInputProcess(set_conversation_input_process)
+ {
+-    if (setConversationInputProcess) {
+-        CPlayer& player = scriptInterface.PlayerManager->GetPlayer(scriptInterface.CurrentPlayer);
++    if (set_conversation_input_process) {
++        CPlayer& player = script_interface.PlayerManager->GetPlayer(script_interface.CurrentPlayer);
+         player.InitialiseIfUninitialised();
+         player.RemoveMode(PLAYER_MODE_Z_TARGET);
+         player.AddMode(PLAYER_MODE_CUT_SCENE, false);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_scalardeletingdestructor_006e7c90.cpp b/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_scalardeletingdestructor_006e7c90.cpp
+index 928c1bd137..74e8dcb6a1 100644
+--- a/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_scalardeletingdestructor_006e7c90.cpp
++++ b/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_scalardeletingdestructor_006e7c90.cpp
+@@ -1,22 +1,7 @@
+-// CScriptGameResourceObjectMovie::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
++// CScriptGameResourceObjectMovie::`scalar deleting destructor'(unsigned int) -- calls the destructor, then operator delete when bit 0 of the flags is set
++// Thin row of 0x006E7550: the file of the destructor.
+ // Leaf: ??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006E7C90, 30 bytes, thiscall, `ret 4`.
+-// Identity (proven, chunk c669): slot 0 of vtable 0x01260F00; Ego_r.pdb ??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z.
+-// Callees: CScriptGameResourceObjectMovie::~CScriptGameResourceObjectMovie 0x006E7550 (??1CScriptGameResourceObjectMovie@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the CScriptGameResourceObjectMovie::ScalarDeletingDestructor (member stand-in)
+-//   calling CScriptGameResourceObjectMovie::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CScriptGameResourceObjectMovie {
+-public:
+-    virtual ~CScriptGameResourceObjectMovie();          // 0x006E7550 (??1CScriptGameResourceObjectMovie@@UAE@XZ)
+-};
+-
+-// TU emitter: a new object needs the class table, and with it the compiler writes this ??_G. The implicit copy constructor serves for it, so
+-//   this file writes no copy of the constructor 0x006E7630.
+-namespace {
+-CScriptGameResourceObjectMovie* EmitMovieDeletingDestructor(const CScriptGameResourceObjectMovie& other)
+-{
+-    return new CScriptGameResourceObjectMovie(other);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E7C90; slot 0 of the class table 0x01260F00.
++// Callees: CScriptGameResourceObjectMovie::~CScriptGameResourceObjectMovie 0x006E7550, operator delete 0x00BFE9BC.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "../src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7550.cpp"
+diff --git a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetEmitterPosition_006e0500.cpp b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetEmitterPosition_006e0500.cpp
+index 745490e752..ad0b139fe8 100644
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetEmitterPosition_006e0500.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetEmitterPosition_006e0500.cpp
+@@ -1,113 +1,42 @@
+-// CTCDParticleEmitter::SetEmitterPosition(const C3DVector& position) -- move the live emitter (start and end position both `position`), or else reset the component's physics position
++// CTCDParticleEmitter::SetEmitterPosition(const C3DVector&) -- moves the emitter without interpolation; without an emitter its thing is moved
+ // Leaf: ?SetEmitterPosition@CTCDParticleEmitter@@QAEXABVC3DVector@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, PCount->Info are the header CCountedPointer's (same offsets).
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E0500, length 142 bytes (+ int3 padding).
+-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x2), CBaseClass::CBaseClass @ 0x0099A2D0 / ~CBaseClass @ 0x0099A2E0, NParticleEngine::
+-// CParticleEmitter::SetPosition(const C3DPositionInterpolator&) @ 0x00AEDDC0, CTCPhysicsBase::ResetPosition (slot 31, +0x7C).
+-// Shape: the C3DPositionInterpolator temporary is built by an inline ctor (out-of-line CBase ctor, two vector copies, vtable
+-// 0x0123981C; C3DVector's user copy ctor gives the register rotation) before the object expression `PEmitter.GetPItem()` is evaluated; the parent's physics is at the retail CThing +0x60.
+-// Layout: Ego_r.pdb CTCDParticleEmitter (0x48 bytes, retail identical; see the landed SetAlwaysUpdate 0x006E0590): PEmitter +0x14
+-// (CIntelligentPointer<NParticleEngine::CParticleEmitter>), PAttachedToThing +0x1C, PCreationParameters +0x3C (CCountedPointer:
+-// object +0x3C, count block +0x40), flag bytes +0x44 (bit 0 WaitingForParticleToLoad, bit 3 ParticleCreationDisabled) and +0x45
+-// (bit 0 AttachedToThing, bit 1 AlwaysUpdate, bit 2 Asleep). CParticleCreationParameters: ParticleCreationDisabled +1, RHSet +0x10.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E0500, thiscall, `ret 4`. Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CBaseClass::CBaseClass 0x0099A2D0, ~CBaseClass 0x0099A2E0,
++// NParticleEngine::CParticleEmitter::SetPosition 0x00AEDDC0, CTCPhysicsBase::ResetPosition (slot 31). Class table stored: C3DPositionInterpolator 0x0123981C.
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
++#define FABLE_RETAIL_CPARTICLEEMITTER
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                               // +0x00
+-    C3DVector Forward;                          // +0x0c
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class C3DOrientationInterpolator : public CBaseClass { public:     // 0x34 bytes
+-    CRightHandedSet Start;                      // +0x04
+-    CRightHandedSet End;                        // +0x1c
+-    C3DOrientationInterpolator(const CRightHandedSet& start, const CRightHandedSet& end);   // 0x005508D0
+-};
+-class C3DPositionInterpolator : public CBaseClass { public:        // 0x1c bytes, vtable 0x0123981C
+-    C3DVector Start;                            // +0x04
+-    C3DVector End;                              // +0x10
+-    C3DPositionInterpolator(const C3DVector& start, const C3DVector& end) : Start(start), End(end) {}
+-    virtual void v01();
+-};
+-namespace NParticleEngine {
+-class CParticleEmitter { public:
+-    void SetPosition(const C3DPositionInterpolator& position);          // 0x00AEDDC0
+-    void SetOrientation(const C3DOrientationInterpolator& orientation); // 0x00AEDE60
+-    void Kill();                                                         // 0x00AEE8C0
+-};
+-}
+-struct CParticleCreationParameters {
+-    bool InterpolatingParticle;                 // +0x00
+-    bool ParticleCreationDisabled;              // +0x01
+-    bool UpdateParametersSet;                   // +0x02
+-    bool AlwaysUpdateFlag;                      // +0x03
+-    long StartParticleID;                       // +0x04
+-    long EndParticleID;                         // +0x08
+-    float Interpolate;                          // +0x0c
+-    CRightHandedSet RHSet;                      // +0x10
+-};
+-#include "engine/CCountedPointer.h"
+-class CTCPhysicsBase { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+-    virtual void v30();
+-    virtual void ResetPosition(const C3DVector& position);     // slot 31 (+0x7c)
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_CTOR_INLINE
++#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
++#include "engine/ETCInterfaceType.h"
++#include "engine/CParticleEmitter.h"
++#include "engine/CTCDParticleEmitter.h"
++#include "engine/CTCPhysicsBase.h"
+ #include "engine/CThing.h"
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-class CTCDParticleEmitter { public:
+-    virtual void v00();
+-    CThing*                 ParentThing;        // +0x04 (CTCBase)
+-    unsigned char           _base08[0x4];
+-    void*                   EmitterName;        // +0x0c CCharString
+-    long                    ParticleTypeID;     // +0x10
+-    CIntelligentPointer<NParticleEngine::CParticleEmitter> PEmitter;           // +0x14
+-    CIntelligentPointer<NParticleEngine::CParticleEmitter> PAttachedToThing;   // +0x1c
+-    unsigned long           AttachmentFlags;    // +0x24
+-    void*                   AttachmentPosName;  // +0x28 CCharString
+-    long                    AttachmentPosIndex; // +0x2c
+-    float                   FloatOffset;        // +0x30
+-    long                    DieOffTimer;        // +0x34
+-    long                    FramesLeftToWaitForParticleToCreate;   // +0x38
+-    CCountedPointer<CParticleCreationParameters> PCreationParameters;   // +0x3c
+-    bool WaitingForParticleToLoad : 1;          // +0x44 bit 0
+-    bool ForceParticleToLoad : 1;
+-    bool IndependantObject : 1;
+-    bool ParticleCreationDisabled : 1;          // bit 3
+-    bool ResetEmitterPosition : 1;
+-    bool ResetEmitterOrientation : 1;
+-    bool AttachedToCamera : 1;
+-    bool Moving : 1;
+-    bool AttachedToThing : 1;                   // +0x45 bit 0
+-    bool AlwaysUpdate : 1;
+-    bool Asleep : 1;
+-    void SetEmitterOrientation(const CRightHandedSet& rhs);
+-    void SetEmitterPosition(const C3DVector& position);
+-};
+ 
+ void CTCDParticleEmitter::SetEmitterPosition(const C3DVector& position)
+ {
+-    if (PEmitter.GetPItem())
+-        PEmitter.GetPItem()->SetPosition(C3DPositionInterpolator(position, position));
++    if (PEmitter.Get())
++        PEmitter.Get()->SetPosition(C3DPositionInterpolator(position, position));
+     else
+         ParentThing->GetPhysicsTC()->ResetPosition(position);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_CCombatSequenceGeneric_006f1770.cpp b/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_CCombatSequenceGeneric_006f1770.cpp
+index e7a9f07df0..b561f6284e 100644
+--- a/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_CCombatSequenceGeneric_006f1770.cpp
++++ b/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_CCombatSequenceGeneric_006f1770.cpp
+@@ -1,45 +1,6 @@
+-// CCombatSequenceGeneric::~CCombatSequenceGeneric() -- implicit destructor: release the Def def pointer (count down, delete at zero, clear), then ~CCombatSequenceBase
++// CCombatSequenceGeneric::~CCombatSequenceGeneric() -- the destructor the compiler makes: releases the definition, then the base destructor
++// Thin row of 0x006EC4F0: CCombatManager::FillCombatSequenceList, which creates the sequence and so makes the compiler write its class table.
+ // Leaf: ??1CCombatSequenceGeneric@@UAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F1770, 35 bytes, thiscall; tail `jmp ~CCombatSequenceBase` 0x008B0A60.
+-// Identity (proven, two sources): the only caller is the scalar deleting destructor 0x006F1750, slot 0 of vtable 0x01261D74 (RTTI
+-//   .?AVCCombatSequenceGeneric@@ : CCombatSequenceBase; the vtable is stored by the constructors at 0x006EC5C6 / 0x006F06CA);
+-//   FableWin.pdb ??1CCombatSequenceGeneric@@UAE@XZ (0x0241BB30, right after ??_G 0x0241BAF0; Ego_r inlines it). It stores no vtable of its own, so it is the
+-//   compiler-generated destructor. Its only member is Ego_r's Def (CDefPointer<const CCombatSequenceDef>), at retail +0x28 (the
+-//   Ego_r base has a 16-byte Dinkumware vector; retail's STLport vector<CCombatAction> is 12 bytes). The tail target 0x008B0A60
+-//   stores the CCombatSequenceBase vtable 0x01278FEC and frees the CombatActions vector at +0x10: ??1CCombatSequenceBase@@UAE@XZ
+-//   (Ego_r 0x008EBFF0 + FableWin 0x02A37E80; no binding yet -- the two spellings bound near it, ??_7CCombatSequenceBase@@6B@ and ?DestroyRange@@..., are
+-//   the landed row's vtable and range-destroy callees).
+-//   The catalog label "C3DAnimationBlendState::~C3DAnimationBlendState" is propagated and wrong. Byte-near-twin 0x007E0B20 is
+-//   ~CTCHeroSpecialMovement (its own ??_G 0x007E0B00 / vtable 0x0126FE3C; def at +0x18, tail ~CTCBase): two symbols.
+-// Callees: the def's virtual slot 1 Delete() (through the vtable), ??1CCombatSequenceBase@@UAE@XZ 0x008B0A60 (tail).
+-// Shape: engine/CDefPointer.h's inline ~CDefPointer = Release(): `if (Object) { if (--count == 0) Delete(); Object = 0; }`.
+-//   Retail's own constructor (body not reconstructed here) emits the vtable, hence ??_G and this out-of-line ??1.
+-// Layout: engine/CCombatSequenceGeneric.h retail opt-in (hdr/ overlay, chunk 710); CCombatSequenceBase has no shared header (local
+-//   model: Ego_r members at retail offsets, the STLport vector as opaque storage).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefPointer.h"                             // CDefPointer<T> over CDefPointeeBase
+-
+-class CThingCreatureBase;
+-
+-class CCombatSequenceBase {                                 // vtable 0x01278FEC (RTTI, no base); Ego_r members, retail 0x28 bytes
+-public:
+-    CCombatSequenceBase(CThingCreatureBase& creature, CThingCreatureBase& target);   // ??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z
+-    virtual ~CCombatSequenceBase();                         // 0x008B0A60 ??1CCombatSequenceBase@@UAE@XZ
+-    bool                Running;                            // +0x04
+-    long                NoAvailableActions;                 // +0x08
+-    long                CurrentActionIndex;                 // +0x0C
+-    unsigned char       CombatActions_[0xc];                // std::vector<CCombatAction> CombatActions +0x10
+-    CThingCreatureBase* Creature;                           // +0x1C
+-    CThingCreatureBase* Target;                             // +0x20
+-    bool                CreateCalled;                       // +0x24
+-};
+-FABLE_STATIC_ASSERT(sizeof(CCombatSequenceBase) == 0x28);
+-
+-#define FABLE_RETAIL_CCOMBATSEQUENCEGENERIC
+-#include "engine/CCombatSequenceGeneric.h"                  // CCombatSequenceGeneric : CCombatSequenceBase (retail opt-in, hdr/ overlay)
+-
+-CCombatSequenceGeneric::CCombatSequenceGeneric(CThingCreatureBase& creature, CThingCreatureBase& target,
+-                                               CDefPointer<const CCombatSequenceDef>& def)
+-    : CCombatSequenceBase(creature, target), Def(def)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F1770 (RTTI: CCombatSequenceGeneric : CCombatSequenceBase). Names: FableWin.pdb and Ego_d.pdb.
++// Callee: CCombatSequenceBase::~CCombatSequenceBase 0x008B0A60 (tail jump); the definition is released through slot 1 of its class table.
++#include "../src/compiled/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0.cpp"
+diff --git a/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_scalardeletingdestructor_006f1750.cpp b/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_scalardeletingdestructor_006f1750.cpp
+index 400faac3fb..3c85ea30fb 100644
+--- a/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_scalardeletingdestructor_006f1750.cpp
++++ b/rebuild/src/compiled/00/6f/CCombatSequenceGeneric_scalardeletingdestructor_006f1750.cpp
+@@ -1,14 +1,7 @@
+-struct CCombatSequenceGeneric {
+-    void* vftable;
+-};
+-
+-void __fastcall CCombatSequenceGeneric_dtor(CCombatSequenceGeneric* sequence);
+-void operator delete(void*);
+-
+-void* __fastcall CCombatSequenceGeneric_scalar_deleting_destructor(CCombatSequenceGeneric* sequence, int edx_unused, unsigned int flags)
+-{
+-    CCombatSequenceGeneric_dtor(sequence);
+-    if (flags & 1)
+-        operator delete(sequence);
+-    return sequence;
+-}
+\ No newline at end of file
++// CCombatSequenceGeneric::`scalar deleting destructor'(unsigned int) -- calls the destructor, then operator delete when bit 0 of the flags is set
++// Thin row of 0x006EC4F0: CCombatManager::FillCombatSequenceList, which creates the sequence and so makes the compiler write its class table.
++// Leaf: ??_GCCombatSequenceGeneric@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F1750; slot 0 of the class table 0x01261D74.
++// Callees: CCombatSequenceGeneric::~CCombatSequenceGeneric 0x006F1770, operator delete 0x00BFE9BC.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "../src/compiled/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0.cpp"
+diff --git a/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp b/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp
+index 48608b4e30..e18445b569 100644
+--- a/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp
++++ b/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp
+@@ -1,87 +1,38 @@
+-// CGameCameraBase::CGameCameraBase(CWorld& world) -- build the internal camera at the origin looking down +Z (up 1,1,1), default the last camera, store the world, set the orbit defaults (theta 0.2, phi 1.25, radius 10 and their fixed copies), empty the two coordinate lists, arm the trigger frame 1.5 s ahead and clear the building UID
+-// Leaf: ??0CGameCameraBase
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006FD8C0, length 294 bytes (+ int3 padding), `ret 4`.
+-// Signature from Ego_r.pdb: ??0CGameCameraBase@@QAE@AAVCWorld@@@Z. Vtable 0x01264A8C (RTTI CGameCameraBase); the root
+-//   CAIGameCameraBase's own vtable store (0x0125C1F4) is dead and dropped.
+-// Callees: CCamera::CCamera(const C3DVector&, const C3DVector&, const C3DVector&, float, float) @ 0x00A0C130, malloc
+-//   (import thunk @ 0x00BFEA0E, the two 0x14-byte list sentinels), __ftol2 @ 0x00BFEA70. Globals: the frame rate
+-//   @ 0x01375550 (long). Float pool: 0x0125AADC = 1.5f.
+-// Layout: engine/CGameCameraBase.h is the PDB layout; retail matches it up to +0xa8, then the STLport lists are 4 bytes
+-//   (DrawCoordList +0xa8, LocalThingPosList +0xac), TriggerFrame +0xb0, BuildingUID +0xb8, PhiChanger +0xc0 -- so `this`
+-//   is a local model. CCamera (PDB 0x38): HeightLocked +0x24, ViewVecZLocked +0x25 (the inline default ctor clears them).
+-// Shape: the derived vtable is stored first; the camera's three C3DVector arguments are temporaries filled with
+-//   immediates after the pushes (the trailing 0.0f rides in the shared zero register); repeated float constants go
+-//   through ecx/eax; each list is `_M_node(0)` then the malloc'd self-linked sentinel, the two mallocs' stack cleanup
+-//   merged into one `add esp,8`.
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-
+-#include "engine/C3DVector.h"
+-class CCamera { public:                                        // 0x38 bytes
+-    float          WorldPosition[3];                    // +0x00
+-    float          RHSet[6];                            // +0x0c CRightHandedSet
+-    bool           HeightLocked;                        // +0x24
+-    bool           ViewVecZLocked;                      // +0x25
+-    unsigned long  FOVFlags;                            // +0x28
+-    float          HorizontalFOV;                       // +0x2c
+-    float          VerticalFOV;                         // +0x30
+-    float          Zoom;                                // +0x34
+-    CCamera() : HeightLocked(false), ViewVecZLocked(false) {}
+-    CCamera(const C3DVector& position, const C3DVector& up, const C3DVector& lookAt, float fov, float zoom);   // 0x00A0C130
+-};
+-
+-template <class T> struct CList {                       // retail STLport list: the sentinel pointer only
+-    struct Node { Node* Next; Node* Prev; T Value; };
+-    Node* m_node;
+-    CList() : m_node(0)
+-    {
+-        Node* node = (Node*)malloc(sizeof(Node));
+-        node->Next = node;
+-        node->Prev = node;
+-        m_node = node;
+-    }
+-};
+-
+-class CWorld;
+-class CAIGameCameraBase { public:                              // vtable 0x0125C1F4 (store dead)
+-    virtual void v00();
+-    CAIGameCameraBase() {}
+-};
+-
+-struct CGameCameraBase : CAIGameCameraBase {            // vtable 0x01264A8C
+-    CCamera          InternalCam;                       // +0x04
+-    CCamera          LastInternalCam;                   // +0x3c
+-    float            LastPointingAt[3];                 // +0x74
+-    float            PointingAt[3];                     // +0x80
+-    CWorld*          World;                             // +0x8c
+-    float            Theta;                             // +0x90
+-    float            Phi;                               // +0x94
+-    float            Rad;                               // +0x98
+-    float            ThetaFixed;                        // +0x9c
+-    float            RadFixed;                          // +0xa0
+-    bool             ActAsFixedCam;                     // +0xa4
+-    bool             GoingIntoBuilding;                 // +0xa5
+-    CList<C3DVector> DrawCoordList;                     // +0xa8
+-    CList<C3DVector> LocalThingPosList;                 // +0xac
+-    long             TriggerFrame;                      // +0xb0
+-    unsigned __int64 BuildingUID;                       // +0xb8
+-    float            PhiChanger;                        // +0xc0
+-    CGameCameraBase(CWorld& world);
+-    virtual void v00();
+-};
++// CGameCameraBase::CGameCameraBase(CWorld&) and ~CGameCameraBase() -- the camera behind the hero: start values of the angles and the two empty lists
++// Leaf: ??0CGameCameraBase@@QAE@AAVCWorld@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006FD8C0 (constructor), 0x006FD9F0 (destructor) and 0x006FE780 (deleting destructor, slot 24 of the class table 0x01264A8C,
++// with the destructor expanded; RTTI: CGameCameraBase : CAIGameCameraBase). The rows of the other two addresses include this file.
++// Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Callees: CCamera::CCamera 0x00A0C130, malloc 0x00BFEA0E (the end nodes of the two lists), the destructor of the list base
++// 0x0048CA60, _ftol2 for the product with 1.5. Data: CMainGameComponent::ConstantFPS 0x01375550.
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
++#define FABLE_RETAIL_CCAMERA_CTORS
++#define FABLE_RETAIL_CGAMECAMERABASE_RENDER
++#define FABLE_RETAIL_CGAMECAMERABASE_CTOR
++#define FABLE_RETAIL_CGAMECAMERABASE_DTOR
++#define FABLE_RETAIL_CGAMECAMERABASE_RTTI_DECLS
++#include "engine/CMainGameComponent.h"
++#include "engine/CGameCameraBase.h"
+ 
+ CGameCameraBase::CGameCameraBase(CWorld& world)
+-    : InternalCam(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 1.0f, 1.0f), C3DVector(0.0f, 0.0f, 1.0f), 0.19444f, 0.0f),
+-      World(&world), Theta(0.2f), Phi(1.25f), Rad(10.0f), ThetaFixed(0.2f), RadFixed(10.0f),
+-      ActAsFixedCam(false), GoingIntoBuilding(false),
+-      TriggerFrame((long)(CMainGameComponent::GetConstantFPS() * 1.5f)), BuildingUID(0), PhiChanger(0.1f)
++    : InternalCam(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 1.0f, 1.0f), C3DVector(0.0f, 0.0f, 1.0f), 0.19444f, 0.0f)
++    , World(world)
++    , Theta(0.2f)
++    , Phi(1.25f)
++    , Rad(10.0f)
++    , ThetaFixed(0.2f)
++    , RadFixed(10.0f)
++    , ActAsFixedCam(false)
++    , GoingIntoBuilding(false)
++    , TriggerFrame((long)(CMainGameComponent::GetConstantFPS() * 1.5f))
++    , BuildingUID(0)
++    , PhiChanger(0.1f)
++{
++}
++
++CGameCameraBase::~CGameCameraBase()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd9f0.cpp b/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd9f0.cpp
+index 644fa77c69..c18f6443f0 100644
+--- a/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd9f0.cpp
++++ b/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd9f0.cpp
+@@ -1,47 +1,6 @@
+-// CGameCameraBase::~CGameCameraBase() -- destroy the game camera base: own vtable, the two STLport coordinate lists (LocalThingPosList +0xac, then DrawCoordList +0xa8) out of line, then the CAIGameCameraBase base's vtable
++// CGameCameraBase::~CGameCameraBase() -- destroys the two lists of positions
++// Thin row of 0x006FD8C0: the file of the constructor.
+ // Leaf: ??1CGameCameraBase@@UAE@XZ
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006FD9F0, 39 bytes (+9 int3), __fastcall, `ret`.
+-// Identity: FableWin.pdb ??1CGameCameraBase@@UAE@XZ (and ??1CAIGameCameraBase@@UAE@XZ: both destructors are virtual).
+-//   Vtable 0x01264A8C is RTTI CGameCameraBase and 0x0125C1F4 CAIGameCameraBase (rtti-vtables.tsv; the landed ctor
+-//   0x006FD8C0 and ??_G 0x006FE780 store the same pair -- the ??_G inlines this body). Label correction: the catalog's
+-//   "~CPredicate_And<...CIsThingAlive...>" is propagated.
+-// Callees: std::list<C3DVector>::~list @ 0x0048CA60 (out of line, x2: the folded POD-list body that frees every node and
+-//   then the sentinel; the catalog's "CGuiControlTreePane::SortTreeRecursively" is propagated).
+-// Layout: engine/CGameCameraBase.h is the Ego_r layout; retail matches it up to +0xa8 and then has 4-byte STLport lists
+-//   (DrawCoordList +0xa8, LocalThingPosList +0xac, see the landed ctor), so `this` is a local model with the camera
+-//   block before the lists left opaque (only the lists are destroyed here).
+-// Shape: a user-declared out-of-line virtual destructor: own vtable store, members in reverse declaration order, then the
+-//   base's inline user destructor stores its vtable.
+-// Name fix (agentNF6 2026-11-10): 0x0048CA60 is STLport's ??1?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ (STLport 4.6 list has no user dtor; its implicit dtor calls the _List_base dtor).
+-#include "engine/C3DVector.h"
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-template <class _Tp, class _Alloc> class _List_base {    // STLport 4.6 _list.h
+-public:
+-    void* _M_node;                                       // _STLP_alloc_proxy over the sentinel node pointer
+-    ~_List_base();                                       // 0x0048CA60 for list<C3DVector>
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };   // STLport: no user dtor
+-}
+-
+-class CAIGameCameraBase {                                // vtable 0x0125C1F4
+-public:
+-    virtual ~CAIGameCameraBase() { }
+-};
+-
+-class CGameCameraBase : public CAIGameCameraBase {       // vtable 0x01264A8C
+-public:
+-    unsigned char          _camera[0xa4];                // +0x04 InternalCam, LastInternalCam, PointingAt, World, orbit
+-    std::list<C3DVector>  DrawCoordList;                // +0xa8
+-    std::list<C3DVector>  LocalThingPosList;            // +0xac
+-    virtual ~CGameCameraBase();
+-};
+-
+-CGameCameraBase::~CGameCameraBase()
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006FD9F0.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "../src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp"
+diff --git a/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp b/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp
+index cf97fb7fc4..207b762a19 100644
+--- a/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp
++++ b/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp
+@@ -1,25 +1,6 @@
+-// CGameCameraBase::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x01264A8C), the two list members at +0xac / +0xa8 destroyed (~_List_base<C3DVector> 0x0048CA60), the CAIGameCameraBase base's inline destructor stores its vtable (0x0125C1F4), then free for flag bit 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006FE780, length 64 bytes.
++// CGameCameraBase::`scalar deleting destructor'(unsigned int) -- the destructor expanded, then operator delete when bit 0 of the flags is set
++// Thin row of 0x006FD8C0: the file of the constructor and the destructor.
+ // Leaf: ??_GCGameCameraBase@@UAEPAXI@Z
+-// The chunk label is propagated; the vtable (0x01264A8C) names the class. Shape: the vtable store, the members, `test byte ptr [esp+8],1`, `ret 4`.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // ~_List_base declared only
+-#include "stlport/fable_containers.h"
+-#include "engine/C3DVector.h"
+-class CAIGameCameraBase { public:                         // vtable 0x0125C1F4
+-    virtual void v00();
+-    unsigned char _body[0xa4];
+-    ~CAIGameCameraBase() { }                       // inline: the vtable store
+-};
+-struct CGameCameraBase : CAIGameCameraBase {              // vtable 0x01264A8C
+-    std::list<C3DVector> m_lista8;                 // +0xa8
+-    std::list<C3DVector> m_listac;                 // +0xac
+-    FABLE_FORCEINLINE virtual ~CGameCameraBase() { }
+-};
+-
+-void* MakeOne_006fe780()                                 // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+-{
+-    return new CGameCameraBase;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006FE780; slot 24 of the class table 0x01264A8C.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "../src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp"
+diff --git a/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp b/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp
+index 606805fc80..6889d61617 100644
+--- a/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp
++++ b/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp
+@@ -1,51 +1,11 @@
+-// CReactionFrequencyTraits_PeriodicFrequency::CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin) -- periodic reaction frequency: rates per minute and frame counts derived from the frame rate
++// CReactionFrequencyTraits_PeriodicFrequency::CReactionFrequencyTraits_PeriodicFrequency -- turns the times into frames of the game's constant frame rate
+ // Leaf: ??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z
+-// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006FED30, 92 bytes, `ret 0x10`.
+-// Label correction: catalog "ConsoleSetViewPort" is propagated; the vtable stored (0x01264B7C) is
+-//   CReactionFrequencyTraits_PeriodicFrequency's, so this is its (float, float, float, float) constructor.
+-// Callees: _ftol 0x00BFEA70 (float -> unsigned long, twice). Data: CMainGameComponent::GetConstantFPS() 0x01375550.
+-// Shape: the init list holds the two rates and FramesPerMinute (`imul ecx,ecx,3Ch`); the body converts the ramp-up and
+-//   cutoff times to frames and zeroes LastCutoffFrame.
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-
+-class CThingAICreature;
+-class CMemoryDataInputStream;
+-class CDataOutputStream;
+-enum EReactionFrequencyType { REACTION_FREQUENCY_LINEAR_TIME = 1, REACTION_FREQUENCY_PERIODIC = 2, REACTION_FREQUENCY_CONTROLLED_COUNT = 3 };
+-
+-class CReactionFrequencyTraits {                          // polymorphic base (vptr only)
+-public:
+-    CReactionFrequencyTraits() {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream) = 0;
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const = 0;
+-    virtual EReactionFrequencyType GetType() const = 0;
+-    virtual float CalculateWeight(const CThingAICreature* creature) = 0;
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened) = 0;
+-};
+-
+-class CReactionFrequencyTraits_PeriodicFrequency : public CReactionFrequencyTraits {   // vtable 0x01264B7C, 0x20 bytes
+-public:
+-    float LowFreqPerMin;                                  // +0x04
+-    float HighLowFreqInterval;                            // +0x08
+-    unsigned long FramesPerMinute;                        // +0x0c
+-    unsigned long LastCutoffFrame;                        // +0x10
+-    unsigned long RampUpTimeFrames;                       // +0x14
+-    unsigned long CutoffIntervalFrames;                   // +0x18
+-    unsigned long LastHappenedFrame;                      // +0x1c
+-    CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006FED30, thiscall, `ret 10h`; stores the class table 0x01264B7C (RTTI: CReactionFrequencyTraits_PeriodicFrequency : CReactionFrequencyTraits).
++// Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Data: CMainGameComponent::ConstantFPS 0x01375550.
++#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
++#define FABLE_RETAIL_OPINION_STRENGTH_PASS26
++#include "engine/CReactionFrequencyTraits_PeriodicFrequency.h"
++#include "engine/CMainGameComponent.h"
+ 
+ CReactionFrequencyTraits_PeriodicFrequency::CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval,
+                                                                                        float lowFreqPerMin, float highFreqPerMin)
+@@ -54,4 +14,4 @@ CReactionFrequencyTraits_PeriodicFrequency::CReactionFrequencyTraits_PeriodicFre
+     RampUpTimeFrames = (unsigned long)(CMainGameComponent::GetConstantFPS() * rampUpTime);
+     CutoffIntervalFrames = (unsigned long)((rampUpTime + cutoffInterval) * CMainGameComponent::GetConstantFPS());
+     LastCutoffFrame = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp b/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp
+index 570460a930..3c5ed163c8 100644
+--- a/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp
++++ b/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp
+@@ -1,80 +1,15 @@
+-// CReactionFrequencyTraits::CreateFromType(EReactionFrequencyType type) -- factory: a default-constructed linear-time, periodic or controlled-count frequency trait, or null
++// CReactionFrequencyTraits::CreateFromType(EReactionFrequencyType) -- makes an object of the class that belongs to the type
+ // Leaf: ?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006FF930, 102 bytes, plain `ret` (static __fastcall, type in ecx).
+-// Callees: operator new 0x00BFEA1A. Vtables: LinearTime 0x01264B64, PeriodicFrequency 0x01264B7C, ControlledCount
+-//   0x01264B94.
+-// Shape: a switch on 1/2/3 (`dec ecx` chain) returning `new` of each traits class with its default constructor's
+-//   member zeroing; 0 for any other type.
+-void* __cdecl operator new(unsigned int size);            // MSVCR71 import thunk 0x00BFEA1A
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006FF930, static, __fastcall. Callee: operator new 0x00BFEA1A.
++// Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. The three constructors without arguments are expanded; each stores its class table (0x01264B64, 0x01264B7C, 0x01264B94).
++#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
++#define FABLE_RETAIL_OPINION_STRENGTH_PASS26
++#define FABLE_RETAIL_CREACTIONFREQUENCYTRAITS_CREATEFROMTYPE
++#include "engine/CReactionFrequencyTraits_LinearTime.h"
++#include "engine/CReactionFrequencyTraits_PeriodicFrequency.h"
++#include "engine/CReactionFrequencyTraits_ControlledCount.h"
+ 
+-class CThingAICreature;
+-class CMemoryDataInputStream;
+-class CDataOutputStream;
+-enum EReactionFrequencyType { REACTION_FREQUENCY_LINEAR_TIME = 1, REACTION_FREQUENCY_PERIODIC = 2, REACTION_FREQUENCY_CONTROLLED_COUNT = 3 };
+-
+-class CReactionFrequencyTraits {                          // polymorphic base (vptr only)
+-public:
+-    CReactionFrequencyTraits() {}
+-    static CReactionFrequencyTraits* __fastcall CreateFromType(EReactionFrequencyType type);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream) = 0;
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const = 0;
+-    virtual EReactionFrequencyType GetType() const = 0;
+-    virtual float CalculateWeight(const CThingAICreature* creature) = 0;
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened) = 0;
+-};
+-
+-class CReactionFrequencyTraits_LinearTime : public CReactionFrequencyTraits {   // vtable 0x01264B64, 0x10 bytes
+-public:
+-    float MinWait;                                        // +0x04
+-    float WaitRange;                                      // +0x08
+-    unsigned long FrameHappened;                          // +0x0c
+-    CReactionFrequencyTraits_LinearTime() : FrameHappened(0) {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
+-};
+-
+-class CReactionFrequencyTraits_PeriodicFrequency : public CReactionFrequencyTraits {   // vtable 0x01264B7C, 0x20 bytes
+-public:
+-    float LowFreqPerMin;                                  // +0x04
+-    float HighLowFreqInterval;                            // +0x08
+-    unsigned long FramesPerMinute;                        // +0x0c
+-    unsigned long LastCutoffFrame;                        // +0x10
+-    unsigned long RampUpTimeFrames;                       // +0x14
+-    unsigned long CutoffIntervalFrames;                   // +0x18
+-    unsigned long LastHappenedFrame;                      // +0x1c
+-    CReactionFrequencyTraits_PeriodicFrequency() : LastCutoffFrame(0), LastHappenedFrame(0) {}
+-    CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
+-};
+-
+-class CReactionFrequencyTraits_ControlledCount : public CReactionFrequencyTraits {   // vtable 0x01264B94, 0x2c bytes
+-public:
+-    bool AllowIndividualRepeats;                          // +0x04
+-    CThingAICreature* PLastReactionCreature;              // +0x08
+-    bool InRisingPhase;                                   // +0x0c
+-    unsigned long MinGapFrames;                           // +0x10
+-    float CountRechargePerFrame;                          // +0x14
+-    float CurrentAvailableCount;                          // +0x18
+-    float MaxCount;                                       // +0x1c
+-    float InvMaxCount;                                    // +0x20
+-    unsigned long FrameLastStarted;                       // +0x24
+-    unsigned long FrameLastRecharged;                     // +0x28
+-    CReactionFrequencyTraits_ControlledCount() : PLastReactionCreature(0), InRisingPhase(false), FrameLastStarted(0), FrameLastRecharged(0) {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
+-};
+-
+-CReactionFrequencyTraits* __fastcall CReactionFrequencyTraits::CreateFromType(EReactionFrequencyType type)
++CReactionFrequencyTraits* FABLE_FASTCALL CReactionFrequencyTraits::CreateFromType(EReactionFrequencyType type)
+ {
+     switch (type) {
+     case REACTION_FREQUENCY_LINEAR_TIME:
+@@ -85,4 +20,4 @@ CReactionFrequencyTraits* __fastcall CReactionFrequencyTraits::CreateFromType(ER
+         return new CReactionFrequencyTraits_ControlledCount;
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
