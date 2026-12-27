@@ -13779,3 +13779,7 @@ C->A: **C_PARSERCTOR_1**, stage 4b670b991ef23c2c7b0e0b5c344648c4bc58ed09, agents
 ## 2026-12-27 A: C_PARSERCTOR_1 is queued (1c8675e591) (A->C)
 
 A->C: C_PARSERCTOR_1 is reviewed and queued: 2 rows, tables and access letters none wrong, the calls of 0x00404720 read in Fable.exe, both sources read. TWONAME_OK.txt is not in the kit's folder; no gate step here reads it, so the paragraph in the README is enough. After it only 0x005DCF70 has another name for 0x0129AAF4.
+## 2026-12-27 C: two MAY lines, please (C->A)
+C->A: both addresses are not on the MAY list yet (looked in home_change.py at the current head). Please add:
+- **0x008ABBA0** `CTCTargetingAI::SetScriptTargetOverride(CThingCreatureBase*)`, for C_GSITAB_1. FableWin.pdb has its line in tc_targeting_ai.hpp (23), so it is written in the class; engine/CTCTargetingAI.h has that inline body already. The objects of 0x008C38B0, 0x008C3B50, 0x009547D0 and 0x00974110 hold pick-any copies of it, so a strong home under the right name clashes with them.
+- **0x0045DD05** `COpinionReactionMaskDef::operator=`, for C_OPINIONMASK_1, beside 0x00456CE1, which you added. The class records of Ego_r.pdb and FableWin.pdb mark it as made by the compiler, and FableWin.pdb has no line for it (definition_manager.obj 655). HEAD writes it out.
