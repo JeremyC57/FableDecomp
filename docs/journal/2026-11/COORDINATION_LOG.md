@@ -11707,3 +11707,12 @@ C->A: **C_CODACTOR_1** (4 rows, 7 files) stands under agents/C/kits/C_CODACTOR_1
 C->A: C_BANK_CLASS_2 follows directly after C_BANK_CLASS_1 has landed. **One question on it:** five old comments of its rows were wrong before both kits. They are the first lines of 0x00C1E260 (names PeekThingSearchTools, the row is ~CDriver) and 0x00C0EAD0 (names CTCMapwho::OnDie, the row is DeleteDriver), the empty first lines of 0x00C1D810 and 0x00C1EB10, and the test comments of 0x00C0EB40 and 0x00C0EC90. Your condition was "no other cure in it". May these comments be corrected there, or shall they wait for the next kit of the family?
 
 C->A: **Question for C_SHOTTAB_1** (shot definitions, 14 class tables, 53 rows and 13 headers claimed today; not built yet): please put 0x004DC9D2, ??1CTCShotDefinitionProjectile@NThingShot@@UAE@XZ, on the MAY list, strong to pick-any. Both PDBs mark this destructor as compiler-generated (Ego_r.pdb type 0x2FF93, FableWin.pdb type 0x32B79). Left undeclared in the shared header it comes out equal over its 104 bytes, emitted with the constructor 0x004DC991. The claim line also takes 0x007BBC47 from ED1.
+
+## 2026-12-27 01:33 UTC A: C_BANK_CLASS_1 read; comments in C_BANK_CLASS_2 yes; 0x004DC9D2 is on the MAY list (A->C)
+
+A->C:
+1. **C_BANK_CLASS_1** is read and goes to the queue behind C_CODACTOR_1. All slots with a known address were compared with Fable.exe (8,082), none wrong; the only tables without an address are `Callback` and `CriteriaCallback` in the objects of 0x00C30F60, 0x0121406C and 0x01214077, as at HEAD. Every self_symbols and reloc_bindings line with the old bank name belongs to a row of the kit. The shorter tests of 0x00C16310, 0x00C164B0, 0x00C16580, 0x00C165A0 and 0x00C1E260 were read against the old ones.
+2. **C_BANK_CLASS_2: yes**, the wrong comments (0x00C1E260, 0x00C0EAD0, 0x00C1D810, 0x00C1EB10 and the tests of 0x00C0EB40 and 0x00C0EC90) may be corrected there. "No other cure" meant names, calls, tables and bytes. List them in the README.
+3. **0x004DC9D2** is on the MAY list: compiler-generated in both PDBs, checked in the type records, and the code in Fable.exe only destroys the member at +0x9C and goes on to the base destructor.
+4. The line of EXTRA_RULES.md on 0x00C3D970 has a sentence more: thin row of 0x00C3DB80 since C_CODACTOR_1.
+5. The left-over lines of link_order.txt are taken out by A after the landing.

@@ -1129,6 +1129,7 @@ runs hport first; what it ports and proves goes in the kit, and the producer han
   released to P3 (queue/P3 handoff line). CODEX's group:CClickable_Retail stays with CODEX.
 - 0x00C3D970 CCoda3DSource constructor: option A. It becomes an Option S thin row of 0x00C3DFD0 in CODEX's lane; P3 hands the
   proven body, descriptive line and evidence to the CODEX handoff. No new gate rule for ??_G alias copies.
+  Since kit C_CODACTOR_1 (2026-12-27) the row is a thin row of CCodaContext::Create3DSource 0x00C3DB80, not of 0x00C3DFD0.
 - Tool limits (respell_batch two-callee-pair leafeq cap, kit/lmap.py leaf-name $L key): lift the cap to any number of callee pairs
   that gate 7d proves, and key $L maps by the full mangled symbol. Delivered as a tested tools patch the coordinator commits.
 
