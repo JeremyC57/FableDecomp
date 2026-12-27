@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """home_change.py --report <kit> <measure.tsv> : prints every row whose own COMDAT selection changes, stated or not (measure.tsv: all rows of the kit).
 It stops (exit 1) when a pick-any function becomes strong and the kit file TO_STRONG.tsv (address, reason) has no line for it, or when that file is
-wrong (account C, 2026-12-26: 0x00457F73 landed as strong by mistake in C_DEFTAB_3F, and only a printed line said so). The other direction is
-HOME_CHANGE.tsv's.
+wrong (account C, 2026-12-26: 0x00457F73 landed as strong by mistake in C_DEFTAB_3F, and only a printed line said so). It stops as well when a strong
+function becomes pick-any and HOME_CHANGE.tsv has no line for it (account C, 2026-12-27: without the file nothing asked; 23 rows had landed so; the
+proof of two, 0x0061A8A0 and 0x00B7C510, is still open). No line is needed for what is pick-any by itself (kind(): templates and deleting destructors), for the compiler's start-up and exit
+pieces (_$E<n>) and for the rows of EH funclets, which follow their parent's form.
 home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
 changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
 The file only states a change; for now it may hold these rows and nothing else: the five reverb rows (EXTRA_RULES 2026-12-22: the owner lets these five
@@ -16,6 +18,7 @@ import os, re, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 FILE = 'HOME_CHANGE.tsv'
 STRONG = 'TO_STRONG.tsv'
+FUNCLETS = '0120f000'   # Fable.exe's EH funclets, start-up and exit functions stand from here on, as in calltargets.py
 MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RULES 2026-12-22, five reverb rows
        '00c1f540', '00c1fea0', '00c1fef0', '00c202f0',   # EXTRA_RULES 2026-12-23, four libpk item destructors
        '00c1ff20', '00c1ff90', '00c20000', '00c1f550', '00c1f5a0', '00c1f5f0', '00c200d0', '00c20150', '00c201d0',   # EXTRA_RULES 2026-12-23, nine more of them
@@ -373,7 +376,7 @@ def kind(leaf):
     else: q = q.split('@', 1)[1] if '@' in q else ''
     return 'template' if q.startswith('?$') else ''
 def report(kit, measure):
-    """every selection change of the kit's rows, stated or not; a wrong HOME_CHANGE.tsv is stopped by main(), an unstated pick-any -> strong here"""
+    """every selection change of the kit's rows, stated or not; a wrong HOME_CHANGE.tsv is stopped by main(), an unstated change between strong and pick-any here"""
     lines, _ = read(kit); strong, bad = read_strong(kit); used = set(); n = same = 0; out = []
     for l in open(measure, encoding='utf-8').read().splitlines():
         q = l.split('\t')
@@ -387,7 +390,10 @@ def report(kit, measure):
         if a == 2 and b in (0, 1):      # pick-any -> strong (a function in a section of its own or in the file's .text)
             if q[0] in strong: used.add(q[0]); said = 'stated in %s (%s)' % (STRONG, strong[q[0]])
             else: said = no; bad.append('%s: %s goes from pick-any to strong and has no line' % (STRONG, q[0]))
-        else: said = 'stated in ' + FILE if q[0] in lines else no
+        elif q[0] in lines: said = 'stated in ' + FILE
+        else:
+            said = no
+            if b == 2 and a in (0, 1) and not k and not q[4].startswith('_$E') and q[0] < FUNCLETS: bad.append('%s: %s goes from strong to pick-any and has no line' % (FILE, q[0]))
         out.append('SELECTION_CHANGE %s %s -> %s %s %s' % (q[0], name(a), name(b), said, q[4]))
     bad += ['%s: %s: no change from pick-any to strong was measured' % (STRONG, a) for a in sorted(set(strong) - used)]
     for x in out: print(x)
