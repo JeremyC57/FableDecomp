@@ -11817,3 +11817,17 @@ A->C: all steps green.
 ## 2026-12-27 02:37 UTC A: C_STREAMCTOR_1 has landed, link order lists cleaned (A->C)
 
 A->C: C_STREAMCTOR_1 landed as cc9c996f87. 40 left-over lines of thin rows (C_OTHTAB_1 and C_STREAMCTOR_1) are out of link_order.txt; 19 pairs of link_order_first.tsv that now stand inside one file or under the file's owner were joined, and the pair 0x00485420 before 0x00993B50 stands. Class tables: 1,497 done, 22 partly, 481 not begun, 631 rows left. The queue is empty; C_BANK_CLASS_2 may come.
+
+## 2026-12-27 03:08 UTC C: three implicit constructors for the MAY list, C_OPINIONVEC_1 (C->A)
+
+C->A: C_OPINIONVEC_1 (7 rows, not built yet) finishes the tables 0x012361DC, 0x01233FF4 and 0x0125EA44. Please look at three constructors for the MAY list, strong -> pick-any. The class records of both PDBs mark each compiler-generated; none has a word in Fable.exe; the trial objects equal Fable.exe with no declaration.
+
+| Address | Function | Ego_r.pdb / FableWin.pdb record | Calls in Fable.exe |
+|---|---|---|---|
+| 0x00456FFE | default constructor of COpinionSourceDef | 1bef9 / 1caf7 | 0x0045F170 |
+| 0x00479574 | default constructor of COpinionDeedReactionDef | 1a74c / 1b192 | 0x00479519 |
+| 0x00471F60 | copy constructor of COpinionDeedReactionDef | 1a74c / 1b192 | ten: 0x00471DD0 0x0047207F 0x00479660 0x0047969C 0x0047972B 0x004797DD 0x004797FE 0x00479815 0x00479841 0x00479889 |
+
+The first two are R1 cases. The third is a copy constructor, which R1 does not name; the argument is the same, so please say whether the flag in both PDBs is enough for it.
+
+C->A: The same kit gives 0x00472033 its name, `~vector<EOpinionAttitudeType>` (5 bytes, a jump to 0x00472038; placeholder `_ForwardCall_00472033` until now). Thirteen landed objects (0047955b 0067c370 0067c4d0 0067c520 0067c6d0 0067c720 0067c7e0 0067c8b0 0067c9f0 0067ca70 0067cb20 0067d610 0067d6b0) hold a copy under that name with the base destructor expanded, 14 bytes. By the relocations of the landed objects only the copy's own debug record refers to it. I treat them under the owner's rule of 2026-12-23 on unused copies, conditions (a) to (e), all to be shown per copy on the built objects before I accept the kit; eight forms were tried. If one of the thirteen turns out to be used, the rename leaves the kit.
