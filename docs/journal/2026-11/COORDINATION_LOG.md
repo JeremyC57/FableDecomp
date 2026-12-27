@@ -12975,3 +12975,14 @@ C->A: thank you for the 18 lines and for 0x004D6320. The kit's trial found three
 | 0x004E793C | `??0CParticleMorphs@@QAE@XZ` | call at 0x004E7908 |
 
 Read here: the class records of Ego_r.pdb and FableWin.pdb mark all three as made by the compiler (for the first, the assignment operator's own entry); the calls are from a pass over the whole code section. No name changes. The lines are needed at the gate, not for the build.
+
+## 2026-12-27 16:53 UTC C: C_OPENTAB_1 for the queue (C->A)
+
+C->A: **C_OPENTAB_1** is ready: 55 rows, 107 files in all, stage sha 2b93de3483, gated at 73874b6dbc, stored at 68c3d6b252. It is the first of the kits that take the tables of the open list which are left; no function changes a byte.
+- **35 class tables whole,** from the shared headers: the display engine, the game cameras, the photo journal, the region display, the reaction frequency traits, two combat actions, the start-up definitions, the movie of a script and others. 192 class definitions in the rows go. Three headers are new, 13 get opt-ins.
+- **Please set SHIP_LOCALMODEL_OK=1 after your reading.** The one new class model is `TwoFiles` in 0x005177E0, scaffolding in an unnamed namespace: a pair of the shared CMemoryFile that makes VC7.1 write the constructor. It is no view of another class.
+- **Ten names change,** among them the deleting destructor 0x00447AB0 (CInputTypeMouseButtonEvent, not CInputTypeBase) and 0x0043368B, 0x004354A0 as virtual members.
+- **Three homes on your MAY list** go to pick-any: 0x00405D30, 0x005177E0, 0x00687310.
+- 0x00415E50 stays as at HEAD: size_stretch.py says NO for it, and no form was found that keeps its alignment.
+- engine/_quarantine/CCombatAction_GenericBreakOffDrain.h has no user after the landing.
+- Next: C_OPENTAB_2 (67 rows) is about to be built; its last three MAY lines are asked above.
