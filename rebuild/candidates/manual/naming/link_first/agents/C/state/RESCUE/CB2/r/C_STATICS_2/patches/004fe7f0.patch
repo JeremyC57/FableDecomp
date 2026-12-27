@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp b/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp
+index 7b22b7a..786f870 100644
+--- a/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp
++++ b/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004FE7F0, 562 bytes (+ int3 padding), `ret 4`, an `and esp,-8` aligned frame
+ //   (Ego_r.pdb ?GetSoundThemesUsedInCurrentRegion@CWorldMap@@QBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z).
+ // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the local set's header and nodes), CWorldMap::PeekMap (virtual slot 19,
+-//   +0x4C; 0x0051CE40), _Rb_tree<char>::insert_unique(const char&) 0x00514B50, _Rb_tree<char>::_M_erase 0x00510DA0
++//   +0x4C; 0x0051CE40), _Rb_tree<signed char>::insert_unique(const signed char&) 0x00514B50, _Rb_tree<signed char>::_M_erase 0x00510DA0
+ //   (the recursive call of the one inlined level), CCharString(const char*, long) 0x0099EBF0 / ~ 0x0099EAE0,
+ //   CGameDefinitionManager::Get 0x0044C6B0 (`__fastcall`), CDefinitionManager::GetGlobalIndexFromClassIndex 0x009AD390,
+ //   CDefinitionManager::GetDef<CSoundThemeDef> 0x00512E60, _Rb_tree<unsigned long>::insert_unique 0x00514C10, the
+@@ -14,6 +14,8 @@
+ //   user constructors and set::insert converts the tree's pair (an 8-byte object built through a hidden pointer inside
+ //   the loop); the def object stays in edi across the insert and the release only with a same-TU noinline GetDef body;
+ //   the class-name string is a block-scoped named local (built before the classIndex push, destroyed before the test).
++// Element: signed char. FableWin.pdb lists set<signed char> and CGameMapCell::GetSoundTheme (a signed char) in world_map.obj; the functions of set<char> stand at
++//   0x00999E50 to 0x0099A1F0.
+ // Label correction: catalogued "CollectSoundThemeSwitchDefs"; the PDB name set holds GetSoundThemesUsedInCurrentRegion.
+ // B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00512E60 is called under the home row's own name.
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -45,6 +47,7 @@ public:
+     unsigned char AtmosBlends[2];
+     signed char   SoundTheme;                           // +5
+     unsigned char Music;
++    signed char GetSoundTheme() const { return SoundTheme; }   // FableWin.pdb, inline in retail
+ };
+ template <class T> struct CVector {
+     T* _M_start;
+@@ -93,16 +96,16 @@ public:
+ void CWorldMap::GetSoundThemesUsedInCurrentRegion(std::set<unsigned long>& themes) const
+ {
+     const CRegion* region = &Regions[CurrentRegion];
+-    std::set<char> soundThemes;
++    std::set<signed char> soundThemes;
+     for (unsigned long i = 0; i < region->MapNumbers.size(); ++i) {
+         const CGameMap* gameMap = PeekMap(region->MapNumbers[i]).GameMap;
+         long sizeX = gameMap->SizeX;
+         long sizeY = gameMap->SizeY;
+         for (long x = 0; x < sizeX; ++x)
+             for (long y = 0; y < sizeY; ++y)
+-                soundThemes.insert(gameMap->PeekCell(C2DCoordI(x, y))->SoundTheme);
++                soundThemes.insert(gameMap->PeekCell(C2DCoordI(x, y))->GetSoundTheme());
+     }
+-    for (std::set<char>::iterator it = soundThemes.begin(); it != soundThemes.end(); ++it) {
++    for (std::set<signed char>::iterator it = soundThemes.begin(); it != soundThemes.end(); ++it) {
+         CDefPointer<const CSoundThemeDef> def;
+         long index;
+         {

@@ -38,6 +38,8 @@
 00438570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
 00438770	?Update@CScreenMessage@NPlayerGui@@QAEXXZ
 004387f0	?RenderUpdateGuiTimers@CPlayerGui@
+00438990	?GetAbilityButton@CPlayerGui@@QAEJJ@Z
+00438a20	?SetAbilityButton@CPlayerGui@@QAEXJJ@Z
 00438ff0	?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00439070	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00439bb0	?UpdateMoney@CPlayerGui@@AAEXXZ
@@ -67,6 +69,7 @@
 00646580	?Draw@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00646a46	?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z
 00649952	?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+0064ae80	?DrawAbilityButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@JJJM@Z
 00651b04	?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 00652fa4	?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 006ddd30	?OnTrophyUseAction@CTCTrophy@@QAEXAAVCThingCreatureBase@@@Z

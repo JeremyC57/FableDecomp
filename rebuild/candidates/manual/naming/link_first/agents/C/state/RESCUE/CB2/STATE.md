@@ -549,3 +549,25 @@ ED1 lists vs PGUIDEF: all right at HEAD except GetAssignedInputForAction(..,CAct
 17:45 main: 009e1690 joins (48 rows), claimed; wait for A's MAY line before build; README: FableWin+Ego_d separate function, Ego_r not. calltgt.py to CB1. as-at-HEAD cases 004ce550 (STATICS_2), 0043b570 004b3a20 (PGUIDEF_1) = open work or cure without new switch
 18:00 A's line 008ff9c0 on FullDecomp-C c8c9c14799: build _2 now (PGUIDEF_1 stopped at access 0043b570 + newdef PeekGuiDef). Later: 00773c00 SetStockState + callers (main writes claims)
 18:20 calltgt.py homes = kit.tsv,selfnames,leafhomes (main); BYTES DIFFER always cured, 'bytes equal' -> compare references + README. PGUIDEF_1: access follows the PDB (0043b570 ctor protected), PeekGuiDef forceinline emits copy: open. _2 building
+18:50 PGUIDEF_1: unit 00438570 (+00438770 00438990 00438a20 thin), 4 rows helper GetPlayerGuiDef(def), 0043b570 switch FABLE_RETAIL_SINGLETON_PROTECTED_CTOR (claim of header asked); old texts r/PDTRY/old; retrial+README to do. STATICS_2: 009e1690 thin row of 01224140 added
+19:05 _2 build running since 09:27:13 at 12757c954d; PGUIDEF_1 rd.py+e done, open: claim CTBase header, hdreqd, trial tfin, ktest, go; STATICS_2 48 rows drafted, waits MAY line
+19:15 main: CTBaseSingletonNoDefaultAlloc.h claimed 65e76b8c2f; note files in header comment (FableWin+Ego_d IAE name), 0043cb60 open work; then PGUIDEF_1 full trial 83 + calltgt
+19:30 MAY line 009e1690 on head (3084148d7c): STATICS_2 may build after _2; README quote obj numbers 165-169; _5 LANDED e059c78014
+19:45 STATICS_2 queued (48 rows, tests 48/48, trial 45+3 thin)
+20:05 _2 built 73 rows, tests 73/73, PRE6 STOP tracker: 0095ede0 + 013bb768 unpredicted (hand row); asked main a) EXPECTED line b) delete stale binding of 0122a460. PGUIDEF test 00438570 needs GetLength
+20:30 main yes a)+b); measure 013bb768 move after delete, declare exactly it (worse -> take b out); README both deletions + reloc_audit line of 0122a460 if not renewed
+21:00 STATICS_2 requeued (review.ok); _2 pre6: tracker OK, stops 6 (0095ede0 no object) + 7b link.log
+21:35 _2 PRE6 OK 09:58:32 (handobj.py makes the hand row's objects); shaseq 73 running; STATICS_2 GO STOP pairbind
+22:10 STATICS_2 pairbind stop: set<signed char> rows 004fe7f0 00514b50 00513880 00510da0 (+00512aa0 00514620 005159e0) asked main; trial in r/SCTRY; pairbind.py.new (ADDEND) not installed, asked. PGUIDEF next build
+22:20 main: 7 rows join STATICS_2 (55), B draft B_BANKTREES_1, 0050df80 look; pairbind.py installed; PGUIDEF build ok; _2 sha a6bcbe736c, open marks to fix
+23:00 STATICS_2 now 56 rows (+0050df80), trial 53+3 thin, rd.py updated (r/SCTRY/join.py, bak there); ktest next, then GO. _2 shaseq rerun
+23:20 _2 sha a6bcbe736c sent, WAIT yes for gate; PGUIDEF GO STOP sd7 00645099 DrawButton v 0064ae80 00651b04
+23:50 main: _2 accepted, gate started; STATICS_2 0050df80 claimed; PGUIDEF: report DrawButton BEFORE widening (trial r/DBTRY); new check specgap.py (CB1/t) before a build
+10:13:33 STATICS_2 go stopped by me (in.txt one line -> copychk read 1 row); fixed, copychk 182 eq NEW 0; requeue
+00:20 DrawButton finding sent (unit u4.cpp in r/DBTRY all EQ; +0064ae80 = 84 rows) WAIT yes; copychk READ ALL check; specgap.sh
+00:35 r/DBTRY/s2.cpp = best unit (shared header+GFToScreen) all EQ; told main, wait claim 0064ae80
+00:50 main: unit yes, 84 rows, 0064ae80 claimed; order 645099 64ae80 651b04; try GetPlayer() once in DrawAbilityButton; guards rows read in calltgt/clash/access; check _5 in.txt
+01:20 PGUIDEF unit installed (o4, refs, 84 rows), chk.sh running (r/DBTRY); rd.py to update
+10:21:19 _2 gate PASSED 661777b680
+10:22:01 _2 being stored (do not touch folder); PGUIDEF: list of 9 copies with used/home-first columns to main before build; fallback rows 00645099/0064ae80 as HEAD
+10:23:33 _2 stored 3043140c50. DBTRY/b2.cpp = unit with switches ERASE_RANGE_OUTOFLINE, BITSET_TEST_SPEED_BODY, CONST_LOWERBOUND_SPEED_OWNER_PASS27 + speed region round CUserProfileManager.h, CEnginePrimitiveHandle.h: 3 bodies EQ, only 004118c0 and 0043cac0 differ (both unused); list to main

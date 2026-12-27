@@ -20,6 +20,9 @@ template <> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString& na
     ++g_load; if (&name != g_name || out != &CPlayerGui::PGuiDef || g_dtor != 0) g_load += 100;
     out->PDef = &g_def; return true;
 }
+// The row's file also holds 0x00438770, which calls this one; it is not reached from here.
+class CWideString { public: long GetLength() const; };
+long CWideString::GetLength() const { return 0; }
 int main()
 {
     const CPlayerGuiDef& d = CPlayerGui::PeekGuiDef();

@@ -1,0 +1,8 @@
+address	field	old	new
+004b8920	Module	std::list<T_0x8_004b8920>	std::_List_base<CIntelligentPointer<CThing>>
+004db72d	Module	_global	std::_List_base<std::pair<CIntelligentPointer<CThing>, long>>
+004dbb6d	Module	_global	std::_Rb_tree_base<std::pair<unsigned __int64 const, CGroupMemberData>>
+004dd487	Module	_global	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>>
+004e2763	Module	CEngineInternalPrimitiveMeshBase_004e2763	CTCDHeroSuit
+004e4082	Module	_global	std::map<unsigned __int64, CGroupMemberData>
+00512870	Module	std::list<T_0x8_00512870>	std::_List_base<CIntelligentPointer<CThingAICreature>>
