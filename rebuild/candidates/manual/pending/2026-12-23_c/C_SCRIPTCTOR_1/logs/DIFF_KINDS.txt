@@ -1,0 +1,1742 @@
+# C_SCRIPTCTOR_1: every changed line against 90bb69a936: 61 source files, 2855 lines. X is the class the row declares.
+# lines	files	pattern
+202	54	- };
+113	49	- public:
+110	32	- (empty line)
+96	54	- }
+58	52	- namespace NScript {
+43	43	- class CScriptDataBase;
+37	23	+ (empty line)
+36	36	- class CGameScriptInterfaceBase;
+36	22	- {
+27	26	- virtual ~X(); // ...
+26	12	- virtual void v00();
+25	21	- #define FABLE_RETAIL_NSCRIPT
+24	24	+ #define FABLE_RETAIL_CCHARSTRING
+24	24	+ #include "stlport/fable_containers.h"
+23	23	+ #include "fable_string.h"
+21	21	- class CQ_SunnyvaleMasterData;
+18	18	+ #define FABLE_RETAIL_NSCRIPT
+14	14	+ #include "engine/C3DVector.h"
+14	8	- virtual ~X();
+12	12	- #include "engine/CBaseClass.h" // ...
+11	11	+ #include "engine/CCountedPointer.h"
+11	11	- #include "engine/CCountedPointer.h"
+10	10	+ #define FABLE_RETAIL_BASE_OBJECT
+10	10	+ #include "engine/CEntityScriptBase.h"
+10	10	+ #include "engine/CScriptThing.h"
+10	10	+ #include "stlport/fable_map.h"
+9	9	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+9	9	+ {
+9	9	- #include "engine/CScriptThing.h"
+8	8	+ #include "engine/CGameScriptInterface.h"
+8	8	- #include "engine/CLevelScriptBase.h"
+8	8	- #include "engine/CTimer.h"
+8	8	- namespace std {
+8	7	- public: // ...
+6	6	- #include "engine/CGameScriptInterface.h"
+6	5	- } // ...
+5	5	+ }
+5	5	- class CCPPointerInfo;
+5	5	- private:
+5	5	- virtual void Init();
+5	5	- virtual void Main();
+4	4	+ #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+4	4	+ #include "engine/CV_BodyGuardScript.h"
+4	4	- #define FABLE_RETAIL_BASE_OBJECT
+4	4	- #include "engine/CScriptBase.h"
+4	4	- #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+4	4	- class CWideString;
+3	3	+ #define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
+3	3	- #define FABLE_RETAIL_CCHARSTRING
+3	3	- #include "fable_string.h"
+3	3	- class CCharStringData;
+3	3	- virtual void RegisterMain();
+2	2	+ #define FABLE_RETAIL_CUTSCENE_ACTOR_CLEAR_SIZE_PASS31
+2	2	+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+2	2	+ #include "../src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_CDarkwoodTrader_00e01670.cpp"
+2	2	+ #include "../src/compiled/00/ee/NScriptCVTourGuideScript_CVTourGuideScript_00ee41f0.cpp"
+2	2	+ #include "engine/fable_script_cutscene.h"
+2	2	- #define FABLE_RETAIL_CLEVELSCRIPTBASE
+2	2	- #define FABLE_RETAIL_CLEVELSCRIPTBASE // ...
+2	2	- #include "engine/CBaseClass.h"
+2	2	- #include "engine/CEntityScriptBase.h"
+2	2	- class CGameScriptInterface;
+2	2	- class CScriptThing;
+2	2	- virtual CScriptBase* GetParentScript() const;
+2	2	- virtual void OnPersist(CPersistContext&);
+2	2	- virtual void OnPredicateFail();
+1	1	+ #define FABLE_RETAIL_CGAMEFLOWSCRIPT_CTOR
+1	1	+ #define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_ALLOC_INCLASS
+1	1	+ #define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_VIRTUALS
+1	1	+ #define FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CTOR
+1	1	+ #define FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_ALLOC_INCLASS
+1	1	+ #define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT
+1	1	+ #define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
+1	1	+ #define FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_ALLOC_DECLS
+1	1	+ #define FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_VIRTUALS
+1	1	+ #define FABLE_RETAIL_CQ_OAKVALEBANDITRAIDSCRIPT_CTOR
+1	1	+ #define FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
+1	1	+ #define FABLE_RETAIL_CQ_SECRETPASSAGESCRIPT_UNDEADTRIGGER
+1	1	+ #define FABLE_RETAIL_CQ_TRADERESCORTSCRIPT_DARKWOODTRADER_CTOR
+1	1	+ #define FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CTOR
+1	1	+ #define FABLE_RETAIL_CTB_BARD_DECLS
+1	1	+ #define FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_VIRTUALS
+1	1	+ #define FABLE_RETAIL_CV_BODYGUARDSCRIPT_CBODYGUARD_MAIN
+1	1	+ #define FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSMEMBER_ALLOC_INCLASS
+1	1	+ #define FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTSHERIFFGUARD_CTOR
+1	1	+ #define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT
+1	1	+ #define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT_CTB_BARD_ALLOC_INCLASS
+1	1	+ #define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT_MEMBERS
+1	1	+ #define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_CTOR
+1	1	+ #define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_VIRTUALS
+1	1	+ #define FABLE_RETAIL_SCYTHE_INFO_PASS30
+1	1	+ #define FABLE_RETAIL_STLP_MAP
+1	1	+ #include "../src/compiled/00/ce/NScriptCGameflowScript_CGameflowScript_00ce6cb0.cpp"
+1	1	+ #include "../src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf88c0.cpp"
+1	1	+ #include "../src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp"
+1	1	+ #include "../src/compiled/00/cf/NScriptCQAwakeningTheOracleScript_CQAwakeningTheOracleScript_00cfad30.cpp"
+1	1	+ #include "../src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d34470.cpp"
+1	1	+ #include "../src/compiled/00/d6/NScriptCQHangingTreeGoodScript_CQHangingTreeGoodScript_00d6ef20.cpp"
+1	1	+ #include "../src/compiled/00/d9/NScriptCQMinionCampScript_CQMinionCampScript_00d9e210.cpp"
+1	1	+ #include "../src/compiled/00/da/NScriptCQNewOakValeIntroScript_CQ_NewOakValeIntroScript_00daac00.cpp"
+1	1	+ #include "../src/compiled/00/db/NScriptCQOakValeBanditRaidScript_CQ_OakValeBanditRaidScript_00dbf190.cpp"
+1	1	+ #include "../src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_CSecretPassageSkeleton_00dc3df0.cpp"
+1	1	+ #include "../src/compiled/00/de/NScriptCQRansomVictimScript_CQRansomVictimScript_00de0320.cpp"
+1	1	+ #include "../src/compiled/00/e0/NScriptCQUndeadRisingScript_CQ_UndeadRisingScript_00e0afe0.cpp"
+1	1	+ #include "../src/compiled/00/e1/NScriptCQWizardBattleScript_CQ_WizardBattleScript_00e1a800.cpp"
+1	1	+ #include "../src/compiled/00/e2/NScriptCQSScytheInfoScript_CQS_ScytheInfoScript_00e299f0.cpp"
+1	1	+ #include "../src/compiled/00/e3/NScriptCVBordelloScript_CVBordelloScript_00e398f0.cpp"
+1	1	+ #include "../src/compiled/00/e4/NScriptCVBanditCampPathScript_CV_BanditCampPathScript_00e46bd0.cpp"
+1	1	+ #include "../src/compiled/00/e5/NScriptCVBodyGuardScript_CVBodyGuardScript_00e5d140.cpp"
+1	1	+ #include "../src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp"
+1	1	+ #include "../src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp"
+1	1	+ #include "../src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e755f0.cpp"
+1	1	+ #include "../src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_CFisticuffsMember_00e83920.cpp"
+1	1	+ #include "../src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp"
+1	1	+ #include "../src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp"
+1	1	+ #include "../src/compiled/00/ed/NScriptCVSwordInTheStoneScript_CVSwordInTheStoneScript_00ed4aa0.cpp"
+1	1	+ #include "../src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_CTBBard_00ed7d50.cpp"
+1	1	+ #include "../src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00ed76e0.cpp"
+1	1	+ #include "../src/compiled/00/ed/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00edeba0.cpp"
+1	1	+ #include "../src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_CCSOakValeRevisitedScript_00ee8100.cpp"
+1	1	+ #include "engine/CGameflowScript.h"
+1	1	+ #include "engine/CPersonalScript_GlobalThingsScript.h"
+1	1	+ #include "engine/CQS_ScytheInfoScript.h"
+1	1	+ #include "engine/CQ_AwakeningTheOracleScript.h"
+1	1	+ #include "engine/CQ_EndGameFocalSitesScript.h"
+1	1	+ #include "engine/CQ_HangingTreeGoodScript.h"
+1	1	+ #include "engine/CQ_HeroSoulsGuildmasterScript.h"
+1	1	+ #include "engine/CQ_OakValeBanditRaidScript.h"
+1	1	+ #include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+1	1	+ #include "engine/CQ_TraderEscortScript.h"
+1	1	+ #include "engine/CQ_UndeadRisingScript.h"
+1	1	+ #include "engine/CTimer.h"
+1	1	+ #include "engine/CV_FisticuffsClubScript.h"
+1	1	+ #include "engine/CV_MurderTwistFinalScript.h"
+1	1	+ #include "engine/CV_TalentlessBardScript.h"
+1	1	+ #include "engine/CV_TourGuideScript.h"
+1	1	+ #include "engine/CV_TravellingHeroesScript.h"
+1	1	+ #include "engine/NScript_CQ_SecretPassageScript.h"
+1	1	+ #include "engine/NScript_CV_TalentlessBardScript.h"
+1	1	- #define FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
+1	1	- #define FABLE_RETAIL_CQ_TRADERESCORTSCRIPT_DARKWOODTRADER_CTOR
+1	1	- #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+1	1	- #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
+1	1	- #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+1	1	- #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+1	1	- #define FABLE_RETAIL_STLP_MAP
+1	1	- #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY // ...
+1	1	- #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY // ...
+1	1	- #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+1	1	- #define FABLE_SLOT_FIRST 1
+1	1	- #define FABLE_SLOT_LAST 78
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CArray.h"
+1	1	- #include "engine/CBaseObject.h" // ...
+1	1	- #include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+1	1	- #include "engine/CQ_TraderEscortScript.h"
+1	1	- #include "engine/CScriptGameResourceObjectBase.h"
+1	1	- #include "engine/CScriptThingSlots.h"
+1	1	- #include "engine/fable_slot_types.h"
+1	1	- #include "stlport/fable_containers.h"
+1	1	- #include "stlport/fable_map.h"
+1	1	- class CBodyGuard;
+1	1	- class CCharString;
+1	1	- class CDarkwoodTrader; // ...
+1	1	- class CEndGameBarrier; // ...
+1	1	- class CFisticuffsMember;
+1	1	- class CMurderTwistSheriffGuard; // ...
+1	1	- class CPermanentBarrier; // ...
+1	1	- class CSP_UndeadTrigger; // ...
+1	1	- class CSecretPassageSkeleton;
+1	1	- class CTB_Bard;
+1	1	- class CTH_SnowTroll; // ...
+1	1	- protected:
+1	1	- struct CGameScriptInterface_Calls;
+1	1	- struct CScriptThingImpl;
+1	1	- virtual long NewTimer(); // ...
+1	1	- virtual void Init(); // ...
+1	1	- virtual void Main(); // ...
+1	1	- virtual void OnPersist(CPersistContext& context);
+1	1	- virtual void RegisterMain(); // ...
+1	1	- virtual void v000();
+1	1	- virtual void v001();
+1	1	- virtual void v002();
+1	1	- virtual void v003();
+1	1	- virtual void v004();
+1	1	- virtual void v005();
+1	1	- virtual void v006();
+1	1	- virtual void v007();
+1	1	- virtual void v008();
+1	1	- virtual void v009();
+1	1	- virtual void v010();
+1	1	- virtual void v011();
+1	1	- virtual void v012();
+1	1	- virtual void v013();
+1	1	- virtual void v014();
+1	1	- virtual void v015();
+1	1	- virtual void v016();
+1	1	- virtual void v017();
+1	1	- virtual void v018();
+1	1	- virtual void v019();
+1	1	- virtual void v020();
+1	1	- virtual void v021();
+1	1	- virtual void v022();
+1	1	- virtual void v023();
+1	1	- virtual void v024();
+1	1	- virtual void v025();
+1	1	- virtual void v026();
+1	1	- virtual void v027();
+1	1	- virtual void v028();
+1	1	- virtual void v029();
+1	1	- virtual void v030();
+1	1	- virtual void v031();
+1	1	- virtual void v032();
+1	1	- virtual void v033();
+1	1	- virtual void v034();
+1	1	- virtual void v035();
+1	1	- virtual void v036();
+1	1	- virtual void v037();
+1	1	- virtual void v038();
+1	1	- virtual void v039();
+1	1	- virtual void v040();
+1	1	- virtual void v041();
+1	1	- virtual void v042();
+1	1	- virtual void v043();
+1	1	- virtual void v044();
+1	1	- virtual void v045();
+1	1	- virtual void v046();
+1	1	- virtual void v047();
+1	1	- virtual void v048();
+1	1	- virtual void v049();
+1	1	- virtual void v050();
+1	1	- virtual void v051();
+1	1	- virtual void v052();
+1	1	- virtual void v053();
+1	1	- virtual void v054();
+1	1	- virtual void v055();
+1	1	- virtual void v056();
+1	1	- virtual void v057();
+1	1	- virtual void v058();
+1	1	- virtual void v059();
+1	1	- virtual void v060();
+1	1	- virtual void v061();
+1	1	- virtual void v062();
+1	1	- virtual void v063();
+1	1	- virtual void v064();
+1	1	- virtual void v065();
+1	1	- virtual void v066();
+1	1	- virtual void v067();
+1	1	- virtual void v068();
+1	1	- virtual void v069();
+1	1	- virtual void v070();
+1	1	- virtual void v071();
+1	1	- virtual void v072();
+1	1	- virtual void v073();
+1	1	- virtual void v074();
+1	1	- virtual void v075();
+1	1	- virtual void v076();
+1	1	- virtual void v077();
+1	1	- virtual void v078();
+1	1	- virtual void v079();
+1	1	- virtual void v080();
+1	1	- virtual void v081();
+1	1	- virtual void v082();
+1	1	- virtual void v083();
+1	1	- virtual void v084();
+1	1	- virtual void v085();
+1	1	- virtual void v086();
+1	1	- virtual ~X() { } // ...
+
+# lines that fit no pattern, in full: 1470
+00cd4490	- // Leaf: ??0CCounter
+00cd4490	+ // Leaf: ??0CCounter@@QAE@XZ
+00cd4490	+ #include <new>
+00cd4490	-     CCounter();
+00cd4490	+     CCounter() : RelevantWorldFrame(pDSTGame->GetWorldFrame()) { }   // inline in retail: the script constructors that hold a counter expand it (0x00E5D140)
+00cd4490	- CCounter::CCounter()
+00cd4490	-     : RelevantWorldFrame(pDSTGame->GetWorldFrame())
+00cd4490	+ namespace {
+00cd4490	+ // Refers to the constructor without expanding it, so that this object has its copy (as the row 0x00CD4450 for CTimer)
+00cd4490	+ #pragma inline_depth(0)
+00cd4490	+ void ReferenceCounterCtor(void* where)
+00cd4490	+     new (where) CCounter;
+00cd4490	+ #pragma inline_depth()
+00cdfeb0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00cdfeb0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00cdfeb0	- inline CScriptThing::~CScriptThing() { }
+00cdfeb0	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00cdfeb0	- class CPersonalScript_GlobalThingsScript {
+00cdfeb0	-     unsigned char _pad00[0x40];
+00cdfeb0	-     void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
+00cdfeb0	- using NScript::CPersonalScript_GlobalThingsScript;
+00cdfeb0	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00cdfeb0	-     void*        Game;                        // +0x04
+00cdfeb0	-     CScriptThing Me;                          // +0x08
+00cdfeb0	-     CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
+00cdfeb0	- class CPersonalScript_GlobalThingsScript::CEndGameBarrier : public CEntityScriptBase {   // vtable 0x012C3434
+00cdfeb0	-     CPersonalScript_GlobalThingsScript* ParentClass;                // +0x14 CPersonalScript_GlobalThingsScript*
+00cdfeb0	-     void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
+00cdfeb0	-     CScriptThing  ForceField1;                      // +0x1c
+00cdfeb0	-     CScriptThing  ForceField2;                      // +0x28
+00cdfeb0	-     CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00cdfeb0	+ NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00cdfeb0	+     : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+00cdfeb0	+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00cdfeb0	- NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00cdfeb0	-     : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent))
+00cdfeb0	-     PMasterData = ((void*)data);
+00ce6cb0	- class CScriptBase { public:
+00ce6cb0	-     CScriptBase();                              // 0x00CB8110
+00ce6cb0	- struct __declspec(novtable) CScriptOwnedBase : CScriptBase {   // abstract intermediate base: stores no vtable of its own
+00ce6cb0	-     unsigned char _scriptBody[0x3c];            // +0x04 CScriptBase members, untouched here
+00ce6cb0	-     long m_argument;                            // +0x40 (second argument)
+00ce6cb0	-     CScriptBase* m_pOwner;                      // +0x44 (first argument)
+00ce6cb0	-     CScriptOwnedBase(CScriptBase* pOwner, long argument) : CScriptBase(), m_argument(argument), m_pOwner(pOwner) { }
+00ce6cb0	- struct SScriptState {                           // embedded block: six zeroed dwords at +4c
+00ce6cb0	-     long m_stage;
+00ce6cb0	-     long m_frame;
+00ce6cb0	-     long m_counter;
+00ce6cb0	-     void* m_pThingA;
+00ce6cb0	-     void* m_pThingB;
+00ce6cb0	-     void* m_pThingC;
+00ce6cb0	-     SScriptState() : m_stage(0), m_frame(0), m_counter(0), m_pThingA(0), m_pThingB(0), m_pThingC(0) { }
+00ce6cb0	- class CGameflowScript : public CScriptOwnedBase {
+00ce6cb0	-     unsigned char _pad[4];                     // +0x48 (uninitialised here)
+00ce6cb0	-     SScriptState m_state;                       // +4c
+00ce6cb0	-     CGameflowScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00ce6cb0	- using NScript::CGameflowScript;
+00ce6cb0	-     : CScriptOwnedBase((CScriptBase*)data, (long)&game)
+00ce6cb0	-     , m_state()
+00ce6cb0	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00ce6cb0	+ CScriptBase* FABLE_FASTCALL NScript::CGameflowScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00ce6cb0	+     return new CGameflowScript(data, game);
+00cef950	- // NScript::CGameflowScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- script factory of the "Gameflow" quest: `new CGameflowScript(data, game)` with the constructor inlined
+00cef950	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CEF950, 77 bytes, static __fastcall (data in ecx, game in edx), plain
+00cef950	- //   `ret`. It is the pAllocFunc of the "Gameflow" CScriptInfo record (section "S_GF") stored by 0x00CD55AA; the quest
+00cef950	- //   registry names it NScript::CGameflowScript::Alloc.
+00cef950	- // Callees: scalar operator new @ 0x00BFEA1A (0x64 bytes), CScriptBase::CScriptBase() @ 0x00CB8110. Vtable 0x012C3FA4.
+00cef950	- // Inline constructor: CLevelScriptBase<T> (PDB: CScriptBase + { Game; MasterScriptData; }, a novtable intermediate base)
+00cef950	- //   stores Game +0x40 and the data +0x44 before the class's own vtable store, then the two empty STLport vectors
+00cef950	- //   SavedScriptNames (+0x4C) and SavedCardDefNames (+0x58). CoreQuestWaiting (+0x48) stays uninitialised.
+00cef950	- // Layout: Ego_r.pdb NScript::CGameflowScript (128 bytes) with the retail 0x40-byte script base and 12-byte STLport
+00cef950	- //   vectors (PDB 16): retail sizeof 0x64 (`push 64h`).
+00cef950	- // Shape: speed TU (no pragma); the landed CQ_HeroSoulsArenaScript::Alloc (0x00D80BA0) model. With six zero stores VC
+00cef950	- //   keeps 0 in edi and tests the `new` result with `cmp esi,edi`.
+00cef950	- class CScriptBase { public:                                    // 0x40 bytes, the quest-script root
+00cef950	-     unsigned char _body[0x3c];                          // +0x04..+0x3f
+00cef950	-     CScriptBase();                                      // 0x00CB8110
+00cef950	- template <class TData>
+00cef950	- struct __declspec(novtable) CLevelScriptBase : CScriptBase {
+00cef950	-     CGameScriptInterfaceBase* Game;                     // +0x40
+00cef950	-     TData*                    MasterScriptData;         // +0x44
+00cef950	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+00cef950	- template <class T> struct allocator {                  // STLport allocator<T>: empty
+00cef950	-     allocator() { }
+00cef950	- template <class T> struct _STLP_alloc_proxy : allocator<T> {
+00cef950	-     T* _M_data;
+00cef950	-     _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+00cef950	- template <class T> struct _Vector_base {
+00cef950	-     T*                    _M_start;
+00cef950	-     T*                    _M_finish;
+00cef950	-     _STLP_alloc_proxy<T>  _M_end_of_storage;
+00cef950	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+00cef950	- template <class T> struct vector : _Vector_base<T> {   // STLport vector<T>, 12 bytes in retail
+00cef950	-     vector() : _Vector_base<T>(allocator<T>()) { }
+00cef950	- class CGameflowScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00cef950	-     unsigned long CoreQuestWaiting;                     // +0x48
+00cef950	-     vector<CCharString> SavedScriptNames;               // +0x4c
+00cef950	-     vector<CCharString> SavedCardDefNames;              // +0x58
+00cef950	-     CGameflowScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+00cef950	-     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00cef950	- CScriptBase* __fastcall CGameflowScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00cef950	-     return new CGameflowScript(data, game);
+00cf91f0	- // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00cf91f0	- //   calling CLandscapeBackgroundPatch_dtor_00cf9210; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00cf91f0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00cf91f0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00CF88C0 emits both and is included with no code of its own.
+00cf91f0	- class CLadyGreyWifeManagerScript {
+00cf91f0	-     CLadyGreyWifeManagerScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CLadyGreyWifeManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00cf91f0	- // TU emitter: the PDB constructor (??0CLadyGreyWifeManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00cf91f0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00cf91f0	- NScript::CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00cfac20	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00cfac20	- //   calling CLandscapeBackgroundPatch_dtor_00cfac40; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00cfac20	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00cfac20	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00CFA660 emits both and is included with no code of its own.
+00cfac20	- class CQ_ArenaScript {
+00cfac20	-     CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00cfac20	- // TU emitter: the PDB constructor (??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00cfac20	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00cfac20	- NScript::CQ_ArenaScript::CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00cfad30	- extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+00cfad30	- class CCharString {                                         // 4 bytes
+00cfad30	-     void* PStringData;
+00cfad30	- class CScriptGameResourceObjectScriptedThingBase {          // 0x10 bytes, vtable 0x0127094C
+00cfad30	-     void* PIntelligentPointer;
+00cfad30	-     void* PImplementation;
+00cfad30	-     void* PImplementationInfo;
+00cfad30	- template <class T> class allocator {
+00cfad30	-     allocator() { }
+00cfad30	-     template <class U> allocator(const allocator<U>&) { }
+00cfad30	-     T* allocate(unsigned int n) { return (T*)malloc(n * sizeof(T)); }
+00cfad30	- template <class T> class less {
+00cfad30	-     bool operator()(const T& a, const T& b) const;
+00cfad30	- template <class V, class Tp, class A> class _STLP_alloc_proxy : public A {
+00cfad30	-     V _M_data;
+00cfad30	-     _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
+00cfad30	- struct _Rb_tree_node_base {
+00cfad30	-     bool                _M_color;                           // +0x00
+00cfad30	-     _Rb_tree_node_base* _M_parent;                          // +0x04
+00cfad30	-     _Rb_tree_node_base* _M_left;                            // +0x08
+00cfad30	-     _Rb_tree_node_base* _M_right;                           // +0x0C
+00cfad30	- template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+00cfad30	-     V _M_value_field;                                       // +0x10
+00cfad30	- template <class V, class A> class _Rb_tree_base {
+00cfad30	-     typedef _Rb_tree_node<V> _Node;
+00cfad30	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+00cfad30	-     _Rb_tree_base(const A& a) : _M_header(allocator<_Node>(a), (_Node*)0)
+00cfad30	-         _M_header._M_data = _M_header.allocate(1);
+00cfad30	- template <class K, class V, class KeyOfValue, class Compare, class A> class _Rb_tree : public _Rb_tree_base<V, A> {
+00cfad30	-     unsigned int _M_node_count;
+00cfad30	-     Compare      _M_key_compare;
+00cfad30	-     _Rb_tree(const Compare& comp, const A& a) : _Rb_tree_base<V, A>(a), _M_node_count(0), _M_key_compare(comp)
+00cfad30	-         _M_empty_initialize();
+00cfad30	-     void _M_empty_initialize()
+00cfad30	-         this->_M_header._M_data->_M_color = false;          // red
+00cfad30	-         this->_M_header._M_data->_M_parent = 0;
+00cfad30	-         this->_M_header._M_data->_M_left = this->_M_header._M_data;
+00cfad30	-         this->_M_header._M_data->_M_right = this->_M_header._M_data;
+00cfad30	- template <class T1, class T2> class pair {
+00cfad30	-     T1 first;
+00cfad30	-     T2 second;
+00cfad30	- template <class P> struct _Select1st { };
+00cfad30	- template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
+00cfad30	-     typedef pair<const K, T> value_type;
+00cfad30	-     typedef _Rb_tree<K, value_type, _Select1st<value_type>, C, A> _Rep_type;
+00cfad30	-     _Rep_type _M_t;
+00cfad30	-     map() : _M_t(C(), A()) { }
+00cfad30	- template <class T> class _Vector_base {
+00cfad30	-     T*                                       _M_start;          // +0
+00cfad30	-     T*                                       _M_finish;         // +4
+00cfad30	-     _STLP_alloc_proxy<T*, T, allocator<T> >  _M_end_of_storage; // +8
+00cfad30	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+00cfad30	- template <class T> class vector : public _Vector_base<T> {
+00cfad30	-     vector() : _Vector_base<T>(allocator<T>()) { }
+00cfad30	- class CScriptBase { public:                                        // 0x40 bytes, the quest-script root
+00cfad30	-     unsigned char _body[0x3c];                              // +0x04..+0x3f
+00cfad30	-     CScriptBase();                                          // 0x00CB8110
+00cfad30	- template <class TData>
+00cfad30	- struct __declspec(novtable) CLevelScriptBase : CScriptBase {
+00cfad30	-     CGameScriptInterfaceBase* Game;                         // +0x40
+00cfad30	-     TData*                    MasterScriptData;             // +0x44
+00cfad30	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+00cfad30	- class CQ_AwakeningTheOracleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00cfad30	-     bool MissionSucceeded;                                  // +0x48
+00cfad30	-     bool PlayedOpeningCS;
+00cfad30	-     bool PlayedLostBayCS;
+00cfad30	-     bool PlayedNecroCS;
+00cfad30	-     long TabletsCollected;                                  // +0x4c
+00cfad30	-     bool SpawnedFinalSpotsStuff;                            // +0x50
+00cfad30	-     long PositionTaken;                                     // +0x54
+00cfad30	-     bool GivenDiggingSpotsRewards;                          // +0x58
+00cfad30	-     long GraveNumbersGivenOut;                              // +0x5c
+00cfad30	-     long FinalSummonersAlive;                               // +0x60
+00cfad30	-     bool DisplayedBadTabletMessage;                         // +0x64
+00cfad30	-     bool PlayedOpeningNecroCS;
+00cfad30	-     long TotalSpawnedCreaturesAlive;                        // +0x68
+00cfad30	-     bool AutosavedInNW3;                                    // +0x6c
+00cfad30	-     bool GotY;
+00cfad30	-     bool GotM;
+00cfad30	-     bool GotC;
+00cfad30	-     bool GotA;                                              // +0x70
+00cfad30	-     std::vector<CScriptThing> DiggingPoints;               // +0x74
+00cfad30	-     std::map<CCharString, CCharString> cs_args;            // +0x80
+00cfad30	-     std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cs_chars;   // +0x8c
+00cfad30	-     CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00cfad30	- CQ_AwakeningTheOracleScript::CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00cfad30	+ NScript::CQ_AwakeningTheOracleScript::CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00d005e0	- // Shape: the members in reverse order through the STLport 4.6 inline bodies (~_Rb_tree = clear() + ~_Rb_tree_base freeing the
+00d005e0	- //   header; ~vector = _Destroy range + ~_Vector_base). The class's ctor (retail 0x00CFAD30) is defined so the TU emits the
+00d005e0	- //   vtable, ??_G and this implicit ??1, as retail's TU does.
+00d005e0	- // Header debt: engine/CLevelScriptBase.h declares `virtual ~CLevelScriptBase();` -- with it the derived implicit dtor tail-jumps
+00d005e0	- //   to ??1CLevelScriptBase<T> (0x00CDD1xx) and a `{}` body adds its vtable store (191 v 185); retail's is compiler-generated, so
+00d005e0	- //   CLevelScriptBase<T> is the header's model without that declaration. CCharString has no header (the landed one-member model).
+00d005e0	- extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+00d005e0	- extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+00d005e0	- // CLevelScriptBase<T>: engine/CLevelScriptBase.h less its `virtual ~CLevelScriptBase();` declaration (retail's dtor is the
+00d005e0	- // compiler-generated one; see the header comment above).
+00d005e0	- template <class T> class CLevelScriptBase : public CScriptBase {
+00d005e0	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : Game(&game), MasterScriptData((T*)data) {}
+00d005e0	-     T* GetMasterData();
+00d005e0	-     CGameScriptInterfaceBase* Game;                                      // +0x40
+00d005e0	-     T*                        MasterScriptData;                          // +0x44
+00d005e0	- class CCharString {
+00d005e0	-     void* PStringData;                                                   // +0x00
+00d005e0	-     CCharString();                                                       // 0x0099E4B0
+00d005e0	-     ~CCharString();                                                      // 0x0099EAE0
+00d005e0	+ // TU: the compiler writes this function in the file of 0x00CFAD30, which is included with no code of its own.
+00d005e0	- template <class _Tp> class allocator {
+00d005e0	-     allocator() { }
+00d005e0	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00d005e0	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00d005e0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00d005e0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00d005e0	-     _Value _M_data;
+00d005e0	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00d005e0	- template <class _T1, class _T2> struct pair {
+00d005e0	-     typedef _T1 first_type;
+00d005e0	-     _T1 first;
+00d005e0	-     _T2 second;
+00d005e0	- template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; } };
+00d005e0	- template <class _Pair> struct _Select1st { const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; } };
+00d005e0	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00d005e0	- template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+00d005e0	-     for (; __first != __last; ++__first) _Destroy(&*__first);
+00d005e0	- // ---- vector (stl/_vector.h)
+00d005e0	- template <class _Tp, class _Alloc> class _Vector_base {
+00d005e0	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00d005e0	-     ~_Vector_base()
+00d005e0	-         if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+00d005e0	-     _Tp* _M_start;
+00d005e0	-     _Tp* _M_finish;
+00d005e0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00d005e0	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00d005e0	-     typedef _Alloc allocator_type;
+00d005e0	-     explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00d005e0	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+00d005e0	- // ---- tree (stl/_tree.h)
+00d005e0	- struct _Rb_tree_node_base {
+00d005e0	-     typedef bool _Color_type;
+00d005e0	-     typedef _Rb_tree_node_base* _Base_ptr;
+00d005e0	-     _Color_type _M_color;
+00d005e0	-     _Base_ptr   _M_parent;
+00d005e0	-     _Base_ptr   _M_left;
+00d005e0	-     _Base_ptr   _M_right;
+00d005e0	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+00d005e0	-     _Value _M_value_field;
+00d005e0	- template <class _Tp, class _Alloc> struct _Rb_tree_base {
+00d005e0	-     typedef _Rb_tree_node<_Tp> _Node;
+00d005e0	-     typedef _Alloc allocator_type;
+00d005e0	-     _Rb_tree_base(const allocator_type& __a) : _M_header(allocator<_Node>(), (_Rb_tree_node_base*)0)
+00d005e0	-         _M_header._M_data = _M_header.allocate(1);
+00d005e0	-     ~_Rb_tree_base() { _M_header.deallocate((_Node*)_M_header._M_data, 1); }
+00d005e0	-     _STLP_alloc_proxy<_Rb_tree_node_base*, _Node, allocator<_Node> > _M_header;
+00d005e0	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+00d005e0	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+00d005e0	-     typedef _Rb_tree_base<_Value, _Alloc> _Base;
+00d005e0	-     typedef _Rb_tree_node_base* _Base_ptr;
+00d005e0	-     typedef _Rb_tree_node<_Value>* _Link_type;
+00d005e0	-     typedef _Alloc allocator_type;
+00d005e0	-     unsigned int _M_node_count;
+00d005e0	-     _Compare _M_key_compare;
+00d005e0	-     _Base_ptr& _M_root() const { return (_Base_ptr&)this->_M_header._M_data->_M_parent; }
+00d005e0	-     _Base_ptr& _M_leftmost() const { return (_Base_ptr&)this->_M_header._M_data->_M_left; }
+00d005e0	-     _Base_ptr& _M_rightmost() const { return (_Base_ptr&)this->_M_header._M_data->_M_right; }
+00d005e0	-     void _M_erase(_Link_type __x);
+00d005e0	-     void _M_empty_initialize()
+00d005e0	-         this->_M_header._M_data->_M_color = false;   // _S_rb_tree_red
+00d005e0	-         _M_root() = 0;
+00d005e0	-         _M_leftmost() = this->_M_header._M_data;
+00d005e0	-         _M_rightmost() = this->_M_header._M_data;
+00d005e0	-     _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(_Compare())
+00d005e0	-         _M_empty_initialize();
+00d005e0	-     ~_Rb_tree() { clear(); }
+00d005e0	-     void clear()
+00d005e0	-         if (_M_node_count != 0) {
+00d005e0	-             _M_erase((_Link_type)_M_root());
+00d005e0	-             _M_leftmost() = this->_M_header._M_data;
+00d005e0	-             _M_root() = 0;
+00d005e0	-             _M_rightmost() = this->_M_header._M_data;
+00d005e0	-             _M_node_count = 0;
+00d005e0	- template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+00d005e0	- class map {
+00d005e0	-     typedef pair<const _Key, _Tp> value_type;
+00d005e0	-     typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+00d005e0	-     _Rep_type _M_t;
+00d005e0	-     map() : _M_t() { }
+00d005e0	- class CQ_AwakeningTheOracleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00d005e0	-     CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00d005e0	-     bool MissionSucceeded;                                               // +0x48
+00d005e0	-     bool PlayedOpeningCS;                                                // +0x49
+00d005e0	-     bool PlayedLostBayCS;                                                // +0x4a
+00d005e0	-     bool PlayedNecroCS;                                                  // +0x4b
+00d005e0	-     long TabletsCollected;                                               // +0x4c
+00d005e0	-     bool SpawnedFinalSpotsStuff;                                         // +0x50
+00d005e0	-     long PositionTaken;                                                  // +0x54
+00d005e0	-     bool GivenDiggingSpotsRewards;                                       // +0x58
+00d005e0	-     long GraveNumbersGivenOut;                                           // +0x5c
+00d005e0	-     long FinalSummonersAlive;                                            // +0x60
+00d005e0	-     bool DisplayedBadTabletMessage;                                      // +0x64
+00d005e0	-     bool PlayedOpeningNecroCS;                                           // +0x65
+00d005e0	-     long TotalSpawnedCreaturesAlive;                                     // +0x68
+00d005e0	-     bool AutosavedInNW3;                                                 // +0x6c
+00d005e0	-     bool GotY;                                                           // +0x6d
+00d005e0	-     bool GotM;                                                           // +0x6e
+00d005e0	-     bool GotC;                                                           // +0x6f
+00d005e0	-     bool GotA;                                                           // +0x70
+00d005e0	-     std::vector<CScriptThing> DiggingPoints;                             // +0x74
+00d005e0	-     std::map<CCharString, CCharString> cs_args;                          // +0x80
+00d005e0	-     std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cs_chars;   // +0x8c
+00d005e0	- CQ_AwakeningTheOracleScript::CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00d005e0	-     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00d2d7b0	- struct CQuestScriptBase_Retail {                            // the parent quest script: interface pointer at +0x40
+00d2d7b0	-     unsigned char         _pad[0x40];
+00d2d7b0	-     CGameScriptInterface_Calls* GSI;                              // +0x40
+00d2d7b0	- class CQ_EndGameFocalSitesScript : public CQuestScriptBase_Retail {
+00d2d7b0	- using NScript::CQ_EndGameFocalSitesScript;
+00d2d7b0	- using NScript::CQ_SunnyvaleMasterData;
+00d2d7b0	- struct CEntityScriptRoot {                                  // root: its vtable store is dead
+00d2d7b0	-     CGameScriptInterface_Calls* PQuest;                           // +0x04
+00d2d7b0	-     CEntityScriptRoot(CGameScriptInterface_Calls* quest) : PQuest(quest) { }
+00d2d7b0	- class CEntityScriptBase : public CEntityScriptRoot { public:              // vtable 0x012C3224
+00d2d7b0	-     CScriptThing Thing;                                     // +0x08
+00d2d7b0	-     CEntityScriptBase(CQuestScriptBase_Retail* parent, const CScriptThing& thing)
+00d2d7b0	-         : CEntityScriptRoot(parent->GSI), Thing(thing) { }
+00d2d7b0	- struct CScriptThingVector {                                 // retail std::vector<CScriptThing> (12 bytes)
+00d2d7b0	-     CScriptThing* m_pFirst;
+00d2d7b0	-     CScriptThing* m_pLast;
+00d2d7b0	-     CScriptThing* m_pEnd;
+00d2d7b0	-     CScriptThingVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+00d2d7b0	- class CQ_EndGameFocalSitesScript::CPermanentBarrier : public CEntityScriptBase {
+00d2d7b0	-     CQ_EndGameFocalSitesScript* ParentClass;                // +0x14
+00d2d7b0	-     CQ_SunnyvaleMasterData*     PMasterData;                // +0x18
+00d2d7b0	-     CScriptThingVector          particle_effectVector;      // +0x1c
+00d2d7b0	-     CScriptThingVector          MyMarkerVector;             // +0x28
+00d2d7b0	-     CPermanentBarrier(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00d2d7b0	-     : CEntityScriptBase(&parent, me), ParentClass(&parent)
+00d2d7b0	+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00d3aff0	- // Shape: the class's destructor is user-declared and out of line (one slot-0 entry); the vtable (and so this ??_G) is emitted by the
+00d3aff0	- //   construction helper below, as the landed ??_G rows 0x008C37C0 / 0x00BB6520 are. The helper is not retail code.
+00d3aff0	- void __cdecl operator delete(void* p);                       // 0x00BFE9BC
+00d3aff0	- class CQ_FireHeartScript {                               // Ego_r.pdb; only the slot-0 destructor matters here
+00d3aff0	- void* MakeOne_00d3aff0()
+00d3aff0	-     return new NScript::CQ_FireHeartScript;
+00d3aff0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00D34470 emits both and is included with no code of its own.
+00d73220	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00d73220	- // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+00d73220	- // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00d73220	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+00d73220	- template <class _Tp> class allocator { public: allocator() { } };
+00d73220	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00d73220	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00d73220	-     _Value _M_data;
+00d73220	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00d73220	- template <class _Tp, class _Alloc> class _Vector_base {
+00d73220	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00d73220	-     _Tp* _M_start;                                          // +0x0
+00d73220	-     _Tp* _M_finish;                                         // +0x4
+00d73220	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+00d73220	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00d73220	-     vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+00d73220	-     ~vector();                                              // <CScriptThing> 0x008AC970
+00d73220	- class CQ_HangingTreeGoodScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+00d73220	-     class CHTG_Executioner : public CEntityScriptBase {
+00d73220	-         CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00d73220	-         CQ_HangingTreeGoodScript* ParentClass;                             // +0x14
+00d73220	-         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+00d73220	-         std::vector<CScriptThing> AudienceMembers;                       // +0x1C (STLport, 12 bytes)
+00d73220	- CQ_HangingTreeGoodScript::CHTG_Executioner::CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00d73220	+ NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00d782c0	- // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00d782c0	- //   calling CLandscapeBackgroundPatch_dtor_00d782e0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00d782c0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00d782c0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00D6EF20 emits both and is included with no code of its own.
+00d782c0	- class CQ_HangingTreeGoodScript {
+00d782c0	-     CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d782c0	- // TU emitter: the PDB constructor (??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00d782c0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00d782c0	- NScript::CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00d84b50	- extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+00d84b50	- class CCharString {                                         // 4 bytes
+00d84b50	-     void* PStringData;
+00d84b50	- template <class T> class allocator {
+00d84b50	-     allocator() { }
+00d84b50	-     template <class U> allocator(const allocator<U>&) { }
+00d84b50	-     T* allocate(unsigned int n) { return (T*)malloc(n * sizeof(T)); }
+00d84b50	- template <class T> class less {
+00d84b50	-     bool operator()(const T& a, const T& b) const;
+00d84b50	- template <class V, class Tp, class A> class _STLP_alloc_proxy : public A {
+00d84b50	-     V _M_data;
+00d84b50	-     _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
+00d84b50	- struct _Rb_tree_node_base {
+00d84b50	-     bool                _M_color;                           // +0x00
+00d84b50	-     _Rb_tree_node_base* _M_parent;                          // +0x04
+00d84b50	-     _Rb_tree_node_base* _M_left;                            // +0x08
+00d84b50	-     _Rb_tree_node_base* _M_right;                           // +0x0C
+00d84b50	- template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+00d84b50	-     V _M_value_field;                                       // +0x10
+00d84b50	- template <class V, class A> class _Rb_tree_base {
+00d84b50	-     typedef _Rb_tree_node<V> _Node;
+00d84b50	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+00d84b50	-     _Rb_tree_base(const A& a) : _M_header(allocator<_Node>(a), (_Node*)0)
+00d84b50	-         _M_header._M_data = _M_header.allocate(1);
+00d84b50	- template <class K, class V, class KeyOfValue, class Compare, class A> class _Rb_tree : public _Rb_tree_base<V, A> {
+00d84b50	-     unsigned int _M_node_count;
+00d84b50	-     Compare      _M_key_compare;
+00d84b50	-     _Rb_tree(const Compare& comp, const A& a) : _Rb_tree_base<V, A>(a), _M_node_count(0), _M_key_compare(comp)
+00d84b50	-         _M_empty_initialize();
+00d84b50	-     void _M_empty_initialize()
+00d84b50	-         this->_M_header._M_data->_M_color = false;          // red
+00d84b50	-         this->_M_header._M_data->_M_parent = 0;
+00d84b50	-         this->_M_header._M_data->_M_left = this->_M_header._M_data;
+00d84b50	-         this->_M_header._M_data->_M_right = this->_M_header._M_data;
+00d84b50	- template <class T1, class T2> class pair {
+00d84b50	-     T1 first;
+00d84b50	-     T2 second;
+00d84b50	- template <class P> struct _Select1st { };
+00d84b50	- template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
+00d84b50	-     typedef pair<const K, T> value_type;
+00d84b50	-     typedef _Rb_tree<K, value_type, _Select1st<value_type>, C, A> _Rep_type;
+00d84b50	-     _Rep_type _M_t;
+00d84b50	-     map() : _M_t(C(), A()) { }
+00d84b50	- class CScriptBase { public:                                        // 0x40 bytes, the quest-script root
+00d84b50	-     unsigned char _body[0x3c];                              // +0x04..+0x3f
+00d84b50	-     CScriptBase();                                          // 0x00CB8110
+00d84b50	- template <class TData>
+00d84b50	- struct __declspec(novtable) CLevelScriptBase : CScriptBase {
+00d84b50	-     CGameScriptInterfaceBase* Game;                         // +0x40
+00d84b50	-     TData*                    MasterScriptData;             // +0x44
+00d84b50	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+00d84b50	- class CQ_HeroSoulsGuildmasterScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00d84b50	-     bool PlayedBriarCS;                                     // +0x48
+00d84b50	-     bool PlayedGuildMasterCS;
+00d84b50	-     bool PlayedGuildCS;
+00d84b50	-     bool OutsideWoodGuardsAttack;
+00d84b50	-     bool GiveWarningCutscene;                               // +0x4c
+00d84b50	-     long GuardInWoodsCount;                                 // +0x50
+00d84b50	-     long DistanceReached;                                   // +0x54
+00d84b50	-     std::map<CCharString, bool> cs_flags;                  // +0x58
+00d84b50	-     CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00d84b50	- CQ_HeroSoulsGuildmasterScript::CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00d84b50	+ NScript::CQ_HeroSoulsGuildmasterScript::CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00d907b0	- // Leaf: ?Main@CJamesCommentMarker@@
+00d907b0	+ // Leaf: ?Main@CJamesCommentMarker@@QAEXXZ
+00d907b0	- // Callees: GameCalls (g_pGameScriptInterface 0x0143E8F8) slots 7 NewScriptFrame, 72 GetThingWithScriptName, 108 RemoveThing,
+00d907b0	+ // Callees: the game interface (pDSTGame 0x0143E8F8) slots 7 NewScriptFrame, 72 GetThingWithScriptName, 108 RemoveThing,
+00d907b0	- extern GameCalls* g_pGameScriptInterface;          // 0x0143E8F8
+00d907b0	+ extern CGameScriptInterfaceBase* pDSTGame;          // 0x0143E8F8 (Ego_r.pdb, FableWin.pdb)
+00d907b0	-  CCounter() { RelevantWorldFrame = g_pGameScriptInterface->GetWorldFrame(); }
+00d907b0	+  CCounter() : RelevantWorldFrame(pDSTGame->GetWorldFrame()) { }
+00d90b30	- // Leaf: ?Main@CJamesCommentMarkerAdv@@
+00d90b30	+ // Leaf: ?Main@CJamesCommentMarkerAdv@@QAEXXZ
+00d90b30	- // Callees: GameCalls (g_pGameScriptInterface 0x0143E8F8) slots 7 NewScriptFrame, 72 GetThingWithScriptName, 108 RemoveThing,
+00d90b30	+ // Callees: the game interface (pDSTGame 0x0143E8F8) slots 7 NewScriptFrame, 72 GetThingWithScriptName, 108 RemoveThing,
+00d90b30	- extern GameCalls* g_pGameScriptInterface;          // 0x0143E8F8
+00d90b30	+ extern CGameScriptInterfaceBase* pDSTGame;          // 0x0143E8F8 (Ego_r.pdb, FableWin.pdb)
+00d90b30	-  CCounter() { RelevantWorldFrame = g_pGameScriptInterface->GetWorldFrame(); }
+00d90b30	+  CCounter() : RelevantWorldFrame(pDSTGame->GetWorldFrame()) { }
+00da2f70	- // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00da2f70	- //   calling CLandscapeBackgroundPatch_dtor_00da2f90; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00da2f70	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00da2f70	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00D9E210 emits both and is included with no code of its own.
+00da2f70	- class CQ_MinionCampScript {
+00da2f70	-     CQ_MinionCampScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00da2f70	- // TU emitter: the PDB constructor (??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00da2f70	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00da2f70	- NScript::CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00dbefa0	- // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00dbefa0	- //   calling CLandscapeBackgroundPatch_dtor_00dbefc0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00dbefa0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00dbefa0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00DAAC00 emits both and is included with no code of its own.
+00dbefa0	- class CQ_NewOakValeIntroScript {
+00dbefa0	-     CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dbefa0	- // TU emitter: the PDB constructor (??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00dbefa0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00dbefa0	- NScript::CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00dbf190	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00dbf190	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00dbf190	- class CScriptBase { public:
+00dbf190	-     CScriptBase();                              // 0x00CB8110
+00dbf190	- template <class T> struct CAllocator {         // STLport allocator<T>: empty
+00dbf190	-     CAllocator() { }
+00dbf190	- template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+00dbf190	-     T* m_data;
+00dbf190	-     CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+00dbf190	- template <class T> struct CVectorBase {        // STLport _Vector_base<T, allocator<T> >
+00dbf190	-     T*             m_pStart;
+00dbf190	-     T*             m_pFinish;
+00dbf190	-     CAllocProxy<T> m_endOfStorage;
+00dbf190	-     CVectorBase(const CAllocator<T>& alloc) : m_pStart(0), m_pFinish(0), m_endOfStorage(alloc, 0) { }
+00dbf190	- template <class T> struct CSTLportVector : CVectorBase<T> {     // STLport vector<T>
+00dbf190	-     explicit CSTLportVector(const CAllocator<T>& alloc = CAllocator<T>()) : CVectorBase<T>(alloc) { }
+00dbf190	- struct __declspec(novtable) CScriptPairBase : CScriptBase {
+00dbf190	-     unsigned char  _pad04[0x3c];
+00dbf190	-     void*          m_second;                    // +0x40
+00dbf190	-     void*          m_first;                     // +0x44
+00dbf190	-     CScriptPairBase(void* first, void* second) : m_second(second), m_first(first) { }
+00dbf190	- class CQ_OakValeBanditRaidScript : public CScriptPairBase {
+00dbf190	-     unsigned char  _pad48[0x4];
+00dbf190	-     CArray<void*>  m_list;                      // +0x4c
+00dbf190	-     unsigned char  _pad58[0xc];
+00dbf190	-     CScriptThing   m_thing;                     // +0x64
+00dbf190	-     CQ_OakValeBanditRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00dbf190	- using NScript::CQ_OakValeBanditRaidScript;
+00dbf190	-     : CScriptPairBase((void*)data, (void*)&game)
+00dbf190	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00dbf190	+ CScriptBase* FABLE_FASTCALL NScript::CQ_OakValeBanditRaidScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00dbf190	+     return new CQ_OakValeBanditRaidScript(data, game);
+00dc24e0	- // NScript::CQ_OakValeBanditRaidScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- script factory of the Q_OakValeBanditRaid quest: `new CQ_OakValeBanditRaidScript(data, game)` with the constructor inlined
+00dc24e0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DC24E0, 90 bytes, static __fastcall (data in ecx, game in edx), plain
+00dc24e0	- //   `ret`. It is the pAllocFunc of the "Q_OakValeBanditRaid" CScriptInfo record (section "S_QOVBR") stored by 0x00CD6EEE;
+00dc24e0	- //   the quest registry names it NScript::CQ_OakValeBanditRaidScript::Alloc.
+00dc24e0	- // Callees: scalar operator new @ 0x00BFEA1A (0x78 bytes), CScriptBase::CScriptBase() @ 0x00CB8110, CBaseClass::CBaseClass()
+00dc24e0	- //   @ 0x0099A2D0 (BanditInRange's root). Vtables: the script 0x012D9E18, CScriptThing 0x01238C8C.
+00dc24e0	- // Inline constructor: CLevelScriptBase<T> (a novtable intermediate base) stores Game +0x40 and the data +0x44 before the
+00dc24e0	- //   class's own vtable store, then the empty HerosFollowers vector (+0x4C..+0x54) and the default CScriptThing
+00dc24e0	- //   BanditInRange (+0x64: root ctor, vtable, PImp {0, 0}). The bools/counters stay uninitialised.
+00dc24e0	- // Layout: Ego_r.pdb NScript::CQ_OakValeBanditRaidScript (144 bytes) with the retail 0x40-byte script base (PDB offsets
+00dc24e0	- //   minus 0x14) and a 12-byte STLport vector (PDB 16): retail sizeof 0x78 (`push 78h`).
+00dc24e0	- // Shape: speed TU (no pragma); the landed CQ_HeroSoulsArenaScript::Alloc (0x00D80BA0) model. Five zero stores: VC keeps 0
+00dc24e0	- //   in ebx and tests the `new` result with `cmp esi,ebx`; the address of BanditInRange is formed in edi (the dead
+00dc24e0	- //   game register) ahead of the vector stores.
+00dc24e0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00dc24e0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00dc24e0	- inline CScriptThing::CScriptThing() { }
+00dc24e0	- class CScriptBase { public:                                    // 0x40 bytes, the quest-script root
+00dc24e0	-     unsigned char _body[0x3c];                          // +0x04..+0x3f
+00dc24e0	-     CScriptBase();                                      // 0x00CB8110
+00dc24e0	- template <class TData>
+00dc24e0	- struct __declspec(novtable) CLevelScriptBase : CScriptBase {
+00dc24e0	-     CGameScriptInterfaceBase* Game;                     // +0x40
+00dc24e0	-     TData*                    MasterScriptData;         // +0x44
+00dc24e0	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+00dc24e0	- template <class T> struct allocator {                  // STLport allocator<T>: empty
+00dc24e0	-     allocator() { }
+00dc24e0	- template <class T> struct _STLP_alloc_proxy : allocator<T> {
+00dc24e0	-     T* _M_data;
+00dc24e0	-     _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+00dc24e0	- template <class T> struct _Vector_base {
+00dc24e0	-     T*                    _M_start;
+00dc24e0	-     T*                    _M_finish;
+00dc24e0	-     _STLP_alloc_proxy<T>  _M_end_of_storage;
+00dc24e0	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+00dc24e0	- template <class T> struct vector : _Vector_base<T> {   // STLport vector<T>, 12 bytes in retail
+00dc24e0	-     vector() : _Vector_base<T>(allocator<T>()) { }
+00dc24e0	- class CQ_OakValeBanditRaidScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00dc24e0	-     bool BanditsAwareOfPlayer;                          // +0x48
+00dc24e0	-     bool BanditsAwareOfPlayerAgain;
+00dc24e0	-     bool GateClosed;                                    // +0x4a
+00dc24e0	-     vector<CScriptThing> HerosFollowers;                // +0x4c
+00dc24e0	-     bool OpenGates;                                     // +0x58
+00dc24e0	-     bool FirstSetup;
+00dc24e0	-     long SoundPlayed;                                   // +0x5c
+00dc24e0	-     bool StopWhistling;                                 // +0x60
+00dc24e0	-     bool BanditsKilled;
+00dc24e0	-     bool IsBanditInRange;
+00dc24e0	-     CScriptThing BanditInRange;                         // +0x64
+00dc24e0	-     long BanditsStopChasing;                            // +0x70
+00dc24e0	-     bool NoPersistence;                                 // +0x74
+00dc24e0	-     CQ_OakValeBanditRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+00dc24e0	-     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00dc24e0	- CScriptBase* __fastcall CQ_OakValeBanditRaidScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00dc24e0	-     return new CQ_OakValeBanditRaidScript(data, game);
+00dc3df0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00dc3df0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00dc3df0	- inline CScriptThing::~CScriptThing() { }
+00dc3df0	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00dc3df0	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00dc3df0	-     CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
+00dc3df0	-     CScriptThing          Me;                 // +0x08
+00dc3df0	-     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
+00dc3df0	- class CCharString { public:
+00dc3df0	-     void* PStringData;
+00dc3df0	-     CCharString();                            // 0x0099E4B0
+00dc3df0	- class CQ_OpeningGraveyardSecretPassageScript {          // the owning quest script (retail 0x74 bytes): only Game is read
+00dc3df0	-     unsigned char         _pad00[0x40];                 // CScriptBase
+00dc3df0	-     CGameScriptInterface* Game;                         // +0x40 (CLevelScriptBase<T>::Game)
+00dc3df0	- class CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton : public CEntityScriptBase {   // vtable 0x012DA494
+00dc3df0	-     CQ_OpeningGraveyardSecretPassageScript* ParentClass;   // +0x14
+00dc3df0	-     CQ_SunnyvaleMasterData*                 PMasterData;   // +0x18
+00dc3df0	-     bool                                    returned[4];   // +0x1c
+00dc3df0	-     CCharString                             skeleton_object[4];   // +0x20
+00dc3df0	-     bool                                    collected_all; // +0x30
+00dc3df0	-     CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00dc3df0	- CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00dc3df0	-     : CEntityScriptBase(me, parent.Game), ParentClass(&parent)
+00dc3df0	+ NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00dc3df0	+     : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+00dc3ea0	- inline NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::CSecretPassageSkeleton(
+00dc3ea0	-     CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00dc3ea0	-     : CEntityScriptBase(*parent.Game, me), ParentClass(parent), PMasterData((CQ_SunnyvaleMasterData*)data)
+00dc3ea0	- namespace {
+00dc3ea0	- // Fidelity: scaffolding, not retail -- expands the constructor so the TU emits the vftable and the ??_G leaf (anonymous namespace,
+00dc3ea0	- //   hashed name; the 0x00BB1740 / 0x00BCA060 pattern).
+00dc3ea0	- CEntityScriptBase* EmitSkeleton(NScript::CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00dc3ea0	-     return new NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton(parent, data, me);
+00dc3ea0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00DC3DF0 emits both and is included with no code of its own.
+00de0320	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00debc90	- // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00debc90	- //   calling CLandscapeBackgroundPatch_dtor_00debcb0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00debc90	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00debc90	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00DE0320 emits both and is included with no code of its own.
+00debc90	- class CQ_RansomVictimScript {
+00debc90	-     CQ_RansomVictimScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00debc90	- // TU emitter: the PDB constructor (??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00debc90	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00debc90	- NScript::CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00def6a0	+ inline CScriptThing::CScriptThing() { }
+00def6a0	- class CScriptThing : public CBaseClass { public:              // vtable 0x01238C8C, 0x0C bytes
+00def6a0	-     CCountedPointer<CScriptThingImpl> PImp;   // +0x04; zeroed after the vtable store
+00def6a0	-     CScriptThing() { }
+00def6a0	-     CScriptThing(const CScriptThing& other);   // 0x004ABE90
+00def6a0	- class CQ_SecretPassageScript {
+00def6a0	-     unsigned char _pad[0x40];
+00def6a0	-     void* m_pContext;                      // +0x40
+00def6a0	- using NScript::CQ_SecretPassageScript;
+00def6a0	- // The context store precedes the base vtable store, so it belongs to a root class whose inline
+00def6a0	- // constructor is inlined here (its own vtable store is dead and dropped).
+00def6a0	- struct CVtable_012c3224_Root {
+00def6a0	-     void* m_pContext;                      // +0x04
+00def6a0	-     CVtable_012c3224_Root(void* context) : m_pContext(context) { }
+00def6a0	- struct CVtable_012c3224 : CVtable_012c3224_Root {
+00def6a0	-     CScriptThing m_thing;                  // +0x08
+00def6a0	-     CVtable_012c3224(CQ_SecretPassageScript* owner, const CScriptThing& thing) : CVtable_012c3224_Root(owner->m_pContext), m_thing(thing) { }
+00def6a0	- // Three words cleared after the derived vtable store: a member object with an inline constructor.
+00def6a0	- template<class T> struct CArrayAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own constructor
+00def6a0	-     T* p;
+00def6a0	-     CArrayAllocProxy(T* v) : p(v) { }
+00def6a0	- struct CStateWords {                       // a 12-byte STLport vector: start, finish, alloc-proxy end
+00def6a0	-     long*                  _M_start;       // +0x00
+00def6a0	-     long*                  _M_finish;      // +0x04
+00def6a0	-     CArrayAllocProxy<long> _M_end_of_storage;   // +0x08
+00def6a0	-     CStateWords() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+00def6a0	- class CQ_SecretPassageScript::CSP_UndeadTrigger : public CVtable_012c3224 {
+00def6a0	-     CQ_SecretPassageScript* m_pOwner;                     // +0x14
+00def6a0	-     void* m_pArgument;                     // +0x18
+00def6a0	-     CStateWords m_state;                   // +0x1C
+00def6a0	-     CScriptThing m_target;                 // +0x28
+00def6a0	-     CSP_UndeadTrigger(CQ_SecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00def6a0	+ NScript::CQ_SecretPassageScript::CSP_UndeadTrigger::CSP_UndeadTrigger(CQ_SecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00def6a0	+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00def6a0	+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00def6a0	- NScript::CQ_SecretPassageScript::CSP_UndeadTrigger::CSP_UndeadTrigger(CQ_SecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00def6a0	-     : CVtable_012c3224((&parent), me), m_pOwner((&parent))
+00def6a0	-     m_pArgument = ((void*)data);
+00e01670	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e01670	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00e01670	- inline CScriptThing::~CScriptThing() { }
+00e01670	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00e01670	- class CGameScriptInterfaceBase { public:                        // the game-script timer service behind the global at 0x0143E8F8
+00e01670	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00e01670	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00e01670	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00e01670	- inline CTimer::CTimer() : TimerIndex(pDSTGame->NewTimer()) { }
+00e01670	- class CQ_TraderEscortScript {
+00e01670	-     unsigned char _pad00[0x40];
+00e01670	-     void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
+00e01670	- using NScript::CQ_TraderEscortScript;
+00e01670	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00e01670	-     void*        Game;                        // +0x04 (a plain initialiser: stored before the vtable)
+00e01670	-     CScriptThing Me;                          // +0x08
+00e01670	-     CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
+00e01670	+ extern CGameScriptInterfaceBase* pDSTGame;               // 0x0143E8F8
+00e01670	+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00e01670	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e01670	- class CQ_TraderEscortScript::CDarkwoodTrader : public CEntityScriptBase {   // vtable 0x012DF424
+00e01670	-     CQ_TraderEscortScript* ParentClass;                // +0x14 CQ_TraderEscortScript*
+00e01670	-     void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
+00e01670	-     long          Infected;                   // +0x1c
+00e01670	-     long          BrainState;                 // +0x20
+00e01670	-     long          CurrentAIState;             // +0x24
+00e01670	-     long          PreviousAIState;            // +0x28
+00e01670	-     CTimer        IncubationTime;             // +0x2c
+00e01670	-     long          TraderHealthID;             // +0x30
+00e01670	-     bool          GreetedBuddy;               // +0x34
+00e01670	-     bool          LeadToCamp;                 // +0x35
+00e01670	-     bool          InSafeZone;                 // +0x36
+00e01670	-     CTimer        RegulateFollowStateComment; // +0x38
+00e01670	-     CTimer        RegulateBanterComment;      // +0x3c
+00e01670	-     CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e01670	+ NScript::CQ_TraderEscortScript::CDarkwoodTrader::CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e01670	+     : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+00e01670	+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00e01670	- NScript::CQ_TraderEscortScript::CDarkwoodTrader::CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e01670	-     : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent)), IncubationTime(), RegulateFollowStateComment(),
+00e01670	-       RegulateBanterComment()
+00e01670	-     PMasterData = ((void*)data);
+00e016f0	- void operator delete(void* p);                          // 0x00BFE9BC
+00e016f0	- #include <new>
+00e016f0	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS)
+00e016f0	- inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e016f0	- // The PDB ctor (retail out of line at 0x00E01670, owned by that landed row) is defined inline here, so this object emits it, if at all,
+00e016f0	- //   as a pick-any COMDAT.
+00e016f0	- inline NScript::CQ_TraderEscortScript::CDarkwoodTrader::CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e016f0	-     : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+00e016f0	-     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00e016f0	- namespace {
+00e016f0	- // Fidelity: scaffolding, not retail (nf86 / nf88 pattern, as 0x009566C0): a placement construction through the inline ctor references the
+00e016f0	- // entity vtable, which makes this object emit the vtable with its ??_G (the graded leaf) and the implicit ~CDarkwoodTrader as pick-any
+00e016f0	- // COMDATs. Internal to this TU; never called.
+00e016f0	- void ReferenceDarkwoodTraderVtable(void* where, NScript::CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e016f0	-     new (where) NScript::CQ_TraderEscortScript::CDarkwoodTrader(parent, data, me);
+00e016f0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E01670 emits both and is included with no code of its own.
+00e01710	- // TU: the PDB ctor is defined (retail keeps it out of line at 0x00E01670), which emits the vtable, ??_G and this implicit dtor (as the
+00e01710	- //   landed CBriarRose dtor 0x00D9FED0).
+00e01710	- void operator delete(void* p);                          // 0x00BFE9BC
+00e01710	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS)
+00e01710	- inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e01710	- class CQ_TraderEscortScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00e01710	-     class CDarkwoodTrader : public CEntityScriptBase {
+00e01710	-         CQ_TraderEscortScript*  ParentClass;                            // +0x14
+00e01710	-         CQ_SunnyvaleMasterData* PMasterData;                            // +0x18
+00e01710	-         long                    Infected;                               // +0x1c
+00e01710	-         long                    BrainState;                             // +0x20
+00e01710	-         long                    CurrentAIState;                         // +0x24
+00e01710	-         long                    PreviousAIState;                        // +0x28
+00e01710	-         CTimer                  IncubationTime;                         // +0x2c
+00e01710	-         long                    TraderHealthID;                         // +0x30
+00e01710	-         bool                    GreetedBuddy;                           // +0x34
+00e01710	-         bool                    LeadToCamp;                             // +0x35
+00e01710	-         bool                    InSafeZone;                             // +0x36
+00e01710	-         CTimer                  RegulateFollowStateComment;             // +0x38
+00e01710	-         CTimer                  RegulateBanterComment;                  // +0x3c
+00e01710	-         CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e01710	- FABLE_STATIC_ASSERT(sizeof(CQ_TraderEscortScript::CDarkwoodTrader) == 0x40);
+00e01710	- CQ_TraderEscortScript::CDarkwoodTrader::CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00E01670
+00e01710	-     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00e01710	-     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00e01710	+ // TU: the compiler writes this function in the file of 0x00E01670, which is included with no code of its own.
+00e0afe0	- class CScriptBase { public:
+00e0afe0	-     CScriptBase();                              // 0x00CB8110
+00e0afe0	- struct __declspec(novtable) CScriptOwnedBase : CScriptBase {   // abstract intermediate base: stores no vtable of its own
+00e0afe0	-     unsigned char _scriptBody[0x3c];            // +0x04 CScriptBase members, untouched here
+00e0afe0	-     long m_argument;                            // +0x40 (second argument)
+00e0afe0	-     CScriptBase* m_pOwner;                      // +0x44 (first argument)
+00e0afe0	-     CScriptOwnedBase(CScriptBase* pOwner, long argument) : CScriptBase(), m_argument(argument), m_pOwner(pOwner) { }
+00e0afe0	- struct SScriptState {                           // embedded block: six zeroed dwords at +60
+00e0afe0	-     long m_stage;
+00e0afe0	-     long m_frame;
+00e0afe0	-     long m_counter;
+00e0afe0	-     void* m_pThingA;
+00e0afe0	-     void* m_pThingB;
+00e0afe0	-     void* m_pThingC;
+00e0afe0	-     SScriptState() : m_stage(0), m_frame(0), m_counter(0), m_pThingA(0), m_pThingB(0), m_pThingC(0) { }
+00e0afe0	- class CQ_UndeadRisingScript : public CScriptOwnedBase {
+00e0afe0	-     unsigned char _pad[0x18];                     // +0x48 (uninitialised here)
+00e0afe0	-     SScriptState m_state;                       // +60
+00e0afe0	-     CQ_UndeadRisingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e0afe0	- using NScript::CQ_UndeadRisingScript;
+00e0afe0	-     : CScriptOwnedBase((CScriptBase*)data, (long)&game)
+00e0afe0	-     , m_state()
+00e0afe0	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00e0afe0	+ CScriptBase* FABLE_FASTCALL NScript::CQ_UndeadRisingScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00e0afe0	+     return new CQ_UndeadRisingScript(data, game);
+00e0e760	- extern CGameScriptInterface* g_pGameScriptInterface;    // 0x0143E8F8
+00e0e760	- // NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
+00e0e760	- //   CGameScriptInterfaceBase& (Ego_r + FableWin).
+00e0e760	- class CQ_UndeadRisingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00e0e760	-     unsigned long number_of_zombie_tokens_in_right_area;   // +0x48
+00e0e760	-     unsigned long number_of_boss_kills_in_right_area;      // +0x4c
+00e0e760	-     bool HeroReachedCentre;                             // +0x50
+00e0e760	-     bool BossCutscenePlayed;
+00e0e760	-     bool MissionSucceeded;
+00e0e760	-     bool MissionFailed;                                 // +0x53
+00e0e760	-     bool LightsActivated[8];                            // +0x54
+00e0e760	-     long quest_status;                                  // +0x5c (an unnamed enum in the PDB)
+00e0e760	-     std::vector<CScriptThing> activation_points;             // +0x60
+00e0e760	-     std::vector<CScriptThing> boss_points;                   // +0x6c
+00e0e760	-     CQ_UndeadRisingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+00e0e760	-     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e0e760	- CScriptBase* __fastcall CQ_UndeadRisingScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00e0e760	-     return new CQ_UndeadRisingScript(data, game);
+00e0e760	+ // TU: the compiler writes this function in the file of 0x00E0AFE0, which is included with no code of its own.
+00e1da20	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00e1da20	- //   calling CLandscapeBackgroundPatch_dtor_00e1da40; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00e1da20	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e1da20	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E1A800 emits both and is included with no code of its own.
+00e1da20	- class CQ_WizardBattleScript {
+00e1da20	-     CQ_WizardBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e1da20	- // TU emitter: the PDB constructor (??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00e1da20	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e1da20	- NScript::CQ_WizardBattleScript::CQ_WizardBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00e299f0	- extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+00e299f0	- class CScriptBase { public:              // vtable 0x012C1648, 0x40 bytes (naming wave 35: the stand-in CScriptBase is CScriptBase, ctor 0x00CB8110)
+00e299f0	-     unsigned char _body[0x3c];
+00e299f0	-     CScriptBase();                  // 0x00CB8110
+00e299f0	- struct _Rb_tree_node_base {
+00e299f0	-     char                _M_color;           // +0x00
+00e299f0	-     _Rb_tree_node_base* _M_parent;          // +0x04
+00e299f0	-     _Rb_tree_node_base* _M_left;            // +0x08
+00e299f0	-     _Rb_tree_node_base* _M_right;           // +0x0c
+00e299f0	- template <unsigned int NodeSize> struct _Rb_tree_base {
+00e299f0	-     _Rb_tree_node_base* _M_header;
+00e299f0	-     _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(NodeSize); }
+00e299f0	- template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {   // STLport map/_Rb_tree (12 bytes)
+00e299f0	-     unsigned long _M_node_count;
+00e299f0	-     unsigned char _M_key_compare;
+00e299f0	-     CRetailMap() : _M_node_count(0) { _M_empty_initialize(); }
+00e299f0	-     void _M_empty_initialize()
+00e299f0	-         this->_M_header->_M_color = 0;
+00e299f0	-         this->_M_header->_M_parent = 0;
+00e299f0	-         this->_M_header->_M_left = this->_M_header;
+00e299f0	-         this->_M_header->_M_right = this->_M_header;
+00e299f0	- struct __declspec(novtable) CScriptRecordSetBase_00e299f0 : CScriptBase {   // inline intermediate base
+00e299f0	-     long             m_40;                  // +0x40
+00e299f0	-     long             m_44;                  // +0x44
+00e299f0	-     CScriptRecordSetBase_00e299f0(long a, long b) : m_40(b), m_44(a) {}
+00e299f0	- class CQS_ScytheInfoScript : public CScriptRecordSetBase_00e299f0 {
+00e299f0	-     long             m_48;                  // +0x48
+00e299f0	-     CRetailMap<0x18> m_map4c;               // +0x4c (8-byte values)
+00e299f0	-     CRetailMap<0x24> m_map58;               // +0x58 (20-byte values)
+00e299f0	-     CQS_ScytheInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e299f0	- using NScript::CQS_ScytheInfoScript;
+00e299f0	-     : CScriptRecordSetBase_00e299f0((long)data, (long)&game)
+00e299f0	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00e2ab30	- // Fidelity: scaffolding, not retail. The ??_G is compiler-generated with the vtable; this row reaches it by constructing the class (inline
+00e2ab30	- //   PDB constructor, retail out of line at 0x00E299F0, owned by that landed row) from an anonymous-namespace helper (nf86 / nf163 form), so
+00e2ab30	- //   VC7.1 emits the vtable and its ??_G as pick-any COMDATs. The map constructors are STLport's header inlines (fable_map.h), so the
+00e2ab30	- //   constructor copy VC7.1 emits equals 0x00E299F0's 113 bytes (it grades RELOCATION_MATCH there; one LNK2005 against that row's strong
+00e2ab30	- //   definition, identical bytes: debt until 0x00E299F0 takes this pick-any form); the map destructors are declared only
+00e2ab30	- //   (FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY / FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY), so no ~map / ~_Rb_tree / clear / _M_erase copies.
+00e2ab30	- // Master data: CQ_SunnyvaleMasterData (Ego_r.pdb types the nested CScytheMarker / CScytheNearOracle PMasterData +0x18 as
+00e2ab30	- //   CQ_SunnyvaleMasterData*; the landed entity rows cast to it).
+00e2ab30	- // Name fix (NF209, 2026-11-20, q4860): was the free __fastcall stand-in CThingSwitch_CompositeScalarDeletingDestructor calling AutoTiny
+00e2ab30	- //   stand-ins (catalog NScript::CQS_ScytheInfoScript::`scalar deleting destructor').
+00e2ab30	- #include <new>
+00e2ab30	- class CQS_ScytheInfoScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00e2ab30	-     CQS_ScytheInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)       // 0x00E299F0 (Ego_r / FableWin)
+00e2ab30	-         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00e2ab30	-     bool MissionSucceeded;                                                             // +0x48
+00e2ab30	-     std::map<CCharString,CCharString> cs_args;                                         // +0x4C
+00e2ab30	-     std::map<CCharString,CScriptGameResourceObjectScriptedThingBase> cs_chars;         // +0x58
+00e2ab30	- FABLE_STATIC_ASSERT(sizeof(NScript::CQS_ScytheInfoScript)==0x64);
+00e2ab30	- namespace {
+00e2ab30	- // Internal to this TU and never called: constructing the class makes this object emit its vtable with the ??_G (the graded leaf).
+00e2ab30	- void ReferenceScytheInfoScriptVtable(void* where, CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00e2ab30	-     new (where) NScript::CQS_ScytheInfoScript(data, game);
+00e2ab30	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E299F0 emits both and is included with no code of its own.
+00e32350	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00e32350	+ extern CGameScriptInterfaceBase* pDSTGame;               // 0x0143E8F8
+00e32350	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e46a30	- // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00e46a30	- //   calling CLandscapeBackgroundPatch_dtor_00e46a50; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00e46a30	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e46a30	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E398F0 emits both and is included with no code of its own.
+00e46a30	- class CV_BordelloScript {
+00e46a30	-     CV_BordelloScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e46a30	- // TU emitter: the PDB constructor (??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00e46a30	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e46a30	- NScript::CV_BordelloScript::CV_BordelloScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00e477d0	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00e477d0	- //   calling CLandscapeBackgroundPatch_dtor_00e477f0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00e477d0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e477d0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E46BD0 emits both and is included with no code of its own.
+00e477d0	- class CV_BanditCampPathScript {
+00e477d0	-     CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00E46BD0
+00e477d0	- // TU emitter: the PDB constructor (??0CV_BanditCampPathScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z 0x00E46BD0) defined with an empty body emits the vtable and with it this
+00e477d0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e477d0	- NScript::CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00e57aa0	- // TU: the PDB ctor is defined with an empty body (retail's TU defines it), which emits the vtable, the scalar deleting dtor and
+00e57aa0	- //   this implicit dtor; only the dtor is graded.
+00e57aa0	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+00e57aa0	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00e57aa0	- inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00e57aa0	- inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e57aa0	- // STLport 4.6 stl/_alloc.h, stl/_construct.h, stl/_vector.h (the members this row needs; the malloc-backed allocator of this
+00e57aa0	- // build: deallocate = free 0x00BFEA14)
+00e57aa0	- template <class _Tp> class allocator { public:
+00e57aa0	-     allocator() { }
+00e57aa0	-     void deallocate(_Tp* __p, unsigned int) { free(__p); }
+00e57aa0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00e57aa0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+00e57aa0	-     _Value _M_data;
+00e57aa0	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00e57aa0	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00e57aa0	- template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+00e57aa0	-     for (; __first != __last; ++__first) _Destroy(&*__first);
+00e57aa0	- template <class _Tp, class _Alloc> class _Vector_base { public:
+00e57aa0	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00e57aa0	-     ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+00e57aa0	-     _Tp* _M_start;
+00e57aa0	-     _Tp* _M_finish;
+00e57aa0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00e57aa0	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> { public:
+00e57aa0	-     typedef _Alloc allocator_type;
+00e57aa0	-     explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00e57aa0	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+00e57aa0	+ // TU: the compiler writes this function in the file of 0x00E54310, which is included with no code of its own.
+00e57aa0	- class CCharString { public:
+00e57aa0	-     CCharString();
+00e57aa0	-     ~CCharString();                                         // 0x0099EAE0
+00e57aa0	-     CCharStringData* PStringData;
+00e57aa0	- class CConversation { public:                               // retail 92 bytes: vptr + the conversation data (not touched here)
+00e57aa0	-     unsigned char Data[92 - 4];
+00e57aa0	- template <class T> class CLevelScriptBase : public CScriptBase { public:
+00e57aa0	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : Game(&game), MasterScriptData((T*)data) {}
+00e57aa0	-     T* GetMasterData();
+00e57aa0	-     CGameScriptInterfaceBase* Game;                         // +0x40
+00e57aa0	-     T*                        MasterScriptData;             // +0x44
+00e57aa0	- class CV_BookCollectingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
+00e57aa0	-     CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e57aa0	-     bool ReadingBook;                                                    // +0x48
+00e57aa0	-     std::vector<CConversation> BookReactions;                            // +0x4C
+00e57aa0	-     CScriptGameResourceObjectScriptedThingBase seh_Boy;                  // +0x58
+00e57aa0	-     CScriptGameResourceObjectScriptedThingBase seh_Girl;                 // +0x68
+00e57aa0	-     bool DoneIntro;                                                      // +0x78
+00e57aa0	-     bool HatRewarded;                                                    // +0x79
+00e57aa0	-     bool KeyRewarded;                                                    // +0x7A
+00e57aa0	-     long GossipState;                                                    // +0x7C
+00e57aa0	-     bool HasInformation;                                                 // +0x80
+00e57aa0	-     long BooksDonated;                                                   // +0x84
+00e57aa0	-     long GoodBooksDonated;                                               // +0x88
+00e57aa0	-     long LastBookRequested;                                              // +0x8C
+00e57aa0	-     long BooksInGame;                                                    // +0x90
+00e57aa0	-     std::vector<CCharString> BookDef;                                    // +0x94
+00e57aa0	-     std::vector<bool> BookDonated;                                       // +0xA0
+00e57aa0	-     std::vector<bool> BookOwned;                                         // +0xAC
+00e57aa0	- CV_BookCollectingScript::CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E54310
+00e57aa0	-     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00e57aa0	- FABLE_STATIC_ASSERT(sizeof(NScript::CV_BookCollectingScript) == 0xB8);
+00e5d140	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e5d140	- template <class T> struct allocator { allocator() { } };
+00e5d140	- template <class T, class A> struct _STLP_alloc_proxy : A {
+00e5d140	-     T _M_data;
+00e5d140	-     _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+00e5d140	- template <class T> struct _Vector_base {
+00e5d140	-     T* _M_start;
+00e5d140	-     T* _M_finish;
+00e5d140	-     _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+00e5d140	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+00e5d140	- template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<T>: three pointers (12 bytes in retail)
+00e5d140	-     CRetailVector() : _Vector_base<T>(allocator<T>()) { }
+00e5d140	-     CRetailVector<CScriptThing> HenchmanList;               // +0x64
+00e5d140	+     std::vector<CScriptThing> HenchmanList;               // +0x64
+00e5dde0	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00e5dde0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e5dde0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00e5dde0	- inline CScriptThing::~CScriptThing() { }
+00e5dde0	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00e5dde0	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00e5dde0	-     CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
+00e5dde0	-     CScriptThing          Me;                 // +0x08
+00e5dde0	-     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
+00e5dde0	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00e5dde0	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00e5dde0	+ extern CGameScriptInterfaceBase* pDSTGame;               // 0x0143E8F8
+00e5dde0	- class CV_BodyGuardScript {                              // the owning level script: only Game is read
+00e5dde0	-     unsigned char         _pad00[0x40];                 // CScriptBase
+00e5dde0	-     CGameScriptInterface* Game;                         // +0x40 (CLevelScriptBase<T>::Game)
+00e5dde0	- class CV_BodyGuardScript::CBodyGuard : public CEntityScriptBase {   // vtable 0x012E701C
+00e5dde0	-     CV_BodyGuardScript*     ParentClass;                // +0x14
+00e5dde0	-     CQ_SunnyvaleMasterData* PMasterData;                // +0x18
+00e5dde0	-     long                    HenchManType;               // +0x1c
+00e5dde0	-     long                    BrainState;                 // +0x20
+00e5dde0	-     long                    CurrentHealthState;         // +0x24
+00e5dde0	-     long                    PreviousHealthState;        // +0x28
+00e5dde0	-     bool                    FreakedOut;                 // +0x2c
+00e5dde0	-     CTimer                  AngerTimer;                 // +0x30
+00e5dde0	-     CTimer                  AttackedBySummonersTimer;   // +0x34
+00e5dde0	-     long                    MyHealthBarID;              // +0x38
+00e5dde0	-     CBodyGuard(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e5dde0	- CV_BodyGuardScript::CBodyGuard::CBodyGuard(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e5dde0	-     : CEntityScriptBase(me, parent.Game), ParentClass(&parent)
+00e5dde0	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e5dde0	+ NScript::CV_BodyGuardScript::CBodyGuard::CBodyGuard(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e5dde0	+     : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+00e5f240	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e5f240	- // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+00e5f240	- // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00e5f240	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+00e5f240	- template <class _Tp> class allocator { public: allocator() { } };
+00e5f240	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00e5f240	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00e5f240	-     _Value _M_data;
+00e5f240	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00e5f240	- template <class _Tp, class _Alloc> class _Vector_base {
+00e5f240	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00e5f240	-     _Tp* _M_start;                                          // +0x0
+00e5f240	-     _Tp* _M_finish;                                         // +0x4
+00e5f240	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+00e5f240	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00e5f240	-     vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+00e5f240	-     ~vector();                                              // <CScriptThing> 0x008AC970
+00e5f240	- class CV_BodyGuardScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+00e5f240	-     class CHenchmanComment : public CEntityScriptBase {
+00e5f240	-         CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e5f240	-         CV_BodyGuardScript* ParentClass;                             // +0x14
+00e5f240	-         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+00e5f240	-         std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
+00e5f240	- CV_BodyGuardScript::CHenchmanComment::CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e5f240	+ NScript::CV_BodyGuardScript::CHenchmanComment::CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e5f640	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e5f640	- // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+00e5f640	- // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00e5f640	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+00e5f640	- template <class _Tp> class allocator { public: allocator() { } };
+00e5f640	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00e5f640	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00e5f640	-     _Value _M_data;
+00e5f640	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00e5f640	- template <class _Tp, class _Alloc> class _Vector_base {
+00e5f640	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00e5f640	-     _Tp* _M_start;                                          // +0x0
+00e5f640	-     _Tp* _M_finish;                                         // +0x4
+00e5f640	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+00e5f640	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00e5f640	-     vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+00e5f640	-     ~vector();                                              // <CScriptThing> 0x008AC970
+00e5f640	- class CV_BodyGuardScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+00e5f640	-     class CHenchmanRegionEntranceComment : public CEntityScriptBase {
+00e5f640	-         CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e5f640	-         CV_BodyGuardScript* ParentClass;                             // +0x14
+00e5f640	-         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+00e5f640	-         std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
+00e5f640	- CV_BodyGuardScript::CHenchmanRegionEntranceComment::CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e5f640	+ NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e5f880	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e5f880	- // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+00e5f880	- // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00e5f880	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+00e5f880	- template <class _Tp> class allocator { public: allocator() { } };
+00e5f880	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00e5f880	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00e5f880	-     _Value _M_data;
+00e5f880	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00e5f880	- template <class _Tp, class _Alloc> class _Vector_base {
+00e5f880	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00e5f880	-     _Tp* _M_start;                                          // +0x0
+00e5f880	-     _Tp* _M_finish;                                         // +0x4
+00e5f880	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+00e5f880	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00e5f880	-     vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+00e5f880	-     ~vector();                                              // <CScriptThing> 0x008AC970
+00e5f880	- class CV_BodyGuardScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+00e5f880	-     class CHenchmanRegionExitComment : public CEntityScriptBase {
+00e5f880	-         CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e5f880	-         CV_BodyGuardScript* ParentClass;                             // +0x14
+00e5f880	-         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+00e5f880	-         std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
+00e5f880	- CV_BodyGuardScript::CHenchmanRegionExitComment::CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e5f880	+ NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e62760	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00e62760	- //   calling CLandscapeBackgroundPatch_dtor_00e62780; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00e62760	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e62760	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E5D140 emits both and is included with no code of its own.
+00e62760	- class CV_BodyGuardScript {
+00e62760	-     CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e62760	- // TU emitter: the PDB constructor (??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00e62760	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e62760	- NScript::CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00e62830	- extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+00e62830	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e62830	- template <class T> struct allocator { allocator() { } };
+00e62830	- template <class T, class A> struct _STLP_alloc_proxy : A {
+00e62830	-     T _M_data;
+00e62830	-     _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+00e62830	- template <class T> struct _Vector_base {
+00e62830	-     T* _M_start;
+00e62830	-     T* _M_finish;
+00e62830	-     _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+00e62830	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+00e62830	- template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<T>: three pointers (12 bytes in retail)
+00e62830	-     CRetailVector() : _Vector_base<T>(allocator<T>()) { }
+00e62830	- struct _Rb_tree_node_base {
+00e62830	-     char                _M_color;                  // +0x00
+00e62830	-     _Rb_tree_node_base* _M_parent;                 // +0x04
+00e62830	-     _Rb_tree_node_base* _M_left;                   // +0x08
+00e62830	-     _Rb_tree_node_base* _M_right;                  // +0x0c
+00e62830	- template <unsigned int NodeSize> struct _Rb_tree_base {
+00e62830	-     _Rb_tree_node_base* _M_header;
+00e62830	-     _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(NodeSize); }
+00e62830	- template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {   // STLport map/_Rb_tree (12 bytes in retail)
+00e62830	-     unsigned long _M_node_count;
+00e62830	-     unsigned char _M_key_compare;
+00e62830	-     CRetailMap() : _M_node_count(0) { _M_empty_initialize(); }
+00e62830	-     void _M_empty_initialize()
+00e62830	-         this->_M_header->_M_color = 0;
+00e62830	-         this->_M_header->_M_parent = 0;
+00e62830	-         this->_M_header->_M_left = this->_M_header;
+00e62830	-         this->_M_header->_M_right = this->_M_header;
+00e62830	-     CRetailMap<0x18> csargs;                       // +0x64
+00e62830	+     std::map<CCharString, CCharString> csargs;                       // +0x64
+00e68e90	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00e68e90	- //   calling CLandscapeBackgroundPatch_dtor_00e68eb0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00e68e90	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e68e90	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E68EB0 emits both and is included with no code of its own.
+00e68e90	- class CV_ChickenKickingScript {
+00e68e90	-     CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e68e90	- // TU emitter: the PDB constructor (??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00e68e90	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e68e90	- NScript::CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00e7b2c0	- // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00e7b2c0	- //   calling CLandscapeBackgroundPatch_dtor_00e7b2e0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00e7b2c0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e7b2c0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E755F0 emits both and is included with no code of its own.
+00e7b2c0	- class CV_ExposeMayorScript {
+00e7b2c0	-     CV_ExposeMayorScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e7b2c0	- // TU emitter: the PDB constructor (??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00e7b2c0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e7b2c0	- NScript::CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00e83920	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00e83920	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e83920	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00e83920	- inline CScriptThing::~CScriptThing() { }
+00e83920	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00e83920	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00e83920	-     CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
+00e83920	-     CScriptThing          Me;                 // +0x08
+00e83920	-     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
+00e83920	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00e83920	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00e83920	+ extern CGameScriptInterfaceBase* pDSTGame;               // 0x0143E8F8
+00e83920	- class CCharString { public:
+00e83920	-     void* PStringData;
+00e83920	-     CCharString();                            // 0x0099E4B0
+00e83920	- class CV_FisticuffsClubScript {                         // the owning quest script: only Game is read
+00e83920	-     unsigned char         _pad00[0x40];                 // CScriptBase
+00e83920	-     CGameScriptInterface* Game;                         // +0x40 (CLevelScriptBase<T>::Game)
+00e83920	- class CV_FisticuffsClubScript::CFisticuffsMember : public CEntityScriptBase {   // vtable 0x012EB0F8
+00e83920	-     CV_FisticuffsClubScript* ParentClass;               // +0x14
+00e83920	-     CQ_SunnyvaleMasterData*  PMasterData;               // +0x18
+00e83920	-     bool                     PerformingCheerOrBoo;      // +0x1c
+00e83920	-     long                     FC_Status;                 // +0x20
+00e83920	-     CTimer                   ShoutTimer;                // +0x24
+00e83920	-     CCharString              CheerName;                 // +0x28
+00e83920	-     CCharString              BooName;                   // +0x2c
+00e83920	-     CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e83920	- CV_FisticuffsClubScript::CFisticuffsMember::CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e83920	-     : CEntityScriptBase(me, parent.Game), ParentClass(&parent)
+00e83920	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e83920	+ NScript::CV_FisticuffsClubScript::CFisticuffsMember::CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e83920	+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00e839f0	- // TU: retail's own out-of-line ctor (0x00E83920, landed) is defined here, which emits the vtable, ??_G and this implicit dtor (the
+00e839f0	- //   landed CQ_MinionCampScript::CBriarRose dtor 0x00D9FED0 model).
+00e839f0	- void operator delete(void* p);                          // 0x00BFE9BC
+00e839f0	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00e839f0	- inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00e839f0	- inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00e839f0	- inline CScriptThing::~CScriptThing() {}
+00e839f0	- class CCharString {
+00e839f0	-     CCharString();                                      // 0x0099E4B0
+00e839f0	-     ~CCharString();                                     // 0x0099EAE0
+00e839f0	-     CCharStringData* PStringData;
+00e839f0	- class CV_FisticuffsClubScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00e839f0	-     class CFisticuffsMember : public CEntityScriptBase {
+00e839f0	-         CV_FisticuffsClubScript* ParentClass;                           // +0x14
+00e839f0	-         CQ_SunnyvaleMasterData*  PMasterData;                           // +0x18
+00e839f0	-         bool                     PerformingCheerOrBoo;                  // +0x1c
+00e839f0	-         long                     FC_Status;                             // +0x20
+00e839f0	-         CTimer                   ShoutTimer;                            // +0x24
+00e839f0	-         CCharString              CheerName;                             // +0x28
+00e839f0	-         CCharString              BooName;                               // +0x2c
+00e839f0	-         CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e839f0	- CV_FisticuffsClubScript::CFisticuffsMember::CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00E83920
+00e839f0	-     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00e839f0	-     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00e839f0	+ // TU: the compiler writes this function in the file of 0x00E83920, which is included with no code of its own.
+00e8b730	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00e8b730	- //   calling CLandscapeBackgroundPatch_dtor_00e8b750; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00e8b730	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e8b730	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00E81F60 emits both and is included with no code of its own.
+00e8b730	- class CV_FisticuffsClubScript {
+00e8b730	-     CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e8b730	- // TU emitter: the PDB constructor (??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00e8b730	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e8b730	- NScript::CV_FisticuffsClubScript::CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00eb2000	- class CV_MurderTwistFinalScript {
+00eb2000	-     unsigned char _pad00[0x40];
+00eb2000	-     void*         m_pInterface;                    // +0x40
+00eb2000	- using NScript::CV_MurderTwistFinalScript;
+00eb2000	- struct CVtable_012c3224 {                          // vtable 0x012C3224
+00eb2000	-     void*        m_pInterface;                     // +0x04 (a plain initialiser: its store is scheduled before the vtable store)
+00eb2000	-     CScriptThing m_thing;                          // +0x08
+00eb2000	-     CVtable_012c3224(const CScriptThing& thing, void* iface) : m_pInterface(iface), m_thing(thing) { }   // (thing, iface): the interface argument is evaluated first (right to left)
+00eb2000	- void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+00eb2000	- class CCharString { public:
+00eb2000	-     void* m_pStringData;
+00eb2000	-     CCharString();                                 // 0x0099E4B0
+00eb2000	- class CV_MurderTwistFinalScript::CMurderTwistSheriffGuard : public CVtable_012c3224 {
+00eb2000	-     CV_MurderTwistFinalScript* m_pOwner;                        // +0x14 (a plain initialiser: stored before this class's vtable)
+00eb2000	-     long          m_index;                         // +0x18 (body assignment: stored last)
+00eb2000	-     CScriptGameResourceObjectScriptedThingBase m_scriptedThing;   // +0x1c
+00eb2000	-     unsigned char _pad2c[8];                       // +0x2c..+0x33
+00eb2000	-     CCharString   m_name;                          // +0x34
+00eb2000	-     CMurderTwistSheriffGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00eb2000	+ NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::CMurderTwistSheriffGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00eb2000	+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00eb2000	+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00eb2000	- NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::CMurderTwistSheriffGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00eb2000	-     : CVtable_012c3224(me, parent.m_pInterface), m_pOwner((&parent)), m_scriptedThing(), m_name()
+00eb2000	-     m_index = ((long)data);
+00eb6a90	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00eb6a90	- //   calling CLandscapeBackgroundPatch_dtor_00eb6ab0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00eb6a90	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00eb6a90	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00EAE910 emits both and is included with no code of its own.
+00eb6a90	- class CV_MurderTwistFinalScript {
+00eb6a90	-     CV_MurderTwistFinalScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eb6a90	- // TU emitter: the PDB constructor (??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00eb6a90	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00eb6a90	- NScript::CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00ed7620	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00ed7620	- //   calling CLandscapeBackgroundPatch_dtor_00ed7640; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00ed7620	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00ed7620	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00ED4AA0 emits both and is included with no code of its own.
+00ed7620	- class CV_SwordInTheStoneScript {
+00ed7620	-     CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ed7620	- // TU emitter: the PDB constructor (??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00ed7620	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00ed7620	- NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00ed76e0	- struct CGameScriptTimerMethods {
+00ed76e0	-     void* BeforeRegisterTimer[87];
+00ed76e0	-     long (__fastcall *RegisterTimer)(CGameScriptInterface*); // slot87,0x006E79E0
+00ed76e0	- extern CGameScriptInterface* g_pGameScriptInterface; // 0x0143E8F8
+00ed76e0	- struct CScriptBaseNative {
+00ed76e0	-     unsigned char RetailMembers[0x3c];
+00ed76e0	-     CScriptBaseNative(); // 0x00CB8110
+00ed76e0	- struct __declspec(novtable) CQuestScriptObjectNative : CScriptBaseNative {
+00ed76e0	-     CGameScriptInterfaceBase* Game;                // Ego_r CLevelScriptBase<T>::Game
+00ed76e0	-     CScriptDataBase* Data;
+00ed76e0	-     CQuestScriptObjectNative(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00ed76e0	-         : CScriptBaseNative(),Game(&game),Data(data) {}
+00ed76e0	- struct CScriptThingImplementationPointer {
+00ed76e0	-     CScriptThing* Data;
+00ed76e0	-     CCPPointerInfo* Info;
+00ed76e0	-     CScriptThingImplementationPointer() : Data(0),Info(0) {}
+00ed76e0	- struct CScriptThingConstructorView : CBaseClass {
+00ed76e0	-     CScriptThingImplementationPointer PImp;
+00ed76e0	-     CScriptThingConstructorView() : CBaseClass(),PImp() {}
+00ed76e0	- #ifndef FABLE_WIDE_STRING_HOST_TYPES
+00ed76e0	- #endif
+00ed76e0	- struct CQuestInfoStrings { CCharString name; CCharString tag; };
+00ed76e0	- struct CScriptTimer {
+00ed76e0	-     long TimerIndex;
+00ed76e0	-     CScriptTimer() : TimerIndex(((CGameScriptTimerMethods*)g_pGameScriptInterface->__vftable)->RegisterTimer(g_pGameScriptInterface)) {}
+00ed76e0	- struct CScriptRetailArray {
+00ed76e0	-     void* Start; void* Finish; void* End;
+00ed76e0	-     CScriptRetailArray() : Start(0),Finish(0),End(0) {}
+00ed76e0	- class CV_TalentlessBardScript : public CQuestScriptObjectNative {
+00ed76e0	-     bool bHurtBard,bBard_finished;
+00ed76e0	-     unsigned char BeforeSongCount[2];
+00ed76e0	-     unsigned long lNumber_of_things_sung_about;
+00ed76e0	-     bool bRewardGiven;
+00ed76e0	-     unsigned char BeforeBard[3];
+00ed76e0	-     CScriptThingConstructorView stBard;
+00ed76e0	-     bool BardIntroComplete,AttackedByHero,BardFollowing;
+00ed76e0	-     unsigned char BeforeTimer;
+00ed76e0	-     CScriptTimer BardWanderTime;
+00ed76e0	-     CScriptRetailArray SongItems;
+00ed76e0	-     CQuestInfoStrings QuestInfo[12];
+00ed76e0	-     CScriptRetailArray SongThingAvailable;
+00ed76e0	-     CScriptTimer RandomSpeechTimer;
+00ed76e0	-     CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00ed76e0	- using NScript::CV_TalentlessBardScript;
+00ed76e0	+ extern CGameScriptInterfaceBase* pDSTGame;               // 0x0143E8F8
+00ed76e0	+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00ed76e0	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00ed76e0	+ inline CScriptThing::CScriptThing() { }
+00ed76e0	-     : CQuestScriptObjectNative(data,game),stBard() {}
+00ed76e0	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00ed7d50	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00ed7d50	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00ed7d50	- inline CScriptThing::~CScriptThing() { }
+00ed7d50	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00ed7d50	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00ed7d50	-     CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
+00ed7d50	-     CScriptThing          Me;                 // +0x08
+00ed7d50	-     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
+00ed7d50	- class CCharString { public:
+00ed7d50	-     void* PStringData;
+00ed7d50	-     CCharString();                            // 0x0099E4B0
+00ed7d50	- class CV_TalentlessBardScript {                         // the owning quest script: only Game is read
+00ed7d50	-     unsigned char         _pad00[0x40];                 // CScriptBase
+00ed7d50	-     CGameScriptInterface* Game;                         // +0x40 (CLevelScriptBase<T>::Game)
+00ed7d50	- class CV_TalentlessBardScript::CTB_Bard : public CEntityScriptBase {   // vtable 0x012F3494
+00ed7d50	-     CV_TalentlessBardScript* ParentClass;               // +0x14
+00ed7d50	-     CQ_SunnyvaleMasterData*  PMasterData;               // +0x18
+00ed7d50	-     bool                     first_time_talked_to;      // +0x1c
+00ed7d50	-     bool                     given_gold;                // +0x1d
+00ed7d50	-     CCharString              lastRandomSpeech1;         // +0x20
+00ed7d50	-     CCharString              lastRandomSpeech2;         // +0x24
+00ed7d50	-     CCharString              lastRandomSpeech3;         // +0x28
+00ed7d50	-     CTB_Bard(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00ed7d50	- CV_TalentlessBardScript::CTB_Bard::CTB_Bard(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00ed7d50	-     : CEntityScriptBase(me, parent.Game), ParentClass(&parent)
+00ed7d50	+ NScript::CV_TalentlessBardScript::CTB_Bard::CTB_Bard(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00ed7d50	+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00ed7db0	- // Naming wave 28 (family bard, c696 queue): slot 0 of vtable 0x012F3494 (CTB_Bard; stored by the landed ctor 0x00ED7D50); the destructor
+00ed7db0	- //   0x00ED7DD0 is ??1CTB_Bard@CV_TalentlessBardScript@NScript@@UAE@XZ (chunk 696); Ego_r.pdb ??_GCTB_Bard@CV_TalentlessBardScript@NScript@@UAEPAXI@Z.
+00ed7db0	- //   Was a free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor (catalog CVtable_012f3494) calling a
+00ed7db0	- //   ?CLandscapeBackgroundPatch_dtor_00ed7dd0@@ stand-in.
+00ed7db0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00ED7DB0, 30 bytes: push esi; mov esi,ecx; call 0x00ED7DD0; test byte [esp+8],1; je;
+00ed7db0	- //   push esi; call operator delete 0x00BFE9BC; add esp,4; mov eax,esi; pop esi; ret 4.
+00ed7db0	- // Shape: the deleting destructor is emitted with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+00ed7db0	- class CEntityScriptBase {                               // vtable 0x012C3224
+00ed7db0	-     CEntityScriptBase();
+00ed7db0	- class CV_TalentlessBardScript {
+00ed7db0	-     class CTB_Bard : public CEntityScriptBase {         // vtable 0x012F3494
+00ed7db0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00ED7D50 emits both and is included with no code of its own.
+00ed7db0	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00ed7db0	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00ed7db0	- namespace {
+00ed7db0	- void* MakeOne()
+00ed7db0	-     return new NScript::CV_TalentlessBardScript::CTB_Bard;
+00edacf0	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00edacf0	- //   calling CLandscapeBackgroundPatch_dtor_00edad10; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00edacf0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00edacf0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00ED76E0 emits both and is included with no code of its own.
+00edacf0	- class CV_TalentlessBardScript {
+00edacf0	-     CV_TalentlessBardScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00edacf0	- // TU emitter: the PDB constructor (??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00edacf0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00edacf0	- NScript::CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00ee02c0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00ee02c0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00ee02c0	- inline CScriptThing::~CScriptThing() { }
+00ee02c0	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00ee02c0	- class CV_TravellingHeroesScript {
+00ee02c0	-     unsigned char _pad00[0x40];
+00ee02c0	-     void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
+00ee02c0	- using NScript::CV_TravellingHeroesScript;
+00ee02c0	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00ee02c0	-     void*        Game;                        // +0x04
+00ee02c0	-     CScriptThing Me;                          // +0x08
+00ee02c0	-     CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
+00ee02c0	- class CV_TravellingHeroesScript::CTH_SnowTroll : public CEntityScriptBase {   // vtable 0x012F42B0
+00ee02c0	-     CV_TravellingHeroesScript* ParentClass;                // +0x14 CV_TravellingHeroesScript*
+00ee02c0	-     void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
+00ee02c0	-     CScriptThing  Entrance;                      // +0x1c
+00ee02c0	-     CScriptThing  Exit;                      // +0x28
+00ee02c0	-     CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00ee02c0	+ NScript::CV_TravellingHeroesScript::CTH_SnowTroll::CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00ee02c0	+     : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+00ee02c0	+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00ee02c0	- NScript::CV_TravellingHeroesScript::CTH_SnowTroll::CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00ee02c0	-     : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent))
+00ee02c0	-     PMasterData = ((void*)data);
+00ee40d0	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00ee40d0	- //   calling CLandscapeBackgroundPatch_dtor_00ee40f0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00ee40d0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00ee40d0	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00EDEBA0 emits both and is included with no code of its own.
+00ee40d0	- class CV_TravellingHeroesScript {
+00ee40d0	-     CV_TravellingHeroesScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee40d0	- // TU emitter: the PDB constructor (??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00ee40d0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00ee40d0	- NScript::CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00ee41f0	- class CScriptBase { public:                                    // 0x40 bytes, the quest-script root
+00ee41f0	-     unsigned char _body[0x3c];                          // +0x04..+0x3f
+00ee41f0	-     CScriptBase();                                      // 0x00CB8110
+00ee41f0	- template <class TData>
+00ee41f0	- struct __declspec(novtable) CLevelScriptBase : CScriptBase {
+00ee41f0	-     CGameScriptInterfaceBase* Game;                     // +0x40
+00ee41f0	-     TData*                MasterScriptData;             // +0x44
+00ee41f0	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+00ee41f0	- class CCharString { public: void* PStringData; CCharString(); };   // default ctor 0x0099E4B0
+00ee41f0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00ee41f0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00ee41f0	- inline CScriptThing::CScriptThing() : CBaseClass(), PImp() { }
+00ee41f0	- class CV_TourGuideScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {   // vtable 0x012F46B8
+00ee41f0	-     struct WaypointData {                               // 12 bytes
+00ee41f0	-         CCharString locMarker;                          // +0x0
+00ee41f0	-         CCharString locTextOverheard;                   // +0x4
+00ee41f0	-         CCharString locTextRequested;                   // +0x8
+00ee41f0	-         WaypointData() { }
+00ee41f0	-     WaypointData WaypointInfo[18];                      // +0x48
+00ee41f0	-     bool TourGuideKilled;                               // +0x120
+00ee41f0	-     bool AllFollowersDead;
+00ee41f0	-     bool QuestFinished;
+00ee41f0	-     bool TourFinished;
+00ee41f0	-     bool QuestActivated;
+00ee41f0	-     bool Initialise;
+00ee41f0	-     bool SpawnedQuestFinishThread;                      // +0x126
+00ee41f0	-     CCharString RandomGuideResponse[5];                 // +0x128
+00ee41f0	-     CCharString RandomFollowerResponseM[5];             // +0x13c
+00ee41f0	-     CCharString RandomFollowerResponseF[5];             // +0x150
+00ee41f0	-     long WaypointCounter;                               // +0x164
+00ee41f0	-     CScriptThing NextTourWaypoint;                      // +0x168
+00ee41f0	-     bool GuideSpokenToHeroThisWaypoint;                 // +0x174
+00ee41f0	-     bool OverheardTourGuideThisWaypoint;                // +0x175
+00ee41f0	-     CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00ee41f0	- CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00ee41f0	+ inline CScriptThing::CScriptThing() { }
+00ee41f0	+ NScript::CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00ee6c30	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00ee6c30	- //   calling CLandscapeBackgroundPatch_dtor_00ee6c50; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00ee6c30	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00ee6c30	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00EE41F0 emits both and is included with no code of its own.
+00ee6c30	- class CV_TourGuideScript {
+00ee6c30	-     CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee6c30	- // TU emitter: the PDB constructor (??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+00ee6c30	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00ee6c30	- NScript::CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+00ee6c50	- // TU: the PDB ctor ??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z is defined with an empty body
+00ee6c50	- //   (retail's TU defines it), which emits the vtable, the scalar deleting dtor and this implicit dtor; only the dtor is graded.
+00ee6c50	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00ee6c50	- inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00ee6c50	- inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00ee6c50	- inline CScriptThing::~CScriptThing() { }
+00ee6c50	+ // TU: the compiler writes this function in the file of 0x00EE41F0, which is included with no code of its own.
+00ee6c50	- class CCharString { public:
+00ee6c50	-     CCharString();
+00ee6c50	-     ~CCharString();                                         // 0x0099EAE0
+00ee6c50	-     CCharStringData* PStringData;
+00ee6c50	- template <class T> class CLevelScriptBase : public CScriptBase { public:
+00ee6c50	-     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : Game(&game), MasterScriptData((T*)data) {}
+00ee6c50	-     T* GetMasterData();
+00ee6c50	-     CGameScriptInterfaceBase* Game;                         // +0x40
+00ee6c50	-     T*                        MasterScriptData;             // +0x44
+00ee6c50	- class CV_TourGuideScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
+00ee6c50	-     struct WaypointData {
+00ee6c50	-         WaypointData();
+00ee6c50	-         CCharString locMarker;                              // +0x00
+00ee6c50	-         CCharString locTextOverheard;                       // +0x04
+00ee6c50	-         CCharString locTextRequested;                       // +0x08
+00ee6c50	-     CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00ee6c50	-     WaypointData WaypointInfo[18];                          // +0x48
+00ee6c50	-     bool         TourGuideKilled;                           // +0x120
+00ee6c50	-     bool         AllFollowersDead;                          // +0x121
+00ee6c50	-     bool         QuestFinished;                             // +0x122
+00ee6c50	-     bool         TourFinished;                              // +0x123
+00ee6c50	-     bool         QuestActivated;                            // +0x124
+00ee6c50	-     bool         Initialise;                                // +0x125
+00ee6c50	-     bool         SpawnedQuestFinishThread;                  // +0x126
+00ee6c50	-     CCharString  RandomGuideResponse[5];                    // +0x128
+00ee6c50	-     CCharString  RandomFollowerResponseM[5];                // +0x13C
+00ee6c50	-     CCharString  RandomFollowerResponseF[5];                // +0x150
+00ee6c50	-     long         WaypointCounter;                           // +0x164
+00ee6c50	-     CScriptThing NextTourWaypoint;                          // +0x168
+00ee6c50	-     bool         GuideSpokenToHeroThisWaypoint;             // +0x174
+00ee6c50	-     bool         OverheardTourGuideThisWaypoint;            // +0x175
+00ee6c50	- CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EE41F0
+00ee6c50	-     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00ee6c50	- FABLE_STATIC_ASSERT(sizeof(NScript::CV_TourGuideScript) == 0x178);
+00ee8c10	- // Naming wave 25 (c692 queue): landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor calling
+00ee8c10	- //   CLandscapeBackgroundPatch_dtor_00ee8c30; re-authored on the compiler-generated ??_G as the wave 16 rows (0x00E68E90) were
+00ee8c10	- //   (name-only: bytes unchanged).
+00ee8c10	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00ee8c10	+ // TU: VC7.1 writes the function beside the class table; the file of 0x00EE8100 emits both and is included with no code of its own.
+00ee8c10	- class CCS_OakValeRevisitedScript {
+00ee8c10	-     CCS_OakValeRevisitedScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00EE8100 (??0CCS_OakValeRevisitedScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z)
+00ee8c10	- // TU emitter: the PDB constructor defined with an empty body emits the vtable and with it this ??_G (the constructor body itself is its
+00ee8c10	- //   own row, 0x00EE8100; not part of this graded body).
+00ee8c10	- NScript::CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
+CGameflowScript.h	(header) see README
+CQ_AwakeningTheOracleScript.h	(header) see README
+CQ_HeroSoulsGuildmasterScript.h	(header) see README
+CQ_OakValeBanditRaidScript.h	(header) see README
+CQ_UndeadRisingScript.h	(header) see README
+CV_ArcheryCompetitionScript.h	(header) see README
+CV_MurderTwistFinalScript.h	(header) see README
+CV_TalentlessBardScript.h	(header) see README
+CV_TravellingHeroesScript.h	(header) see README
