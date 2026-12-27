@@ -1,0 +1,15 @@
+# leaf ??0CThingAICreature@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CBuildingPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBuildingPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAICreaturePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAICreaturePointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CHandleList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CSuspenderSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@UCRelationshipsInit@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCRelationshipsInit@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBrainOutput@@@@QAE@XZ
+EQ	EQ	00834cf0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCBrainOutput@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCAIBrain@@@@QAE@XZ
+EQ	EQ	00834de0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAIBrain@@@@QAE@XZ
+EQ	EQ	0050f3a0	t	pickany	30	30	n	y	??_GCBuildingPointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCAICreaturePointer@@UAEPAXI@Z

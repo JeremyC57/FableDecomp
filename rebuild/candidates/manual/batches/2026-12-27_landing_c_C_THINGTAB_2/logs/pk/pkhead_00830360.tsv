@@ -1,0 +1,5 @@
+# leaf ?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CBuildingPointer@@QAE@PAVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CBuildingPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBuildingPointer@@UAE@XZ
+EQ	EQ	0050f3a0	t	pickany	30	30	n	y	??_GCBuildingPointer@@UAEPAXI@Z

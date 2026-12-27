@@ -13,53 +13,44 @@
 //   DeleteFunc is a __fastcall pointer (`mov ecx,[info+8] ; call [info+4]`).
 // Layout: Ego_r.pdb CThingDeadCreature (0x108) PAnimFilter +0xe8, PKiller +0xf0, BodyDieTimer +0xf8, BodyReorienter +0xfc,
 //   StartedDecay +0x100; retail is 0x18 narrower (STLport containers in the bases): +0xd0 / +0xd8 / +0xe0 / +0xe4 / +0xe8, as
-//   the landed ctor 0x00835C20 has it. engine/CThingGameObject.h models the vptr as a data member, so a local polymorphic
-//   model of the 0xd0-byte base is used (NOTES.md Header debt).
+//   the landed ctor 0x00835C20 has it. Classes: engine/CThingDeadCreature.h over engine/CThingGameObject.h
+//   (account C, 2026-12-26; before, a local model of the 0xd0-byte base).
 // Shape: boost::scoped_ptr's dtor is `checked_delete(ptr)` (a null-tested direct dtor call + operator delete); CCountedPointer's
 //   inline release (`ReleaseData(); Data = 0; Info = 0;`) re-reads Info after each step, as in the landed CTCLook 0x00753290.
-void __cdecl operator delete(void* block);                  // 0x00BFE9BC
-
-namespace boost {
-template <class T> inline void checked_delete(T* x)
-{
-    typedef char type_must_be_complete[sizeof(T) ? 1 : -1];
-    (void) sizeof(type_must_be_complete);
-    delete x;
-}
-template <class T> class scoped_ptr { public:
-    explicit scoped_ptr(T* p = 0) : ptr(p) { }
-    ~scoped_ptr() { boost::checked_delete(ptr); }
-private:
-    T* ptr;
-};
-} // namespace boost
-
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-#include "engine/CCountedPointer.h"
-
-class CThingBodyReorienter { public:
-    unsigned char _pad_0x00[0x04];
-    ~CThingBodyReorienter();                                // 0x00863790
-};
-class CAnimFilterBase;
-class CThingCreatureBase;
-
-class CThingGameObject { public:                            // retail 0xd0 bytes (Ego_r 0xe8)
-    virtual ~CThingGameObject();                            // 0x00838A00
-    unsigned char _pad_0x04[0xcc];
-};
-
-class CThingDeadCreature : public CThingGameObject { public: // vtable 0x01272B04
-    CCountedPointer<CAnimFilterBase>                PAnimFilter;        // +0xd0
-    CIntelligentPointer<const CThingCreatureBase>   PKiller;            // +0xd8
-    long                                            BodyDieTimer;       // +0xe0
-    boost::scoped_ptr<CThingBodyReorienter>         BodyReorienter;     // +0xe4
-    bool                                            StartedDecay;       // +0xe8
-    virtual ~CThingDeadCreature();
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGDEADCREATURE_ANIMATION
+#define FABLE_RETAIL_CTHINGDEADCREATURE_KILLER_PASS26
+#define FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
+#define FABLE_RETAIL_CTHINGDEADCREATURE_BODYREORIENTER
+#define FABLE_RETAIL_CTHINGDEADCREATURE_CREATEFROMDEF
+#define FABLE_RETAIL_CTHINGDEADCREATURE_VSLOTS
+#define FABLE_RETAIL_CTHINGDEADCREATURE_OVERRIDES
+#define FABLE_RETAIL_CTHINGDEADCREATURE_CTOR_DECL
+#include "fable_string.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingDeadCreature.h"
 
 CThingDeadCreature::~CThingDeadCreature()
 {

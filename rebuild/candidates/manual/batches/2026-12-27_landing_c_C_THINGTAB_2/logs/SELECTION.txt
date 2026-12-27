@@ -1,0 +1,5 @@
+SELECTION_CHANGE 0052abf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingPlayerCreature@@UAEPAXI@Z
+SELECTION_CHANGE 0066a6f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingCreatureBase@@UAEPAXI@Z
+SELECTION_CHANGE 008359c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingAICreature@@UAEPAXI@Z
+SELECTION_CHANGE 00836680 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingDeadCreature@@UAEPAXI@Z
+SELECTION_CHANGE summary: 19 rows measured, 15 unchanged, 4 changed, 0 not measured

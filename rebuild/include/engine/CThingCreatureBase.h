@@ -43,6 +43,12 @@ enum ESex;
 #ifdef FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 class CCreatureAbilityDef;class CSoundPair;
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
+#include "boost/scoped_ptr.h"
+#include "stlport/fable_containers.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CThingBodyReorienter.h"
+#endif
 class CThingCreatureBase : public CThingGameObject {
 #if defined(FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29) || defined(FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29)
 public: const CThingCreatureBase* PeekPLastAttackedByCreature()const{return PLastAttackedByCreature.Get();}
@@ -310,7 +316,11 @@ private:
     __attribute__((aligned(8)))
 #endif
     unsigned long LastMessageEventICreatedID;
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
+    std::vector<CEnginePrimitiveHandle> CombatCollisionDebugGraphics;    // the types of both PDBs (account C, 2026-12-26, rows 0x00666090 / 0x006661B0)
+#else
     unsigned char CombatCollisionDebugGraphics[12];
+#endif
 protected:
     CDefPointer<const CThingCreatureDef> PDef;
     long ShotAccuracyPercentage;
@@ -335,8 +345,13 @@ protected:
 #endif
 #endif
     long PreviousActionHandednessWF;
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
+    boost::scoped_ptr<CThingBodyReorienter> BodyReorienter;
+    std::vector<CEnginePrimitiveHandle> CombatDebugGraphics;
+#else
     unsigned char BodyReorienter[4];
     unsigned char CombatDebugGraphics[12];
+#endif
     CIntelligentPointer<CThing> PItemToUnsheatheAfterCutscene;
     char* DebugText;
 public:
@@ -826,6 +841,31 @@ public:
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL
 public:
     CAnimationEntry const* GetRandomLoadedAnimFromName(CCharString const&, bool) const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_OVERRIDES
+    // Opt-in (account C, 2026-12-26, rows 0x00666090 / 0x006661B0): the overrides of the class table 0x0125AC0C (90 slots) that have no switch of
+    // their own above; with FABLE_RETAIL_CTHING_ORIGINAL_VTABLE, _ONDIE, _ONKILL, _SAVE, _WORLDUPDATE, _LEVELSCRIPT, _CONSTRUCT and _ONCOLLISION
+    // the table is whole. Slots from Fable.exe, spellings and access from both PDBs. Declarations only, no layout change.
+public:
+    virtual ~CThingCreatureBase();                                       // 0x006661B0 (written in both PDBs, public)
+    virtual void CopyGameState(const CThing&);                           // slot 7, 0x006619D0
+    virtual void DrawUpdate(const CInterpolationInfo*);                  // slot 26, 0x00661A40
+    virtual bool IsHidden() const;                                       // slot 50, 0x0052AB80
+    virtual CDefPointer<const class CMaterialDef> PeekPMaterial() const; // slot 58, 0x00662850
+    virtual bool IsIndestructible() const;                               // slot 67, 0x00661FC0
+    virtual void ForceAnim(long, bool);                                  // slot 68, 0x00663E90
+    virtual void ForceAnim(const CCharString&, bool);                    // slot 69, 0x006635D0
+    virtual long GetMaterialOnHitByMelee() const;                        // slot 70, 0x00661D00
+protected:
+#ifndef FABLE_RETAIL_CREATURE_ONCREATE_PASS27
+    virtual bool OnCreate();                                             // slot 8, 0x00666310
+#endif
+public:
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_CTOR
+    // Opt-in (rows 0x00666090, 0x00831F80, 0x0052AB20): both PDBs ??0CThingCreatureBase@@QAE@K@Z, written. Declaration only.
+public:
+    CThingCreatureBase(unsigned long type);                              // 0x00666090
 #endif
 };
 FABLE_STATIC_ASSERT_AT(434, sizeof(CThingCreatureBase)==0x160);

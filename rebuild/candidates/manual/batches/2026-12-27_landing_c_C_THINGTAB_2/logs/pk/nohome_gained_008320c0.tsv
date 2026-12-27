@@ -1,0 +1,5 @@
+??$_Destroy@PAX@std@@YAXPAPAX@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCEnginePrimitiveHandle@@@std@@U12@V?$allocator@U?$_List_node@VCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@PAX@std@@U12@V?$allocator@U?$_Rb_tree_node@PAX@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@PAX@std@@@std@@QAE@XZ

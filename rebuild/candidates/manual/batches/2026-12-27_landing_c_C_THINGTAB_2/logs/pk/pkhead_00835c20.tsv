@@ -1,0 +1,12 @@
+# leaf ??0CThingDeadCreature@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CCreaturePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreaturePointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimFilterPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CReorienterPointer@@QAE@PAVCThingBodyReorienter@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CThingGameObject@@QAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	004d6915	t	pickany	30	28	n	y	??_GCCreaturePointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CThingGameObject@@QAE@J@Z

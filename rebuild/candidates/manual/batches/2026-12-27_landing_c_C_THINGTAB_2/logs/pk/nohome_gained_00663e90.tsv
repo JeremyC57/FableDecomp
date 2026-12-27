@@ -1,0 +1,10 @@
+??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCAnimationComplex@@@@YIPAVCTCAnimationComplex@@PAVCTCBase@@PAV0@@Z
+??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NPAPAVCTCAnimationComplex@@@Z
+??0CAnimFrameInfo@@QAE@XZ
+??A?$vector@FV?$allocator@F@std@@@std@@QBEABFI@Z
+?GetMainAnimIndex@CAnimateThing@@QBEJXZ
+?IsMainAnimFinished@CAnimateThing@@QBE_NXZ
+?SetInterruptable@CAnimateThing@@QAEX_N@Z
+?StatGetInterfaceType@CTCAnimationComplex@@SI?AW4ETCInterfaceType@@XZ
+?begin@?$vector@FV?$allocator@F@std@@@std@@QBEPBFXZ
+?empty@?$vector@FV?$allocator@F@std@@@std@@QBE_NXZ

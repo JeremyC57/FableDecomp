@@ -1,0 +1,5 @@
+includer	0052abf0	rebuild/src/compiled/00/52/CThingPlayerCreature_scalardeletingdestructor_0052abf0.cpp	../src/compiled/00/6a/CThingPlayerCreature_CThingPlayerCreature_006aa230.cpp	rebuild/src/compiled/00/6a/CThingPlayerCreature_CThingPlayerCreature_006aa230.cpp	carried
+includer	0066a6f0	rebuild/src/compiled/00/66/CThingCreatureBase_scalardeletingdestructor_0066a6f0.cpp	../src/compiled/00/66/CThingCreatureBase_CThingCreatureBase_006661b0.cpp	rebuild/src/compiled/00/66/CThingCreatureBase_CThingCreatureBase_006661b0.cpp	carried
+includer	008359c0	rebuild/src/compiled/00/83/CThingAICreature_scalardeletingdestructor_008359c0.cpp	../src/compiled/00/83/CThingAICreature_CThingAICreature_008320c0.cpp	rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_008320c0.cpp	carried
+includer	00836680	rebuild/src/compiled/00/83/CThingDeadCreature_scalardeletingdestructor_00836680.cpp	../src/compiled/00/83/CThingDeadCreature_CThingDeadCreature_00835b10.cpp	rebuild/src/compiled/00/83/CThingDeadCreature_CThingDeadCreature_00835b10.cpp	carried
+include_gate: 19 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 43 file(s)

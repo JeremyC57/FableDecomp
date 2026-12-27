@@ -31,6 +31,11 @@ public:
  // ?GetCombatDialogueManager@CCombatManager@@QAEAAVCombatDialogueManager@@XZ (`lea ecx,[eax+38h]`, 0x0093C11B) without the LEADER opt-in.
  CombatDialogueManager& GetCombatDialogueManager(){return DialogueManager;}
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERDESTROYEDCOMBATANT
+    // Opt-in (account C, 2026-12-26, row 0x006AA230): both PDBs ?DeregisterDestroyedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z.
+    // Declaration only.
+    void DeregisterDestroyedCombatant(class CThingCreatureBase& creature);   // 0x006ED9E0
+#endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_ISATTACKING
  // Retail opt-in (chunk Q17, row 0x008BF500): ?IsCreatureAttacking@CCombatManager@@QAE_NABVCThingCreatureBase@@@Z, out of line at
  // 0x006E92C0 (the Combatants lookup of the creature's UID, then its AttackerInfo.Attacked). The name is the landed binding's (in neither

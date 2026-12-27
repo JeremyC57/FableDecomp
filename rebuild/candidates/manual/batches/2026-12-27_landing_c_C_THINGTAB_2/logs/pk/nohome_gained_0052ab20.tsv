@@ -1,0 +1,10 @@
+??$_Destroy@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@YAXPAU?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@0@@Z
+??0?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@W4ENullDef@@@Z
+??0?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAE@W4ENullDef@@@Z
+??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@@std@@QAE@ABV01@@Z
+??1?$_Rb_tree_base@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@2@I@Z

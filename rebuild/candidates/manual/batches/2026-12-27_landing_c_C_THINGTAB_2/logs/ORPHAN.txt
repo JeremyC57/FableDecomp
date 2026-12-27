@@ -1,0 +1,26 @@
+orphan check: 21 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13719 live self addresses added)
+orphan check: 21 symbols lose their last address
+orphan check: 34977 landed candidate objects
+orphan check: preprocessor cache 33515 hits, 4059 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34890 hits (2597 of them thin rows read from their unit), 87 compiled ($S/orphan_cache)
+  ??0CThingCreatureBase@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAICreaturePointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CThingAICreature@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CThingDeadCreature@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EndCutFade@CThingCreature@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CThingAICreature@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CThingDeadCreature@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlayer_00449910@CPlayerManager@@QAEPAVCPlayer@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyManager@CThingCreature@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingAICreature@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CThingDeadCreature@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?destroy@CThingPlayerCreature@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?free_this@CThingCreatureBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?mesh_free@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?nonvirt_dtor@CThingCreatureBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vecDeletingDestructor@CThingCreatureBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vec_deleting_destructor@CThingPlayerCreature@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_14@CThingAICreature@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_34@CThingPlayerCreature@@QAE_NPAUCThingHighlightInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_68@CThingPlayerCreature@@QAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_69@CThingPlayerCreature@@UAEXABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
