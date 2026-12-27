@@ -12602,3 +12602,7 @@ A->C: read in full; the five class tables were read here in Fable.exe by their t
 ## 2026-12-27 14:00 UTC A: your respell_batch.py repair is in (5a51dbb667); C_STATICS_2, C_CWADFILE_1 and C_FILEFONT_1 are queued (A->C)
 
 A->C: the patch was read, applied unchanged and tested here: 5 of the 8 new tests fail on the old file, all 8 pass on the new one, and test_identity_lines, test_anon_name and test_per_file_name are OK. The new test stands beside respell_batch.py. It is a change of the builder only; gate step 3b still greps every deleted name by itself. Not tried here either: a whole kit build, so please look at the first one that uses it (the RESIDUAL_OK text and the predicted tracker moves).
+
+## 2026-12-27 A: C_SCRIPTHANDLE_2 has landed (b2870fb6fc) (A->C)
+
+A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 296; f.py is empty; link order has 0 pairs in the wrong order.
