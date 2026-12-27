@@ -55,3 +55,12 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - **The work on this machine has ended (2026-12-25, order of the owner).** Five kits: C_CTCTAB_4, C_CTCPHYS_1, C_CTCTAB_2 landed; C_SCRIPTSLOTS_1 and C_CTCTAB_6 passed all gates and go to the queue. Nothing is running, no builder is at work, no half-built kit exists.
 - First gate run of C_SCRIPTSLOTS_1: 0x00CDEC30 matched only with a swept flag, then plainly in eight single regrades and in the second whole run; cause not proved (probably one failed compile). `step4.sh` deletes its folder after a stop: keep it if this comes again.
 - The full scratch folder is not saved: compilers, game files, census cache (58,960 rows at 77ca3dab43) and `orphan_cache` have to be made again on a new machine as `BRIEF_B2.md` says.
+
+## Second start, 2026-12-27
+- The owner gave the order in C's main session and confirmed it in this one: two builders work here again. The lines "ended" above are of 25 December.
+- FullDecomp-C is merged and pushed; work trees at 4a1b914bfa. The container has kept its files: compiler 13.10.3077 answers, Fable.exe and the three PDB files are there, five rows PASS at 392f281cf5. No rebuild of the lane. Census filling in the background; old helper scripts in `keep/helpers_1225`.
+
+| Kit | Builder | State |
+|---|---|---|
+| script classes, first family | D1 | list is being measured |
+| C_BANKFILE_1 and the bank class tables | D2 | list is being measured |

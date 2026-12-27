@@ -36,3 +36,21 @@ Four processors for both builders and the census. Trials and table-tool runs: `n
 5. Two failed attempts on a row: take it out, write the measured reason in LEFT.tsv, go on.
 
 Keep `STATE.md` in your lane folder up to date after each step. Say plainly what failed or was not checked.
+
+## Second start, 2026-12-27 (counts before everything above and before older STATE pages)
+Read first: `../RESTART_2026-12-27.md` with its section 5, then in EXTRA_RULES.md all entries from 2026-12-25 on, then the list above.
+
+| Builder | Lane folder | List | First step |
+|---|---|---|---|
+| D1 | `$S/lanes/CB3` | `../RESTART_SCRIPT.tsv`, 111 lines, 162 rows (script classes) | measure, then plan the families |
+| D2 | `$S/lanes/CD2` | `../RESTART_ENGINE.tsv`, 53 lines, 76 rows (engine classes) | measure; first family: C_BANKFILE_1 with the bank class tables, drafts in `../drafts_C_BANKFILE_1/` |
+
+- **Order of work.** (1) Measure every table of your list against Fable.exe at the merged head: right already, short, too long, wrong slots; which rows write it. (2) Group what is open by family; per family: tables, rows, homes that a slot needs, names, wrong calls, headers. (3) Send the coordinator the kit name, the rows, the headers (new or changed) and the homes that would turn from strong to pick-any. (4) Draft. (5) Build only after the coordinator passes on C's answer.
+- **Size:** at most about 110 rows a kit. A small first kit that gets through is better than a large one.
+- **Not ours:** the kits and headers named in section 3 of the restart page, except what section 5 gives to D2 (engine/CBankFile.h and engine/CPackedUIntArray.h, opt-in switches only). Of 0x005795C3 only its call of 0x0057988C may change.
+- **Names:** look every name up in the raw PDB files with `python3 $S/lanes/CB2/tools/pdbraw.py NAME...`, and write in the head of the row every PDB that has it. Compare the access letters of `??0`, `??1`, `??_G`, `??_E` as well: C_CTCTAB_6 came back for one of them.
+- **Slot names** must be the name of the function's own landed row (rule of 2026-12-26), else its row belongs into the kit, or VT_ACCEPT.tsv names the later kit.
+- **From pick-any to strong:** a line in `TO_STRONG.tsv` with the reason. From strong to pick-any: MAY list, asked through the coordinator before the build.
+- **Default constructors:** rule R1 with its extension of 2026-12-26.
+- `$S/research`, `$S/lanes/CB1/t` and `$S/lanes/CB2/tools` have the helper scripts of 2026-12-27; the older ones are in `$S/keep/helpers_1225`. Scripts of your own lane may expect the older form: check the first result of each.
+- **Machine:** at most two builds, one longer trial and one gate at the same time. Split long commands or run them in the background.
