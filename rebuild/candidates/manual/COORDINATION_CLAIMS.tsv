@@ -5921,3 +5921,6 @@ date	account	item	kind	status	note
 2026-12-27	C	009cd480,009d47a0,009cc9f0	naming	claimed	C_CTCLIST_1 (CB1): CBankFile constructor, deleting destructor and PrepareDataForInclusion; one class for the bank file with 009ce180
 2026-12-27	C	rebuild/include/engine/CBankFile.h,rebuild/include/engine/CPackedUIntArray.h	naming	claimed	C_CTCLIST_1 (CB1): opt-in switches only
 2026-12-27	C	rebuild/include/engine/CTCHeroStats.h	naming	claimed	C_HEROEXP_1 (CB1): one opt-in switch, two PDB getters; taken from ED1 (ended)
+2026-12-27	C	009cd480,009ce180,009d47a0,009cc9f0,0057988c,00a62860	naming	claimed	C_BANKFILE_1 (second machine, D2): bank file class on its shared header; moved out of C_CTCLIST_1
+2026-12-27	C	rebuild/include/engine/CBankFile.h,rebuild/include/engine/CPackedUIntArray.h	naming	claimed	C_BANKFILE_1 (second machine, D2): opt-in switches only
+2026-12-27	C	005795c3	naming	claimed	C_BANKFILE_1 (second machine, D2): only its call of 0057988c changes; taken from ED4 (ended)

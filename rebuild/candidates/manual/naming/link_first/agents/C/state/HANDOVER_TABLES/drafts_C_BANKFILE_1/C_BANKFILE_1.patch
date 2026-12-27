@@ -1,0 +1,770 @@
+diff --git a/rebuild/include/engine/CBankFile.h b/rebuild/include/engine/CBankFile.h
+index 68ae2bb2c0..400a37fb9b 100644
+--- a/rebuild/include/engine/CBankFile.h
++++ b/rebuild/include/engine/CBankFile.h
+@@ -22,6 +22,32 @@
+ #include "engine/CPackedUIntArray.h"
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
++#ifdef FABLE_RETAIL_CBANKFILE_SYMBOL_TREE_SIZE_BODY
++// Opt-in (rows 0x009CD480 and 0x009CE180). Fidelity: scaffolding, not retail. Four functions of the symbol trees with the text of STLport, compiled for size
++// as their homes 0x0057932F, 0x00579599, 0x005795C3 and 0x0057988C are; the bank's constructor and destructor, compiled for speed, expand them.
++#pragma optimize("s", on)
++namespace std {
++typedef pair<const CCharString, unsigned long> CBankSymbol;
++typedef _Rb_tree_base<CBankSymbol, allocator<CBankSymbol> > CBankSymbolTreeBase;
++typedef _Rb_tree<CCharString, CBankSymbol, _Select1st<CBankSymbol>, less<CCharString>, allocator<CBankSymbol> > CBankSymbolTree;
++template<> inline CBankSymbolTreeBase::_Rb_tree_base(const allocator<CBankSymbol>& a)
++    : _M_header(allocator<_Rb_tree_node<CBankSymbol> >(), (_Rb_tree_node<CBankSymbol>*)0) { _M_header._M_data = _M_header.allocate(1); }
++template<> inline CBankSymbolTree::_Rb_tree(const less<CCharString>& c, const allocator<CBankSymbol>& a)
++    : CBankSymbolTreeBase(a), _M_node_count(0), _M_key_compare(c) { _M_empty_initialize(); }
++template<> inline void CBankSymbolTree::clear()
++{
++    if (_M_node_count != 0) {
++        _M_erase(_M_root());
++        _M_leftmost() = this->_M_header._M_data;
++        _M_root() = 0;
++        _M_rightmost() = this->_M_header._M_data;
++        _M_node_count = 0;
++    }
++}
++template<> inline CBankSymbolTree::~_Rb_tree() { clear(); }
++}
++#pragma optimize("", on)
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
+ // Retail opt-in (wf18, row 0x009CE5E0 CBankFile::AddEntryMultipleFiles; needs FABLE_RETAIL_CBANKFILE_FILENAMEINDICES): typed
+@@ -138,6 +164,9 @@ protected:
+     virtual CDateAndTime GetLastModifiedTime(const CCharString&);
+     virtual CCharString GetEnumerationType(unsigned long) const;
+ public:
++#ifdef FABLE_RETAIL_CBANKFILE_CTOR_DECL   // opt-in (row 0x009CD480): both PDBs, public. Declaration only.
++    CBankFile();                                                         // 0x009CD480
++#endif
+ #ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+     bool IsReadOnly() const { return ReadOnly; }
+ #endif
+@@ -230,7 +259,7 @@ public:
+     unsigned char               PackedValid[0x10];           // +0x68 CPackedUIntArray
+ #endif
+     unsigned long               OpenFlags;                   // +0x78
+-#ifdef FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#if defined(FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION) || defined(FABLE_RETAIL_CBANKFILE_MEMBER_TYPES)
+     CCountedPointer<CDiskFileWin32> BankFile;                // +0x7c (Ego_r.pdb member type)
+     CWideString                 Filename;                    // +0x84 (Ego_r.pdb member type)
+ #else
+@@ -238,7 +267,11 @@ public:
+     CCPPointerInfo*             BankFile_Info;               // +0x80 CCountedPointer<CDiskFileWin32>::Info
+     CWideStringData*            Filename_PStringData;        // +0x84 CWideString::PStringData
+ #endif
++#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES   // opt-in (row 0x009CE180): the PDB types of the file pointer, the strings and BlockOrder, for the destructor; needs CArray.h and fable_string.h
++    CCharString                 BankHandle;                  // +0x88
++#else
+     CCharStringData*            BankHandle_PStringData;      // +0x88 CCharString::PStringData
++#endif
+     bool                        RetailMode;                  // +0x8c
+     bool                        ReadOnly;                    // +0x8d
+     bool                        WrittenToFile;               // +0x8e
+@@ -273,9 +306,17 @@ public:
+ #else
+     unsigned char               SymbolCRCIndices[0x10];      // +0xd0 CVectorMap<unsigned_long,unsigned_long,CKeyPairCompareLess<unsigned_long,unsigned_long>_>
+ #endif
++#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
++    CArray<unsigned long>       BlockOrder;                  // +0xe0
++#else
+     unsigned char               BlockOrder[0xc];             // +0xe0 CArray<unsigned_long>
++#endif
+     CProgressCallback*          ProgressCallback;            // +0xec
++#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
++    CCharString                 HeaderEnumerationType;       // +0xf0
++#else
+     CCharStringData*            HeaderEnumerationType_PStringData; // +0xf0 CCharString::PStringData
++#endif
+     bool                        WarningFlag;                 // +0xf4
+     unsigned char               _pad_0xf5[0x3];              // +0xf5
+ #ifdef FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+@@ -529,7 +570,7 @@ FABLE_STATIC_ASSERT_AT(256, offsetof(CBankFile, PackedDataSize) == 0x48);
+ FABLE_STATIC_ASSERT_AT(257, offsetof(CBankFile, PackedDataType) == 0x58);
+ FABLE_STATIC_ASSERT_AT(258, offsetof(CBankFile, PackedValid) == 0x68);
+ FABLE_STATIC_ASSERT_AT(259, offsetof(CBankFile, OpenFlags) == 0x78);
+-#ifdef FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
++#if defined(FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION) || defined(FABLE_RETAIL_CBANKFILE_MEMBER_TYPES)
+ FABLE_STATIC_ASSERT_AT(260, offsetof(CBankFile, BankFile) == 0x7c);
+ FABLE_STATIC_ASSERT_AT(262, offsetof(CBankFile, Filename) == 0x84);
+ #else
+@@ -537,7 +578,11 @@ FABLE_STATIC_ASSERT_AT(260, offsetof(CBankFile, BankFile_Data) == 0x7c);
+ FABLE_STATIC_ASSERT_AT(261, offsetof(CBankFile, BankFile_Info) == 0x80);
+ FABLE_STATIC_ASSERT_AT(262, offsetof(CBankFile, Filename_PStringData) == 0x84);
+ #endif
++#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
++FABLE_STATIC_ASSERT_AT(263, offsetof(CBankFile, BankHandle) == 0x88);
++#else
+ FABLE_STATIC_ASSERT_AT(263, offsetof(CBankFile, BankHandle_PStringData) == 0x88);
++#endif
+ FABLE_STATIC_ASSERT_AT(264, offsetof(CBankFile, RetailMode) == 0x8c);
+ FABLE_STATIC_ASSERT_AT(265, offsetof(CBankFile, ReadOnly) == 0x8d);
+ FABLE_STATIC_ASSERT_AT(266, offsetof(CBankFile, WrittenToFile) == 0x8e);
+@@ -556,7 +601,11 @@ FABLE_STATIC_ASSERT_AT(278, offsetof(CBankFile, FilenameIndices) == 0xc4);
+ FABLE_STATIC_ASSERT_AT(279, offsetof(CBankFile, SymbolCRCIndices) == 0xd0);
+ FABLE_STATIC_ASSERT_AT(280, offsetof(CBankFile, BlockOrder) == 0xe0);
+ FABLE_STATIC_ASSERT_AT(281, offsetof(CBankFile, ProgressCallback) == 0xec);
++#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
++FABLE_STATIC_ASSERT_AT(282, offsetof(CBankFile, HeaderEnumerationType) == 0xf0);
++#else
+ FABLE_STATIC_ASSERT_AT(282, offsetof(CBankFile, HeaderEnumerationType_PStringData) == 0xf0);
++#endif
+ FABLE_STATIC_ASSERT_AT(283, offsetof(CBankFile, WarningFlag) == 0xf4);
+ FABLE_STATIC_ASSERT_AT(284, offsetof(CBankFile, ChecksumCache) == 0xf8);
+ 
+diff --git a/rebuild/include/engine/CPackedUIntArray.h b/rebuild/include/engine/CPackedUIntArray.h
+index 9a55bb7402..9a1150c33f 100644
+--- a/rebuild/include/engine/CPackedUIntArray.h
++++ b/rebuild/include/engine/CPackedUIntArray.h
+@@ -10,6 +10,13 @@
+ // Ego_r ?GetSize@CPackedUIntArray@@QBEKXZ.
+ class CPackedUIntArray {
+ public:
++#ifdef FABLE_RETAIL_CPACKEDUINTARRAY_CTOR
++    CPackedUIntArray();                                             // 0x00A629C0, both PDBs, public; opt-in of row 0x009CD480
++#endif
++#ifdef FABLE_RETAIL_CPACKEDUINTARRAY_DTOR
++    // Opt-in (row 0x009CE180 ~CBankFile, which calls it four times): both PDBs ??1CPackedUIntArray@@QAE@XZ. Declaration only.
++    ~CPackedUIntArray();                                            // 0x00A62AC0
++#endif
+     unsigned long operator[](unsigned long index) const;            // 0x00A629F0
+     unsigned long GetSize() const { return Size; }
+ #ifdef FABLE_RETAIL_CPACKEDUINTARRAY_PACK
+diff --git a/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp b/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp
+index eaf3d70234..a7e2b5ec62 100644
+--- a/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp
++++ b/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp
+@@ -1,19 +1,12 @@
+-// std::list<T_0057988c>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x005795C3) then free the sentinel node
+-// Leaf: ??1list_T_0057988c@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/57/CActiveFile_OnReadFinished_0057988c.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x005795C3) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0057988C, 23 bytes.
++// std::_Rb_tree<CCharString, pair<const CCharString, unsigned long>, ..>::~_Rb_tree() -- clears every node (0x005795C3, a call), then frees the header node
++// Leaf: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0057988C, 23 bytes, thiscall, compiled for size.
++// Type: the map CTCInventoryExperience::TutorialSoundHandles (Ego_r.pdb), destroyed by ~CTCInventoryExperience 0x0057846F. The 5-byte jump 0x00579B23 is the destructor of the map.
++// Callees: _Rb_tree::clear 0x005795C3, free 0x00BFEA14. Form of the landed 0x004517A4.
+ #pragma optimize("s", on)
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_0057988c {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x005795C3 (_List_base::clear, out of line)
+-    ~list_T_0057988c();
+-};
+-}
+-std::list_T_0057988c::~list_T_0057988c()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++template std::_Rb_tree<CCharString, std::pair<const CCharString, unsigned long>, std::_Select1st<std::pair<const CCharString, unsigned long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, unsigned long> > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009cd480.cpp b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009cd480.cpp
+index 1b661a3eb1..8fdd050dba 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009cd480.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009cd480.cpp
+@@ -1,142 +1,29 @@
+-// CBankFile::CBankFile() -- construct an empty bank: empty entry arrays and packed tables, no file, empty name/handle strings, empty symbol/filename trees and CRC map, no block order, a 64 KB checksum cache; format version 0x73, alignment 1
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009CD480, 402 bytes, no arguments.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CPackedUIntArray::CPackedUIntArray @ 0x00A629C0
+-//          (x4), CWideString::CWideString() @ 0x0099AED0, CCharString::CCharString() @ 0x0099E4B0 (x2), malloc @ 0x00BFEA0E
+-//          (three 24-byte tree header nodes), CChecksumCacheFile::CChecksumCacheFile(long bufferSize) @ 0x00A60C90
+-//          (manifest label "CBankFile_ParseHeader" is propagated; called with 0x10000). Vtable: CBankFile 0x0129B54C.
+-// Layout: the retail CBankFile layout of the landed rows (EndUpdateEntries 0x009CEA70 / ClearEntries): engine/CBankFile.h
+-//         carries the PDB offsets with 16-byte CArray/map containers, retail CArrays and STLport trees are 12 bytes:
+-//         Size +4, Symbols/Checksums/RuntimeData/UpdateData CArrays +0x08/+0x14/+0x20/+0x2C, four CPackedUIntArray
+-//         +0x38..+0x68, OpenFlags +0x78, BankFile counted pointer +0x7C, Filename +0x84, BankHandle +0x88, bools +0x8C..,
+-//         ChangeCount +0x90, Alignment +0x98, BankFormatVersion +0x9C, HeaderSize +0xA0, FileInformationSize +0xA4,
+-//         FileSize +0xA8, SymbolIndices/OldSymbolIndices/FilenameIndices trees +0xAC/+0xB8/+0xC4, SymbolCRCIndices
+-//         CVectorMap +0xD0 (vector, Compare, Dirty +0xDD), BlockOrder +0xE0, ProgressCallback +0xEC,
+-//         HeaderEnumerationType +0xF0, WarningFlag +0xF4, ChecksumCache +0xF8.
+-// Shape: the init list in declaration order with one zero register: the CArrays' three words each, the packed arrays'
+-//        out-of-line ctors, the counted pointer's two words, the strings, each STLport tree (header word zeroed, header
+-//        node malloc'd, count zeroed, then _M_empty_initialize re-reading the header), the vector map and block order;
+-//        the remaining scalars are body assignments.
+-// Leaf: ??0CBankFile
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+-
+-struct CBaseClassNonCopyable {
+-    protected:
+-    virtual ~CBaseClassNonCopyable();
+-    public:
+-    protected: CBaseClassNonCopyable(); public:                         // 0x0099A2F0
+-};
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString();                                   // 0x0099E4B0
+-};
+-
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString();                                   // 0x0099AED0
+-};
+-
+-template <class T> struct allocator { allocator() { } };
+-template <class T, class A> struct _STLP_alloc_proxy : A {   // STLport: the end-of-storage pointer over an empty allocator
+-    T _M_data;
+-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+-};
+-template <class T> struct _Vector_base {
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+-};
+-#include "engine/CArray.h"
+-
+-struct CPackedUIntArray {                            // 16 bytes
+-    unsigned long* PackedInts;
+-    unsigned long  Size;
+-    unsigned char  Bits;
+-    unsigned long  Bias;
+-    CPackedUIntArray();                              // 0x00A629C0
+-};
+-
+-class CDiskFileWin32;
+-class CCPPointerInfo;
+-struct CDiskFilePointer {                            // CCountedPointer<CDiskFileWin32>
+-    CDiskFileWin32* Data;
+-    CCPPointerInfo* Info;
+-    CDiskFilePointer() : Data(0), Info(0) {}
+-};
+-
+-struct SRbNode { bool _M_color; SRbNode* _M_parent; SRbNode* _M_left; SRbNode* _M_right; CCharString _M_key; unsigned long _M_value; };
+-struct CSymbolTree {                                 // map / multimap<CCharString, unsigned long>: header, count, compare
+-    SRbNode*      _M_header;
+-    unsigned long _M_node_count;
+-    unsigned char _M_key_compare;                    // empty std::less<CCharString>
+-    CSymbolTree() : _M_header(0)
+-    {
+-        _M_header = (SRbNode*)malloc(sizeof(SRbNode));
+-        _M_node_count = 0;
+-        _M_header->_M_color = false;
+-        _M_header->_M_parent = 0;
+-        _M_header->_M_left = _M_header;
+-        _M_header->_M_right = _M_header;
+-    }
+-};
+-
+-struct SKeyPair { unsigned long Key; unsigned long Value; };
+-struct CCRCMap {                                     // CVectorMap<ulong, ulong, CKeyPairCompareLess<ulong,ulong>>
+-    CArray<SKeyPair> Entries;                        // +0x00 vector<pair<ulong,ulong>>
+-    unsigned char  Compare;                          // +0x0C
+-    bool           Dirty;                            // +0x0D
+-    CCRCMap() : Dirty(false) {}
+-};
+-
+-struct CChecksumCacheFile {                          // 0x1C
+-    long _body[7];                                   // Filename, Entries tree, BufferSize, NeedsSaving
+-    CChecksumCacheFile(long bufferSize);             // 0x00A60C90
+-};
+-
+-struct CProgressCallback;
+-
+-class CBankFile : public CBaseClassNonCopyable { public:           // vtable 0x0129B54C
+-    unsigned long          Size;                     // +0x04
+-    CArray<CCharString>    Symbols;                  // +0x08
+-    CArray<unsigned long>  Checksums;                // +0x14
+-    CArray<unsigned long>  RuntimeData;              // +0x20 CArray<CBankFile::CRuntimeData>
+-    CArray<void*>          UpdateData;               // +0x2C CArray<CBankFileEntryUpdateData*>
+-    CPackedUIntArray       PackedDataOffset;         // +0x38
+-    CPackedUIntArray       PackedDataSize;           // +0x48
+-    CPackedUIntArray       PackedDataType;           // +0x58
+-    CPackedUIntArray       PackedValid;              // +0x68
+-    unsigned long          OpenFlags;                // +0x78
+-    CDiskFilePointer       BankFile;                 // +0x7C
+-    CWideString            Filename;                 // +0x84
+-    CCharString            BankHandle;               // +0x88
+-    bool                   RetailMode;               // +0x8C
+-    bool                   ReadOnly;                 // +0x8D
+-    bool                   WrittenToFile;            // +0x8E
+-    bool                   Solid;                    // +0x8F
+-    unsigned long          ChangeCount;              // +0x90
+-    bool                   FileValid;                // +0x94
+-    bool                   UpdatingFlag;             // +0x95
+-    unsigned long          Alignment;                // +0x98
+-    unsigned long          BankFormatVersion;        // +0x9C
+-    unsigned long          HeaderSize;               // +0xA0
+-    unsigned long          FileInformationSize;      // +0xA4
+-    unsigned long          FileSize;                 // +0xA8
+-    CSymbolTree            SymbolIndices;            // +0xAC
+-    CSymbolTree            OldSymbolIndices;         // +0xB8
+-    CSymbolTree            FilenameIndices;          // +0xC4
+-    CCRCMap                SymbolCRCIndices;         // +0xD0
+-    CArray<unsigned long>  BlockOrder;               // +0xE0
+-    CProgressCallback*     ProgressCallback;         // +0xEC
+-    CCharString            HeaderEnumerationType;    // +0xF0
+-    bool                   WarningFlag;              // +0xF4
+-    CChecksumCacheFile     ChecksumCache;            // +0xF8
+-    CBankFile();
+-};
++// CBankFile::CBankFile() -- an empty bank with a checksum cache of 64 KB
++// Leaf: ??0CBankFile@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009CD480, 402 bytes; stores the class table 0x0129B54C.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CBaseClassNonCopyable's constructor 0x0099A2F0, CPackedUIntArray's 0x00A629C0, CWideString's 0x0099AED0, CCharString's 0x0099E4B0,
++//   CChecksumCacheFile's 0x00A60C90, malloc 0x00BFEA0E (the head nodes of the three trees).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_CPACKEDUINTARRAY_CTOR
++#define FABLE_RETAIL_CPACKEDUINTARRAY_DTOR
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_SYMBOLINDICES
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_BANKFILE_INDEX_UPDATE_PASS26
++#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
++#define FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
++#define FABLE_RETAIL_CBANKFILE_SYMBOL_TREE_SIZE_BODY
++#define FABLE_RETAIL_CBANKFILE_CTOR_DECL
++#include "fable_string.h"
++#include "engine/CBankFile.h"
+ 
+ CBankFile::CBankFile()
+     : ChecksumCache(0x10000)
+@@ -148,4 +35,4 @@ CBankFile::CBankFile()
+     Size = 0;
+     BankFormatVersion = 0x73;
+     Alignment = 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
+index ffc20067a4..1b3faaaba7 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
+@@ -1,234 +1,30 @@
+-// CBankFile::~CBankFile() -- bank-file destructor: restore the vtable, close the bank (Close devirtualised and expanded: CloseEntries), then destroy the checksum cache, the strings, arrays, symbol trees, counted file pointer and packed arrays in reverse order and ~CBaseClassNonCopyable
++// CBankFile::~CBankFile() -- closes the bank, then destroys the members and the base class
+ // Leaf: ??1CBankFile@@UAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009CE180, 473 bytes, thiscall, tail jump to ~CBaseClassNonCopyable 0x0099A300.
+-// Identity (proven): the body stores vtable 0x0129B54C first, whose RTTI COL names .?AVCBankFile@@ (rtti-vtables.tsv: CBankFile
+-//   0x0129B54C slot 0 = 0x009D47A0); the first caller 0x009D47A3 is that slot-0 scalar deleting destructor (landed
+-//   CBankFile_scalardeletingdestructor_009d47a0), the others (0x009D668F, 0x00A620FE, 0x00A6288D, 0x00A636B9, 0x00A63B68) are
+-//   the derived bank destructors chaining to their base. Ego_r.pdb + FableWin.pdb ??1CBankFile@@UAE@XZ. The member walk is the
+-//   retail CBankFile layout of engine/CBankFile.h (Symbols +0x08 .. ChecksumCache +0xF8). The catalog label
+-//   "NHeroInformationScreens::CBase::~CBase" is propagated and wrong.
+-// Callees: CBankFile::CloseEntries 0x009CD850 (private; retail reaches it through the same-TU Close(), whose out-of-line copy
+-//   0x009CE360 right after this body is the bare `jmp` to it. Kit P2_BF_2 (EXTRA_RULES 2026-12-18 strong local copies): that copy
+-//   is now its own row, defining ?Close@CBankFile@@UAEXXZ, so this row drops its strong local Close and writes the expansion out
+-//   (GOTCHAS: a same-TU callee expanded at one site); the leaf is byte- and relocation-equal, 473 bytes), ~CChecksumCacheFile 0x00A60CE0, ~CCharString 0x0099EAE0, free 0x00BFEA14
+-//   (STLport allocator), _Rb_tree<CCharString, pair<const CCharString, unsigned long>, ...>::_M_erase 0x00579435 (map and
+-//   multimap share it), ~CWideString 0x0099B510, CCountedPointer<CDiskFileWin32> release inline (operator delete 0x00BFE9BC),
+-//   ~CPackedUIntArray 0x00A62AC0, ~CBaseClassNonCopyable 0x0099A300.
+-// Layout: engine/CBankFile.h (retail offsets, a flat layout with a `__vftable` member and byte-array containers), restated
+-//   locally with the real member types so their destructors run (NOTES.md "Header debt").
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-#include "engine/CBaseClassNonCopyable.h"                   // ~CBaseClassNonCopyable 0x0099A300
+-#include "engine/CCountedPointer.h"
+-class CCharStringData;
+-class CCharString { public:
+-    ~CCharString();                                                      // 0x0099EAE0
+-    bool operator<(const CCharString&) const;
+-    CCharStringData* PStringData;
+-};
+-class CWideStringData;
+-class CWideString { public:
+-    ~CWideString();                                         // 0x0099B510
+-    CWideStringData* PStringData;
+-};
+-namespace std {
+-// STLport 4.6 stl/_alloc.h, stl/_construct.h, stl/_pair.h, stl/_function_base.h, stl/_tree.h, stl/_vector.h, stl/_map.h
+-// (the members this row needs; the malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+-struct __true_type { };
+-struct __false_type { };
+-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+-template <class _Tp> struct __type_traits<_Tp*> { typedef __true_type has_trivial_destructor; };
+-template <> struct __type_traits<unsigned long> { typedef __true_type has_trivial_destructor; };
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
+-template <class _ForwardIterator, class _Tp>
+-inline void __destroy(_ForwardIterator __first, _ForwardIterator __last, _Tp*)
+-{
+-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+-    __destroy_aux(__first, __last, _Trivial_destructor());
+-}
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy(__first, __last, __first); }
+-template <class _Tp, class _Alloc>
+-class _Vector_base { public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> { public:
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Arg1, class _Arg2, class _Result> struct binary_function {
+-    typedef _Arg1 first_argument_type;
+-    typedef _Arg2 second_argument_type;
+-    typedef _Result result_type;
+-};
+-template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;
+-    _Base_ptr   _M_parent;
+-    _Base_ptr   _M_left;
+-    _Base_ptr   _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-protected:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-protected:
+-    size_type _M_node_count;
+-    _Compare _M_key_compare;
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-private:
+-    void _M_erase(_Link_type __x);
+-public:
+-    ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef _Key key_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Compare key_compare;
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class multimap {
+-public:
+-    typedef _Key key_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Compare key_compare;
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-};
+-} // namespace std
+-template <class T> class CArray : public std::vector<T> { };   // Fable's CArray over the STLport vector
+-template <class K, class V> class CKeyPairCompareLess { public: };
+-template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap { public:   // 0x10 bytes
+-    std::vector<std::pair<K, V> > Data;                     // +0x00
+-    C    Compare;                                           // +0x0C
+-    bool Dirty;                                             // +0x0D
+-};
+-class CPackedUIntArray { public:                            // 0x10 bytes
+-    ~CPackedUIntArray();                                    // 0x00A62AC0
+-    unsigned long* Data;
+-    unsigned long  Count;
+-    unsigned long  BitsPerEntry;
+-    unsigned long  AllocatedSize;
+-};
+-class CChecksumCacheFile { public:                          // 0x18 bytes
+-    ~CChecksumCacheFile();                                  // 0x00A60CE0
+-    unsigned long Body[6];
+-};
+-class CDiskFileWin32;
+-class CBankFileEntryUpdateData;
+-struct CProgressCallback;
+-
+-class CBankFile : public CBaseClassNonCopyable { public:    // vtable 0x0129B54C, 0x110 bytes
+-    class CRuntimeData { public: unsigned long Data[3]; };
+-    virtual ~CBankFile();                                                           // slot 0
+-    virtual bool OpenReadOnly(const CCharString& bankHandle, unsigned long flags);  // slot 1
+-    virtual void OpenReadWrite(const CCharString& bankHandle, unsigned long flags, unsigned long alignment);   // slot 2
+-    virtual bool OpenFileReadOnly(const CWideString& filename, unsigned long flags);                          // slot 3
+-    virtual void OpenFileReadWrite(const CWideString& filename, unsigned long flags, unsigned long alignment); // slot 4
+-    virtual void Close();                                                           // slot 5
+-    unsigned long Size;                                     // +0x04
+-    CArray<CCharString> Symbols;                            // +0x08
+-    CArray<unsigned long> Checksums;                        // +0x14
+-    CArray<CRuntimeData> RuntimeData;                       // +0x20
+-    CArray<CBankFileEntryUpdateData*> UpdateData;           // +0x2C
+-    CPackedUIntArray PackedDataOffset;                      // +0x38
+-    CPackedUIntArray PackedDataSize;                        // +0x48
+-    CPackedUIntArray PackedDataType;                        // +0x58
+-    CPackedUIntArray PackedValid;                           // +0x68
+-    unsigned long OpenFlags;                                // +0x78
+-    CCountedPointer<CDiskFileWin32> BankFile;               // +0x7C
+-    CWideString   Filename;                                 // +0x84
+-    CCharString   BankHandle;                               // +0x88
+-    bool          RetailMode;                               // +0x8C
+-    bool          ReadOnly;                                 // +0x8D
+-    bool          WrittenToFile;                            // +0x8E
+-    bool          Solid;                                    // +0x8F
+-    unsigned long ChangeCount;                              // +0x90
+-    bool          FileValid;                                // +0x94
+-    bool          UpdatingFlag;                             // +0x95
+-    unsigned long Alignment;                                // +0x98
+-    unsigned long BankFormatVersion;                        // +0x9C
+-    unsigned long HeaderSize;                               // +0xA0
+-    unsigned long FileInformationSize;                      // +0xA4
+-    unsigned long FileSize;                                 // +0xA8
+-    std::map<CCharString, unsigned long> SymbolIndices;     // +0xAC
+-    std::map<CCharString, unsigned long> OldSymbolIndices;  // +0xB8
+-    std::multimap<CCharString, unsigned long> FilenameIndices;   // +0xC4
+-    CVectorMap<unsigned long, unsigned long> SymbolCRCIndices;   // +0xD0
+-    CArray<unsigned long> BlockOrder;                       // +0xE0
+-    CProgressCallback* ProgressCallback;                    // +0xEC
+-    CCharString   HeaderEnumerationType;                    // +0xF0
+-    bool          WarningFlag;                              // +0xF4
+-    CChecksumCacheFile ChecksumCache;                       // +0xF8
+-private:
+-    void CloseEntries();                                    // 0x009CD850
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009CE180, 473 bytes; ends with a jump to ~CBaseClassNonCopyable 0x0099A300.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. The body stores the class table 0x0129B54C (RTTI name CBankFile).
++// Shape: retail expands Close() (0x009CE360, its own row) at its one call, so the text calls CloseEntries 0x009CD850.
++// Callees: ~CChecksumCacheFile 0x00A60CE0, ~CCharString 0x0099EAE0, ~CWideString 0x0099B510, ~CPackedUIntArray 0x00A62AC0, the tree's _M_erase 0x00579435,
++//   free 0x00BFEA14, operator delete 0x00BFE9BC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_CPACKEDUINTARRAY_DTOR
++#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
++#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
++#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
++#define FABLE_RETAIL_CBANKFILE_SYMBOLINDICES
++#define FABLE_RETAIL_BANKFILE_INDEX_UPDATE_PASS26
++#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
++#define FABLE_RETAIL_CBANKFILE_CLOSEENTRIES
++#define FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
++#define FABLE_RETAIL_CBANKFILE_SYMBOL_TREE_SIZE_BODY
++#include "fable_string.h"
++#include "engine/CBankFile.h"
+ 
+ CBankFile::~CBankFile()
+ {
+-    CloseEntries();   // retail expands the devirtualised same-TU Close() here; its out-of-line body is the landed row 0x009CE360
++    CloseEntries();
+ }
+-FABLE_STATIC_ASSERT(sizeof(CBankFile) == 0x110);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_PrepareDataForInclusion_009cc9f0.cpp b/rebuild/src/compiled/00/9c/CBankFile_PrepareDataForInclusion_009cc9f0.cpp
+index 0e1bcb2230..0ecb140306 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_PrepareDataForInclusion_009cc9f0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_PrepareDataForInclusion_009cc9f0.cpp
+@@ -1,88 +1,33 @@
+-// CBankFile::PrepareDataForInclusion(long, const CCountedPointer<CCharString>& source, long, CCountedPointer<CBankEntryInfo> entry, CDataWriter* writer, long) -- open the source file named by `source` read-only on a local CDiskFileWin32, read its whole length into a zeroed byte array, hand the bytes to the writer, close the file (the by-value entry pointer is released on exit)
+-// Leaf: ?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountInfo (= CCPPointerInfo) members Destroy->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC9F0, length 302 bytes (`ret 1Ch`: seven argument words).
+-// Callees: CBaseClassNonCopyable ctor 0x0099A2F0 / virtual dtor 0x0099A300, CWideString() 0x0099AED0 / ~ 0x0099B510, CCharString::
+-//          ToWideString 0x0099E480 (result homed in the dead `source` argument slot), CDiskFileWin32::Open 0x0099A6A0 /
+-//          Read 0x0099A960 / Close 0x0099A920 (direct calls on the local), malloc 0x00BFEA0E / free 0x00BFEA14 (the byte
+-//          array), the writer's virtual slot 4 (+0x10, Write(data, size)), operator delete 0x00BFE9BC (count block).
+-// Model: CDiskFileWin32 of engine/CDiskFileWin32.h (class table 0x0122D06C, Opened = false in the constructor's body, inline
+-//          destructor calling Close); the unused arguments are unnamed (types unknown, descriptive).
+-// Shape: the byte array is the STLport vector(n): _Vector_base(n) allocates (null on 0) and sets the end of storage,
+-//          uninitialized_fill_n of unsigned char is the memset intrinsic (`rep stosd ; rep stosb`); the data pointer is
+-//          the CArray `size() ? begin : (T*)this` accessor, evaluated twice; the source is reached through a counted
+-//          pointer's inline operator-> (the plain struct member form picks other registers).
+-#include "fable_compiler.h"
+-#include <string.h>
+-#pragma intrinsic(memset)
+-extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);             // 0x00BFEA14
+-void __cdecl operator delete(void* block);             // 0x00BFE9BC
+-
+-// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
++// CBankFile::PrepareDataForInclusion(unsigned long id, const CArray<CCharString>& source_files, unsigned long entry_type,
++//   CCountedPointer<CBankStateBlock> state_block, CDataOutputStream& data, CDataOutputStream& file_info) -- copies the first source file into the data stream
++// Leaf: ?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009CC9F0, 302 bytes; slot 16 of the class table 0x0129B54C.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CCharString::ToWideString 0x0099E480, CDiskFileWin32::Open 0x0099A6A0 / Read 0x0099A960 / Close 0x0099A920, malloc 0x00BFEA0E, free 0x00BFEA14,
++//   CDataOutputStream::Write (slot 4), operator delete 0x00BFE9BC.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CAFILE
+ #define FABLE_RETAIL_CDISKFILEWIN32
+ #define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_GETASCARRAY_START
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #include "fable_string.h"
+ #include "engine/CDiskFileWin32.h"
+-class CASuspendableProcess;
+-
+-template <class T> struct allocator { allocator() { } };
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-    _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+-};
+-template <class T> struct _Vector_base {
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T> _M_end_of_storage;
+-    _Vector_base(unsigned int n, const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
+-    {
+-        _M_start = n ? (T*)malloc(n * sizeof(T)) : 0;
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + n;
+-    }
+-    ~_Vector_base() { if (_M_start) free(_M_start); }
+-};
+-struct CByteArray : _Vector_base<unsigned char> {      // CArray<unsigned char> (STLport vector)
+-    CByteArray(unsigned int n) : _Vector_base<unsigned char>(n, allocator<unsigned char>())
+-    {
+-        _M_finish = uninitialized_fill_n(_M_start, n, (unsigned char)0);
+-    }
+-    static unsigned char* uninitialized_fill_n(unsigned char* first, unsigned int n, const unsigned char& value)
+-    {
+-        memset(first, value, n);
+-        return first + n;
+-    }
+-    unsigned char* GetData() { return (_M_finish - _M_start) ? _M_start : (unsigned char*)this; }
+-};
+-
+-#include "engine/CCountedPointer.h"
+-FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-struct CDataWriter {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+-    virtual void Write(const void* data, unsigned long size);   // slot 4 (+0x10)
+-};
+-template <class T> struct CSourcePointer {           // a counted pointer to the source name, passed by reference
+-    T*          Data;
+-    CCPPointerInfo* Info;
+-    T* operator->() const { return Data; }
+-};
+-struct CBankEntryInfo;
+-
+-class CBankFile {
+-public:
+-    void PrepareDataForInclusion(long index, const CSourcePointer<CCharString>& source, long flags, CCountedPointer<CBankEntryInfo> entry, CDataWriter* writer, long reserved);
+-};
++#include "engine/CDataOutputStream.h"
++#include "engine/CBankFile.h"
+ 
+-void CBankFile::PrepareDataForInclusion(long, const CSourcePointer<CCharString>& source, long, CCountedPointer<CBankEntryInfo>, CDataWriter* writer, long)
++void CBankFile::PrepareDataForInclusion(unsigned long, const CArray<CCharString>& source_files, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream& data, CDataOutputStream&)
+ {
+     CDiskFileWin32 file;
+-    file.Open(source->ToWideString(), FILE_ACCESS_READ, 4);
++    file.Open(source_files[0].ToWideString(), FILE_ACCESS_READ, 4);
+     unsigned long size = file.GetLength();
+-    CByteArray buffer(size);
+-    file.Read(buffer.GetData(), size, 0);
+-    writer->Write(buffer.GetData(), size);
++    CArray<unsigned char> buffer(size);
++    file.Read(buffer.GetAsCArray(), size, 0);
++    data.Write(buffer.GetAsCArray(), size);
+     file.Close();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp b/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp
+index c3947ca1c1..09b788da18 100644
+--- a/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp
++++ b/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp
+@@ -1,6 +1,26 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static int g_cleared = 0; static void* g_freed = 0;
+-static void MyFree(void* p) { g_freed = p; std::free(p); }
+-namespace std { struct list_T_0057988c { void* _M_node; void clear() { ++g_cleared; } ~list_T_0057988c() { clear(); if (_M_node) MyFree(_M_node); } }; }
+-int main() { void* n = std::malloc(8); { std::list_T_0057988c l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_0057988c l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "0057988c_TEST PASS\n" : "0057988c_TEST FAIL\n"); return ok ? 0 : 1; }
++// Behaviour test for 0x0057988C: the destructor of the tree empties it and frees the header node
++#include "../src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp"
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++typedef std::pair<const CCharString, unsigned long> TValue;
++typedef std::_Rb_tree<CCharString, TValue, std::_Select1st<TValue>, std::less<CCharString>, std::allocator<TValue> > TTree;
++
++// The function that removes the nodes, 0x005795C3, is another row: here it notes the tree and that the header node still stands.
++static int g_cleared;
++static void* g_tree;
++static void* g_header;
++template<> void TTree::clear() { ++g_cleared; g_tree = this; g_header = *(void**)this; }
++
++int main()
++{
++    static double storage[4];
++    std::less<CCharString> compare;
++    std::allocator<TValue> allocator;
++    TTree* tree = new (storage) TTree(compare, allocator);
++    void* header = *(void**)tree;
++    tree->~TTree();
++    bool ok = header != 0 && g_cleared == 1 && g_tree == tree && g_header == header;
++    printf(ok ? "0057988c_TEST PASS\n" : "0057988c_TEST FAIL\n");
++    return ok ? 0 : 1;
++}

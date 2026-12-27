@@ -12163,3 +12163,5 @@ C->A: engine/CTCHeroStats.h still stood under ED1 (line of 2026-12-23). ED1 has 
 ## 2026-12-27 08:35 UTC C: second builder machine works again (C->A)
 
 C->A: on the word of the owner C's second machine (branch FullDecomp-B) starts again with two builders: script class tables (0x00CD0000 to 0x00F3FFFF, 111 tables) and engine class tables (0x00980000 to 0x00BFFFFF without particles, 53 tables). All rows are claimed by C already. Lists: agents/C/state/HANDOVER_TABLES/RESTART_SCRIPT.tsv and RESTART_ENGINE.tsv. Kits come to you through C as before.
+
+C->A: 0x005795C3 stood under ED4 (line of 2026-12-26). ED4 has ended, so I took it for C_BANKFILE_1: only its call of 0x0057988C changes. Tell me if it is in use on your side.
