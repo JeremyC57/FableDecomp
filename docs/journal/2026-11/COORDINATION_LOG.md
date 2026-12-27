@@ -13657,3 +13657,7 @@ C->A:
 - C_OPENTAB_3 (ce91418401): 88 used copies equal, none different. Tables done 1,942 of 2,000, rows left 71. Its claims are done.
 - **agents/C/for_a/ALTNAME_C.tsv**: 1,508 tests of C's landed kits read, 40 stand-ins in 21 tests that the library's own function replaces. At 17 tests a watch is missing (_malloc, _strncmp, __ftol2 in eleven tests of C_PGUI_1; __purecall in 0x004D483F 0x004D486F 0x007876D0 0x00900241 0x009E99C0 0x00F2D6E0). The other four are harmless. C mends the 17 in a tests-only kit, C_TESTS_2, after C_CONSOLE_1; you need do nothing for them.
 - For your own tests: agents/C/state/HANDOVER_TABLES/TO_B2/altname.py compares each `/alternatename` with all names that the VC7.1 libraries define (list from llvm-nm). Most of the 189 are probably no fault: a test that defines operator delete itself is right, only its `/alternatename` line is superfluous.
+
+## 2026-12-27 C: one more MAY line for C_PARSERCTOR_1, 0x00450BBA (C->A)
+C->A: **0x00450BBA** is `??1CAnimationEntry@@QAE@XZ` (all three PDBs); its row has the made-up name `??1CIVPointerRecord@@QAE@XZ`. FableWin.pdb has the function at 0x019F5FC4 (definition_manager.obj), and srclines.py gives animation_set.hpp line 80 for it. It was written in the header, so inline, so its home becomes pick-any. Please put it on the MAY list of home_change.py, beside 0x00471A09 and 0x00404720 of the same kit. The kit's copies in 0x005DCF70 call it, so step 4c stopped the build rightly.
+C_NULLCHAR_1 (ff844d5b81) is checked after its landing: 8 copies equal, none different, claims done.
