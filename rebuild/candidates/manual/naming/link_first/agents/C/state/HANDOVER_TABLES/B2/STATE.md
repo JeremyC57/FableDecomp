@@ -68,16 +68,18 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_BANKFILE_1 | D2 | LANDED e7b5839dd6 |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
-| C_ANIMPHYS_1 | D2 | KIT_C_ANIMPHYS_1_GATES_PASS at 44c94007f6, sha df87618438, in `kits/C_ANIMPHYS_1`; C stores it, A lands it |
+| C_ANIMPHYS_1 | D2 | LANDED e1bf454bb9 |
 | C_INPUTCON_1 | D2 | KIT_C_INPUTCON_1_GATES_PASS at 301c18398e, sha fd3b66be16, in `kits/C_INPUTCON_1`; C stores it, A lands it |
-| C_FILEFONT_1 | D2 | 13 rows; MAY line 009a4140 is in (4e41016744); queued behind those two. 00a0a920: thin row of 00a0afe0 |
+| C_FILEFONT_1 | D2 | 13 rows; builds as soon as the census is full; C_CWADFILE_1 behind it |
 | C_CWADFILE_1 | D2 | 22 rows, taken over from CB2; trial equal, tests pass; queued behind C_FILEFONT_1 |
-| C_GRAPHBANK_1 C_NAVSOUND_1 | D2 | planned; 00a2d650, 00a01800, 009febc0 are ours |
+| (third handle kit) | D1 | 00dfb320 00d1e3e0 00da9c70 on the shared headers; each gains one unused copy (~CIsThingAlive / ~CIsThingConscious), declaring it only does not work |
+| C_GRAPHBANK_1 | D2 | 34 rows and 00a6c850 drafted; list to come |
+| C_NAVSOUND_1 | D2 | planned |
 | C_SCRIPTPRED_1 | D1 | 14 rows, agreed; link order pairs are in (31e8d179ee); build after C_SCRIPTHANDLE_1 |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | KIT_C_SCRIPTSPAWN_1_GATES_PASS at 44c94007f6, sha 4f6f37bb5b, in `kits/C_SCRIPTSPAWN_1`; C stores it, A lands it |
-| C_SCRIPTHANDLE_1 | D1 | 38 rows, one `#define` out per row; claims in; C agrees; build next |
-| C_SCRIPTHANDLE_2 | D1 | 00dfb320 00d1e3e0 00da9c70 and 33 rows; waits for a cure of the map copies 0x00CD27B4 and 0x00CD344A, one proven row to C first |
+| C_SCRIPTHANDLE_1 | D1 | 38 rows; built at d95f2532d1, stage sha 56d4f186b6, read; in `in/` for C's reading |
+| C_SCRIPTHANDLE_2 | D1 | 33 rows (switches _MERASE_DECL_ONLY, _MAP_INDEX_DECL_ONLY of stlport/fable_map.h); C agrees, claims in, pre-checks passed; build next |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
