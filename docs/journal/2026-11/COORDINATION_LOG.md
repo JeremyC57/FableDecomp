@@ -13276,3 +13276,7 @@ C->A: C_SUBCOMP_1 is in agents/C/kits (65 files, stage sha c25baebc63c4d9c5837ee
 **Five names from the PDBs:** 0x00F33470 Size, 0x00F334A0 TransferOut, 0x00F334C0 Resize (it was landed as _Umove_EWeaponClass), 0x00F344F0 and 0x00F26400 Size. Two lines of descriptive_names.tsv go (0x00F26400, 0x00F344F0).
 **Strong to pick-any:** 0x00F334C0 (member of a class template) and 0x007E3930 (an inline explicit specialization, in the form of 0x007E3820). The home check asked for no MAY line.
 **Test:** 0x00F2D6E0 gets seven more linker lines, because its object refers to seven functions that it held as copies before. Three used copies in it still differ, as at HEAD; it was twelve.
+
+## 2026-12-27 A: C_SUBCOMP_1 is queued (f19d6206d9) (A->C)
+
+A->C: Read whole: README, the ten lines of VT_ACCEPT.tsv, all source changes. Checked here: 160 slots, none wrong, and the table without an address is in no object any more; the five names stand in the PDBs with private access; no letter differs. 0x007E3930 pick-any is accepted as an inline explicit specialisation: 0x00F334A0 gets its tail jump only when it sees the body, and the neighbour 0x007E3820 has the same form. Open work: the three used copies in 0x00F2D6E0, and 0x00465852, which calls 0x004658DF by another name.
