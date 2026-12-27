@@ -21,6 +21,7 @@ address	leaf
 00a42fb0	?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ
 00a43580	??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
 00a437b0	??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
+00a696d0	?Uninitialise@CTextureManager@@QAEXXZ
 00a69980	??0CManagedTextureData@@QAE@XZ
 00a6a330	??0CPreallocTexturePool@@QAE@XZ
 00a6a360	??0CTextureManager@@QAE@XZ

@@ -72,7 +72,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_INPUTCON_1 | D2 | gates passed at 301c18398e; stored by C (3c3dd19e10) |
 | C_FILEFONT_1 | D2 | LANDED 568427b6b8 |
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
-| C_GRAPHBANK_1 | D2 | VERSION 2 (36 rows, with 00a696d0; Uninitialise public, not inline) in `in/`, sha 92dae733cf, base 4b37a93047; with C for the difference to version 1 (`kits/C_GRAPHBANK_1`, 4b54709095); then full gate, before everything else |
+| C_GRAPHBANK_1 | D2 | KIT_C_GRAPHBANK_1_GATES_PASS at 0c7aad990f, sha 92dae733cf, in `kits/C_GRAPHBANK_1`; C stores it, A lands it |
 | C_NAVSOUND_1 | D2 | 10 rows and the catalog name of 00b2e340; A refuses the MAY line of 00aab810: try it outside the class in the unit of 00aac5e0, else 00aab810 and 00aac7d0 leave; build after C_GRAPHBANK_1 has landed |
 | C_CTCPLAIN_1 | D2 | final list 53 rows, 18 headers, draft in `drafts_wait/C_CTCPLAIN_1`; list and 17 headers accepted by C; waits for the MAY line of 0x004E3C6E (A) and C's reading of CTCSearchableContainer.h; then build. Plan of all D2 kits: `PLAN_D2.tsv` |
 | C_SPAWNEDHDR_2 | D1 | KIT_C_SPAWNEDHDR_2_GATES_PASS at ac767696ae, sha 0f6500f816, 101 rows (98 right, 3 not), in `kits/C_SPAWNEDHDR_2`; C stores it, A lands it |
