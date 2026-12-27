@@ -1,3 +1,0 @@
-== copy in 0x006765A0 (emu_valid.py --mem vec:12 --mut)
-0045368c  54/12  same  60 runs  blocks home 1/1 copy 1/1    ??0CHeroAbilityStatWeight@@QAE@XZ
-   mistakes found 4 of 4

@@ -47,8 +47,6 @@ FABLE_STATIC_ASSERT_AT(36, sizeof(CFireheartMinigameDef) == 0x3c);
 FABLE_STATIC_ASSERT_AT(37, offsetof(CFireheartMinigameDef, _pad_0x25) == 0x25);
 #ifndef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
 FABLE_STATIC_ASSERT_AT(38, offsetof(CFireheartMinigameDef, MoonFX_PStringData) == 0x28);
-#endif
-#ifndef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
 FABLE_STATIC_ASSERT_AT(39, offsetof(CFireheartMinigameDef, SunFX_PStringData) == 0x2c);
 #endif
 FABLE_STATIC_ASSERT_AT(40, offsetof(CFireheartMinigameDef, QuitText) == 0x30);

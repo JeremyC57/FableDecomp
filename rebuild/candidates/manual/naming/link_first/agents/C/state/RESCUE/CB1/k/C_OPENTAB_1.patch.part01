@@ -474,10 +474,10 @@ index cd823732f4..bad25d837f 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp b/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
-index afa819038e..65f14e962f 100644
+index afa819038e..4c4c034b2f 100644
 --- a/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
 +++ b/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
-@@ -1,32 +1,13 @@
+@@ -1,32 +1,15 @@
 +// CNetworkServer::CNetworkServer() -- made by the compiler: the constructor of the base, then the class table
  // Leaf: ??0CNetworkServer@@QAE@XZ
 -// CNetworkServer::CNetworkServer() -- base CInitBaseClass() then this class's vtable
@@ -508,6 +508,8 @@ index afa819038e..65f14e962f 100644
 +// Callee: CInitBaseClass::CInitBaseClass 0x0099A310.
 +// Name: FableWin.pdb and Ego_d.pdb.
 +#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#include "engine/CInitBaseClass.h"
++#pragma optimize("s", on)   // the deleting destructor 0x00415E67, which the class table takes along, is compiled for size
 +#include "engine/CNetworkServer.h"
  
  namespace {
@@ -914,10 +916,10 @@ index 961d6ab92d..1126374ec9 100644
 +
 +void CStartupDefinitionManager::InitAndCompile() {}
 diff --git a/rebuild/src/compiled/00/43/std_uninitializedfillnCEnginePrimitiveHandleunsigned_0043f6c0.cpp b/rebuild/src/compiled/00/43/std_uninitializedfillnCEnginePrimitiveHandleunsigned_0043f6c0.cpp
-index a7b3e341f4..88f79e0cd1 100644
+index a7b3e341f4..0d31ee5437 100644
 --- a/rebuild/src/compiled/00/43/std_uninitializedfillnCEnginePrimitiveHandleunsigned_0043f6c0.cpp
 +++ b/rebuild/src/compiled/00/43/std_uninitializedfillnCEnginePrimitiveHandleunsigned_0043f6c0.cpp
-@@ -1,42 +1,15 @@
+@@ -1,42 +1,21 @@
 -// std::__uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&, const __false_type&) -- copy-construct n handles, return the end
 +// std::__uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle> -- copies one primitive handle into n places, returns the end
  // Leaf: ??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@ABU__false_type@0@@Z
@@ -958,10 +960,6 @@ index a7b3e341f4..88f79e0cd1 100644
 -    for (; n > 0; --n, ++cur)
 -        _Construct(&*cur, x);
 -    return cur;
--}
--template CEnginePrimitiveHandle* __fastcall __uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&, const __false_type&);
--}
-\ No newline at end of file
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0043F6C0, __fastcall, `ret 8`; callers 0x00441459 and 0x00485D66.
 +// The element is CEnginePrimitiveHandle: its copy constructor is expanded (class table 0x0122F598, then the counted pointer with its count).
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -975,6 +973,15 @@ index a7b3e341f4..88f79e0cd1 100644
 +#include "engine/CEnginePrimitiveHandle.h"
 +
 +template CEnginePrimitiveHandle* std::__uninitialized_fill_n<CEnginePrimitiveHandle*,unsigned int,CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&, const std::__false_type&);
++
++namespace {
++// Fidelity: scaffolding, not retail (never called). As in 0x0041BE50: a handle that is built and destroyed makes the unit's copies of the handle's inline functions (Clear 0x0041BE70,
++// the deleting destructor 0x0041C500) the ones of Fable.exe.
++void UseHandle() { CEnginePrimitiveHandle handle; }
+ }
+-template CEnginePrimitiveHandle* __fastcall __uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&, const __false_type&);
+-}
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp
 index 34d2c85a58..8ebd112170 100644
 --- a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp
@@ -1067,10 +1074,10 @@ index 80dffa2e09..d107aa57e2 100644
 -}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/44/global_UninitializedFillNCEnginePrimitiveHandle00440180_00440180.cpp b/rebuild/src/compiled/00/44/global_UninitializedFillNCEnginePrimitiveHandle00440180_00440180.cpp
-index 9f4d262837..fc38052537 100644
+index 9f4d262837..9aaa71b77d 100644
 --- a/rebuild/src/compiled/00/44/global_UninitializedFillNCEnginePrimitiveHandle00440180_00440180.cpp
 +++ b/rebuild/src/compiled/00/44/global_UninitializedFillNCEnginePrimitiveHandle00440180_00440180.cpp
-@@ -1,48 +1,16 @@
+@@ -1,48 +1,22 @@
 -// _global::UninitializedFillN_CEnginePrimitiveHandle_00440180(CEnginePrimitiveHandle* first, unsigned int n, const CEnginePrimitiveHandle& x) -- STLport uninitialized_fill_n<CEnginePrimitiveHandle*> (the three-argument front end with the __false_type helper inlined): copy-construct n primitive handles, return first + n
 -// Leaf: UninitializedFillN_CEnginePrimitiveHandle_00440180
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x00440180, length 49 bytes, `ret 4`.
@@ -1118,7 +1125,8 @@ index 9f4d262837..fc38052537 100644
 -    CEnginePrimitiveHandle(const CEnginePrimitiveHandle& x) : CBaseClass(x), Data(x.Data) {}
 -    virtual void v001();
 -};
--
++template CEnginePrimitiveHandle* std::uninitialized_fill_n<CEnginePrimitiveHandle*,unsigned int,CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&);
+ 
 -struct __false_type { __false_type() { } };     // STLport _IS_POD_ITER result for a class element
 -
 -FABLE_FORCEINLINE CEnginePrimitiveHandle* __uninitialized_fill_n(CEnginePrimitiveHandle* first, unsigned int n, const CEnginePrimitiveHandle& x, const __false_type&)
@@ -1127,19 +1135,22 @@ index 9f4d262837..fc38052537 100644
 -    for (; n > 0; --n, ++cur)
 -        new (cur) CEnginePrimitiveHandle(x);
 -    return cur;
--}
++namespace {
++// Fidelity: scaffolding, not retail (never called). As in 0x0041BE50: a handle that is built and destroyed makes the unit's copies of the handle's inline functions (Clear 0x0041BE70,
++// the deleting destructor 0x0041C500) the ones of Fable.exe.
++void UseHandle() { CEnginePrimitiveHandle handle; }
+ }
 -
 -CEnginePrimitiveHandle* __fastcall UninitializedFillN_CEnginePrimitiveHandle_00440180(CEnginePrimitiveHandle* first, unsigned int n, const CEnginePrimitiveHandle& x)
 -{
 -    return __uninitialized_fill_n(first, n, x, __false_type());
 -}
 \ No newline at end of file
-+template CEnginePrimitiveHandle* std::uninitialized_fill_n<CEnginePrimitiveHandle*,unsigned int,CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&);
 diff --git a/rebuild/src/compiled/00/44/std_uninitializedcopyCEnginePrimitiveHandleCEnginePr_004400c0.cpp b/rebuild/src/compiled/00/44/std_uninitializedcopyCEnginePrimitiveHandleCEnginePr_004400c0.cpp
-index 2977da06b9..f4174d965b 100644
+index 2977da06b9..ef9ac488e2 100644
 --- a/rebuild/src/compiled/00/44/std_uninitializedcopyCEnginePrimitiveHandleCEnginePr_004400c0.cpp
 +++ b/rebuild/src/compiled/00/44/std_uninitializedcopyCEnginePrimitiveHandleCEnginePr_004400c0.cpp
-@@ -1,41 +1,15 @@
+@@ -1,41 +1,21 @@
 -// std::__uninitialized_copy<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*>(CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, const __false_type&) -- copy-construct [first, last) into raw storage, return the end
 -// Leaf: ??$__uninitialized_copy
 -// Retail: Fable.exe @ 0x004400C0, 51 bytes, __fastcall (first in ecx, last in edx, result + the __false_type tag on the
@@ -1178,10 +1189,6 @@ index 2977da06b9..f4174d965b 100644
 -    for (; first != last; ++first, ++cur)
 -        _Construct(&*cur, *first);
 -    return cur;
--}
--template CEnginePrimitiveHandle* __fastcall __uninitialized_copy<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*>(CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, const __false_type&);
--}
-\ No newline at end of file
 +// std::__uninitialized_copy<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*> -- copies the primitive handles of a range into raw memory, returns the end
 +// Leaf: ??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x004400C0, __fastcall, `ret 8`; six call sites, two of them in _M_insert_overflow 0x004413C0.
@@ -1197,6 +1204,15 @@ index 2977da06b9..f4174d965b 100644
 +#include "engine/CEnginePrimitiveHandle.h"
 +
 +template CEnginePrimitiveHandle* std::__uninitialized_copy<CEnginePrimitiveHandle*,CEnginePrimitiveHandle*>(CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, const std::__false_type&);
++
++namespace {
++// Fidelity: scaffolding, not retail (never called). As in 0x0041BE50: a handle that is built and destroyed makes the unit's copies of the handle's inline functions (Clear 0x0041BE70,
++// the deleting destructor 0x0041C500) the ones of Fable.exe.
++void UseHandle() { CEnginePrimitiveHandle handle; }
+ }
+-template CEnginePrimitiveHandle* __fastcall __uninitialized_copy<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*>(CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, const __false_type&);
+-}
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Mfillinsert_00442350.cpp b/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Mfillinsert_00442350.cpp
 index 5b78291c51..ee0624e5b8 100644
 --- a/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Mfillinsert_00442350.cpp
@@ -1388,10 +1404,10 @@ index 5b78291c51..ee0624e5b8 100644
 \ No newline at end of file
 +template void std::vector<CEnginePrimitiveHandle>::_M_fill_insert(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&);
 diff --git a/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp b/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp
-index d2cfdc92b2..0cf06e10ad 100644
+index d2cfdc92b2..8a35e50ec0 100644
 --- a/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp
 +++ b/rebuild/src/compiled/00/44/stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0.cpp
-@@ -1,120 +1,15 @@
+@@ -1,120 +1,21 @@
 -// std::vector<CEnginePrimitiveHandle>::_M_insert_overflow(CEnginePrimitiveHandle* position, const CEnginePrimitiveHandle& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path of a primitive-handle vector: allocate size + max(size, n), copy-construct the head, n copies of x and (unless at the end) the tail, destroy and free the old block
 -// Leaf: ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@
 -// Retail: Fable.exe (TLC, VC7.1) @ 0x004413C0, 250 bytes, thiscall `ret 14h` (position, x, the tag, fillLength, atEnd); /O2.
@@ -1470,7 +1486,27 @@ index d2cfdc92b2..0cf06e10ad 100644
 -{
 -    for (; __first != __last; ++__first)
 -        _Destroy(&*__first);
--}
++// std::vector<CEnginePrimitiveHandle>::_M_insert_overflow -- STLport 4.6: moves the handles to larger storage and puts the new ones at the position
++// Leaf: ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004413C0. Callees: __uninitialized_copy 0x004400C0 (two sites), __uninitialized_fill_n 0x0043F6C0, malloc 0x00BFEA0E, free 0x00BFEA14.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "stlport/fable_containers.h"
++#include "engine/CEnginePrimitiveHandle.h"
++
++template void std::vector<CEnginePrimitiveHandle>::_M_insert_overflow(CEnginePrimitiveHandle*, const CEnginePrimitiveHandle&, const std::__false_type&, unsigned int, bool);
++
++namespace {
++// Fidelity: scaffolding, not retail (never called). As in 0x0041BE50: a handle that is built and destroyed makes the unit's copies of the handle's inline functions (Clear 0x0041BE70,
++// the deleting destructor 0x0041C500) the ones of Fable.exe.
++void UseHandle() { CEnginePrimitiveHandle handle; }
+ }
 -
 -template <class _Tp> class vector {
 -public:
@@ -1513,21 +1549,6 @@ index d2cfdc92b2..0cf06e10ad 100644
 -
 -}
 \ No newline at end of file
-+// std::vector<CEnginePrimitiveHandle>::_M_insert_overflow -- STLport 4.6: moves the handles to larger storage and puts the new ones at the position
-+// Leaf: ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x004413C0. Callees: __uninitialized_copy 0x004400C0 (two sites), __uninitialized_fill_n 0x0043F6C0, malloc 0x00BFEA0E, free 0x00BFEA14.
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-+#define FABLE_RETAIL_STLP_VECTOR
-+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
-+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
-+#include "stlport/fable_containers.h"
-+#include "engine/CEnginePrimitiveHandle.h"
-+
-+template void std::vector<CEnginePrimitiveHandle>::_M_insert_overflow(CEnginePrimitiveHandle*, const CEnginePrimitiveHandle&, const std::__false_type&, unsigned int, bool);
 diff --git a/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp b/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp
 index 06daad5b96..5df22ba460 100644
 --- a/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp
@@ -1773,7 +1794,7 @@ index 9a478080d5..07a0ad973f 100644
 -}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/51/CMemoryFile_CMemoryFile_005177e0.cpp b/rebuild/src/compiled/00/51/CMemoryFile_CMemoryFile_005177e0.cpp
-index 4109bfd3e4..514a515674 100644
+index 4109bfd3e4..5fe64a431c 100644
 --- a/rebuild/src/compiled/00/51/CMemoryFile_CMemoryFile_005177e0.cpp
 +++ b/rebuild/src/compiled/00/51/CMemoryFile_CMemoryFile_005177e0.cpp
 @@ -1,38 +1,17 @@
@@ -1786,7 +1807,7 @@ index 4109bfd3e4..514a515674 100644
 +// CMemoryFile::CMemoryFile() -- an empty memory file that is not open
 +// Leaf: ??0CMemoryFile@@QAE@XZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x005177E0, thiscall; stores the class table 0x0122E0FC (RTTI: CMemoryFile : CAFile : CBaseClassNonCopyable : CBaseClass).
-+// Names: FableWin.pdb and Ego_d.pdb. Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CWideString::CWideString 0x0099B4F0.
++// Names: FableWin.pdb and Ego_d.pdb. Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CWideString::CWideString 0x0099AED0.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CWIDESTRING
 +#define FABLE_RETAIL_CARRAY
@@ -3038,31 +3059,3 @@ index 70e25a5fd3..c5f3bc688f 100644
 -            ETCInterfaceType type = id;
 -            const CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >* map = &Components;
 -            const std::pair<ETCInterfaceType, CTCBase*>* it = map->LowerBound(type);
--            if (it == map->end() || id < it->first)
--                it = map->end();
--            *ptc = static_cast<T*>(it->second);
--            return true;
--        }
--        return false;
--    }
--};
--class CMessageEvent : public CBaseObject { public:                    // vtable 0x0125BE8C, 0x58 bytes (Ego_r.pdb offsets)
--    EMessageEventType Type;                             // +0x08
--    C3DVector Pos;                                      // +0x0c
--    float SightRadius;                                  // +0x18
--    float HearingRadius;                                // +0x1c
--    unsigned __int64 OriginatorUID;                     // +0x20
--    unsigned __int64 TargetUID;                         // +0x28
--    CFaction* PTargetFaction;                           // +0x30
--    long TimeStamp;                                     // +0x34
--    unsigned long Lifespan;                             // +0x38
--    long ExtraData;                                     // +0x3c
--    unsigned long MessageID;                            // +0x40
--    EReactionSpeechType ReactionSpeechType;             // +0x44
--    CIntelligentPointer<CThing> POriginator;            // +0x48
--    CIntelligentPointer<CThing> PTarget;                // +0x50
--    CMessageEvent() {}
--    CMessageEvent(const CMessageEvent& other);          // 0x00687310
--};
--extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
--struct SMessageNode {

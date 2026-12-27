@@ -165,3 +165,16 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 15:50: C_GRAPHBANK_1 v2 STORED f91af0c3fb (122=122), log entry; its landing opens C_NAVSOUND_1.
 - 15:55: HEROCOMBAT gate restarted (one EXPECTED_MOVES line for 004536a4 out, README text; read, stage unchanged).
 - 16:00: C_SPAWNEDPROC_1 34 rows (+00da6d50 00da7830 by specialised ctor), maybe +00ce1c70 00ce3d70; C_THINGDTOR_1 10 rows (+00d374a0), 36 rest: state/lists/THING_LEFT_2026-12-27.tsv.
+- backup pushed ~16:00; next ~16:30
+- 14 rows with local CSpawnedFuncBase (B2/SPAWNED_LOCALS.tsv) rest: names right, no open table.
+- 15:55 (clock): C_GRAPHBANK_1 v2 QUEUED 0853794ab0; _2 in gate at A. Watcher log_seen569.
+- 15:58: C_COMBATACT_1 (26 rows, 8 headers) ACCEPTED for build; asked A MAY 0085c360 00868430 008e48d0 008e4940; claims written.
+- C_SPAWNEDHDR_2 LANDED 10e12365a1, claims done, census. Watcher log_seen570.
+- 16:08: C_TAVERN_1 sha 9aa2f09188 READ, not accepted: switch FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY to be tried (8 PK_DEBT lines go); read copy rd_TAVERN_1, new sha + differences to come.
+- C_GRAPHBANK_1 LANDED 871759669c (1819 tables, 249 left by A's count); MAY lines of C_COMBATACT_1 IN. Watcher log_seen571.
+- 16:07: C_SPAWNEDHDR_3 ACCEPTED 3092ffafb7 (read copy rd_SPAWNEDHDR_3). C_SPAWNEDPROC_1 37 rows. Log entry of 15:40 corrected (wrong switch name was mine): copy names from the file, not from memory.
+- 16:15: C_SCRIPTHANDLE_3 = 5 clean rows (00ddd030 00e3e720 00e68b20 00f045e0 00f14770) + CDefPointeeBase group 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0 if clean; 18 rows wait on the movie handle 006e7bd0/006e7b80 (two forms to try), 4 out (need hidden flag / unsolved: 00d29db0 00d2a180 00ef3f00 00eff930). C_TAVERN_1 rebuilt with size switch, debt gone.
+- 16:20: C_SPAWNEDHDR_3 STORED 4210268df9 (138 files), log entry. C_NAVSOUND_1 built, comes for reading; C_CTCPLAIN_1 next at B2's lock.
+- 16:22: C_HEROCOMBAT_1 STORED 7f9d9b1841 (109 files; FORCE_STOP_READ + SHIP_UNUSED_OK, read), log entry.
+- 16:23: C_TAVERN_1 v2 ACCEPTED ff389a2dcd (read copy rd_TAVERN_1b, take/store from there), gate next. Movie handle forms a+b do not work (CB2), figures come.
+- 16:24: C_SCRIPTHANDLE_3 = 14 rows (10 + 00f33d00/20/40/70), headers ACCEPTED (CFireHeartPatternDef IMPLICIT_DTOR, CAT_Sentry), claims in; builds next. Movie handle: figures in CB2 STATE, 18 rows parked. Watcher log_seen572.

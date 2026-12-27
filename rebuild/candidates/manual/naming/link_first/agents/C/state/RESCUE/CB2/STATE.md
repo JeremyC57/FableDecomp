@@ -701,3 +701,21 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 15:44:32 SCRIPTHANDLE_3 17/27 EQUAL (+00d823a0 00e68b20 00ee2db0 00e3e720 00e2a900, no flags; gen/g2.py, gen/rg.sh = variant grid)
 15:44:56 C_PGUIDEF_1 landed c6e286f6a8; C_TAVERN_1 (18 rows) queued for the build on head e382447a31
 15:48:04 SCRIPTHANDLE_3 21/27 EQUAL (+00f14770 00efc500 00d732f0 00f045e0 pragma-free; open 00ef3f00 00edf3a0 00edfa00 00f051d0 00eff930 00e02950; gen/g3.py)
+- 27 Dec 15:55 C_TAVERN_1 PRE6 OK 15:53, shaseq started; C_SCRIPTHANDLE_3: 00edf3a0/00edfa00 size right with CPREDICATEBASE_NOVTABLE + inline_depth(1) predicate ctor (gen/g4.py)
+- 27 Dec 16:05 C_TAVERN_1: slotself OTHER 4 came from a missing new_names.tsv (input), written by tools/newnames.py, now OTHER 0; shaseq runs again. C_SCRIPTHANDLE_3: 25/27 EQUAL (draft/ADDR.win.cpp for 00edf3a0 00edfa00 00f051d0(T58) 00ef3f00(T49)); open 00eff930 00e02950
+- 27 Dec 16:20 C_TAVERN_1 sha 9aa2f09188 sent to main; wait for accepted
+- 27 Dec 16:35 main: C_TAVERN_1 not accepted yet: try FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY (engine/CDefPointer.h:333) in 005eb9e0, 007d7fd0, 008ef390 (5ec0f0 includes 5eb9e0); rebuild, new sha + list of files that differ. Slotself/desccheck must STOP without new_names.tsv. No new hidden /d2inl flag (00f051d0 T58, 00ef3f00 T49; 00d29db0 00d2a180 T400): only if HEAD had it
+- 27 Dec 16:55 C_SCRIPTHANDLE_3: main: no new hidden flags. f051d0 cured; d29db0 d2a180 ef3f00 eff930 stay out (extra_note.txt) -> 23 rows. C_TAVERN_1: size switch set, chain runs
+- 27 Dec 17:05 C_TAVERN_1: size switch in 3 files, PK_DEBT gone, inc/CPlayerGui.h refreshed (was from before C_PGUIDEF_1; HDREQ stopped it), chain clean, build queued
+- 27 Dec 17:25 C_SCRIPTHANDLE_3: 23 rows, figures in r/C_SCRIPTHANDLE_3/figures.txt (gen/fig.py)
+- 27 Dec 17:30 figures sent to main; asked which rows; recommended the five with 0 wrong copies
+RULE: a draft header (r/KIT/inc) is made anew from HEAD after every merge (CPlayerGui.h case; rehd.sh now prints the HEAD lines a patch takes away).
+- 27 Dec 17:35 main: C_SCRIPTHANDLE_3 = 00ddd030 00e3e720 00e68b20 00f045e0 00f14770 + CDefPointeeBase 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0 (0x01230BA0) if clean; claims written by main; header texts to main BEFORE the build (only those the ten need). Movie handle: 1 hour on 00deb000: (a) unnamed-namespace helper before the function calls ~MovieBase, own function under inline_depth(N); (b) release declared only, inline body behind the function. 00e02950: see 00e9d800 INLINE_ISALIVE; 00f051d0: IMPLICIT_COPY + INLINE_DTOR. No scaffolding without the word in a comment.
+- 27 Dec 18:20 movie handle: neither (a) nor (b) works (extra_note.txt): copies right, own 590/636
+- 27 Dec 18:45 CDefPointeeBase rows in r/C_OPT5: 4 vector resize EQUAL with real headers; 00f342b0 in work (needs CFireHeartPatternDef IMPLICIT_DTOR)
+- 27 Dec 16:18 (UTC) C_TAVERN_1 second build PRE6 OK 16:17:37; shaseq running
+- 27 Dec 16:25 C_TAVERN_1 sha ff389a2dcd sent; waits for accepted
+- 27 Dec 16:40 C_SCRIPTHANDLE_3 = 5 script rows + 9 rows of table 0x01230BA0 (00f342b0 with thin 00f33d00 00f33d20 00f33d40 00f33d70: claims asked); 18 waiting texts in r/C_SCRIPTHANDLE_LATER
+- 27 Dec 16:45 C_TAVERN_1 ff389a2dcd ACCEPTED by main; full gate started (gates.out). Do not touch stage/README except the gate line.
+- MOVIE HANDLE, do not try again (00deb000; own function of 636 / ~MovieBase 0x006E7B80 of 66 / ??_G 0x006E7BD0 of 87): release declared only: EQ/25/46. (a) body visible + helper + inline_depth(N): N0 527/19/30, N1 590/66/40, N2-5 590/66/87. (b) body behind the function: same as (a). Other spellings, 4 header switches, own function inline: 590/66/87. 18 rows wait in r/C_SCRIPTHANDLE_LATER.
+- C_SCRIPTHANDLE_3 header texts sent (2 edited) + 4 claims asked; build only after main has read them.

@@ -13,6 +13,4 @@
 //   previous / current state stores).
 // TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order. Included
 //   below with no code of its own; that file also defines the function-local static no_text_entry and its exit destructor 0x01229150.
-// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 #include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"

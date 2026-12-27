@@ -1,0 +1,14 @@
+00ddd030	?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ
+00e3e720	?PlayCutscene@CV_BordelloScript@NScript@@QAEXVCCharString@@_N@Z
+00e68b20	?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z
+00f045e0	?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00f14770	?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ
+00f28810	?resize@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXI@Z
+00f280a0	?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXI@Z
+00f342b0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z
+00f34bf0	?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXI@Z
+00f353f0	?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXI@Z
+00f33d00	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ
+00f33d20	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z
+00f33d40	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z
+00f33d70	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z

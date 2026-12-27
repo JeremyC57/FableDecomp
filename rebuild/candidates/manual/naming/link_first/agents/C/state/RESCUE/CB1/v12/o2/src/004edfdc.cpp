@@ -1,6 +1,7 @@
 // std::vector<CMultiStaticMeshEntryDef>::_M_fill_insert -- STLport 4.6 _vector.c: puts n copies of a mesh entry at the position
 // Leaf: ?_M_fill_insert@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EDFDC, thiscall, `ret 0Ch`; one call, at 0x004EDF81 in resize 0x004EDF44. A unit compiled for size, with a frame pointer.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CMULTISTATICMESHENTRYDEF
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE

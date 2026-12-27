@@ -14,3 +14,9 @@
 #include "engine/CEnginePrimitiveHandle.h"
 
 template CEnginePrimitiveHandle* std::uninitialized_fill_n<CEnginePrimitiveHandle*,unsigned int,CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, unsigned int, const CEnginePrimitiveHandle&);
+
+namespace {
+// Fidelity: scaffolding, not retail (never called). As in 0x0041BE50: a handle that is built and destroyed makes the unit's copies of the handle's inline functions (Clear 0x0041BE70,
+// the deleting destructor 0x0041C500) the ones of Fable.exe.
+void UseHandle() { CEnginePrimitiveHandle handle; }
+}

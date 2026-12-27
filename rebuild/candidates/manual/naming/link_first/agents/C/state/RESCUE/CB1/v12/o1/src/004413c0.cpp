@@ -13,3 +13,9 @@
 #include "engine/CEnginePrimitiveHandle.h"
 
 template void std::vector<CEnginePrimitiveHandle>::_M_insert_overflow(CEnginePrimitiveHandle*, const CEnginePrimitiveHandle&, const std::__false_type&, unsigned int, bool);
+
+namespace {
+// Fidelity: scaffolding, not retail (never called). As in 0x0041BE50: a handle that is built and destroyed makes the unit's copies of the handle's inline functions (Clear 0x0041BE70,
+// the deleting destructor 0x0041C500) the ones of Fable.exe.
+void UseHandle() { CEnginePrimitiveHandle handle; }
+}

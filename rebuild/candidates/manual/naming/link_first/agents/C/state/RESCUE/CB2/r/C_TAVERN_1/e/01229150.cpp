@@ -13,6 +13,4 @@
 //   VC7.1 emits the stub as the TU-local `_$E2` in .text$yd, past the code (precedent: landed 0x01229170).
 // Callees: ??1CWideString@@QAE@XZ 0x0099B510.
 // Header: engine/CTCTavernGame.h (FABLE_RETAIL_CTCTAVERNGAME).
-// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 #include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"

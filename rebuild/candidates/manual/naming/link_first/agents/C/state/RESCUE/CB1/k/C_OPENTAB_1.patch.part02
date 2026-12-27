@@ -1,3 +1,31 @@
+-            if (it == map->end() || id < it->first)
+-                it = map->end();
+-            *ptc = static_cast<T*>(it->second);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CMessageEvent : public CBaseObject { public:                    // vtable 0x0125BE8C, 0x58 bytes (Ego_r.pdb offsets)
+-    EMessageEventType Type;                             // +0x08
+-    C3DVector Pos;                                      // +0x0c
+-    float SightRadius;                                  // +0x18
+-    float HearingRadius;                                // +0x1c
+-    unsigned __int64 OriginatorUID;                     // +0x20
+-    unsigned __int64 TargetUID;                         // +0x28
+-    CFaction* PTargetFaction;                           // +0x30
+-    long TimeStamp;                                     // +0x34
+-    unsigned long Lifespan;                             // +0x38
+-    long ExtraData;                                     // +0x3c
+-    unsigned long MessageID;                            // +0x40
+-    EReactionSpeechType ReactionSpeechType;             // +0x44
+-    CIntelligentPointer<CThing> POriginator;            // +0x48
+-    CIntelligentPointer<CThing> PTarget;                // +0x50
+-    CMessageEvent() {}
+-    CMessageEvent(const CMessageEvent& other);          // 0x00687310
+-};
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-struct SMessageNode {
 -    SMessageNode* m_pNext;
 -    SMessageNode* m_pPrev;
 -    CMessageEvent m_value;                              // +0x08

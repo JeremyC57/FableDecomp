@@ -1,8 +1,8 @@
 diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
-index f07cef4..228b5ef 100644
+index 55c75e4..2184746 100644
 --- a/rebuild/include/engine/CPlayerGui.h
 +++ b/rebuild/include/engine/CPlayerGui.h
-@@ -277,6 +277,16 @@ private:
+@@ -285,6 +285,16 @@ private:
  public:
      bool IsLiveGUIMode() const { return LiveGuiMode; }
  private:

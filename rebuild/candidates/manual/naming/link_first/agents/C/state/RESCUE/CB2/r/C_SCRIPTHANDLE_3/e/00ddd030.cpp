@@ -37,7 +37,6 @@
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
-#define FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"

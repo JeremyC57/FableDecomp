@@ -2,6 +2,7 @@
 // Leaf: ??_GCCardPositionsDef@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EBE96, 38 bytes, thiscall, `ret 4`, compiled for size; its only reference is slot 0 of the class table 0x012439DC
 // (RTTI .?AVCCardPositionsDef@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 // Callees: ~vector<C2DVector> 0x00440D60 on Offset, ~CParentDefClassBase 0x00430300, operator delete 0x00BFE9BC.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR

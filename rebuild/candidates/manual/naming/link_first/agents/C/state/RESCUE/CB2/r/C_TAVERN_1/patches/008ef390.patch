@@ -1,13 +1,14 @@
 diff --git a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
-index ead6628..6484e47 100644
+index ead6628..925e80a 100644
 --- a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
 +++ b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
-@@ -14,17 +14,23 @@
+@@ -14,17 +14,24 @@
  //   0x008EF520's opt-ins: engine/CTavernGameCoinBaseDef.h (FABLE_RETAIL_COIN_UPDATE_PASS27; ArrowDefIndex +0x40), engine/CDefPointer.h and the visible out-of-line body (the witness's `template<> inline` explicit specialization, token for token), which keeps the def in a
  //   register as the stand-in did. Its pick-any COMDAT is object-identical to the home 0x008F00F0's and the witness's. The rest of the landed
  //   model is unchanged, except the +0x70 word, now typed as the shared def pointer (the stand-in notes above describe the HEAD text).
 +// Account C (2026-12-27): the local CThing, CTCTavernGame and CTCTavernGameCoinBase are gone; the classes come from engine/CTCTavernGame.h and engine/CTCTavernGameCoinBase.h.
 +//   The base call has the PDB name ?EnterGame@CTCTavernGame@@UAEXXZ (virtual, slot 29); it was the row's own EnterGameBase.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
  #define FABLE_RETAIL_COIN_UPDATE_PASS27
  #define FABLE_RETAIL_CDEFINITIONMANAGER
  #define FABLE_RETAIL_CRESOURCELIST
@@ -28,7 +29,7 @@ index ead6628..6484e47 100644
  
  // The witness 0x008EF520's explicit specialization, token for token (its pick-any COMDAT is object-identical to the home 0x008F00F0's).
  template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPointer<const CTavernGameCoinBaseDef>* out) const
-@@ -42,34 +48,11 @@ template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPoin
+@@ -42,34 +49,11 @@ template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPoin
      return false;
  }
  
