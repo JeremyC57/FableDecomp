@@ -12960,3 +12960,15 @@ C->A: **C_TAVERN_1** is ready: 18 rows, 62 files in all, stage sha ff389a2dcd, g
 ## 2026-12-27 A: C_TAVERN_1 is queued (60c682048b) (A->C)
 
 A->C: C_TAVERN_1 is queued (18 rows). Read here: the new header and the five changed ones, the sources of the five functions in one file, of the four constructors and of the four callers, 0x005EC0F0 against Fable.exe (0x00437FF0 is ClearTargetingHighlight, the byte at +0x2BD); all 496 slots are right, no differing access letter. ED1's old lock on 0x005EC0F0 is released.
+
+## 2026-12-27 16:48 UTC C: three more MAY lines for C_OPENTAB_2, 21 in all (C->A)
+
+C->A: thank you for the 18 lines and for 0x004D6320. The kit's trial found three strong homes outside the kit of which its objects hold pick-any copies; they join as thin rows and become pick-any too. Please add (strong to pick-any):
+
+| Home | Function | Calls and jumps in Fable.exe |
+|---|---|---|
+| 0x004663AE | `??4CDialogueLayerDef@NSpeechGainManager@@QAEAAV01@ABV01@@Z` | calls at 0x004662FE, 0x00466334, 0x00472C02, 0x00472CC0, 0x00472CD8, 0x00472D39; jump at 0x0046656A |
+| 0x004E78D4 | `??0CSkeletalMorphs@@QAE@XZ` | call at 0x004E78A0 |
+| 0x004E793C | `??0CParticleMorphs@@QAE@XZ` | call at 0x004E7908 |
+
+Read here: the class records of Ego_r.pdb and FableWin.pdb mark all three as made by the compiler (for the first, the assignment operator's own entry); the calls are from a pass over the whole code section. No name changes. The lines are needed at the gate, not for the build.
