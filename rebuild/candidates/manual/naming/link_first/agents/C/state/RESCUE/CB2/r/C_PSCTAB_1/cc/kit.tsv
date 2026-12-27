@@ -1,5 +1,4 @@
 006e2550	??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z
-009cc9f0	?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
 00af0380	??0CParticleEmitter@NParticleEngine@@QAE@XZ
 00af07a0	?SetIdentity@CRightHandedSet@@QAEXXZ
 00af10c0	??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z
@@ -13,12 +12,14 @@
 00af1670	??0CParticleDataBank@NParticleEngine@@QAE@XZ
 00af16e0	?NotifyBankSize@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
 00af19a0	??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+00af1b30	??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 00af1bd0	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
 00af1ce0	??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 00af2160	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
 00af21e0	??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
 00af7a90	??0CParticle@NParticleEngine@@QAE@XZ
 00af7b40	??_GCParticle@NParticleEngine@@UAEPAXI@Z
+00af7b60	??1CParticle@NParticleEngine@@UAE@XZ
 00af87c0	??0?$CDynamicObjectHeap@$0JM@$0IDE@@@QAE@_N@Z
 00af8a70	??_G?$CDynamicObjectHeap@$0JM@$0IDE@@@UAEPAXI@Z
 00afbbd0	??1CPSCRenderSprite@NParticleEngine@@UAE@XZ

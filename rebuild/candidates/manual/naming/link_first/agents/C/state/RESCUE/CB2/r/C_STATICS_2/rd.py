@@ -56,8 +56,7 @@ ANONTAB''',
 '''**0x006CC1E0 stays out.** It names `AgentLists` only in a comment; its object does not refer to 0x013D2834.''']
 TESTS='The tests of 0x0077F510 and 0x0077F650 have the new signature and names. No other test changes. Every row\'s test was run with the new text and passes.'
 COMMENTS='The heads of the static rows name the three PDBs and the object file there. 0x004CDB10 said that the PDBs have no name for the map; they have `AttitudeSymbols`.'
-OPEN='''- Rows outside the kit that still call one of its functions by another name: 0x00A399E0 (`~CCRCSymbolMap`, 0x004D1D50), 0x00B3EB90, 0x00BDB060, 0x00BDB310 and 0x00BDB5A0 (`~CVertexShaderConstantLayout`, 0x0098D710), 0x009D8570 (`_Rb_tree::_M_erase`, 0x009D8460).
-- 0x009D8570 and 0x009D8530 are the destructor and the constructor of `std::map<long, NProfileTimer::CProfilingInfo>`; both names stand in FableWin.pdb and Ego_d.pdb. Their rows have made-up names and are not in this kit.
+OPEN='''- Rows outside the kit that still call one of its functions by another name: 0x00A399E0 (`~CCRCSymbolMap`, 0x004D1D50), 0x00B3EB90, 0x00BDB060, 0x00BDB310 and 0x00BDB5A0 (`~CVertexShaderConstantLayout`, 0x0098D710).
 - Three functions without a row refer to a destructor or an operator that the kit names: 0x0090B940 jumps to 0x0090B750, 0x00A47F50 jumps to 0x00A47EF0, and the code at 0x00999968 calls 0x0099A1F0.
 - 0x00769270 is left out. Its pair is 16 bytes (long, bool, CCharString, long); a pair with `CProfilingInfo` of the PDBs (16 bytes, a double at the end) is 24. So the type in its name is wrong, and the right one is not known.
 - 0x0090AC50 declares `ListOfSocketContainers` as public in a local class. Its object does not refer to the variable, so no name is affected.

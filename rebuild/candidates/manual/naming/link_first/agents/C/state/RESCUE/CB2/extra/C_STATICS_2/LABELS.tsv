@@ -36,3 +36,5 @@ address	name	evidence
 00514620	std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::~_Rb_tree	STLport function of the local set<signed char> of 0x004FE7F0
 00514b50	std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::insert_unique	STLport function of the local set<signed char> of 0x004FE7F0
 005159e0	std::set<signed char, std::less<signed char>, std::allocator<signed char>>::~set	STLport function of the local set<signed char> of 0x004FE7F0
+009d8530	std::map<long, NProfileTimer::CProfilingInfo, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::map	FableWin.pdb and Ego_d.pdb
+009d8570	std::map<long, NProfileTimer::CProfilingInfo, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::~map	FableWin.pdb and Ego_d.pdb

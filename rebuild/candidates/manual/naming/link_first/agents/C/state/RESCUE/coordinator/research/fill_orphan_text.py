@@ -76,21 +76,12 @@ for a in cand:
     l=[x for x in open(SRC(a),encoding='utf-8',errors='replace').read().splitlines() if x.strip() and not x.lstrip().startswith('//')] if os.path.exists(SRC(a)) else []
     if not l or (len(l)==1 and THIN.match(l[0])): continue
     rows.append(a)
-rows=sorted(rows,reverse=True); rows=[x for i,x in enumerate(rows) if (i//40)%nw==w]; have=set(os.listdir(CACHE)); K={}
-with ThreadPoolExecutor(2) as ex:
-    for x,k in zip(rows,ex.map(key,rows)): K[x]=k
-nk=[x for x in rows if K[x] is None]; todo=[x for x in rows if K[x] and f'{x}.{K[x]}.tsv' not in have]
-print(f'{time.time()-t0:.0f}s {len(rows)} rows read, {len(nk)} without a key, {len(todo)} to fill',flush=True); rows=todo
-new=0; nb=0
-mine=[rows[j:j+40] for j in range(0,len(rows),40)]
-for chunk in mine:
-    for g,r in batches(chunk):
-        k=K; r=[a for a in r if k[a]]
-        if not r: continue
-        res=compile_batch(g,r,f'{S}/tmp_batch/t{w}_{os.getpid()}'); nb+=1
-        for a,t in res.items():
-            f=f'{CACHE}/{a}.{k[a]}.tsv'
-            if os.path.exists(f): continue
-            tmp=f'{f}.{os.getpid()}.tmp'; open(tmp,'w',encoding='utf-8').write(t); os.replace(tmp,f); new+=1
-    if nb%10==0: print(f'{time.time()-t0:.0f}s {new} written, at {chunk[-1] if chunk else "-"}',flush=True)
+rows=sorted(rows,reverse=True); rows=[x for i,x in enumerate(rows) if (i//40)%nw==w]; have=set(os.listdir(CACHE)); new=nk=old=0
+print(len(rows),'rows to read',flush=True)
+for n in range(0,len(rows),400):          # small steps: a stop loses at most 400 rows
+    part=rows[n:n+400]; K=fresh(part); nk+=sum(k is None for k in K.values()); todo=[x for x in part if K[x] and f'{x}.{K[x]}.tsv' not in have]; old+=len(todo)
+    for g,r in batches(todo):
+        for a,t in compile_batch(g,r,f'{S}/tmp_batch/t{w}_{os.getpid()}').items():
+            f=f'{CACHE}/{a}.{K[a]}.tsv'; tmp=f'{f}.{os.getpid()}.tmp'; open(tmp,'w',encoding='utf-8').write(t); os.replace(tmp,f); new+=1
+    print(f'{time.time()-t0:.0f}s read {n+len(part)} without a key {nk} old {old} written {new}',flush=True)
 print(f'DONE {time.time()-t0:.0f}s {new} written')

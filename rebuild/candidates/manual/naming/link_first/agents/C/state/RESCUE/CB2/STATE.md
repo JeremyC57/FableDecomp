@@ -601,3 +601,13 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 12:00:08 pairbind needed trial objects of all rows (addend rule); trial done; GO again (trial build with the half cache, not final)
 12:00:28 main: word will cover census AND orphan cache; then _STATICS_2 build, sha; then _PGUIDEF_1
 12:04:38 _PGUIDEF_1: tests 85/85, copies NEW 6 = PKD, calltgt NEW 0, access 0
+12:16:00 PSCTAB: 29 rows trial/tests/copies OK; hdreqd read a stale stage (fixed), again
+12:22:34 PSCTAB extras (relabel, labels, Module) written; 00af1b30 draft in add_1b30, waits for claim
+12:22:49 00af1b30 claimed; in.txt 30 rows
+12:23:46 _STATICS_2 trial build: 56 proven, tests ok, stop only at tracker: 7 moves not predicted -> extra/EXPECTED_ADD.tsv (tell main)
+12:24:03 trial pre6 of _STATICS_2 with the 7 moves (half cache)
+12:24:30 selch.py had no input (try.out missing) and crashed unseen: fixed, go.sh stops on a traceback in prekit. _PGUIDEF_1 changes of home kind 0; _STATICS_2 as known (STL + _$E2)
+12:32:29 main: census/cache FULL at c872c59974; afterfill.sh run; builds wait for orphan_cache (~12:42)
+12:33:04 tools/cenfull.sh (CB1 censusfull) in go.sh, wgate_g.sh, wgate_w.sh; 0 missing now
+12:35:18 asked claims: 00af2010 (PSCTAB, thin of 00af16e0, draft add_2010); 009d8570+009d8530 optional for _STATICS_2. go.sh PGUIDEF without build started
+12:35:51 claims written: 009d8570+009d8530 for _STATICS_2 (ONE trial; else out), 00af2010 for PSCTAB (README: copy of 1b30 with 113 bytes was in use at HEAD; look at 00af2170)

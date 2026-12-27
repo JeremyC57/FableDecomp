@@ -895,3 +895,5 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 11:54 census/cache is from 02:14: 6313 rows without entry; 4 kit rows filled (run_cen.sh); asked main who fills; CTC to be built again after the fill, no gate before
 11:57 main fills the census (wt_census c04f0b1815, 4 workers, about 30 min); t/censusfull.py added, build_check.sh and gatet.sh stop on a gap. After main's word: rebuild CTC at newest head, compare sha + tables with KEEP copy, then full gate if sha equal
 12:06 stopped my own check run of the first CTC build (build_check.sh was edited while it ran; the kit is built again anyway). RULE: replace scripts by mv, never in place while they may run. Tables of this build kept in pm/keep_ctc_b1
+12:30 census complete at 4f868dd7; 64 rows open at c872c599, asked main who fills. then: b3.sh CTC
+12:32 main GO: census full at c872c599. CTC build STARTED (2nd after restart). I may fill up to 200 rows with run_cen.sh, 2 workers

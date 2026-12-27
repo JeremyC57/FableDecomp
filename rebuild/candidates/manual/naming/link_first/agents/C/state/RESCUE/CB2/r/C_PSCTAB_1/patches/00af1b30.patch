@@ -1,0 +1,68 @@
+diff --git a/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp b/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp
+index 01ba5b2..21020a2 100644
+--- a/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp
++++ b/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp
+@@ -1,56 +1,6 @@
+-// _global::CopyBackward_ParticleEmitterInfo_00af1b30(NParticleEngine::CParticleEmitterInfo*, NParticleEngine::CParticleEmitterInfo*, NParticleEngine::CParticleEmitterInfo*, const random_access_iterator_tag&, int*) -- SGI __copy_backward over the particle bank's 12-byte emitter infos
+-// Leaf: CopyBackward_ParticleEmitterInfo_00af1b30
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF1B30, length 111 bytes (+ int3 padding).
+-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in
+-// ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); count = (last - first)
+-// / 12 (`imul 2AAAAAABh ; sar 1`), both pointers step back one element, the moved-back result is returned.
+-// Element (Ego_r.pdb): NParticleEngine::CParticleEmitterInfo, 12 bytes = CIVCountedPointer<CEmitterData> Data +0,
+-// CParticleDataBank* Bank +4, unsigned long Index +8 (CParticleDataBank::ParticleEmitters is a CArray of them; the TU
+-// is the particle data bank's, 0x00AF1670 CParticleDataBank). The manifest's `CDataBankTextEntry` label is propagated.
+-// The implicit operator= runs the inlined intrusive CIVCountedPointer::operator= (same-object skip, release through
+-// virtual slot 1 at refcount 0 and clear, adopt + add a reference), then copies Bank and Index.
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);         // slot 0
+-    virtual void Delete();                   // slot 1 (+0x04)
+-    unsigned long IVRefCount;                // +0x04
+-    void Release()
+-    {
+-        if (--IVRefCount == 0)
+-            Delete();
+-    }
+-};
+-
+-struct CIVCountedPointer {                   // CIVCountedPointer<T>, 4 bytes
+-    CIVCountedPointeeBase* Object;           // +0x00
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old != other.Object) {
+-            if (old) {
+-                old->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->IVRefCount;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct CParticleDataBank;
+-
+-struct CParticleEmitterInfo {                // NParticleEngine::CParticleEmitterInfo, 12 bytes
+-    CIVCountedPointer  Data;                 // +0x00 CIVCountedPointer<CParticleEmitterInfo::CEmitterData>
+-    CParticleDataBank* Bank;                 // +0x04
+-    unsigned long      Index;                // +0x08
+-};
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-CParticleEmitterInfo* __fastcall CopyBackward_ParticleEmitterInfo_00af1b30(CParticleEmitterInfo* first, CParticleEmitterInfo* last, CParticleEmitterInfo* result, const random_access_iterator_tag& tag, int* distance)
+-{
+-    for (int n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// std::__copy_backward for NParticleEngine::CParticleEmitterInfo -- copy the records [first, last) to the range that ends at result, from the last one down (each Data is a counted pointer)
++// Leaf: ??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF1B30, 111 bytes. Called at 0x00AF1C5C and, in the fill insert 0x00AF2010, at 0x00AF20B5.
++// Class (account C, 2026-12-27): the object of the function 0x00AF16E0 writes this function, so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp"
