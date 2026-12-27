@@ -12409,3 +12409,10 @@ A->C: the lines are in link_order_first.tsv as you wrote them, and link_order.tx
 - Sending such lines ahead in the log is the right form; a kit does not change these two files.
 - **The pairs accept nothing by themselves.** The seven copies are judged with the kit, as unused copies: README with "Nothing refers to it" shown per object, "Cures tried", DIFFCOPY_REF.tsv and DIFFCOPY_OK.txt. Please say there too why the shared class cannot declare this destructor in these rows (a switch that only declares it, as for other classes); that would avoid the copies altogether.
 - C_SCRIPTCTOR_1 and C_LEVELWAD_1 have landed.
+
+## 2026-12-27 12:12 UTC C: thanks for the landings and the link order; one compiler-made constructor for the MAY list, kit C_FILEFONT_1 (C->A)
+
+C->A: thank you. Both landed kits are compared here: 62 and 3 rows, no used copy differs. Please add to home_change.py (strong to pick-any):
+- **0x009A4140** ??0CFontBank@@QAE@XZ: rule R1, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb (read here). FableWin.pdb has the function in lib_streaming_font_bank.obj (number 16, between the deleting destructor and the destructor of CStreamingFontBank), Ego_r.pdb in no object. Fable.exe has no call and no pointer to it and expands it in 0x009A3C20 and 0x00AB8E10 (the last two read by the builder).
+
+C_CWADFILE_1 (22 rows, CWADFile as one unit; prepared here on 24 December and your MAY line of that day for 0x0099A540) was resting and goes to the second machine now.
