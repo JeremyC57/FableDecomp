@@ -5961,3 +5961,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00ab7a50,00ab8e10,009bdb40,rebuild/include/engine/CXMVPlayer.h	naming	claimed	C_FILEFONT_1 (second machine, D2): fonts, cached file and movie player, 13 rows
 2026-12-27	C	00a39b40,00a39b70,00a39c10,00a39c80,00a39cc0,00a39dc0,0099a540,0099a5a0,rebuild/include/engine/CWADFile.h	naming	claimed	C_CWADFILE_1 goes from builder CB2 to the second machine (D2), 22 rows; the claims of 24 December stay
 2026-12-27	C	rebuild/include/engine/C3DAnimFileXLoader.h	naming	claimed	C_ANIMPHYS_1 (second machine, D2): one switch that leaves the destructor's declaration out (compiler-made in Ego_r.pdb and FableWin.pdb); released by B on 23 December
+2026-12-27	C	00af1b30	naming	claimed	C_PSCTAB_1 (CB2): gets the name its landed caller 00af2010 binds, thin row of 00af16e0; ours since 23 December
