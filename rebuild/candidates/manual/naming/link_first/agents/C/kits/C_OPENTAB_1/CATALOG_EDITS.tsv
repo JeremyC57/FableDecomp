@@ -1,0 +1,3 @@
+address	field	old	new
+00440180	Module	_global	std
+0052e360	Module	CUIInterface	NUISystem::CUIInterface
