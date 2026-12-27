@@ -7,3 +7,4 @@ row	function	forms tried on the shared headers	bytes (Fable.exe)	cause if known
 00df80b0	CTC_BanditFollower::Main	see MOVIE_LEFT.tsv	1970; 2054 (2004)	movie handle
 00edf3a0	CTH_ThunderBoy::Main	(1) natural, body of 0x006E7AB0 visible	1350 (own function not equal)	movie handle
 00edfa00	CTH_ThunderGirl::Main	(1) natural, body of 0x006E7AB0 visible	1350 (own function not equal)	movie handle
+00f051d0	CAT_Phase3Guard::Main	(1) donor text, copy constructor inline; (2) implicit copy constructor; (3) as 2 with the header switches CALLED_THING_COPY (inline_depth, not allowed) and NOVTABLE; (4) as 2 with __forceinline on the CIsThingAlive constructor, no pragma	1240; 1240; 1224 equal; 1240 (1224)	Fable.exe calls the CScriptThing copy 0x004ABE90 at 0x00F051E9 inside the expanded CIsThingAlive constructor, VC7.1 expands it; all else is right. Draft: WIP_00f051d0
