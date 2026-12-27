@@ -150,3 +150,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_NEWROWS_1 (D1): header text accepted, only the two rows 0082cfd0 / 00778de0 and the one switch in CTCDNavigationSeed.h; column script stops on a difference or a missing binding, tested with a wrong object; the three conditions of the owner on top of the README; form of NEW_ROWS.tsv as in C_MISSROWS_1.
 - C_SHARED_1 (D3): six unused outside copies accepted; landing switch SHIP_UNUSED_OK=1; after the gate copy keep_KIT/OUTSIDE_COPIES.txt to logs/OUTSIDE_COPIES.txt in the kit folder. Next: sha from D3, my reading, C, gate.
 - C_HOMENAME_1 (D1): 33 of 33 drafts equal; waits for the landing of C_ANIMENTRY_1.
+
+## 27 Dec: C_SHARED_1 stage 44c7520cf9 read, back to D3
+- Good: names, six outside copies, access letters, altstage, claims, base. Not yet sent to C.
+- Open: 00a98600 00b840a0 009a7b70 0076d7b0 use header switches with __declspec(noinline) that are new to them and not marked in the source; order plain C++, flag, keyword; every switch not needed goes. New sha follows.
+- Reading rule: `grep -E 'NOINLINE|OUTOFLINE|EXPANSION'` over the rows of a stage and compare with HEAD; declaration-only switches are fine, noinline ones need `// Inline-budget:`.
