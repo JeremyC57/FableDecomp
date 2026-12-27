@@ -1,0 +1,62 @@
+[step 0] 18:39:56 +1s
+[step 0b] 18:40:09 +14s
+[step 0e] 18:40:09 +14s
+header snapshot: 18 staged sources / tests (0 new); HDR_AS_HEAD 8 rows
+[step 1] 18:40:10 +15s
+include_gate: 18 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 34 file(s)
+placeholder_gate: 18 staged files, 0 new placeholder identifiers
+[step 1e] 18:40:14 +19s
+header policy: 18 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 18:40:15 +20s
+oracle edits 0
+rows: 0; owners: 17
+[step 2] 18:40:15 +20s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 18:40:17 +22s
+strict headers: 17 rows, 8 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 17 owners, 0 the regrade refuses
+[step 3] 18:40:19 +24s
+table lines 9 to apply; 0 adds already in the table
+{'delete': 2, 'add': 7} misses 0
+multi-target before 20 after 20 new []
+self_symbols lines added 2 replaced (in-place rows) 15
+descriptive lines added/replaced 2 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 6; descriptive lines left on an old spelling 0
+names with several addresses: 20 (HEAD 20)
+[step 3b] 18:40:20 +25s
+# residual binders: 0
+[step 8] 18:40:26 +31s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 18:40:41 +46s
+KIT_C_SUBCOMP_1_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_SUBCOMP_1_PRECHECK_PASS
+3d:   ?mv@Alloc@@QAEPAUEWeaponClass@@PAU2@PAI@Z: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 17, stops 0
+4c: CALLTARGETS C_SUBCOMP_1: 2442 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_SUBCOMP_1: 17 rows read, 992 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+sdfill C_SUBCOMP_1 e612fe6468 312
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 17 row objects, 102 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 115 candidate objects read (5 landed compiled, 0 not compilable), 3 define the self: 3 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed 
+00f26250 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f274d0 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f27680 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f27ea0 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f28610 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f334e0 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f33b90 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f34330 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f349f0 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+00f351f0 ACCEPTED by A (VT_ACCEPT.tsv): its one stop line is   STOP GONE ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (UNREAD at HEAD) is not emitted any mo
+6: 7 rows pass, 10 stop, 10 accepted by A
+owner link: 17 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+7b:  OK
+PRE6 OK C_SUBCOMP_1 18:45:44
