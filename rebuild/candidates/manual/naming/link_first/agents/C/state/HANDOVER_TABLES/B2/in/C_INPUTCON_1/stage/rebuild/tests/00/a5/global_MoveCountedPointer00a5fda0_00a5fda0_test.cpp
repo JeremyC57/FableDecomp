@@ -1,4 +1,4 @@
-// Behaviour test for 0x00A5FFD0: CInputManagerDX::~CInputManagerDX() -- ends the mouse, the keyboard and the joysticks, then lets DirectInput go
+// Behaviour test for 0x00A5FDA0: std::__copy for CCountedPointer<CJoystick> -- assigns the pointers of a range one by one and returns the end of the copy
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
 // the expected values were read from the code of Fable.exe.
 #include <stdio.h>
@@ -16,8 +16,9 @@
 #include "engine/CMouseDX.h"
 #include "engine/CKeyboard.h"
 #include "engine/CInputManagerDX.h"
+#include "engine/DirectInputDevice8.h"
 #include "engine/CDateAndTime.h"
-struct IDirectInput8W { virtual long __stdcall QueryInterface(const void*, void**) = 0; virtual unsigned long __stdcall AddRef() = 0; virtual unsigned long __stdcall Release() = 0; };
+#include "engine/DirectInputDevice8.h"
 
 static int g_fails;
 #define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
@@ -53,7 +54,7 @@ void CInputManager::Update() { Log("CInputManager::Update", this); }
 
 struct Device { void** table; int number; void* Gone(unsigned int flag) { char s[16]; sprintf(s, "device%d:%u ", number, flag); strcat(g_log, s); return this; } };
 struct Direct : IDirectInput8W {
-    long __stdcall QueryInterface(const void*, void**) { strcat(g_log, "Query "); return 0; } unsigned long __stdcall AddRef() { strcat(g_log, "AddRef "); return 0; }
+    long __stdcall QueryInterface(const _GUID&, void**) { strcat(g_log, "Query "); return 0; } long __stdcall CreateDevice(const _GUID&, IDirectInputDevice8W**, void*) { strcat(g_log, "Create "); return 0; } unsigned long __stdcall AddRef() { strcat(g_log, "AddRef "); return 0; }
     unsigned long __stdcall Release() { strcat(g_log, "DirectInput "); return 0; }
 };
 static void Test()
@@ -81,6 +82,6 @@ static void Test()
 int main()
 {
     Test();
-    printf(g_fails ? "00a5ffd0_TEST FAIL\n" : "00a5ffd0_TEST PASS\n");
+    printf(g_fails ? "00a5fda0_TEST FAIL\n" : "00a5fda0_TEST PASS\n");
     return g_fails ? 1 : 0;
 }

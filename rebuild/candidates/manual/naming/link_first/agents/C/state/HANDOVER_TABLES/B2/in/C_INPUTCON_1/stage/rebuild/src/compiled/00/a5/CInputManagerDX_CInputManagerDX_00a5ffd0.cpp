@@ -19,11 +19,7 @@
 #include "engine/CMouseDX.h"
 #include "engine/CKeyboard.h"
 #include "engine/CInputManagerDX.h"
-struct IDirectInput8W {                             // the DirectInput 8 interface, its first three functions
-    virtual long __stdcall QueryInterface(const void* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
+#include "engine/DirectInputDevice8.h"
 
 CInputManagerDX::~CInputManagerDX()
 {

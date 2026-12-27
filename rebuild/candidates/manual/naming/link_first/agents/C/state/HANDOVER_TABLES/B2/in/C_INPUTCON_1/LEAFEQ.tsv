@@ -1,0 +1,18 @@
+address	head_leaf	new_leaf	map_old	map_new
+00414f30	??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z	??_7CConsoleCommandBase_Retail@@6B@	??_7CConsoleCommandBase@@6B@
+009ea150	??0CGenericVar@@QAE@XZ	??0CGenericVar@@QAE@XZ
+009ea6c0	?GetCorrectlyTypedParameter@CConsoleCommandParameters@@QBE?AVCGenericVar@@J@Z	?GetCorrectlyTypedParameter@CConsoleCommandParameters@@QBE?AVCGenericVar@@J@Z
+009ed190	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+009efdf0	?push_back@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QAEXABVCGenericVar@@@Z	?push_back@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QAEXABVCGenericVar@@@Z
+00a0d290	??0CAInputProcess@@QAE@XZ	??0CAInputProcess@@QAE@XZ
+00a0d2d0	?RemoveFromInterface@CAInputProcess@@QAEXXZ	?RemoveFromInterface@CAInputProcess@@QAEXXZ
+00a0d3d0	??1CAInputProcess@@UAE@XZ	??1CAInputProcess@@UAE@XZ
+00a0d410	??_GCAInputProcess@@UAEPAXI@Z	??_GCAInputProcess@@UAEPAXI@Z
+00a0d4a0	??0CInputProcessManager@@QAE@XZ	??0CInputProcessManager@@QAE@XZ
+00a0d810	??1CInputProcessManager@@UAE@XZ	??1CInputProcessManager@@UAE@XZ
+00a0d950	??_GCInputProcessManager@@UAEPAXI@Z	??_GCInputProcessManager@@UAEPAXI@Z
+00a5fda0	?Move_CountedPointer_00a5fda0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a5ffd0	??1CInputManagerDX@@UAE@XZ	??1CInputManagerDX@@UAE@XZ	?Destroy_009f6750@@YIXPAUCJoystickPointer@@0ABUSAllocatorTag@@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCJoystick@@@@@std@@YIXPAV?$CCountedPointer@VCJoystick@@@@0ABU__false_type@0@@Z
+00a5ffd0	??1CInputManagerDX@@UAE@XZ	??1CInputManagerDX@@UAE@XZ	?Move_00a5fda0@@YIPAUCJoystickPointer@@PAU1@00ABUSMoveTag@@_N@Z	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a66f20	??0CMouse@@QAE@AAVCInputManager@@_N@Z	??0CMouse@@QAE@AAVCInputManager@@_N@Z
+00a673b0	??_GCMouse@@UAEPAXI@Z	??_GCMouse@@UAEPAXI@Z

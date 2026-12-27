@@ -69,16 +69,17 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
 | C_ANIMPHYS_1 | D2 | KIT_C_ANIMPHYS_1_GATES_PASS at 44c94007f6, sha df87618438, in `kits/C_ANIMPHYS_1`; C stores it, A lands it |
-| C_INPUTCON_1 | D2 | 17 rows; stage ea532defbe read; one rebuild: 00a5ffd0 takes IDirectInput8W from engine/DirectInputDevice8.h |
+| C_INPUTCON_1 | D2 | 17 rows; second build at 44c94007f6, stage sha fd3b66be16, read; in `in/` for C's reading |
 | C_FILEFONT_1 | D2 | 13 rows; MAY line 009a4140 is in (4e41016744); queued behind those two. 00a0a920: thin row of 00a0afe0 |
 | C_CWADFILE_1 | D2 | 22 rows, taken over from CB2; trial equal, tests pass; queued behind C_FILEFONT_1 |
 | C_GRAPHBANK_1 C_NAVSOUND_1 | D2 | planned; 00a2d650, 00a01800, 009febc0 are ours |
 | C_SCRIPTPRED_1 | D1 | 14 rows, agreed; link order pairs are in (31e8d179ee); build after C_SCRIPTHANDLE_1 |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
-| C_SCRIPTSPAWN_1 | D1 | 10 rows; second build at c872c59974, stage sha 4f6f37bb5b, read; in `in/` for C's reading |
+| C_SCRIPTSPAWN_1 | D1 | 10 rows; sha 4f6f37bb5b accepted by C; full gate running since 12:47 UTC |
 | C_SCRIPTHANDLE_1 | D1 | 38 rows, one `#define` out per row; claims in; C agrees; build next |
 | C_SCRIPTHANDLE_2 | D1 | 00dfb320 00d1e3e0 00da9c70 and 33 rows; waits for a cure of the map copies 0x00CD27B4 and 0x00CD344A, one proven row to C first |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
 - **Overlaps (C, 2026-12-27):** before a draft, look for its rows in `state/RESCUE` (CB1, CB2, CB4, coordinator/research/RESTING.md) beside claims and p7_inflight. A table kit goes before a resting name kit (C_SIG_*, C_R3HDR_*, C_R3PLAIN_4, C_R2PLAIN_*, C_CALLERNAMES_5, C_ALLOC_1..3, C_USENAMES_2, C_CONSOLE_1): take the row and its proven names, and write "row X taken from kit Y" into PLAN.md. Ask C for rows of the waiting table kits: C_CTCLIST_1 C_HEROCOMBAT_1 C_HEROEXP_1 C_STATICS_2 C_PGUIDEF_1 C_PSCTAB_1 C_CLOTHSIM_1 C_SHAPES_1 C_QUADRICS_2 C_IPRIM_3 C_BILLBOARD_1 C_PRIMHOMES_1. 00479574 004dcedd 004edf0a stay with C.
+- **README rule (C, 2026-12-27):** every home whose selection changes is named in the same line as the word "pick-any" (C's store step reads line by line).
