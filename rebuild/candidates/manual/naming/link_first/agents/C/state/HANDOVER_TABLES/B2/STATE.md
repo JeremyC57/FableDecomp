@@ -76,6 +76,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | built at cfd95fbdfe, 7 rows, 4 headers, sha 8e9fc61415, read by me, with C for reading (in/C_ACTPTR_2). 0082cfd0 (new row) waits for the owner's word on its 36 bytes in NEW_ROWS.tsv (asked 27 Dec 18:25; nobody fills the column before) |
 | C_ACTPTR_3 | D2 | agreed by C with its header: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820; after C_ACTPTR_2 |
+| C_APPEAR_1 | D2 | list with C (27 Dec 19:17): 25 rows, 5 changed and 5 new headers, one MAY line (007a6650, checked); drafts in drafts_wait/C_APPEAR_1. 007ebdd0 and 004dac1a are left out |
 | later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first) |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
