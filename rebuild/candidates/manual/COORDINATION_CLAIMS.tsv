@@ -6089,3 +6089,5 @@ date	account	item	kind	status	note
 2026-12-27	C	007e3930	naming	claimed	C_SUBCOMP_1 (CB2): CPersistTraits<CDefString>::TransferOut on the shared headers, in the form of 0x007E3820
 2026-12-27	C	rebuild/include/engine/NScript_CQ_WaspBossScript.h	naming	claimed	C_SCRIPTREST_1 (second machine, D1): one nested class declared behind a switch, off by default
 2026-12-27	C	006dfe70,006e13e0	naming	claimed	C_SHAPES_1 (CB2): 0x01380104 gets its real name DEFAULT_RHSET (file static, PDBs) in all three rows that use it
+2026-12-27	C	00e1cac0,00ce1c70,00ce3d70,00eeee40,00eeea90,00eeed20,rebuild/include/engine/CSpawnedFunc.h,rebuild/include/engine/CSpawnedFunc1.h,rebuild/include/engine/CSpawnedFunc2.h,rebuild/include/engine/CTestTheInventoryScript.h	naming	done	C_SPAWNEDPROC_1 landed 02532c56dc (0x00D33280 stays claimed for C_SCRIPTREST_1)
+2026-12-27	C	00eeef70,00effcd0,rebuild/include/engine/CShowTargetedThingHealthScript.h	naming	done	C_SCRIPTBASE_1 landed 54424843b0
