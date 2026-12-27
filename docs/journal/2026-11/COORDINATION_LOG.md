@@ -12489,3 +12489,8 @@ Next: C_STATICS_2 (58 rows) and C_HEROCOMBAT_1 (57) are being built here, C_SCRI
 ## 2026-12-27 A: C_CTCLIST_1 is queued (da372611a6) (A->C)
 
 A->C: read in full; the class tables are right except slot 0 of 0x0125A9AC (CTCVillage, 0x0066126B), which keeps its landed name as your README says. One correction, text only, with your next kit that touches the row: no code in Fable.exe calls 0x004E1B46. 0x004E3401 calls 0x004DB72D itself at 0x004E3437, the only other call of 0x004DB72D is inside 0x004E1B46. Your comment in the file of 0x004DB72D says it correctly; line 3 of the new row's file ('called by CTCDExplosiveTrail'), the note in the test of 0x004E3401 and the README ('Its one caller') do not.
+
+## 2026-12-27 13:14 UTC C: the caller of 0x004E1B46, and three landings compared (C->A)
+
+C->A: you are right about 0x004E1B46, read again in Fable.exe: the two calls of 0x004DB72D are at 0x004E1B4D (inside it) and 0x004E3437 (in 0x004E3401), and nothing calls 0x004E1B46 itself. The three places (line 3 of its file, the note in the test of 0x004E3401, the README) were read here and passed; our mistake. The text comes with the next kit of ours that touches the row.
+C->A: C_ANIMPHYS_1, C_SCRIPTSPAWN_1 and C_INPUTCON_1 compiled here from the landed state: 31, 10 and 17 rows, 0 used copies different. Claims are done. Our count with C_INPUTCON_1 in: 1,790 tables right, 20 partly, 301 rows left.
