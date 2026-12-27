@@ -1,0 +1,35 @@
+action	symbol	target	witness	note
+rewitness	??0CBankFile@N_009d5f80@@QAE@XZ	009d5f80	00af1670	respell_batch C_BANKFILE_1: the witness is respelt; 1 binders remain
+rewitness	??0CBase@@QAE@XZ	0099a2f0	004abe90	respell_batch: 0x004ABE90 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??0CBase_009d5f80@@QAE@XZ	009d5f80	0050b420	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (0050b420)
+delete	??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	00a62920	009d6490	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009d6490)
+delete	??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@	0129b528	009c87c0	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009c87c0)
+delete	?Dtor@CDataBank@@QAEXXZ	009c87c0	009cb840	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009cb840)
+delete	?EntrySetUpdate@CStreamingFontDataBank_Methods@@QAE_NK_N@Z	009cc300	00a5eea0	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (00a5eea0)
+delete	?Method_009c8660@CTwoStep_Retail@@QAEXXZ	009c8660	009c8bf0	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009c8bf0)
+delete	?Method_009ce360@CTwoStep_Retail@@QAEXXZ	009ce360	009c8bf0	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009c8bf0)
+delete	?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	009d5200	00502170	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (00502170)
+delete	?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	009cc9f0	009cc9f0	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009cc9f0)
+delete	?RebalanceForErase@@YAPAUSRbTreeNode@@PAU1@AAPAU1@11@Z	0042a34e	009d6490	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009d6490)
+delete	?clear@CDisposalList@@QAEXXZ	009d7db0	009d6490	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (009d6490)
+delete	?clear@list_T_0057988c@std@@QAEXXZ	005795c3	0057988c	respell_batch C_BANKFILE_1: every binder of this spelling is respelt (0057988c)
+add	?GetDataFormatVersion@CWADBank@@MAEKXZ	0050b450	0050b450	respell_batch C_BANKFILE_1: the PDB spelling, bound by 0050b450
+add	??_GCWADBank@@UAEPAXI@Z	0050f070	0050f070	respell_batch C_BANKFILE_1: the PDB spelling, bound by 0050f070
+add	?GetDataFormatVersion@CDataBank@NGameText@@MAEKXZ	009c79d0	009c79d0	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009c79d0
+add	?Close@CDataBank@NGameText@@UAEXXZ	009c8bf0	009c8bf0	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009c8bf0
+add	?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cb710	009cb710	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009cb710
+add	??1CDataBank@NGameText@@UAE@XZ	009c87c0	009cb840	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009cb840
+add	??_GCDataBank@NGameText@@UAEPAXI@Z	009cb840	009cb840	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009cb840
+add	?EntrySetUpdate@CBankFile@@QAE_NK_N@Z	009cc300	009cc300	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009cc300
+add	?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	009cc9f0	009cc9f0	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009cc9f0
+add	?clear@?$_List_base@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAEXXZ	009d7db0	009d6490	respell_batch C_BANKFILE_1: the PDB spelling, bound by 009d6490
+add	?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ	00a5ee90	00a5ee90	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a5ee90
+add	?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ	00a5eea0	00a5eea0	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a5eea0
+add	??0CStreamingFontDataBankEntry@@QAE@KKPAVCStreamingFontDataBank@@@Z	00a5f110	00a5f110	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a5f110
+add	?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z	00a5f9c0	00a5f9c0	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a5f9c0
+add	?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	00a5f9d0	00a5f9d0	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a5f9d0
+add	?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a62000	00a62000	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a62000
+add	?GetDataFormatVersion@CFontDataBank@@MAEKXZ	00a63340	00a63340	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a63340
+add	?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a63420	00a63420	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a63420
+add	??0CFontDataBankEntry@@QAE@KKPAVCFontDataBank@@@Z	00a63440	00a63440	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a63440
+add	?IsDiskFile@CFontDataBank@@MAE_NKK@Z	00a63ac0	00a63ac0	respell_batch C_BANKFILE_1: the PDB spelling, bound by 00a63ac0
