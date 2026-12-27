@@ -6022,3 +6022,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00485d30,005177e0	naming	claimed	C_OPENTAB_1 (CB1): 56th row, and the default constructor of CMemoryFile to a pick-any home
 2026-12-27	C	004e48a7,rebuild/include/engine/CTCSearchableContainer.h,rebuild/include/engine/CTCContainer.h,rebuild/include/engine/CTCContainerRewardHero.h	naming	claimed	C_CTCPLAIN_1 (D2), added rows
 2026-12-27	C	007b6c90	naming	claimed	C_CTCPLAIN_1 (D2): deleting destructor of CTCCrateStack as a thin row of 0x007B6610
+2026-12-27	C	kit C_PGUIDEF_1 (85 rows and its headers)	naming	done	landed 4abe44eb5f
