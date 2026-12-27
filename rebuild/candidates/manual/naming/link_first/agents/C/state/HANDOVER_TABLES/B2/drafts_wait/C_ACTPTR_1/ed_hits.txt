@@ -1,0 +1,49 @@
+00712df0 | editor: - | C: claimed rows with a wrong or short class table (ALL_FAULTY.tsv, A 20:13 UTC): cured by class famil | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00713140 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED2/COPY_1/edits.patch ED4/DOUBLE_NAMES/functions_2.tsv
+00714d30 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00717bc0 | editor: ED1 | C: claimed given by A (log, A 20:13 UTC, point 3 and 4: every row that still stands under A may be ta | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_2/WHY.tsv ED4/DOUBLE_NAMES/functions_1.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00717e60 | editor: - | C: claimed rows with a wrong or short class table (ALL_FAULTY.tsv, A 20:13 UTC): cured by class famil | WIP: ED4/DOUBLE_NAMES/variables.tsv
+007185b0 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00718840 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+007190c0 | editor: - | C: claimed name fixes of reader R4 without header edits, kits R4_NAMES_01 to _09 | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+007190f0 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+0071a530 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+0071a550 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+0071a5a0 | editor: - | C: claimed deleting destructors with stand-in names that nobody held (agents/C/plans/SDD_NAMES.tsv),  | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00903590 | editor: - | C: claimed C_HDRDECL_2 (CB2): one add-only switch in each header | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00903610 | editor: ED2 | C: claimed given by A: rows of ED2's list of differing copies, for the cure work of C | WIP: ED2/HOME_2/homeclass_HOME_EQUAL.tsv
+00903660 | editor: ED2 | C: claimed given by A: rows of ED2's list of differing copies, for the cure work of C | WIP: ED2/HOME_2/homeclass_HOME_EQUAL.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+009036a0 | editor: - | C: claimed rows with a wrong or short class table (ALL_FAULTY.tsv, A 20:13 UTC): cured by class famil | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00903710 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+009037e0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+009039d0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv ED4/VARS_2/edits.patch ED4/VARS_2/logs/edits.patch
+00903ac0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00903ca0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00903d60 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+009040f0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904310 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904380 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904430 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904540 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+009046a0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904780 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904860 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904940 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+009049f0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904af0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904bd0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904e20 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904ee0 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00904f60 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00905070 | editor: - | C: claimed name fixes of reader R4 without header edits, kits R4_NAMES_01 to _09 | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+009050a0 | editor: - | C: claimed name fixes of reader R4 without header edits, kits R4_NAMES_01 to _09 | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+009050d0 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+009050f0 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00905110 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00905130 | editor: - | C: claimed rows with a wrong or short class table (ALL_FAULTY.tsv, A 20:13 UTC): cured by class famil | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00905180 | editor: - | C: claimed name fixes of reader R4 without header edits, kits R4_NAMES_01 to _09 | WIP: ED4/CALLS_2/edits.patch ED4/DOUBLE_NAMES/functions_2.tsv
+00905320 | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+00905360 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00905470 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+009054a0 | editor: - | C: claimed name fixes of reader R4 without header edits, kits R4_NAMES_01 to _09 | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+rows 58 hits 48
