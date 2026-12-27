@@ -1,0 +1,10 @@
+00d9a190.obj ??_7?$CEntityScriptBinding@VCQ_HobbeToothContestScript@NScript@@@@6B@ retail 012d679c slots 2 OK notes 0
+  BOUND 012d679c from the landed bindings; stored by the instruction at 00d9a2eb, 00d9a34e, 00d9a3b6
+00d9a190.obj ??_7?$CSpawnedFunc@VCQ_HobbeToothContestScript@NScript@@@@6B@ retail 012d660c slots 7 OK notes 0
+  BOUND 012d660c from the landed bindings; stored by the instruction at 00d9a0e1, 00d9a5cc
+  0 OK 00d9a140 ??_E?$CSpawnedFunc@VCQ_HobbeToothContestScript@NScript@@@@UAEPAXI@Z ??_G by name
+00d9a190.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d9a190.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

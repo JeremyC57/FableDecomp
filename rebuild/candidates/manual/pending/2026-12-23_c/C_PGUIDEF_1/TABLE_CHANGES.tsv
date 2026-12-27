@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	?AddBarHealth@CDrawQuestInfo_Retail@@QAEJPAUCThing_Retail@@ABVCRGBColour@@ABVCCharString@@M@Z	0064f885	00891ad0	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00891ad0)
+delete	?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCPlayerGuiDefPointer@@@Z	0043ff30	00438770	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00438770,004387f0,00438990,00438a20,00438aa0,0043a080,0043a380)
+delete	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	0043a570	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00438570,00439070,0043a570,0043b570)
+delete	?PGuiDef@CPlayerGui@@2V?$CDefPointer@VCPlayerGuiDef@@@@A	013b878c	01228b70	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (01228b70)
+delete	?Release@CCountedPointer41915a@@QAEXXZ	0041915a	004175e5	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (004175e5)
+delete	?ResetDrawSpiritsHealth@CPlayerGui@@QAEXXZ	004378e0	00636e90	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00636e90)
+delete	?SetMarkerGraphic@CMiniMapDisplay_Retail@@QAEXPAUCThing_Retail@@J@Z	0082a340	00891fa0	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00891fa0)
+delete	?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A	013b8790	004175e5	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (004175e5)
+delete	?g_MovieTransitionState@@3PAUMovieTransitionState@@A	013b8790	0089b110	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (0089b110)
+delete	?g_PlayerGuiDef@@3UCPlayerGuiDefPointer@@A	013b878c	00438770	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00438770,004387f0,00438990,00438a20,00438aa0,0043a080,0043a380)
+delete	?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	013b8790	00891ad0	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00891ad0,00891fa0)
+delete	?g_pPlayerGui@@3PAVCPlayerGui@@A	013b8790	00636e90	respell_batch C_PGUIDEF_1: every binder of this spelling is respelt (00636e90)
+add	?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	00438570	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00438570
+add	?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z	004387f0	004387f0	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 004387f0
+add	?ClearPrimitivesIfNecessary@CDrawMoney@NPlayerGui@@UAEXXZ	00644263	00644263	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00644263
+add	?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ	0064427c	0064427c	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 0064427c
+add	?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ	00644295	00644295	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00644295
+add	?DrawStatBox@CCrimeStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	0064619f	0064619f	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 0064619f
+add	?AddQuestInfoBarHealth@CGameScriptInterface@@UBEJABVCScriptThing@@ABVCRGBColour@@ABVCCharString@@M@Z	00891ad0	00891ad0	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00891ad0
+add	?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z	0064f885	00891ad0	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00891ad0
+add	?DisplayMoneyBag@CGameScriptInterface@@UBEX_N@Z	00891c40	00891c40	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00891c40
+add	?DisplayMiniGameInfo@CGameScriptInterface@@UBEX_NW4EMiniGameType@@@Z	00891c60	00891c60	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00891c60
+add	?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	00891fa0	00891fa0	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00891fa0
+add	?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z	0082a340	00891fa0	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 00891fa0
+add	?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	0089b110	0089b110	respell_batch C_PGUIDEF_1: the PDB spelling, bound by 0089b110

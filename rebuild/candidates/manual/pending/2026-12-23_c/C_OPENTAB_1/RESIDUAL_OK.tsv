@@ -1,0 +1,3 @@
+symbol	reason
+??0CBaseClass@N_0099a2f0@@QAE@XZ	respell_batch: the text census greps `CBaseClass::CBaseClass`, which also matches 182 other landed rows and 1015 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099A2F0
+?UninitEngine@CDisplayEngine_Methods@@QAEXXZ	respell_batch: the text census greps `CDisplayEngine_Methods::UninitEngine`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004354A0

@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 28993 landed candidate objects
+orphan check: preprocessor cache 31073 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 28993 hits (2080 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GC3DAnimFileXLoader@@UAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCGraphicDataBank@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCGraphicInfoFrame@@UAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared

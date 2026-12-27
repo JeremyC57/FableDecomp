@@ -1,0 +1,10 @@
+# leaf ?GetCostToUpgradeTrainableStat@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEPBVCAbilityTrackLevelDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEPBVCAbilityTrackDef@@XZ
+EQ	EQ	0040f220	b,c	pickany	12	12	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEABVCAbilityTrackLevelDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEABVCAbilityTrackDef@@I@Z

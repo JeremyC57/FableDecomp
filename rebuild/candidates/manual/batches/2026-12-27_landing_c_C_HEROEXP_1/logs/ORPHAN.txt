@@ -1,0 +1,9 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13701 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 114 landed candidate objects
+orphan check: preprocessor cache 3 hits, 115 preprocessed, 3 hits repeated in full, 0 differ
+orphan check: symbol cache 114 hits (4 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHearabilityModifier@CTCStealth@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundRadiusWithModifiers@CTCHearabilityManager@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetExperienceStatus@CTCHeroExperience@@QAEXABU?$CRetailVector@J@@@Z: 0 landed objects define or reference it, 0 not cleared

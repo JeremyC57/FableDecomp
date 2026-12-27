@@ -1,0 +1,3 @@
+# leaf ?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCStatBar@NPlayerGui@@@@QBEPAVCStatBar@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IsNull@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QBE_NXZ

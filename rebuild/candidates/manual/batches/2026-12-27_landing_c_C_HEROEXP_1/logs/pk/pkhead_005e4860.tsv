@@ -1,0 +1,7 @@
+# leaf ?SaveInitialValues@CTCQuestCompletionUI@@QAEXABVCCharString@@@Z  source_a=yes  
+NEQ	NEQ	0040f020	a,b	pickany	55	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCQuestCard@@@CThing@@QAE_NPAPAVCTCQuestCard@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCHeroExperience@@@CThing@@QAE_NPAPAVCTCHeroExperience@@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

@@ -1,0 +1,25 @@
+# leaf ?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??DC2DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+EQ	EQ	00643d7c	b,c	pickany	8	8	n	n	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetAsDrawing@CDrawBase@NPlayerGui@@QAEX_N@Z
+EQ	EQ	00643be2	b	pickany	13	13	n	n	?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?ScaleAlpha@CPlayerGui@@QBEEE@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCGamePlayer@@SI?AW4ETCInterfaceType@@XZ
+EQ	EQ	00643d5d	a,b	pickany	31	31	y	y	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+EQ	EQ	004365b0	a,a2,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$PeekTC@$$CBVCTCGamePlayer@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCGamePlayer@@@Z
+EQ	EQ	00656467	c	pickany	76	76	n	n	??$PeekTC@$$CBVCTCGamePlayer@@@CThing@@QBE_NPAPBVCTCGamePlayer@@@Z

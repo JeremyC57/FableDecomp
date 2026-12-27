@@ -1,100 +1,182 @@
-// Behaviour test for 007bb800: body copied from src/007bb800.cpp (CTCDrunkenness::CTCDrunkenness), callees stubbed.
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-class CDefClassBase;
-class CSpecialAbilitiesDrunkennessDef;
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object != 0) Object->AddRef(); }
-    ~CDefPointer() { if (Object != 0) Object->Release(); }
-    T* operator->() const { return Object; }
-};
-static int g_destroyed = 0;
-class CDefClassBase { public:
-    virtual void v00() {}
-    virtual void DestroySelf() { ++g_destroyed; }
-    long RefCount;
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) DestroySelf(); }
-    bool GetSubDef(struct CDrunkennessDefPointer* out);
-};
-class CSpecialAbilitiesDrunkennessDef { public:
-    virtual void v00() {}
-    virtual void DestroySelf() { ++g_destroyed; }
-    long          RefCount;
-    unsigned char _pad08[0x28 - 0x08];
-    float         DrunkennessThreshold;
-    void Release() { if (--RefCount == 0) DestroySelf(); }
-};
-struct CDrunkennessDefPointer {
-    CSpecialAbilitiesDrunkennessDef* Object;
-    CDrunkennessDefPointer() : Object(0) { }
-    ~CDrunkennessDefPointer() { Object->Release(); }
-    CSpecialAbilitiesDrunkennessDef* operator->() const { return Object; }
-};
-static CSpecialAbilitiesDrunkennessDef* g_abilityDef = 0; static int g_getSubDef = 0; static long g_countAtGet = -1;
-bool CDefClassBase::GetSubDef(CDrunkennessDefPointer* out)
-{
-    ++g_getSubDef; g_countAtGet = RefCount;
-    ++g_abilityDef->RefCount; out->Object = g_abilityDef; return true;
-}
-class CThing { public:
-    unsigned char             _pad00[0x70];
-    CDefPointer<CDefClassBase> PDef;
-    CDefPointer<CDefClassBase> GetDef() const { return PDef; }
-};
-long g_FrameRate = 50;
-static float g_random = 0.25f; static int g_randomCalls = 0; static float g_randomRange = 0; static unsigned long* g_randomSeed = 0;
-float __fastcall GFFloatRandom(float range, unsigned long* seed) { ++g_randomCalls; g_randomRange = range; g_randomSeed = seed; return g_random; }
-static unsigned long g_seed = 77; static int g_baseCtor = 0; static CThing* g_baseThing = 0;
-class CTCBase { public:
-    virtual void v00() {}
-    CThing* ParentThing;
-    bool    ToBeRemoved;
-    bool    IsInGlobalUpdateTCs;
-    CTCBase(CThing* thing) : ParentThing(thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { ++g_baseCtor; g_baseThing = thing; }
-    unsigned long* GetPLocalSeed() const { return &g_seed; }
-};
-class CTCDrunkenness : public CTCBase { public:
-    bool  Drunk;
-    float Drunkenness;
-    long  FrameLastUpdatedSobering;
-    float SecondsPerFrame;
-    float ThisDrunkennessThreshold;
-    virtual void v00() {}
-    CTCDrunkenness(CThing* thing);
-};
+// Behaviour test for 0x007BB800: CTCDrunkenness::CTCDrunkenness(CThing& thing) -- sober, the seconds of a frame, and a drunkenness threshold of the thing's own: 0.5 to 1.5 times that of the definition
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_WORLDSEED
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDRUNKENNESSDEF_TYPENAME_INLINE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_VT_CTCDRUNKENNESS
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDrunkennessDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/GFFloatRandom.h"
+#include "engine/CTCDrunkenness.h"
+#include "engine/CDateAndTime.h"
 
-CTCDrunkenness::CTCDrunkenness(CThing* thing)
-    : CTCBase(thing)
-    , FrameLastUpdatedSobering(0)
-    , SecondsPerFrame(1.0f / g_FrameRate)
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
 {
-    CDrunkennessDefPointer def;
-    ParentThing->GetDef()->GetSubDef(&def);
-    float factor = GFFloatRandom(1.0f, GetPLocalSeed()) + 0.5f;
-    ThisDrunkennessThreshold = factor * def->DrunkennessThreshold;
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
 }
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+// Calls one function of a class table with zeros for its arguments (the first one a place for a result).
+static void CallSlot(void* object, int slot, int words)
+{
+    union { void* at; void (Any::*f0)(); void (Any::*f1)(void*); void (Any::*f2)(void*, int); void (Any::*f3)(void*, int, int); void (Any::*f4)(void*, int, int, int); void (Any::*f5)(void*, int, int, int, int); void (Any::*f6)(void*, int, int, int, int, int); void (Any::*f7)(void*, int, int, int, int, int, int); } u;
+    u.at = (*(void***)object)[slot]; Any* any = (Any*)object; g_last = "";
+    switch (words) {
+    case 0: (any->*u.f0)(); break;
+    case 1: (any->*u.f1)(g_blob); break;
+    case 2: (any->*u.f2)(g_blob, 0); break;
+    case 3: (any->*u.f3)(g_blob, 0, 0); break;
+    case 4: (any->*u.f4)(g_blob, 0, 0, 0); break;
+    case 5: (any->*u.f5)(g_blob, 0, 0, 0, 0); break;
+    case 6: (any->*u.f6)(g_blob, 0, 0, 0, 0, 0); break;
+    case 7: (any->*u.f7)(g_blob, 0, 0, 0, 0, 0, 0); break;
+    }
+}
+struct Slot { int index; int words; const char* function; };
+static void CheckTable(void* object, const Slot* slots)
+{
+    for (; slots->function; ++slots) { CallSlot(object, slots->index, slots->words); if (strcmp(g_last, slots->function)) { ++g_fails; printf("slot %d: %s, expected %s\n", slots->index, g_last, slots->function); } }
+    g_log[0] = 0;
+}
+static char g_thing[0x400]; static void** g_table;                                 // a thing; the class table that the object had at the first call
+static int g_pair[4];
+static void Component(int type, void* component) { memset(g_thing + 0x20, 0, 0x24); if (component) *(unsigned long*)(g_thing + 0x20 + 4 * (type >> 5)) = 1UL << (type & 31); g_pair[0] = type; g_pair[1] = (int)component; At<void*>(g_thing, 0x44) = g_pair; At<void*>(g_thing, 0x48) = g_pair + 2; }   // CThing::UsingComponents and Components: one component or none
+static void Seen(const char* what, const void* where) { if (!g_table) g_table = *(void***)g_obj; Log(what, where); }
+static char g_def[0x200], g_info[16]; static unsigned long g_seed;                    // the definition; the entry of the list of definitions
+class BaseDef { public: BaseDef() : Count(1), Found(true) { memset(Rest, 0, sizeof Rest); *(void**)(Rest + 0x14) = g_blob; }       // the definition of a thing: the manager at +0x1C, the search for a further definition in slot 14
+    virtual void S0() { } virtual void Delete() const { CHECK(false); } virtual void S2() { } virtual void S3() { } virtual void S4() { } virtual void S5() { } virtual void S6() { } virtual void S7() { } virtual void S8() { }
+    virtual void S9() { } virtual void S10() { } virtual void S11() { } virtual void S12() { } virtual void S13() { } virtual const void* Find(const CCharString&) const { return Found ? g_info : 0; }
+    long Count; char Rest[0x40]; bool Found; };
+static float g_random;
+// Stand-ins.
+CBaseClass::CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CCharString::CCharString(const CCharString&) { *(void**)this = 0; }
+CCharString::CCharString(const char* text, long length) { CHECK(length == -1); PStringData = 0; sprintf(g_log + strlen(g_log), "%s ", text); }
+CTCBase::CTCBase(CThing& thing) : ParentThing(&thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { CHECK((char*)&thing == g_thing); Log("base+", this); }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CCharString::~CCharString() { Seen("text-", this); }
+CTCBase::~CTCBase() { Log("base-", this); }
+void CTCBase::BulletTimeFrameUpdate() { Log("CTCBase::BulletTimeFrameUpdate", this); }
+long CMainGameComponent::ConstantFPS = 30;
+void CTCBase::ConstructFromParams(CTCParamsBase const &) { Log("CTCBase::ConstructFromParams", this); }
+void CTCBase::Copy(CTCBase const &) { Log("CTCBase::Copy", this); }
+void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) { Log("CTCBase::DrawPreparePrimitivesForRendering", this); }
+void CTCBase::FrameUpdate() { Log("CTCBase::FrameUpdate", this); }
+void CTCDrunkenness::FrameUpdate() { Log("CTCDrunkenness::FrameUpdate", this); }
+float __fastcall GFFloatRandom(float range, unsigned long* seed) { CHECK(range == 1.0f && seed == &g_seed); return g_random; }
+CCharString CTCDrunkenness::GetClassTypeName() const { Log("CTCDrunkenness::GetClassTypeName", this); return *(const CCharString*)g_blob; }
+ETCInterfaceType CTCDrunkenness::GetInterfaceType() const { Log("CTCDrunkenness::GetInterfaceType", this); return (ETCInterfaceType)0; }
+CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long index) { CHECK((void*)this == g_blob && index == 99); CDefPointer<CDefClassBase> p; ++((long*)g_def)[1]; *(void**)&p = g_def; return p; }
+unsigned long* CTCBase::GetPWorldSeed() const { return &g_seed; }
+void CTCBase::GlobalUpdate(bool) { Log("CTCBase::GlobalUpdate", this); }
+void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) { Log("CTCBase::HandleMessage", this); }
+bool CTCBase::HasFrameUpdate() const { Log("CTCBase::HasFrameUpdate", this); return false; }
+bool CTCDrunkenness::HasFrameUpdate() const { Log("CTCDrunkenness::HasFrameUpdate", this); return false; }
+void CTCBase::InitialActivate() { Log("CTCBase::InitialActivate", this); }
+bool CTCBase::IsComponentSerialisable() const { Log("CTCBase::IsComponentSerialisable", this); return false; }
+bool CTCBase::IsCopyable() const { Log("CTCBase::IsCopyable", this); return false; }
+bool CTCBase::IsDriver() const { Log("CTCBase::IsDriver", this); return false; }
+bool CTCBase::IsFreeForDeletion() const { Log("CTCBase::IsFreeForDeletion", this); return false; }
+bool CTCBase::IsSerialisableForHeroState() const { Log("CTCBase::IsSerialisableForHeroState", this); return false; }
+bool CTCBase::IsSerialiseCreatable() const { Log("CTCBase::IsSerialiseCreatable", this); return false; }
+void CTCBase::OnCreate() { Log("CTCBase::OnCreate", this); }
+void CTCBase::OnDie() { Log("CTCBase::OnDie", this); }
+void CTCBase::OnInitialActivate() { Log("CTCBase::OnInitialActivate", this); }
+void CTCDrunkenness::OnInitialActivate() { Log("CTCDrunkenness::OnInitialActivate", this); }
+void CTCBase::OnKill() { Log("CTCBase::OnKill", this); }
+void CTCBase::OnLevelUnload() { Log("CTCBase::OnLevelUnload", this); }
+void CTCBase::OnRemove() { Log("CTCBase::OnRemove", this); }
+void CTCBase::OnSerialise(CPersistContext &, bool) { Log("CTCBase::OnSerialise", this); }
+void CTCBase::OnSetInLimbo(bool) { Log("CTCBase::OnSetInLimbo", this); }
+void CTCBase::RenderUpdate(float) { Log("CTCBase::RenderUpdate", this); }
+bool CTCBase::Validate(CCharString &) const { Log("CTCBase::Validate", this); return false; }
+
+static const Slot g_slots[] = {                       // class table 0x0126DEB4 of Fable.exe
+    { 1, 2, "CTCBase::OnSerialise" },
+    { 2, 0, "CTCBase::OnRemove" },
+    { 3, 1, "CTCBase::ConstructFromParams" },
+    { 4, 0, "CTCBase::OnCreate" },
+    { 5, 0, "CTCBase::InitialActivate" },
+    { 6, 0, "CTCDrunkenness::OnInitialActivate" },
+    { 7, 1, "CTCBase::RenderUpdate" },
+    { 8, 0, "CTCDrunkenness::HasFrameUpdate" },
+    { 9, 0, "CTCDrunkenness::FrameUpdate" },
+    { 10, 0, "CTCBase::BulletTimeFrameUpdate" },
+    { 11, 1, "CTCBase::DrawPreparePrimitivesForRendering" },
+    { 12, 1, "CTCBase::Copy" },
+    { 13, 0, "CTCBase::OnDie" },
+    { 14, 0, "CTCBase::OnKill" },
+    { 15, 0, "CTCBase::OnLevelUnload" },
+    { 16, 1, "CTCBase::OnSetInLimbo" },
+    { 17, 1, "CTCBase::Validate" },
+    { 18, 0, "CTCBase::IsFreeForDeletion" },
+    { 19, 0, "CTCBase::IsSerialiseCreatable" },
+    { 20, 0, "CTCBase::IsSerialisableForHeroState" },
+    { 21, 0, "CTCDrunkenness::GetInterfaceType" },
+    { 22, 1, "CTCDrunkenness::GetClassTypeName" },
+    { 23, 0, "CTCBase::IsComponentSerialisable" },
+    { 24, 0, "CTCBase::IsDriver" },
+    { 25, 0, "CTCBase::IsCopyable" },
+    { 26, 1, "CTCBase::GlobalUpdate" },
+    { 27, 1, "CTCBase::HandleMessage" },
+    { 0, 0, 0 } };
+static void Test()
+{
+    static const float randoms[3] = { 0.0f, 0.25f, 1.0f };
+    for (int run = 0; run < 3; ++run) {
+        BaseDef base; At<void*>(g_thing, 0x70) = &base; *(int*)g_info = 99; memset(g_def, 0, sizeof g_def); At<int>(g_def, 4) = 1; At<float>(g_def, 0x28) = 8.0f; g_random = randoms[run];
+        char* memory = Memory(0xAB); new (memory) CTCDrunkenness(*(CThing*)g_thing); EXPECT("base+0 CDrunkennessDef text-- ");
+        CHECK(At<int>(memory, 0x14) == 0 && At<float>(memory, 0x18) == 1.0f / 30 && At<float>(memory, 0x1C) == (randoms[run] + 0.5f) * 8.0f && At<unsigned>(memory, 0xC) == 0xABABABABu && At<unsigned>(memory, 0x10) == 0xABABABABu);
+        CHECK(base.Count == 1 && At<int>(g_def, 4) == 1); if (run == 0) CheckTable(memory, g_slots);
+    }
+}
+
 int main()
 {
-    static CThing thing; static CDefClassBase classDef; static CSpecialAbilitiesDrunkennessDef ability;
-    thing.PDef.Object = &classDef; classDef.RefCount = 1; ability.RefCount = 1; ability.DrunkennessThreshold = 8.0f; g_abilityDef = &ability;
-    {
-        CTCDrunkenness d(&thing);
-        CHECK(g_baseCtor == 1 && g_baseThing == &thing && d.ParentThing == &thing);
-        CHECK(d.FrameLastUpdatedSobering == 0 && d.SecondsPerFrame == 1.0f / 50);
-        CHECK(g_getSubDef == 1 && g_countAtGet == 2 && classDef.RefCount == 1);
-        CHECK(g_randomCalls == 1 && g_randomRange == 1.0f && g_randomSeed == &g_seed);
-        CHECK(d.ThisDrunkennessThreshold == (0.25f + 0.5f) * 8.0f);
-        CHECK(ability.RefCount == 1 && g_destroyed == 0);
-    }
-    // another frame rate and random draw; defs held only by the lookup are destroyed
-    g_FrameRate = 25; g_random = 1.0f; classDef.RefCount = 0; ability.RefCount = 0;
-    { CTCDrunkenness d(&thing); CHECK(d.SecondsPerFrame == 1.0f / 25 && d.ThisDrunkennessThreshold == 12.0f); }
-    CHECK(g_destroyed == 2);
-    if (fails == 0) printf("007bb800_TEST PASS\n"); else printf("007bb800_TEST FAIL\n");
-    return fails;
+    Test();
+    printf(g_fails ? "007bb800_TEST FAIL\n" : "007bb800_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

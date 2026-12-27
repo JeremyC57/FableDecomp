@@ -11,6 +11,64 @@
 #endif
 #include "engine/CTCBase.h"
 class CCharString;
+#ifdef FABLE_RETAIL_VT_CTCCHEST
+// Opt-in (kit C_CTCPLAIN_1): the whole class of the class records of Ego_r.pdb and FableWin.pdb over CTCContainerRewardHero; class table 0x0126957C, 28 slots, 0x3C bytes.
+// Members: Ego_r.pdb, 64 bytes; its vector is 16 bytes, Fable.exe's 12, so its offsets run 4 higher.
+#include "engine/CTCContainerRewardHero.h"
+#include "engine/CIntelligentPointer.h"
+class COpenCloseHelper {                                                 // 0x14 bytes; functions, members and their access: the class records of Ego_r.pdb and FableWin.pdb. Fable.exe expands the two with a body here
+public:
+    COpenCloseHelper() { InitClosed(); TotalTimeToOpen = 1.0f; TotalTimeToClose = 1.0f; }
+    COpenCloseHelper(float, float);
+    void Reset(float, float);
+    float GetOpenCloseTransitionAmount(float) const;
+    float GetOpenCloseTransitionAmount() const;
+    float GetUpdateTransitionAmount() const;
+    void Open();
+    bool IsOpened() const;
+    bool IsOpening() const;
+    void Close();
+    bool IsClosed() const;
+    bool IsClosing() const;
+    bool IsFrameUpdateNeeded();
+    void FrameUpdate(float);
+    void InitOpened();
+    void InitClosed() { Opened = false; Closed = true; OpenCloseTransitionAmount = LastOpenCloseTransitionAmount = 0.0f; Opening = false; Closing = false; }
+private:
+    bool Opened, Closed, Opening, Closing;                               // +0x00
+    float OpenCloseTransitionAmount, LastOpenCloseTransitionAmount;      // +0x04
+    float TotalTimeToOpen, TotalTimeToClose;                             // +0x0c
+};
+class CTCChest : public CTCContainerRewardHero {
+public:
+    virtual CCharString GetClassTypeName() const;                        // 22 0x00750930
+    CTCChest(CThing&);                                                   // 0x007508D0
+    virtual ~CTCChest();                                                 //  0 0x00750980; 0x00750850
+    virtual void OnCreate();                                             //  4 0x00750730
+    virtual void FrameUpdate();                                          //  9 0x00750780
+    virtual bool HasFrameUpdate() const;                                 //  8 0x00750950
+    virtual void BulletTimeFrameUpdate();                                // 10 0x00750960
+    virtual void OnInitialActivate();                                    //  6 0x00750530
+    virtual bool IsComponentSerialisable() const;                        // 23 0x00750970
+    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x00750010
+    void Open();                                                         // 0x00750540
+    void Close();                                                        // 0x007506C0
+    bool IsOpen() const;
+    bool IsOpening() const;
+    bool IsClosed() const;
+    long GetNumberOfKeysToUnlock(CCharString&) const;                    // 0x00750050
+    void DisplayLockedMessage() const;
+    CCharString GetOpenAnimNameForCreature() const;                      // 0x00750240
+private:
+    void UpdateAnimation(float);
+    void InitClosed();                                                   // 0x007502D0
+    void SetTargetable(bool);
+    COpenCloseHelper            ChestOpener;                             // +0x1c
+    bool                        ChestOpen;                               // +0x30
+    CIntelligentPointer<CThing> POpenParticle;                           // +0x31
+};
+FABLE_STATIC_ASSERT_AT(11, sizeof(CTCChest) == 0x3c);
+#else
 #ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
 #include "engine/CIntelligentPointer.h"
 // Add-only opt-in (rows 0x00750050 GetNumberOfKeysToUnlock / 0x00750540 Open): Ego_r.pdb COpenCloseHelper and the CTCChest members after the container base.
@@ -61,4 +119,5 @@ public:
 #ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
 #pragma pack(pop)
 #endif
+#endif // FABLE_RETAIL_VT_CTCCHEST
 #endif

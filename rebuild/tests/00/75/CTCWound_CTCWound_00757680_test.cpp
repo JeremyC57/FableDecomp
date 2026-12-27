@@ -1,179 +1,116 @@
-// CTCWound::~CTCWound() -- when the parent still has its texture-decal component, every remaining wound's four decal entries (wound/scar texture and bump) are deleted from it and the wound list is emptied from the back; then the list and the CTCBase base are destroyed
-// Leaf: ??1CTCWound
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00757680, 217 bytes (+7 int3). __fastcall, `ret`. CTCWound vtable 0x012698B4 stored first.
-// Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020; CTCTextureDecal::DeleteDecal(long) 0x0070A430;
-//          free 0x00BFEA14 (the list node); list<CTCWound::CWound>::~list 0x00758B00 (manifest "CGuiControlTreePane::
-//          SortTreeRecursively" is propagated); CTCBase::~CTCBase 0x00686830 (manifest "~CChunkedFileChunk" is propagated).
-// Shape: interface 0xE9 (CTCTextureDecal, bitset word 7 bit 9 -> `test ch,2` on +0x3C) fetched through the out-parameter
-//        form into edi (esi pushed only on that path); `while (!Wounds.empty())` re-reads the sentinel each pass, the back
-//        wound is reached as `Head->Prev->Value` (the value pointer formed after the first field load), each non-zero decal id
-//        is deleted and zeroed through one shared zero register (ebx), the node is unlinked (next, prev) and freed. The list
-//        destructor and the base destructor run out of line on `this` kept in ebp.
-// Layout: CTCWound (PDB, 0x1C with a 12-byte list): ParentThing +0x04, LastFrameChanged +0x0C, Wounds +0x10 (retail STLport
-//         list = one sentinel pointer); CWound (0x44): WoundTextureDecalEntryID +0x2c, WoundBumpDecalEntryID +0x30,
-//         ScarTextureDecalEntryID +0x34, ScarBumpDecalEntryID +0x38; retail CThing bitset +0x20, interface map +0x44.
-// GetInterface: the inline out-parameter lookup picks the entry with the end/hit ternary (`*out = (it == last || k <
-//   it->type ? last : it)->component`), which loads the component straight into the register retail uses.
-#include "fable_compiler.h"
-extern "C" void __cdecl free(void* block);       // 0x00BFEA14
-class CTCBase;
-struct CInterfaceMap {                          // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44: {first, last}
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);       // 0x0040F020 (the other TU copy is 0x004365B0)
-};
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)(it == map->last || interfaceType < it->type ? map->last : it)->component;
-            return true;
-        }
-        return false;
+// Behaviour test for 0x00757680: CTCWound::~CTCWound() -- deletes the decals of every wound that is left, from the last to the first, then the list
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_STLP_LIST_POPBACK
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCTEXTUREDECAL
+#define FABLE_RETAIL_CTCWOUND_CWOUND
+#define FABLE_RETAIL_VT_CTCWOUND
+#include "engine/CThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CTCTextureDecal.h"
+#include "engine/CTCWound.h"
+#include "engine/CDateAndTime.h"
+
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
+{
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
+}
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+typedef void* (Any::*Deleting)(unsigned int);
+static Deleting SlotOf(void** table, int slot) { union { void* at; Deleting call; } u; u.at = table[slot]; return u.call; }
+static char g_thing[0x400]; static void** g_table;                                 // a thing; the class table that the object had at the first call
+static int g_pair[4];
+static void Component(int type, void* component) { memset(g_thing + 0x20, 0, 0x24); if (component) *(unsigned long*)(g_thing + 0x20 + 4 * (type >> 5)) = 1UL << (type & 31); g_pair[0] = type; g_pair[1] = (int)component; At<void*>(g_thing, 0x44) = g_pair; At<void*>(g_thing, 0x48) = g_pair + 2; }   // CThing::UsingComponents and Components: one component or none
+static void Seen(const char* what, const void* where) { if (!g_table) g_table = *(void***)g_obj; Log(what, where); }
+static char g_want[4096]; static void Want(const char* what, int offset) { if (offset < 0) strcat(g_want, what); else sprintf(g_want + strlen(g_want), "%s%x ", what, offset); }   // the expected notes
+static void CheckWant(int line) { if (strcmp(g_log, g_want)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", line, g_log, g_want); } g_log[0] = g_want[0] = 0; }
+#include <malloc.h>
+static char g_decals[16]; static bool InUse(void* block, size_t size) { return _msize(block) == size; }       // is this block of the C heap in use?
+struct Wound { char Desc[0x2C]; long Decal[4]; long Morph; long Flags; };               // CTCWound::CWound, 0x44 bytes
+struct WoundNode { WoundNode* Next; WoundNode* Prev; Wound Value; };
+static WoundNode* List(int count) { WoundNode* end = (WoundNode*)malloc(sizeof(WoundNode)); end->Next = end->Prev = end; for (int i = 0; i < count; ++i) { WoundNode* n = (WoundNode*)malloc(sizeof(WoundNode)); memset(n, 0, sizeof *n); for (int k = 0; k < 4; ++k) n->Value.Decal[k] = i & 1 << k ? 100 * i + k + 1 : 0; n->Prev = end->Prev; n->Next = end; end->Prev->Next = n; end->Prev = n; } return end; }
+static void WantWound(int i) { for (int k = 0; k < 4; ++k) if (i & 1 << k) sprintf(g_want + strlen(g_want), "decal%d ", 100 * i + k + 1); }
+// Stand-ins.
+CBaseClass::CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CCharString::CCharString(const CCharString&) { *(void**)this = 0; }
+CTCBase::CTCBase(CThing& thing) : ParentThing(&thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { CHECK((char*)&thing == g_thing); Log("base+", this); }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CTCBase::~CTCBase() { Log("base-", this); }
+void CTCBase::BulletTimeFrameUpdate() { Log("CTCBase::BulletTimeFrameUpdate", this); }
+void CTCBase::ConstructFromParams(CTCParamsBase const &) { Log("CTCBase::ConstructFromParams", this); }
+void CTCBase::Copy(CTCBase const &) { Log("CTCBase::Copy", this); }
+void CTCTextureDecal::DeleteDecal(long number) { CHECK((char*)this == g_decals); if (!g_table) g_table = *(void***)g_obj; sprintf(g_log + strlen(g_log), "decal%ld ", number); }
+void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) { Log("CTCBase::DrawPreparePrimitivesForRendering", this); }
+void CTCBase::FrameUpdate() { Log("CTCBase::FrameUpdate", this); }
+void CTCWound::FrameUpdate() { Log("CTCWound::FrameUpdate", this); }
+CCharString CTCWound::GetClassTypeName() const { Log("CTCWound::GetClassTypeName", this); return *(const CCharString*)g_blob; }
+ETCInterfaceType CTCWound::GetInterfaceType() const { Log("CTCWound::GetInterfaceType", this); return (ETCInterfaceType)0; }
+void CTCBase::GlobalUpdate(bool) { Log("CTCBase::GlobalUpdate", this); }
+void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) { Log("CTCBase::HandleMessage", this); }
+bool CTCBase::HasFrameUpdate() const { Log("CTCBase::HasFrameUpdate", this); return false; }
+bool CTCWound::HasFrameUpdate() const { Log("CTCWound::HasFrameUpdate", this); return false; }
+void CTCBase::InitialActivate() { Log("CTCBase::InitialActivate", this); }
+bool CTCBase::IsComponentSerialisable() const { Log("CTCBase::IsComponentSerialisable", this); return false; }
+bool CTCWound::IsComponentSerialisable() const { Log("CTCWound::IsComponentSerialisable", this); return false; }
+bool CTCBase::IsCopyable() const { Log("CTCBase::IsCopyable", this); return false; }
+bool CTCBase::IsDriver() const { Log("CTCBase::IsDriver", this); return false; }
+bool CTCBase::IsFreeForDeletion() const { Log("CTCBase::IsFreeForDeletion", this); return false; }
+bool CTCBase::IsSerialisableForHeroState() const { Log("CTCBase::IsSerialisableForHeroState", this); return false; }
+bool CTCBase::IsSerialiseCreatable() const { Log("CTCBase::IsSerialiseCreatable", this); return false; }
+void CTCBase::OnCreate() { Log("CTCBase::OnCreate", this); }
+void CTCBase::OnDie() { Log("CTCBase::OnDie", this); }
+void CTCBase::OnInitialActivate() { Log("CTCBase::OnInitialActivate", this); }
+void CTCBase::OnKill() { Log("CTCBase::OnKill", this); }
+void CTCBase::OnLevelUnload() { Log("CTCBase::OnLevelUnload", this); }
+void CTCBase::OnRemove() { Log("CTCBase::OnRemove", this); }
+void CTCBase::OnSerialise(CPersistContext &, bool) { Log("CTCBase::OnSerialise", this); }
+void CTCWound::OnSerialise(CPersistContext &, bool) { Log("CTCWound::OnSerialise", this); }
+void CTCBase::OnSetInLimbo(bool) { Log("CTCBase::OnSetInLimbo", this); }
+void CTCBase::RenderUpdate(float) { Log("CTCBase::RenderUpdate", this); }
+bool CTCBase::Validate(CCharString &) const { Log("CTCBase::Validate", this); return false; }
+
+static void Test()
+{
+    for (int run = 0; run < 12; ++run) {                                          // with the decals of the thing and without; 16, 0 wounds; the destructor by itself, then the deleting destructor
+        bool decals = (run & 1) == 0; int count = run & 2 ? 0 : 16, flag = run / 4; char* memory = Memory(0); Component(0xE9, decals ? g_decals : 0); At<void*>(memory, 4) = g_thing; WoundNode* list = List(count); At<void*>(memory, 0x10) = list; WoundNode* last = list->Prev;
+        if (run == 0) g_table = 0; if (flag == 0) ((CTCWound*)memory)->CTCWound::~CTCWound(); else { *(void***)memory = g_table; CHECK((((Any*)memory)->*SlotOf(g_table, 0))(flag - 1) == memory); }
+        if (decals) for (int i = count - 1; i >= 0; --i) WantWound(i); strcat(g_want, "base-0 "); if (flag == 2) strcat(g_want, "delete "); CheckWant(__LINE__); CHECK(!InUse(list, sizeof(WoundNode)) && !InUse(last, sizeof(WoundNode)));
     }
-};
-class CTCTextureDecal { public:
-    void DeleteDecal(long entryID);             // 0x0070A430
-};
-struct CWound {
-    unsigned char _pad_0x00[0x2c];              // Desc (CEntry), Duration
-    long WoundTextureDecalEntryID;              // +0x2c
-    long WoundBumpDecalEntryID;                 // +0x30
-    long ScarTextureDecalEntryID;               // +0x34
-    long ScarBumpDecalEntryID;                  // +0x38
-    long MorphIndex;                            // +0x3c
-    bool Dead;                                  // +0x40
-    bool HadUpdate;                             // +0x41
-};
-struct CWoundList {                             // STLport list<CTCWound::CWound>: the sentinel node pointer only
-    struct Node { Node* Next; Node* Prev; CWound Value; };
-    Node* Head;
-    bool empty() const { return Head->Next == Head; }
-    CWound& back() const { return Head->Prev->Value; }
-    void pop_back()
-    {
-        Node* pos = Head->Prev;
-        Node* next = pos->Next;
-        Node* prev = pos->Prev;
-        prev->Next = next;
-        next->Prev = prev;
-        free(pos);
-    }
-    ~CWoundList();                              // 0x00758B00 (erases the remaining nodes, frees the sentinel)
-};
-class CTCBase { public:                                // 0xc bytes
-    virtual ~CTCBase();                         // 0x00686830
-    CThing* ParentThing;                        // +0x04
-    bool ToBeRemoved;                           // +0x08
-    bool IsInGlobalUpdateTCs;                   // +0x09
-};
-class CTCWound : public CTCBase { public:                     // vtable 0x012698B4
-    unsigned long LastFrameChanged;             // +0x0c
-    CWoundList    Wounds;                       // +0x10
-    virtual ~CTCWound();
-};
-CTCWound::~CTCWound()
-{
-    CTCTextureDecal* decal;
-    if (ParentThing->GetInterface(&decal, 0xe9)) {
-        while (!Wounds.empty()) {
-            CWound& wound = Wounds.back();
-            if (wound.WoundTextureDecalEntryID) {
-                decal->DeleteDecal(wound.WoundTextureDecalEntryID);
-                wound.WoundTextureDecalEntryID = 0;
-            }
-            if (wound.WoundBumpDecalEntryID) {
-                decal->DeleteDecal(wound.WoundBumpDecalEntryID);
-                wound.WoundBumpDecalEntryID = 0;
-            }
-            if (wound.ScarTextureDecalEntryID) {
-                decal->DeleteDecal(wound.ScarTextureDecalEntryID);
-                wound.ScarTextureDecalEntryID = 0;
-            }
-            if (wound.ScarBumpDecalEntryID) {
-                decal->DeleteDecal(wound.ScarBumpDecalEntryID);
-                wound.ScarBumpDecalEntryID = 0;
-            }
-            Wounds.pop_back();
-        }
-    }
 }
-// ---- harness ----
-#include <cstdio>
-#include <cstdlib>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-static long g_ids[32]; static int g_n = 0;
-static const void* g_decalThis = 0;
-static int g_baseDtors = 0, g_listDtors = 0;
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
-{
-    SEntry* it = first;
-    while (it != last && it->type < *type)
-        ++it;
-    return it;
-}
-void CTCTextureDecal::DeleteDecal(long entryID) { if (g_n < 32) g_ids[g_n++] = entryID; g_decalThis = this; }
-CTCBase::~CTCBase() { ++g_baseDtors; }
-CWoundList::~CWoundList()
-{
-    ++g_listDtors;
-    Node* n = Head->Next;
-    while (n != Head) { Node* nx = n->Next; free(n); n = nx; }
-    free(Head);
-}
-static void InitList(CWoundList& l)
-{
-    l.Head = (CWoundList::Node*)malloc(sizeof(CWoundList::Node));
-    l.Head->Next = l.Head; l.Head->Prev = l.Head;
-}
-static void PushBack(CWoundList& l, long a, long b, long c, long d)
-{
-    CWoundList::Node* n = (CWoundList::Node*)malloc(sizeof(CWoundList::Node));
-    n->Value.WoundTextureDecalEntryID = a; n->Value.WoundBumpDecalEntryID = b;
-    n->Value.ScarTextureDecalEntryID = c; n->Value.ScarBumpDecalEntryID = d;
-    n->Next = l.Head; n->Prev = l.Head->Prev;
-    l.Head->Prev->Next = n; l.Head->Prev = n;
-}
-static CTCTextureDecal g_decal[4];
-static CInterfaceMap::SEntry g_entries[2];
-static CThing g_thing;
-static CThing g_bare;
+
 int main()
 {
-    g_entries[0].type = 0x10; g_entries[0].component = 0;
-    g_entries[1].type = 0xe9; g_entries[1].component = (CTCBase*)&g_decal[1];
-    g_thing.m_interfaces.first = g_entries; g_thing.m_interfaces.last = g_entries + 2;
-    g_thing.m_presentBits[0xe9 >> 5] = 1UL << (0xe9 & 31);
-    CTCWound* w = new CTCWound;
-    w->ParentThing = &g_thing;
-    InitList(w->Wounds);
-    PushBack(w->Wounds, 1, 2, 3, 4);
-    PushBack(w->Wounds, 5, 0, 7, 0);
-    PushBack(w->Wounds, 0, 10, 0, 12);
-    delete w;
-    static const long order[] = { 10, 12, 5, 7, 1, 2, 3, 4 };
-    CHECK(g_n == 8);
-    for (int i = 0; i < 8 && i < g_n; ++i) CHECK(g_ids[i] == order[i]);
-    CHECK(g_decalThis == &g_decal[1]);
-    CHECK(g_baseDtors == 1 && g_listDtors == 1);
-    // no decal component: nothing deleted, the list destructor frees the nodes
-    g_n = 0;
-    g_bare.m_interfaces.first = g_entries; g_bare.m_interfaces.last = g_entries + 2;
-    w = new CTCWound;
-    w->ParentThing = &g_bare;
-    InitList(w->Wounds);
-    PushBack(w->Wounds, 21, 22, 23, 24);
-    delete w;
-    CHECK(g_n == 0 && g_baseDtors == 2 && g_listDtors == 2);
-    if (fails == 0) printf("00757680_TEST PASS\n");
-    return fails;
+    Test();
+    printf(g_fails ? "00757680_TEST FAIL\n" : "00757680_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

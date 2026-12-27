@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
+index 0db296f..46d2f89 100644
+--- a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
++++ b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
+@@ -1,14 +1,7 @@
+-struct CTCTavernGameCardBase {
+-    void* vftable;
+-};
+-
+-void __fastcall CTCTavernGameCardBase_dtor(CTCTavernGameCardBase* card);
+-void operator delete(void*);
+-
+-void* __fastcall CTCTavernGameCardBase_scalar_deleting_destructor(CTCTavernGameCardBase* card, int edx_unused, unsigned int flags)
+-{
+-    CTCTavernGameCardBase_dtor(card);
+-    if (flags & 1)
+-        operator delete(card);
+-    return card;
+-}
+\ No newline at end of file
++// CTCTavernGameCardBase::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x007D5E80, then the object is freed when bit 0 of flags is set.
++// Leaf: ??_GCTCTavernGameCardBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008F2AC0, 30 bytes. Slot 0 of class table 0x01288294.
++// Callees: CTCTavernGameCardBase::~CTCTavernGameCardBase 0x007D5E80, operator delete 0x00BFE9BC.
++// Class (account C, 2026-12-27): the object of the constructor 0x008F1CD0 writes this function together with the class table, so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp"

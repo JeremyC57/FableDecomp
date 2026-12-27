@@ -1,0 +1,6 @@
+??A?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEABVCAbilityTrackDef@@I@Z
+??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+?Get@?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+?begin@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEPBVCAbilityTrackDef@@XZ
+?size@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QBEIXZ
+?size@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QBEIXZ

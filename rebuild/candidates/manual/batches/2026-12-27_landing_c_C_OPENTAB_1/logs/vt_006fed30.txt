@@ -1,0 +1,3 @@
+006fed30.obj ??_7CReactionFrequencyTraits@@6B@ retail 01264b4c slots 5 OK notes 0
+006fed30.obj ??_7CReactionFrequencyTraits_PeriodicFrequency@@6B@ retail 01264b7c slots 5 OK notes 0
+GATE2 OK

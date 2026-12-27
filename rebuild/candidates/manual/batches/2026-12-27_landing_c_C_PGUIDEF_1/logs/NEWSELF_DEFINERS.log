@@ -1,0 +1,27 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 33841 landed candidate objects
+orphan check: 702 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E2
+orphan check: preprocessor cache 36256 hits, 195 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33823 hits (2610 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??1CPlayerGui@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddAutoPickup@CPlayerGui@@QAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddHitByMelee@CPlayerGui@@QAEXAAVCThing@@0ABVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ClearPrimitivesIfNecessary@CDrawMoney@NPlayerGui@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Draw@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2DLayer@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DrawStatBox@CStatBar@NPlayerGui@@KIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N44@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFAnchorToBottomRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetAbilityButtonScale@CPlayerGui@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ: 53 landed objects define or reference it, 53 not cleared
+  ?IsDrawingTargetingCentre@CPlayerGui@@QBE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsMiniMapDrawing@CPlayerGui@@QBE_NXZ: 3 landed objects define or reference it, 3 not cleared
+  ?OnTrophyUseAction@CTCTrophy@@QAEXAAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetFlourishEffect@CPlayerGui@@QAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetMoneyAsDisplaying@CPlayerGui@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetNPCNameDisplay@CPlayerGui@@QAEXABVCWideString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?ShowScreenshotMessage@CPlayerGui@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMiniMapMarkers@CPlayerGui@@QAEX_N@Z: 33 landed objects define or reference it, 33 not cleared
+  ?UpdateMoney@CPlayerGui@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _$E2: 803 landed objects define or reference it, 803 not cleared

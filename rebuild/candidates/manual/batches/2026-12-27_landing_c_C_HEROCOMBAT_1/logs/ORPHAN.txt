@@ -1,0 +1,49 @@
+orphan check: 44 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13704 live self addresses added)
+orphan check: 44 symbols lose their last address
+orphan check: 5660 landed candidate objects
+orphan check: preprocessor cache 1209 hits, 5091 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 5658 hits (640 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ??0CCombatAbilityBlockingData_Calls@@QAE@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMember_0045324fMember@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMember_0045326dMember@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CStringOwner_0045368c@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CStringOwner_00453698@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CBoolVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CCombatAbilityBlockingData_Retail@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CWeaponClassVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityBlockHeavyWeaponAttackDef_Copy@@YIXPAVCCombatAbilityBlockHeavyWeaponAttackDef@@PAXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityBlockLightWeaponAttackDef_GetSizeofClass@@YIKPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityBlockProjectileWeaponAttackDef_scalar_deleting_destructor@@YIPAXPAVCCombatAbilityBlockProjectileWeaponAttackDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityBlockProjectileWeaponAttackDef_scalar_dtor@@YIXPAVCCombatAbilityBlockProjectileWeaponAttackDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass@@YIKPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMeleeCombatAbilityDef_Copy@@YIXPAVCMeleeCombatAbilityDef@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMeleeCombatAbilityDef_Copy_impl@@YIXPAVCMeleeCombatAbilityDef@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMeleeCombatKnockdownEffects_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPlayerInventoryDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCombatAbilityBlockLightWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCombatAbilityFlourishCounterAttackDef@@QAEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@Member28@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@SubDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_00461bb7@CMember@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_00461bb7@CMemberDef@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCombatAbilityBlockDefBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCombatAbilityBlockLightWeaponAttackDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCombatAbilityBlockUnarmedAttackDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_B@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_B@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_C@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_C@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_Init_B@ListNodeOwner_00451739@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_Init_C@ListNodeOwner_0045177a@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCombatAbilityBlockDefBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCombatAbilityBlockLightWeaponAttackDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCombatAbilityBlockUnarmedAttackDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_00451739@map_T_0045324f@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_0045177a@map_T_0045326d@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_vtbl@@3QBQAXB: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_0045324f@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_0045326d@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared

@@ -25,6 +25,7 @@ if [ "$3" = build ]; then
   python3 $T/pairhome.py $K > $R/pairhome.txt 2>&1; tail -1 $R/pairhome.txt; grep -q "right name: 0$" $R/pairhome.txt || { echo "GO STOP pairhome: a call loses the right name of its target"; exit 1; }   # C_IPTR_1, 2026-12-25 19:30
   [ -z "$lm" ] || { echo "GO STOP local models"; exit 1; }
   ! grep -h REVIEW $R/lmod.txt || [ -f $R/review.ok ] || { echo "GO STOP local models REVIEW: a question to answer before the sha"; exit 1; }   # main, 2026-12-26 08:36
+  python3 $T/newnames.py $K pre || { echo "GO STOP newnames"; exit 1; }
   (cd $S/wt_cb2_h; L=$L python3 $T/desccheck.py $K) | tee $R/desc.txt | tail -2; grep -q "open 0$" $R/desc.txt || { echo "GO STOP desccheck: an old line of descriptive_names.tsv"; exit 1; }   # C_PERSTAB_2, 2026-12-26
   grep -q "^OUTCLASH.* clashes 0$" $R/outclash.txt || { echo "GO STOP outclash"; exit 1; }
   grep -q "^NEWDEF.* clashes 0$" $R/newdef.txt || { echo "GO STOP newdef"; exit 1; }
@@ -32,7 +33,9 @@ if [ "$3" = build ]; then
   tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
   python3 $T/lostlines.py $K > $R/lostlines.txt 2>&1; cut -c1-200 $R/lostlines.txt   # to read: a landing after the draft that the kit's header would take back (CSystemManager.h, 2026-12-26 23:0x)
   python3 $T/pairbind.py $K > $R/pairbind.txt 2>&1; grep "STOP\|MOVED\|moved" $R/pairbind.txt | cut -c1-260; grep -q " 0 stops$" $R/pairbind.txt || { echo "GO STOP pairbind: a call gets a name that is bound to another address"; exit 1; }   # C_AISTATE_7, 2026-12-26 22:37
+  (cd $S/wt_cb2_g; python3 $T/selfmulti.py $K) > $R/selfmulti.txt 2>&1 || { cat $R/selfmulti.txt; echo "GO STOP selfmulti: extra/$K/SELF_MULTI_OK.tsv has no line"; exit 1; }   # 2026-12-27, C_TAVERN_1 01229150
   (cd $S/wt_cb2_g; python3 $T/twoname.py $K) > $R/twoname.txt 2>&1; cut -c1-300 $R/twoname.txt; for t in $(awk '$1=="TWO"{print $3}' $R/twoname.txt); do grep -q "^$t" $L/extra/$K/EXPECTED_ADD.tsv 2>/dev/null || { echo "GO STOP twoname: $t keeps two names and EXPECTED_ADD.tsv has no line for it"; exit 1; }; done; grep -q "^$K addresses with two names" $R/twoname.txt || { echo "GO STOP twoname did not end"; exit 1; }   # main, 2026-12-27, C_PSCTAB_1 00af1280: a caller outside keeps another name
+  (cd $S/wt_cb2_g; python3 $T/eclose.py $K) > $R/eclose.txt 2>&1; cut -c1-300 $R/eclose.txt; grep -q "^ECLOSE $K open .* missing 0$" $R/eclose.txt || { echo "GO STOP eclose: a _\$E row closes with its variable and EXPECTED_ADD.tsv has no line for it (or the check did not end)"; exit 1; }   # main, 2026-12-27, C_PGUIDEF_1 01228b30 0121a350
   python3 $T/selchange.py $K > $R/selchange.log 2>&1; grep "^HOMECHANGE" $R/selchange.log | cut -c1-400; grep -q "^HOMECHANGE $K .*-> OK$" $R/selchange.log || { echo "GO STOP selchange: HOME_CHANGE.tsv and the measured changes differ"; exit 1; }   # main, 2026-12-26 22:40
   for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; [ ! -f $R/anon.txt ] || python3 $L/tools/anonfix.py $R/anon.txt $R/b_pairs.tsv;   # A, 2026-12-25: table lines carry the hash of Fable.exe's RTTI
   [ ! -f $R/PAIRS_ADD.tsv ] || { cat $R/PAIRS_ADD.tsv >> $R/b_pairs.tsv; echo "PAIRS_ADD $K $(grep -c . $R/PAIRS_ADD.tsv) lines"; }   # 2026-12-27: a used copy whose name moves to another home in this kit: identity line (row, name, name, new home), form of the landed C_DSHOWTAB_1 (0x00CAFCE0)
@@ -41,7 +44,7 @@ if [ "$3" = build ]; then
   cp $R/patch.final $R/b.patch
   [ ! -f $R/anon.txt ] || grep -q " " $R/anon.txt || python3 $L/tools/anonleaf.py $R/b.patch $(cat $R/anon.txt)
   bash $T/textcens.sh $K fill
-  bash $L/r/prekit.sh $K > $R/prekit.txt 2>&1; grep -q "Traceback\|SELCH STOP" $R/prekit.txt && { echo "GO STOP prekit: a step ended with an error"; grep -A12 "Traceback\|SELCH STOP" $R/prekit.txt | tail -3 | cut -c1-250; exit 1; }; grep -q "^RETIRE.* other names 0 " $R/prekit.txt && grep -q "to look at 0$" $R/prekit.txt || { [ -f $R/prekit.ok ] && [ "$(grep -c '<-' $R/prekit.txt)" = "$(cat $R/prekit.ok)" ] || { echo "GO STOP a row outside the kit uses another name for a home of the kit"; grep -B1 '<-' $R/prekit.txt | cut -c1-250; exit 1; }; }   # main, 2026-12-25; prekit.ok holds the number of lines read and accepted
+  bash $L/r/prekit.sh $K > $R/prekit.txt 2>&1; grep -q "Traceback\|SELCH STOP" $R/prekit.txt && { echo "GO STOP prekit: a step ended with an error"; grep -A12 "Traceback\|SELCH STOP" $R/prekit.txt | tail -3 | cut -c1-250; exit 1; }; grep -q "^RETIRE.* other names 0 " $R/prekit.txt && grep -q "to look at 0$" $R/prekit.txt || { bash $L/tools/prekitok.sh $R || { echo "GO STOP a row outside the kit uses another name for a home of the kit"; grep -B1 '<-' $R/prekit.txt | cut -c1-250; exit 1; }; }   # main, 2026-12-25; prekit.ok holds the number and the text of the lines read and accepted
   grep -q "^$K new selves .* strong homes beside another definer 0 no name \[\]$" $R/prekit.txt || { echo "GO STOP selfdef: 6b would read a strong new self beside another definer"; grep '\*\*\|CENSUS\|no name' $R/prekit.txt | cut -c1-250; exit 1; }   # main, 2026-12-25
   (. $L/e_g.sh; export L; cd $S/wt_cb2_g; mkdir -p $L/extra/$K; python3 $T/thinmodel.py $K)   # 2026-12-25: thin rows outside the kit whose parent the kit changes (respell_batch --model)
   flock -u 5; exec 5>&-

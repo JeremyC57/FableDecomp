@@ -1,0 +1,4 @@
+00dfa430.obj ??_7?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@6B@ retail 012deb2c slots 7 OK notes 0
+  BOUND 012deb2c from the landed bindings; stored by the instruction at 00dfa3d1, 00dfa8d2, 00dfaab0
+  0 OK 00dfa430 ??_E?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

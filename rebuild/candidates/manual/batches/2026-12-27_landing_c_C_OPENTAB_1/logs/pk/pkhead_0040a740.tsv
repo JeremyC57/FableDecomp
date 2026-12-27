@@ -1,0 +1,5 @@
+# leaf ?Save@CUserProfileManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CByteArray@@QAE@XZ
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+EQ	EQ	00412020	b,c	pickany	46	46	n	n	??1CMemoryFile@@UAE@XZ
+EQ	EQ	004120c0	b,c	pickany	67	67	n	y	??_GCMemoryFile@@UAEPAXI@Z

@@ -1,0 +1,10 @@
+# leaf ?GetAbilityButton@CPlayerGui@@QAEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBE_NXZ
+EQ	EQ	0043cac0	b,c	pickany	29	29	n	n	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBEPBVCPlayerGuiDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBEABVCPlayerGuiDef@@XZ
+EQ	EQ	00438570	b,c	strong	63	63	n	n	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+EQ	EQ	00438770	b,c	strong	117	117	n	n	?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+EQ	EQ	00438a20	b,c	strong	126	126	n	n	?SetAbilityButton@CPlayerGui@@QAEXJJ@Z

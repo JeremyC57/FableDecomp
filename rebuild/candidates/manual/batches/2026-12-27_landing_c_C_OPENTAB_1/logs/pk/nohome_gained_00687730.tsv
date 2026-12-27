@@ -1,0 +1,15 @@
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCEnemy@@@@YIPBVCTCEnemy@@PBVCTCBase@@PBV0@@Z
+??$PeekTC@$$CBVCTCEnemy@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCEnemy@@@Z
+??0?$_List_iterator@VCMessageEvent@@U?$_Nonconst_traits@VCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??D?$_List_iterator@VCMessageEvent@@U?$_Nonconst_traits@VCMessageEvent@@@std@@@std@@QBEAAVCMessageEvent@@XZ
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?GetPFaction@CTCEnemy@@QBEPBVCFaction@@XZ
+?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z
+?GetUniqueID@CThing@@QBE_KXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?_M_create_node@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@IAEPAU?$_List_node@VCMessageEvent@@@2@ABVCMessageEvent@@@Z
+?allocate@?$allocator@U?$_List_node@VCMessageEvent@@@std@@@std@@QAEPAU?$_List_node@VCMessageEvent@@@2@IPBX@Z
+?begin@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMessageEvent@@U?$_Nonconst_traits@VCMessageEvent@@@std@@@2@XZ
+?insert@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMessageEvent@@U?$_Nonconst_traits@VCMessageEvent@@@std@@@2@U32@ABVCMessageEvent@@@Z
+?push_front@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QAEXABVCMessageEvent@@@Z

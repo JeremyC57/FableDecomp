@@ -1,0 +1,10 @@
+??$GFLimitLower@JH@@YIXAAJABH@Z
+??0?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@ABV0@@Z
+??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+??C?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+?Get@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
+?GetPHeroCombatDef@CTCHeroExperience@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

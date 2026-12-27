@@ -36,6 +36,7 @@
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_string.h"
 CCharString __fastcall GFIntToCharString(long value);       // 0x0099F830
 #include "engine/CCountedPointer.h"

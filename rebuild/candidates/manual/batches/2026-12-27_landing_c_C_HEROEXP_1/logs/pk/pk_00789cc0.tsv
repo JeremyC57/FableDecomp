@@ -1,0 +1,5 @@
+# leaf ?GetProjectileWeaponFirstPersonTargetingModeZoomFOV@CTCHeroRangedAttacks@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z

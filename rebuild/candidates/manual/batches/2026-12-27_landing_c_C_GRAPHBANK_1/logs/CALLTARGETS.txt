@@ -1,0 +1,5 @@
+stand-in 009feb80 -> 00a00e60 ?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@ | home self ?erase@?$vector@VCGraphicInfo@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z
+stand-in 009febc0 -> 00a00e60 ?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@ | home self ?erase@?$vector@VCGraphicInfo@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z
+stand-in 009fece0 -> 00a00e60 ?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@ | home self ?erase@?$vector@VCGraphicInfo@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z
+stand-in 00a013d0 -> 00a01800 ??_ECGraphicDataBank@@UAEPAXI@Z | home self ??_GCGraphicDataBank@@UAEPAXI@Z
+CALLTARGETS C_GRAPHBANK_1: 172 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

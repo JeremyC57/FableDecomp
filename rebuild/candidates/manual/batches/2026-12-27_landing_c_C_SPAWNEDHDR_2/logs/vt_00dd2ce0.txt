@@ -1,0 +1,6 @@
+00dd2ce0.obj ??_7?$CEntityScriptBinding@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@6B@ retail 012dbafc slots 2 OK notes 0
+  BOUND 012dbafc from the landed bindings; stored by the instruction at 00dd2dab, 00dd2e18, 00dd2e7c
+00dd2ce0.obj ??_7?$CSpawnedFunc@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@6B@ retail 012db954 slots 7 OK notes 0
+  BOUND 012db954 from the landed bindings; stored by the instruction at 00dd2c01, 00dd33eb, 00dd3468
+  0 OK 00dd2c60 ??_E?$CSpawnedFunc@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

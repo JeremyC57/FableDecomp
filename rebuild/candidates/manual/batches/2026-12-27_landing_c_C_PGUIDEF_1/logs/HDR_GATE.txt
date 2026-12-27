@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp: new local class CScreenMessage (no shared header)
+NOTE	rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header
+NOTE	rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp: new local class CWideString (no shared header)
+NOTE	rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header
+NOTE	rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header
+NOTE	rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header
+NOTE	rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header

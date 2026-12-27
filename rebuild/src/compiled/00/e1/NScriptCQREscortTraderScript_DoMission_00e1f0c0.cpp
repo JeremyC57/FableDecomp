@@ -34,6 +34,7 @@ void* __cdecl operator new(unsigned int bytes);         // 0x00BFEA1A (MSVCR71)
 #include "engine/CLevelScriptBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CSpawnedFuncBase.h"
 
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.

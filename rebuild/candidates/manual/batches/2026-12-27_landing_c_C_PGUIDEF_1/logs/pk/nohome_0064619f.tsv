@@ -1,0 +1,13 @@
+??0C2DVector@@QAE@ABV0@@Z
+??0C2DVector@@QAE@MM@Z
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+??0CRGBColour@@QAE@ABV0@@Z
+??0CRGBColour@@QAE@EEEE@Z
+??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+??HC2DVector@@QBE?AV0@ABV0@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Initialise@CRGBColour@@QAEXEEEE@Z
+?ScaleAlpha@CPlayerGui@@QBEEE@Z
+?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ

@@ -1,0 +1,11 @@
+??$IS_THING_ALIVE@VCThing@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+??$_Destroy@PAU?$pair@JVCCharString@@@std@@@std@@YAXPAU?$pair@JVCCharString@@@0@0@Z
+??$_Destroy@U?$pair@JVCCharString@@@std@@@std@@YAXPAU?$pair@JVCCharString@@@0@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$pair@JVCCharString@@@std@@QAE@XZ
+??1CTCContainerRewardHero@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?deallocate@?$allocator@U?$pair@JVCCharString@@@std@@@std@@QAEXPAU?$pair@JVCCharString@@@2@I@Z

@@ -1,0 +1,12 @@
+??$GFLimitLower@JH@@YIXAAJABH@Z
+??0?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCDefString@@@std@@@1@@Z
+??0?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@@std@@QAE@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@1@@Z
+??C?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+??C?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@@std@@QBEPBU?$pair@$$CBJVCDefString@@@1@XZ
+??D?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QBEABU?$pair@$$CBJVCDefString@@@1@XZ
+??D?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@@std@@QBEABU?$pair@$$CBJVCDefString@@@1@XZ
+?Get@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
+?end@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@2@XZ
+?rbegin@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QBE?AV?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@@2@XZ
+?rbegin@?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@QBE?AV?$reverse_iterator@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@@2@XZ

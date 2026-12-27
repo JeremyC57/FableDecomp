@@ -13,60 +13,31 @@
 //   `while (!Start(...)) { NewScriptFrame(); if (IsActiveThreadTerminating()) return; }` (rotated); the marker name is an implicit conversion.
 // Naming wave 35: identity reg 00df4289 "KrakenMinion" in 00df4240; Alloc 00df4520; vtable 012de590 slot 1; PDB ?Main@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CKrakenMinion::Main (wave3/labels_alloc.tsv); PDB ?Main@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CKrakenMinion@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes.
-namespace NScript { class CPredicateBase; }
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#include "engine/EScriptAIPriority.h"
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_HIGH = 3 };
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
-#include "engine/CScriptGameResourceObjectBase.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_TentacleKrakenBossFightScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
+#include "engine/CIsThingConscious.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 namespace NScript {
-class CPredicateBase
-{
+class CQ_TentacleKrakenBossFightScript::CKrakenMinion : public CEntityScriptBase {   // 0x1c bytes
 public:
-    virtual void v00();
-};
-class CIsThingConscious : public CPredicateBase { public:                         // vtable 0x012C2FE8 (operator(): IsAlive() && !IsUnconscious(), CScriptThing slots 75/61)
-    CScriptThing m_thing;                     // +0x04
-    CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
-    ~CIsThingConscious() { }
-};
-}
-class CEntityScriptBase
-{
-    virtual ~CEntityScriptBase();   // retail slot 0 (the stand-in is polymorphic, as retail: the vptr moves here)
-
-public:
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-
-namespace NScript {
-class CQ_TentacleKrakenBossFightScript {    // the PDB owner script; only its nested entity class is modelled here
-public:
-    class CKrakenMinion;
-};
-}
-using NScript::CQ_TentacleKrakenBossFightScript;
-namespace NScript {
-class CQ_TentacleKrakenBossFightScript::CKrakenMinion : public CEntityScriptBase {
-public:
-        CGameScriptInterface* Game;               // +0x04
-    CScriptThing          Me;                 // +0x08
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_TentacleKrakenBossFightScript& ParentClass;   // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;   // +0x18
 private:
-    virtual void Main();                          // PDB ?Main@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ
+    virtual void Init();
+    virtual void OnPredicateFail();
+    virtual void Main();
 };
 }
 

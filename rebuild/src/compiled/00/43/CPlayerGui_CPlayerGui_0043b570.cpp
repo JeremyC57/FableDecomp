@@ -32,7 +32,9 @@
 // Singleton (NF527, 2026-11-30; R525-1): FABLE_RETAIL_SINGLETON_INLINE_DTOR (HP28 opt-in of engine/CTBaseSingletonNoDefaultAlloc.h) so
 //   this TU's pick-any ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z copy is the inline empty destructor's (no ??1 call),
 //   as the landed 0x0043CB60 that owns it (31 bytes, EQ there); was the out-of-line ??1 form (30 v 31 bytes).
+// The default constructor of the singleton base is protected in Ego_r.pdb and FableWin.pdb: FABLE_RETAIL_SINGLETON_PROTECTED_CTOR.
 #define FABLE_RETAIL_SINGLETON_INLINE_DTOR
+#define FABLE_RETAIL_SINGLETON_PROTECTED_CTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_MEMBERS

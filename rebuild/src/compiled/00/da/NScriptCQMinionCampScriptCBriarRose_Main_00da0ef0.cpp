@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/C3DVector.h"
 #include "engine/CRGBColour.h"
 #include "engine/CQ_MinionCampScript.h"

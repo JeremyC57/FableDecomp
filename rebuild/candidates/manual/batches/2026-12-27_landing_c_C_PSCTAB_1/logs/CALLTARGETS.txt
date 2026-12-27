@@ -1,0 +1,2 @@
+stand-in 00af2160 -> 00af21e0 ??_ECParticleDataBank@NParticleEngine@@UAEPAXI@Z | home self ??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
+CALLTARGETS C_PSCTAB_1: 119 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

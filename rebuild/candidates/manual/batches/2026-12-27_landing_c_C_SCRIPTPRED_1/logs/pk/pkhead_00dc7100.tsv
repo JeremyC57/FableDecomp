@@ -1,0 +1,4 @@
+# leaf ?Main@CStartGravekeeperCutsceneMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CIsThingConscious@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z

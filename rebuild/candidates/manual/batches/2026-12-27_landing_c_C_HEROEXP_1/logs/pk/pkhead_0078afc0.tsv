@@ -1,0 +1,4 @@
+# leaf ??1CTCHeroRangedAttacks@@UAE@XZ  source_a=yes  
+EQ	EQ	0048ad60	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXXZ
+EQ	EQ	0048c5a0	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyOne@@YAXPAVCTCHeroRangedAttacks@@@Z

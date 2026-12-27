@@ -1,0 +1,10 @@
+??$GFLimitLower@JH@@YIXAAJABH@Z
+??$find@PBJJ@std@@YAPBJPBJ0ABJ@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??C?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?Get@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QBEPBVCHeroExperienceDef@@XZ
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+?end@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ

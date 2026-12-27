@@ -1,0 +1,4 @@
+00434e10 no-home debt copy changed: ??0CLetterBoxModeInfo@@QAE@XZ
+00434e10 no-home debt copy changed: ??0CRGBColour@@QAE@EEEE@Z
+006e7630 no-home debt copy changed: ??1CScriptGameResourceObjectBase@@UAE@XZ
+006fe780 no-home debt copy changed: ??0?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z

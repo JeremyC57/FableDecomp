@@ -1,0 +1,13 @@
+address	leaf
+004abe90	??0CScriptThing@@QAE@ABV0@@Z
+004abec0	?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ
+004abf00	?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ
+00891d50	?GetThingWithUID@CGameScriptInterface@@UBE?AVCScriptThing@@_K@Z
+00d374a0	?Init@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+00d7fe90	?WatchForRoundsInArena@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ
+00da6740	?Main@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00dcc140	?Init@CQ_OrchardFarmRaidScript@NScript@@UAEXXZ
+00e33b00	?Main@CM_AC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@EAEXXZ
+00e399d0	?Init@CV_BordelloScript@NScript@@UAEXXZ
+00e82010	?Init@CV_FisticuffsClubScript@NScript@@UAEXXZ
+00e9d800	?Main@CTrophiesBriarTrophy@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ

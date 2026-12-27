@@ -1,0 +1,2 @@
+address	from	to	rule
+00478132	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list

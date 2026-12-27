@@ -1,0 +1,6 @@
+??0C2DVector@@QAE@ABV0@@Z
+??0C2DVector@@QAE@MM@Z
+??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+?GetAlpha@CPlayerGui@@QBEEXZ
+?IsShowSpecialAbilityButtons@CPlayerGui@@QBE_NXZ
+?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ

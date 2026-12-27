@@ -1,0 +1,15 @@
+# leaf ??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QBEPAVCEmitterData@CParticleEmitterInfo@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXXZ
+EQ	EQ	00af1bd0	b,c	pickany	48	48	n	y	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Reset@?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEXPAVCEmitterData@CParticleEmitterInfo@NParticleEngine@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00af1550	c	strong	94	94	n	n	?BeginLoading@CParticleEmitterInfo@NParticleEngine@@QAEXXZ
+EQ	EQ	00ae96e0	a2,b	pickany	72	72	n	n	??4?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00af1480	b,c	strong	204	204	n	n	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z

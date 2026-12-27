@@ -1,6 +1,7 @@
 // CMeshDataBank::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CMeshDataBank, then operator
 //   delete when bit 0 of flags is set; returns this
 // Leaf: ??_GCMeshDataBank@@UAEPAXI@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2E370, 30 bytes, thiscall, `ret 4`; vftable 0x0129CE94 slot 0.
 // Identity (NF424, S2 G2): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
 //   Was ?ScalarDeletingDestructor@CMeshDataBank@@QAEPAXI@Z.

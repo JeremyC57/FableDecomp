@@ -1,50 +1,34 @@
-// NParticleEngine::CParticleDataBank::NotifyBankSize(unsigned long count, void* typeCounts) -- resizes the ParticleEmitters array to `count` default (null) entries, then stamps every entry with its owning bank and its index
-// Leaf: NotifyBankSize
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF16E0, length 91 bytes (`ret 8`; the second
-//         argument, the bank's CArray<CBankFileDataTypeCount>*, is not read).
-// Callees: CArray<NParticleEngine::CParticleEmitterInfo>::Resize(count, const value&) @ 0x00AF2170.
-// Layout: PDB NParticleEngine::CParticleEmitterInfo is 12 bytes -- Data (CIVCountedPointer) +0,
-// Bank +4, Index +8 -- and ParticleEmitters is a CArray of them (PDB +0x254; retail +0x1e0, the
-// retail base classes are 0x74 bytes narrower). No generated header exists for the bank.
-// Shape: the fill value is a 12-byte frame temporary zeroed with three immediate stores scheduled
-// after the argument pushes; the loop counts `i` in ecx against the unsigned count, keeps the byte
-// offset in edx, reaches the element once per pass through a reference local (two operator[]
-// uses re-read the data pointer twice) -- the data pointer is still re-read every pass (the
-// element stores may alias it) --
-// stores Index then Bank.
+// NParticleEngine::CParticleDataBank::NotifyBankSize(unsigned long size, const CArray<CBankFileDataTypeCount>&) -- one empty record per entry, each with its index and its bank
+// Leaf: ?NotifyBankSize@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF16E0, 91 bytes, `ret 8` (the second argument is not read). Slot 10 of class table 0x0129F38C.
+// Callees: vector<CParticleEmitterInfo>::resize(size, value) 0x00AF2170 (the one-argument resize 0x00AF2200 stands in place).
+// Shape: the record is reached once per pass through a reference; Index is stored before Bank.
+// Class (account C, 2026-12-27): engine/NParticleEngine_CParticleDataBank.h (was a local model).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "engine/NParticleEngine_CParticleDataBank.h"
 
 namespace NParticleEngine {
 
-class CParticleEmitterInfo { public:
-    void*         Data;                                                   // +0 CIVCountedPointer<CEmitterData>
-    void*         Bank;                                                   // +4 CParticleDataBank*
-    unsigned long Index;                                                  // +8
-    CParticleEmitterInfo() : Data(0), Bank(0), Index(0) {}
-};
-
-} // namespace NParticleEngine
-
-struct CParticleEmitterInfoArray {                                        // retail CArray<CParticleEmitterInfo> (12 bytes)
-    NParticleEngine::CParticleEmitterInfo* m_pData;
-    long                                   m_size;
-    long                                   m_capacity;
-    void Resize(unsigned long count, const NParticleEngine::CParticleEmitterInfo& value);   // 0x00AF2170
-    NParticleEngine::CParticleEmitterInfo& operator[](unsigned long i) { return m_pData[i]; }
-};
-
-struct CParticleDataBank {
-    virtual void v00();
-    unsigned char             _base[0x1dc];                               // +0x04 bank base classes
-    CParticleEmitterInfoArray ParticleEmitters;                           // +0x1e0
-    void NotifyBankSize(unsigned long count, void* typeCounts);
-};
-
-void CParticleDataBank::NotifyBankSize(unsigned long count, void* typeCounts)
+void CParticleDataBank::NotifyBankSize(unsigned long size, const CArray<CBankFileDataTypeCount>&)
 {
-    ParticleEmitters.Resize(count, NParticleEngine::CParticleEmitterInfo());
-    for (unsigned long i = 0; i < count; ++i) {
-        NParticleEngine::CParticleEmitterInfo& info = ParticleEmitters[i];
+    ParticleEmitters.resize(size);
+    for (unsigned long i = 0; i < size; ++i) {
+        CParticleEmitterInfo& info = ParticleEmitters[i];
         info.Index = i;
         info.Bank = this;
     }
+}
 }

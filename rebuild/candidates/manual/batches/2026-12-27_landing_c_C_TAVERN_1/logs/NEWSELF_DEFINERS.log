@@ -1,0 +1,20 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 33541 landed candidate objects
+orphan check: 702 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E2
+orphan check: preprocessor cache 35777 hits, 426 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33500 hits (2662 of them thin rows read from their unit), 41 compiled ($S/orphan_cache)
+  ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCTavernGameCardBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTavernGameCardPairs@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTavernGameCardSorting@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EnterGame@CTCTavernGame@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?EnterGame@CTCTavernGameCoinBase@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z: 37 landed objects define or reference it, 37 not cleared
+  ?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z: 10 landed objects define or reference it, 10 not cleared
+  _$E2: 803 landed objects define or reference it, 803 not cleared

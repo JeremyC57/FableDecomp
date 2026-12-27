@@ -1,0 +1,10 @@
+# leaf ?GetTotalStatLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCAbilityTrackDef@@@@QBEPBVCAbilityTrackDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@VCAbilityTrackDef@@@@QBEPBVCAbilityTrackDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@J@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@J@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CRetailVector@VCAbilityTrackDef@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CRetailVector@VCAbilityTrackDef@@@@QBEABVCAbilityTrackDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@J@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QBEABJI@Z

@@ -1,0 +1,36 @@
+moves 33 expected 33
+
+MOVE	006e2500	split_fixable	->	agree_pdb	1	??1?$CParticleUpdateParameters@KK@NParticleEngine@@UAE@XZ
+MOVE	006e2550	agree_unverified	->	agree_pdb	1	??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z
+MOVE	009d5f80	split_fixable	->	agree_pdb	1	??0CBankFileAsync@@QAE@XZ
+MOVE	009d6490	split_fixable	->	agree_pdb	1	??1CBankFileAsync@@UAE@XZ
+MOVE	009fc690	split_fixable	->	agree_pdb	1	??1CResourceBank@@UAE@XZ
+MOVE	00ae8a80	standin	->	agree_pdb	1	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QBEPBVCParticleEmitter@2@J_N@Z
+MOVE	00ae9520	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@ABJ@Z
+MOVE	00ae9580	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QBEPBU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@ABJ@Z
+MOVE	00af07a0	agree_descriptive	->	agree_pdb	1	?SetIdentity@CRightHandedSet@@QAEXXZ
+MOVE	00af10c0	agree_unverified	->	agree_pdb	1	??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z
+MOVE	00af10e0	split_fixable	->	agree_pdb	1	??1CParticleEmitter@NParticleEngine@@UAE@XZ
+MOVE	00af11e0	agree_unverified	->	agree_pdb	1	?GetDataFormatVersion@CParticleDataBank@NParticleEngine@@MAEKXZ
+MOVE	00af11f0	agree_unverified	->	agree_pdb	1	?IsDiskFile@CParticleDataBank@NParticleEngine@@MAE_NKK@Z
+MOVE	00af1200	standin	->	agree_pdb	1	?PrepareDataForInclusion@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCCharString@@@@KKAAVCDataOutputStream@@1@Z
+MOVE	00af1280	split_unknown	->	agree_pdb	1	?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z
+MOVE	00af1480	split_fixable	->	agree_pdb	1	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z
+MOVE	00af1550	-	->	agree_pdb	1	?BeginLoading@CParticleEmitterInfo@NParticleEngine@@QAEXXZ
+MOVE	00af1600	split_fixable	->	agree_pdb	1	??1CParticleDataBank@NParticleEngine@@UAE@XZ
+MOVE	00af16e0	agree_unverified	->	agree_pdb	1	?NotifyBankSize@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+MOVE	00af1b30	split_unknown	->	agree_std	1	??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00af1ce0	split_unknown	->	agree_std	1	??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00af1d90	split_unknown	->	agree_std	1	??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z
+MOVE	00af2170	split_unknown	->	agree_std	1	?resize@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXIABVCParticleEmitterInfo@NParticleEngine@@@Z
+MOVE	00af21e0	split_fixable	->	agree_pdb	1	??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
+MOVE	00af7b40	agree_unverified	->	agree_pdb	1	??_GCParticle@NParticleEngine@@UAEPAXI@Z
+MOVE	00afbbd0	split_fixable	->	agree_pdb	1	??1CPSCRenderSprite@NParticleEngine@@UAE@XZ
+MOVE	00afe5a0	agree_unverified	->	agree_pdb	1	??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z
+MOVE	00b017f0	split_fixable	->	agree_pdb	1	??1CPSCRenderMesh@NParticleEngine@@UAE@XZ
+MOVE	00b05ad0	agree_unverified	->	agree_pdb	1	??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z
+MOVE	00b0a140	agree_unverified	->	agree_pdb	1	??_GCPSCSingleSprite@NParticleEngine@@UAEPAXI@Z
+MOVE	00b0a160	split_fixable	->	agree_pdb	1	??1CPSCSingleSprite@NParticleEngine@@UAE@XZ
+MOVE	0129f380	split_fixable	->	agree_pdb	1	
+MOVE	0129f38c	split_unknown	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

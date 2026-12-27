@@ -1,0 +1,122 @@
+addr       parity           behav  name
+0040a740   RELOCATION_MATCH PASS   Save
+004354a0   RELOCATION_MATCH PASS   UninitEngine
+004400c0   WARN STANDIN_LEAF ??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z (catalog std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,CScriptThing*,std::allocator<CScriptThing>_>; names another function)
+004400c0   RELOCATION_MATCH PASS   allocator<CScriptThing>_>
+004455d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004fa550   WARN STANDIN_LEAF ??_GCIDrawWorldMap@@UAEPAXI@Z (catalog CIDrawWorldMap::ScalarDeletingDestructor; names another function)
+004fa550   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0055d4d0   RELOCATION_MATCH PASS   GlobalUpdate
+0055de40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0063a230   WARN STANDIN_LEAF ??_GCTCRegionDisplay@@UAEPAXI@Z (catalog CTCRegionDisplay::`scalar_deleting_destructor'; names another function)
+0063a230   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00677540   RELOCATION_MATCH PASS   CReactionMatch_SecondaryAxisMRShifted
+00687730   RELOCATION_MATCH PASS   AddMessage
+00690db0   RELOCATION_MATCH PASS   CCombatAction_GenericBreakOffDrain
+006971a0   WARN STANDIN_LEAF ??_GCAIGameCameraBase@@UAEPAXI@Z (catalog CAIGameCameraBase::ScalarDeletingDestructor; names another function)
+006971a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+006e0500   RELOCATION_MATCH PASS   SetEmitterPosition
+006e7c90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006fd8c0   RELOCATION_MATCH PASS   CGameCameraBase
+006fed30   RELOCATION_MATCH PASS   CReactionFrequencyTraits_PeriodicFrequency
+00433d19   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 17
+  0040a740 RELOCATION_MATCH CUserProfileManager::?Save@CUserProfileManager@@QAEXXZ
+  004354a0 RELOCATION_MATCH CDisplayEngine::?UninitEngine@CDisplayEngine@@MAEXXZ
+  004400c0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z
+  004455d0 RELOCATION_MATCH CInputTypeBase::??_GCInputTypeBase@@UAEPAXI@Z
+  004fa550 RELOCATION_MATCH CIDrawWorldMap::??_GCIDrawWorldMap@@UAEPAXI@Z
+  0055d4d0 RELOCATION_MATCH CTCPhotojournalCapture::?GlobalUpdate@CTCPhotojournalCapture@@UAEX_N@Z
+  0055de40 RELOCATION_MATCH CTCPhotojournalCapture::??_GCTCPhotojournalCapture@@UAEPAXI@Z
+  0063a230 RELOCATION_MATCH CTCRegionDisplay::??_GCTCRegionDisplay@@UAEPAXI@Z
+  00677540 RELOCATION_MATCH CReactionMatch_SecondaryAxisMRShifted::??0CReactionMatch_SecondaryAxisMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z
+  00687730 RELOCATION_MATCH CMessageEventManager::?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventDef@@ABVC3DVector@@PAVCThing@@2J@Z
+  00690db0 RELOCATION_MATCH CCombatAction_GenericBreakOffDrain::??0CCombatAction_GenericBreakOffDrain@@QAE@AAVCThingCreatureBase@@@Z
+  006971a0 RELOCATION_MATCH CAIGameCameraBase::??_GCAIGameCameraBase@@UAEPAXI@Z
+  006e0500 RELOCATION_MATCH CTCDParticleEmitter::?SetEmitterPosition@CTCDParticleEmitter@@QAEXABVC3DVector@@@Z
+  006e7c90 RELOCATION_MATCH CScriptGameResourceObjectMovie::??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z
+  006fd8c0 RELOCATION_MATCH CGameCameraBase::??0CGameCameraBase@@QAE@AAVCWorld@@@Z
+  006fed30 RELOCATION_MATCH CReactionFrequencyTraits_PeriodicFrequency::??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z
+  00433d19 RELOCATION_MATCH CStartupDefinitionManager::??_GCStartupDefinitionManager@@UAEPAXI@Z
+addr       parity           behav  name
+00433693   RELOCATION_MATCH PASS   CStartupDefinitionManager
+004354c0   RELOCATION_MATCH PASS   ~CDisplayEngine
+00440180   RELOCATION_MATCH PASS   uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle>
+00447ab0   WARN STANDIN_LEAF ??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z (catalog CInputTypeMouseButtonEvent::`scalar_deleting_destructor'; names another function)
+00447ab0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005177e0   RELOCATION_MATCH PASS   CMemoryFile
+0055d520   RELOCATION_MATCH PASS   CTCPhotojournalCapture
+006398b0   RELOCATION_MATCH PASS   CTCRegionDisplay
+0066a560   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToDecapitation
+006775b0   RELOCATION_MATCH PASS   CReactionMatch_SecondaryAxisCentredMRShifted
+00687a30   RELOCATION_MATCH PASS   CInputProcessGameBase
+00690df0   MATCH            PASS   IsAbleToBeAttacked
+006ddae0   RELOCATION_MATCH PASS   CTCTrophy
+006e7550   RELOCATION_MATCH PASS   ~CScriptGameResourceObjectMovie
+006f1750   WARN STANDIN_LEAF ??_GCCombatSequenceGeneric@@UAEPAXI@Z (catalog CCombatSequenceGeneric::`scalar_deleting_destructor'; names another function)
+006f1750   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006fd9f0   RELOCATION_MATCH PASS   ~CGameCameraBase
+006ff930   RELOCATION_MATCH PASS   CreateFromType
+00437070   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 17
+  00433693 RELOCATION_MATCH CStartupDefinitionManager::??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z
+  004354c0 RELOCATION_MATCH CDisplayEngine::??1CDisplayEngine@@UAE@XZ
+  00440180 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
+  00447ab0 RELOCATION_MATCH CInputTypeMouseButtonEvent::??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z
+  005177e0 RELOCATION_MATCH CMemoryFile::??0CMemoryFile@@QAE@XZ
+  0055d520 RELOCATION_MATCH CTCPhotojournalCapture::??0CTCPhotojournalCapture@@QAE@AAVCThing@@@Z
+  006398b0 RELOCATION_MATCH CTCRegionDisplay::??0CTCRegionDisplay@@QAE@AAVCThing@@@Z
+  0066a560 RELOCATION_MATCH CCombatAction_GenericResponseToDecapitation::??0CCombatAction_GenericResponseToDecapitation@@QAE@AAVCThingCreatureBase@@@Z
+  006775b0 RELOCATION_MATCH CReactionMatch_SecondaryAxisCentredMRShifted::??0CReactionMatch_SecondaryAxisCentredMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z
+  00687a30 RELOCATION_MATCH CInputProcessGameBase::??0CInputProcessGameBase@@QAE@ABVCInputProcessGameBaseInit@@@Z
+  00690df0 MATCH CCombatAction_GenericBreakOffDrain::?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+  006ddae0 RELOCATION_MATCH CTCTrophy::??0CTCTrophy@@QAE@AAVCThing@@@Z
+  006e7550 RELOCATION_MATCH CScriptGameResourceObjectMovie::??1CScriptGameResourceObjectMovie@@UAE@XZ
+  006f1750 RELOCATION_MATCH CCombatSequenceGeneric::??_GCCombatSequenceGeneric@@UAEPAXI@Z
+  006fd9f0 RELOCATION_MATCH CGameCameraBase::??1CGameCameraBase@@UAE@XZ
+  006ff930 RELOCATION_MATCH CReactionFrequencyTraits::?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z
+  00437070 RELOCATION_MATCH CDisplayEngine::??_GCDisplayEngine@@UAEPAXI@Z
+addr       parity           behav  name
+00434e10   RELOCATION_MATCH PASS   CDisplayEngine
+0043f6c0   WARN STANDIN_LEAF ??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@ABU__false_type@0@@Z (catalog std::_Uninit_fill_n<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,unsigned_int,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>_>; names another function)
+0043f6c0   RELOCATION_MATCH PASS   pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>_>
+004413c0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z -> 004400c0 labelled 'std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,CScriptThing*,std::allocator<CScriptThing>_>'
+004413c0   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@ABU__false_type@0@@Z -> 0043f6c0 labelled 'std::_Uninit_fill_n<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,unsigned_int,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>_>'
+004413c0   RELOCATION_MATCH PASS   _M_insert_overflow
+0048d390   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAE@XZ -> 0048ca00 labelled '_global::StdList_Clear_0048ca00'
+0048d390   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00523440   RELOCATION_MATCH PASS   ~CThingManager
+0055d590   RELOCATION_MATCH PASS   ~CTCPhotojournalCapture
+00639900   RELOCATION_MATCH PASS   ~CTCRegionDisplay
+00677520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00687310   RELOCATION_MATCH PASS   CMessageEvent
+00687df0   WARN STANDIN_LEAF ??_GCInputProcessGameBase@@UAEPAXI@Z (catalog CInputProcessGameBase::`scalar_deleting_destructor'; names another function)
+00687df0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00690e30   RELOCATION_MATCH PASS   Clone
+006dfb40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006e7630   RELOCATION_MATCH PASS   CScriptGameResourceObjectMovie
+006f1770   RELOCATION_MATCH PASS   ~CCombatSequenceGeneric
+006fe780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00405d30   MATCH            PASS   IsOpen
+00690e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 17
+  00434e10 RELOCATION_MATCH CDisplayEngine::??0CDisplayEngine@@QAE@ABVCDisplayEngineInit@@@Z
+  0043f6c0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@ABU__false_type@0@@Z
+  004413c0 RELOCATION_MATCH std::vector<CEnginePrimitiveHandle>::?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z
+  0048d390 RELOCATION_MATCH CInputProcessJumpingAndRolling::??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z
+  00523440 RELOCATION_MATCH CThingManager::??1CThingManager@@UAE@XZ
+  0055d590 RELOCATION_MATCH CTCPhotojournalCapture::??1CTCPhotojournalCapture@@UAE@XZ
+  00639900 RELOCATION_MATCH CTCRegionDisplay::??1CTCRegionDisplay@@UAE@XZ
+  00677520 RELOCATION_MATCH CReactionMatch::??_GCReactionMatch@@UAEPAXI@Z
+  00687310 RELOCATION_MATCH CMessageEvent::??0CMessageEvent@@QAE@ABV0@@Z
+  00687df0 RELOCATION_MATCH CInputProcessGameBase::??_GCInputProcessGameBase@@UAEPAXI@Z
+  00690e30 RELOCATION_MATCH CCombatAction_GenericBreakOffDrain::?Clone@CCombatAction_GenericBreakOffDrain@@UBEPAVCCreatureActionBase@@XZ
+  006dfb40 RELOCATION_MATCH CTCTrophy::??_GCTCTrophy@@UAEPAXI@Z
+  006e7630 RELOCATION_MATCH CScriptGameResourceObjectMovie::??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z
+  006f1770 RELOCATION_MATCH CCombatSequenceGeneric::??1CCombatSequenceGeneric@@UAE@XZ
+  006fe780 RELOCATION_MATCH CGameCameraBase::??_GCGameCameraBase@@UAEPAXI@Z
+  00405d30 MATCH CMemoryFile::?IsOpen@CMemoryFile@@UBE_NXZ
+  00690e10 RELOCATION_MATCH CCombatAction_GenericBreakOffDrain::??_GCCombatAction_GenericBreakOffDrain@@UAEPAXI@Z

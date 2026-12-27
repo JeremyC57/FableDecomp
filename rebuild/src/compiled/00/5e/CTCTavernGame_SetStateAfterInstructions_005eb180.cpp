@@ -9,79 +9,8 @@
 //   CSubtitleRenderer::SetText (four texts) 0x00492F69; virtual LeaveGame (slot 30, +0x78), also through the inline SetState.
 // Data: the quit-request flag 0x013BAE1C, CMainGameComponent::PMainGameComponent 0x013B86A0 (PTextBank +0x14, PCutSceneMainFont
 //   +0x1614C), CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (SubtitleRenderer +0x18).
-// Shape: SetState (0x005E9B20) is defined in this TU, as in retail's, and expands at the tail (quit -> LeaveGame, state 5 ->
-//   GamePlayed, state 47 -> LeaveGame, else the previous / current state stores), as in the landed FrameUpdate 0x005EB9E0.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CTCTAVERNGAME
-#define FABLE_RETAIL_CPLAYERGUI
-#define FABLE_RETAIL_CSUBTITLERENDERER
-#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
-#define FABLE_RETAIL_CGAMECOMPONENT
-#define FABLE_RETAIL_CMAINGAMECOMPONENT
-#define FABLE_RETAIL_CMAINGAMECOMPONENT_CUTSCENEFONT
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
-#define FABLE_RETAIL_NGAMETEXT_GROUPENTRY
-#define FABLE_RETAIL_SCOPED_PTR
-#include "engine/CTCTavernGame.h"
-#include "engine/CPlayerGui.h"
-#include "engine/NGameText_CDataBank.h"
-#include "fable_game.h"
-
-// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
-//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
-//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
-#include "engine/ETCInterfaceType.h"
-#include "engine/CTCAIScratchpad.h"
-
-void CTCTavernGame::SetState(ETavernGameStates state)
-{
-    if (CTCAIScratchpad::QuitTavernGame) {
-        CTCAIScratchpad::QuitTavernGame = false;
-        state = (ETavernGameStates)47;
-    }
-    if (state == 5)
-        GamePlayed = true;
-    else if (state == 47) {
-        LeaveGame();
-        return;
-    }
-    PreviousTavernGameState = TavernGameState;
-    TavernGameState = state;
-}
-
-void CTCTavernGame::SetStateAfterInstructions(unsigned long instructions, CWideString okText, ETavernGameStates state)
-{
-    if (CTCAIScratchpad::QuitTavernGame) {
-        CTCAIScratchpad::QuitTavernGame = false;
-        LeaveGame();
-        return;
-    }
-    {
-        CCharString sound("TAVERN_GAME_OBJECT_SELECTION_CHANGE");
-        PlaySoundW(sound);
-    }
-    static CWideString no_text_entry(L"Missing text entry");
-    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
-    CIVCountedPointer<const NGameText::CGroupEntry> group = bank.GetPGroupEntry(instructions, true);
-    if (!group.IsNull()) {
-        const CArray<long>& entries = group->Entries;
-        for (const long* it = entries.begin(); it != entries.end(); ++it) {
-            CIVCountedPointer<const NGameText::CTextEntry> entry = bank.GetPTextEntry(*it, true);
-            CPlayerGui::Get().GetSubtitleRenderer().SetText(CMainGameComponent::Get()->PeekCutSceneMainFont(), entry->GetText(), L"",
-                                                            okText, L"", 10, 0.0f, false, true);
-        }
-    }
-    SetState(state);
-}
+// Shape: SetState (0x005E9B20) stands in the same file, as in retail's, and expands at the tail (quit -> LeaveGame, state 5 -> GamePlayed, state 47 -> LeaveGame, else the
+//   previous / current state stores).
+// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order. Included
+//   below with no code of its own; that file also defines the function-local static no_text_entry and its exit destructor 0x01229150.
+#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"

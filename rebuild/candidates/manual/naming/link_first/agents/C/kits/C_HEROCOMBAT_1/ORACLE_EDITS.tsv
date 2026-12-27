@@ -1,0 +1,9 @@
+address	field	old	new
+00450ebb	name	ListNode_AllocateNode_Variant_B	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, long>>::_Rb_tree_base
+00450f08	name	ListNode_AllocateNode_Variant_C	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, float>>::_Rb_tree_base
+00451739	name	ListNode_Init_B	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long>>, std::less<EHeroTrainableStatType>>::_Rb_tree
+0045177a	name	ListNode_Init_C	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float>>, std::less<EHeroTrainableStatType>>::_Rb_tree
+0045324f	name	std::map<T_0045324f>::map	std::map<EHeroTrainableStatType, long>::map
+0045326d	name	std::map<T_0045326d>::map	std::map<EHeroTrainableStatType, float>::map
+0045368c	name	_unattributed::CStringOwner_0045368c	CHeroAbilityStatWeight::CHeroAbilityStatWeight
+00453698	name	_unattributed::CStringOwner_00453698	CHeroAbilityStatPackage::CHeroAbilityStatPackage

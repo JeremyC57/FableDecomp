@@ -1,0 +1,2 @@
+start	length	name	evidence
+00af1550	94	NParticleEngine::CParticleEmitterInfo::BeginLoading	C_PSCTAB_1: inside the manifest gap after 0x00AF1480 (204 bytes); int3 padding before and after; the last instruction jumps to CEmitterData::BeginLoading 0x00AF1360

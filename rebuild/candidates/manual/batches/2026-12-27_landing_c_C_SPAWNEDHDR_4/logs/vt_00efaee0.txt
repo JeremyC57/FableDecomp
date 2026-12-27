@@ -1,0 +1,4 @@
+00efaee0.obj ??_7?$CSpawnedFunc@VCbandit_level_cutsceneScript@NScript@@@@6B@ retail 012f69fc slots 7 OK notes 0
+  BOUND 012f69fc from the landed bindings; stored by the instruction at 00efa491
+  0 OK 00efaee0 ??_E?$CSpawnedFunc@VCbandit_level_cutsceneScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

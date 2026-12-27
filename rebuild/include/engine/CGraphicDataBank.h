@@ -16,6 +16,9 @@
 #if defined(FABLE_RETAIL_CGRAPHICINFO_CONSTRUCT) || defined(FABLE_RETAIL_CGRAPHICINFOFRAME_FREE) || defined(FABLE_RETAIL_CGRAPHICINFO_SPRITE)
 #include "engine/CPixelFormat.h"
 #endif
+#ifdef FABLE_RETAIL_CGRAPHICDATABANK_STATEBLOCK
+#include "engine/CGraphicBankStateBlock.h"
+#endif
 class CGraphicInfo;class CGraphicInfoFrame;class CGraphicFrame;class CVolumeTexture;class CTextureManager;
 #ifdef FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME
 class CManagedTexture;
@@ -47,7 +50,11 @@ public:
     void ChangeScene();
     const CTextureManager& PeekTextureManager() const;
     CTextureManager& GetTextureManager();
+#ifdef FABLE_RETAIL_CGRAPHICDATABANK_GETPTEXTUREMANAGER_INLINE
+    CCountedPointer<CTextureManager> GetPTextureManager() { return TextureManager; }   // opt-in (row 0x00B2C4E0): expanded in Fable.exe
+#else
     CCountedPointer<CTextureManager> GetPTextureManager();
+#endif
     void SetTextureManager(const CCountedPointer<CTextureManager>&);
 #ifdef FABLE_RETAIL_CGRAPHICDATABANK_DELAYS_PASS23
     // Original public const scalar getters; native00b4a7xx reads268/26c.
@@ -100,13 +107,17 @@ private:
     CArray<CGraphicInfo> GraphicList;
     CArray<CGraphicInfoFrame> GraphicFrameBuffer;
     bool Initialised;
+#ifdef FABLE_RETAIL_CGRAPHICDATABANK_STATEBLOCK
+    CGraphicBankStateBlock StateBlock;   // opt-in (rows 0x009FEA20, 0x009FEBC0): the member as in Ego_r.pdb and FableWin.pdb; PixelFormats below too
+#else
     unsigned char StateBlock[100]; // CGraphicBankStateBlock
+#endif
     long TextureSizeWarningMaxWidth,TextureSizeWarningMaxHeight;
     unsigned long UnloadFrameDelay,ReduceSizeFrameDelay,TexturePointersValidForFrames;
     long MinAvailablePreloadMemory,AvailableMemory;
     bool FreezeGraphics;
     CCountedPointer<CTextureManager> TextureManager;
-#ifdef FABLE_RETAIL_CGRAPHICDATABANK_LOADGRAPHICFRAME
+#if defined(FABLE_RETAIL_CGRAPHICDATABANK_LOADGRAPHICFRAME) || defined(FABLE_RETAIL_CGRAPHICDATABANK_STATEBLOCK)
     CPixelFormat PixelFormats[11];  // +0x288 (chunk 2004: typed, same 44 bytes; LoadGraphicFrame copies PixelFormats[type], 0x009FED57)
 #else
     unsigned char PixelFormats[44]; // CPixelFormat[11]

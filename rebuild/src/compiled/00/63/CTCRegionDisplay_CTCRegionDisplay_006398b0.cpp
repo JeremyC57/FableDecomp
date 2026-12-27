@@ -1,45 +1,16 @@
-// CTCRegionDisplay::CTCRegionDisplay(CThing& thing) -- CTCBase(thing), own vtable, two empty area-name strings, counters/alpha/time zeroed, time-out and update-while-paused on, info display off, then join the global update list
-// Leaf: ??0CTCRegionDisplay
-// Naming (NF455, r454b): the constructor takes `CThing&`, ??0CTCRegionDisplay@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCRegionDisplay@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
-//   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
-//   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006398B0, length 72 bytes.
-// Callees: CTCBase::CTCBase(CThing*) @ 0x00686800, CWideString::CWideString() @ 0x0099AED0 (twice), CTCBase::AddToGlobalTCs()
-// @ 0x00686ED0. Vtable 0x0125A0EC = CTCRegionDisplay (rtti-vtables.tsv).
-// Layout = Ego_r.pdb CTCRegionDisplay (0x28): CurrentAreaName +0x0c, CurrentAreaNameExtra +0x10 (CWideString, one pointer each),
-// FrameNameChanged +0x14, CurrentAlpha +0x18, LastAlpha +0x1c, DisplayTime +0x20, TimeOut +0x24, InfoDisplay +0x25,
-// UpdateWhilePaused +0x26.
-class CThing;
-
-class CTCBase { public:                                      // engine/CTCBase.h layout (0xc bytes)
-    virtual void v00();
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    CTCBase(CThing& thing);                           // 0x00686800
-public:
-    void AddToGlobalTCs();   // 0x00686ED0
-};
-
-class CWideString { public:
-    void* m_pData;
-    CWideString();                                          // 0x0099AED0
-};
-
-class CTCRegionDisplay : public CTCBase { public:                   // vtable 0x0125A0EC
-    CWideString CurrentAreaName;                            // +0x0c
-    CWideString CurrentAreaNameExtra;                       // +0x10
-    long        FrameNameChanged;                           // +0x14
-    long        CurrentAlpha;                               // +0x18
-    long        LastAlpha;                                  // +0x1c
-    float       DisplayTime;                                // +0x20
-    bool        TimeOut;                                    // +0x24
-    bool        InfoDisplay;                                // +0x25
-    bool        UpdateWhilePaused;                          // +0x26
-    virtual void v00();
-    CTCRegionDisplay(CThing& thing);
-};
+// CTCRegionDisplay::CTCRegionDisplay(CThing&) and ~CTCRegionDisplay() -- enters and leaves the list of components with a global update
+// Leaf: ??0CTCRegionDisplay@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006398B0 (constructor), 0x00639900 (destructor) and 0x0063A230 (deleting destructor, slot 0 of the class table 0x0125A0EC,
+// with the destructor expanded; RTTI: CTCRegionDisplay : CTCBase). The rows of the other two addresses include this file.
+// Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Callees: CTCBase::CTCBase 0x00686800, CTCBase::AddToGlobalTCs 0x00686ED0, CTCBase::RemoveFromGlobalTCs 0x00686DF0,
+// ~CTCBase 0x00686830, CWideString::CWideString 0x0099AED0, ~CWideString 0x0099B510.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
+#define FABLE_RETAIL_CTCREGIONDISPLAY
+#define FABLE_RETAIL_CTCREGIONDISPLAY_VTABLE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCRegionDisplay.h"
 
 CTCRegionDisplay::CTCRegionDisplay(CThing& thing)
     : CTCBase(thing)
@@ -52,4 +23,9 @@ CTCRegionDisplay::CTCRegionDisplay(CThing& thing)
     , UpdateWhilePaused(true)
 {
     AddToGlobalTCs();
+}
+
+CTCRegionDisplay::~CTCRegionDisplay()
+{
+    RemoveFromGlobalTCs();
 }

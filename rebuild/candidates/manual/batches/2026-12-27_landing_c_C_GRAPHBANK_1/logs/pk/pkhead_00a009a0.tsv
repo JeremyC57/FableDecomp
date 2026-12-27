@@ -1,0 +1,5 @@
+# leaf ??_GCGraphicInfoFrame@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@SSharedBlock@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CSharedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CGraphicInfoFrame@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	51	-	n	n	?DestroyGraphicInfoFrame@@YAXPAVCGraphicInfoFrame@@@Z

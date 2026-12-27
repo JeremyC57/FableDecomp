@@ -1,0 +1,6 @@
+??C?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEPAVCDrawQuestInfo@NPlayerGui@@XZ
+??C?$CCountedPointer@VCStatBase@NPlayerGui@@@@QBEPAVCStatBase@NPlayerGui@@XZ
+??D?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBEABVCPlayerGuiDef@@XZ
+?Get@?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBEPBVCPlayerGuiDef@@XZ
+?GetPlayerGuiDef@?A0xaa35b810@@YAABVCPlayerGuiDef@@AAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+?IsNull@?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBE_NXZ

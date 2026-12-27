@@ -15,6 +15,11 @@ public:long GetEmitterTemplateHandleFromName(const CCharString&)const;
  // QAEPAVCParticleEmitter@2@J_N@Z (retail 0x00AE89E0; the const overload QBEPBV..@J_N@Z also exists). Declaration only.
  CParticleEmitter* GetEmitterTemplate(long handle,bool start);   // 0x00AE89E0
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE_CONST
+ // Opt-in (account C, 2026-12-27, row 0x00AE8A80): the const overload, Ego_r.pdb / FableWin.pdb ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@
+ // QBEPBVCParticleEmitter@2@J_N@Z; in FableWin.pdb it follows the other overload and precedes CreateEmitterTemplate, as in Fable.exe. Declaration only.
+ const CParticleEmitter* GetEmitterTemplate(long handle,bool start) const;   // 0x00AE8A80
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_DTOR_DECL
  // NFB7 opt-in (row 0x00AECB80): Ego_r.pdb 0x00AB08C0 / FableWin.pdb 0x02EF8EB0 ??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ, out of line
  // in retail (callers: ??_G 0x00AECC10 and CCountedPointer<CParticleEmitterDatabase>::DeleteData 0x00AECCA0). Declaration only.

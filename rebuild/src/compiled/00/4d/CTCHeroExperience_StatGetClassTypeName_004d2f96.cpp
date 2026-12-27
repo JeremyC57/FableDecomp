@@ -1,41 +1,20 @@
-// CTCHeroExperience::StatGetClassTypeName() -- static: the class-type name "CTCHeroExperience" as a CCharString
+// CTCHeroExperience::StatGetClassTypeName() -- the name "CTCHeroExperience"
 // Leaf: ?StatGetClassTypeName@CTCHeroExperience@@SI?AVCCharString@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004D2F96: push esi; push -1; push "CTCHeroExperience"; mov esi, ecx; call
-//   CCharString::CCharString(const char*, long) 0x0099EBF0; mov eax, esi; pop esi; ret -- a static __fastcall
-//   returning CCharString by value (hidden result in ecx).
-// Identity (namepass 2026-10-26): literal 0x123a460 = "CTCHeroExperience" = the class name; PDB name set ?StatGetClassTypeName@CTCHeroExperience@@SI?AVCCharString@@XZ.
-// Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
-//   FableCharStringResult_004d2f96::build).
-// Literal (NF411, 2026-11-25): HEAD cast the retail address (const char*)0x0123A460 (no relocation, grade baked_string); it is now the
-//   string literal, spelled from retail's bytes at 0x0123A460 (.rdata, NUL-terminated, the class name).
-// Form (NF408, 2026-11-25; NF407's mechanical re-form): the static is defined in the class body, so it is a pick-any COMDAT, and a
-//   scaffolding helper takes its address so this object emits it (the nf86 / nf88 form, landing nf387 ruling; the nf406_b2 0x004D31C0
-//   form). The landed binder CTCBase::RegisterTCs 0x004EE23F defines the same static in the class body (TC_REGISTRATION_INTERFACE,
-//   pick-any), and retail's own definition is an in-class inline (RegisterTCs expands it at its first 41 registrations and calls the
-//   out-of-line copy after that). The previous out-of-line (NoDuplicates) definition clashed with the binder's pick-any copy at link
-//   (LNK4006, landing nf382 ruling).
-#define CTCHeroExperience CTCHeroExperienceLayout
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D2F96, 19 bytes, __fastcall, plain `ret`.
+// Name: FableWin.pdb and Ego_d.pdb.
+// Calls: CCharString(const char*, long) 0x0099EBF0.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_CLASSTYPENAME
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCHeroExperience.h"
-#undef CTCHeroExperience
-
-class CCharString
-{
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-
-class CTCHeroExperience : public CTCHeroExperienceLayout
-{
-public:
-    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCHeroExperience", -1); }
-};
 
 namespace {
-// Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a
-// pick-any COMDAT (retail 0x004D2F96 is that out-of-line copy). Internal to this TU; never called.
-CCharString (__fastcall* ReferenceStatGetClassTypeName())()
+// Fidelity: scaffolding, not retail: the function stands in the class; taking its address makes the compiler write it out here, as a copy that the linker may pick. Never called.
+CCharString (FABLE_FASTCALL* ReferenceStatGetClassTypeName())()
 {
     return &CTCHeroExperience::StatGetClassTypeName;
 }

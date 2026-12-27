@@ -1,0 +1,17 @@
+old_symbol	target
+?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z	006e2550
+?GetEmitterTemplate_00ae8a80@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@JJ@Z	00ae8a80
+?SetDefault@CRightHandedSet@@QAEXXZ	00af07a0
+?CParticleEmitter_scalar_deleting_destructor@@YIPAXPAUCParticleEmitter@@HI@Z	00af10c0
+?GetDataFormatVersion@CParticleDataBank@@QAEHXZ	00af11e0
+?IsDiskFile@CParticleDataBank@@QAE_NHH@Z	00af11f0
+?Hook@T@@QAEXHHHHHH@Z	00af1200
+?GetEmitterInfo@CParticleDataBank@@QAEPAUCCategory@@J@Z	00af1280
+?NotifyBankSize@CParticleDataBank@@QAEXKPAX@Z	00af16e0
+?CopyBackward_ParticleEmitterInfo_00af1b30@@YIPAUCParticleEmitterInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00af1b30
+?Copy_ParticleEmitterInfo_00af1ce0@@YIPAVCParticleEmitterInfo@NParticleEngine@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	00af1ce0
+?CParticleDataBank_scalar_deleting_destructor@@YIPAXPAUCParticleDataBank@@HI@Z	00af21e0
+?CParticle_scalar_deleting_destructor@@YIPAXPAVCParticle@NParticleEngine@@HI@Z	00af7b40
+?CPSCRenderSprite_scalar_deleting_destructor@@YIPAXPAUCPSCRenderSprite@@HI@Z	00afe5a0
+?ScalarDeletingDestructor@CPSCRenderMesh@@QAEPAXI@Z	00b05ad0
+?CPSCSingleSprite_scalar_deleting_destructor@@YIPAXPAUCPSCSingleSprite@@HI@Z	00b0a140

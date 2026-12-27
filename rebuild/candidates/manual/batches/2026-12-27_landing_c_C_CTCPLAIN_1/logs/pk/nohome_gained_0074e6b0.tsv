@@ -1,0 +1,11 @@
+??$_Destroy@PAU?$pair@JVCCharString@@@std@@@std@@YIXPAU?$pair@JVCCharString@@@0@0@Z
+??$_Destroy@U?$pair@JVCCharString@@@std@@@std@@YIXPAU?$pair@JVCCharString@@@0@@Z
+??$__destroy@PAU?$pair@JVCCharString@@@std@@U12@@std@@YIXPAU?$pair@JVCCharString@@@0@00@Z
+??0?$allocator@U?$pair@JVCCharString@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$pair@JVCCharString@@@std@@@std@@QAE@XZ
+??0?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JVCCharString@@@std@@@1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@JVCCharString@@@std@@U12@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@JVCCharString@@@std@@@std@@QAE@XZ
+??1?$pair@JVCCharString@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@JVCCharString@@@std@@@std@@QAEXPAU?$pair@JVCCharString@@@2@I@Z

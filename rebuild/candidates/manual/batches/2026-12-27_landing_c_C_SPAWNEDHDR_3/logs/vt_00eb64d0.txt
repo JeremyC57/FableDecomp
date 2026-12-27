@@ -1,0 +1,4 @@
+00eb64d0.obj ??_7?$CSpawnedFunc@VCV_MurderTwistFinalScript@NScript@@@@6B@ retail 012ef98c slots 7 OK notes 0
+  BOUND 012ef98c from the landed bindings; stored by the instruction at 00eae9c1
+  0 OK 00eb64d0 ??_E?$CSpawnedFunc@VCV_MurderTwistFinalScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

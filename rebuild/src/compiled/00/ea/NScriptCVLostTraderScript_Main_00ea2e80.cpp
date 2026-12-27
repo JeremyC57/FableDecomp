@@ -4,6 +4,7 @@
 // Annotation: Newest Owner conditional header-helper preference; ordinary1-15 retained, original keyword unproven.
 #define FABLE_RETAIL_CENTITYSCRIPTBINDING_FORCEINLINE_CTOR
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT

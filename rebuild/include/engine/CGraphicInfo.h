@@ -56,6 +56,9 @@ class CManagedTexture;class CTexture;
 #endif
 class CGraphicInfo {
 public:
+#ifdef FABLE_RETAIL_CGRAPHICINFO_DTOR
+    ~CGraphicInfo() { Bank = 0; Frames = 0; }   // opt-in (rows 0x009FEA20, 0x009FEBC0): both PDBs, written by hand; expanded in Fable.exe
+#endif
     const CGraphicInfoFrame* PeekInfoFrame(unsigned long index) const {return Frames+index;}
 #if defined(FABLE_RETAIL_CGRAPHICINFO_DEFAULT_CTOR) && defined(FABLE_RETAIL_CGRAPHICINFO_CONSTRUCT)
     // NF205 opt-in (q11816, row 0x00A01650 CArray<CGraphicInfo>::push_back()): Ego_r.pdb / FableWin.pdb ??0CGraphicInfo@@QAE@XZ (inline in

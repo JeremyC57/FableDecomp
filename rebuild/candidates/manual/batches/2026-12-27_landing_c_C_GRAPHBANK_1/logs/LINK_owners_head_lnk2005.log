@@ -1,0 +1,16 @@
+009fece0.obj : error LNK2005: "private: void __thiscall CGraphicDataBank::CloseGraphics(void)" (?CloseGraphics@CGraphicDataBank@@AAEXXZ) already defined in 009feb80.obj
+009fece0.obj : error LNK2005: "public: virtual void __thiscall CGraphicDataBank::Close(void)" (?Close@CGraphicDataBank@@UAEXXZ) already defined in 009feb80.obj
+00a013d0.obj : error LNK2005: "public: virtual __thiscall CGraphicDataBank::~CGraphicDataBank(void)" (??1CGraphicDataBank@@UAE@XZ) already defined in 009febc0.obj
+00a016f0.obj : error LNK2005: "public: __thiscall CGraphicInfoFrame::CGraphicInfoFrame(void)" (??0CGraphicInfoFrame@@QAE@XZ) already defined in 009fdb80.obj
+00a2d650.obj : error LNK2005: "public: __thiscall CMeshBankStateBlock::CLODStateBlock::CLODStateBlock(void)" (??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ) already defined in 00a2cfa0.obj
+00a2d770.obj : error LNK2005: "public: __thiscall CMeshBankStateBlock::CLODStateBlock::CLODStateBlock(void)" (??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ) already defined in 00a2cfa0.obj
+00a2d770.obj : error LNK2005: "public: __thiscall CMeshBankStateBlock::CMeshBankStateBlock(void)" (??0CMeshBankStateBlock@@QAE@XZ) already defined in 00a2d650.obj
+00a2e370.obj : error LNK2005: "public: virtual __thiscall CMeshDataBank::~CMeshDataBank(void)" (??1CMeshDataBank@@UAE@XZ) already defined in 00a27350.obj
+00a6a360.obj : error LNK2005: "public: __thiscall CPreallocTexturePool::CPreallocTexturePool(void)" (??0CPreallocTexturePool@@QAE@XZ) already defined in 00a6a330.obj
+00a6a440.obj : error LNK2005: "public: void __thiscall CTextureManager::Uninitialise(void)" (?Uninitialise@CTextureManager@@QAEXXZ) already defined in 00a696d0.obj
+00a6a540.obj : error LNK2005: "public: __thiscall CManagedTextureData::CManagedTextureData(void)" (??0CManagedTextureData@@QAE@XZ) already defined in 00a69980.obj
+00a6b590.obj : error LNK2005: "public: __thiscall CManagedTextureData::CManagedTextureData(void)" (??0CManagedTextureData@@QAE@XZ) already defined in 00a69980.obj
+00a6b5b0.obj : error LNK2005: "public: __thiscall CManagedTextureData::CManagedTextureData(void)" (??0CManagedTextureData@@QAE@XZ) already defined in 00a69980.obj
+00a6bfc0.obj : error LNK2005: "public: __thiscall CPreallocTexturePool::CPreallocTexturePool(void)" (??0CPreallocTexturePool@@QAE@XZ) already defined in 00a6a330.obj
+00a6c000.obj : error LNK2005: "public: void __thiscall CTextureManager::Uninitialise(void)" (?Uninitialise@CTextureManager@@QAEXXZ) already defined in 00a696d0.obj
+00a6c000.obj : error LNK2005: "public: virtual __thiscall CTextureManager::~CTextureManager(void)" (??1CTextureManager@@UAE@XZ) already defined in 00a6a440.obj

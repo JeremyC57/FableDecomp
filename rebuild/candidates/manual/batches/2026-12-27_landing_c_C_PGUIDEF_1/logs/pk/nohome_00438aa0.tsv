@@ -1,0 +1,9 @@
+??0CScreenMessage@NPlayerGui@@QAE@ABV01@@Z
+??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+??1CScreenMessage@NPlayerGui@@QAE@XZ
+??D?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBEABVCPlayerGuiDef@@XZ
+?Get@?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBEPBVCPlayerGuiDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPlayerGuiDef@?A0xec01cf2b@@YAABVCPlayerGuiDef@@AAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+?IsNull@?$CDefPointer@$$CBVCPlayerGuiDef@@@@QBE_NXZ
+?push_back@CScreenMessageList@@QAEXABVCScreenMessage@NPlayerGui@@@Z

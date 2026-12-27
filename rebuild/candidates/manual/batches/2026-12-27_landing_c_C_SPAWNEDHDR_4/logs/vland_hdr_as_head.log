@@ -1,0 +1,272 @@
+addr       parity           behav  name
+00ee56d0   WARN SHARED_HEADER_AVAILABLE CV_TourGuideScript (engine/CV_TourGuideScript.h)
+00ee56d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ee82b0   WARN SHARED_HEADER_AVAILABLE CCS_OakValeRevisitedScript (engine/CCS_OakValeRevisitedScript.h)
+00ee82b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ee94d0   WARN SHARED_HEADER_AVAILABLE CExpression_FishScript (engine/CExpression_FishScript.h)
+00ee94d0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ee94d0   RELOCATION_MATCH PASS   RegisterMain
+00eed200   WARN SHARED_HEADER_AVAILABLE CalextestScript (engine/CalextestScript.h)
+00eed200   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eee760   WARN SHARED_HEADER_AVAILABLE CEmptyScript (engine/CEmptyScript.h)
+00eee760   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eee760   RELOCATION_MATCH PASS   RegisterMain
+00eee9d0   WARN SHARED_HEADER_AVAILABLE CTestTheInventoryScript (engine/CTestTheInventoryScript.h)
+00eee9d0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eee9d0   RELOCATION_MATCH PASS   RegisterMain
+00eeec00   WARN SHARED_HEADER_AVAILABLE CTestTheInventoryScript (engine/CTestTheInventoryScript.h)
+00eeec00   RELOCATION_MATCH PASS   TestForLampOn
+00eef520   WARN SHARED_HEADER_AVAILABLE CTestQuestCard1Script (engine/CTestQuestCard1Script.h)
+00eef520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eef7a0   WARN SHARED_HEADER_AVAILABLE CTestQuestCard3Script (engine/CTestQuestCard3Script.h)
+00eef7a0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eef7a0   RELOCATION_MATCH PASS   RegisterMain
+00eef9a0   WARN SHARED_HEADER_AVAILABLE CTestNewNav1Script (engine/CTestNewNav1Script.h)
+00eef9a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eefbc0   WARN SHARED_HEADER_AVAILABLE CTestNewNav3Script (engine/CTestNewNav3Script.h)
+00eefbc0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eefbc0   RELOCATION_MATCH PASS   RegisterMain
+00eefdc0   WARN SHARED_HEADER_AVAILABLE CTestNewNav4Script (engine/CTestNewNav4Script.h)
+00eefdc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeffd0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00eeffd0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eeffd0   RELOCATION_MATCH PASS   RegisterMain
+00ef91c0   WARN SHARED_HEADER_AVAILABLE Cjoss_test_scriptsScript (engine/Cjoss_test_scriptsScript.h)
+00ef91c0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ef91c0   RELOCATION_MATCH PASS   RegisterMain
+00efa370   WARN SHARED_HEADER_AVAILABLE Cguy_scriptScript (engine/Cguy_scriptScript.h)
+00efa370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efaff0   WARN SHARED_HEADER_AVAILABLE CDanyalTestScriptsScript (engine/CDanyalTestScriptsScript.h)
+00efaff0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efaff0   RELOCATION_MATCH PASS   RegisterMain
+00efb5c0   WARN SHARED_HEADER_AVAILABLE CProximityPodiumTestScript (engine/CProximityPodiumTestScript.h)
+00efb5c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efbc00   WARN SHARED_HEADER_AVAILABLE CGuildSealTriggerTestScript (engine/CGuildSealTriggerTestScript.h)
+00efbc00   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efbc00   RELOCATION_MATCH PASS   RegisterMain
+00efc260   WARN SHARED_HEADER_AVAILABLE CHeroTurningDebuggerScript (engine/CHeroTurningDebuggerScript.h)
+00efc260   RELOCATION_MATCH PASS   Main
+00efdbf0   WARN SHARED_HEADER_AVAILABLE CMarkTestScriptsScript (engine/CMarkTestScriptsScript.h)
+00efdbf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eff090   WARN SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (engine/CTonyTestScriptsScript.h)
+00eff090   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eff090   RELOCATION_MATCH PASS   RegisterMain
+00eff8a0   WARN SHARED_HEADER_AVAILABLE CShowTargetedThingHealthScript (engine/CShowTargetedThingHealthScript.h)
+00eff8a0   RELOCATION_MATCH PASS   Main
+00f012b0   WARN SHARED_HEADER_AVAILABLE COracleMinigameTestScript (engine/COracleMinigameTestScript.h)
+00f012b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f017f0   WARN SHARED_HEADER_AVAILABLE CQ_CinemaTestScript (engine/CQ_CinemaTestScript.h)
+00f017f0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00f017f0   RELOCATION_MATCH PASS   RegisterMain
+00f024c0   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f024c0   RELOCATION_MATCH PASS   Main
+00f0f680   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00f0f680   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00f0f680   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f0f680   RELOCATION_MATCH PASS   ProcessInitialSpyExtraction
+
+WINS: 26
+  00ee56d0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_TourGuideScript>::??_G?$CSpawnedFunc@VCV_TourGuideScript@NScript@@@@UAEPAXI@Z
+  00ee82b0 RELOCATION_MATCH CSpawnedFunc<NScript::CCS_OakValeRevisitedScript>::??_G?$CSpawnedFunc@VCCS_OakValeRevisitedScript@NScript@@@@UAEPAXI@Z
+  00ee94d0 RELOCATION_MATCH NScript::CExpression_FishScript::?RegisterMain@CExpression_FishScript@NScript@@UAEXXZ
+  00eed200 RELOCATION_MATCH CSpawnedFunc<NScript::CalextestScript>::??_G?$CSpawnedFunc@VCalextestScript@NScript@@@@UAEPAXI@Z
+  00eee760 RELOCATION_MATCH NScript::CEmptyScript::?RegisterMain@CEmptyScript@NScript@@UAEXXZ
+  00eee9d0 RELOCATION_MATCH NScript::CTestTheInventoryScript::?RegisterMain@CTestTheInventoryScript@NScript@@UAEXXZ
+  00eeec00 RELOCATION_MATCH NScript::CTestTheInventoryScript::?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ
+  00eef520 RELOCATION_MATCH CSpawnedFunc<NScript::CTestQuestCard1Script>::??_G?$CSpawnedFunc@VCTestQuestCard1Script@NScript@@@@UAEPAXI@Z
+  00eef7a0 RELOCATION_MATCH NScript::CTestQuestCard3Script::?RegisterMain@CTestQuestCard3Script@NScript@@UAEXXZ
+  00eef9a0 RELOCATION_MATCH CSpawnedFunc<NScript::CTestNewNav1Script>::??_G?$CSpawnedFunc@VCTestNewNav1Script@NScript@@@@UAEPAXI@Z
+  00eefbc0 RELOCATION_MATCH NScript::CTestNewNav3Script::?RegisterMain@CTestNewNav3Script@NScript@@UAEXXZ
+  00eefdc0 RELOCATION_MATCH CSpawnedFunc<NScript::CTestNewNav4Script>::??_G?$CSpawnedFunc@VCTestNewNav4Script@NScript@@@@UAEPAXI@Z
+  00eeffd0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::?RegisterMain@CPersonalScript_EmptyScript@NScript@@UAEXXZ
+  00ef91c0 RELOCATION_MATCH NScript::Cjoss_test_scriptsScript::?RegisterMain@Cjoss_test_scriptsScript@NScript@@UAEXXZ
+  00efa370 RELOCATION_MATCH CSpawnedFunc<NScript::Cguy_scriptScript>::??_G?$CSpawnedFunc@VCguy_scriptScript@NScript@@@@UAEPAXI@Z
+  00efaff0 RELOCATION_MATCH NScript::CDanyalTestScriptsScript::?RegisterMain@CDanyalTestScriptsScript@NScript@@UAEXXZ
+  00efb5c0 RELOCATION_MATCH CSpawnedFunc<NScript::CProximityPodiumTestScript>::??_G?$CSpawnedFunc@VCProximityPodiumTestScript@NScript@@@@UAEPAXI@Z
+  00efbc00 RELOCATION_MATCH NScript::CGuildSealTriggerTestScript::?RegisterMain@CGuildSealTriggerTestScript@NScript@@UAEXXZ
+  00efc260 RELOCATION_MATCH NScript::CHeroTurningDebuggerScript::?Main@CHeroTurningDebuggerScript@NScript@@UAEXXZ
+  00efdbf0 RELOCATION_MATCH CSpawnedFunc<NScript::CMarkTestScriptsScript>::??_G?$CSpawnedFunc@VCMarkTestScriptsScript@NScript@@@@UAEPAXI@Z
+  00eff090 RELOCATION_MATCH NScript::CTonyTestScriptsScript::?RegisterMain@CTonyTestScriptsScript@NScript@@UAEXXZ
+  00eff8a0 RELOCATION_MATCH NScript::CShowTargetedThingHealthScript::?Main@CShowTargetedThingHealthScript@NScript@@UAEXXZ
+  00f012b0 RELOCATION_MATCH CSpawnedFunc<NScript::COracleMinigameTestScript>::??_G?$CSpawnedFunc@VCOracleMinigameTestScript@NScript@@@@UAEPAXI@Z
+  00f017f0 RELOCATION_MATCH NScript::CQ_CinemaTestScript::?RegisterMain@CQ_CinemaTestScript@NScript@@UAEXXZ
+  00f024c0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?Main@CQ_AmbushTradersScript@NScript@@UAEXXZ
+  00f0f680 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?ProcessInitialSpyExtraction@CQ_AmbushTradersScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
+addr       parity           behav  name
+00ee6df0   WARN SHARED_HEADER_AVAILABLE CV_TrophyDealerScript (engine/CV_TrophyDealerScript.h)
+00ee6df0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ee6df0   RELOCATION_MATCH PASS   RegisterMain
+00ee9120   WARN SHARED_HEADER_AVAILABLE CGlobal_DebugCycleThroughSpeechScript (engine/CGlobal_DebugCycleThroughSpeechScript.h)
+00ee9120   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ee9120   RELOCATION_MATCH PASS   RegisterMain
+00ee9570   WARN SHARED_HEADER_AVAILABLE CExpression_FishScript (engine/CExpression_FishScript.h)
+00ee9570   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eed2c0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_alextestScript (engine/CPersonalScript_alextestScript.h)
+00eed2c0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eed2c0   RELOCATION_MATCH PASS   RegisterMain
+00eee800   WARN SHARED_HEADER_AVAILABLE CEmptyScript (engine/CEmptyScript.h)
+00eee800   RELOCATION_MATCH PASS   Main
+00eeea70   WARN SHARED_HEADER_AVAILABLE CTestTheInventoryScript (engine/CTestTheInventoryScript.h)
+00eeea70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeed20   WARN SHARED_HEADER_AVAILABLE CTestTheInventoryScript (engine/CTestTheInventoryScript.h)
+00eeed20   RELOCATION_MATCH PASS   TestForLampOff
+00eef610   WARN SHARED_HEADER_AVAILABLE CTestQuestCard2Script (engine/CTestQuestCard2Script.h)
+00eef610   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eef610   RELOCATION_MATCH PASS   RegisterMain
+00eef840   WARN SHARED_HEADER_AVAILABLE CTestQuestCard3Script (engine/CTestQuestCard3Script.h)
+00eef840   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eefa60   WARN SHARED_HEADER_AVAILABLE CTestNewNav2Script (engine/CTestNewNav2Script.h)
+00eefa60   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eefa60   RELOCATION_MATCH PASS   RegisterMain
+00eefc60   WARN SHARED_HEADER_AVAILABLE CTestNewNav3Script (engine/CTestNewNav3Script.h)
+00eefc60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eefe80   WARN SHARED_HEADER_AVAILABLE CTestNewNav5Script (engine/CTestNewNav5Script.h)
+00eefe80   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eefe80   RELOCATION_MATCH PASS   RegisterMain
+00ef0070   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef0070   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef9260   WARN SHARED_HEADER_AVAILABLE Cjoss_test_scriptsScript (engine/Cjoss_test_scriptsScript.h)
+00ef9260   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efa450   WARN SHARED_HEADER_AVAILABLE Cbandit_level_cutsceneScript (engine/Cbandit_level_cutsceneScript.h)
+00efa450   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efa450   RELOCATION_MATCH PASS   RegisterMain
+00efb090   WARN SHARED_HEADER_AVAILABLE CDanyalTestScriptsScript (engine/CDanyalTestScriptsScript.h)
+00efb090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efb6a0   WARN SHARED_HEADER_AVAILABLE CHitSwitchTestScript (engine/CHitSwitchTestScript.h)
+00efb6a0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efb6a0   RELOCATION_MATCH PASS   RegisterMain
+00efc0e0   WARN SHARED_HEADER_AVAILABLE CGuildSealTriggerTestScript (engine/CGuildSealTriggerTestScript.h)
+00efc0e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efc440   WARN SHARED_HEADER_AVAILABLE CHeroTurningDebuggerScript (engine/CHeroTurningDebuggerScript.h)
+00efc440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efe410   WARN SHARED_HEADER_AVAILABLE CBenTestScriptsScript (engine/CBenTestScriptsScript.h)
+00efe410   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efe410   RELOCATION_MATCH PASS   RegisterMain
+00eff720   WARN SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (engine/CTonyTestScriptsScript.h)
+00eff720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00effcb0   WARN SHARED_HEADER_AVAILABLE CShowTargetedThingHealthScript (engine/CShowTargetedThingHealthScript.h)
+00effcb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f013c0   WARN SHARED_HEADER_AVAILABLE CCS_PlayCutsceneScript (engine/CCS_PlayCutsceneScript.h)
+00f013c0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00f013c0   RELOCATION_MATCH PASS   RegisterMain
+00f01890   WARN SHARED_HEADER_AVAILABLE CQ_CinemaTestScript (engine/CQ_CinemaTestScript.h)
+00f01890   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f09c70   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f09c70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 25
+  00ee6df0 RELOCATION_MATCH NScript::CV_TrophyDealerScript::?RegisterMain@CV_TrophyDealerScript@NScript@@UAEXXZ
+  00ee9120 RELOCATION_MATCH NScript::CGlobal_DebugCycleThroughSpeechScript::?RegisterMain@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ
+  00ee9570 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_FishScript>::??_G?$CSpawnedFunc@VCExpression_FishScript@NScript@@@@UAEPAXI@Z
+  00eed2c0 RELOCATION_MATCH NScript::CPersonalScript_alextestScript::?RegisterMain@CPersonalScript_alextestScript@NScript@@UAEXXZ
+  00eee800 RELOCATION_MATCH NScript::CEmptyScript::?Main@CEmptyScript@NScript@@UAEXXZ
+  00eeea70 RELOCATION_MATCH CSpawnedFunc<NScript::CTestTheInventoryScript>::??_G?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@UAEPAXI@Z
+  00eeed20 RELOCATION_MATCH CTestTheInventoryScript::?TestForLampOff@CTestTheInventoryScript@@QAEXXZ
+  00eef610 RELOCATION_MATCH NScript::CTestQuestCard2Script::?RegisterMain@CTestQuestCard2Script@NScript@@UAEXXZ
+  00eef840 RELOCATION_MATCH CSpawnedFunc<NScript::CTestQuestCard3Script>::??_G?$CSpawnedFunc@VCTestQuestCard3Script@NScript@@@@UAEPAXI@Z
+  00eefa60 RELOCATION_MATCH NScript::CTestNewNav2Script::?RegisterMain@CTestNewNav2Script@NScript@@UAEXXZ
+  00eefc60 RELOCATION_MATCH CSpawnedFunc<NScript::CTestNewNav3Script>::??_G?$CSpawnedFunc@VCTestNewNav3Script@NScript@@@@UAEPAXI@Z
+  00eefe80 RELOCATION_MATCH NScript::CTestNewNav5Script::?RegisterMain@CTestNewNav5Script@NScript@@UAEXXZ
+  00ef0070 RELOCATION_MATCH CSpawnedFunc<NScript::CPersonalScript_EmptyScript>::??_G?$CSpawnedFunc@VCPersonalScript_EmptyScript@NScript@@@@UAEPAXI@Z
+  00ef9260 RELOCATION_MATCH CSpawnedFunc<NScript::Cjoss_test_scriptsScript>::??_G?$CSpawnedFunc@VCjoss_test_scriptsScript@NScript@@@@UAEPAXI@Z
+  00efa450 RELOCATION_MATCH NScript::Cbandit_level_cutsceneScript::?RegisterMain@Cbandit_level_cutsceneScript@NScript@@UAEXXZ
+  00efb090 RELOCATION_MATCH CSpawnedFunc<NScript::CDanyalTestScriptsScript>::??_G?$CSpawnedFunc@VCDanyalTestScriptsScript@NScript@@@@UAEPAXI@Z
+  00efb6a0 RELOCATION_MATCH NScript::CHitSwitchTestScript::?RegisterMain@CHitSwitchTestScript@NScript@@UAEXXZ
+  00efc0e0 RELOCATION_MATCH CSpawnedFunc<NScript::CGuildSealTriggerTestScript>::??_G?$CSpawnedFunc@VCGuildSealTriggerTestScript@NScript@@@@UAEPAXI@Z
+  00efc440 RELOCATION_MATCH CSpawnedFunc<NScript::CHeroTurningDebuggerScript>::??_G?$CSpawnedFunc@VCHeroTurningDebuggerScript@NScript@@@@UAEPAXI@Z
+  00efe410 RELOCATION_MATCH NScript::CBenTestScriptsScript::?RegisterMain@CBenTestScriptsScript@NScript@@UAEXXZ
+  00eff720 RELOCATION_MATCH CSpawnedFunc<NScript::CTonyTestScriptsScript>::??_G?$CSpawnedFunc@VCTonyTestScriptsScript@NScript@@@@UAEPAXI@Z
+  00effcb0 RELOCATION_MATCH CSpawnedFunc<NScript::CShowTargetedThingHealthScript>::??_G?$CSpawnedFunc@VCShowTargetedThingHealthScript@NScript@@@@UAEPAXI@Z
+  00f013c0 RELOCATION_MATCH NScript::CCS_PlayCutsceneScript::?RegisterMain@CCS_PlayCutsceneScript@NScript@@UAEXXZ
+  00f01890 RELOCATION_MATCH CSpawnedFunc<NScript::CQ_CinemaTestScript>::??_G?$CSpawnedFunc@VCQ_CinemaTestScript@NScript@@@@UAEPAXI@Z
+  00f09c70 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_AmbushTradersScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+addr       parity           behav  name
+00ee8210   WARN SHARED_HEADER_AVAILABLE CCS_OakValeRevisitedScript (engine/CCS_OakValeRevisitedScript.h)
+00ee8210   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ee8210   RELOCATION_MATCH PASS   RegisterMain
+00ee91c0   WARN SHARED_HEADER_AVAILABLE CGlobal_DebugCycleThroughSpeechScript (engine/CGlobal_DebugCycleThroughSpeechScript.h)
+00ee91c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eed160   WARN SHARED_HEADER_AVAILABLE CalextestScript (engine/CalextestScript.h)
+00eed160   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eed160   RELOCATION_MATCH PASS   RegisterMain
+00eedba0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_alextestScript (engine/CPersonalScript_alextestScript.h)
+00eedba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eee920   WARN SHARED_HEADER_AVAILABLE CEmptyScript (engine/CEmptyScript.h)
+00eee920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeea90   WARN SHARED_HEADER_AVAILABLE CTestTheInventoryScript (engine/CTestTheInventoryScript.h)
+00eeea90   RELOCATION_MATCH PASS   Main
+00eeeed0   WARN SHARED_HEADER_AVAILABLE CTestQuestCard1Script (engine/CTestQuestCard1Script.h)
+00eeeed0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eeeed0   RELOCATION_MATCH PASS   RegisterMain
+00eef6b0   WARN SHARED_HEADER_AVAILABLE CTestQuestCard2Script (engine/CTestQuestCard2Script.h)
+00eef6b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eef900   WARN SHARED_HEADER_AVAILABLE CTestNewNav1Script (engine/CTestNewNav1Script.h)
+00eef900   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eef900   RELOCATION_MATCH PASS   RegisterMain
+00eefb00   WARN SHARED_HEADER_AVAILABLE CTestNewNav2Script (engine/CTestNewNav2Script.h)
+00eefb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eefd20   WARN SHARED_HEADER_AVAILABLE CTestNewNav4Script (engine/CTestNewNav4Script.h)
+00eefd20   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eefd20   RELOCATION_MATCH PASS   RegisterMain
+00eeff20   WARN SHARED_HEADER_AVAILABLE CTestNewNav5Script (engine/CTestNewNav5Script.h)
+00eeff20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef8d00   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef8d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef9f70   WARN SHARED_HEADER_AVAILABLE Cguy_scriptScript (engine/Cguy_scriptScript.h)
+00ef9f70   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ef9f70   RELOCATION_MATCH PASS   RegisterMain
+00efaee0   WARN SHARED_HEADER_AVAILABLE Cbandit_level_cutsceneScript (engine/Cbandit_level_cutsceneScript.h)
+00efaee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efb140   WARN SHARED_HEADER_AVAILABLE CProximityPodiumTestScript (engine/CProximityPodiumTestScript.h)
+00efb140   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efb140   RELOCATION_MATCH PASS   RegisterMain
+00efbb20   WARN SHARED_HEADER_AVAILABLE CHitSwitchTestScript (engine/CHitSwitchTestScript.h)
+00efbb20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efc1c0   WARN SHARED_HEADER_AVAILABLE CHeroTurningDebuggerScript (engine/CHeroTurningDebuggerScript.h)
+00efc1c0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efc1c0   RELOCATION_MATCH PASS   RegisterMain
+00efc960   WARN SHARED_HEADER_AVAILABLE CMarkTestScriptsScript (engine/CMarkTestScriptsScript.h)
+00efc960   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efc960   RELOCATION_MATCH PASS   RegisterMain
+00efefb0   WARN SHARED_HEADER_AVAILABLE CBenTestScriptsScript (engine/CBenTestScriptsScript.h)
+00efefb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eff800   WARN SHARED_HEADER_AVAILABLE CShowTargetedThingHealthScript (engine/CShowTargetedThingHealthScript.h)
+00eff800   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eff800   RELOCATION_MATCH PASS   RegisterMain
+00effd70   WARN SHARED_HEADER_AVAILABLE COracleMinigameTestScript (engine/COracleMinigameTestScript.h)
+00effd70   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00effd70   RELOCATION_MATCH PASS   RegisterMain
+00f01460   WARN SHARED_HEADER_AVAILABLE CCS_PlayCutsceneScript (engine/CCS_PlayCutsceneScript.h)
+00f01460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f01eb0   WARN SHARED_HEADER_AVAILABLE CQ_CinemaTestScript (engine/CQ_CinemaTestScript.h)
+00f01eb0   RELOCATION_MATCH PASS   DoMission
+00f0b130   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00f0b130   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f0b130   RELOCATION_MATCH PASS   DoQuest
+
+WINS: 25
+  00ee8210 RELOCATION_MATCH NScript::CCS_OakValeRevisitedScript::?RegisterMain@CCS_OakValeRevisitedScript@NScript@@UAEXXZ
+  00ee91c0 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_DebugCycleThroughSpeechScript>::??_G?$CSpawnedFunc@VCGlobal_DebugCycleThroughSpeechScript@NScript@@@@UAEPAXI@Z
+  00eed160 RELOCATION_MATCH NScript::CalextestScript::?RegisterMain@CalextestScript@NScript@@UAEXXZ
+  00eedba0 RELOCATION_MATCH CSpawnedFunc<NScript::CPersonalScript_alextestScript>::??_G?$CSpawnedFunc@VCPersonalScript_alextestScript@NScript@@@@UAEPAXI@Z
+  00eee920 RELOCATION_MATCH CSpawnedFunc<NScript::CEmptyScript>::??_G?$CSpawnedFunc@VCEmptyScript@NScript@@@@UAEPAXI@Z
+  00eeea90 RELOCATION_MATCH NScript::CTestTheInventoryScript::?Main@CTestTheInventoryScript@NScript@@UAEXXZ
+  00eeeed0 RELOCATION_MATCH NScript::CTestQuestCard1Script::?RegisterMain@CTestQuestCard1Script@NScript@@UAEXXZ
+  00eef6b0 RELOCATION_MATCH CSpawnedFunc<NScript::CTestQuestCard2Script>::??_G?$CSpawnedFunc@VCTestQuestCard2Script@NScript@@@@UAEPAXI@Z
+  00eef900 RELOCATION_MATCH NScript::CTestNewNav1Script::?RegisterMain@CTestNewNav1Script@NScript@@UAEXXZ
+  00eefb00 RELOCATION_MATCH CSpawnedFunc<NScript::CTestNewNav2Script>::??_G?$CSpawnedFunc@VCTestNewNav2Script@NScript@@@@UAEPAXI@Z
+  00eefd20 RELOCATION_MATCH NScript::CTestNewNav4Script::?RegisterMain@CTestNewNav4Script@NScript@@UAEXXZ
+  00eeff20 RELOCATION_MATCH CSpawnedFunc<NScript::CTestNewNav5Script>::??_G?$CSpawnedFunc@VCTestNewNav5Script@NScript@@@@UAEPAXI@Z
+  00ef8d00 RELOCATION_MATCH CSpawnedFunc1<NScript::CPersonalScript_EmptyScript,CScriptThing>::??_G?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ef9f70 RELOCATION_MATCH NScript::Cguy_scriptScript::?RegisterMain@Cguy_scriptScript@NScript@@UAEXXZ
+  00efaee0 RELOCATION_MATCH CSpawnedFunc<NScript::Cbandit_level_cutsceneScript>::??_G?$CSpawnedFunc@VCbandit_level_cutsceneScript@NScript@@@@UAEPAXI@Z
+  00efb140 RELOCATION_MATCH NScript::CProximityPodiumTestScript::?RegisterMain@CProximityPodiumTestScript@NScript@@UAEXXZ
+  00efbb20 RELOCATION_MATCH CSpawnedFunc<NScript::CHitSwitchTestScript>::??_G?$CSpawnedFunc@VCHitSwitchTestScript@NScript@@@@UAEPAXI@Z
+  00efc1c0 RELOCATION_MATCH NScript::CHeroTurningDebuggerScript::?RegisterMain@CHeroTurningDebuggerScript@NScript@@UAEXXZ
+  00efc960 RELOCATION_MATCH NScript::CMarkTestScriptsScript::?RegisterMain@CMarkTestScriptsScript@NScript@@UAEXXZ
+  00efefb0 RELOCATION_MATCH CSpawnedFunc<NScript::CBenTestScriptsScript>::??_G?$CSpawnedFunc@VCBenTestScriptsScript@NScript@@@@UAEPAXI@Z
+  00eff800 RELOCATION_MATCH NScript::CShowTargetedThingHealthScript::?RegisterMain@CShowTargetedThingHealthScript@NScript@@UAEXXZ
+  00effd70 RELOCATION_MATCH NScript::COracleMinigameTestScript::?RegisterMain@COracleMinigameTestScript@NScript@@UAEXXZ
+  00f01460 RELOCATION_MATCH CSpawnedFunc<NScript::CCS_PlayCutsceneScript>::??_G?$CSpawnedFunc@VCCS_PlayCutsceneScript@NScript@@@@UAEPAXI@Z
+  00f01eb0 RELOCATION_MATCH NScript::CQ_CinemaTestScript::?DoMission@CQ_CinemaTestScript@NScript@@QAEXXZ
+  00f0b130 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?DoQuest@CQ_AmbushTradersScript@NScript@@QAEXXZ

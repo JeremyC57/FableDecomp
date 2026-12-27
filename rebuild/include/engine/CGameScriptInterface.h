@@ -47,6 +47,12 @@ public:
     CGameScriptInterface(CMainGameComponent&, const CGameDefinitionManager&, CWorld&, CPlayerManager&, CDisplayEngine&); // 0x006E7740
     // Chunk 734 (row 0x004A5A40 CWorld::UpdateFrame): Ego_r.pdb / FableWin.pdb ?WorldUpdate@CGameScriptInterface@@QAEX_N@Z, retail 0x006E75C0.
     void WorldUpdate(bool fullUpdate);                                   // 0x006E75C0
+#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_ENDMOVIE
+    // Opt-in (rows 0x006E7550 and 0x006E7C90): two public members of the class records of
+    // Ego_r.pdb and FableWin.pdb. GetCurrentPlayer has a function symbol in FableWin.pdb and Ego_d.pdb only (inline in the release build). No layout change.
+    void InternalEndMovieSequence();                                     // 0x0089B210
+    long GetCurrentPlayer() const { return CurrentPlayer; }              // expanded at 0x006E7550
+#endif
 #ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_GETCURRENTSCRIPTID
     // Retail opt-in (chunk 1010b, row 0x0089B5B0 StartScriptingEntity): FableWin.pdb ?GetCurrentScriptID@CGameScriptInterface@@QBEJXZ
     // (debug build only: inline in the release build, no retail out-of-line copy); the body reads CurrentScriptID +0x28

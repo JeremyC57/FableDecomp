@@ -1,0 +1,17 @@
+addr       parity           behav  name
+006d6510   MATCH            PASS   GetStatExperience
+00789c90   RELOCATION_MATCH PASS   IncrementProjectileWeaponMode
+
+WINS: 2
+  006d6510 MATCH CTCHeroExperience::?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
+  00789c90 RELOCATION_MATCH CTCHeroRangedAttacks::?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ
+addr       parity           behav  name
+006d6fa0   MATCH            PASS   GetTrainableStatPossibleLevelUpAmount
+
+WINS: 1
+  006d6fa0 MATCH CTCHeroExperience::?GetTrainableStatPossibleLevelUpAmount@CTCHeroExperience@@QAEJW4EHeroTrainableStatType@@AAM@Z
+addr       parity           behav  name
+00789b00   MATCH            PASS   ResetProjectileTargetingZoomParameter
+
+WINS: 1
+  00789b00 MATCH CTCHeroRangedAttacks::?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ

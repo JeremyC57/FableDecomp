@@ -1,0 +1,7 @@
+selection	2	2	same
+size	87	87	same
+value	0	0	same
+bytes	810e78e13229d253b00e5384983bbc139435857a	810e78e13229d253b00e5384983bbc139435857a	same
+relocs	1	1	same
+  reloc	+a	type 20	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+IDENTICAL

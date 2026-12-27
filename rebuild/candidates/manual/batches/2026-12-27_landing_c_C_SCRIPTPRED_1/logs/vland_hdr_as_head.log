@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00d1e3e0   RELOCATION_MATCH PASS   Main
+00dc7100   RELOCATION_MATCH PASS   Main
+00dfb320   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictGoodScript (engine/CQ_TraderConflictGoodScript.h)
+00dfb320   RELOCATION_MATCH PASS   Main
+00e16c40   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e16c40   RELOCATION_MATCH PASS   Main
+00ef5c00   RELOCATION_MATCH PASS   CPredicate_And
+
+WINS: 5
+  00d1e3e0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CGuardHoldingBandit::?Main@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00dc7100 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CStartGravekeeperCutsceneMarker::?Main@CStartGravekeeperCutsceneMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+  00dfb320 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::CTC_BanditGuard::?Main@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+  00e16c40 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Villager::?Main@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+  00ef5c00 RELOCATION_MATCH NScript::CPredicate_And<CIsThingAlive,CIsThingAlive>::??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+addr       parity           behav  name
+00d68810   RELOCATION_MATCH PASS   Main
+00dc72a0   RELOCATION_MATCH PASS   Main
+00e0cff0   RELOCATION_MATCH PASS   Main
+00e86e60   RELOCATION_MATCH PASS   FisticuffsChallenge
+00ef5cb0   RELOCATION_MATCH PASS   Main
+
+WINS: 5
+  00d68810 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::CWillWhisper::?Main@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@EAEXXZ
+  00dc72a0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CUndeadSpawnCutscene::?Main@CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+  00e0cff0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::?Main@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e86e60 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::?FisticuffsChallenge@CV_FisticuffsClubScript@NScript@@QAEXXZ
+  00ef5cb0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CLookAtMe1::?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00da9c70   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da9c70   RELOCATION_MATCH PASS   Main
+00df4610   WARN SHARED_HEADER_AVAILABLE CQ_TentacleKrakenBossFightScript (engine/CQ_TentacleKrakenBossFightScript.h)
+00df4610   RELOCATION_MATCH PASS   Main
+00e16a80   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e16a80   RELOCATION_MATCH PASS   Main
+00ef5b80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef6ec0   WARN STANDIN_LEAF ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>::`scalar deleting destructor'; names another function)
+00ef6ec0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00da9c70 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionWarningGuard::?Main@CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00df4610 RELOCATION_MATCH NScript::CQ_TentacleKrakenBossFightScript::CKrakenMinion::?Main@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ
+  00e16a80 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_ScaredVillager::?Main@CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+  00ef5b80 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive >, CIsThingAlive >::??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z
+  00ef6ec0 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >::??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z

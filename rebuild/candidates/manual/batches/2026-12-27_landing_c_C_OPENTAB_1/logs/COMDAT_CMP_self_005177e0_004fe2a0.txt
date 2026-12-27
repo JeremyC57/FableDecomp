@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	aef867ea97a949899c1fecc06e2ce07f4d8601da	aef867ea97a949899c1fecc06e2ce07f4d8601da	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+c	type 6	??_7CMemoryFile@@6B@
+  reloc	+20	type 20	??0CWideString@@QAE@XZ
+IDENTICAL

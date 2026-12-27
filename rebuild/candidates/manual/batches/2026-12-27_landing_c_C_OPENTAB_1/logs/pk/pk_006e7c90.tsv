@@ -1,0 +1,7 @@
+# leaf ??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentPlayer@CGameScriptInterface@@QBEJXZ
+EQ	EQ	006e7ab0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e7b80	b,c	pickany	66	66	n	n	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+EQ	EQ	006e7550	a,b,c	strong	111	111	y	y	??1CScriptGameResourceObjectMovie@@UAE@XZ

@@ -1,0 +1,122 @@
+addr       parity           behav  name
+004d37c6   RELOCATION_MATCH PASS   Alloc
+004e48a7   RELOCATION_MATCH PASS   CTCSearchableContainer
+0074e240   RELOCATION_MATCH PASS   OnSerialise
+0074fe30   WARN STANDIN_LEAF ??_GCTCContainerRewardHero@@UAEPAXI@Z (catalog CTCContainerRewardHero::`scalar_deleting_destructor'; names another function)
+0074fe30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007508d0   RELOCATION_MATCH PASS   CTCChest
+00750cd0   RELOCATION_MATCH PASS   ~CTCExplodingObject
+00757680   RELOCATION_MATCH PASS   ~CTCWound
+00778ae0   RELOCATION_MATCH PASS   CTCFamilyMember
+0077c920   RELOCATION_MATCH PASS   CTCHighlightItem
+007934d0   WARN STANDIN_LEAF ??_GCTCDivineWrath@@UAEPAXI@Z (catalog CTCDivineWrath::`scalar_deleting_destructor'; names another function)
+007934d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0079c570   WARN STANDIN_LEAF ??_GCTCSummonableCreature@@UAEPAXI@Z (catalog CTCSummonableCreature::`scalar_deleting_destructor'; names another function)
+0079c570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007a5460   RELOCATION_MATCH PASS   ~CTCForcePushPower
+007b0150   RELOCATION_MATCH PASS   CTCFishingSpot
+007b6610   RELOCATION_MATCH PASS   CTCCrateStack
+007c30e0   RELOCATION_MATCH PASS   CTCDrainLife
+00812370   RELOCATION_MATCH PASS   OnSerialise
+00758b00   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 17
+  004d37c6 RELOCATION_MATCH CTCContainerRewardHero::?Alloc@CTCContainerRewardHero@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e48a7 RELOCATION_MATCH CTCSearchableContainer::??0CTCSearchableContainer@@QAE@AAVCThing@@@Z
+  0074e240 RELOCATION_MATCH CTCContainerRewardHero::?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z
+  0074fe30 RELOCATION_MATCH CTCContainerRewardHero::??_GCTCContainerRewardHero@@UAEPAXI@Z
+  007508d0 RELOCATION_MATCH CTCChest::??0CTCChest@@QAE@AAVCThing@@@Z
+  00750cd0 RELOCATION_MATCH CTCExplodingObject::??1CTCExplodingObject@@UAE@XZ
+  00757680 RELOCATION_MATCH CTCWound::??1CTCWound@@UAE@XZ
+  00778ae0 RELOCATION_MATCH CTCFamilyMember::??0CTCFamilyMember@@QAE@AAVCThing@@@Z
+  0077c920 RELOCATION_MATCH CTCHighlightItem::??0CTCHighlightItem@@QAE@AAVCThing@@@Z
+  007934d0 RELOCATION_MATCH CTCDivineWrath::??_GCTCDivineWrath@@UAEPAXI@Z
+  0079c570 RELOCATION_MATCH CTCSummonableCreature::??_GCTCSummonableCreature@@UAEPAXI@Z
+  007a5460 RELOCATION_MATCH CTCForcePushPower::??1CTCForcePushPower@@UAE@XZ
+  007b0150 RELOCATION_MATCH CTCFishingSpot::??0CTCFishingSpot@@QAE@AAVCThing@@@Z
+  007b6610 RELOCATION_MATCH CTCCrateStack::??0CTCCrateStack@@QAE@AAVCThing@@@Z
+  007c30e0 RELOCATION_MATCH CTCDrainLife::??0CTCDrainLife@@QAE@AAVCThing@@@Z
+  00812370 RELOCATION_MATCH CTCSearchableContainer::?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z
+  00758b00 RELOCATION_MATCH std::_List_base<CTCWound::CWound>::??1?$_List_base@VCWound@CTCWound@@V?$allocator@VCWound@CTCWound@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+004d3e13   RELOCATION_MATCH PASS   Alloc
+004e48c3   MATCH            PASS   GetInterfaceType
+0074e6b0   RELOCATION_MATCH PASS   CTCContainerRewardHero
+00750010   RELOCATION_MATCH PASS   OnSerialise
+00750980   WARN STANDIN_LEAF ??_GCTCChest@@UAEPAXI@Z (catalog CTCChest::`scalar_deleting_destructor'; names another function)
+00750980   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007512a0   WARN STANDIN_LEAF ??_GCTCExplodingObject@@UAEPAXI@Z (catalog CTCExplodingObject::`scalar_deleting_destructor'; names another function)
+007512a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00759550   WARN STANDIN_LEAF ??_GCTCWound@@UAEPAXI@Z (catalog CTCWound::`scalar_deleting_destructor'; names another function)
+00759550   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00778d00   WARN STANDIN_LEAF ??_GCTCFamilyMember@@UAEPAXI@Z (catalog CTCFamilyMember::`scalar_deleting_destructor'; names another function)
+00778d00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0077d140   WARN STANDIN_LEAF ??_GCTCHighlightItem@@UAEPAXI@Z (catalog CTCHighlightItem::`scalar_deleting_destructor'; names another function)
+0077d140   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0079c200   RELOCATION_MATCH PASS   ~CTCSummonableCreature
+0079e990   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCThing@@@2@@Z -> 0079eec0 labelled '_unattributed::FreeTree_CTreeOwner_0079eec0'
+0079e990   RELOCATION_MATCH PASS   ~CTCPhysicalShieldSpell
+007a54a0   RELOCATION_MATCH PASS   CTCForcePushPower
+007b0300   RELOCATION_MATCH PASS   ~CTCFishingSpot
+007b6c90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007dfb20   RELOCATION_MATCH PASS   CTCFish
+008ec850   RELOCATION_MATCH PASS   CTCDegradableBase
+0077cd30   RELOCATION_MATCH PASS   ~CTCHighlightItem
+
+WINS: 17
+  004d3e13 RELOCATION_MATCH CTCWeaponTrail::?Alloc@CTCWeaponTrail@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e48c3 MATCH CTCContainer::?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ
+  0074e6b0 RELOCATION_MATCH CTCContainerRewardHero::??0CTCContainerRewardHero@@QAE@AAVCThing@@@Z
+  00750010 RELOCATION_MATCH CTCChest::?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z
+  00750980 RELOCATION_MATCH CTCChest::??_GCTCChest@@UAEPAXI@Z
+  007512a0 RELOCATION_MATCH CTCExplodingObject::??_GCTCExplodingObject@@UAEPAXI@Z
+  00759550 RELOCATION_MATCH CTCWound::??_GCTCWound@@UAEPAXI@Z
+  00778d00 RELOCATION_MATCH CTCFamilyMember::??_GCTCFamilyMember@@UAEPAXI@Z
+  0077d140 RELOCATION_MATCH CTCHighlightItem::??_GCTCHighlightItem@@UAEPAXI@Z
+  0079c200 RELOCATION_MATCH CTCSummonableCreature::??1CTCSummonableCreature@@UAE@XZ
+  0079e990 RELOCATION_MATCH CTCPhysicalShieldSpell::??1CTCPhysicalShieldSpell@@UAE@XZ
+  007a54a0 RELOCATION_MATCH CTCForcePushPower::??0CTCForcePushPower@@QAE@AAVCThing@@@Z
+  007b0300 RELOCATION_MATCH CTCFishingSpot::??1CTCFishingSpot@@UAE@XZ
+  007b6c90 RELOCATION_MATCH CTCCrateStack::??_GCTCCrateStack@@UAEPAXI@Z
+  007dfb20 RELOCATION_MATCH CTCFish::??0CTCFish@@QAE@AAVCThing@@@Z
+  008ec850 RELOCATION_MATCH CTCDegradableBase::??0CTCDegradableBase@@IAE@AAVCThing@@@Z
+  0077cd30 RELOCATION_MATCH CTCHighlightItem::??1CTCHighlightItem@@UAE@XZ
+addr       parity           behav  name
+004e3c6e   RELOCATION_MATCH PASS   ~CTCContainer
+00732780   RELOCATION_MATCH PASS   CTCClock
+0074fde0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00750850   RELOCATION_MATCH PASS   ~CTCChest
+00750be0   RELOCATION_MATCH PASS   CTCExplodingObject
+007573c0   RELOCATION_MATCH PASS   Kill
+0076e620   RELOCATION_MATCH PASS   CTCWeaponTrail
+00778d20   RELOCATION_MATCH PASS   ~CTCFamilyMember
+0078f5a0   RELOCATION_MATCH PASS   ~CTCDivineWrath
+0079c240   RELOCATION_MATCH PASS   CTCSummonableCreature
+0079f510   WARN STANDIN_LEAF ??_GCTCPhysicalShieldSpell@@UAEPAXI@Z (catalog CTCPhysicalShieldSpell::`scalar_deleting_destructor'; names another function)
+0079f510   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007a62d0   WARN STANDIN_LEAF ??_GCTCForcePushPower@@UAEPAXI@Z (catalog CTCForcePushPower::`scalar_deleting_destructor'; names another function)
+007a62d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007b06c0   WARN STANDIN_LEAF ??_GCTCFishingSpot@@UAEPAXI@Z (catalog CTCFishingSpot::`scalar_deleting_destructor'; names another function)
+007b06c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007bb800   RELOCATION_MATCH PASS   CTCDrunkenness
+007e5970   RELOCATION_MATCH PASS   CTCLifeTimer
+004e48da   WARN STANDIN_LEAF ??_GCTCSearchableContainer@@UAEPAXI@Z (catalog CTCSearchableContainer::`scalar_deleting_destructor'; names another function)
+004e48da   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 16
+  004e3c6e RELOCATION_MATCH CTCContainer::??1CTCContainer@@UAE@XZ
+  00732780 RELOCATION_MATCH CTCClock::??0CTCClock@@QAE@AAVCThing@@@Z
+  0074fde0 RELOCATION_MATCH CTCContainer::??_GCTCContainer@@UAEPAXI@Z
+  00750850 RELOCATION_MATCH CTCChest::??1CTCChest@@UAE@XZ
+  00750be0 RELOCATION_MATCH CTCExplodingObject::??0CTCExplodingObject@@QAE@AAVCThing@@@Z
+  007573c0 RELOCATION_MATCH CTCWound::CWound::?Kill@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@@Z
+  0076e620 RELOCATION_MATCH CTCWeaponTrail::??0CTCWeaponTrail@@AAE@AAVCThing@@@Z
+  00778d20 RELOCATION_MATCH CTCFamilyMember::??1CTCFamilyMember@@UAE@XZ
+  0078f5a0 RELOCATION_MATCH CTCDivineWrath::??1CTCDivineWrath@@UAE@XZ
+  0079c240 RELOCATION_MATCH CTCSummonableCreature::??0CTCSummonableCreature@@QAE@AAVCThing@@@Z
+  0079f510 RELOCATION_MATCH CTCPhysicalShieldSpell::??_GCTCPhysicalShieldSpell@@UAEPAXI@Z
+  007a62d0 RELOCATION_MATCH CTCForcePushPower::??_GCTCForcePushPower@@UAEPAXI@Z
+  007b06c0 RELOCATION_MATCH CTCFishingSpot::??_GCTCFishingSpot@@UAEPAXI@Z
+  007bb800 RELOCATION_MATCH CTCDrunkenness::??0CTCDrunkenness@@QAE@AAVCThing@@@Z
+  007e5970 RELOCATION_MATCH CTCLifeTimer::??0CTCLifeTimer@@QAE@AAVCThing@@@Z
+  004e48da RELOCATION_MATCH CTCSearchableContainer::??_GCTCSearchableContainer@@UAEPAXI@Z

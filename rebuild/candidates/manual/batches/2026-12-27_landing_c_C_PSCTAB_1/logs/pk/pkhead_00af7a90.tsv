@@ -1,0 +1,6 @@
+# leaf ??0CParticle@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CRandomAccelerationScopedPtr@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@CRandomAccelerationScopedPtr@NParticleEngine@@QAEXPAVCRandomAcceleration@2@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLongArrayArray@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CPrimitiveHandleArray@NParticleEngine@@QAE@XZ
+NEQ	NEQ	00af7b40	b,c	pickany	30	28	n	y	??_GCParticle@NParticleEngine@@UAEPAXI@Z

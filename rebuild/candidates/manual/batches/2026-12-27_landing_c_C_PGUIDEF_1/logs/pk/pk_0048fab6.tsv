@@ -1,0 +1,23 @@
+# leaf ?DrawButtonText@CSubtitleRenderer@@AAE_NABVC2DVector@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsCutsceneActionModeEnabled@CSubtitleRenderer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?IsFlagSet@CSubtitleRenderer@@QBE_NW4ESubtitleFlag@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsInCutscene@CSubtitleRenderer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DExtentsF@@QAE@ABV0@@Z
+EQ	EQ	00437210	a,b	pickany	76	76	y	y	?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPlayerRespawnDelay@CPlayer@@QBEJXZ
+EQ	EQ	004057a0	a,b	pickany	53	53	y	y	?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEAAVCDrawQuestInfo@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetQuestInfo@CPlayerGui@@QAEAAVCDrawQuestInfo@NPlayerGui@@XZ
+EQ	EQ	0043e4d0	a2,b	pickany	69	69	n	y	?GetVStringWidth@CFontBank@@QBEMABVCWideString@@@Z
+EQ	EQ	0048e062	a,b,c	strong	16	16	y	y	?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

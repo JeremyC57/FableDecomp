@@ -1,0 +1,3 @@
+004fa550.obj ??_7CIDrawWorldMap@@6B@ retail 01244284 slots 12 OK notes 0
+  11 OK 004fa550 ??_ECIDrawWorldMap@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

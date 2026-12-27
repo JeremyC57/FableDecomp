@@ -1,45 +1,31 @@
-// CTCContainerRewardHero::CTCContainerRewardHero(CThing& owner) -- the inlined CTCContainer constructor (CTCBase(owner), an empty ContainerItems vector), Enabled and CreateObjectsThatTimeOut set, then this class's vtable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0074E6B0, length 44 bytes.
-// Leaf: ??0CTCContainerRewardHero
-// Callees: CTCBase::CTCBase(CThing&) @ 0x00686800. Vtable 0x01269424 = CTCContainerRewardHero (rtti-vtables.tsv); the chunk
-// label "CTCActivationTrigger::CTCActivationTrigger" is propagated and rejected. Ego_r.pdb: `??0CTCContainerRewardHero@@QAE
-// @AAVCThing@@@Z`; CTCContainer = CTCBase + vector<pair<long,CCharString>> ContainerItems +0x0c (12 bytes in retail), then
-// CTCContainerRewardHero's bool Enabled +0x18 and bool CreateObjectsThatTimeOut +0x19 (PDB +0x1c/+0x1d).
-// Shape: the intermediate CTCContainer constructor is inline -- its vtable store is dead under the derived one, its vector
-// member's inline constructor zeroes three words; the derived bools are plain initialisers, all ahead of the vtable store.
-class CThing;
+// CTCContainerRewardHero::CTCContainerRewardHero(CThing& thing) -- the container with an empty list of items, the reward enabled and objects that time out
+// Leaf: ??0CTCContainerRewardHero@@QAE@AAVCThing@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0074E6B0, 44 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CTCBase::CTCBase 0x00686800.
+// Class table: 0x01269424.
+// Unit: the file also has 0x0074FDE0, 0x0074FE30, as in Fable.exe.
+// Compiled with /Gr: Fable.exe calls STLport's helpers of the list of items with arguments in ecx and edx (__destroy_aux 0x004DD782, called at 0x004E34C0 and in 0x0074FDE0); STLport gives
+//   these functions no calling convention. The last line makes the template copies of this file size copies, as in Fable.exe.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCONTAINER
+#define FABLE_RETAIL_VT_CTCCONTAINERREWARDHERO
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCContainerRewardHero.h"
 
-class CTCBase { public:                               // engine/CTCBase.h layout, modelled polymorphic
-    virtual void v00();
-    CThing* ParentThing;                       // +0x04
-    bool    ToBeRemoved;                       // +0x08
-    bool    IsInGlobalUpdateTCs;               // +0x09
-    CTCBase(CThing& owner);                    // 0x00686800
-};
+#pragma optimize("s", on)
+namespace {   // Fidelity: scaffolding, not retail: VC7.1 writes the compiler's destructor of CTCContainer 0x004E3C6E where it is used first; here that is for size, as in Fable.exe
+void DestroyContainer(CTCContainer* container) { container->CTCContainer::~CTCContainer(); }
+}
+#pragma optimize("", on)
 
-struct SContainerItem;                         // std::pair<long, CCharString>
+inline CTCContainer::CTCContainer(CThing& thing) : CTCBase(thing) { }
 
-struct CContainerItemVector {                  // retail std::vector (12 bytes)
-    SContainerItem* m_first;
-    SContainerItem* m_last;
-    SContainerItem* m_end;
-    CContainerItemVector() : m_first(0), m_last(0), m_end(0) { }
-};
-
-class CTCContainer : public CTCBase { public:
-    CContainerItemVector ContainerItems;       // +0x0c
-    virtual void v00();
-    CTCContainer(CThing& owner) : CTCBase(owner) { }
-};
-
-class CTCContainerRewardHero : public CTCContainer { public: // vtable 0x01269424
-    bool Enabled;                              // +0x18
-    bool CreateObjectsThatTimeOut;             // +0x19
-    virtual void v00();
-    CTCContainerRewardHero(CThing& owner);
-};
-
-CTCContainerRewardHero::CTCContainerRewardHero(CThing& owner)
-    : CTCContainer(owner), Enabled(true), CreateObjectsThatTimeOut(true)
+CTCContainerRewardHero::CTCContainerRewardHero(CThing& thing)
+    : CTCContainer(thing), Enabled(true), CreateObjectsThatTimeOut(true)
 {
 }
+
+#pragma optimize("s", on)   // the template copies of this file are size copies, as in retail

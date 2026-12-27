@@ -13,6 +13,26 @@ class CCharString;
 class CWideString;
 class CTCRegionDisplay : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCREGIONDISPLAY_VTABLE
+    // Opt-in: the class with its virtual functions and members, table 0x0125A0EC (28 slots; access and order of Ego_r.pdb and FableWin.pdb).
+    CTCRegionDisplay(CThing& thing);                                    // 0x006398B0
+    virtual ETCInterfaceType GetInterfaceType() const;                  // slot 21
+    virtual CCharString GetClassTypeName() const;                       // slot 22
+    virtual ~CTCRegionDisplay();                                        // 0x00639900; slot 0 is the deleting destructor 0x0063A230
+    virtual void GlobalUpdate(bool paused);                             // slot 26
+    virtual bool HasFrameUpdate() const;                                // slot 8
+private:
+    CWideString CurrentAreaName;                                        // +0x0C
+    CWideString CurrentAreaNameExtra;                                   // +0x10
+    long FrameNameChanged;                                              // +0x14
+    long CurrentAlpha;                                                  // +0x18
+    long LastAlpha;                                                     // +0x1C
+    float DisplayTime;                                                  // +0x20
+    bool TimeOut;                                                       // +0x24
+    bool InfoDisplay;                                                   // +0x25
+    bool UpdateWhilePaused;                                             // +0x26
+public:
+#endif
 #if defined(FABLE_RETAIL_CTCREGIONDISPLAY_ISDRAWING_PASS26) && !defined(FABLE_RETAIL_REGION_DRAW_PASS29)
     // Retail opt-in (wfE9, row 0x00648820 NPlayerGui::CDrawMiniMap::Draw): Ego_r.pdb ?IsDrawing@CTCRegionDisplay@@QBE_NXZ, out of line at
     // 0x00639B70 (landed row CTCRegionDisplay_IsDrawing_00639b70.cpp). Declaration only.

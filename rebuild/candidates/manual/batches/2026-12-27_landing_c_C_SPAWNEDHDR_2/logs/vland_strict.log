@@ -1,0 +1,52 @@
+addr       parity           behav  name
+00da0ef0   RELOCATION_MATCH PASS   Main
+00ddae40   RELOCATION_MATCH PASS   Main
+00decab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00df6010   RELOCATION_MATCH PASS   Main
+00e0e8e0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e0e8e0   RELOCATION_MATCH PASS   RegisterMain
+00e1dcd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e32540   WARN RELOC_NAME: ?UpdateGameScore@CV_ArcheryCompetitionScript@NScript@@QAEXXZ -> 00e32fe0 labelled 'NScript::CQ_AwakeningTheOracleScript::CChunkCollectionIndicator::OnPredicateFail'
+00e32540   RELOCATION_MATCH PASS   Main
+
+WINS: 7
+  00da0ef0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::?Main@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
+  00ddae40 RELOCATION_MATCH NScript::CQ_PrisonRaceScript::?Main@CQ_PrisonRaceScript@NScript@@UAEXXZ
+  00decab0 RELOCATION_MATCH CSpawnedFunc<NScript::CQ_SecretPassageScript>::??_G?$CSpawnedFunc@VCQ_SecretPassageScript@NScript@@@@UAEPAXI@Z
+  00df6010 RELOCATION_MATCH NScript::CQ_TraderConflictEvilScript::?Main@CQ_TraderConflictEvilScript@NScript@@UAEXXZ
+  00e0e8e0 RELOCATION_MATCH NScript::CQ_WaspBossScript::?RegisterMain@CQ_WaspBossScript@NScript@@UAEXXZ
+  00e1dcd0 RELOCATION_MATCH CSpawnedFunc<NScript::CQR_EscortTraderScript>::??_G?$CSpawnedFunc@VCQR_EscortTraderScript@NScript@@@@UAEPAXI@Z
+  00e32540 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::?Main@CV_ArcheryCompetitionScript@NScript@@UAEXXZ
+addr       parity           behav  name
+00dabac0   RELOCATION_MATCH PASS   Main
+00de0850   WARN RELOC_NAME: ?WatchForNewRegion@CQ_RansomVictimScript@NScript@@QAEXXZ -> 00de1770 labelled 'CV_ChapelOfEvilScript::EndMission'
+00de0850   RELOCATION_MATCH PASS   Main
+00decad0   RELOCATION_MATCH PASS   Main
+00e00db0   RELOCATION_MATCH PASS   Main
+00e0e980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e1f0c0   RELOCATION_MATCH PASS   DoMission
+
+WINS: 6
+  00dabac0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::?Main@CQ_NewOakValeIntroScript@NScript@@UAEXXZ
+  00de0850 RELOCATION_MATCH NScript::CQ_RansomVictimScript::?Main@CQ_RansomVictimScript@NScript@@UAEXXZ
+  00decad0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::?Main@CQ_SecretPassageScript@NScript@@UAEXXZ
+  00e00db0 RELOCATION_MATCH NScript::CQ_TraderEscortScript::?Main@CQ_TraderEscortScript@NScript@@UAEXXZ
+  00e0e980 RELOCATION_MATCH CSpawnedFunc<NScript::CQ_WaspBossScript>::??_G?$CSpawnedFunc@VCQ_WaspBossScript@NScript@@@@UAEPAXI@Z
+  00e1f0c0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?DoMission@CQR_EscortTraderScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00dc27c0   RELOCATION_MATCH PASS   Main
+00deca10   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00deca10   RELOCATION_MATCH PASS   RegisterMain
+00deff60   RELOCATION_MATCH PASS   DoMission
+00e0de90   RELOCATION_MATCH PASS   OnPredicateFail
+00e1dc30   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e1dc30   RELOCATION_MATCH PASS   RegisterMain
+00e2b090   RELOCATION_MATCH PASS   Main
+
+WINS: 6
+  00dc27c0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::?Main@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEXXZ
+  00deca10 RELOCATION_MATCH NScript::CQ_SecretPassageScript::?RegisterMain@CQ_SecretPassageScript@NScript@@UAEXXZ
+  00deff60 RELOCATION_MATCH NScript::CQ_SecretPassageScript::?DoMission@CQ_SecretPassageScript@NScript@@QAEXXZ
+  00e0de90 RELOCATION_MATCH CUndeadRisingZombieAttacker::?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e1dc30 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?RegisterMain@CQR_EscortTraderScript@NScript@@UAEXXZ
+  00e2b090 RELOCATION_MATCH NScript::CV_AmbushScamScript::?Main@CV_AmbushScamScript@NScript@@UAEXXZ

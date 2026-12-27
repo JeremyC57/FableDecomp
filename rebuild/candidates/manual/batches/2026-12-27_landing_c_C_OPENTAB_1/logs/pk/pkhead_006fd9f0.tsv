@@ -1,0 +1,5 @@
+# leaf ??1CGameCameraBase@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAIGameCameraBase@@UAE@XZ
+EQ	EQ	006971a0	b,c	pickany	31	31	n	y	??_GCAIGameCameraBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+EQ	EQ	006fe780	b,c	pickany	59	59	n	y	??_GCGameCameraBase@@UAEPAXI@Z

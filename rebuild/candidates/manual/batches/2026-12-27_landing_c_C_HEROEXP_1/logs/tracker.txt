@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	006d73d0	agree_unverified	->	agree_pdb	1	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z
+MOVE	006d8b50	agree_unverified	->	agree_pdb	1	?SetExperienceStatus@CTCHeroExperience@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@@Z
+MOVE	007475c0	split_unknown	->	agree_pdb	1	?GetAudibilityMultiplier@CTCStealth@@QBEMXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,103 @@
+addr       parity           behav  name
+0044c45e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00453e6a   RELOCATION_MATCH PASS   CCombatAbilityBlockUnarmedAttackDef
+00453eb4   MATCH            PASS   GetSizeofClass
+004549ce   WARN STANDIN_LEAF ??_GCCombatAbilityBlockDefBase@@UAEPAXI@Z (catalog CCombatAbilityBlockDefBase::`scalar_deleting_destructor'; names another function)
+004549ce   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00454a64   WARN STANDIN_LEAF ??_GCCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z (catalog CCombatAbilityBlockHeavyWeaponAttackDef::`scalar_deleting_destructor'; names another function)
+00454a64   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00458c19   RELOCATION_MATCH PASS   CMeleeCombatAbilityDef
+00458c9d   RELOCATION_MATCH PASS   Transfer
+00459b57   WARN STANDIN_LEAF ??_GCPlayerInventoryDef@@UAEPAXI@Z (catalog CPlayerInventoryDef::`scalar_deleting_destructor'; names another function)
+00459b57   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00461d0d   RELOCATION_MATCH PASS   Copy
+00462451   RELOCATION_MATCH PASS   operator=
+00462654   RELOCATION_MATCH PASS   Alloc
+00462f7d   RELOCATION_MATCH PASS   Alloc
+00737370   RELOCATION_MATCH PASS   CCombatAbilityMeleeAttackData
+00453698   RELOCATION_MATCH PASS   CHeroAbilityStatPackage
+00458d23   WARN STANDIN_LEAF ??_GCMeleeCombatKnockdownEffects@@UAEPAXI@Z (catalog CMeleeCombatKnockdownEffects::`scalar_deleting_destructor'; names another function)
+00458d23   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  0044c45e RELOCATION_MATCH CCombatAbilityData::??_GCCombatAbilityData@@UAEPAXI@Z
+  00453e6a RELOCATION_MATCH CCombatAbilityBlockUnarmedAttackDef::??0CCombatAbilityBlockUnarmedAttackDef@@QAE@XZ
+  00453eb4 MATCH CCombatAbilityBlockHeavyWeaponAttackDef::?GetSizeofClass@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEKXZ
+  004549ce RELOCATION_MATCH CCombatAbilityBlockDefBase::??_GCCombatAbilityBlockDefBase@@UAEPAXI@Z
+  00454a64 RELOCATION_MATCH CCombatAbilityBlockHeavyWeaponAttackDef::??_GCCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z
+  00458c19 RELOCATION_MATCH CMeleeCombatAbilityDef::??0CMeleeCombatAbilityDef@@QAE@XZ
+  00458c9d RELOCATION_MATCH CMeleeCombatKnockdownEffects::?Transfer@CMeleeCombatKnockdownEffects@@UAEXAAVCPersistContext@@@Z
+  00459b57 RELOCATION_MATCH CPlayerInventoryDef::??_GCPlayerInventoryDef@@UAEPAXI@Z
+  00461d0d RELOCATION_MATCH CCombatAbilityBlockHeavyWeaponAttackDef::?Copy@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+  00462451 RELOCATION_MATCH CMeleeCombatAbilityDef::??4CMeleeCombatAbilityDef@@QAEAAV0@ABV0@@Z
+  00462654 RELOCATION_MATCH CMeleeCombatKnockdownEffects::?Alloc@CMeleeCombatKnockdownEffects@@SIPAVCDefClassBase@@XZ
+  00462f7d RELOCATION_MATCH CPlayerInventoryDef::?Alloc@CPlayerInventoryDef@@SIPAVCDefClassBase@@XZ
+  00737370 RELOCATION_MATCH CCombatAbilityMeleeAttackData::??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z
+  00453698 RELOCATION_MATCH CHeroAbilityStatPackage::??0CHeroAbilityStatPackage@@QAE@XZ
+  00458d23 RELOCATION_MATCH CMeleeCombatKnockdownEffects::??_GCMeleeCombatKnockdownEffects@@UAEPAXI@Z
+addr       parity           behav  name
+00453e2d   RELOCATION_MATCH PASS   CCombatAbilityBlockDefBase
+00453e84   RELOCATION_MATCH PASS   CCombatAbilityBlockLightWeaponAttackDef
+00453eb8   RELOCATION_MATCH PASS   CCombatAbilityBlockProjectileWeaponAttackDef
+00454a00   WARN STANDIN_LEAF ??_GCCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z (catalog CCombatAbilityBlockUnarmedAttackDef::`scalar_deleting_destructor'; names another function)
+00454a00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00454a96   WARN STANDIN_LEAF ??_GCCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z (catalog CCombatAbilityBlockProjectileWeaponAttackDef::`scalar_deleting_destructor'; names another function)
+00454a96   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00458c87   RELOCATION_MATCH PASS   CMeleeCombatKnockdownEffects
+00459af3   WARN RELOC_NAME: ??$?0H@?$vector@JV?$allocator@J@std@@@std@@QAE@HHABV?$allocator@J@1@@Z -> 00453659 labelled 'std::vector<long, std::allocator<long>>::vector<long, std::allocator<long>><int>'
+00459af3   RELOCATION_MATCH PASS   CPlayerInventoryDef
+00459b73   RELOCATION_MATCH PASS   ~CPlayerInventoryDef
+00461d2c   RELOCATION_MATCH PASS   Copy
+004625f8   MATCH            PASS   Copy
+00462e28   MATCH            PASS   Copy
+00463bdb   RELOCATION_MATCH PASS   Copy
+00453687   RELOCATION_MATCH PASS   ~CHeroAbilityStatWeight
+004536a4   RELOCATION_MATCH PASS   ~CHeroAbilityStatPackage
+
+WINS: 14
+  00453e2d RELOCATION_MATCH CCombatAbilityBlockDefBase::??0CCombatAbilityBlockDefBase@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+  00453e84 RELOCATION_MATCH CCombatAbilityBlockLightWeaponAttackDef::??0CCombatAbilityBlockLightWeaponAttackDef@@QAE@XZ
+  00453eb8 RELOCATION_MATCH CCombatAbilityBlockProjectileWeaponAttackDef::??0CCombatAbilityBlockProjectileWeaponAttackDef@@QAE@XZ
+  00454a00 RELOCATION_MATCH CCombatAbilityBlockUnarmedAttackDef::??_GCCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z
+  00454a96 RELOCATION_MATCH CCombatAbilityBlockProjectileWeaponAttackDef::??_GCCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z
+  00458c87 RELOCATION_MATCH CMeleeCombatKnockdownEffects::??0CMeleeCombatKnockdownEffects@@QAE@XZ
+  00459af3 RELOCATION_MATCH CPlayerInventoryDef::??0CPlayerInventoryDef@@QAE@XZ
+  00459b73 RELOCATION_MATCH CPlayerInventoryDef::??1CPlayerInventoryDef@@UAE@XZ
+  00461d2c RELOCATION_MATCH CCombatAbilityBlockProjectileWeaponAttackDef::?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+  004625f8 MATCH CMeleeCombatKnockdownEffects::?Copy@CMeleeCombatKnockdownEffects@@UAEXPBVCDefClassBase@@@Z
+  00462e28 MATCH CPlayerInventoryDef::?Copy@CPlayerInventoryDef@@UAEXPBVCDefClassBase@@@Z
+  00463bdb RELOCATION_MATCH CCombatAbilityBlockUnarmedAttackDef::?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z
+  00453687 RELOCATION_MATCH CHeroAbilityStatWeight::??1CHeroAbilityStatWeight@@QAE@XZ
+  004536a4 RELOCATION_MATCH CHeroAbilityStatPackage::??1CHeroAbilityStatPackage@@QAE@XZ
+addr       parity           behav  name
+00453e51   RELOCATION_MATCH PASS   ~CCombatAbilityBlockDefBase
+00453e9e   RELOCATION_MATCH PASS   CCombatAbilityBlockHeavyWeaponAttackDef
+00453ece   MATCH            PASS   GetSizeofClass
+00454a32   WARN STANDIN_LEAF ??_GCCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z (catalog CCombatAbilityBlockLightWeaponAttackDef::`scalar_deleting_destructor'; names another function)
+00454a32   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00458aa7   RELOCATION_MATCH PASS   CHeroCombatDef
+00458c99   MATCH            PASS   GetSizeofClass
+00459b53   MATCH            PASS   GetSizeofClass
+00461b98   RELOCATION_MATCH PASS   Copy
+00461f7c   RELOCATION_MATCH PASS   operator=
+004625fd   RELOCATION_MATCH PASS   operator=
+00462e2d   RELOCATION_MATCH PASS   operator=
+00467553   RELOCATION_MATCH PASS   Transfer
+0045368c   RELOCATION_MATCH PASS   CHeroAbilityStatWeight
+00458b81   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 14
+  00453e51 RELOCATION_MATCH CCombatAbilityBlockDefBase::??1CCombatAbilityBlockDefBase@@UAE@XZ
+  00453e9e RELOCATION_MATCH CCombatAbilityBlockHeavyWeaponAttackDef::??0CCombatAbilityBlockHeavyWeaponAttackDef@@QAE@XZ
+  00453ece MATCH CCombatAbilityBlockProjectileWeaponAttackDef::?GetSizeofClass@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEKXZ
+  00454a32 RELOCATION_MATCH CCombatAbilityBlockLightWeaponAttackDef::??_GCCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z
+  00458aa7 RELOCATION_MATCH CHeroCombatDef::??0CHeroCombatDef@@QAE@XZ
+  00458c99 MATCH CMeleeCombatKnockdownEffects::?GetSizeofClass@CMeleeCombatKnockdownEffects@@UAEKXZ
+  00459b53 MATCH CPlayerInventoryDef::?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ
+  00461b98 RELOCATION_MATCH CCombatAbilityBlockLightWeaponAttackDef::?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+  00461f7c RELOCATION_MATCH CHeroCombatDef::??4CHeroCombatDef@@QAEAAV0@ABV0@@Z
+  004625fd RELOCATION_MATCH CMeleeCombatKnockdownEffects::??4CMeleeCombatKnockdownEffects@@QAEAAV0@ABV0@@Z
+  00462e2d RELOCATION_MATCH CPlayerInventoryDef::??4CPlayerInventoryDef@@QAEAAV0@ABV0@@Z
+  00467553 RELOCATION_MATCH CPlayerInventoryDef::?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z
+  0045368c RELOCATION_MATCH CHeroAbilityStatWeight::??0CHeroAbilityStatWeight@@QAE@XZ
+  00458b81 RELOCATION_MATCH CHeroCombatDef::??_GCHeroCombatDef@@UAEPAXI@Z

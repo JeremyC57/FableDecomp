@@ -100,6 +100,13 @@ public:
     NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo; }
 private:
 #endif
+#if defined(FABLE_RETAIL_CPLAYERGUI_SETDISPLAYBOTTOMHALFGUI) && defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
+public:
+    // Opt-in (kit C_PGUIDEF_1, row 0x00636E90 CPlayer::InitModeViewHero): FableWin.pdb and Ego_d.pdb ?SetDisplayBottomHalfGUI@CPlayerGui@@QAEX_N@Z (public),
+    // inline in retail (the row stores to +0x330 in place). Body only: no layout change.
+    void SetDisplayBottomHalfGUI(bool display) { DisplayBottomHalfGUI = display; }
+private:
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26
 public:
     bool IsOpen() const;
@@ -240,8 +247,9 @@ private: unsigned char _pad_0x04[0x14];                              // +0x04 Wo
     friend class NPlayerGui::CDrawRenown;
     friend class NPlayerGui::CDrawMorality;
 #endif
+private:
+    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C (?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A in Ego_r.pdb / FableWin.pdb)
 public:
-    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C
     ~CPlayerGui();                                                       // 0x0043A570 (virtual through the singleton base)
 private:
 #else
@@ -276,6 +284,16 @@ private:
     unsigned char _pad_0x2bf[0x79];
 public:
     bool IsLiveGUIMode() const { return LiveGuiMode; }
+private:
+#elif defined(FABLE_RETAIL_CPLAYERGUI_SETFORCEALLOWSUBTITLE)
+    // Retail opt-in (account C, 2026-12-27, row 0x005EC0F0): Ego_r.pdb bool ForceAllowSubtitleToRender at +0x2BD (the members list above) and
+    // FableWin.pdb and Ego_d.pdb ?SetForceAllowSubtitleToRender@CPlayerGui@@QAEX_N@Z, inline in retail (`mov byte ptr [edx+2BDh],1` at 0x005EC207).
+    // Same layout as the pad it replaces.
+    unsigned char _pad_0x138[0x185];
+    bool ForceAllowSubtitleToRender;                                     // +0x2bd
+    unsigned char _pad_0x2be[0x7a];
+public:
+    void SetForceAllowSubtitleToRender(bool allow) { ForceAllowSubtitleToRender = allow; }
 private:
 #else
     unsigned char _pad_0x138[0x200];                                     // +0x138 PFont .. DisplayBottomHalfGUI
@@ -390,7 +408,9 @@ public: void AddHitByMelee(CThing&,CThing&,const C3DVector&);
     // (public static __fastcall), out of line in retail at 0x00438570 (no this set up at its callers). Declaration only.
     static const class CPlayerGuiDef& __fastcall PeekGuiDef();
 #if defined(FABLE_RETAIL_PLAYER_GUI_DEF_CACHE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
+private:
     static CDefPointer<const CPlayerGuiDef> PGuiDef;
+public:
 #endif          // 0x00438570
 #endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY

@@ -1,0 +1,5 @@
+address	field	old	new
+00440180	name	_global::UninitializedFillN_CEnginePrimitiveHandle_00440180	std::uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle>
+00447ab0	name	CInputTypeMouseButtonEvent::`scalar deleting destructor'	CInputTypeMouseButtonEvent::`scalar_deleting_destructor'
+0052e360	name	CUIInterface::ScalarDeletingDestructor	NUISystem::CUIInterface::`scalar_deleting_destructor'
+006f1750	name	CCombatSequenceGeneric::`scalar deleting destructor'	CCombatSequenceGeneric::`scalar_deleting_destructor'

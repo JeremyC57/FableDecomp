@@ -1,0 +1,4 @@
+00ecd760.obj ??_7?$CSpawnedFunc@VCV_SickChildScript@NScript@@@@6B@ retail 012f17f0 slots 7 OK notes 0
+  BOUND 012f17f0 from the landed bindings; stored by the instruction at 00ec5481
+  0 OK 00ecd760 ??_E?$CSpawnedFunc@VCV_SickChildScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

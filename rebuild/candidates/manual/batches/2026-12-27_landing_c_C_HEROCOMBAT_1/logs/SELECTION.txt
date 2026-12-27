@@ -1,0 +1,25 @@
+SELECTION_CHANGE 00450ebb NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z
+SELECTION_CHANGE 00450f08 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z
+SELECTION_CHANGE 00451739 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z
+SELECTION_CHANGE 0045177a NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z
+SELECTION_CHANGE 0045324f NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 0045326d NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 0045368c NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CHeroAbilityStatWeight@@QAE@XZ
+SELECTION_CHANGE 00453698 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CHeroAbilityStatPackage@@QAE@XZ
+SELECTION_CHANGE 00453e51 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCombatAbilityBlockDefBase@@UAE@XZ
+SELECTION_CHANGE 004549ce NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAbilityBlockDefBase@@UAEPAXI@Z
+SELECTION_CHANGE 00454a00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z
+SELECTION_CHANGE 00454a32 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z
+SELECTION_CHANGE 00454a64 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z
+SELECTION_CHANGE 00454a96 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z
+SELECTION_CHANGE 00458aa7 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CHeroCombatDef@@QAE@XZ
+SELECTION_CHANGE 00458c19 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMeleeCombatAbilityDef@@QAE@XZ
+SELECTION_CHANGE 00458d23 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMeleeCombatKnockdownEffects@@UAEPAXI@Z
+SELECTION_CHANGE 00459b57 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPlayerInventoryDef@@UAEPAXI@Z
+SELECTION_CHANGE 00461bb7 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CCombatAbilityBlockingData@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 00461f7c NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CHeroCombatDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 00462451 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CMeleeCombatAbilityDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 004625fd NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CMeleeCombatKnockdownEffects@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 00462e2d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CPlayerInventoryDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 00739760 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAbilityBlockingData@@QAE@ABV0@@Z
+SELECTION_CHANGE summary: 52 rows measured, 28 unchanged, 24 changed, 0 not measured

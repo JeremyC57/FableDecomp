@@ -21,6 +21,14 @@ class CTCVillage;
 #endif
 class CTCCrateStack : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCCRATESTACK
+    // Opt-in (row 0x007B6610): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x0126DA14. Declarations only.
+    CTCCrateStack(CThing&);                                              // 0x007B6610
+    virtual void OnInitialActivate();                                    //  6 0x007B6A80
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x007B6C60
+    virtual CCharString GetClassTypeName() const;                        // 22 0x007B6C70
+    // Both PDBs mark the destructor as the compiler's.
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CRATE_STACK; }
 #ifdef FABLE_RETAIL_WAREHOUSE_MOVE_CRATES_PASS29
     void AddCrate(CThing*);

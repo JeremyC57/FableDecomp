@@ -6,6 +6,19 @@
 namespace NUISystem {class CComponent;}
 // Both original complete records; native ctor/dtor/alloc confirm48-byte retail layout.
 class CTCPhotojournalCapture : public CTCBase {
+#ifdef FABLE_RETAIL_CTCPHOTOJOURNALCAPTURE_VTABLE
+    // Opt-in: the class with its virtual functions, table 0x0124C4B4 (29 slots; access and order of Ego_r.pdb and FableWin.pdb).
+public:
+    CTCPhotojournalCapture(CThing& thing);                               // 0x0055D520
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21, 0x0055DE00
+    virtual CCharString GetClassTypeName() const;                        // slot 22, 0x0055DE10
+    virtual ~CTCPhotojournalCapture();                                   // 0x0055D590; slot 0 is the deleting destructor 0x0055DE40
+    virtual void OnCreate();                                             // slot 4, 0x0055CFA0
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // slot 11, 0x0055D5D0
+    virtual void GlobalUpdate(bool paused);                              // slot 26, 0x0055D4D0
+    virtual bool HasGlobalUpdate();                                      // slot 28, 0x0055DE30
+    void TakeQuickScreenshot();                                          // 0x0055D180
+#endif
 #ifdef FABLE_RETAIL_PHOTOJOURNAL_GET_DESCRIPTION
 public:
  static CWideString FABLE_FASTCALL GetDescription(const CWideString& filename);

@@ -41,12 +41,31 @@ class CMeshDataBank;
 class CPlayerManager;
 class CWorld;
 
+#ifdef FABLE_RETAIL_CDISPLAYENGINE_VTABLE
+// Opt-in (rows 0x00434E10, 0x004354C0, 0x00437070, 0x004354A0): base (RTTI), constructor, destructor, the two protected virtual functions, and the members
+// with a constructor or destructor under their types (Ego_r.pdb and FableWin.pdb). Class table 0x01231574.
+#include "engine/CBaseClassNonCopyable.h"
+#include "engine/CCamera.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CLetterBoxModeInfo.h"
+class CDisplayEngineInit;
+#endif
 #pragma pack(push, 1)
 class CDisplayEngine
-#ifdef FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27
+#ifdef FABLE_RETAIL_CDISPLAYENGINE_VTABLE
+    : public CBaseClassNonCopyable
+#elif defined(FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27)
     : public CBaseClass
 #endif
 {
+#ifdef FABLE_RETAIL_CDISPLAYENGINE_VTABLE
+public:
+    CDisplayEngine(const CDisplayEngineInit& init);                      // 0x00434E10
+    virtual ~CDisplayEngine();                                           // 0x004354C0
+protected:
+    virtual bool InitEngine();                                           // slot 1, 0x00435190
+    virtual void UninitEngine();                                         // slot 2, 0x004354A0
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27
 protected:
     // Ego_r and FableWin, matched to CDisplayEngine's retail vtable slot 1.
@@ -246,7 +265,7 @@ protected:
     void RenderHeroDrunkenness(const CInterpolationInfo& info) const;   // 0x00435070
 public:
 #endif
-#ifndef FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27
+#if !defined(FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27) && !defined(FABLE_RETAIL_CDISPLAYENGINE_VTABLE)
     void*                   __vftable;                       // +0x00 vptr, or first dword of a flattened base subobject
 #endif
     unsigned long           EnginePreloadFlags;              // +0x04
@@ -264,11 +283,15 @@ public:
     float                   MainWindow_BRY;                  // +0x28 C2DBoxF::BRY
 #endif
     CIEngine*               Engine3D;                        // +0x2c
+#ifdef FABLE_RETAIL_CDISPLAYENGINE_VTABLE
+    CCamera                 Camera;                          // +0x30
+#else
     unsigned char           Camera[0x38];                    // +0x30 CCamera
+#endif
     long                    Frame;                           // +0x68
     bool                    DrawGame;                        // +0x6c
     unsigned char           _pad_0x6d[0x3];                  // +0x6d
-#ifdef FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY
+#if defined(FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY) || defined(FABLE_RETAIL_CDISPLAYENGINE_VTABLE)
     CLetterBoxModeInfo      LetterBox;                       // +0x70 (typed: Ego_r.pdb CLetterBoxModeInfo, 0x20 bytes)
 #else
     unsigned char           LetterBox[0x20];                 // +0x70 CLetterBoxModeInfo
@@ -282,7 +305,7 @@ public:
     unsigned char           _pad_0xb1[0x3];                  // +0xb1
     float                   GammaRamp;                       // +0xb4
     float                   OldGammaRamp;                    // +0xb8
-#ifdef FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
+#if defined(FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT) || defined(FABLE_RETAIL_CDISPLAYENGINE_VTABLE)
     CFadeInFadeOutBase      ScreenFadeOutInfo;               // +0xbc (typed: Ego_r.pdb CFadeInFadeOutBase, 0x1c bytes)
 #else
     unsigned char           ScreenFadeOutInfo[0x1c];         // +0xbc CFadeInFadeOutBase
@@ -291,7 +314,7 @@ public:
     bool                    DrawMemoryUse;                   // +0xd9
     unsigned char           _pad_0xda[0x2];                  // +0xda
     long                    DrawDebugPage;                   // +0xdc
-#ifdef FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY
+#if defined(FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY) || defined(FABLE_RETAIL_CDISPLAYENGINE_VTABLE)
     CCountedPointer<CDisplayViewManager> PViewManager;       // +0xe0 (typed: Ego_r.pdb CCountedPointer<CDisplayViewManager>)
 #else
     CDisplayViewManager*    PViewManager_Data;               // +0xe0 CCountedPointer<CDisplayViewManager>::Data
@@ -308,7 +331,7 @@ public:
 #pragma pack(pop)
 
 FABLE_STATIC_ASSERT_AT(124, sizeof(CDisplayEngine) == 0x100);
-#ifndef FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27
+#if !defined(FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27) && !defined(FABLE_RETAIL_CDISPLAYENGINE_VTABLE)
 FABLE_STATIC_ASSERT_AT(125, offsetof(CDisplayEngine, __vftable) == 0x0);
 #endif
 FABLE_STATIC_ASSERT_AT(126, offsetof(CDisplayEngine, EnginePreloadFlags) == 0x4);
@@ -341,7 +364,7 @@ FABLE_STATIC_ASSERT_AT(148, offsetof(CDisplayEngine, ScreenFadeOutInfo) == 0xbc)
 FABLE_STATIC_ASSERT_AT(149, offsetof(CDisplayEngine, ScreenFadeOutLocked) == 0xd8);
 FABLE_STATIC_ASSERT_AT(150, offsetof(CDisplayEngine, DrawMemoryUse) == 0xd9);
 FABLE_STATIC_ASSERT_AT(151, offsetof(CDisplayEngine, DrawDebugPage) == 0xdc);
-#ifdef FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY
+#if defined(FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY) || defined(FABLE_RETAIL_CDISPLAYENGINE_VTABLE)
 FABLE_STATIC_ASSERT_AT(219, offsetof(CDisplayEngine, PViewManager) == 0xe0);
 #else
 FABLE_STATIC_ASSERT_AT(152, offsetof(CDisplayEngine, PViewManager_Data) == 0xe0);

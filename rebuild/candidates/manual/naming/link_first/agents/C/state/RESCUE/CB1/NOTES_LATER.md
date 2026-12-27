@@ -34,3 +34,25 @@ C_MAPCTOR_2 (draft of CB4, lanes/CB4/in/C_MAPCTOR_2): 00450ebb 00450f08 00451739
 - Wrong: line 3 of the file of 004e1b46 ("called by CTCDExplosiveTrail"); line 24 of the test of 004e3401 ("called by the list constructor 0x004E1B46 of the row's own object").
 - Rule for READMEs: "its one caller is X" needs the address of the call instruction beside it.
 - 0x00450930: home for a later name kit (11 callers in C_HEROCOMBAT_1 bind another spelling, bytes and references equal).
+
+## 2026-12-27 14:35 survey of CB2's five resting kits (stopped by main: tables first). Material: v12/rst (survey1.py, survey2.py, draft/), v12/un (joined drafts), k/C_QUADRICS_2.patch + spec
+- C_CLOTHSIM_1 (14), C_IPRIM_3 (27), C_BILLBOARD_1 (8): ALL LANDED since, by C_PRIMTAB_2 (015ede468b) and C_PRIMTAB_3 (ee0c17bcb2); HEAD's text is the draft's or better. These 49 rows leave. Nothing to do.
+- C_QUADRICS_2 (20 rows + COptimisedPrimitive.h): nothing landed, all rows unchanged since fbdbb63ea5, patch applies. No class tables. Three =flags lines (00ac7cb0 00ac9a60 /Gr; 00accbf0 without). No MAY line needed. 13 differing copies cured.
+- C_SHAPES_1 (23): 007560c0 007563e0 00756d00 landed (C_LISTBASE_1), 00761f40 is thin on 00762620 now (C_SHAPETAB_1). Open: 006e11f0 00755f40 00760020 00760190 00761200 00762090 00762110 007624e0 00762e10 00763060 007640f0 00764bc0 00789238 0078d250 0082fb90 00854dd0 0096c2e0 00b12ef0 and 007634e0 (needs FABLE_RETAIL_NSHAPE_COPY_PICKANY only) = 19. MAY line of 00789238 is there. CTCShapeManager.h: only the _CTOR block is still needed.
+  To solve: the draft of 007624e0 defines CTrack's constructor 0x00761F40 strongly, as the unit 00762620 does at HEAD: declare it only (Fable.exe calls it at 0x00762516) or join the units. PK_DEBT in 0096c2e0 (CDefPointer<CDefClassBase> dtor + Release): cure not tried yet; they come with engine/CDefClassBase_GetSubDef.h. The README quotes machine bytes of Fable.exe: take them out.
+- Proposed grouping then: one kit of 39 rows (20 + 19).
+
+## 27 Dec: 004f9df8 0067cc50 0067cdd0 (v12/o2/dropped)
+Own bytes EQUAL; unused pick-any copies differ from homes: ??_GCCardPositionsDef v 004ebe96 (vector dtor called there); ??4CDefClassBase v 00431f10, ~vector<EOpinionAttitudeType> v 00472033 (thin rows of 0067c720). Needs decl-only fill/overflow or a rule for unused copies.
+
+00415e50 (o1), 004d6320 (o2/dropped): own bytes EQUAL, but the unit is compiled for size and the function stands at a multiple of 16: section align 16 -> 1, leafeq.py wants rebuild/oracles/size_stretch.tsv (R1d of 26 Dec, not on this branch).
+
+00415e50: when touched again, ReferenceConstructor needs "Fidelity: scaffolding, not retail"; its section must stay at 16 (size_stretch check NO).
+
+00415e50, three forms tried 27 Dec: optimize("s") round the class only (deleting destructor stays speed); from the class to the end (constructor section 1); the same with speed again at the end of the file (constructor section 1).
+
+C_OPENTAB_1 stage: helpers of 004455d0 00447ab0 0048d390 00677520 lack the words "scaffolding, not retail": next kit that edits them.
+
+C_OPENTAB_3 README, name of 0x004AB470 (main 27 Dec): best guess, descriptive line; arguments: one call 0x004DE6D1, member LevitatingItems std::list<CThing*> (Ego_r); list(alloc) 0x004AC030 has the same 32 bytes under its own name with its own callers 0x004A4915 0x004A53F7, the linker keeps one copy of each symbol, so a second function with the same bytes has another name = the base's constructor in STLport 4.6 (another element type is ruled out for that call); CLevitatedItemList 0 hits in Ego_r, FableWin (CB1) and Ego_d (main); say that ED1 planned ??0CLevitatedItemList@@QAE@ABUSAllocator@@@Z (stand-in of 004de6b6) and why not taken.
+- 0x0071AB20 CTCEmoteIcon::DrawEmoteTypeText (draft in v12/o4/src and rows.py, shared headers): all bytes equal except the order of the squared length. Fable.exe adds Z, Y, X; only `X*X+(Y*Y+Z*Z)` gives that. It needs an opt-in for GetSquaredMagnitude in C3DVector.h (many rows: long hdrpre), so it waits for a kit that edits C3DVector.h anyway.
+- 0x00C0F8E0, 0x01211200 (C_BANK_LISTS_1): their tests are still models with classes of their own; write tests that run the row's code (main, 2026-12-27).

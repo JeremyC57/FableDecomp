@@ -1,0 +1,9 @@
+??0?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ
+??1?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAE@XZ
+??1CGraphicInfoFrame@@UAE@XZ
+?Release@CFrameData@CGraphicInfoFrame@@QAEXXZ
+?begin@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEPAVCGraphicInfoFrame@@XZ
+?end@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEPAVCGraphicInfoFrame@@XZ
+?insert@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXPAVCGraphicInfoFrame@@IABV3@@Z
+?resize@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXIABVCGraphicInfoFrame@@@Z
+?size@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QBEIXZ

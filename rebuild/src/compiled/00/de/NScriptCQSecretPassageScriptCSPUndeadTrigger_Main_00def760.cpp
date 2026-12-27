@@ -24,6 +24,7 @@
 // stays out of line; the spawned function is the CUndeadRisingZombieAttacker::OnPredicateFail 0x00E0DE90 new-expression.
 // Naming wave 35: identity Anniversary wave 2026-11-04 (high): vtable 0x012DDF3C slot 1; Anniversary RTTI NScript::CQ_SecretPassageScript::CSP_UndeadTrigger (string-literal match, validated 257/258); PDB name set has the Main member of NScript::CQ_SecretPassageScript::CSP_UndeadTrigger; slot layout from named TLC siblings; function referenced by this vtable only (2026-11-04_anniversary/labels_high.tsv); PDB ?Main@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CSP_UndeadTrigger@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_compiler.h"
 #include <string.h>
 #pragma pack(push, 1)

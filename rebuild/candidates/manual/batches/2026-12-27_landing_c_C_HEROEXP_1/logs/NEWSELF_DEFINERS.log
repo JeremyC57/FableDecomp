@@ -1,0 +1,37 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: 34648 landed candidate objects
+orphan check: preprocessor cache 37038 hits, 270 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34632 hits (2660 of them thin rows read from their unit), 16 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCHeroExperienceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroExperienceDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CHeroStatsDef@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CTCHeroRangedAttacks@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??4CHeroStatsDef@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddSuccessfulStrikeWithHitParams@CTCHeroExperience@@QAEXABVCHitParameters@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCHeroExperience@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCHeroRangedAttacks@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AttemptToLoadRangedWeapon@CTCHeroRangedAttacks@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?EAControlledCreatureSheatheWeapon@CWorld@@QAEXPBVCGameEvent@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetAudibilityMultiplier@CTCStealth@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCategoryTrainableStatIsIn@CTCHeroExperience@@QBE?AW4EHeroExperienceStatCategory@@W4EHeroTrainableStatType@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCHeroExperience@@UBE?AW4ETCInterfaceType@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetInterfaceType@CTCHeroRangedAttacks@@UBE?AW4ETCInterfaceType@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetOnHitSound@CTCHeroExperience@@QBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetParameter@CHeroAbilityStatWeight@@QBEMABVCTCHeroExperience@@@Z: 8 landed objects define or reference it, 8 not cleared
+  ?GetRunningNumHits@CTCHeroExperience@@QBEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetShotAccuracyFraction@CTCHeroRangedAttacks@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z: 15 landed objects define or reference it, 15 not cleared
+  ?GetTrainableStatPossibleLevelUpAmount@CTCHeroExperience@@QAEJW4EHeroTrainableStatType@@AAM@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GiveHeroExperience@CGameScriptInterface@@UBEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?IsThingToKeepStrafing@NInputProcess@@YI_NABVCThingPlayerCreature@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?IsValid@CHeroAbilityStatPackage@@QBE_NABVCTCHeroExperience@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnHit@CThingObject@@MAEXAAVCHitParameters@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SaveInitialValues@CTCQuestCompletionUI@@QAEXABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetExperienceStatus@CTCHeroExperience@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ?StatGetClassTypeName@CTCHeroExperience@@SI?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?StatGetClassTypeName@CTCHeroRangedAttacks@@SI?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CHeroStatsDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z: 3 landed objects define or reference it, 3 not cleared

@@ -14,7 +14,7 @@
 // CSubtitleRenderer, as the landed UpdateRenown 0x00439E00), DrawGui/OldDrawGui/GuiMode/FadeInTimer/ForcedClosed 0x14 below
 // (+0x290/+0x291/+0x294/+0x298/+0x29c: three 12-byte vectors before them), ScriptScreenText +0x324, ScreenMessages +0x328
 // and PHeroInfoScreensManager +0x32c (4-byte STLport lists, as the landed AddScreenMessage 0x00438AA0). The def's screen
-// message line budget +0x904 is named descriptively.
+// message budget +0x904 is MaximumNumberOfScreenMessages (Ego_r.pdb); retail compares the number of lines with it.
 // Shape: STLport list loops over the sentinel's _M_next with an inline erase (next/prev locals, implicit element dtor,
 // free(node)); the player's character is an inline GetPItem accessor on the CPlayer intelligent pointer +0x34.
 #include "fable_compiler.h"
@@ -23,26 +23,15 @@
 #define FABLE_RETAIL_CWIDESTRING
 #include "engine/CThing.h"
 
-class CPlayerGuiDef { public:
-    unsigned char _pad000[0x904];
-    long          MaxScreenMessageLines;                    // +0x904 (descriptive)
-};
-struct CPlayerGuiDefPointer { CPlayerGuiDef* Object; };
-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C
-class CDefinitionManager { public:
-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30
-};
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
-};
-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
-{
-    if (!g_PlayerGuiDef.Object) {
-        CCharString name("PLAYER_GUI_PC", -1);
-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
-    }
-    return g_PlayerGuiDef.Object;
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/CGameDefinitionManager.h"
 class CWorld { public: static long __fastcall GetFrame(); };                              // 0x0049D870
 
 class CBaseObject;
@@ -109,6 +98,9 @@ template <class T> struct CList {                           // STLport list (sen
 #include "engine/CCountedPointer.h"
 
 class CPlayerGui { public:
+private:
+    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
+public:
     void*                                                   __vftable;
     void*                                                   World;                      // +0x04
     CPlayerManager*                                         PlayerManager;              // +0x08
@@ -147,6 +139,16 @@ class CPlayerGui { public:
     private: void UpdateCrime(); public:                                     // 0x004385F0
     void Update(bool paused);
 };
+
+namespace {
+// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
+{
+    if (def.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+    return *def;
+}
+}
 
 void CPlayerGui::Update(bool paused)
 {
@@ -193,7 +195,7 @@ void CPlayerGui::Update(bool paused)
         m.Update();
         if (m.FramesToShowFor > 0) {
             lines += m.LinesInText;
-            if (lines >= GetPlayerGuiDef()->MaxScreenMessageLines)
+            if (lines >= GetPlayerGuiDef(PGuiDef).MaximumNumberOfScreenMessages)
                 break;
             message = message->_M_next;
         } else {

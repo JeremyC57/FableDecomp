@@ -1,0 +1,6 @@
+00e00db0.obj ??_7?$CEntityScriptBinding@VCQ_TraderEscortScript@NScript@@@@6B@ retail 012df40c slots 2 OK notes 0
+  BOUND 012df40c from the landed bindings; stored by the instruction at 00e00dee, 00e00e57, 00e00ebb
+00e00db0.obj ??_7?$CSpawnedFunc@VCQ_TraderEscortScript@NScript@@@@6B@ retail 012df224 slots 7 OK notes 0
+  BOUND 012df224 from the landed bindings; stored by the instruction at 00e00c61, 00e01434, 00e014b2
+  0 OK 00e00cc0 ??_E?$CSpawnedFunc@VCQ_TraderEscortScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

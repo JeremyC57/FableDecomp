@@ -1,0 +1,9 @@
+# leaf ??_GCGameCameraBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAIGameCameraBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAIGameCameraBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC3DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC3DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CGameCameraBase@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?MakeOne_006fe780@@YAPAXXZ

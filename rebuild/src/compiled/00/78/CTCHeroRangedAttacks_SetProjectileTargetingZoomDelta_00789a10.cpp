@@ -1,22 +1,13 @@
-// CTCHeroRangedAttacks::SetProjectileTargetingZoomDelta(float delta) -- nudge the analogue projectile-targeting zoom by half the stick delta and clamp it to [0, 1]
-// Leaf: SetProjectileTargetingZoomDelta
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00789A10, 64 bytes, __fastcall `ret 4`.
-// Identity: Ego_r.pdb `?SetProjectileTargetingZoomDelta@CTCHeroRangedAttacks@@QAEXM@Z` (donor 0x007909F0, between
-//   SetButtonPressure and GetProjectileTargetingZoomParameter -- the retail neighbours 0x007899E0 SetButtonPressure and the
-//   landed ResetProjectileTargetingZoomParameter 0x00789B00 write the same +0x40 float). The catalog's
-//   "ZoomControl_Update" is descriptive.
-// Constants: 0x0122F59C = 0.5f, 0x0122DEDC = 0.0f, 0x0122DED8 = 1.0f.
-// Layout: engine/CTCHeroRangedAttacks.h (Ego_r.pdb): ProjectileWeaponZoomParameter +0x40.
-// Shape: `+=` then `if (< 0) = 0; else if (> 1) = 1;` -- the sum is compared against 0 and stored with `fst` in one go,
-//   the less-than exit pops it and stores the 0.0f immediate, the other path compares the still-loaded sum with 1.0
-//   (`fcomp ; test ah,41h`).
-class CTCHeroRangedAttacks {
-public:
-    unsigned char _pad_0x00[0x40];
-    float         ProjectileWeaponZoomParameter;         // +0x40
-
-    void SetProjectileTargetingZoomDelta(float delta);
-};
+// CTCHeroRangedAttacks::SetProjectileTargetingZoomDelta(float delta) -- moves the zoom by half of delta, within 0 and 1
+// Leaf: ?SetProjectileTargetingZoomDelta@CTCHeroRangedAttacks@@QAEXM@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00789A10, 64 bytes, thiscall, `ret 4`.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_FIRE_RANGED_WEAPON
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCHeroRangedAttacks.h"
 
 void CTCHeroRangedAttacks::SetProjectileTargetingZoomDelta(float delta)
 {

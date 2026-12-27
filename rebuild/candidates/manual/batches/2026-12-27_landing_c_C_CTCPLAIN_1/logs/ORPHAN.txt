@@ -1,0 +1,42 @@
+orphan check: 36 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13706 live self addresses added)
+orphan check: 36 symbols lose their last address
+orphan check: 34546 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _CTCExplodingObject_OnDie _ForwardTarget_00750dd0
+orphan check: preprocessor cache 37082 hits, 206 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34516 hits (2742 of them thin rows read from their unit), 30 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCExplosionDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCContainerRewardHero@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCContainerRewardHero_Calls@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCWeaponTrail@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCWeaponTrail@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CMap_004e34b2@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CWoundList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCContainer@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCChest_dtor@@YIXPAVCTCChest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCChest_scalar_deleting_destructor@@YIPAXPAVCTCChest@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCContainerRewardHero_Alloc@@YIPAVCTCContainerRewardHero@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCContainerRewardHero_dtor@@YIXPAVCTCContainerRewardHero@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCContainerRewardHero_scalar_deleting_destructor@@YIPAXPAVCTCContainerRewardHero@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDivineWrath_dtor@@YIXPAVCTCDivineWrath@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDivineWrath_scalar_deleting_destructor@@YIPAXPAVCTCDivineWrath@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCExplodingObject_dtor@@YIXPAVCTCExplodingObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCExplodingObject_scalar_deleting_destructor@@YIPAXPAVCTCExplodingObject@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFamilyMember_dtor@@YIXPAVCTCFamilyMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFamilyMember_scalar_deleting_destructor@@YIPAXPAVCTCFamilyMember@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSearchableContainer_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSearchableContainer_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWeaponTrail_Alloc@@YIPAVCTCWeaponTrail@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWound_dtor@@YIXPAVCTCWound@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWound_scalar_deleting_destructor@@YIPAXPAVCTCWound@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyMembers@CObject_004e3c6e@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DoHighlightAction@CTCHighlightItem_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCPhysicalShieldSpell@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CThingPointerSet@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCHighlightItem_Methods@@QAEXPAUCMessageBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Persist@CTCChest@@UAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Persist@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCPhysicalShieldSpell@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_00758b00@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _CTCExplodingObject_OnDie: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00750dd0: 0 landed objects define or reference it, 0 not cleared

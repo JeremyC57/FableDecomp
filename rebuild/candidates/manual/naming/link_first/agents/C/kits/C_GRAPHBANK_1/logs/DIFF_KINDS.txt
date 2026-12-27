@@ -1,17 +1,17 @@
-# C_GRAPHBANK_1: every changed line against bc115f6703: 34 source files, 2675 lines. X is the class the row declares.
+# C_GRAPHBANK_1: every changed line against 4b37a93047: 35 source files, 2708 lines. X is the class the row declares.
 # lines	files	pattern
-151	25	- };
+152	26	- };
 103	22	- (empty line)
 69	14	- public:
-62	24	- }
-49	23	- {
+63	25	- }
+50	24	- {
 25	14	+ (empty line)
 17	8	- virtual void v00();
 15	6	+ }
 14	7	+ {
 14	8	- private:
 13	9	- virtual ~X();
-8	8	+ #include "../src/compiled/00/a6/CTextureManager_CTextureManager_00a6a360.cpp"
+9	9	+ #include "../src/compiled/00/a6/CTextureManager_CTextureManager_00a6a360.cpp"
 8	8	- #include "engine/CCountedPointer.h"
 7	7	+ #define FABLE_RETAIL_CARRAY
 7	7	+ #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -288,7 +288,7 @@
 1	1	- virtual void v02();
 1	1	- virtual ~X() {}
 
-# lines that fit no pattern, in full: 1644
+# lines that fit no pattern, in full: 1673
 009fd990	- // CGraphicDataBank::PrepareDataForInclusion (0x009fd990)
 009fd990	- // Leaf: ?CGraphicDataBank_PrepareDataForInclusion@@YIXPAVCGraphicDataBank@@PAXPAVCWorldMap@@JPBUCArrayStr@@JPAUCCountedPtr@@PAVCDataOutputStream@@5@Z
 009fd990	- void __cdecl operator delete(void* block);   // MSVCR71 import thunk 0x00BFE9BC
@@ -1177,6 +1177,34 @@
 00a437b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A437B0, 48 bytes.
 00a437b0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 00a437b0	+ // Unit: include-only row (Option S) of 0x00A42980, whose file writes the class table 0x0129D3A4; the compiler makes this function with it.
+00a696d0	- // CTextureManager::Uninitialise() -- clears the Initialised flag and drops the texture-buffer pointer
+00a696d0	- // Retail: Fable.exe @ 0x00A696D0, 22 bytes. No callees.
+00a696d0	- // Layout: the retail CTextureManager is 0x40 bytes shorter than the PDB header (engine/CTextureManager.h): its
+00a696d0	- // CPreallocTexturePool is 0x54 bytes (FrameEnd @ 0x00A698B0 steps the pool array by 0x54), so FailedAllocations
+00a696d0	- // sits at +0x58c and TextureBuffer at +0x5d0 (header: +0x5cc / +0x610). Modelled locally with the real member names.
+00a696d0	- // Shape: `if (TextureBuffer) TextureBuffer = 0;` -- the shared zero register is compared against the pointer and
+00a696d0	- // stored into both the flag byte and the pointer (`xor eax,eax ; cmp edx,eax ; mov [ecx+4],al ; je ; mov [..],eax`).
+00a696d0	- struct CPreallocTexturePool { unsigned char _body[0x54]; void FrameEnd(); };   // FrameEnd 0x009FC150 (labelled CResourceList::FrameEnd)
+00a696d0	- class CTextureManager { public:
+00a696d0	-     void*                __vftable;                    // +0x00
+00a696d0	-     bool                 Initialised;                  // +0x04
+00a696d0	-     unsigned long        PoolCount;                    // +0x08
+00a696d0	-     unsigned long        PreallocSizes[16];            // +0x0c
+00a696d0	-     CPreallocTexturePool PreallocPools[16];            // +0x4c (retail stride 0x54)
+00a696d0	-     unsigned long        FailedAllocations[16];        // +0x58c
+00a696d0	-     long                 BufferSize;                   // +0x5cc
+00a696d0	-     void*                TextureBuffer;                // +0x5d0
+00a696d0	-     void Uninitialise();
+00a696d0	+ // CTextureManager::Uninitialise() -- drops the pointer to the texture buffer and clears the flag Initialised
+00a696d0	+ // Leaf: ?Uninitialise@CTextureManager@@QAEXXZ
+00a696d0	+ // Flags: /O2 /Oy /W3 /Gr
+00a696d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A696D0, 22 bytes.
+00a696d0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a696d0	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file defines this function; the destructor 0x00A6A440 expands it.
+00a696d0	- void CTextureManager::Uninitialise()
+00a696d0	-     Initialised = false;
+00a696d0	-     if (TextureBuffer)
+00a696d0	-         TextureBuffer = 0;
 00a69980	- // CManagedTextureData::CManagedTextureData() -- the CResource base constructor, two zero shorts at +0x1c/+0x1e, this class's vtable, then a zeroed 10-word record at +0x20 and three cleared flag bytes at +0x48
 00a69980	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A69980, length 80 bytes.
 00a69980	- // Callees: CResource::CResource @ 0x009FBEC0. Vtable 0x0129DC24 = CManagedTextureData (rtti-vtables.tsv; the chunk label "CGPUScratchBufferTextureManager" is
@@ -1316,11 +1344,12 @@
 00a6a360	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A360, 219 bytes.
 00a6a360	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 00a6a360	+ // Callees: the constructor of CBaseClassNonCopyable 0x0099A2F0, CResourceList::CResourceList 0x009FC570.
-00a6a360	+ // Unit: the functions of the texture manager's file that the class tables need: 0x00A69980, 0x00A6A330, 0x00A6A440, 0x00A6A540. The compiler adds the deleting destructors
+00a6a360	+ // Unit: the functions of the texture manager's file that the class tables need: 0x00A696D0, 0x00A69980, 0x00A6A330, 0x00A6A440, 0x00A6A540. The compiler adds the deleting destructors
 00a6a360	+ //   0x00A6B590, 0x00A6BFC0, 0x00A6C000 and the destructor 0x00A6B5B0 of CManagedTextureData, as in Fable.exe. The class tables are 0x0129DC24, 0x0129DC50 and 0x0129DC5C.
 00a6a360	+ // Class tables: Ego_r.pdb and FableWin.pdb mark the destructors of CManagedTextureData and CPreallocTexturePool as the compiler's, so the classes declare none.
 00a6a360	+ // Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx (__destroy_aux 0x00A6B700); STLport gives these functions no calling convention.
-00a6a360	+ inline void CTextureManager::Uninitialise()
+00a6a360	+ // 0x00A696D0
+00a6a360	+ void CTextureManager::Uninitialise()
 00a6a360	+     if (TextureBuffer)
 00a6a360	+         TextureBuffer = 0;
 00a6a360	+     Initialised = false;

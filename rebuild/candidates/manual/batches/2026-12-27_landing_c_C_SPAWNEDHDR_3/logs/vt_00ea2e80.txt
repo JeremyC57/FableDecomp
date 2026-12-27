@@ -1,0 +1,8 @@
+00ea2e80.obj ??_7?$CEntityScriptBinding@VCV_LostTraderScript@NScript@@@@6B@ retail 012edd54 slots 2 OK notes 0
+  BOUND 012edd54 from the landed bindings; stored by the instruction at 00ea3239, 00ea32a1, 00ea3305
+00ea2e80.obj ??_7?$CSpawnedFunc@VCV_LostTraderScript@NScript@@@@6B@ retail 012edcfc slots 7 OK notes 0
+  BOUND 012edcfc from the landed bindings; stored by the instruction at 00ea2e21, 00ea3380
+  0 OK 00ea58e0 ??_E?$CSpawnedFunc@VCV_LostTraderScript@NScript@@@@UAEPAXI@Z ??_G by name
+00ea2e80.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

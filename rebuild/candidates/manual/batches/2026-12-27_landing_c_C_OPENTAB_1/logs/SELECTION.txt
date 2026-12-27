@@ -1,0 +1,7 @@
+SELECTION_CHANGE 00405d30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsOpen@CMemoryFile@@UBE_NXZ
+SELECTION_CHANGE 00440180 NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
+SELECTION_CHANGE 005177e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMemoryFile@@QAE@XZ
+SELECTION_CHANGE 00687310 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageEvent@@QAE@ABV0@@Z
+SELECTION_CHANGE 00687df0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCInputProcessGameBase@@UAEPAXI@Z
+SELECTION_CHANGE 006f1750 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatSequenceGeneric@@UAEPAXI@Z
+SELECTION_CHANGE summary: 55 rows measured, 49 unchanged, 6 changed, 0 not measured

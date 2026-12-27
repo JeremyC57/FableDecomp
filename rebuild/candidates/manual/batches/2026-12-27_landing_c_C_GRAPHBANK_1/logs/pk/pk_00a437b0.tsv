@@ -1,0 +1,23 @@
+# leaf ??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	00a42fb0	b,c	strong	5	5	n	n	?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QBEPAVCData@CLipSyncDataBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QBEAAVCData@CLipSyncDataBankEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCLipSyncSampleData@@@@QAE@XZ
+EQ	EQ	006e46f0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCLipSyncSampleData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCLipSyncSampleData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetReferenceCount@?$CCountedPointer@VCLipSyncSampleData@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	009a4400	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCResourceBank@@@@QBEPAVCResourceBank@@XZ
+EQ	EQ	009c9fc0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+EQ	EQ	00a43580	b,c	pickany	48	48	n	n	??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Reset@?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAEXPAVCData@CLipSyncDataBankEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00a42a80	b,c	strong	60	60	n	n	?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ
+EQ	EQ	009a4440	a2,b	pickany	72	72	n	n	??4?$CCountedPointer@VCBankFileAsyncData@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a42980	b	strong	253	253	n	n	?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z

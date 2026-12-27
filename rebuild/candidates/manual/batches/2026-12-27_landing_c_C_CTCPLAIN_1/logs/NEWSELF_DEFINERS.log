@@ -1,0 +1,23 @@
+orphan check: 19 symbols to census (--symbols)
+orphan check: 34097 landed candidate objects
+orphan check: preprocessor cache 36784 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34096 hits (2688 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CTCWeaponTrail@@AAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCWound@CTCWound@@V?$allocator@VCWound@CTCWound@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCContainer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCChest@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCContainer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCContainerRewardHero@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDivineWrath@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCExplodingObject@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCFamilyMember@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCPhysicalShieldSpell@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCSearchableContainer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCWound@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCContainerRewardHero@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCWeaponTrail@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCHighlightItem@@UAEXABVCMessageBase@NTCMessages@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCExplodingObject@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared

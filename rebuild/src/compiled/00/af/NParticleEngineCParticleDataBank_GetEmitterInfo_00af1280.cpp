@@ -1,14 +1,19 @@
-#include "rebuild_abi.h"
-// NParticleEngine::CParticleDataBank::GetEmitterInfo @ 0x00af1280
-// mov eax,[esp+4]; mov ecx,[ecx+0x1e0]; lea eax,[eax+eax*2]; lea eax,[ecx+eax*4]; ret 4
-// Return &base[index], where each CCategory is 12 bytes and base = this->m_categories.
-struct CCategory { char data[12]; };
-struct CParticleDataBank {
-    char pad00[0x1e0];
-    CCategory *m_categories; // +0x1e0
-    CCategory *GetEmitterInfo(long index);
-};
-CCategory *CParticleDataBank::GetEmitterInfo(long index)
+// NParticleEngine::CParticleDataBank::GetParticleEmitterInfo(unsigned long index) -- the record of one emitter
+// Leaf: ?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF1280. Returns &ParticleEmitters[index] (+0x1e0, 12 bytes each).
+// Class (account C, 2026-12-27): engine/NParticleEngine_CParticleDataBank.h (was a local model).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "engine/NParticleEngine_CParticleDataBank.h"
+
+namespace NParticleEngine {
+
+CParticleEmitterInfo* CParticleDataBank::GetParticleEmitterInfo(unsigned long index)
 {
-    return &m_categories[index];
+    return &ParticleEmitters[index];
+}
 }

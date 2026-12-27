@@ -1,0 +1,7 @@
+??$GetConstInterface@VCTCHeroRangedAttacks@@@CThing@@QBEPAVCTCHeroRangedAttacks@@J@Z
+??$GetInterface@VCTCCarrying@@@CThing@@QBE_NPAPAVCTCCarrying@@J@Z
+??$GetInterface@VCTCWeapon@@@CThing@@QBE_NPAPAVCTCWeapon@@J@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetMainGameComponent@@YAPAVCMainGameComponent@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

@@ -1,0 +1,8 @@
+# leaf ?FisticuffsChallenge@CV_FisticuffsClubScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$?VVCIsThingAlive@NScript@@V01@@NScript@@YA?AV?$CPredicate_And@VCIsThingAlive@NScript@@V12@@0@ABVCIsThingAlive@0@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

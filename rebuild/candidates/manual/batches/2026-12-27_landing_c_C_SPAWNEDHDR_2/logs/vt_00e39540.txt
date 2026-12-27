@@ -1,0 +1,5 @@
+00e39540.obj ??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@ retail 012e35c4 slots 7 BAD notes 0
+  BOUND 012e35c4 from the landed bindings; stored by the instruction at 00e37771, 00e395fe
+  0 BAD 00e38d30 ??_E?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@UAEPAXI@Z want ??_G?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@UAEPAXI@Z
+  4 BAD 00e377c0 ?SuspendableProcess@?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@UAEXXZ want ?SuspendableProcess@?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@UAEXXZ
+GATE2 BAD

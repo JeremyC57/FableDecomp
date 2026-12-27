@@ -1,0 +1,5 @@
+00eebcb0.obj ??_7?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@6B@ retail 012f56e4 slots 7 OK notes 0
+  BOUND 012f56e4 from the landed bindings; stored by the instruction at 00eebcf1
+  0 OK 00eebd50 ??_E?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012f5700 starts here, stored by the instruction at 00eebdcf
+GATE2 OK

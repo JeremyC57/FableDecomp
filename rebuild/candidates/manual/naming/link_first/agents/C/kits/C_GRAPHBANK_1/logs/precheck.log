@@ -1,38 +1,38 @@
-[step 0] 14:13:35 +1s
-[step 0b] 14:13:46 +12s
-[step 0e] 14:13:48 +14s
-header snapshot: 69 staged sources / tests (0 new); HDR_AS_HEAD 27 rows
-[step 1] 14:13:48 +14s
-include_gate: 69 changed path(s), 24 includer line(s) (0 not carried, 0 flags_differ); 25 src/compiled include(s) checked in 79 file(s)
-placeholder_gate: 78 staged files, 0 new placeholder identifiers
-[step 1e] 14:13:56 +22s
-header policy: 69 staged sources / tests, 0 gained warnings, 117 notes (HDR_GATE.txt)
-[step 1b] 14:13:57 +23s
-catalog edits 21
+[step 0] 15:41:05 +1s
+[step 0b] 15:41:16 +12s
+[step 0e] 15:41:17 +13s
+header snapshot: 71 staged sources / tests (0 new); HDR_AS_HEAD 28 rows
+[step 1] 15:41:18 +14s
+include_gate: 71 changed path(s), 25 includer line(s) (0 not carried, 0 flags_differ); 26 src/compiled include(s) checked in 81 file(s)
+placeholder_gate: 80 staged files, 0 new placeholder identifiers
+[step 1e] 15:41:25 +21s
+header policy: 71 staged sources / tests, 0 gained warnings, 118 notes (HDR_GATE.txt)
+[step 1b] 15:41:26 +22s
+catalog edits 22
 oracle edits 0
-rows: 0; owners: 35
-[step 2] 14:13:57 +23s
+rows: 0; owners: 36
+[step 2] 15:41:27 +23s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 2b] 14:13:59 +25s
-strict headers: 35 rows, 27 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
-strict leaf: 35 owners, 0 the regrade refuses
-[step 3] 14:14:00 +26s
+[step 2b] 15:41:29 +25s
+strict headers: 36 rows, 28 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 36 owners, 0 the regrade refuses
+[step 3] 15:41:32 +28s
 table lines 22 to apply; 0 adds already in the table
 {'delete': 11, 'add': 11} misses 0
 multi-target before 20 after 20 new []
 self_symbols lines added 1 replaced (in-place rows) 8
 descriptive lines added/replaced 0 (already present 0 )
-self_symbols symbols at 2+ addresses: HEAD 777, now 777; widened or new 0
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
 respelt selves 9; descriptive lines left on an old spelling 0
 names with several addresses: 20 (HEAD 20)
-[step 3b] 14:14:01 +27s
+[step 3b] 15:41:33 +29s
 # residual binders: 0
-[step 8] 14:14:08 +34s
+[step 8] 15:41:39 +35s
 moves 19 expected 19
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step end] 14:14:16 +42s
+[step end] 15:41:50 +46s
 KIT_C_GRAPHBANK_1_PRECHECK_PASS

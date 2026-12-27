@@ -75,8 +75,6 @@ owner	old	new	target
 00467553	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	00467553
 00737370	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	00737370
 00739760	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	00739760
-006765a0	??0CCreatureDef@@QAE@XZ	??0CCreatureDef@@QAE@XZ	006765a0
-006768f0	??1CCreatureDef@@UAE@XZ	??1CCreatureDef@@UAE@XZ	006768f0
 0044c45e	??_GCCombatAbilityData@@UAEPAXI@Z	??_GCCombatAbilityData@@UAEPAXI@Z	0044c45e
 00450ebb	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z	00450ebb
 00450f08	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z	00450f08
@@ -126,8 +124,6 @@ owner	old	new	target
 00462f7d	?Alloc@CPlayerInventoryDef@@SIPAVCDefClassBase@@XZ	?Alloc@CPlayerInventoryDef@@SIPAVCDefClassBase@@XZ	00462f7d
 00463bdb	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	00463bdb
 00467553	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	00467553
-006765a0	??0CCreatureDef@@QAE@XZ	??0CCreatureDef@@QAE@XZ	006765a0
-006768f0	??1CCreatureDef@@UAE@XZ	??1CCreatureDef@@UAE@XZ	006768f0
 00737370	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	00737370
 00739760	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	00739760
 00453687	??1CHeroAbilityStatWeight@@QAE@XZ	??1CHeroAbilityStatWeight@@QAE@XZ	00453687

@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	006d73d0	006d7de0	respell_batch C_HEROEXP_1: every binder of this spelling is respelt (006d73d0,006d7de0,006d7e10,006d7f20,006d80e0,006d86d0)
+delete	?GetHearabilityModifier@CTCStealth@@QAEMXZ	007475c0	007479b0	respell_batch C_HEROEXP_1: every binder of this spelling is respelt (007479b0)
+add	?Copy@CHeroStatsDef@@UAEXPBVCDefClassBase@@@Z	0047812d	0047812d	respell_batch C_HEROEXP_1: the PDB spelling, bound by 0047812d
+add	?Transfer@CHeroStatsDef@@UAEXAAVCPersistContext@@@Z	00479cba	00479cba	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00479cba
+add	?Copy@CHeroExperienceDef@@UAEXPBVCDefClassBase@@@Z	004f9145	004f9145	respell_batch C_HEROEXP_1: the PDB spelling, bound by 004f9145
+add	?AddToInterface@CInputProcessTargetLockCycleTargets@@UAE_NAAVCInputProcessManager@@@Z	00688c90	00688c90	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00688c90
+add	?GetVisibilityMultiplier@CTCHeroExperience@@QBEMXZ	006d6620	006d6620	respell_batch C_HEROEXP_1: the PDB spelling, bound by 006d6620
+add	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z	006d73d0	006d73d0	respell_batch C_HEROEXP_1: the PDB spelling, bound by 006d73d0
+add	?GetNextFlourishLevel@CTCHeroExperience@@ABEJXZ	006d74b0	006d74b0	respell_batch C_HEROEXP_1: the PDB spelling, bound by 006d74b0
+add	?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ	006d7de0	006d7de0	respell_batch C_HEROEXP_1: the PDB spelling, bound by 006d7de0
+add	?SetExperienceStatus@CTCHeroExperience@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@@Z	006d8b50	006d8b50	respell_batch C_HEROEXP_1: the PDB spelling, bound by 006d8b50
+add	?GetAudibilityMultiplier@CTCStealth@@QBEMXZ	007475c0	007475c0	respell_batch C_HEROEXP_1: the PDB spelling, bound by 007475c0
+add	?OnCreate@CTCHeroRangedAttacks@@UAEXXZ	00789c20	00789c20	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00789c20
+add	?GetInterfaceType@CTCHeroRangedAttacks@@UBE?AW4ETCInterfaceType@@XZ	0078af40	0078af40	respell_batch C_HEROEXP_1: the PDB spelling, bound by 0078af40
+add	?GetClassTypeName@CTCHeroRangedAttacks@@UBE?AVCCharString@@XZ	0078af50	0078af50	respell_batch C_HEROEXP_1: the PDB spelling, bound by 0078af50
+add	?Initialise@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ	0078b410	0078b410	respell_batch C_HEROEXP_1: the PDB spelling, bound by 0078b410
+add	?GiveHeroExperience@CGameScriptInterface@@UBEXJ@Z	00899000	00899000	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899000
+add	?SetHeroAbleToGainExperience@CGameScriptInterface@@UBEX_N@Z	00899060	00899060	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899060
+add	?GetHeroStatLevel@CGameScriptInterface@@UBEJW4EHeroTrainableStatType@@@Z	00899290	00899290	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899290
+add	?GetHeroStatMax@CGameScriptInterface@@UBEJW4EHeroTrainableStatType@@@Z	00899310	00899310	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899310
+add	?GetHeroStrengthLevel@CGameScriptInterface@@UBEJXZ	00899390	00899390	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899390
+add	?GetHeroSkillLevel@CGameScriptInterface@@UBEJXZ	00899400	00899400	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899400
+add	?GetHeroWillLevel@CGameScriptInterface@@UBEJXZ	00899470	00899470	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899470
+add	?GetHeroRoughExperienceLevel@CGameScriptInterface@@UBEJXZ	00899770	00899770	respell_batch C_HEROEXP_1: the PDB spelling, bound by 00899770
+add	?GetHeroExperienceAvailableToSpend@CGameScriptInterface@@UBEJXZ	008997e0	008997e0	respell_batch C_HEROEXP_1: the PDB spelling, bound by 008997e0

@@ -1,0 +1,14 @@
+# leaf ?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+EQ	EQ	004aa980	b,c	pickany	18	18	n	y	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+EQ	EQ	004ab150	b,c	pickany	28	28	n	y	?IsNull@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQ_UndeadRisingScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_UndeadRisingScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00e0b130	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQ_UndeadRisingScript@NScript@@@@UAEXXZ
+EQ	EQ	00e0b140	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCQ_UndeadRisingScript@NScript@@@@UAEPAXI@Z

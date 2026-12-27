@@ -1,0 +1,7 @@
+00643d0c pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00651b04's copy
+00643d0c pk debt (EXTRA_RULES 2026-11-24): ?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ @ 0043cac0 object-identical to landed 00651b04's copy
+00645099 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00651b04's copy
+00645099 pk debt (EXTRA_RULES 2026-11-24): ?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ @ 0043cac0 object-identical to landed 00651b04's copy
+00646580 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00651b04's copy
+00646580 pk debt (EXTRA_RULES 2026-11-24): ?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ @ 0043cac0 object-identical to landed 00651b04's copy
+0064ae80 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00651b04's copy

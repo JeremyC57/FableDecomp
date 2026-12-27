@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp
+index 05b18d6..a7231b5 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp
+@@ -10,23 +10,23 @@
+ //   EmitterPosParam/DirectionParamName +0x20/+0x24, unsigned long bit-field words +0x30..+0x44, the unsigned short
+ //   NonUniformScalingZ:11 at +0x48. CCardinalSpline: retail CArray<C3DVector> is 12 bytes (begin/end/capacity, the
+ //   PDB says 16), so Tension sits at +0x0c (retail reads [Data+0xc]).
+-// Shape: the copy constructor needs a same-TU auto_inline(off) stand-in (VC7.1 then keeps the copy's _M_start in ebp
+-//   across the loop and the free); one stream call per member; the spline flag is a named bool (kept in bl, stored to the dead argument slot
++// Shape: the copy constructor's body has to be visible and out of line (FABLE_RETAIL_STLP_VECTOR_COPY_NOINLINE; VC7.1 then keeps the
++//   copy's _M_start in ebp across the loop and the free); one stream call per member; the spline flag is a named bool (kept in bl, stored to the dead argument slot
+ //   for the push); the points are written from a local copy of the control-point vector over the count read first.
+ // Leaf: ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+ // P4A_R11B5: the PDB's const virtual with a stream reference (Ego_r + FableWin ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z; R11b + R11c: vftable 0x012A002C slot 16,
+ //   common base NParticleEngine::CPSCBase slot 16 = _purecall, sibling anchor 0x00AFEE00 ?WriteBinary@CPSCRenderMesh@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z); was the stand-in QAEXPAV. The 12-byte
+ //   CPSCBase block is a polymorphic local base (retail's vptr at +0x00).
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CDataOutputStream.h"
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ #include "engine/C3DVector.h"
+-struct CPointVector {
+-    C3DVector* _M_start; C3DVector* _M_finish; C3DVector* _M_end_of_storage;
+-    CPointVector(const CPointVector& other);            // 0x006F0810
+-    ~CPointVector() { if (_M_start) free(_M_start); }
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    C3DVector& operator[](unsigned long i) { return _M_start[i]; }
+-};
++typedef std::vector<C3DVector> CPointVector;            // copy constructor 0x006F0810, kept out of line
+ class CCardinalSpline { public:
+     CPointVector ControlPoints;                         // +0x00 (12 bytes in retail)
+     float Tension;                                      // +0x0c
+@@ -34,12 +34,6 @@ class CCardinalSpline { public:
+ };
+ struct CCountedPointerInfo;
+ #include "engine/CCountedPointer.h"
+-#pragma auto_inline(off)
+-CPointVector::CPointVector(const CPointVector& other)   // same-TU stand-in for 0x006F0810: reads the source, writes only *this
+-{
+-    _M_start = other._M_start; _M_finish = other._M_finish; _M_end_of_storage = other._M_end_of_storage;
+-}
+-#pragma auto_inline(on)
+ namespace NParticleEngine {
+ struct CParticleUpdateParamDesc { unsigned long Param; unsigned long Name; unsigned long Type; };
+ struct CPSCBase_00b12ef0 {                       // CPSCBase block (vptr, ParticleSystem, flags), 12 bytes
+@@ -132,7 +126,7 @@ void CPSCEmitterGeneric::WriteBinary(CDataOutputStream& destination) const
+         out->WriteULONG(count);
+         CPointVector points(Spline->ControlPoints);
+         for (unsigned long i = 0; i < count; ++i)
+-            out->Write3DVector(points._M_start[i]);
++            out->Write3DVector(points[i]);
+     }
+ }
+-}
+\ No newline at end of file
++}

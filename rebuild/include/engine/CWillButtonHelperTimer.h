@@ -10,7 +10,9 @@ class CWillButtonHelperTimer {
 public:
     enum EButtonHeldState { BEING_HELD_DOWN,JUST_RELEASED_DELAYED,JUST_RELEASED,RELEASED };
     CWillButtonHelperTimer(EHeroAbility,CThing&);
+#ifndef FABLE_RETAIL_CWILLBUTTONHELPERTIMER_IMPLICIT_DTOR   // opt-in (row 0x0078F5A0): both PDBs mark the destructor as the compiler's
     ~CWillButtonHelperTimer();
+#endif
     void FrameUpdate();
 #ifdef FABLE_RETAIL_CWILLBUTTONHELPERTIMER_STATE_INLINE
     // Retail opt-in (chunk H40i, row 0x0078FD60 CTCDivineWrath::FrameUpdate): FableWin.pdb 0x02682420

@@ -1,0 +1,27 @@
+# leaf ??0CTextureManager@@QAE@XZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@UCIVCountedPointer@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@UCIVCountedPointer@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAUCIVCountedPointer@@U1@V?$allocator@UCIVCountedPointer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UCIVCountedPointer@@@std@@QAEXPAUCIVCountedPointer@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@UCIVCountedPointer@@@std@@QAEPAUCIVCountedPointer@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@UCIVCountedPointer@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@UCIVCountedPointer@@U1@@std@@YAXPAUCIVCountedPointer@@ABU1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCIVCountedPointer@@@std@@YAXPAUCIVCountedPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UCIVCountedPointer@@V?$allocator@UCIVCountedPointer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAUCIVCountedPointer@@U1@V?$allocator@UCIVCountedPointer@@@std@@@std@@QAE@ABV?$allocator@UCIVCountedPointer@@@1@PAUCIVCountedPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__uninitialized_fill_n@PAUCIVCountedPointer@@IU1@@std@@YAPAUCIVCountedPointer@@PAU1@IABU1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUCIVCountedPointer@@@std@@YAXPAUCIVCountedPointer@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$_Vector_base@UCIVCountedPointer@@V?$allocator@UCIVCountedPointer@@@std@@@std@@QAE@IABV?$allocator@UCIVCountedPointer@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$uninitialized_fill_n@PAUCIVCountedPointer@@IU1@@std@@YAPAUCIVCountedPointer@@PAU1@IABU1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAUCIVCountedPointer@@U1@@std@@YAXPAUCIVCountedPointer@@00@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??0?$vector@UCIVCountedPointer@@V?$allocator@UCIVCountedPointer@@@std@@@std@@QAE@IABUCIVCountedPointer@@ABV?$allocator@UCIVCountedPointer@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUCIVCountedPointer@@@std@@YAXPAUCIVCountedPointer@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCIVCountedPointer@@V?$allocator@UCIVCountedPointer@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@UCIVCountedPointer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CPreallocTexturePool@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0?$CArray@UCIVCountedPointer@@@@QAE@I@Z
+EQ	EQ	00a6a330	c	pickany	45	45	n	n	??0CPreallocTexturePool@@QAE@XZ

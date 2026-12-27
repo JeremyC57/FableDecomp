@@ -1,0 +1,10 @@
+??$_Destroy@PAPBVCThing@@@std@@YAXPAPBVCThing@@0@Z
+??$_Destroy@PBVCThing@@@std@@YAXPAPBVCThing@@@Z
+??0?$_STLP_alloc_proxy@PAPBVCThing@@PBV1@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@PAPBVCThing@@@Z
+??0?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z
+??0?$allocator@PBVCThing@@@std@@QAE@XZ
+??0?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z
+??1?$_Vector_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ
+??1?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ
+?deallocate@?$__malloc_alloc@$0A@@std@@SAXPAXI@Z
+?deallocate@?$allocator@PBVCThing@@@std@@QAEXPAPBVCThing@@I@Z

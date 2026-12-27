@@ -1,0 +1,8 @@
+SAME	0x004D2F96 new self (pickany) v 0x004EE23F (pickany): ?StatGetClassTypeName@CTCHeroExperience@@SI?AVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004D2F96 new self (pickany) v 0x006DB520 (pickany): ?StatGetClassTypeName@CTCHeroExperience@@SI?AVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004D4A30 new self (pickany) v 0x004EE23F (pickany): ?StatGetClassTypeName@CTCHeroRangedAttacks@@SI?AVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004D4A30 new self (pickany) v 0x0078AF50 (pickany): ?StatGetClassTypeName@CTCHeroRangedAttacks@@SI?AVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x006DAA90 new self (pickany) v 0x00839940 (pickany): ??$GetSubDef@VCHeroExperienceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroExperienceDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00478132 selection 1 -> 2 (pickany) v 0x0047812D (pickany): ??4CHeroStatsDef@@QAEAAV0@ABV0@@Z [comdat_cmp IDENTICAL]
+HEAD	006d65e0 (pickany) v 0x006D6520 (strong): ?GetTrainableStatLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z
+HEAD	006d6620 (pickany) v 0x006D6520 (strong): ?GetTrainableStatLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z

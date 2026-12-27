@@ -1,0 +1,4 @@
+00e29270.obj ??_7?$CSpawnedFunc@VCQS_MeetSisterScript@NScript@@@@6B@ retail 012e21a8 slots 7 OK notes 0
+  BOUND 012e21a8 from the landed bindings; stored by the instruction at 00e28d81
+  0 OK 00e29270 ??_E?$CSpawnedFunc@VCQS_MeetSisterScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

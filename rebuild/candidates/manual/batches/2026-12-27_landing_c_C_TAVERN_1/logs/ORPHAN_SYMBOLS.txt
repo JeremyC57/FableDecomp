@@ -1,0 +1,15 @@
+?CTCTavernGameCardBase_dtor@@YIXPAUCTCTavernGameCardBase@@@Z	007d5e80
+?CTCTavernGameCardBase_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardBase@@HI@Z	008f2ac0
+?CTCTavernGameCardBlackjack_dtor@@YIXPAUCTCTavernGameCardBlackjack@@@Z	007dca90
+?CTCTavernGameCardBlackjack_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardBlackjack@@HI@Z	007dca70
+?CTCTavernGameCardPairs_dtor@@YIXPAUCTCTavernGameCardPairs@@@Z	007d5e80
+?CTCTavernGameCardPairs_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardPairs@@HI@Z	007d79a0
+?Dtor@CTCTavernGameCardSorting@@QAEXXZ	007d5e80
+?EndRound@CTCTavernGame@@QAEXXZ	005e9aa0
+?EnterGame@CTCTavernGame@@QAEXXZ	005ec0f0
+?EnterGameBase@CTCTavernGame@@QAEXXZ	005ec0f0
+?GetHeroStats@CTCTavernGame@@QAEXPAPAUCHeroStats@@@Z	005eb4b0
+?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z	005ea000
+?OpenGameUI@CPlayerGui@@QAEXXZ	00437ff0
+?ScalarDeletingDestructor@CTCTavernGameCardSorting@@QAEPAXI@Z	007d5f10
+?SetStateAfterOK@CTCTavernGame@@QAEXVCWideString@@0J@Z	005eb080

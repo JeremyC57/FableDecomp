@@ -1,0 +1,4 @@
+00dcc700.obj ??_7?$CSpawnedFunc@VCQ_OrchardFarmRaidScript@NScript@@@@6B@ retail 012db13c slots 7 OK notes 0
+  BOUND 012db13c from the landed bindings; stored by the instruction at 00dcc6a1, 00dccd6c, 00dccde5
+  0 OK 00dcc700 ??_E?$CSpawnedFunc@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -19,6 +19,7 @@
 //   "UnLimboSword", 0, ParentClass, &T::UnLimboSword), "")` whose three name temporaries get conditional-destruction flags.
 // Naming wave 35: identity reg 00ea7849 "EmptyGrave" in 00ea7800; Alloc 00ea7990; vtable 012ee4c0 slot 1; PDB ?Main@CEmptyGrave@CV_MazeResearchScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CEmptyGrave::Main (wave3/labels_alloc.tsv); PDB ?Main@CEmptyGrave@CV_MazeResearchScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CEmptyGrave@@QAEXXZ`; this source now defines the PDB member (outer stand-in CV_MazeResearchScript moved into NScript); same bytes.
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_compiler.h"
 class CCharString { public:
     void* PStringData;

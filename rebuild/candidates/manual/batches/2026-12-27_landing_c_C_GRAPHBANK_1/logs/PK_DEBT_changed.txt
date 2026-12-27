@@ -1,0 +1,7 @@
+009fdb80 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ
+009fea20 no-home debt copy changed: ??0CBankStateBlock@@QAE@XZ
+00a6a330 no-home debt copy changed: ??0?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAE@I@Z
+00a6a330 no-home debt copy changed: ??0?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@I@Z
+00a6a440 no-home debt copy changed: ??1CPreallocTexturePool@@UAE@XZ
+00a6c000 no-home debt copy changed: ??1CPreallocTexturePool@@UAE@XZ
+00b2c4e0 no-home debt copy changed: ??0CBankStateBlock@@QAE@XZ

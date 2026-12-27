@@ -1,0 +1,6 @@
+00e55ce0.obj ??_7?$CSpawnedFunc1@VCV_BookCollectingScript@NScript@@J@@6B@ retail 012e6228 slots 7 OK notes 0
+  BOUND 012e6228 from the landed bindings; stored by the instruction at 00e564b2
+  0 OK 00e57000 ??_E?$CSpawnedFunc1@VCV_BookCollectingScript@NScript@@J@@UAEPAXI@Z ??_G by name
+00e55ce0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

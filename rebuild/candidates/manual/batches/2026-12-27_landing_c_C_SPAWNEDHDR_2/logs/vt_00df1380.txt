@@ -1,0 +1,4 @@
+00df1380.obj ??_7?$CSpawnedFunc@VCQ_SummoningTheShipScript@NScript@@@@6B@ retail 012de120 slots 7 OK notes 0
+  BOUND 012de120 from the landed bindings; stored by the instruction at 00df1321, 00df164c
+  0 OK 00df1380 ??_E?$CSpawnedFunc@VCQ_SummoningTheShipScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

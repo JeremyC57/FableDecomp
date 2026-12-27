@@ -1,0 +1,234 @@
+==== engine/CCardPositionsDef.h (edited)
+@@ -28,0 +29 @@
++#ifndef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_CTOR   // opt-in (row 0x004F9D15): the compiler makes the constructor too (both PDBs)
+@@ -29,0 +31,13 @@
++#endif
++#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_COPY_FORCEINLINE
++    // Opt-in, inline budget (rows 0x004EBDF1 0x004EBE96): scaffolding, not retail: the bodies of the copy constructor and the assignment, which are the compiler's own (both PDBs), written out and forced. In a unit compiled for size
++    // VC7.1 calls them, where Fable.exe expands them.
++    FABLE_FORCEINLINE CCardPositionsDef(const CCardPositionsDef& other) : CParentDefClassBase(other), Offset(other.Offset) { }
++    FABLE_FORCEINLINE CCardPositionsDef& operator=(const CCardPositionsDef& other)
++    {
++        CParentDefClassBase::operator=(other);
++        Offset = other.Offset;
++        return *this;
++    }
++#endif
++#ifndef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR   // opt-in: the compiler makes the destructor (both PDBs), so it stores no class table, as 0x004F9CFC and 0x004EBE96
+@@ -30,0 +45 @@
++#endif
+@@ -36 +51 @@
+-FABLE_STATIC_ASSERT(sizeof(CCardPositionsDef) == 0x48);
++FABLE_STATIC_ASSERT_AT(36, sizeof(CCardPositionsDef) == 0x48);
+==== engine/CCarriedReadableDef.h (edited)
+@@ -15,0 +16,3 @@
++#ifdef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
++#include "engine/CDefString.h"
++#endif
+@@ -17,0 +21 @@
++#ifndef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
+@@ -18,0 +23 @@
++#endif
+@@ -29,0 +35,6 @@
++#ifdef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
++    // Opt-in (rows 0x004D92B0 0x004D5ECA 0x004D92C6 0x004E157C): the two strings with their type (Ego_r.pdb: CDefString), and Alloc. No layout change.
++    static CDefClassBase* FABLE_FASTCALL Alloc();                         // 0x004D92B0
++    CDefString    TitleTextTag;                                           // +0x28
++    CDefString    BodyTextTag;                                            // +0x2c
++#else
+@@ -33,0 +45 @@
++#endif
+@@ -34,0 +47 @@
++#ifndef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
+@@ -35,0 +49 @@
++#endif
+@@ -36,0 +51 @@
++#ifndef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
+@@ -39,0 +55 @@
++#endif
+==== engine/CFireheartMinigameDef.h (edited)
+@@ -18,0 +19,3 @@
++#ifdef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
++#include "fable_string.h"
++#endif
+@@ -28,0 +32,6 @@
++#ifdef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
++    // Opt-in (rows 0x004D982F 0x004D6638 0x004D9861 0x004D9845): the two strings with their type (Ego_r.pdb: CCharString), and Alloc. No layout change.
++    static CDefClassBase* FABLE_FASTCALL Alloc();            // 0x004D982F
++    CCharString      MoonFX;                                 // +0x28
++    CCharString      SunFX;                                  // +0x2c
++#else
+@@ -30,0 +40 @@
++#endif
+@@ -36,7 +46,9 @@
+-FABLE_STATIC_ASSERT(sizeof(CFireheartMinigameDef) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, _pad_0x25) == 0x25);
+-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, MoonFX_PStringData) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, SunFX_PStringData) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, QuitText) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, YesText) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, NoText) == 0x38);
++FABLE_STATIC_ASSERT_AT(36, sizeof(CFireheartMinigameDef) == 0x3c);
++FABLE_STATIC_ASSERT_AT(37, offsetof(CFireheartMinigameDef, _pad_0x25) == 0x25);
++#ifndef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
++FABLE_STATIC_ASSERT_AT(38, offsetof(CFireheartMinigameDef, MoonFX_PStringData) == 0x28);
++FABLE_STATIC_ASSERT_AT(39, offsetof(CFireheartMinigameDef, SunFX_PStringData) == 0x2c);
++#endif
++FABLE_STATIC_ASSERT_AT(40, offsetof(CFireheartMinigameDef, QuitText) == 0x30);
++FABLE_STATIC_ASSERT_AT(41, offsetof(CFireheartMinigameDef, YesText) == 0x34);
++FABLE_STATIC_ASSERT_AT(42, offsetof(CFireheartMinigameDef, NoText) == 0x38);
+==== engine/CIDrawEnvironment.h (edited)
+@@ -60,0 +61,6 @@
++#ifdef FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
++// Opt-in (row 0x006B2A70): the base of the class, by RTTI and both PDBs. The constructor and the destructor are the compiler's own.
++#include "engine/CBaseClassNonCopyable.h"
++class CIDrawEnvironment : public CBaseClassNonCopyable {
++public:
++#else
+@@ -63,0 +70 @@
++#endif
+@@ -64,0 +72 @@
++#ifndef FABLE_RETAIL_CIDRAWENVIRONMENT_BASE   // both PDBs introduce these four in CEnvironment, and the class table 0x0125D4E4 has two slots
+@@ -68,0 +77 @@
++#endif
+==== engine/CInterestingToVillagersDef.h (edited)
+@@ -12,0 +13 @@
++#ifndef FABLE_RETAIL_CINTERESTINGTOVILLAGERSDEF_IMPLICIT_MEMBERS   // opt-in (rows 0x004D89B4 0x004D4FCF 0x004D89CA): these three are the compiler's own (Ego_r.pdb and FableWin.pdb)
+@@ -13,0 +15 @@
++#endif
+@@ -15,0 +18 @@
++#ifndef FABLE_RETAIL_CINTERESTINGTOVILLAGERSDEF_IMPLICIT_MEMBERS
+@@ -17,0 +21 @@
++#endif
+@@ -19 +23 @@
+-FABLE_STATIC_ASSERT(sizeof(CInterestingToVillagersDef)==44);
++FABLE_STATIC_ASSERT_AT(19, sizeof(CInterestingToVillagersDef)==44);
+@@ -46,3 +50,3 @@
+-FABLE_STATIC_ASSERT(sizeof(CInterestingToVillagersDef) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CInterestingToVillagersDef, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CInterestingToVillagersDef, Interest) == 0x28);
++FABLE_STATIC_ASSERT_AT(46, sizeof(CInterestingToVillagersDef) == 0x2c);
++FABLE_STATIC_ASSERT_AT(47, offsetof(CInterestingToVillagersDef, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(48, offsetof(CInterestingToVillagersDef, Interest) == 0x28);
+==== engine/CMultiStaticMeshDef.h (new)
+#ifndef FABLE_ENGINE_CMULTISTATICMESHDEF_H
+#define FABLE_ENGINE_CMULTISTATICMESHDEF_H
+// RTTI .?AVCMultiStaticMeshDef@@ : CSubDefClassBase, class table 0x0124265C. Members and offsets: Ego_r.pdb, with the 12-byte vector of Fable.exe. The constructors, the destructor and the
+// assignment are the compiler's own (Ego_r.pdb and FableWin.pdb), so none is declared. Needs FABLE_RETAIL_DEF_CLASS_BASE.
+#include <stddef.h>
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#include "stlport/fable_containers.h"
+class CMultiStaticMeshEntryDef;
+class CPersistContext;
+class CMultiStaticMeshDef : public CSubDefClassBase {
+public:
+    static CDefClassBase* FABLE_FASTCALL Alloc();       // 0x004E31FA
+    virtual void Transfer(CPersistContext&);            // slot 18 0x004EDE1B
+    virtual void Copy(const CDefClassBase*);            // slot 19 0x004EB6C8
+    virtual unsigned long GetSizeofClass();             // slot 20 0x004E1533
+    std::vector<CMultiStaticMeshEntryDef> Meshes;       // +0x28
+};
+FABLE_STATIC_ASSERT(sizeof(CMultiStaticMeshDef) == 0x34);
+#endif
+==== engine/CObjectAugmentationsDef.h (edited)
+@@ -31,0 +32 @@
++#ifndef FABLE_RETAIL_COBJECTAUGMENTATIONSDEF_IMPLICIT_MEMBERS   // opt-in (rows 0x004EC526 0x004EBBA3 0x004ECAFD 0x004ECAE1): these are the compiler's own (Ego_r.pdb and FableWin.pdb)
+@@ -35,0 +37 @@
++#endif
+@@ -37 +39 @@
+-FABLE_STATIC_ASSERT(sizeof(CObjectAugmentationsDef)==140);
++FABLE_STATIC_ASSERT_AT(37, sizeof(CObjectAugmentationsDef)==140);
+@@ -66,2 +68,2 @@
+-FABLE_STATIC_ASSERT(offsetof(CObjectAugmentationsDef, NumberOfSlots) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CObjectAugmentationsDef, InitialAugmentations) == 0x40);
++FABLE_STATIC_ASSERT_AT(66, offsetof(CObjectAugmentationsDef, NumberOfSlots) == 0x28);
++FABLE_STATIC_ASSERT_AT(67, offsetof(CObjectAugmentationsDef, InitialAugmentations) == 0x40);
+==== engine/CPlayer.h (edited)
+@@ -115,0 +116,3 @@
++#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
++#include "engine/CCountedPointer.h"
++#endif
+@@ -132,0 +136,12 @@
++#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
++    // Opt-in (rows 0x0044BC10 and 0x00488020): the destructor, and the types of RespawnInfo and PHeroLogBook by Ego_r.pdb. Needs FABLE_RETAIL_PLAYER.
++    // The default constructor 0x0044BC10 is the compiler's own (Ego_r.pdb and FableWin.pdb), so it is not declared.
++    // FableWin.pdb has CPlayer::CThingRespawnInfo with an inline constructor. No layout change.
++    class CThingRespawnInfo {
++    public:
++        CThingRespawnInfo() : DeadInfoSet(false) { }
++        C3DVector DiedPosition;                                  // +0x00
++        bool      DeadInfoSet;                                   // +0x0c
++    };
++    virtual ~CPlayer();                                          // 0x00488020
++#endif
+@@ -221,0 +237,3 @@
++#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
++    CHeroLogBook& GetPlayerHeroLogBook() const { return *PHeroLogBook; }
++#else
+@@ -222,0 +241 @@
++#endif
+@@ -473,0 +493,5 @@
++#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
++    CThingRespawnInfo                                            RespawnInfo; // +0xe8
++    unsigned char                                                _pad_0xf5[0x3]; // +0xf5
++    CCountedPointer<CHeroLogBook>                                PHeroLogBook; // +0xf8
++#else
+@@ -476,0 +501 @@
++#endif
+@@ -689,0 +715 @@
++#ifndef FABLE_RETAIL_CPLAYER_LIFETIME
+@@ -691,0 +718 @@
++#endif
+==== engine/CShopDef.h (edited)
+@@ -61,0 +62 @@
++#ifndef FABLE_RETAIL_CSHOPDEF_IMPLICIT_MEMBERS   // opt-in (rows 0x004E26BC 0x004E06C3 0x004E26F1 0x004E26D5): these are the compiler's own (Ego_r.pdb and FableWin.pdb)
+@@ -65,0 +67 @@
++#endif
+==== engine/CSoundAtmospheresDef.h (new)
+#ifndef FABLE_ENGINE_CSOUNDATMOSPHERESDEF_H
+#define FABLE_ENGINE_CSOUNDATMOSPHERESDEF_H
+// RTTI .?AVCSoundAtmospheresDef@@ : CSubDefClassBase, class table 0x012427A4. Members and offsets: Ego_r.pdb, with the 12-byte vector of Fable.exe. The constructors, the destructor and the
+// assignment are the compiler's own (Ego_r.pdb and FableWin.pdb), so none is declared. Needs FABLE_RETAIL_DEF_CLASS_BASE.
+#include <stddef.h>
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#include "stlport/fable_containers.h"
+class CPersistContext;
+class CSoundAtmospheresDef : public CSubDefClassBase {
+public:
+    static CDefClassBase* FABLE_FASTCALL Alloc();       // 0x004E32E3
+    virtual void Transfer(CPersistContext&);            // slot 18 0x004EC153
+    virtual void Copy(const CDefClassBase*);            // slot 19 0x004E3FD0
+    virtual unsigned long GetSizeofClass();             // slot 20 0x004E1765
+    std::vector<CCharString> SoundAtmospheres;          // +0x28
+};
+FABLE_STATIC_ASSERT(sizeof(CSoundAtmospheresDef) == 0x34);
+#endif
+==== engine/CTCHeroMorph.h (edited)
+@@ -91,0 +92,3 @@
++#ifdef FABLE_RETAIL_CHEROMORPHDEF_ALLOC
++    static CDefClassBase* FABLE_FASTCALL Alloc();       // 0x004E4219. Opt-in (rows 0x004E4219 0x004E373B 0x004E424B 0x004E422F)
++#endif
+==== engine/CVillageDef.h (edited)
+@@ -64,0 +65 @@
++#ifndef FABLE_RETAIL_CVILLAGEDEF_IMPLICIT_MEMBERS   // opt-in (rows 0x004E213B 0x004DFF04 0x004E2170 0x004E2154): these are the compiler's own (Ego_r.pdb and FableWin.pdb)
+@@ -68,0 +70 @@
++#endif
+@@ -70 +72 @@
+-FABLE_STATIC_ASSERT(sizeof(CVillageDef)==268);
++FABLE_STATIC_ASSERT_AT(70, sizeof(CVillageDef)==268);
+==== stlport/fable_containers.h (edited)
+@@ -239,0 +240,3 @@
++#elif defined(FABLE_RETAIL_STLP_FILL_FORCEINLINE)
++// Opt-in, inline budget (rows 0x00472C2A, 0x004EDFDC, 0x00632FF0): the same body, expanded in _M_fill_insert as in Fable.exe.
++template<class I,class T> FABLE_FORCEINLINE void fill(I first,I last,const T& x) { for(;first!=last;++first) *first=x; }
+@@ -435,0 +439,3 @@
++#elif defined(FABLE_RETAIL_STLP_COPY_BACKWARD_FORCEINLINE)
++// Opt-in, inline budget (rows 0x00472C2A, 0x004EDFDC, 0x00632FF0): the same loop, expanded with its wrapper in _M_fill_insert as in Fable.exe.
++template<class R,class B,class D> FABLE_FORCEINLINE B __copy_backward(R first,R last,B result,const random_access_iterator_tag&,D*) {
+@@ -447,0 +454,2 @@
++#elif defined(FABLE_RETAIL_STLP_COPY_BACKWARD_FORCEINLINE)
++template<class I,class O> FABLE_FORCEINLINE O __copy_backward_ptrs(I first,I last,O result,const __false_type&) {

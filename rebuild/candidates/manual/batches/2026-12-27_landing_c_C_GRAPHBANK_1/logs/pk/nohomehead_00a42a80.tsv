@@ -1,0 +1,4 @@
+??4CIVCountedPointer@@QAEAAU0@PAVCIVCountedPointeeBase@@@Z
+?GetRefCount@?$CCountedPointer@VCLipSyncSampleData@@@@QBEJXZ
+?IsValid@?$CCountedPointer@VCLipSyncSampleData@@@@QBE_NXZ
+?Release@CIVCountedPointer@@QAEXXZ

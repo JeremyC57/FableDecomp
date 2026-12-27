@@ -1,0 +1,8 @@
+??0?$CAllocProxy@PAVCCard@@@@QAE@ABU?$CAllocator@PAVCCard@@@@PAPAVCCard@@@Z
+??0?$CAllocProxy@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@PAUCIntelligentPointerThing@@@Z
+??0?$CAllocator@PAVCCard@@@@QAE@XZ
+??0?$CAllocator@UCIntelligentPointerThing@@@@QAE@XZ
+??0?$CVector@PAVCCard@@@@QAE@XZ
+??0?$CVector@UCIntelligentPointerThing@@@@QAE@XZ
+??0?$CVectorBase@PAVCCard@@@@QAE@ABU?$CAllocator@PAVCCard@@@@@Z
+??0?$CVectorBase@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@@Z

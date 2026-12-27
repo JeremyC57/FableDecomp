@@ -1,0 +1,10 @@
+old	new	address	note
+?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z	006d73d0	the self (respell_batch)
+?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z	006d7de0	the call / reference to 0x006D73D0 (respell_batch)
+?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z	006d7e10	the call / reference to 0x006D73D0 (respell_batch)
+?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z	006d7f20	the call / reference to 0x006D73D0 (respell_batch)
+?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z	006d80e0	the call / reference to 0x006D73D0 (respell_batch)
+?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z	006d86d0	the call / reference to 0x006D73D0 (respell_batch)
+?SetExperienceStatus@CTCHeroExperience@@QAEXABU?$CRetailVector@J@@@Z	?SetExperienceStatus@CTCHeroExperience@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@@Z	006d8b50	the self (respell_batch)
+?GetSoundRadiusWithModifiers@CTCHearabilityManager@@QBEMXZ	?GetAudibilityMultiplier@CTCStealth@@QBEMXZ	007475c0	the self (respell_batch)
+?GetHearabilityModifier@CTCStealth@@QAEMXZ	?GetAudibilityMultiplier@CTCStealth@@QBEMXZ	007479b0	the call / reference to 0x007475C0 (respell_batch)

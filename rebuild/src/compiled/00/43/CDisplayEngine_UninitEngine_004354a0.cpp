@@ -1,33 +1,21 @@
-// CDisplayEngine::UninitEngine() -- releases the 3D engine and unregisters it from the engine manager
-// Leaf: UninitEngine@CDisplayEngine_Methods
-// Retail: Fable.exe @ 0x004354A0, 29 bytes; CDisplayEngine vtable entry (abs ref 0x0123157C); Ego_r.pdb
-// ?UninitEngine@CDisplayEngine@@MAEXXZ. Body: Engine3D (+0x2c)->Release() (CIEngine slot 3, +0xc, Ego_r.pdb
-// ?Release@CIEngine@@UAEXXZ), then CTBaseSingleton<CEngineManager>::Get() (0x00436FB0, static, returns the instance in eax)
-// ->RemoveEngine(*Engine3D) (0x006404B0, `ret 4`; manifest label "AddLearnedExpression" is ICF-propagated). The argument
-// push precedes the Get() call (arguments are evaluated before the object expression).
-// Layout: engine/CDisplayEngine.h (Engine3D +0x2c, as Ego_r.pdb). engine/CIEngine.h is data-only, so CIEngine's virtuals
-// are declared locally (the display header only forward-declares it).
+// CDisplayEngine::UninitEngine() -- releases the 3D engine and takes it out of the engine manager
+// Leaf: ?UninitEngine@CDisplayEngine@@MAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004354A0, 29 bytes, thiscall; slot 2 of the class table 0x01231574. Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (protected, virtual).
+// Callees: CIEngine::Release (slot 3), CTBaseSingleton<CEngineManager>::Get 0x00436FB0, CEngineManager::RemoveEngine 0x006404B0.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_FADE
+#define FABLE_RETAIL_CDISPLAYENGINE_VTABLE
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+#define FABLE_RETAIL_CENGINEMANAGER_REMOVEENGINE
 #include "engine/CDisplayEngine.h"
-class CEngineInit;
-class CIEngine { public:
-    virtual ~CIEngine();                                 // slot 0
-    virtual void Validate() const;                       // slot 1 (CInitBaseClass)
-    virtual bool Initialise(const CEngineInit& init);    // slot 2
-    virtual void Release();                              // slot 3 (+0xc)
-};
-class CEngineManager {
-public:
-    void RemoveEngine(CIEngine& engine);                 // 0x006404B0
-};
-template <class T> class CTBaseSingleton {
-public:
-    static T& __fastcall Get();                          // 0x00436FB0
-};
-struct CDisplayEngine_Methods : CDisplayEngine {
-    void UninitEngine();
-};
-void CDisplayEngine_Methods::UninitEngine()
+#include "engine/CIEngine.h"
+#include "engine/CEngineManager.h"
+
+void CDisplayEngine::UninitEngine()
 {
     Engine3D->Release();
-    CTBaseSingleton<CEngineManager>::Get().RemoveEngine(*Engine3D);
+    CEngineManager::Get().RemoveEngine(*Engine3D);
 }

@@ -39,6 +39,14 @@ CDefClassBase* BuildCreatureStats() { return new CCreatureStatsDef; }
 }
 #pragma optimize("", on)
 
+// The destructor of the stat weights is written by the compiler where it is first used. Fable.exe has it from a file that is compiled for
+//   size (0x00453687: a jump to the destructor of its tree); built here first in that mode, the copy is the same.
+#pragma optimize("s", on)
+namespace {   // Fidelity: scaffolding, not retail
+void DestroyStatWeight(CHeroAbilityStatWeight* weight) { weight->CHeroAbilityStatWeight::~CHeroAbilityStatWeight(); }
+}
+#pragma optimize("", on)
+
 CCreatureDef::CCreatureDef()
 {
     PWoundMorphs.Reset(new CWoundMorphs());

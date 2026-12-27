@@ -1,0 +1,3 @@
+00639900.obj ??_7CTCRegionDisplay@@6B@ retail 0125a0ec slots 28 OK notes 0
+  0 OK 0063a230 ??_ECTCRegionDisplay@@UAEPAXI@Z ??_G bytes EQ (59)
+GATE2 OK

@@ -1,30 +1,25 @@
-// Byte-exact reconstruction of CCombatAbilityBlockLightWeaponAttackDef::Copy @ 0x00461b98
-// __fastcall void Copy(This*, CDefClassBase const*)
-
+// CCombatAbilityBlockLightWeaponAttackDef::Copy(const CDefClassBase*) -- the implicit copy assignment of the whole def
+// Leaf: ?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00461B98.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_COMPGEN_DTOR
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_CTOR
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN
+#include "engine/CDefString.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)   // this module is compiled for size
+#include "engine/CCombatAbilityBlockLightWeaponAttackDef.h"
 
-// Embedded sub-object at +0x28 that has its own Copy(CDefClassBase const*)
-struct SubDef {
-    char pad[4];
-    void Copy(const CDefClassBase* src);
-};
-
-// Base class portion
-struct BaseDef {
-    char pad[4];
-    void Copy(const CDefClassBase* src);
-};
-
-class CCombatAbilityBlockLightWeaponAttackDef : public BaseDef { public:
-    // offset 0x28: embedded sub-def
-    char gap[0x28 - sizeof(BaseDef)];
-    SubDef sub;
-    void Copy(const CDefClassBase* src);
-};
-
-void CCombatAbilityBlockLightWeaponAttackDef::Copy(const CDefClassBase* src)
+#pragma optimize("", on)   // the member function itself is compiled for speed: both base assignments stand in line
+void CCombatAbilityBlockLightWeaponAttackDef::Copy(const CDefClassBase* other)
 {
-    BaseDef::Copy(src);
-    this->sub.Copy((const CDefClassBase*)((const char*)src + 0x28));
+    *this = static_cast<const CCombatAbilityBlockLightWeaponAttackDef&>(*other);
 }

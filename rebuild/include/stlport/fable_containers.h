@@ -1089,6 +1089,11 @@ public:
         this->_M_finish=__uninitialized_copy((const _Tp*)x._M_start,(const _Tp*)x._M_finish,this->_M_start,typename __type_traits<_Tp>::is_POD_type());
     }
 #endif
+#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR_OUTOFLINE
+    // Opt-in (row 0x00459AF3 CPlayerInventoryDef::CPlayerInventoryDef): the same range constructor as below, called out of line. `vector<long> v(6, 0)` takes it with two
+    // ints and calls ??$?0H@?$vector@JV?$allocator@J@std@@@std@@QAE@HHABV?$allocator@J@1@@Z 0x00453659. Declaration only.
+    template <class _InputIter> vector(_InputIter first,_InputIter last,const _Alloc& a=_Alloc());
+#endif
 #ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR
     // Retail opt-in (chunk 1018, row 0x00465C54 CCombatAbilityBlockDefBase::Transfer): STLport 4.6 _vector.h's range constructor
     // `vector(_InputIterator __first, _InputIterator __last)`, which for a non-integral iterator forwards to the category-dispatched

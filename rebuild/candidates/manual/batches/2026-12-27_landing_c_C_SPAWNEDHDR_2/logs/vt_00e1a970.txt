@@ -1,0 +1,4 @@
+00e1a970.obj ??_7?$CSpawnedFunc@VCQ_WizardBattleScript@NScript@@@@6B@ retail 012e0f68 slots 7 OK notes 0
+  BOUND 012e0f68 from the landed bindings; stored by the instruction at 00e1a911, 00e1ac62, 00e1acdd
+  0 OK 00e1a970 ??_E?$CSpawnedFunc@VCQ_WizardBattleScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

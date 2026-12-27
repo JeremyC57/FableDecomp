@@ -1,0 +1,6 @@
+# leaf ??0CGameCameraBase@@QAE@AAVCWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CCamera@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAIGameCameraBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CList@VC3DVector@@@@QAE@XZ

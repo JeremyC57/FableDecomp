@@ -1,0 +1,13 @@
+diff --git a/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp b/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp
+index 010bf32..91c5274 100644
+--- a/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp
++++ b/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp
+@@ -72,7 +72,7 @@ class CCard { public:
+ class CTCTavernGame { public:
+     virtual void v00();
+     unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
+-    void EndRound();                            // 0x005E9AA0
++    virtual void EndRound();                            // 0x005E9AA0
+ };
+ 
+ struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294

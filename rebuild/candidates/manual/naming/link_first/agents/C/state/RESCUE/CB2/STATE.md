@@ -661,3 +661,88 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 14:18:13 main YES 00ae8a80 + CParticleEmitterDatabase.h claimed. README: reason for const = 0x00AE8A80 calls 0x00AE9580 at 0x00AE8B23, 0x00AE89E0 calls 0x00AE9520 at 0x00AE8A4B; name in all three PDBs incl. Ego_d; new self name everywhere, 'named apart' comment out; checks: tests, copies, nine readers of the header, moves; build after PGUIDEF
 14:18:58 go.sh: new step twoname (TWO address without EXPECTED_ADD line stops); NOTES_LATER has the four tavern stand-ins
 14:21:44 TAVERN: 007d5ad0 on new engine/CTCTavernGameCardSorting.h (engine CardBase): EQUAL, table OK (tell main: new header). PSCTAB: tools/chain.sh running (chain.out ends CHAIN_DONE); I stopped two all.sh of mine that ran at once
+14:25:02 main YES: new header CTCTavernGameCardSorting.h claimed; README open work: card_sorting_types.h second view with 31 users -> own kit; comment line in new header naming the older view; nobody includes both. Main waits for PGUIDEF build report
+14:26:00 PSCTAB chain clean (33 rows), queued after PGUIDEF; prekit.ok=2 (only the two NO PAIR lines 00af1b30, 00af1ce0: nearest-row effect, README). TAVERN chain.sh running
+14:31:34 TAVERN sd7: 005eb180 + thin 01229150 (outside the ten) also define SetState strong; trial: SetStateAfterInstructions 536 in the unit, all 5 EQ -> both would join as thin rows: ask main (list + figures)
+14:31:58 asked main: 005eb180 + 01229150 join C_TAVERN_1 (drafts draft/005eb180.cpp, draft/01229150.cpp; unit in e/ has 5 functions)
+14:32:32 main YES: 12 rows, one unit. README: name the four HEAD objects with strong SetState; _$E2 = which static, atexit call address; check _$E neighbours + other thin rows by number; then queue behind PSCTAB. CB1 may build 3 rows between
+14:34:40 TAVERN 12 rows chain clean (tests 12/12, clashes 0, access 0, outside 0). Trial: scope number of no_text_entry (?4?? per PDBs, object has ?5??)
+14:35:01 scope trial NEQ (531/536), reverted; README open point; TAVERN chain again (final texts), then queue
+14:35:54 PGUIDEF PRE6 STOP tracker: 01228b30, 0121a350 standin->agree_std (close with datum 013b8790; right). Asked main: 2 EXPECTED_ADD lines + pre6only. Repair: LEFT OUT 0, RESIDUAL_OK 3, 12 del 13 add
+14:36:22 main YES: PGUIDEF 2 EXPECTED_ADD lines; README sentence names both rows + reason (close with datum; 01228B30 registered by atexit at 0121A350); pre6only, sha. go.sh: stop for _$E rows that close with their datum. Tell main: would older respell_batch (oldpre) have dropped a delete in PGUIDEF?
+14:39:56 go.sh: step eclose (tools/eclose.py) in place, finds exactly 01228b30+0121a350 for PGUIDEF; C_TAVERN_1 chain clean 12 rows, queued after PSCTAB; PGUIDEF pre6only runs
+14:41:15 oldland: extra/OLDLAND/dead_lines.tsv 13 dead (rewitnessed 11, silent 2), 6 stay (4 defined, 2 _$E2)
+14:48:01 PGUIDEF: tracker ok, step 5 stop HasTC copy in 0064ae80 (= HEAD's copy of 00651b04, unused). Asked main: PK_DEBT line; then README sentence + pre6only
+14:48:22 copychk.sh: a copy that differed at HEAD but has other bytes now is NEWDIFF too (0064ae80)
+14:51:01 PGUIDEF: PK_DEBT + T3_ADD line for 0064ae80 (main's yes), README items, pre6only at d9cc484aa8 waits for W.lock; TAVERN unit: IS_THING_ALIVE from engine/ThingAlive.h (retail bytes, draft/unit6.cpp), PKD 8 lines, chain again
+14:53:44 C_TAVERN_1 chain clean (NEW 8 = PKD), queued; PSCTAB built 33+1 rows, pre6 runs
+14:54:05 access_def.py in chain.sh and shaseq.sh; TAVERN 12/12, 0 names
+14:56:57 PSCTAB PRE6 OK 14:56:48, shaseq 34
+15:02:45 PSCTAB sha b41f43b775 + README sent to main, waits for accepted. rkreadme.py: tables from vt6, worse list printed
+15:04:57 PGUIDEF PRE6 OK 15:04:41, shaseq 85 runs; PSCTAB ACCEPTED by main b41f43b775: settle FINDINGS (old: built kit agree_pdb), README counts, then gate
+15:07:56 PSCTAB full gate started (README 34 rows/16 homes/13 tables, FINDINGS old line removed); TAVERN go.sh stopped g0: 007d79a0 007d5f10 deleting destructors have other names
+15:09:08 PGUIDEF sha 34578f3024 sent; PSCTAB gate runs; TAVERN: asked main for 007d79a0 007d5f10 (thin rows of ctors), preparing
+15:11:40 PGUIDEF ACCEPTED 34578f3024, gate after PSCTAB (check headers of HEROEXP_1 CREATUREDEF_1 SCRIPTPRED_1 against the 85 rows); later kits: 0x0043CB60 + four CPlayerGui views; TAVERN 14 rows YES (claims b00b91d393)
+15:12:46 TAVERN 14 rows chain clean, queued; PGUIDEF gate waits behind PSCTAB's (only opt-in CTCHeroStats.h reaches 2 rows, switch off)
+15:15:20 PSCTAB gate PASS at fd6a97b46b, sent to main
+15:25:02 PGUIDEF gate PASS at bc9e42eab7; w_ folders of both removed
+15:25:21 extra/OLDLAND/TABLE_CHANGES.tsv: 13 delete lines, checked at bc9e42eab7; asked main own kit or file for A
+15:26:00 twoname.py: home name from Leaf too; TAVERN queued again
+15:28:39 DEAD_BINDINGS.tsv final sent; resting kits hold 2 open rows (SHAPES_1); proposed C_TAVERN_2 (007db280 007dca70 008f1cd0 008f2ac0) then SHAPES_1; TAVERN_1 builds at 39ddfaff0c
+15:29:36 MAIN'S ORDER (after TAVERN_1): (1) C_TAVERN_2 YES: 007db280 007dca70 008f1cd0 008f2ac0 + what the trial adds; (2) C_SCRIPTRES_x: 27 script rows with short tables 0126008c/0127094c: 00d29db0 00d2a180 00d732f0 00d823a0 00ddd030 00deb000 00e02950 00e292c0 00e2a900 00e3e720 00e68b20 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00edf3a0 00edfa00 00ee2db0 00ef3f00 00efc500 00eff930 00f045e0 00f051d0 00f14770; pattern C_SCRIPTHANDLE_1/_2 (lanes/CB1/k/C_SCRIPTHANDLE_2); trial only, no kit before main says D1 has nothing (C_SPAWNEDHDR_3/_4 may hold some -> then after theirs); (3) 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0 table 01230ba0 CDefPointeeBase (CB1 has header in C_OPENTAB_2, ask through main); (4) C_SHAPES_1 cut again. PSCTAB LANDED 820f2e037e. DEAD_BINDINGS taken.
+15:30:53 main: 27 script rows are mine = C_SCRIPTHANDLE_3 (r/C_SCRIPTHANDLE_3/NOTES_D1.md + in.txt); 007db280 free too. TAVERN_2 drafts in r/C_TAVERN_2/e, first trial t1
+15:32:07 TAVERN_1: pre-check stopped at self_multi (_$E2 01229150); extra/C_TAVERN_1/SELF_MULTI_OK.tsv written (same reason as earlier kits), pre6only running; selfmulti.py in chain.sh+go.sh
+15:34:27 TAVERN_2's 4 rows merged into C_TAVERN_1 (18 rows, backup r/C_TAVERN_1/b14; told main); waits for PGUIDEF landing (00437ff0 catalog name, CPlayerGui.h); then GO
+15:35:07 main: YES one kit C_TAVERN_1 18 rows; main tells PGUIDEF landing; README para for third game+base+_purecall done; script trial may run (CB1 HEROCOMBAT gate goes first)
+15:38:04 SCRIPTHANDLE_3 trial: 6 murder-twist rows EQUAL on shared headers (e/, draft/v1); movie ??_G no cure (NOTES_D1.md). Next: 00deb000 00f14770 00d29db0 00d2a180 00e292c0 00e96660 00d732f0 ...
+15:38:13 C_TAVERN_1 18-row chain CHAIN_DONE clean; waits for C_PGUIDEF_1
+15:40:52 SCRIPTHANDLE_3 8/27 EQUAL (00d29db0 00d2a180 at T400)
+15:42:06 SCRIPTHANDLE_3 12/27 EQUAL (+00e292c0 00e96660 00deb000 00ddd030; generator r/C_SCRIPTHANDLE_3/gen/lib.py, header CQS_MeetSisterScript.h)
+15:44:32 SCRIPTHANDLE_3 17/27 EQUAL (+00d823a0 00e68b20 00ee2db0 00e3e720 00e2a900, no flags; gen/g2.py, gen/rg.sh = variant grid)
+15:44:56 C_PGUIDEF_1 landed c6e286f6a8; C_TAVERN_1 (18 rows) queued for the build on head e382447a31
+15:48:04 SCRIPTHANDLE_3 21/27 EQUAL (+00f14770 00efc500 00d732f0 00f045e0 pragma-free; open 00ef3f00 00edf3a0 00edfa00 00f051d0 00eff930 00e02950; gen/g3.py)
+- 27 Dec 15:55 C_TAVERN_1 PRE6 OK 15:53, shaseq started; C_SCRIPTHANDLE_3: 00edf3a0/00edfa00 size right with CPREDICATEBASE_NOVTABLE + inline_depth(1) predicate ctor (gen/g4.py)
+- 27 Dec 16:05 C_TAVERN_1: slotself OTHER 4 came from a missing new_names.tsv (input), written by tools/newnames.py, now OTHER 0; shaseq runs again. C_SCRIPTHANDLE_3: 25/27 EQUAL (draft/ADDR.win.cpp for 00edf3a0 00edfa00 00f051d0(T58) 00ef3f00(T49)); open 00eff930 00e02950
+- 27 Dec 16:20 C_TAVERN_1 sha 9aa2f09188 sent to main; wait for accepted
+- 27 Dec 16:35 main: C_TAVERN_1 not accepted yet: try FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY (engine/CDefPointer.h:333) in 005eb9e0, 007d7fd0, 008ef390 (5ec0f0 includes 5eb9e0); rebuild, new sha + list of files that differ. Slotself/desccheck must STOP without new_names.tsv. No new hidden /d2inl flag (00f051d0 T58, 00ef3f00 T49; 00d29db0 00d2a180 T400): only if HEAD had it
+- 27 Dec 16:55 C_SCRIPTHANDLE_3: main: no new hidden flags. f051d0 cured; d29db0 d2a180 ef3f00 eff930 stay out (extra_note.txt) -> 23 rows. C_TAVERN_1: size switch set, chain runs
+- 27 Dec 17:05 C_TAVERN_1: size switch in 3 files, PK_DEBT gone, inc/CPlayerGui.h refreshed (was from before C_PGUIDEF_1; HDREQ stopped it), chain clean, build queued
+- 27 Dec 17:25 C_SCRIPTHANDLE_3: 23 rows, figures in r/C_SCRIPTHANDLE_3/figures.txt (gen/fig.py)
+- 27 Dec 17:30 figures sent to main; asked which rows; recommended the five with 0 wrong copies
+RULE: a draft header (r/KIT/inc) is made anew from HEAD after every merge (CPlayerGui.h case; rehd.sh now prints the HEAD lines a patch takes away).
+- 27 Dec 17:35 main: C_SCRIPTHANDLE_3 = 00ddd030 00e3e720 00e68b20 00f045e0 00f14770 + CDefPointeeBase 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0 (0x01230BA0) if clean; claims written by main; header texts to main BEFORE the build (only those the ten need). Movie handle: 1 hour on 00deb000: (a) unnamed-namespace helper before the function calls ~MovieBase, own function under inline_depth(N); (b) release declared only, inline body behind the function. 00e02950: see 00e9d800 INLINE_ISALIVE; 00f051d0: IMPLICIT_COPY + INLINE_DTOR. No scaffolding without the word in a comment.
+- 27 Dec 18:20 movie handle: neither (a) nor (b) works (extra_note.txt): copies right, own 590/636
+- 27 Dec 18:45 CDefPointeeBase rows in r/C_OPT5: 4 vector resize EQUAL with real headers; 00f342b0 in work (needs CFireHeartPatternDef IMPLICIT_DTOR)
+- 27 Dec 16:18 (UTC) C_TAVERN_1 second build PRE6 OK 16:17:37; shaseq running
+- 27 Dec 16:25 C_TAVERN_1 sha ff389a2dcd sent; waits for accepted
+- 27 Dec 16:40 C_SCRIPTHANDLE_3 = 5 script rows + 9 rows of table 0x01230BA0 (00f342b0 with thin 00f33d00 00f33d20 00f33d40 00f33d70: claims asked); 18 waiting texts in r/C_SCRIPTHANDLE_LATER
+- 27 Dec 16:45 C_TAVERN_1 ff389a2dcd ACCEPTED by main; full gate started (gates.out). Do not touch stage/README except the gate line.
+- MOVIE HANDLE, do not try again (00deb000; own function of 636 / ~MovieBase 0x006E7B80 of 66 / ??_G 0x006E7BD0 of 87): release declared only: EQ/25/46. (a) body visible + helper + inline_depth(N): N0 527/19/30, N1 590/66/40, N2-5 590/66/87. (b) body behind the function: same as (a). Other spellings, 4 header switches, own function inline: 590/66/87. 18 rows wait in r/C_SCRIPTHANDLE_LATER.
+- C_SCRIPTHANDLE_3 header texts sent (2 edited) + 4 claims asked; build only after main has read them.
+- 27 Dec 16:55 claims + headers accepted by main. 00f342b0: main's 2 cures tried (one-step body 82/114, IMPLICIT_CTOR 45 or 68/114). ??_GCFireHeartPatternDef copy wrong as at HEAD (54, home 30), so the four others get a file of their own (00f33d00)
+- 27 Dec 17:05 C_TAVERN_1 GATES_PASS on 14cac7cd7a, gate line in README
+RULE (main, 27 Dec): before a kit goes for reading: `python3 $S/research/claimchk.py` over the rows AND grep the rows in $S/p7_inflight/*.txt; send every hit with the plan WIP/ED1..ED4 has (git grep the address there) and whether the kit makes that edit.
+- C_TAVERN_1 stored by main.
+- 27 Dec 17:30 C_SCRIPTHANDLE_3 14 rows: chain clean, tables 14 OK, rd.py written; next: comments, build
+- 27 Dec 16:55 UTC C_SCRIPTHANDLE_3: calltgt stop cured (map ctor 0x00CDBF70 declared only in 00ddd030); build queued
+- 27 Dec 17:00 UTC C_SCRIPTHANDLE_3 = 16 rows (+00f33b90 +00f2d6e0: one declaration line each, outclash stop; claim for 00f33b90 asked).
+- LIST: 0x00CDBF70 gets the name of the map ctor (reloc_bindings line, witness 00e0a820), joins C_SHAPES_1 or next script kit. After C_SCRIPTHANDLE_3: C_SHAPES_1 (without 007560c0 007563e0 00756d00). README: is the CCutsceneCastMap::Construct binding dead?
+- 27 Dec 17:15 UTC FOUND: C_TAVERN_1 kit lacks its 11 tests (et/ never went through mkt.py); README l.114 wrong; told main, waiting for (a) addtests+regate or (b) README fix. Do not touch the kit before the answer. RULE: after writing et/ROW.cpp run `mkt.py KIT ROW`; every et/ file must be in stage.
+- C_SCRIPTHANDLE_3: 00f2d6e0 test patch made, PASS; copychk.sh reads $L labels by place; chain again, then build (CB1 first if ready).
+- main: C_TAVERN_1 landed (71938cb3dc) => (b). ORDER: 1) run the 11 et texts against landed rows (HEAD of FullDecomp-C) in own folder, result per file, no text bent to pass; 2) six new ones: one deliberate error per row in a copy, test must fail; 3) kit C_TAVERN_2 (11 tests, tests only) after C_SCRIPTHANDLE_3, before C_SHAPES_1; 4) list for every kit of mine stored/landed/resting: README on tests v _test.cpp in FILES.tsv ("none" where nothing); for C_SCRIPTHANDLE_3 before the sha. README: what the linker line in 00f2d6e0's test does and why.
+- 17:20 UTC C_SCRIPTHANDLE_3 chain clean (16 rows, tests 16/16), build queued
+- 17:35 UTC TAVERN tests (own folder r/T_TAVTESTS): 7 PASS; 4 FAIL (007d5f10 007d79a0 007dca70 008f2ac0) = TEST wrong: line `??_G<own class>=_Unexpected` lets the test link alone, row never linked; with row all 4 PASS -> remove that line. The 5 "follow names" tests pass ALONE (never link the row): say so.
+- 17:50 UTC TAVERN tests done: 7 pass as written; 4 need (1) line ??_G=_Unexpected out, (2) catalog PassPattern (r/T_TAVTESTS/CATALOG_EDITS.tsv; 3 name CLandscapeBackgroundPatch) -> 11/11. Errors: 6/6 rows caught (header ParticleEffects type for the 4 dtors; one line in the 2 ctors). testaudit.txt = kits v FILES.
+- C_SCRIPTHANDLE_3 GO STOP twoname 00cdbf70 (EXPECTED_ADD.tsv).
+- 18:05 UTC C_SCRIPTHANDLE_3 = 17 rows (+00cdbf70, template Cast::map(), EQUAL, own test PASS, HAND0 line; claim asked). ASKED main: twoname 0126008c (two names as at HEAD) may pass? Do not change twoname.py/go.sh before yes. Chain running.
+- 18:25 UTC AUDIT tests (main's order 4; $L/testaudit.txt, testaudit_lines.txt): README claims tests the kit lacks: C_TAVERN_1 (11), C_JACKRUSH_1 (3: 008c3a70 80 90), C_PSCTAB_1 (2: 00ae89e0 00ae8a80), C_PERSTAB_1 (1: 004aa360). Reverse: C_SHADERTAB_1 says "no test changes", has 00a62fb0. Silent: RES_1 2, CHUNKEDFILE_2 1, IPRIM_2 3, SETNONCACHED_1 3. Running the 6 texts at HEAD (kit folder T_OLDTESTS).
+- 18:35 UTC MAIN: (1) C_TAVERN_2 = 11 tests + 4 PassPattern CATALOG_EDITS; README: four failed as first written + both reasons; one error for all four dtors in a header copy; five others test a copy as at HEAD. (2) 00cdbf70 claimed. README: CCutsceneCastMap::Construct line dead. (3) twoname rule unchanged; per kit list r/KIT/TWONAME_OK.tsv (address, name, witness, name, witness, reason), prints "accepted by list", stops on all else and if names differ from the list; ONE line accepted: 0126008c. README: name 0126008c + 00ce15e0 as open; tell main what the tracker says on 0126008c. (4) 00ce15e0 local classes: LATER list. Then audit, build, sha.
+- 18:55 UTC MAIN: C_TESTS_1 = 17 tests (11 tavern + 6 old: texts C_JACKRUSH_1/et, C_PSCTAB_1/et, C_PERSTAB_1/tests 004aa360) + 4 PassPattern edits, no claims missing, after C_SCRIPTHANDLE_3, before C_SHAPES_1. One deliberate error each for 00ae89e0, 00ae8a80; the four copy-tests named in README. Main corrected the 4 READMEs. AUDIT AGAIN against repo agents/C/kits/KIT/README.md (RES_1 l.77, CHUNKED_2 l.66, IPRIM_2 l.66, SETNONCACHED_1 l.70 are fine): why did mine miss them? C_SCRIPTHANDLE_3 build queued.
+- 19:15 UTC audit 2 done and sent (no further gap; my filter dropped kit_tests lines). r/C_TESTS_1: et/ 17 texts, in.txt, extra/CATALOG_EDITS.tsv; errors 00ae89e0, 00ae8a80 caught (T_TAVTESTS/run_mutpsc.txt). C_SCRIPTHANDLE_3 WAITS: census/cache gap 52 rows (told main); when filled: echo "GO C_SCRIPTHANDLE_3 $S/r2/R3" >> queue.txt
+- 19:25 UTC census filled (C_OPENTAB_1 landed, head c515b57dec); C_SCRIPTHANDLE_3 queued again; C_TESTS_1 ktest running
+- 19:35 UTC C_TESTS_1 rd.py written, tests 17/17 in the kit form; C_SCRIPTHANDLE_3 build running
+- 19:45 UTC MAIN: 00d29db0 00d2a180 00ef3f00 00eff930 00ce15e0 go to the second machine D1: NOT mine any more. I keep 00d732f0 00d823a0 00deb000 00e02950 00e292c0 00e2a900 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00edf3a0 00edfa00 00ee2db0 00efc500 00f051d0, after C_TESTS_1 and C_SHAPES_1.
+- 19:55 UTC C_SCRIPTHANDLE_3 GO STOP prekit: NOT LANDED <- 00d2988b = assigned tail of landed 00d29880, name right at HEAD (compiled). ASKED main: prekit.ok=1 for this line. Do not write before yes. README: name it + 00cdbf70 strong->pick any
+- 20:05 UTC main YES prekit.ok=1 + text (tools/prekitok.sh, go.sh compares text; tested with 4 wrong files). README: 00cdbf70 pick-any in one line; of the 114 landed copies how many equal the home, how many used+different. Queue again.
+- 20:20 UTC def114: 114 of 114 landed copies of 00cdbf70 equal, 76 used (in rd.py). r/C_SHAPES_1 cut again: 18 rows, inc 2 headers, HAND0 5; trial t1 runs
+- 17:45 UTC C_SCRIPTHANDLE_3 PRE6 OK 17:31; shaseq started. C_SHAPES_1: 18 rows = old minus 3 minus 00761f40 plus 00762620 (unit owner now holds 00761200 007624e0 00762e10); chain clean

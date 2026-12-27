@@ -1,0 +1,4 @@
+?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	006d73d0
+?GetHearabilityModifier@CTCStealth@@QAEMXZ	007475c0
+?GetSoundRadiusWithModifiers@CTCHearabilityManager@@QBEMXZ	007475c0
+?SetExperienceStatus@CTCHeroExperience@@QAEXABU?$CRetailVector@J@@@Z	006d8b50

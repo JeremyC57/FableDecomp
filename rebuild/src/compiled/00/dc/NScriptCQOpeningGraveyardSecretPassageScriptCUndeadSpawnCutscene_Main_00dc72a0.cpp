@@ -16,65 +16,17 @@
 //   InitializeVariables 0x00DC3CF0).
 // Naming wave 35: identity reg 00dc2c7e "UndeadSpawnCutscene" in 00dc27c0; Alloc 00dc71c0; vtable 012da8ac slot 1; PDB ?Main@CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CUndeadSpawnCutscene::Main (wave3/labels_alloc.tsv); PDB ?Main@CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CUndeadSpawnCutscene@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_OpeningGraveyardSecretPassageScript moved into NScript); same bytes.
-namespace NScript { class CPredicateBase; }
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual bool operator()() const;                     // slot 0 (0x00CDDAB0)
-};
-}
-// Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
-// slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
-namespace NScript {
-class CIsThingConscious : public CPredicateBase { public:                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
-    CScriptThing Thing;                                  // +0x04
-    CIsThingConscious(const CScriptThing& thing) : Thing(thing) {}
-    ~CIsThingConscious() {}
-};
-}
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-namespace NScript {
-class CQ_OpeningGraveyardSecretPassageScript {
-public:
-    unsigned char _pad[0x50];
-    bool          UndeadCutsceneStarted;          // +0x50 (PDB 0x64)
-public:
-    class CUndeadSpawnCutscene;      // the entity class below (naming wave 35)
-};
-}
-using NScript::CQ_OpeningGraveyardSecretPassageScript;
-struct CQ_SunnyvaleMasterData;
-
-class CEntityScriptBase { public:                               // retail 0x14 bytes
-    virtual void v00();
-    CGameScriptInterface* Game;                          // +0x04
-    CScriptThing          Me;                            // +0x08
-    bool IsActiveThreadTerminating() const;              // 0x00F35B30 (PDB: const)
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-
-namespace NScript {
-class CQ_OpeningGraveyardSecretPassageScript::CUndeadSpawnCutscene : public CEntityScriptBase {
-public:
-    CQ_OpeningGraveyardSecretPassageScript* ParentClass; // +0x14
-    CQ_SunnyvaleMasterData*                 PMasterData; // +0x18
-private:
-    virtual void Main();                          // PDB ?Main@CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
-};
-}
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+#include "engine/CIsThingConscious.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
+#include "engine/fable_script_distance.h"
 
 void NScript::CQ_OpeningGraveyardSecretPassageScript::CUndeadSpawnCutscene::Main()
 {
@@ -92,5 +44,5 @@ void NScript::CQ_OpeningGraveyardSecretPassageScript::CUndeadSpawnCutscene::Main
     }
     if (IsActiveThreadTerminating())
         return;
-    ParentClass->UndeadCutsceneStarted = true;
+    ParentClass.UndeadCutsceneStarted = true;
 }

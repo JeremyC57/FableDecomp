@@ -1,0 +1,22 @@
+# leaf ??_GCGameCameraBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAIGameCameraBase@@UAE@XZ
+EQ	EQ	006971a0	b,c	pickany	31	31	n	y	??_GCAIGameCameraBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAIGameCameraBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC3DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC3DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@VC3DVector@@@std@@@std@@QAEPAU?$_List_node@VC3DVector@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CCamera@@QAE@XZ
+EQ	EQ	006fd9f0	b,c	strong	39	39	n	n	??1CGameCameraBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VC3DVector@@@std@@U12@V?$allocator@U?$_List_node@VC3DVector@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@VC3DVector@@@std@@U12@V?$allocator@U?$_List_node@VC3DVector@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VC3DVector@@@std@@@1@PAU?$_List_node@VC3DVector@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z
+EQ	EQ	006fd8c0	b,c	strong	294	294	n	n	??0CGameCameraBase@@QAE@AAVCWorld@@@Z

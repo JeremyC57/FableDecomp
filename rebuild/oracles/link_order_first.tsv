@@ -169,7 +169,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a01c50	009022aa	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00902424	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00902450	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
-00a01c50	009002c9	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
+00a01c50	009025b1	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	009028e3	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00902a8a	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
 00a01c50	00902ced	??_GCBaseIntelligentPointer@@UAEPAXI@Z	same	False
@@ -329,7 +329,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00557360	00557350	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	not decided	False
 00558d30	00558bc0	??_GCNavButton@NUISystem@@UAEPAXI@Z	not decided	False
 0055cf50	0055cb10	??0?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@ABV01@@Z	not decided	True
-0055de40	0055d520	??_GCTCPhotojournalCapture@@UAEPAXI@Z	same	False
 00568440	00560d00	??0?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z	same	True
 0056c8d0	0056be00	??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ	differs	True
 0057914c	00576c4f	??$_M_find@W4EHeroAbility@@@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@1@ABW4EHeroAbility@@@Z	same	True
@@ -531,7 +530,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 006cd3b0	006cbe80	??$GetPBestThing@V?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@VCThingCompare_Nearest@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@ABVCThingCompare_Nearest@@PAPAVCThingGameObject@@@Z	same	True
 006ce530	006ce300	?push_back@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXABQBVCThingCreatureBase@@@Z	same	True
 006e7b80	006e7630	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	differs	True
-006e7c90	006e7630	??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z	differs	False
+006e7550	006e7630	??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z	differs	False
 006e7bd0	006e7630	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	differs	False
 006e7d50	006e7740	??_GCGameScriptInterface@@UAEPAXI@Z	differs	False
 006f0250	006ed8c0	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z	differs	True
@@ -600,7 +599,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00777fe0	00774c60	?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z	same	True
 00777fe0	00774d20	?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z	same	True
 00778280	00774d20	??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z	same	True
-0077d140	0077c920	??_GCTCHighlightItem@@UAEPAXI@Z	differs	False
 00781280	00780d20	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z	differs	False
 00786140	00785620	??$GetPBestThingInRoughArea@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	not decided	True
 00786a30	007864c0	?DeleteData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@SIXPAX@Z	differs	True
@@ -612,7 +610,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 007a3ca0	007a0d90	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	not decided	True
 007a4210	007a1870	??0?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@PAVCLightningBeam@CTCWillLightning@@@Z	same	True
 007a50f0	007a43a0	??_GCTCWillEnflame@@UAEPAXI@Z	differs	False
-007b06c0	007b0150	??_GCTCFishingSpot@@UAEPAXI@Z	differs	False
 007ca350	007c99f0	?push_back@?$CArray@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@@QAEXABV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z	same	True
 007ce1f0	007cdfe0	??$__copy@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	same	True
 007d4ce0	007d46d0	??$GetAllThings@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsHuman@@@CThingSearchTools@@QBEXABVCThingFilter_IsHuman@@AAV?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z	not decided	True
@@ -680,7 +677,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 008f6de0	008f63c0	??_GCHeightMap@@UAEPAXI@Z	differs	False
 008f7390	008f71a0	?_M_insert_overflow@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@IAEXPAVCThemePaletteEntry@@ABV3@ABU__false_type@2@I_N@Z	differs	True
 008fc430	008fadb0	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	same	True
-009002c9	009025b1	??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z	same	False
 00908460	00908000	??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z	same	False
 0090df60	0090d030	??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QBE_NABVCMessageEvent@@@Z	same	False
 0090e120	0090d030	??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@QBE_NABVCMessageEvent@@@Z	same	False
@@ -747,7 +743,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a5a910	00a593f0	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z	same	False
 00a69590	00a67dd0	??_GCVolumeTexture@@UAEPAXI@Z	differs	False
 00a6af40	00a69ad0	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z	differs	False
-00a6bfc0	00a6a330	??_GCPreallocTexturePool@@UAEPAXI@Z	same	False
 00a75c20	00a76370	??_GCNavQuadTreeNode@@UAEPAXI@Z	differs	False
 00a76a80	00a79930	??_GCNavNavigableLeafNode@@UAEPAXI@Z	differs	False
 00a7db10	00a76a80	?resize@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXJABQBVCANavQuadTreeNode@@@Z	differs	True
@@ -3163,7 +3158,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004118c0	0064a060	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064a1ae	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064a639	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	0064ae80	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
+004118c0	00651b04	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064be45	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064bfba	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064c869	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
@@ -3171,7 +3166,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004118c0	0064db2b	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064dd9a	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	0064e978	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	00651b04	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	00652fa4	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	00659800	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	00659c7e	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
@@ -3343,7 +3337,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004365b0	00649e8b	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064a060	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064a639	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
-004365b0	0064ae80	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
+004365b0	00651b04	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064b5c1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064be45	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064c869	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
@@ -3353,7 +3347,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004365b0	0064e0da	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0064e978	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0065196c	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
-004365b0	00651b04	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	006563cf	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	0065641b	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	00656467	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
@@ -4838,7 +4831,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485033	005eb590	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005eb810	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005eb9e0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
-00485033	005ec0f0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005ec270	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005ec990	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005eca50	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
@@ -5831,7 +5823,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0048550c	005eb590	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005eb810	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005eb9e0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
-0048550c	005ec0f0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005ec270	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005ec990	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005eca50	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
@@ -7047,14 +7038,14 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00436500	00971530	?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	same	True
 004371a0	005f05e5	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
 004371a0	0064a639	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
-004371a0	0064ae80	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
+004371a0	00651b04	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	same	True
 004371f0	00901f31	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	009020b4	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	009020e0	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	009022aa	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	00902424	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	00902450	??_GCBaseClass@@UAEPAXI@Z	same	False
-004371f0	009002c9	??_GCBaseClass@@UAEPAXI@Z	same	False
+004371f0	009025b1	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	009028e3	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	00902a8a	??_GCBaseClass@@UAEPAXI@Z	same	False
 004371f0	00902ced	??_GCBaseClass@@UAEPAXI@Z	same	False
@@ -7084,11 +7075,10 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0043cac0	0047652b	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0047662a	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	00476816	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
-0043cac0	0064ae80	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
+0043cac0	00651b04	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0064b1ac	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0064b8b3	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 0043cac0	0064d7a6	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
-0043cac0	00651b04	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ	same	False
 00440590	0047fe83	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	not decided	True
 00440590	005813bc	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	not decided	True
 00440590	005bedcb	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	not decided	True
@@ -9781,7 +9771,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 006190c0	00619560	?resize@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIRegionInfo@CTCInventoryMap@@@Z	same	True
 006ef410	00901f31	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z	differs	True
 006ef410	00902450	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z	differs	True
-006ef410	009002c9	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z	differs	True
+006ef410	009025b1	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z	differs	True
 0062ed40	006c3e80	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z	same	True
 0063f150	0063f4b0	??$?RVCThingPhysical@@@?$CFilter_Bind2@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@QBE_NABVCThingPhysical@@@Z	same	False
 0063f1e0	0063f7c0	??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@QBE_NABVCThingPhysical@@@Z	same	False
@@ -10061,7 +10051,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0067c490	0067c980	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z	same	True
 0067c7e0	0067cad0	??$__copy@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	same	True
 00680e60	006811c0	?_M_insert_overflow@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@IAEXPAU?$pair@W4EReactionSpeechType@@J@2@ABU32@ABU__false_type@2@I_N@Z	differs	True
-006872b0	00687310	??_GCMessageEvent@@UAEPAXI@Z	same	False
+006872b0	00687730	??_GCMessageEvent@@UAEPAXI@Z	same	False
 006961f0	007723f0	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	same	True
 006961f0	007751a0	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	same	True
 006961f0	00845b10	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	same	True
@@ -11196,7 +11186,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009a0ae0	009f2b20	??_GCMemoryAllocator@@IAEPAXI@Z	not decided	False
 009a0ae0	0122a9a0	??_GCMemoryAllocator@@IAEPAXI@Z	not decided	False
 009a1090	009a3c20	??_GCFontBank@@UAEPAXI@Z	same	False
-009a1090	009a4e40	??_GCFontBank@@UAEPAXI@Z	same	False
 009a1090	00ab8e10	??_GCFontBank@@UAEPAXI@Z	same	False
 009a0cf0	00b67510	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z	differs	True
 009a4400	009d6060	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ	same	True
@@ -11443,7 +11432,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ae91d0	00ae9450	?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z	differs	True
 00ae91d0	00af1860	?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z	differs	True
 00aea440	00aea6f0	?_M_insert_overflow@?$vector@U?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@ABU32@ABU__false_type@2@I_N@Z	same	True
-00af1c70	00af2010	??$fill@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABV12@@Z	same	True
+00af1c70	00af16e0	??$fill@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABV12@@Z	same	True
 00af1d90	00af1e90	??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z	same	True
 00af3080	00b075d0	?GetUpdateParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABKM_NK@Z	same	True
 00af3080	00b08530	?GetUpdateParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABKM_NK@Z	same	True
@@ -11462,7 +11451,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00af7910	00b1f200	?erase@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@PAV3@0@Z	not decided	True
 00af8700	00af8a40	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z	differs	False
 00af8700	012244f0	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z	same	False
-00af87c0	00af8a70	??0?$CDynamicObjectHeap@$0JM@$0IDE@@@QAE@_N@Z	not decided	False
 00af8b40	00af8ca0	??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z	differs	False
 00af8b40	01224590	??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z	same	False
 00afe6f0	00afe9b0	?_M_insert_overflow@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXPAV?$CArray@J@@ABV3@ABU__false_type@2@I_N@Z	not decided	True

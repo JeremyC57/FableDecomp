@@ -1,0 +1,5 @@
+# leaf ??_G?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00cdd4c0	a,b	pickany	35	35	y	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_WizardBattleScript@NScript@@P823@AEXAAVCScriptThing@@@Z2@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?MakeOne@@YAPAVCSpawnedFuncBase@@ABVCCharString@@KPAVCQ_WizardBattleScript@NScript@@P834@AEXAAVCScriptThing@@@Z2@Z

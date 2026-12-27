@@ -1,0 +1,41 @@
+address	head_leaf	new_leaf	map_old	map_new
+009fd990	?CGraphicDataBank_PrepareDataForInclusion@@YIXPAVCGraphicDataBank@@PAXPAVCWorldMap@@JPBUCArrayStr@@JPAUCCountedPtr@@PAVCDataOutputStream@@5@Z	?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+009fdb80	??0CGraphicInfoFrame@@QAE@XZ	??0CGraphicInfoFrame@@QAE@XZ
+009fea20	??0CGraphicDataBank@@QAE@XZ	??0CGraphicDataBank@@QAE@XZ
+009feb80	?CloseGraphics@CGraphicDataBank@@AAEXXZ	?CloseGraphics@CGraphicDataBank@@AAEXXZ
+009febc0	??1CGraphicDataBank@@UAE@XZ	??1CGraphicDataBank@@UAE@XZ	??_7BankState@@6B@	??_7CBankStateBlock@@6B@
+009febc0	??1CGraphicDataBank@@UAE@XZ	??1CGraphicDataBank@@UAE@XZ	?Close@CBankFileNative@@UAEXXZ	?Close@CBankFile@@UAEXXZ
+009febc0	??1CGraphicDataBank@@UAE@XZ	??1CGraphicDataBank@@UAE@XZ	?erase@FrameArray@@QAEPAUGraphicInfoFrame@@PAU2@0@Z	?erase@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEPAVCGraphicInfoFrame@@PAV3@0@Z
+009febc0	??1CGraphicDataBank@@UAE@XZ	??1CGraphicDataBank@@UAE@XZ	?erase@GraphicArray@@QAEPAUGraphicInfo@@PAU2@0@Z	?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z
+009fece0	?Close@CGraphicDataBank@@UAEXXZ	?Close@CGraphicDataBank@@UAEXXZ
+009ff8b0	?Notify@C@@QAEXPAX0@Z	?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	?Notify@Sub@@QAEXPAX@Z	?resize@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXI@Z
+00a009a0	??_GCGraphicInfoFrame@@QAEPAXI@Z	??_GCGraphicInfoFrame@@UAEPAXI@Z
+00a013d0	??_ECGraphicDataBank@@WBGE@AEPAXI@Z	??_ECGraphicDataBank@@WBGE@AEPAXI@Z
+00a016f0	?resize@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXI@Z	?resize@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXI@Z
+00a01800	?CGraphicDataBank_scalar_deleting_destructor@@YIPAXPAVCGraphicDataBank@@HI@Z	??_GCGraphicDataBank@@UAEPAXI@Z	?CGraphicDataBank_dtor@@YIXPAVCGraphicDataBank@@@Z	??1CGraphicDataBank@@UAE@XZ
+00a27350	??1CMeshDataBank@@UAE@XZ	??1CMeshDataBank@@UAE@XZ
+00a2cfa0	??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ	??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+00a2cfe0	??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ	??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+00a2d650	??0CMeshBankStateBlock@@QAE@XZ	??0CMeshBankStateBlock@@QAE@XZ
+00a2d770	??_GCMeshBankStateBlock@@UAEPAXI@Z	??_GCMeshBankStateBlock@@UAEPAXI@Z
+00a2e370	??_GCMeshDataBank@@UAEPAXI@Z	??_GCMeshDataBank@@UAEPAXI@Z
+00a42980	?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z	?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z
+00a42a80	?UnloadResource@CLipSyncDataBankEntry_CData@@QAE_NXZ	?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ
+00a42fb0	_CData_OnResourceLoaded	?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ	_ForwardTarget_00a42ea0	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ
+00a43580	??0CData@CLipSyncDataBankEntry@@QAE@PAXK@Z	??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
+00a437b0	?CData_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
+00a696d0	?Uninitialise@CTextureManager@@QAEXXZ	?Uninitialise@CTextureManager@@QAEXXZ
+00a69980	??0CManagedTextureData@@QAE@XZ	??0CManagedTextureData@@QAE@XZ
+00a6a330	??0CPreallocTexturePool@@QAE@XZ	??0CPreallocTexturePool@@QAE@XZ
+00a6a360	??0CTextureManager@@QAE@XZ	??0CTextureManager@@QAE@XZ
+00a6a440	??1CTextureManager@@UAE@XZ	??1CTextureManager@@UAE@XZ
+00a6a540	?Initialise@CPreallocTexturePool@@QAEXKKK@Z	?Initialise@CPreallocTexturePool@@QAEXKKK@Z	?resize@?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z	?resize@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z
+00a6b590	??_GCManagedTextureData@@UAEPAXI@Z	??_GCManagedTextureData@@UAEPAXI@Z
+00a6b5b0	??1CManagedTextureData@@UAE@XZ	??1CManagedTextureData@@UAE@XZ
+00a6bfc0	??_GCPreallocTexturePool@@UAEPAXI@Z	??_GCPreallocTexturePool@@UAEPAXI@Z
+00a6c000	??_GCTextureManager@@UAEPAXI@Z	??_GCTextureManager@@UAEPAXI@Z
+00a6c850	?CalculateSegmentation@CPhysicsMesh@@AAEXXZ	?CalculateSegmentation@CPhysicsMesh@@AAEXXZ
+00a6da40	??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z	??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z
+00aa4a20	?ScalarDeletingDestructor@C3DAnimFileXLoader@@QAEPAXI@Z	??_GC3DAnimFileXLoader@@UAEPAXI@Z	?Dtor@C3DAnimFileXLoader@@QAEXXZ	??1C3DAnimFileLoader@@UAE@XZ
+00b2c4e0	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z	??0?$CCountedPointer@UCBankStateBlock@@@@QAE@PAUCBankStateBlock@@@Z	??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z
+00b2c4e0	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z	?AddEntry@CGraphicDataBank@@QAEXABVCCharString@@K0V?$CCountedPointer@UCBankStateBlock@@@@@Z	?AddEntry@CBankFile@@QAEXABVCCharString@@K0V?$CCountedPointer@VCBankStateBlock@@@@@Z

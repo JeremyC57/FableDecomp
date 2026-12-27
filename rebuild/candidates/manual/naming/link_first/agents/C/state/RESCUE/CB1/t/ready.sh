@@ -12,7 +12,7 @@ c "step 6: rows stopped" "$(grep -c '^STOP6' $L/$N.step56.log)" 0
 c "tables without VT_GONE line" "$(python3 $L/t/vtleft.py $K/VT_GONE.tsv $K/rows.txt "$X/own_head/{a}.obj" "$X/lv/{b}/{c}/{a}/{a}.obj" | tee $X/VTLEFT.txt | tail -n1)" "vtleft 0"   # BUILDER_BRIEF_2 point 12
 grep 'agreed:' $X/VTLEFT.txt | sed 's/^/   AGREED CASE: /'
 c "CLASH in STRONGDEF" "$(grep -c '^CLASH' $X/STRONGDEF.txt)" 0
-c "OUTSIDE copies listed" "$(grep -c . $X/OUTSIDE_COPIES.txt)" 0
+c "OUTSIDE copies listed" "$(bash $L/t/outsideok.sh $K $X $L/$N.step56.log)" 0   # more than 0 only with SHIP_UNUSED_OK=1 and DIFFCOPY_OK.txt (main, 2026-12-27)
 c "BAD call targets" "$(sed -n 's/^CALLTARGETS.*references, \([0-9]*\) BAD, \([0-9]*\) BAD VALUE.*names without.*/\1+\2/p' $X/CALLTARGETS.txt)" 0+0
 OK=$L/k/$N/USED_OK.txt; [ -f $OK ] || OK=/dev/null     # USED_OK.txt: rows whose used differing copies the README names as open work, one address a line
 c "used copies that differ" "$(awk -F'\t' '$5 ~ /^USED/' $L/$N.usedcopies.log | grep -v -F -f <(grep . $OK || echo NONE) | wc -l)" 0
@@ -28,5 +28,6 @@ c "LEFT.tsv lines" "$(tail -n+2 $K/LEFT.tsv | grep . | grep -v -F -f <(grep . $L
 c "scratch paths" "$(grep -rl '/tmp/claude' $K | wc -l)" 0
 c "stage against FILES" "$(diff <(cd $K/stage; find . -type f | cut -c3- | sort) <(tail -n+2 $K/FILES.tsv | awk -F'\t' '$5!="delete"' | cut -f1 | sort) | grep -c '^[<>]')" 0
 c "deleted files left over" "$(tail -n+2 $K/FILES.tsv | awk -F'\t' '$5=="delete"{print $1}' | while read f; do [ -e $K/stage/$f ] && echo "$f"; h=$(sed -E 's#.*/##; s#\.#\\.#g' <<< "$f"); grep -rlE "^[ 	]*#[ 	]*include[^\n]*$h" $K/stage; done | wc -l)" 0   # a file that the kit deletes stands in the stage or is still included by a staged file
+bash $L/t/accessdef.sh $N > /dev/null; c "access of names (def)" "$(tail -n1 $X/ACCESSDEF.txt)" "accessdef 0"   # main, 2026-12-27: also of names that an object defines
 echo "HEAD debt lines: $(grep -c 'HEAD debt' $L/$N.step56.log); unused copies that differ: $(awk -F'\t' '$5=="unused" && $6 ~ /DIFF/' $L/$N.usedcopies.log | wc -l); NONAME: $(grep -c NONAME $L/$N.usedcopies.log)"
 [ $bad = 0 ] && { echo "$N READY"; exit 0; } || { echo "$N NOT READY"; exit 1; }

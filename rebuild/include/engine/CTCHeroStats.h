@@ -563,6 +563,11 @@ public:
     // 0x00620481).
     long GetRenownLevel() const { return RenownLevel; }
 #endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_EXTRAMAX   // opt-in (kit C_HEROEXP_1, row 0x006D8170): FableWin.pdb, Ego_d.pdb, public; expanded in Fable.exe
+public:
+    float GetExtraMaxHealth() const { return ExtraMaxHealth; }
+    long GetExtraMaxStamina() const { return ExtraMaxStamina; }
+#endif
 #ifdef FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
     // P5C round 10 opt-in (the CTCHeroStats self rows 0x0057A730..0x0057AC4B; needs FABLE_RETAIL_CTCHEROSTATS_SERIALISE): out-of-line
     // retail members the declarations above lack, declaration only (no layout change). Ego_r.pdb ?SetMaxStamina@CTCHeroStats@@QAEXJ@Z,

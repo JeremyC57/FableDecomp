@@ -1,0 +1,4 @@
+00ddf040.obj ??_7?$CSpawnedFunc@VCQ_PrisonWardenGameScript@NScript@@@@6B@ retail 012dcb54 slots 7 OK notes 0
+  BOUND 012dcb54 from the landed bindings; stored by the instruction at 00ddddc1, 00dde1d0
+  0 OK 00ddf040 ??_E?$CSpawnedFunc@VCQ_PrisonWardenGameScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

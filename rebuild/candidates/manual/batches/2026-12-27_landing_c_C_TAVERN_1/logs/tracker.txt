@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00437ff0	split_fixable	->	agree_pdb	1	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ
+MOVE	005e9aa0	split_fixable	->	agree_pdb	1	?EndRound@CTCTavernGame@@UAEXXZ
+MOVE	005ea000	split_fixable	->	agree_pdb	1	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z
+MOVE	005eb080	split_fixable	->	agree_pdb	1	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z
+MOVE	005eb4b0	split_fixable	->	agree_pdb	1	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z
+MOVE	005ec0f0	split_fixable	->	agree_pdb	1	?EnterGame@CTCTavernGame@@UAEXXZ
+MOVE	007d5e80	split_fixable	->	agree_pdb	1	??1CTCTavernGameCardBase@@UAE@XZ
+MOVE	007d5f10	agree_unverified	->	agree_pdb	1	??_GCTCTavernGameCardSorting@@UAEPAXI@Z
+MOVE	007d79a0	agree_unverified	->	agree_pdb	1	??_GCTCTavernGameCardPairs@@UAEPAXI@Z
+MOVE	007dca70	agree_unverified	->	agree_pdb	1	??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
+MOVE	007dca90	split_fixable	->	agree_pdb	1	??1CTCTavernGameCardBlackjack@@UAE@XZ
+MOVE	008f2ac0	agree_unverified	->	agree_pdb	1	??_GCTCTavernGameCardBase@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,3 @@
+00453698.obj ??_7CHeroCombatDef@@6B@ retail 01234cf4 slots 25 OK notes 0
+  0 OK 00458b81 ??_ECHeroCombatDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

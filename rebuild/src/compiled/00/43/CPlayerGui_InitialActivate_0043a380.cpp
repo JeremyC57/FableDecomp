@@ -1,3 +1,4 @@
+// Leaf: ?InitialActivate@CPlayerGui@@QAEXXZ
 // CPlayerGui::InitialActivate() -- first activation of the player GUI: clear the subtitle renderer and the quest-info illustrator, hide the five stat bars, size the ability- and quick-access-button alpha arrays to the GUI definition's ability-button table (all fully opaque), clear the stat-update illustrator's flag and mark the GUI as drawn
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A380, length 332 bytes (+ int3 padding), plain `ret`.
 // Callees: CSubtitleRenderer::Clear(bool) 0x00492BAB, NPlayerGui::CDrawQuestInfo::Clear 0x00647319, CCharString(const
@@ -12,46 +13,15 @@
 // Shape: the lazily loaded def through the landed inline helper; each resize's `1.0f` reference temporary is stored
 // before the def test (right-to-left argument evaluation) and the count is the signed `/0x5c` of the def's table.
 #include "fable_compiler.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length);             // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-
-struct SAbilityButtonEntry {                                // one 0x5c-byte entry of the GUI def's ability-button table
-    unsigned char _body[0x5c];
-};
-
-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
-    unsigned char        _pad000[0x7fc];
-    SAbilityButtonEntry* AbilityButtons_start;              // +0x7fc  vector<SAbilityButtonEntry>
-    SAbilityButtonEntry* AbilityButtons_finish;             // +0x800
-    SAbilityButtonEntry* AbilityButtons_end;                // +0x804
-    unsigned long NumAbilityButtons() const { return AbilityButtons_finish - AbilityButtons_start; }
-};
-
-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
-    CPlayerGuiDef* Object;
-};
-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
-
-class CDefinitionManager { public:
-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
-};
-
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
-};
-
-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
-{
-    if (!g_PlayerGuiDef.Object) {
-        CCharString name("PLAYER_GUI_PC", -1);
-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
-    }
-    return g_PlayerGuiDef.Object;
-}
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/CGameDefinitionManager.h"
 struct CFloatVector {                                       // STLport vector<float> (12 bytes)
     float* _M_start;
     float* _M_finish;
@@ -77,6 +47,9 @@ class CStatBar { public:
 }
 
 class CPlayerGui { public:                                         // retail-offset view (see Layout)
+private:
+    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
+public:
     unsigned char                   _pad000[0x18];
     CSubtitleRenderer               SubtitleRenderer;       // +0x18
     unsigned char                   _pad019[0x1a8 - 0x19];
@@ -101,6 +74,16 @@ class CPlayerGui { public:                                         // retail-off
     void InitialActivate();
 };
 
+namespace {
+// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
+{
+    if (def.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+    return *def;
+}
+}
+
 void CPlayerGui::InitialActivate()
 {
     SubtitleRenderer.Clear(false);
@@ -110,8 +93,8 @@ void CPlayerGui::InitialActivate()
     PMorality->Active = false;
     PExperience->Active = false;
     PCrime->Active = false;
-    AbilityButtonsAlpha.resize(GetPlayerGuiDef()->NumAbilityButtons(), 1.0f);
-    QuickAccessButtonsAlpha.resize(GetPlayerGuiDef()->NumAbilityButtons(), 1.0f);
+    AbilityButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
+    QuickAccessButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
     PDrawStatUpdates->Updating = false;
     OldDrawGui = true;
 }

@@ -1,0 +1,4 @@
+symbol	reason
+?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCPlayerGuiDefPointer@@@Z	respell_batch: the text census greps `CDefinitionManager::GetDef`, which also matches 589 other landed rows and 140 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0043FF30
+?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	respell_batch: the text census greps `CPlayerGui::PGuiDef`, which also matches 1 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013B878C
+?PGuiDef@CPlayerGui@@2V?$CDefPointer@VCPlayerGuiDef@@@@A	respell_batch: the text census greps `CPlayerGui::PGuiDef`, which also matches 1 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013B878C

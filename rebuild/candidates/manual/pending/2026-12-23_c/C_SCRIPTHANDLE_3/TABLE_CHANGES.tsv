@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??0CDefClassBase@@QAE@XZ	0042d9e0	00f342b0	respell_batch C_SCRIPTHANDLE_3: every binder of this spelling is respelt (00f342b0)
+rewitness	??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	00cd3d2e	00e12f20	respell_batch C_SCRIPTHANDLE_3: the witness is respelt; 6 binders remain
+delete	?Construct@CCutsceneCastMap@@QAEXXZ	00cdbf70	00ddd030	respell_batch C_SCRIPTHANDLE_3: every binder of this spelling is respelt (00ddd030)
+delete	?Construct@CScriptedThingStorage@@QAEXXZ	007e72a0	00ddd030	respell_batch C_SCRIPTHANDLE_3: every binder of this spelling is respelt (00ddd030)
+delete	?Destroy@CCutsceneCastMap@@QAEXXZ	00cdbfb0	00ddd030	respell_batch C_SCRIPTHANDLE_3: every binder of this spelling is respelt (00ddd030)
+add	?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ	00ddd030	00ddd030	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00ddd030
+add	?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f045e0	00f045e0	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f045e0
+add	?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ	00f14770	00f14770	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f14770
+add	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	00f2d6e0	00f2d6e0	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f2d6e0
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ	00f33d00	00f33d00	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f33d00
+add	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z	00f33d20	00f33d20	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f33d20
+add	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z	00f33d40	00f33d40	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f33d40
+add	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z	00f33d70	00f33d70	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f33d70
+add	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z	00f342b0	00f342b0	respell_batch C_SCRIPTHANDLE_3: the PDB spelling, bound by 00f342b0

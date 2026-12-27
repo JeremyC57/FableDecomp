@@ -1,0 +1,764 @@
+# C_THINGDTOR_1: every changed line against c5f36ab126: 12 source files, 1173 lines. X is the class the row declares.
+# lines	files	pattern
+50	11	- };
+42	11	- }
+31	7	- (empty line)
+29	11	- public:
+22	8	- {
+15	11	+ (empty line)
+11	11	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+11	11	+ #include "engine/CCountedPointer.h"
+11	11	+ #include "fable_string.h"
+10	7	- namespace NScript {
+9	9	+ #define FABLE_RETAIL_NSCRIPT
+8	8	+ #include "engine/CScriptThing.h"
+7	7	+ #define FABLE_RETAIL_BASE_OBJECT
+7	7	+ #define FABLE_RETAIL_CCHARSTRING
+7	7	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+7	7	- #define FABLE_SLOT_FIRST 1
+7	7	- #define FABLE_SLOT_LAST 78
+7	7	- #include "engine/CBaseClass.h" // ...
+7	7	- #include "engine/CScriptThingSlots.h"
+7	7	- #include "engine/fable_slot_types.h"
+6	4	- virtual ~X(); // ...
+5	5	- #define FABLE_RETAIL_NSCRIPT
+5	5	- #include "engine/CGameScriptInterface.h"
+5	5	- private:
+5	4	- virtual ~X();
+4	4	+ #include "engine/CGameScriptInterfaceBase.h"
+4	4	- class CScriptThing;
+4	4	- virtual void Init();
+3	2	+ {
+3	3	- virtual void Main(); // ...
+3	3	- } // ...
+2	2	+ #include "engine/CEntityScriptBase.h"
+2	2	+ private:
+2	2	+ protected:
+2	2	+ virtual void Main(); // ...
+2	2	- #include "engine/C3DVector.h"
+2	2	- #include "fable_compiler.h"
+2	2	- #include "fable_string.h"
+2	2	- #undef CCharString
+2	2	- #undef CScriptThing
+2	2	- class CScriptGameResourceObjectScriptedThingBase;
+2	2	- virtual C3DVector GetFocalPos()const; // ...
+2	2	- virtual C3DVector GetHomePos() const; // ...
+2	2	- virtual C3DVector const& GetPos()const; // ...
+2	2	- virtual CCharString GetCurrentMapName() const; // ...
+2	2	- virtual CCharString GetDataString()const; // ...
+2	2	- virtual CCharString GetDefName()const; // ...
+2	2	- virtual CCharString GetHomeMapName() const; // ...
+2	2	- virtual CCharString const& GetName()const; // ...
+2	2	- virtual CScriptBase* GetParentScript()const;
+2	2	- virtual CScriptThing MsgWhoExpressedToMe() const; // ...
+2	2	- virtual CScriptThing MsgWhoHitMe() const; // ...
+2	2	- virtual CScriptThing MsgWhoKilledMe() const; // ...
+2	2	- virtual CScriptThing MsgWhoKnockedMeOut() const; // ...
+2	2	- virtual CScriptThing MsgWhoTalkedToMe() const; // ...
+2	2	- virtual CThing* GetPThing() const; // ...
+2	2	- virtual EAIStateGroupTypeABI GetCurrentStateGroupType() const; // ...
+2	2	- virtual EScriptAIPriorityABI GetCurrentScriptPriority() const; // ...
+2	2	- virtual ScriptUID GetPThingUniqueID() const; // ...
+2	2	- virtual bool GetActivationTriggerStatus() const; // ...
+2	2	- virtual bool IsAlive() const; // ...
+2	2	- virtual bool IsAwareOfHero() const; // ...
+2	2	- virtual bool IsBeingCarriedBy(const CCharString&) const; // ...
+2	2	- virtual bool IsDead() const; // ...
+2	2	- virtual bool IsEqualTo(const CScriptThing&) const; // ...
+2	2	- virtual bool IsNull() const; // ...
+2	2	- virtual bool IsOpenDoor() const; // ...
+2	2	- virtual bool IsSneaking() const; // ...
+2	2	- virtual bool IsSummonedCreature() const; // ...
+2	2	- virtual bool IsUnconscious() const; // ...
+2	2	- virtual bool IsUsable() const; // ...
+2	2	- virtual bool MsgAttackedWithBareHandsWithoutHittingAnything() const; // ...
+2	2	- virtual bool MsgAttackedWithMeleeWeaponWithoutHittingAnything() const; // ...
+2	2	- virtual bool MsgExpressionPerformedTo(CCharString&) const; // ...
+2	2	- virtual bool MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >&) const; // ...
+2	2	- virtual bool MsgHitEnemyWithBareHands() const; // ...
+2	2	- virtual bool MsgHitEnemyWithMeleeWeapon() const; // ...
+2	2	- virtual bool MsgHitEnemyWithRangedWeapon() const; // ...
+2	2	- virtual bool MsgHitFriendWithBareHands() const; // ...
+2	2	- virtual bool MsgHitFriendWithMeleeWeapon() const; // ...
+2	2	- virtual bool MsgHitFriendWithRangedWeapon() const; // ...
+2	2	- virtual bool MsgIsHitBy(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbility,const CCharString&) const; // ...
+2	2	- virtual bool MsgIsHitByWithDecapitate(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsHitByWithFlourish(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsHitByWithProjectileWeapon(const CCharString&,float&) const; // ...
+2	2	- virtual bool MsgIsHitByWithWeapon(const CCharString&,const CCharString&) const; // ...
+2	2	- virtual bool MsgIsKicked() const; // ...
+2	2	- virtual bool MsgIsKilledBy(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsKnockedOutBy(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsPresentedWithItem(CCharString&) const; // ...
+2	2	- virtual bool MsgIsTalkedToBy(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsTriggeredBy(const CCharString&) const; // ...
+2	2	- virtual bool MsgIsUsedBy(const CCharString&) const; // ...
+2	2	- virtual bool MsgOnCutSceneAnimEvent(CCharString&) const; // ...
+2	2	- virtual bool MsgOnMoralityChanged(long&) const; // ...
+2	2	- virtual bool MsgOpenedChest() const; // ...
+2	2	- virtual bool MsgPerformedAnyAggressiveSpecialAbility() const; // ...
+2	2	- virtual bool MsgPerformedAnyNonAggressiveSpecialAbility() const; // ...
+2	2	- virtual bool MsgPerformedAnySpecialAbility() const; // ...
+2	2	- virtual bool MsgPerformedFlourish() const; // ...
+2	2	- virtual bool MsgPerformedSpecialAbility(EHeroAbility) const; // ...
+2	2	- virtual bool MsgPerformedSuccessfulFlourish() const; // ...
+2	2	- virtual bool MsgReceivedInventoryItem() const; // ...
+2	2	- virtual bool MsgReceivedMoney(long&) const; // ...
+2	2	- virtual bool MsgTalkedToAnyone() const; // ...
+2	2	- virtual float GetAngleXY() const; // ...
+2	2	- virtual long GetScriptCounter(); // ...
+2	2	- virtual long MsgHowLongWasExpressionPerformed() const; // ...
+2	2	- virtual void DecrementScriptCounter(); // ...
+2	2	- virtual void IncrementScriptCounter(); // ...
+2	2	- virtual void Main();
+2	2	- virtual void OnInterrupted();
+2	2	- virtual void OnPersist(CPersistContext&);
+2	2	- virtual void OnPredicateFail();
+2	2	- virtual void SetActivationTriggerStatus(bool); // ...
+2	2	- virtual void SetAsUsable(bool); // ...
+2	2	- virtual void SetFriendsWithEverythingFlag(bool); // ...
+2	2	- virtual void SetToKillOnLevelUnload(bool); // ...
+2	2	- virtual void UpdateThingAttachment(); // ...
+1	1	+ #define FABLE_RETAIL_CCLASSFACTORY
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CTHINGMANAGER
+1	1	+ #define FABLE_RETAIL_CTHING_STATEACCESS
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_FIREHEART_VILLAGER_PASS33
+1	1	+ #define FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+1	1	+ #include "engine/CGameScriptInterface.h"
+1	1	+ #include "engine/CQ_FireHeartScript.h"
+1	1	+ #include "engine/CQ_MinionClifftopChaseScript.h"
+1	1	+ #include "engine/CQ_OrchardFarmRaidScript.h"
+1	1	+ #include "engine/CQ_SunnyvaleMasterData.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/CThingManager.h"
+1	1	+ #include "engine/CV_ArcheryCompetitionScript.h"
+1	1	+ #include "engine/CV_BordelloScript.h"
+1	1	+ #include "engine/CV_FisticuffsClubScript.h"
+1	1	+ #include "engine/CV_IntroductionToTrophiesScript.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "fable_compiler.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	+ #include "stlport/fable_map.h"
+1	1	+ };
+1	1	- #include "engine/CEntityScriptBase.h"
+1	1	- #include "engine/CScriptBase.h"
+1	1	- class C3DVector; // ...
+1	1	- class CFH_Villager;
+1	1	- class CM_AC_DummyMoving;
+1	1	- class CM_NotThisWay;
+1	1	- class CQ_SunnyvaleMasterData;
+1	1	- class CStopWatch;
+1	1	- class CThing;
+1	1	- class CTrophiesBriarTrophy;
+1	1	- namespace std {
+1	1	- virtual CStopWatch* GetStopWatch();
+1	1	- virtual bool IsAlive(); // ...
+1	1	- virtual void Init(); // ...
+1	1	- virtual void Reserved00();
+1	1	- virtual void Reserved04();
+1	1	- virtual void Reserved08();
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+1	1	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+1	1	- virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+1	1	- virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+1	1	- virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+1	1	- virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+1	1	- virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+1	1	- virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
+1	1	- virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+1	1	- virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65();
+1	1	- virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+1	1	- virtual void v72(); virtual void v73(); virtual void v74();
+
+# lines that fit no pattern, in full: 579
+004abe90	- // CScriptThing (PDB: 0xc bytes) = CBase (vptr only, out-of-line virtual destructor 0x0099A2E0) +
+004abe90	+ // CScriptThing (PDB: 0xc bytes) = CBaseClass (vptr only, out-of-line virtual destructor 0x0099A2E0) +
+004abe90	- // whose inline copy constructor runs after the (dead, dropped) CBase vtable store and is scheduled
+004abe90	- // after the CScriptThing one. The engine header flattens the vptr into a plain `__vftable` word and
+004abe90	- // cannot express a constructor, so the class is modelled locally with the header's member names
+004abe90	- // (same model as the landed deleting destructor 0x004AB170).
+004abe90	+ // whose inline copy constructor runs after the (dead, dropped) CBaseClass vtable store and is scheduled
+004abe90	+ // after the CScriptThing one. The class is the one of engine/CScriptThing.h.
+004abe90	- //   definition here is LNK2005 against them, so this row defines it `inline` and emits it pick-any through the helper below.
+004abe90	+ //   definition here is LNK2005 against them, so it is inline (FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR in the shared header) and this row emits it pick-any through the helper below.
+004abe90	- class CCPPointerInfo { public:
+004abe90	-     long m_references;                       // +0 reference count (bumped with `inc dword ptr [ecx]`)
+004abe90	- struct CBase {
+004abe90	- struct CCountedPointer_CScriptThing {
+004abe90	-     CScriptThing* Data;                      // +0
+004abe90	-     CCPPointerInfo* Info;                    // +4
+004abe90	-     CCountedPointer_CScriptThing(const CCountedPointer_CScriptThing& other)
+004abe90	-         : Data(other.Data), Info(other.Info)
+004abe90	-         if (Info)
+004abe90	-             ++Info->m_references;
+004abe90	- class CScriptThing : public CBase { public:
+004abe90	-     CCountedPointer_CScriptThing PImp;       // +0x04
+004abe90	-     CScriptThing(const CScriptThing& other);
+004abe90	- inline CScriptThing::CScriptThing(const CScriptThing& other)
+004abe90	-     : PImp(other.PImp)
+004abe90	- // Inline-budget: scaffolding, not retail: returning a copy by value calls the inline copy constructor above, and with inline expansion
+004abe90	+ // Inline-budget: scaffolding, not retail: returning a copy by value calls the inline copy constructor of the header, and with inline expansion
+004abec0	- // Header debt: engine/CScriptThing.h flattens the vptr into a `__vftable` word and cannot carry the virtual table or the
+004abec0	- //   copy constructor, so the class is modelled locally with the header's member names (as the landed slot-33 twin).
+004abec0	- class CCPPointerInfo {
+004abec0	-     long m_references;                                    // +0 reference count
+004abec0	- struct CBase {
+004abec0	- struct CCountedPointer_CScriptThing {
+004abec0	-     CScriptThing* Data;                                   // +0
+004abec0	-     CCPPointerInfo* Info;                                 // +4
+004abec0	-     CCountedPointer_CScriptThing(const CCountedPointer_CScriptThing& other)
+004abec0	-         : Data(other.Data), Info(other.Info)
+004abec0	-         if (Info)
+004abec0	-             ++Info->m_references;
+004abec0	- class CScriptThing : public CBase {
+004abec0	-     CCountedPointer_CScriptThing PImp;                    // +0x04
+004abec0	-     CScriptThing(const CScriptThing& other) : PImp(other.PImp) { }   // 0x004ABE90 (inlined)
+004abec0	-                           // GetName
+004abec0	-                               // GetDefName
+004abec0	-                               // GetDataString
+004abec0	-                               // SetDataString
+004abec0	-                               // GetFocalPos
+004abec0	-                               // GetPos
+004abec0	-                               // GetHomePos
+004abec0	-                               // GetCurrentMapName
+004abec0	-                               // GetHomeMapName
+004abec0	-                               // GetAngleXY
+004abec0	-                               // GetPThing
+004abec0	-                               // GetPThingUniqueID
+004abec0	-                               // GetCurrentStateGroupType
+004abec0	-                               // GetCurrentScriptPriority
+004abec0	-                               // IsSneaking
+004abec0	-                               // IsAwareOfHero
+004abec0	-                               // MsgIsTriggeredBy
+004abec0	-                               // MsgIsKilledBy
+004abec0	-                               // MsgWhoKilledMe
+004abec0	-                               // MsgIsUsedBy
+004abec0	-                               // MsgIsHitBy
+004abec0	-                               // MsgIsHitByWithFlourish
+004abec0	-                               // MsgIsHitByWithDecapitate
+004abec0	-                               // MsgIsHitByWithWeapon
+004abec0	-                               // MsgIsHitByWithProjectileWeapon
+004abec0	+ // The class is the one of engine/CScriptThing.h; FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR gives its copy constructor (home 0x004ABE90)
+004abec0	+ //   and destructor their inline bodies.
+004abf00	- // Header debt: engine/CScriptThing.h flattens the vptr into a `__vftable` word and cannot carry the virtual table or the
+004abf00	- //   copy constructor, so the class is modelled locally with the header's member names (as the landed slot-33 twin).
+004abf00	- class CCPPointerInfo {
+004abf00	-     long m_references;                                    // +0 reference count
+004abf00	- struct CBase {
+004abf00	- struct CCountedPointer_CScriptThing {
+004abf00	-     CScriptThing* Data;                                   // +0
+004abf00	-     CCPPointerInfo* Info;                                 // +4
+004abf00	-     CCountedPointer_CScriptThing(const CCountedPointer_CScriptThing& other)
+004abf00	-         : Data(other.Data), Info(other.Info)
+004abf00	-         if (Info)
+004abf00	-             ++Info->m_references;
+004abf00	- class CScriptThing : public CBase {
+004abf00	-     CCountedPointer_CScriptThing PImp;                    // +0x04
+004abf00	-     CScriptThing(const CScriptThing& other) : PImp(other.PImp) { }   // 0x004ABE90 (inlined)
+004abf00	-                           // GetName
+004abf00	-                               // GetDefName
+004abf00	-                               // GetDataString
+004abf00	-                               // SetDataString
+004abf00	-                               // GetFocalPos
+004abf00	-                               // GetPos
+004abf00	-                               // GetHomePos
+004abf00	-                               // GetCurrentMapName
+004abf00	-                               // GetHomeMapName
+004abf00	-                               // GetAngleXY
+004abf00	-                               // GetPThing
+004abf00	-                               // GetPThingUniqueID
+004abf00	-                               // GetCurrentStateGroupType
+004abf00	-                               // GetCurrentScriptPriority
+004abf00	-                               // IsSneaking
+004abf00	-                               // IsAwareOfHero
+004abf00	-                               // MsgIsTriggeredBy
+004abf00	-                               // MsgIsKilledBy
+004abf00	-                               // MsgWhoKilledMe
+004abf00	-                               // MsgIsUsedBy
+004abf00	-                               // MsgIsHitBy
+004abf00	-                               // MsgIsHitByWithFlourish
+004abf00	-                               // MsgIsHitByWithDecapitate
+004abf00	-                               // MsgIsHitByWithWeapon
+004abf00	-                               // MsgIsHitByWithProjectileWeapon
+004abf00	-                               // MsgWhoHitMe
+004abf00	-                               // MsgIsTalkedToBy
+004abf00	+ // The class is the one of engine/CScriptThing.h; FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR gives its copy constructor (home 0x004ABE90)
+004abf00	+ //   and destructor their inline bodies.
+00891d50	+ // CGameScriptInterface::GetThingWithUID(unsigned __int64) const -- the script object of the thing with this number, or a script object without a thing
+00891d50	+ // Leaf: ?GetThingWithUID@CGameScriptInterface@@UBE?AVCScriptThing@@_K@Z
+00891d50	+ // Callees: slot 3 of CWorld (GetThingManager), CThingManager::GetPThingWithUID 0x0051ED80, CThing::GetScriptThing 0x004C7E50; the default constructor of
+00891d50	+ //   CScriptThing (0x006E7B40) is expanded.
+00891d50	+ inline CScriptThing::CScriptThing() { }
+00891d50	- namespace NHeroInformationScreens
+00891d50	+ CScriptThing CGameScriptInterface::GetThingWithUID(unsigned __int64 uid) const
+00891d50	- namespace N_0099a2d0 { class CBase
+00891d50	-     CBase();
+00891d50	- }; } using N_0099a2d0::CBase;
+00891d50	- class CScriptThing : public NHeroInformationScreens::CBase
+00891d50	-     CScriptThing()
+00891d50	-         : m_Field04(0),
+00891d50	-           m_Field08(0)
+00891d50	-     unsigned long m_Field04;
+00891d50	-     unsigned long m_Field08;
+00891d50	- class CStopWatch
+00891d50	- class CGSIGetThingWithUID_Dispatch
+00891d50	- struct CGSIGetThingWithUID_InterfaceOverlay
+00891d50	-     unsigned char m_Pad00[0x04];
+00891d50	-     CGSIGetThingWithUID_Dispatch* m_pDispatch;
+00891d50	- class CGSIGetThingWithUID_Thing
+00891d50	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00891d50	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00891d50	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00891d50	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00891d50	- //   0x0051ED80 ?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z (was ?GetTicks@CStopWatch@@QBEPAX_K@Z)
+00891d50	- //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?WrapForScript@CGSIGetThingWithUID_Thing@@QBE?AVCScriptThing@@XZ)
+00891d50	- class CThingManager { public: CThing* GetPThingWithUID(unsigned __int64); };
+00891d50	- class CThing { public: CScriptThing GetScriptThing() const; };
+00891d50	- CScriptThing CGameScriptInterface::GetThingWithUID(
+00891d50	-     unsigned __int64 uid) const
+00891d50	-     const CGSIGetThingWithUID_InterfaceOverlay* const pThis =
+00891d50	-         reinterpret_cast<const CGSIGetThingWithUID_InterfaceOverlay*>(this);
+00891d50	-     void* const pThing =
+00891d50	-         reinterpret_cast<CThingManager*>(pThis->m_pDispatch
+00891d50	-             ->GetStopWatch())->GetPThingWithUID(uid);
+00891d50	-     if (pThing != 0)
+00891d50	-         return reinterpret_cast<const CThing*>(reinterpret_cast<const CGSIGetThingWithUID_Thing*>(pThing))->GetScriptThing();
+00891d50	+     CThing* thing = World->GetThingManager().GetPThingWithUID(uid);
+00891d50	+     if (thing)
+00891d50	+         return thing->GetScriptThing();
+00d374a0	- template <class T> class allocator { };
+00d374a0	- template <class T, class A = allocator<T> > class vector {   // STLport 4.6 layout (0x0C): start, finish, end of storage
+00d374a0	-     T* _M_start;
+00d374a0	-     T* _M_finish;
+00d374a0	-     T* _M_end_of_storage;
+00d374a0	-     typedef T* iterator;
+00d374a0	-     iterator begin() { return _M_start; }
+00d374a0	-     iterator end() { return _M_finish; }
+00d374a0	-     T* erase(T* first, T* last);                         // 0x008AC9D0 for CScriptThing
+00d374a0	-     void clear() { erase(begin(), end()); }
+00d374a0	-     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+00d374a0	-     T& operator[](unsigned int n) { return *(begin() + n); }
+00d374a0	- class CCharString {                                      // 4 bytes: the counted string-data pointer
+00d374a0	-     void* PStringData;
+00d374a0	-     CCharString(const char* text, long length = -1);      // 0x0099EBF0
+00d374a0	-     ~CCharString();                                       // 0x0099EAE0
+00d374a0	-     const CCharString& operator=(const char* text);       // 0x0099EFE0
+00d374a0	- class CCPPointerInfo {                                   // CCountedPointer's shared block
+00d374a0	-     long  RefCount;
+00d374a0	-     void (__fastcall* DeleteFunc)(void* data);
+00d374a0	-     void* Data;
+00d374a0	- template <class T>
+00d374a0	- class CCountedPointer {
+00d374a0	-     T*              Data;
+00d374a0	-     CCPPointerInfo* Info;
+00d374a0	-     CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+00d374a0	-     CCountedPointer& operator=(const CCountedPointer& other);   // 0x00704580 (CScriptThing instance)
+00d374a0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00d374a0	- // Retail expands these at this row's sites (the local model had them inline or implicit): defined inline after the header.
+00d374a0	- inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+00d374a0	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00d374a0	- // CGameScriptInterfaceBase is the retail abstract script interface from the shared headers (FABLE_RETAIL_NSCRIPT
+00d374a0	- //   opt-in: CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x0126009C, 917 slots).
+00d374a0	- // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+00d374a0	- class CQ_FireHeartScript {
+00d374a0	-     unsigned char _pad000[0xec];
+00d374a0	-     std::vector<bool> ShouldVillagerSpeak;              // +0xec (Ego_r.pdb +0x128)
+00d374a0	-     std::vector<bool> CommentGivenThisRound;            // +0xf8
+00d374a0	-     std::vector<CScriptThing> Prophets;                 // +0x104
+00d374a0	-     std::vector<CScriptThing> Villagers;                // +0x110 (Ego_r.pdb +0x160)
+00d374a0	- class CQ_FireHeartScript::CFH_Villager : public CEntityScriptBase {
+00d374a0	-     CQ_FireHeartScript*       ParentClass;                // +0x14
+00d374a0	-     CQ_SunnyvaleMasterData*   PMasterData;                // +0x18
+00d374a0	-     long                      MyID;                       // +0x1c
+00d374a0	-     ParentClass->Villagers[MyID] = Me;
+00d374a0	-     ParentClass->ShouldVillagerSpeak[MyID] = false;
+00d374a0	+     ParentClass.Villagers[MyID] = Me;
+00d374a0	+     ParentClass.ShouldVillagerSpeak[MyID] = false;
+00d7fe90	- inline CScriptThing::~CScriptThing() {}
+00da6740	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00da6740	- // Native script projection: actual flattened headers included; PDB names/layouts preserved.
+00da6740	- // All declared virtuals are native signatures and ordering, including reversed overloads.
+00da6740	- //   Was `?Main@CM_NotThisWay@@UAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+00da6740	- #define CScriptThing CScriptThingDonor
+00da6740	+ //   Was `?Main@CM_NotThisWay@@UAEXXZ`; the PDB member since then.
+00da6740	- #define CCharString CCharStringDonor
+00da6740	- // Actual flattened donor headers included; genuine virtual interfaces follow.
+00da6740	- // CCharString donor omits the native owning copy constructor, restored below.
+00da6740	- class CThing; class CRGBColour;
+00da6740	- typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;
+00da6740	- namespace std {template<class T>class allocator;template<class T,class A>class list;template<class T,class A>class vector;template<class T,class U>struct pair;}
+00da6740	- enum EScriptAIPriority { ScriptPriorityUnspecified=0 };
+00da6740	- enum EClothingCoversArea { ClothingAreaUnspecified=0 };
+00da6740	- enum EHeroAbility { HeroAbilityUnspecified=0 };
+00da6740	- #ifdef _MSC_VER
+00da6740	- typedef unsigned __int64 ScriptUID;
+00da6740	- #else
+00da6740	- typedef unsigned long long ScriptUID;
+00da6740	- #endif
+00da6740	- class CCharString { public:char* Data; CCharString(const char*,long=-1); CCharString(const CCharString&); ~CCharString();}; // 0099EBF0/0099EAE0
+00da6740	- class CCPPointerInfo { public:unsigned long References;void (__fastcall *Delete)(void*);void* Data;};
+00da6740	- void operator delete(void*);
+00da6740	- class CScriptThing : public CBaseClass { public:
+00da6740	-  CScriptThing* PImp_Data; CCPPointerInfo* PImp_Info;
+00da6740	-  CScriptThing();
+00da6740	-  CScriptThing(const CScriptThing&); //004ABE90 owning-copy constructor
+00da6740	-  // NF326 one-definition respell: the body in the shape of the self row 0x004AA930 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+00da6740	-  virtual void SetDataString(CCharString const& s){ CScriptThing* imp = PImp_Data; if (imp) imp->SetDataString(s); } // slot4 004AA930
+00da6740	-  FABLE_FORCEINLINE virtual ~CScriptThing(){
+00da6740	-  if(PImp_Info){--PImp_Info->References;if(PImp_Info->References==0){PImp_Info->Delete(PImp_Info->Data);::operator delete(PImp_Info);}}
+00da6740	-  PImp_Data=0;PImp_Info=0;
+00da6740	+ // The nested entity class, which the script's header only declares (Ego_r.pdb, 0x1c bytes)
+00da6740	+ class NScript::CQ_MinionClifftopChaseScript::CM_NotThisWay : public CEntityScriptBase {
+00da6740	+     CQ_MinionClifftopChaseScript* ParentClass;          // +0x14
+00da6740	+     CQ_SunnyvaleMasterData* PMasterData;                // +0x18
+00da6740	+ void NScript::CQ_MinionClifftopChaseScript::CM_NotThisWay::Main()
+00da6740	+     Game->CreateCreature("CREATURE_BS_GUARD", Me.GetPos(), "GuardNotThisWay", false);
+00da6740	+     do {
+00da6740	+         Game->NewScriptFrame();
+00da6740	+     } while (!IsActiveThreadTerminating());
+00da6740	- // Native CGameScriptInterface virtual prefix: all100 entries use recovered PDB
+00da6740	- // signatures and native raw VT01260F0C order. No fabricated padding slots.
+00da6740	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00da6740	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00da6740	- class CScriptBase; class CPersistContext;
+00da6740	- class CEntityScriptBase { public:
+00da6740	-  CGameScriptInterface* Game;
+00da6740	-  CScriptThing Me;
+00da6740	-  bool IsActiveThreadTerminating()const; // 00F35B30: thread termination only
+00da6740	- class CQ_MinionClifftopChaseScript {    // the PDB owner script; only its nested entity class is modelled here
+00da6740	- using NScript::CQ_MinionClifftopChaseScript;
+00da6740	- class CQ_MinionClifftopChaseScript::CM_NotThisWay : public CEntityScriptBase {
+00da6740	- public: void* ParentClass; void* PMasterData;
+00da6740	- typedef NScript::CQ_MinionClifftopChaseScript::CM_NotThisWay CM_NotThisWay;    // global spelling used below
+00da6740	- #ifdef _MSC_VER
+00da6740	- FABLE_STATIC_ASSERT(sizeof(CScriptThing)==sizeof(CScriptThingDonor));
+00da6740	- FABLE_STATIC_ASSERT(sizeof(CEntityScriptBase)==20);
+00da6740	- FABLE_STATIC_ASSERT(offsetof(CEntityScriptBase,Me)==8);
+00da6740	- #endif
+00da6740	- #ifdef _MSC_VER
+00da6740	- FABLE_STATIC_ASSERT(sizeof(CM_NotThisWay)==28);
+00da6740	- FABLE_STATIC_ASSERT(sizeof(void (CM_NotThisWay::*)())==4);
+00da6740	- #endif
+00da6740	- void NScript::CQ_MinionClifftopChaseScript::CM_NotThisWay::Main(){
+00da6740	-  { CCharString name("GuardNotThisWay"); CCharString definition("CREATURE_BS_GUARD");
+00da6740	-  Game->CreateCreature(definition,Me.GetPos(),name,false); }
+00da6740	-  do { Game->NewScriptFrame(); } while(!IsActiveThreadTerminating());
+00dcc140	- // Shape: `X = CScriptThing();` is the landed CV_BordelloScript (0x00E399D0) temporary + inline counted operator= model.
+00dcc140	+ // Shape: `X = CScriptThing();` is the landed CV_BordelloScript (0x00E399D0) temporary and the inline operator= and destructor of the shared CScriptThing.
+00dcc140	- //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+00dcc140	- class CCharString { public:
+00dcc140	-     void* PStringData;
+00dcc140	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00dcc140	-     ~CCharString();                                     // 0x0099EAE0
+00dcc140	-     const CCharString& operator=(const char* text);           // 0x0099EFE0
+00dcc140	- class CWideString { public:
+00dcc140	-     void* PStringData;
+00dcc140	-     const CWideString& operator=(const unsigned short* text);        // 0x0099B800
+00dcc140	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00dcc140	- struct SScriptThingInfo {
+00dcc140	-     long m_references;
+00dcc140	-     void (__fastcall* m_pfnDestroy)(void*);
+00dcc140	-     void* m_pObject;
+00dcc140	- class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+00dcc140	-     void* PImp_Data;
+00dcc140	-     SScriptThingInfo* PImp_Info;
+00dcc140	-     CScriptThing() : PImp_Data(0), PImp_Info(0) { }
+00dcc140	-     ~CScriptThing()
+00dcc140	-         if (PImp_Info) {
+00dcc140	-             --PImp_Info->m_references;
+00dcc140	-             if (PImp_Info->m_references == 0) {
+00dcc140	-                 PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+00dcc140	-                 delete PImp_Info;
+00dcc140	-         PImp_Data = 0;
+00dcc140	-         PImp_Info = 0;
+00dcc140	-     CScriptThing& operator=(const CScriptThing& other)
+00dcc140	-         SScriptThingInfo* info = other.PImp_Info;
+00dcc140	-         void* data = other.PImp_Data;
+00dcc140	-         if (PImp_Info != info) {
+00dcc140	-             if (PImp_Info) {
+00dcc140	-                 --PImp_Info->m_references;
+00dcc140	-                 if (PImp_Info->m_references == 0) {
+00dcc140	-                     PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+00dcc140	-                     delete PImp_Info;
+00dcc140	-             PImp_Data = data;
+00dcc140	-             PImp_Info = info;
+00dcc140	-             if (info)
+00dcc140	-                 ++info->m_references;
+00dcc140	-         return *this;
+00dcc140	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00dcc140	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00dcc140	+ //   class-keyed); the class is the one of engine/CQ_OrchardFarmRaidScript.h.
+00dcc140	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00dcc140	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00dcc140	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00dcc140	+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
+00dcc140	- struct CQ_SunnyvaleMasterData {
+00dcc140	-     unsigned char _pad[0x109];
+00dcc140	-     bool OFBRCratesStolen;                              // +0x109
+00dcc140	-     bool OFBR_NoCratesWereStolen;                       // +0x10a
+00dcc140	-     unsigned char _pad10b[0x118 - 0x10b];
+00dcc140	-     bool OrchardFarmBanditKilled;                       // +0x118
+00dcc140	-     bool OrchardFarmGuardKilled;                        // +0x119
+00dcc140	- struct CCrateTeamManager {                              // 0x40 bytes
+00dcc140	-     long StateCounter[6];                               // +0x00
+00dcc140	-     long MemberCount;                                   // +0x18
+00dcc140	-     CTimer TeamReinforcementsTimer;                     // +0x1c
+00dcc140	-     long MaxTeamMembers;                                // +0x20
+00dcc140	-     unsigned char CrateDropPos[0x0c];                   // +0x24 (CScriptThing)
+00dcc140	-     CScriptThing TeamCrateCarrier;                      // +0x30
+00dcc140	-     CCrateTeamManager* EnemyTeam;                       // +0x3c
+00dcc140	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00dcc140	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00dcc140	- class CQ_OrchardFarmRaidScript : public CScriptBase {
+00dcc140	-     CGameScriptInterface*   Game;                       // +0x40
+00dcc140	-     CQ_SunnyvaleMasterData* PMasterData;                // +0x44
+00dcc140	-     long                    CrateCount;                 // +0x48
+00dcc140	-     CTimer                  CommentTimer;               // +0x4c
+00dcc140	-     bool                    DoneIntroduction;           // +0x50
+00dcc140	-     bool                    HeroAtWrongEntrance;        // +0x51
+00dcc140	-     bool                    WhisperSpawned;             // +0x52
+00dcc140	-     void*                   CrateList[3];               // +0x54 (12-byte STLport vector<CScriptThing>)
+00dcc140	-     bool                    MissionSucceeded;           // +0x60
+00dcc140	-     long                    MissionFailed;              // +0x64
+00dcc140	-     CWideString             FailReasons[4];             // +0x68
+00dcc140	-     long                    HeroTeam;                   // +0x78
+00dcc140	-     long                    BanditWavesSpawned;         // +0x7c
+00dcc140	-     CTimer                  RemindHeroOfObjectivesTimer;// +0x80
+00dcc140	-     CCharString             TextSystemScriptCode;       // +0x84
+00dcc140	-     bool                    HeroMetWhisperBeforeFarm;   // +0x88
+00dcc140	-     bool                    ShownCombatMultiplierTutorial;  // +0x89
+00dcc140	-     bool                    ShownCombatFlourishTutorial;    // +0x8a
+00dcc140	-     bool                    WhisperInCutscene;          // +0x8b
+00dcc140	-     CCrateTeamManager       Teams[2];                   // +0x8c
+00dcc140	-     void Init();
+00dcc140	- using NScript::CQ_OrchardFarmRaidScript;
+00dcc140	+ inline CScriptThing::CScriptThing() { }
+00dcc140	-     PMasterData->OrchardFarmGuardKilled = false;
+00dcc140	-     PMasterData->OrchardFarmBanditKilled = false;
+00dcc140	+     MasterScriptData->OrchardFarmGuardKilled = false;
+00dcc140	+     MasterScriptData->OrchardFarmBanditKilled = false;
+00dcc140	-     PMasterData->OFBRCratesStolen = false;
+00dcc140	-     PMasterData->OFBR_NoCratesWereStolen = false;
+00dcc140	+     MasterScriptData->OFBRCratesStolen = false;
+00dcc140	+     MasterScriptData->OFBR_NoCratesWereStolen = false;
+00e33b00	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00e33b00	- // Native00E33B00 length190. String literals verified through NUL.
+00e33b00	- //   Was `?Main@CM_AC_DummyMoving@@UAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+00e33b00	- #define CScriptThing CScriptThingDonor
+00e33b00	+ //   Was `?Main@CM_AC_DummyMoving@@UAEXXZ`; the PDB member since then.
+00e33b00	- #define CCharString CCharStringDonor
+00e33b00	- // Actual flattened donor headers included; genuine virtual interfaces follow.
+00e33b00	- // CCharString donor omits the native owning copy constructor, restored below.
+00e33b00	- typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;
+00e33b00	- namespace std {template<class T>class allocator;template<class T,class A>class list;template<class T,class A>class vector;template<class T,class U>struct pair;}
+00e33b00	- enum EScriptAIPriority { ScriptPriorityUnspecified=0 };
+00e33b00	- enum EClothingCoversArea { ClothingAreaUnspecified=0 };
+00e33b00	- enum EHeroAbility { HeroAbilityUnspecified=0 };
+00e33b00	- #ifdef _MSC_VER
+00e33b00	- typedef unsigned __int64 ScriptUID;
+00e33b00	- #else
+00e33b00	- typedef unsigned long long ScriptUID;
+00e33b00	- #endif
+00e33b00	- class CCharString { public:char* Data; CCharString(const char*,long=-1); CCharString(const CCharString&); ~CCharString();}; // 0099EBF0/0099EAE0
+00e33b00	- class CCPPointerInfo { public:unsigned long References;void (__fastcall *Delete)(void*);void* Data;};
+00e33b00	- void operator delete(void*);
+00e33b00	- class CScriptThing : public CBaseClass { public:
+00e33b00	-  CScriptThing* PImp_Data; CCPPointerInfo* PImp_Info;
+00e33b00	-  CScriptThing();
+00e33b00	-  CScriptThing(const CScriptThing&); //004ABE90 owning-copy constructor
+00e33b00	-  // NF326 one-definition respell: the body in the shape of the self row 0x004AA930 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+00e33b00	-  virtual void SetDataString(CCharString const& s){ CScriptThing* imp = PImp_Data; if (imp) imp->SetDataString(s); } // slot4 004AA930
+00e33b00	-  FABLE_FORCEINLINE virtual ~CScriptThing(){
+00e33b00	-  if(PImp_Info){--PImp_Info->References;if(PImp_Info->References==0){PImp_Info->Delete(PImp_Info->Data);::operator delete(PImp_Info);}}
+00e33b00	-  PImp_Data=0;PImp_Info=0;
+00e33b00	+ // Expanded in this function; the shared header only declares it (home 0x004AA930)
+00e33b00	+ inline void CScriptThing::SetDataString(const CCharString& data)
+00e33b00	+     CScriptThing* thing = PImp.operator->();
+00e33b00	+     if (thing)
+00e33b00	+         thing->SetDataString(data);
+00e33b00	- // Native CGameScriptInterface virtual prefix: all100 entries use recovered PDB
+00e33b00	- // signatures and native raw VT01260F0C order. No fabricated padding slots.
+00e33b00	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e33b00	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e33b00	- class CScriptBase; class CPersistContext;
+00e33b00	- class CEntityScriptBase { public:
+00e33b00	-  CGameScriptInterface* Game;
+00e33b00	-  CScriptThing Me;
+00e33b00	-  bool IsActiveThreadTerminating()const; // 00F35B30: thread termination only
+00e33b00	- class CV_ArcheryCompetitionScript {    // the PDB owner script; only its nested entity class is modelled here
+00e33b00	+ void NScript::CV_ArcheryCompetitionScript::CM_AC_DummyMoving::Main()
+00e33b00	+     CScriptThing dummy = Game->CreateObjectOnEntity("OBJECT_STRAW_DUMMY_01", Me, "AC_DummyMoving");
+00e33b00	+     dummy.SetDataString(Me.GetDataString());
+00e33b00	- using NScript::CV_ArcheryCompetitionScript;
+00e33b00	- class CV_ArcheryCompetitionScript::CM_AC_DummyMoving : public CEntityScriptBase {
+00e33b00	-  void* ParentClass;void* PMasterData;
+00e33b00	- typedef NScript::CV_ArcheryCompetitionScript::CM_AC_DummyMoving CM_AC_DummyMoving;    // global spelling used below
+00e33b00	- #ifdef _MSC_VER
+00e33b00	- FABLE_STATIC_ASSERT(sizeof(CScriptThing)==sizeof(CScriptThingDonor));
+00e33b00	- FABLE_STATIC_ASSERT(sizeof(CEntityScriptBase)==20);
+00e33b00	- FABLE_STATIC_ASSERT(sizeof(CM_AC_DummyMoving)==28);
+00e33b00	- FABLE_STATIC_ASSERT(offsetof(CEntityScriptBase,Me)==8);
+00e33b00	- FABLE_STATIC_ASSERT(sizeof(void (CM_AC_DummyMoving::*)())==4);
+00e33b00	- #endif
+00e33b00	- FABLE_FORCEINLINE CScriptThing SpawnDummy(CEntityScriptBase* owner){
+00e33b00	-  CCharString name("AC_DummyMoving"); CCharString definition("OBJECT_STRAW_DUMMY_01");
+00e33b00	-  return owner->Game->CreateObjectOnEntity(definition,owner->Me,name);
+00e33b00	- void NScript::CV_ArcheryCompetitionScript::CM_AC_DummyMoving::Main(){
+00e33b00	-  CScriptThing dummy=SpawnDummy(this);
+00e33b00	-  dummy.SetDataString(Me.GetDataString());
+00e399d0	- // `BordelloVillage = CScriptThing();` is the landed CV_FisticuffsClubScript (0x00E82010) temporary + inline counted
+00e399d0	- // operator= + inline destructor model.
+00e399d0	+ // `BordelloVillage = CScriptThing();` is the landed CV_FisticuffsClubScript (0x00E82010) temporary with the inline
+00e399d0	+ // operator= and destructor of the shared CScriptThing.
+00e399d0	- //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+00e399d0	+ //   class-keyed); the class is the one of engine/CV_BordelloScript.h.
+00e399d0	- struct SScriptThingInfo {                          // the counted block behind CScriptThing::PImp_Info
+00e399d0	-     long m_references;                             // +0
+00e399d0	-     void (__fastcall* m_pfnDestroy)(void*);        // +4
+00e399d0	-     void* m_pObject;                               // +8
+00e399d0	- class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
+00e399d0	-     void* PImp_Data;                               // +0x04
+00e399d0	-     SScriptThingInfo* PImp_Info;                   // +0x08
+00e399d0	-     CScriptThing() : PImp_Data(0), PImp_Info(0) { }
+00e399d0	-     ~CScriptThing()
+00e399d0	-         if (PImp_Info) {
+00e399d0	-             --PImp_Info->m_references;
+00e399d0	-             if (PImp_Info->m_references == 0) {
+00e399d0	-                 PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+00e399d0	-                 delete PImp_Info;
+00e399d0	-         PImp_Data = 0;
+00e399d0	-         PImp_Info = 0;
+00e399d0	-     CScriptThing& operator=(const CScriptThing& other)
+00e399d0	-         SScriptThingInfo* info = other.PImp_Info;
+00e399d0	-         void* data = other.PImp_Data;
+00e399d0	-         if (PImp_Info != info) {
+00e399d0	-             if (PImp_Info) {
+00e399d0	-                 --PImp_Info->m_references;
+00e399d0	-                 if (PImp_Info->m_references == 0) {
+00e399d0	-                     PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+00e399d0	-                     delete PImp_Info;
+00e399d0	-             PImp_Data = data;
+00e399d0	-             PImp_Info = info;
+00e399d0	-             if (info)
+00e399d0	-                 ++info->m_references;
+00e399d0	-         return *this;
+00e399d0	- class CV_BordelloScript {
+00e399d0	-     unsigned char _pad_0x04[0x44];                     // CScriptBase + interface/data pair
+00e399d0	-     bool HeroPartying;                             // +0x48
+00e399d0	-     bool HeroTricking;                             // +0x49
+00e399d0	-     bool MagicianSleeping;                         // +0x4a
+00e399d0	-     bool CutscenePlaying;                          // +0x4b
+00e399d0	-     bool PlayerOwned;                              // +0x4c
+00e399d0	-     bool BecomeNunnery;                            // +0x4d
+00e399d0	-     bool PlayerHasLeftRegion;                      // +0x4e
+00e399d0	-     bool HeroFoundDeeds;                           // +0x4f
+00e399d0	-     bool HeroFoundDeedsLocation;                   // +0x50
+00e399d0	-     long ClientsAlive;                             // +0x54
+00e399d0	-     bool ClientInUse[3];                           // +0x58
+00e399d0	-     CScriptThing BordelloVillage;                  // +0x5c
+00e399d0	-     bool WearingWhoreWig;                          // +0x68
+00e399d0	-     bool HadSex;                                   // +0x69
+00e399d0	-     long BeersDrunk;                               // +0x6c
+00e399d0	-     bool BeerSetToDPad;                            // +0x70
+00e399d0	- using NScript::CV_BordelloScript;
+00e399d0	+ inline CScriptThing::CScriptThing() { }
+00e82010	- //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+00e82010	+ //   class-keyed); the class is the one of engine/CV_FisticuffsClubScript.h.
+00e82010	- //   Was `?ResetRegion_00e82010@CV_FisticuffsClubScript@NScript@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own)); same bytes.
+00e82010	- struct SScriptThingInfo {                          // the counted block behind CScriptThing::PImp_Info
+00e82010	-     long m_references;                             // +0
+00e82010	-     void (__fastcall* m_pfnDestroy)(void*);        // +4
+00e82010	-     void* m_pObject;                               // +8
+00e82010	- class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
+00e82010	-     void* PImp_Data;                               // +0x04
+00e82010	-     SScriptThingInfo* PImp_Info;                   // +0x08
+00e82010	-     CScriptThing() : PImp_Data(0), PImp_Info(0) { }
+00e82010	-     ~CScriptThing()
+00e82010	-         if (PImp_Info) {
+00e82010	-             --PImp_Info->m_references;
+00e82010	-             if (PImp_Info->m_references == 0) {
+00e82010	-                 PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+00e82010	-                 delete PImp_Info;
+00e82010	-         PImp_Data = 0;
+00e82010	-         PImp_Info = 0;
+00e82010	-     CScriptThing& operator=(const CScriptThing& other)
+00e82010	-         SScriptThingInfo* info = other.PImp_Info;
+00e82010	-         void* data = other.PImp_Data;
+00e82010	-         if (PImp_Info != info) {
+00e82010	-             if (PImp_Info) {
+00e82010	-                 --PImp_Info->m_references;
+00e82010	-                 if (PImp_Info->m_references == 0) {
+00e82010	-                     PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+00e82010	-                     delete PImp_Info;
+00e82010	-             PImp_Data = data;
+00e82010	-             PImp_Info = info;
+00e82010	-             if (info)
+00e82010	-                 ++info->m_references;
+00e82010	-         return *this;
+00e82010	- class CV_FisticuffsClubScript {
+00e82010	-     unsigned char _base[0x44];   // (-4: now the vptr of the virtual member)
+00e82010	-     long RelevantRegion;                           // +0x48
+00e82010	-     unsigned char _pad_0x4c[0x95 - 0x4c];
+00e82010	-     bool CompletedKnotholePunchClub;               // +0x95
+00e82010	-     bool CompletedBowerstonePunchClub;             // +0x96
+00e82010	-     bool CompletedBanditPunchClub;                 // +0x97
+00e82010	-     bool CompletedOakvalePunchClub;                // +0x98
+00e82010	-     unsigned char _pad_0x99[0x3];
+00e82010	-     CScriptThing Village;                          // +0x9c
+00e82010	- using NScript::CV_FisticuffsClubScript;
+00e82010	+ //   Was `?ResetRegion_00e82010@CV_FisticuffsClubScript@NScript@@QAEXXZ`; the PDB member since then.
+00e82010	+ inline CScriptThing::CScriptThing() { }
+00e82010	-     RelevantRegion = 6;
+00e82010	+     RelevantRegion = NOT_GOT_REGION;
+00e9d800	- //   Was `?Main@CTrophiesBriarTrophy@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes.
+00e9d800	- namespace NScript { class CPredicateBase; }
+00e9d800	- class CCharString { public:
+00e9d800	-     void* PStringData;
+00e9d800	-     CCharString(const char* text, long length = -1);        // 0x0099EBF0
+00e9d800	-     ~CCharString();                                         // 0x0099EAE0
+00e9d800	+ //   Was `?Main@CTrophiesBriarTrophy@@QAEXXZ`; the PDB member since then.
+00e9d800	+ // The nested entity class, which the script's header only declares (Ego_r.pdb, 0x1c bytes)
+00e9d800	+ class NScript::CV_IntroductionToTrophiesScript::CTrophiesBriarTrophy : public CEntityScriptBase {
+00e9d800	+     CV_IntroductionToTrophiesScript* ParentClass;       // +0x14
+00e9d800	+     CQ_SunnyvaleMasterData* PMasterData;                // +0x18
+00e9d800	- struct SScriptThingInfo {                                   // the counted block behind CScriptThing::PImp_Info
+00e9d800	-     long m_references;                                      // +0
+00e9d800	-     void (__fastcall* m_pfnDestroy)(void*);                 // +4
+00e9d800	-     void* m_pObject;                                        // +8
+00e9d800	- struct CScriptThingImpl {                                   // the game-side thing behind PImp_Data
+00e9d800	- class CScriptThing : public CBaseClass { public:
+00e9d800	-                                // vtable 0x01238C8C, 12 bytes
+00e9d800	-     CScriptThingImpl* PImp_Data;                            // +0x04
+00e9d800	-     SScriptThingInfo* PImp_Info;                            // +0x08
+00e9d800	-     CScriptThing(const CScriptThing& other);
+00e9d800	-     ~CScriptThing()
+00e9d800	-         if (PImp_Info) {
+00e9d800	-             --PImp_Info->m_references;
+00e9d800	-             if (PImp_Info->m_references == 0) {
+00e9d800	-                 PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+00e9d800	-                 delete PImp_Info;
+00e9d800	-         PImp_Data = 0;
+00e9d800	-         PImp_Info = 0;
+00e9d800	-     bool IsAlive()                                          // 0x004AB130 (CScriptThing slot 75), inlined
+00e9d800	-         return PImp_Data && PImp_Data->IsAlive();
+00e9d800	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e9d800	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e9d800	- class CEntityScriptBase
+00e9d800	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+00e9d800	- class CV_IntroductionToTrophiesScript {    // the PDB owner script; only its nested entity class is modelled here
+00e9d800	- using NScript::CV_IntroductionToTrophiesScript;
+00e9d800	- class CV_IntroductionToTrophiesScript::CTrophiesBriarTrophy : public CEntityScriptBase {
+00e9d800	-         CGameScriptInterface* Game;                             // +0x04
+00e9d800	-     CScriptThing          Me;                               // +0x08

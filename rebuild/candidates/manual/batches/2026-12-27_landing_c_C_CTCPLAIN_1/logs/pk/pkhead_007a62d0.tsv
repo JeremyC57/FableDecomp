@@ -1,0 +1,8 @@
+# leaf ??_GCTCForcePushPower@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCRefCountedDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@UCRefCountedDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0CTCForcePushPower@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	63	-	n	n	?NewCTCForcePushPower@@YAPAVCTCForcePushPower@@XZ

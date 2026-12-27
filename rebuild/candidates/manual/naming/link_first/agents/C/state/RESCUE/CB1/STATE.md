@@ -913,3 +913,79 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 14:18 HEROEXP READY, 72 rows; open: MAY line for 0x00478132 (HOME_CHANGE.tsv lies in k/C_HEROEXP_1/kitfiles, not in the kit yet)
 14:19 HEROEXP sha 1bc41f1046 + README + MAY ask (0x00478132) sent to main; waits
 14:19 MISTAKE: ran git fetch --dry-run in W (fetching is main's); no ref changed; told main. Census: 22 rows of d9cc484aa8 filled
+14:25 main: HEROEXP accepted, waits for A's MAY line (then HOME_CHANGE into kit, pre-check, gate). HERO not stored: ship.sh wants 0 T3; keep kit; question: would step 6b call the copy 'own copy at HEAD: pre-existing' without T3_ADD/DIFFCOPY_REF? link line 14499 -> 14486 in README. NEXT: survey C_CLOTHSIM_1 C_QUADRICS_2 C_IPRIM_3 C_BILLBOARD_1 C_SHAPES_1 (CB2's resting), no build
+14:25 answered 6b question (no: strongdef_check.py line 284; proposal two kits); survey started
+14:28 survey stopped by main, result in NOTES_LATER.md. NEW WORK: open class tables, my part = open rows below 0x00727000 in no kit (~95), list /tmp/claude-0/s/912842151751/scratchpad/tmp1/OPEN_TABLES.tsv, or_00400000.txt. Plan to main before any build
+14:31 survey of open tables: v12/tb (info/who/slots/slotn/hdrs .txt/.py) made, plan not sent yet. A's answers: HEROEXP MAY line there -> gate now at bcda7dc21b+; HEROCOMBAT in two steps: C_CREATUREDEF_1 (006765a0 006768f0 006768d0) first, then 54 rows; try step 6b in a scratch tree first
+14:32 HEROEXP: HOME_CHANGE.tsv in the kit, gatet.sh started at 7a5ea4c06d (stage 1bc41f1046 unchanged)
+14:35 v12/tb/may.py done (selection + PDB records); s6b2.sh running (trial of step 6b for HEROCOMBAT on C_CREATUREDEF_1)
+14:38 step 6b trial for HEROCOMBAT (b): exit 0, 0 T3, 'own copy at HEAD: pre-existing, listed' for 0045368c in 006765a0 (k/C_HEROCOMBAT_1/logs6b). C_CREATUREDEF_1 build started (b3.sh)
+14:40 ready.sh: OUTSIDE line asks t/outsideok.sh (SHIP_UNUSED_OK=1 by hand only), tested 6 ways; k/C_HEROCOMBAT_1/DIFFCOPY_OK.new = new form with 14486 for step (b)
+14:45 main: plan accepted; C_OPENTAB_1 (55 rows) drafts and trials now, NO BUILD before main has read rows + headers. Talk actions (kit 3) to D2; 004dabbc 004dac1a 00715710 007158f0 to D2. I keep 006a9140 006a91d0 0069e940 00693c70; CGameScriptInterface kit of its own later (first: which of the 22 names are right in the PDBs, wrong at home).
+  - before editing CDefClassBase.h CEnvironment.h CBossDef.h CTCWeapon.h CVillageDef.h: tell main (claim line). Claims written: 0055d4d0 0043368b 004354a0 007ffd60, NUISystem_CUIInterface.h, CScriptGameResourceObjectMovie.h, CInputProcessGameBase.h (switch only)
+  - engine/_quarantine/ has CCombatAction_GenericBreakOffDrain.h CHeroMorphDef.h CMultiStaticMeshDef.h CSoundAtmospheresDef.h: see why + who includes; new right header, README says what becomes of the old file
+  - new CScriptGameResourceObjectMovie.h must serve 0089b110 too (moves after C_PGUIDEF_1). MAY candidates: compile undeclared first, then ONE list. CCombatAction.h switch wanted -> tell main (D2 has 24 there)
+14:46 C_HEROEXP_1 GATES_PASS at 7a5ea4c06d reported; C_CREATUREDEF_1 sha cf0ed443cc READY sent, waits for main's yes to gate. o1 drafts: go.sh ADDR (compile+own+tables), c.sh/h.sh show HEAD code; 00687a30 00687df0 done
+14:50 main: C_CREATUREDEF_1 accepted, gatet.sh started in wt_cb4_t; C_HEROEXP_1 stored by main (647c0de03c)
+14:52 o1: 17 drafts EQUAL (tables OK); headers in o1/inc/engine (ed.py)
+14:54 C_CREATUREDEF_1 GATES_PASS at c6c8d4fc65 reported; ready.sh runs accessdef.sh (0 finds on CREATUREDEF_1, HEROEXP_1, HEROCOMBAT_1)
+14:56 main stored C_CREATUREDEF_1 (995ff5d9d0); moved KITS/C_HEROCOMBAT_1 to S/codex_review/held/C_HEROCOMBAT_1_57rows; claims for 0055d590 00639900 + 7 headers written; README: for each of the 3 default ctors of CreateFromType give class, access letter, caller
+15:01 OPENTAB_1: 43 drafts EQUAL in v12/o1 (cameras, components, movie, combat, thing manager, message manager done); rest: 01230BA0 group 6, 0046644c, singletons 11
+15:04 C_OPENTAB_1: 47 drafts equal (0052e360 00433693 0043368b new); main accepted headers, claims 8a8484047a; CPlayer/CEnvironment ctor+dtor go to kit 2; now 01230BA0 group, CDisplayEngine
+15:05 C_OPENTAB_1: CDisplayEngine 00434e10 004354c0 004354a0 equal, new CDisplayEngineInit.h; 51 rows; containers+0046644c+CPlayer+CEnvironment to kit 2
+15:07 main: C_CREATUREDEF_1 landed 9a33945c33; build C_HEROCOMBAT_1 54 rows NOW (before OPENTAB_1), send sha + list of staged files differing from the 57-row kit (sha1)
+15:07 HEROCOMBAT_1 54-row build started (pm/b3.sh); 57-row inputs in pm/bk_hero57
+15:12 C_OPENTAB_1 list closed 52 = 49 edited + thin 00437070 00433d19 00690e10; drafts equal, 49 tests PASS, header check runs (pm/hpk_op.sh); claims asked: CDisplayEngine.h CStartupDefinitionManager.h CDisplayEngineInit.h; moved to OPENTAB_2: 004304a0 00472c2a 004edfdc 004f9df8 00632ff0 0067cc50 0046644c 0044bc10 00488020 006b2a70 006b4900 006b7360. NEXT: mkkit.sh C_OPENTAB_1 $L/v12/o1 when W is free, pretrial, README
+15:12 main agreed 52 rows + CDisplayEngine/CStartup/CDisplayEngineInit claims (bc9e42eab7); 006af570 clash: only way = declare ctor in 006e0500 or ask; selection change NOT without main. OPENTAB build after HEROCOMBAT pre-check with --headers + 6b clean
+15:14 OPENTAB README template written (k/C_OPENTAB_1/README.template.md); hpk header check done, see pm/hpk_C_OPENTAB_1.out
+15:17 OPENTAB header check 2364 rows, 0 outside (after pinning 4 asserts); mkkit done, desc.py, model.tsv; HEROCOMBAT spec/LABELS evidence texts corrected (t/labelev.py); pretrial OPENTAB -> pm/pretrial_C_OPENTAB_1.out
+15:19 o2 drafts: 00472c2a 004edfdc 004304a0 EQUAL (fable_containers.h switches FILL_FORCEINLINE COPY_BACKWARD_FORCEINLINE). OPENTAB_1 pretrial clash: NEW 00687310 in 00687730, 00405d30 in 0040a740 -> cure; callers of 004413c0 (00442350 005ed860 005ed940) spell old name
+15:20 asked main: claims 00442350 00687310 00405d30, MAY 00687310(made) 00405d30(written); fable_containers.h claim for OPENTAB_2. Drafts of the three in o1/src (not in all.lst yet)
+15:21 TODO after next mkkit OPENTAB_1: VT_GONE line 0048d390 ??_7CInputProcessGameBase@@6B@ emitter 00687a30 (see gone1 in pretrial)
+15:23 main: YES to 55 rows of OPENTAB_1 (claims 00687310 00405d30 00442350, fable_containers.h for OPENTAB_2); A asked for 2 MAY lines (wait with the gate, not the build). README: IsOpen evidence = user_profile_manager.obj in Ego_r+FableWin, script_resource_object_scripted_thing.obj in Ego_r. o2: 004f9df8 + 00632ff0 EQUAL
+15:24 OPENTAB_1: 3 rows added (52+3=55), mkkit, HOME_CHANGE.tsv, VT_GONE line; pretrial again -> pm/pretrial_C_OPENTAB_1.out
+15:28 o2: 004f9df8 EQUAL; its ??_G copy (28 bytes, calls ~CCardPositionsDef) differs from home 004ebe96 (EQUAL as own file: s before class + VECTOR_DTOR_OUTOFLINE; 00440d60 = ~vector<C2DVector>). need: list of outside definers of ??_GCCardPositionsDef
+15:28 o2 open question for main: 004f9df8's unused ??_GCCardPositionsDef copy (28 bytes, calls ~) differs from home 004ebe96 (38, ~ inline); link order 7660 before 7766. Only other definer at HEAD 004f9d15 (take as neighbour, implicit dtor). Neighbours 004ebe96 00440d60 004f9d15 (004f9cfc strong at HEAD, made by compiler: MAY?)
+15:30 MAY lines are in; A's check of the six callers of 00687310 done, in README; HEROCOMBAT build done 15:26 (equivalence etc.), step56 running
+15:30 HEROCOMBAT chain in pre gate; o2: 10 rows EQUAL (00472c2a 004edfdc 004304a0 00632ff0 004f9df8 004ebe96 00440d60 004f9d15 0067cc50 0067cdd0); next 0046644c, CPlayer, environment
+15:32 main: 004e48a7 004e48da go to D2 (no draft here); D2's rows: S/research/PLAN_D2.tsv. OPENTAB_1 6b: 5 clashes: 00485d30's copy of 0043f6c0 differs; 005177e0 CMemoryFile() strong v inline copies in 004fe2a0 00500230 009a8170 009cf3a0
+15:35 OPENTAB_1: 53 edited + 3 = 56 rows (00485d30 claimed, 005177e0 inline, MAY asked of A by main; only the gate waits); mkkit done; header check + pretrial again. HEROCOMBAT's gate goes before OPENTAB_1's build
+15:36 o2: 006b2a70 EQUAL (CIDrawEnvironment.h opt-in _BASE, two slots); CEnvironment ctor 006b4900 + 006b7360 (+006b7380) = own later kit, needs typed headers. 0046644c EQUAL. Next CPlayer 0044bc10 00488020
+15:38 MAY 005177e0 in (origin 0c7aad990f): all three MAY lines stand for OPENTAB_1. main ready to read HEROCOMBAT: waits for sha + diff list. CPlayer 0044bc10/00488020: shared header needs opt-in (RespawnInfo typed, PHeroLogBook CCountedPointer, ctor/dtor)
+15:40 o2: CPlayer 0044bc10 00488020 EQUAL on shared CPlayer.h (opt-in FABLE_RETAIL_CPLAYER_LIFETIME); 14 rows in all.lst
+15:44 o2 defs group 2: Alloc rows with implicit members give ctor/dtor/??_G (hdrdefs.py, srcdefs.py); open: 004e31fa needs entry def, 004e26bc/004ec526 ctor copies, 004e4219 HeroMorph. HEROCOMBAT chain ended: post-build steps now
+15:47 HEROCOMBAT READY, sha c17d59d1c5 sent to main with difference list; WAIT for yes -> SHIP_UNUSED_OK=1 gatet.sh in wt_cb4_t. OPENTAB_1 hdr check 0 outside of 2368; pretrial 56 rows ended, reading. Asked main: CVillageDef.h, CPlayer.h, CTCHeroMorph.h for OPENTAB_2
+15:48 main ACCEPTED HEROCOMBAT (c17d59d1c5); gatet.sh started in wt_cb4_t (pm/gatet_C_HEROCOMBAT_1.out), SHIP_UNUSED_OK=1. Claims given: CVillageDef.h CPlayer.h CTCHeroMorph.h (opt-ins only); main wants ALL OPENTAB_2 header texts before its first build; MAY list per home: address, name, mark in both PDBs, callers. OPENTAB_1 build next, beside the gate if load < 16
+15:49 OPENTAB_1 build + chain started (pm/b3.sh, 56 rows)
+15:51 HEROCOMBAT gate: PRE STOP tracker 'MISSING 004536a4' = my newrow.py line too much (name already at HEAD); line out (EXPECTED_MOVES as held, 28), script + README fixed, stage unchanged; gatet.sh again
+15:51 HEROCOMBAT: 2nd gatet stopped in ready.sh (precheck.log was the stopped one); t/pret.sh (new) = pre-check alone, then gatet.sh; newrow.py asks reloc_bindings.tsv; main: gate may go on, README sentence must be in the kit folder, tell main after the gate
+15:55 HEROCOMBAT full gate running; OPENTAB_1 built (sha 3b983beaa8), chain runs. C_OPENTAB_2 = 60 rows drafted (all2.lst), all EQUAL + tables OK; CTC list becomes C_OPENTAB_3. Next: header texts + MAY list to main, mkkit, hdrpre, pretrial
+16:00 o2 = 65 rows (added tree ctors 004dd2d7 004dd301 004dd3c4, ~tree 004eb98f, 004ebdf1, vector copy 004ebe1a); MAY list pm: v12/C_OPENTAB_2.may.txt (16); waits for W (chain OPENTAB_1) for mkkit -> hdrpre -> headers to main. o3 = CTC list (C_OPENTAB_3)
+16:18 OPENTAB_1 second build (56 rows: six rows the packer had left out are cured) started with pm/b3.sh; HEROCOMBAT gate PASS
+16:24 main: HEROCOMBAT_1 stored (7f9d9b1841). o2 = 62 rows (dropped, sources in o2/dropped: 004f9df8 0067cc50 0067cdd0, unused copies differ); headers + MAY list sent to main; next mkkit o2 when W is clean. New: t/packleft.py (mkkit stops), LEFT.tsv stop in build_check.sh, t/handtgt.py
+16:31 o2 62 rows, 18 MAY + size_stretch line for 004d6320 asked of A; plan: mkkit/hdrpre/pretrial when W free, build when main says the line is merged, or 61 rows without 004d6320 30 min after a clean pretrial. OPENTAB_1 = 55 rows (00415e50 as at HEAD, README: three forms tried)
+16:34 OPENTAB_1 chain ended CHAIN END (55 rows, precheck PASS, 7b gained 0, access 0): post-build steps now; W free for o2 mkkit
+16:36 OPENTAB_1 READY, sha 2b93de34 sent to main; waits for yes -> gatet.sh C_OPENTAB_1 $S/wt_cb4_t. Next mkkit o2
+16:37 main: OPENTAB_1 ACCEPTED, full gate yes -> gatet.sh C_OPENTAB_1; every kit from now: claimchk.py over rows.txt + look in $S/p7_inflight/*.txt before the sha; o2: hdrpre_kit runs (bg ba14hc14i), HOME_CHANGE written, model rows to add: 0044be30 006b2ad0
+16:39 OPENTAB_1 gate: first start stopped at census (101 rows, filled by main meanwhile); gatet again
+16:39 main: all claims for o2 written, build 64 rows when pretrial clean (README: 004eb98f calls clear() under full tree name = ED1's wish: check); o3 closed at 68 rows: 004ab470 name evidence + header texts to main, then main writes claims; rest CTC classes -> C_OPENTAB_4
+16:41 main: o3 headers ACCEPTED, claims written; mkkit/hdrpre/pretrial after o2, build when lock free; #error added in CTCActionUseReadable.h. o2 pretrial (bg buckela1z) + hdrpre (bg ba14hc14i, ~25 min) + OPENTAB_1 full gate (bg bwqmh9shu) run. o4 = v12/o4 next CTC classes draft
+16:48 o2: pretrial clash found 3 strong homes outside: 004e793c 004e78d4 004663ae (made by both PDBs) taken in as thin rows -> 65 rows + 2 joined = 67; 21 MAY lines (3 new asked of main); mkkit again after pretrial ends
+16:52 OPENTAB_1 GATES_PASS sent to main. HEROCOMBAT_1 landed. o2: 67 rows yes by main, claims written, README draft k/C_OPENTAB_2.README.md (gen pm/rd_o2.py+rd_o2.txt); pretrial 2 (b30vh7xxi) + hdrpre (ba14hc14i) run, then b3.sh
+16:55 o2 pretrial 2 clean (0 clash, hdrpre outside 0): build b3.sh C_OPENTAB_2 started
+16:56 o2 rebuilt inputs on 76ef07733f (mkkit), A's 2 points checked ok (no header change), build b3.sh C_OPENTAB_2 again
+17:04 o4 closed at 43 rows (all EQUAL, 0 selection changes): header texts pm/o4_headers.diff to main; 0071ab20 rests (C3DVector.h)
+17:07 main: o4 headers accepted, claims written. HOME_NAME check (vtgate2 on drafts, cb1tmp/vtree): o2 10, o3 10, o4 4, all homes in the kit. README o3 drafted (pm/rd_o3.txt/.py). ED1 plans for o4 README: 004d3c61 Alloc, 0071aa50 ConvertSecondsToWF
+17:13 test audit sent and accepted by main. RULE: every NONAME line of a pretrial is cured or named with its reason before the build. o2 build stopped at --headers (006b2a70 copy ??1CIDrawEnvironment): cure in scaffolding of 006b2a70, then ktree+mkkit on c515b57dec, pretrial, build again. README o2: 'On top' = the copy, call at 006b2ad0+3 to 0099a300. Next: NONAME lines of o3, o4 (drafts)
+17:14 o2 inputs remade on 5367c13e8a, pretrial 3 (pm/pretrial_C_OPENTAB_2.out)
+17:15 NONAME/used-copy check on drafts (t/draftnames.sh oN, new tool): o3 0 lines; o4 had 004d6915 copies in 3 Nymph rows (caused by the 004a9710 cure) and NONAME 0075c040 in 0080fd90, both cured (rows.py), now 0 lines. o3/o4 share no file with what landed since 76ef07733f
+17:16 README o4 drafted (pm/rd_o4.txt/.py)
+17:18 o5 folder: CTCInGameMenu 0047df8a 0047e07f 004861c3 004d559d 0048616c EQUAL (00486172 next: StatGet expanded), inc CTCInGameMenu.h opt-in _LIFETIME; copies still to settle (most size, handles+string vectors speed)
+17:19 o2 pretrial 3 clean (NONAME 0), build b3.sh C_OPENTAB_2 third start
+17:23 o5: CTCInGameMenu 6 rows + CTCQuestCompletionUI 7 rows + map<CWideString,bool> 3 rows EQUAL, NONAME 0; next 006a9140 0069e940 00693c70 006e7xxx
+17:25 o5: + 2 rows CInputProcessControlSpirit, 12 rows NDisplayView (3 new headers): 30 rows EQUAL, NONAME 0
+17:26 o5: + CTCWeapon 6 rows (header of ED1, nested opt-in _LIFETIME): 36 rows EQUAL
+17:27 sent main: o5 rows + headers for claims (004d3c91 in ED1's list: asked)
+17:27 main: o5 headers accepted, claims written (004d3c91 too). To do: #error in CTCWeapon.h; README notes (map ctors pick-any, CView3DBase body evidence, ED1 same name 004d3c91). After o2 sha: mkkit + strongdef of _3 _4 _5; look whether _3+_4 fit in one build (tell main first). CEnvironment kit: draft, text to main before claim
+17:28 asked main: merge _3+_4 into one kit (111 rows); wait for yes
+17:28 main: YES to merge: C_OPENTAB_3 = _3+_4 (111 rows, 17 headers; _4 dropped as a name) if mkkit+strongdef of each half alone are clean first; if a stop takes > 1/2 h, split. README: one part per family, one common On top, list rows with REAL source changes by address. _5 alone afterwards.

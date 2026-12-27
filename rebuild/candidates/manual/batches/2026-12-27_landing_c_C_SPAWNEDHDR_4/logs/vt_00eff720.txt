@@ -1,0 +1,5 @@
+00eff720.obj ??_7?$CSpawnedFunc@VCTonyTestScriptsScript@NScript@@@@6B@ retail 012f6fa4 slots 7 OK notes 0
+  BOUND 012f6fa4 from the landed bindings; stored by the instruction at 00eff0d1
+  0 OK 00eff720 ??_E?$CSpawnedFunc@VCTonyTestScriptsScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012f6fc0 starts here, stored by the instruction at 00eff169
+GATE2 OK

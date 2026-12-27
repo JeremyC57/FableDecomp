@@ -16,65 +16,40 @@
 //        R, G, B, A in its body (stores +2, +1, +0, +3) and shares the lookup key's `push ecx` frame word; the two 0.0f
 //        arguments ride in the shared zero register; Cards.clear() is the STLport erase(begin(), end()) through
 //        __copy_trivial (`cmp eax,eax` on the twice-loaded finish pointer).
-extern "C" void* __cdecl memmove(void* dest, const void* source, unsigned int count);   // 0x00BFEAE6
-
-inline void* CopyTrivial(const void* first, const void* last, void* result)
-{
-    return (last == first) ? result
-        : (char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first);
-}
-
-class CTCBase;
-class CCard;
-class CThingObject;
-
-struct CCardVector {                            // STLport vector<CCard*> (12 bytes)
-    CCard** _M_start;
-    CCard** _M_finish;
-    CCard** _M_end_of_storage;
-    void clear()
-    {
-        CCard** i = (CCard**)CopyTrivial(_M_finish, _M_finish, _M_start);
-        _M_finish = i;
-    }
-};
-
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-
-namespace NGraphicAppearance {
-enum EAppearanceMeshEffectPriority { APPEARANCE_MESH_EFFECT_PRIORITY_3 = 3 };
-class CTCGraphicAppearance { public:
-    void SetAsHighlighted(float a, float b, const CRGBColour& colour, bool c, bool d, EAppearanceMeshEffectPriority priority,
-                          void* owner);       // 0x004C04C0
-};
-}
-
+// Account C (2026-12-27): the local STLport, CThing, CCard, CTCTavernGame and CTCTavernGameCardBase models are gone; the classes come from the shared headers. Name: ?EndRound@CTCTavernGame@@UAEXXZ (Ego_r.pdb, Ego_d.pdb).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CCard { public:
-    CThing* Thing;                              // +0x00 CThingObject*
-};
-
-class CTCTavernGame { public:
-    virtual void v00();
-    unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
-    void EndRound();                            // 0x005E9AA0
-};
-
-struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
-    unsigned char _pad_0xf0[0x38];
-    CCardVector   Cards;                        // +0x128
-    unsigned char _pad_0x134[0x1d4];
-    CCard*        SelectedCard;                 // +0x308
-    CCard*        HighlightedCard;              // +0x30c
-    virtual void EndRound();
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCTAVERNGAME
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT_CREATE
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HIGHLIGHT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PASS23
+#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ENDROUND
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "fable_game.h"
+#include "engine/CThingObject.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CRGBColour.h"
+#include "engine/CTCTavernGameCardBase.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
 
 void CTCTavernGameCardBase::EndRound()
 {
@@ -83,9 +58,9 @@ void CTCTavernGameCardBase::EndRound()
         CThing* thing = HighlightedCard->Thing;
         NGraphicAppearance::CTCGraphicAppearance* appearance = 0;
         if (thing->HasTC(TCI_GRAPHIC_APPEARANCE_NEW))
-            appearance = (NGraphicAppearance::CTCGraphicAppearance*)((NGraphicAppearance::CTCGraphicAppearance*)&thing->GetTC(TCI_GRAPHIC_APPEARANCE_NEW));
+            appearance = (NGraphicAppearance::CTCGraphicAppearance*)&thing->GetTC(TCI_GRAPHIC_APPEARANCE_NEW);
         appearance->SetAsHighlighted(0.0f, 0.0f, CRGBColour(0, 0, 0, 0), false, false,
-                                     NGraphicAppearance::APPEARANCE_MESH_EFFECT_PRIORITY_3, this);
+                                     NGraphicAppearance::MESH_EFFECT_PRIORITY_TARGETING, this);
     }
     Cards.clear();
     SelectedCard = 0;

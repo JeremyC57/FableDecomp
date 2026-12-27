@@ -79,6 +79,10 @@ public:
 #if defined(FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS)
     virtual ~CEngineSurfaceCompositionManager();                         // 0x00B2D1B0 (landed)
     void ChangeSceneForTextureBank();                                    // 0x00B2AD80
+#ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_ADDCUSTOMMORPHTEXTURE
+    // Opt-in (row 0x00B2C4E0): Ego_r.pdb and FableWin.pdb, public. Declaration only.
+    unsigned long AddCustomMorphTexture(CTexture& texture, const CCharString& name);   // 0x00B2C4E0
+#endif
 #ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_ADDSURFACE
     // B3 opt-in (rows 0x00B2C460 / 0x00BECBA0): Ego_r.pdb 0x009CD190 / FableWin.pdb 0x02D88F10
     // ?AddSurface@CEngineSurfaceCompositionManager@@QAEXAAVCCompositeSurfaceInfo@@@Z (public). Declaration only.

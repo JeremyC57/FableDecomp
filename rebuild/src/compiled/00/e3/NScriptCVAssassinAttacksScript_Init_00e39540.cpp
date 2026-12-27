@@ -22,6 +22,7 @@
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
 
 void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A

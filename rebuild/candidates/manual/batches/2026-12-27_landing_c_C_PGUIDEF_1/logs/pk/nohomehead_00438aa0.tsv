@@ -1,0 +1,6 @@
+??0CScreenMessage@NPlayerGui@@QAE@ABV01@@Z
+??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+??1CScreenMessage@NPlayerGui@@QAE@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPlayerGuiDef@@YAPBVCPlayerGuiDef@@XZ
+?push_back@CScreenMessageList@@QAEXABVCScreenMessage@NPlayerGui@@@Z

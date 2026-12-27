@@ -1,0 +1,3 @@
+# leaf ?GetExperienceFallbackMultiplier@CTCHeroExperience@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+EQ	EQ	006d6570	b,c	pickany	31	31	n	n	?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ

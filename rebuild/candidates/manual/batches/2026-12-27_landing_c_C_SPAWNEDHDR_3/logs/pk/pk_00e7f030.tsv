@@ -1,0 +1,5 @@
+# leaf ?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	00cdd4c0	a2,b	pickany	35	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_FishingCompetitionScript@NScript@@P823@AEXXZ@Z
+NEQ	NEQ	00e7e1e0	t	pickany	8	15	n	y	?SuspendableProcess@?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@UAEXXZ
+EQ	EQ	00e7e1f0	t	pickany	30	30	n	y	??_G?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@UAEPAXI@Z

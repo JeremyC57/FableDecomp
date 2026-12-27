@@ -1,0 +1,10 @@
+# leaf ?OnCreate@CTCHeroExperience@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+EQ	EQ	0048ad60	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ
+EQ	EQ	0048c5a0	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ

@@ -1,0 +1,33 @@
+moves 30 expected 30
+
+MOVE	004d37c6	split_fixable	->	agree_pdb	1	?Alloc@CTCContainerRewardHero@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d3e13	split_fixable	->	agree_pdb	1	?Alloc@CTCWeaponTrail@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004e34b2	split_fixable	->	agree_pdb	1	??1?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@XZ
+MOVE	004e3c6e	split_unknown	->	agree_pdb	1	??1CTCContainer@@UAE@XZ
+MOVE	004e48c3	agree_descriptive	->	agree_pdb	1	?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ
+MOVE	004e48da	agree_unverified	->	agree_pdb	1	??_GCTCSearchableContainer@@UAEPAXI@Z
+MOVE	0074e240	split_unknown	->	agree_pdb	1	?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z
+MOVE	0074e6b0	split_fixable	->	agree_pdb	1	??0CTCContainerRewardHero@@QAE@AAVCThing@@@Z
+MOVE	0074fde0	agree_std	->	agree_pdb	1	??_GCTCContainer@@UAEPAXI@Z
+MOVE	0074fe30	agree_unverified	->	agree_pdb	1	??_GCTCContainerRewardHero@@UAEPAXI@Z
+MOVE	00750010	agree_descriptive	->	agree_pdb	1	?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z
+MOVE	00750850	split_fixable	->	agree_pdb	1	??1CTCChest@@UAE@XZ
+MOVE	00750980	agree_unverified	->	agree_pdb	1	??_GCTCChest@@UAEPAXI@Z
+MOVE	00750cd0	split_fixable	->	agree_pdb	1	??1CTCExplodingObject@@UAE@XZ
+MOVE	00750dd0	split_fixable	->	agree_pdb	1	?Explode@CTCExplodingObject@@AAEXXZ
+MOVE	00750e20	agree_unverified	->	agree_pdb	1	?OnDie@CTCExplodingObject@@UAEXXZ
+MOVE	007512a0	agree_unverified	->	agree_pdb	1	??_GCTCExplodingObject@@UAEPAXI@Z
+MOVE	00757680	split_fixable	->	agree_pdb	1	??1CTCWound@@UAE@XZ
+MOVE	00758b00	split_unknown	->	agree_std	1	??1?$_List_base@VCWound@CTCWound@@V?$allocator@VCWound@CTCWound@@@std@@@std@@QAE@XZ
+MOVE	00759550	agree_unverified	->	agree_pdb	1	??_GCTCWound@@UAEPAXI@Z
+MOVE	0076e620	split_unknown	->	agree_pdb	1	??0CTCWeaponTrail@@AAE@AAVCThing@@@Z
+MOVE	00778d00	agree_unverified	->	agree_pdb	1	??_GCTCFamilyMember@@UAEPAXI@Z
+MOVE	00778d20	split_fixable	->	agree_pdb	1	??1CTCFamilyMember@@UAE@XZ
+MOVE	0077cca0	split_fixable	->	agree_pdb	1	?DoStopRunning@CTCHighlightItem@@IAEXXZ
+MOVE	0077cde0	standin	->	agree_pdb	1	?HandleMessage@CTCHighlightItem@@UAEXABVCMessageBase@NTCMessages@@@Z
+MOVE	0078f5a0	split_fixable	->	agree_pdb	1	??1CTCDivineWrath@@UAE@XZ
+MOVE	007934d0	agree_unverified	->	agree_pdb	1	??_GCTCDivineWrath@@UAEPAXI@Z
+MOVE	0079e990	split_fixable	->	agree_pdb	1	??1CTCPhysicalShieldSpell@@UAE@XZ
+MOVE	0079eec0	split_unknown	->	agree_descriptive	1	?_M_erase@?$_Rb_tree@PAVCThing@@PAV1@U?$_Identity@PAVCThing@@@std@@U?$less@PAVCThing@@@3@V?$allocator@PAVCThing@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCThing@@@2@@Z
+MOVE	0079f510	agree_unverified	->	agree_pdb	1	??_GCTCPhysicalShieldSpell@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,13 @@
+??$_Construct@VCParticleEmitterInfo@NParticleEngine@@V12@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@ABV12@@Z
+??$__copy_backward_ptrs@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YAPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z
+??$uninitialized_fill_n@PAVCParticleEmitterInfo@NParticleEngine@@IV12@@std@@YAPAVCParticleEmitterInfo@NParticleEngine@@PAV12@IABV12@@Z
+??0?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@ABV0@@Z
+??0CParticleEmitterInfo@NParticleEngine@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@XZ
+??1CParticleEmitterInfo@NParticleEngine@@QAE@XZ
+??4?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+??4CParticleEmitterInfo@NParticleEngine@@QAEAAV01@ABV01@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

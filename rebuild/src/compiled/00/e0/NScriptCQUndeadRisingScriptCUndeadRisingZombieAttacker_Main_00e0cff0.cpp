@@ -14,65 +14,21 @@
 // interface's vtable before GetHero(); the state wait compares against 2 held in ebx.
 // Naming wave 35: identity reg 00e0b21e "UndeadRisingZombieAttacker" in 00e0b160; Alloc 00e0cf20; vtable 012dff64 slot 1; PDB ?Main@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CUndeadRisingZombieAttacker::Main (wave3/labels_alloc.tsv); PDB ?Main@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CUndeadRisingZombieAttacker@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic); outer stand-in CQ_UndeadRisingScript moved into NScript); same bytes.
-namespace NScript { class CPredicateBase; }
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKER
+#define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#include "engine/EScriptAIPriority.h"
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
-// Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
-// slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
-namespace NScript {
-class CIsThingConscious : public CPredicateBase { public:                               // vtable 0x012C2FE8: a filter holding a script thing
-    CScriptThing m_thing;                                // +0x04
-    CIsThingConscious(const CScriptThing& thing) : m_thing(thing) { }
-    ~CIsThingConscious() { }
-};
-}
-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-#include "engine/CScriptGameResourceObjectBase.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_UndeadRisingScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_3 = 3 };
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-namespace NScript {
-class CQ_UndeadRisingScript {
-public:
-    unsigned char _pad00[0x5c];
-    long          State;                                 // +0x5c
-public:
-    class CUndeadRisingZombieAttacker; // the entity class below (naming wave 35)
-};
-}
-using NScript::CQ_UndeadRisingScript;
-class CEntityScriptBase
-{
-    virtual ~CEntityScriptBase();   // retail slot 0 (the stand-in is polymorphic, as retail: the vptr moves here)
-
-public:
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-
-namespace NScript {
-class CQ_UndeadRisingScript::CUndeadRisingZombieAttacker : public CEntityScriptBase {
-public:
-        CGameScriptInterface*  Game;                         // +0x04
-    CScriptThing           Me;                           // +0x08
-    CQ_UndeadRisingScript* ParentClass;                  // +0x14
-private:
-    virtual void Main();                          // PDB ?Main@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
-};
-}
+#include "engine/CIsThingConscious.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 
 void NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::Main()
 {
@@ -86,7 +42,7 @@ void NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::Main()
     CScriptGameResourceObjectScriptedThingBase handle;
     if (handle.IsValid())
         handle.Release();
-    while (!Game->StartScriptingEntity(Me, handle, SCRIPT_AI_PRIORITY_3)) {
+    while (!Game->StartScriptingEntity(Me, handle, SCRIPT_AI_PRIORITY_HIGH)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
@@ -94,7 +50,7 @@ void NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::Main()
     if (IsActiveThreadTerminating())
         return;
     Game->GiveThingBestEnemyTarget(Me, Game->GetHero());
-    while (ParentClass->State != 2) {
+    while (ParentClass.quest_status != CQ_UndeadRisingScript::QUEST_STATUS_FIGHTING_BOSSES) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;

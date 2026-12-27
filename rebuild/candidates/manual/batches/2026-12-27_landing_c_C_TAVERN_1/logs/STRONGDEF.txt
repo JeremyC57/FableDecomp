@@ -1,0 +1,1 @@
+NOCOPY	0x01229150: the home object defines no copy of its new self

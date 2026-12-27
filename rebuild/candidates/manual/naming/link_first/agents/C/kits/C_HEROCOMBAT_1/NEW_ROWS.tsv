@@ -1,0 +1,3 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00453687	CHeroAbilityStatWeight	~CHeroAbilityStatWeight	5	e918e1ffff	00/45/CHeroAbilityStatWeight_CHeroAbilityStatWeight_00453687.cpp	00/45/CHeroAbilityStatWeight_CHeroAbilityStatWeight_00453687_test.cpp	00453687_TEST PASS			add
+004536a4	CHeroAbilityStatPackage	~CHeroAbilityStatPackage	5	e9bae0ffff	00/45/CHeroAbilityStatPackage_CHeroAbilityStatPackage_004536a4.cpp	00/45/CHeroAbilityStatPackage_CHeroAbilityStatPackage_004536a4_test.cpp	004536a4_TEST PASS			add

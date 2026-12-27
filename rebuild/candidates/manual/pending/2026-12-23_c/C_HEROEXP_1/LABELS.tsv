@@ -1,0 +1,2 @@
+address	name	evidence
+007475c0	CTCStealth::GetAudibilityMultiplier	Ego_r.pdb, FableWin.pdb and Ego_d.pdb have the function in CTCStealth; its only caller is CTCStealth::UpdateHearability 0x007479B0, and no PDB file has a class CTCHearabilityManager; the compiled name of the row is ?GetAudibilityMultiplier@CTCStealth@@QBEMXZ

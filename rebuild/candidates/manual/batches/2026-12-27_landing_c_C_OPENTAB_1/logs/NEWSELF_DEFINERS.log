@@ -1,0 +1,33 @@
+orphan check: 29 symbols to census (--symbols)
+orphan check: 37873 landed candidate objects
+orphan check: preprocessor cache 41064 hits, 27 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37872 hits (3218 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAction_GenericResponseToDecapitation@@QAE@AAVCThingCreatureBase@@@Z: 9 landed objects define or reference it, 9 not cleared
+  ??0CCombatSequenceGeneric@@QAE@AAVCThingCreatureBase@@0AAV?$CDefPointer@$$CBVCCombatSequenceDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CMemoryFile@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??0CMessageEvent@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CCombatSequenceGeneric@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CGameCameraBase@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CScriptGameResourceObjectMovie@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCPhotojournalCapture@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCRegionDisplay@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatSequenceGeneric@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCGameCameraBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCInputProcessGameBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z: 66 landed objects define or reference it, 66 not cleared
+  ??_GCInputTypeBase@@UAEPAXI@Z: 10 landed objects define or reference it, 10 not cleared
+  ??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCReactionMatch@@UAEPAXI@Z: 12 landed objects define or reference it, 12 not cleared
+  ??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTrophy@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCUIInterface@NUISystem@@UAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventDef@@ABVC3DVector@@PAVCThing@@2J@Z: 10 landed objects define or reference it, 10 not cleared
+  ?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GlobalUpdate@CTCPhotojournalCapture@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsOpen@CMemoryFile@@UBE_NXZ: 7 landed objects define or reference it, 7 not cleared
+  ?SetEmitterPosition@CTCDParticleEmitter@@QAEXABVC3DVector@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?UninitEngine@CDisplayEngine@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,4 @@
+00e628e0.obj ??_7?$CSpawnedFunc@VCV_ChickenKickingScript@NScript@@@@6B@ retail 012e732c slots 7 OK notes 0
+  BOUND 012e732c from the landed bindings; stored by the instruction at 00e62921, 00e62c83, 00e62cfb
+  0 OK 00e62980 ??_E?$CSpawnedFunc@VCV_ChickenKickingScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

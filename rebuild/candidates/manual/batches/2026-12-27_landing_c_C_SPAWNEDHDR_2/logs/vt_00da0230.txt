@@ -1,0 +1,4 @@
+00da0230.obj ??_7?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@6B@ retail 012d6cac slots 7 OK notes 0
+  BOUND 012d6cac from the landed bindings; stored by the instruction at 00d9e561, 00d9e852, 00da065a
+  0 OK 00d9e5c0 ??_E?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

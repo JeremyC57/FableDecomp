@@ -1,0 +1,5 @@
+00dec710.obj ??_7?$CSpawnedFunc@VCQ_RansomVictimChiefsHouseScript@NScript@@@@6B@ retail 012ddbbc slots 7 OK notes 0
+  BOUND 012ddbbc from the landed bindings; stored by the instruction at 00debe91
+  0 OK 00dec710 ??_E?$CSpawnedFunc@VCQ_RansomVictimChiefsHouseScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012ddbd8 starts here, stored by the instruction at 00debf2f
+GATE2 OK

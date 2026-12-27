@@ -121,3 +121,101 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - Watcher log_seen552.
 - 14:23: C_HEROCOMBAT_1 gate PASS 5de3ea3b48 but NOT STORED: ship.sh line 39 (rule 3) wants 0 T3; one booked debt copy (0045368c in 006765a0, unused, uncurable). No override fits; ship.sh is A's: decision asked of A in the log. README/T3_ADD say link order line 14499 for 006765a0, right is 14486: correct when the kit is touched again.
 - 14:23: C_HEROEXP_1 1bc41f1046 READ here, good; waits for A's MAY line 00478132, then HOME_CHANGE.tsv into the kit (lanes/CB1/k/C_HEROEXP_1/kitfiles), pre-check, gate. CB1 has ended its turn (resume by SendMessage).
+- Watcher log_seen553.
+- 14:27: LANDED C_CWADFILE_1 ef0014969c, C_FILEFONT_1 568427b6b8 (claims done). C_GRAPHBANK_1 STORED 1846818689, log entry for A. A: 00aab810 stays strong, try thin row of 00aac5e0's unit. C_HEROCOMBAT_1: way (d) two kits if A says no to (a). List of open tables: agents/C/state/OPEN_TABLES_2026-12-27.tsv (197 tables, 284 rows). Split: D1 scripts from 00cb; D2 rows 00727000-00b1; CB1 rows below 00727000.
+- Watcher log_seen554.
+- 14:31: A: MAY 00478132 in; C_HEROEXP_1 gate (CB1). HEROCOMBAT in two steps: C_CREATUREDEF_1 (006765a0 006768f0 006768d0) first, then 54 rows with SHIP_UNUSED_OK=1.
+- C_NAVSOUND_1 now 11 rows (A's way works, no MAY line); claims in; waits for GRAPHBANK landing. TAVERN 12 rows.
+- 14:3x C_PGUIDEF_1 built at d9cc484aa8; two EXPECTED_ADD lines (01228b30, 0121a350) YES; A's repair: 0 DELETE LEFT OUT, 12 deletes 13 adds, 3 RESIDUAL_OK lines; tell A with the kit.
+- 14:45 PLANS of the open tables: CB1: C_OPENTAB_1 (55 rows, drafts YES), C_OPENTAB_2 (67), kit 3 (006a9140 006a91d0 0069e940 00693c70 006e7150 006e7740 006e7d50); list lanes/CB1/v12/tb/PLAN.tsv. D2: C_CTCPLAIN_1 (28), C_COMBATACT_1 (24), C_ACTPTR_1 (scripted actions + talk actions from CB1 + pointers), C_APPEAR_1 (16), 5 hard ones. Later kit: 22 homes of CGameScriptInterface (0088E000-008A3000), CB1 slotn.txt. Headers are read by main before the first build.
+- 0052E360 = NUISystem::CUIInterface; the row for CScriptGameResourceObjectMovie.h is 006E7C90 (0089B110 follows later).
+- 14:49: C_HEROEXP_1 STORED 647c0de03c, log entry. ACCEPTED: C_CREATUREDEF_1 cf0ed443cc (gate CB1), C_SCRIPTPRED_1 5bcb5a795d (gate B2; store needs FORCE_NEWDIFF_READ=1 for 8 lines 00ef7ab0). C_SPAWNEDHDR_2.._4: 101 rows each, _2 building at B2.
+- Watcher log_seen555.
+- 14:57 C_GRAPHBANK_1 BACK FROM A (log 14:31): Uninitialise 00a696d0 public, thin row, 36 rows; B2 makes version 2; store with STORE_AGAIN_OK/overwrite, FORCE_NEWDIFF_READ=1. New check research/access_def.py ROWS OBJDIR (also agents/C/tools). watch.sh keeps log_seen_all.txt now (a gap between two watchers lost the entry). Watcher log_seen556. C_HEROEXP_1 QUEUED 95e16bf4b1.
+- 14:55: C_CREATUREDEF_1 STORED 995ff5d9d0, log entry. Old 57-row C_HEROCOMBAT_1 moved to codex_review/held/C_HEROCOMBAT_1_57rows. C_OPENTAB_1 claims in (0055d590 00639900 + 7 headers), 17 of 55 drafts equal. wt_cb4 (2.4 GB): reported unused by CB1, not touched.
+- 14:57: C_SCRIPTPRED_1 STORED 3a4cf40d73, log entry. take.sh's 2nd argument is the read folder (research/rd_XX). B2: C_GRAPHBANK_1 v2 being made by D2, C_SPAWNEDHDR_2 building (D1).
+- 15:02: C_SPAWNEDPROC_1 agreed for B2/D1 (30 rows, after _4; 29 SuspendableProcess rows + 00e1cac0; conditions sent: homes for slot 4, try the natural form of 00da9c70 on two). Claims in 05d3ef4100. Watcher log_seen557. C_CREATUREDEF_1 QUEUED fb06012fcd. Backup 14:59.
+- 15:10: C_HEROEXP_1 LANDED 13440b91a2 (compared: 72 rows, 0 used differing; tcount 1803-2=1801, 284 left; claims done). C_SCRIPTPRED_1 QUEUED b4dca32a0a. ACCEPTED C_PSCTAB_1 b41f43b775 (CB2, 34 rows; gate yes; asked: 00ae8a80 catalog_standin in FINDINGS.tsv). C_PGUIDEF_1: pre-check once more, then sha to me. C_OPENTAB_1: headers read, claims in 8a8484047a, 44 drafts equal. Census refill after HEROEXP running.
+- 15:07: C_CREATUREDEF_1 LANDED 9a33945c33, compared, census full, claims done. CB1 builds C_HEROCOMBAT_1 (54 rows). Watcher log_seen559.
+- 15:10: B2: IMPLICIT_COPY + INLINE_DTOR switches of CScriptThing.h cure 17 of 22 SuspendableProcess rows naturally; trial over the 46 rows with wrong ??_GCScriptThing (0x004AB170; also 00d71b30, 00891d50) agreed, figures to me first. C_SPAWNEDHDR_2 built, checks running.
+- 15:20: C_SCRIPTPRED_1 LANDED ea15b0ec14, claims done; tcount 1803-2=1801, 271 left. ACCEPTED C_PGUIDEF_1 34578f3024 (CB2, 85 rows; store needs FORCE_NEWDIFF_READ=1, 6 lines from emitter 00651b04). C_PSCTAB_1 in the full gate since 15:08. C_TAVERN_1 14 rows (007d79a0 007d5f10 claimed). Watcher log_seen560.
+- 15:20: C_OPENTAB_1 list closed: 52 rows, 49 drafts equal; claims CDisplayEngine.h CStartupDefinitionManager.h CDisplayEngineInit.h (bc9e42eab7); moved to C_OPENTAB_2: 004304a0 00472c2a 004edfdc 004f9df8 00632ff0 0067cc50 0046644c 0044bc10 00488020 006b2a70 006b4900 006b7360. C_HEROCOMBAT_1 (54) builds since 15:07 on fd6a97b46b. Open there: 006af570's unreferenced copy in 006e0500 (6b).
+- 15:25: C_PGUIDEF_1 gate queued behind C_PSCTAB_1; store: 7 unused copies in all (0064ae80 too), readkit counts 6 as new. C_TAVERN_1 (14) queued for build.
+- 15:16: C_PSCTAB_1 STORED 52399e3a4c (78 files), log entry. C_PGUIDEF_1 in the full gate since 15:15 at bc9e42eab7.
+- 15:30: ACCEPTED C_SPAWNEDHDR_2 0f6500f816 (B2/D1, 101 rows, gate yes; then take.sh with research/rd_SPAWNEDHDR_2). C_PSCTAB_1 QUEUED d5bfdd041c. C_OPENTAB_1 = 55 rows (00687310 00405d30 00442350 claimed; two MAY lines asked of A 00687310 00405d30 in cc2a40039f); fable_containers.h claimed for C_OPENTAB_2. Watcher log_seen561.
+- 15:30 backup pushed; next ~16:00.
+- 15:40: C_CTCPLAIN_1 (B2/D2, 47 rows, 17 headers) list+headers ACCEPTED, claims ac767696ae; asked: helper cure for ~CTCContainer 004e3c6e (size form), list of strong->pick-any homes for MAY lines. C_GRAPHBANK_1 v2 built, pre-check. Open tables in it ~28.
+- 15:26: C_PGUIDEF_1 STORED f8f8ec5d10 (69 files; SHIP_LOCALMODEL_OK=1 for CScreenMessage, read), log entry.
+- 15:30: C_SPAWNEDPROC_1 = 32 rows (+00d3ad60 00e0e2e0). Gate of C_SPAWNEDHDR_2 runs at B2; _3 _4 ready to build.
+- 15:29: C_PSCTAB_1 LANDED 820f2e037e; tcount 1812-2=1810, 261 left; census full; claims done. MAY lines 00687310 00405d30 are IN (A 15:24; look at 00687310's five callers 006874a5 006876e7 006878ce 00687949 00687979). CB2: C_TAVERN_2 (007db280 007dca70 008f1cd0 008f2ac0), then trial over 27 script handle rows (0126008c/0127094c; asked B2 whether D1 has them), then 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0, then C_SHAPES_1. DEAD_BINDINGS given to A. Asked B2 for PLAN_D2.tsv. Watcher log_seen563.
+- 15:32: the 27 script handle rows are CB2's (C_SCRIPTHANDLE_3, after C_TAVERN_2; no claims written yet, list to come). C_HEROCOMBAT_1 built 15:26, checks. PLAN_D2.tsv comes to B2/.
+- 15:35: D2's plan research/PLAN_D2.tsv (148 rows, B2 01623b1a9d); claims for 15 neighbours written.
+- 15:40: C_GRAPHBANK_1 v2 ACCEPTED 92dae733cf, read copy research/rd_GRAPHBANK_1v2 (2nd argument of take.sh); store with STORE_AGAIN_OK=1 FORCE_NEWDIFF_READ=1 after its gate. readkit.sh has b2in now (B2/in although B2/kits has an older one). C_PGUIDEF_1 QUEUED de57066414. OPENTAB_1: 56th row 00485d30 wants claim, MAY line for 005177e0 (CMemoryFile default ctor). Watcher log_seen564.
+- 15:34: asked A MAY 005177e0; claims 00485d30 005177e0. C_TAVERN_1+2 become ONE kit of 18 rows, built after C_PGUIDEF_1 lands. C_HEROCOMBAT_1 precheck PASS 15:31, sha comes.
+- 15:37: C_CTCPLAIN_1 (53 rows, 18 headers) headers+main sources ACCEPTED for build; asked A MAY 004e3c6e. Ego_d.pdb text search finds names that egod_carved_names lacks.
+- 15:39: MAY 005177e0 IN (merged 0c7aad990f). Watcher log_seen565.
+- 15:40: C_SPAWNEDHDR_2 STORED 180023332e, log entry. Gate GRAPHBANK v2 running at B2, SPAWNEDHDR_3 building.
+- C_CTCPLAIN_1 = 54 rows (+007b6c90), builds now.
+- 15:43: MAY 004e3c6e IN (merged c5d511ffb5). No MAY line open. Watcher log_seen566.
+- C_PGUIDEF_1 LANDED 4abe44eb5f, claims done, census refilled. C_TAVERN_1 (18 rows) may build. Watcher log_seen567.
+- 15:47: 13 dead lines OUT; C_SPAWNEDHDR_2 QUEUED 3af4d94504. Watcher log_seen568.
+- 15:47: A's note on wrong thread classes -> C_SPAWNEDPROC_1 must hold all 12 local CSpawnedFunc0/1 rows (asked for 00da7830 00da6d50 too), arg as reference for WizardBattle.
+- 15:55: C_HEROCOMBAT_1 ACCEPTED c17d59d1c5 (54 rows; read copy rd_HEROCOMBAT_1b), full gate next; store with SHIP_UNUSED_OK=1. Claims CVillageDef.h CPlayer.h CTCHeroMorph.h for C_OPENTAB_2. MAY list for ~10 definition classes (OPENTAB_2) comes with its trial.
+- 15:58: YES to C_THINGDTOR_1 (D1, 9 rows: 004abe90 004abec0 004abf00 00891d50 00dcc140 00e399d0 00e82010 00e9d800 00d7fe90; +00d71b30 00d374a0 tried). C_SPAWNEDPROC_1 32-34 rows, header CTestTheInventoryScript.h claimed. 37 rows of ??_GCScriptThing rest with figures at B2.
+- 15:50: C_GRAPHBANK_1 v2 STORED f91af0c3fb (122=122), log entry; its landing opens C_NAVSOUND_1.
+- 15:55: HEROCOMBAT gate restarted (one EXPECTED_MOVES line for 004536a4 out, README text; read, stage unchanged).
+- 16:00: C_SPAWNEDPROC_1 34 rows (+00da6d50 00da7830 by specialised ctor), maybe +00ce1c70 00ce3d70; C_THINGDTOR_1 10 rows (+00d374a0), 36 rest: state/lists/THING_LEFT_2026-12-27.tsv.
+- backup pushed ~16:00; next ~16:30
+- 14 rows with local CSpawnedFuncBase (B2/SPAWNED_LOCALS.tsv) rest: names right, no open table.
+- 15:55 (clock): C_GRAPHBANK_1 v2 QUEUED 0853794ab0; _2 in gate at A. Watcher log_seen569.
+- 15:58: C_COMBATACT_1 (26 rows, 8 headers) ACCEPTED for build; asked A MAY 0085c360 00868430 008e48d0 008e4940; claims written.
+- C_SPAWNEDHDR_2 LANDED 10e12365a1, claims done, census. Watcher log_seen570.
+- 16:08: C_TAVERN_1 sha 9aa2f09188 READ, not accepted: switch FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY to be tried (8 PK_DEBT lines go); read copy rd_TAVERN_1, new sha + differences to come.
+- C_GRAPHBANK_1 LANDED 871759669c (1819 tables, 249 left by A's count); MAY lines of C_COMBATACT_1 IN. Watcher log_seen571.
+- 16:07: C_SPAWNEDHDR_3 ACCEPTED 3092ffafb7 (read copy rd_SPAWNEDHDR_3). C_SPAWNEDPROC_1 37 rows. Log entry of 15:40 corrected (wrong switch name was mine): copy names from the file, not from memory.
+- 16:15: C_SCRIPTHANDLE_3 = 5 clean rows (00ddd030 00e3e720 00e68b20 00f045e0 00f14770) + CDefPointeeBase group 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0 if clean; 18 rows wait on the movie handle 006e7bd0/006e7b80 (two forms to try), 4 out (need hidden flag / unsolved: 00d29db0 00d2a180 00ef3f00 00eff930). C_TAVERN_1 rebuilt with size switch, debt gone.
+- 16:20: C_SPAWNEDHDR_3 STORED 4210268df9 (138 files), log entry. C_NAVSOUND_1 built, comes for reading; C_CTCPLAIN_1 next at B2's lock.
+- 16:22: C_HEROCOMBAT_1 STORED 7f9d9b1841 (109 files; FORCE_STOP_READ + SHIP_UNUSED_OK, read), log entry.
+- 16:23: C_TAVERN_1 v2 ACCEPTED ff389a2dcd (read copy rd_TAVERN_1b, take/store from there), gate next. Movie handle forms a+b do not work (CB2), figures come.
+- 16:24: C_SCRIPTHANDLE_3 = 14 rows (10 + 00f33d00/20/40/70), headers ACCEPTED (CFireHeartPatternDef IMPLICIT_DTOR, CAT_Sentry), claims in; builds next. Movie handle: figures in CB2 STATE, 18 rows parked. Watcher log_seen572.
+- 16:25: backup pushed; next ~17:00.
+- 16:29: C_OPENTAB_2 headers ACCEPTED; asked A: 16 MAY lines + size_stretch line 004d6320. 00415e50 (OPENTAB_1) measured NO for size_stretch: must keep alignment 16 or leave the kit. C_HEROCOMBAT_1 + C_SPAWNEDHDR_3 QUEUED. Watcher log_seen573.
+- 16:30: B2: C_NAVSOUND_1 = 15 rows (+00aacb10 00aacb50 00aacda0 00aacef0), C_COMBATACT_1 28+ rows (claims 7 more in), C_CTCPLAIN_1 built, sha next (0079c570 007a62d0: old stand-in table name goes; fine).
+- 16:31: C_OPENTAB_2 = 62 rows, 18 MAY lines asked (+0044bc10 004f9d15), build waits for size_stretch 004d6320. C_OPENTAB_1 = 55 rows (00415e50 stays as at HEAD), checks run, sha next.
+- 16:33: A: 16 MAY + size_stretch 004d6320 IN (merged 4f7762e052); 0044bc10 004f9d15 open at A. Watcher log_seen574.
+- 16:35: C_TAVERN_1 STORED 9e73642a4c (62 files), log entry. 005ec0f0 taken from ED1 by claim line.
+- 16:37: C_OPENTAB_1 (55) ACCEPTED 2b93de3483 (read copy rd_OPENTAB_1), gate next.
+- 16:38: C_SPAWNEDHDR_3 LANDED 3b1026f123; all 18 MAY lines of C_OPENTAB_2 IN. Watcher log_seen575.
+- 16:39: claims for C_OPENTAB_2 written (ED1/ED2 rows taken by rule).
+- 16:40: C_CTCPLAIN_1 (B2/D2, 54) ACCEPTED b7692643b0 (read copy rd_CTCPLAIN_1), full gate on B2 next.
+- 16:41: C_OPENTAB_3 (CB1, 68): header texts ACCEPTED, no MAY line, claims in; 004ab470 = _List_base<CThing*> ctor. B2 now does the ED-list check itself (B2/ed_hits).
+- 16:42: C_TAVERN_1 QUEUED 60c682048b. Watcher log_seen576.
+- 16:48: C_OPENTAB_2 67 rows (+004663ae 004e78d4 004e793c), 3 more MAY lines asked (21 in all), claims in.
+- 16:49: C_SCRIPTHANDLE_3 14 rows, builds next; home 00cdbf70 needs its right name (later kit).
+- 16:50: C_SCRIPTHANDLE_3 16 rows (+00f33b90 00f2d6e0).
+- 16:51: C_HEROCOMBAT_1 LANDED db7748b20b (A counts 1832 done, 238 left => 1830). Watcher log_seen577.
+- 16:53: C_OPENTAB_1 STORED 68c3d6b252 (107 files, SHIP_LOCALMODEL_OK read), log entry.
+- 16:56: C_TAVERN_1 LANDED 71938cb3dc (1835-2=1833 done, 235 left); README named 11 tests NOT in kit -> corrected, CB2 makes C_TAVERN_2 (tests only) after C_SCRIPTHANDLE_3. C_CTCPLAIN_1 STORED 6e24d26d18, log entry. NEW READING STEP: README test claims vs _test.cpp lines in FILES.tsv. C_OPENTAB_2 MAY lines all in (21). Watcher log_seen578.
+- 16:58: backup pushed (CB1 STATE.md had passed the 200000 limit of rescue.py; 390000 for STATE.md now). Next ~17:30.
+- 17:00: watcher log_seen579.
+- 17:00: C_THINGDTOR_1 = 12 rows (+00da6740 00e33b00); C_SPAWNEDPROC_1 waits for landing of C_SPAWNEDHDR_4 (both change 00eeea90 00eeed20).
+- 17:05: C_SPAWNEDHDR_4 ACCEPTED be98f1f3cd (gate on B2). C_CTCPLAIN_1 QUEUED da35d54ac6; A: 7 deleting dtors with old names -> C_CTCPLAIN_2 (D2): 00732c90 00770aa0 007bba30 007c3e70 007dfc80 007e5b10 008ece80. C_OPENTAB_4 (CB1, 43): headers ACCEPTED, claims in. C_SCRIPTHANDLE_3 17 rows (+00cdbf70). C_TAVERN_2: 11 tests + 4 PassPattern edits agreed. Watcher log_seen580.
+- 17:07: C_ACTPTR_1 (B2/D2, 58): headers ACCEPTED, claims in, SIX MAY lines asked (00711fd0 00717e60 00903610 00903660 00905130 009036a0).
+- 17:08: test audit CB2: C_JACKRUSH_1 C_PSCTAB_1 C_PERSTAB_1 C_SHADERTAB_1 READMEs corrected, A told; C_TESTS_1 = 17 tests (11 tavern + 6), CB2. CB1 to audit its kits.
+- 17:09: C_OPENTAB_1 LANDED 2dd4be12f3 (A 1861 => 1859 done, 198 left), census full. Watcher log_seen581.
+- 17:10: watcher log_seen582.
+- 17:13: test audit finished for CB1 and CB2 lanes; C_BANK_LISTS_1 C_LISTDEL_1 C_TABREST_1 corrected; tests of 00c0f8e0 01211200 are still models (later). C_ACTPTR_1 MAY lines IN.
+- 17:14: watcher log_seen583.
+- 17:15: C_CTCPLAIN_1 LANDED 16307bd522 (A 1884 => 1882 done, 172 left), census full.
+- 17:16: wt_cb4 removed again (clean, pushed 835e36e5c1, unused; recreate: git -C wt_coord worktree add --detach $S/wt_cb4 835e36e5c1).
+- 17:17: C_ACTPTR_1 59 rows (+009054d0). ~CActionBase users 00713180 00713200 00716790 00717c50 007e71d0 009051f0 00905290 (+thin 00719120 0071a430) -> C_ACTPTR_2 with 00718630 00719150 00719cb0 007e7e40.
+- 17:18: watcher log_seen584.
+- 17:21: open rows 172 divided: research/PLAN_D1.md (D1 script rows + C_SCRIPTBASE_1 00cb8110 00cbd4f0 00eff930).
+- 17:21: C_CTCPLAIN_2 (10 rows) yes; C_ACTBASE_1 = own kit for ~CActionBase (D2).
+- 17:22: D2 HARD: 007876d0 00850410 009e99c0 00b0f310 00900241; 00d71b30 THING_LEFT.
+- 17:25: C_SPAWNEDHDR_4 STORED e8fc57fb92 (138), log entry + question to A (fold_list lines 3,4 for C_ACTBASE_1). C_ACTPTR_1 10th header yes. C_ACTBASE_1 23 rows, claims in.
+- 17:27: C_OPENTAB_5 (CB1, 36 rows): headers ACCEPTED (6; CTCWeapon #error asked), claims in. CEnvironment kit drafted next (006b4900 006b7360 006b7380), headers to me first.
+- 17:28: C_NAVSOUND_1 (15) ACCEPTED c969692a1f, gate on B2. CB1: _3 and _4 merge into C_OPENTAB_3 (111 rows), _5 alone.
+- 17:31: watcher log_seen585.
+- 17:31: C_SPAWNEDHDR_4 QUEUED 377c482181. A takes the two fold_list lines out itself after C_ACTBASE_1; sources 00712000 007e7280 still spell ~CActionBase (told B2).
+- 17:33: C_THINGDTOR_1 (12) ACCEPTED e971f16d9f, gate on B2. C_SCRIPTBASE_1: header CShowTargetedThingHealthScript.h yes, claim in. ??_GCIsThingAlive: figures first (233 rows).

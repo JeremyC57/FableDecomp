@@ -1,0 +1,4 @@
+00e26db0.obj ??_7?$CSpawnedFunc@VCQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@@@6B@ retail 012e1f1c slots 7 OK notes 0
+  BOUND 012e1f1c from the landed bindings; stored by the instruction at 00e26861
+  0 OK 00e26db0 ??_E?$CSpawnedFunc@VCQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

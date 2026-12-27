@@ -1,0 +1,2 @@
+??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

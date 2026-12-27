@@ -1,0 +1,7 @@
+# leaf ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?_SweepBegin1@?$CRetailVector@J@@QBEPAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?_SweepBegin1@?$CRetailVector@VCAbilityTrackDef@@@@QBEPAVCAbilityTrackDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QBEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CRetailVector@VCAbilityTrackDef@@@@QBEAAVCAbilityTrackDef@@K@Z
+EQ	EQ	006d6850	b,c	pickany	26	26	n	n	?GetCategoryTrainableStatIsIn@CTCHeroExperience@@QBE?AW4EHeroExperienceStatCategory@@W4EHeroTrainableStatType@@@Z
+EQ	EQ	006d6590	b,c	strong	40	40	n	n	?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z

@@ -1,0 +1,3 @@
+# leaf ?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCParticleEmitterInfo@NParticleEngine@@@@QAEAAVCParticleEmitterInfo@NParticleEngine@@I@Z
