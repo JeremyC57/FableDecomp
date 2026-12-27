@@ -1,0 +1,3 @@
+004dabbc.obj ??_7CTCActionUseBed@@6B@ retail 0123f784 slots 32 OK notes 0
+  0 OK 004dac1a ??_ECTCActionUseBed@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+GATE2 OK

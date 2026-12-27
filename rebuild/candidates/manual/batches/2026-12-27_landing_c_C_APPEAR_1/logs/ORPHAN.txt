@@ -1,0 +1,25 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13723 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 37005 landed candidate objects
+orphan check: preprocessor cache 40180 hits, 198 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36979 hits (3373 of them thin rows read from their unit), 26 compiled ($S/orphan_cache)
+  ??_7CMessageOnMeshReplaced@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCRandomAppearanceMorph@@6BCTCBase@@@: 0 landed objects define or reference it, 0 not cleared
+  ?CTCGraphicAppearanceMultipleStaticMeshes_dtor@@YIXPAUCTCGraphicAppearanceMultipleStaticMeshes@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCGraphicAppearanceMultipleStaticMeshes_scalar_deleting_destructor@@YIPAXPAUCTCGraphicAppearanceMultipleStaticMeshes@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsRigidBody_dtor@@YIXPAUCTCPhysicsRigidBody@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsRigidBody_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsRigidBody@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCProjectileTrap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSimpleAppearanceMorph_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_0071ee70@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCGraphicAppearanceReplaceableMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCLook@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCRandomAppearanceMorph@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAU?$vector@VCMeshInfo@NGraphicAppearance@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCGraphicAppearanceReplaceableMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCLook@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCRandomAppearanceMorph@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared

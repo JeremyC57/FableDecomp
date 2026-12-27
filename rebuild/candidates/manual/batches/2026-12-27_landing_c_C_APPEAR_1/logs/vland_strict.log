@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0071ee70   RELOCATION_MATCH PASS   ~CCountedPointer
+007a6df0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0071ee70 RELOCATION_MATCH CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+  007a6df0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z
+addr       parity           behav  name
+007a6650   RELOCATION_MATCH PASS   CMessageOnMeshReplaced
+007e1aa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  007a6650 RELOCATION_MATCH NTCMessages::CMessageOnMeshReplaced::??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ
+  007e1aa0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z
+addr       parity           behav  name
+007a6be0   WARN STANDIN_LEAF ??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnMeshReplaced::`scalar_deleting_destructor'; names another function)
+007a6be0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  007a6be0 RELOCATION_MATCH NTCMessages::CMessageOnMeshReplaced::??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z

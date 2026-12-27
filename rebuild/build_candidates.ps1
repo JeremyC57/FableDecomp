@@ -141036,7 +141036,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007a6650'
-        Module = 'CMessageOnMeshReplaced'
+        Module = 'NTCMessages::CMessageOnMeshReplaced'
         Source = '00/7a/CMessageOnMeshReplaced_CMessageOnMeshReplaced_007a6650.cpp'
         TestSource = '00/7a/CMessageOnMeshReplaced_CMessageOnMeshReplaced_007a6650_test.cpp'
         PassPattern = '007a6650_TEST PASS'
@@ -251290,6 +251290,7 @@ $catalog = @(
         Module = 'CTCRandomAppearanceMorph'
         Source = '00/72/CTCRandomAppearanceMorph_GetMeshesUsed_00727c20.cpp'
         TestSource = '00/72/CTCRandomAppearanceMorph_GetMeshesUsed_00727c20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00727c20_TEST PASS'
     }
     [pscustomobject]@{
@@ -251423,6 +251424,7 @@ $catalog = @(
         Module = 'NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes'
         Source = '00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_GetMeshesUsed_007e1990.cpp'
         TestSource = '00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_GetMeshesUsed_007e1990_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007e1990_TEST PASS'
     }
     [pscustomobject]@{

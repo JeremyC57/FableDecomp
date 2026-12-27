@@ -1,0 +1,10 @@
+??$_Destroy@PAU?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@0@Z
+??$_Destroy@U?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@@Z
+??1?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@XZ
+??1?$_Vector_base@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+??1?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+?IsDead@CThing@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCAppearanceDef@@@@QAEXXZ
+?deallocate@?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@std@@QAEXPAU?$pair@MPBVCAnimationEntry@@@2@I@Z

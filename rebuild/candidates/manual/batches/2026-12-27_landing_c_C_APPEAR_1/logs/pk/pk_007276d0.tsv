@@ -1,0 +1,6 @@
+# leaf ??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CTCAppearanceMorphBase@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCAppearanceMorphBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+EQ	EQ	0071ee30	b,c	pickany	30	30	n	n	??_GCTCAppearanceMorphBase@@UAEPAXI@Z
+EQ	EQ	00727580	c	strong	33	33	n	n	??0CTCSimpleAppearanceMorph@@QAE@AAVCThing@@@Z

@@ -1,0 +1,64 @@
+addr       parity           behav  name
+004dabbc   RELOCATION_MATCH PASS   CTCActionUseBed
+00727b40   RELOCATION_MATCH PASS   ~CTCRandomAppearanceMorph
+00728590   WARN STANDIN_LEAF ??_GCTCRandomAppearanceMorph@@UAEPAXI@Z (catalog CTCRandomAppearanceMorph::`scalar_deleting_destructor'; names another function)
+00728590   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00755460   WARN STANDIN_LEAF ??_GCTCLook@@UAEPAXI@Z (catalog CTCLook::`scalar_deleting_destructor'; names another function)
+00755460   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0075c020   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007a66a0   RELOCATION_MATCH PASS   CTCGraphicAppearanceReplaceableMesh
+007e14c0   RELOCATION_MATCH PASS   CTCGraphicAppearanceMultipleStaticMeshes
+007a6650   RELOCATION_MATCH PASS   CMessageOnMeshReplaced
+007e1aa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004dabbc RELOCATION_MATCH CTCActionUseBed::??0CTCActionUseBed@@QAE@AAVCThing@@@Z
+  00727b40 RELOCATION_MATCH CTCRandomAppearanceMorph::??1CTCRandomAppearanceMorph@@UAE@XZ
+  00728590 RELOCATION_MATCH CTCRandomAppearanceMorph::??_GCTCRandomAppearanceMorph@@UAEPAXI@Z
+  00755460 RELOCATION_MATCH CTCLook::??_GCTCLook@@UAEPAXI@Z
+  0075c020 RELOCATION_MATCH CTCPhysicsRigidBody::??_GCTCPhysicsRigidBody@@UAEPAXI@Z
+  007a66a0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
+  007e14c0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AAVCThing@@@Z
+  007a6650 RELOCATION_MATCH NTCMessages::CMessageOnMeshReplaced::??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ
+  007e1aa0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z
+addr       parity           behav  name
+00727580   RELOCATION_MATCH PASS   CTCSimpleAppearanceMorph
+00727c20   RELOCATION_MATCH PASS   GetMeshesUsed
+00753170   RELOCATION_MATCH PASS   CTCLook
+0075a480   RELOCATION_MATCH PASS   ~CTCPhysicsRigidBody
+00787ddc   RELOCATION_MATCH PASS   CTCProjectileTrap
+007a66f0   RELOCATION_MATCH PASS   ~CTCGraphicAppearanceReplaceableMesh
+007e1510   RELOCATION_MATCH PASS   ~CTCGraphicAppearanceMultipleStaticMeshes
+007a6be0   WARN STANDIN_LEAF ??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnMeshReplaced::`scalar_deleting_destructor'; names another function)
+007a6be0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 8
+  00727580 RELOCATION_MATCH CTCSimpleAppearanceMorph::??0CTCSimpleAppearanceMorph@@QAE@AAVCThing@@@Z
+  00727c20 RELOCATION_MATCH CTCRandomAppearanceMorph::?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+  00753170 RELOCATION_MATCH CTCLook::??0CTCLook@@QAE@AAVCThing@@@Z
+  0075a480 RELOCATION_MATCH CTCPhysicsRigidBody::??1CTCPhysicsRigidBody@@UAE@XZ
+  00787ddc RELOCATION_MATCH CTCProjectileTrap::??0CTCProjectileTrap@@QAE@AAVCThing@@@Z
+  007a66f0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::??1CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE@XZ
+  007e1510 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::??1CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE@XZ
+  007a6be0 RELOCATION_MATCH NTCMessages::CMessageOnMeshReplaced::??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z
+addr       parity           behav  name
+007276d0   WARN STANDIN_LEAF ??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z (catalog CTCSimpleAppearanceMorph::`scalar_deleting_destructor'; names another function)
+007276d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00728000   RELOCATION_MATCH PASS   CTCRandomAppearanceMorph
+00753290   RELOCATION_MATCH PASS   ~CTCLook
+0075aa80   RELOCATION_MATCH PASS   CTCPhysicsRigidBody
+007894ef   WARN STANDIN_LEAF ??_GCTCProjectileTrap@@UAEPAXI@Z (catalog CTCProjectileTrap::`scalar_deleting_destructor'; names another function)
+007894ef   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007a69f0   RELOCATION_MATCH PASS   ReplaceMeshByIndex
+007e1990   RELOCATION_MATCH PASS   GetMeshesUsed
+007a6df0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  007276d0 RELOCATION_MATCH CTCSimpleAppearanceMorph::??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z
+  00728000 RELOCATION_MATCH CTCRandomAppearanceMorph::??0CTCRandomAppearanceMorph@@QAE@AAVCThing@@@Z
+  00753290 RELOCATION_MATCH CTCLook::??1CTCLook@@UAE@XZ
+  0075aa80 RELOCATION_MATCH CTCPhysicsRigidBody::??0CTCPhysicsRigidBody@@QAE@AAVCThing@@@Z
+  007894ef RELOCATION_MATCH CTCProjectileTrap::??_GCTCProjectileTrap@@UAEPAXI@Z
+  007a69f0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::?ReplaceMeshByIndex@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXK@Z
+  007e1990 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+  007a6df0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z

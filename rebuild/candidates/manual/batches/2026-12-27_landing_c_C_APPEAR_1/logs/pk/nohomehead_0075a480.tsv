@@ -1,0 +1,15 @@
+??$_Destroy@J@std@@YAXPAJ@Z
+??$_Destroy@PAJ@std@@YAXPAJ0@Z
+??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z
+??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+??$_Destroy@PAVCThing@@@std@@YAXPAPAVCThing@@@Z
+??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??1CRigidBody@@QAE@XZ
+??1CRigidBodyConfig@@QAE@XZ
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z
+?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z

@@ -1,0 +1,9 @@
+??$_Destroy@PAPAVCPrimitive@NGraphicAppearance@@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@0@Z
+??$_Destroy@PAVCPrimitive@NGraphicAppearance@@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@@Z
+??1?$CDefPointer@$$CBVCMultiStaticMeshDef@@@@QAE@XZ
+??1?$_Vector_base@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+?IsDead@CThing@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCMultiStaticMeshDef@@@@QAEXXZ
+?deallocate@?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@QAEXPAPAVCPrimitive@NGraphicAppearance@@I@Z

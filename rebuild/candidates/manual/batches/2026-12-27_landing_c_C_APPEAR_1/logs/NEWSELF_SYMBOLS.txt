@@ -1,0 +1,12 @@
+??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ
+??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z
+??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z
+??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z
+??_GCTCLook@@UAEPAXI@Z
+??_GCTCPhysicsRigidBody@@UAEPAXI@Z
+??_GCTCProjectileTrap@@UAEPAXI@Z
+??_GCTCRandomAppearanceMorph@@UAEPAXI@Z
+??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z
+?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z

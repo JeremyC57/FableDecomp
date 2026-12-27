@@ -1,84 +1,26 @@
-// NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing* owner) -- thing-component and appearance-component bases, empty primitive vector and def pointer, then registered with the owner's graphic appearance
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E14C0, length 80 bytes. Callees: CTCBase::CTCBase(CThing*) @ 0x00686800
-// (manifest label "CEngineSubPrimitive2DClockSprite", propagated), CTCGraphicAppearance::RegisterComponent @ 0x004BD390
-// (manifest "DoubleLinkedListInsertNode"; it is the Components-list insert of the appearance).
-// Vtables: CAGraphicAppearanceComponent 0x0125A170 (the inlined secondary-base constructor's store survives),
-// CTCGraphicAppearanceMultipleStaticMeshes 0x0126FFCC (primary) and 0x0126FFB4 (in the component base).
-// Only caller: the factory @ 0x004D5E44 (operator new(0x20)).
-// Layout from Ego_r.pdb (36 bytes; retail 0x20 with the 12-byte retail vector): CTCBase +0x00..+0x0b,
-// CAGraphicAppearanceComponent (vptr only) +0x0c, PrimHandles (vector<CPrimitive*>) +0x10..+0x1b,
-// PDef (CDefPointer<CMultiStaticMeshDef const>) +0x1c. Owner side (retail CThing, PDB offsets - 0x10):
-// PTCGraphicAppearance +0x64.
-// Shape: speed TU (the argument is loaded then pushed); the zero stores sit after both derived vtable stores
-// because they belong to member objects with inline constructors (the vector and the def pointer); the
-// register call passes the component base pointer kept from the vtable store (`lea eax,[esi+0Ch]`).
-// The engine header CTCBase.h is a flattened POD (`void* __vftable`), unusable as a polymorphic base: local model.
+// NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& thing) -- no meshes yet; registers with the graphic
+//   appearance of the thing
 // Leaf: ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AAVCThing@@@Z
-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
-//   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
-//   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
-class CThing;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E14C0, 67 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CTCBase::CTCBase 0x00686800, CTCGraphicAppearance::RegisterComponent 0x004BD390.
+// Class tables: 0x0126FFCC and 0x0126FFB4; CAGraphicAppearanceComponent 0x0125A170.
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_REGISTERCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CThing.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearanceMultipleStaticMeshes.h"
 
 namespace NGraphicAppearance {
 
-class CAGraphicAppearanceComponent;
-class CPrimitive;
-
-}
-
-struct CTCGraphicAppearance {
-    void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent* component);   // 0x004BD390
-};
-
-class CThing { public:
-    unsigned char         _pad_0x00[0x64];
-    CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64 (retail)
-};
-
-class CTCBase { public:                                        // 0x0c bytes: vptr, ParentThing, ToBeRemoved, IsInGlobalUpdateTCs
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04
-    bool    ToBeRemoved;                                // +0x08
-    bool    IsInGlobalUpdateTCs;                        // +0x09
-    CTCBase(CThing& owner);                             // 0x00686800
-};
-
-namespace NGraphicAppearance {
-
-class CAGraphicAppearanceComponent { public:                   // vtable 0x0125A170
-    virtual void v00();
-    CAGraphicAppearanceComponent() { }
-};
-
-}
-
-struct CRetailVector_CPrimitivePtr {                    // retail std::vector: first, last, end (12 bytes)
-    NGraphicAppearance::CPrimitive** m_pFirst;
-    NGraphicAppearance::CPrimitive** m_pLast;
-    NGraphicAppearance::CPrimitive** m_pEnd;
-    CRetailVector_CPrimitivePtr() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-};
-
-class CMultiStaticMeshDef;
-
-struct CDefPointer_CMultiStaticMeshDef {                // one word: the def
-    const CMultiStaticMeshDef* m_pDef;
-    CDefPointer_CMultiStaticMeshDef() : m_pDef(0) { }
-};
-
-namespace NGraphicAppearance {
-
-struct CTCGraphicAppearanceMultipleStaticMeshes : CTCBase, CAGraphicAppearanceComponent {
-    CRetailVector_CPrimitivePtr     PrimHandles;        // +0x10
-    CDefPointer_CMultiStaticMeshDef PDef;               // +0x1c
-    virtual void v00();
-    CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner);
-};
-
-CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner)
-    : CTCBase(owner), CAGraphicAppearanceComponent(), PrimHandles(), PDef()
+CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& thing)
+    : CTCBase(thing)
 {
-    ParentThing->PTCGraphicAppearance->RegisterComponent(this);
+    ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
 }
 
 }

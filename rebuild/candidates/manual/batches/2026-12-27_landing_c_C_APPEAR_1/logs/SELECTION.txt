@@ -1,0 +1,10 @@
+SELECTION_CHANGE 007276d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z
+SELECTION_CHANGE 00728590 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCRandomAppearanceMorph@@UAEPAXI@Z
+SELECTION_CHANGE 00755460 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCLook@@UAEPAXI@Z
+SELECTION_CHANGE 0075c020 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCPhysicsRigidBody@@UAEPAXI@Z
+SELECTION_CHANGE 007894ef NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCProjectileTrap@@UAEPAXI@Z
+SELECTION_CHANGE 007a6650 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ
+SELECTION_CHANGE 007a6be0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z
+SELECTION_CHANGE 007a6df0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z
+SELECTION_CHANGE 007e1aa0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z
+SELECTION_CHANGE summary: 26 rows measured, 17 unchanged, 9 changed, 0 not measured

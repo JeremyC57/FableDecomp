@@ -1,0 +1,14 @@
+# leaf ??0CTCRandomAppearanceMorph@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetPWorldSeed@CThing@@QBEPAKXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GFNextRandomSeed@@YAKPAK@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+EQ	EQ	0071ee70	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@PAVCPrimitive@NGraphicAppearance@@@@QAE@XZ
+NEQ	NEQ	0071e8a0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXXZ
+NEQ	NEQ	007222b0	a2,b	pickany	8	58	n	y	?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CMeshMorphSet@CTCAppearanceMorphBase@@QAE@XZ
+EQ	EQ	007222f0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z
+NEQ	NEQ	00727d00	t	pickany	8	760	n	y	?v00@CTCRandomAppearanceMorph@@WM@AEXXZ

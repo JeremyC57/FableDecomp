@@ -1,0 +1,9 @@
+# leaf ??0CTCPhysicsRigidBody@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VC3DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CRigidBodyConfig@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??0CRigidBody@@QAE@XZ
+EQ	EQ	0075c020	b,c	pickany	30	30	n	y	??_GCTCPhysicsRigidBody@@UAEPAXI@Z

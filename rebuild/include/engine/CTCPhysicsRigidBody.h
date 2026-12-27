@@ -42,17 +42,17 @@ struct CTCPhysicsRigidBody {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CTCPhysicsRigidBody) == 0x258);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, CollisionNormal) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, CollidingVertexIndex) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, Collidors) == 0x58);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, PPhysicsMeshInfo) == 0x64);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, RHSet) == 0x68);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, OldRHSet) == 0x80);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, OffsetVector_X) == 0x98);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, OffsetVector_Y) == 0x9c);
-FABLE_STATIC_ASSERT(offsetof(CTCPhysicsRigidBody, Body) == 0xa0);
+FABLE_STATIC_ASSERT_AT(45, sizeof(CTCPhysicsRigidBody) == 0x258);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CTCPhysicsRigidBody, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CTCPhysicsRigidBody, CollisionNormal) == 0x40);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CTCPhysicsRigidBody, CollidingVertexIndex) == 0x4c);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CTCPhysicsRigidBody, Collidors) == 0x58);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CTCPhysicsRigidBody, PPhysicsMeshInfo) == 0x64);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CTCPhysicsRigidBody, RHSet) == 0x68);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CTCPhysicsRigidBody, OldRHSet) == 0x80);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CTCPhysicsRigidBody, OffsetVector_X) == 0x98);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CTCPhysicsRigidBody, OffsetVector_Y) == 0x9c);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CTCPhysicsRigidBody, Body) == 0xa0);
 #else // FABLE_RETAIL_CTCPHYSICSRIGIDBODY
 // Retail opt-in FABLE_RETAIL_CTCPHYSICSRIGIDBODY (agentFAM04, 2026-11-11): the polymorphic retail class. Fable.exe RTTI
 // .?AVCTCPhysicsRigidBody@@ (vtable 0x0126996C) : CTCPhysicsBase (engine/CTCPhysicsBase.h FABLE_RETAIL_CTCPHYSICSBASE, needs
@@ -70,6 +70,28 @@ class CThing;
 class CThingPhysicsMeshInfo;
 class CTCPhysicsRigidBody : public CTCPhysicsBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCPHYSICSRIGIDBODY
+    // Opt-in (rows 0x0075AA80 and 0x0075A480): the constructor, the destructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb;
+    // class table 0x0126996C; the functions with a line of their own below are not repeated. Declarations only.
+    virtual CCharString GetClassTypeName() const;                   // slot 22, 0x0075BF20
+    CTCPhysicsRigidBody(CThing&);                                   // 0x0075AA80
+    virtual ~CTCPhysicsRigidBody();                                 // slot 0, 0x0075C020; 0x0075A480
+    virtual void ConstructFromParams(const CTCParamsBase&);         // slot 3, 0x00759900
+    virtual void OnCreate();                                        // slot 4, 0x0075B2D0
+    virtual void Move();                                            // slot 87, 0x0075AEC0
+    virtual void UpdateInterpolation();                             // slot 94, 0x00759970
+    virtual void OnSerialise(CPersistContext&, bool);               // slot 1, 0x0075A350
+    virtual float GetFacingAngleXY() const;                         // slot 63, 0x00759A50
+    virtual float GetFacingAngleYZ() const;                         // slot 64, 0x00759AB0
+    virtual float GetFacingAngleXZ() const;                         // slot 65, 0x007599B0
+    virtual void SetFacingAnglesFromRHSet(const CRightHandedSet&);  // slot 74, 0x007599C0
+    virtual void SetRHSet(const CRightHandedSet&);                  // slot 75, 0x00759A00
+    virtual CRightHandedSet GetRHSet(float) const;                  // slot 71, 0x00759B40
+protected:
+    virtual C2DBoxI GetPossibleCollidedWithArea() const;            // slot 97, 0x00759870
+    virtual void SetPhysicsMeshBankIndex(long index);               // slot 85, 0x0075A530
+public:
+#endif
     virtual C2DVector GetOffsetVector() const;                      // slot 28, 0x0075BFF0
     virtual bool IsAffectedByGravity() const;                       // slot 48, 0x0075BFE0
     virtual bool CanCollideWithThings() const;                      // slot 57, 0x0075BF90
@@ -91,7 +113,7 @@ protected:
     CRightHandedSet RHSet;                                          // +0x68
     CRightHandedSet OldRHSet;                                       // +0x80
     C2DVector OffsetVector;                                         // +0x98
-#ifdef FABLE_RETAIL_CTCPHYSICSRIGIDBODY_SETPHYSICSMESHBANKINDEX
+#if defined(FABLE_RETAIL_CTCPHYSICSRIGIDBODY_SETPHYSICSMESHBANKINDEX) && !defined(FABLE_RETAIL_VT_CTCPHYSICSRIGIDBODY)
     // NF62 opt-in (2026-11-17, row 0x0075A530): Ego_r.pdb ?SetPhysicsMeshBankIndex@CTCPhysicsRigidBody@@MAEXJ@Z (protected override of
     // CTCPhysicsBase's public virtual; no FableWin.pdb copy). Declaration only: no layout or vtable change.
     virtual void SetPhysicsMeshBankIndex(long index);               // 0x0075A530
@@ -104,7 +126,9 @@ protected:
 private:
 #ifdef FABLE_RETAIL_RIGIDBODY_CHECK_COLLISIONS_PASS29
 protected:
+#ifndef FABLE_RETAIL_VT_CTCPHYSICSRIGIDBODY
     virtual C2DBoxI GetPossibleCollidedWithArea() const;
+#endif
 private:
     enum ECollideState { PENETRATING, COLLIDING, CLEAR };
     ECollideState CheckForCollisions(CRigidBody::CRigidBodyConfig&);
