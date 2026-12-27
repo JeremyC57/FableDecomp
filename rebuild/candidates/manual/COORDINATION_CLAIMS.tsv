@@ -6176,3 +6176,5 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/stlport/fable_algorithm.h	naming	claimed	C_SHARED_1B (second builder machine): one nested switch at find
 2026-12-27	C	0080fd90	naming	claimed	C_FILLINSERT_1: only the access letter of _M_fill_insert changes there
 2026-12-27	C	00475dfa	naming	claimed	moved from B_CALLERNAMES_6 (never built) to C_SHARED_1: the pragma for the frame pointer goes, name and callees stay
+2026-12-27	C	009eed20	naming	claimed	C_CONSOLE_1: the search of the console map under its template name; given by A 2026-12-27 21:07 UTC (ED4)
+2026-12-27	C	00b97e90,00b97cb0,00b96760,00b96150,00b95f60,00b96280	naming	claimed	C_SCENEGRID_1: the vector of CCountedPointer<CEngineSceneGrid> under its real element, five made-up names go
