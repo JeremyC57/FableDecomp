@@ -1,0 +1,3 @@
+address	field	old	new
+00a22330	Module	_unattributed	CSBCCorridor
+00b2e340	Module	CCountedPointer_00b2de90	CCountedPointer<CGraphicBankStateBlock>

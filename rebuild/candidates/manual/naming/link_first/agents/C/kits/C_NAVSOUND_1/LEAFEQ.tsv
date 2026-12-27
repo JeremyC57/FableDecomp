@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+00991910	??0CASoundManager@@QAE@ABUCSoundManagerInit@@_N@Z	??0CASoundManager@@QAE@ABUCSoundManagerInit@@_N@Z
+009937b0	??_GCASoundManager@@UAEPAXI@Z	??_GCASoundManager@@UAEPAXI@Z
+009d88d0	??1MicroThreadDetails@MicroThread@@UAE@XZ	??1MicroThreadDetails@MicroThread@@UAE@XZ
+00a19d00	??_GCSB@@UAEPAXI@Z	??_GCSB@@UAEPAXI@Z
+00a21f50	??0CSBCCorridor@@QAE@XZ	??0CSBCCorridor@@QAE@XZ
+00a22330	??_GCSB_Derived_00a22330@@UAEPAXI@Z	??_GCSBCCorridor@@UAEPAXI@Z
+00a47110	??0CNavigatorBase@@QAE@AAVCNavigatorManager@@KABVCNavigatorExternalInterface@@@Z	??0CNavigatorBase@@QAE@AAVCNavigatorManager@@KABVCNavigatorExternalInterface@@@Z
+00a873c0	??0CSBAgents@@QAE@PAX0@Z	??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z
+00aab810	??0CActiveSoundInfo@@QAE@PAX00@Z	??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z
+00aac5e0	?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@@Z	?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@@Z
+00aac7d0	?CActiveSoundInfo_scalar_deleting_destructor@@YIPAXPAUCActiveSoundInfo@@HI@Z	??_GCActiveSoundInfo@@UAEPAXI@Z
+00aacb10	??$__uninitialized_copy@PAVCActiveSoundInfo@@PAV1@@std@@YIPAVCActiveSoundInfo@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCActiveSoundInfo@@PAV1@@std@@YIPAVCActiveSoundInfo@@PAV1@00ABU__false_type@0@@Z
+00aacb50	??$__uninitialized_fill_n@PAVCActiveSoundInfo@@IV1@@std@@YIPAVCActiveSoundInfo@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAVCActiveSoundInfo@@IV1@@std@@YIPAVCActiveSoundInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+00aacda0	?_M_insert_overflow@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@IAEXPAVCActiveSoundInfo@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@IAEXPAVCActiveSoundInfo@@ABV3@ABU__false_type@2@I_N@Z
+00aacef0	?push_back@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAEXABVCActiveSoundInfo@@@Z	?push_back@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAEXABVCActiveSoundInfo@@@Z

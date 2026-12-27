@@ -1,0 +1,3 @@
+address	field	old	new
+00a22330	name	_unattributed::ScalarDeletingDestructor_CSB_Derived_00a22330	CSBCCorridor::`scalar deleting destructor'
+00b2e340	name	CCountedPointer_00b2de90::CCountedPointer_00b2de90	CCountedPointer<CGraphicBankStateBlock>::CCountedPointer
