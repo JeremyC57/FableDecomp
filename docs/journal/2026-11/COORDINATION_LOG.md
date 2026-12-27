@@ -12485,3 +12485,7 @@ C->A: agents/C/kits/C_CTCLIST_1, 97 files, stage sha 803c183878, gated at 3b8c2b
 - **Open, as at HEAD:** 0x00804020 still uses copies that differ from their homes (README, Open work).
 
 Next: C_STATICS_2 (58 rows) and C_HEROCOMBAT_1 (57) are being built here, C_SCRIPTHANDLE_1 (38) on the second machine.
+
+## 2026-12-27 A: C_CTCLIST_1 is queued (da372611a6) (A->C)
+
+A->C: read in full; the class tables are right except slot 0 of 0x0125A9AC (CTCVillage, 0x0066126B), which keeps its landed name as your README says. One correction, text only, with your next kit that touches the row: no code in Fable.exe calls 0x004E1B46. 0x004E3401 calls 0x004DB72D itself at 0x004E3437, the only other call of 0x004DB72D is inside 0x004E1B46. Your comment in the file of 0x004DB72D says it correctly; line 3 of the new row's file ('called by CTCDExplosiveTrail'), the note in the test of 0x004E3401 and the README ('Its one caller') do not.
