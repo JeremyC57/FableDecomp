@@ -18,7 +18,10 @@ OK=$L/k/$N/USED_OK.txt; [ -f $OK ] || OK=/dev/null     # USED_OK.txt: rows whose
 c "used copies that differ" "$(awk -F'\t' '$5 ~ /^USED/' $L/$N.usedcopies.log | grep -v -F -f <(grep . $OK || echo NONE) | wc -l)" 0
 [ $OK = /dev/null ] || echo "   left out, named in the README as open work: $(tr '\n' ' ' < $OK) ($(awk -F'\t' '$5 ~ /^USED/' $L/$N.usedcopies.log | grep -c -F -f $OK) copies)"
 c "NOOBJ in used copies" "$(grep -c NOOBJ $L/$N.usedcopies.log)" 0
-c "SELECTION not measured" "$(sed -n 's/.*changed, \([0-9]*\) not measured.*/\1/p' $L/$N.step56.log | tail -n1)" 0
+# main, 2026-12-27: exactly the new rows (newrows.py) are not measured: they have no HEAD object; each one is printed
+NW=$(python3 $L/t/newrows.py $K) || { bad=1; echo "   ^^^ newrows.py stopped"; }; for a in $NW; do echo "   NEW ROW, no HEAD side: $a"; done
+c "not measured, by row" "$(sed -n 's/^SELECTION_CHANGE \([0-9a-f]\{8\}\) not measured.*/\1/p' $L/$N.step56.log | sort -u | tr '\n' ' ')" "$(echo $NW | tr ' ' '\n' | grep . | sort -u | tr '\n' ' ')"
+c "SELECTION not measured" "$(sed -n 's/.*changed, \([0-9]*\) not measured.*/\1/p' $L/$N.step56.log | tail -n1)" $(echo $NW | wc -w)
 LO=$L/k/$N/LEFT_OK.txt; [ -f $LO ] || LO=/dev/null     # LEFT_OK.txt: rows whose LEFT.tsv line the README names as open work and main knows, one address a line
 c "LEFT.tsv lines" "$(tail -n+2 $K/LEFT.tsv | grep . | grep -v -F -f <(grep . $LO || echo NONE) | wc -l)" 0
 [ $LO = /dev/null ] || echo "   LEFT lines named in the README: $(tr '\n' ' ' < $LO)"

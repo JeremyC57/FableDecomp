@@ -49,7 +49,6 @@ class CPlayerGui { public:                                         // retail-off
 private:
     static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
 public:
-    static const CPlayerGuiDef& __fastcall PeekGuiDef();    // home 0x00438570
     unsigned char                   _pad000[0x18];
     CSubtitleRenderer               SubtitleRenderer;       // +0x18
     unsigned char                   _pad019[0x1a8 - 0x19];
@@ -74,12 +73,14 @@ public:
     void InitialActivate();
 };
 
-// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
-FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+namespace {
+// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
 {
-    if (PGuiDef.IsNull())
-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
-    return *PGuiDef;
+    if (def.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+    return *def;
+}
 }
 
 void CPlayerGui::InitialActivate()
@@ -91,8 +92,8 @@ void CPlayerGui::InitialActivate()
     PMorality->Active = false;
     PExperience->Active = false;
     PCrime->Active = false;
-    AbilityButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
-    QuickAccessButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
+    AbilityButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
+    QuickAccessButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
     PDrawStatUpdates->Updating = false;
     OldDrawGui = true;
 }

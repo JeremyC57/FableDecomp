@@ -30,15 +30,15 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 |---|---|
 | C_BANK_CLASS_2, C_OPINIONVEC_1 | landed 27 Dec (181deea25d, c17e26e1af), compared, claims closed |
 | C_AISTATE_5 (CB2, 81 rows) | landed e059c78014, compared, claim closed |
-| C_AISTATE_2 (CB2, 73 rows) | built, tests pass; pre-check again with a tracker line for 0x0095EDE0 and without the outdated binding line of 0x0122A460 (claimed); then the sha comes |
+| C_AISTATE_2 (CB2, 73 rows) | stored 3043140c50, log entry to A 10:3x; waits for landing |
 | C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; WAITS until C_BANKFILE_1 (B2, D2) has landed: both change engine/CResourceList.h and row 009cc9f0. Then it drops the row and puts its CResourceList switch on the new header |
 | later: SetStockState (from A, 09:17) | home 0x00773C00 becomes ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (all three PDBs) with callers 0x007751A0 0x00927DF0 0x00927EA0 0x00969470; read 0x00773E10 and 0x00927F30 too. No builder yet; claim first |
 | later: 0x006E2550 (from A, 09:23) | slot 0 of table 0x0125FFDC: make it a row of NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>; claimed by C; goes with a particle kit |
-| C_PGUIDEF_1 (CB2, 83 rows) | two findings cured in the trial (protected constructor by an opt-in in CTBaseSingletonNoDefaultAlloc.h, claimed; PeekGuiDef stays strong, 3 thin rows of 0x00438570); builds after C_AISTATE_2; open work 004387F0 00438AA0 0043A080 0043A380 |
-| C_STATICS_2 (CB2, 55 rows: +004fe7f0 00514b50 00513880 00510da0 00512aa0 00514620 005159e0, maybe 0050df80) | A put 0x009E1690 on the MAY list (09:23); builds after C_AISTATE_2; two full gates from two root paths (wt_cb2_g, wt_cb2) |
+| C_PGUIDEF_1 (CB2, 84 rows with 0064ae80; DrawButton, DrawAbilityButton and Draw in one file) | two findings cured in the trial (protected constructor by an opt-in in CTBaseSingletonNoDefaultAlloc.h, claimed; PeekGuiDef stays strong, 3 thin rows of 0x00438570); builds after C_AISTATE_2; open work 004387F0 00438AA0 0043A080 0043A380 |
+| C_STATICS_2 (CB2, 56 rows with 0050df80: +004fe7f0 00514b50 00513880 00510da0 00512aa0 00514620 005159e0, maybe 0050df80) | A put 0x009E1690 on the MAY list (09:23); builds after C_AISTATE_2; two full gates from two root paths (wt_cb2_g, wt_cb2) |
 | C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | landed 06e0490ab7, compared, claim closed |
-| C_HEROCOMBAT_1 (CB1, 57 rows: +006765a0 006768f0 006768d0, a size helper cures two copies of CHeroAbilityStatWeight; 11 tables) | first build of 54 rows clean; builds again after C_CTCLIST_1; read the differences of vtleft.py, step7b.sh and the selection line with the sha |
-| C_CTCLIST_1 (CB1, 38 rows) | building since about 10:00 |
+| C_HEROCOMBAT_1 (CB1, 57 rows) | way A done; one T3_ADD line (pick-any debt) for 0045368c emitted by 006765a0 allowed 10:25 (unreferenced, home links first, read here); tool changes newrows.py, step7b.sh, ready.sh, vtleft.py accepted; build after C_CTCLIST_1 |
+| C_CTCLIST_1 (CB1, 38 rows) | built 10:15, checks run, sha comes |
 | C_BANKFILE_1 (B2/D2, 50 rows) | building since 09:55; stage sha comes by message, fetch with readkit.sh KIT b2; watch the leftover line ?clear@list_T_0057988c 005795c3 0057988c |
 | C_SCRIPTBIND_1 (B2/D1, 46 script Main rows, 46 tables, no header) | checks clean, builds after C_BANKFILE_1 |
 | C_SCRIPTCTOR_1 (B2/D1, 61 rows, 9 script headers, 45 tables) | claimed 10:00; in trial; A put 0x00CD4490 on the MAY list (09:57). Plan of six kits: FullDecomp-B 09a70076d2, HANDOVER_TABLES/B2/research/PLAN.md. Kit 3 needs a MAY line for 0x00F344C0 (??0CFeatDef@@QAE@XZ) |

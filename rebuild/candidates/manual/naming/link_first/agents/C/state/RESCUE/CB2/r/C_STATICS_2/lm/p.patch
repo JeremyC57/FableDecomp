@@ -83,6 +83,313 @@ index 4417dff..fca67ad 100644
                  AttitudeTags.Insert(time, (EConversationAttitude)attitude);
          }
      }
+diff --git a/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp b/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp
+index 7b22b7a..786f870 100644
+--- a/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp
++++ b/rebuild/src/compiled/00/4f/CWorldMap_GetSoundThemesUsedInCurrentRegion_004fe7f0.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004FE7F0, 562 bytes (+ int3 padding), `ret 4`, an `and esp,-8` aligned frame
+ //   (Ego_r.pdb ?GetSoundThemesUsedInCurrentRegion@CWorldMap@@QBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z).
+ // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the local set's header and nodes), CWorldMap::PeekMap (virtual slot 19,
+-//   +0x4C; 0x0051CE40), _Rb_tree<char>::insert_unique(const char&) 0x00514B50, _Rb_tree<char>::_M_erase 0x00510DA0
++//   +0x4C; 0x0051CE40), _Rb_tree<signed char>::insert_unique(const signed char&) 0x00514B50, _Rb_tree<signed char>::_M_erase 0x00510DA0
+ //   (the recursive call of the one inlined level), CCharString(const char*, long) 0x0099EBF0 / ~ 0x0099EAE0,
+ //   CGameDefinitionManager::Get 0x0044C6B0 (`__fastcall`), CDefinitionManager::GetGlobalIndexFromClassIndex 0x009AD390,
+ //   CDefinitionManager::GetDef<CSoundThemeDef> 0x00512E60, _Rb_tree<unsigned long>::insert_unique 0x00514C10, the
+@@ -14,6 +14,8 @@
+ //   user constructors and set::insert converts the tree's pair (an 8-byte object built through a hidden pointer inside
+ //   the loop); the def object stays in edi across the insert and the release only with a same-TU noinline GetDef body;
+ //   the class-name string is a block-scoped named local (built before the classIndex push, destroyed before the test).
++// Element: signed char. FableWin.pdb lists set<signed char> and CGameMapCell::GetSoundTheme (a signed char) in world_map.obj; the functions of set<char> stand at
++//   0x00999E50 to 0x0099A1F0.
+ // Label correction: catalogued "CollectSoundThemeSwitchDefs"; the PDB name set holds GetSoundThemesUsedInCurrentRegion.
+ // B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00512E60 is called under the home row's own name.
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -45,6 +47,7 @@ public:
+     unsigned char AtmosBlends[2];
+     signed char   SoundTheme;                           // +5
+     unsigned char Music;
++    signed char GetSoundTheme() const { return SoundTheme; }   // FableWin.pdb, inline in retail
+ };
+ template <class T> struct CVector {
+     T* _M_start;
+@@ -93,16 +96,16 @@ public:
+ void CWorldMap::GetSoundThemesUsedInCurrentRegion(std::set<unsigned long>& themes) const
+ {
+     const CRegion* region = &Regions[CurrentRegion];
+-    std::set<char> soundThemes;
++    std::set<signed char> soundThemes;
+     for (unsigned long i = 0; i < region->MapNumbers.size(); ++i) {
+         const CGameMap* gameMap = PeekMap(region->MapNumbers[i]).GameMap;
+         long sizeX = gameMap->SizeX;
+         long sizeY = gameMap->SizeY;
+         for (long x = 0; x < sizeX; ++x)
+             for (long y = 0; y < sizeY; ++y)
+-                soundThemes.insert(gameMap->PeekCell(C2DCoordI(x, y))->SoundTheme);
++                soundThemes.insert(gameMap->PeekCell(C2DCoordI(x, y))->GetSoundTheme());
+     }
+-    for (std::set<char>::iterator it = soundThemes.begin(); it != soundThemes.end(); ++it) {
++    for (std::set<signed char>::iterator it = soundThemes.begin(); it != soundThemes.end(); ++it) {
+         CDefPointer<const CSoundThemeDef> def;
+         long index;
+         {
+diff --git a/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp b/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp
+index 57b50c2..21e3c80 100644
+--- a/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp
++++ b/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp
+@@ -1,10 +1,10 @@
+-// std::_Rb_tree_iterator::operator--() -- STLport 4.6 tree iterator pre-decrement (_Rb_global::_M_decrement inlined), value type char
+-// Leaf: ??F?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@QAEAAU01@XZ
+-// Identity: the respelled caller 0x00514B50 (set<char>) (agentFAM12) calls this address as this operator-- of the proven value type
+-//   (agentFAM12 CALLEE_FIXES.tsv; the caller row's Leaf/types come from its own landed binding + the Ego_r/FableWin name sets);
++// std::_Rb_tree_iterator::operator--() -- STLport 4.6 tree iterator pre-decrement (_Rb_global::_M_decrement inlined), value type signed char
++// Leaf: ??F?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@QAEAAU01@XZ
++// Identity: the caller 0x00514B50 (set<signed char>) calls this address as this operator-- of the proven value type
++//   (the caller row's Leaf/types come from its own landed binding + the Ego_r/FableWin name sets);
+ //   the body is STLport 4.6 _Rb_tree_iterator::operator-- (the head-node test, rightmost of the left subtree, climb while a left child).
+ //   Was the invented stand-in CRetailTreeIterator::Decrement.
+ // Model: stlport/fable_map.h + the explicit instantiation of the member (its own COMDAT, as retail).
+ #define FABLE_RETAIL_STLP_MAP
+ #include "stlport/fable_map.h"
+-template std::_Rb_tree_iterator<char, std::_Nonconst_traits<char > >& std::_Rb_tree_iterator<char, std::_Nonconst_traits<char > >::operator--();
++template std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char > >& std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char > >::operator--();
+diff --git a/rebuild/src/compiled/00/51/unattributed_FreeTreeCTreeOwner00510da0_00510da0.cpp b/rebuild/src/compiled/00/51/unattributed_FreeTreeCTreeOwner00510da0_00510da0.cpp
+index fbc2c67..e606889 100644
+--- a/rebuild/src/compiled/00/51/unattributed_FreeTreeCTreeOwner00510da0_00510da0.cpp
++++ b/rebuild/src/compiled/00/51/unattributed_FreeTreeCTreeOwner00510da0_00510da0.cpp
+@@ -1,31 +1,9 @@
+-// CTreeOwner_00510da0::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00510DA0, oracle length 51 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
+-// Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
+-// +0x8, frees the node (free @ 0x00BFEA14) and continues with the sibling. `this` is only
+-// needed for the recursive call. The manifest label (`LTextTreeWalkThrough::BuildTreeArray`) is
+-// propagated; the owner is named descriptively. One of 23 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++// std::set<signed char>: _M_erase(_Rb_tree_node<signed char>* x) -- frees a subtree without rebalancing
++// Leaf: ?_M_erase@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAEXPAU?$_Rb_tree_node@C@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00510DA0, 51 bytes.
++// Name: STLport 4.6; the set is the local variable of CWorldMap::GetSoundThemesUsedInCurrentRegion 0x004FE7F0. FableWin.pdb and Ego_d.pdb list ?GetSoundTheme@CGameMapCell@@QBECXZ (a signed char) and std::set<signed char>.
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct SNode {
+-    unsigned char _pad[0x8];
+-    SNode* m_next;                       // +0x8
+-    SNode* m_child;                       // +0xc
+-};
+-
+-struct CTreeOwner_00510da0 {
+-    void FreeTree_CTreeOwner_00510da0(SNode* node);
+-};
+-
+-void CTreeOwner_00510da0::FreeTree_CTreeOwner_00510da0(SNode* node)
+-{
+-    while (node) {
+-        FreeTree_CTreeOwner_00510da0(node->m_child);
+-        SNode* next = node->m_next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char> >::_M_erase(std::_Rb_tree_node<signed char>* x);
+diff --git a/rebuild/src/compiled/00/51/CTCCarryable_OnKill_00512aa0.cpp b/rebuild/src/compiled/00/51/CTCCarryable_OnKill_00512aa0.cpp
+index 107d498..c6b4db9 100644
+--- a/rebuild/src/compiled/00/51/CTCCarryable_OnKill_00512aa0.cpp
++++ b/rebuild/src/compiled/00/51/CTCCarryable_OnKill_00512aa0.cpp
+@@ -1,41 +1,9 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: ?clear_00512aa0@@YIXPAVCTCCarryable@@@Z
+-// Name: clear_00512aa0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
+-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::set<signed char>: clear() -- frees all nodes and resets the header
++// Leaf: ?clear@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00512AA0, 51 bytes.
++// Name: STLport 4.6; the set is the local variable of CWorldMap::GetSoundThemesUsedInCurrentRegion 0x004FE7F0. FableWin.pdb and Ego_d.pdb list ?GetSoundTheme@CGameMapCell@@QBECXZ (a signed char) and std::set<signed char>.
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00510da0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall clear_00512aa0(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00510da0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char> >::clear();
+diff --git a/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp b/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp
+index a87a4bf..4a81123 100644
+--- a/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp
++++ b/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp
+@@ -1,10 +1,10 @@
+-// std::_Rb_tree<char, char, _Identity, less, allocator>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- STLport 4.6 node insert (set<char>): create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
+-// Leaf: ?_M_insert@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAE?AU?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@2@PAU_Rb_tree_node_base@2@0ABD0@Z
++// std::_Rb_tree<signed char, signed char, _Identity, less, allocator>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- STLport 4.6 node insert (set<signed char>): create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
++// Leaf: ?_M_insert@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAE?AU?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@2@PAU_Rb_tree_node_base@2@0ABC0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00513880 (`ret 14h`). Was the invented stand-in CMemoryAllocatorVariableSize::InsertNode*.
+-// Identity: the respelled caller 0x00514B50 (set<char>) (agentFAM12) calls this address as this private _M_insert (agentFAM12 CALLEE_FIXES.tsv;
++// Identity: the caller 0x00514B50 (set<signed char>) calls this address as this private _M_insert (
+ //   the caller's types come from its landed binding + the Ego_r/FableWin name sets); the body is STLport 4.6 _tree.c _M_insert.
+ // Model: stlport/fable_map.h (FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY, the STLport 4.6.2 body) + the explicit instantiation.
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+ #include "stlport/fable_map.h"
+-template std::_Rb_tree<char, char, std::_Identity<char >, std::less<char >, std::allocator<char > >::iterator std::_Rb_tree<char, char, std::_Identity<char >, std::less<char >, std::allocator<char > >::_M_insert(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, const char&, std::_Rb_tree_node_base*);
++template std::_Rb_tree<signed char, signed char, std::_Identity<signed char >, std::less<signed char >, std::allocator<signed char > >::iterator std::_Rb_tree<signed char, signed char, std::_Identity<signed char >, std::less<signed char >, std::allocator<signed char > >::_M_insert(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, const signed char&, std::_Rb_tree_node_base*);
+diff --git a/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_00514620.cpp b/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_00514620.cpp
+index 717f412..9235e3d 100644
+--- a/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_00514620.cpp
++++ b/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_00514620.cpp
+@@ -1,33 +1,10 @@
+-// CRetailTree_erase00510da0::~CRetailTree_erase00510da0() -- std::map/set destructor: erase all nodes through 0x00510DA0, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00514620, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x00510DA0 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::set<signed char>: the destructor of the tree -- frees all nodes and the header
++// Leaf: ??1?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00514620, 66 bytes.
++// Name: STLport 4.6; the set is the local variable of CWorldMap::GetSoundThemesUsedInCurrentRegion 0x004FE7F0. FableWin.pdb and Ego_d.pdb list ?GetSoundTheme@CGameMapCell@@QBECXZ (a signed char) and std::set<signed char>.
++// Tree or set: 0x005159E0 has the same bytes. 0x005145E0, directly in front of this function, returns with `ret 8`: the constructor _Rb_tree(const less&, const allocator&).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_erase00510da0 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x00510DA0
+-    ~CRetailTree_erase00510da0();
+-};
+-
+-CRetailTree_erase00510da0::~CRetailTree_erase00510da0()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++template std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char> >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp b/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp
+index ae23f33..7966d29 100644
+--- a/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp
++++ b/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp
+@@ -1,10 +1,10 @@
+-// std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::insert_unique(char const&) -- STLport 4.6 insert_unique (stlport/fable_map.h)
+-// Leaf: ?insert_unique@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@_N@2@ABD@Z
++// std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char> >::insert_unique(signed char const&) -- STLport 4.6 insert_unique (stlport/fable_map.h)
++// Leaf: ?insert_unique@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@_N@2@ABC@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00514B50, oracle length 180 bytes.
+-// Identity: (1) the landed caller 0x004FE7F0 (CWorldMap::GetSoundThemesUsedInCurrentRegion) binds this exact spelling (rebuild/oracles/reloc_bindings.tsv); (2) Ego_r.pdb / FableWin.pdb carry the set<D> instantiation (_Tset_traits@DU?$less@).
++// Identity: (1) the landed caller 0x004FE7F0 (CWorldMap::GetSoundThemesUsedInCurrentRegion) inserts CGameMapCell::GetSoundTheme(), a signed char, and binds this spelling; (2) FableWin.pdb lists the constructor and destructor of set<signed char> in the same object, world_map.obj.
+ // Model: the shared stlport/fable_map.h (STLport 4.6 _tree.h / _tree.c; FABLE_RETAIL_STLP_MAP); the explicit instantiation emits the member as
+ //   its own COMDAT. Replaces the generated stand-in (was _unattributed, a descriptive placeholder class).
+ #define FABLE_RETAIL_STLP_MAP
+ #include "stlport/fable_map.h"
+ 
+-template std::pair<std::_Rb_tree_iterator<char, std::_Nonconst_traits<char> >, bool> std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::insert_unique(char const&);
++template std::pair<std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char> >, bool> std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char> >::insert_unique(signed char const&);
+diff --git a/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_005159e0.cpp b/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_005159e0.cpp
+index 75d86e5..681a4b6 100644
+--- a/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_005159e0.cpp
++++ b/rebuild/src/compiled/00/51/CRetailTreeerase00510da0_CRetailTreeerase00510da0_005159e0.cpp
+@@ -1,33 +1,13 @@
+-// CRetailTree_erase00510da0::~CRetailTree_erase00510da0() -- std::map/set destructor: erase all nodes through 0x00510DA0, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005159E0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x00510DA0 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::set<signed char>: the destructor of the set -- frees all nodes and the header
++// Leaf: ??1?$set@CU?$less@C@std@@V?$allocator@C@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005159E0, 66 bytes.
++// Name: STLport 4.6; the set is the local variable of CWorldMap::GetSoundThemesUsedInCurrentRegion 0x004FE7F0. FableWin.pdb and Ego_d.pdb list ?GetSoundTheme@CGameMapCell@@QBECXZ (a signed char) and std::set<signed char>.
++// Tree or set: 0x00514620 has the same bytes. 0x005159A0, directly in front of this function, returns with a plain `ret`: the constructor set().
++// Model: the shared stlport/fable_map.h; the function is written out of line because its address is taken.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_erase00510da0 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x00510DA0
+-    ~CRetailTree_erase00510da0();
+-};
+-
+-CRetailTree_erase00510da0::~CRetailTree_erase00510da0()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail (makes the compiler write the inline destructor out of line; never called)
++void DestroySet(std::set<signed char>* s) { s->~set(); }
++void (*ReferenceDestroySet())(std::set<signed char>*) { return &DestroySet; }
++}
 
 
 
@@ -1680,6 +1987,38 @@ index 80762c0..0f89888 100644
 \ No newline at end of file
 +typedef std::map<long, NProfileTimer::CProfilingInfo> TProfilingMap;
 +template std::_Rb_tree<long, TProfilingMap::value_type, std::_Select1st<TProfilingMap::value_type>, std::less<long>, std::allocator<TProfilingMap::value_type> >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/9e/CVertexShaderConstantLayoutEmpty_CVertexShaderConstantLayoutEmpty_009e1690.cpp b/rebuild/src/compiled/00/9e/CVertexShaderConstantLayoutEmpty_CVertexShaderConstantLayoutEmpty_009e1690.cpp
+index f74f480..4b894c7 100644
+--- a/rebuild/src/compiled/00/9e/CVertexShaderConstantLayoutEmpty_CVertexShaderConstantLayoutEmpty_009e1690.cpp
++++ b/rebuild/src/compiled/00/9e/CVertexShaderConstantLayoutEmpty_CVertexShaderConstantLayoutEmpty_009e1690.cpp
+@@ -1,20 +1,8 @@
+-// CVertexShaderConstantLayoutEmpty::CVertexShaderConstantLayoutEmpty() -- base CVertexShaderConstantLayout() then this class's vtable
++// CVertexShaderConstantLayoutEmpty::CVertexShaderConstantLayoutEmpty() -- the base constructor, then the class table
+ // Leaf: ??0CVertexShaderConstantLayoutEmpty@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E1690, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CVertexShaderConstantLayout::CVertexShaderConstantLayout ; mov dword ptr [esi],offset CVertexShaderConstantLayoutEmpty::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x0098D490 runs, then the compiler stores this class's vtable (0x0129B9B0
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+-// bodies of this shape.
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
+-#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUTEMPTY_IMPLICIT_DTOR
+-#include "engine/CVertexShaderConstantLayoutEmpty.h"
+-
+-CVertexShaderConstantLayoutEmpty::CVertexShaderConstantLayoutEmpty()
+-    : CVertexShaderConstantLayout()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E1690, 18 bytes.
++// Callees: CVertexShaderConstantLayout::CVertexShaderConstantLayout 0x0098D490; the class table is 0x0129B9B0 (rebuild/manifest/rtti-vtables.tsv).
++// Unit: Option S thin row of 0x01224140, the initializer of GVertexShaderConstantLayoutEmpty, whose file writes this constructor inline, so its object holds it.
++//   It was written in the class: in lib_render_manager_2d.obj of FableWin.pdb number 165 is that initializer, 166 this constructor, 167 to 169 PeekName and the
++//   destructors; one written outside the class stands before every initializer there. FableWin.pdb and Ego_d.pdb list it as a separate function, Ego_r.pdb does not.
++#include "../src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp"
 
 
 diff --git a/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp b/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp

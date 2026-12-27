@@ -75,3 +75,5 @@ owner	old	new	target
 00467553	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	00467553
 00737370	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	00737370
 00739760	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	00739760
+006765a0	??0CCreatureDef@@QAE@XZ	??0CCreatureDef@@QAE@XZ	006765a0
+006768f0	??1CCreatureDef@@UAE@XZ	??1CCreatureDef@@UAE@XZ	006768f0

@@ -82,29 +82,30 @@ class CPlayerGui { public:
 private:
     static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
 public:
-    static const CPlayerGuiDef& __fastcall PeekGuiDef();    // home 0x00438570
     unsigned char      _pad000[0x328];
     CScreenMessageList ScreenMessages;                      // +0x328
     static void __fastcall FormatStringForArea(const C2DBoxF& area, const CFontBank& font, const CWideString& text, CWideString& out);   // 0x00437D10
     void AddScreenMessage(const CWideString& text);
 };
 
-// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
-FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+namespace {
+// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
 {
-    if (PGuiDef.IsNull())
-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
-    return *PGuiDef;
+    if (def.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+    return *def;
+}
 }
 
 void CPlayerGui::AddScreenMessage(const CWideString& text)
 {
     C2DBoxF area = GPDisplayManager->GetVVisibleTelevisionScreenArea();
-    float margin = GFAXToVX(PeekGuiDef().ScreenMessageTextPos.X);
+    float margin = GFAXToVX(GetPlayerGuiDef(PGuiDef).ScreenMessageTextPos.X);
     if (area.TLX < margin)
         area.TLX = margin;
-    CFontBank* font = PFontManager->GetFont(PeekGuiDef().ScreenMessageFont).Data;
+    CFontBank* font = PFontManager->GetFont(GetPlayerGuiDef(PGuiDef).ScreenMessageFont).Data;
     CWideString formatted;
     FormatStringForArea(area, *font, text, formatted);
-    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * PeekGuiDef().NumberOfSecondsScreenMessageStaysOnScreen), PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame));
+    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * GetPlayerGuiDef(PGuiDef).NumberOfSecondsScreenMessageStaysOnScreen), GetPlayerGuiDef(PGuiDef).NumberOfCharactersScreenMessageAddsPerFrame));
 }

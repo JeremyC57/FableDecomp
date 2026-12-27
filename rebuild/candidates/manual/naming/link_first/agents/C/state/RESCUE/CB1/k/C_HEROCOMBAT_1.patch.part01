@@ -2565,6 +2565,44 @@ index 542455b5e6..715b720cc4 100644
 +namespace {
 +void AssignOne(CPlayerInventoryDef& to, const CPlayerInventoryDef& from) { to = from; }
 +}
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
+index a6befd5475..d64e86df81 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
+@@ -39,6 +39,14 @@ CDefClassBase* BuildCreatureStats() { return new CCreatureStatsDef; }
+ }
+ #pragma optimize("", on)
+ 
++// The destructor of the stat weights is written by the compiler where it is first used. Fable.exe has it from a file that is compiled for
++//   size (0x00453687: a jump to the destructor of its tree); built here first in that mode, the copy is the same.
++#pragma optimize("s", on)
++namespace {   // Fidelity: scaffolding, not retail
++void DestroyStatWeight(CHeroAbilityStatWeight* weight) { weight->CHeroAbilityStatWeight::~CHeroAbilityStatWeight(); }
++}
++#pragma optimize("", on)
++
+ CCreatureDef::CCreatureDef()
+ {
+     PWoundMorphs.Reset(new CWoundMorphs());
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
+index 5321687da3..e11bdd818e 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
+@@ -27,6 +27,14 @@
+ #include "engine/CRandomAppearanceMorph.h"
+ #include "engine/CExpressionSet.h"
+ 
++// The destructor of the stat weights is written by the compiler where it is first used. Fable.exe has it from a file that is compiled for
++//   size (0x00453687: a jump to the destructor of its tree); built here first in that mode, the copy is the same.
++#pragma optimize("s", on)
++namespace {   // Fidelity: scaffolding, not retail
++void DestroyStatWeight(CHeroAbilityStatWeight* weight) { weight->CHeroAbilityStatWeight::~CHeroAbilityStatWeight(); }
++}
++#pragma optimize("", on)
++
+ CCreatureDef::~CCreatureDef()
+ {
+ }
 diff --git a/rebuild/src/compiled/00/73/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00739760.cpp b/rebuild/src/compiled/00/73/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00739760.cpp
 index 1aa83f089b..e0d073e67d 100644
 --- a/rebuild/src/compiled/00/73/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00739760.cpp
@@ -2787,40 +2825,3 @@ index 7057fe2b23..9c736f9177 100644
 +static int g_calls = 0;
 +static const void* g_this = 0;
 +static const void* g_other = 0;
-+CMeleeCombatAbilityDef& CMeleeCombatAbilityDef::operator=(const CMeleeCombatAbilityDef& other)
- {
--    (void)thisptr; (void)other;
--    g_called = 1;
-+    ++g_calls; g_this = this; g_other = &other;
-+    return *this;
- }
- 
-+static unsigned long g_dst[4];
-+static unsigned long g_src[4];
-+
- int main()
- {
--    CMeleeCombatAbilityDef_Copy((CMeleeCombatAbilityDef*)0x1000, (void*)0x2000);
--    if (g_called == 1)
--        printf("PASS_0046244c\n");
--    return 0;
--}
-\ No newline at end of file
-+    ((CMeleeCombatAbilityDef*)(g_dst))->CMeleeCombatAbilityDef::Copy((const CDefClassBase*)(g_src));
-+    if (g_calls == 1 && g_this == (const void*)g_dst && g_other == (const void*)g_src) {
-+        std::printf("PASS_0046244c\n");
-+        return 0;
-+    }
-+    std::printf("FAIL_0046244c calls=%d\n", g_calls);
-+    return 1;
-+}
-diff --git a/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp b/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp
-index 17e8db8c00..3b29a0d6b0 100644
---- a/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp
-+++ b/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp
-@@ -1,34 +1,38 @@
--// behaviour test for 0x004625F8: CMeleeCombatKnockdownEffects::Copy forwards to CMeleeCombatKnockdownEffects::operator= with this and the source object
--// NF337 (NF324 Q2 form): the row now defines the PDB member CMeleeCombatKnockdownEffects::Copy (?Copy@CMeleeCombatKnockdownEffects@@UAEXPBVCDefClassBase@@@Z).
--// The test calls it qualified through a pointer to this declaration model, cast from static storage: the model is never
--// constructed (no vftable, no RTTI). The callee operator= (??4CMeleeCombatKnockdownEffects@@QAEAAV0@ABV0@@Z, out of line in the row) is stubbed as a member here.
-+// behaviour test for 0x004625F8: CMeleeCombatKnockdownEffects::Copy assigns the other definition to this one

@@ -31,7 +31,7 @@ for n,a in sorted(D.items()):
     if len(a)==1: print(min(a),n,sep='\t')
 P
 export LEAFHOMES=$S/research/gs/leafhomes.tsv; ls $L/*.obj | grep -oE '[0-9a-f]{8}\.obj' | cut -c1-8 > $L.txt; export L=$G
-timeout 100 python3 $G/uc_count.py --all $G/stage_$K $G/stage_$K.txt > $G/stage_$K.out; echo "equal used $(grep -c '^EQUAL.* USED$' $G/stage_$K.out), equal unused $(grep -c '^EQUAL.* unused$' $G/stage_$K.out), used and different $(grep "USED by" $G/stage_$K.out | grep -vc NOHOME)"; grep "USED by" $G/stage_$K.out | cut -c1-210; grep "004ab170" $G/stage_$K.out | cut -c1-120 | sort | uniq -c | head -14
+KS=$S/codex_review/kits/$K/SELF_SYMBOLS.tsv; KITBOOK=$S/codex_review/kits/$K KITSELF=$([ -f $KS ] && echo $KS) timeout 400 python3 $G/uc_count.py --all $G/stage_$K $G/stage_$K.txt > $G/stage_$K.out; grep -q "^READ ALL" $G/stage_$K.out || echo "COPIES DIFFERENT, NEW ? INCOMPLETE: the reader broke off on the new objects"; echo "equal used $(grep -c '^EQUAL.* USED$' $G/stage_$K.out), equal unused $(grep -c '^EQUAL.* unused$' $G/stage_$K.out), used and different $(grep "USED by" $G/stage_$K.out | grep -vc NOHOME)"; grep "USED by" $G/stage_$K.out | cut -c1-210; grep "004ab170" $G/stage_$K.out | cut -c1-120 | sort | uniq -c | head -14
 # unused copies that differ from their home (a link may take them too; C_CTCTAB_1, 2026-12-25): only those that the landed row does not have already
 awk -F"\t" '($5=="unused" || $5 ~ /^USED/) && /DIFF/' $G/stage_$K.out > $G/stage_$K.un0; U=$(cut -f1 $G/stage_$K.un0 | sort -u | tr '\n' ' ')
 if [ -n "$U" ]; then H=$G/head_$K; rm -rf $H; mkdir -p $H; ( unset FABLE_HDR_OVERLAY; HH=$H U="$U" python3 - <<'P'
@@ -41,7 +41,7 @@ for a in os.environ['U'].split():
     f=glob.glob(f"{W}/rebuild/src/compiled/{a[:2]}/{a[2:4]}/*{a}.cpp")
     if f: lib.cc(os.path.relpath(f[0],W),f"{os.environ['HH']}/{a}.obj",lib.flags(a))
 P
-); echo $U | tr ' ' '\n' > $H.txt; timeout 100 python3 $G/uc_count.py --all $H $H.txt > $H.out; python3 - $G/stage_$K.un0 $H.out <<'P'
+); echo $U | tr ' ' '\n' > $H.txt; timeout 400 python3 $G/uc_count.py --all $H $H.txt > $H.out; grep -q "^READ ALL" $H.out || echo "COPIES DIFFERENT, NEW ? INCOMPLETE: the reader broke off on the objects of HEAD"; python3 - $G/stage_$K.un0 $H.out <<'P'
 import sys
 key=lambda l:(l.split('\t')[0],l.split('\t')[-1])
 old={key(l) for l in open(sys.argv[2]).read().split('\n') if l.count('\t')>=5}

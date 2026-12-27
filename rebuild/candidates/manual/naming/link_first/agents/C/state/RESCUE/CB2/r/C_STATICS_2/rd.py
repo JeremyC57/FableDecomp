@@ -1,4 +1,4 @@
-FROM=', from a draft of A (E4_STATICS_2) with twelve more rows'
+FROM=', from a draft of A (E4_STATICS_2) with twenty-one more rows'
 TITLE='eight static variables and their containers under their original names, NROWS rows'
 SUBJECT='eight static variables, the functions that build and destroy them and their containers have their original names (NROWS rows)'
 BODY='LSocketServer::ListOfSocketContainers, CNavigatorExternalInterface::AgentLists, CTCAvoidRegionExit::DistMap, CAFile::DebugReadOnlyDrives, NProfileTimer::ProfilingInfo, DoorTypeSymbolMap, AttitudeSymbols and GVertexShaderConstantLayoutEmpty had made-up names and types. Now one row defines each variable, its exit destructor includes that file, and every other row of the kit reads it by the same name, with the access letter of the PDBs.'
@@ -20,8 +20,22 @@ ITEMS=['''**The eight variables.** Each name stands in Ego_r.pdb, FableWin.pdb a
 | 0x013CA8A8 | `GVertexShaderConstantLayoutEmpty` | - | 0x01224140 | 0x0122A820 |
 
 An exit destructor has no text of its own: it includes the file that defines the variable, and the compiler writes both functions from that definition. Their symbols `_$E1` and `_$E2` are the compiler's numbers within one file (SELF_MULTI_OK.tsv).''',
+'''**The constructor `CVertexShaderConstantLayoutEmpty` (0x009E1690).** The initializer 0x01224140 holds it expanded, and the object of its file has a copy of the function too, so the home has to be pick-any. The class records of Ego_r.pdb and FableWin.pdb say that it was written, not made by the compiler. It was written in the class: in lib_render_manager_2d.obj of FableWin.pdb, a debug build, number 165 is the initializer, its first user, 166 is the constructor, 167 `PeekName`, 168 the deleting destructor and 169 the destructor. A constructor written outside the class stands before every initializer there (both forms were compiled with VC7.1 for this, by A). It also fits that Fable.exe has it among the template instances of the object and expanded in 0x01224140, which alone would not be enough. FableWin.pdb and Ego_d.pdb have it as a separate function, Ego_r.pdb does not. The row includes the file of 0x01224140 now (HOME_CHANGE.tsv).''',
 '''**STLport functions.** Fourteen functions of `std::set<char>`, `std::map<long, NProfileTimer::CProfilingInfo>` and the two lists come from the shared stlport/ headers. No PDB lists these names, because the PDBs belong to builds with another library; they follow from the type of the variable, which the PDBs do give. 0x0099A020 (`~_Rb_tree`) and 0x0099A0F0 (`~set`) have the same bytes; each stands next to the constructor of its class.''',
-'''**`LSocketServer` in three landed rows.** 0x0090AA40, 0x0090AEC0 and 0x0090B160 bound the list under the public name. Their local classes now have the access of the PDB class records: all data private, the functions public. The class has no shared header.''',
+'''**The set in 0x004FE7F0 is a `std::set<signed char>` (eight rows).** HEAD called it a `std::set<char>`, and so gave 0x00510DA0 the name `_M_erase` of the `char` tree. That name belongs to 0x00999E50, which the `std::set<char>` CAFile::DebugReadOnlyDrives uses. The local set of CWorldMap::GetSoundThemesUsedInCurrentRegion takes `CGameMapCell::SoundTheme`, a signed char in Ego_r.pdb. The row now reads it through `CGameMapCell::GetSoundTheme` (`?GetSoundTheme@CGameMapCell@@QBECXZ` in FableWin.pdb and Ego_d.pdb), which returns it by value; with the bare member the code is not the one of Fable.exe. All three PDBs have `std::set<signed char>`. A draft of account B (B_BANKTREES_1) came to the same result.
+
+| Address | Function | Why this one |
+|---|---|---|
+| 0x00514B50 | `_Rb_tree<signed char>::insert_unique` | called by 0x004FE7F0 |
+| 0x00513880 | `_Rb_tree<signed char>::_M_insert` | called by 0x00514B50 |
+| 0x0050DF80 | `_Rb_tree_iterator<signed char>::operator--` | called by 0x00514B50 only |
+| 0x00510DA0 | `_Rb_tree<signed char>::_M_erase` | called by 0x004FE7F0 |
+| 0x00512AA0 | `_Rb_tree<signed char>::clear` | calls 0x00510DA0 |
+| 0x00514620 | `~_Rb_tree<signed char>` | calls 0x00510DA0; 0x005145E0 in front of it returns with `ret 8`, the tree's constructor with two arguments |
+| 0x005159E0 | `~set<signed char>` | calls 0x00510DA0; 0x005159A0 in front of it returns with a plain `ret`, the constructor of the set |
+
+0x00514620 and 0x005159E0 have the same bytes and had one made-up class name; no function calls them. The constructors in front tell them apart, as in the proven family of `std::set<char>`: 0x00999FE0 (`ret 8`) before 0x0099A020, and 0x0099A0B0 (`ret`) before 0x0099A0F0.''',
+'''**`LSocketServer` in four rows.** 0x0090AA40, 0x0090AEC0 and 0x0090B160 bound the list under the public name. Their local classes now have the access of the PDB class records: all data private, the functions public. The initializer 0x01221840 declares the class as well, with this one static; that is new in its file, where HEAD had a global list of a made-up type. The class has no shared header, so all four rows keep a view of their own; one header for them is open work.''',
 '''**`GetDoorTypeSymbolMap` (0x0077F510).** The PDBs have it in an unnamed namespace, and it returns `const CSymbolMap&`; at HEAD it was a global function that returned a pointer. Its only caller, 0x0077F650, declares it the same way now. Both rows use engine/CSymbolMap.h in place of a local class.''',
 '''**The digits of the unnamed namespace.** VC7.1 makes the eight digits in `?A0x........` from the path of the compiled file, so each object has its own and no text can give them all the same. The kit follows EXTRA_RULES.md (2026-11-20 and 2026-12-25): head, table and binding lines carry one set of digits, the objects are compared with the digits left out, and LEAFEQ.tsv and EXPECTED_MOVES.tsv have the form without digits. Fable.exe itself has five such strings in its class names and none of these namespaces, so the digits are those of the PDBs.
 
@@ -35,6 +49,9 @@ COMMENTS='The heads of the static rows name the three PDBs and the object file t
 OPEN='''- Rows outside the kit that still call one of its functions by another name: 0x00A399E0 (`~CCRCSymbolMap`, 0x004D1D50), 0x00B3EB90, 0x00BDB060, 0x00BDB310 and 0x00BDB5A0 (`~CVertexShaderConstantLayout`, 0x0098D710), 0x009D8570 (`_Rb_tree::_M_erase`, 0x009D8460).
 - 0x00769270 is left out. Its pair is 16 bytes (long, bool, CCharString, long); a pair with `CProfilingInfo` of the PDBs (16 bytes, a double at the end) is 24. So the type in its name is wrong, and the right one is not known.
 - 0x0090AC50 declares `ListOfSocketContainers` as public in a local class. Its object does not refer to the variable, so no name is affected.
+- Functions of `std::set<signed char>` without a row: 0x005145E0 (constructor of the tree), 0x005159A0 (constructor of the set) and 0x00515A30, which calls 0x00514B50 at 0x00515A3D (by its form `set::insert`).
+- 0x0050DF80 and 0x00514B50: their objects hold an unused copy of `_Rb_global::_M_decrement` that differs from 0x004294E2, as at HEAD.
+- 0x004FE7F0 keeps the local classes it has at HEAD; its `CGameMapCell` gains `GetSoundTheme`.
 - The loaded flag at 0x013BADB0 keeps the descriptive name `s_loaded`: no PDB lists the local variable.
 - `CNavigatorExternalInterface`: the deleting destructor in the objects of 0x006CD890, 0x006CD7B0 and 0x006CE710 differs from 0x004DF532, as at HEAD.'''
 import re as _re

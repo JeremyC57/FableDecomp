@@ -37,3 +37,20 @@ index f07cef4..55c75e4 100644
  #endif          // 0x00438570
  #endif
  #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY
+diff --git a/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h b/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h
+index 061fd4a..927e205 100644
+--- a/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h
++++ b/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h
+@@ -4,6 +4,12 @@
+ // Original PDB template: independent polymorphic class, size4; PClass private static.
+ template<class T> class CTBaseSingletonNoDefaultAlloc {
+ private: static CCountedPointer<T> PClass;
++#ifdef FABLE_RETAIL_SINGLETON_PROTECTED_CTOR
++    // Opt-in (row 0x0043B570): the default constructor is written and protected (class records of Ego_r.pdb and FableWin.pdb). FableWin.pdb and
++    // Ego_d.pdb have the name ??0?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@IAE@XZ, and the same for CDriveManager and CQuestManager;
++    // Ego_r.pdb has no such name. Without this switch the compiler makes a public one.
++protected: CTBaseSingletonNoDefaultAlloc() { }
++#endif
+ public:
+ #ifdef FABLE_RETAIL_SINGLETON_INLINE_DTOR
+     // HP28 opt-in (2026-11-30, R522-3; for row 0x0043CB60's `new CTBaseSingletonNoDefaultAlloc<CPlayerGui>`): the template's virtual

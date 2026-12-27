@@ -11,6 +11,24 @@ B=collections.defaultdict(set); U=collections.defaultdict(set)
 for l in t.splitlines():
     p=l.split('\t')
     if len(p)>2 and p[0].startswith('?'): B[p[0]].add(p[1]); U[p[0],p[1]].add(p[2])
+def addends(R,row,sym):   # DIR32 addends that the row's own trial object gives the symbol inside code; a thin row is read in the object of the row whose file it includes
+    import re,struct
+    f=R+'/e/%s.cpp'%row
+    if not os.path.exists(f): return set()
+    m=re.findall(r'^#include "[^"]*_([0-9a-f]{8})\.cpp"',open(f,errors='replace').read(),re.M); o=R+'/e/%s.obj'%(m[0] if m else row)
+    if not os.path.exists(o): return set()
+    d=open(o,'rb').read(); n,=struct.unpack_from('<H',d,2); st,ns=struct.unpack_from('<II',d,8); stb=st+18*ns; r=set()
+    def nm(q):
+        if d[q:q+4]==b'\0\0\0\0':
+            x=stb+struct.unpack_from('<I',d,q+4)[0]; return d[x:d.index(b'\0',x)].decode('latin1')
+        return d[q:q+8].rstrip(b'\0').decode('latin1')
+    for s in range(n):
+        h=20+40*s; rp,rr=struct.unpack_from('<II',d,h+20); nr,=struct.unpack_from('<H',d,h+32); fl,=struct.unpack_from('<I',d,h+36)
+        if not fl&0x20: continue
+        for j in range(nr):
+            of,sy,ty=struct.unpack_from('<IIH',d,rr+10*j)
+            if ty==6 and nm(st+18*sy)==sym: r.add(struct.unpack_from('<i',d,rp+of)[0])
+    return r
 def census(sym):   # rows whose census files hold the symbol; a failing search raises
     r=set()
     for d in (S+'census/cache',L+'cens/census/cache'):
@@ -39,6 +57,8 @@ for k in sys.argv[1:]:
     P=[p for p in pairs if len(p)>3]
     for p in P:
         if p[2] in B and p[3] not in B[p[2]]:
+            ad=[(o,int(p[3],16)-int(o,16)) for o in sorted(B[p[2]])]; ad=[q for q in ad if q[1] and q[1] in addends(R,p[0],p[2])]
+            if ad: print('ADDEND',k,p[0],p[2][:90],'%s is the bound %s + %d, and the object refers to the symbol with this addend'%(p[3],*ad[0])); continue
             w=[x for x in (why(p[2],p[3],o,rows,P,hand) for o in sorted(B[p[2]])) if x]
             if w: print('PAIRBIND STOP',k,p[0],p[2][:90],p[3],'landed',*sorted(B[p[2]]),'|',w[0]); n+=1
             else: print('MOVED',k,p[2],'from',*sorted(B[p[2]]),'to',p[3],'users before:',*sorted(x for o in B[p[2]] for x in U[p[2],o])); m+=1

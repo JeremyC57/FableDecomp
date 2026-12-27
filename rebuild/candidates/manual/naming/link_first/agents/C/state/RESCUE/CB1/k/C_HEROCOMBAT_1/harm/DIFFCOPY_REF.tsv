@@ -1,0 +1,2 @@
+home	row	symbol	reason
+0045368c	006765a0	??0CHeroAbilityStatWeight@@QAE@XZ	the constructor of the map is expanded, the home calls it at 0x0045326D; nothing in the object refers to the copy; the copy stands there at HEAD. Cures tried: README

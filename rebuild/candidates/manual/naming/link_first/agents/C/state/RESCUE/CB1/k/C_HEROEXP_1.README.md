@@ -4,7 +4,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Three names change; the oth
 
 ## What was wrong
 
-- 62 of the 68 rows declared their classes in the file: 392 local classes in all, many with invented member names.
+- 64 of the 72 rows declared their classes in the file: 412 local classes in all, many with invented member names.
 - **0x007475C0** had the name `CTCHearabilityManager::GetSoundRadiusWithModifiers`. No PDB file has a class CTCHearabilityManager.
 - **0x006D73D0** was public (`QBEJJ`). It is private in all three PDB files.
 - **0x006D8B50** took a `CRetailVector<long>`, a stand-in for `std::vector<long>`.
@@ -28,17 +28,17 @@ Account C link-first kit, @@NALL@@ rows, all edited. Three names change; the oth
 | engine/CTCHeroStats.h | FABLE_RETAIL_CTCHEROSTATS_EXTRAMAX | `GetExtraMaxHealth` and `GetExtraMaxStamina`, with their bodies |
 
 - **The callers of the names that change.** Fable.exe calls 0x006D73D0 from five functions: 0x006D7DE0, 0x006D7E10, 0x006D7F20 (twice), 0x006D80E0 and 0x006D86D0. All five are in the kit and use the private spelling (`ABEJJ`); no caller with `QBEJJ` is left. 0x007475C0 has one caller, 0x007479B0, which called it `CTCStealth::GetHearabilityModifier`; it is in the kit too. No landed row calls 0x006D8B50.
-- **0x006D6590 and 0x006D6F60 are one unit.** Fable.exe expands the overload of `SpendExperience` for a category (0x006D6590) in the overload for a stat (0x006D6F60). The file of 0x006D6F60 defines both in the order of Fable.exe, and the file of 0x006D6590 includes it. The home of 0x006D6590 stays strong (NODUPLICATES), as at HEAD. Before, each file had a strong definition of 0x006D6590.
+- **Six functions are one source unit.** The file of 0x006D6F60 defines GetStatExperience 0x006D6510, SpendExperience for a category 0x006D6590, GetTrainableStatMaxLevel 0x006D6770, GetCategoryTrainableStatIsIn 0x006D6850, SpendExperience for a stat 0x006D6F60 and GetTrainableStatPossibleLevelUpAmount 0x006D6FA0, in the order of Fable.exe. Fable.exe has each of the six as a function of its own and expands the first four in the last two. The other five rows are thin: they include that file. Both PDBs have all six in tc_hero_experience.obj; Ego_r.pdb lists them as numbers 9 (0x006D6590), 17, 19, 23, 28 and 29, so there 0x006D6590 stands before 0x006D6510. All six homes stay strong (NODUPLICATES), as at HEAD. Before, 0x006D6F60 had a strong definition of 0x006D6590 of its own, and 0x006D6F60 and 0x006D6FA0 had pick-any copies of the other three, whose homes are strong.
 - **0x007479B0** calls the slots 79 and 80 of the thing's class table. They are `GetMaxWalkingSpeed` and `GetMaxJoggingSpeed`; the landed file called them walk and run speed.
 
 ## Names
 
-Every name was searched in the raw bytes of the three PDB files. 65 names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; one of them, 0x00789D90, stands in an anonymous namespace. Three stand in FableWin.pdb and Ego_d.pdb (0x004D2F96, 0x004D4A30, 0x0078AFC0). No name of this kit is descriptive. The head of each row names every file that has its name.
+Every name was searched in the raw bytes of the three PDB files. 69 names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; one of them, 0x00789D90, stands in an anonymous namespace. Three stand in FableWin.pdb and Ego_d.pdb (0x004D2F96, 0x004D4A30, 0x0078AFC0). No name of this kit is descriptive. The head of each row names every file that has its name.
 - **0x007475C0 is `CTCStealth::GetAudibilityMultiplier`.** The PDB files give the spelling. The address rests on the form and the caller: it reads the parent thing at +4 as a CTCBase does and multiplies the two factors for hearing, its only caller is CTCStealth::UpdateHearability 0x007479B0, and CTCStealth::GetVisibilityMultiplier 0x00747660 follows it.
 
 ## Tests
 
-- Six tests are written again and run the row's own code: 0x0047812D and 0x004F9145 (the assignment is in the row's object now; the test supplies and records what it calls), 0x006D7DE0, 0x006D7E10, 0x007475C0 and 0x007479B0 (before, they checked a copy of the function in the test).
+- Twelve tests are written again and run the row's own code: 0x0047812D and 0x004F9145 (the assignment is in the row's object now; the test supplies and records what it calls), 0x006D7DE0, 0x006D7E10, 0x007475C0, 0x007479B0 and the six of the unit, 0x006D6510, 0x006D6590, 0x006D6770, 0x006D6850, 0x006D6F60 and 0x006D6FA0 (before, these ten checked a copy of the function in the test). 0x006D6FA0 is tested on eight paths: one level, exact cost, none, with the free points, at the limit, on the limit, above it, and a track without a level.
 - All other tests are as at HEAD. Many of them check a model of the function, not the row's code.
 
 ## Proof
@@ -70,9 +70,10 @@ Every name was searched in the raw bytes of the three PDB files. 65 names stand 
 - 0x0064A060 `NPlayerGui::CDrawStatUpdates::Update` belongs to the family, but its header engine/CPlayerGui.h is open in another kit. A draft on the shared headers exists and equals Fable.exe.
 - 0x006D7F20 passes the scoreboard activity as a number (2, `OSA_MULTIPLIER` in the PDBs): the shared header has the enumerators only together with the network part.
 - 0x0078B410 has a copy of 0x005812AE `CTCHaste::SetActionSpeedMultiplier` that differs from its home and is not used, as at HEAD.
-- Copies of functions with a strong home stay as at HEAD (a linker would report them twice): 0x006D7DE0 in 0x006D7E10, 0x006D7F20, 0x006D80E0 and 0x006D86D0, where Fable.exe expands it; 0x006D6520 in 0x006D65E0 and 0x006D6620; 0x006D6850 in 0x006D6F60; and 0x006D6660 and 0x006D66E0 in 0x006D83B0, which is not in this kit. The cure is one file for the functions of a unit.
+- The switches FABLE_RETAIL_CTCHEROEXPERIENCE_CATEGORY_BODY and FABLE_RETAIL_CTCHEROEXPERIENCE_GETSTATEXPERIENCE_BODY of engine/CTCHeroExperience.h have no user after this kit. They stay in the header.
+- Copies of functions with a strong home stay as at HEAD (a linker would report them twice): 0x006D7DE0 in 0x006D7E10, 0x006D7F20, 0x006D80E0 and 0x006D86D0, where Fable.exe expands it; 0x006D6520 in 0x006D65E0 and 0x006D6620; 0x006D6770 in 0x006D68D0, 0x006D6CB0 and 0x006D8980, which are not in this kit (all three copies equal the 57 bytes of the home; they come from the header's FABLE_RETAIL_CTCHEROEXPERIENCE_BLOCK_THRESHOLDS); and 0x006D6660 and 0x006D66E0 in 0x006D83B0, which is not in this kit. The cure is the same for all: the header only declares these functions, and the rows that need the bodies expanded share one source unit.
 
 ## Landing
 
 - Queue subject: land: the hero's experience, ranged attacks and stats use the shared classes, @@NALL@@ rows
-- Body: @@NALL@@ rows. 392 local classes are gone. 0x007475C0 has its PDB name CTCStealth::GetAudibilityMultiplier, and the private lookup of the fallback multiplier has the access of the PDBs in all five callers.
+- Body: @@NALL@@ rows. 411 local classes are gone. 0x007475C0 has its PDB name CTCStealth::GetAudibilityMultiplier, and the private lookup of the fallback multiplier has the access of the PDBs in all five callers.
