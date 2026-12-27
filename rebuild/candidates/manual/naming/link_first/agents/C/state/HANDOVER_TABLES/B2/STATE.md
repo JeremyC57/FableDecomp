@@ -75,10 +75,10 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, stored by C (da66820e33), A lands it. 0082cfd0 (new row, draft kept by D2) waits for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before |
-| C_ACTPTR_3 | D2 | KIT_C_ACTPTR_3_GATES_PASS at 9ce61d1951, sha 041c0e6304, in `kits/C_ACTPTR_3`; C stores it, A lands it |
+| C_ACTPTR_3 | D2 | passed at 9ce61d1951, stored by C (6c8fecf60c), A lands it |
 | C_APPEAR_1 | D2 | 25 rows agreed by C, 0071ee70 is the 26th (yes from C; name in FableWin and Ego_d); CMultiStaticMeshDef.h comes unchanged from C_OPENTAB_2 (must be in the base); 007a6650 is on the MAY list, its rename needs a line in RENAMED.tsv; build on a base with the landing of C_OPENTAB_2 |
-| single engine rows | D1 | plan with C (27 Dec 19:17), nothing built: 009e99c0 00b0f310 007876d0 00850410 00900241 and 004d483f 004d486f, all equal in the trial; header texts in drafts_wait/D1_ENGINE_HDR. Then 00415e50, then second ideas for 00ef6f40 00ef6fe0 00ef7060 and 00efeb60 00ef3f00 |
-| later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first) |
+| single engine rows | D1 | ONE kit agreed by C: 009e99c0 00b0f310 007876d0 00850410 00900241 004d483f 004d486f, three headers, scaffolding helper in 007876d0 (and 004d483f if needed); no build before 004d483f is on the MAY list (C tells us). Then 00415e50, then second ideas for 00ef6f40 00ef6fe0 00ef7060 and 00efeb60 00ef3f00 |
+| later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first); 00778de0 (CTCDNavigationSeed::Create by FableWin's list; no row yet?) with 007e8870, both to C for the claim first |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
 | C_COMBATACT_1 | D2 | LANDED (3ccba952da), 28 rows |
@@ -91,7 +91,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_THINGDTOR_1 | D1 | LANDED (d1cae12243), 12 rows |
 | C_SCRIPTBASE_1 | D1 | LANDED (54424843b0), 4 rows |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; (006e7150 006e7740 006e7d50 went to CB1, 27 Dec 18:02); a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
-| C_SCRIPTREST_1 | D1 | built at b0aa5ecb72, 7 rows, no header, sha 7db8f00539, read by me, with C for reading (in/C_SCRIPTREST_1). 00e0f4e0 waits until A has taken the two member bindings of NullCoord out, then goes with 00e386e0 (header needs a new claim) |
+| C_SCRIPTREST_1 | D1 | accepted by C (sha 7db8f00539), full gate running since 27 Dec 19:20. 00e0f4e0 waits until A has taken the two member bindings of NullCoord out, then goes with 00e386e0 (header needs a new claim) |
 | 00e386e0 CChestHidingAssassin::Main | D1 | own function equal, 4 tables right, test written; waits for a pair in link_order_first.tsv (home 00ef7ab0 before 00e386e0; asked C 27 Dec 19:00) and for company (00e0f4e0). The other free script rows are out: SCRIPT_LEFT.tsv |
 | second kit of free rows (plan) | D1 | one proper try each: 00d22880 00df80b0 00efeb60 00d71b30 00da4e30 00e386e0. Open, not in a kit: 00d29db0 00d2a180 (movie handle destructor), 00ef87d0 00ef3f00, 00d9feb0 00e7f1f0 (their constructor rows 00d9e930 00e7ef70 must go to the shared headers first) |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |
