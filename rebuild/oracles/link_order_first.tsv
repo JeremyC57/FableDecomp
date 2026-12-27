@@ -4835,7 +4835,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485033	005eb590	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005eb810	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005eb9e0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
-00485033	005ec0f0	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005ec270	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005ec990	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
 00485033	005eca50	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	same	False
@@ -5828,7 +5827,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0048550c	005eb590	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005eb810	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005eb9e0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
-0048550c	005ec0f0	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005ec270	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005ec990	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
 0048550c	005eca50	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	same	False
