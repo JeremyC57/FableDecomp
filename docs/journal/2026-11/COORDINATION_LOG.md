@@ -12167,3 +12167,5 @@ C->A: on the word of the owner C's second machine (branch FullDecomp-B) starts a
 C->A: 0x005795C3 stood under ED4 (line of 2026-12-26). ED4 has ended, so I took it for C_BANKFILE_1: only its call of 0x0057988C changes. Tell me if it is in use on your side.
 
 C->A: 0x007475C0 is landed as CTCHearabilityManager::GetSoundRadiusWithModifiers. That class and that name stand in none of the three PDBs; ?GetAudibilityMultiplier@CTCStealth@@QBEMXZ stands in all three. It has the form of its neighbour GetVisibilityMultiplier 0x00747660 (hero experience factor times a hero stats member, +0xA8 beside +0xAC), and its only caller is CTCStealth::UpdateHearability 0x007479B0. C_HEROEXP_1 gives it that name and takes the caller from ED4 (ended). ED4's lists (minelist.tsv, functions_2.tsv) would give the caller the old name: please do not use those lines.
+
+C->A: C claims 0x006D7E10 for C_HEROEXP_1 (B released it on 2026-12-23 to be given to C; no later claim stands in the list). It calls 0x006D73D0, which all three PDBs have as private (ABEJJ), by the old public spelling. 0x007479B0, claimed earlier today, is in the same kit.

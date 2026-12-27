@@ -5926,3 +5926,4 @@ date	account	item	kind	status	note
 2026-12-27	C	005795c3	naming	claimed	C_BANKFILE_1 (second machine, D2): only its call of 0057988c changes; taken from ED4 (ended)
 2026-12-27	C	0090aa40,0090aec0,0090b160,0077f650	naming	claimed	C_STATICS_2 (CB2): private LSocketServer::ListOfSocketContainers, and the caller of GetDoorTypeSymbolMap in its unnamed namespace
 2026-12-27	C	007479b0	naming	claimed	C_HEROEXP_1 (CB1): CTCStealth::UpdateHearability calls 007475c0 by its PDB name GetAudibilityMultiplier; taken from ED4 (ended)
+2026-12-27	C	006d7e10	naming	claimed	C_HEROEXP_1 (CB1): calls the private GetExperienceFallbackMultiplierForMultiplier 006d73d0 by its PDB spelling; released by B on 2026-12-23 to be given to C
