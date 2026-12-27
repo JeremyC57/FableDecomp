@@ -1,0 +1,4 @@
+stand-in 0078d250 -> 006b8310 ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEX | home self ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEX
+stand-in 00854dd0 -> 006a4df0 ?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z | home self ?IsInRange@CThingPhysical@@QAEJABVC3DVector@@M@Z
+stand-in 0096c2e0 -> 007aed40 ?GetValue@CTCEnvironmentValue@@QAEJXZ | home self ?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ
+CALLTARGETS C_SHAPES_1: 427 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

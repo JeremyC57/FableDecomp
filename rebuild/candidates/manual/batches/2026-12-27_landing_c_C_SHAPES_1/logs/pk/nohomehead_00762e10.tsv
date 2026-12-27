@@ -1,0 +1,8 @@
+??0C3DVector@@QAE@MMM@Z
+??0CPointVector@@QAE@XZ
+??1CPointVector@@QAE@XZ
+??YC3DVector@@QAEABV0@ABV0@@Z
+?GetPoints@CShape@NShape@@QBE?AUCPointVector@@XZ
+?begin@CPointVector@@QAEPAVC3DVector@@XZ
+?end@CPointVector@@QAEPAVC3DVector@@XZ
+?end@CShapeVector@@QBEPAUCShapePointer@@XZ

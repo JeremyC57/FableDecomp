@@ -1,0 +1,51 @@
+addr       parity           behav  name
+006dfe70   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+006dfe70   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006dfe70   RELOCATION_MATCH PASS   Construct
+00762090   RELOCATION_MATCH PASS   CTCShapeManager
+00764bc0   RELOCATION_MATCH PASS   Move_CountedPointer_00764bc0
+0082fb90   WARN SHARED_HEADER_AVAILABLE C3DAngles (engine/C3DAngles.h)
+0082fb90   WARN SHARED_HEADER_AVAILABLE CScriptedMapBrush (engine/CScriptedMapBrush.h)
+0082fb90   RELOCATION_MATCH PASS   operator[]
+00b12ef0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b12ef0   WARN SHARED_HEADER_AVAILABLE CPSCEmitterGeneric (engine/CPSCEmitterGeneric.h)
+00b12ef0   RELOCATION_MATCH PASS   WriteBinary
+
+WINS: 5
+  006dfe70 RELOCATION_MATCH CTCDParticleEmitter::?Construct@CTCDParticleEmitter@@AAEXJABVC3DVector@@_N1@Z
+  00762090 RELOCATION_MATCH CTCShapeManager::??0CTCShapeManager@@QAE@AAVCThing@@@Z
+  00764bc0 RELOCATION_MATCH _global::??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0082fb90 RELOCATION_MATCH map::??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAEAAVCThingPosAndOrientation@CScriptedMapBrush@@AB_K@Z
+  00b12ef0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+addr       parity           behav  name
+006e11f0   RELOCATION_MATCH PASS   Create
+00762110   RELOCATION_MATCH PASS   ~CTCShapeManager
+00765810   WARN STANDIN_LEAF ??_GCTCShapeManager@@UAEPAXI@Z (catalog CTCShapeManager::`scalar_deleting_destructor'; names another function)
+00765810   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00854dd0   WARN SHARED_HEADER_AVAILABLE CTCCoopSpirit (engine/CTCCoopSpirit.h)
+00854dd0   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 4
+  006e11f0 RELOCATION_MATCH CTCDParticleEmitter::?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z
+  00762110 RELOCATION_MATCH CTCShapeManager::??1CTCShapeManager@@UAE@XZ
+  00765810 RELOCATION_MATCH CTCShapeManager::??_GCTCShapeManager@@UAEPAXI@Z
+  00854dd0 RELOCATION_MATCH CCreatureAction_SpiritAttack::?PerformAction@CCreatureAction_SpiritAttack@@UAEXXZ
+addr       parity           behav  name
+00755f40   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00755f40   RELOCATION_MATCH PASS   TransferIn
+00762e10   RELOCATION_MATCH PASS   EditUpdateDisplacement
+00789238   RELOCATION_MATCH PASS   CHitParameters
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0096c2e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_Thunder (engine/CAIStateGroup_Thunder.h)
+0096c2e0   WARN RELOC_NAME: ?GetValue@CTCEnvironmentValue@@QAEJXZ -> 007aed40 labelled 'CTCBoss::Getter_007aed40'
+0096c2e0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 4
+  00755f40 RELOCATION_MATCH CPersistTraits<std::pair<EReactionSpeechType, long> >::?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
+  00762e10 RELOCATION_MATCH CTCShapeManager::?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z
+  00789238 RELOCATION_MATCH CHitParameters::??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z
+  0096c2e0 RELOCATION_MATCH CAIStateGroup_Thunder::?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ

@@ -1,0 +1,10 @@
+??$__copy_ptrs@PBVC3DVector@@PAV1@@std@@YAPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??YC3DVector@@QAEABV0@ABV0@@Z
+?GetPoints@CShape@NShape@@QBE?AV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@XZ
+?begin@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAEPAPAVC3DVector@@XZ
+?capacity@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ
+?end@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAEPAPAVC3DVector@@XZ

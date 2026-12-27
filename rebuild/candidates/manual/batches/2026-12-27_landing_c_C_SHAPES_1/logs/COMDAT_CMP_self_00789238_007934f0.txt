@@ -1,0 +1,9 @@
+selection	2	2	same
+size	178	178	same
+value	0	0	same
+bytes	f18276a6dd5c7f5aba447ada0f3a63df42a5d233	f18276a6dd5c7f5aba447ada0f3a63df42a5d233	same
+relocs	3	3	same
+  reloc	+7e	type 20	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ
+  reloc	+9b	type 20	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+  reloc	+a6	type 20	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+IDENTICAL

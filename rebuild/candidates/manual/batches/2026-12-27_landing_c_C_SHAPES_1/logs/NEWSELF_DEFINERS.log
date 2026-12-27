@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 39280 landed candidate objects
+orphan check: preprocessor cache 42701 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39280 hits (3421 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@@std@@YIXPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@0ABU__false_type@0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z: 17 landed objects define or reference it, 17 not cleared
+  ??_GCTCShapeManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CTCDParticleEmitter@@AAEXJABVC3DVector@@_N1@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z: 9 landed objects define or reference it, 9 not cleared
+  ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCBerserk@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?PerformAction@CCreatureAction_SpiritAttack@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z: 1 landed objects define or reference it, 1 not cleared

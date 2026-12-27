@@ -1,0 +1,3 @@
+00762110.obj ??_7CTCShapeManager@@6B@ retail 0126a2a4 slots 29 OK notes 0
+  0 OK 00765810 ??_ECTCShapeManager@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

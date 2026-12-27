@@ -1,0 +1,15 @@
+??$_Destroy@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCShape@NShape@@@@V1@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@00@Z
+??$find@PAPAVCTCShapeManager@@PAV1@@std@@YAPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@@Z
+??$iterator_category@PAVCTCShapeManager@@@std@@YA?AUrandom_access_iterator_tag@0@PBQAVCTCShapeManager@@@Z
+??$remove@PAPAVCTCShapeManager@@PAV1@@std@@YAPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@@Z
+??$remove_copy@PAPAVCTCShapeManager@@PAPAV1@PAV1@@std@@YAPAPAVCTCShapeManager@@PAPAV1@00ABQAV1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+??1?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAE@XZ
+??_G?$CCountedPointer@VCShape@NShape@@@@QAEPAXI@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PAVCTCShapeManager@@@std@@QAEPAPAVCTCShapeManager@@XZ
+?end@?$vector@PAVCTCShapeManager@@@std@@QAEPAPAVCTCShapeManager@@XZ
+?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+?erase@?$vector@PAVCTCShapeManager@@@std@@QAEPAPAVCTCShapeManager@@PAPAV3@@Z

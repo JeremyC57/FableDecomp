@@ -45,6 +45,15 @@ public:
     // Declaration only: no layout or vtable change (the slot already exists in CTCBase).
     virtual void OnSerialise(CPersistContext&, bool);   // 0x00762BA0
 #endif
+#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_CTOR
+    // Add-only opt-in (rows 0x00762090 and 0x00762110): the constructor and the destructor, and the overrides that the class's table
+    // 0x0126A2A4 holds beside those declared above (Ego_r.pdb and FableWin.pdb names; slots read in retail). Declaration only: no
+    // layout change. Use it with FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES, _ONSERIALISE and _VSLOTS, which declare the other slots.
+    CTCShapeManager(CThing& thing);                                                      // 0x00762090
+    virtual ~CTCShapeManager();                                                          // slot 0; 0x00762110
+    virtual void FrameUpdate();                                                          // slot 9  0x00760990
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);  // slot 11 0x00761B10
+#endif
 #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_GETPRINCIPALVECTOR
     // Retail opt-in (wf3, row 0x00761980 evidence probe): ?GetPrincipalVector@CTCShapeManager@@QBE_NAAVC3DVector@@@Z 0x00760910
     // (Ego_r.pdb 0x00772130 + FableWin.pdb). Declaration only: no layout change.

@@ -46,6 +46,8 @@
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_ZYX
 #define FABLE_RETAIL_CHITPARAMETERS_CTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
 #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR
 #define FABLE_RETAIL_CHITPARAMETERS_VECTOR_MEMBERS
 #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY
@@ -59,7 +61,18 @@
 #include "engine/CTCPhysicsBase.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CTCTargetingBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/EDamageAttribute.h"
+#include "stlport/fable_map.h"
+// The nine-argument constructor 0x00789238 is size-optimised in retail with a frame pointer: its copy here equals it.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#endif
 #include "engine/CHitParameters.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_TYPED
 #define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_PERFORMACTION
 #include "engine/CCreatureAction_SpiritAttack.h"

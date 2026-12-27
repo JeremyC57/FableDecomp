@@ -1,6 +1,5 @@
 // CTCShapeManager::CTCShapeManager(CThing& thing) -- the shape-manager component: empty shape list, flags cleared, registered in the global shape-manager vector, selection at end()
-// Leaf: ??0CTCShapeManager
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+// Leaf: ??0CTCShapeManager@@QAE@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00762090, 124 bytes (+int3 pad to 128), `ret 4`, returns this.
 // Identity: the vtable it stores, 0x0126A2A4, is .?AVCTCShapeManager@@ (RTTI locator; rtti-vtables.tsv); Ego_r.pdb
 //   ??0CTCShapeManager@@QAE@AAVCThing@@@Z. The catalog's "CEngineSubPrimitive2DClockSprite_Vector_PushBack" is an
@@ -19,106 +18,26 @@
 //   IsInGlobalUpdateTCs +9), PersistantShapes +0x0C, SelectedShape +0x18, Activated +0x1C, NewShapeActivated +0x1D,
 //   LeavingShape +0x1E, ClosedShapeBounds +0x20 (C2DBoxF, no constructor code). Local CTCBase model: engine/CTCBase.h
 //   carries the vptr as a data member and no constructor.
-extern "C" void* __cdecl malloc(unsigned int size);          // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
-inline void* operator new(unsigned int, void* p) { return p; }
-
-class CThing;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
+#define FABLE_RETAIL_CTCSHAPEMANAGER_ONSERIALISE
+#define FABLE_RETAIL_CTCSHAPEMANAGER_VSLOTS
+#define FABLE_RETAIL_CTCSHAPEMANAGER_CTOR
+#define FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
-
-class CTCBase {
-public:
-    CThing* ParentThing;                                     // +0x04
-    bool ToBeRemoved;                                        // +0x08
-    bool IsInGlobalUpdateTCs;                                // +0x09
-    CTCBase(CThing& thing);                                  // 0x00686800
-    virtual ~CTCBase();                                      // 0x00686830
-};
-
-namespace NShape {
-class CShape;
-}
-
-
-class C2DBoxF { public:
-    float MinX, MinY, MaxX, MaxY;
-};
-
-namespace std {
-
-struct __true_type { __true_type() { } };
-
-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
-
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result
-        : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
-          + ((const char*)__last - (const char*)__first);
-}
-
-template <class T> class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    T* end() { return _M_finish; }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    void _M_insert_overflow(T* __position, const T& __x, const __true_type&, unsigned int __fill_len, bool __atend);
-    void push_back(const T& __x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(__x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, __x, __true_type(), 1UL, true);
-    }
-};
-
-// 0x00765210 is retail's out-of-line COMDAT; this same-TU body (STLport's __true_type growth path) reads x only through
-// its reference and never touches the tag.
-#pragma auto_inline(off)
-template <class T>
-__declspec(noinline) void vector<T>::_M_insert_overflow(T* __position, const T& __x, const __true_type&,
-                                                        unsigned int __fill_len, bool __atend)
-{
-    const unsigned int __old_size = size();
-    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
-    T* __new_start = __len != 0 ? (T*)malloc(__len * sizeof(T)) : 0;
-    T* __new_finish = (T*)__copy_trivial(_M_start, __position, __new_start);
-    for (unsigned int __n = __fill_len; __n > 0; --__n, ++__new_finish)
-        *__new_finish = __x;
-    if (!__atend)
-        __new_finish = (T*)__copy_trivial(__position, _M_finish, __new_finish);
-    if (_M_start)
-        free(_M_start);
-    _M_start = __new_start;
-    _M_finish = __new_finish;
-    _M_end_of_storage = __new_start + __len;
-}
-#pragma auto_inline(on)
-
-}
-
-class CTCShapeManager : public CTCBase {
-public:
-    std::vector<CCountedPointer<NShape::CShape> > PersistantShapes;  // +0x0C
-    CCountedPointer<NShape::CShape>* SelectedShape;                   // +0x18
-    bool Activated;                                                   // +0x1C
-    bool NewShapeActivated;                                           // +0x1D
-    bool LeavingShape;                                                // +0x1E
-    C2DBoxF ClosedShapeBounds;                                        // +0x20
-    CTCShapeManager(CThing& thing);
-    virtual ~CTCShapeManager();                                       // 0x00762110
-};
-
-extern std::vector<CTCShapeManager*> g_ShapeManagers;               // 0x013BAD80
+#include "engine/CTCBase.h"
+#include "engine/CTCShapeManager.h"
 
 CTCShapeManager::CTCShapeManager(CThing& thing)
     : CTCBase(thing), Activated(false), NewShapeActivated(false), LeavingShape(false)
 {
-    g_ShapeManagers.push_back(this);
+    RegisteredInstantiations.push_back(this);
     SelectedShape = PersistantShapes.end();
 }

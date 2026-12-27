@@ -1,0 +1,13 @@
+# leaf ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??YC3DVector@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CPointVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CPointVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CPointVector@@QAEPAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CPointVector@@QAEPAVC3DVector@@XZ
+NEQ	NEQ	006f0810	a	strong	71	137	y	y	??0CPointVector@@QAE@ABU0@@Z
+NEQ	NEQ	0075b8d0	a	strong	89	276	y	y	??4CPointVector@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetPoints@CShape@NShape@@QBE?AUCPointVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CShapeVector@@QBEPAUCShapePointer@@XZ
+NEQ	NEQ	00761200	a,b,c	strong	27	61	y	y	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z
+NEQ	NEQ	007624e0	a	strong	37	160	y	y	?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z

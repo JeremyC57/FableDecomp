@@ -1391,11 +1391,7 @@ __CIfmod	00bfeb28	006f99b0
 ?InsertGrow@CRetailVector_CKeyCamera@@QAEXPAUCKeyCamera@@ABU2@ABUSScalarTag@@K_N@Z	0075f860	0075faa0
 ??_7CShape@NShape@@6B@	0126a208	00761bd0
 ??_7CBasicShape@NShape@@6B@	0126a31c	00762440
-??0CPointVector@@QAE@ABU0@@Z	006f0810	00762e10
-?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	00762580	00762e10
-?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z	007624e0	00762e10
 ?UpdateDeletePoint@CShape@NShape@@QAE_NXZ	00762010	00762d80
-?erase@CShapeVector@@QAEPAUCShapePointer@@PAU2@@Z	00764d10	00762e10
 ?UpdateSplit@CShape@NShape@@QAE_NXZ	007622c0	00762f50
 ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z	0075b8d0	00764e90
 ??1CShape@NShape@@UAE@XZ	00764f70	007650d0
@@ -3573,7 +3569,7 @@ __imp__GetFileInformationByHandle@8	0143fdac	0099a5a0
 ?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z	009cc1d0	00bf9150
 ?_M_insert_overflow@?$CRetailVector@UCPaletteEntry@CEngineTexturePalette@@@@QAEXPAUCPaletteEntry@CEngineTexturePalette@@ABU23@ABU__false_type@@K_N@Z	00bf94d0	00bf9150
 __wcsupr	00f3fb8a	00557a10
-??0CDamageMap@@QAE@XZ	00453554	00789238
+??0CDamageMap@@QAE@XZ	00453554	007a3bc0
 ?GetChar@CInputEvent@@QBEGXZ	00a03b80	009f4b10
 ??0CInputEvent@@QAE@ABV0@@Z	009e4850	009f52a0
 ?erase@CGraphicDataBankInfoList@@QAE?AU?$CListIterator@UCGraphicDataBankInfo@@@@U2@@Z	009f8920	009f8290
@@ -4347,7 +4343,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??$Transfer@W4EDamageAttribute@@@CPersistContext@@QAEXAAW4EDamageAttribute@@@Z	00459042	00458d6f
 ?DoMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00ea1090	00e9fcd0
 ?WatchForTermination@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	00e9fef0	00e9fcd0
-??4CPointVector@@QAEAAU0@ABU0@@Z	0075b8d0	00762e10
 ??0Coin@@QAE@MMPAVCThing@@_N@Z	008ef200	008efa00
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	0092e950
 ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0	0092e950
@@ -4398,7 +4393,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?InitiateDivorce@CTCWife@@QAEXXZ	006cef20	00960760
 ?insert@CPointerRecordList@@QAE?AUSListIterator@@U2@ABUSPointerRecord@@@Z	004ccc80	004cd2d0
 ?resize@CLipSyncEntryVector@@QAEXKABUSLipSyncEntry@@@Z	00a43f20	00a42df0
-??$GetSubDef@UCThunderDef@@@CDefClassBase@@QAE_NPAPAUCThunderDef@@@Z	008e3240	0096c2e0
 ?GetValue@CTCEnvironmentValue@@QAEJXZ	007aed40	0096c2e0
 ?GetUpFromSeat@CAIStateGroup_UsesSeat@@IAE_NXZ	00938a10	0090fdb0
 ?Lock@CCriticalSectionLock@@QAEXXZ	00a62980	009d6490
@@ -5366,8 +5360,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??4CKeyCamera@@QAEAAV0@ABV0@@Z	0075ef00	0075fae0
 ?_M_insert_overflow@?$vector@VCKeyCamera@@@std@@QAEXPAVCKeyCamera@@ABV3@ABU__false_type@2@I_N@Z	0075f860	0075fae0
 ??_7CTCShapeManager@@6B@	0126a2a4	00762090
-?_M_insert_overflow@?$vector@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z	00765210	00762090
-?g_ShapeManagers@@3V?$vector@PAVCTCShapeManager@@@std@@A	013bad80	00762090
 ??$__destroy_aux@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YIXPAV?$CCountedPointer@VCShape@NShape@@@@0ABU__false_type@0@@Z	00764c40	00762110
 ??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	007640f0	00762110
 ??$__unguarded_linear_insert@PAV?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V12@U?$CParticleUpdateCCompareParamDesc@K@NParticleEngine@@@std@@YIXPAV?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@V10@U?$CParticleUpdateCCompareParamDesc@K@NParticleEngine@@@Z	00769d00	0076a3b0
@@ -6061,7 +6053,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ??$__copy_backward@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	006fb830	006fc3e0
 ??$__unguarded_linear_insert@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@U10@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fb960	006fc3e0
 ??$__default_constructed@VCThingPosAndOrientation@CScriptedMapBrush@@@std@@YI?AVCThingPosAndOrientation@CScriptedMapBrush@@PAV12@@Z	0082f5c0	0082fb90
-?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U32@ABU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@2@@Z	0082f930	0082fb90
 ?DeallocateMemory@?$CArray@E@@QAEXXZ	009b4ae0	009b5db0
 ?reserve@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	009b4e20	009b5db0
 ?DeallocateMemory@?$CArray@VC3DVector@@@@QAEXXZ	00a71f40	00a725d0
@@ -27792,15 +27783,7 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?PostChangeResolution@CMainGameComponent@@QAEXKKK@Z	00416365	004163b7
 ?SetExclusiveMode@CSystemManager@@QAE_N_N@Z	009a59a0	004163b7
 _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
-??0CCharString@X_006e11f0@@QAE@PBDH@Z	0099ebf0	006e11f0
-??0CParticleCreationParameters@X_006e11f0@@QAE@HHMABUCRightHandedSet@1@@Z	006e2640	006e11f0
-??1CCharString@X_006e11f0@@QAE@XZ	0099eae0	006e11f0
 ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JJMABVC3DVector@@ABVCRightHandedSet@@_N@Z	00aeb8c0	006e11f0
-?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380104	006e11f0
-?Kill@CThing@X_006e11f0@@QAEX_N@Z	004c9b80	006e11f0
-?Reset@?$CCountedPointer@UCParticleCreationParameters@X_006e11f0@@@X_006e11f0@@QAEXPAUCParticleCreationParameters@2@@Z	006e2710	006e11f0
-?Scale@X_006e11f0@@3MB	0125fedc	006e11f0
-?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A	013b8a1c	006e11f0
 ?FailAllActiveQuests@CQuestManager@@QAEXXZ	004b2ad0	00891520
 ?AcquireSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IAEXXZ	0091a9b0	0091a390
 ?HasSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QBE_NXZ	0091a630	0091a390
@@ -28433,7 +28416,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?DeleteData@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@SIXPAX@Z	005ecf50	005ed270
 ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	00487050	00645ce9
 ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	006e1080	006e13e0
-?g_IdentityRHSet@@3VCRightHandedSet@@B	01380104	006e13e0
 ?g_bParticlesEnabled@@3_NA	01375754	006e13e0
 ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z	008f1cd0	007d5ad0
 ??_7CTCTavernGameCardSorting@@6B@	0126f5b4	007d5ad0
@@ -37156,7 +37138,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCObjectAugmentations@@QAEXXZ	007676a0	0076c790
 ?Dtor@CTCQuickAccessMenu@@QAEXXZ	00625a20	00628610
 ?Dtor@CTCRandomAppearanceMorph@@QAEXXZ	00727b40	00728590
-?Dtor@CTCShapeManager@@QAEXXZ	00762110	00765810
 ?Dtor@CTCTavernGameCoinGolf@@QAEXXZ	007d1aa0	007d4d90
 ?Dtor@CTCTeleporter@@QAEXXZ	007dfe20	007e0600
 ?Dtor@CTCTrespassable@@QAEXXZ	00686830	007bad80
@@ -38707,7 +38688,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@AB_K@Z	006f0c70	006f2760
 ?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@AB_K@Z	006f0cf0	006f27b0
 ?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@AB_K@Z	00813200	00813530
-?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z	0082f0d0	0082fb90
 ?_M_lower_bound@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@ABVCWideString@@@Z	00a609c0	00a617e0
 ?insert_unique@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@@2@U32@ABU?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@2@@Z	00a614b0	00a617e0
 ?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@ABU?$pair@JJ@2@@Z	00ad24f0	00ad24f0
@@ -48689,3 +48669,17 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??0CIDrawEnvironment@@QAE@XZ	006b2a70	006b2a70
 ?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z	00778d60	00778d60
 ?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ	00e02950	00e02950
+?DEFAULT_RHSET@?A0x@@3VCRightHandedSet@@B	01380104	006dfe70
+__real@3f666666	0125fedc	006e11f0
+??0CParticleCreationParameters@CTCDParticleEmitter@@QAE@JJMABVCRightHandedSet@@@Z	006e2640	006e11f0
+?OnCreate@CTCDParticleEmitter@@UAEXXZ	006e13e0	006e13e0
+?_M_insert_overflow@?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@IAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z	00765210	00762090
+??1CTCShapeManager@@UAE@XZ	00762110	00762110
+?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z	00762e10	00762e10
+??_GCTCShapeManager@@UAEPAXI@Z	00765810	00765810
+?FrameUpdate@CTCBerserk@@UAEXXZ	0078d250	0078d250
+?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z	0082f0d0	0082fb90
+?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@2@U32@ABU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@2@@Z	0082f930	0082fb90
+?PerformAction@CCreatureAction_SpiritAttack@@UAEXXZ	00854dd0	00854dd0
+?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ	0096c2e0	0096c2e0
+?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b12ef0	00b12ef0

@@ -1,0 +1,7 @@
+# leaf ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N333@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_STLP_alloc_proxy@PAJU?$allocator@J@@@@QAE@ABU?$allocator@J@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@J@@QAE@ABU?$allocator@J@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ

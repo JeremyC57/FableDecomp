@@ -1,0 +1,31 @@
+orphan check: 26 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13710 live self addresses added)
+orphan check: 26 symbols lose their last address
+orphan check: 41349 landed candidate objects
+orphan check: preprocessor cache 44793 hits, 64 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41327 hits (3508 of them thin rows read from their unit), 22 compiled ($S/orphan_cache)
+  ??$GetSubDef@UCThunderDef@@@CDefClassBase@@QAE_NPAPAUCThunderDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@X_006e11f0@@QAE@PBDH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N333@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CParticleCreationParameters@X_006e11f0@@QAE@HHMABUCRightHandedSet@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPointVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCharString@X_006e11f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CPointVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCShapeManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find_007640f0@@YIPAJPAJ0ABJUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Kill@CThing@X_006e11f0@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_00764bc0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CCountedPointer@UCParticleCreationParameters@X_006e11f0@@@X_006e11f0@@QAEXPAUCParticleCreationParameters@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCShapeManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Scale@X_006e11f0@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistTraits@U?$pair@W4EReactionSpeechType@@J@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAU?$pair@W4EReactionSpeechType@@J@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CShapeVector@@QAEPAUCShapePointer@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_IdentityRHSet@@3VCRightHandedSet@@B: 0 landed objects define or reference it, 0 not cleared
+  ?g_ShapeManagers@@3V?$vector@PAVCTCShapeManager@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U32@ABU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
