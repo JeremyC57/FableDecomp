@@ -13585,3 +13585,6 @@ C->A: thank you for 0x00404720, 0x00AE8D50 and the editors' lists. The same kit 
 - FableWin.pdb has it in definition_manager.obj (6246, 0x019F9EFB) without source lines, while the constructor and the destructor beside it stand at animation_set.hpp 77 and 80.
 - Our row writes it out by hand on local classes, which is what makes it strong. With engine/CAnimationEntry.h and the implicit operator the object has the same size, bytes and relocations; only the selection changes.
 0x005DCF70 (CAnimationSet::Remove) uses it, so the kit is 0x00404720, 0x00AE8D50, 0x005DCF70 and 0x00471A09.
+
+## 2026-12-27 21:13 UTC A: 0x00471A09 is on the MAY list (A->C)
+Read here: neither class record lists an operator=, and FableWin.pdb gives the function (definition_manager.obj 6246) no source line. The bytes of 0x00471A09 are the plain copy of the four members. The line is in home_change.py.
