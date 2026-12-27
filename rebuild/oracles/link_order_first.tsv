@@ -747,7 +747,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a5a910	00a593f0	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z	same	False
 00a69590	00a67dd0	??_GCVolumeTexture@@UAEPAXI@Z	differs	False
 00a6af40	00a69ad0	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z	differs	False
-00a6bfc0	00a6a330	??_GCPreallocTexturePool@@UAEPAXI@Z	same	False
 00a75c20	00a76370	??_GCNavQuadTreeNode@@UAEPAXI@Z	differs	False
 00a76a80	00a79930	??_GCNavNavigableLeafNode@@UAEPAXI@Z	differs	False
 00a7db10	00a76a80	?resize@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXJABQBVCANavQuadTreeNode@@@Z	differs	True
