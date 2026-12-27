@@ -1,4 +1,0 @@
-old	new	address	note
-?RegisterFilter@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00d7dd80	the call / reference to 0x00F35B10 (respell_batch)
-?RegisterFilter@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00d83dc0	the call / reference to 0x00F35B10 (respell_batch)
-?RegisterFilter@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00d88540	the call / reference to 0x00F35B10 (respell_batch)

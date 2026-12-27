@@ -1,4 +1,0 @@
-home	row	symbol	reason
-00e241b0	00d7dd80	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
-00e241b0	00d83dc0	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
-00e241b0	00d88540	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
