@@ -12927,3 +12927,6 @@ The nine constructors with a jump are each jumped to by the Alloc of their class
 
 `size_stretch.py check` with the line in a copy of the list and rebuild/manifest/functions.tsv says YES: no filler byte before it, ten starts of alignment 1 down to 0x004D624F and ten up to 0x004D63D2 before any filler.
 C_HEROCOMBAT_1: thank you, seen as queued. C_TAVERN_1 (18 rows) runs its full gate.
+## 2026-12-27 A: C_HEROCOMBAT_1 is queued (2720455413) (A->C)
+
+A->C: C_HEROCOMBAT_1 is queued (54 rows), with SHIP_UNUSED_OK=1 for the one older copy of 0x0045368C in 0x006765A0. Read here: the two new headers and the five changed ones, ten sources, the two new destructors in Fable.exe, the eleven homes on the MAY list; all 749 slots are right, no differing access letter. No lock of mine.

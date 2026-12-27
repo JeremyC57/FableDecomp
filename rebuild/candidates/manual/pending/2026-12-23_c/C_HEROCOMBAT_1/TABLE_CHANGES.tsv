@@ -1,0 +1,60 @@
+action	symbol	target	witness	note
+delete	??0CCombatAbilityBlockingData_Calls@@QAE@JJ@Z	00453de0	00453e2d	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00453e2d)
+delete	??0CHeroAbilityStatPackage@@QAE@XZ	0045324f	00458aa7	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00458aa7,00458c19)
+delete	??0CHeroAbilityStatWeight@@QAE@XZ	0045326d	00458aa7	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00458aa7)
+delete	??0CMember_0045324fMember@@QAE@XZ	0045324f	00453698	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00453698)
+delete	??0CMember_0045326dMember@@QAE@XZ	0045326d	0045368c	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (0045368c)
+delete	??4CBoolVector@@QAEAAU0@ABU0@@Z	00462e78	00462e2d	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00462e2d)
+delete	??4CWeaponClassVector@@QAEAAU0@ABU0@@Z	004624c6	00462451	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00462451)
+delete	?CCombatAbilityBlockProjectileWeaponAttackDef_scalar_dtor@@YIXPAVCCombatAbilityBlockProjectileWeaponAttackDef@@@Z	00453e51	00454a96	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00454a96)
+delete	?CMeleeCombatAbilityDef_Copy_impl@@YIXPAVCMeleeCombatAbilityDef@@PAX@Z	00462451	0046244c	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (0046244c)
+delete	?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z	00431f10	00461b98	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00461b98)
+delete	?Copy@Member28@@QAEXPBU1@@Z	00461bb7	00461d2c	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00461d2c)
+delete	?Copy@SubDef@@QAEXPBVCDefClassBase@@@Z	00461bb7	00461b98	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00461b98)
+delete	?Copy_00461bb7@CMember@@QAEXPBU1@@Z	00461bb7	00461d0d	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00461d0d)
+delete	?Copy_00461bb7@CMemberDef@@QAEXPBU1@@Z	00461bb7	00463bdb	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00463bdb)
+delete	?Dtor@CCombatAbilityBlockDefBase@@QAEXXZ	00453e51	004549ce	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (004549ce)
+delete	?Dtor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEXXZ	00453e51	00454a64	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00454a64)
+delete	?Dtor@CCombatAbilityBlockLightWeaponAttackDef@@QAEXXZ	00453e51	00454a32	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00454a32)
+delete	?Dtor@CCombatAbilityBlockUnarmedAttackDef@@QAEXXZ	00453e51	00454a00	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00454a00)
+delete	?ListNode_AllocateNode_Variant_B@@YGXK@Z	00450ebb	00451739	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00451739)
+delete	?ListNode_AllocateNode_Variant_C@@YGXK@Z	00450f08	0045177a	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (0045177a)
+delete	?_Rb_tree_00451739@map_T_0045324f@std@@QAEXPAD0@Z	00451739	0045324f	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (0045324f)
+delete	?_Rb_tree_0045177a@map_T_0045326d@std@@QAEXPAD0@Z	0045177a	0045326d	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (0045326d)
+delete	?g_vtbl@@3QBQAXB	01230ba0	00453e51	respell_batch C_HEROCOMBAT_1: every binder of this spelling is respelt (00453e51)
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z	00450ebb	00450ebb	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00450ebb
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z	00450f08	00450f08	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00450f08
+add	??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z	00451739	00451739	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00451739
+add	??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z	0045177a	0045177a	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 0045177a
+add	??0?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ	0045324f	0045324f	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 0045324f
+add	??0?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@XZ	0045326d	0045326d	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 0045326d
+add	??0CHeroAbilityStatWeight@@QAE@XZ	0045368c	0045368c	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 0045368c
+add	??0CHeroAbilityStatPackage@@QAE@XZ	00453698	00453698	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00453698
+add	??1CCombatAbilityBlockDefBase@@UAE@XZ	00453e51	00453e51	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00453e51
+add	?GetSizeofClass@CCombatAbilityBlockUnarmedAttackDef@@UAEKXZ	00453e80	00453e80	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00453e80
+add	?GetSizeofClass@CCombatAbilityBlockLightWeaponAttackDef@@UAEKXZ	00453e9a	00453e9a	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00453e9a
+add	?GetSizeofClass@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEKXZ	00453eb4	00453eb4	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00453eb4
+add	?GetSizeofClass@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEKXZ	00453ece	00453ece	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00453ece
+add	??_GCCombatAbilityBlockDefBase@@UAEPAXI@Z	004549ce	004549ce	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 004549ce
+add	??_GCCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z	00454a00	00454a00	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00454a00
+add	??_GCCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z	00454a32	00454a32	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00454a32
+add	??_GCCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z	00454a64	00454a64	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00454a64
+add	??_GCCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z	00454a96	00454a96	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00454a96
+add	??0CMeleeCombatKnockdownEffects@@QAE@XZ	00458c87	00458c87	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00458c87
+add	?GetSizeofClass@CMeleeCombatKnockdownEffects@@UAEKXZ	00458c99	00458c99	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00458c99
+add	?Transfer@CMeleeCombatKnockdownEffects@@UAEXAAVCPersistContext@@@Z	00458c9d	00458c9d	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00458c9d
+add	??_GCMeleeCombatKnockdownEffects@@UAEPAXI@Z	00458d23	00458d23	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00458d23
+add	?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ	00459b53	00459b53	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00459b53
+add	??_GCPlayerInventoryDef@@UAEPAXI@Z	00459b57	00459b57	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00459b57
+add	?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	00461b98	00461b98	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00461b98
+add	??4CCombatAbilityBlockingData@@QAEAAV0@ABV0@@Z	00461bb7	00461b98	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00461b98
+add	?Copy@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	00461d0d	00461d0d	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00461d0d
+add	?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z	00461d2c	00461d2c	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00461d2c
+add	?Copy@CMeleeCombatAbilityDef@@UAEXPBVCDefClassBase@@@Z	0046244c	0046244c	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 0046244c
+add	??4CMeleeCombatAbilityDef@@QAEAAV0@ABV0@@Z	00462451	0046244c	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 0046244c
+add	??4?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEAAV01@ABV01@@Z	004624c6	00462451	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00462451
+add	?Copy@CMeleeCombatKnockdownEffects@@UAEXPBVCDefClassBase@@@Z	004625f8	004625f8	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 004625f8
+add	?Copy@CPlayerInventoryDef@@UAEXPBVCDefClassBase@@@Z	00462e28	00462e28	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00462e28
+add	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	00463bdb	00463bdb	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00463bdb
+add	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	00467553	00467553	respell_batch C_HEROCOMBAT_1: the PDB spelling, bound by 00467553
+add	??1CHeroAbilityStatWeight@@QAE@XZ	00453687	00453687	C_HEROCOMBAT_1: the address of the destructor, by the new row

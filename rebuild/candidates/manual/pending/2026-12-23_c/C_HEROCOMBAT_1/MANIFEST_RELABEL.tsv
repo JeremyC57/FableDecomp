@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+00450ebb	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, long>>	_Rb_tree_base	ListNode_AllocateNode_Variant_B	_global
+00450f08	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, float>>	_Rb_tree_base	ListNode_AllocateNode_Variant_C	_global
+00451739	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long>>, std::less<EHeroTrainableStatType>>	_Rb_tree	ListNode_Init_B	_global
+0045177a	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float>>, std::less<EHeroTrainableStatType>>	_Rb_tree	ListNode_Init_C	_global
+0045324f	std::map<EHeroTrainableStatType, long>	map	map	std::map<T_0045324f>
+0045326d	std::map<EHeroTrainableStatType, float>	map	map	std::map<T_0045326d>
+0045368c	CHeroAbilityStatWeight	CHeroAbilityStatWeight	CStringOwner_0045368c	_unattributed
+00453698	CHeroAbilityStatPackage	CHeroAbilityStatPackage	CStringOwner_00453698	_unattributed
