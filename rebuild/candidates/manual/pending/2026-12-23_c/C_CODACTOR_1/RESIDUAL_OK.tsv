@@ -1,0 +1,3 @@
+symbol	reason
+??0CIcicleData@@QAE@XZ	respell_batch: the text census greps `CIcicleData::CIcicleData`, which also matches 8 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C42D60
+??0C3DAnimationUtil@@QAE@XZ	respell_batch: the text census greps `C3DAnimationUtil::C3DAnimationUtil`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C3D970

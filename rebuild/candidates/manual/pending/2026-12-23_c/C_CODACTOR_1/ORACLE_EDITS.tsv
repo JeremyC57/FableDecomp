@@ -1,0 +1,3 @@
+address	field	old	new
+00c3cea0	name	CVtable_012b5a84::CVtable_012b5a84	CCodaEnvironment::CCodaEnvironment
+00c3d970	name	CVtable_012b5ab0::CVtable_012b5ab0	CCoda3DSource::CCoda3DSource

@@ -1,0 +1,6 @@
+0x00C3CEA0 ??0CCodaEnvironment@@QAE@XZ: length 25, bytes that differ outside the fields 0, next byte in Fable.exe is padding: True
+   +0x4 ??0CCodaObject@@QAE@XZ -> 0x00C4CF20
+   +0xA ??_7CCodaEnvironment@@6B@ -> 0x012B5A84
+0x00C3D970 ??0CCoda3DSource@@QAE@XZ: length 18, bytes that differ outside the fields 0, next byte in Fable.exe is padding: True
+   +0x4 ??0CCodaSource@@QAE@XZ -> 0x00C42D60
+   +0xA ??_7CCoda3DSource@@6B@ -> 0x012B5AB0
