@@ -202,3 +202,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 201	C_SHAPES_1	27	ccfbc61905	2103b300c3	KIT_C_SHAPES_1_GATES_PASS	agents/C/kits/C_SHAPES_1	nothing
 202	C_ENGCLASS_1	8	554ab2e976	cdf1ba1de3	KIT_C_ENGCLASS_1_GATES_PASS	agents/C/kits/C_ENGCLASS_1	nothing
 203	C_PGUI_1	13	fd148305f1	3cd36e6f17	KIT_C_PGUI_1_GATES_PASS	agents/C/kits/C_PGUI_1	nothing
+204	C_SCRIPTREST_2	3	c3d851f448	1dac7cf42d	KIT_C_SCRIPTREST_2_GATES_PASS	agents/C/kits/C_SCRIPTREST_2	nothing
