@@ -1,0 +1,9 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@QAE@AAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z
+??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+??A?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEAAVCHeroSoulsCreatureDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEPAVCHeroSoulsCreatureDef@@XZ
+?resize@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QBEIXZ

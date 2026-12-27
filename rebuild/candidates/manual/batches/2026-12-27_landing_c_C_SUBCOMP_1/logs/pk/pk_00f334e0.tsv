@@ -1,0 +1,15 @@
+# leaf ??$TransferVectorOfSubComponents@VCConversation@@@CPersistContext@@QAEXPBDAAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?resize@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEPAVCConversation@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEAAVCConversation@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@QAE@AAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z
+EQ	EQ	00f33660	c	pickany	28	28	n	y	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ
+EQ	EQ	00f33b60	c	pickany	45	45	n	y	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ@Z
+EQ	EQ	00f33680	c	pickany	24	24	n	y	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z
+EQ	EQ	00f336a0	c	pickany	38	38	n	y	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z
+EQ	EQ	00f336d0	c	pickany	28	28	n	y	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z

@@ -1,0 +1,10 @@
+00f26250 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f274d0 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f27680 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f27ea0 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f28610 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f334e0 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f33b90 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f34330 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f349f0 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+00f351f0 no-home debt copy changed: ??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ

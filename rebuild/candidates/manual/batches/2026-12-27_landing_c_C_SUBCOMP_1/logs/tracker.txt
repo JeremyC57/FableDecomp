@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	007e3930	split_fixable	->	agree_pdb	1	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z
+MOVE	00f26400	agree_descriptive	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+MOVE	00f33470	agree_unverified	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+MOVE	00f334a0	agree_unverified	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	00f334c0	agree_unverified	->	agree_pdb	1	?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z
+MOVE	00f344f0	agree_descriptive	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

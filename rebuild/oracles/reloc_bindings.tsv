@@ -3503,7 +3503,6 @@ _rand	00bfeb16	00d2c530
 ?Erase@CRetailVector_elem60@@QAEPAUSElement60@@PAU2@0@Z	00f28170	00f28100
 ?Insert@CRetailVector_elem60@@QAEXPAUSElement60@@KABU2@@Z	00f281e0	00f28100
 ??_7CFeatDef@@6B@	012fb778	00f2d270
-?mv@Alloc@@QAEPAUEWeaponClass@@PAU2@PAI@Z	004658df	00f334c0
 ??_7CDynamicObjectHeapBase@@6B@	01301cd4	00f36c60
 ?AllocResourceEntry@CGPUScratchBufferTextureManager@@AAEJJ@Z	00f372b0	00f37390
 ?g_CSurfaceVtable@@3PAPAXA	0122f84c	00f37390
@@ -9967,7 +9966,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CPredicate_And@NScript@@QAE@ABUCIsThing@1@ABVCIsThingAlive@1@@Z	00ef7b50	00ef7800
 ?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z	007e73e0	00efeb60
 ?GlobalConsoleCutsceneName@@3VCCharString@@A	0143e91c	00f01480
-?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@PAVCDefString@@@Z	007e3930	00f334a0
 ?CreateDepthBufferSurface@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z	009f32a0	00f37390
 ?SetAWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0aa80	00f38930
 ?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z	00f3b970	00f3d830
@@ -48678,3 +48676,10 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCTCLifeTimer@@UAEPAXI@Z	007e5b10	007e5b10
 ??_GCTCDegradableBase@@UAEPAXI@Z	008ece80	008ece80
 ??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z	00868350	00868350
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ	00f26400	00f26400
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ	00f27680	00f27680
+?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ	00f33470	00f33470
+?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00f334a0	00f334a0
+?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z	00f334c0	00f334c0
+?resize@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEXIABVCDefString@@@Z	004658df	00f334c0
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ	00f344f0	00f344f0

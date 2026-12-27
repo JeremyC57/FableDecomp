@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 33682 landed candidate objects
+orphan check: preprocessor cache 36368 hits, 53 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33661 hits (2739 of them thin rows read from their unit), 21 compiled ($S/orphan_cache)
+  ??$TransferVectorOfSubComponents@VCConversation@@@CPersistContext@@QAEXPBDAAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z: 1 landed objects define or reference it, 1 not cleared

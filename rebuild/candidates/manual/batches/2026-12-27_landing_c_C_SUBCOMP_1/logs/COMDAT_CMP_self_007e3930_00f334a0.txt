@@ -1,0 +1,21 @@
+selection	2	2	same
+size	149	149	same
+value	0	0	same
+bytes	c74788074197d4a860ddcba4d3790e917fbcb29e	c74788074197d4a860ddcba4d3790e917fbcb29e	same
+relocs	15	15	same
+  reloc	+10	type 6	?GDefStringTable@@3VCDefStringTable@@A
+  reloc	+15	type 20	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z
+  reloc	+1a	type 6	??_C@_01BJJEKLCA@?$CC?$AA@
+  reloc	+24	type 6	??_C@_01BJJEKLCA@?$CC?$AA@
+  reloc	+2b	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+34	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+3f	type 20	??H@YI?AVCCharString@@ABV0@PBD@Z
+  reloc	+4a	type 20	??H@YI?AVCCharString@@ABV0@0@Z
+  reloc	+55	type 20	??H@YI?AVCCharString@@ABV0@PBD@Z
+  reloc	+5f	type 20	??YCCharString@@QAEABV0@ABV0@@Z
+  reloc	+67	type 20	??1CCharString@@QAE@XZ
+  reloc	+70	type 20	??1CCharString@@QAE@XZ
+  reloc	+79	type 20	??1CCharString@@QAE@XZ
+  reloc	+82	type 20	??1CCharString@@QAE@XZ
+  reloc	+8b	type 20	??1CCharString@@QAE@XZ
+IDENTICAL
