@@ -5999,3 +5999,5 @@ date	account	item	kind	status	note
 2026-12-27	C	005eb180,01229150	naming	claimed	C_TAVERN_1 (CB2): SetState is defined strongly in four objects; one source unit, 0x005EB9E0
 2026-12-27	C	00aac5e0,rebuild/include/engine/CActiveSoundInfo.h	naming	claimed	C_NAVSOUND_1 (second machine, D2): the constructor outside the class, one declare-only switch, off by default
 2026-12-27	C	009a4e40	naming	claimed	first kit of the open tables from 0x00727000 (second machine, D2): thin row of 0x009A4140
+2026-12-27	C	0077cd30,00778d20	naming	claimed	C_CTCPLAIN_1 (second machine, D2): components directly on CTCBase with their whole class tables
+2026-12-27	C	rebuild/include/engine/CTCForcePushPower.h,rebuild/include/engine/CTCLifeTimer.h	naming	claimed	new headers of C_CTCPLAIN_1 (second machine, D2)
