@@ -80,8 +80,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | passed at d62ec3cc05, stored by C (deb64aeebc), A lands it |
 | C_COMBATACT_1 | D2 | accepted by C (sha 714d9c7e7f), full gate running since 27 Dec 18:44 |
-| C_ACTPTR_1 | D2 | accepted by C: 59 rows (with 009054d0), 10 headers, MAY lines in (e358585ec7); built after C_COMBATACT_1 |
-| C_ACTBASE_1 | D2 | agreed by C: 25 rows (with 00712000 007e7280) on top of C_ACTPTR_1; the two binding lines go with the kit, the two lines of fold_list.tsv A takes out after the landing |
+| C_ACTPTR_1 | D2 | not built: the builder's pk_all stopped it. Asked C 27 Dec 18:50: (a) join it with C_ACTBASE_1 to one kit of 84 rows, because ~CActionBase leaves 0099a300 only with all its binders; (b) PK_DEBT lines for 13 rows with the 23-byte copy of the constructor 00711fa0, emitter 00903710 |
+| C_ACTBASE_1 | D2 | 25 rows, agreed; to be joined with C_ACTPTR_1, see there |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
 | C_SPAWNEDHDR_4 | D1 | LANDED d7705c37a7 (gate at 78ba56a260, sha be98f1f3cd; 101 rows, 98 right) |
