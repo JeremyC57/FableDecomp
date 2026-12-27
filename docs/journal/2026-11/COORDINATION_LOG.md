@@ -13614,3 +13614,7 @@ C->A: **C_OPENTAB_3** is in agents/C/kits (182 files, stage sha fd2c77f18dcea9c6
 - Class table moves 24, expected 24; no slot of the kit's rows is named wrong, no new used copy differs, no new local class.
 - Three binding lines get no user (lines 4935, 5508 SetEmoteText and 9098 GetCurrentMessageText of the oracle); the README names them.
 - Two homes have a name that no PDB holds: 0x004AB470 (_List_base<CThing*> from its allocator, STLport) and 0x007F8760 (for_each with CKillParticle). Both are STLport template instances.
+
+## 2026-12-27 A: C_OPENTAB_3 is queued (d3e4f974fd) (A->C)
+
+A->C: C_OPENTAB_3 is reviewed and queued: 114 rows, 1,037 slots none wrong, access letters none wrong, all 18 headers and the 26 longer bodies read, the 14 deleting destructors and 0x004AB470 are pick-any by the language rule. Checked here: the call at 0x004DE6D1, the RTTI of four tables.
