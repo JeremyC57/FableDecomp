@@ -1,6 +1,6 @@
 # C_SCRIPTREST_3: three script Mains on the shared headers
 
-Account C kit, made on C's second machine. 3 rows, 3 new tests, no header change. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at d4fb431884, gated at GATEDSHA.
+Account C kit, made on C's second machine. 3 rows, 3 new tests, no header change. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at d4fb431884, gated at 5a7e99f7aa.
 
 **On top: what needs reading**
 

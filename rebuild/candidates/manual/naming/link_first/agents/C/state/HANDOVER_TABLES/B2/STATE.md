@@ -77,7 +77,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, LANDED (stage files equal in the tree, 27 Dec). 0082cfd0 (new row, draft kept by D2) and 00778de0 (new row, not begun) wait for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before; D2 writes both as normal C++ after its two kits |
 | C_ACTPTR_3 | D2 | LANDED (15a693890a), 6 rows |
 | C_APPEAR_1 | D2 | LANDED (94035fa070), 26 rows |
-| C_SCRIPTREST_3 | D1 | 00d71b30 00da4e30 00f051d0, sha 6e96f1d2c5964171899e4adea9fa69bb2c6e2bef, base d4fb431884, accepted by C 22:22; full gate runs. Wrong used copies 3 (HEAD 10), 0 new, no row whole |
+| C_SCRIPTREST_3 | D1 | KIT_C_SCRIPTREST_3_GATES_PASS at 5a7e99f7aa, sha 6e96f1d2c5, in `kits/C_SCRIPTREST_3`; C stores it, A lands it |
 | C_SUMMONER_1 | D1 | agreed by C 27 Dec 22:25, after C_ACTTAB_3's build: 00d7dd80 00d83dc0 00d88540 whole in plain C++ (wrong used copies 0, HEAD 3); header text of CQ_HeroSoulsNostroScript.h to C first |
 | screening of 83 script rows | D1 | `SCREEN_FILTER.tsv`. Next, count only: 14 CPredicate_And rows and 4 like them, and 00ce15e0 00d22880 00d38f70 00d701c0 00d93c30 00d95910 00df4be0 00e292c0; test first for a local class without its base. 00d21040 00d81c50 00da6d50 00da7830 00dce230 00e17840 wait (only with the inline region, not whole). 20 rows: no known form. The region gives ??_GCIsThingAlive 46, never 45; the way to 45 is ~CScriptThing declared only, in an object that does not write the thing's table |
 | 0x00751790 (lead) | open | very likely CTCLook::InitialiseConsoleVariables, no row; then g_bLookConstructedOnce 013bad59 is its static `initialised`. Would need a new row: open work, not now (C) |
