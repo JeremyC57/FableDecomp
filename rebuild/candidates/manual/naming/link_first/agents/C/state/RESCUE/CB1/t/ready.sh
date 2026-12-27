@@ -3,7 +3,9 @@
 source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; N=${1:?}; K=$KITS/$N; X=$L/s56_$N; bad=0; c() { printf '%-28s %s\n' "$1" "$2"; [ "$2" = "$3" ] || { bad=1; echo "   ^^^ expected $3"; }; }
 c "tests failed" "$(sed -n 's/.*rows, \([0-9]*\) not PASS.*/\1/p' $L/$N.kt.log | tail -n1)" 0
 c "pre-check" "$(tail -n1 $L/$N.precheck.log | grep -o PRECHECK_PASS)" PRECHECK_PASS
-c "STOP lines in step56 log" "$(grep -c STOP $L/$N.step56.log)" 0   # STOP NOADDR too: a pick-any copy without an address that the row reaches; gate step 5 stops on it, bind it with a HAND line
+# a STOP line is not counted when the gate's own harmless_copy.py passes that copy now, on the present stage (stopok.py; main 2026-12-27); every other one counts. No output of stopok.py = not ready. STOPOK_TEST: another DIFFCOPY_OK.txt, for the test only
+SO=$(python3 $L/t/stopok.py $N ${STOPOK_TEST:-}); grep -v '^stops ' <<< "$SO" | grep . | sed 's/^/   /'
+c "STOP lines in step56 log" "$(tail -n1 <<< "$SO" | sed -n 's/^stops //p')" 0   # STOP NOADDR too: a pick-any copy without an address that the row reaches; gate step 5 stops on it, bind it with a HAND line
 c "strongdef exit code" "$(grep -o '^strongdef exit [0-9]*' $L/$N.step56.log)" "strongdef exit 0"
 c "step56 ran 6b, 6, used" "$(grep -c '^strong-definition pre-check\|^new-self check\|^step6 .*exit 0\|^usedcopies exit [01]$' $L/$N.step56.log)" 4
 c "step 6: rows stopped" "$(grep -c '^STOP6' $L/$N.step56.log)" 0

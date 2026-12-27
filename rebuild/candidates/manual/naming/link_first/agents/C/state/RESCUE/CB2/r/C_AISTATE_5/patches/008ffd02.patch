@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupTellStory_ScalarDeletingDestructor_008ffd02.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupTellStory_ScalarDeletingDestructor_008ffd02.cpp
-index 0c2390e..1b2750e 100644
+index 0c2390e..ac48739 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupTellStory_ScalarDeletingDestructor_008ffd02.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupTellStory_ScalarDeletingDestructor_008ffd02.cpp
 @@ -1,13 +1,5 @@
@@ -16,6 +16,6 @@ index 0c2390e..1b2750e 100644
 -//   it is included below with no code of its own, and compiled with that unit's catalog flags.
 -// Naming kit N1_E1C (PLAN3 E1): was ?CAIStateGroup_TellStory_ScalarDeletingDestructor@@YIPAXPAXHI@Z, a stand-in model of the deleting destructor
 -//   (its Leaf line read `(none)`); the row-local model is gone with it.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFD02, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128BC44 (RTTI .?AVCAIStateGroup_TellStory@@). Name: FableWin.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFD02, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128BC44 (RTTI .?AVCAIStateGroup_TellStory@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_TellStory::Alloc 0x0090248A, whose object emits the class table and with it this function (no code of its own).
  #include "../src/compiled/00/90/CAIStateGroupTellStory_Alloc_0090248a.cpp"

@@ -1,7 +1,7 @@
 // CAIStateGroup_DeedReactionRootFromSleep::CAIStateGroup_DeedReactionRootFromSleep() -- base CAIStateGroup_DeedReactionRoot(), then this class's own vtable
 // Leaf: ??0CAIStateGroup_DeedReactionRootFromSleep@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009011B8, 18 bytes, thiscall, `ret`.
-// Identity: stores own vtable 0x0128C9FC (RTTI .?AVCAIStateGroup_DeedReactionRootFromSleep@@, base chain CAIStateGroup_DeedReactionRoot : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_DeedReactionRootFromSleep@@QAE@XZ.
+// Identity: stores own vtable 0x0128C9FC (RTTI .?AVCAIStateGroup_DeedReactionRootFromSleep@@, base chain CAIStateGroup_DeedReactionRoot : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_DeedReactionRootFromSleep@@QAE@XZ.
 // Callees: CAIStateGroup_DeedReactionRoot::CAIStateGroup_DeedReactionRoot 0x00901178 (??0CAIStateGroup_DeedReactionRoot@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_DeedReactionRoot vtable).
 // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 // Shape: a polymorphic class with no members of its own to initialise.

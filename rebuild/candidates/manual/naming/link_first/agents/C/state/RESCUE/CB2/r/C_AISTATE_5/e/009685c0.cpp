@@ -1,6 +1,6 @@
 // CAIStateGroup_TavernKeeper::InitStateGroup(const CWorld&, CThingAICreature&) -- caches the walk speed and resets the stock state of the creature's shop
 // Leaf: ?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009685C0, length 144 bytes; slot 13 of the class table 0x0128CD50. Name: Ego_r.pdb, FableWin.pdb.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009685C0, length 144 bytes; slot 13 of the class table 0x0128CD50. Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 // Callees: the creature's virtual slot 79 (+0x13C), CThingCreatureBase::GetMaxWalkingSpeed(const C3DVector&); CVectorMap::LowerBound 0x0040F020 (inside CThing::GetTC, component
 //   0x90 TCI_SHOP_KEEPER); CTCShopKeeper::GetShopTC 0x00798F50 (twice: test, then use); CTCShop::SetStockState 0x00773C00.
 // Class (account C, 2026-12-26): engine/CAIStateGroup_TavernKeeper.h with the class's own virtual functions; before, a local class held it.

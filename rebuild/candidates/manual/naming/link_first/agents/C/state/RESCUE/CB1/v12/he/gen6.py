@@ -5,7 +5,7 @@ T=['CCHARSTRING','CCLASS','BASE_OBJECT','DEF_CLASS_BASE','CTCBASE','CTHING','CTH
 X=['CTCHEROEXPERIENCE','EHEROTRAINABLESTATTYPE']
 R={
 '006d73d0':('CTCHeroExperience::GetExperienceFallbackMultiplierForMultiplier(long multiplier) const -- the largest fallback multiplier that is below the given one','?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z','Calls: GetRunningNumHits 0x006D63A0, std::__find_if 0x006DABE0.',
- d('CTCBASE','DEF_CLASS_BASE',*X,'CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS','CHEROEXPERIENCEDEF_LEVELTITLES','ICON_REVERSE_ITERATOR_PASS29','STLP_FIND_IF_INPUT','STLP_FIND_IF_RANDOM_ACCESS','STLP_FIND_IF_RANDOM_ACCESS_BODY')+i('stlport/fable_containers.h','engine/ETCInterfaceType.h','engine/CTCHeroExperience.h','engine/CHeroExperienceDef.h','stlport/fable_algorithm.h')+'''
+ d('CTCBASE','DEF_CLASS_BASE',*X,'CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS','CHEROEXPERIENCEDEF_LEVELTITLES','ICON_REVERSE_ITERATOR_PASS29','STLP_FIND_IF_INPUT','STLP_FIND_IF_RANDOM_ACCESS','STLP_FIND_IF_RANDOM_ACCESS_BODY')+i('rebuild_abi.h','stlport/fable_containers.h','engine/ETCInterfaceType.h','engine/CTCHeroExperience.h','engine/CHeroExperienceDef.h','stlport/fable_algorithm.h')+'''
 extern const float DELTA_NOTIONAL_ZERO;                                  // 0x0129BA3C
 
 namespace std {
@@ -38,14 +38,14 @@ long CTCHeroExperience::GetExperienceFallbackMultiplierForMultiplier(long multip
 }
 '''),
 '006d8170':('CTCHeroExperience::UpdateAbilitiesForStat(EHeroTrainableStatType stat, bool silent) -- the new maximum of health or stamina after a stat change','?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z','Calls: CThingPhysical::SetMaxHealth 0x006A5260, ModifyHealth (slot 59), CTCHeroStats::SetMaxStamina 0x0057A730, ModifyStaminaBy 0x0057B1DB.',
- d(*T,*X,'CTHINGPHYSICAL','CTHINGPHYSICAL_HEALTHMODIFIERS','CTHINGPHYSICAL_MAXHEALTH','CTCHEROEXPERIENCE_STATVECTORS','CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS','CTCHEROEXPERIENCE_UPGRADESTAT','CHEROSTATSDEF_VECTORS','CTCHEROSTATS','CTCHEROSTATS_SERIALISE','CTCHEROSTATS_SELFSTATS')+i('fable_string.h','engine/ETCInterfaceType.h','engine/CThing.h','engine/CThingPhysical.h','engine/CTCHeroExperience.h','engine/CHeroStatsDef.h','engine/CTCHeroStats.h')+'''
+ d(*T,*X,'CTHING_ORIGINAL_VTABLE','CTHINGPHYSICAL','CTHINGPHYSICAL_HEALTHMODIFIERS','CTHINGPHYSICAL_MAXHEALTH','CTCHEROEXPERIENCE_STATVECTORS','CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS','CTCHEROEXPERIENCE_UPGRADESTAT','CHEROSTATSDEF_VECTORS','CTCHEROSTATS','CTCHEROSTATS_SERIALISE','CTCHEROSTATS_SELFSTATS','CTCHEROSTATS_EXTRAMAX','CTCHEROSTATS_STAMINA','CTCHEROSTATS_MODIFYSTAMINA','HUD_STAMINA_PASS30')+i('fable_string.h','engine/ETCInterfaceType.h','engine/CThing.h','engine/CThingPhysical.h','engine/CTCHeroExperience.h','engine/CHeroStatsDef.h','engine/CTCHeroStats.h')+'''
 void CTCHeroExperience::UpdateAbilitiesForStat(EHeroTrainableStatType stat, bool silent)
 {
     if (stat == HERO_STAT_STRENGTH_HEALTH) {
         CThingPhysical& creature = (CThingPhysical&)GetParentThing();
         float extra = 0.0f;
         const CTCHeroStats* hero_stats;
-        if (creature.GetTC(TCI_HERO_STATS, &hero_stats))
+        if (creature.PeekTC(TCI_HERO_STATS, &hero_stats))
             extra = hero_stats->GetExtraMaxHealth();
         float max_health = PHeroStatsDef->MaxHitPointsPerHealthLevel[std::min(TrainableStatLevels[HERO_STAT_STRENGTH_HEALTH], (long)PHeroStatsDef->MaxHitPointsPerHealthLevel.size() - 1)] + extra;
         float increase = max_health - creature.GetMaxHealth();

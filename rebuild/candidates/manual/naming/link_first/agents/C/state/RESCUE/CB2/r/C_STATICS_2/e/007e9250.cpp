@@ -16,6 +16,7 @@
 #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // the unused copy of 0x004292C0 as the size-mode home
 #include "fable_compiler.h"
 #include "engine/C2DVector.h"
 #include "engine/CTCAvoidRegionExit.h"

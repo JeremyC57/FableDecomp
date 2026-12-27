@@ -1,7 +1,7 @@
 // NThingShot::CTCShotDefinitionTearInGround::StatGetClassTypeName() -- the class's name as a string; written inside the class, in the shared header
 // Leaf: ?StatGetClassTypeName@CTCShotDefinitionTearInGround@NThingShot@@SI?AVCCharString@@XZ
 // Retail: Fable.exe 0x004D54ED, 19 bytes.
-// Name: FableWin.pdb (the name list of one PDB).
+// Name: FableWin.pdb and Ego_d.pdb.
 // Calls: CCharString::CCharString 0x0099EBF0.
 #define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 #include "engine/NThingShot_CTCShotDefinitionTearInGround.h"

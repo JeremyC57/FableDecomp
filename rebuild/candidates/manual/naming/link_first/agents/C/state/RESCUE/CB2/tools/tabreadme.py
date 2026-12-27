@@ -47,7 +47,7 @@ npl='| Row | Local classes at HEAD that are gone | Local classes that stay |\n|-
 z=lambda t:t.replace('NTAB',str(n)).replace('NROWS',str(len(rows)))
 P=[]
 P.append('**Not a plain rename.** '+z(D['PROBLEM'])+D.get('SLOTLINE',' A call through a missing slot would read the bytes behind the table.')+' The kit has %d rows.'%len(rows))
-P.append('**Class tables, slots before and after.** The length was read in Fable.exe. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe\'s.\n\n'+out+z(D['NOTE_TABLES']))
+if T: P.append('**Class tables, slots before and after.** The length was read in Fable.exe. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe\'s.\n\n'+out+z(D['NOTE_TABLES']))
 if HN: P.append('**Renamed homes.** %d homes change their name. %s\n\n%s'%(len(HN),pdbset.sentence(HN),ren))
 OT={}
 for r,o,n,x in hand0.other(M):
@@ -67,4 +67,4 @@ if sw: P.append('**Edited headers and new switches** (off by default, no change 
 P+= [z(i) for i in D['ITEMS']]
 P.append('**Tests.** '+(D['TESTS'] or 'No test changes. Every row\'s test was run with the new text and passes.'))
 if D['COMMENTS']: P.append('**Comments.** '+D['COMMENTS'])
-open(M+'readme.txt','w').write('[title]\n%s\n[intro]\nAccount C link-first kit, from A\'s list of wrong and short class tables. No function changes: every row\'s own bytes are Fable.exe\'s before and after.\n[more]\n%s\n[open]\n%s\n[subject]\n%s\n[body]\n%s\n[checks]\n'%(z(D['TITLE']),'\n\n'.join(x.strip('\n') for x in P if x.strip()),z(D['OPEN']),z(D['SUBJECT']),z(D['BODY'])))
+open(M+'readme.txt','w').write(('[title]\n%s\n[intro]\nAccount C link-first kit'+D.get('FROM',', from A\'s list of wrong and short class tables')+'. No function changes: every row\'s own bytes are Fable.exe\'s before and after.\n[more]\n%s\n[open]\n%s\n[subject]\n%s\n[body]\n%s\n[checks]\n')%(z(D['TITLE']),'\n\n'.join(x.strip('\n') for x in P if x.strip()),z(D['OPEN']),z(D['SUBJECT']),z(D['BODY'])))

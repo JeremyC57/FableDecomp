@@ -15,6 +15,8 @@ _P=pickle.load(open(sorted(glob.glob(L+'/r/pairs_*.pkl'),key=os.path.getmtime)[-
 for a in rows:
     if _P.get(a+'#self'): slf[a]=_P[a+'#self']
 pdb=[{y for q in tsv(G+f) for y in q[:2]} for f in ('egor_pdb_names.tsv','fablewin_pdb_names.tsv','egod_carved_names.tsv')]
+import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import pdbraw   # the raw files: ghidra_out's lists leave publics out, and egod_carved_names.tsv holds only names that stand in neither of the other two (2026-12-27)
+pdb=[p|set(pdbraw.pub(n)) for p,n in zip(pdb,pdbraw.N)]
 # the lists leave out public symbols that share an address with others: names missing in a list are looked up in the PDB file itself
 import mmap
 for _i,_f in enumerate(('Ego_r.pdb','FableWin.pdb','Ego_d.pdb')):

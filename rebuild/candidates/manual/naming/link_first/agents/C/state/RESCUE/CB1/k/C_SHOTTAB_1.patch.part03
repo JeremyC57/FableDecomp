@@ -1,6 +1,3 @@
--// agentNF16: the global stand-in CMainGameComponent::GetConstantFPS() (0x01375550) is the protected static CMainGameComponent::ConstantFPS
--//   (?ConstantFPS@CMainGameComponent@@1JA), read through the inline public accessor GetConstantFPS() (Ego_r + FableWin
--//   ?GetConstantFPS@CMainGameComponent@@SIJXZ; shared engine/CMainGameComponent.h). Name-only: the load is the same.
 +// NThingShot::CTCShotDefinitionTearInGround::InitMovement() -- with a live target: starts two units towards it on the ground, moves along it at the definition's
 +//   speed per frame, gets the hit-on-collision component
 +// Leaf: ?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ

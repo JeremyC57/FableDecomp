@@ -2,7 +2,7 @@
 // Leaf: ?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A47D80, length 77 bytes (+3 int3 pad), static `__fastcall` (the list in ecx,
 //   plain `ret`).
-// Name: Ego_r.pdb `?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@...@Z` (name set).
+// Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb `?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@...@Z` (name set).
 // Global: CNavigatorExternalInterface::AgentLists 0x013D2834 (STLport list<vector<const CSteeringAgent*>*>). Callees: free
 //   0x00BFEA14 (the node deallocation).
 // Shape: `AgentLists.erase(find(begin, end, agentList));` (the inlined STLport input-iterator find, then the unlink and free),

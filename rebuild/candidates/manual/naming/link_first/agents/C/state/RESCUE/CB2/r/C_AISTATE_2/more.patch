@@ -217,14 +217,14 @@ index 90877cf..c742be2 100644
  #pragma pack(pop)
  FABLE_STATIC_ASSERT_AT(50, sizeof(CAIStateGroup_VillageTaskPickCrops) == 0x1c);
 diff --git a/rebuild/include/engine/NEntityEvents_CEventHitBy.h b/rebuild/include/engine/NEntityEvents_CEventHitBy.h
-index 920ecbe..2f5fbe6 100644
+index 920ecbe..616720f 100644
 --- a/rebuild/include/engine/NEntityEvents_CEventHitBy.h
 +++ b/rebuild/include/engine/NEntityEvents_CEventHitBy.h
 @@ -21,6 +21,9 @@ class CEventHitBy:public CEventHitBase {public:CEventHitBy(const CHitParameters&
  class CEventHitBySpecialAbility:public CEventHitBase {public:CEventHitBySpecialAbility(const CHitParameters&,EHeroAbility);
   static EEventType FABLE_FASTCALL StatGetType(){return (EEventType)27;}
   virtual EEventType GetType()const;
-+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBYSPECIALABILITY_ISABILITYAGGRESSIVE   // opt-in (account C, 2026-12-27, rows 0x009643D0, 0x00965520): Ego_r.pdb / FableWin.pdb ?IsAbilityAggressive@CEventHitBySpecialAbility@NEntityEvents@@QBE_NXZ, inline in Fable.exe
++#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBYSPECIALABILITY_ISABILITYAGGRESSIVE   // opt-in (account C, 2026-12-27, rows 0x009643D0, 0x00965520): FableWin.pdb / Ego_d.pdb ?IsAbilityAggressive@CEventHitBySpecialAbility@NEntityEvents@@QBE_NXZ, inline in Fable.exe
 + bool IsAbilityAggressive()const{return Aggressive;}
 +#endif
  #ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH

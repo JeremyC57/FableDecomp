@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
-index 378ce59..68abb0e 100644
+index 378ce59..1e66b47 100644
 --- a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
 +++ b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
 @@ -1,46 +1,6 @@
@@ -53,6 +53,6 @@ index 378ce59..68abb0e 100644
 +// `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives'' (0x013BCA04) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A4F0, 84 bytes.
-+// Name: Ego_r.pdb lib_file_abstract.obj and FableWin.pdb have `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives''; second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives'' (lib_file_abstract.obj); second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb.
 +// Shape: the variable is defined in the row of its initializer 0x01223D40; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp"

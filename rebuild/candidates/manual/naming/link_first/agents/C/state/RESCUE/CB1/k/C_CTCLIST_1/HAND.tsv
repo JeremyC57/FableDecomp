@@ -43,8 +43,6 @@ owner	old	new	target
 004e7578	??1CTCBoastingPodium@@UAE@XZ	??1CTCBoastingPodium@@UAE@XZ	004e7578
 004e7578	??1?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAE@XZ	??1?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$allocator@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ	004e34ec
 00512870	??0list_T_0x8_00512870@std@@QAE@UCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z	00512870
-0057988c	??1list_T_0057988c@std@@QAE@XZ	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	0057988c
-0057988c	?clear@list_T_0057988c@std@@QAEXXZ	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ	005795c3
 0065b400	??0CTCVillage@@QAE@AAVCThing@@@Z	??0CTCVillage@@QAE@AAVCThing@@@Z	0065b400
 0065b400	??0CCreatureList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z	00512870
 0065b400	??0CThingList@@QAE@ABUCEmptyAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	004b8920
@@ -55,4 +53,3 @@ owner	old	new	target
 008039a0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCTargetingDef@@@@@Z	??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTargetingDef@@@@@Z	007ea960
 008039a0	?GetTargetingRangeForTargetType@@YIMKPBVCTargetingDef@@PAVCThing@@1@Z	?GetTargetingRangeForTargetType@@YIMKABVCTargetingDef@@ABVCThing@@PBV2@@Z	008028d0
 00804020	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	00804020
-009ce180	??1CBankFile@@UAE@XZ	??1CBankFile@@UAE@XZ	009ce180

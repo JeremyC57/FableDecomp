@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
-index 10e3988..b87fb72 100644
+index 10e3988..5ad7769 100644
 --- a/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
 +++ b/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
-@@ -1,18 +1,8 @@
+@@ -1,18 +1,10 @@
 -// dynamic initializer for CStatic_009e5200 g_CStatic_009e5200_013badb4 @ 0x013BADB4 -- default-constructs it out of line, then registers its destructor with atexit
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EF30, oracle length 22 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -22,10 +22,12 @@ index 10e3988..b87fb72 100644
 +// `dynamic initializer for 'DoorTypeSymbolMap'' (0x013BADB4) -- constructs the symbol map; registers the exit destructor 0x01229B20 with atexit
 +// Leaf: _$E1
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EF30, 22 bytes.
-+// Name: Ego_r.pdb tc_hero_centre_door_marker.obj and FableWin.pdb have `dynamic initializer for 'DoorTypeSymbolMap''; second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'DoorTypeSymbolMap'' (tc_hero_centre_door_marker.obj); second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h.
 +#define FABLE_RETAIL_CSYMBOLMAP
 +#include "engine/CSymbolMap.h"
  
 -CStatic_009e5200 g_CStatic_009e5200_013badb4;
 \ No newline at end of file
-+CSymbolMap DoorTypeSymbolMap;   // 0x013BADB4
++namespace {
++CSymbolMap DoorTypeSymbolMap;   // 0x013BADB4; in an unnamed namespace in all three PDBs
++}

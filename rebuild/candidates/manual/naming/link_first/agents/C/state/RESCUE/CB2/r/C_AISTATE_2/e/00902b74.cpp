@@ -1,7 +1,7 @@
 // CAIStateGroup_VersusRockTroll::CAIStateGroup_VersusRockTroll() -- base CAIStateGroup_VersusEnemyBase(), then this class's own vtable
 // Leaf: ??0CAIStateGroup_VersusRockTroll@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00902B74, 18 bytes, thiscall, `ret`.
-// Identity: stores own vtable 0x0128D21C (RTTI .?AVCAIStateGroup_VersusRockTroll@@, base chain CAIStateGroup_VersusEnemyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_VersusRockTroll@@QAE@XZ.
+// Identity: stores own vtable 0x0128D21C (RTTI .?AVCAIStateGroup_VersusRockTroll@@, base chain CAIStateGroup_VersusEnemyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_VersusRockTroll@@QAE@XZ.
 // Callees: CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase 0x009013FA (??0CAIStateGroup_VersusEnemyBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_VersusEnemyBase vtable).
 // Shape: a polymorphic class with no members of its own to initialise.
 // History: generated in a chunk batch ("One of 265 bodies of this shape") over the invented base ??0CAIStateGroupBehaviourBase@N_009013fa@@QAE@XZ;

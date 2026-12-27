@@ -1,13 +1,14 @@
 diff --git a/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp b/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
-index cd1fac1..da10080 100644
+index cd1fac1..097c0c8 100644
 --- a/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
 +++ b/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
-@@ -14,63 +14,18 @@
+@@ -14,63 +14,19 @@
  // Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE28 binds ?GlobalTargetingDistanceOffset@CTCAIScratchpad@@2MA (was the descriptive CTCAvoidRegionExit::BestDist): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST.
  #define FABLE_RETAIL_DEF_CLASS_BASE
  #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 +#define FABLE_RETAIL_CTCBASE
 +#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // the unused copy of 0x004292C0 as the size-mode home
 +#include "fable_compiler.h"
 +#include "engine/C2DVector.h"
 +#include "engine/CTCAvoidRegionExit.h"

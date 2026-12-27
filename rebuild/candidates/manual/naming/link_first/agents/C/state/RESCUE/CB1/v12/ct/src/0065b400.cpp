@@ -71,7 +71,7 @@ struct CVillageDefPointer {
 #include "engine/C3DVector.h"
 
 class CTCVillage : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+// Virtual functions as retail declares them (class records of Ego_r.pdb and FableWin.pdb).
 public:
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;

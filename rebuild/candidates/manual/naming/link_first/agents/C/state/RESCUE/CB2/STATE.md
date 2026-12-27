@@ -526,3 +526,19 @@ C_PSCTAB_1: main claimed 28 rows + 5 headers; do NOT edit engine/CBankFile.h. 00
 10:50 _5 PRE6 OK 08:06:40, shaseq started; PGUIDEF 83 rows all EQUAL (join 00637830)
 11:20 _2 73 rows: +008fd56a (thin on 008ff271), claimed e937d04c9e with 00637830; go.sh to restart
 ED1 lists vs PGUIDEF: all right at HEAD except GetAssignedInputForAction(..,CActionInputControl&) 00408c90 (SIG_1/2) = PDB ref form, homes+4 callers outside -> open work
+11:55 _5 sha 26b6e479ce sent; _2 HOME_CHANGE minus 9 (pick-any at HEAD already), selchange.py reads a thin row's own trial object, go again; PGUIDEF hdreq outside 0, whole objects 69: 62 same, 7 PGuiDef name only
+12:20 main: _5 heads wrong about PDBs -> tools/pdbraw.py + pdbline.py (--fix), all my lookup tools read raw publics; _5 go again (old stage tmp/old5), then _2
+12:45 PGUIDEF: 83 EQUAL, tests 83/83, hdreq outside 0, copies new 0, vt 7 OK, whole objects 68 (61 same), rd.py+extra done -> next go.sh. STATICS_2 checks now
+13:15 STATICS_2: raw PDBs: ListOfSocketContainers is @@0 (private), DoorTypeSymbolMap in an unnamed namespace -> fix 01221840 0122a230 0121ef30 01229b20 0077f510; 007e9250 got _M_increment size body
+13:40 main: 4 rows claimed for STATICS_2; ASKED main whether 0121ef30 01221840 01229b20 0122a230 stay (they are in the kit) - NO build before answer; todo: 0077f510/0077f650 same ?A0x by method of landed rows, 0090ac50 ref check, PGUIDEF 4 rows one try shared header
+13:50 main: the four rows STAY, STATICS_2 = 47 rows; same ?A0x for 013badb4 in 0077f510 0077f650 0121ef30 01229b20 (show on built objects + README); search+retire g_CStatic_009e5200_013badb4 and g_list_013bb664; 0090ac50 census: no ref -> open-work line
+14:00 0077f510 -> anon ns + const CSymbolMap&; 0077f650 caller; 3 LSocketServer rows private; hash: objects per unit (rule EXTRA_RULES 451), tables/leaf e24fd242
+14:20 PGUIDEF: 4 rows tried once with shared header: none compiles (functions not declared in header; CSubtitleRenderer/C2DBoxF clash) -> stay, rd.py OPEN updated
+14:30 _5 PRE6 OK 08:43:41, shaseq started; STATICS_2 47 rows: 44 EQUAL + 3 thin
+15:00 _5 sha 47ec12570b6ea sent (comment-only diff empty), WAIT yes for full gate. tabreadme.py % precedence bug fixed. _2 go.sh runs. STATICS_2 next: rd.py mkreadme extra (oracle edits, retire g_CStatic_009e5200_013badb4 g_list_013bb664), then go
+15:10 main: _5 YES full gate (gate_slot.sh, own tree, second slot). PGUIDEF 4 rows stay, README: no bytes compared. STATICS_2: hash method ok; check RTTI hash first; gate from TWO root paths (or show rule why not). One build beside gate; clean own build folders
+15:20 _5 full gate started 08:58:31 slot 2. RTTI: Fable.exe has 5 ?A0x strings, none for our namespaces. Fixing Name lines of 16 static rows (E4 mentions out, 3 PDBs)
+15:50 _2 BK STOP: 70 of 73 proven, 2 left, 2 tracker mismatches -> look. STATICS_2: rd.py, mkreadme, extra ready, 47 rows, 0 new copies; go next
+15:55 queued C_STATICS_2 go
+16:05 main: PSCTAB_1 WAITS for landing of C_BANKFILE_1 (D2), then drop 009cc9f0, CResourceList switch on landed header, retrial; order: _5 gate, _2, STATICS_2, PGUIDEF. _2 stop: 008fe616 ??1ServeFood copy not inlined in ??_G; 008ff9c0 leafeq fail
+16:20 _5 PASSED at b2edc41076

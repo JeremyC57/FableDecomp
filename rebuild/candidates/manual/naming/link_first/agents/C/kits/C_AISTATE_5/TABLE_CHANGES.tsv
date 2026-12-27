@@ -1,0 +1,51 @@
+action	symbol	target	witness	note
+delete	??1CAIStateGroup_CarryCrateAndFollow@@UAE@XZ	009017f2	009017d6	respell_batch C_AISTATE_5: every binder of this spelling is respelt (009017d6,009017f2)
+delete	?CAIStateGroup_ApprenticeHero_Destruct@@YIXPAX@Z	008fe880	00901da9	respell_batch C_AISTATE_5: every binder of this spelling is respelt (00901da9)
+delete	?CAIStateGroup_CarryCrateAndFollow_Destruct@@YIXPAX@Z	009016b6	0090169a	respell_batch C_AISTATE_5: every binder of this spelling is respelt (0090169a)
+delete	?CAIStateGroup_DeedReactionRootFromSleep_Destruct@@YIXPAX@Z	008fe394	009011ca	respell_batch C_AISTATE_5: every binder of this spelling is respelt (009011ca)
+delete	?CAIStateGroup_DeedReactionRoot_Destruct@@YIXPAX@Z	008fe394	0090119c	respell_batch C_AISTATE_5: every binder of this spelling is respelt (0090119c)
+delete	?CAIStateGroup_Guildmaster_Destruct@@YIXPAX@Z	0090332e	00903312	respell_batch C_AISTATE_5: every binder of this spelling is respelt (00903312)
+delete	?CAIStateGroup_MinionReactToCrimeFromSleep_Destruct@@YIXPAX@Z	008fe094	00900b93	respell_batch C_AISTATE_5: every binder of this spelling is respelt (00900b93)
+delete	?CAIStateGroup_SkillPractice_Destruct@@YIXPAX@Z	008fe880	00901de9	respell_batch C_AISTATE_5: every binder of this spelling is respelt (00901de9)
+delete	?DestructMember_004406d0@@YIXPAX@Z	004406d0	0090348f	respell_batch C_AISTATE_5: every binder of this spelling is respelt (0090348f)
+delete	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	00966930	00966930	respell_batch C_AISTATE_5: every binder of this spelling is respelt (00966930)
+delete	?Method@CircleMarkerStorage@@QAEXII@Z	004ac0f0	0095ab30	respell_batch C_AISTATE_5: every binder of this spelling is respelt (0095ab30)
+delete	?OnReplaceBase@CAIStateGroup_HoverHornetQueen_Methods@@QAEXXZ	0095aa00	0095ab30	respell_batch C_AISTATE_5: every binder of this spelling is respelt (0095ab30)
+add	??0CAIStateGroup_MinionGuardFollowPlayer@@QAE@XZ	008fd38f	008fd38f	respell_batch C_AISTATE_5: the PDB spelling, bound by 008fd38f
+add	??1CAIStateGroup_DeedReactionRoot@@UAE@XZ	008fe394	008fe394	respell_batch C_AISTATE_5: the PDB spelling, bound by 008fe394
+add	??1CAIStateGroup_ApprenticeHero@@UAE@XZ	008fe880	008fe880	respell_batch C_AISTATE_5: the PDB spelling, bound by 008fe880
+add	??0CAIStateGroup_SkillPractice@@QAE@XZ	008fe8a6	008fe8a6	respell_batch C_AISTATE_5: the PDB spelling, bound by 008fe8a6
+add	??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z	008fedbf	008fedbf	respell_batch C_AISTATE_5: the PDB spelling, bound by 008fedbf
+add	??_GCAIStateGroup_MinionMotherProtectFamily@@UAEPAXI@Z	008feead	008feead	respell_batch C_AISTATE_5: the PDB spelling, bound by 008feead
+add	??_GCAIStateGroup_NonVillageGuardPatrol@@UAEPAXI@Z	008ff5fa	008ff5fa	respell_batch C_AISTATE_5: the PDB spelling, bound by 008ff5fa
+add	??_GCAIStateGroup_KidPlayHopscotch@@UAEPAXI@Z	008ffc12	008ffc12	respell_batch C_AISTATE_5: the PDB spelling, bound by 008ffc12
+add	??0CAIStateGroup_TellStory@@QAE@XZ	008ffcf0	008ffcf0	respell_batch C_AISTATE_5: the PDB spelling, bound by 008ffcf0
+add	??_GCAIStateGroup_StayNearFoodHall@@UAEPAXI@Z	0090014d	0090014d	respell_batch C_AISTATE_5: the PDB spelling, bound by 0090014d
+add	??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z	00900b65	00900b65	respell_batch C_AISTATE_5: the PDB spelling, bound by 00900b65
+add	??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ	00900b81	00900b81	respell_batch C_AISTATE_5: the PDB spelling, bound by 00900b81
+add	??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z	00900b93	00900b93	respell_batch C_AISTATE_5: the PDB spelling, bound by 00900b93
+add	??_GCAIStateGroup_DeedReactionRoot@@UAEPAXI@Z	0090119c	0090119c	respell_batch C_AISTATE_5: the PDB spelling, bound by 0090119c
+add	??0CAIStateGroup_DeedReactionRootFromSleep@@QAE@XZ	009011b8	009011b8	respell_batch C_AISTATE_5: the PDB spelling, bound by 009011b8
+add	??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z	009011ca	009011ca	respell_batch C_AISTATE_5: the PDB spelling, bound by 009011ca
+add	??1CAIStateGroup_CarryCrateAndFollow@@UAE@XZ	009016b6	00901658	respell_batch C_AISTATE_5: the PDB spelling, bound by 00901658
+add	??_GCAIStateGroup_CarryCrateAndFollow@@UAEPAXI@Z	0090169a	0090169a	respell_batch C_AISTATE_5: the PDB spelling, bound by 0090169a
+add	??_GCAIStateGroup_TavernServer@@UAEPAXI@Z	00901734	00901734	respell_batch C_AISTATE_5: the PDB spelling, bound by 00901734
+add	??_GCAIStateGroup_TavernKeeper@@UAEPAXI@Z	009017d6	009017d6	respell_batch C_AISTATE_5: the PDB spelling, bound by 009017d6
+add	??1CAIStateGroup_TavernKeeper@@UAE@XZ	009017f2	009017d6	respell_batch C_AISTATE_5: the PDB spelling, bound by 009017d6
+add	??_GCAIStateGroup_WhisperRetreat@@UAEPAXI@Z	00901892	00901892	respell_batch C_AISTATE_5: the PDB spelling, bound by 00901892
+add	??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z	00901da9	00901da9	respell_batch C_AISTATE_5: the PDB spelling, bound by 00901da9
+add	??_GCAIStateGroup_SkillPractice@@UAEPAXI@Z	00901de9	00901de9	respell_batch C_AISTATE_5: the PDB spelling, bound by 00901de9
+add	?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ	0090292b	0090292b	respell_batch C_AISTATE_5: the PDB spelling, bound by 0090292b
+add	??_GCAIStateGroup_HoverWanderAroundThing@@UAEPAXI@Z	0090292e	0090292e	respell_batch C_AISTATE_5: the PDB spelling, bound by 0090292e
+add	??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z	00902ed3	00902ed3	respell_batch C_AISTATE_5: the PDB spelling, bound by 00902ed3
+add	??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z	00902f2d	00902f2d	respell_batch C_AISTATE_5: the PDB spelling, bound by 00902f2d
+add	?IsCombatStateGroup@CAIStateGroup_HoverHornetQueen@@UBE_NXZ	00903134	00903134	respell_batch C_AISTATE_5: the PDB spelling, bound by 00903134
+add	?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ	00903137	00903137	respell_batch C_AISTATE_5: the PDB spelling, bound by 00903137
+add	??_GCAIStateGroup_Guildmaster@@UAEPAXI@Z	00903312	00903312	respell_batch C_AISTATE_5: the PDB spelling, bound by 00903312
+add	??1CAIStateGroup_Guildmaster@@UAE@XZ	0090332e	00903312	respell_batch C_AISTATE_5: the PDB spelling, bound by 00903312
+add	??_GCAIStateGroup_HoverHornetQueen@@UAEPAXI@Z	00903367	00903367	respell_batch C_AISTATE_5: the PDB spelling, bound by 00903367
+add	??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z	0090348f	0090348f	respell_batch C_AISTATE_5: the PDB spelling, bound by 0090348f
+add	?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ	0095aa00	0095aa00	respell_batch C_AISTATE_5: the PDB spelling, bound by 0095aa00
+add	?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ	0095ab30	0095ab30	respell_batch C_AISTATE_5: the PDB spelling, bound by 0095ab30
+add	?InitStateGroup@CAIStateGroup_TavernServer@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00966930	00966930	respell_batch C_AISTATE_5: the PDB spelling, bound by 00966930
+add	?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009685c0	009685c0	respell_batch C_AISTATE_5: the PDB spelling, bound by 009685c0

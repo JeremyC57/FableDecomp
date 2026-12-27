@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp b/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
-index 10ea5aa..1768eec 100644
+index 10ea5aa..6c78fca 100644
 --- a/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
 +++ b/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
 @@ -6,7 +6,7 @@
@@ -11,7 +11,7 @@ index 10ea5aa..1768eec 100644
  //   @ 0x013B8390 CloseSocket 0x009BF5A0, 0x0049BA20 on +0x16178, CInitBaseClass IsValid 0x0099A330 / Uninitialise 0x004AE990 on
  //   +0x13AB8, UninitEventPackageLoading 0x004160A6 / UninitEventPackageSaving 0x00416122, the global Uninitialise 0x00AEBEA0,
  //   CConsole::Get 0x00414C90 + Initialise 0x009ED190, the counted-pointer releases 0x00403750 / 0x004190B6 / 0x004057A0 / 0x00419108,
-@@ -43,15 +43,6 @@ template <class T> struct scoped_ptr {
+@@ -43,18 +43,9 @@ template <class T> struct scoped_ptr {
  }
  using boost::scoped_ptr;
  
@@ -26,7 +26,11 @@ index 10ea5aa..1768eec 100644
 -#undef COUNTED_POINTER
  // NF174 (q5222): +0x14 is the text bank, the shared engine/CCountedPointer.h CCountedPointer<NGameText::CDataBank> (NGameText_CDataBank.h:
  //   CMainGameComponent::GetTextBank() reads the counted pointer at +0x14); its release is the out-of-line destructor COMDAT 0x00403750
- //   ??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ (FableWin.pdb; the landed 0x00418B7A / 0x0042F50B bind it; declaration-only
+-//   ??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ (FableWin.pdb; the landed 0x00418B7A / 0x0042F50B bind it; declaration-only
++//   ??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ (FableWin.pdb and Ego_d.pdb; the landed 0x00418B7A / 0x0042F50B bind it; declaration-only
+ //   dtor, FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY), followed by `Data = 0`, the HEAD row's Clear() sequence (Release(); Data = 0)
+ //   kept as is with the release spelled as that destructor. Not Reset(0): this TU's Reset<CDataBank> is the out-of-line 0x00403E40
+ //   (bound by the landed 0x00416832), which this site does not call. Was the local CCountedPointer403750 stand-in binding
 @@ -69,7 +60,11 @@ COUNTED_POINTER(CCountedPointer41915a, 0x0041915A)
  // Inferred: the source spelling of "release, then Data = 0" is unproven (an explicit ReleaseData call names the retail callee and
  //   emits no new COMDAT); T of +0x2c / +0x16144 / +0x161c8 from the callee identity (FableWin.pdb ReleaseData names) only.
@@ -39,7 +43,14 @@ index 10ea5aa..1768eec 100644
  namespace NGameText { class CDataBank; }
  class CLUA;
  class CFontBank;
-@@ -107,7 +102,6 @@ class CLSocketServer {
+@@ -101,13 +96,12 @@ public:
+ 
+ class CDeviceResetCallback;
+ class CDisplayManager { public:
+-    void RemoveDeviceResetCallback(CDeviceResetCallback*a0);   // 0x009BF5A0 (Ego_r.pdb ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z)
++    void RemoveDeviceResetCallback(CDeviceResetCallback*a0);   // 0x009BF5A0 (Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z)
+ };
+ class CLSocketServer {
  };
  class CDisplayManager;
  extern CDisplayManager* GPDisplayManager;              // 0x013B8390
@@ -913,6 +924,7 @@ index f873081..630d084 100644
 
 
 
+
 diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp
 index 9e810d9..beaf8d3 100644
 --- a/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp
@@ -1223,10 +1235,10 @@ index e1c8f92..9802b51 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
-index 8c022f1..bcc1a4a 100644
+index 8c022f1..11f6970 100644
 --- a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
 +++ b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
-@@ -32,7 +32,10 @@ public:
+@@ -32,10 +32,13 @@ public:
  };
  struct BoastMethods:CTCBoastUI{}; //0056A930
  FABLE_FORCEINLINE BoastMethods* GetBoast(CThingNative* hero){BoastMethods* result;if(hero->UsingComponents[7]&0x100){ComponentMap* map=&hero->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)232);ComponentEntry* end=map->Finish;result=static_cast<BoastMethods*>(((void*)(it==end||it->first>232?end:it)->second));}return result;}
@@ -1237,7 +1249,11 @@ index 8c022f1..bcc1a4a 100644
 +#include "engine/CPlayerGui.h"   // the singleton's PClass 0x013B8790; SubtitleRenderer +0x18, PausedGame +0xDC: +0xF4
  extern long g_MovieCameraID; //01380C34
  extern long g_MovieState; //013BAD00
- // The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb
+-// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb
++// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb and Ego_d.pdb
+ // ?SetImplementation@CScriptGameResourceObjectMovieBase@@QAEXPAV1@@Z; PImp.Reset body, twin of the ScriptedThingBase one 0x008AB960).
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
 @@ -51,6 +54,6 @@ FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectMovie)==24);
  void CGameScriptInterfaceMethods::StartMovieSequence(const CCharString& name,CScriptGameResourceObjectMovieBase& output){
   CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)&&(hero->UsingComponents[7]&0x100)){

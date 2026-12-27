@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp b/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
-index 0ed1717..dda6445 100644
+index 0ed1717..092f803 100644
 --- a/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
 +++ b/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
 @@ -1,6 +1,7 @@
@@ -7,7 +7,7 @@ index 0ed1717..dda6445 100644
 +// `dynamic initializer for 'GVertexShaderConstantLayoutEmpty'' (0x013CA8A8) -- construct the empty shader constant layout of the 2D render manager and register its exit destructor 0x0122A820.
  // Leaf: _$E1
  // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-+// Name: Ego_r.pdb lib_render_manager_2d.obj and FableWin.pdb have `dynamic initializer for 'GVertexShaderConstantLayoutEmpty''; the landed CRenderManager2D::Render2DDrawList (0x009DA9F0) reads the same static.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'GVertexShaderConstantLayoutEmpty'' (lib_render_manager_2d.obj); the landed CRenderManager2D::Render2DDrawList (0x009DA9F0) reads the same static.
  // Identity: proven original CVertexShaderConstantLayoutEmpty from own vtable/base chain and constructor, global013CA8A8 ->original destructor callback. Compiler-generated initializer performs base construction, genuine derived vtable store and atexit registration. Original global spelling unproven, descriptive name retained.
  // Layout: true original polymorphic hierarchy and typed named fields, PCsize332. No opaque base/vptr. Original base constructors/destructors external; derived implicit destructor is genuine. CInkeyBuffer CCharEvent4 donor wchar_t Char/boolPressed has no provable class key/qualified scope; explicit CUnprovenCharEvent projection preserves only verified fields/size without claiming original V/U identity. For shader layout, typed range12 and genuine STLport CArray/vector12 reconcile donor336->retail332; CCharString non-POD by-value PeekName ABI retained. Available shader header aliased. No handwritten initializer/callback wrapper.
  #include <stddef.h>

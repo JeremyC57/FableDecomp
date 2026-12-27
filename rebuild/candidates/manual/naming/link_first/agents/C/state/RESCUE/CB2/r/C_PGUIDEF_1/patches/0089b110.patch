@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
-index 8c022f1..bcc1a4a 100644
+index 8c022f1..11f6970 100644
 --- a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
 +++ b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
-@@ -32,7 +32,10 @@ public:
+@@ -32,10 +32,13 @@ public:
  };
  struct BoastMethods:CTCBoastUI{}; //0056A930
  FABLE_FORCEINLINE BoastMethods* GetBoast(CThingNative* hero){BoastMethods* result;if(hero->UsingComponents[7]&0x100){ComponentMap* map=&hero->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)232);ComponentEntry* end=map->Finish;result=static_cast<BoastMethods*>(((void*)(it==end||it->first>232?end:it)->second));}return result;}
@@ -13,7 +13,11 @@ index 8c022f1..bcc1a4a 100644
 +#include "engine/CPlayerGui.h"   // the singleton's PClass 0x013B8790; SubtitleRenderer +0x18, PausedGame +0xDC: +0xF4
  extern long g_MovieCameraID; //01380C34
  extern long g_MovieState; //013BAD00
- // The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb
+-// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb
++// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb and Ego_d.pdb
+ // ?SetImplementation@CScriptGameResourceObjectMovieBase@@QAEXPAV1@@Z; PImp.Reset body, twin of the ScriptedThingBase one 0x008AB960).
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
 @@ -51,6 +54,6 @@ FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectMovie)==24);
  void CGameScriptInterfaceMethods::StartMovieSequence(const CCharString& name,CScriptGameResourceObjectMovieBase& output){
   CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)&&(hero->UsingComponents[7]&0x100)){

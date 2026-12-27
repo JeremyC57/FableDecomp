@@ -1,7 +1,16 @@
 diff --git a/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp b/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
-index 907b09b..eb44471 100644
+index 907b09b..875c3eb 100644
 --- a/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
 +++ b/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
+@@ -10,7 +10,7 @@
+ // LoadFromFile(const CWideString&, const CCharString&) @ 0x00A39010 (Ego_r.pdb `?LoadFromFile@CCRCSymbolMap@@QAE_N...`),
+ // ~CWideString @ 0x0099B510, ~CCharString @ 0x0099EAE0 (landed names).
+ // Data: L"misc_def_types.h" 0x01239E74, "" 0x0122D70E; the CCRCSymbolMap at 0x013B8A54 (default-constructed by the static
+-// initialiser 0x0121A630; its declared name is not in the PDB, so it is named by use).
++// initialiser 0x0121A630), `AttitudeSymbols` in an unnamed namespace in all three PDBs.
+ // Shape: right-to-left argument evaluation -- the CCharString("") temporary first, then the directory and the sum; the
+ // temporaries die in reverse order (sum, directory, prefix). NResourceDirectoryNames::GetDefDir leaves its stack untouched, so the two
+ // pushes ahead of it are operator+'s literal and LoadFromFile's second argument.
 @@ -36,7 +36,7 @@ class CCRCSymbolMap {
  public:
      bool LoadFromFile(const CWideString& filename, const CCharString& prefix);   // 0x00A39010
@@ -80,17 +89,36 @@ index 4417dff..fca67ad 100644
 
 
 diff --git a/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp b/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
-index c11f12f..6798210 100644
+index c11f12f..4f23ecb 100644
 --- a/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
 +++ b/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
-@@ -27,14 +27,14 @@ class CSymbolMap {
- public:
-     bool LoadFromFile(const CWideString& filename);     // 0x009E5C90
- };
+@@ -1,6 +1,7 @@
+-// _global::GetDoorTypeSymbolMap() -- the hero-centre door-type symbol map, loaded once from "Data\Defs\" + "thing_def.h" on first use
++// GetDoorTypeSymbolMap() -- the hero-centre door-type symbol map, loaded once from "Data\Defs\" + "thing_def.h" on first use
+ // Callee name (sweep1, 2026-10-25): 0x0041A080 is ?GetDefDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ (Ego_r.pdb / FableWin.pdb, landed under that name); the earlier GetDefsDirectory spelling had no PDB source.
+-// Leaf: ?GetDoorTypeSymbolMap@@YIPAVCSymbolMap@@XZ
++// Leaf: ?GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb `?GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ`: in an unnamed namespace, returns const CSymbolMap&.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0077F510, 81 bytes (+ int3 padding to 96), static __fastcall with no
+ //   arguments, plain `ret`.
+ // Caller: CTCHeroCentreDoorMarker::OnSerialise @ 0x0077F650 (landed; translates an old save's door-type name through the
+@@ -23,18 +24,19 @@ public:
+ namespace NResourceDirectoryNames { CWideString __fastcall GetDefDir(); }             // 0x0041A080
+ CWideString __fastcall operator+(const CWideString& left, const unsigned short* right);   // 0x0099BF30
+ 
+-class CSymbolMap {
+-public:
+-    bool LoadFromFile(const CWideString& filename);     // 0x009E5C90
+-};
 -extern CSymbolMap g_DoorTypeSymbolMap;                  // 0x013BADB4
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29      // CSymbolMap::LoadFromFile 0x009E5C90
++#include "engine/CSymbolMap.h"
++
++namespace {
 +extern CSymbolMap DoorTypeSymbolMap;                    // 0x013BADB4
  
- CSymbolMap* __fastcall GetDoorTypeSymbolMap()
+-CSymbolMap* __fastcall GetDoorTypeSymbolMap()
++const CSymbolMap& __fastcall GetDoorTypeSymbolMap()
  {
      static bool s_loaded = false;                       // 0x013BADB0
      if (!s_loaded) {
@@ -99,19 +127,21 @@ index c11f12f..6798210 100644
          s_loaded = true;
      }
 -    return &g_DoorTypeSymbolMap;
-+    return &DoorTypeSymbolMap;
++    return DoorTypeSymbolMap;
++}
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp b/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
-index cd1fac1..da10080 100644
+index cd1fac1..097c0c8 100644
 --- a/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
 +++ b/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
-@@ -14,63 +14,18 @@
+@@ -14,63 +14,19 @@
  // Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE28 binds ?GlobalTargetingDistanceOffset@CTCAIScratchpad@@2MA (was the descriptive CTCAvoidRegionExit::BestDist): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST.
  #define FABLE_RETAIL_DEF_CLASS_BASE
  #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 +#define FABLE_RETAIL_CTCBASE
 +#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // the unused copy of 0x004292C0 as the size-mode home
 +#include "fable_compiler.h"
 +#include "engine/C2DVector.h"
 +#include "engine/CTCAvoidRegionExit.h"
@@ -246,7 +276,7 @@ index 6d36b0b..7c901a5 100644
 +namespace LHNetworkLib { class LSocketServer; }
 +template std::_List_base<LHNetworkLib::LSocketServer*, std::allocator<LHNetworkLib::LSocketServer*> >::~_List_base();
 diff --git a/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp b/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
-index 6454433..66586c3 100644
+index 6454433..820559d 100644
 --- a/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
 +++ b/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
 @@ -1,31 +1,9 @@
@@ -264,7 +294,7 @@ index 6454433..66586c3 100644
 +// std::set<char>: _M_erase(_Rb_tree_node<char>* x) -- frees a subtree without rebalancing
 +// Leaf: ?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999E50, 51 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
 +#include "stlport/fable_map.h"
@@ -291,7 +321,7 @@ index 6454433..66586c3 100644
 \ No newline at end of file
 +template void std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_M_erase(std::_Rb_tree_node<char>* x);
 diff --git a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
-index 0bc4f7e..83400d7 100644
+index 0bc4f7e..abb9a5b 100644
 --- a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
 +++ b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
 @@ -1,41 +1,9 @@
@@ -315,7 +345,7 @@ index 0bc4f7e..83400d7 100644
 +// std::set<char>: clear() -- frees all nodes and resets the header
 +// Leaf: ?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999F50, 51 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
 +#include "stlport/fable_map.h"
@@ -346,7 +376,7 @@ index 0bc4f7e..83400d7 100644
 \ No newline at end of file
 +template void std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::clear();
 diff --git a/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp b/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp
-index 681a962..0c90b10 100644
+index 681a962..855b225 100644
 --- a/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp
 +++ b/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp
 @@ -1,17 +1,9 @@
@@ -370,14 +400,14 @@ index 681a962..0c90b10 100644
 +// std::set<char>: _Rb_tree_base(const allocator<char>&) -- allocates the header node
 +// Leaf: ??0?$_Rb_tree_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999F90, 27 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
 +#include "stlport/fable_map.h"
 +
 +template class std::_Rb_tree_base<char, std::allocator<char> >;
 diff --git a/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp b/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp
-index 7c05c26..d7e4a94 100644
+index 7c05c26..aafb3e4 100644
 --- a/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp
 +++ b/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp
 @@ -1,345 +1,9 @@
@@ -729,14 +759,14 @@ index 7c05c26..d7e4a94 100644
 +// std::set<char>: _Rb_tree(const less<char>&, const allocator<char>&) -- an empty tree
 +// Leaf: ??0?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@D@1@@Z
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999FE0, 56 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
 +#include "stlport/fable_map.h"
 +
 +template std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_Rb_tree(const std::less<char>&, const std::allocator<char>&);
 diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp
-index 3ba3282..ec114dc 100644
+index 3ba3282..6373c6c 100644
 --- a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp
 +++ b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp
 @@ -1,33 +1,10 @@
@@ -755,7 +785,7 @@ index 3ba3282..ec114dc 100644
 +// std::set<char>: ~_Rb_tree() -- frees all nodes, then the header node
 +// Leaf: ??1?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@XZ
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A020, 66 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Evidence: order: the functions of ~set 0x0099A0F0 and this one have the same bytes; this one stands next to the constructor of _Rb_tree 0x00999FE0, the other next to the one of set 0x0099A0B0.
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
@@ -784,7 +814,7 @@ index 3ba3282..ec114dc 100644
 \ No newline at end of file
 +template std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::~_Rb_tree();
 diff --git a/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp b/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp
-index 0b9ca18..654710a 100644
+index 0b9ca18..6d398cf 100644
 --- a/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp
 +++ b/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp
 @@ -1,352 +1,12 @@
@@ -890,7 +920,7 @@ index 0b9ca18..654710a 100644
 +// std::set<char>: set() -- an empty set
 +// Leaf: ??0?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A0B0, 54 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
 +#include "stlport/fable_map.h"
@@ -1152,7 +1182,7 @@ index 0b9ca18..654710a 100644
 -};
 -CUnprovenContainer_00999e50::CUnprovenContainer_00999e50() : _M_t(std::less<CUnprovenKey_00999e50 >(), std::allocator<CUnprovenValue_00999e50 >()) { }
 diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
-index 8903fda..f5875d3 100644
+index 8903fda..dc5a948 100644
 --- a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
 +++ b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
 @@ -1,33 +1,13 @@
@@ -1171,7 +1201,7 @@ index 8903fda..f5875d3 100644
 +// std::set<char>: ~set() -- frees all nodes, then the header node
 +// Leaf: ??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A0F0, 66 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Evidence: see 0x0099A020 for the order of the two equal functions.
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
@@ -1203,7 +1233,7 @@ index 8903fda..f5875d3 100644
 +void (*ReferenceDestroySet())(std::set<char>*) { return &DestroySet; }
 +}
 diff --git a/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp b/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp
-index 512e52c..9b14c7b 100644
+index 512e52c..428e3db 100644
 --- a/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp
 +++ b/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp
 @@ -1,111 +1,11 @@
@@ -1322,7 +1352,7 @@ index 512e52c..9b14c7b 100644
 +// std::set<char>: _M_copy(_Rb_tree_node<char>* x, _Rb_tree_node<char>* p) -- copies a subtree
 +// Leaf: ?_M_copy@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEPAU?$_Rb_tree_node@D@2@PAU32@0@Z
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A140, 169 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Evidence: called by operator= 0x0099A1F0.
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
@@ -1331,7 +1361,7 @@ index 512e52c..9b14c7b 100644
 +
 +template std::_Rb_tree_node<char>* std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_M_copy(std::_Rb_tree_node<char>* x, std::_Rb_tree_node<char>* p);
 diff --git a/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp b/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
-index 670e138..bc57e2f 100644
+index 670e138..abe8e1a 100644
 --- a/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
 +++ b/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
 @@ -1,39 +1,11 @@
@@ -1375,7 +1405,7 @@ index 670e138..bc57e2f 100644
 +// std::set<char>: operator=(const _Rb_tree& other) -- replaces the content by a copy
 +// Leaf: ??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A1F0, 178 bytes.
-+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
 +// Evidence: called at 0x00999968, where 0x013BCA04 is the target.
 +// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
 +#define FABLE_RETAIL_STLP_MAP
@@ -1552,10 +1582,17 @@ index 80762c0..0f89888 100644
 
 
 diff --git a/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp b/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp
-index 5f8f3ed..6f5a250 100644
+index 5f8f3ed..29523e2 100644
 --- a/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp
 +++ b/rebuild/src/compiled/00/a4/CNavigatorExternalInterface_RemoveAgentListFromLists_00a47d80.cpp
-@@ -8,126 +8,21 @@
+@@ -2,132 +2,27 @@
+ // Leaf: ?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A47D80, length 77 bytes (+3 int3 pad), static `__fastcall` (the list in ecx,
+ //   plain `ret`).
+-// Name: Ego_r.pdb `?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@...@Z` (name set).
++// Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb `?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@...@Z` (name set).
+ // Global: CNavigatorExternalInterface::AgentLists 0x013D2834 (STLport list<vector<const CSteeringAgent*>*>). Callees: free
+ //   0x00BFEA14 (the node deallocation).
  // Shape: `AgentLists.erase(find(begin, end, agentList));` (the inlined STLport input-iterator find, then the unlink and free),
  //   then a second find whose result is discarded (retail repeats the walk after the free: a release-mode check that
  //   the list is gone, its comparison compiled away).
@@ -1764,7 +1801,7 @@ index 739a8ac..6a6417d 100644
 +class CSteeringAgent;
 +template std::_List_base<std::vector<const CSteeringAgent*>*, std::allocator<std::vector<const CSteeringAgent*>*> >::~_List_base();
 diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp
-index 40cddff..bf77325 100644
+index 40cddff..8b28dfb 100644
 --- a/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp
 +++ b/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp
 @@ -1,18 +1,11 @@
@@ -1787,7 +1824,7 @@ index 40cddff..bf77325 100644
 +// `dynamic initializer for 'AttitudeSymbols'' (0x013B8A54) -- constructs the symbol map; registers the exit destructor 0x01228DD0 with atexit
 +// Leaf: _$E1
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A630, 22 bytes.
-+// Name: Ego_r.pdb creature_attitude.obj and FableWin.pdb have `dynamic initializer for 'AttitudeSymbols''; second source: the landed 0x004CDC40 and 0x004CDB10 look attitudes up in it (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'AttitudeSymbols'' (creature_attitude.obj); second source: the landed 0x004CDC40 and 0x004CDB10 look attitudes up in it.
 +#define FABLE_RETAIL_CRCSYMBOLMAP_ADDSYMBOL_PASS32
 +#define FABLE_RETAIL_CCRCSYMBOLMAP_CTOR
 +#include "engine/CCRCSymbolMap.h"
@@ -1798,10 +1835,10 @@ index 40cddff..bf77325 100644
 +CCRCSymbolMap AttitudeSymbols;   // 0x013B8A54
 +}
 diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
-index 10e3988..b87fb72 100644
+index 10e3988..5ad7769 100644
 --- a/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
 +++ b/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
-@@ -1,18 +1,8 @@
+@@ -1,18 +1,10 @@
 -// dynamic initializer for CStatic_009e5200 g_CStatic_009e5200_013badb4 @ 0x013BADB4 -- default-constructs it out of line, then registers its destructor with atexit
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EF30, oracle length 22 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -1821,15 +1858,17 @@ index 10e3988..b87fb72 100644
 +// `dynamic initializer for 'DoorTypeSymbolMap'' (0x013BADB4) -- constructs the symbol map; registers the exit destructor 0x01229B20 with atexit
 +// Leaf: _$E1
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EF30, 22 bytes.
-+// Name: Ego_r.pdb tc_hero_centre_door_marker.obj and FableWin.pdb have `dynamic initializer for 'DoorTypeSymbolMap''; second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'DoorTypeSymbolMap'' (tc_hero_centre_door_marker.obj); second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h.
 +#define FABLE_RETAIL_CSYMBOLMAP
 +#include "engine/CSymbolMap.h"
  
 -CStatic_009e5200 g_CStatic_009e5200_013badb4;
 \ No newline at end of file
-+CSymbolMap DoorTypeSymbolMap;   // 0x013BADB4
++namespace {
++CSymbolMap DoorTypeSymbolMap;   // 0x013BADB4; in an unnamed namespace in all three PDBs
++}
 diff --git a/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp b/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp
-index 9450b61..64c51e9 100644
+index 9450b61..d811328 100644
 --- a/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp
 +++ b/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp
 @@ -1,30 +1,9 @@
@@ -1848,7 +1887,7 @@ index 9450b61..64c51e9 100644
 +// `dynamic initializer for 'CTCAvoidRegionExit::DistMap'' (0x013BAF00) -- builds the empty STLport map (header node from malloc); registers the exit destructor 0x01229E80 with atexit
 +// Leaf: _$E1
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F430, 60 bytes.
-+// Name: Ego_r.pdb tc_avoid_region_exit.obj and FableWin.pdb have `dynamic initializer for 'CTCAvoidRegionExit::DistMap''; second source: the landed 0x007E9250 and 0x007E9460 of the class use it (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'CTCAvoidRegionExit::DistMap'' (tc_avoid_region_exit.obj); second source: the landed 0x007E9250 and 0x007E9460 of the class use it.
 +#define FABLE_RETAIL_CTCBASE
 +#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
 +#include "engine/CTCAvoidRegionExit.h"
@@ -1873,7 +1912,7 @@ index 9450b61..64c51e9 100644
 \ No newline at end of file
 +std::map<CThing*, float> CTCAvoidRegionExit::DistMap;   // 0x013BAF00
 diff --git a/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp b/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp
-index 8c269a1..365de9a 100644
+index 8c269a1..84c7c9d 100644
 --- a/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp
 +++ b/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp
 @@ -1,20 +1,16 @@
@@ -1891,7 +1930,7 @@ index 8c269a1..365de9a 100644
 +// `dynamic initializer for 'LHNetworkLib::LSocketServer::ListOfSocketContainers'' (0x013BB664) -- builds the empty STLport list; registers the exit destructor 0x0122A230 with atexit
 +// Leaf: _$E1
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x01221840, 31 bytes.
-+// Name: Ego_r.pdb LServerSocket.obj and FableWin.pdb have `dynamic initializer for 'LHNetworkLib::LSocketServer::ListOfSocketContainers''; second source: the landed 0x0090AA40 ~LSocketServer removes the server from this list.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'LHNetworkLib::LSocketServer::ListOfSocketContainers'' (LServerSocket.obj); second source: the landed 0x0090AA40 ~LSocketServer removes the server from this list.
 +#define FABLE_RETAIL_STLP_LIST
 +#include "fable_compiler.h"
 +#include "rebuild_abi.h"
@@ -1904,8 +1943,8 @@ index 8c269a1..365de9a 100644
 -    ~CRetailList_node0xc();
 +namespace LHNetworkLib {
 +class LSocketServer {
-+public:
-+    static std::list<LSocketServer*> ListOfSocketContainers;    // 0x013BB664
++private:
++    static std::list<LSocketServer*> ListOfSocketContainers;    // 0x013BB664 (private in Ego_r.pdb, FableWin.pdb and Ego_d.pdb)
  };
 -
 -CRetailList_node0xc g_list_013bb664;
@@ -1913,7 +1952,7 @@ index 8c269a1..365de9a 100644
 +std::list<LSocketServer*> LSocketServer::ListOfSocketContainers;
 +}
 diff --git a/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp b/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp
-index 1562ea7..8b4fa02 100644
+index 1562ea7..511e2a4 100644
 --- a/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp
 +++ b/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp
 @@ -1,30 +1,10 @@
@@ -1932,7 +1971,7 @@ index 1562ea7..8b4fa02 100644
 +// `dynamic initializer for 'CAFile::DebugReadOnlyDrives'' (0x013BCA04) -- builds the empty STLport set (header node from malloc); registers the exit destructor 0x0122A4F0 with atexit
 +// Leaf: _$E1
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x01223D40, 60 bytes.
-+// Name: Ego_r.pdb lib_file_abstract.obj and FableWin.pdb have `dynamic initializer for 'CAFile::DebugReadOnlyDrives''; second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'CAFile::DebugReadOnlyDrives'' (lib_file_abstract.obj); second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb.
 +#define FABLE_RETAIL_CAFILE
 +#define FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
 +#include "stlport/fable_map.h"
@@ -1958,7 +1997,7 @@ index 1562ea7..8b4fa02 100644
 \ No newline at end of file
 +std::set<char> CAFile::DebugReadOnlyDrives;   // 0x013BCA04
 diff --git a/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp b/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp
-index 645a7b5..84ba642 100644
+index 645a7b5..e45a513 100644
 --- a/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp
 +++ b/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp
 @@ -1,30 +1,11 @@
@@ -1977,7 +2016,7 @@ index 645a7b5..84ba642 100644
 +// `dynamic initializer for 'NProfileTimer::ProfilingInfo'' (0x013CA86C) -- builds the empty STLport map (header node from malloc); registers the exit destructor 0x0122A7C0 with atexit
 +// Leaf: _$E1
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x012240C0, 60 bytes.
-+// Name: Ego_r.pdb lib_profile_timer.obj and FableWin.pdb have `dynamic initializer for 'NProfileTimer::ProfilingInfo''; second source: its neighbour 0x013CA878 is the log file of the same object, and the 0x28 bytes of a node fit CProfilingInfo (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'ProfilingInfo'' (lib_profile_timer.obj) and the variable as ?ProfilingInfo@NProfileTimer@@3V...; second source: its neighbour 0x013CA878 is the log file of the same object, and the 0x28 bytes of a node fit CProfilingInfo.
 +#define FABLE_RETAIL_STLP_MAP
 +#include "stlport/fable_map.h"
 +#include "engine/NProfileTimer_CProfilingInfo.h"
@@ -2004,7 +2043,7 @@ index 645a7b5..84ba642 100644
 +std::map<long, CProfilingInfo> ProfilingInfo;   // 0x013CA86C
 +}
 diff --git a/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp b/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
-index 0ed1717..dda6445 100644
+index 0ed1717..092f803 100644
 --- a/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
 +++ b/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
 @@ -1,6 +1,7 @@
@@ -2012,7 +2051,7 @@ index 0ed1717..dda6445 100644
 +// `dynamic initializer for 'GVertexShaderConstantLayoutEmpty'' (0x013CA8A8) -- construct the empty shader constant layout of the 2D render manager and register its exit destructor 0x0122A820.
  // Leaf: _$E1
  // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-+// Name: Ego_r.pdb lib_render_manager_2d.obj and FableWin.pdb have `dynamic initializer for 'GVertexShaderConstantLayoutEmpty''; the landed CRenderManager2D::Render2DDrawList (0x009DA9F0) reads the same static.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'GVertexShaderConstantLayoutEmpty'' (lib_render_manager_2d.obj); the landed CRenderManager2D::Render2DDrawList (0x009DA9F0) reads the same static.
  // Identity: proven original CVertexShaderConstantLayoutEmpty from own vtable/base chain and constructor, global013CA8A8 ->original destructor callback. Compiler-generated initializer performs base construction, genuine derived vtable store and atexit registration. Original global spelling unproven, descriptive name retained.
  // Layout: true original polymorphic hierarchy and typed named fields, PCsize332. No opaque base/vptr. Original base constructors/destructors external; derived implicit destructor is genuine. CInkeyBuffer CCharEvent4 donor wchar_t Char/boolPressed has no provable class key/qualified scope; explicit CUnprovenCharEvent projection preserves only verified fields/size without claiming original V/U identity. For shader layout, typed range12 and genuine STLport CArray/vector12 reconcile donor336->retail332; CCharString non-POD by-value PeekName ABI retained. Available shader header aliased. No handwritten initializer/callback wrapper.
  #include <stddef.h>
@@ -2027,7 +2066,7 @@ index 0ed1717..dda6445 100644
  #endif
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp b/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
-index a45cd1d..b166d36 100644
+index a45cd1d..012d16e 100644
 --- a/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
 +++ b/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
 @@ -1,30 +1,9 @@
@@ -2049,7 +2088,7 @@ index a45cd1d..b166d36 100644
 -namespace std { template <class T> class allocator; template <class T, class A> class vector; }
 -typedef std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> > CSteeringAgentVector;
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224320, 31 bytes.
-+// Name: Ego_r.pdb lib_navigator_base.obj and FableWin.pdb have `dynamic initializer for 'CNavigatorExternalInterface::AgentLists''; second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'' (lib_navigator_base.obj); second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
 +#define FABLE_RETAIL_STLP_LIST
 +#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
 +#include "engine/CNavigatorExternalInterface.h"
@@ -2069,7 +2108,7 @@ index a45cd1d..b166d36 100644
 -CAgentLists_Retail CNavigatorExternalInterface::AgentLists;
 +std::list<std::vector<const CSteeringAgent*>*> CNavigatorExternalInterface::AgentLists;    // 0x013D2834
 diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
-index 77f8a6a..3837feb 100644
+index 77f8a6a..4683d53 100644
 --- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
 +++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
 @@ -1,10 +1,6 @@
@@ -2087,11 +2126,11 @@ index 77f8a6a..3837feb 100644
 +// `dynamic atexit destructor for 'AttitudeSymbols'' (0x013B8A54) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x01228DD0, 10 bytes.
-+// Name: Ego_r.pdb creature_attitude.obj and FableWin.pdb have `dynamic atexit destructor for 'AttitudeSymbols''; second source: the landed 0x004CDC40 and 0x004CDB10 look attitudes up in it (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'AttitudeSymbols'' (creature_attitude.obj); second source: the landed 0x004CDC40 and 0x004CDB10 look attitudes up in it.
 +// Shape: the variable is defined in the row of its initializer 0x0121A630; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp
-index 4029245..b1ece88 100644
+index 4029245..6e9de46 100644
 --- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp
 +++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp
 @@ -1,10 +1,6 @@
@@ -2109,11 +2148,11 @@ index 4029245..b1ece88 100644
 +// `dynamic atexit destructor for 'DoorTypeSymbolMap'' (0x013BADB4) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229B20, 10 bytes.
-+// Name: Ego_r.pdb tc_hero_centre_door_marker.obj and FableWin.pdb have `dynamic atexit destructor for 'DoorTypeSymbolMap''; second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'DoorTypeSymbolMap'' (tc_hero_centre_door_marker.obj); second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h.
 +// Shape: the variable is defined in the row of its initializer 0x0121EF30; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp"
 diff --git a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp
-index d99e163..04546a3 100644
+index d99e163..132aca0 100644
 --- a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp
 +++ b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp
 @@ -1,46 +1,6 @@
@@ -2167,11 +2206,11 @@ index d99e163..04546a3 100644
 +// `dynamic atexit destructor for 'CTCAvoidRegionExit::DistMap'' (0x013BAF00) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229E80, 84 bytes.
-+// Name: Ego_r.pdb tc_avoid_region_exit.obj and FableWin.pdb have `dynamic atexit destructor for 'CTCAvoidRegionExit::DistMap''; second source: the landed 0x007E9250 and 0x007E9460 of the class use it (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'CTCAvoidRegionExit::DistMap'' (tc_avoid_region_exit.obj); second source: the landed 0x007E9250 and 0x007E9460 of the class use it.
 +// Shape: the variable is defined in the row of its initializer 0x0121F430; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
-index fddb63c..0c28f87 100644
+index fddb63c..daacb6d 100644
 --- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
 +++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
 @@ -1,10 +1,6 @@
@@ -2189,11 +2228,11 @@ index fddb63c..0c28f87 100644
 +// `dynamic atexit destructor for 'LHNetworkLib::LSocketServer::ListOfSocketContainers'' (0x013BB664) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A230, 10 bytes.
-+// Name: Ego_r.pdb LServerSocket.obj and FableWin.pdb have `dynamic atexit destructor for 'LHNetworkLib::LSocketServer::ListOfSocketContainers''; second source: the landed 0x0090AA40 ~LSocketServer removes the server from this list.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'LHNetworkLib::LSocketServer::ListOfSocketContainers'' (LServerSocket.obj); second source: the landed 0x0090AA40 ~LSocketServer removes the server from this list.
 +// Shape: the variable is defined in the row of its initializer 0x01221840; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/staticinit_glist013bb664_01221840.cpp"
 diff --git a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
-index 378ce59..68abb0e 100644
+index 378ce59..1e66b47 100644
 --- a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
 +++ b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
 @@ -1,46 +1,6 @@
@@ -2247,11 +2286,11 @@ index 378ce59..68abb0e 100644
 +// `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives'' (0x013BCA04) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A4F0, 84 bytes.
-+// Name: Ego_r.pdb lib_file_abstract.obj and FableWin.pdb have `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives''; second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives'' (lib_file_abstract.obj); second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb.
 +// Shape: the variable is defined in the row of its initializer 0x01223D40; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp"
 diff --git a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp
-index 27161a4..9837121 100644
+index 27161a4..ef960d4 100644
 --- a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp
 +++ b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp
 @@ -1,46 +1,6 @@
@@ -2305,11 +2344,11 @@ index 27161a4..9837121 100644
 +// `dynamic atexit destructor for 'NProfileTimer::ProfilingInfo'' (0x013CA86C) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A7C0, 84 bytes.
-+// Name: Ego_r.pdb lib_profile_timer.obj and FableWin.pdb have `dynamic atexit destructor for 'NProfileTimer::ProfilingInfo''; second source: its neighbour 0x013CA878 is the log file of the same object, and the 0x28 bytes of a node fit CProfilingInfo (kit E4_STATICS_1).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'ProfilingInfo'' (lib_profile_timer.obj) and the variable as ?ProfilingInfo@NProfileTimer@@3V...; second source: its neighbour 0x013CA878 is the log file of the same object, and the 0x28 bytes of a node fit CProfilingInfo.
 +// Shape: the variable is defined in the row of its initializer 0x012240C0; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
-index ad6d0aa..723df21 100644
+index ad6d0aa..720e6ac 100644
 --- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
 +++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
 @@ -1,10 +1,6 @@
@@ -2327,11 +2366,11 @@ index ad6d0aa..723df21 100644
 +// `dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty'' (0x013CA8A8) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A820, 10 bytes: `mov ecx, 0x013CA8A8 ; jmp 0x0098D710`.
-+// Name: Ego_r.pdb lib_render_manager_2d.obj and FableWin.pdb have `dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty''; the initializer 0x01224140 registers this function.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty'' (lib_render_manager_2d.obj); the initializer 0x01224140 registers this function.
 +// Shape: the variable is defined in the row of its initializer; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
-index 86964a2..de88910 100644
+index 86964a2..6c49af5 100644
 --- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
 +++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
 @@ -1,10 +1,6 @@
@@ -2349,11 +2388,184 @@ index 86964a2..de88910 100644
 +// `dynamic atexit destructor for 'CNavigatorExternalInterface::AgentLists'' (0x013D2834) -- destroys the static at exit
 +// Leaf: _$E2
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AAA0, 10 bytes.
-+// Name: Ego_r.pdb lib_navigator_base.obj and FableWin.pdb have `dynamic atexit destructor for 'CNavigatorExternalInterface::AgentLists''; second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'CNavigatorExternalInterface::AgentLists'' (lib_navigator_base.obj); second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
 +// Shape: the variable is defined in the row of its initializer 0x01224320; the compiler writes both functions from that definition.
 +#include "../src/compiled/01/22/staticinit_glist013d2834_01224320.cpp"
+diff --git a/rebuild/src/compiled/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650.cpp b/rebuild/src/compiled/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650.cpp
+index c7a7bde..2c86550 100644
+--- a/rebuild/src/compiled/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650.cpp
++++ b/rebuild/src/compiled/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650.cpp
+@@ -36,10 +36,9 @@ class CPersistContext { public:
+     //   instances here: float 0x00410620; EHeroCentreDoorType 0x0077FDE0; CCharString 0x004109A0
+ };
+ 
+-class CSymbolMap { public:
+-    bool FindSymbol(const CCharString& name, long& value) const;   // 0x009E5170
+-};
+-CSymbolMap* __fastcall GetDoorTypeSymbolMap();              // 0x0077F510
++#define FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS                 // CSymbolMap::FindSymbol 0x009E5170
++#include "engine/CSymbolMap.h"
++namespace { const CSymbolMap& __fastcall GetDoorTypeSymbolMap(); }   // 0x0077F510, ?GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ in all three PDBs
+ 
+ class CThing;
+ // NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+@@ -66,8 +65,8 @@ void CTCHeroCentreDoorMarker::OnSerialise(CPersistContext& context, bool transfe
+         context.Transfer("DoorType", doorTypeName, EmptyCCharString());
+         if (doorTypeName != "") {
+             long value;
+-            CSymbolMap* doorTypes = GetDoorTypeSymbolMap();
+-            doorTypes->FindSymbol(doorTypeName, value);
++            const CSymbolMap& doorTypes = GetDoorTypeSymbolMap();
++            doorTypes.FindSymbol(doorTypeName, value);
+             DoorType = (EHeroCentreDoorType)value;
+         }
+     }
+diff --git a/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp b/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp
+index 4a24bed..0219aa7 100644
+--- a/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp
++++ b/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp
+@@ -142,7 +142,7 @@ struct DatagrammPacket {
+ };
+ 
+ class LSocketServer {
+-public:
++private:
+     LSocket*                          ListenerSocket;            // +0x00
+     unsigned long                     MaxConnections;            // +0x04
+     bool                              Paused;                    // +0x08
+@@ -151,6 +151,7 @@ public:
+     std::list<DatagrammPacket*>       ListOfUDPDatagramms;       // +0x14
+     LAddress                          UDPListenerAddress;        // +0x18
+     static std::list<LSocketServer*>  ListOfSocketContainers;    // 0x013BB664
++public:
+     ~LSocketServer();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/90/LSocketServer_LSocketServer_0090aec0.cpp b/rebuild/src/compiled/00/90/LSocketServer_LSocketServer_0090aec0.cpp
+index 483b1dd..5e2d45f 100644
+--- a/rebuild/src/compiled/00/90/LSocketServer_LSocketServer_0090aec0.cpp
++++ b/rebuild/src/compiled/00/90/LSocketServer_LSocketServer_0090aec0.cpp
+@@ -1,7 +1,7 @@
+ // LHNetworkLib::LSocketServer::LSocketServer() -- an idle socket server (no listener, 2048 max connections, not paused, three empty socket/packet lists, a default UDP listener address) registered in the static ListOfSocketContainers list
+ // Leaf: ??0LSocketServer@LHNetworkLib@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0090AEC0, 181 bytes (192 with padding), __fastcall, returns this.
+-// Identity: Ego_r.pdb ??0LSocketServer@LHNetworkLib@@QAE@XZ; the only caller is the factory at 0x0090B120 (`new` 0x34
++// Identity: ??0LSocketServer@LHNetworkLib@@QAE@XZ in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the only caller is the factory at 0x0090B120 (`new` 0x34
+ //   bytes = retail sizeof(LSocketServer), then RequestListener 0x0090B080 -- landed). In its PDB namespace. The catalog label "Manager_ConstructAndRegister_0090aec0" is an autoname.
+ // Callees: malloc 0x00BFEA0E (the three list sentinels, the string's 8-byte initial block and the registration node),
+ //   STLport basic_string<char>::assign(const char*, const char*) 0x005693B0 (the "" literal 0x0122D70E as both bounds).
+@@ -25,7 +25,7 @@ namespace LHNetworkLib {
+ struct DatagrammPacket;
+ 
+ class LSocketServer {                           // retail 0x34 bytes
+-public:
++private:
+     LSocket*          ListenerSocket;             // +0x00
+     unsigned long                   MaxConnections;             // +0x04
+     bool                            Paused;                     // +0x08
+@@ -34,6 +34,7 @@ public:
+     std::list<DatagrammPacket*>     ListOfUDPDatagramms;        // +0x14
+     LAddress          UDPListenerAddress;         // +0x18
+     static std::list<LSocketServer*> ListOfSocketContainers;    // 0x013BB664
++public:
+     LSocketServer();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_Think_0090b160.cpp b/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_Think_0090b160.cpp
+index 1e9324f..42d4e6d 100644
+--- a/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_Think_0090b160.cpp
++++ b/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_Think_0090b160.cpp
+@@ -280,7 +280,7 @@ struct DatagrammPacket {                           // retail 0x28 bytes
+ };
+ 
+ class LSocketServer {
+-public:
++private:
+     LSocket*                          ListenerSocket;            // +0x00
+     unsigned long                     MaxConnections;            // +0x04
+     bool                              Paused;                    // +0x08
+@@ -289,6 +289,7 @@ public:
+     std::list<DatagrammPacket*>       ListOfUDPDatagramms;       // +0x14
+     LAddress                          UDPListenerAddress;        // +0x18
+     static std::list<LSocketServer*>  ListOfSocketContainers;    // 0x013BB664
++public:
+     static void __fastcall Think(bool checkForActivity);
+ };
+ 
+diff --git a/rebuild/tests/00/77/global_GetDoorTypeSymbolMap_0077f510_test.cpp b/rebuild/tests/00/77/global_GetDoorTypeSymbolMap_0077f510_test.cpp
+index c2f6740..4a876b3 100644
+--- a/rebuild/tests/00/77/global_GetDoorTypeSymbolMap_0077f510_test.cpp
++++ b/rebuild/tests/00/77/global_GetDoorTypeSymbolMap_0077f510_test.cpp
+@@ -51,18 +51,22 @@ public:
+         return true;
+     }
+ };
+-CSymbolMap g_DoorTypeSymbolMap;
++namespace {
++CSymbolMap DoorTypeSymbolMap;
++}
+ 
+ static const unsigned short kThingDefH[] = { 't','h','i','n','g','_','d','e','f','.','h', 0 };
+ 
+-CSymbolMap* __fastcall GetDoorTypeSymbolMap()
++namespace {
++const CSymbolMap& __fastcall GetDoorTypeSymbolMap()
+ {
+     static bool s_loaded = false;
+     if (!s_loaded) {
+-        g_DoorTypeSymbolMap.LoadFromFile(GetDefsDirectory() + kThingDefH);
++        DoorTypeSymbolMap.LoadFromFile(GetDefsDirectory() + kThingDefH);
+         s_loaded = true;
+     }
+-    return &g_DoorTypeSymbolMap;
++    return DoorTypeSymbolMap;
++}
+ }
+ 
+ static bool Same(const char* a, const char* b)
+@@ -74,9 +78,9 @@ static bool Same(const char* a, const char* b)
+ 
+ int main()
+ {
+-    CSymbolMap* a = GetDoorTypeSymbolMap();
+-    CSymbolMap* b = GetDoorTypeSymbolMap();
+-    if (a != &g_DoorTypeSymbolMap || b != a || a->Loads != 1 || !Same(a->LastFile, "Data\\Defs\\thing_def.h")
++    const CSymbolMap* a = &GetDoorTypeSymbolMap();
++    const CSymbolMap* b = &GetDoorTypeSymbolMap();
++    if (a != &DoorTypeSymbolMap || b != a || a->Loads != 1 || !Same(a->LastFile, "Data\\Defs\\thing_def.h")
+         || g_liveStrings != 0) {
+         std::printf("0077f510_TEST FAIL\n");
+         return 1;
+diff --git a/rebuild/tests/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650_test.cpp b/rebuild/tests/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650_test.cpp
+index c20509b..3d3903e 100644
+--- a/rebuild/tests/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650_test.cpp
++++ b/rebuild/tests/00/77/CTCHeroCentreDoorMarker_OnSerialise_0077f650_test.cpp
+@@ -21,10 +21,10 @@ class CPersistContext { public:
+     void Transfer(const char*, CCharString& value, const CCharString& def) { if (legacyName) std::strcpy(value.text, legacyName); else value = def; }
+ };
+ class CSymbolMap { public:
+-    bool Lookup(const CCharString& name, long* value) const { *value = std::strcmp(name.text, "DOOR_TRAINING") == 0 ? 3 : 1; return true; }
++    bool FindSymbol(const CCharString& name, long& value) const { value = std::strcmp(name.text, "DOOR_TRAINING") == 0 ? 3 : 1; return true; }
+ };
+ static CSymbolMap g_map;
+-CSymbolMap* GetDoorTypeSymbolMap() { return &g_map; }
++namespace { const CSymbolMap& GetDoorTypeSymbolMap() { return g_map; } }
+ class CTCHeroCentreDoorMarker {
+ public:
+     float Radius;
+@@ -42,8 +42,8 @@ void CTCHeroCentreDoorMarker::OnSerialise(CPersistContext& context, bool transfe
+         context.Transfer("DoorType", doorTypeName, EmptyCCharString());
+         if (doorTypeName != "") {
+             long value;
+-            CSymbolMap* doorTypes = GetDoorTypeSymbolMap();
+-            doorTypes->Lookup(doorTypeName, &value);
++            const CSymbolMap& doorTypes = GetDoorTypeSymbolMap();
++            doorTypes.FindSymbol(doorTypeName, value);
+             DoorType = (EHeroCentreDoorType)value;
+         }
+     }
 diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
-index cba52d4..e489701 100644
+index cba52d4..f097e37 100644
 --- a/rebuild/include/engine/CAFile.h
 +++ b/rebuild/include/engine/CAFile.h
 @@ -25,6 +25,12 @@ class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
@@ -2361,7 +2573,7 @@ index cba52d4..e489701 100644
  class CAFile : public CBaseClassNonCopyable {
  #endif
 +#ifdef FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
-+    // Opt-in (kit C_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb and FableWin.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
++    // Opt-in (kit C_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
 +    // private static set<char> that ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z copies to.
 +private:
 +    static std::set<char> DebugReadOnlyDrives;                             // 0x013BCA04
@@ -2370,7 +2582,7 @@ index cba52d4..e489701 100644
  #ifdef FABLE_RETAIL_CAFILE_INLINE_CTOR
      CAFile() { }        // 0x00415C10; opt-in: both PDBs of the game flag it as written, not compiler-generated
 diff --git a/rebuild/include/engine/CCRCSymbolMap.h b/rebuild/include/engine/CCRCSymbolMap.h
-index 69c5591..b785227 100644
+index 69c5591..4e17f67 100644
 --- a/rebuild/include/engine/CCRCSymbolMap.h
 +++ b/rebuild/include/engine/CCRCSymbolMap.h
 @@ -13,6 +13,11 @@ public:
@@ -2378,7 +2590,7 @@ index 69c5591..b785227 100644
  class CCRCSymbolMap : public CBaseClassNonCopyable {
  public:
 +#ifdef FABLE_RETAIL_CCRCSYMBOLMAP_CTOR
-+    // Opt-in (kit C_STATICS_2, rows 0x0121A630 0x01228DD0): ??0CCRCSymbolMap@@QAE@XZ and ??1CCRCSymbolMap@@UAE@XZ (Ego_r.pdb / FableWin.pdb), out of line.
++    // Opt-in (kit C_STATICS_2, rows 0x0121A630 0x01228DD0): ??0CCRCSymbolMap@@QAE@XZ and ??1CCRCSymbolMap@@UAE@XZ (Ego_r.pdb, FableWin.pdb, Ego_d.pdb), out of line.
 +    CCRCSymbolMap();                                                       // 0x00A38500
 +    virtual ~CCRCSymbolMap();                                              // 0x004D1D50
 +#endif

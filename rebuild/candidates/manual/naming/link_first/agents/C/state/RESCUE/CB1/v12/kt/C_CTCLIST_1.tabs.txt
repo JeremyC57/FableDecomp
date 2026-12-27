@@ -239,10 +239,6 @@ GATE2 OK
 GATE2 OK
 ## 00512870 obj
 GATE2 OK
-## 0057988c obj_old
-GATE2 OK
-## 0057988c obj
-GATE2 OK
 ## 0065b400 obj_old
 0065b400.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
   0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
@@ -277,13 +273,3 @@ GATE2 OK
 00804020.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
   0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
 GATE2 OK
-## 009ce180 obj_old
-009ce180.obj ??_7CBankFile@@6B@ retail 0129b54c slots 6 BAD notes 0
-  0 OK 009d47a0 ??_ECBankFile@@UAEPAXI@Z ??_G bytes EQ (30)
-  RETAIL_LONGER next dword 009ce5e0 is a manifest function start
-GATE2 BAD
-## 009ce180 obj
-009ce180.obj ??_7CBankFile@@6B@ retail 0129b54c slots 6 BAD notes 0
-  0 OK 009d47a0 ??_ECBankFile@@UAEPAXI@Z ??_G bytes EQ (30)
-  RETAIL_LONGER next dword 009ce5e0 is a manifest function start
-GATE2 BAD

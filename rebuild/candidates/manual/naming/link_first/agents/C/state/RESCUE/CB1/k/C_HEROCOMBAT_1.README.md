@@ -75,7 +75,7 @@ The class records of Ego_r.pdb and FableWin.pdb mark these functions compiler-ge
 
 ## Names
 
-Every name stands in a PDB name list letter for letter, or is STLport's; the row's file says in which. Where it is FableWin.pdb alone, the line in the file says "one PDB" (rule of 2026-11-30, "One pdb, use the name but note that it is one"). Four names are descriptive and stand in DESCRIPTIVE.tsv: the constructors of the two trees and of their bases (0x00451739, 0x0045177A, 0x00450EBB, 0x00450F08). The PDB builds use another STL, so no PDB lists STLport's tree. The map constructors that call them have their names in FableWin.pdb.
+Every name stands in a PDB name list letter for letter, or is STLport's. Every name was searched in the raw bytes of the three PDB files: 37 of the 51 edited rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb, 10 in FableWin.pdb and Ego_d.pdb, as do the two new rows. The heads of the rows do not name every file: 18 name Ego_r.pdb and FableWin.pdb only, and those of 0x00461BB7, 0x00461B98, 0x00461D0D, 0x00461D2C and 0x00463BDB name none. Four names are descriptive and stand in DESCRIPTIVE.tsv: the constructors of the two trees and of their bases (0x00451739, 0x0045177A, 0x00450EBB, 0x00450F08). The PDB builds use another STL, so no PDB lists STLport's tree. The map constructors that call them have their names in FableWin.pdb and Ego_d.pdb.
 - **Against the open drafts** (C_R4NAMES_08, C_BLOCKDEF_1, C_DEFTAB_2/_3/_4/_7, C_MAPCTOR_2, C_R2PLAIN_4 have 32 of the rows too): every row has the same name there. C_R4NAMES_08 writes only the short form `??4CHeroCombatDef` for 0x00461F7C.
 
 ## Proof

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardFollowPlayer_scalardeletingdestructor_008fedbf.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardFollowPlayer_scalardeletingdestructor_008fedbf.cpp
-index 7949662..4b87103 100644
+index 7949662..c0d6c39 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardFollowPlayer_scalardeletingdestructor_008fedbf.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardFollowPlayer_scalardeletingdestructor_008fedbf.cpp
 @@ -1,8 +1,5 @@
@@ -11,6 +11,6 @@ index 7949662..4b87103 100644
 -//   (RTTI .?AVCAIStateGroup_MinionGuardFollowPlayer@@); ??_G is VC7.1's scalar deleting destructor (GOTCHAS NF424). Form of the landed 0x008FF8F2 BirdGroundWander row (NF474):
 -//   VC7.1 emits ??_G as a pick-any COMDAT beside the vtable in a TU whose code stores the vptr; the landed Alloc row 0x008FED9B stores it (its inline
 -//   constructor; the out-of-line ctor row's model declares no virtual destructor), so this row compiles that translation unit with no code of its own.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FEDBF, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01288DCC (RTTI .?AVCAIStateGroup_MinionGuardFollowPlayer@@). Name: the class name of the RTTI.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FEDBF, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01288DCC (RTTI .?AVCAIStateGroup_MinionGuardFollowPlayer@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionGuardFollowPlayer::Alloc 0x008FED9B, whose object emits the class table and with it this function (no code of its own).
  #include "../src/compiled/00/8f/CAIStateGroupMinionGuardFollowPlayer_Alloc_008fed9b.cpp"

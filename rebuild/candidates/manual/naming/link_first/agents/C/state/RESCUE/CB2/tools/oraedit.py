@@ -8,6 +8,8 @@ ren=dict(l.rstrip('\n').split('=',1) for l in open(R+'ren.txt')) if os.path.exis
 pdb=set()
 for f in ('egor_pdb_names.tsv','fablewin_pdb_names.tsv','egod_carved_names.tsv'):
     for l in open('/home/user/FableDecomp/ghidra_out/'+f,errors='replace'): pdb.update(l.rstrip('\n').split('\t')[:2])
+import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import pdbraw   # the raw files: ghidra_out's lists leave publics out, and egod_carved_names.tsv holds only names that stand in neither of the other two (2026-12-27)
+for _n in pdbraw.N: pdb.update(pdbraw.pub(_n))
 o=['address\tfield\told\tnew']
 for a in open(R+'all.txt').read().split():
     n=ren.get(a) or slf.get(a,''); c=cat.get(a)

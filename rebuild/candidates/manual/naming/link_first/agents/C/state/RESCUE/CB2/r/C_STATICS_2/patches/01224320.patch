@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp b/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
-index a45cd1d..b166d36 100644
+index a45cd1d..012d16e 100644
 --- a/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
 +++ b/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
 @@ -1,30 +1,9 @@
@@ -21,7 +21,7 @@ index a45cd1d..b166d36 100644
 -namespace std { template <class T> class allocator; template <class T, class A> class vector; }
 -typedef std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> > CSteeringAgentVector;
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224320, 31 bytes.
-+// Name: Ego_r.pdb lib_navigator_base.obj and FableWin.pdb have `dynamic initializer for 'CNavigatorExternalInterface::AgentLists''; second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'' (lib_navigator_base.obj); second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
 +#define FABLE_RETAIL_STLP_LIST
 +#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
 +#include "engine/CNavigatorExternalInterface.h"

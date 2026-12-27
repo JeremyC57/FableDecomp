@@ -5925,3 +5925,7 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CBankFile.h,rebuild/include/engine/CPackedUIntArray.h	naming	claimed	C_BANKFILE_1 (second machine, D2): opt-in switches only
 2026-12-27	C	005795c3	naming	claimed	C_BANKFILE_1 (second machine, D2): only its call of 0057988c changes; taken from ED4 (ended)
 2026-12-27	C	0090aa40,0090aec0,0090b160,0077f650	naming	claimed	C_STATICS_2 (CB2): private LSocketServer::ListOfSocketContainers, and the caller of GetDoorTypeSymbolMap in its unnamed namespace
+2026-12-27	C	007479b0	naming	claimed	C_HEROEXP_1 (CB1): CTCStealth::UpdateHearability calls 007475c0 by its PDB name GetAudibilityMultiplier; taken from ED4 (ended)
+2026-12-27	C	006d7e10	naming	claimed	C_HEROEXP_1 (CB1): calls the private GetExperienceFallbackMultiplierForMultiplier 006d73d0 by its PDB spelling; released by B on 2026-12-23 to be given to C
+2026-12-27	C	009cc300,009d5260,009d6fa0,009d81a0,0050b450,rebuild/include/engine/CBankFileAsyncEntry.h,rebuild/include/engine/CFontDataBankEntry.h,rebuild/include/engine/CStreamingFontDataBankEntry.h,rebuild/include/engine/NGameText_CDataBank.h	naming	claimed	C_BANKFILE_1 (second machine, D2): rows without a claim and headers with opt-in switches only; 0050b450 and NGameText_CDataBank.h were released by B to be given to C
+2026-12-27	C	005795c3	naming	released	C_BANKFILE_1 does not change it: its name is right at HEAD, and 0057988c calls it, not the other way round

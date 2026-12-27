@@ -38,7 +38,7 @@ FABLE_FORCEINLINE BoastMethods* GetBoast(CThingNative* hero){BoastMethods* resul
 #include "engine/CPlayerGui.h"   // the singleton's PClass 0x013B8790; SubtitleRenderer +0x18, PausedGame +0xDC: +0xF4
 extern long g_MovieCameraID; //01380C34
 extern long g_MovieState; //013BAD00
-// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb
+// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb and Ego_d.pdb
 // ?SetImplementation@CScriptGameResourceObjectMovieBase@@QAEXPAV1@@Z; PImp.Reset body, twin of the ScriptedThingBase one 0x008AB960).
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptGameResourceObjectMovieBase.h"

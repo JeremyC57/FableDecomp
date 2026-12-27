@@ -20,6 +20,7 @@
 #define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
 #define FABLE_RETAIL_CBANKFILE_CLOSEENTRIES
 #define FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
+#define FABLE_RETAIL_CBANKFILE_SYMBOL_TREE_SIZE_BODY
 #include "fable_string.h"
 #include "engine/CBankFile.h"
 
@@ -27,6 +28,3 @@ CBankFile::~CBankFile()
 {
     CloseEntries();
 }
-
-// Fidelity: scaffolding, not retail. The copies of the symbol trees' functions in this object are compiled for size, as their homes 0x005795C3 and 0x0057988C are.
-#pragma optimize("s", on)

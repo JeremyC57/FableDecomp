@@ -1,7 +1,7 @@
 // CAIStateGroup_HoverHornetQueen::GetStateGroupType() const -- returns 1
 // Leaf: ?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ
 #pragma optimize("s",on)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00903137, 4 bytes; slot 8 of the class table 0x0128D484 (RTTI .?AVCAIStateGroup_HoverHornetQueen@@). Name: Ego_r.pdb, FableWin.pdb.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00903137, 4 bytes; slot 8 of the class table 0x0128D484 (RTTI .?AVCAIStateGroup_HoverHornetQueen@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 // Class (account C, 2026-12-26): engine/CAIStateGroup_HoverHornetQueen.h with the class's own virtual functions; before, a stand-in class held it.
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS

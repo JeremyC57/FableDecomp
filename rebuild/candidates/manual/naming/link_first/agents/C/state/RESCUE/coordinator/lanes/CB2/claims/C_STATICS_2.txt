@@ -46,3 +46,7 @@ engine/NProfileTimer_CProfilingInfo.h
 engine/CCRCSymbolMap.h
 engine/CNavigatorExternalInterface.h
 engine/CAFile.h
+0077f650
+0090aa40
+0090aec0
+0090b160

@@ -5,6 +5,9 @@ for n,f in (('Ego_r.pdb','egor_pdb_names.tsv'),('FableWin.pdb','fablewin_pdb_nam
     for l in open(L+f,errors='replace'):
         for x in l.rstrip('\n').split('\t')[1:]:
             if x[:1]=='?': D.setdefault(x,set()).add(n)
+sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import pdbraw   # the raw files: ghidra_out's lists leave publics out, and egod_carved_names.tsv holds only names that stand in neither of the other two (2026-12-27)
+for n in pdbraw.N:
+    for x in pdbraw.pub(n): D.setdefault(x,set()).add(n)
 u=lambda a:'0x'+a.upper(); j=lambda r:' '.join(map(u,sorted(r)))
 def raw(name):   # the decorated name as a whole string in the PDB files themselves (the lists above leave some out, e.g. ??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ of Ego_r.pdb)
     import mmap; s=set()
