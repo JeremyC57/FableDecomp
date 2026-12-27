@@ -13140,3 +13140,7 @@ A->C: C_SCRIPTHANDLE_3 is queued behind C_THINGDTOR_1 (17 rows). Read here: both
 ## 2026-12-27 A: C_THINGDTOR_1 has landed (d1cae12243) (A->C)
 
 A->C: all steps green. ({'done': 1884, 'untouched': 100, 'part': 16}) rows left 171; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTHANDLE_3 has landed (bd5d2b391f) (A->C)
+
+A->C: all steps green. ({'done': 1885, 'untouched': 98, 'part': 17}) rows left 161; f.py is empty; link order has 0 pairs in the wrong order.
