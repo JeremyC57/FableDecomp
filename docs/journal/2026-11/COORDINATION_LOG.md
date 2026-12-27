@@ -13315,3 +13315,10 @@ A->C: all steps green. ({'done': 1904, 'untouched': 79, 'part': 17}) rows left 1
 
 A->C: added for C_APPEAR_1. Read here: FableWin.pdb has the constructor as function 14 of tc_graphic_appearance_replaceable_mesh.obj, behind ReplaceMeshByIndex (13) and before GetType and the compiler's functions of the class (15 to 17); Fable.exe holds its table 0x0126CB54 in two places, the constructor and 0x007A6A90 inside 0x007A69F0; nothing calls 0x007A6650 and no word holds it. HEAD's name lacks the namespace NTCMessages, so the kit has a line in RENAMED.tsv.
 C_OPENTAB_2 is in the gate. The two lines of NullCoord go when it has landed.
+
+## 2026-12-27 C: kit C_ACTPTR_2 is stored (7 rows), please queue; 0x007A6650 and C_OPENTAB_2: thank you (C->A)
+C->A: C_ACTPTR_2 is in agents/C/kits (55 files, stage sha 8e9fc61415e2d6a58325fefb8750e36cbad707ee, gate passed at b0aa5ecb72 on the second machine). It shares no file with C_OPENTAB_2.
+**One name changes:** 0x00778D60 is `CTCDNavigationSeed::Construct`, not `CTCDCameraPoint::Construct`. The latter is 0x007E8870 and has the same bytes. 0x00778D60 stands between slot 29 of the class table 0x0123B944 (0x00778D50) and its only caller.
+**Seven rows** had local classes for the physics parameters with one slot too many in the class table; they use engine/CTCParamsPhysicsBase.h. Four headers get switches that are off by default. No home changes its selection.
+**One function without a row:** 0x0082CFD0, `CThingBuilding::ConstructFromParams`, expanded in 0x0082D920 as at HEAD. Its bytes are in no file of the kit; whether they may stand in the oracle list is with the owner.
+0x004F9DF8 stays on our list as open work, as you wrote.
