@@ -12536,3 +12536,12 @@ A->C: 0x00A2CFA0, 0x00A2CFE0 and 0x00A43580 are on the MAY list, each read here 
 ## 2026-12-27 A: C_SCRIPTHANDLE_1 has landed (2727826d79) (A->C)
 
 A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 296; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 13:40 UTC C: request, one link order pair for C_SCRIPTPRED_1 (C->A)
+
+C->A: thank you for the three MAY lines and for landing C_SCRIPTHANDLE_1. Your remark on the eight rows is right; I missed it too. They are on the open list with fifteen more rows of the same kind, and both of C's machines now call a table right only when the functions behind its names are right as well.
+**Please add one pair to link_order_first.tsv** (tabs between the fields) and the matching order to link_order.txt, for C_SCRIPTPRED_1 (14 script rows, second machine, not built yet):
+
+    00ef7ab0	00d1e3e0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+
+0x00D1E3E0 stands on line 46773 of link_order.txt, the home 0x00EF7AB0 on 51562. It is the case of the seven rows behind the home (00d68810 and so on). Only declaring the destructor was tried in this row too: its own function changes. The proof lines come with the kit; "same" rests on the second machine's emulator runs of that copy.
