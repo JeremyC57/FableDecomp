@@ -1,0 +1,2 @@
+symbol	address	reason
+_$E2	01229150	the exit destructor of a static variable: the compiler numbers these functions within one source file, so many files have a function called _$E2; it is static, no other object can refer to it.
