@@ -1,6 +1,6 @@
 # C_NEWROWS_1: two functions of Fable.exe that had no row, CTCDNavigationSeed::Create and CThingBuilding::ConstructFromParams
 
-Account C kit, made on C's second machine. 2 new rows, 2 new tests, one shared header with a declaration behind a switch that is off by default. No landed row changes. Built with VC7.1 RTM (cl 13.10.3077) at 3e588b68161f5fd24f38f0ac79acc2f28956b3b4, checked before the gate at 3e588b68161f5fd24f38f0ac79acc2f28956b3b4.
+Account C kit, made on C's second machine. 2 new rows, 2 new tests, one shared header with a declaration behind a switch that is off by default. No landed row changes. Built with VC7.1 RTM (cl 13.10.3077) at 3e588b68161f5fd24f38f0ac79acc2f28956b3b4, gated at 9cd96dfd8b.
 
 **On top: the owner's permission and its three conditions**
 
@@ -57,6 +57,7 @@ The owner has allowed the `bytes` column of NEW_ROWS.tsv to be filled for these 
 
 - **Copies:** homes.py: 2 objects, 0 copies differ from every home. Access and virtual letters against the PDBs (access_def.py): objects 2 of 2, 0 names with another letter.
 - **Tests:** the callees are stand-ins that note their turn. For `Create` every component bit from 0 to 287 is tried with the thing made or not and activated or not. No test reads freed memory.
+- **Full gate** at 9cd96dfd8b: passed (`logs/land_check.log`); regrade 2 of 2, call targets 6 references, 0 wrong, 0 clashes.
 - **Pre-check of the gate** (LAND_PRE) on 3e588b68161f5fd24f38f0ac79acc2f28956b3b4: passed; 2 tracker moves, both expected. Its steps on the row objects: regrade 2 of 2 with strict headers; call targets 6 references, 0 wrong; strong-definition check 0 clashes; pk_all 0 copies that differ; class tables of both objects right (vtgate2).
 - **Link:** the two objects with the landed objects that define the same functions: no doubly defined symbol that those objects do not have among themselves.
 
@@ -64,7 +65,7 @@ The owner has allowed the `bytes` column of NEW_ROWS.tsv to be filled for these 
 
 - **0x00778E40, `CThing::GetTCDriver<CTCDNavigationSeed>`, has no row** and gets none here. The object of 0x00778DE0 writes the function by itself, pick-any and unused; that copy is equal to Fable.exe at 0x00778E40 (28 bytes).
 - 0x007E8980, 0x007E89E0 and 0x00751790 have no row either.
-- The full gate and the order of functions in a linked image were not checked.
+- The order of functions in a linked image was not checked.
 
 ## Landing
 - Order pairs: none needed.
