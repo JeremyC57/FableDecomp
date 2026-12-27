@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
+index aaa2dee..74562b6 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
+@@ -56,6 +56,5 @@ CTCTavernGameCardPairs::CTCTavernGameCardPairs(CThing& owner)
+     GetDef(&def);
+     TargetTime = def->PrizeScores.back().Score;
+     GameType = ECGT_ROUND_LIMIT;
+-    LastFramePointerMoved = 0;
+     PreviousDirection = 0;
+ }
+\ No newline at end of file

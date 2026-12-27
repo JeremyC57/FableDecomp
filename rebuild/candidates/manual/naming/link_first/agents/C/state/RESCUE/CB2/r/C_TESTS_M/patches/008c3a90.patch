@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp
+index b5795f2..745957e 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp
+@@ -29,5 +29,5 @@
+ 
+ bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToCauseRecoil() const
+ {
+-    return false;
++    return true;
+ }
