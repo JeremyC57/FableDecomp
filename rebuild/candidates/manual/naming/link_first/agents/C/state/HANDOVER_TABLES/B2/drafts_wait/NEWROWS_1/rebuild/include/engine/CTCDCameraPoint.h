@@ -22,6 +22,11 @@ public:
     virtual void CreateAdditionalTCs();
     virtual bool HasFrameUpdate() const;
     CTCDCameraPoint(CThing& thing);                      // 0x004D812A
+#ifdef FABLE_RETAIL_CTCDCAMERAPOINT_CREATE
+    // Opt-in (row 0x007E8980): the function that makes a camera point thing, and the number of the interface; public in the PDBs.
+    static class CThing* FABLE_FASTCALL Create(long def_index, const class C3DVector& position);   // 0x007E8980
+    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_DRIVER_CAMERA_POINTS; }
+#endif
 private:
 #ifdef FABLE_RETAIL_CTCDCAMERAPOINT_CONSTRUCT
     void Construct(const class C3DVector& position);     // 0x007E8870, opt-in; private in both PDBs
