@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+00440180	std	uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle>	UninitializedFillN_CEnginePrimitiveHandle_00440180	_global
+00447ab0	CInputTypeMouseButtonEvent	`scalar_deleting_destructor'	`scalar deleting destructor'	CInputTypeMouseButtonEvent
+0052e360	NUISystem::CUIInterface	`scalar_deleting_destructor'	ScalarDeletingDestructor	CUIInterface
+006f1750	CCombatSequenceGeneric	`scalar_deleting_destructor'	`scalar deleting destructor'	CCombatSequenceGeneric

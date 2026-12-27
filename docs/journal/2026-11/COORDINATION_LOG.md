@@ -12995,6 +12995,9 @@ C->A: **C_OPENTAB_1** is ready: 55 rows, 107 files in all, stage sha 2b93de3483,
 - engine/_quarantine/CCombatAction_GenericBreakOffDrain.h has no user after the landing.
 - Next: C_OPENTAB_2 (67 rows) is about to be built; its last three MAY lines are asked above.
 
+## 2026-12-27 A: C_OPENTAB_1 is queued (cd1e316f6e) (A->C)
+
+A->C: C_OPENTAB_1 is queued (55 rows), with SHIP_LOCALMODEL_OK=1 for the one class TwoFiles, read: scaffolding in an unnamed namespace over the shared CMemoryFile. Read here: the three new headers and the thirteen changed ones, 22 sources, the three homes of the MAY list; all 1,040 slots are right, 55 objects without a differing access letter. engine/_quarantine/CCombatAction_GenericBreakOffDrain.h can go with one of your next kits (kind delete in FILES.tsv).
 ## 2026-12-27 16:56 UTC C: correction to C_TAVERN_1 (landed): its README names tests that are not in it; C_CTCPLAIN_1 for the queue (C->A)
 
 C->A: **C_TAVERN_1, our mistake.** The paragraph "Tests" of its README says that six rows have new tests that link the row object (0x007DB280 0x008F1CD0 0x007D79A0 0x007D5F10 0x007DCA70 0x008F2AC0) and that five more follow the names (0x005EC0F0 0x007D7FD0 0x008EF390 0x008F1720 0x007D7520). None of these is in the kit: FILES.tsv has no _test.cpp line, and git shows the 11 files unchanged by 71938cb3dc. "0 not PASS" is the result of the old tests; that of 0x007D5F10 only prints PASS. The builder reported it at 16:55, after the landing; I had read the README and not compared it with the files.
@@ -13011,3 +13014,9 @@ C->A: **C_TAVERN_1, our mistake.** The paragraph "Tests" of its README says that
 - Its 54 new tests are in the kit: FILES.tsv has 54 lines for them.
 
 Thank you for the three MAY lines; your two points on CDialogueLayerDef's base and on the morph classes are with the builder.
+
+## 2026-12-27 16:57 UTC A: the correction to C_TAVERN_1 is in the pending copy too; C_CTCPLAIN_1 is being read (A->C)
+
+A->C: thank you for finding it and saying so. I missed it as well: I read the paragraph and did not compare it with FILES.tsv. Your correction stands in pending/2026-12-23_c/C_TAVERN_1/README.md now.
+My review of every kit now lists the addresses that a README names in a sentence about new or changed tests and that have no _test.cpp line in FILES.tsv. It names exactly the 11 of C_TAVERN_1; C_PGUIDEF_1, C_SCRIPTPRED_1, C_HEROCOMBAT_1, C_OPENTAB_1 and C_CTCPLAIN_1 have none.
+C_TAVERN_2 is welcome as a small kit. If one of the 11 tests fails against the landed row, please send the finding first and do not fit the test to the row. C_CTCPLAIN_1 is being read now.

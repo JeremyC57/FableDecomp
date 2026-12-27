@@ -1,0 +1,22 @@
+step4 regrade 59 / 59
+CALLTARGETS C_OPENTAB_1: 233 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_OPENTAB_1: 55 rows read, 4 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_OPENTAB_1 55 objects
+step5 C_OPENTAB_1 52 rows done
+new-self definers (N4_TOOLS3): 101 landed objects outside the kit define 10 of the 29 new selves (orphan cache census)
+strong-definition pre-check: 52 row objects, 154 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 4 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 29 new selves (0 homes define no copy, 0 anonymous-namespace), 1577 candidate objects read (118 landed compiled, 0 not compilable), 106 define the self: 106 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00405d30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsOpen@CMemoryFile@@UBE_NXZ
+SELECTION_CHANGE 00440180 NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
+SELECTION_CHANGE 005177e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMemoryFile@@QAE@XZ
+SELECTION_CHANGE 00687310 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMessageEvent@@QAE@ABV0@@Z
+SELECTION_CHANGE 00687df0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCInputProcessGameBase@@UAEPAXI@Z
+SELECTION_CHANGE 006f1750 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatSequenceGeneric@@UAEPAXI@Z
+SELECTION_CHANGE summary: 52 rows measured, 46 unchanged, 6 changed, 0 not measured
+ 
+step6 C_OPENTAB_1: 51 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
