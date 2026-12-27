@@ -1,0 +1,29 @@
+row	wrong_used_HEAD	form1_body_of_filter_destructor	form2_And_destructor_written	form3_form2_and_switches_of_00e241b0	form4_shared_And_class	measured	verdict
+00e24760	2	1	1	1	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00e247a0	2	1	1	1	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00e7e020	3	3	-	-	-	HEAD object only	not whole: form 1 not applied (local classes); it writes the And class and the filter table, as the others
+00ef5bc0	3	3	1	1	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef5c40	4	4	1	1	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef6f00	3	3	3	3	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef6fa0	3	3	3	3	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef7020	3	4	2	2	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef70b0	3	3	5	5	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef7100	4	4	5	5	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef7160	5	6	4	4	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef7b50	3	1	2	2	-	yes	not whole: no form gives ??_GCIsThingAlive / ??_GCIsThingConscious 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef7b90	3	1	2	2	-	yes	not whole: no form gives ??_GCIsThingAlive / ??_GCIsThingConscious 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef87d0	5	-	-	-	-	no, same cause read from the HEAD object	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00e7e060	1	1	-	1	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef5c00	1	1	1	1	-	yes	not whole: no form gives ??_GCIsThingAlive 45 bytes and the called ~CIsThingAlive 84 bytes in one object
+00ef6f40	1	0	-	-	3	yes	not whole: form 1 gives 0, but the row's own And tables keep a made-up slot (1 of 3 names right); with the right class (form 4) the And destructors come in and are wrong
+00ef7060	1	0	-	-	7	yes	not whole: form 1 gives 0, but the row's own And tables keep a made-up slot (1 of 3 names right); with the right class (form 4) the And destructors come in and are wrong
+
+row	wrong_used_HEAD	measured	verdict
+00ce15e0	2	yes (earlier trials)	not whole: own function equal with the shared classes, both wrong copies cured; then ??_GCScriptGameResourceObjectMovieBase has 46 bytes for 87 (movie family, closed)
+00d22880	2	yes (earlier trials)	not whole: the same; movie family
+00df4be0	1	yes (earlier trials)	not whole: the same; movie family, closed
+00e292c0	1	no	not whole: not compiled; its calls in Fable.exe are those of 00df4be0 (one call of 0x006E7AB0, none of 0x006E7B80, one store of the movie table), so the movie family is likely
+00d38f70	2	yes (screening)	not whole: without a region the own function changes (939 bytes); with the region ??_GCIsThingAlive stays 46 for 45; also map operator[] 122 bytes
+00d701c0	2	yes (screening)	not whole: own function 848 bytes without a region; with it ??_GCIsThingAlive 46. The scripted-thing copy (30 bytes) would be cured by the shared class
+00d93c30	3	yes (screening)	not whole: own function 7,386 bytes without a region; with it ??_GCIsThingAlive 46; also ~pair 78 and _M_erase 125
+00d95910	3	yes (screening)	not whole: own function 6,222 bytes without a region; with it ??_GCIsThingAlive 46; also ~pair 78 and _M_erase 125
