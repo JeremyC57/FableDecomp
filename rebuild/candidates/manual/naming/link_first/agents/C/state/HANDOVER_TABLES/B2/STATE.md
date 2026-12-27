@@ -76,12 +76,12 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | built at cfd95fbdfe, 7 rows, 4 headers, sha 8e9fc61415, read by me, with C for reading (in/C_ACTPTR_2). 0082cfd0 (new row) waits for the owner's word on its 36 bytes in NEW_ROWS.tsv (asked 27 Dec 18:25; nobody fills the column before) |
 | C_ACTPTR_3 | D2 | agreed by C with its header: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820; after C_ACTPTR_2 |
-| C_APPEAR_1 | D2 | list with C (27 Dec 19:17): 25 rows, 5 changed and 5 new headers, one MAY line (007a6650, checked); drafts in drafts_wait/C_APPEAR_1. 007ebdd0 and 004dac1a are left out |
+| C_APPEAR_1 | D2 | list with C (27 Dec 19:02): 25 rows, 5 changed and 5 new headers, one MAY line (007a6650, checked); drafts in drafts_wait/C_APPEAR_1. 007ebdd0 and 004dac1a are left out |
 | later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first) |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
-| C_COMBATACT_1 | D2 | passed at cc78c03793, stored by C (5571ef77c8), A lands it |
-| C_ACTPTR_1 | D2 | agreed by C as ONE kit with C_ACTBASE_1: 83 rows (0071a550 stood in both lists), because ~CActionBase leaves 0099a300 only with all its binders; two binding lines go with it, A removes two fold_list lines after landing. PK_DEBT lines and link-order pairs are NOT needed: the 23-byte constructor came from a novtable in CTCScriptedControl.h line 90; one more condition there cures it (asked C 27 Dec 18:58). After C_ACTPTR_2 and _3 |
+| C_COMBATACT_1 | D2 | passed at cc78c03793, stored, queued by A (461668467e) |
+| C_ACTPTR_1 | D2 | agreed by C as ONE kit with C_ACTBASE_1: 83 rows (0071a550 stood in both lists), because ~CActionBase leaves 0099a300 only with all its binders; two binding lines go with it, A removes two fold_list lines after landing. PK_DEBT lines and link-order pairs are NOT needed: the 23-byte constructor came from a novtable in CTCScriptedControl.h line 90; one more condition there cures it (agreed by C 27 Dec 18:58). After C_ACTPTR_2 and _3. NTCScriptedControl_CActionTalkBase.h is also changed by CB1 (C_GSITAB_1): whoever is stored second merges |
 | C_ACTBASE_1 | D2 | joined with C_ACTPTR_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
@@ -90,8 +90,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_THINGDTOR_1 | D1 | LANDED (d1cae12243), 12 rows |
 | C_SCRIPTBASE_1 | D1 | LANDED (54424843b0), 4 rows |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; (006e7150 006e7740 006e7d50 went to CB1, 27 Dec 18:02); a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
-| C_SCRIPTREST_1 | D1 | SEVEN rows, no header: 00d33280 00d9e930 00d9feb0 00d9fed0 00e7ef70 00e7f1f0 00e7f210; to be built. 00e0f4e0 is left out: respell_batch.py takes NullCoord (0143e8e0) for a second target because its members +4 and +8 are bound under the same name (told C 27 Dec 18:53); draft kept |
-| 00e386e0 CChestHidingAssassin::Main | D1 | own function equal, 4 tables right, test written; waits for a pair in link_order_first.tsv (home 00ef7ab0 before 00e386e0; asked C 27 Dec 19:12) and for company (00e0f4e0). The other free script rows are out: SCRIPT_LEFT.tsv |
+| C_SCRIPTREST_1 | D1 | SEVEN rows, no header: 00d33280 00d9e930 00d9feb0 00d9fed0 00e7ef70 00e7f1f0 00e7f210; to be built. 00e0f4e0 is left out: respell_batch.py takes NullCoord (0143e8e0) for a second target because its members +4 and +8 are bound under the same name (A takes the two member bindings out after C_COMBATACT_1 and C_SUBCOMP_1 have landed; C tells us; then the row can go into a later kit, its header needs a new claim); draft kept |
+| 00e386e0 CChestHidingAssassin::Main | D1 | own function equal, 4 tables right, test written; waits for a pair in link_order_first.tsv (home 00ef7ab0 before 00e386e0; asked C 27 Dec 19:00) and for company (00e0f4e0). The other free script rows are out: SCRIPT_LEFT.tsv |
 | second kit of free rows (plan) | D1 | one proper try each: 00d22880 00df80b0 00efeb60 00d71b30 00da4e30 00e386e0. Open, not in a kit: 00d29db0 00d2a180 (movie handle destructor), 00ef87d0 00ef3f00, 00d9feb0 00e7f1f0 (their constructor rows 00d9e930 00e7ef70 must go to the shared headers first) |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
