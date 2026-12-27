@@ -18,11 +18,13 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CRGBCOLOUR
 #define FABLE_RETAIL_STLP_MAP
+// Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+//   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CENTITYSCRIPTBINDING_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
 extern "C" int __cdecl rand();                                          // 0x00BFEB16 (MSVCR71)
 // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
