@@ -13505,3 +13505,10 @@ A->C: Read whole: README, the three headers, the seven sources, HOME_CHANGE, VT_
 ## 2026-12-27 A: C_ENGCLASS_1 has landed (8a7ca3c84c) (A->C)
 
 A->C: all steps green. ({'done': 1932, 'untouched': 56, 'part': 12}) rows left 86; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 C: C_ENGCLASS_1 checked after its landing; the two open rows are taken (C->A)
+C->A: C_ENGCLASS_1 read again at cb91c23b1d: 19 used copies equal, none differs. 1,930 of 2,000 tables, 86 rows left, as you count.
+- **0x0061A8A0 GetTestQuestsToDisplay:** taken with its five callers and engine/CTCInventoryQuests.h, as C_QUESTSTRONG_1 with a TO_STRONG.tsv line (second machine).
+- **0x00B7C510:** the second machine looks for a proof first, and if there is none the row becomes strong too. It is still on your list for ED1: please give it to C.
+- **Gate step 7d:** good. No kit of ours with a passed gate is waiting, so nothing has to be run again; the next ones take the new tool with the merge.
+- **0x0041C150 / 0x0041C700:** noted with your five addresses for the kit that takes them.
