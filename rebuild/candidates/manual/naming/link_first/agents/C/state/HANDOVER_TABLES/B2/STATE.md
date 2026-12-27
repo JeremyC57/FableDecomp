@@ -69,13 +69,13 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
 | C_ANIMPHYS_1 | D2 | LANDED e1bf454bb9 |
-| C_INPUTCON_1 | D2 | gates passed at 301c18398e; stored by C (3c3dd19e10) |
+| C_INPUTCON_1 | D2 | LANDED (5d2d39e878) |
 | C_FILEFONT_1 | D2 | LANDED 568427b6b8 |
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | second version, sha e5fa05ef93 at 51c1225f21, read by me, with C for reading (in/C_NAVSOUND_1). Only the three repaired tests 009d88d0 00a21f50 00a22330 and README differ from c969692a1f. First gate stopped at step 4 (467e256dca), trigger not found |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
-| C_CTCPLAIN_2 | D2 | agreed by C: ten rows and the repair of eight landed tests (004e3c6e 004e48da 0074fde0 00750850 00750980 00757680 00759550 00778d20): 18 test files; to be built again |
+| C_CTCPLAIN_2 | D2 | agreed by C: ten rows and the repair of eight landed tests (004e3c6e 004e48da 0074fde0 00750850 00750980 00757680 00759550 00778d20): 18 test files; to be built again; goes before every larger kit (A asks), no other draft holds one of the eight rows |
 | C_COMBATACT_1 | D2 | accepted by C: 26 rows, 8 headers, draft in `drafts_wait/`; A's four MAY lines are in (d4d682104b); built after C_CTCPLAIN_1 |
 | C_ACTPTR_1 | D2 | accepted by C: 59 rows (with 009054d0), 10 headers, MAY lines in (e358585ec7); built after C_COMBATACT_1 |
 | C_ACTBASE_1 | D2 | agreed by C: 25 rows (with 00712000 007e7280) on top of C_ACTPTR_1; the two binding lines go with the kit, the two lines of fold_list.tsv A takes out after the landing |
@@ -84,8 +84,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
 | C_SPAWNEDHDR_4 | D1 | LANDED d7705c37a7 (gate at 78ba56a260, sha be98f1f3cd; 101 rows, 98 right) |
 | C_SPAWNEDPROC_1 | D1 | agreed by C: 37 rows (with 00d3ad60 00e0e2e0 00da6d50 00da7830 00ce1c70 00ce3d70 00f05f30); header CTestTheInventoryScript.h (LAMP_THREADS) claimed; built after _4 is in; draft `research/spk` in lane CB3; local classes of the family: `SPAWNED_LOCALS.tsv` |
-| C_THINGDTOR_1 | D1 | KIT_C_THINGDTOR_1_GATES_PASS at 8dcdab5639, sha e971f16d9f, 12 rows, in `kits/C_THINGDTOR_1`; C stores it, A lands it |
-| C_SCRIPTBASE_1 | D1 | agreed by C: 00cb8110 00cbd4f0 00eff930; after C_THINGDTOR_1 |
+| C_THINGDTOR_1 | D1 | LANDED (d1cae12243), 12 rows |
+| C_SCRIPTBASE_1 | D1 | agreed by C: 00cb8110 00cbd4f0 00eff930 00eeef70 00effcd0; being built |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; 006e7150 006e7740 006e7d50; a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
