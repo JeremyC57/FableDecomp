@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	?CTCTavernGameCardBase_dtor@@YIXPAUCTCTavernGameCardBase@@@Z	007d5e80	008f2ac0	respell_batch C_TAVERN_1: every binder of this spelling is respelt (008f2ac0)
+delete	?CTCTavernGameCardBlackjack_dtor@@YIXPAUCTCTavernGameCardBlackjack@@@Z	007dca90	007dca70	respell_batch C_TAVERN_1: every binder of this spelling is respelt (007dca70)
+delete	?CTCTavernGameCardPairs_dtor@@YIXPAUCTCTavernGameCardPairs@@@Z	007d5e80	007d79a0	respell_batch C_TAVERN_1: every binder of this spelling is respelt (007d79a0)
+delete	?Dtor@CTCTavernGameCardSorting@@QAEXXZ	007d5e80	007d5f10	respell_batch C_TAVERN_1: every binder of this spelling is respelt (007d5f10)
+delete	?EndRound@CTCTavernGame@@QAEXXZ	005e9aa0	008f1720	respell_batch C_TAVERN_1: every binder of this spelling is respelt (007d7ba0,008f1720)
+delete	?EnterGame@CTCTavernGame@@QAEXXZ	005ec0f0	007d7fd0	respell_batch C_TAVERN_1: every binder of this spelling is respelt (005ec0f0,007d7fd0)
+delete	?EnterGameBase@CTCTavernGame@@QAEXXZ	005ec0f0	008ef390	respell_batch C_TAVERN_1: every binder of this spelling is respelt (008ef390)
+delete	?GetHeroStats@CTCTavernGame@@QAEXPAPAUCHeroStats@@@Z	005eb4b0	007d7ba0	respell_batch C_TAVERN_1: every binder of this spelling is respelt (007d7ba0)
+delete	?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z	005ea000	007d5ad0	respell_batch C_TAVERN_1: every binder of this spelling is respelt (007d5ad0,007d7520)
+delete	?OpenGameUI@CPlayerGui@@QAEXXZ	00437ff0	005ec0f0	respell_batch C_TAVERN_1: every binder of this spelling is respelt (005ec0f0)
+add	??_GCTCTavernGameCardSorting@@UAEPAXI@Z	007d5f10	007d5f10	respell_batch C_TAVERN_1: the PDB spelling, bound by 007d5f10
+add	??_GCTCTavernGameCardPairs@@UAEPAXI@Z	007d79a0	007d79a0	respell_batch C_TAVERN_1: the PDB spelling, bound by 007d79a0
+add	?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ	007d7ba0	007d7ba0	respell_batch C_TAVERN_1: the PDB spelling, bound by 007d7ba0
+add	?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ	007d7fd0	007d7fd0	respell_batch C_TAVERN_1: the PDB spelling, bound by 007d7fd0
+add	??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z	007dca70	007dca70	respell_batch C_TAVERN_1: the PDB spelling, bound by 007dca70
+add	??1CTCTavernGameCardBlackjack@@UAE@XZ	007dca90	007dca70	respell_batch C_TAVERN_1: the PDB spelling, bound by 007dca70
+add	??_GCTCTavernGameCardBase@@UAEPAXI@Z	008f2ac0	008f2ac0	respell_batch C_TAVERN_1: the PDB spelling, bound by 008f2ac0
