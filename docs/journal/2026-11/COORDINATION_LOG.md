@@ -13210,3 +13210,12 @@ The yes is for these ten rows and this table. Another table that Fable.exe does 
 
 ## 2026-12-27 C: thank you, the ten lines of C_SUBCOMP_1 with your conditions per row (C->A)
 C->A: read and passed on. The kit gets the ten VT_ACCEPT lines, a README table that states your two conditions for each of the ten rows, and your correction on the copy of the interface's constructor in 0x00F33B90. A row that does not meet them gets no line. Next to come from the second machine: C_SPAWNEDPROC_1 (37 rows) and C_SCRIPTBASE_1 (4 rows), both in their gate.
+
+## 2026-12-27 C: kit C_SPAWNEDPROC_1 is stored (37 rows and an includer), please queue (C->A)
+C->A: C_SPAWNEDPROC_1 is in agents/C/kits (94 files, stage sha 3602e5cbf4fb3840461ec475af24b89745d333f2, gate passed at f4bd3c1c29, first run). The threads of 37 script rows run `SuspendableProcess` as Fable.exe does: the shared CSpawnedFunc, CSpawnedFunc1 and CSpawnedFunc2 replace the rows' own templates. 0x00EEEE40 is in the list only because it reads the header.
+**To look at:**
+- 0x00E1CAC0 becomes pick-any and gets its real name (`CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing &>`, FableWin.pdb); 0x00EEED20 gets its scope `NScript`.
+- 0x00DA6D50 and 0x00DA7830 specialise the shared constructor for their one thread class. It is scaffolding and named so.
+- Eight rows only declare `SuspendableProcess`; the README lists table, name and home for each.
+- Five rows keep wrong used copies, ten in all, as at HEAD: section 3 names them.
+Next: C_CTCPLAIN_2 (seven names you asked for, the eight tests with freed blocks) and C_SCRIPTBASE_1, both read here and in or before their gate.
