@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	?CTCClock_dtor@@YIXPAVCTCClock@@@Z	00732cb0	00732c90	respell_batch C_CTCPLAIN_2: every binder of this spelling is respelt (00732c90)
+delete	?CTCDrainLife_dtor@@YIXPAVCTCDrainLife@@@Z	007c31c0	007c3e70	respell_batch C_CTCPLAIN_2: every binder of this spelling is respelt (007c3e70)
+delete	?CTCFish_dtor@@YIXPAVCTCFish@@@Z	007dfca0	007dfc80	respell_batch C_CTCPLAIN_2: every binder of this spelling is respelt (007dfc80)
+delete	?CTCWeaponTrail_dtor@@YIXPAVCTCWeaponTrail@@@Z	00770ac0	00770aa0	respell_batch C_CTCPLAIN_2: every binder of this spelling is respelt (00770aa0)
+delete	?Dtor@CTCDegradableBase@@QAEXXZ	007710a0	008ece80	respell_batch C_CTCPLAIN_2: every binder of this spelling is respelt (008ece80)
+delete	?Dtor@CTCLifeTimer@@QAEXXZ	00686830	007e5b10	respell_batch C_CTCPLAIN_2: every binder of this spelling is respelt (007e5b10)
+add	??1CTCClock@@UAE@XZ	00732cb0	00732c90	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 00732c90
+add	??_GCTCClock@@UAEPAXI@Z	00732c90	00732c90	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 00732c90
+add	??1CTCWeaponTrail@@UAE@XZ	00770ac0	00770aa0	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 00770aa0
+add	??_GCTCWeaponTrail@@UAEPAXI@Z	00770aa0	00770aa0	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 00770aa0
+add	??_GCTCDrunkenness@@UAEPAXI@Z	007bba30	007bba30	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 007bba30
+add	??1CTCDrainLife@@UAE@XZ	007c31c0	007c3e70	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 007c3e70
+add	??_GCTCDrainLife@@UAEPAXI@Z	007c3e70	007c3e70	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 007c3e70
+add	??1CTCFish@@UAE@XZ	007dfca0	007dfc80	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 007dfc80
+add	??_GCTCFish@@UAEPAXI@Z	007dfc80	007dfc80	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 007dfc80
+add	??_GCTCLifeTimer@@UAEPAXI@Z	007e5b10	007e5b10	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 007e5b10
+add	??_GCTCDegradableBase@@UAEPAXI@Z	008ece80	008ece80	respell_batch C_CTCPLAIN_2: the PDB spelling, bound by 008ece80

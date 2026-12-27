@@ -1,0 +1,118 @@
+# C_CTCPLAIN_2: every changed line against e5f38ce309: 10 source files, 134 lines. X is the class the row declares.
+# lines	files	pattern
+7	7	- }
+6	5	- };
+5	5	- (empty line)
+5	5	- {
+2	2	+ (empty line)
+1	1	+ #include "../src/compiled/00/73/CTCClock_CTCClock_00732780.cpp"
+1	1	+ #include "../src/compiled/00/76/CTCWeaponTrail_CTCWeaponTrail_0076e620.cpp"
+1	1	+ #include "../src/compiled/00/7b/CTCDrunkenness_CTCDrunkenness_007bb800.cpp"
+1	1	+ #include "../src/compiled/00/7c/CTCDrainLife_CTCDrainLife_007c30e0.cpp"
+1	1	+ #include "../src/compiled/00/7d/CTCFish_CTCFish_007dfb20.cpp"
+1	1	+ #include "../src/compiled/00/7e/CTCLifeTimer_CTCLifeTimer_007e5970.cpp"
+1	1	+ #include "../src/compiled/00/8e/CTCDegradableBase_CTCDegradableBase_008ec850.cpp"
+1	1	- public:
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 100
+00732c90	- class CTCClock { public:
+00732c90	-     void* vftable;
+00732c90	+ // CTCClock's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00732c90	+ // Leaf: ??_GCTCClock@@UAEPAXI@Z
+00732c90	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00732C90, 30 bytes.
+00732c90	+ // Name: Ego_d.pdb.
+00732c90	+ // Unit: include-only row (Option S) of 0x00732780, whose file writes the class table; the compiler makes this function with it.
+00732c90	- void __fastcall CTCClock_dtor(CTCClock* clock);
+00732c90	- void operator delete(void*);
+00732c90	- void* __fastcall CTCClock_scalar_deleting_destructor(CTCClock* clock, int edx_unused, unsigned int flags)
+00732c90	-     CTCClock_dtor(clock);
+00732c90	-     if (flags & 1)
+00732c90	-         operator delete(clock);
+00732c90	-     return clock;
+0074e240	- // CTCContainerRewardHero::OnSerialise(CPersistContext& context, bool loading) -- the flag RewardEnabled when the second argument is set, then the items of the container
+0074e240	+ // CTCContainerRewardHero::OnSerialise(CPersistContext& context, bool full) -- the flag RewardEnabled when the second argument is set, then the items of the container
+00750010	- // CTCChest::OnSerialise(CPersistContext& context, bool loading) -- the items of the container, then the flag ChestOpen
+00750010	+ // CTCChest::OnSerialise(CPersistContext& context, bool full) -- the items of the container, then the flag ChestOpen
+00770aa0	- class CTCWeaponTrail { public:
+00770aa0	-     void* vftable;
+00770aa0	+ // CTCWeaponTrail's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00770aa0	+ // Leaf: ??_GCTCWeaponTrail@@UAEPAXI@Z
+00770aa0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00770AA0, 30 bytes.
+00770aa0	+ // Name: Ego_d.pdb.
+00770aa0	+ // Unit: include-only row (Option S) of 0x0076E620, whose file writes the class table; the compiler makes this function with it.
+00770aa0	- void __fastcall CTCWeaponTrail_dtor(CTCWeaponTrail* trail);
+00770aa0	- void operator delete(void*);
+00770aa0	- void* __fastcall CTCWeaponTrail_scalar_deleting_destructor(CTCWeaponTrail* trail, int edx_unused, unsigned int flags)
+00770aa0	-     CTCWeaponTrail_dtor(trail);
+00770aa0	-     if (flags & 1)
+00770aa0	-         operator delete(trail);
+00770aa0	-     return trail;
+007bba30	- class CTCBase {
+007bba30	- class CTCDrunkenness { public:
+007bba30	-     void* vftable;
+007bba30	+ // CTCDrunkenness's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007bba30	+ // Leaf: ??_GCTCDrunkenness@@UAEPAXI@Z
+007bba30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007BBA30, 30 bytes.
+007bba30	+ // Name: Ego_d.pdb.
+007bba30	+ // Unit: include-only row (Option S) of 0x007BB800, whose file writes the class table; the compiler makes this function with it.
+007bba30	- void operator delete(void*);
+007bba30	- void* __fastcall CTCDrunkenness_scalar_deleting_destructor(CTCDrunkenness* drunkenness, int edx_unused, unsigned int flags)
+007bba30	-     ((CTCBase*)(drunkenness))->CTCBase::~CTCBase();
+007bba30	-     if (flags & 1)
+007bba30	-         operator delete(drunkenness);
+007bba30	-     return drunkenness;
+007c3e70	- class CTCDrainLife { public:
+007c3e70	-     void* vftable;
+007c3e70	+ // CTCDrainLife's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007c3e70	+ // Leaf: ??_GCTCDrainLife@@UAEPAXI@Z
+007c3e70	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007C3E70, 30 bytes.
+007c3e70	+ // Name: Ego_d.pdb.
+007c3e70	+ // Unit: include-only row (Option S) of 0x007C30E0, whose file writes the class table; the compiler makes this function with it.
+007c3e70	- void __fastcall CTCDrainLife_dtor(CTCDrainLife* life);
+007c3e70	- void operator delete(void*);
+007c3e70	- void* __fastcall CTCDrainLife_scalar_deleting_destructor(CTCDrainLife* life, int edx_unused, unsigned int flags)
+007c3e70	-     CTCDrainLife_dtor(life);
+007c3e70	-     if (flags & 1)
+007c3e70	-         operator delete(life);
+007c3e70	-     return life;
+007dfc80	- class CTCFish { public:
+007dfc80	-     void* vftable;
+007dfc80	+ // CTCFish's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007dfc80	+ // Leaf: ??_GCTCFish@@UAEPAXI@Z
+007dfc80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007DFC80, 30 bytes.
+007dfc80	+ // Name: Ego_d.pdb.
+007dfc80	+ // Unit: include-only row (Option S) of 0x007DFB20, whose file writes the class table; the compiler makes this function with it.
+007dfc80	- void __fastcall CTCFish_dtor(CTCFish* fish);
+007dfc80	- void operator delete(void*);
+007dfc80	- void* __fastcall CTCFish_scalar_deleting_destructor(CTCFish* fish, int edx_unused, unsigned int flags)
+007dfc80	-     CTCFish_dtor(fish);
+007dfc80	-     if (flags & 1)
+007dfc80	-         operator delete(fish);
+007dfc80	-     return fish;
+007e5b10	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+007e5b10	- class CTCLifeTimer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+007e5b10	- void __cdecl operator delete(void* p);
+007e5b10	- void* CTCLifeTimer::ScalarDeletingDestructor(unsigned flags) {
+007e5b10	-     this->Dtor();
+007e5b10	-     if (flags & 1) ::operator delete(this);
+007e5b10	-     return this;
+007e5b10	+ // CTCLifeTimer's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007e5b10	+ // Leaf: ??_GCTCLifeTimer@@UAEPAXI@Z
+007e5b10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E5B10, 30 bytes.
+007e5b10	+ // Name: Ego_d.pdb.
+007e5b10	+ // Unit: include-only row (Option S) of 0x007E5970, whose file writes the class table; the compiler makes this function with it.
+00812370	- // CTCSearchableContainer::OnSerialise(CPersistContext& context, bool loading) -- the container that rewards the hero, then the number of searches that are left
+00812370	+ // CTCSearchableContainer::OnSerialise(CPersistContext& context, bool full) -- the container that rewards the hero, then the number of searches that are left
+008ece80	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+008ece80	- class CTCDegradableBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+008ece80	- void __cdecl operator delete(void* p);
+008ece80	- void* CTCDegradableBase::ScalarDeletingDestructor(unsigned flags) {
+008ece80	-     this->Dtor();
+008ece80	-     if (flags & 1) ::operator delete(this);
+008ece80	-     return this;
+008ece80	+ // CTCDegradableBase's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+008ece80	+ // Leaf: ??_GCTCDegradableBase@@UAEPAXI@Z
+008ece80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008ECE80, 30 bytes.
+008ece80	+ // Name: Ego_d.pdb.
+008ece80	+ // Unit: include-only row (Option S) of 0x008EC850, whose file writes the class table; the compiler makes this function with it.
