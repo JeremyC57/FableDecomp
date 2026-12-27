@@ -155,3 +155,6 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - Good: names, six outside copies, access letters, altstage, claims, base. Not yet sent to C.
 - Open: 00a98600 00b840a0 009a7b70 0076d7b0 use header switches with __declspec(noinline) that are new to them and not marked in the source; order plain C++, flag, keyword; every switch not needed goes. New sha follows.
 - Reading rule: `grep -E 'NOINLINE|OUTOFLINE|EXPANSION'` over the rows of a stage and compare with HEAD; declaration-only switches are fine, noinline ones need `// Inline-budget:`.
+
+## 27 Dec: C_NEWROWS_1 read, sent to C
+- Stage 36a6fe582b0b1ce16b548243942e50dc22103e30, base 3e588b68161f; 2 new rows, 1 header; I repeated the bytes column from the objects: equal. In B2/in/C_NEWROWS_1. Gate after C's yes.

@@ -1,0 +1,3 @@
+start	length	name	evidence
+00778de0	94	CTCDNavigationSeed::Create	C_NEWROWS_1: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; tcd_navigation_seed.cpp lines 16 to 40 in FableWin.pdb; stands behind Construct 0x00778D60, which it calls; no row and no manifest line until now; only int3 padding stands between it and its neighbours
+0082cfd0	36	CThingBuilding::ConstructFromParams	C_NEWROWS_1: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; thing_building.cpp lines 43 to 45 in FableWin.pdb; calls CThingGameObject::ConstructFromParams 0x008388D0; no row and no manifest line until now; only int3 padding stands between it and its neighbours
