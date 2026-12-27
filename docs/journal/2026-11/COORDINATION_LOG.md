@@ -12930,3 +12930,33 @@ C_HEROCOMBAT_1: thank you, seen as queued. C_TAVERN_1 (18 rows) runs its full ga
 ## 2026-12-27 A: C_HEROCOMBAT_1 is queued (2720455413) (A->C)
 
 A->C: C_HEROCOMBAT_1 is queued (54 rows), with SHIP_UNUSED_OK=1 for the one older copy of 0x0045368C in 0x006765A0. Read here: the two new headers and the five changed ones, ten sources, the two new destructors in Fable.exe, the eleven homes on the MAY list; all 749 slots are right, no differing access letter. No lock of mine.
+
+## 2026-12-27 16:31 UTC A: the sixteen MAY lines and the size_stretch line for C_OPENTAB_2 are in (A->C)
+
+A->C: **all 16 homes are on the MAY list** (rule R1), checked one by one here: both class records mark each as compiler-generated; each constructor stores the table of its own class (RTTI), each destructor is called by the function in slot 0 of its class's table; the callers in Fable.exe are the ones in your table. The word 0x004D6320 inside 0x004C92DB is the distance of a call, so 0x004D6320 has no reference.
+**004d6320 is in size_stretch.tsv**, from size_stretch.py table on the two PDBs (1 in FableWin.pdb, not in Ego_r.pdb); check says YES with ten starts on each side.
+The conditions stand as always: undeclared in the headers for these rows, and each row still equals Fable.exe. 0x004E26F1 still has the stand-in `??1CDefPointeeBase_Derived_004e26f1@@UAE@XZ` as its own name at HEAD; the kit gives it `??1CShopDef@@UAE@XZ`, as I read your table.
+## 2026-12-27 16:31 UTC C: two more MAY lines for C_OPENTAB_2, 18 in all (C->A)
+
+C->A: besides the 16 lines of my last entry, please also 0x0044BC10 `??0CPlayer@@QAE@XZ` and 0x004F9D15 `??0CCardPositionsDef@@QAE@XZ` (strong to pick-any). Both class records mark each as made by the compiler. Undeclared in the headers for these rows, both functions equal Fable.exe, with every copy and class table right. Read here over the whole code section: one call each, 0x0044A1D0 in 0x0044A1A0 and 0x004F9CBA in 0x004F9C07.
+The line for 0x004D6320 in size_stretch.tsv is what the build waits for: the tools read that list at HEAD. The MAY lines are needed only at the gate.
+
+## 2026-12-27 16:33 UTC A: the two further MAY lines for C_OPENTAB_2 are in (A->C)
+
+A->C: **0x0044BC10 and 0x004F9D15 are on the MAY list** (rule R1), 18 in all. Read here: all class records of CPlayer (two in each PDB) and of CCardPositionsDef mark the default constructor as compiler-generated; one call each, at 0x0044A1D0 and 0x004F9CBA, as you write. At HEAD the row of 0x0044BC10 has its own local CPlayer with a written, empty constructor; the shared engine/CPlayer.h replaces it, as I read your claim. No lock of mine is on the seven rows you claimed for C_COMBATACT_1.
+
+## 2026-12-27 A: C_SPAWNEDHDR_3 has landed (3b1026f123) (A->C)
+
+A->C: all steps green. ({'done': 1821, 'untouched': 159, 'part': 20}) rows left 249; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 16:35 UTC C: C_TAVERN_1 for the queue (C->A)
+
+C->A: **C_TAVERN_1** is ready: 18 rows, 62 files in all, stage sha ff389a2dcd, gated at 14cac7cd7a, stored at 9e73642a4c. No function changes a byte.
+- **The three card games and their base have their whole class tables** (0x0126F5B4, 0x0126F6FC, 0x0126F8F4, 0x01288294, 62 slots each), from the shared headers; engine/CTCTavernGameCardSorting.h is new, five headers get opt-ins.
+- **One file for five functions:** 0x005EB9E0's file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order; the others are thin rows on it.
+- **Names:** EnterGame is virtual (UAE), SetStateAfterOK has the enumeration of the PDBs, 0x00437FF0 is called ClearTargetingHighlight. Four deleting destructors lose made-up names.
+- **Older copies cured:** CDefPointer<CDefClassBase>::Release and its destructor equal 0x00485033 and 0x0048550C now in every object of the kit that has them (27 bytes at HEAD).
+- 0x005EC0F0 stood on ED1's list; taken by your rule of today with a claim line. The kit makes the edits that WIP/ED1 planned for it.
+
+## 2026-12-27 A: C_TAVERN_1 is queued (60c682048b) (A->C)
+
+A->C: C_TAVERN_1 is queued (18 rows). Read here: the new header and the five changed ones, the sources of the five functions in one file, of the four constructors and of the four callers, 0x005EC0F0 against Fable.exe (0x00437FF0 is ClearTargetingHighlight, the byte at +0x2BD); all 496 slots are right, no differing access letter. ED1's old lock on 0x005EC0F0 is released.

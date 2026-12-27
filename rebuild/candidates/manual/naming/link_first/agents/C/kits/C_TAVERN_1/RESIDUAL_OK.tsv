@@ -1,0 +1,6 @@
+symbol	reason
+?EndRound@CTCTavernGame@@QAEXXZ	respell_batch: the text census greps `CTCTavernGame::EndRound`, which also matches 2 other landed rows and 7 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005E9AA0
+?EnterGame@CTCTavernGame@@QAEXXZ	respell_batch: the text census greps `CTCTavernGame::EnterGame`, which also matches 1 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005EC0F0
+?GetHeroStats@CTCTavernGame@@QAEXPAPAUCHeroStats@@@Z	respell_batch: the text census greps `CTCTavernGame::GetHeroStats`, which also matches 17 other landed rows and 7 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005EB4B0
+?SetStateAfterOK@CTCTavernGame@@QAEXVCWideString@@0J@Z	respell_batch: the text census greps `CTCTavernGame::SetStateAfterOK`, which also matches 0 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005EB080
+?EnterGame@CTCTavernGame@@QAEXXZ	respell_batch: the text census greps `CTCTavernGame::EnterGame`, which also matches 1 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005EC0F0
