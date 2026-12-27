@@ -1,0 +1,115 @@
+addr       parity           behav  name
+008fd8d7   RELOCATION_MATCH PASS   ~CAIStateGroup_MeleeCombatNearbyBase
+008fe616   RELOCATION_MATCH PASS   CAIStateGroup_ServeFood
+008ff247   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitOnSeatBase
+008ff9c0   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose
+009009ea   RELOCATION_MATCH PASS   CAIStateGroup_MinionBehaviourCrowdBase
+00901310   RELOCATION_MATCH PASS   CAIStateGroup_IceTrollIcicleAttack
+0090143e   RELOCATION_MATCH PASS   CAIStateGroup_VersusScorpionKing
+009015b9   RELOCATION_MATCH PASS   CAIStateGroup_RecoverStealableItem
+009019ea   RELOCATION_MATCH PASS   CAIStateGroup_EatAtTavern
+00902873   RELOCATION_MATCH PASS   CAIStateGroup_MinionBehaviourPodiumEmoteNeutral
+009030b9   RELOCATION_MATCH PASS   CAIStateGroup_JackOfBladesStage3
+009182d0   RELOCATION_MATCH PASS   CAIStateGroup_GazeAtWork
+00918f90   WARN STANDIN_LEAF ??_GCAIStateGroup_GazeAtWork@@UAEPAXI@Z (catalog CAIStateGroup_GazeAtWork::`scalar_deleting_destructor'; names another function)
+00918f90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009621f0   RELOCATION_MATCH PASS   Update
+008fd544   RELOCATION_MATCH PASS   ~CAIStateGroup_UsesSeat
+00901619   WARN STANDIN_LEAF ??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z (catalog CAIStateGroup_RecoverStealableItem::`scalar_deleting_destructor'; names another function)
+00901619   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 16
+  008fd8d7 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::??1CAIStateGroup_MeleeCombatNearbyBase@@UAE@XZ
+  008fe616 RELOCATION_MATCH CAIStateGroup_ServeFood::??0CAIStateGroup_ServeFood@@QAE@XZ
+  008ff247 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ
+  008ff9c0 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ
+  009009ea RELOCATION_MATCH CAIStateGroup_MinionBehaviourCrowdBase::??0CAIStateGroup_MinionBehaviourCrowdBase@@QAE@XZ
+  00901310 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ
+  0090143e RELOCATION_MATCH CAIStateGroup_VersusScorpionKing::??0CAIStateGroup_VersusScorpionKing@@QAE@XZ
+  009015b9 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::??0CAIStateGroup_RecoverStealableItem@@QAE@XZ
+  009019ea RELOCATION_MATCH CAIStateGroup_EatAtTavern::??0CAIStateGroup_EatAtTavern@@QAE@XZ
+  00902873 RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ
+  009030b9 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage3::??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ
+  009182d0 RELOCATION_MATCH CAIStateGroup_GazeAtWork::??0CAIStateGroup_GazeAtWork@@QAE@XZ
+  00918f90 RELOCATION_MATCH CAIStateGroup_GazeAtWork::??_GCAIStateGroup_GazeAtWork@@UAEPAXI@Z
+  009621f0 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
+  008fd544 RELOCATION_MATCH CAIStateGroup_UsesSeat::??1CAIStateGroup_UsesSeat@@UAE@XZ
+  00901619 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z
+addr       parity           behav  name
+008fe477   RELOCATION_MATCH PASS   ~CAIStateGroup_VersusEnemyBase
+008fe65c   RELOCATION_MATCH PASS   CAIStateGroup_ServeFoodAtTavern
+008ff94e   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearbyBase
+008ffad0   RELOCATION_MATCH PASS   CAIStateGroup_VillageTaskPickCrops
+0090110e   RELOCATION_MATCH PASS   CAIStateGroup_OpinionReactionRoot
+00901338   WARN STANDIN_LEAF ??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z (catalog CAIStateGroup_IceTrollIcicleAttack::`scalar_deleting_destructor'; names another function)
+00901338   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090151a   RELOCATION_MATCH PASS   CAIStateGroup_StealStealableItem
+00901635   RELOCATION_MATCH PASS   ~CAIStateGroup_RecoverStealableItem
+00901a18   RELOCATION_MATCH PASS   CAIStateGroup_ServeFoodAtHome
+00902b74   RELOCATION_MATCH PASS   CAIStateGroup_VersusRockTroll
+00918230   RELOCATION_MATCH PASS   CAIStateGroup_GazeOutside
+00918f30   WARN STANDIN_LEAF ??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z (catalog CAIStateGroup_GazeOutside::`scalar_deleting_destructor'; names another function)
+00918f30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00927c00   RELOCATION_MATCH PASS   CAIStateGroup_ShopkeeperWatchPlayer
+009643d0   RELOCATION_MATCH PASS   IsStillValid
+008ff22b   WARN STANDIN_LEAF ??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z (catalog CAIStateGroup_UsesSeat::`scalar_deleting_destructor'; names another function)
+008ff22b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00927be0   WARN STANDIN_LEAF ??1CAIStateGroup_GazeAtWork@@UAE@XZ (catalog CAIStateGroup_ShopkeeperWatchPlayer::~CAIStateGroup_ShopkeeperWatchPlayer; names another function)
+00927be0   RELOCATION_MATCH PASS   ~CAIStateGroup_ShopkeeperWatchPlayer
+
+WINS: 16
+  008fe477 RELOCATION_MATCH CAIStateGroup_VersusEnemyBase::??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
+  008fe65c RELOCATION_MATCH CAIStateGroup_ServeFoodAtTavern::??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ
+  008ff94e RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ
+  008ffad0 RELOCATION_MATCH CAIStateGroup_VillageTaskPickCrops::??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ
+  0090110e RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::??0CAIStateGroup_OpinionReactionRoot@@QAE@XZ
+  00901338 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
+  0090151a RELOCATION_MATCH CAIStateGroup_StealStealableItem::??0CAIStateGroup_StealStealableItem@@QAE@XZ
+  00901635 RELOCATION_MATCH _unattributed::??1CAIStateGroup_RecoverStealableItem@@UAE@XZ
+  00901a18 RELOCATION_MATCH CAIStateGroup_ServeFoodAtHome::??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ
+  00902b74 RELOCATION_MATCH CAIStateGroup_VersusRockTroll::??0CAIStateGroup_VersusRockTroll@@QAE@XZ
+  00918230 RELOCATION_MATCH CAIStateGroup_GazeOutside::??0CAIStateGroup_GazeOutside@@QAE@XZ
+  00918f30 RELOCATION_MATCH CAIStateGroup_GazeOutside::??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z
+  00927c00 RELOCATION_MATCH CAIStateGroup_ShopkeeperWatchPlayer::??0CAIStateGroup_ShopkeeperWatchPlayer@@QAE@XZ
+  009643d0 RELOCATION_MATCH CAIStateGroup_StealStealableItem::?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ
+  008ff22b RELOCATION_MATCH CAIStateGroup_UsesSeat::??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z
+  00927be0 RELOCATION_MATCH CAIStateGroup_ShopkeeperWatchPlayer::??1CAIStateGroup_GazeAtWork@@UAE@XZ
+addr       parity           behav  name
+008fe5dd   RELOCATION_MATCH PASS   ~CAIStateGroup_EatAtTable
+008ff1f8   RELOCATION_MATCH PASS   CAIStateGroup_UsesSeat
+008ff98e   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearby2
+008ffaf4   WARN STANDIN_LEAF ??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z (catalog CAIStateGroup_VillageTaskPickCrops::`scalar_deleting_destructor'; names another function)
+008ffaf4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901152   WARN STANDIN_LEAF ??_GCAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z (catalog CAIStateGroup_OpinionReactionRoot::`scalar_deleting_destructor'; names another function)
+00901152   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009013fa   RELOCATION_MATCH PASS   CAIStateGroup_VersusEnemyBase
+00901596   RELOCATION_MATCH PASS   ~CAIStateGroup_StealStealableItem
+009019aa   RELOCATION_MATCH PASS   CAIStateGroup_EatAtTable
+0090233c   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearby
+00902c55   RELOCATION_MATCH PASS   CAIStateGroup_EatAtHome
+009182b0   RELOCATION_MATCH PASS   CAIStateGroup_GazeAtHome
+00918f70   WARN STANDIN_LEAF ??_GCAIStateGroup_GazeAtHome@@UAEPAXI@Z (catalog CAIStateGroup_GazeAtHome::`scalar_deleting_destructor'; names another function)
+00918f70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00927da0   WARN RELOC_NAME: ??1CAIStateGroup_GazeAtWork@@UAE@XZ -> 00927be0 labelled 'CAIStateGroup_ShopkeeperWatchPlayer::~CAIStateGroup_ShopkeeperWatchPlayer'
+00927da0   WARN STANDIN_LEAF ??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z (catalog CAIStateGroup_ShopkeeperWatchPlayer::`scalar_deleting_destructor'; names another function)
+00927da0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00965520   RELOCATION_MATCH PASS   IsStillValid
+0090157a   WARN STANDIN_LEAF ??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z (catalog CAIStateGroup_StealStealableItem::`scalar_deleting_destructor'; names another function)
+0090157a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  008fe5dd RELOCATION_MATCH CAIStateGroup_EatAtTable::??1CAIStateGroup_EatAtTable@@UAE@XZ
+  008ff1f8 RELOCATION_MATCH CAIStateGroup_UsesSeat::??0CAIStateGroup_UsesSeat@@IAE@XZ
+  008ff98e RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ
+  008ffaf4 RELOCATION_MATCH CAIStateGroup_VillageTaskPickCrops::??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z
+  00901152 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::??_GCAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z
+  009013fa RELOCATION_MATCH CAIStateGroup_VersusEnemyBase::??0CAIStateGroup_VersusEnemyBase@@QAE@XZ
+  00901596 RELOCATION_MATCH _unattributed::??1CAIStateGroup_StealStealableItem@@UAE@XZ
+  009019aa RELOCATION_MATCH CAIStateGroup_EatAtTable::??0CAIStateGroup_EatAtTable@@QAE@XZ
+  0090233c RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby::??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ
+  00902c55 RELOCATION_MATCH CAIStateGroup_EatAtHome::??0CAIStateGroup_EatAtHome@@QAE@XZ
+  009182b0 RELOCATION_MATCH CAIStateGroup_GazeAtHome::??0CAIStateGroup_GazeAtHome@@QAE@XZ
+  00918f70 RELOCATION_MATCH CAIStateGroup_GazeAtHome::??_GCAIStateGroup_GazeAtHome@@UAEPAXI@Z
+  00927da0 RELOCATION_MATCH CAIStateGroup_ShopkeeperWatchPlayer::??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z
+  00965520 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ
+  0090157a RELOCATION_MATCH CAIStateGroup_StealStealableItem::??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z

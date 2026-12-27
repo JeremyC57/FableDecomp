@@ -1,0 +1,111 @@
+addr       parity           behav  name
+008ff22b   WARN STANDIN_LEAF ??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z (catalog CAIStateGroup_UsesSeat::`scalar_deleting_destructor'; names another function)
+008ff22b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff9d6   WARN STANDIN_LEAF ??_GCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z (catalog CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::`scalar_deleting_destructor'; names another function)
+008ff9d6   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090157a   WARN STANDIN_LEAF ??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z (catalog CAIStateGroup_StealStealableItem::`scalar_deleting_destructor'; names another function)
+0090157a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009019fc   WARN STANDIN_LEAF ??_GCAIStateGroup_EatAtTavern@@UAEPAXI@Z (catalog CAIStateGroup_EatAtTavern::`scalar_deleting_destructor'; names another function)
+009019fc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009023f8   RELOCATION_MATCH PASS   Alloc
+00902ba2   RELOCATION_MATCH PASS   Alloc
+00902e3b   RELOCATION_MATCH PASS   Alloc
+00927be0   WARN STANDIN_LEAF ??1CAIStateGroup_GazeAtWork@@UAE@XZ (catalog CAIStateGroup_ShopkeeperWatchPlayer::~CAIStateGroup_ShopkeeperWatchPlayer; names another function)
+00927be0   RELOCATION_MATCH PASS   ~CAIStateGroup_ShopkeeperWatchPlayer
+008ff271   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00902885   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0095ede0   RELOCATION_MATCH PASS   GetDebugText
+008ffad0   RELOCATION_MATCH PASS   CAIStateGroup_VillageTaskPickCrops
+00901338   WARN STANDIN_LEAF ??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z (catalog CAIStateGroup_IceTrollIcicleAttack::`scalar_deleting_destructor'; names another function)
+00901338   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009019ea   RELOCATION_MATCH PASS   CAIStateGroup_EatAtTavern
+009030b9   RELOCATION_MATCH PASS   CAIStateGroup_JackOfBladesStage3
+
+WINS: 15
+  008ff22b RELOCATION_MATCH CAIStateGroup_UsesSeat::??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z
+  008ff9d6 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::??_GCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z
+  0090157a RELOCATION_MATCH CAIStateGroup_StealStealableItem::??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z
+  009019fc RELOCATION_MATCH CAIStateGroup_EatAtTavern::??_GCAIStateGroup_EatAtTavern@@UAEPAXI@Z
+  009023f8 RELOCATION_MATCH CAIStateGroup_VillageTaskPickCrops::?Alloc@CAIStateGroup_VillageTaskPickCrops@@SIPAVCAIStateGroupBase@@XZ
+  00902ba2 RELOCATION_MATCH CAIStateGroup_VersusScorpionKing::?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ
+  00902e3b RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ
+  00927be0 RELOCATION_MATCH CAIStateGroup_ShopkeeperWatchPlayer::??1CAIStateGroup_GazeAtWork@@UAE@XZ
+  008ff271 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z
+  00902885 RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z
+  0095ede0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?GetDebugText@CAIStateGroup_OpinionReactionRoot@@UBEPBVCCharString@@XZ
+  008ffad0 RELOCATION_MATCH CAIStateGroup_VillageTaskPickCrops::??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ
+  00901338 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
+  009019ea RELOCATION_MATCH CAIStateGroup_EatAtTavern::??0CAIStateGroup_EatAtTavern@@QAE@XZ
+  009030b9 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage3::??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ
+addr       parity           behav  name
+008ff972   WARN STANDIN_LEAF ??_GCAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z (catalog CAIStateGroup_MeleeCombatNearbyBase::`scalar_deleting_destructor'; names another function)
+008ff972   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901422   WARN STANDIN_LEAF ??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z (catalog CAIStateGroup_VersusEnemyBase::`scalar_deleting_destructor'; names another function)
+00901422   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901619   WARN STANDIN_LEAF ??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z (catalog CAIStateGroup_RecoverStealableItem::`scalar_deleting_destructor'; names another function)
+00901619   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090215c   RELOCATION_MATCH PASS   Alloc
+00902b32   RELOCATION_MATCH PASS   Alloc
+00902c67   WARN STANDIN_LEAF ??_GCAIStateGroup_EatAtHome@@UAEPAXI@Z (catalog CAIStateGroup_EatAtHome::`scalar_deleting_destructor'; names another function)
+00902c67   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902e99   RELOCATION_MATCH PASS   Alloc
+008fd544   RELOCATION_MATCH PASS   ~CAIStateGroup_UsesSeat
+00900a2e   RELOCATION_MATCH PASS   ~CAIStateGroup_MinionBehaviourCrowdBase
+00903079   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fe5dd   RELOCATION_MATCH PASS   ~CAIStateGroup_EatAtTable
+008ffaf4   WARN STANDIN_LEAF ??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z (catalog CAIStateGroup_VillageTaskPickCrops::`scalar_deleting_destructor'; names another function)
+008ffaf4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090143e   RELOCATION_MATCH PASS   CAIStateGroup_VersusScorpionKing
+00902873   RELOCATION_MATCH PASS   CAIStateGroup_MinionBehaviourPodiumEmoteNeutral
+
+WINS: 14
+  008ff972 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::??_GCAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z
+  00901422 RELOCATION_MATCH CAIStateGroup_VersusEnemyBase::??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z
+  00901619 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z
+  0090215c RELOCATION_MATCH CAIStateGroup_MinionSitAtWork::?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ
+  00902b32 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::?Alloc@CAIStateGroup_IceTrollIcicleAttack@@SIPAVCAIStateGroupBase@@XZ
+  00902c67 RELOCATION_MATCH CAIStateGroup_EatAtHome::??_GCAIStateGroup_EatAtHome@@UAEPAXI@Z
+  00902e99 RELOCATION_MATCH CAIStateGroup_EatAtHome::?Alloc@CAIStateGroup_EatAtHome@@SIPAVCAIStateGroupBase@@XZ
+  008fd544 RELOCATION_MATCH CAIStateGroup_UsesSeat::??1CAIStateGroup_UsesSeat@@UAE@XZ
+  00900a2e RELOCATION_MATCH CAIStateGroup_MinionBehaviourCrowdBase::??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ
+  00903079 RELOCATION_MATCH CAIStateGroup_JackOfBladesBase::??_GCAIStateGroup_JackOfBladesBase@@UAEPAXI@Z
+  008fe5dd RELOCATION_MATCH CAIStateGroup_EatAtTable::??1CAIStateGroup_EatAtTable@@UAE@XZ
+  008ffaf4 RELOCATION_MATCH CAIStateGroup_VillageTaskPickCrops::??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z
+  0090143e RELOCATION_MATCH CAIStateGroup_VersusScorpionKing::??0CAIStateGroup_VersusScorpionKing@@QAE@XZ
+  00902873 RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ
+addr       parity           behav  name
+008ff9a4   WARN STANDIN_LEAF ??_GCAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z (catalog CAIStateGroup_MeleeCombatNearby2::`scalar_deleting_destructor'; names another function)
+008ff9a4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901466   WARN STANDIN_LEAF ??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z (catalog CAIStateGroup_VersusScorpionKing::`scalar_deleting_destructor'; names another function)
+00901466   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009019ce   WARN STANDIN_LEAF ??_GCAIStateGroup_EatAtTable@@UAEPAXI@Z (catalog CAIStateGroup_EatAtTable::`scalar_deleting_destructor'; names another function)
+009019ce   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902352   WARN STANDIN_LEAF ??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z (catalog CAIStateGroup_MeleeCombatNearby::`scalar_deleting_destructor'; names another function)
+00902352   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902b86   WARN STANDIN_LEAF ??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z (catalog CAIStateGroup_VersusRockTroll::`scalar_deleting_destructor'; names another function)
+00902b86   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902c83   RELOCATION_MATCH PASS   Alloc
+009032bc   RELOCATION_MATCH PASS   Alloc
+008fd56a   RELOCATION_MATCH PASS   ~CAIStateGroup_MinionSitOnSeatBase
+00900a51   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009032e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff247   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitOnSeatBase
+00901310   RELOCATION_MATCH PASS   CAIStateGroup_IceTrollIcicleAttack
+009019aa   RELOCATION_MATCH PASS   CAIStateGroup_EatAtTable
+00902c55   RELOCATION_MATCH PASS   CAIStateGroup_EatAtHome
+
+WINS: 14
+  008ff9a4 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::??_GCAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z
+  00901466 RELOCATION_MATCH CAIStateGroup_VersusScorpionKing::??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z
+  009019ce RELOCATION_MATCH CAIStateGroup_EatAtTable::??_GCAIStateGroup_EatAtTable@@UAEPAXI@Z
+  00902352 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby::??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z
+  00902b86 RELOCATION_MATCH CAIStateGroup_VersusRockTroll::??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z
+  00902c83 RELOCATION_MATCH CAIStateGroup_EatAtTavern::?Alloc@CAIStateGroup_EatAtTavern@@SIPAVCAIStateGroupBase@@XZ
+  009032bc RELOCATION_MATCH CAIStateGroup_JackOfBladesStage3::?Alloc@CAIStateGroup_JackOfBladesStage3@@SIPAVCAIStateGroupBase@@XZ
+  008fd56a RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ
+  00900a51 RELOCATION_MATCH CAIStateGroup_MinionBehaviourCrowdBase::??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z
+  009032e0 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage3::??_GCAIStateGroup_JackOfBladesStage3@@UAEPAXI@Z
+  008ff247 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ
+  00901310 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ
+  009019aa RELOCATION_MATCH CAIStateGroup_EatAtTable::??0CAIStateGroup_EatAtTable@@QAE@XZ
+  00902c55 RELOCATION_MATCH CAIStateGroup_EatAtHome::??0CAIStateGroup_EatAtHome@@QAE@XZ

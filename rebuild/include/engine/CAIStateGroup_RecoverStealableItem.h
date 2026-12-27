@@ -19,6 +19,10 @@ class CThing;
 class CAIStateGroup_RecoverStealableItem : public CAIStateGroupBase {
 public:
     virtual void OnReplace();                                            // slot 10 0x00965640
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS   // opt-in (account C, 2026-12-27, row 0x009015B9): declarations only, the other overrides of class table 0x0128CC9C
+    virtual bool IsStillValid() const;                                   // slot 5 0x00965520
+    virtual bool IsRunnable();                                           // slot 11 0x00965320
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_UPDATE
     // Nested opt-in (chunk Q25, row 0x009658B0): Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ.
     virtual void Update();                                               // 0x009658B0
@@ -37,7 +41,11 @@ protected:
     long ActionPointIndex;                                               // +0x30
     bool ReachedDestination;                                             // +0x34
     long PickUpActionID;                                                 // +0x38
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS   // IsStillValid writes the member and is const in both PDBs
+    mutable bool NeedsCleanup;                                                   // +0x3c
+#else
     bool NeedsCleanup;                                                   // +0x3c
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

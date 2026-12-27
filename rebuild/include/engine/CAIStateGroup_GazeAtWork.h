@@ -13,6 +13,9 @@ protected:
     // 0x00919020; protected virtual). Declaration only; no layout or slot change (the base already declares the slot).
     virtual CThingBuilding* GetOwner();                                   // slot 14 0x00919020
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZEATWORK_INITCREATUREPOSITION   // opt-in (account C, 2026-12-27, row 0x009182D0): declaration only, an override of slot 3
+    virtual bool InitCreaturePosition();                                  // slot 3 0x00918B50
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GAZEATWORK_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x008FDC07 CAIStateGroup_GazeAtWork::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x009182D0 ??0CAIStateGroup_GazeAtWork@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory

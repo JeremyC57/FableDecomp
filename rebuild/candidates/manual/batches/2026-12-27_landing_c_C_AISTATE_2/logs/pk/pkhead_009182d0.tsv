@@ -1,0 +1,6 @@
+# leaf ??0CAIStateGroup_GazeAtWork@@QAE@XZ  source_a=yes  
+NEQ	NEQ	00a01c10	b	pickany	7	52	n	n	??1CBaseIntelligentPointer@@UAE@XZ
+NEQ	NEQ	00a01c50	c	pickany	31	72	n	y	??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+NEQ	NEQ	00918150	b,c	pickany	12	27	n	n	??1CAIStateGroup_Gaze@@UAE@XZ
+NEQ	NEQ	00918f90	b,c	pickany	37	30	n	y	??_GCAIStateGroup_GazeAtWork@@UAEPAXI@Z

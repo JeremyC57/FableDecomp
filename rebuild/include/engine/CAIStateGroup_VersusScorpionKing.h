@@ -50,8 +50,10 @@ private:
     // default constructor 0x0090143E ??0CAIStateGroup_VersusScorpionKing@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
     // ?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00902BA2): both PDBs mark the constructor compiler-generated, so the class declares none
     // R1: compiler-generated in Ego_r + FableWin
     CAIStateGroup_VersusScorpionKing();                                   // 0x0090143E
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

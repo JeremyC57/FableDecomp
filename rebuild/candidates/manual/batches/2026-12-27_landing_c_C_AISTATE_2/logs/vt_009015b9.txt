@@ -1,0 +1,7 @@
+009015b9.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+009015b9.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+009015b9.obj ??_7CAIStateGroup_RecoverStealableItem@@6B@ retail 0128cc9c slots 14 OK notes 0
+  0 OK 00901619 ??_ECAIStateGroup_RecoverStealableItem@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

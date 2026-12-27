@@ -1,0 +1,3 @@
+00918230 no-home debt copy changed: ??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+009182d0 no-home debt copy changed: ??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+00927c00 no-home debt copy changed: ??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ

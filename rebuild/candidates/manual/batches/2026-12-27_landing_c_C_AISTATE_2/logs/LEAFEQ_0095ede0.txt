@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x9 ?g_dbgtable@@3PAUElem40@@A 0x013BB768+0 == ?Behaviours@CAIStateGroup_OpinionReactionRoot@@0QBVCOpinionReactionBehaviour@@B 0x013BB748+32 = 0x013BB768
+LEAFEQ PASS (14 bytes, 1 relocations, map 1 lines)

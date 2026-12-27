@@ -160,6 +160,15 @@ public:
     // vtable 0x0128C984 slot 5 = 0x0095EE40: IS_THING_ALIVE(ThingReactingTo +0x6B)). Declaration only (an override: no vtable change).
     virtual bool IsStillValid() const;                                  // 5 0x0095EE40
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_VIRTUALS   // opt-in (account C, 2026-12-27, row 0x0090110E): declarations only, the other overrides of class table 0x0128C984
+    virtual void OnActivate();                                          // 2 0x0095F580
+    virtual const CCharString* GetDebugText() const;                    // 6 0x0095EDE0
+    virtual void OnReplace();                                           // 10 0x0095F660
+#ifndef FABLE_RETAIL_OPINIONREACTIONROOT_ISRUNNABLE_PASS27
+    virtual bool IsRunnable();                                          // 11 0x0095EF80
+#endif
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // 13 0x0095ED60
+#endif
     CTCTalk*      PTCTalk;                                   // +0x14
 #ifdef FABLE_RETAIL_OPINIONREACTIONROOT_ISRUNNABLE_PASS27
     virtual bool IsRunnable();

@@ -1,0 +1,1 @@
+leaf equality 0095ede0: LEAFEQ_DATA_ADDEND +0x9 ?g_dbgtable@@3PAUElem40@@A 0x013BB768+0 == ?Behaviours@CAIStateGroup_OpinionReactionRoot@@0QBVCOpinionReactionBehaviour@@B 0x013BB748+32 = 0x013BB768 ; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R-B2-1)

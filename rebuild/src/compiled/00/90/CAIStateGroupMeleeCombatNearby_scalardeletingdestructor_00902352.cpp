@@ -1,9 +1,6 @@
-#pragma optimize("s", on)
-extern void __fastcall CAIStateGroup_MeleeCombatNearby_Destruct(void* stateGroup);
-void* __fastcall CAIStateGroup_MeleeCombatNearby_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
-{
-    CAIStateGroup_MeleeCombatNearby_Destruct(stateGroup);
-    if (flags & 1)
-        operator delete(stateGroup);
-    return stateGroup;
-}
+// CAIStateGroup_MeleeCombatNearby::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set
+// Leaf: ??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00902352, 28 bytes. Slot 0 of class table 0x0128D05C (RTTI .?AVCAIStateGroup_MeleeCombatNearby@@) and of no other table. It calls ~CAIStateGroup_MeleeCombatNearbyBase 0x008FD8D7.
+// Class (account C, 2026-12-27): the object of CAIStateGroup_MeleeCombatNearby::Alloc 0x00902DB9 writes this function together with the class table, so this row includes that
+//   file and has no code of its own.
+#include "../src/compiled/00/90/CAIStateGroupMeleeCombatNearby_Alloc_00902db9.cpp"

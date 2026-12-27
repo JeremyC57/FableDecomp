@@ -1,0 +1,6 @@
+# leaf ??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+EQ	EQ	00918150	b,c	pickany	27	27	n	n	??1CAIStateGroup_Gaze@@UAE@XZ
+EQ	EQ	00927be0	a,b,c	pickany	27	27	y	y	??1CAIStateGroup_GazeAtWork@@UAE@XZ
+EQ	EQ	00927c00	b,c	strong	124	124	n	n	??0CAIStateGroup_ShopkeeperWatchPlayer@@QAE@XZ

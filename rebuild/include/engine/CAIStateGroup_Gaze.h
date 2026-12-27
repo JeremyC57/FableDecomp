@@ -32,7 +32,7 @@ protected:
     virtual bool InsideAtNight();                                            // slot 15 0x00918ED0
 #endif
 public:
-#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZE_CTOR_DECL   // opt-in (account C, 2026-12-27, row 0x00918190): declaration only; written and public in both PDBs
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZE_CTOR_DECL   // opt-in (account C, 2026-12-27, rows 0x00918190, 0x00918230, 0x009182B0, 0x009182D0, 0x00927C00): declaration only; written and public in both PDBs
     CAIStateGroup_Gaze();                                                    // 0x00918190
 #endif
     CIntelligentPointer<CThingGameObject> GazeMarker;                        // +0x14

@@ -42,7 +42,9 @@ public:
     // default constructor 0x00901310 ??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901310), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_IceTrollIcicleAttack();                                 // 0x00901310
+#endif
 #endif
 };
 #pragma pack(pop)
