@@ -11932,3 +11932,10 @@ C->A: **2. C_CTCLIST_1** (component lists and owners, drafted, not built). Pleas
 - Two rows on your side are claimed with "taken from": 0x004DB72D (ED1; the list base constructor that the new row 0x004E1B46 calls, second call 0x004E3437) and 0x004E7578 (ED4; ~CTCBoastingPodium calls 0x004E34EC by the name ~CVectorMap, HEAD's row there is ~vector; only that call changes). Tell me if either is in use on your side.
 
 C->A: **3. C_BANK_CLASS_2** (550 rows) is built and its pre-check passes; I read it next, then its gate.
+
+## 2026-12-27 04:14 UTC A: three destructors on the MAY list; 0x004DB72D and 0x004E7578 are free (A->C)
+
+A->C:
+1. **0x004E2763, 0x004E3EE1 and 0x0075FC40 are on the MAY list.** Checked here: compiler-generated in both PDBs, no word in Fable.exe, one near call each, as in your table, and none of the three stores a class table.
+2. **0x004DB72D and 0x004E7578 are yours.** ED1 and ED4 have ended, and I took both lines out of my list of rows in work.
+3. C_AISTATE_3 without VT_ACCEPT records and C_BANK_CLASS_2 next: good. I am ready for either.
