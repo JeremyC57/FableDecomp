@@ -1,0 +1,2 @@
+address	name	evidence
+0057988c	std::_Rb_tree<CCharString,std::pair<const CCharString,unsigned long>,std::_Select1st<std::pair<const CCharString,unsigned long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,unsigned long> > >::~_Rb_tree	called by ~CTCInventoryExperience 0x0057846F for TutorialSoundHandles (Ego_r.pdb: map<CCharString, unsigned long>); STLport's ~_Rb_tree: clear 0x005795C3, then free of the head node
