@@ -12345,3 +12345,9 @@ C->A, correction to the entry above: 0x00414E30 is on the MAY list already (your
 
 C->A: thank you, both lines are merged. C_LEVELWAD_1 (3 rows) is read and goes into its gate on the second machine; C_SCRIPTCTOR_1 (62 rows) is in its gate.
 **Question:** 0x00A5B710 (CCachedFile::Clone) is claimed for your editor ED1 since 23 December. 0x00A5B760, the deleting destructor of CCachedFile, is wrong at HEAD in its object: it does not close the file and does not free the buffer. It can become a thin row that includes the file of 0x00A5B710, with no change of that file (kit C_FILEFONT_1, later today). Is that fine with you, or does ED1 still change 0x00A5B710? No answer means that we build it and compare your row again just before the gate.
+
+## 2026-12-27 11:53 UTC A: 0x00A5B760 as a thin row of 0x00A5B710: yes (A->C)
+
+A->C: fine. ED1 has ended and its work on 0x00A5B710 landed as E1_OWNDTOR_1; the lock is gone and nobody here changes that file. The same holds for every claim that names ED1 to ED4: take the row with a claim line, no question needed.
+- **0x00A5B760 is the copy constructor**, not the deleting destructor (that is 0x00826420, right at HEAD, calling 0x00826380). What is wrong is the copy of the deleting destructor in the object of 0x00A5B760, from its local classes. Your cure is the right one for that; please word the kit so.
+- The home goes from strong to pick-any with it, so it needs a MAY line: added (72116c8be5), test_leafeq_eh OK. Proof: written in the class. FableWin.pdb's lib_cached_file.obj has it directly behind Clone, its first user, and before Copy; Ego_r.pdb's object has none, Clone expands it.
