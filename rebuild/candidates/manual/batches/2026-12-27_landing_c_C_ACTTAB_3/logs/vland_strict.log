@@ -1,0 +1,16 @@
+addr       parity           behav  name
+004dabbc   RELOCATION_MATCH PASS   CTCActionUseBed
+
+WINS: 1
+  004dabbc RELOCATION_MATCH CTCActionUseBed::??0CTCActionUseBed@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+00696830   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  00696830 RELOCATION_MATCH CCountedPointer<CAnimationEntry>::?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+addr       parity           behav  name
+004dac1a   WARN STANDIN_LEAF ??_GCTCActionUseBed@@UAEPAXI@Z (catalog CTCActionUseBed::`scalar_deleting_destructor'; names another function)
+004dac1a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  004dac1a RELOCATION_MATCH CTCActionUseBed::??_GCTCActionUseBed@@UAEPAXI@Z

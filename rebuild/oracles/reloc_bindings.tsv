@@ -1040,7 +1040,6 @@ _GetActionRegistrar	006f90b0	00692380
 ?g_NextCreatureActionID@@3JA	013ba8b4	00693b30
 ??0CAnimationEntry@@QAE@JJJJ@Z	005ded00	00693dc0
 ?UpdateActionAnimation@CCreatureActionBase@@QAEXXZ	00694890	00694d10
-?Destroy_00696560@@YIXPAX@Z	00696560	00696830
 ??_7CAIGameCameraBase@@6B@	0125c1f4	006971a0
 ?Handle@@YIXPAUInner@@@Z	00878b00	00698470
 ?find@CModeMap@@QAE?AUCModeMapIterator@@ABJ@Z	0069cf90	00698840
@@ -27980,8 +27979,6 @@ _z_inflateInit_	00c02310	00a3a840
 ?GFVCoordToACoord@@YIXABVC2DVector@@AAV1@@Z	009e22c0	0064b6da
 ?push_back@CTextList@@QAEXABVCEnginePrimitive2DText@@@Z	006561c8	0064b6da
 ??_7CTCBase@@6B@	0125be0c	00686800
-??_7CThingPointer@@6B@	01238c6c	00693c70
-?NextActionID@CCreatureActionBase@@2JA	013ba8b4	00693c70
 ??_7CCreatureAction_UseObject@@6B@	0125cefc	0069f230
 ??_7CGameScriptInterface@@6B@	01260f0c	006e7740
 ?g_pGameScriptInterfaceInstance@@3PAVCGameScriptInterface@@A	0143e8f0	006e7740
@@ -37509,7 +37506,6 @@ _sub	004292c0	005925ca
 ?SetEAX4ContextHFReference@CEAXListener@@AAEHM@Z	00c646e0	00c683c0
 ?CommitEAX3@CEAXListener@@AAEHXZ	00c67f60	00c68f90
 ??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x70b12cb6@@@CThingSearchTools@@QBEXABVCThingFilter_IsRegionNode@?A0x70b12cb6@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0091e660	0091e4b0
-??_7CCreaturePointer@@6B@	0123e7d8	00693c70
 ??_7CIntelligentPointer@@6B@	01237f14	00935530
 ??_7CIntelligentPointer@@6B@	01237f1c	005ed440
 ??_7CIntelligentPointer@@6B@	0123e7e0	00933280
@@ -48742,3 +48738,6 @@ __real@3f666666	0125fedc	006e11f0
 ??0?$_Rb_tree_base@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z	0059af5f	0059af5f
 ??0?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4FRONTEND_SCREEN@@@1@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z	0059b06e	0059b06e
 ??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z	005bac2e	005bac2e
+??_GCTCActionUseBed@@UAEPAXI@Z	004dac1a	004dac1a
+?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z	00696830	00693c70
+?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z	00696560	00696830

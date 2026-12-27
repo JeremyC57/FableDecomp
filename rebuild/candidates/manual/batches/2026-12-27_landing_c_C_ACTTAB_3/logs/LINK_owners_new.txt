@@ -1,0 +1,1 @@
+rc=0 LNK2005/LNK1169 lines=0

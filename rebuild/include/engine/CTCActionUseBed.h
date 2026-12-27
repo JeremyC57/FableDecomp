@@ -8,7 +8,14 @@ class CTCActionUseBed : public CTCActionUseBase { public:
     // Opt-in (row 0x004DABBC): the constructor, the destructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb;
     // class table 0x0123F784. Declarations only.
     virtual CCharString GetClassTypeName() const;       // 22 0x004DAC07
+#ifdef FABLE_RETAIL_CTCACTIONUSEBED_INLINE_CTOR
+    // Opt-in (rows 0x004DABBC, 0x004DAC1A, 0x007EBDD0): the constructor written in the class. FableWin.pdb has it in tc_register.obj, not in tc_action_use_bed.obj.
+    CTCActionUseBed(CThing& thing)                      // 0x004DABBC
+        : CTCActionUseBase(thing), WaitingForFadeOut(false), WaitingForFadeIn(false), InAtomicAction(false), WaitingForConfirmation(false), PlayerNumberOfThingUsingBed(-1), Cost(0),
+          UseableByHero(true), OwnedByHero(false), ForceTrespassOnceFadedOut(false), PBuilding(0), PThingUser(0) { }
+#else
     CTCActionUseBed(CThing&);                           // 0x004DABBC
+#endif
     virtual ~CTCActionUseBed();                         //  0 0x004DAC1A; 0x007EBDD0
     virtual void OnSerialise(CPersistContext&, bool);   //  1 0x007EBE50
     virtual bool IsComponentSerialisable() const;       // 23 0x004DAC17

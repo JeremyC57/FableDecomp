@@ -1,0 +1,6 @@
+??_7CCreaturePointer@@6B@	0123e7d8
+??_7CThingPointer@@6B@	01238c6c
+?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	004dac1a
+?Destroy_00696560@@YIXPAX@Z	00696560
+?NextActionID@CCreatureActionBase@@2JA	013ba8b4
+?Reset@CCountedPointer_00696560@@QAEXPAX@Z	00696830

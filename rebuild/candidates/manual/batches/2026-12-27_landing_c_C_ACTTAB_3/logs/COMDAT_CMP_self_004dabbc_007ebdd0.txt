@@ -1,0 +1,10 @@
+selection	2	2	same
+size	75	75	same
+value	0	0	same
+bytes	a30548fa8776e540671c3fb511f998d97dbd7718	a30548fa8776e540671c3fb511f998d97dbd7718	same
+relocs	4	4	same
+  reloc	+9	type 20	??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+  reloc	+19	type 6	??_7CTCActionUseBed@@6B@
+  reloc	+37	type 20	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+  reloc	+40	type 20	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+IDENTICAL

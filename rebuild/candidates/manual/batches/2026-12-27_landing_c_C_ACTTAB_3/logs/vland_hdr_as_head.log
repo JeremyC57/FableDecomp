@@ -1,0 +1,16 @@
+addr       parity           behav  name
+004dac1a   WARN STANDIN_LEAF ??_GCTCActionUseBed@@UAEPAXI@Z (catalog CTCActionUseBed::`scalar_deleting_destructor'; names another function)
+004dac1a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  004dac1a RELOCATION_MATCH CTCActionUseBed::??_GCTCActionUseBed@@UAEPAXI@Z
+addr       parity           behav  name
+00693c70   RELOCATION_MATCH PASS   CCreatureActionBase
+
+WINS: 1
+  00693c70 RELOCATION_MATCH CCreatureActionBase::??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z
+addr       parity           behav  name
+007ebdd0   RELOCATION_MATCH PASS   ~CTCActionUseBed
+
+WINS: 1
+  007ebdd0 RELOCATION_MATCH CTCActionUseBed::??1CTCActionUseBed@@UAE@XZ

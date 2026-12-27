@@ -1,78 +1,32 @@
-// CTCActionUseBed::~CTCActionUseBed() -- leave the global update list, drop both thing pointers, release the action-use def, then ~CTCBase
-// Leaf: ??1CTCActionUseBed
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007EBDD0, length 62 bytes.
-// Callees: CTCBase::RemoveFromGlobalTCs @ 0x00686DF0 (landed; `this` in ecx), CBaseIntelligentPointer::
-// ~CBaseIntelligentPointer @ 0x00A01C10 (PThingUser +0x2b, then PBuilding +0x23), the def's virtual slot 1
-// (`call [eax+4]`) when the release drops the count to zero, CTCBase::~CTCBase @ 0x00686830 (tail jump).
-// Own vtable 0x0123F784 = CTCActionUseBed (rtti-vtables.tsv); the constructor is 0x004DABBC.
-//
-// Layout = Ego_r.pdb CTCActionUseBed (byte-packed, see the constructor): the two CIntelligentPointer<CThing>
-// members sit at the unaligned +0x23 / +0x2b; CTCActionUseBase owns CDefPointer<CActionUseDef>
-// PActionUseDef at +0x0c.
-// Shape: own vtable store, the body's RemoveFromGlobalTCs, the members in reverse order, then the
-// intermediate base's IMPLICIT destructor -- it stores no vtable of its own and only runs the def
-// pointer's inline release (`if (p) { if (--p->count == 0) p->Delete(); p = 0; }` through a local copy
-// held in ecx) -- and the root destructor as a tail jump.
-class CThing;
-
-class CTCBase { public:                                      // engine/CTCBase.h layout (0xc bytes)
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    virtual ~CTCBase();                               // 0x00686830
-public:
-    void RemoveFromGlobalTCs();   // 0x00686DF0
-};
-
-class CDefPointeeBase { public:                                    // counted definition object
-    virtual void Destroy();                                 // slot 0
-    virtual void Delete();                                  // slot 1
-    long m_refCount;                                        // +4
-};
-
-template<class T>
-class CDefPointer { public:
-    T* m_pDef;
-    ~CDefPointer()
-    {
-        T* def = m_pDef;
-        if (def != 0) {
-            if (--def->m_refCount == 0)
-                def->Delete();
-            m_pDef = 0;
-        }
-    }
-};
-
-class CTCActionUseBase : public CTCBase { public:                   // 0x14 bytes
-    CDefPointer<CDefPointeeBase> PActionUseDef;             // +0x0c
-    bool                         Usable;                    // +0x10
-};
-
-#pragma pack(push, 1)
-class CBaseObject;
-class CBaseObjectPointer;
+// CTCActionUseBed::~CTCActionUseBed() (0x007EBDD0) -- leave the global update list, drop both thing pointers, release the action-use definition, then ~CTCBase
+// Leaf: ??1CTCActionUseBed@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007EBDD0, 62 bytes. Name: Ego_r.pdb and FableWin.pdb.
+// Callees: CTCBase::RemoveFromGlobalTCs 0x00686DF0, CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 (PThingUser +0x2b, then PBuilding +0x23),
+//   slot 1 of the definition when its count drops to zero, CTCBase::~CTCBase 0x00686830 (tail jump). Own class table 0x0123F784; the constructor is 0x004DABBC.
+// Layout: engine/CTCActionUseBed.h (Ego_r.pdb, byte-packed); CTCActionUseBase owns CDefPointer<CActionUseDef> PActionUseDef at +0x0c.
+// Shape: own table store, the body, the members in reverse order, then the implicit destructor of the intermediate base, which stores no table of its own.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCACTIONUSEBASE
+#define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+#define FABLE_RETAIL_BED_USE_PASS28
+#define FABLE_RETAIL_VT_CTCACTIONUSEBED
+#define FABLE_RETAIL_CTCACTIONUSEBED_INLINE_CTOR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-class CTCActionUseBed : public CTCActionUseBase { public:                 // vtable 0x0123F784
-    bool                    WaitingForFadeOut;              // +0x14
-    bool                    WaitingForFadeIn;               // +0x15
-    bool                    InAtomicAction;                 // +0x16
-    bool                    WaitingForConfirmation;         // +0x17
-    long                    PlayerNumberOfThingUsingBed;    // +0x18
-    long                    Cost;                           // +0x1c
-    bool                    UseableByHero;                  // +0x20
-    bool                    OwnedByHero;                    // +0x21
-    bool                    ForceTrespassOnceFadedOut;      // +0x22
-    CBaseIntelligentPointer PBuilding;                      // +0x23
-    CBaseIntelligentPointer PThingUser;                     // +0x2b
-    virtual ~CTCActionUseBed();
-};
-#pragma pack(pop)
-
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#pragma optimize("s", on)
+#include "engine/CTCActionUseBed.h"
+namespace {
+// Fidelity: scaffolding, not retail (never called): the first user of the class table, compiled for size, so that the copy of the deleting destructor equals its home 0x004DAC1A.
+CTCActionUseBed* MakeBed(CThing& thing) { return new CTCActionUseBed(thing); }
+}
+#pragma optimize("", on)
 CTCActionUseBed::~CTCActionUseBed()
 {
     RemoveFromGlobalTCs();
 }
+#pragma optimize("s", on)   // the copies of the template functions, which VC7.1 writes at the end of the file, are compiled for size as their homes are (0x004D696C, 0x004D995F)

@@ -1,0 +1,12 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13718 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 13 landed candidate objects
+orphan check: 5 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 13 hits, 0 preprocessed, 13 hits repeated in full, 0 differ
+orphan check: symbol cache 13 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_7CCreaturePointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CThingPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_00696560@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NextActionID@CCreatureActionBase@@2JA: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedPointer_00696560@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
