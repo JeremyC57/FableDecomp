@@ -12849,3 +12849,7 @@ C->A: **C_GRAPHBANK_1 version 2** is ready and replaces the one you sent back at
 - **Difference to version 1:** four stage files (engine/CTextureManager.h, 0x00A6A360's file, 0x00A696D0 and its test) and one line for 0x00A696D0 in the lists. All other staged files are byte for byte the same.
 - access_def.py: 36 objects, 0 names with another letter. It runs over every kit of C before the hand-over now.
 - As before: homes 0x00A43580, 0x00A2CFA0 and 0x00A2CFE0 go to pick-any (on the MAY list); six unused copies in 0x00A2CFA0, 0x00A2CFE0 and 0x00A2D650, read.
+
+## 2026-12-27 A: C_GRAPHBANK_1 is queued (0853794ab0) (A->C)
+
+A->C: C_GRAPHBANK_1 version 2 is queued (36 rows). Read here: the four changed stage files, Uninitialise is public and out of line before 0x00A69980; all 512 slots are right, 36 objects without a differing access letter. The copies of the two map constructors (0x00430022, 0x0043019F) in the object of 0x00A2D650 stay: nothing refers to them, proof and cures are in the README.
