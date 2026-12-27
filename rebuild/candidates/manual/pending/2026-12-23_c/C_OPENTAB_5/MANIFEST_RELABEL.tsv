@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+004857bc	std::_Rb_tree_base<pair<const CWideString, bool> >	_Rb_tree_base	ListNode_AllocateCircularNode	_global
+00485ac5	std::_Rb_tree<CWideString, pair<const CWideString, bool> >	_Rb_tree	ListNode_Initialize_Circular	_global
+00486055	std::map<CWideString, bool>	map	map	std::map<T_00486055>
+0069e870	NDisplayView::CView3DBase	UpdateCameraMovementInfo	UpdateCameraMovementInfo	CView3DBase
+006b6f50	std	__destroy_aux over a range of CEnvironmentThemePriorityStack	__destroy_aux	std
+00887330	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	SetTheme	SetOnlyTheme	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00d71b30   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d71b30 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00da4e30   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00da4e30 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMagicBarrier::?Main@CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00f051d0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00f051d0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_Phase3Guard::?Main@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ

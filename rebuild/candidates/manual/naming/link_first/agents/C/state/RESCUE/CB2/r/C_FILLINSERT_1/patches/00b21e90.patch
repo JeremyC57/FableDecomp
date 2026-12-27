@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
+index 4c99d90..8ea4f66 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
+@@ -43,6 +43,7 @@ class CPersistContext { public:
+ };
+ 
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, x) is only declared: the call goes to its home 0x0075C040
+ #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR

@@ -100,6 +100,7 @@
 #include "engine/CCreatureAction_UnsheatheWeapons.h"
 #include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
 #include "engine/NTCScriptedControl_CActionTalkToThing.h"
+#include "engine/NTCScriptedControl_CActionOverheadTalkToThing.h"
 #include "engine/CExpressionDef.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCEntityEvents.h"
@@ -110,16 +111,6 @@
 
 inline const long& Max(const long& a, const long& b) { return a < b ? b : a; }
 namespace NTCScriptedControl {
-class CActionOverheadTalkToThing : public CActionTalkBase {   // Ego_r.pdb and FableWin.pdb: the two flags behind the base
-public:
-    virtual void Update();                         // 0x00717450
-protected:
-    virtual void DisplayText();                    // 0x00714F60
-private:
-    bool ScrollText;                               // +0x90
-    bool FinishedScroll;                           // +0x91
-};
-
 CWideString CActionTalkBase::GetText() const
 {
     return Messages[CurrentMessageIndex].GetText();

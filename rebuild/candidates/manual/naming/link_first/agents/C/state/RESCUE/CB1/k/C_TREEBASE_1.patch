@@ -37,7 +37,7 @@ index 88abd88579..e068ab1c19 100644
 +// Thin row: the file of the constructor 0x00456CE1 holds the copy.
 +#include "../src/compiled/00/45/COpinionReactionMaskDef_COpinionReactionMaskDef_00456ce1.cpp"
 diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
-index f4ffb5742a..44fe3447a2 100644
+index f4ffb5742a..f46f9293e1 100644
 --- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
 +++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
 @@ -1,11 +1,6 @@
@@ -57,8 +57,8 @@ index f4ffb5742a..44fe3447a2 100644
 +// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00451135, 22 bytes, compiled for size, `ret 4`; its one call is at 0x0045195E in the tree constructor 0x00451957.
 +// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
-+// Thin row: the file of the map constructor 0x00453447 holds the copy.
-+#include "../src/compiled/00/45/stdmapEOpinionReactionTypeboolstdlessEOpinionReactionTypestdallocatorstdpairEOpi_map_00453447.cpp"
++// Thin row: the file of the constructor 0x00456CE1 holds the copy, as for the map constructor 0x00453447.
++#include "../src/compiled/00/45/COpinionReactionMaskDef_COpinionReactionMaskDef_00456ce1.cpp"
 diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
 index 2390bb90cb..52578766c1 100644
 --- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
@@ -83,7 +83,7 @@ index 2390bb90cb..52578766c1 100644
 +// Thin row: the file of the map constructor 0x00453465 holds the copy.
 +#include "../src/compiled/00/45/stdmapEOpinionDeedTypeboolstdlessEOpinionDeedTypestdallocatorstdpairEOpinionDeed_map_00453465.cpp"
 diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
-index 0c8f889002..6b30f0c7f5 100644
+index 0c8f889002..cc036ade68 100644
 --- a/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
 +++ b/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
 @@ -1,5 +1,6 @@
@@ -97,8 +97,8 @@ index 0c8f889002..6b30f0c7f5 100644
 +// Leaf: ??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00451957, 42 bytes, compiled for size, `ret 8`; its one call is at 0x00453456 in the map constructor 0x00453447.
 +// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
-+// Thin row: the file of the map constructor holds the copy.
-+#include "../src/compiled/00/45/stdmapEOpinionReactionTypeboolstdlessEOpinionReactionTypestdallocatorstdpairEOpi_map_00453447.cpp"
++// Thin row: the file of the constructor 0x00456CE1 holds the copy, as for the map constructor 0x00453447.
++#include "../src/compiled/00/45/COpinionReactionMaskDef_COpinionReactionMaskDef_00456ce1.cpp"
 diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
 index 14fc1380d8..59e2d9f05f 100644
 --- a/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
@@ -117,7 +117,7 @@ index 14fc1380d8..59e2d9f05f 100644
 +// Thin row: the file of the map constructor holds the copy.
 +#include "../src/compiled/00/45/stdmapEOpinionDeedTypeboolstdlessEOpinionDeedTypestdallocatorstdpairEOpinionDeed_map_00453465.cpp"
 diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp
-index f89bbe841d..645ae86e69 100644
+index f89bbe841d..cf1d436c24 100644
 --- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp
 +++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp
 @@ -1,3 +1,6 @@
@@ -125,7 +125,7 @@ index f89bbe841d..645ae86e69 100644
 -#include <cstdlib>
 -void** __fastcall Alloc_24ByteStruct_11(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
 \ No newline at end of file
-+// std::_Rb_tree_base<pair<const void*, float>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
++// std::_Rb_tree_base<pair<void* const, float>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
 +// Leaf: ??0?$_Rb_tree_base@U?$pair@QAXM@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBBBA, 22 bytes, compiled for size, `ret 4`; its one call is at 0x004DD4B8 in the tree constructor 0x004DD4B1.
 +// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.

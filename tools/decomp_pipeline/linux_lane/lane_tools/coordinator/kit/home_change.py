@@ -302,6 +302,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00b7c510', '008c95b0', '0069dfe0',   # written in a header, by the source lines of FableWin.pdb (coordinator/srclines.py, 2026-12-27): SetupSeaBackgroundShaderConstantsAndFog engine_water_renderer_inline.hpp 769, CCreatureAction_BanditKingUnstuck's constructor combat_action_bandit_king.hpp 77, NCameraModes::CScriptedControl's constructor cm_scripted_control.hpp 20
        '00404720',   # CStringParser's constructor with a CCharString: lib_string_parser.hpp 134 in FableWin.pdb (srclines.py; asked by C, C_PARSERCTOR_1)
        '00450bba',   # ~CAnimationEntry: animation_set.hpp 80 in FableWin.pdb (srclines.py; asked by C, C_PARSERCTOR_1)
+       '00456ce1',   # COpinionReactionMaskDef constructor: compiler-generated in the class records of both PDBs, no source line (R1; asked by C, C_OPINIONMASK_1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

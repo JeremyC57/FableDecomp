@@ -1,0 +1,7 @@
+address	field	old	new
+004857bc	name	ListNode_AllocateCircularNode	std::_Rb_tree_base<pair<const CWideString, bool> >::_Rb_tree_base
+00485ac5	name	ListNode_Initialize_Circular	std::_Rb_tree<CWideString, pair<const CWideString, bool> >::_Rb_tree
+00486055	name	std::map<T_00486055>::map	std::map<CWideString, bool>::map
+0069e870	name	CView3DBase::UpdateCameraMovementInfo	NDisplayView::CView3DBase::UpdateCameraMovementInfo
+006b6f50	name	std::__destroy_aux	std::__destroy_aux over a range of CEnvironmentThemePriorityStack
+00887330	name	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetOnlyTheme	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetTheme
