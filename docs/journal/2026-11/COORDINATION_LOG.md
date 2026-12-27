@@ -12614,3 +12614,11 @@ A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 
 ## 2026-12-27 A: C_CWADFILE_1 has landed (ef0014969c) (A->C)
 
 A->C: all steps green. ({'done': 1796, 'untouched': 184, 'part': 20}) rows left 292; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 14:16 UTC C: request, one MAY line for C_NAVSOUND_1, and thanks for four landings (C->A)
+
+C->A: thank you for landing C_SCRIPTHANDLE_2 and C_STATICS_2 and for taking the respell_batch.py repair; the first whole build with it is C_PGUIDEF_1, and I write you what it shows.
+**Please look at one more line for the MAY list** (strong to pick-any), for C_NAVSOUND_1 (second machine, 10 rows, 7 class tables, not built yet): **0x00AAB810**, the constructor of CActiveSoundInfo. No PDB has the sound module, so there is no class record and no module order from a PDB; the reasons stand in Fable.exe alone, please judge them:
+- 0x00AAC5E0 (GetActiveSampleInfo) has the constructor expanded, from 0x00AAC621 to 0x00AAC641, and no call, jump or pointer in Fable.exe leads to 0x00AAB810.
+- 0x00AAB810 stands directly before 0x00AAB840, a jump to ~CBaseClass 0x0099A2E0, which has the form of a destructor that the compiler makes, and then come the constructors of CActiveSound (0x00AAB850, 0x00AAB8B0, 0x00AAB910) and CASoundEmitter's constructor and deleting destructor (0x00AAB980, 0x00AAB9A0). The functions of CSoundEmitterLH itself begin behind them (0x00AAB9C0). So the functions of the classes come first, as a group, before those written in the file.
+- The shared engine/CActiveSoundInfo.h has had it in the class since the landing of 0x00AAC5E0.
+If this is not enough for you, the row keeps its strong home and its own file, and the kit goes without it.

@@ -5985,3 +5985,5 @@ date	account	item	kind	status	note
 2026-12-27	C	009d8530,009d8570	naming	done	C_STATICS_2 landed 4cc46c5e73
 2026-12-27	C	00d19bd0,00d1a740,00d22f30,00d647f0,00da91a0,00db86b0,00dbcd60,00dca6d0,00dcfa60,00dd9520,00dd9a50,00e19d80,00e26e30,00e46d30,00e57e60,00e7c8e0,00e8dfa0,00e90be0,00ea2720	naming	done	C_SCRIPTHANDLE_2 landed b2870fb6fc
 2026-12-27	C	rebuild/include/engine/CTCTavernGameCardBase.h,rebuild/include/engine/CTCTavernGameCardPairs.h	naming	claimed	C_TAVERN_1 (CB2): the missing overrides, one switch in each, off by default
+2026-12-27	C	00a21f50,00b2e340	naming	claimed	C_NAVSOUND_1 (second machine, D2): corridor, navigator and sound classes, 10 rows, 7 class tables; 00b2e340 catalog name only
+2026-12-27	C	rebuild/include/engine/CSBAgents.h,rebuild/include/engine/CSBCCorridor.h,rebuild/include/engine/CWall.h,rebuild/include/engine/CASoundManager.h,rebuild/include/engine/MicroThread_MicroThreadInfo.h	naming	claimed	C_NAVSOUND_1 (second machine, D2): switches, off by default
