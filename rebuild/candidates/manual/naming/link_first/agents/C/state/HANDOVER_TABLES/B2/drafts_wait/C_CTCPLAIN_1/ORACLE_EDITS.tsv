@@ -1,0 +1,6 @@
+address	field	old	new
+004e48c3	name	CTCSearchableContainer::GetInterfaceType	CTCContainer::GetInterfaceType
+0074e240	name	CTCContainerRewardHero::Persist	CTCContainerRewardHero::OnSerialise
+0074fde0	name	CTCContainer::ScalarDeletingDestructor	CTCContainer::`scalar deleting destructor'
+00750010	name	CTCChest::Persist	CTCChest::OnSerialise
+00758b00	name	std::list<CWound>::~list	std::_List_base<CTCWound::CWound>::~_List_base

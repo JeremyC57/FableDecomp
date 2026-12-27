@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+004e48c3	CTCContainer	GetInterfaceType	GetInterfaceType	CTCSearchableContainer
+0074e240	CTCContainerRewardHero	OnSerialise	Persist	CTCContainerRewardHero
+0074fde0	CTCContainer	`scalar deleting destructor'	ScalarDeletingDestructor	CTCContainer
+00750010	CTCChest	OnSerialise	Persist	CTCChest
+00758b00	std::_List_base<CTCWound::CWound>	~_List_base	~list	std::list<CWound>

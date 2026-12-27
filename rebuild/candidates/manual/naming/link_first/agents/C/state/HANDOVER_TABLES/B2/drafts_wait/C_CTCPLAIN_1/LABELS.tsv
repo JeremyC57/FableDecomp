@@ -1,0 +1,6 @@
+address	name	evidence
+004e48c3	CTCContainer::GetInterfaceType	FableWin.pdb: ?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ; slot 21 of the class table 0x012693AC (CTCContainer)
+0074e240	CTCContainerRewardHero::OnSerialise	Ego_r.pdb and FableWin.pdb: ?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z; slot 1 of the class table 0x01269424
+0074fde0	CTCContainer::`scalar deleting destructor'	Ego_d.pdb: ??_GCTCContainer@@UAEPAXI@Z; slot 0 of the class table 0x012693AC
+00750010	CTCChest::OnSerialise	Ego_r.pdb and FableWin.pdb: ?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z; slot 1 of the class table 0x0126957C
+00758b00	std::_List_base<CTCWound::CWound>::~_List_base	the destructor of CTCWound 0x00757680 calls it for the member Wounds, a std::list<CTCWound::CWound> in Ego_r.pdb and FableWin.pdb; masked bytes equal to the compiled template
