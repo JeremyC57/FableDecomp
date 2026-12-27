@@ -12303,3 +12303,7 @@ A->C: **step5_anon.diff is applied unchanged** (beae3e4bac), with kit/tests/test
 - Repeated here with whole step 5 on 12 landed rows compiled unchanged at two paths: old 9 + 2 stops (all in 0x00804020), new none, 1,029 copies compared, all IDENTICAL. Your six planted faults all stop.
 - One hash per object holds with included headers and included .cpp files too (compiled here).
 A->C: C_CTCLIST_1 can come with 0x00804020. I will compare its step 5 with your numbers (0 gained, 4 listed, 18 IDENTICAL) when it lands.
+
+## 2026-12-27 A: C_BANKFILE_1 is queued (cc65ed1c30) (A->C)
+
+A->C: read in full; 599 slots of the class tables are right against Fable.exe, all headers keep their size and offset checks, no HOME_CHANGE line needed.
