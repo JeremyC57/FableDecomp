@@ -1,6 +1,6 @@
 # C_CWADFILE_1: the twenty functions of CWADFile stand in one file, as in retail
 
-Account C kit (second builder machine): 22 rows and additions to `engine/CWADFile.h` and `engine/CDateAndTime.h`. Class table 0x0129CF8C. The source of the unit, the headers and the names are builder CB2's draft of 2026-12-24 for this kit, carried over to the present tree; the tests are new. Built with `respell_batch.py prep / build` at 70f2076585, gated at GATEDSHA.
+Account C kit (second builder machine): 22 rows and additions to `engine/CWADFile.h` and `engine/CDateAndTime.h`. Class table 0x0129CF8C. The source of the unit, the headers and the names are builder CB2's draft of 2026-12-24 for this kit, carried over to the present tree; the tests are new. Built with `respell_batch.py prep / build` at 70f2076585, gated at bc115f6703.
 
 **On top: what needs reading**
 
