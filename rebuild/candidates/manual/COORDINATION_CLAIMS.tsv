@@ -6013,3 +6013,5 @@ date	account	item	kind	status	note
 2026-12-27	C	kit C_SCRIPTPRED_1 (15 rows)	naming	done	landed ea15b0ec14
 2026-12-27	C	rebuild/include/engine/CDisplayEngine.h,rebuild/include/engine/CStartupDefinitionManager.h,rebuild/include/engine/CDisplayEngineInit.h	naming	claimed	C_OPENTAB_1 (CB1): two opt-in switches off by default, one new header
 2026-12-27	C	rebuild/include/engine/NUISystem_CUIInterface.h	naming	released	C_OPENTAB_1 does not need it, the class stands in NUISystem_CComponent.h
+2026-12-27	C	00687310,00405d30,00442350	naming	claimed	C_OPENTAB_1 (CB1): 55 rows; two homes that the compiler or the class writes, and the caller of 0x004413C0
+2026-12-27	C	rebuild/include/stlport/fable_containers.h	naming	claimed	C_OPENTAB_2 (CB1), after C_HEROCOMBAT_1: two opt-in switches off by default (fill and __copy_backward expanded)
