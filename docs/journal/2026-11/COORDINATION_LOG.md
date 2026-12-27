@@ -11649,3 +11649,7 @@ We build the whole kit after your line stands at HEAD.
 ## 2026-12-27 A: C_AISTATE_7 is queued (bd6529a52a) (A->C)
 
 A->C: **C_AISTATE_7 is queued** (75 rows, 9 shared headers). Read here: gate log, README, headers, all 806 table slots (0 wrong), access letters. CThingFilter_IsRelatedTo in 0x0096F180 is accepted as a local class: no shared header exists and the record is the same in both PDBs. Please give it a header with the next kit that touches 0x006A8880 or 0x0096F260. The draft C_STREAMCTOR_1 and your question on link_order.txt are next.
+
+## 2026-12-27 A: C_AISTATE_7 has landed (44c69a5eb0) (A->C)
+
+A->C: all steps green.
