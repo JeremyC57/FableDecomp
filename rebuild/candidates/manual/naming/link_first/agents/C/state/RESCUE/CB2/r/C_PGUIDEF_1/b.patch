@@ -1,0 +1,2244 @@
+diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+index f07cef4..55c75e4 100644
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -100,6 +100,13 @@ public:
+     NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo; }
+ private:
+ #endif
++#if defined(FABLE_RETAIL_CPLAYERGUI_SETDISPLAYBOTTOMHALFGUI) && defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
++public:
++    // Opt-in (kit C_PGUIDEF_1, row 0x00636E90 CPlayer::InitModeViewHero): FableWin.pdb and Ego_d.pdb ?SetDisplayBottomHalfGUI@CPlayerGui@@QAEX_N@Z (public),
++    // inline in retail (the row stores to +0x330 in place). Body only: no layout change.
++    void SetDisplayBottomHalfGUI(bool display) { DisplayBottomHalfGUI = display; }
++private:
++#endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26
+ public:
+     bool IsOpen() const;
+@@ -240,8 +247,9 @@ private: unsigned char _pad_0x04[0x14];                              // +0x04 Wo
+     friend class NPlayerGui::CDrawRenown;
+     friend class NPlayerGui::CDrawMorality;
+ #endif
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C (?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A in Ego_r.pdb / FableWin.pdb)
+ public:
+-    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C
+     ~CPlayerGui();                                                       // 0x0043A570 (virtual through the singleton base)
+ private:
+ #else
+@@ -390,7 +398,9 @@ public: void AddHitByMelee(CThing&,CThing&,const C3DVector&);
+     // (public static __fastcall), out of line in retail at 0x00438570 (no this set up at its callers). Declaration only.
+     static const class CPlayerGuiDef& __fastcall PeekGuiDef();
+ #if defined(FABLE_RETAIL_PLAYER_GUI_DEF_CACHE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
++private:
+     static CDefPointer<const CPlayerGuiDef> PGuiDef;
++public:
+ #endif          // 0x00438570
+ #endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY
+diff --git a/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h b/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h
+index 061fd4a..927e205 100644
+--- a/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h
++++ b/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h
+@@ -4,6 +4,12 @@
+ // Original PDB template: independent polymorphic class, size4; PClass private static.
+ template<class T> class CTBaseSingletonNoDefaultAlloc {
+ private: static CCountedPointer<T> PClass;
++#ifdef FABLE_RETAIL_SINGLETON_PROTECTED_CTOR
++    // Opt-in (row 0x0043B570): the default constructor is written and protected (class records of Ego_r.pdb and FableWin.pdb). FableWin.pdb and
++    // Ego_d.pdb have the name ??0?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@IAE@XZ, and the same for CDriveManager and CQuestManager;
++    // Ego_r.pdb has no such name. Without this switch the compiler makes a public one.
++protected: CTBaseSingletonNoDefaultAlloc() { }
++#endif
+ public:
+ #ifdef FABLE_RETAIL_SINGLETON_INLINE_DTOR
+     // HP28 opt-in (2026-11-30, R522-3; for row 0x0043CB60's `new CTBaseSingletonNoDefaultAlloc<CPlayerGui>`): the template's virtual
+diff --git a/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h b/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
+index c4f8de4..cfcf29d 100644
+--- a/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
+@@ -21,6 +21,9 @@ class CDrawMeleeActionButtonEffects : public CDrawBase {
+ public:
+ #ifdef FABLE_RETAIL_DRAW_MELEE_CTOR_PASS33
+     virtual void ClearPrimitivesIfNecessary();
++#endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_DRAW   // opt-in (account C, 2026-12-27, row 0x00646580): declaration only; public in Ego_r.pdb
++    void Draw(const CEnginePrimitivePrepareInfo& info);   // 0x00646580
+ #endif
+     void SetFlourishEffect(long effect) { FlourishEffect = effect; }
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24
+diff --git a/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp b/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
+index 10ea5aa..6c78fca 100644
+--- a/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
++++ b/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
+@@ -6,7 +6,7 @@
+ //   UnloadAllBanks 0x00991750 / CloseAllBanks 0x009918F0 (FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP, Anniversary names); was a local CSoundManager model.
+ // Callees (several through ILT thunks): the sound manager @ 0x013B8394 (virtual slots 16 +0x40 and 18 +0x48, then 0x00991750 and
+ //   0x009918F0), PWorld (+0x24, boost::scoped_ptr<CWorld> with the safe-bool idiom: `neg ; sbb ; test edx,offset get` against
+-//   ?get@?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ 0x00418F47) virtual slot 10 (+0x28, CWorld::Uninitialise 0x004A2E90), the global counted pointer @ 0x013B8790 (release 0x0041915A), the server
++//   ?get@?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ 0x00418F47) virtual slot 10 (+0x28, CWorld::Uninitialise 0x004A2E90), CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Set(0) (PClass 0x013B8790, inline; ReleaseData 0x0041915A), the server
+ //   @ 0x013B8390 CloseSocket 0x009BF5A0, 0x0049BA20 on +0x16178, CInitBaseClass IsValid 0x0099A330 / Uninitialise 0x004AE990 on
+ //   +0x13AB8, UninitEventPackageLoading 0x004160A6 / UninitEventPackageSaving 0x00416122, the global Uninitialise 0x00AEBEA0,
+ //   CConsole::Get 0x00414C90 + Initialise 0x009ED190, the counted-pointer releases 0x00403750 / 0x004190B6 / 0x004057A0 / 0x00419108,
+@@ -43,18 +43,9 @@ template <class T> struct scoped_ptr {
+ }
+ using boost::scoped_ptr;
+ 
+-#define COUNTED_POINTER(Name, ReleaseAddr)                                   \
+-    struct Name {                                                            \
+-        void* Data;                                                          \
+-        void* Info;                                                          \
+-        void Release();                                                      \
+-        FABLE_FORCEINLINE void Clear() { Release(); Data = 0; }                  \
+-    };
+-COUNTED_POINTER(CCountedPointer41915a, 0x0041915A)
+-#undef COUNTED_POINTER
+ // NF174 (q5222): +0x14 is the text bank, the shared engine/CCountedPointer.h CCountedPointer<NGameText::CDataBank> (NGameText_CDataBank.h:
+ //   CMainGameComponent::GetTextBank() reads the counted pointer at +0x14); its release is the out-of-line destructor COMDAT 0x00403750
+-//   ??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ (FableWin.pdb; the landed 0x00418B7A / 0x0042F50B bind it; declaration-only
++//   ??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ (FableWin.pdb and Ego_d.pdb; the landed 0x00418B7A / 0x0042F50B bind it; declaration-only
+ //   dtor, FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY), followed by `Data = 0`, the HEAD row's Clear() sequence (Release(); Data = 0)
+ //   kept as is with the release spelled as that destructor. Not Reset(0): this TU's Reset<CDataBank> is the out-of-line 0x00403E40
+ //   (bound by the landed 0x00416832), which this site does not call. Was the local CCountedPointer403750 stand-in binding
+@@ -69,7 +60,11 @@ COUNTED_POINTER(CCountedPointer41915a, 0x0041915A)
+ // Inferred: the source spelling of "release, then Data = 0" is unproven (an explicit ReleaseData call names the retail callee and
+ //   emits no new COMDAT); T of +0x2c / +0x16144 / +0x161c8 from the callee identity (FableWin.pdb ReleaseData names) only.
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // CPlayerGui is incomplete here
++#define FABLE_RETAIL_SINGLETON_SET
+ #include "engine/CCountedPointer.h"
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"
++class CPlayerGui;
+ namespace NGameText { class CDataBank; }
+ class CLUA;
+ class CFontBank;
+@@ -101,13 +96,12 @@ public:
+ 
+ class CDeviceResetCallback;
+ class CDisplayManager { public:
+-    void RemoveDeviceResetCallback(CDeviceResetCallback*a0);   // 0x009BF5A0 (Ego_r.pdb ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z)
++    void RemoveDeviceResetCallback(CDeviceResetCallback*a0);   // 0x009BF5A0 (Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z)
+ };
+ class CLSocketServer {
+ };
+ class CDisplayManager;
+ extern CDisplayManager* GPDisplayManager;              // 0x013B8390
+-extern CCountedPointer41915a g_GlobalCountedPointer; // 0x013B8790
+ 
+ class CFrameRateSmoother {
+ public:
+@@ -172,7 +166,7 @@ void CMainGameComponent::Shutdown()
+     if (PSoundManager)
+         PSoundManager->CloseAllBanks();
+     m_10 = 0;
+-    g_GlobalCountedPointer.Clear();
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Set(0);
+     PMainGameComponent = 0;
+     ((CDisplayManager*)(((CLSocketServer*)GPDisplayManager)))->RemoveDeviceResetCallback(this);
+     FrameRateSmoother.Uninitialise();
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp b/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
+index 934c4b6..56ade20 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
+@@ -13,22 +13,22 @@
+ // 0x00438020, malloc 0x00BFEA0E (the MSVCR71.DLL import thunk; the inlined STLport list push_back allocates its node with malloc). Global: frames per second 0x01375550.
+ // Layout: retail CPlayerGui ScreenMessages (STLport list, node pointer) at +0x328; CScreenMessage is 0x10 bytes (Text,
+ // FramesToShowFor, NumberOfCharactersShowing, LinesInText) as the landed CScreenMessage::Update 0x00438770; the GUI
+-// def's message margin +0x8e0, font name +0x8f8, display seconds +0x908 and characters per frame +0x90c (descriptive).
++// def's message margin +0x8e0, font name +0x8f8, display seconds +0x908 and characters per frame +0x90c (members of Ego_r.pdb).
+ // Shape: the message is a temporary passed straight to the inline push_back (retail keeps the ctor's eax as the source);
+ // the insert reads the old tail into a local before linking; the font counted pointer is a temporary whose dtor does not
+ // clear its words; the margin clamp is `if (area.TLX < margin) area.TLX = margin;`.
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString();                                          // 0x0099AED0
+-    CWideString(const CWideString& other);                  // 0x0099B720
+-    ~CWideString();                                         // 0x0099B510
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ class C2DBoxF { public:
+     float TLX, TLY, BRX, BRY;
+     C2DBoxF(float tlx, float tly, float brx, float bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) { }
+@@ -45,32 +45,6 @@ public:
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+ 
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char _pad000[0x8e0];
+-    float         MessageLeftMargin;                        // +0x8e0
+-    unsigned char _pad8e4[0x8f8 - 0x8e4];
+-    CCharString   MessageFont;                              // +0x8f8
+-    unsigned char _pad8fc[0x908 - 0x8fc];
+-    float         MessageDisplaySeconds;                    // +0x908
+-    long          MessageCharactersPerFrame;                // +0x90c
+-};
+-struct CPlayerGuiDefPointer { CPlayerGuiDef* Object; };
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
+-
+ #include "engine/CFontManager.h"                         // CFontManager::GetFont 0x009E2C80 (FableWin.pdb / Ego_r.pdb), PFontManager 0x013B838C;
+                                                           // engine/CCountedPointer.h for the temporary (was a local CCountedPointer / CFontBankManager stand-in)
+ 
+@@ -89,8 +63,6 @@ struct SScreenMessageNode {
+     NPlayerGui::CScreenMessage _M_data;
+ };
+ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E (MSVCR71.DLL import thunk)
+-void* __cdecl operator new(unsigned int, void* where);
+-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+ struct CScreenMessageList {                                 // STLport list<CScreenMessage>
+     SScreenMessageNode* _M_node;
+     void push_back(const NPlayerGui::CScreenMessage& value)
+@@ -107,20 +79,33 @@ struct CScreenMessageList {                                 // STLport list<CScr
+ };
+ 
+ class CPlayerGui { public:
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
+     unsigned char      _pad000[0x328];
+     CScreenMessageList ScreenMessages;                      // +0x328
+     static void __fastcall FormatStringForArea(const C2DBoxF& area, const CFontBank& font, const CWideString& text, CWideString& out);   // 0x00437D10
+     void AddScreenMessage(const CWideString& text);
+ };
+ 
++namespace {
++// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
++FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
++{
++    if (def.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
++    return *def;
++}
++}
++
+ void CPlayerGui::AddScreenMessage(const CWideString& text)
+ {
+     C2DBoxF area = GPDisplayManager->GetVVisibleTelevisionScreenArea();
+-    float margin = GFAXToVX(GetPlayerGuiDef()->MessageLeftMargin);
++    float margin = GFAXToVX(GetPlayerGuiDef(PGuiDef).ScreenMessageTextPos.X);
+     if (area.TLX < margin)
+         area.TLX = margin;
+-    CFontBank* font = PFontManager->GetFont(GetPlayerGuiDef()->MessageFont).Data;
++    CFontBank* font = PFontManager->GetFont(GetPlayerGuiDef(PGuiDef).ScreenMessageFont).Data;
+     CWideString formatted;
+     FormatStringForArea(area, *font, text, formatted);
+-    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * GetPlayerGuiDef()->MessageDisplaySeconds), GetPlayerGuiDef()->MessageCharactersPerFrame));
++    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * GetPlayerGuiDef(PGuiDef).NumberOfSecondsScreenMessageStaysOnScreen), GetPlayerGuiDef(PGuiDef).NumberOfCharactersScreenMessageAddsPerFrame));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp b/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+index b169025..f0c28a9 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+@@ -32,7 +32,9 @@
+ // Singleton (NF527, 2026-11-30; R525-1): FABLE_RETAIL_SINGLETON_INLINE_DTOR (HP28 opt-in of engine/CTBaseSingletonNoDefaultAlloc.h) so
+ //   this TU's pick-any ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z copy is the inline empty destructor's (no ??1 call),
+ //   as the landed 0x0043CB60 that owns it (31 bytes, EQ there); was the out-of-line ??1 form (30 v 31 bytes).
++// The default constructor of the singleton base is protected in Ego_r.pdb and FableWin.pdb: FABLE_RETAIL_SINGLETON_PROTECTED_CTOR.
+ #define FABLE_RETAIL_SINGLETON_INLINE_DTOR
++#define FABLE_RETAIL_SINGLETON_PROTECTED_CTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CPLAYERGUI
+ #define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp b/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
+index c08b1b5..7e5099d 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
+@@ -1,71 +1,12 @@
+ // CPlayerGui::GetAbilityButton(long index) -- the ability bound to an ability-button slot (0 for a slot outside the GUI definition's button table)
++// Leaf: ?GetAbilityButton@CPlayerGui@@QAEJJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438990, length 129 bytes.
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0,
+ // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer<T>*) @ 0x0043FF30 (manifest instantiation label
+ // propagated), ~CCharString @ 0x0099EAE0. Global: the GUI def pointer @ 0x013B878C; string 0x0123173C "PLAYER_GUI_PC".
+ // Layout: AbilityButtons (vector<long>) is retail +0x254 (engine/CPlayerGui.h +0x25C less the 8-byte narrower subtitle
+-// renderer); the def's 0x5c-byte ability table vector sits at +0x7fc (descriptive).
+-// Shape: a lazily loaded def (inline helper), the bound `(unsigned long)index < size()` after a signed `index >= 0`
++// renderer); the def's 0x5c-byte ability table vector is AbilityButtons (+0x7fc, Ego_r.pdb).
++// Shape: a lazily loaded def (PeekGuiDef, expanded), the bound `(unsigned long)index < size()` after a signed `index >= 0`
+ // test, the size as a pointer difference divided by 0x5c (`imul 0B21642C9h`), the element as `*(begin() + n)`.
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-struct SAbilityButtonEntry {                                // one 0x5c-byte entry of the GUI def's ability-button table
+-    unsigned char _body[0x5c];
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char        _pad000[0x7fc];
+-    SAbilityButtonEntry* AbilityButtons_start;              // +0x7fc  vector<SAbilityButtonEntry>
+-    SAbilityButtonEntry* AbilityButtons_finish;             // +0x800
+-    SAbilityButtonEntry* AbilityButtons_end;                // +0x804
+-    unsigned long NumAbilityButtons() const { return AbilityButtons_finish - AbilityButtons_start; }
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
+-
+-struct CLongVector {                                        // STLport vector<long> (12 bytes)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    long* begin() { return _M_start; }
+-    long& operator[](unsigned long n) { return *(begin() + n); }
+-};
+-
+-class CPlayerGui { public:
+-    unsigned char _pad000[0x254];
+-    CLongVector   AbilityButtons;                           // +0x254 (PDB +0x25c)
+-    long GetAbilityButton(long index);
+-    void SetAbilityButton(long index, long button);
+-};
+-
+-long CPlayerGui::GetAbilityButton(long index)
+-{
+-    if (index >= 0 && (unsigned long)index < GetPlayerGuiDef()->NumAbilityButtons())
+-        return AbilityButtons[index];
+-    return 0;
+-}
+\ No newline at end of file
++// Unit: one file with CPlayerGui::PeekGuiDef (0x00438570), which this function holds expanded; both PDBs have PeekGuiDef in player_gui.obj as an ordinary function.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
+index d804f9d..46a4428 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
+@@ -12,46 +12,15 @@
+ // Shape: the lazily loaded def through the landed inline helper; each resize's `1.0f` reference temporary is stored
+ // before the def test (right-to-left argument evaluation) and the count is the signed `/0x5c` of the def's table.
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-struct SAbilityButtonEntry {                                // one 0x5c-byte entry of the GUI def's ability-button table
+-    unsigned char _body[0x5c];
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char        _pad000[0x7fc];
+-    SAbilityButtonEntry* AbilityButtons_start;              // +0x7fc  vector<SAbilityButtonEntry>
+-    SAbilityButtonEntry* AbilityButtons_finish;             // +0x800
+-    SAbilityButtonEntry* AbilityButtons_end;                // +0x804
+-    unsigned long NumAbilityButtons() const { return AbilityButtons_finish - AbilityButtons_start; }
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ struct CFloatVector {                                       // STLport vector<float> (12 bytes)
+     float* _M_start;
+     float* _M_finish;
+@@ -77,6 +46,9 @@ class CStatBar { public:
+ }
+ 
+ class CPlayerGui { public:                                         // retail-offset view (see Layout)
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
+     unsigned char                   _pad000[0x18];
+     CSubtitleRenderer               SubtitleRenderer;       // +0x18
+     unsigned char                   _pad019[0x1a8 - 0x19];
+@@ -101,6 +73,16 @@ class CPlayerGui { public:                                         // retail-off
+     void InitialActivate();
+ };
+ 
++namespace {
++// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
++FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
++{
++    if (def.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
++    return *def;
++}
++}
++
+ void CPlayerGui::InitialActivate()
+ {
+     SubtitleRenderer.Clear(false);
+@@ -110,8 +92,8 @@ void CPlayerGui::InitialActivate()
+     PMorality->Active = false;
+     PExperience->Active = false;
+     PCrime->Active = false;
+-    AbilityButtonsAlpha.resize(GetPlayerGuiDef()->NumAbilityButtons(), 1.0f);
+-    QuickAccessButtonsAlpha.resize(GetPlayerGuiDef()->NumAbilityButtons(), 1.0f);
++    AbilityButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
++    QuickAccessButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
+     PDrawStatUpdates->Updating = false;
+     OldDrawGui = true;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+index 0ef9720..4e59f73 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+@@ -4,7 +4,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
+ // Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
+ //   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
++// Unit: Ego_r.pdb and FableWin.pdb have PeekGuiDef in player_gui.obj as an ordinary function, and Fable.exe holds it expanded in the three functions below; so they stand in
++//   one file with it, and their rows 0x00438770, 0x00438990 and 0x00438A20 are thin rows of this one.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
++#define FABLE_RETAIL_CPLAYERGUI_ABILITYBUTTONS_DRAW
+ #define FABLE_RETAIL_CPLAYERGUI
+ #define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+ #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+@@ -35,3 +40,43 @@ const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+         CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
+     return *PGuiDef;
+ }
++
++// 0x00438770
++namespace NPlayerGui { 
++class CScreenMessage {
++public:
++    void Update();
++private:
++    CWideString Text;                                       // +0x00
++    long        FramesToShowFor;                            // +0x04
++    long        NumberOfCharactersShowing;                  // +0x08
++    long        LinesInText;                                // +0x0C
++};
++}
++using NPlayerGui::CScreenMessage;
++
++void NPlayerGui::CScreenMessage::Update()
++{
++    --FramesToShowFor;
++    NumberOfCharactersShowing += CPlayerGui::PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame;
++    long length = Text.GetLength();
++    if (NumberOfCharactersShowing < 0)
++        NumberOfCharactersShowing = 0;
++    else if (NumberOfCharactersShowing > length)
++        NumberOfCharactersShowing = length;
++}
++
++// 0x00438990
++long CPlayerGui::GetAbilityButton(long index)
++{
++    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
++        return AbilityButtons[index];
++    return 0;
++}
++
++// 0x00438A20
++void CPlayerGui::SetAbilityButton(long index, long button)
++{
++    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
++        AbilityButtons[index] = button;
++}
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp b/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
+index 9660874..c9159c9 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
+@@ -3,44 +3,22 @@
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Ptr->Data, Count->Info are the header CCountedPointer's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004387F0, 406 bytes + padding (`ret 4`). Callees: CPlayerGui::UpdateGuiTimer @ 0x00437500,
+ // CCharString(const char*, long) @ 0x0099EBF0 / dtor @ 0x0099EAE0, CGameDefinitionManager::Get @ 0x0044C6B0, GetDef<T> @ 0x0043FF30.
+-// Data: the GUI def pointer @ 0x013B878C, "PLAYER_GUI_PC" @ 0x0123173C. The def's three fade times (+0x4e4/+0x4f0/+0x584) and the
+-// quest-info illustrator's secondary timer/flag (+0x30/+0x34) are named descriptively; EPlayerGuiMode values other than 1/2 unnamed.
++// Data: the GUI def pointer @ 0x013B878C, "PLAYER_GUI_PC" @ 0x0123173C. The def's three fade times are Ego_r.pdb members; the
++// quest-info illustrator's secondary timer/flag (+0x30/+0x34) are named descriptively, EPlayerGuiMode values other than 1/2 unnamed.
+ // Layout: retail CPlayerGui view as the landed GetAbilityButton 0x00438990 / UpdateMorality 0x00439F20 (PDB - 8 before the subtitle
+ // renderer's tail, - 0x14 after it): PDrawQuestInfo +0x1c8, GuiMode +0x294, FadeInTimer +0x298, the stat bars +0x2cc..+0x2fc.
+-// Shape: the lazily loaded def via the landed __forceinline GetPlayerGuiDef helper; the two stat-bar times are float locals; the
++// Shape: the lazily loaded def via CPlayerGui::PeekGuiDef (home 0x00438570) expanded; the two stat-bar times are float locals; the
+ // quest-info secondary fade passes the address of a local mode forced to 2.
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-class CPlayerGuiDef { public:
+-    unsigned char _pad000[0x4e4];
+-    float         StatBarOpenTime;                          // +0x4e4 (descriptive)
+-    unsigned char _pad4e8[0x4f0 - 0x4e8];
+-    float         StatBarCloseTime;                         // +0x4f0 (descriptive)
+-    unsigned char _pad4f4[0x584 - 0x4f4];
+-    float         QuestInfoFadeTime;                        // +0x584 (descriptive)
+-};
+-struct CPlayerGuiDefPointer {
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ enum EPlayerGuiMode { GUI_MODE_CLOSED, GUI_MODE_1, GUI_MODE_OPENING, GUI_MODE_CLOSING };
+ namespace NPlayerGui {
+ class CStatBase { public:                                          // CStatBase (Ego_r.pdb offsets)
+@@ -58,6 +36,9 @@ class CDrawQuestInfo { public:
+ }
+ #include "engine/CCountedPointer.h"
+ class CPlayerGui { public:                                         // retail-offset view (PDB - 8 / - 0x14)
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
+     unsigned char _pad000[0x1c8];
+     CCountedPointer<NPlayerGui::CDrawQuestInfo> PDrawQuestInfo;   // +0x1c8 (PDB +0x1d0)
+     unsigned char _pad1d0[0x294 - 0x1d0];
+@@ -75,12 +56,22 @@ class CPlayerGui { public:                                         // retail-off
+     void RenderUpdateGuiTimers(float dt);
+ };
+ 
++namespace {
++// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
++FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
++{
++    if (def.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
++    return *def;
++}
++}
++
+ void CPlayerGui::RenderUpdateGuiTimers(float dt)
+ {
+     UpdateGuiTimer(dt, 0.5f, 0.5f, &GuiMode, &FadeInTimer);
+-    const CPlayerGuiDef* def = GetPlayerGuiDef();
+-    float openTime = def->StatBarOpenTime;
+-    float closeTime = def->StatBarCloseTime;
++    const CPlayerGuiDef& def = GetPlayerGuiDef(PGuiDef);
++    float openTime = def.SecondsForStatsBarsToAppear;
++    float closeTime = def.SecondsForStatsBarsToDisappear;
+     UpdateGuiTimer(dt, openTime, closeTime, &PMoney->GuiMode, &PMoney->FadeInTimer);
+     UpdateGuiTimer(dt, openTime, closeTime, &PRenown->GuiMode, &PRenown->FadeInTimer);
+     UpdateGuiTimer(dt, openTime, closeTime, &PMorality->GuiMode, &PMorality->FadeInTimer);
+@@ -89,10 +80,10 @@ void CPlayerGui::RenderUpdateGuiTimers(float dt)
+     UpdateGuiTimer(dt, openTime, closeTime, &PStatUpdates->GuiMode, &PStatUpdates->FadeInTimer);
+     UpdateGuiTimer(dt, openTime, closeTime, &PAutoPickups->GuiMode, &PAutoPickups->FadeInTimer);
+     if (PDrawQuestInfo->GuiMode != GUI_MODE_1) {
+-        UpdateGuiTimer(dt, def->QuestInfoFadeTime, def->QuestInfoFadeTime, &PDrawQuestInfo->GuiMode, &PDrawQuestInfo->FadeInTimer);
++        UpdateGuiTimer(dt, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, &PDrawQuestInfo->GuiMode, &PDrawQuestInfo->FadeInTimer);
+         if (PDrawQuestInfo->ShowingSecondary) {
+             EPlayerGuiMode mode = GUI_MODE_OPENING;
+-            UpdateGuiTimer(dt, def->QuestInfoFadeTime, def->QuestInfoFadeTime, &mode, &PDrawQuestInfo->SecondaryFadeTimer);
++            UpdateGuiTimer(dt, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, &mode, &PDrawQuestInfo->SecondaryFadeTimer);
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp b/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
+index 489a702..c0ec4ca 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
+@@ -1,70 +1,12 @@
+ // CPlayerGui::SetAbilityButton(long index, long button) -- bind an ability to an ability-button slot (ignored for a slot outside the GUI definition's button table)
++// Leaf: ?SetAbilityButton@CPlayerGui@@QAEXJJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438A20, length 126 bytes.
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0,
+ // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer<T>*) @ 0x0043FF30 (manifest instantiation label
+ // propagated), ~CCharString @ 0x0099EAE0. Global: the GUI def pointer @ 0x013B878C; string 0x0123173C "PLAYER_GUI_PC".
+ // Layout: AbilityButtons (vector<long>) is retail +0x254 (engine/CPlayerGui.h +0x25C less the 8-byte narrower subtitle
+-// renderer); the def's 0x5c-byte ability table vector sits at +0x7fc (descriptive).
+-// Shape: a lazily loaded def (inline helper), the bound `(unsigned long)index < size()` after a signed `index >= 0`
++// renderer); the def's 0x5c-byte ability table vector is AbilityButtons (+0x7fc, Ego_r.pdb).
++// Shape: a lazily loaded def (PeekGuiDef, expanded), the bound `(unsigned long)index < size()` after a signed `index >= 0`
+ // test, the size as a pointer difference divided by 0x5c (`imul 0B21642C9h`), the element as `*(begin() + n)`.
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-struct SAbilityButtonEntry {                                // one 0x5c-byte entry of the GUI def's ability-button table
+-    unsigned char _body[0x5c];
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char        _pad000[0x7fc];
+-    SAbilityButtonEntry* AbilityButtons_start;              // +0x7fc  vector<SAbilityButtonEntry>
+-    SAbilityButtonEntry* AbilityButtons_finish;             // +0x800
+-    SAbilityButtonEntry* AbilityButtons_end;                // +0x804
+-    unsigned long NumAbilityButtons() const { return AbilityButtons_finish - AbilityButtons_start; }
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
+-
+-struct CLongVector {                                        // STLport vector<long> (12 bytes)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    long* begin() { return _M_start; }
+-    long& operator[](unsigned long n) { return *(begin() + n); }
+-};
+-
+-class CPlayerGui { public:
+-    unsigned char _pad000[0x254];
+-    CLongVector   AbilityButtons;                           // +0x254 (PDB +0x25c)
+-    long GetAbilityButton(long index);
+-    void SetAbilityButton(long index, long button);
+-};
+-
+-void CPlayerGui::SetAbilityButton(long index, long button)
+-{
+-    if (index >= 0 && (unsigned long)index < GetPlayerGuiDef()->NumAbilityButtons())
+-        AbilityButtons[index] = button;
+-}
+\ No newline at end of file
++// Unit: one file with CPlayerGui::PeekGuiDef (0x00438570), which this function holds expanded; both PDBs have PeekGuiDef in player_gui.obj as an ordinary function.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+index 411fe64..8340efc 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+@@ -14,7 +14,7 @@
+ // CSubtitleRenderer, as the landed UpdateRenown 0x00439E00), DrawGui/OldDrawGui/GuiMode/FadeInTimer/ForcedClosed 0x14 below
+ // (+0x290/+0x291/+0x294/+0x298/+0x29c: three 12-byte vectors before them), ScriptScreenText +0x324, ScreenMessages +0x328
+ // and PHeroInfoScreensManager +0x32c (4-byte STLport lists, as the landed AddScreenMessage 0x00438AA0). The def's screen
+-// message line budget +0x904 is named descriptively.
++// message budget +0x904 is MaximumNumberOfScreenMessages (Ego_r.pdb); retail compares the number of lines with it.
+ // Shape: STLport list loops over the sentinel's _M_next with an inline erase (next/prev locals, implicit element dtor,
+ // free(node)); the player's character is an inline GetPItem accessor on the CPlayer intelligent pointer +0x34.
+ #include "fable_compiler.h"
+@@ -23,26 +23,15 @@
+ #define FABLE_RETAIL_CWIDESTRING
+ #include "engine/CThing.h"
+ 
+-class CPlayerGuiDef { public:
+-    unsigned char _pad000[0x904];
+-    long          MaxScreenMessageLines;                    // +0x904 (descriptive)
+-};
+-struct CPlayerGuiDefPointer { CPlayerGuiDef* Object; };
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ class CWorld { public: static long __fastcall GetFrame(); };                              // 0x0049D870
+ 
+ class CBaseObject;
+@@ -109,6 +98,9 @@ template <class T> struct CList {                           // STLport list (sen
+ #include "engine/CCountedPointer.h"
+ 
+ class CPlayerGui { public:
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
+     void*                                                   __vftable;
+     void*                                                   World;                      // +0x04
+     CPlayerManager*                                         PlayerManager;              // +0x08
+@@ -148,6 +140,16 @@ class CPlayerGui { public:
+     void Update(bool paused);
+ };
+ 
++namespace {
++// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
++FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
++{
++    if (def.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
++    return *def;
++}
++}
++
+ void CPlayerGui::Update(bool paused)
+ {
+     if (DrawGui != OldDrawGui) {
+@@ -193,7 +195,7 @@ void CPlayerGui::Update(bool paused)
+         m.Update();
+         if (m.FramesToShowFor > 0) {
+             lines += m.LinesInText;
+-            if (lines >= GetPlayerGuiDef()->MaxScreenMessageLines)
++            if (lines >= GetPlayerGuiDef(PGuiDef).MaximumNumberOfScreenMessages)
+                 break;
+             message = message->_M_next;
+         } else {
+diff --git a/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp b/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
+index 785fad0..9b441d7 100644
+--- a/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
++++ b/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
+@@ -1,74 +1,11 @@
+ // CScreenMessage::Update() -- per-frame tick: one frame less to show, reveal the GUI def's characters-per-frame more characters, clamped to [0, text length]
++// Leaf: ?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438770, length 117 bytes (+11 int3 padding).
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("PLAYER_GUI_PC" @ 0x0123173C),
+ // CGameDefinitionManager::Get @ 0x0044C6B0, CDefinitionManager::GetDef<T> @ 0x0043FF30, ~CCharString @ 0x0099EAE0,
+ // CWideString::GetLength @ 0x0099B220. Global: the GUI def pointer @ 0x013B878C (lazily loaded), whose +0x90C is the
+-// number of characters revealed per frame (descriptive name).
+-// Shape: the lazy def load is the same inline helper as CPlayerGui::GetAbilityButton (agent153 0x00438990); the
++// number of characters revealed per frame (Ego_r.pdb CPlayerGuiDef::NumberOfCharactersScreenMessageAddsPerFrame).
++// Shape: the lazy def load is CPlayerGui::PeekGuiDef expanded, as in CPlayerGui::GetAbilityButton (0x00438990); the
+ // sum is stored before the length call; the clamp is `if (n < 0) n = 0; else if (n > len) n = len;`.
+-// Leaf: ?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char _pad000[0x90C];
+-    long          MessageCharactersPerFrame;                // +0x90C
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
+-
+-class CWideString { public:
+-    void* m_pData;
+-    long GetLength() const;                                 // 0x0099B220
+-};
+-
+-// NF502 scope route: CScreenMessage lives in NPlayerGui (the PDB spelling's scope)
+-namespace NPlayerGui { 
+-class CScreenMessage {
+-public:
+-    void Update();
+-private:
+-    CWideString Text;                                       // +0x00
+-    long        FramesToShowFor;                            // +0x04
+-    long        NumberOfCharactersShowing;                  // +0x08
+-    long        LinesInText;                                // +0x0C
+-};
+-}
+-using NPlayerGui::CScreenMessage;
+-
+-
+-void NPlayerGui::CScreenMessage::Update()
+-{
+-    --FramesToShowFor;
+-    NumberOfCharactersShowing += GetPlayerGuiDef()->MessageCharactersPerFrame;
+-    long length = Text.GetLength();
+-    if (NumberOfCharactersShowing < 0)
+-        NumberOfCharactersShowing = 0;
+-    else if (NumberOfCharactersShowing > length)
+-        NumberOfCharactersShowing = length;
+-}
+-// Naming (NF502 scope route, R499-5): CScreenMessage moved into NPlayerGui from the PDB spelling (was ?Update@CScreenMessage@@QAEXXZ); body unchanged
++// Unit: one file with CPlayerGui::PeekGuiDef (0x00438570), which this function holds expanded; both PDBs have PeekGuiDef in player_gui.obj as an ordinary function.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp b/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp
+index f873081..630d084 100644
+--- a/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp
++++ b/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp
+@@ -1,10 +1,10 @@
+-// CPlayer::InitModeViewHero(EPlayerMode, CProcessedInput*) -- attach the view-hero input processes, reset the GUI's spirit health display and hide its bottom half, then push a CMoveOnCylinder camera mode built from the CAMERA_MODE_PC_VIEW_HERO definition
++// CPlayer::InitModeViewHero(EPlayerMode, CProcessedInput*) -- attach the view-hero input processes, let the GUI's mini-map leave its centred view and hide the GUI's bottom half, then push a CMoveOnCylinder camera mode built from the CAMERA_MODE_PC_VIEW_HERO definition
+ // Leaf: ?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+ // (Ego_r.pdb / FableWin.pdb, private: the engine/CPlayer.h FABLE_RETAIL_PLAYER declaration, with EPlayerMode from engine/EPlayerMode.h
+ // through the header. NF551 moved the body off the CPlayer_Methods carrier onto the header class.)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00636E90, length 299 bytes, `ret 8` (a CPlayer::PlayerModeInfo InitFunc).
+-// Callees: CAInputProcess::AddToInterface(CGamePlayerInterface*) (virtual slot 1, x3), CPlayerGui forwarder 0x004378E0
+-// (PDrawSpiritsHealth +0x160 -> 0x00643EA2; propagated labels) on g_pPlayerGui 0x013B8790, CCharString(const char*,
++// Callees: CAInputProcess::AddToInterface(CGamePlayerInterface*) (virtual slot 1, x3), CPlayerGui::ForceMiniMapToBeNotCentered
++// 0x004378E0 (PDrawMiniMap +0x160 -> 0x00643EA2) on the CPlayerGui singleton (PClass 0x013B8790), CCharString(const char*,
+ // long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0 (static `__fastcall`),
+ // CDefinitionManager::GetDef<CCameraModeDef> 0x00637650, the world's +0x34 object's slot 9 GetCameraManager (+0x24),
+ // operator new 0x00BFEA1A (the 0xd0-byte mode and the 12-byte count block), NCameraModes::CBase(CGameCameraManager*,
+@@ -41,9 +41,17 @@
+ #include "engine/CGameDefinitionManager.h"
+ #include "engine/CCameraModeDef.h"
+ class CCameraModeDef;                                  // (the header's default branch declares nothing; no member is read here)
+-#define CPlayerGui CPlayerGuiDonor
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // NCameraModes::CBase, see below
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_LF5_FORWARDS
++#define FABLE_RETAIL_CPLAYERGUI_SETDISPLAYBOTTOMHALFGUI
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #include "engine/CPlayerGui.h"
+-#undef CPlayerGui
+ #define FABLE_RETAIL_PLAYER
+ #include "engine/CPlayer.h"
+ 
+@@ -56,19 +64,11 @@ class CAInputProcess { public:
+     virtual bool AddToInterface(CGamePlayerInterface* playerInterface);   // slot 1 (+0x04)
+ };
+ 
+-class CPlayerGui : public CPlayerGuiDonor {
+- public:
+-    void ResetDrawSpiritsHealth();                     // 0x004378E0
+-};
+-extern CPlayerGui* g_pPlayerGui;                       // 0x013B8790
+-
+-
+ // Caller edit (LF6 follow-up to LF6_CPCALL_2): the local count-block / CCountedPointer model retires onto the shared
+ // engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount / DeleteFunc / Data).
+ // Its pick-any copy of CCountedPointer<NCameraModes::CBase>::CCountedPointer(CBase*) (home 0x0056C880) now stores
+ // DeleteData 0x0056C0F0 under its PDB spelling ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z (was the made-up,
+ // unresolved ?Destroy_0056c0f0@@YIXPAX@Z); DeleteData is declared only (its home row 0x0056C0F0 defines it).
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ 
+ #define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+@@ -84,8 +84,8 @@ void CPlayer::InitModeViewHero(EPlayerMode mode, CProcessedInput* input)
+     reinterpret_cast<CAInputProcess*>(InputProcessLeftStickLookAround_ptr)->AddToInterface(PlayerInterface);
+     reinterpret_cast<CAInputProcess*>(InputProcessBButtonExitMode_ptr)->AddToInterface(PlayerInterface);
+     reinterpret_cast<CAInputProcess*>(InputProcessToggleViewHeroMode_ptr)->AddToInterface(PlayerInterface);
+-    g_pPlayerGui->ResetDrawSpiritsHealth();
+-    g_pPlayerGui->DisplayBottomHalfGUI = false;
++    CPlayerGui::Get().ForceMiniMapToBeNotCentered();
++    CPlayerGui::Get().SetDisplayBottomHalfGUI(false);
+     CDefPointer<const CCameraModeDef> def;
+     CGameDefinitionManager::Get().GetDef("CAMERA_MODE_PC_VIEW_HERO", &def);
+     CGameCameraManager* camera;
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80.cpp
+index d7408bb..bf39e67 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80.cpp
+@@ -1,164 +1,7 @@
+-// 0064ae80 NPlayerGui::CDrawAbilityButtons::DrawAbilityButton
++// NPlayerGui::CDrawAbilityButtons::DrawAbilityButton(info, ability_defs, button_index, ability_index, level_offset, alpha) -- draw one button of the ability list, with the overlay of an ability that cannot be used
+ // Leaf: ?DrawAbilityButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@JJJM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064AE80, 812 bytes.
+ // Flags: none
+-#ifdef _MSC_VER
+-#pragma optimize("y",off)
+-#pragma optimize("s",on)
+-#endif
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CDEFINITIONMANAGER
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DBOXF
+-#define FABLE_RETAIL_C2DBOXF_CORNERS
+-#define FABLE_RETAIL_CRGBCOLOUR
+-#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_CRIME_CTOR
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_INCLUDE_PASS23
+-#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CDISPLAYMANAGER
+-#define FABLE_RETAIL_CPLAYERGUI
+-#define FABLE_RETAIL_CPLAYERGUI_ABILITY_CONTEXT_PASS23
+-#define FABLE_RETAIL_CPLAYERGUI_ISSHOWSPECIALABILITYBUTTONS
+-#define FABLE_RETAIL_CPLAYERGUI_QUEST_DRAW
+-#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+-#define FABLE_RETAIL_NPLAYERGUI_CURSOR_ORIGINAL_DECLARATIONS_PASS22
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23
+-#define FABLE_RETAIL_NPLAYERGUI_ANCHORS
+-#define FABLE_RETAIL_CIENGINE
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+-#define FABLE_RETAIL_IS_THING_ALIVE
+-#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+-#define FABLE_RETAIL_PLAYER
+-#define FABLE_RETAIL_CPLAYERMANAGER
+-#define FABLE_RETAIL_CTCINVENTORYBASE
+-#define FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDOWNED
+-#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+-#define FABLE_RETAIL_CTCINVENTORYABILITIES
+-#define FABLE_RETAIL_CTCINVENTORYABILITIES_ASSIGN
+-#define FABLE_RETAIL_CTCINVENTORYABILITIES_LIFETIMES_PASS23
+-#define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+-#define FABLE_RETAIL_CTCSPECIALABILITIES_USE
+-#define FABLE_RETAIL_CTCSPECIALABILITIES_GUI_DRAW_PASS23
+-#include "engine/EEnginePrimitiveType.h"
+-#include "engine/C2DVector.h"
+-#include "engine/C2DBoxF.h"
+-#include "engine/CRGBColour.h"
+-#include "engine/CEnginePrimitive2DSprite.h"
+-#include "engine/CEnginePrimitivePrepareInfo.h"
+-#include "engine/NPlayerGui_CDrawAbilityButtons.h"
+-#include "engine/CIEngine.h"
+-#include "engine/CPlayerGui.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CPlayerManager.h"
+-#include "engine/CPlayer.h"
+-#include "engine/CThingPlayerCreature.h"
+-#include "engine/CTCInventoryAbilities.h"
+-#include "engine/CTCSpecialAbilities.h"
+-#include "engine/CHeroAbilityDef.h"
+-#include "engine/ThingAlive.h"
+-#include "engine/NPlayerGui_Graphics.h"
+-
+-#include "engine/Win32Types.h"
+-#include "engine/Direct3D9Types.h"
+-#include "engine/CDisplayManager.h"
+-extern CDisplayManager* GPDisplayManager;
+-// Genuine same-TU FableWin020d9289 body; native uses float640/480 literals.
+-inline C2DVector FABLE_FASTCALL NPlayerGui::GFAnchorToBottomRight(const C2DVector& pos)
+-{return C2DVector((float)GPDisplayManager->GetRenderTargetDimensions().X+pos.X-640.0f,(float)GPDisplayManager->GetRenderTargetDimensions().Y+pos.Y-480.0f);}
+-// Original FableWin020d93ce forwarding body, ordinary out-of-line context.
+-unsigned char NPlayerGui::CDrawBase::ScaleAlpha(unsigned char alpha)const{return PlayerGui.ScaleAlpha(alpha);}
+-// Genuine native00645099 / original both-PDB seven-argument DrawButton body.
+-// Ordinary visibility fixes caller0064af89 schedule; all324 helper bytes independently match.
+-// Existing GetAlpha/IsShowSpecialAbilityButtons and ScaleAlpha retain their original owners.
+-void NPlayerGui::CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info,const C2DVector& position,float alpha,long primitive_index,long graphic_index,bool special,EEngine2DLayer layer)
+-{
+- const CPlayerGuiDef& gui_def=CPlayerGui::PeekGuiDef();
+- std::vector<CEnginePrimitiveHandle>& handles=special?SpecialPrimitiveHandles:PrimitiveHandles;
+- bool available=true;
+- if(alpha<0.0f){available=false;alpha=-alpha;}
+- unsigned char actual_alpha=PlayerGui.GetAlpha();
+- if(PlayerGui.IsShowSpecialAbilityButtons()&&actual_alpha<255)actual_alpha=255;
+- if(graphic_index>0&&alpha>0.0f){
+-  float icon_alpha=alpha*actual_alpha;
+-  if(!available)icon_alpha=160.0f;
+-  else if(PlayerGui.IsShowSpecialAbilityButtons()&&actual_alpha<255)icon_alpha=special?255.0f:0.0f;
+-  CEnginePrimitive2DSprite abxy_icon_sprite(0,GFToScreen(position),layer,graphic_index,0,ENGINE_PRIMITIVE_BLEND_ALPHA,ENGINE_INTERPOLATION_SET_0,0.0f,0.0f,ScaleAlpha((unsigned char)icon_alpha),255,255,255,0,C2DVector(0,0),C2DVector(0,0));
+-  info.Engine.SetPersistentPrimitive(handles[primitive_index],abxy_icon_sprite,0xc0);
+- }
+-}
+-void NPlayerGui::CDrawAbilityButtons::DrawAbilityButton(const CEnginePrimitivePrepareInfo& info,std::vector<CDefPointer<const CHeroAbilityDef> >& ability_defs,long button_index,long ability_index,long level_offset,float alpha)
+-{
+- const CThingPlayerCreature* phero=GetPlayer().PeekPControlledCreature();
+- if(IS_THING_ALIVE(phero)){
+-  std::vector<long> position_mapping;
+-  GetAbilityPositionMapping(position_mapping);
+-  const CTCInventoryAbilities* ptc_inventory_abilities=0;
+-  phero->PeekTC(&ptc_inventory_abilities);
+-  if(ptc_inventory_abilities){
+-   long num_abilities_to_draw=((long)ability_defs.size()+2)/Columns*Columns;
+-   if(ability_index<num_abilities_to_draw&&(unsigned long)ability_index<ability_defs.size()){
+-    const CPlayerGuiDef& gui_def=CPlayerGui::PeekGuiDef();
+-    long handle_index=gui_def.AbilityButtons.size()+ability_index+7;
+-    C2DVector button_pos=GFAnchorToBottomRight(gui_def.ABXYRingsPos);
+-    // Fidelity: cache the genuine STLport iterator after anchoring; no substitute container model.
+-    std::vector<CAbilityButtonGuiDef>::const_iterator button_types=gui_def.SpecialAbilityButtons.begin();
+-    button_pos.X+=button_types[position_mapping[button_index]].Offset.X;
+-    // Fidelity: named running sum preserves original addition sequence.
+-    float button_y=button_pos.Y;
+-    button_y+=button_types[position_mapping[0]].Offset.Y;
+-    button_y+=level_offset*gui_def.ABXYAbilityLevelOffset.Y;
+-    button_y+=gui_def.ABXYAbilityLevelInitialOffset.Y;
+-    button_pos.Y=button_y;
+-    CDefPointer<const CHeroAbilityDef> pdef;
+-    if((unsigned long)ability_index<ability_defs.size())pdef=ability_defs[ability_index];
+-    float actual_alpha=alpha;
+-    long graphic=gui_def.ABXYAbilityUnavailableGraphic;
+-    if(pdef.Get()){
+-     graphic=pdef->IconGraphicIndex;
+-     bool can_use_ability=true;
+-     if(!ptc_inventory_abilities->IsAbleToUseAbility(pdef->Ability,true)){
+-      if(pdef->Ability!=HERO_ABILITY_PHYSICAL_SHIELD_SPELL||!phero->HasTC(TCI_PHYSICAL_SHIELD_SPELL))can_use_ability=false;
+-     }else{
+-      const CTCSpecialAbilities* ptc_special_abilites;
+-      if(phero->PeekTC(&ptc_special_abilites)&&!ptc_special_abilites->IsAbilityAvailable(pdef->Ability))can_use_ability=false;
+-     }
+-     if(!can_use_ability){
+-      long unusable_graphic=gui_def.ABXYAbilityUncastableGraphic;
+-      long unusable_handle=handle_index+20;
+-      if((unsigned long)unusable_handle<PrimitiveHandles.size()){
+-       EEngine2DLayer layer=ENGINE_2D_LAYER_0;
+-       if(position_mapping[button_index]==1)layer=ENGINE_2D_LAYER_1;
+-       CEnginePrimitive2DSprite unusable_sprite(0,GFToScreen(button_pos),layer,unusable_graphic,0,ENGINE_PRIMITIVE_BLEND_ALPHA,ENGINE_INTERPOLATION_SET_0,0.0f,0.0f,ScaleAlpha(128),255,255,255,0,C2DVector(0,0),C2DVector(0,0));
+-       info.Engine.SetPersistentPrimitive(PrimitiveHandles[unusable_handle],unusable_sprite,0x8c0);
+-      }
+-     }
+-     if(pdef->Ability==HERO_ABILITY_PHYSICAL_SHIELD_SPELL&&phero->HasTC(TCI_PHYSICAL_SHIELD_SPELL))graphic=gui_def.ABXYAbilityShieldOffGraphic;
+-    }else actual_alpha/=3.0f;
+-    EEngine2DLayer layer=ENGINE_2D_LAYER_1;
+-    if(position_mapping[button_index]==1)layer=ENGINE_2D_LAYER_2;
+-    DrawButton(info,button_pos,actual_alpha,handle_index,graphic,false,layer);
+-   }
+-  }
+- }
+-}
+\ No newline at end of file
++// Unit: one file with GFAnchorToBottomRight 0x00643D0C, DrawButton 0x00645099, CDrawMeleeActionButtonEffects::Draw 0x00646580, DrawAbilityButton 0x0064AE80 and Draw 0x00651B04
++//   (player_gui_draw_modules.obj in Ego_r.pdb); this row compiles that file.
++#include "../src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp"
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawButton_00645099.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawButton_00645099.cpp
+index baa7f8d..5b22f20 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawButton_00645099.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawButton_00645099.cpp
+@@ -17,84 +17,8 @@
+ //   CPlayerGui::GetAlpha() (FableWin.pdb, inline).
+ // Shape: the sprite position is a by-reference C2DVector temporary copied from `position` while the arguments are evaluated;
+ //   the two uv vectors are temporaries; `(unsigned char)(long)buttonAlpha` feeds ScaleAlpha.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_CRIGHTHANDEDSET
+-#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR
+-#define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+-#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+-#define FABLE_RETAIL_CIENGINE
+-#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATE2D
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CDISPLAYMANAGER
+-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+-#define FABLE_RETAIL_CPLAYERGUIDEF_FLOURISH
+-#define FABLE_RETAIL_CPLAYERGUI
+-#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+-#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+-#define FABLE_RETAIL_CPLAYERGUI_ISSHOWSPECIALABILITYBUTTONS
+-#define FABLE_RETAIL_CPLAYERGUI_QUEST_DRAW
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
+-#include "engine/C2DVector.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CRightHandedSet.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CEnginePrimitive2DSprite.h"
+-#include "engine/CEnginePrimitiveHandle.h"
+-#include "engine/CEnginePrimitivePrepareInfo.h"
+-#include "engine/CIEngine.h"
+-#include "engine/CParticleEmitterManager.h"
+-#include "engine/Direct3D9Types.h"
+-#include "engine/CDisplayManager.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CPlayerGui.h"
+-#include "engine/NPlayerGui_CDrawBase.h"
+-namespace NPlayerGui {
+-
+-class CDrawAbilityButtons : public CDrawBase { public:
+-    long                   Columns;                        // +0x28
+-    CEnginePrimitiveHandle BackgroundPrimitiveHandle;      // +0x2c
+-    CEnginePrimitiveHandle InteractBorderPrimitiveHandle;  // +0x34
+-    std::vector<CEnginePrimitiveHandle> SpecialPrimitiveHandles;   // +0x3c
+-protected:
+-    void DrawButton(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index, long graphic,
+-                    bool special, EEngine2DLayer layer);
+-};
+-
+-void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index,
+-                                     long graphic, bool special, EEngine2DLayer layer)
+-{
+-    CPlayerGui::PeekGuiDef();
+-    std::vector<CEnginePrimitiveHandle>* handles = special ? &SpecialPrimitiveHandles : &PrimitiveHandles;
+-    bool scaled = true;
+-    if (alpha < 0.0f) {
+-        scaled = false;
+-        alpha = -alpha;
+-    }
+-    unsigned char guiAlpha = PlayerGui->GetAlpha();
+-    if (PlayerGui->IsShowSpecialAbilityButtons() && guiAlpha < 255)
+-        guiAlpha = 255;
+-    if (graphic > 0 && alpha > 0.0f) {
+-        float buttonAlpha = alpha * (float)guiAlpha;
+-        if (!scaled)
+-            buttonAlpha = 160.0f;
+-        else if (PlayerGui->IsShowSpecialAbilityButtons() && guiAlpha < 255)
+-            buttonAlpha = special ? 255.0f : 0.0f;
+-        CEnginePrimitive2DSprite sprite(0, C2DVector(position), layer, graphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0,
+-                                        0.0f, 0.0f, ScaleAlpha((unsigned char)(long)buttonAlpha), 0xff, 0xff, 0xff, 0,
+-                                        C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+-        info.Engine.SetPersistentPrimitive((*handles)[index], sprite, 0xc0);
+-    }
+-}
+-
+-}
+\ No newline at end of file
++// Pick-any: ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z (home 0x004118C0), a size-mode copy of the unit that nothing calls; the landed 0x00651B04 emits the same one.
++// Pick-any: ?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ (home 0x0043CAC0), the same case.
++// Unit: one file with GFAnchorToBottomRight 0x00643D0C, DrawButton 0x00645099, CDrawMeleeActionButtonEffects::Draw 0x00646580, DrawAbilityButton 0x0064AE80 and Draw 0x00651B04
++//   (player_gui_draw_modules.obj in Ego_r.pdb); this row compiles that file.
++#include "../src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp"
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMeleeActionButtonEffects_Draw_00646580.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMeleeActionButtonEffects_Draw_00646580.cpp
+index b49aab1..e96c3a4 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMeleeActionButtonEffects_Draw_00646580.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMeleeActionButtonEffects_Draw_00646580.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?Draw@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+ // Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00646580, 393 bytes, thiscall `ret 4`; ebp frame (`sub esp,94h`) closed with `leave`.
+-// Pragmas: `#pragma optimize("y", off)` + `#pragma optimize("s", on)`: the HUD TU's established mode (the landed NPlayerGui rows).
++// Pragmas: `#pragma optimize("s", on)`, that of the unit's file.
+ // Identity: FableWin.pdb ?Draw@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (public, non-virtual);
+ //   the CPlayerGui draw loop calls it on PDrawMeleeActionButtonEffects (+0x220) with the prepare info (0x00439769).
+ // Callees: CPlayerGui::PeekGuiDef 0x00438570 (static __fastcall), CBaseIntelligentPointer::GetPItem 0x00A01B50,
+@@ -33,98 +33,8 @@
+ //     line (`#pragma auto_inline(off)`): with the body visible VC7.1 knows the callee does not keep the result pointer, so the
+ //     anchored local's frame slot is free after its last read and the second uv temporary reuses it ([ebp-8], 0x00646674). With a
+ //     bare declaration that temporary gets its own slot ([ebp-24h]) -- the only residue of the declaration-only spelling.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_CRIGHTHANDEDSET
+-#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR
+-#define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+-#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+-#define FABLE_RETAIL_CIENGINE
+-#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_CREATE2D
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CDISPLAYMANAGER
+-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+-#define FABLE_RETAIL_CPLAYERGUIDEF_FLOURISH
+-#define FABLE_RETAIL_CPLAYERGUI
+-#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+-#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+-#define FABLE_RETAIL_CPLAYERGUI_ISSHOWSPECIALABILITYBUTTONS
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CLEAREFFECTS
+-#include "engine/C2DVector.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CRightHandedSet.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CEnginePrimitive2DSprite.h"
+-#include "engine/CEnginePrimitiveHandle.h"
+-#include "engine/CEnginePrimitivePrepareInfo.h"
+-#include "engine/CIEngine.h"
+-#include "engine/CParticleEmitterManager.h"
+-#include "engine/Direct3D9Types.h"
+-#include "engine/CDisplayManager.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CPlayerGui.h"
+-#include "engine/NPlayerGui_CDrawBase.h"
+-extern CDisplayManager* GPDisplayManager;                             // 0x013B8390 ?GPDisplayManager@@3PAVCDisplayManager@@A
+-namespace NParticleEngine {
+-CParticleEmitterManager& __fastcall GetParticleEmitterManager();      // 0x00AEAAF0
+-}
+-using NParticleEngine::CParticleEmitter;
+-namespace NPlayerGui {
+-// 0x00643D0C, the landed row's real body (defined earlier in the same retail source file; called out of line by this row).
+-#pragma auto_inline(off)
+-C2DVector __fastcall GFAnchorToBottomRight(const C2DVector& pos)
+-{
+-    return C2DVector((float)GPDisplayManager->GetRenderTargetDimensions().X + pos.X - 640.0f,
+-                     (float)GPDisplayManager->GetRenderTargetDimensions().Y + pos.Y - 480.0f);
+-}
+-#pragma auto_inline(on)
+-class CDrawMeleeActionButtonEffects : public CDrawBase {
+-public:
+-    void Draw(const CEnginePrimitivePrepareInfo& info);
+-protected:
+-    std::vector<CIntelligentPointer<CParticleEmitter> > Effects;   // +0x28
+-    long FlashTimer;                                               // +0x34
+-    long ComboLoadingIconTimer;                                    // +0x38
+-    long FlourishCounter;                                          // +0x3c
+-    long FlourishEffect;                                           // +0x40
+-};
+-void CDrawMeleeActionButtonEffects::Draw(const CEnginePrimitivePrepareInfo& info)
+-{
+-    if (!PlayerGui->IsShowSpecialAbilityButtons()) {
+-        if ((FlashTimer >= 0 || ComboLoadingIconTimer >= 0) && FlourishEffect > 0) {
+-            SetAsDrawing(true);
+-            const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
+-            if (FlashTimer >= 0 && Effects[0].GetPItem() == 0) {
+-                C2DVector position = GFAnchorToBottomRight(def.AbilityButtonFlourishEffectPos);
+-                CIntelligentPointer<CParticleEmitter> emitter(NParticleEngine::GetParticleEmitterManager().Create2DEmitter(
+-                    FlourishEffect, position, ENGINE_2D_LAYER_1, true,
+-                    CRightHandedSet(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(0.0f, 1.0f, 0.0f))));
+-                Effects[0] = emitter;
+-            }
+-            if (Effects[0].GetPItem() != 0) {
+-                C2DVector anchored = GFAnchorToBottomRight(def.AbilityButtonFlourishEffectPos);
+-                C2DVector position = def.AbilityButtonFlourishGraphicOffset + anchored;
+-                CEnginePrimitive2DSprite sprite(0, C2DVector(position), ENGINE_2D_LAYER_0, def.AbilityButtonFlourishGraphic, 0,
+-                    ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(0xff), 0xff, 0xff, 0xff, 0,
+-                    C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+-                info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], sprite, 0xc0);
+-            }
+-        }
+-    } else {
+-        FlourishEffect = 0;
+-    }
+-    if (FlourishEffect == 0)
+-        ClearEffects(Effects);
+-}
+-}
+\ No newline at end of file
++// Pick-any: ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z (home 0x004118C0), a size-mode copy of the unit that nothing calls; the landed 0x00651B04 emits the same one.
++// Pick-any: ?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ (home 0x0043CAC0), the same case.
++// Unit: one file with GFAnchorToBottomRight 0x00643D0C, DrawButton 0x00645099, CDrawMeleeActionButtonEffects::Draw 0x00646580, DrawAbilityButton 0x0064AE80 and Draw 0x00651B04
++//   (player_gui_draw_modules.obj in Ego_r.pdb); this row compiles that file.
++#include "../src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp"
+diff --git a/rebuild/src/compiled/00/64/NPlayerGui_GFAnchorToBottomRight_00643d0c.cpp b/rebuild/src/compiled/00/64/NPlayerGui_GFAnchorToBottomRight_00643d0c.cpp
+index cd247a6..9f81505 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGui_GFAnchorToBottomRight_00643d0c.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGui_GFAnchorToBottomRight_00643d0c.cpp
+@@ -8,39 +8,8 @@
+ // 0x013B8390. Floats 640.0f (0x01238168) and 480.0f (0x01238874).
+ // Shape: C2DVector(width + pos.X - 640, height + pos.Y - 480); right to left, so Y (and its dimensions call) comes first and
+ // is parked in a frame word across the second call.
+-#pragma optimize("s", on)
+-class C2DVector { public:
+-    float X;
+-    float Y;
+-    C2DVector() {}
+-    C2DVector(float x, float y) : X(x), Y(y) {}
+-};
+-
+-class C2DBoxF { public:
+-    float TLX;
+-    float TLY;
+-    float BRX;
+-    float BRY;
+-    C2DBoxF() {}
+-    C2DBoxF(float tlx, float tly, float brx, float bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) {}
+-};
+-
+-class C2DExtentsI { public:
+-    long Width;
+-    long Height;
+-};
+-
+-class CDisplayManager { public:
+-    const C2DExtentsI GetRenderTargetDimensions();                 // 0x009BEDC0
+-};
+-extern CDisplayManager* GPDisplayManager;                    // 0x013B8390
+-
+-namespace NPlayerGui {
+-
+-C2DVector __fastcall GFAnchorToBottomRight(const C2DVector& pos)
+-{
+-    return C2DVector((float)GPDisplayManager->GetRenderTargetDimensions().Width + pos.X - 640.0f,
+-                     (float)GPDisplayManager->GetRenderTargetDimensions().Height + pos.Y - 480.0f);
+-}
+-
+-}
+\ No newline at end of file
++// Pick-any: ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z (home 0x004118C0), a size-mode copy of the unit that nothing calls; the landed 0x00651B04 emits the same one.
++// Pick-any: ?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ (home 0x0043CAC0), the same case.
++// Unit: one file with GFAnchorToBottomRight 0x00643D0C, DrawButton 0x00645099, CDrawMeleeActionButtonEffects::Draw 0x00646580, DrawAbilityButton 0x0064AE80 and Draw 0x00651B04
++//   (player_gui_draw_modules.obj in Ego_r.pdb); this row compiles that file.
++#include "../src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp"
+diff --git a/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
+index 625c5f3..1df70b4 100644
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
+@@ -9,7 +9,7 @@
+ // Size TU: `#pragma optimize("s", on)` only, as CDrawPerceivers::Draw 0x0064499C (no command-line flags; the catalog has no CompilerFlags).
+ // Callees: CPlayerManager::GetMainPlayer 0x00449970, CPlayer::PeekPControlledCreature 0x00487DD0, IS_THING_ALIVE 0x0043DBF0 / 0x0040DCE0,
+ //   CPlayerGui::PeekGuiDef 0x00438570, vector<CEnginePrimitiveHandle>::erase 0x00440D70 / resize 0x00443F90, bitset<274>::test 0x00410DE0,
+-//   CVectorMap::LowerBound 0x004365B0, NPlayerGui::GFAnchorToBottomRight 0x00643D0C (real body, same source file), CDrawBase::ScaleAlpha
++//   CVectorMap::LowerBound 0x004365B0, NPlayerGui::GFAnchorToBottomRight 0x00643D0C (in this file), CDrawBase::ScaleAlpha
+ //   0x00643D5D, CEnginePrimitive2DSprite ctor 0x00493AC2, CIEngine::SetPersistentPrimitive (vslot 23), CTCQuickAccessMenu::IsActive
+ //   0x00625930, CBaseIntelligentPointer::GetPItem 0x00A01B50, CTCCarrying::GetThingInPrimarySlot 0x006A1440, CTCWeapon::GetWeaponType
+ //   0x005DA7D0, CThing::GetDefName 0x004C7CC0, CDefString::operator== 0x005B3440, CTCInventoryItem::GetEngineGraphic 0x005D92D0,
+@@ -24,8 +24,14 @@
+ // Shape: `normal` set in both arms (`if (NTS || STN || !Show) normal = true; else { ...; if (menu->IsActive()) normal = true; }`) --
+ //   this spelling alone gave retail's whole frame layout; CEnginePrimitiveHandle::Clear expanded in place (forceinline header opt-ins);
+ //   the usable test as one `?:` condition with the not-able arm first.
+-// Match (agentC2): (1) DrawButton 0x00645099's landed body defined out of line in the TU (retail defines it earlier in this source
+-//   file): with it visible VC7.1 knows the position temporaries do not escape, which folds the X / Y sums into direct stores and frees
++// Unit: GFAnchorToBottomRight 0x00643D0C, DrawButton 0x00645099, CDrawMeleeActionButtonEffects::Draw 0x00646580, DrawAbilityButton 0x0064AE80 and Draw 0x00651B04
++//   in this file, in Fable.exe's order; the rows of the first four include it.
++// Copies: retail's homes of bitset<274>::test 0x00410DE0, CVectorMap::LowerBound 0x004365B0, CUserProfileManager::IsHUDTooltipEnabled 0x00548610
++//   and CEnginePrimitiveHandle::Clear 0x0041BE70 are speed-mode bodies, so their headers are read outside the size mode (or with their speed switch).
++// Pick-any: CThing::HasTC 0x004118C0 and vector<CAbilityButtonGuiDef>::size 0x0043CAC0 stay in size mode and are unused. VC7.1 expands neither
++//   of them in a size-mode caller when its body is in speed mode, and Fable.exe has both expanded (DrawAbilityButton gives 808 and 790 bytes then).
++// Match (agentC2): (1) DrawButton 0x00645099 defined out of line in the TU (retail defines it earlier in this source
++//   file; Ego_r.pdb has it in player_gui_draw_modules.obj, as DrawAbilityButton and Draw): with it visible VC7.1 knows the position temporaries do not escape, which folds the X / Y sums into direct stores and frees
+ //   the loop-1 ControllerType load to issue before the copy stores; (2) the interact-border loop sits after `if (normal) { ... }`, not
+ //   inside it (retail's !normal jump at 0x0065260B lands on the border loop's own size test 0x006528DA); (3) the middle-ring position
+ //   is a copy of a copy, `C2DVector(C2DVector(anchor + offset))`: retail computes X then Y and stores them through `fld st(1)`
+@@ -35,7 +41,9 @@
+ // (see the Retail / Flags lines above)
+ // Name: NGlobalConsole::GCloverLeafAlpha (0x01375744, .data dword 255, read here as a byte): the Ego_d PUB32 name (one PDB).
+ 
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // erase(first, last) 0x00440D70 declared only: no copy of it, of __copy 0x00440260 or of the handle assignment 0x0043F9B0 here
++#define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+@@ -111,6 +119,8 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#pragma optimize("s", on)
+ #include "fable_string.h"
+ #include "engine/C2DVector.h"
+ #include "engine/C3DVector.h"
+@@ -119,7 +129,9 @@
+ #include "engine/CRightHandedSet.h"
+ #include "engine/CIntelligentPointer.h"
+ #include "engine/CEnginePrimitive2DSprite.h"
++#pragma optimize("s", off)
+ #include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("s", on)
+ #include "engine/CEnginePrimitivePrepareInfo.h"
+ #include "engine/CIEngine.h"
+ #include "engine/CParticleEmitterManager.h"
+@@ -127,7 +139,12 @@
+ #include "engine/CDisplayManager.h"
+ #include "engine/CPlayerGuiDef.h"
+ #include "engine/CPlayerGui.h"
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
+ #include "engine/NPlayerGui_CDrawBase.h"
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_DRAW
++#include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"
++#include "engine/NPlayerGui_CDrawAbilityButtons.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/EHeroAbility.h"
+ #include "engine/CThing.h"
+@@ -149,7 +166,9 @@
+ #include "engine/CTCSpecialAbilities.h"
+ #include "engine/CTCHeroSpecialMovement.h"
+ #include "engine/CActionInputControl.h"
++#pragma optimize("s", off)
+ #include "engine/CUserProfileManager.h"
++#pragma optimize("s", on)
+ #include "engine/CInputEvent.h"
+ #include "engine/CInputManager.h"
+ #include "engine/CFontBank.h"
+@@ -161,38 +180,20 @@ namespace NGlobalConsole { extern long GCloverLeafAlpha; }   // 0x01375744 (Ego_
+ void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
+ using NParticleEngine::CParticleEmitter;
+ extern CDisplayManager* GPDisplayManager;                             // 0x013B8390 ?GPDisplayManager@@3PAVCDisplayManager@@A
++namespace NParticleEngine { CParticleEmitterManager& __fastcall GetParticleEmitterManager(); }   // 0x00AEAAF0
+ namespace NPlayerGui {
+ #pragma auto_inline(off)
+-C2DVector __fastcall GFAnchorToBottomRight(const C2DVector& pos)     // 0x00643D0C (landed; defined earlier in this source file)
++C2DVector __fastcall GFAnchorToBottomRight(const C2DVector& pos)     // 0x00643D0C
+ {
+     return C2DVector((float)GPDisplayManager->GetRenderTargetDimensions().X + pos.X - 640.0f,
+                      (float)GPDisplayManager->GetRenderTargetDimensions().Y + pos.Y - 480.0f);
+ }
+ #pragma auto_inline(on)
+ 
+-class CDrawAbilityButtons : public CDrawBase {
+-public:
+-    virtual void Draw(const CEnginePrimitivePrepareInfo& info);                                         // slot 2
+-protected:
+-    virtual long GetAssignableSpecialMoveIndexForButtonDef(const CAbilityButtonGuiDef& button_def) const;   // slot 3 0x00643FC8
+-    virtual void DrawAbilityList(const CEnginePrimitivePrepareInfo& info, float alpha);                 // slot 4 0x0064DB2B
+-    virtual void GetAbilityButtonMapping(std::vector<long>& mapping);                                   // slot 5 0x0064D593
+-    virtual void GetAbilityPositionMapping(std::vector<long>& mapping);                                 // slot 6 0x0064D5E1
+-    virtual void DrawExpressionList(const CEnginePrimitivePrepareInfo& info, float alpha);              // slot 7 0x006571B4
+-    void DrawButton(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index, long graphic,
+-                    bool special, EEngine2DLayer layer);                                               // 0x00645099
+-    void DrawEffects(long index, const C2DVector& position, const CHeroAbilityDef& ability_def);        // 0x006451DD
+-    void UpdateWeaponAbilities();                                                                       // 0x0064B1AC
+-    long                   Columns;                        // +0x28
+-    CEnginePrimitiveHandle BackgroundPrimitiveHandle;      // +0x2c
+-    CEnginePrimitiveHandle InteractBorderPrimitiveHandle;  // +0x34
+-    std::vector<CEnginePrimitiveHandle> SpecialPrimitiveHandles;   // +0x3c
+-    std::vector<CIntelligentPointer<CParticleEmitter> > Effects;   // +0x48
+-};
+ 
+ #pragma auto_inline(off)
+ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index,
+-                                     long graphic, bool special, EEngine2DLayer layer)   // 0x00645099 (landed; earlier in this source file)
++                                     long graphic, bool special, EEngine2DLayer layer)   // 0x00645099
+ {
+     CPlayerGui::PeekGuiDef();
+     std::vector<CEnginePrimitiveHandle>* handles = special ? &SpecialPrimitiveHandles : &PrimitiveHandles;
+@@ -201,14 +202,14 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
+         scaled = false;
+         alpha = -alpha;
+     }
+-    unsigned char guiAlpha = PlayerGui->GetAlpha();
+-    if (PlayerGui->IsShowSpecialAbilityButtons() && guiAlpha < 255)
++    unsigned char guiAlpha = PlayerGui.GetAlpha();
++    if (PlayerGui.IsShowSpecialAbilityButtons() && guiAlpha < 255)
+         guiAlpha = 255;
+     if (graphic > 0 && alpha > 0.0f) {
+         float buttonAlpha = alpha * (float)guiAlpha;
+         if (!scaled)
+             buttonAlpha = 160.0f;
+-        else if (PlayerGui->IsShowSpecialAbilityButtons() && guiAlpha < 255)
++        else if (PlayerGui.IsShowSpecialAbilityButtons() && guiAlpha < 255)
+             buttonAlpha = special ? 255.0f : 0.0f;
+         CEnginePrimitive2DSprite sprite(0, C2DVector(position), layer, graphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0,
+                                         0.0f, 0.0f, ScaleAlpha((unsigned char)(long)buttonAlpha), 0xff, 0xff, 0xff, 0,
+@@ -218,9 +219,93 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
+ }
+ #pragma auto_inline(on)
+ 
++void CDrawMeleeActionButtonEffects::Draw(const CEnginePrimitivePrepareInfo& info)   // 0x00646580
++{
++    if (!PlayerGui.IsShowSpecialAbilityButtons()) {
++        if ((FlashTimer >= 0 || ComboLoadingIconTimer >= 0) && FlourishEffect > 0) {
++            SetAsDrawing(true);
++            const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
++            if (FlashTimer >= 0 && Effects[0].GetPItem() == 0) {
++                C2DVector position = GFAnchorToBottomRight(def.AbilityButtonFlourishEffectPos);
++                CIntelligentPointer<CParticleEmitter> emitter(NParticleEngine::GetParticleEmitterManager().Create2DEmitter(
++                    FlourishEffect, position, ENGINE_2D_LAYER_1, true,
++                    CRightHandedSet(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(0.0f, 1.0f, 0.0f))));
++                Effects[0] = emitter;
++            }
++            if (Effects[0].GetPItem() != 0) {
++                C2DVector anchored = GFAnchorToBottomRight(def.AbilityButtonFlourishEffectPos);
++                C2DVector position = def.AbilityButtonFlourishGraphicOffset + anchored;
++                CEnginePrimitive2DSprite sprite(0, C2DVector(position), ENGINE_2D_LAYER_0, def.AbilityButtonFlourishGraphic, 0,
++                    ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(0xff), 0xff, 0xff, 0xff, 0,
++                    C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
++                info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], sprite, 0xc0);
++            }
++        }
++    } else {
++        FlourishEffect = 0;
++    }
++    if (FlourishEffect == 0)
++        ClearEffects(Effects);
++}
++// 0x0064AE80. The uncastable graphic is read at the sprite's constructor call, as in Fable.exe (0x0064B0F2).
++void CDrawAbilityButtons::DrawAbilityButton(const CEnginePrimitivePrepareInfo& info,std::vector<CDefPointer<const CHeroAbilityDef> >& ability_defs,long button_index,long ability_index,long level_offset,float alpha)
++{
++ const CThingPlayerCreature* phero=GetPlayer().PeekPControlledCreature();
++ if(IS_THING_ALIVE(phero)){
++  std::vector<long> position_mapping;
++  GetAbilityPositionMapping(position_mapping);
++  const CTCInventoryAbilities* ptc_inventory_abilities=0;
++  phero->PeekTC(&ptc_inventory_abilities);
++  if(ptc_inventory_abilities){
++   long num_abilities_to_draw=((long)ability_defs.size()+2)/Columns*Columns;
++   if(ability_index<num_abilities_to_draw&&(unsigned long)ability_index<ability_defs.size()){
++    const CPlayerGuiDef& gui_def=CPlayerGui::PeekGuiDef();
++    long handle_index=gui_def.AbilityButtons.size()+ability_index+7;
++    C2DVector button_pos=GFAnchorToBottomRight(gui_def.ABXYRingsPos);
++    // Fidelity: cache the genuine STLport iterator after anchoring; no substitute container model.
++    std::vector<CAbilityButtonGuiDef>::const_iterator button_types=gui_def.SpecialAbilityButtons.begin();
++    button_pos.X+=button_types[position_mapping[button_index]].Offset.X;
++    // Fidelity: named running sum preserves original addition sequence.
++    float button_y=button_pos.Y;
++    button_y+=button_types[position_mapping[0]].Offset.Y;
++    button_y+=level_offset*gui_def.ABXYAbilityLevelOffset.Y;
++    button_y+=gui_def.ABXYAbilityLevelInitialOffset.Y;
++    button_pos.Y=button_y;
++    CDefPointer<const CHeroAbilityDef> pdef;
++    if((unsigned long)ability_index<ability_defs.size())pdef=ability_defs[ability_index];
++    float actual_alpha=alpha;
++    long graphic=gui_def.ABXYAbilityUnavailableGraphic;
++    if(pdef.Get()){
++     graphic=pdef->IconGraphicIndex;
++     bool can_use_ability=true;
++     if(!ptc_inventory_abilities->IsAbleToUseAbility(pdef->Ability,true)){
++      if(pdef->Ability!=HERO_ABILITY_PHYSICAL_SHIELD_SPELL||!phero->HasTC(TCI_PHYSICAL_SHIELD_SPELL))can_use_ability=false;
++     }else{
++      const CTCSpecialAbilities* ptc_special_abilites;
++      if(phero->PeekTC(&ptc_special_abilites)&&!ptc_special_abilites->IsAbilityAvailable(pdef->Ability))can_use_ability=false;
++     }
++     if(!can_use_ability){
++      long unusable_handle=handle_index+20;
++      if((unsigned long)unusable_handle<PrimitiveHandles.size()){
++       EEngine2DLayer layer=ENGINE_2D_LAYER_0;
++       if(position_mapping[button_index]==1)layer=ENGINE_2D_LAYER_1;
++       CEnginePrimitive2DSprite unusable_sprite(0,C2DVector(button_pos),layer,gui_def.ABXYAbilityUncastableGraphic,0,ENGINE_PRIMITIVE_BLEND_ALPHA,ENGINE_INTERPOLATION_SET_0,0.0f,0.0f,ScaleAlpha(128),255,255,255,0,C2DVector(0,0),C2DVector(0,0));
++       info.Engine.SetPersistentPrimitive(PrimitiveHandles[unusable_handle],unusable_sprite,0x8c0);
++      }
++     }
++     if(pdef->Ability==HERO_ABILITY_PHYSICAL_SHIELD_SPELL&&phero->HasTC(TCI_PHYSICAL_SHIELD_SPELL))graphic=gui_def.ABXYAbilityShieldOffGraphic;
++    }else actual_alpha/=3.0f;
++    EEngine2DLayer layer=ENGINE_2D_LAYER_1;
++    if(position_mapping[button_index]==1)layer=ENGINE_2D_LAYER_2;
++    DrawButton(info,button_pos,actual_alpha,handle_index,graphic,false,layer);
++   }
++  }
++ }
++}
++
+ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+ {
+-    const CThingPlayerCreature* creature = PlayerManager->GetMainPlayer().PeekPControlledCreature();
++    const CThingPlayerCreature* creature = GetPlayer().PeekPControlledCreature();
+     if (!IS_THING_ALIVE(creature))
+         return;
+     SetAsDrawing(true);
+@@ -236,7 +321,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+     const C2DVector& ringsPos = def.ABXYRingsPos;
+     C2DVector pos = GFAnchorToBottomRight(ringsPos);
+     bool normal = false;
+-    if (PlayerGui->IsNormalToSpecial() || PlayerGui->IsSpecialToNormal() || !PlayerGui->IsShowSpecialAbilityButtons())
++    if (PlayerGui.IsNormalToSpecial() || PlayerGui.IsSpecialToNormal() || !PlayerGui.IsShowSpecialAbilityButtons())
+         normal = true;
+     else {
+         const CTCQuickAccessMenu* menu = 0;
+@@ -310,13 +395,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+                             || CUserProfileManager::Get().GetAssignedInputForAction((EGameAction)0x0d, false, &control)) {
+                             CWideString name;
+                             if (CGamePlayerInterface::GetActionName(control, name, false)) {
+-                                const CFontBank& font = Component->PeekCutSceneMainFont();
++                                const CFontBank& font = Component.PeekCutSceneMainFont();
+                                 C2DVector tip = def.WhiteButtonPos + def.WhiteButtonTooltipOffset;
+                                 C2DVector anchored = GFAnchorToBottomRight(tip);
+                                 C2DVector text;
+                                 GFACoordToVCoord(anchored, text);
+                                 text.X -= font.GetVStringExtents(name).X * 0.6f;
+-                                PlayerGui->Draw2DText(text, name, font, CRGBColour(0xff, 0xff, 0xff, ScaleAlpha(0xff)), 0.6f, (EEngine2DLayer)0x43, true);
++                                PlayerGui.Draw2DText(text, name, font, CRGBColour(0xff, 0xff, 0xff, ScaleAlpha(0xff)), 0.6f, (EEngine2DLayer)0x43, true);
+                             }
+                         }
+                     }
+@@ -351,13 +436,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+                             || CUserProfileManager::Get().GetAssignedInputForAction((EGameAction)0x0e, false, &control)) {
+                             CWideString name;
+                             if (CGamePlayerInterface::GetActionName(control, name, false)) {
+-                                const CFontBank& font = Component->PeekCutSceneMainFont();
++                                const CFontBank& font = Component.PeekCutSceneMainFont();
+                                 C2DVector tip = def.BlackButtonPos + def.BlackButtonTooltipOffset;
+                                 C2DVector anchored = GFAnchorToBottomRight(tip);
+                                 C2DVector text;
+                                 GFACoordToVCoord(anchored, text);
+                                 text.X -= font.GetVStringExtents(name).X * 0.6f;
+-                                PlayerGui->Draw2DText(text, name, font, CRGBColour(0xff, 0xff, 0xff, ScaleAlpha(0xff)), 0.6f, (EEngine2DLayer)0x43, true);
++                                PlayerGui.Draw2DText(text, name, font, CRGBColour(0xff, 0xff, 0xff, ScaleAlpha(0xff)), 0.6f, (EEngine2DLayer)0x43, true);
+                             }
+                         }
+                     }
+@@ -368,14 +453,14 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+     UpdateWeaponAbilities();
+     if (normal) {
+         for (unsigned long i = 0; i < def.AbilityButtons.size(); ++i) {
+-            float alpha = PlayerGui->GetButtonAlpha(i, true, !PlayerGui->IsShowSpecialAbilityButtons(), false);
++            float alpha = PlayerGui.GetButtonAlpha(i, true, !PlayerGui.IsShowSpecialAbilityButtons(), false);
+             if (ringsGraphic == 0) {
+                 CInputEvent event;
+                 if (PInputManager->IsJoystickEventInQueue((EInputEventType)0x14, def.AbilityButtons[i].ControllerButton, &event,
+-                                                          PlayerManager->GetMainPlayer().GetJoystickDeviceNumber()))
++                                                          GetPlayer().GetJoystickDeviceNumber()))
+                     ringsGraphic = def.AbilityButtons[i].ButtonGraphic;
+             }
+-            long ability = PlayerGui->GetAbilityButton(i);
++            long ability = PlayerGui.GetAbilityButton(i);
+             if (ability == def.ABXYRunGraphic) {
+                 const CTCHeroSpecialMovement* movement;
+                 if (creature->PeekTC(TCI_HERO_SPECIAL_MOVEMENT, &movement) && movement != 0 && !NCreatureMode::IsAvailableForHeroRun(*creature))
+@@ -392,9 +477,9 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+                         C2DVector tip = buttonPos + def.InteractButtonTooltipOffset;
+                         C2DVector text;
+                         GFACoordToVCoord(tip, text);
+-                        const CFontBank& font = Component->PeekCutSceneMainFont();
++                        const CFontBank& font = Component.PeekCutSceneMainFont();
+                         text.X -= font.GetVStringExtents(name).X * 0.6f;
+-                        PlayerGui->Draw2DText(text, name, font, CRGBColour(0xff, 0xff, 0xff, ScaleAlpha(0xff)), 0.6f, (EEngine2DLayer)0x49, true);
++                        PlayerGui.Draw2DText(text, name, font, CRGBColour(0xff, 0xff, 0xff, ScaleAlpha(0xff)), 0.6f, (EEngine2DLayer)0x49, true);
+                     }
+                 }
+             }
+@@ -410,14 +495,14 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+                 info.Engine.SetPersistentPrimitive(InteractBorderPrimitiveHandle, sprite, 0xc0);
+             }
+     }
+-    if ((PlayerGui->IsNormalToSpecial() || PlayerGui->IsSpecialToNormal() || PlayerGui->IsShowSpecialAbilityButtons()) && !normal) {
++    if ((PlayerGui.IsNormalToSpecial() || PlayerGui.IsSpecialToNormal() || PlayerGui.IsShowSpecialAbilityButtons()) && !normal) {
+         float specialAlpha = 0.0f;
+         for (unsigned long k = 0; k < def.SpecialAbilityButtons.size(); ++k) {
+-            specialAlpha = PlayerGui->GetButtonAlpha(k, true, PlayerGui->IsShowSpecialAbilityButtons(), false);
++            specialAlpha = PlayerGui.GetButtonAlpha(k, true, PlayerGui.IsShowSpecialAbilityButtons(), false);
+             if (ringsGraphic == 0) {
+                 CInputEvent event;
+                 if (PInputManager->IsJoystickEventInQueue((EInputEventType)0x14, def.SpecialAbilityButtons[k].ControllerButton, &event,
+-                                                          PlayerManager->GetMainPlayer().GetJoystickDeviceNumber()))
++                                                          GetPlayer().GetJoystickDeviceNumber()))
+                     ringsGraphic = def.SpecialAbilityButtons[k].ButtonGraphic;
+             }
+             const CAbilityButtonGuiDef& buttonDef = def.SpecialAbilityButtons[k];
+@@ -455,7 +540,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+             }
+         }
+         if (abilities) {
+-            if (PlayerGui->IsShowActualAbilityButtons()) {
++            if (PlayerGui.IsShowActualAbilityButtons()) {
+                 if (abilities->GetNumAssignedReceivedAbilities() > 0) {
+                     if (abilities->GetNumAssignedAbilityRows() > 1) {
+                         C2DVector switchPos = GFAnchorToBottomRight(ringsPos) + def.AbilityButtons[0].Offset;
+@@ -467,9 +552,9 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+                 DrawExpressionList(info, specialAlpha);
+         }
+     } else
+-        ClearEffects(Effects);
+-    unsigned char alpha = PlayerGui->GetAlpha();
+-    if (PlayerGui->IsShowSpecialAbilityButtons() && alpha < 255)
++        CDrawBase::ClearEffects(Effects);
++    unsigned char alpha = PlayerGui.GetAlpha();
++    if (PlayerGui.IsShowSpecialAbilityButtons() && alpha < 255)
+         alpha = 255;
+     if (ringsGraphic == 0)
+         ringsGraphic = def.ABXYButtonMiddleGraphic;
+@@ -478,13 +563,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+             ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(alpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+         info.Engine.SetPersistentPrimitive(BackgroundPrimitiveHandle, sprite, 0xc0);
+     }
+-    if (!World->IsPaused() && (PlayerGui->IsNormalToSpecial() || PlayerGui->IsSpecialToNormal())) {
+-        PlayerGui->SetAbilityButtonScale(PlayerGui->GetAbilityButtonScale() + info.Interpolate.Current.GTPredictedTimeSinceLastRenderFrame * 5.0f);
+-        if (PlayerGui->GetAbilityButtonScale() >= 1.0f) {
+-            PlayerGui->SetAbilityButtonScale(1.0f);
+-            PlayerGui->ResetNormalToSpecialState();
++    if (!World.IsPaused() && (PlayerGui.IsNormalToSpecial() || PlayerGui.IsSpecialToNormal())) {
++        PlayerGui.SetAbilityButtonScale(PlayerGui.GetAbilityButtonScale() + info.Interpolate.Current.GTPredictedTimeSinceLastRenderFrame * 5.0f);
++        if (PlayerGui.GetAbilityButtonScale() >= 1.0f) {
++            PlayerGui.SetAbilityButtonScale(1.0f);
++            PlayerGui.ResetNormalToSpecialState();
+         }
+     }
+ }
+ 
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp
+index 9e810d9..01ca69a 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp
+@@ -2,129 +2,38 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00891AD0, length 73 bytes.
+ // Callees: the script thing validated through its virtual slot 75 (+0x12c), the thing fetched through slot 11 (+0x2c), CDrawQuestInfo::AddBarHealth @ 0x0064F885 (a tail jump: the thing overwrites the script thing's argument slot). Shape: `mov [esp+4],eax ; jmp`, `xor eax,eax` on the other path, `ret 10h`.
+ // Leaf: AddQuestInfoBarHealth
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-#include "fable_compiler.h"
+-struct CDisplayEngine_Retail;
+-struct CPlayerManager_Retail;
+-struct CMainGameComponent_Retail;
+-struct CDefinitionManager_Retail;
+-class CWorld;
+-class CCharString;
+-class CScriptThing;
+-struct CDefPointer_Retail;
+-struct CTCBase_Retail;
+-struct CInterfaceMap_Retail {                 // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44: {first, last}
+-    struct SEntry { long type; CTCBase_Retail* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);   // 0x0040F020 (a second copy of the same body sits at 0x004365B0)
+-};
+-struct CThingPhysics_Retail;
+-struct CThing_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+-    virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037();
+-    virtual CThing_Retail* GetStandingOnThing();    // slot 38 (+0x98)
+-    unsigned char         _pad04[0xc];              // +0x04 .. +0x10
+-    unsigned char         m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature, 3 = a building)
+-    unsigned char         _pad11[0xf];
+-    unsigned long         m_presentBits[9];         // +0x20 std::bitset of the interface types present
+-    CInterfaceMap_Retail  m_interfaces;             // +0x44 the sorted {type, component} map
+-    unsigned char         _pad4c[0x14];
+-    CThingPhysics_Retail* m_pPhysics;               // +0x60
+-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
+-    unsigned char         _pad64[8];
+-    unsigned char         m_flags;                  // +0x6c (bit 1 = physical, bit 3 = creature)
+-    unsigned char         _pad6d[0x24];
+-    unsigned char         m_dead : 1;               // +0x91 bit 0
+-    unsigned char         m_91_1 : 7;
+-    unsigned char         m_92_0 : 8;               // +0x92
+-    unsigned char         m_93_0 : 1;               // +0x93
+-    unsigned char         m_killedByScript : 1;     //       bit 1
+-    unsigned char         m_93_2 : 6;
+-    void Kill(bool flag);                           // 0x004C9B80 (CThing::Kill)
+-    CScriptThing GetScriptThing();                  // 0x004C7E50 (CThing::GetScriptThing, by value through the hidden result pointer)
+-    void AssignHomeBuilding(CThing_Retail* building);   // 0x00512210 (landed as AssignTarget_00512210; the label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated)
+-    void SetNewBrain(CDefPointer_Retail brain);     // 0x00833010 (CThingAICreature::SetNewBrain, the counted def pointer by value)
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap_Retail* map = &m_interfaces;   // named pointer: retail advances esi to the map once
+-            CInterfaceMap_Retail::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-    unsigned long HasInterface(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }   // the masked word (a bool would narrow the test)
+-};
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// C_PGUIDEF_1: on the shared headers; the quest info is reached through CPlayerGui's singleton (PClass 0x013B8790), the row-local thing, string and GUI models are gone. Bytes unchanged.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_GETQUESTINFO
++#define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLS
++#define FABLE_RETAIL_CDRAWQUESTINFO_ADDBARHEALTH
++#include "engine/CThing.h"
++#include "engine/CThingPhysical.h"
+ #include "engine/CScriptThing.h"
+-typedef unsigned short wchar_t;                // VC7.1 without /Zc:wchar_t: the type of L""
+-struct CCharStringData_Retail { const char* m_pData; unsigned long m_length; };   // CBasicString<char>: PData, StringLength
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString(const CWideString& other);         // 0x0099B720
+-    ~CWideString();                                // 0x0099B510
+-    bool operator!=(const wchar_t* text) const;    // 0x0099B150
+-};
+-class CCharString { public:
+-    CCharStringData_Retail* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                 // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    CWideString ToWideString() const;               // 0x0099E480
+-    const char* GetString() const { return m_pData == 0 ? "" : m_pData->m_pData; }   // inline: "" @ 0x0129AAF4 without a data block (the null case falls through)
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-};
+-struct CThing_Retail;
+-struct CFontBank_Retail;
+-class CRGBColour;
+-struct CSubtitleRenderer_Retail {               // embedded at CGameUI+0x18 (`add ecx,18h`)
+-    void SetText(CFontBank_Retail* font, const CCharString& text, unsigned long colour, float time, bool a, bool b);   // 0x00492ED1
+-    void SetText(CFontBank_Retail* font, const CCharString& text, const CCharString& name, const CCharString& a, const CCharString& b, unsigned long colour, float time, bool c, bool d);   // 0x00492FB4
+-};
+-struct CMiniMapDisplay_Retail {
+-    void AddMarker(CThing_Retail* thing, long id);         // 0x0082A890 (CMiniMapDisplay::AddMarker)
+-    void SetMarkerGraphic(CThing_Retail* thing, long id);  // 0x0082A340 (CMiniMapDisplay::SetMarkerGraphic)
+-    void RemoveMarker(CThing_Retail* thing);               // 0x0082A380 (the label is propagated)
+-};
+-struct CDrawQuestInfo_Retail {
+-    long AddBarHealth(CThing_Retail* thing, const CRGBColour& colour, const CCharString& name, float value);   // 0x0064F885 (CDrawQuestInfo::AddBarHealth)
+-};
+-struct CGameUI_Retail {                          // the game UI singleton behind the pointer at 0x013B8790
+-    unsigned char            _pad00[0x18];
+-    CSubtitleRenderer_Retail m_subtitles;        // +0x18
+-    unsigned char            _pad19[0x1af];
+-    CDrawQuestInfo_Retail*   m_pQuestInfo;       // +0x1c8
+-    CDrawQuestInfo_Retail* GetQuestInfo() { return m_pQuestInfo; }
+-    CMiniMapDisplay_Retail* GetMiniMapDisplay(); // 0x00437CE0 (+0x160 -> +0x28; the label "CVertexBufferWin32::DoSizeof" is propagated)
+-    void ShowGuildMasterMessage(const CCharString& text, long id, bool flag);   // 0x00437800 (the label is propagated)
+-    void ShowOnScreenMessage(const CWideString& text, long a, long b, long c);   // 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay)
+-};
+-extern CGameUI_Retail* g_pGameUI_013b8790;      // 0x013B8790
+-struct CMainGameComponent_Retail {
+-    unsigned char    _pad[0x1614c];
+-    CFontBank_Retail* m_pFontBank;               // +0x1614c
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++#include "engine/CPlayerGui.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
+ 
+ long CGameScriptInterface::AddQuestInfoBarHealth(const CScriptThing& thing, const CRGBColour& colour, const CCharString& name, float value) const
+ {
+     if (thing.IsAlive()) {
+-        CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+-        if (t && !t->m_dead && (t->m_flags & 2))
+-            return g_pGameUI_013b8790->GetQuestInfo()->AddBarHealth(t, colour, name, value);
++        CThing* tracked = thing.GetPThing();
++        if (tracked && !tracked->IsDead() && (tracked->GetTypeFlags() & 2))
++            return CPlayerGui::Get().GetQuestInfo().AddBarHealth(*static_cast<CThingPhysical*>(tracked), colour, name, value);
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
+index e1c8f92..9802b51 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
+@@ -1,8 +1,8 @@
+-// CGameScriptInterface::MiniMapSetMarkerGraphic(const CScriptThing& thing, const CCharString& symbol) const -- when the script thing is valid and the symbol has a positive id (0x006E77F0), set the mini-map marker graphic of its thing to that id (CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340 on the game UI's display @ 0x00437CE0)
++// CGameScriptInterface::MiniMapSetMarkerGraphic(const CScriptThing& thing, const CCharString& symbol) const -- when the script thing is valid and the symbol has a positive id (0x006E77F0), set the mini-map marker graphic of its thing to that id (CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340 on the player GUI's mini-map, 0x00437CE0)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00891FA0, length 70 bytes.
+-// Callees: the script thing validated through its virtual slot 75 (+0x12c), the thing fetched through slot 11 (+0x2c), the symbol id lookup @ 0x006E77F0 (labelled LTextSystem::GetIDFromSymbol; `this` unused), CGameUI::GetMiniMapDisplay @ 0x00437CE0 (label propagated) on the singleton @ 0x013B8790, CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340. Shape: the script thing in esi, the interface in edi reused for the id (`jle` on it), the thing fetched into a local before the id is pushed, `ret 8`.
++// Callees: the script thing validated through its virtual slot 75 (+0x12c), the thing fetched through slot 11 (+0x2c), the symbol id lookup @ 0x006E77F0 (labelled LTextSystem::GetIDFromSymbol; `this` unused), CPlayerGui::GetMiniMap @ 0x00437CE0 on the singleton @ 0x013B8790, CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340. Shape: the script thing in esi, the interface in edi reused for the id (`jle` on it), the thing fetched into a local before the id is pushed, `ret 8`.
+ // Leaf: ?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// C_PGUIDEF_1: on the shared headers; CPlayerGui is reached through its singleton (PClass 0x013B8790), the row-local thing, mini-map and GUI models are gone. Bytes unchanged.
+ #define FABLE_RETAIL_CPLAYERGUI_HPORT_00437CE0
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -17,110 +17,14 @@
+ #define FABLE_RETAIL_CTEXTURE
+ #define FABLE_RETAIL_SCOPED_PTR
+ #define FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26
++#define FABLE_RETAIL_CMINIMAPDISPLAY
++#define FABLE_RETAIL_CMINIMAPDISPLAY_SETMARKERGRAPHIC
++#define FABLE_RETAIL_NSCRIPT
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CPlayerGui.h"
+-#include "fable_compiler.h"
+-struct CDisplayEngine_Retail;
+-struct CPlayerManager_Retail;
+-struct CMainGameComponent_Retail;
+-struct CDefinitionManager_Retail;
+-class CWorld;
+-class CCharString;
+-class CScriptThing;
+-struct CDefPointer_Retail;
+-struct CTCBase_Retail;
+-struct CInterfaceMap_Retail {                 // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44: {first, last}
+-    struct SEntry { long type; CTCBase_Retail* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);   // 0x0040F020 (a second copy of the same body sits at 0x004365B0)
+-};
+-struct CThingPhysics_Retail;
+-struct CThing_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+-    virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037();
+-    virtual CThing_Retail* GetStandingOnThing();    // slot 38 (+0x98)
+-    unsigned char         _pad04[0xc];              // +0x04 .. +0x10
+-    unsigned char         m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature, 3 = a building)
+-    unsigned char         _pad11[0xf];
+-    unsigned long         m_presentBits[9];         // +0x20 std::bitset of the interface types present
+-    CInterfaceMap_Retail  m_interfaces;             // +0x44 the sorted {type, component} map
+-    unsigned char         _pad4c[0x14];
+-    CThingPhysics_Retail* m_pPhysics;               // +0x60
+-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
+-    unsigned char         _pad64[8];
+-    unsigned char         m_flags;                  // +0x6c (bit 1 = physical, bit 3 = creature)
+-    unsigned char         _pad6d[0x24];
+-    unsigned char         m_dead : 1;               // +0x91 bit 0
+-    unsigned char         m_91_1 : 7;
+-    unsigned char         m_92_0 : 8;               // +0x92
+-    unsigned char         m_93_0 : 1;               // +0x93
+-    unsigned char         m_killedByScript : 1;     //       bit 1
+-    unsigned char         m_93_2 : 6;
+-    void Kill(bool flag);                           // 0x004C9B80 (CThing::Kill)
+-    CScriptThing GetScriptThing();                  // 0x004C7E50 (CThing::GetScriptThing, by value through the hidden result pointer)
+-    void AssignHomeBuilding(CThing_Retail* building);   // 0x00512210 (landed as AssignTarget_00512210; the label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated)
+-    void SetNewBrain(CDefPointer_Retail brain);     // 0x00833010 (CThingAICreature::SetNewBrain, the counted def pointer by value)
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap_Retail* map = &m_interfaces;   // named pointer: retail advances esi to the map once
+-            CInterfaceMap_Retail::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-    unsigned long HasInterface(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }   // the masked word (a bool would narrow the test)
+-};
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
++#include "engine/CMiniMapDisplay.h"
+ #include "engine/CScriptThing.h"
+-typedef unsigned short wchar_t;                // VC7.1 without /Zc:wchar_t: the type of L""
+-struct CCharStringData_Retail { const char* m_pData; unsigned long m_length; };   // CBasicString<char>: PData, StringLength
+-
+-
+-struct CThing_Retail;
+-struct CFontBank_Retail;
+-class CRGBColour;
+-struct CSubtitleRenderer_Retail {               // embedded at CGameUI+0x18 (`add ecx,18h`)
+-    void SetText(CFontBank_Retail* font, const CCharString& text, unsigned long colour, float time, bool a, bool b);   // 0x00492ED1
+-    void SetText(CFontBank_Retail* font, const CCharString& text, const CCharString& name, const CCharString& a, const CCharString& b, unsigned long colour, float time, bool c, bool d);   // 0x00492FB4
+-};
+-struct CMiniMapDisplay_Retail {
+-    void AddMarker(CThing_Retail* thing, long id);         // 0x0082A890 (CMiniMapDisplay::AddMarker)
+-    void SetMarkerGraphic(CThing_Retail* thing, long id);  // 0x0082A340 (CMiniMapDisplay::SetMarkerGraphic)
+-    void RemoveMarker(CThing_Retail* thing);               // 0x0082A380 (the label is propagated)
+-};
+-struct CDrawQuestInfo_Retail {
+-    long AddBarHealth(CThing_Retail* thing, const CRGBColour& colour, const CCharString& name, float value);   // 0x0064F885 (CDrawQuestInfo::AddBarHealth)
+-};
+-struct CGameUI_Retail {                          // the game UI singleton behind the pointer at 0x013B8790
+-    unsigned char            _pad00[0x18];
+-    CSubtitleRenderer_Retail m_subtitles;        // +0x18
+-    unsigned char            _pad19[0x1af];
+-    CDrawQuestInfo_Retail*   m_pQuestInfo;       // +0x1c8
+-    CDrawQuestInfo_Retail* GetQuestInfo() { return m_pQuestInfo; }
+-    CMiniMapDisplay_Retail* GetMiniMapDisplay(); // 0x00437CE0 (+0x160 -> +0x28; the label "CVertexBufferWin32::DoSizeof" is propagated)
+-    void ShowGuildMasterMessage(const CCharString& text, long id, bool flag);   // 0x00437800 (the label is propagated)
+-    void ShowOnScreenMessage(const CWideString& text, long a, long b, long c);   // 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay)
+-};
+-extern CGameUI_Retail* g_pGameUI_013b8790;      // 0x013B8790
+-struct CMainGameComponent_Retail {
+-    unsigned char    _pad[0x1614c];
+-    CFontBank_Retail* m_pFontBank;               // +0x1614c
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+ void CGameScriptInterface::MiniMapSetMarkerGraphic(const CScriptThing& thing, const CCharString& symbol) const
+@@ -128,8 +32,8 @@ void CGameScriptInterface::MiniMapSetMarkerGraphic(const CScriptThing& thing, co
+     if (thing.IsAlive()) {
+         long id = GetScriptSpriteBySymbol(symbol);
+         if (id > 0) {
+-            CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+-            reinterpret_cast<CMiniMapDisplay_Retail*>(&reinterpret_cast<CPlayerGui*>(g_pGameUI_013b8790)->CPlayerGui::GetMiniMap())->SetMarkerGraphic(t, id);
++            CThing* marked = thing.GetPThing();
++            CPlayerGui::Get().GetMiniMap().SetMarkerGraphic(*marked, id);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
+index 8c022f1..11f6970 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
+@@ -32,10 +32,13 @@ public:
+ };
+ struct BoastMethods:CTCBoastUI{}; //0056A930
+ FABLE_FORCEINLINE BoastMethods* GetBoast(CThingNative* hero){BoastMethods* result;if(hero->UsingComponents[7]&0x100){ComponentMap* map=&hero->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)232);ComponentEntry* end=map->Finish;result=static_cast<BoastMethods*>(((void*)(it==end||it->first>232?end:it)->second));}return result;}
+-struct MovieTransitionState{unsigned char Prefix[0xf4];bool Busy;};extern MovieTransitionState* g_MovieTransitionState; //013B8790
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CSUBTITLERENDERER
++#define FABLE_RETAIL_CSUBTITLERENDERER_ISGAMEPAUSEDFLAGSET
++#include "engine/CPlayerGui.h"   // the singleton's PClass 0x013B8790; SubtitleRenderer +0x18, PausedGame +0xDC: +0xF4
+ extern long g_MovieCameraID; //01380C34
+ extern long g_MovieState; //013BAD00
+-// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb
++// The output handle is the shared engine/CScriptGameResourceObjectMovieBase.h class; 0x008AB970 is its SetImplementation (FableWin.pdb and Ego_d.pdb
+ // ?SetImplementation@CScriptGameResourceObjectMovieBase@@QAEXPAV1@@Z; PImp.Reset body, twin of the ScriptedThingBase one 0x008AB960).
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+@@ -51,6 +54,6 @@ FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectMovie)==24);
+ void CGameScriptInterfaceMethods::StartMovieSequence(const CCharString& name,CScriptGameResourceObjectMovieBase& output){
+  CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)&&(hero->UsingComponents[7]&0x100)){
+  GetBoast(hero)->AllowUIToOpen(false);}
+- while(InMovieSequence)NewScriptFrame();while(g_MovieTransitionState->Busy)NewScriptFrame();
++ while(InMovieSequence)NewScriptFrame();while(CPlayerGui::Get().GetSubtitleRenderer().IsGamePausedFlagSet())NewScriptFrame();
+  InMovieSequence=true;StartLetterBox(0.0f,0.5f,1.7777778f);CancelAbilitiesForCutscene();output.SetImplementation(new CScriptGameResourceObjectMovie(*this,true));g_MovieCameraID=-1;g_MovieState=0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp
+index 3c2cd8e..bc3944f 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp
+@@ -1,18 +1,5 @@
+-// dynamic initializer for CStatic_01228b70 g_CStatic_01228b70_01228b70 @ 0x01228B70 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A360, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1228b70 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01228b70
+-// living at 0x01228B70: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01228B70 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 6 bodies of this shape.
+-struct CStatic_01228b70 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01228b70();                // 0x00000000, reached through the atexit thunk
+-};
+-
+-CStatic_01228b70 g_CStatic_01228b70_01228b70;
+\ No newline at end of file
++// `dynamic initializer for 'CPlayerGui::PGuiDef'' -- the static pointer has nothing to construct at run time; registers its exit destructor with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A360, 12 bytes: `push 0x01228B70 ; call _atexit ; pop ecx ; ret`.
++// Name: Ego_r.pdb player_gui.obj and FableWin.pdb have `dynamic initializer for 'CPlayerGui::PGuiDef''; the exit destructor 0x01228B70 releases the pointer at 0x013B878C, which every method of CPlayerGui loads.
++#include "../src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp"
+diff --git a/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp b/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
+index 221245c..7279fe8 100644
+--- a/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
++++ b/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
+@@ -18,32 +18,30 @@
+ //   (31 bytes: `dec [ecx+4] ; jne`), the count in a non-polymorphic base at +4 with an inline RemoveReference(), and a
+ //   `vo-latile long` count probe (load/dec/store, but the static still re-loaded). Retail's unfolded register decrement
+ //   with an explicit `test` is the vo-latile signature; vo-latile cannot land, so the row is parked.
+-class CDefPointeeBase { public:                               // counted def object: vptr, reference count at +4
+-    virtual void v00();
+-    virtual void Destroy();                            // slot 1 (+4)
+-    long m_refCount;                                   // +0x04
+-};
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-class CPlayerGuiDef : public CDefPointeeBase { public: };            // the "PLAYER_GUI_PC" definition
+-
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    ~CDefPointer()
+-    {
+-        if (Object) {
+-            T* object = Object;
+-            const long& count = Object->m_refCount;
+-            --Object->m_refCount;
+-            if (count == 0)
+-                object->Destroy();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-class CPlayerGui {
+-public:
+-    static CDefPointer<CPlayerGuiDef> PGuiDef;         // 0x013B878C
+-};
+-
+-CDefPointer<CPlayerGuiDef> CPlayerGui::PGuiDef;
+\ No newline at end of file
++CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;   // 0x013B878C
+diff --git a/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp b/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
+index 8eb9b94..819b566 100644
+--- a/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
+@@ -190,7 +190,9 @@ double VIRTUAL_SCREEN_HEIGHT = 480.0;
+ const float DELTA_NOTIONAL_ZERO = 0.0001f;
+ static double g_comp[0x80 / 8];
+ CMainGameComponent* CMainGameComponent::PMainGameComponent = reinterpret_cast<CMainGameComponent*>(g_comp);
+-CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
++static void* g_guidef_slot;                             // PGuiDef is private: its own initializer hands its address to the test
++static CDefPointer<const CPlayerGuiDef> TakeSlot(void* slot) { g_guidef_slot = slot; return CDefPointer<const CPlayerGuiDef>(); }
++CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef = TakeSlot(&PGuiDef);
+ CCharString::CCharString(const char*, long) { }
+ CCharString::~CCharString() { }
+ template<> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const { L("GetDef"); return true; }
+@@ -320,7 +322,7 @@ int main()
+     unsigned char amb[4] = { 255, 0, 0, 51 }, dif[4] = { 0, 255, 0, 255 }, bkl[4] = { 0, 0, 255, 255 };   // B,G,R,A
+     memcpy((char*)g_def + 0x48, amb, 4); memcpy((char*)g_def + 0x4c, dif, 4); memcpy((char*)g_def + 0x50, bkl, 4);
+     float vec[3] = { 1.0f, 2.0f, 3.0f }; memcpy((char*)g_def + 0x54, vec, 12);
+-    { void* d = g_def; memcpy(&CPlayerGui::PGuiDef, &d, 4); }
++    { void* d = g_def; memcpy(g_guidef_slot, &d, 4); }
+     SET(g_upm, 0x1c, 1.25f); SET(g_upm, 0x20, 0.5f); SET(g_upm, 0xdc, 2.0f); SET(g_upm, 0xe0, 0.25f);
+     SetDrawing(0x140, true);   // health keeps drawing (not in Illustrators)
+     SetDrawing(0x1d8, false); SetDrawing(0x220, false);
+diff --git a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+index 72980ab..df09668 100644
+--- a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+@@ -8,7 +8,7 @@ class CCharString { public: const char* Text; CCharString(const char* text, long
+ template <class T> class CDefPointer { public: T* PDef; };
+ class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
+ class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };
+-class CPlayerGui { public: static CDefPointer<const CPlayerGuiDef> PGuiDef; static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
++class CPlayerGui { friend class CDefinitionManager; static CDefPointer<const CPlayerGuiDef> PGuiDef; public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+ CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
+ static CPlayerGuiDef g_def; static CGameDefinitionManager g_manager;
+ static const char* g_s = 0; static long g_n = 0; static int g_ctor = 0, g_dtor = 0, g_get = 0, g_load = 0; static const CCharString* g_name = 0;
+@@ -20,6 +20,9 @@ template <> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString& na
+     ++g_load; if (&name != g_name || out != &CPlayerGui::PGuiDef || g_dtor != 0) g_load += 100;
+     out->PDef = &g_def; return true;
+ }
++// The row's file also holds 0x00438770, which calls this one; it is not reached from here.
++class CWideString { public: long GetLength() const; };
++long CWideString::GetLength() const { return 0; }
+ int main()
+ {
+     const CPlayerGuiDef& d = CPlayerGui::PeekGuiDef();
+diff --git a/rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp b/rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+index f57bab0..6577126 100644
+--- a/rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
++++ b/rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+@@ -187,12 +187,11 @@ void NPlayerGui::CDrawAbilityButtons::DrawAbilityButton(const CEnginePrimitivePr
+       if(phero->PeekTC(&ptc_special_abilites)&&!ptc_special_abilites->IsAbilityAvailable(pdef->Ability))can_use_ability=false;
+      }
+      if(!can_use_ability){
+-      long unusable_graphic=gui_def.ABXYAbilityUncastableGraphic;
+       long unusable_handle=handle_index+20;
+       if((unsigned long)unusable_handle<PrimitiveHandles.size()){
+        EEngine2DLayer layer=ENGINE_2D_LAYER_0;
+        if(position_mapping[button_index]==1)layer=ENGINE_2D_LAYER_1;
+-       CEnginePrimitive2DSprite unusable_sprite(0,GFToScreen(button_pos),layer,unusable_graphic,0,ENGINE_PRIMITIVE_BLEND_ALPHA,ENGINE_INTERPOLATION_SET_0,0.0f,0.0f,ScaleAlpha(128),255,255,255,0,C2DVector(0,0),C2DVector(0,0));
++       CEnginePrimitive2DSprite unusable_sprite(0,GFToScreen(button_pos),layer,gui_def.ABXYAbilityUncastableGraphic,0,ENGINE_PRIMITIVE_BLEND_ALPHA,ENGINE_INTERPOLATION_SET_0,0.0f,0.0f,ScaleAlpha(128),255,255,255,0,C2DVector(0,0),C2DVector(0,0));
+        info.Engine.SetPersistentPrimitive(PrimitiveHandles[unusable_handle],unusable_sprite,0x8c0);
+       }
+      }

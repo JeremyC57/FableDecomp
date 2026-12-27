@@ -36,6 +36,7 @@ if [ "$3" = build ]; then
   for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; [ ! -f $R/anon.txt ] || python3 $L/tools/anonfix.py $R/anon.txt $R/b_pairs.tsv;   # A, 2026-12-25: table lines carry the hash of Fable.exe's RTTI
   [ ! -f $R/PAIRS_ADD.tsv ] || { cat $R/PAIRS_ADD.tsv >> $R/b_pairs.tsv; echo "PAIRS_ADD $K $(grep -c . $R/PAIRS_ADD.tsv) lines"; }   # 2026-12-27: a used copy whose name moves to another home in this kit: identity line (row, name, name, new home), form of the landed C_DSHOWTAB_1 (0x00CAFCE0)
   python3 $T/basepair.py $R | cut -c1-200; [ ${PIPESTATUS[0]} = 0 ] || { echo "GO STOP basepair"; exit 1; }   # a variable and a member of it under one name: only the line of the variable
+  python3 $T/oldpre.py $K > $R/oldpre.txt 2>&1 || { echo "GO STOP oldpre: a table line that the builder keeps without a word (texts in oldpre_*.tsv, for extra/$K)"; tail -3 $R/oldpre.txt | cut -c1-300; exit 1; }; tail -1 $R/oldpre.txt   # main, 2026-12-27, C_STATICS_2 AgentLists
   cp $R/patch.final $R/b.patch
   [ ! -f $R/anon.txt ] || grep -q " " $R/anon.txt || python3 $L/tools/anonleaf.py $R/b.patch $(cat $R/anon.txt)
   bash $T/textcens.sh $K fill

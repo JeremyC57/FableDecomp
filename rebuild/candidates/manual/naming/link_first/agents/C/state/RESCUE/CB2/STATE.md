@@ -619,3 +619,12 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 13:10:43 _PGUIDEF_1: local class -> shared header NPlayerGui_CDrawMeleeActionButtonEffects.h with switch _DRAW; all checks again (all.sh); header claim to ask
 13:11:58 _STATICS_2 sha 382a87d021bd to main; waits for accepted (two gates: wt_cb2_g gate.sh, wt_cb2 wgate_w.sh)
 13:14:02 main: 382a87d021 ACCEPTED + add delete line ?AgentLists...@@2V?$list 013d2834 witness 00a47d80 to TABLE_CHANGES (find why skipped; check resting kits); then 2 gates; PGUIDEF header claimed
+13:16:56 _STATICS_2: delete line + RESIDUAL_OK line + move 013d2834 ->agree_pdb in kit and extra/; cause: residual_ok counts unstaged kit rows as outside; new tools/oldline.py KIT; pre6only running, then gate.sh, then wgate_w.sh
+13:18:02 tools/oldpre.py in go.sh; PGUIDEF 85/85 again, header comparison 712 rows 0 outside; build queued
+13:22:23 pre6 stop: my move line was wrong (agree_pdb); tracker agree_std, since the PDB lists hold the name cut off, as 013bb664; corrected, pre6only again
+13:29:06 _STATICS_2 PRE6 OK 13:28:29 with the delete line; gate 1 (wt_cb2_g) started
+13:29:25 gate 1 STATICS_2 runs; PGUIDEF go.sh stop: 005ec0f0 (outside) calls 00437ff0 as OpenGameUI, as at HEAD -> asked main (claim or README+prekit.ok 1); PSCTAB go.sh without build started
+13:32:50 main: two extra lines of _STATICS_2 fine, run BOTH gates. PGUIDEF: take 0x005EC0F0 in (86 rows, claimed): lines 144/211 -> ClearTargetingHighlight, delete binding ?OpenGameUI..00437ff0 (witness 005ec0f0), read the call in Fable.exe, shared CPlayerGui.h if bytes stay, else keep the local class and say so; correct text/test
+ then after PGUIDEF's build: diff + test for respell_batch.py residual_ok in my folder (agents/C/tools style; do not change the tool); oldpre-like list over my landed kits (old names bound that no object uses)
+13:34:44 main (later message wins): 005ec0f0 SMALL form: only lines 144/211 + binding line; local CPlayerGui + singleton stay, README open work; no prekit.ok. PSCTAB may be built FIRST if no file/header/table line in common with PGUIDEF (comm). max two builds, two gates
+13:36:43 PGUIDEF: 005ec0f0 in (86 rows), EQUAL on shared CPlayerGui.h with switch _SETFORCEALLOWSUBTITLE; test in et/; rd.py item; next: DBTRY/all.sh with 86, then queue GO
