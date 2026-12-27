@@ -5874,3 +5874,4 @@ date	account	item	kind	status	note
 2026-12-26	C	008fecec,0090010e	naming	claimed	C_AISTATE_3 (builder CB2): landed thin rows whose included file changes; no text of their own changes
 2026-12-26	C	008fd2ca,008fd769,008fdf0f,008feb97,008febc5,008ff36f,00900776,009007ab,0090080f,00900873,009026cb	naming	claimed	C_AISTATE_1 (builder CB2): landed thin rows whose included file changes; no text of their own changes
 2026-12-26	C	00900a2e,00900a51,00902885,00903079,009032e0	naming	claimed	C_AISTATE_2 (builder CB2): landed thin rows whose included file changes; no text of their own changes
+2026-12-27	C	rebuild/include/libpk/CItem.h	naming	claimed	C_BANK_CLASS_1 (281 rows): two add-only switches in CItemDispatcher; taken from ED1, whose claim line of 2026-12-23 is old; C_PKTABLES_5 changed the header before and has landed
