@@ -1,0 +1,2 @@
+# kithomes.sh KIT : copies whose home only a Leaf line names (CB1, 2026-12-27); after copychk.sh. Output r/KIT/homes.txt, last line KITHOMES
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e_g.sh; cd $S/wt_cb2_g; export S L W=$S/wt_cb2_g FABLE_ROOT=$S/wt_cb2_g FABLE_EXE; nice -n 8 python3 $L/tools/homes/kithomes.py $1 > $L/r/$1/homes.txt 2>&1; tail -1 $L/r/$1/homes.txt | cut -c1-300

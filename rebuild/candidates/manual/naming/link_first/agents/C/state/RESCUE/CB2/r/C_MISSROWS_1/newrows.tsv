@@ -1,0 +1,12 @@
+00a4c1d0	8	00/a4/C3DAnimation2_SetAllocationCapacity_00a4c1d0	00a4c1c0	C3DAnimation2	SetAllocationCapacity	?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z
+00a4c1e0	8	00/a4/C3DAnimation2_GetAllocationSize_00a4c1e0	00a4c1c0	C3DAnimation2	GetAllocationSize	?GetAllocationSize@C3DAnimation2@@QBEKXZ
+00a5c6b0	40	00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6b0	00a5c570	CSimpleMemoryPool::CMemoryBlock	CMemoryBlock	??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z
+00a5c700	30	00/a5/CSimpleMemoryPool_Free_00a5c700	00a5c570	CSimpleMemoryPool	Free	?Free@CSimpleMemoryPool@@QAEXPAX@Z
+0067f590	9	00/67/NHitLocationsCPhysicalPrimitiveBase_CPhysicalPrimitiveBase_0067f590	0067f790	NHitLocations::CPhysicalPrimitiveBase	CPhysicalPrimitiveBase	??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ
+0067f5a0	9	00/67/NHitLocationsCPhysicalPrimitiveMesh_CPhysicalPrimitiveMesh_0067f5a0	0067f790	NHitLocations::CPhysicalPrimitiveMesh	CPhysicalPrimitiveMesh	??0CPhysicalPrimitiveMesh@NHitLocations@@QAE@XZ
+0067f6d0	16	00/67/NHitLocationsCPhysicalPrimitiveSphere_CPhysicalPrimitiveSphere_0067f6d0	0067fdb0	NHitLocations::CPhysicalPrimitiveSphere	CPhysicalPrimitiveSphere	??0CPhysicalPrimitiveSphere@NHitLocations@@QAE@XZ
+0067f730	16	00/67/NHitLocationsCPhysicalPrimitiveCylinder_CPhysicalPrimitiveCylinder_0067f730	0067fdd0	NHitLocations::CPhysicalPrimitiveCylinder	CPhysicalPrimitiveCylinder	??0CPhysicalPrimitiveCylinder@NHitLocations@@QAE@XZ
+00761b90	59	00/76/NShapeCSubdivisionTriangle_CSubdivisionTriangle_00761b90	00761bd0	NShape::CSubdivisionTriangle	CSubdivisionTriangle	??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+00af1d70	20	00/af/std_copyptrs_00af1d70		std	__copy_ptrs	??$__copy_ptrs@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z
+00af1e50	57	00/af/stdvectorCParticleEmitterInfo_erase_00af1e50	00af15b0	std::vector<NParticleEngine::CParticleEmitterInfo>	erase	?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z
+00af1fd0	49	00/af/stdvectorCParticleEmitterInfo_clear_00af1fd0	00af15b0	std::vector<NParticleEngine::CParticleEmitterInfo>	clear	?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ

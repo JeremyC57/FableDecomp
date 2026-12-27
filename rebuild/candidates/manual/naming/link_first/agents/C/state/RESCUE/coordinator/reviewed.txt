@@ -283,3 +283,6 @@ C_TREEBASE_1 cd96281cab6033c6f72841797bf9881c3549a643 accepted (SHIP_UNUSED_OK=1
 C_SUMMONER_1 fd70a64e50353f4a75a12ec08bfcf68e5a2ca2f2 accepted
 C_ACTTAB_3 cc5f4c306ef0b20fee35f97ad19078821d03d96a accepted (FORCE_NEWDIFF_READ: 2 unused tree ctor copies of 00693c70 read)
 C_HEROSOULS_1 fd70a64e50353f4a75a12ec08bfcf68e5a2ca2f2 accepted (read as C_SUMMONER_1; only the kit name changed)
+C_OPINIONMASK_1 bde01dde0ab86852b2bd7ffc3e40aa31fc4644f8 accepted
+C_ANIMENTRY_1 23d46d54b113a67dbd655dd40a9878327ba711a5 accepted
+C_NEWROWS_1 36a6fe582b0b1ce16b548243942e50dc22103e30 accepted

@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/engine/C3DAnimation2.h b/rebuild/include/engine/C3DAnimation2.h
+index cca990c..f6c8cf4 100644
+--- a/rebuild/include/engine/C3DAnimation2.h
++++ b/rebuild/include/engine/C3DAnimation2.h
+@@ -41,6 +41,11 @@ virtual ~C3DAnimation2();
+ // 031411AA. Retail 00A25B20 calls the original implementation at 00A4C1C0.
+ unsigned long Sizeof() const;
+ #endif
++#ifdef FABLE_RETAIL_C3DANIMATION2_ALLOCATION
++// Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z 0x00A4C1D0, ?GetAllocationSize@C3DAnimation2@@QBEKXZ 0x00A4C1E0.
++void SetAllocationCapacity(unsigned long capacity);
++unsigned long GetAllocationSize() const;
++#endif
+ #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+ // Retail opt-in (Codex pass19): original Ego_r/FableWin types and donor calls; native animation rows 00a24d70/00a26ad0. See NAMING_EVIDENCE.md.
+ void SetMemoryPool(CMovableResourceMemoryPool*);

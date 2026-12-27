@@ -1116,3 +1116,8 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 23:13 GSITAB build failed: GetTC<CTCBase> copy (112 v 73, 005943a2) in 008a0260 008a03f0 008abba0 is new; plan DIFFCOPY_OK 3 lines via k/C_GSITAB_1/harm (--harmless); t/homes.py new check
 23:17 om = 8 rows (0045dd00/dd05 out: size_stretch, later/); mkkit done on d5c8d19b2c; pretrial+hdrpre then b3
 23:20 OPINIONMASK build started (b3); homes.py in testsfirst; o7 uses GETTCOFLEAFTYPE_HASTC opt-in in CThing.h
+23:22 OPINIONMASK build 2 with model.tsv (3 rows)
+23:29 OPINIONMASK built, checked, sha sent; wait for yes to gate
+23:31 gate C_OPINIONMASK_1 started; GSITAB trial runs; NEW small kit C_LEAFTYPE_1 after C_TALKBASE_1: 004ac030 00518dc0 005fe840 0064dd9a 0068dd00 007032f0 00802e00 0082afa0 take GETTCOFLEAFTYPE_HASTC (all EQUAL, drafts cb1tmp/lt); 004a3740 stays (8908 v 8948)
+23:33 removed my old trial tree v12/kt/T_TABLES (14:29, rebuild with ktree.sh T_TABLES)
+23:37 OPINIONMASK GATES_PASS

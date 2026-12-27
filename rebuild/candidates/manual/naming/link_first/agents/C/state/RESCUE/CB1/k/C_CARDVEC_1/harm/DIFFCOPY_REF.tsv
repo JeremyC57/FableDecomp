@@ -1,0 +1,2 @@
+home	row	symbol	reason
+007d79c0	004fa277	??4CCardDef@@QAEAAV0@ABV0@@Z	the home is compiled for speed and expands the assignment of CParentDefClassBase, the copy calls it; nothing in the object refers to the copy. Cures tried: README

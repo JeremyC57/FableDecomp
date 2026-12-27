@@ -1,0 +1,1 @@
+- Cures tried for 0x004FA277 0x007D79C0: with the class header included before `optimize("s")`, the row equals Fable.exe, but the copy of ??_GCCardDef 0x004EC0D4 differs then, and the class table holds that one.

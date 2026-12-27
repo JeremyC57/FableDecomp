@@ -1,0 +1,2 @@
+Copies that nothing in the row's object refers to (owner's decision of 2026-12-23), one line per row and function. Program and output: logs/control (emu_valid.py, emu.txt).
+- home 0x007D79C0 ??4CCardDef@@QAEAAV0@ABV0@@Z (63 bytes, link_order.txt line 21694); copy in 0x004FA277 (33 bytes, line 21697). Same behaviour: 56 runs, blocks run in home and copy 1/1 1/1, mistakes found 6 / 6. Copy sha1 da79a33bad610db510d58305da88d5068d78fabe.
