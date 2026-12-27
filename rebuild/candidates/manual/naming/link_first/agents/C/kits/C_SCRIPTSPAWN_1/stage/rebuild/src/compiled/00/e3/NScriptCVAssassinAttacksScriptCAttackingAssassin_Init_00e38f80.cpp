@@ -1,0 +1,58 @@
+// NScript::CV_AssassinAttacksScript::CAttackingAssassin::Init() -- assassin-attack setup: clear Screamed, attach the thing to the V_AssassinAttacks script, make it a scripted-assassin opinion source, persistent, cutscene behaviour 1, then spawn the parent's WatchForAssassinDead watcher on it
+// Inline-budget: #pragma inline_depth(0) around the constructor of CSpawnedFunc1 only -- Fable.exe calls the copy 0x004ABE90 and the destructor 0x004AA840 of CScriptThing inside that constructor, which it expands here, and expands the same copy at the call; the natural form and the row flags (/d2inlS1-40 and /d2inlT14-200, every value tried on 0x00D16BB0) do not give the function. Revisit: inline-depth (docs/pipeline/INLINE_DEPTH_REVISIT.md)
+// Leaf: ?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00E38F80, length 384 bytes (plain `ret`; vtable slot 2 = Init of the entity
+//          script contract). Same TU family and model as the landed CAT_Phase3Archer::Init @ 0x00D169E0.
+// Callees: the game interface's slots 465 EntityAttachToScript, 622 EntitySetAsOpinionSource, 477 SetThingPersistent, 512 EntitySetCutsceneBehaviour (cgsi_slots_aligned.tsv), CCharString(const char*, long) @ 0x0099EBF0 /
+//          operator+ @ 0x0099F570 / ~CCharString @ 0x0099EAE0, operator new @ 0x00BFEA1A (0x48-byte CSpawnedFunc1<CV_AssassinAttacksScript,
+//          CScriptThing>, vtable 0x012E37BC), CSpawnedFuncBase ctor @ 0x00CDD450, CScriptThing copy ctor @ 0x004ABE90 / ~CScriptThing
+//          @ 0x004AA840, the parent script's Add(CSpawnedFuncBase*, const CCharString&) @ 0x00CB7E50 (manifest
+//          "CGuiVarTransferStruct::Add" is propagated); the function of the thread is 0x00E39140.
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_ENTITY_INIT_WATCHERS_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CEntityScriptBase.h"
+#include "stlport/fable_containers.h"
+#include "engine/CSpawnedFuncBase.h"
+#define FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_DEATH_WATCH_PASS32
+#include "engine/CV_AssassinAttacksScript.h"
+#include "engine/CSpawnedFunc1.h"
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+template<> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CV_AssassinAttacksScript, CScriptThing>::CSpawnedFunc1(
+    const CCharString& name, unsigned long id, NScript::CV_AssassinAttacksScript* pclass,
+    void (NScript::CV_AssassinAttacksScript::*func)(CScriptThing), CScriptThing par1)
+    : CSpawnedFuncBase(name,id), Func(func), PClass(pclass), Par1(par1) { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+inline CScriptThing::~CScriptThing() {}
+
+void NScript::CV_AssassinAttacksScript::CAttackingAssassin::Init()
+{
+    Screamed = false;
+    Game.EntityAttachToScript(Me, "V_AssassinAttacks");
+    Game.EntitySetAsOpinionSource(Me, "OPINION_SOURCE_SCRIPTED_ASSASSIN");
+    Game.SetThingPersistent(Me, true);
+    Game.EntitySetCutsceneBehaviour(Me, (ECutsceneBehaviour)1);
+    ParentClass.AddSpawnedFunction(
+        new CSpawnedFunc1<CV_AssassinAttacksScript, CScriptThing>(
+            CCharString("ParentClass.") + CCharString("WatchForAssassinDead"),
+            0, &ParentClass, &CV_AssassinAttacksScript::WatchForAssassinDead, Me), CCharString(""));
+}
