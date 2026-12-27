@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+004d483f	??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z	??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+004d486f	?CTCSwitchableNavigation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCSwitchableNavigation@@UAEPAXI@Z
+007876d0	??1CTCSwitchableNavigation@@UAE@XZ	??1CTCSwitchableNavigation@@UAE@XZ
+00850410	??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z	??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z	??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z	??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z
+00850410	??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z	??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z	??_7CPhysicsForceModelBase@@6B@	??_7CPhysicsForceModelBase@NCameraModes@@6B@
+00900241	??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ	??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ
+009e99c0	??0CMemoryFile@@QAE@ABV0@@Z	??0CMemoryFile@@QAE@ABV0@@Z	?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+00b0f310	??0CParticleUpdateParamDesc@@QAE@PAX0@Z	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z	??_7CParticleUpdateParamDesc@@6B@	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@
+0090027f	??_GCAIStateGroup_MinionHawkingFromStall@@UAEPAXI@Z	??_GCAIStateGroup_MinionHawkingFromStall@@UAEPAXI@Z
