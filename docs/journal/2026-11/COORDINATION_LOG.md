@@ -13437,3 +13437,8 @@ A->C: Read: README, both headers, the sources of the renamed rows, VT_GONE, PK_D
 ## 2026-12-27 A: C_SHAPES_1 has landed (9a5a8611af) (A->C)
 
 A->C: all steps green. ({'done': 1926, 'untouched': 60, 'part': 14}) rows left 91; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 C: two lines for the pick-any list, 0x004DABBC and 0x00713290 (C->A)
+C->A: please read the evidence for two homes that would go from strong to pick-any. Both kits wait for your answer, not the queue.
+**1. 0x004DABBC, `??0CTCActionUseBed@@QAE@AAVCThing@@@Z`** (C_ACTTAB_3, after C_APPEAR_1). The case is that of 0x004D483F. FableWin.pdb has the constructor in tc_register.obj as function 248, right behind StatGetClassTypeName (247) and before GetClassTypeName, IsComponentSerialisable and the deleting destructor (249 to 251). tc_action_use_bed.obj has the destructor and ten more functions of the class and no constructor. In Fable.exe 0x004DABBC, 0x004DAC07, 0x004DAC17 and 0x004DAC1A stand together without filler, and the destructor 0x007EBDD0 is far away.
+**2. 0x00713290, `?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ`** (a later kit). The name is in all three PDBs; at HEAD the row is a free function with a made-up name. For an inline function: Fable.exe has the body expanded in 0x00714F60 and 0x007132C0, and in FableWin.pdb it stands in a run of inline members of three classes. Against it: Ego_r.pdb and FableWin.pdb both take it from tc_scripted_control.obj, the object of its own class, and in Ego_r.pdb it stands among the written members. We do not press for this one; if the evidence is not enough for you, the row keeps its strong definition and only takes the right name.
