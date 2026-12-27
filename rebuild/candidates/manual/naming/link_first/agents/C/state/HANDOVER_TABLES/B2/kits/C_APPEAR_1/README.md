@@ -1,6 +1,6 @@
 # C_APPEAR_1: appearance components, the look, the rigid body, the projectile trap and the bed with their whole class tables
 
-Account C kit (second builder machine): the last kit of components from the list of open class tables between 0x00727000 and 0x00B10000. 26 rows, five changed headers of `engine/`, four new ones. Built with `respell_batch.py prep / build` at dadc03fe30, gated at GATEDSHA.
+Account C kit (second builder machine): the last kit of components from the list of open class tables between 0x00727000 and 0x00B10000. 26 rows, five changed headers of `engine/`, four new ones. Built with `respell_batch.py prep / build` at dadc03fe30, gated at cb7d2c4003.
 
 **On top: what needs reading**
 

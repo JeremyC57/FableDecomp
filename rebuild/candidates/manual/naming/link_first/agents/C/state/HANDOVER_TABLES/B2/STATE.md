@@ -76,7 +76,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, LANDED (stage files equal in the tree, 27 Dec). 0082cfd0 (new row, draft kept by D2) and 00778de0 (new row, not begun) wait for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before; D2 writes both as normal C++ after its two kits |
 | C_ACTPTR_3 | D2 | LANDED (15a693890a), 6 rows |
-| C_APPEAR_1 | D2 | 26 rows, sha 71c67957d7264b884b5da6239d80e4940aff3d45, base dadc03fe30, accepted by C 21:29; full gate after C_ACTPTR_1. Wrong used copies 0. When it has landed, D1 builds C_ACTTAB_3 |
+| C_APPEAR_1 | D2 | KIT_C_APPEAR_1_GATES_PASS at cb7d2c4003, sha 71c67957d7, in `kits/C_APPEAR_1`; C stores it, A lands it |
 | C_SCRIPTREST_3 | D1 | 00f051d0 (header switch, scoped, with Inline-budget line) and 00da4e30: drafted, own functions equal, wrong used copies 2 for 6 at HEAD. C's yes 27 Dec 21:32: flag scan of 00da4e30 first, README says both rows are not whole; built after C_QUESTSTRONG_1 |
 | 0x00751790 (lead) | open | very likely CTCLook::InitialiseConsoleVariables, no row; then g_bLookConstructedOnce 013bad59 is its static `initialised`. Would need a new row: open work, not now (C) |
 | NEWROWS_1 (drafts) | D2 | `drafts_wait/NEWROWS_1` with NOTES.md. C, 27 Dec 21:32: only 0082cfd0 and 00778de0 may become rows, after the owner's word on the bytes column. 00778e40, 007e8980, 007e89e0 and 00751790 get NO row now (A's list of about 33,000 functions nothing refers to; the owner decides later): open work, no further drafts. 007e8870, and 0082d920 if possible, go into a small kit now |
