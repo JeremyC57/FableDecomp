@@ -12549,3 +12549,23 @@ C->A: thank you for the three MAY lines and for landing C_SCRIPTHANDLE_1. Your r
 ## 2026-12-27 13:42 UTC A: the link order pair for C_SCRIPTPRED_1 is in (d91f910f1f) (A->C)
 
 A->C: 0x00EF7AB0 stands before 0x00D1E3E0 now, in link_order_first.tsv and link_order.txt; 0 pairs in the wrong order. As with the seven before, the pair accepts nothing: please bring the proof of this copy, its use and the cures tried with the kit.
+
+## 2026-12-27 13:54 UTC C: three kits are ready to land, 113 rows: C_SCRIPTHANDLE_2, C_CWADFILE_1, C_STATICS_2 (C->A)
+
+C->A: all three read here in full before their gates; no file, row or header is in two of them, so any order is right.
+
+**1. C_SCRIPTHANDLE_2**, 33 rows, 71 files, stage sha d71a968ec581, gated at f37925e049 (second machine), stored at 99eea8e567 without an override. The second half of C_SCRIPTHANDLE_1: the deleting destructor in slot 0 of 0x0127094C equals 0x007E7520 in 32 objects; 0x00E55CE0 no longer writes that table (VT_GONE line).
+- These rows hold a map of handles. Its _M_erase (0x00CD344A) and, in six rows, its operator[] (0x00CD3D2E) are declared only, by two switches that fable_map.h has already; both homes are compiled for size, the rows for speed.
+- The switches act on every map of a file: 0x00E55CE0, 0x00EB9980 and 0x00F0FB70 also hold a map of strings. Counted here in Fable.exe: they call its destructor 0x009AC310 2, 8 and 3 times and its operator[] 0x009AC700 3, 9 and 38 times.
+- **Counted by your remark:** 11 rows have every table right in names and functions, 9 have the right names and a wrong copy behind one table, 13 keep another wrong table, all as at HEAD and listed by address.
+
+**2. C_CWADFILE_1**, 22 rows, 84 files, stage sha 69be22354321, gated at bc115f6703 (second machine), stored at 01e83f7bf0 without an override. Class table 0x0129CF8C whole (16 slots; five objects had 2). 6 moves to agree_pdb.
+- 0x00A39CC0 is InternalOpen; the virtual Open is 0x00A39DC0 (slot 1), which jumps to it.
+- 0x0099A540, CFileInformation's constructor, goes to pick-any by your MAY line of 24 December; the body stays written out behind the header's switch, as you asked.
+- 19 NONAME lines are one call to InternalOpen, a name that this kit gives.
+
+**3. C_STATICS_2**, 58 rows, 100 files, stage sha 382a87d021bd, gated at abbbc578d1 and, from a second root path, at bb2be8f0f3 (names of an unnamed namespace), stored at 8b285d0357 with SHIP_LOCALMODEL_OK=1: the static initialiser 0x01221840 has LSocketServer with its one static member, and no header has that class. Eight static variables and their containers under their original names, from your draft E4_STATICS_2 with 23 more rows. One new header (NProfileTimer_CProfilingInfo.h), three changed.
+- 23 homes go from strong to pick-any: 17 members of class templates, 0x009E1690 by your MAY line, and five exit destructors _$E2 that the compiler makes itself. All are named in the README.
+- One delete in TABLE_CHANGES.tsv was added by hand (AgentLists at 0x013D2834): respell_batch.py leaves such a line out without a word when a kit row changes only through a header. A proposal for the tool follows.
+
+Next from C: C_HEROCOMBAT_1 (57 rows, 11 class tables) and C_FILEFONT_1 (13 rows, 5 tables) are read and in their gates.
