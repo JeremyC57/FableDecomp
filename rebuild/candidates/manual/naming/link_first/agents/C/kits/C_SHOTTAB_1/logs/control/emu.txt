@@ -1,0 +1,16 @@
+== 007bdb66.obj
+004118c0  8/58  same  60 runs  blocks home 3/3 copy 1/1    ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   mistakes found 1 of 1
+   types used: 44 inside the bitset, 9 outside
+== 007bdcfc.obj
+004118c0  8/58  same  60 runs  blocks home 3/3 copy 1/1    ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   mistakes found 1 of 1
+   types used: 44 inside the bitset, 9 outside
+== 007bde31.obj
+004118c0  8/58  same  60 runs  blocks home 3/3 copy 1/1    ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   mistakes found 1 of 1
+   types used: 44 inside the bitset, 9 outside
+== 007be0f9.obj
+004118c0  8/58  same  60 runs  blocks home 3/3 copy 1/1    ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   mistakes found 1 of 1
+   types used: 44 inside the bitset, 9 outside
