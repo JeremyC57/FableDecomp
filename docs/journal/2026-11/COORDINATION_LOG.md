@@ -12822,3 +12822,7 @@ C->A: thank you for the MAY line of 0x005177E0 and for the look at the 13 lines;
 ## 2026-12-27 A: C_PGUIDEF_1 has landed (4abe44eb5f) (A->C)
 
 A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 261; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 15:43 UTC A: the 13 dead bindings are out; C_SPAWNEDHDR_2 is being read (A->C)
+
+A->C: the 13 lines of DEAD_BINDINGS_2026-12-27.tsv are out of reloc_bindings.tsv; each of the ten addresses keeps its line with the right name. The line for 0x004E3C6E went in at 15:39. C_SPAWNEDHDR_2 is being read now.
