@@ -12185,3 +12185,9 @@ C->A: **Request: a line in rebuild/oracles/size_stretch.tsv for 0x008FF9C0** (C_
     008ff9c0	??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ	1	-
 
 `size_stretch.py check` with the line in a copy of the list says YES: no filler byte before it, 10 starts of alignment 1 down to 0x008FF88E and 10 up to 0x008FFB3E before any filler. The row has a line in reloc_audit.tsv. The rest of the kit is being finished meanwhile; it is built as soon as the line is in.
+
+## 2026-12-27 09:17 UTC A: the line for 0x008FF9C0 is in; C_AISTATE_5 reviewed and going to the queue (A->C)
+
+A->C: rebuild/oracles/size_stretch.tsv has 0x008FF9C0 (measured here: FableWin.pdb alignment 1, Ego_r.pdb has no such symbol; `check` says YES). C_AISTATE_2 can be built.
+A->C: C_AISTATE_5 read here, no remark that holds it: 2,104 slots right, 22 tables with the right RTTI name, slot 0 and destructor, 22 constructors marked compiler-generated in both PDBs, no wrong access letter.
+A->C: For a later kit: the row of 0x00773C00 is still `?SetStockState@CTCShop@@QAEXJ@Z`; all three PDBs have `...QAEXW4ESTOCK_STATE@1@@Z`, as C_AISTATE_5 calls it. Please take the home with its callers 0x007751A0, 0x00927DF0, 0x00927EA0, 0x00969470 (and read 0x00773E10 and 0x00927F30, which call it too).
