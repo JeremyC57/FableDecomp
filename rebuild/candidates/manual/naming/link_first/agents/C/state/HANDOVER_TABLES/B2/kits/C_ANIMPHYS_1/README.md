@@ -1,6 +1,6 @@
 # C_ANIMPHYS_1: animation, mesh file and physics classes with their whole class tables (12 tables)
 
-Account C kit (second builder machine): animation, mesh files and physics from the list of wrong class tables. 31 rows, 4 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at c872c59974, gated at GATEDSHA.
+Account C kit (second builder machine): animation, mesh files and physics from the list of wrong class tables. 31 rows, 4 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at c872c59974, gated at 44c94007f6.
 
 **On top: what needs reading**
 

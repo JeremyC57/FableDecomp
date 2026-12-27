@@ -68,7 +68,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_BANKFILE_1 | D2 | LANDED e7b5839dd6 |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
-| C_ANIMPHYS_1 | D2 | 31 rows; sha df87618438 accepted by C; full gate running since 12:41 UTC |
+| C_ANIMPHYS_1 | D2 | KIT_C_ANIMPHYS_1_GATES_PASS at 44c94007f6, sha df87618438, in `kits/C_ANIMPHYS_1`; C stores it, A lands it |
 | C_INPUTCON_1 | D2 | 17 rows; stage ea532defbe read; one rebuild: 00a5ffd0 takes IDirectInput8W from engine/DirectInputDevice8.h |
 | C_FILEFONT_1 | D2 | 13 rows; MAY line 009a4140 is in (4e41016744); queued behind those two. 00a0a920: thin row of 00a0afe0 |
 | C_CWADFILE_1 | D2 | 22 rows, taken over from CB2; trial equal, tests pass; queued behind C_FILEFONT_1 |
