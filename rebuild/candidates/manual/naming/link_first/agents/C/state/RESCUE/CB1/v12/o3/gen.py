@@ -1,6 +1,6 @@
 """gen.py: drafts of the thing components (constructor, factory, class-name functions, interface type, deleting destructor)"""
 import os,glob
-H=os.environ['H']
+H=glob.glob(os.environ['L']+'/v12/kt/head_*')[0]+'/rebuild'
 def path(a): return os.path.basename(glob.glob(f'{H}/src/compiled/*/*/*_{a}.cpp')[0])
 def w(a,t): open(f'src/{a}.cpp','w').write(t)
 N='Ego_r.pdb, FableWin.pdb and Ego_d.pdb'

@@ -15,23 +15,17 @@
 // +0x18. CQ_PrisonRaceScript HeroWonRace / RaceEnded PDB +0x5c / +0x5e = retail +0x48 / +0x4a (quest-script base 0x14
 // smaller, as the parked sibling CPrisonRaceWinningPostGuard::Main 0x00DDC070); CQ_SunnyvaleMasterData
 // WasPrisonRaceEverWonByHero +0xed (PDB, unshifted).
-// Shape: the landed CBowerstoneIntroGuard::Main 0x00D246C0 model (destructor-less handle views destroyed by hand at every
-// exit, the guard handle's destructor inline only at the first loop's return); the hero handle is built out of line, so it
-// is a storage view with an out-of-line Construct; Game is cached in a local for the paired PauseAllNonScriptedEntities;
-// the terminate test duplicated in both cut-scene arms is hoisted by VC; the final idle loop is a do-while.
+// Shape: every early return is `return _Fail_Val.Return();` (TRetVoid), and the handles, the cast map, the movie handle and the pause
+//   object are ordinary locals of the shared headers; VC7.1 expands the guard handle's destructor only at the first loop's return.
 // Naming wave 35: identity reg 00ddaf6b "PrisonRaceWarden" in 00ddae40; Alloc 00ddc2d0; vtable 012dca10 slot 1; PDB ?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CPrisonRaceWarden::Main (wave3/labels_alloc.tsv); PDB ?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CPrisonRaceWarden@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_PrisonRaceScript moved into NScript); same bytes.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CQ_PRISONRACESCRIPT_MAIN
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
-#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
@@ -47,6 +41,7 @@
 #include "engine/CWideScreenMagicPauseEntities.h"
 #include "engine/fable_script_cutscene.h"
 #include "engine/TRetVoid.h"
+template<> std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::map();   // 0x00CDBF70
 bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
 
 void NScript::CQ_PrisonRaceScript::CPrisonRaceWarden::Main()

@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+index 88a5a07..3bc1539 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+@@ -30,4 +30,5 @@
+ #include "engine/CFireHeartPatternDef.h"
+ #include "engine/CPersistContext.h"
+ 
++template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
+ template void CPersistContext::TransferVectorOfSubComponents<CFireHeartPatternDef>(const char* name, std::vector<CFireHeartPatternDef>& value);

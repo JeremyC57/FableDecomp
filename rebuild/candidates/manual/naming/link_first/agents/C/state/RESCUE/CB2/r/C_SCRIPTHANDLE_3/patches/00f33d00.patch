@@ -1,20 +1,31 @@
 diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
-index a42ddfa..a419b88 100644
+index a42ddfa..9f2e83d 100644
 --- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
 +++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
-@@ -1,5 +1,5 @@
+@@ -1,61 +1,25 @@
  // CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Size() -- the element count `TransVector->size()` (signed (last - first) / sizeof(T))
 -// Leaf: Size
 +// Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33D00, a slot of the no-RTTI vtable at 0x01301C40
  // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
  // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@...`).
-@@ -10,52 +10,4 @@
- // group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
- // bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
+ // The wrapper is the one the "FHPatterns" vector (Transfer 0x00F33B90 builds this wrapper for its text-load arm).
+ // Element: CFireHeartPatternDef, 0x34 bytes in retail (Ego_r.pdb says 60: its STLport vector members are 12 bytes in
+ // retail, 16 in the PDB). The manifest label `CPersistContext_TransferableVector::vfunc_N` is propagated.
+-// Layout: the element is modelled locally: rebuild/include/engine/CDefClassBase.h flattens the +0x24 bitfield
+-// group into `unsigned char DefaultValsApplied[1]`, while the PDB (struct_layouts_egor.tsv) gives three uchar:1
+-// bits Setup, Template, DefaultValsApplied -- DefaultValsApplied is bit 2 (the retail `shr al,2` / `and dl,4`).
++// Layout: engine/CDefClassBase.h (Ego_r.pdb): three one-bit members Setup, Template, DefaultValsApplied at +0x24; DefaultValsApplied is bit 2
++//   (the retail `shr al,2` / `and dl,4`).
  // Shape: `mov eax,[ecx+4] ; mov ecx,[eax+4] ; sub ecx,[eax]` then the magic-number signed division by sizeof(T).
 -class CPersistContext;
--
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "engine/CFireHeartPatternDef.h"
++#include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
+ 
 -class CFireHeartPatternDef {                                  // 0x34 bytes; CDefClassBase-derived sub-component def
 -public:
 -    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -29,7 +40,9 @@ index a42ddfa..a419b88 100644
 -    unsigned char      DefaultValsApplied : 1;       // +0x24 bit 2
 -    unsigned char      _body[0x34 - 0x25];
 -};
--
++// 0x00F342B0 has a file of its own.
++template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
+ 
 -template <class T> struct vector {                 // STLport, 12 bytes in retail
 -    T* _M_start;
 -    T* _M_finish;
@@ -59,8 +72,10 @@ index a42ddfa..a419b88 100644
 -long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
 -{
 -    return TransVector->size();
--}
++namespace {
++// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table 0x01301C40 and with it the four functions as pick-any copies.
++void* ReferenceConstructor(std::vector<CFireHeartPatternDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>(value); }
+ }
 -
 -template long CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Size();
 \ No newline at end of file
-+#include "../src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp"

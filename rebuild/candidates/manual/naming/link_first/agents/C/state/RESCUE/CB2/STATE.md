@@ -719,3 +719,18 @@ RULE: a draft header (r/KIT/inc) is made anew from HEAD after every merge (CPlay
 - 27 Dec 16:45 C_TAVERN_1 ff389a2dcd ACCEPTED by main; full gate started (gates.out). Do not touch stage/README except the gate line.
 - MOVIE HANDLE, do not try again (00deb000; own function of 636 / ~MovieBase 0x006E7B80 of 66 / ??_G 0x006E7BD0 of 87): release declared only: EQ/25/46. (a) body visible + helper + inline_depth(N): N0 527/19/30, N1 590/66/40, N2-5 590/66/87. (b) body behind the function: same as (a). Other spellings, 4 header switches, own function inline: 590/66/87. 18 rows wait in r/C_SCRIPTHANDLE_LATER.
 - C_SCRIPTHANDLE_3 header texts sent (2 edited) + 4 claims asked; build only after main has read them.
+- 27 Dec 16:55 claims + headers accepted by main. 00f342b0: main's 2 cures tried (one-step body 82/114, IMPLICIT_CTOR 45 or 68/114). ??_GCFireHeartPatternDef copy wrong as at HEAD (54, home 30), so the four others get a file of their own (00f33d00)
+- 27 Dec 17:05 C_TAVERN_1 GATES_PASS on 14cac7cd7a, gate line in README
+RULE (main, 27 Dec): before a kit goes for reading: `python3 $S/research/claimchk.py` over the rows AND grep the rows in $S/p7_inflight/*.txt; send every hit with the plan WIP/ED1..ED4 has (git grep the address there) and whether the kit makes that edit.
+- C_TAVERN_1 stored by main.
+- 27 Dec 17:30 C_SCRIPTHANDLE_3 14 rows: chain clean, tables 14 OK, rd.py written; next: comments, build
+- 27 Dec 16:55 UTC C_SCRIPTHANDLE_3: calltgt stop cured (map ctor 0x00CDBF70 declared only in 00ddd030); build queued
+- 27 Dec 17:00 UTC C_SCRIPTHANDLE_3 = 16 rows (+00f33b90 +00f2d6e0: one declaration line each, outclash stop; claim for 00f33b90 asked).
+- LIST: 0x00CDBF70 gets the name of the map ctor (reloc_bindings line, witness 00e0a820), joins C_SHAPES_1 or next script kit. After C_SCRIPTHANDLE_3: C_SHAPES_1 (without 007560c0 007563e0 00756d00). README: is the CCutsceneCastMap::Construct binding dead?
+- 27 Dec 17:15 UTC FOUND: C_TAVERN_1 kit lacks its 11 tests (et/ never went through mkt.py); README l.114 wrong; told main, waiting for (a) addtests+regate or (b) README fix. Do not touch the kit before the answer. RULE: after writing et/ROW.cpp run `mkt.py KIT ROW`; every et/ file must be in stage.
+- C_SCRIPTHANDLE_3: 00f2d6e0 test patch made, PASS; copychk.sh reads $L labels by place; chain again, then build (CB1 first if ready).
+- main: C_TAVERN_1 landed (71938cb3dc) => (b). ORDER: 1) run the 11 et texts against landed rows (HEAD of FullDecomp-C) in own folder, result per file, no text bent to pass; 2) six new ones: one deliberate error per row in a copy, test must fail; 3) kit C_TAVERN_2 (11 tests, tests only) after C_SCRIPTHANDLE_3, before C_SHAPES_1; 4) list for every kit of mine stored/landed/resting: README on tests v _test.cpp in FILES.tsv ("none" where nothing); for C_SCRIPTHANDLE_3 before the sha. README: what the linker line in 00f2d6e0's test does and why.
+- 17:20 UTC C_SCRIPTHANDLE_3 chain clean (16 rows, tests 16/16), build queued
+- 17:35 UTC TAVERN tests (own folder r/T_TAVTESTS): 7 PASS; 4 FAIL (007d5f10 007d79a0 007dca70 008f2ac0) = TEST wrong: line `??_G<own class>=_Unexpected` lets the test link alone, row never linked; with row all 4 PASS -> remove that line. The 5 "follow names" tests pass ALONE (never link the row): say so.
+- 17:50 UTC TAVERN tests done: 7 pass as written; 4 need (1) line ??_G=_Unexpected out, (2) catalog PassPattern (r/T_TAVTESTS/CATALOG_EDITS.tsv; 3 name CLandscapeBackgroundPatch) -> 11/11. Errors: 6/6 rows caught (header ParticleEffects type for the 4 dtors; one line in the 2 ctors). testaudit.txt = kits v FILES.
+- C_SCRIPTHANDLE_3 GO STOP twoname 00cdbf70 (EXPECTED_ADD.tsv).

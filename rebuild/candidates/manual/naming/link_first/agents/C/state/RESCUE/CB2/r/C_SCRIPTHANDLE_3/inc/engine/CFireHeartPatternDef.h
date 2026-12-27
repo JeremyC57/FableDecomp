@@ -13,7 +13,7 @@ class CFireHeartPatternDef : public CSubDefClassBase { public:
     CFireHeartPatternDef& operator=(const CFireHeartPatternDef&);
 #ifndef FABLE_RETAIL_CFIREHEARTPATTERNDEF_IMPLICIT_DTOR
     virtual ~CFireHeartPatternDef();
-#endif  // Opt-in (kit C_SCRIPTHANDLE_3, row 0x00F342B0): no user-declared destructor. Retail stores no table of this class before ~CResource, only CDefPointeeBase's 0x01230BA0, as only the compiler-generated one does.
+#endif  // Opt-in (kit C_SCRIPTHANDLE_3, row 0x00F342B0): no user-declared destructor. The class records of Ego_r.pdb and FableWin.pdb mark ~CFireHeartPatternDef as compiler-generated, and Fable.exe stores only CDefPointeeBase's table 0x01230BA0 before ~CResource.
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
     static CDefClassBase* __fastcall Alloc();

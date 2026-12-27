@@ -1,4 +1,4 @@
-// CPlayer::CPlayer() -- the default constructor: every member starts empty, the body does nothing
+// CPlayer::CPlayer() -- the default constructor: the compiler makes it, every member starts empty
 // Leaf: ??0CPlayer@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0044BC10, 533 bytes. Its one call stands at 0x0044A1D0. Class table: 0x01231CC4 (RTTI .?AVCPlayer@@).
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; Ego_r.pdb and FableWin.pdb list the constructor in player_manager.obj.
@@ -18,6 +18,7 @@
 #include "stlport/fable_containers.h"
 #include "engine/CPlayer.h"
 
-CPlayer::CPlayer()
-{
+namespace {   // Fidelity: scaffolding, not retail (never called): makes VC7.1 write the constructor
+struct Two { CPlayer First[2]; };
+void MakeTwo() { new Two; }
 }

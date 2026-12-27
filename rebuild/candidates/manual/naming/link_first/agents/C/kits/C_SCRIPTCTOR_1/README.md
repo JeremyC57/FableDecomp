@@ -126,6 +126,7 @@ Each is harmless for the same reason: the only code line of the thin row is the 
 
 ## 4. Not checked, and left out
 
+- (Correction, 2026-12-27, after the landing: OPTION_S.tsv has 33 thin rows, not 32; 17 of them have a host without a new test, 16 one with a new test, not 15. The count of "31 models" in the next line was not made again. The kit's files are right: 29 new tests, 62 rows.)
 - Tests: 29 are new and run the row's own function from the row's object; the other 32 are the landed tests of the 32 thin rows. Of these 32, one (0x00DC3EA0) runs the row's own object and 31 are models.
 - **17 thin rows have a host outside the kit and no test on their own object**: 0x00CF91F0 0x00CFAC20 0x00D3AFF0 0x00D782C0 0x00DA2F70 0x00DBEFA0 0x00E1DA20 0x00E46A30 0x00E477D0 0x00E57AA0 0x00E68E90 0x00E7B2C0 0x00E8B730 0x00EB6A90 0x00ED7620 0x00EE40D0 0x00EE8C10. Only the byte comparison covers them. The other 15 have a host with a new test.
 - A new constructor test compares the calls in their order, every word of the object (written, or left alone), each function of the class table, the destructor behind slot 0 with and without freeing the memory, and `Alloc` where the row has it. The expected values were taken from a run of the row and then read against the class layout. The tests of 0x00D907B0 and 0x00D90B30 run `Main` on a frame clock.

@@ -6049,3 +6049,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CQ_AmbushTradersScript.h	naming	claimed	C_SCRIPTHANDLE_3 (CB2): the nested class CAT_Sentry, opt-in, off by default
 2026-12-27	C	00f33b90	naming	claimed	C_SCRIPTHANDLE_3 (CB2): declares Resize of the CFireHeartPatternDef wrapper, whose home is 0x00F342B0
 2026-12-27	C	kit C_HEROCOMBAT_1 (54 rows and its headers)	naming	done	landed db7748b20b
+2026-12-27	C	kit C_TAVERN_1 (18 rows and its headers)	naming	done	landed 71938cb3dc; its 11 tests come later in C_TAVERN_2

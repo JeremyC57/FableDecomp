@@ -134,7 +134,8 @@ class CPlayer {
 #endif
 public:
 #ifdef FABLE_RETAIL_CPLAYER_LIFETIME
-    // Opt-in (rows 0x0044BC10 and 0x00488020): constructor and destructor, and the types of RespawnInfo and PHeroLogBook by Ego_r.pdb. Needs FABLE_RETAIL_PLAYER.
+    // Opt-in (rows 0x0044BC10 and 0x00488020): the destructor, and the types of RespawnInfo and PHeroLogBook by Ego_r.pdb. Needs FABLE_RETAIL_PLAYER.
+    // The default constructor 0x0044BC10 is the compiler's own (Ego_r.pdb and FableWin.pdb), so it is not declared.
     // FableWin.pdb has CPlayer::CThingRespawnInfo with an inline constructor. No layout change.
     class CThingRespawnInfo {
     public:
@@ -142,7 +143,6 @@ public:
         C3DVector DiedPosition;                                  // +0x00
         bool      DeadInfoSet;                                   // +0x0c
     };
-    CPlayer();                                                   // 0x0044BC10
     virtual ~CPlayer();                                          // 0x00488020
 #endif
 #ifdef FABLE_RETAIL_CPLAYER_GLOBALEVENTCREATUREDIED

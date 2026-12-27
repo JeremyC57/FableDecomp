@@ -7,6 +7,8 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCCREATUREITEMLEVITATIONBASE_MEMBERS
 #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY   // called: 0x004AB490
+#define FABLE_RETAIL_STLP_LIST_ALLOC_CTOR_FORCEINLINE
+#include "fable_compiler.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCBase.h"
 #pragma optimize("s", on)
