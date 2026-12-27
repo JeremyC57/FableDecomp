@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/cb/CScriptBase_CScriptBase_00cb8110.cpp: 4 declarations added to the local model of CScriptBase, which has a shared header
+NOTE	rebuild/tests/00/cb/CScriptBase_CScriptBase_00cb8110_test.cpp: new local class SCell (no shared header)
+NOTE	rebuild/tests/00/cb/CScriptBase_scalardeletingdestructor_00cbd4f0_test.cpp: new local class SCell (no shared header)
+NOTE	rebuild/tests/00/ef/CShowTargetedThingHealthScript_ShowTargetedThingsHealth_00eff930_test.cpp: new local class SCell (no shared header)
+NOTE	rebuild/tests/00/ef/CShowTargetedThingHealthScript_ShowTargetedThingsHealth_00eff930_test.cpp: new local class SImpl (no shared header)

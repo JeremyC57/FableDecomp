@@ -21,6 +21,11 @@ public:
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game); // 0x00EFFCD0
     virtual void RegisterMain();                            // slot 1  0x00EFF800
     virtual void Main();                                    // slot 2  0x00EFF8A0
+#ifdef FABLE_RETAIL_CSHOWTARGETEDTHINGHEALTHSCRIPT_THREAD
+    // Opt-in (row 0x00EFF930): Ego_r.pdb and FableWin.pdb ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ, the thread
+    // function. Declaration only.
+    void ShowTargetedThingsHealth();                        // 0x00EFF930
+#endif
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NScript::CShowTargetedThingHealthScript) == 0x48);

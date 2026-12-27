@@ -5,6 +5,7 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CTestQuestCard1Script.h"
 #include "engine/CScriptThing.h"
@@ -12,11 +13,6 @@
 #include "engine/CSpawnedFunc.h"
 
 inline CScriptThing::~CScriptThing() {}
-inline bool CScriptThing::IsAlive() const
-{
-    if (!PImp.Data) return false;
-    return PImp.Data->IsAlive();
-}
 
 void NScript::CTestQuestCard1Script::Main()
 {

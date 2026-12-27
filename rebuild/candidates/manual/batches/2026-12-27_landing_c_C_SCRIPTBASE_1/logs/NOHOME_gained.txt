@@ -1,0 +1,7 @@
+00cbd4f0	?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCSpawnedFuncBase@@@@@2@I@Z	listed: unbooked, unreached
+00cbd4f0	??0?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAE@XZ	listed: unbooked, unreached
+00cbd4f0	??0?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAE@XZ	listed: unbooked, unreached
+00cbd4f0	??0?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAE@XZ	listed: unbooked, unreached
+00cbd4f0	??0CRuntimeScriptedEntityPersist@NScript@@QAE@XZ	listed: unbooked, unreached
+00eff930	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	listed: unbooked, unreached
+00eff930	??D?$CCountedPointer@VCScriptThing@@@@QBEAAVCScriptThing@@XZ	listed: unbooked, unreached

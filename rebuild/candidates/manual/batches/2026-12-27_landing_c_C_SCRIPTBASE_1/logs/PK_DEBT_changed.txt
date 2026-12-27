@@ -1,0 +1,4 @@
+00cbd4f0 no-home debt copy changed: ??0?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAE@XZ
+00cbd4f0 no-home debt copy changed: ??0?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAE@XZ
+00cbd4f0 no-home debt copy changed: ??0?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAE@XZ
+00cbd4f0 no-home debt copy changed: ??0CRuntimeScriptedEntityPersist@NScript@@QAE@XZ

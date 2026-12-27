@@ -1,0 +1,89 @@
+[step 0] 18:33:33 +0s
+[step 0b] 18:33:44 +11s
+[step 0e] 18:33:48 +15s
+header snapshot: 7 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 18:33:49 +16s
+include_gate: 7 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 11 file(s)
+placeholder_gate: 8 staged files, 0 new placeholder identifiers
+[step 1e] 18:33:51 +18s
+header policy: 7 staged sources / tests, 0 gained warnings, 5 notes (HDR_GATE.txt)
+[step 1b] 18:33:52 +19s
+oracle edits 0
+rows: 0; owners: 5
+[step 2] 18:33:52 +19s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 18:33:53 +20s
+strict headers: 5 rows, 3 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 5 owners, 0 the regrade refuses
+[step 3] 18:33:55 +22s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 20 (HEAD 20)
+[step 3d] 18:33:56 +23s
+orphan check: 0 symbols lose their last address
+[step 3b] 18:33:56 +23s
+# residual binders: 0
+[step 4] 18:33:57 +24s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 18:34:06 +33s
+CALLTARGETS C_SCRIPTBASE_1: 120 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 18:34:07 +34s
+ROWDATA C_SCRIPTBASE_1: 5 rows read, 23 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 18:34:07 +34s
+header includers to check 2 via 1 headers
+header equivalence: 2 includers, 2 differ (kit rows only: yes)
+[step 4w] 18:34:08 +35s
+datum witnesses: none
+[step 4p] 18:34:09 +36s
+einit proc anchors: none; einit thunks: none
+[step 5] 18:34:09 +36s
+00cb8110 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cbd4f0 no-home debt copy changed: ??0?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAE@XZ
+00cbd4f0 no-home debt copy changed: ??0?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAE@XZ
+00cbd4f0 no-home debt copy changed: ??0?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAE@XZ
+00cbd4f0 no-home debt copy changed: ??0CRuntimeScriptedEntityPersist@NScript@@QAE@XZ
+00cbd4f0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00eeef70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00eff930 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00effcd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 21 NOADDR 53 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 7 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 7 lines in 7 (copies of one unit grouped)
+[step 6] 18:34:16 +43s
+vtgate2: 5 objects with a vftable, 5 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 18:34:21 +48s
+strong-definition pre-check: 5 row objects, 19 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 18:34:25 +52s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 18:34:25 +52s
+rename equality 00effcd0: OBJEQ_RENAME PASS (0 map lines, 9 sections, 22 symbols)
+[step 7d] 18:34:26 +53s
+SELECTION_CHANGE summary: 5 rows measured, 5 unchanged, 0 changed, 0 not measured
+leaf equality 00cb8110: LEAFEQ PASS (82 bytes, 3 relocations, map 1 lines)
+leaf equality 00cbd4f0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00eeef70: LEAFEQ PASS (1428 bytes, 87 relocations, map 1 lines)
+leaf equality 00eff930: LEAFEQ PASS (893 bytes, 25 relocations, map 1 lines)
+[step 7b] 18:34:27 +54s
+owner link: 5 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 18:34:28 +55s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 18:34:41 +68s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 18:34:41 +68s
+[step end] 18:34:41 +68s
+steps (s): 0=11 0b=4 0e=1 1=2 1e=1 1b=0 2=1 2b=2 3=1 3d=0 3b=1 4=9 4c=1 4d=0 4b=1 4w=1 4p=0 5=7 6=5 6b=4 7=0 7c=1 7d=1 7b=1 8=13 9=0 10=0 total=68
+KIT_C_SCRIPTBASE_1_GATES_PASS

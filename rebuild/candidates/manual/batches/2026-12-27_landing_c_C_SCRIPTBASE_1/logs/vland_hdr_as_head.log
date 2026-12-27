@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00cb8110   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00cb8110   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00cb8110   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00cb8110   RELOCATION_MATCH PASS   CScriptBase
+
+WINS: 1
+  00cb8110 RELOCATION_MATCH CScriptBase::??0CScriptBase@@QAE@XZ
+addr       parity           behav  name
+00cbd4f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00cbd4f0 RELOCATION_MATCH CScriptBase::??_GCScriptBase@@UAEPAXI@Z
+addr       parity           behav  name
+00eff930   RELOCATION_MATCH PASS   ShowTargetedThingsHealth
+
+WINS: 1
+  00eff930 RELOCATION_MATCH NScript::CShowTargetedThingHealthScript::?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ
