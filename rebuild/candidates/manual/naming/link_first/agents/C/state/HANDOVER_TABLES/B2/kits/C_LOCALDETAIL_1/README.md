@@ -1,6 +1,6 @@
 # C_LOCALDETAIL_1: repeated meshes of the local details on the shared headers, with the shared class of their description
 
-Account C kit (second builder machine). 7 changed rows and one that comes along, three changed headers of `engine/`, two new. Built with `respell_batch.py prep / build` at 929e2b3ab5, gated at GATEDSHA. It is what was left of the draft C_PRIMHOMES_1; the rest of that draft landed in C_PRIMTAB_3 and other kits.
+Account C kit (second builder machine). 7 changed rows and one that comes along, three changed headers of `engine/`, two new. Built with `respell_batch.py prep / build` at 929e2b3ab5, gated at 3364ed7b55. It is what was left of the draft C_PRIMHOMES_1; the rest of that draft landed in C_PRIMTAB_3 and other kits.
 
 **On top: what needs reading**
 
