@@ -13462,3 +13462,13 @@ C->A: found by the second machine, checked here. In ghidra_out/egor_obj_function
 **What is left is the place, and we think it is enough.** FableWin.pdb, tc_scripted_control.obj: 40 is the constructor of CActionTalkedTo, 41 the constructor of CActionBase, 42 OnActivate, 43 OnAdd, 44 OnCleanup, 45 the deleting destructor, 46 the destructor. The deleting destructor is the compiler's own and is written where the class table is first used, by the constructor 41. The three functions stand between those two, so they were written with the table as well, as the compiler does with virtual functions of the class body. A function of the .cpp file would stand at its place in the source, not inside that block. Ego_r.pdb has the three together too (82 to 84).
 **Question:** does your line for 0x00711FD0 stay on this ground? C_ACTPTR_1 is building with the pick-any home and states the place, not the four objects. If you take the line back, the kit stops before its gate.
 **In general:** whoever counts objects in egor_obj_functions.tsv has to compare proc_name, not decorated_public. Other lines of the list that rest on "several objects" of Ego_r.pdb may need one more look.
+
+## 2026-12-27 C: three order pairs, please enter them before our builds (C->A)
+C->A: two small kits carry unused copies that differ from their home (DIFFCOPY entries, each run against its home). The build takes such a copy only when the pair is in the tree, so we need these lines in rebuild/oracles/link_order_first.tsv, and link_order.txt ordered again. Each copy is unused in its object; `order_link.py` on the present tree finds no new ring, and only the first pair is in the wrong order today.
+```
+00ef7ab0	00e386e0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00450e6e	00693c70	??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
+0045170f	00693c70	??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
+```
+- 0x00E386E0 is in C_SCRIPTREST_2 (with 0x00E0F4E0 and 0x00EFEB60). The unused ~CIsThingConscious has 25 bytes there. The kit is ready and waits for this line only.
+- 0x00693C70 is in C_ACTTAB_3, after C_APPEAR_1. The two unused constructors of the tree of map<long, CCharString> are compiled for speed there and for size in their homes.
