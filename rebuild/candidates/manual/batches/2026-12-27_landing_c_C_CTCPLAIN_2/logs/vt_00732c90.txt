@@ -1,0 +1,3 @@
+00732c90.obj ??_7CTCClock@@6B@ retail 01267044 slots 28 OK notes 0
+  0 OK 00732c90 ??_ECTCClock@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

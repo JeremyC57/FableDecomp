@@ -1,0 +1,7 @@
+??_GCTCClock@@UAEPAXI@Z
+??_GCTCDegradableBase@@UAEPAXI@Z
+??_GCTCDrainLife@@UAEPAXI@Z
+??_GCTCDrunkenness@@UAEPAXI@Z
+??_GCTCFish@@UAEPAXI@Z
+??_GCTCLifeTimer@@UAEPAXI@Z
+??_GCTCWeaponTrail@@UAEPAXI@Z

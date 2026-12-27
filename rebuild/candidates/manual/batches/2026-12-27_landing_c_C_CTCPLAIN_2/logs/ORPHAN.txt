@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13709 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 5 landed candidate objects
+orphan check: preprocessor cache 5 hits, 0 preprocessed, 5 hits repeated in full, 0 differ
+orphan check: symbol cache 5 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CTCClock_dtor@@YIXPAVCTCClock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCClock_scalar_deleting_destructor@@YIPAXPAVCTCClock@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDrainLife_dtor@@YIXPAVCTCDrainLife@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDrainLife_scalar_deleting_destructor@@YIPAXPAVCTCDrainLife@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDrunkenness_scalar_deleting_destructor@@YIPAXPAVCTCDrunkenness@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFish_dtor@@YIXPAVCTCFish@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFish_scalar_deleting_destructor@@YIPAXPAVCTCFish@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWeaponTrail_dtor@@YIXPAVCTCWeaponTrail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCTCWeaponTrail@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCDegradableBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCLifeTimer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCDegradableBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCLifeTimer@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

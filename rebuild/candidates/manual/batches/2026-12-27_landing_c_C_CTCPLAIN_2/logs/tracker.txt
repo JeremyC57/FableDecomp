@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00732c90	agree_unverified	->	agree_pdb	1	??_GCTCClock@@UAEPAXI@Z
+MOVE	00732cb0	split_fixable	->	agree_pdb	1	??1CTCClock@@UAE@XZ
+MOVE	00770aa0	agree_unverified	->	agree_pdb	1	??_GCTCWeaponTrail@@UAEPAXI@Z
+MOVE	00770ac0	split_fixable	->	agree_pdb	1	??1CTCWeaponTrail@@UAE@XZ
+MOVE	007710a0	split_fixable	->	agree_pdb	1	??1CTCDegradableBase@@UAE@XZ
+MOVE	007bba30	agree_unverified	->	agree_pdb	1	??_GCTCDrunkenness@@UAEPAXI@Z
+MOVE	007c31c0	split_fixable	->	agree_pdb	1	??1CTCDrainLife@@UAE@XZ
+MOVE	007c3e70	agree_unverified	->	agree_pdb	1	??_GCTCDrainLife@@UAEPAXI@Z
+MOVE	007dfc80	agree_unverified	->	agree_pdb	1	??_GCTCFish@@UAEPAXI@Z
+MOVE	007dfca0	split_fixable	->	agree_pdb	1	??1CTCFish@@UAE@XZ
+MOVE	007e5b10	agree_unverified	->	agree_pdb	1	??_GCTCLifeTimer@@UAEPAXI@Z
+MOVE	008ece80	agree_unverified	->	agree_pdb	1	??_GCTCDegradableBase@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -45,7 +45,10 @@ static int g_pair[4];
 static void Component(int type, void* component) { memset(g_thing + 0x20, 0, 0x24); if (component) *(unsigned long*)(g_thing + 0x20 + 4 * (type >> 5)) = 1UL << (type & 31); g_pair[0] = type; g_pair[1] = (int)component; At<void*>(g_thing, 0x44) = g_pair; At<void*>(g_thing, 0x48) = g_pair + 2; }   // CThing::UsingComponents and Components: one component or none
 static void Seen(const char* what, const void* where) { if (!g_table) g_table = *(void***)g_obj; Log(what, where); }
 #include <malloc.h>
-static bool InUse(void* block, size_t size) { return _msize(block) == size; }       // is this block of the C heap in use?
+// The C library's free, replaced for this program: it notes the block and leaves the memory alone, so the test never asks anything of a block that is gone.
+static void* g_freed[0x1000]; static int g_frees;
+extern "C" void __cdecl free(void* block) { if (block && g_frees < 0x1000) g_freed[g_frees++] = block; }
+static int Freed(void* block) { CHECK(g_frees < 0x1000); int times = 0; for (int i = 0; i < g_frees; ++i) times += g_freed[i] == block; return times; }      // how often was this block freed?
 static void Items(char* memory, int count) { char* items = count ? (char*)malloc(8 * count) : 0; if (count) memset(items, 0, 8 * count); At<char*>(memory, 0xC) = items; At<char*>(memory, 0x10) = At<char*>(memory, 0x14) = items + 8 * count; }     // the list of items: number and name
 // Stand-ins.
 CBaseClass::CBaseClass() { }
@@ -88,7 +91,7 @@ static void Test()
 {
     for (int run = 0; run < 2; ++run) {                                           // without and with a list; slot 0 of the class table, 0x00778D00, calls the destructor
         char* memory = Memory(0); new (memory) CTCFamilyMember(*(CThing*)g_thing); EXPECT("base+0 "); void* list = run ? malloc(40) : 0; At<void*>(memory, 0xC) = list; At<char*>(memory, 0x10) = At<char*>(memory, 0x14) = (char*)list + (run ? 40 : 0);
-        CHECK((((Any*)memory)->*SlotOf(*(void***)memory, 0))(0) == memory); EXPECT("base-0 "); CHECK(!run || !InUse(list, 40));
+        CHECK((((Any*)memory)->*SlotOf(*(void***)memory, 0))(0) == memory); EXPECT("base-0 "); CHECK(!run || Freed(list) == 1);
     }
 }
 

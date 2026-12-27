@@ -1,0 +1,5 @@
+004e48da.obj : error LNK2005: "public: __thiscall CTCSearchableContainer::CTCSearchableContainer(class CThing &)" (??0CTCSearchableContainer@@QAE@AAVCThing@@@Z) already defined in 004e3c6e.obj
+00750980.obj : error LNK2005: "public: __thiscall CTCChest::CTCChest(class CThing &)" (??0CTCChest@@QAE@AAVCThing@@@Z) already defined in 00750850.obj
+00750980.obj : error LNK2005: "public: virtual __thiscall CTCChest::~CTCChest(void)" (??1CTCChest@@UAE@XZ) already defined in 00750850.obj
+00759550.obj : error LNK2005: "public: void __thiscall CTCWound::CWound::Kill(class CTCTextureDecal &)" (?Kill@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@@Z) already defined in 00757680.obj
+00759550.obj : error LNK2005: "public: virtual __thiscall CTCWound::~CTCWound(void)" (??1CTCWound@@UAE@XZ) already defined in 00757680.obj

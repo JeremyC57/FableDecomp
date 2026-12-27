@@ -53,7 +53,11 @@ static void Seen(const char* what, const void* where) { if (!g_table) g_table = 
 static char g_want[4096]; static void Want(const char* what, int offset) { if (offset < 0) strcat(g_want, what); else sprintf(g_want + strlen(g_want), "%s%x ", what, offset); }   // the expected notes
 static void CheckWant(int line) { if (strcmp(g_log, g_want)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", line, g_log, g_want); } g_log[0] = g_want[0] = 0; }
 #include <malloc.h>
-static char g_decals[16]; static bool InUse(void* block, size_t size) { return _msize(block) == size; }       // is this block of the C heap in use?
+static char g_decals[16];
+// The C library's free, replaced for this program: it notes the block and leaves the memory alone, so the test never asks anything of a block that is gone.
+static void* g_freed[0x1000]; static int g_frees;
+extern "C" void __cdecl free(void* block) { if (block && g_frees < 0x1000) g_freed[g_frees++] = block; }
+static int Freed(void* block) { CHECK(g_frees < 0x1000); int times = 0; for (int i = 0; i < g_frees; ++i) times += g_freed[i] == block; return times; }      // how often was this block freed?
 struct Wound { char Desc[0x2C]; long Decal[4]; long Morph; long Flags; };               // CTCWound::CWound, 0x44 bytes
 struct WoundNode { WoundNode* Next; WoundNode* Prev; Wound Value; };
 static WoundNode* List(int count) { WoundNode* end = (WoundNode*)malloc(sizeof(WoundNode)); end->Next = end->Prev = end; for (int i = 0; i < count; ++i) { WoundNode* n = (WoundNode*)malloc(sizeof(WoundNode)); memset(n, 0, sizeof *n); for (int k = 0; k < 4; ++k) n->Value.Decal[k] = i & 1 << k ? 100 * i + k + 1 : 0; n->Prev = end->Prev; n->Next = end; end->Prev->Next = n; end->Prev = n; } return end; }
@@ -104,7 +108,7 @@ static void Test()
     for (int run = 0; run < 12; ++run) {                                          // with the decals of the thing and without; 16, 0 wounds; the destructor by itself, then the deleting destructor
         bool decals = (run & 1) == 0; int count = run & 2 ? 0 : 16, flag = run / 4; char* memory = Memory(0); Component(0xE9, decals ? g_decals : 0); At<void*>(memory, 4) = g_thing; WoundNode* list = List(count); At<void*>(memory, 0x10) = list; WoundNode* last = list->Prev;
         if (run == 0) g_table = 0; if (flag == 0) ((CTCWound*)memory)->CTCWound::~CTCWound(); else { *(void***)memory = g_table; CHECK((((Any*)memory)->*SlotOf(g_table, 0))(flag - 1) == memory); }
-        if (decals) for (int i = count - 1; i >= 0; --i) WantWound(i); strcat(g_want, "base-0 "); if (flag == 2) strcat(g_want, "delete "); CheckWant(__LINE__); CHECK(!InUse(list, sizeof(WoundNode)) && !InUse(last, sizeof(WoundNode)));
+        if (decals) for (int i = count - 1; i >= 0; --i) WantWound(i); strcat(g_want, "base-0 "); if (flag == 2) strcat(g_want, "delete "); CheckWant(__LINE__); CHECK(Freed(list) == 1 && Freed(last) == 1);
     }
 }
 

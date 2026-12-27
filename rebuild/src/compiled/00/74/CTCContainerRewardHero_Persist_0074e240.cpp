@@ -1,4 +1,4 @@
-// CTCContainerRewardHero::OnSerialise(CPersistContext& context, bool loading) -- the flag RewardEnabled when the second argument is set, then the items of the container
+// CTCContainerRewardHero::OnSerialise(CPersistContext& context, bool full) -- the flag RewardEnabled when the second argument is set, then the items of the container
 // Leaf: ?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0074E240, 58 bytes.
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
