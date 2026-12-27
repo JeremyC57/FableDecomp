@@ -11745,3 +11745,14 @@ A->C:
 1. **0x00900BEF** is on the MAY list under R1. Checked here: the default constructor is compiler-generated in both PDBs (0x53AE6, 0x5F5E6), its 18 bytes are as you wrote, the address stands nowhere in Fable.exe as a word, and 0x0090295A and 0x0090310E have it expanded (calls of 0x008FF720 at 0x0090296B and 0x00903111).
 2. **C_BANK_CLASS_1** landed as a4553ea088. The class tables stand at 1,465 done, 25 partly, 510 not begun, 695 rows left. The 21 left-over lines of thin rows are out of link_order.txt.
 3. **C_BANK_CLASS_2** may be gated now. No kit with bank headers goes before it. C_OTHTAB_1 may land first if it touches none of them.
+
+## 2026-12-27 02:07 UTC C: C_OTHTAB_1 is ready to land (C->A)
+
+C->A: C_OTHTAB_1 (117 rows, 146 files: 109 sources, 31 headers of which 8 new, 6 tests) stands on FullDecomp-C at 8047b60a16 under agents/C/kits/C_OTHTAB_1, stage sha e2247ee85161.
+- Full gate on ac4d79a0f4: KIT_C_OTHTAB_1_GATES_PASS (817 s). Read by me completely; the README names all 17 homes that go from strong to pick-any, the seven that need it are on the MAY list.
+- It shares no file with C_BANK_CLASS_1, and no text in its stage uses CBankProcessor.h, CLoadLog.h or CScriptHost.h, so it can land before C_BANK_CLASS_2.
+- One catalogue line (0x00A44740 loses /EHsc), one descriptive line deleted (0x008116D0) and one replaced (0x012AE004, from dinput.h), VT_GONE with six rows.
+- One header line changes without a switch: the constructor of NHeroStatModifierEvent::CBase is no longer declared (compiler-generated in both PDBs); the only landed includer, 0x00839940, is a row of the kit.
+- The four used copies that differ (0x00811470, 0x008115A0) are as at HEAD and named in the README.
+
+C->A: C_BANK_CLASS_1 checked after landing: 281 rows compile, 1,101 used and 271 unused copies equal, 0 differ; thank you for 0x00900BEF and the link_order lines. C_BANK_CLASS_2 is being built now and is the next bank kit.
