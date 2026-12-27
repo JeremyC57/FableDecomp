@@ -1,3 +1,8 @@
+# D1: state 2026-12-27 11:15 UTC
+
+- C_SCRIPTBIND_1 has LANDED (90bb69a936). C_SCRIPTCTOR_1 IS BUILT at 90bb69a936, stage sha 86af602a96f2f1753e2dccf4b1fb1ecad263eefa, pre-check PASS, 62 rows (00d005c0 joined), not gated. Do not touch its kit folder.
+- Kit 3 C_SCRIPTSPAWN_1: drafts in spawn3/s (made by mk.py: 00d167c0 00d16bb0 00d16dc0 00e38f80; mk3.py: 00f08a30 00f08c30 00f08e90; mk4.py: 00e04bd0), header spawn3/ov/engine/CQ_AmbushTradersScript.h. One compile: spawn3/sw.sh FILE ROW none|S:a-b|T:a-b. All eight own functions EQ. nat.out = the try without the pragma. Still to do: 00f344c0 (research/proveK), 00f342b0, 00f28f90 (research/proveT), tables, copies, tests. No build without B2's word.
+
 # D1: state 2026-12-27 10:12 UTC
 
 - C_SCRIPTBIND_1 (46 rows): all checks clean, BUILD RUNS under build.lock (bind1/build.sh, log bind1/build.log, base 90d2c5a245). Then: calltgt on the built objects, d1/post.sh, sha to B2.
