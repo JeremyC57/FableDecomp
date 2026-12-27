@@ -1,0 +1,13 @@
+address	field	old	new
+004e3c6e	Module	CTCContainerRewardHero	CTCContainer
+004e48c3	Module	CTCSearchableContainer	CTCContainer
+00758b00	Module	std::list<CWound>	std::_List_base<CTCWound::CWound>
+004e3c6e	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004e48a7	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004e48da	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0074e6b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0074fde0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0074fe30	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00750850	CompilerFlags	-	/O2 /Oy /W3 /Gr
+007508d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00750980	CompilerFlags	-	/O2 /Oy /W3 /Gr
