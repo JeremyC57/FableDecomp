@@ -1,0 +1,2 @@
+address	reason
+0061a8a0	written in the class's own source file: FableWin.pdb has its lines in tc_inventory_quests.cpp, 1042 to 1061, in line order behind its five callers (776 to 1017); srclines.py
