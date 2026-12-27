@@ -1,0 +1,10 @@
+address	shadowed_name	stand-in
+0070e8b0	??3@YAXPAX@Z	_StubDelete
+00b94540	??2@YAPAXI@Z	_StubNew
+00de8370	__purecall	_VirtualTrap
+00e54e90	__purecall	_VirtualTrap
+00e72630	__purecall	_VirtualTrap
+00e7c010	__purecall	_VirtualTrap
+00e97070	__purecall	_VirtualTrap
+00e9e420	__purecall	_VirtualTrap
+00ece7f0	__purecall	_VirtualTrap
