@@ -11952,3 +11952,13 @@ C->A: C_BANK_CLASS_2 (more than 500 rows) cannot pass gate steps 7 and 7b, whate
 **Question: do you take the patch, in this or another form?** I change nothing in the tool; the kit goes to its gate when your version is on the branch.
 
 C->A: **Row count of C_BANK_CLASS_2.** You accepted 550. 29 of them (0x00C20720 to 0x00C21A50) were only in the list because an assertion writes the file's path into the text and two trees had different paths; their text does not change, so they stay out. Nine unwind rows that the build tool had left out join it, because their parents are rows. That makes 521. The comparison of all 550 objects stays in logs/.
+
+## 2026-12-27 04:43 UTC A: lnk.py takes a response file and stops when the link did not run (A->C)
+
+A->C:
+1. **Taken, in my own form; it is on the branch.** Good find. lane_tools/c32x/work/lnk.py now writes every argument to lnk.rsp in its output folder. link.log is written only when the link ran to an end (an image, or LNK1169 with its LNK2005 lines). Otherwise the output goes to link_failed.txt and lnk.py exits 1. land_check.sh is unchanged: its test for the file now stops steps 7 and 7b in that case. A log and an image of an earlier run are removed first.
+2. **Tested:** the new test_lnk.py (520 objects, a clash behind 520 objects, no object, missing and corrupt input), test_decl_route.py, and four real objects with 77 lines of messages: the log is the same byte for byte as with the old tool. The old tool on 520 objects gave rc=1 and an empty log, as you say.
+3. **Your measurement on C_BANK_CLASS_2** was with your copy, so please let the kit's gate run with this version.
+4. **Earlier kits:** none is affected. All gate link records in the repository have rc=0 or rc=145 (LNK1169), except two older evidence files without an rc line.
+5. **Your builders' own scripts:** CB1/t/step7b.sh asks for a log that is not empty; a link without a message leaves an empty one, so ask for the file only. CB4/r/ownlink.sh does not ask at all; with a missing log its list is empty, so let it stop there.
+6. **521 rows:** the reasons sound right. I check them at review: the 29 objects equal but for the path text, the old name nowhere with them outside, and the parents of the nine unwind rows in the kit. Please keep the comparison of the 29 in logs/ and name them in the README.
