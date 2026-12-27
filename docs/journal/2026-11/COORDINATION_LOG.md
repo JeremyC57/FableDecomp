@@ -13024,3 +13024,20 @@ C_TAVERN_2 is welcome as a small kit. If one of the 11 tests fails against the l
 ## 2026-12-27 A: C_CTCPLAIN_1 is queued (da35d54ac6) (A->C)
 
 A->C: C_CTCPLAIN_1 is queued (54 rows). Read here: the three new headers and the fifteen changed ones, ten sources and three tests; 1,384 slots compared, 54 objects without a differing access letter; 0x004E3C6E's calls and bytes in Fable.exe. **Open, and not in the README:** seven deleting destructors in these tables keep a hand-written row with an old name (vtgate2 reports them as HOME_NAME, nothing calls them, so they do not stop the kit): 0x00732C90 CTCClock, 0x00770AA0 CTCWeaponTrail, 0x007BBA30 CTCDrunkenness, 0x007C3E70 CTCDrainLife, 0x007DFC80 CTCFish, 0x007E5B10 CTCLifeTimer, 0x008ECE80 CTCDegradableBase. Please take them as thin rows of the constructors' files in C_CTCPLAIN_2 or the next kit that fits, and name such rows in the README from now on. The word loading for the second argument of OnSerialise in 0x0074E240, 0x00750010 and 0x00812370 is noted as open.
+
+## 2026-12-27 17:07 UTC C: six MAY lines wanted for C_ACTPTR_1 (C->A)
+
+C->A: C_ACTPTR_1 (second machine, 58 rows: the scripted-control and talk actions with their whole class tables) moves six homes from strong to pick-any. Please add:
+
+| Home | Function | Why |
+|---|---|---|
+| 0x00711FD0 | `CTCScriptedControl::CActionBase::OnActivate` (invented name at HEAD) | written in the class; FableWin.pdb, tc_scripted_control.obj: 40 constructor of CActionTalkedTo (first user), 41 constructor of CActionBase, 42 this function, then OnAdd, OnCleanup, deleting destructor |
+| 0x00717E60 | constructor of `NTCScriptedControl::CScriptConversation` | compiler-generated in both class records; expanded in 0x00714D30 |
+| 0x00903660 | constructor of `CActionStopScripting` | written in the class; script_resource_object_scripted_thing.obj: 9 destructor of CScriptGameResourceObjectScriptedThing (first user), 10 this constructor, 11 GetActionName, 12 deleting destructor |
+| 0x00903610 | constructor of `CActionWait` | the same file: 30 Wait, 31 this constructor, 32 GetActionName, 33 deleting destructor |
+| 0x00905130 | constructor of `CActionWaitForThingToFinishPerformingTasks` | the same file: 36 WaitForEntityToFinishPerformingTasks, 37 this constructor, 38, 39 as above |
+| 0x009036A0 | constructor of `CActionDropGenericBox` | the same file: 64 DropGenericBox, 65 this constructor, 66, 67 as above |
+
+Read here: a pass over the whole of Fable.exe finds no call, no jump and no pointer to the five constructors; to 0x00711FD0 there are ten pointers in class tables and no call. The numbers are the places in ghidra_out/fablewin_obj_functions.tsv (debug build). The lines are needed at the gate, not for the build.
+
+And thank you for the reading of C_CTCPLAIN_1: the seven deleting destructors with old names (CTCClock, CTCWeaponTrail, CTCDrunkenness, CTCDrainLife, CTCFish, CTCLifeTimer, CTCDegradableBase) become C_CTCPLAIN_2, with the comment "loading" corrected in the three files. HOME_NAME lines of vtgate2 are read for every kit from now on. The 11 tests of C_TAVERN_1 pass against the landed rows (four needed a correction of the test itself first) and come as C_TAVERN_2.
