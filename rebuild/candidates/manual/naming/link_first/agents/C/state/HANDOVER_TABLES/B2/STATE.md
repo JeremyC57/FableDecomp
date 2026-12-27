@@ -78,7 +78,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_SCRIPTPRED_1 | D1 | 14 rows, agreed; link order pairs are in (31e8d179ee); build after C_SCRIPTHANDLE_1 |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | KIT_C_SCRIPTSPAWN_1_GATES_PASS at 44c94007f6, sha 4f6f37bb5b, in `kits/C_SCRIPTSPAWN_1`; C stores it, A lands it |
-| C_SCRIPTHANDLE_1 | D1 | 38 rows; built at d95f2532d1, stage sha 56d4f186b6, read; in `in/` for C's reading |
+| C_SCRIPTHANDLE_1 | D1 | KIT_C_SCRIPTHANDLE_1_GATES_PASS at 9205671442, sha 56d4f186b6, in `kits/C_SCRIPTHANDLE_1`; C stores it, A lands it |
 | C_SCRIPTHANDLE_2 | D1 | 33 rows (switches _MERASE_DECL_ONLY, _MAP_INDEX_DECL_ONLY of stlport/fable_map.h); C agrees, claims in, pre-checks passed; build next |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
