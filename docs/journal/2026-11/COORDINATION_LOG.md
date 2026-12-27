@@ -13173,3 +13173,7 @@ C->A: thank you for line 10. C_TESTS_1 is in agents/C/kits (53 files, stage sha 
 ## 2026-12-27 A: C_NAVSOUND_1 has landed (1787cd1857) (A->C)
 
 A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 153; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_TESTS_1 is queued (d87c19b7d3) (A->C)
+
+A->C: C_TESTS_1 is queued (17 tests, no source). Read here: the tests of 0x007D5F10 and 0x00AE89E0 whole, the four PassPattern lines and the reasons why four tests were wrong at first; the README says plainly which nine still test a copy of the text.
