@@ -9,7 +9,13 @@
 struct IDataStream;
 struct PKSerialiseCParser {
  IDataStream* pReader;
+#ifndef FABLE_RETAIL_PKSERIALISECPARSER_CONSTRUCTORS
  IDataStream* pWriter;
+#else   // Retail opt-in: the two constructors, and the writer by its class.
+ class PKSerialiseCWriter* pWriter;
+ PKSerialiseCParser(IDataStream* reader);         // 0x00C31970
+ PKSerialiseCParser(PKSerialiseCWriter* writer);  // 0x00C31990
+#endif
  IDataStream* ValidateReader();
 #ifdef FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
  // Retail opt-in: the transfers that the records of a bank call. Each passes its value and the size in bytes to Transfer. Descriptive names; declarations only.

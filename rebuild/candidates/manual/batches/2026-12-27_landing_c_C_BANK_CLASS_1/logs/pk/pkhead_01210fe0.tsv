@@ -1,0 +1,3 @@
+# leaf ?TryActivate@CScriptHost_00c0e600@@QAE_NPAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L370
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?TryActivate@CScriptHost_00c0e600@@QAE_NPAX@Z

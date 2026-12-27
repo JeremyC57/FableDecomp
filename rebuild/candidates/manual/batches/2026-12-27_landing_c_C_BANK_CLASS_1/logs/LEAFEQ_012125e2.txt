@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L338 in HEAD, $L2697 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CUIComponentBase_00c1e180@@QAE@XZ -> ??1CSample@@UAE@XZ
+LEAFEQ_EH map line used: ??1CUIComponent_00c1e180@@QAE@XZ -> ??1CBufferedSample@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CUIComponent_00c1e180@@6B@ -> ??_7CBufferedSample@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CUIComponent_00c1e180@@QAE@XZ -> __ehhandler$??1CBufferedSample@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 86 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 4 map lines used)

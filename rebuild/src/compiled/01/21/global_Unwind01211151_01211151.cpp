@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x01211151 of CCombatAbilityStrafeDef::CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0 (parent @ 0x00C0EDF0): VC7.1 emits the
+// EH unwind funclet @ 0x01211151 of CStreamSoundBank::CStreamSoundBank (parent @ 0x00C0EDF0): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x4c of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

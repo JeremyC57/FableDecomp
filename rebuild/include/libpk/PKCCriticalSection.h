@@ -10,9 +10,16 @@
 #ifndef FABLE_LIBPK_PKCCRITICALSECTION_H
 #define FABLE_LIBPK_PKCCRITICALSECTION_H
 
+#ifdef FABLE_RETAIL_LIBPK_WORD_MEMBERS
+#include "engine/Win32Types.h"
+#endif
 class PKCCriticalSection {                      // a Win32 CRITICAL_SECTION (0x18 bytes)
 public:
+#ifdef FABLE_RETAIL_LIBPK_WORD_MEMBERS
+    CRITICAL_SECTION m_section;                 // opt-in: the Win32 structure. As a byte array it gives every function with a local lock a security cookie under /GS; 0x00C16F00 has none
+#else
     unsigned char m_section[0x18];
+#endif
     PKCCriticalSection();                       // 0x00C1C810
     ~PKCCriticalSection();                      // 0x00C1C820
     void Enter();                               // 0x00C1C830

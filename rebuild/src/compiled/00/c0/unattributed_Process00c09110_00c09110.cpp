@@ -6,12 +6,12 @@
 #include "libpk/CSoundSystem.h"
 extern PKCCriticalSection g_lock_0143bb14;
 
-bool FABLE_FASTCALL Process_00c172f0(CProcessor_00c09110*, void*, void*, CRequest_00c09110*);
+class PKCFileManager;
+bool FABLE_FASTCALL ExtractBankMetaData(PKCFileManager* files, const unsigned short* path, unsigned int bufferSize, PKSerialiseCWriter* writer);   // 0x00C172F0
 
 bool CSoundSystem::ExtractMetaData(const unsigned short* fileName, LHA::CBinaryDataWriter& output)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    PKCBinaryDataWriterStream request(&output);
-    return Process_00c172f0(Loader, const_cast<unsigned short*>(fileName),
-                            reinterpret_cast<void*>(Capacity), &request);
+    PKCBinaryDataWriterStream writer(&output);
+    return ExtractBankMetaData(reinterpret_cast<PKCFileManager*>(Loader), fileName, Capacity, &writer);
 }

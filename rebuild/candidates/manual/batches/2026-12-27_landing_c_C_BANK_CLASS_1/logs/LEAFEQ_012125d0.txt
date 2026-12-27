@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L354 in HEAD, $L2702 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CUIComponentBase_00c1e110@@QAE@PAUCUIOwner_00c1e110@@PAX@Z -> ??0CSample@@QAE@PAVCStreamSoundBank@@ABUCAudioFormat@@@Z
+LEAFEQ_EH map line used: ??0CUIComponent_00c1e110@@QAE@PAUCUIOwner_00c1e110@@PAX111@Z -> ??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z
+LEAFEQ_EH map line used: ??1CUIComponentBase_00c1e110@@QAE@XZ -> ??1CSample@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CUIComponent_00c1e110@@6B@ -> ??_7CBufferedSample@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CUIComponent_00c1e110@@QAE@PAUCUIOwner_00c1e110@@PAX111@Z -> __ehhandler$??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 110 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)

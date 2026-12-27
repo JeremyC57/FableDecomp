@@ -1,14 +1,12 @@
-// Process_00c172f0(CProcessor_00c09110* processor, void* name, void* context, CRequest_00c09110* request) -- libpk bank-file load: open the (wide) name through the processor's slot 0 into a PKCAutoFile, fail when no file; otherwise run the bank-data load into a stack CLoadLog, convert the name to ANSI for the log and return the log's status
-// Leaf: ?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z
+// ExtractBankMetaData(PKCFileManager* files, const wide char* path, unsigned int bufferSize, PKSerialiseCWriter* writer): opens the bank file, reads its data and writes them to the writer; false when there is no file or an error
+// Leaf: ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
 // Flags: /EHsc /GS
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C172F0, 269 bytes, __fastcall (processor ecx, name edx, context and request on the
-//   stack, `ret 8`), C++ EH frame (handler 0x01211E3B: state 0 = the PKCAutoFile, 1 = the CLoadLog) and a /GS cookie
-//   (0x0139C8A8, __security_check_cookie 0x00BFE9F9) for the 256-byte ANSI name buffer.
-// Identity: libpk (0xC08AE0..~0xC40000: no PDB, no RTTI), so the names are descriptive. The only caller is the landed
-//   0x00C09110, which declares and binds this row as `bool __fastcall Process_00c172f0(CProcessor_00c09110*, void*,
-//   void*, CRequest_00c09110*)`; that spelling is kept (one retail address, one name). The manifest label
-//   "Setup_ProcessGraphicsAndInventory" is propagated.
-// Callees: processor slot 0 (open by name), PKCAutoFile ctor 0x00C31D80 / dtor 0x00C31D90 / GetChecked 0x00C31DB0 (the
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C172F0, 269 bytes, __fastcall (files ecx, path edx, size and writer on the stack, `ret 8`), C++ EH frame
+//   (handler 0x01211E3B: state 0 = the PKCAutoFile, 1 = the CLoadLog) and a /GS cookie (0x0139C8A8, __security_check_cookie 0x00BFE9F9) for the 256-byte ANSI name buffer.
+// Identity: libpk has no PDB and no RTTI, so the name is descriptive. Its only caller, CSoundSystem::ExtractMetaData 0x00C09110, passes the file manager at +0x5C, the path, the
+//   buffer size of SetBankParsingBufferSize at +0x80 (an unsigned int of LHA::CSystem; not read here) and its writer. The body calls slot 0 of the first argument with
+//   the path, converts the path from wide characters (0x00C16760), and hands the writer to 0x00C17260. It is the sister of OpenBankFile 0x00C17640, which loads the same file into a bank.
+// Callees: PKCFileManager slot 0 (Open), PKCAutoFile ctor 0x00C31D80 / dtor 0x00C31D90 / GetChecked 0x00C31DB0 (the
 //   PKCAutoFile.cpp trio: `mov [ecx],arg`, `if (m_pFile) m_pFile->slot3()`, the ".\PKCAutoFile.cpp(26) : Should have
 //   checked first..." accessor), CLoadLog ctor 0x00C308F0 / dtor 0x00C30940 / IsOk 0x00C307C0 (+0x30 status byte, set by
 //   the ctor, cleared by AddError 0x00C30840), CLoadLog::SetSourceName 0x00C308A0, WideToMultiByte 0x00C16760 (size 0x100),
@@ -21,41 +19,36 @@
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int, unsigned long, const unsigned short*, int, char*, int, const char*, int*);
 void __fastcall WideToMultiByte(const unsigned short* source, char* dest, int destSize);   // 0x00C16760
 
-// NF53: the file owner, log, string and bank data are the shared libpk classes (as the landed twin 0x00C17640 includes them):
-//   libpk/PKCAutoFile.h (ctor 0x00C31D80, dtor 0x00C31D90, ?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ 0x00C31DB0), libpk/PKCFileManager.h
-//   (the processor; kept as the caller-bound CProcessor_00c09110 view), libpk/CScriptHost.h CLoadLog, libpk/CBankProcessor.h struct CBankData. Was local stand-ins.
+// The file owner, file manager, log, string and bank data are the shared libpk classes, as in 0x00C17640.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #include "libpk/CBankProcessor.h"
 #include "libpk/PKCAutoFile.h"
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#include "libpk/CScriptHost.h"
-struct CRequest_00c09110;
-bool __fastcall SerialiseBankMetaData(CBankData* data, CRequest_00c09110* request);   // 0x00C17820 (descriptive)
+#include "libpk/PKCFileManager.h"
+#include "libpk/CStreamSoundBank.h"
+class PKSerialiseCWriter;
+bool __fastcall SerialiseBankMetaData(CBankData* data, PKSerialiseCWriter* writer);   // 0x00C17820 (descriptive)
 void __fastcall ReadBankData(void* file, CBankData* data, unsigned long chunk, CLoadLog* log);   // 0x00C30F60 (descriptive)
 
-static void __stdcall LoadBank(CLoadLog* log, void* file, CRequest_00c09110* request)
+static void __stdcall LoadBank(CLoadLog* log, void* file, PKSerialiseCWriter* writer)
 {
     CBankData data;
     ReadBankData(file, &data, 0x2000, log);
     if (log->IsOk()) {
-        if (!SerialiseBankMetaData(&data, request))
+        if (!SerialiseBankMetaData(&data, writer))
             log->AddError() << "There was a problem serialising the extracted meta data.";
     }
 }
 
-struct CProcessor_00c09110 {              // the landed caller 0x00C09110 binds this spelling (libpk/PKCFileManager.h is the class)
-    virtual CAudioFile* Open(void* name);  // slot 0
-};
-
-bool __fastcall Process_00c172f0(CProcessor_00c09110* processor, void* name, void* context, CRequest_00c09110* request)
+bool __fastcall ExtractBankMetaData(PKCFileManager* files, const unsigned short* path, unsigned int bufferSize, PKSerialiseCWriter* writer)
 {
-    PKCAutoFile file(processor->Open(name));
+    PKCAutoFile file(files->Open(path));
     if (!file.m_pFile)
         return false;
     CLoadLog log;
-    LoadBank(&log, file.GetChecked(), request);
+    LoadBank(&log, file.GetChecked(), writer);
     char buffer[0x100];
-    WideToMultiByte((const unsigned short*)name, buffer, 0x100);
+    WideToMultiByte(path, buffer, 0x100);
     log.SetSourceName(buffer);
     if (!log.IsOk())
         return false;

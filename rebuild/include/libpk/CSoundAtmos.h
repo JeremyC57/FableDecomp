@@ -155,7 +155,7 @@ public:
 };
 #ifdef FABLE_RETAIL_CSOUNDATMOSCHANNEL_GETBANK                          // for the comparators: the group's class
 #include "libpk/CDriverGroup.h"
-inline LHA::CBank* const& CSoundAtmosChannel::GetBank() const { return reinterpret_cast<LHA::CBank* const&>(m_pGroup->m_pBank); }      // the group calls the bank's class CScriptHost, which implements LHA::CBank
+inline LHA::CBank* const& CSoundAtmosChannel::GetBank() const { return reinterpret_cast<LHA::CBank* const&>(m_pGroup->m_pBank); }      // the group calls the bank's class CStreamSoundBank, which implements LHA::CBank
 #endif
 FABLE_STATIC_ASSERT_AT(137, sizeof(CFlagOverride) == 12);
 FABLE_STATIC_ASSERT_AT(138, sizeof(CSoundAtmosChannelList) == 0x30);

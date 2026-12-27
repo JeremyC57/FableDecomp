@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C0A400 (PKCTRItemAdapter<CScriptHost>, the adapter of PKCTRList<CScriptHost>::ForEach): one destructor run, no free
+// Behaviour test for 0x00C0A400 (PKCTRItemAdapter<CStreamSoundBank>, the adapter of PKCTRList<CStreamSoundBank>::ForEach): one destructor run, no free
 #include <cstdio>
 #include <cstdlib>
 #include <new>

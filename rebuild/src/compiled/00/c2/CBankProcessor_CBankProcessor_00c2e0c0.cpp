@@ -1,5 +1,5 @@
-// CBankProcessor::CBankProcessor(CBankData* data, CScriptHost* manager, CLoadLog* log) -- EH-framed constructor of the libpk sound-bank processor: the bank data, the host (CScriptHost, vtable 0x012B25A8) and the load log at +0/+4/+8, the driver map (+0x0c) and the sample map (+0x3c) built out of line, then the two trigger registries (+0x6c/+0x70) and the seven option bytes (+0x74..+0x7a) zeroed
-// Leaf: ??0CBankProcessor@@QAE@PAUCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z
+// CBankProcessor::CBankProcessor(CBankData* data, CStreamSoundBank* manager, CLoadLog* log) -- EH-framed constructor of the libpk sound-bank processor: the bank data, the bank (CStreamSoundBank, vtable 0x012B25A8) and the load log at +0/+4/+8, the driver map (+0x0c) and the sample map (+0x3c) built out of line, then the two trigger registries (+0x6c/+0x70) and the seven option bytes (+0x74..+0x7a) zeroed
+// Leaf: ??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z
 // Naming (kit C_PKTABLES_2, 2026-12-25): the map at +0x0C is CDriverIndexMap (was CDriverMap) and the map at +0x3C is CSampleIndexMap of libpk/CIndexNodeLists.h, as 0x00C3B180 names it (was CSampleMap). The self was ??0CBankProcessor@@QAE@PAVCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z; CBankData is a struct in the shared header and for the caller 0x00C16CE0.
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2E0C0, oracle length 120 bytes. Built under /EHsc.
@@ -16,23 +16,23 @@
 #include "libpk/CIndexNodeLists.h"          // CDriverIndexMap, CSampleIndexMap
 
 struct CBankData;                              // libpk/CBankProcessor.h has it as a struct
-class CScriptHost;
+class CStreamSoundBank;
 class CLoadLog;
 
 class CBankProcessor {
 public:
     CBankData*     m_pData;                     // +0x00
-    CScriptHost* m_pManager;                  // +0x04
+    CStreamSoundBank* m_pManager;                  // +0x04
     CLoadLog*      m_pLog;                      // +0x08
     CDriverIndexMap     m_drivers;                   // +0x0c
     CSampleIndexMap     m_samples;                   // +0x3c
     void*          m_pCriteriaTriggers;         // +0x6c
     void*          m_pNumberTriggers;           // +0x70
     bool m_option74, m_option75, m_option76, m_option77, m_option78, m_option79, m_option7a;   // +0x74..+0x7a
-    CBankProcessor(CBankData* data, CScriptHost* manager, CLoadLog* log);
+    CBankProcessor(CBankData* data, CStreamSoundBank* manager, CLoadLog* log);
 };
 
-CBankProcessor::CBankProcessor(CBankData* data, CScriptHost* manager, CLoadLog* log)
+CBankProcessor::CBankProcessor(CBankData* data, CStreamSoundBank* manager, CLoadLog* log)
     : m_pData(data), m_pManager(manager), m_pLog(log)
 {
     m_pCriteriaTriggers = 0;

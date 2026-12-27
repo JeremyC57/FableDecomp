@@ -1,9 +1,12 @@
-// Leaf: ?ReturnZero_00c1e1e0@T@@QAEHXZ
-// Name: ReturnZero_00c1e1e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnZero) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0. __fastcall this=ecx.
-struct T { int ReturnZero_00c1e1e0(); };
-int T::ReturnZero_00c1e1e0() { return 0; }
+// CBufferedSample::IsStreamed(): 0.
+// Leaf: ?IsStreamed@CBufferedSample@@UAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E1E0, 3 bytes.
+// Identity: slot 3 of table 0x012B33C0, the sample that an event has asked for and the bank keeps in memory; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI.
+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?ReturnZero_00c1e1e0@T@@QAEHXZ.
+#define FABLE_RETAIL_BANK_CLASS
+#include "libpk/CStreamSoundBank.h"
+
+long CBufferedSample::IsStreamed()
+{
+    return 0;
+}

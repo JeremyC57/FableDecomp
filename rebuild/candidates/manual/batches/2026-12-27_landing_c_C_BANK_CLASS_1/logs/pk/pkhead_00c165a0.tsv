@@ -1,0 +1,4 @@
+# leaf ??0PKCCustomDrivers@@QAE@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCustomDrivers@LHA@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1152
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCCustomDrivers@@QAE@PAX@Z

@@ -9,7 +9,11 @@
 // every pointer array of this size shares them, so the arrays keep that element type and the drivers are cast.
 // The includer sets the FABLE_RETAIL_CPTRARRAY_* opt-ins that its row needs.
 #include "libpk/CPtrArray.h"
+#ifdef FABLE_RETAIL_BANK_CLASS                 // opt-in (kit C_BANK_CLASS_1): the bank by its one name; the old one goes with C_BANK_CLASS_2
+class CStreamSoundBank; typedef CStreamSoundBank CScriptHost;
+#else
 class CScriptHost;
+#endif
 struct CDriver;
 struct CBlendEntry;
 struct CDriverGroup {
@@ -25,7 +29,7 @@ struct CDriverGroup {
 #ifdef FABLE_RETAIL_CDRIVERGROUP_COUNTS
     unsigned long GetOtherDriverCount() const;         // 0x00C1E750, the size of the second list
 #endif
-#ifdef FABLE_RETAIL_BANK_LISTS
+#if defined(FABLE_RETAIL_BANK_LISTS) || defined(FABLE_RETAIL_BANK_CLASS)
     const unsigned long& GetNumber() const { return m_number; }        // the key of CDriverGroupList (libpk/CStreamSoundBank.h)
 #endif
 };

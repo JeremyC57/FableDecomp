@@ -1,39 +1,24 @@
-// PKCAutoFile::GetChecked() -- libpk's PKCAutoFile.cpp accessor: an empty file wrapper logs `.\PKCAutoFile.cpp(26) : Should have checked first...` through a stack log line (shared buffer, optional sink) and raises the trace temporary; returns the held file pointer either way
-// Leaf: GetChecked
+// PKCAutoFile::GetChecked(): the open file; reports an empty holder first.
+// Leaf: ?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C31DB0, 186 bytes, __fastcall `ret`, EH-framed (handler 0x01214178).
-// Identity: the PKCAutoFile.cpp twin of CAutoDeletePointer::GetChecked (landed 0x00C09920, chunk-433 0x00C17740):
-//   the same log-line shape with `.\PKCAutoFile.cpp` line 26 (0x1A). Callers: the libpk bank loader 0x00C174A0 (four
-//   calls at 0x00C1735A..0x00C175B8) reads the open bank file through it.
-// Callees: the log line's chained `__fastcall` appenders @ 0x00C0DEC0 (text) / 0x00C0DF00 (number), its destructor
-//   @ 0x00C0BA40, the trace temporary @ 0x00C16750; globals: the shared buffer @ 0x0139C900, the sink @ 0x0143BB2C.
-// Shape: the log line lives in its own block (state 0 -> -1 before the trace temporary, which lands on a dead frame
-//   byte); `mov eax,fs:[0]` heads the frame set-up (VC7.1's order for this shape).
-// Label correction: the catalog's `CBankFile_ValidateOpen` is propagated (descriptive name; no PDB covers libpk).
-class CString { public:
-    char* m_pBuffer;
-    CString(char* buffer) : m_pBuffer(buffer) { }
-    CString& __fastcall operator<<(const char* text); // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);       // 0x00C0DF00
-    ~CString();                                       // 0x00C0BA40
-};
-struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
-extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C31DB0, 186 bytes.
+// Identity: the assertion's text names .\\PKCAutoFile.cpp, line 26; LoadBankByFormat 0x00C174A0 and 0x00C172F0 call it. Descriptive.
+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetChecked@PKCAutoFile@@QAEPAXXZ.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#include "engine/CString.h"
+#include "libpk/PKCAutoFile.h"
 
-struct PKCAutoFile {
-    void* m_pFile;
-    void* GetChecked();
-};
-
-void* PKCAutoFile::GetChecked()
+CAudioFile* PKCAutoFile::GetChecked()
 {
     if (m_pFile == 0) {
         {
-            CString s(_afxPchNil);
-            s << ".\\PKCAutoFile.cpp" << "(" << 26 << ") : " << "Should have checked first..." << "\n";
-            if (g_pfnErrorReport)
-                g_pfnErrorReport(s.m_pBuffer);
+            CString line;
+            line << ".\\PKCAutoFile.cpp" << "(" << 26L << ") : " << "Should have checked first..." << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

@@ -1,0 +1,5 @@
+# leaf ??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1154
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1155
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z

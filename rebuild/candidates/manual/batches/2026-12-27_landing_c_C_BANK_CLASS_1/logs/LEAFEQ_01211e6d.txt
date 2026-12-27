@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L826 in HEAD, $L3698 in new, at section 1 (.text$x) +0x16
+LEAFEQ_EH map line used: ??0PKCAutoFile@@QAE@PAX@Z -> ??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z
+LEAFEQ_EH map line used: ?DeleteTrackNodeCommand@@YGXPAVCLoadLog@@PAUCScriptContext@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z -> ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+LEAFEQ_EH map line used: ?GetChecked@PKCAutoFile@@QAEPAXXZ -> ?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ
+LEAFEQ_EH map line used: ?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z -> ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+LEAFEQ_EH map line used: ?LoadLookupTableBank@@YGXPAVCLoadLog@@PAVCBankFile@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z -> ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+LEAFEQ_EH map line used: ?ProcessEntry@@YGXPBUSProcessorSettings_00c16ce0@@PAVCBankFile@@PAVCScriptHost@@PAVCLoadLog@@@Z -> ?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z
+LEAFEQ_EH map line used: __ehhandler$?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z -> __ehhandler$?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 20 in HEAD, 22 in new
+LEAFEQ PASS (--eh: leaf 406 bytes, 2 tied and 0 named sections, 95 bytes, 41 relocations, 7 map lines used)

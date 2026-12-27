@@ -1,0 +1,3 @@
+00c16ce0	?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z
+00c16d90	?ProcessEntry@@YGXPBUSProcessorSettings_00c16ce0@@PAVCBankFile@@PAVCScriptHost@@PAVCLoadLog@@@Z
+00c17740	?GetChecked@CAutoDeletePointer@@QAEPAXXZ

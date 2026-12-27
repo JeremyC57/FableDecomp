@@ -1,0 +1,17 @@
+# leaf ?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CAutoDeletePointer@@QAE@PAX@Z
+EQ	EQ	00c17800	c	pickany	30	30	n	n	??_GCBankData@@QAEPAXI@Z
+EQ	EQ	00c17740	c	strong	186	186	n	n	?GetChecked@CAutoDeletePointer@@QAEPAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L475
+EQ	EQ	01211ea8	a2	static	10	-	n	n	__ehhandler$?GetChecked@CAutoDeletePointer@@QAEPAXXZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L492
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z
+NOADDR	NOADDR	-	-	static	122	-	n	n	?ProcessEntry@@YGXPBUSProcessorSettings_00c16ce0@@PAVCBankFile@@PAVCScriptHost@@PAVCLoadLog@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L501
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?ProcessEntry@@YGXPBUSProcessorSettings_00c16ce0@@PAVCBankFile@@PAVCScriptHost@@PAVCLoadLog@@@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?LoadLugBank@@YIXPAUCAutoDeletePointer@@PAVCLoadLog@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CAutoDeletePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	155	-	n	n	?DeleteTrackNodeCommand@@YIXPAUCScriptContext@@PAVCLoadLog@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L522
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?DeleteTrackNodeCommand@@YIXPAUCScriptContext@@PAVCLoadLog@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z

@@ -1,4 +1,4 @@
-// CBankProcessor::AddDriver(const SDriverRecord* record) -- look the driver record's sample up in the sample map (logging "Could not find resource number <n>" when it is missing); when the record carries play parameters (flag 4), fill a CSoundPlayParameters block from it, gated by the processor's options, create the driver through the host (CScriptHost) and add it to the driver map under the record's number
+// CBankProcessor::AddDriver(const SDriverRecord* record) -- look the driver record's sample up in the sample map (logging "Could not find resource number <n>" when it is missing); when the record carries play parameters (flag 4), fill a CSoundPlayParameters block from it, gated by the processor's options, create the driver through the bank (CStreamSoundBank) and add it to the driver map under the record's number
 // Flags: /O2 /Oy
 // Leaf: ?AddDriver@CBankProcessor@@QAEXPBUSDriverRecord@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2E2B0, 455 bytes, __thiscall, `ret 4`.
@@ -16,6 +16,7 @@
 //   of each is VC7.1's float pass. Body from the Codex pass 33 unit respell/00c2e2b0 (the 00C3B160 / 00C3AB50 owners' own spellings for
 //   the two maps). Same bytes; the call relocations change names only (the kit's RENAME.tsv).
 // Descriptive: audio fields follow the existing libpk names and native widths.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
@@ -52,7 +53,7 @@ void CBankProcessor::AddDriver(const SDriverRecord* record)
         if (m_option75) p.SetPitchSendFaders(record->pitchSendFaders);
         if (m_option77 && (record->flags & 1)) p.SetStreamed(true);
         if (m_option78 && (record->flags & 2)) p.SetPositional(true);
-        void* driver = ((CScriptHost*)m_pManager)->CreateDriver((CSample*)sample, p);
+        void* driver = ((CStreamSoundBank*)m_pManager)->CreateDriver((CSample*)sample, p);
         ((CIndexMap_00c3ab50*)&m_drivers)->Add(m_pLog, driver, record->m_number);
     }
 }

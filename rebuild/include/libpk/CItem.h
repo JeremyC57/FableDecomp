@@ -238,7 +238,14 @@ struct CItemDispatcher {                            // 0x20 bytes, no table of i
     ~CItemDispatcher();                             // 0x00C10320: detaches and deletes every item
     void ValidateAllItems();                        // 0x00C102B0
     void RunAllItems();                             // 0x00C10400
+#ifdef FABLE_RETAIL_CITEMDISPATCHER_LOCK
+    void Lock();                                    // 0x00C10100: before a bank is loaded, the lists become trees
+    void Unlock();                                  // 0x00C100F0: after it
+#endif
     void ReleaseBank(class CStreamSoundBank* bank); // 0x00C104F0: takes a bank's entries out of every item and deletes the items this leaves empty
+#ifdef FABLE_RETAIL_CITEMDISPATCHER_FINDITEM
+    CItem* FindItem(long key);                      // 0x00C10140
+#endif
     CItemKeyList m_items;                           // +0x00
     CItemList m_names;                              // +0x10
 };

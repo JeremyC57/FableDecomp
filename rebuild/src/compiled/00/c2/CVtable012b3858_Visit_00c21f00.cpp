@@ -4,7 +4,8 @@
 // Identity: slot 0 of the two-slot vtable 0x012B3858 (slot 1 its scalar deleting destructor 0x00C242F0), sent over the loading buffers by
 //   CSoundEventSet::ReleaseBankBuffers 0x00C22260. libpk has no PDB or RTTI; the class name is descriptive.
 // Shape: a null test of the buffer's sample (+0), the compare of the sample's bank (+4), then the call with ecx = the buffer (`mov ecx,edx`).
-//   CScriptHost (the sample's +4) and CStreamSoundBank (the pooled resource's +0x20) are two landed descriptive models of the same bank object.
+//   Both pointers, the sample's (+4) and the visitor's (+4), are of the bank's class CStreamSoundBank.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
 #define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
@@ -16,6 +17,6 @@
 
 void CReleaseBankBuffersVisitor::Visit(CStreamBuffer* buffer)
 {
-    if (buffer->m_pSample && buffer->m_pSample->m_pHost == (CScriptHost*)m_pBank)
+    if (buffer->m_pSample && buffer->m_pSample->m_pHost == m_pBank)
         buffer->ReleaseSample();
 }

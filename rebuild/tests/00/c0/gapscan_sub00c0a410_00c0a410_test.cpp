@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C0A410 (PKCTRItemAdapter<CScriptHost>, the adapter of PKCTRList<CScriptHost>::ForEach): the visitor gets the item, not the entry
+// Behaviour test for 0x00C0A410 (PKCTRItemAdapter<CStreamSoundBank>, the adapter of PKCTRList<CStreamSoundBank>::ForEach): the visitor gets the item, not the entry
 #include <cstdio>
 #include <cstdlib>
 #include <new>

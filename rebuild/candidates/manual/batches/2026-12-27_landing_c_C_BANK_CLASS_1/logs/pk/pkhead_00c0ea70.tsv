@@ -1,0 +1,5 @@
+# leaf ?Init@CHobbeTorrent@@QAEJPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CTorrentVisitor_00c0ea70@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTorrentVisitor_00c0ea70@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L347
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Init@CHobbeTorrent@@QAEJPAX@Z

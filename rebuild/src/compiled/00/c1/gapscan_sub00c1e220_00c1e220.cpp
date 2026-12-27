@@ -1,16 +1,12 @@
-// Leaf: ?GetIntMember_00c1e220@T@@QAEHXZ
-// Name: GetIntMember_00c1e220 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Member getter at this+0x28. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x28];
-    int field;
-    int GetIntMember_00c1e220();
-};
-#pragma pack(pop)
-int T::GetIntMember_00c1e220() { return this->field; }
+// CBufferedSample::GetStreamPosition(): where the sample starts in the bank file.
+// Leaf: ?GetStreamPosition@CBufferedSample@@UAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E220, 4 bytes.
+// Identity: slot 6 of table 0x012B33C0, the sample that an event has asked for and the bank keeps in memory; the name is that of the slot in CSample (table 0x012B3404), descriptive: libpk has no PDB or RTTI.
+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetIntMember_00c1e220@T@@QAEHXZ.
+#define FABLE_RETAIL_BANK_CLASS
+#include "libpk/CStreamSoundBank.h"
+
+long CBufferedSample::GetStreamPosition()
+{
+    return m_position;
+}

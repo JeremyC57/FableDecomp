@@ -22,13 +22,13 @@
 //   call (its own slot above the temporaries, its stores sunk to the call); the final `if (!log->IsOk()) return;` leaves
 //   a bare call.
 // NF53: the string, log, bank data and segment reader are the shared libpk classes (as the landed twin 0x00C17640 includes them):
-//   engine/CString.h, libpk/CScriptHost.h CLoadLog (AddError 0x00C30840, IsOk 0x00C307C0) and ReadBankInfoCount(CSegmentFile*) 0x00C16E10,
+//   engine/CString.h, libpk/CStreamSoundBank.h CLoadLog (AddError 0x00C30840, IsOk 0x00C307C0) and ReadBankInfoCount(CSegmentFile*) 0x00C16E10,
 //   libpk/CBankProcessor.h struct CBankData, libpk/CSegmentFile.h (ErrorCount +0x7C; OpenSegment / GetPosition under
 //   FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23). Was local CString / CLoadLog / CSegmentFile stand-ins.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #include "libpk/CBankProcessor.h"
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 
 static long HasWaveBankSegments(CSegmentFile* file);    // 0x00C30E90
 

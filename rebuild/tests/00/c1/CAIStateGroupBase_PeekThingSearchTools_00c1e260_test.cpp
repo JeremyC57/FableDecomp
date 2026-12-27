@@ -1,155 +1,140 @@
-#define FABLE_TEST_LINK_SUBJECT
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-// Descriptive: CScriptHost and the custom driver use the same sample key and typed driver list.
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
-#define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
-#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
-#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
-#include "libpk/CScriptHost.h"
-FABLE_STATIC_ASSERT_AT(311, sizeof(CSample)==32);
-FABLE_STATIC_ASSERT_AT(312, offsetof(CScriptHost,Drivers)==0x50);
-FABLE_STATIC_ASSERT_AT(313, offsetof(CScriptHost,Samples)==0x2c);
+// Behaviour test for 0x00C1E260: a driver leaves the list of the bank that its sample belongs to; the other drivers stay and nothing is freed. It runs the row's own code.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <new>
+#include "../src/compiled/00/c1/CAIStateGroupBase_PeekThingSearchTools_00c1e260.cpp"
+static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
+static int Said(const char* what) { int same = !std::strcmp(g_log, what); if (!same) std::printf("[%s] ", g_log); g_log[0] = 0; return same; }
+static char* g_base = 0; static void At(const char* what, const void* where) { char s[64]; std::sprintf(s, "%s:%lx", what, (unsigned long)((const char*)where - g_base)); Log(s); }
+static const void* g_a[8]; static long g_n[8]; static int g_nLocks = 0; static void* g_freed = 0; static int g_nFreed = 0; static size_t g_size = 0; static long g_mode[4]; static int g_nMode = 0; static void* g_allocator = &g_base;
+void* __cdecl operator new(size_t size) { g_size = size; return std::calloc(1, size); }
+void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
+PKCTRMorphable::PKCTRMorphable(long mode) { Implementation = reinterpret_cast<PKCContainer_00c17b70*>(std::calloc(1, 0x80)); g_mode[g_nMode++ & 3] = mode; }
+struct SBox { void* items[16]; long count; };
+#define THEBOX (reinterpret_cast<SBox*>(Implementation))
+PKCTRMorphable::~PKCTRMorphable() { At("~list", this); }
+int PKCTRMorphable::IsArray() { return 0; }  int PKCTRMorphable::IsTree() { return 0; }  void PKCTRMorphable::MorphToArray(void* owner) { At("array", owner); }  void PKCTRMorphable::MorphToTree(void* owner) { At("tree", owner); }  void PKCTRMorphable::Reserve(long) { }
+void PKCTRMorphable::Add(void*, void* item) { THEBOX->items[THEBOX->count++] = item; }
+void PKCTRMorphable::Remove(void*, void* item)
+{
+    for (long i = 0; i < THEBOX->count; ++i)
+        if (THEBOX->items[i] == item) { for (long j = i + 1; j < THEBOX->count; ++j) THEBOX->items[j - 1] = THEBOX->items[j]; --THEBOX->count; return; }
+}
+void* PKCTRMorphable::Find(void*, const void*) { return 0; }  void* PKCTRMorphable::FindByKey(void*, const void*) { return 0; }  void* PKCTRMorphable::GetItemByIndex(long index) { return index < THEBOX->count ? THEBOX->items[index] : 0; }
+long PKCTRMorphable::GetCount() { return THEBOX->count; }  void* PKCTRMorphable::GetFirst() { return THEBOX->count ? THEBOX->items[0] : 0; }  void* PKCTRMorphable::GetLast() { return 0; }
+void PKCTRMorphable::ForEach(void* visitor) { for (long i = 0; i < THEBOX->count; ++i) { } }
+PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, 0x80)); }
+PKCTRRedblackTree::~PKCTRRedblackTree() { At("~list", this); }
+int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 0; }  void PKCTRRedblackTree::MorphToArray(void* owner) { At("array", owner); }  void PKCTRRedblackTree::MorphToTree(void* owner) { At("tree", owner); }  void PKCTRRedblackTree::Reserve(long) { }
+void PKCTRRedblackTree::Add(void*, void* item) { (reinterpret_cast<SBox*>(PAllocator))->items[(reinterpret_cast<SBox*>(PAllocator))->count++] = item; }
+void PKCTRRedblackTree::Remove(void*, void* item)
+{
+    for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i)
+        if ((reinterpret_cast<SBox*>(PAllocator))->items[i] == item) { for (long j = i + 1; j < (reinterpret_cast<SBox*>(PAllocator))->count; ++j) (reinterpret_cast<SBox*>(PAllocator))->items[j - 1] = (reinterpret_cast<SBox*>(PAllocator))->items[j]; --(reinterpret_cast<SBox*>(PAllocator))->count; return; }
+}
+void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }
+long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
+void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }
+template <class T> void PKCTRList<T>::MorphToArray() { m_pImpl->MorphToArray(this); }
+template <class T> void PKCTRList<T>::MorphToTree() { m_pImpl->MorphToTree(this); }
+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
+template <class T, class V, const V& (T::*Getter)() const> T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key) { for (long i = 0; i < this->GetCount(); ++i) if (!std::memcmp(&(this->GetItemByIndex(i)->*Getter)(), &key, sizeof(V))) return this->GetItemByIndex(i);  return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
+template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
+template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& key) { for (long i = 0; i < this->GetCount(); ++i) if (!std::memcmp(&(this->GetItemByIndex(i)->*Getter)(), &key, sizeof(V))) return this->GetItemByIndex(i);  return 0; }
 
-#define CHECK(e) do { if (!(e)) { printf("check failed at line %d\n",__LINE__); exit(1); } } while (0)
-static CScriptHost* host;
-static CSample* samples[8];
-static CDriver* drivers[24];
-static unsigned count,unlinked,released,freed,asked,lookups;
-static CSample* last;
-static void* pending;
-void __cdecl operator delete(void* p)
+CStreamSoundBank::CStreamSoundBank(CSoundSystem* system) : m_bufferedSamples(1), m_drivers(1), m_deferredTriggers(1), m_groups(0) { Log("bank"); m_pStream = 0; m_pSystem = system; }
+CStreamSoundBank::~CStreamSoundBank() { At("~bank", this); }
+void CStreamSoundBank::DeleteMe() { }
+unsigned int CStreamSoundBank::GetAudioDriverCount() { return 0; }
+LHA::CDriver* CStreamSoundBank::GetAudioDriver(unsigned int) { return 0; }
+void CStreamSoundBank::RemoveDeferredTriggerTable() { At("triggers", this); }
+int CStreamSoundBank::GetDeferredTriggerParams(unsigned int, unsigned int&, unsigned int&) { return 0; }
+bool CStreamSoundBank::SetBinaryLocation(const unsigned short*) { return false; }
+void CStreamSoundBank::DeleteAllGroups() { At("groups", this); }
+void CStreamSoundBank::DeleteAllDrivers() { At("drivers", this); }
+void CStreamSoundBank::DeleteAllSamples() { At("samples", this); }
+CDriver* CStreamSoundBank::GetDriver(unsigned long index) { Log("driver"); return m_drivers.GetItemByIndex((long)index); }
+unsigned long CStreamSoundBank::GetAlignment() const { Log("alignment"); return 0x300; }
+void CStreamSoundBank::Lock() { Log("bank.Lock"); }
+void CStreamSoundBank::Unlock() { Log("bank.Unlock"); }
+CItemDispatcher::CItemDispatcher() : m_items(7), m_names(7) { At("items", this); g_nMode = 0; }
+CItemDispatcher::~CItemDispatcher() { At("~items", this); }
+CSample::CSample(CStreamSoundBank* bank, const CAudioFormat& format) { Log("sample"); m_pHost = bank; g_a[7] = &format; }
+CSample::~CSample() { Log("~sample"); }
+long CSample::ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*) { return 0; }
+long CSample::GetHeaderSize() { return 0; }
+long CSample::GetStreamPosition() { return 0; }
+CStreamedSample::CStreamedSample(CStreamSoundBank* bank, unsigned long position, const CAudioFormat& format) : CSample(bank, format), m_position(position) { Log("streamed"); }
+CStreamedSample::~CStreamedSample() { Log("~CStreamedSample"); }
+long CStreamedSample::ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*) { return 0; }
+long CStreamedSample::CopyData(void*) { return 0; }
+long CStreamedSample::IsStreamed() { return 0; }
+long CStreamedSample::IsCompressed() { return 0; }
+long CStreamedSample::GetStreamPosition() { return 0; }
+CBufferedSample::CBufferedSample(CStreamSoundBank* bank, unsigned long position, long headerSize, long compressed, const CAudioFormat& format) : CSample(bank, format), m_compressed(compressed), m_headerSize(headerSize), m_position(position) { Log("buffered"); }
+CBufferedSample::~CBufferedSample() { Log("~CBufferedSample"); }
+long CBufferedSample::CopyData(void*) { return 0; }
+long CBufferedSample::IsStreamed() { return 0; }
+long CBufferedSample::IsCompressed() { return 0; }
+long CBufferedSample::GetHeaderSize() { return 0; }
+long CBufferedSample::GetStreamPosition() { return 0; }
+unsigned long CStreamedSample::GetAlignedPosition() { return 0x1a00; }
+unsigned long CStreamedSample::GetFirstBlock() { return 11; }
+unsigned long CStreamedSample::GetBlockCount() { return 22; }
+unsigned long CStreamedSample::GetReadLength() { return 33; }
+CSoundPlayParameters::CSoundPlayParameters() { }
+CDriver::CDriver(CSample* sample, const CSoundPlayParameters& params) : m_pSample(sample) { Log("play"); g_a[6] = &params; }
+int CDriver::CalculateNumBytesToHold16BitData() { return 0; }
+int CDriver::SyncLoad16BitData(void*, unsigned int&, unsigned int&) { return 0; }
+int CDriver::GetNumChannels() { return 0; }
+int CDriver::GetSampleRate() { return 0; }
+float CDriver::GetApproxDurationInSecs() { return 0; }
+LHA::CBank::~CBank() { }
+static CStreamSoundBank* NewBank()      // a bank as its members see it: the lists are built, the rest is zero
 {
-    if (pending) {
-        CHECK(p == pending);
-        pending = 0;
-        ++freed;
+    CStreamSoundBank* bank = static_cast<CStreamSoundBank*>(std::calloc(1, sizeof(CStreamSoundBank))); g_base = (char*)bank;
+    new (&bank->m_bufferedSamples) CBufferedSampleList(1); new (&bank->m_drivers) CDriverList(1); new (&bank->m_deferredTriggers) CDeferredTriggerList(1); new (&bank->m_groups) CDriverGroupList(0); g_nMode = 0;
+    return bank;
+}
+static CDriver* AddDriver(CStreamSoundBank* bank) { CDriver* driver = static_cast<CDriver*>(std::calloc(1, sizeof(CDriver))); bank->m_drivers.Add(driver); return driver; }
+static int Check()
+{
+    CStreamSoundBank* bank = NewBank(); CStreamSoundBank* other = NewBank(); g_base = (char*)bank; static long room[8]; CSample* sample = reinterpret_cast<CSample*>(room); sample->m_pHost = bank;
+    CDriver* driver[8]; for (int i = 0; i < 8; ++i) { driver[i] = AddDriver(bank); driver[i]->m_pSample = sample; other->m_drivers.Add(driver[i]); } g_nFreed = 0;
+    static const int order[8] = { 3, 0, 7, 1, 6, 2, 5, 4 };
+    for (int n = 0; n < 8; ++n) {
+        CDriver* gone = driver[order[n]]; gone->CDriver::~CDriver();
+        if (bank->m_drivers.GetCount() != 7 - n || other->m_drivers.GetCount() != 8 || g_nFreed || gone->m_pSample != sample) return 1;
+        for (int j = 0; j < 7 - n; ++j) if (bank->m_drivers.GetItemByIndex(j) == gone) return 2;
     }
-    free(p);
-}
-inline CScriptHost::CScriptHost(void* source) : Owner(source),Samples(samples),SampleCount(0),Deferred(0) {}
-inline CScriptHost::~CScriptHost() {}
-inline void CScriptHost::Post() { abort(); }
-inline long CScriptHost::GetEventCount() { abort(); return 0; }
-inline void* CScriptHost::GetEventByIndex(unsigned long) { abort(); return 0; }
-inline void CScriptHost::ClearEvents() { abort(); }
-inline long CScriptHost::GetQueuedEvent(long,long*,long*) { abort(); return 0; }
-inline bool CScriptHost::TryActivate(void*) { abort(); return false; }
-inline CSample::~CSample()
-{
-    CHECK(m_pHost==host && !pending);
-    unsigned n=0;
-    for (; n<count; ++n) CHECK(drivers[n]->m_pSample!=this);
-    for (n=0; n<host->SampleCount && samples[n]!=this; ++n) {}
-    CHECK(n<host->SampleCount);
-    last=this;
-    --host->SampleCount;
-    for (; n<host->SampleCount; ++n) samples[n]=samples[n+1];
-    ++released;
-}
-inline CSoundPlayParameters::CSoundPlayParameters() {}
-int CDriver::CalculateNumBytesToHold16BitData() { abort(); return 0; }
-int CDriver::SyncLoad16BitData(void*,unsigned int&,unsigned int&) { abort(); return 0; }
-int CDriver::GetNumChannels() { abort(); return 0; }
-int CDriver::GetSampleRate() { abort(); return 0; }
-float CDriver::GetApproxDurationInSecs() { abort(); return 0; }
-inline CDriverList::CDriverList() : PKCTRList<CDriver>(0) {}
-inline CDriverList::~CDriverList() {}
-inline int CDriverList::IsEqual(const void*,const void*) const { abort(); return 0; }
-inline int CDriverList::IsLess(const void*,const void*) const { abort(); return 0; }
-inline int CDriverList::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-inline int CDriverList::IsKeyLess(const void*,const void*) const { abort(); return 0; }
-inline void CDriverList::TransferAllFrom(PKCTRList<CDriver>*) { abort(); }
-template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
-template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
-template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
-template<> inline void PKCTRList<CDriver>::Add(CDriver* d)
-{
-    CHECK(this==&host->Drivers && count<24 && d && d->m_pSample->m_pHost==host);
-    drivers[count++]=d;
-}
-template<class T> inline void PKCTRList<T>::ForEach(void*) { abort(); }
-template<class T> inline T* PKCTRList<T>::GetLast() { abort(); return 0; }
-template<class T> inline T* PKCTRList<T>::GetItemByIndex(long) { abort(); return 0; }
-template<class T> inline void PKCTRList<T>::Reserve(long) { abort(); }
-template<class T> inline long PKCTRList<T>::GetCount() { abort(); return 0; }
-template<> inline void PKCTRList<CDriver>::Remove(CDriver* d)
-{
-    CHECK(this==&host->Drivers && !pending);
-    unsigned i=0;
-    for (; i<count && drivers[i]!=d; ++i) {}
-    CHECK(i<count);
-    --count;
-    for (; i<count; ++i) drivers[i]=drivers[i+1];
-    pending=d;
-    ++unlinked;
-}
-template<> inline CDriver* PKCTRList<CDriver>::GetFirst()
-{
-    CHECK(this==&host->Drivers && !pending);
-    ++asked;
-    return count ? drivers[0] : 0;
-}
-inline CDriver* CDriverList::FindByKey(CSample* const& key)
-{
-    CHECK(this==&host->Drivers && !pending);
-    ++lookups;
-    for (unsigned i=0; i<count; ++i)
-        if (drivers[i]->m_pSample==key) return drivers[i];
     return 0;
 }
-#ifndef FABLE_TEST_HOST_CHAIN
-inline CDriver::CDriver(CSample* sample,const CSoundPlayParameters& p) : m_pSample(sample),Params(p)
-{
-    host->Drivers.Add(this);
-}
-#endif
 int main()
 {
-    CScriptHost h(0);
-    host=&h;
-    for (unsigned iter=0; iter<4096; ++iter) {
-        CHECK(!count && !h.SampleCount && !pending);
-        unsigned n=iter%9, pick=iter/9, eligible=0, purgeDrivers=0;
-        last=0;
-        unlinked=released=freed=asked=lookups=0;
-        h.Deferred=(iter&1) ? 1 : 0;
-        for (unsigned i=0; i<n; ++i) {
-            CSample* s=new CSample;
-            samples[h.SampleCount++]=s;
-            s->m_pHost=&h;
-            s->m_references=(pick&(1u<<i)) ? (unsigned short)(0xffff-i) : 0;
-            unsigned copies=(pick+i)%4;
-            if (!s->m_references) {
-                ++eligible;
-                purgeDrivers+=copies;
-            }
-            for (unsigned j=0; j<copies; ++j) {
-                CSoundPlayParameters params;
-                memset(&params,(iter+31*j+i)&255,sizeof(params));
-                unsigned at=count;
-#ifdef FABLE_TEST_HOST_CHAIN
-                CDriver* d=(iter&1) ? h.CreateDriver(s,params) : new CDriver(s,params);
-#else
-                CDriver* d=new CDriver(s,params);
-#endif
-                CHECK(count==at+1 && drivers[at]==d && d->m_pSample==s);
-                CHECK(!memcmp(&d->Params,&params,sizeof(params)));
-            }
-        }
-        const unsigned before=count;
-        if (before) {
-            delete drivers[pick%before];
-            CHECK(count+1==before && unlinked==1 && freed==1);
-        }
-        CHECK(!pending && freed==unlinked);
-        while (count) delete drivers[count-1];
-        while (h.SampleCount) delete samples[0];
-        CHECK(freed==before && released==n);
-    }
-    puts("4096 sample and driver lifetime cases");
-    puts("00c1e260_TEST PASS");
+    int step = Check();
+    if (step) { std::printf("00c1e260 FAIL step %d\n", step); return 1; }
+    std::printf("00c1e260_TEST PASS\n");
     return 0;
 }
