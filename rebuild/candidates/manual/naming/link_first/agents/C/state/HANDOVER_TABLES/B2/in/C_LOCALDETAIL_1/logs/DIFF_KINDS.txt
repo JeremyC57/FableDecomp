@@ -1,4 +1,4 @@
-# C_LOCALDETAIL_1: every changed line against 929e2b3ab5: 7 source files, 674 lines. X is the class the row declares.
+# C_LOCALDETAIL_1: every changed line against 929e2b3ab5: 7 source files, 676 lines. X is the class the row declares.
 # lines	files	pattern
 37	6	- };
 20	5	- (empty line)
@@ -69,7 +69,6 @@
 2	2	- {
 2	2	- }; // ...
 1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDSTATICMESH_CONST_MEMBERS
-1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE
 1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES
 1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
 1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATED
@@ -88,7 +87,7 @@
 1	1	- #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
 1	1	- virtual CEngineFadeDistance GetFadeDistance() const;
 
-# lines that fit no pattern, in full: 432
+# lines that fit no pattern, in full: 435
 00b98da0	+ // CEngineInternalPrimitiveRepeatedStaticMesh::GetFadeDistance() const -- the two fade distances times the draw distance factor of repeated meshes
 00b98da0	- // CEngineInternalPrimitiveRepeatedStaticMesh::GetFadeDistance() const -- the primitive's fade distances (+0x14 begin, +0x18 max) scaled by the view record's fade scale (+0x88), returned through the hidden pointer
 00b98da0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B98DA0, length 51 bytes (64 with padding).
@@ -424,6 +423,9 @@
 00bfaba0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 00bfaba0	+ // Callees: SetupPrimitiveDesc 0x00BF9BC0, CEnginePrimitiveRenderer::AddRepeatedStaticMesh 0x00B32F70, CBaseClass::~CBaseClass 0x0099A2E0.
 00bfaba0	+ // Source: engine_local_detail_primitives.cpp 151-154 (FableWin.pdb).
+00bfaba0	+ // Inline-budget: /d2inlS100 is the smallest N that is equal: 99 gives 124 bytes, 100 gives 205 (/d2inlT needs 105).
+00bfaba0	+ //   The assignment of CEnginePrimitiveHandle is expanded in Fable.exe at 0x00BFABC8 to 0x00BFAC1A; at the default limit VC7.1 calls it.
+00bfaba0	+ // Flags: /d2inlS100
 00bfaba0	- #define CMovableResource CMovableResourceDonor
 00bfaba0	- #define CIVCountedPointeeBase CIVCountedPointeeBaseDonor
 00bfaba0	- #define CEnginePersistentPrimitiveBase CEnginePersistentPrimitiveBaseDonor

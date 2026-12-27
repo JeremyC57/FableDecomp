@@ -13,13 +13,16 @@ Account C kit (second builder machine). 7 changed rows and one that comes along,
   - The objects of 0x00BF9CC0 and 0x00BFABA0 reach the header too and have no copy of the constructor.
 - **New header `GFRelocateData.h`** with the templates `GFRelocateData` and `GFDataIsInsideBlock`; FableWin.pdb has them in `lib_handle_based_memory_pool.hpp` 247-252 and 256-266. 0x00BFB750, the copy of the second one for `C4DVector*`, takes its template from there instead of from its own file.
 - **The arguments of that constructor:** the wind factor of the type is the eighth and the object scale the eleventh, as the debug build passes them. The landed 0x00BF9BC0 had them the other way round; their product, the only place where both meet, is the same.
-- **`FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE` in 0x00BFABA0** is an existing switch. Without it the row has 124 bytes for 205. The landed row had the keyword on the local handle.
+- **`/d2inlS100` for 0x00BFABA0** (`CATALOG_EDITS.tsv`; `// Flags:` and `// Inline-budget:` in the source). Fable.exe has the assignment of `CEnginePrimitiveHandle` expanded in this function, at 0x00BFABC8 to 0x00BFAC1A. At the default limit VC7.1 calls it, and the row has 124 bytes instead of 205. The landed row had a keyword on its local handle; no keyword is needed now.
+  - 100 is the smallest N that is equal: 99 gives 124 bytes, 100 gives 205. `/d2inlT` needs 105.
+  - Tried: every N from 1 to 200 and every tenth from 210 to 800, for both flags. Every value from the smallest on is equal, every value below it is not. 0x00BF9BC0, read the same way, is unequal at `/d2inlS126` and `/d2inlT131` and equal at `/d2inlS127` and `/d2inlT132`.
+  - All 14 functions of the object are the same as with the existing switch `FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE`, so the flag changes no other expansion.
 - **Three changed headers, each by a switch that is off by default:**
   - `CLocalDetailPrimitiveRepeatedMesh.h`, `FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC`: the private `SetupPrimitiveDesc`.
   - `CLocalDetailPrimitiveMeshZSpriteBatch.h`, `FABLE_RETAIL_CLOCALDETAILOBJECTCOLLECTIONTYPE_WIND`: `HasLandscapeNormalLighting` and `PeekWindSkewRandomFactor` of `CLocalDetailObjectCollectionType`.
   - `CEngineInternalPrimitiveRepeatedStaticMesh.h`, `FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDSTATICMESH_CONST_MEMBERS`: four members point to `const`, as in FableWin.pdb.
 - **No home changes between strong and pick-any.** FableWin.pdb gives the six member functions source lines in `.cpp` files (`srclines.py`): `engine_local_detail_primitives.cpp` 131-146 (0x00BF9BC0), 151-154 (0x00BFABA0), 170-203 (0x00BF9CC0); `engine_primitive_manager_repeated_meshes.cpp` 88-93 (0x00B98DA0), 172-184 (0x00B9AB30), 190-214 (0x00B991D0).
-- **`// Leaf:` and `// Flags:` lines written by the build:** none; the `// Flags:` line of 0x00BF9BC0 is in the row's own source.
+- **`// Leaf:` and `// Flags:` lines written by the build:** none; the `// Flags:` lines of 0x00BF9BC0 and 0x00BFABA0 are in the rows' own sources.
 - **0x00B9C710 comes along:** it only includes the file of 0x00B9AB30. Its text does not change, and it is equal.
 - **Four binding lines go, two come (`TABLE_CHANGES.tsv`):** the old spellings of 0x00B32F70, 0x00B31FE0, 0x00BF9BC0 and 0x00BFB750 are no longer named by any row. Four moves of the tracker are expected, all to `agree_pdb` (`EXPECTED_MOVES.tsv`).
 
