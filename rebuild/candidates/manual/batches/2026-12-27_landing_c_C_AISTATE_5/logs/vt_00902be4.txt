@@ -1,0 +1,9 @@
+00902be4.obj ??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@ retail 01289890 slots 14 OK notes 0
+  0 OK 008fda2e ??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902be4.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+  0 OK 0050f3a0 ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00902be4.obj ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ retail 0125a858 slots 1 OK notes 0
+  0 OK 0065d7ba ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902be4.obj ??_7CAIStateGroup_TavernServer@@6B@ retail 0128cd14 slots 14 OK notes 0
+  0 OK 00901734 ??_ECAIStateGroup_TavernServer@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

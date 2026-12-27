@@ -61,6 +61,10 @@ class CMessageEvent;
 #include "engine/CAIStateGroupBase.h"
 class CThingAICreature;
 class CWorld;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
+class CThingAICreature; class CThingBuilding; class CThingObject;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -79,10 +83,26 @@ protected:
     virtual void Update();                                                // slot 12 0x00969470 ?Update@CAIStateGroup_TavernKeeper@@MAEXXZ
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x009685C0 ?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingObject> PJug;
+#else
     unsigned char  PJug[0x8];                                // +0x14 CIntelligentPointer<CThingObject>
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingObject> PBar;
+#else
     unsigned char  PBar[0x8];                                // +0x1c CIntelligentPointer<CThingObject>
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingBuilding> PPub;
+#else
     unsigned char  PPub[0x8];                                // +0x24 CIntelligentPointer<CThingBuilding>
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingAICreature> PPayee;
+#else
     unsigned char  PPayee[0x8];                              // +0x2c CIntelligentPointer<CThingAICreature>
+#endif
     long           JugActionPointIndex;                      // +0x34
     float          JugPos_X;                                 // +0x38 C3DVector::X
     float          JugPos_Y;                                 // +0x3c C3DVector::Y
@@ -96,7 +116,9 @@ public:
     // constructor 0x00901783 ??0CAIStateGroup_TavernKeeper@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901783), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_TavernKeeper();                                         // 0x00901783
+#endif
 #endif
 };
 #pragma pack(pop)

@@ -1,0 +1,8 @@
+# leaf ??0CAIStateGroup_HoverWanderAroundThing@@QAE@XZ  source_a=yes  
+EQ	EQ	00900bef	b,c	pickany	18	18	n	n	??0CAIStateGroup_HoverMovementBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroup_HoverMovementBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAE@XZ
+NEQ	NEQ	008fe105	t	pickany	30	34	n	n	??_GCAIStateGroup_HoverMovementBase@@UAEPAXI@Z
+EQ	EQ	0069b960	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAE@XZ
+EQ	EQ	0069baf0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z
+NEQ	NEQ	0090292e	b,c	pickany	40	44	n	y	??_GCAIStateGroup_HoverWanderAroundThing@@UAEPAXI@Z

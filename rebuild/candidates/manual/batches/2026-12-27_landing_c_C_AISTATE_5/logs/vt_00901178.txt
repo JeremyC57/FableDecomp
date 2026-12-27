@@ -1,0 +1,7 @@
+00901178.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00901178.obj ??_7CAIStateGroup_DeedReactionRoot@@6B@ retail 0128c9c0 slots 14 OK notes 0
+  0 OK 0090119c ??_ECAIStateGroup_DeedReactionRoot@@UAEPAXI@Z ??_G bytes EQ (28)
+00901178.obj ??_7CAIStateGroup_DeedReactionRootFromSleep@@6B@ retail 0128c9fc slots 14 OK notes 0
+  0 OK 009011ca ??_ECAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

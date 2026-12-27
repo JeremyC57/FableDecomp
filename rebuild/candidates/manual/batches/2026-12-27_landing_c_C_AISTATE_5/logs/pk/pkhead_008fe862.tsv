@@ -1,0 +1,3 @@
+# leaf ??0CAIStateGroup_ApprenticeHero@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+NEQ	NEQ	00901da9	b,c	pickany	40	28	n	y	??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z

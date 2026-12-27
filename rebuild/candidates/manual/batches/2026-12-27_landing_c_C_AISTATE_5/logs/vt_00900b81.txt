@@ -1,0 +1,7 @@
+00900b81.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+  0 OK 0050f3a0 ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00900b81.obj ??_7CAIStateGroup_MinionReactToCrime@@6B@ retail 0128c558 slots 14 OK notes 0
+  0 OK 00900b65 ??_ECAIStateGroup_MinionReactToCrime@@UAEPAXI@Z ??_G bytes EQ (28)
+00900b81.obj ??_7CAIStateGroup_MinionReactToCrimeFromSleep@@6B@ retail 0128c594 slots 14 OK notes 0
+  0 OK 00900b93 ??_ECAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

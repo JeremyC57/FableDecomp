@@ -1,0 +1,4 @@
+# leaf ??1CAIStateGroup_SummonerCharge@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	008cbf90	c	pickany	24	27	n	n	??1?$CDefPointer@$$CBVCSummonerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?KillOne@@YAXPAVCAIStateGroup_SummonerCharge@@@Z

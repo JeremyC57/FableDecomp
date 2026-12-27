@@ -13,6 +13,11 @@
 #include "engine/CThingTrackNode.h"
 class CAIStateGroup_NonVillageGuardPatrol : public CAIStateGroupBase {
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL_ALLOC_UNIT   // opt-in (account C, 2026-12-26), off by default: the other members that Ego_r.pdb and FableWin.pdb name and the Alloc file needs; declarations only, no layout change
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();             // 0x00902302
+    virtual void Cleanup();                                                 // slot 9  0x0093CA60
+    virtual void Update();                                                  // slot 12 0x0093CB20
+#endif
     virtual bool IsRunnable();                                              // 0x0093CC60
 private:
     CIntelligentPointer<const CThingTrackNode> CurrentGuardpostThing;       // +0x14

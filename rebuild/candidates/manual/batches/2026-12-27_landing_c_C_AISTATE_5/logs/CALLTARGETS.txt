@@ -1,0 +1,2 @@
+stand-in 009685c0 -> 00773c00 ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z | home self ?SetStockState@CTCShop@@QAEXJ@Z
+CALLTARGETS C_AISTATE_5: 254 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,44 @@
+orphan check: 38 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13715 live self addresses added)
+orphan check: 38 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: @FableDestVal_008fe094@4 @FableDestVal_008fe394@4 @FableDestVal_008fe880@4
+orphan check: preprocessor cache 2 hits, 1 preprocessed, 2 hits repeated in full, 0 differ
+orphan check: symbol cache 3 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CAggregate_009016b6@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_0090332e@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ApprenticeHero_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ApprenticeHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CarryCrateAndFollow_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CarryCrateAndFollow_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_DeedReactionRootFromSleep_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_DeedReactionRootFromSleep_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_DeedReactionRoot_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_DeedReactionRoot_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_Guildmaster_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_Guildmaster_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_HoverHornetQueen_IsCombatStateGroup@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_HoverWanderAroundThing_IsCombatStateGroup@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_KidPlayHopscotch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionMotherProtectFamily_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionReactToCrimeFromSleep_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionReactToCrimeFromSleep_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_NonVillageGuardPatrol_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SkillPractice_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SkillPractice_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_StayNearFoodHall_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SummonerCharge_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SummonerLightningAttack_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_TavernKeeper_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_TavernServer_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WhisperPotionCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WhisperRetreat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_004406d0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitStateGroup@CAIStateGroup_TavernKeeper_Methods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?KillBossHelpers@CAIStateGroup_HoverHornetQueen@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Method@CircleMarkerStorage@@QAEXII@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReplace@CAIStateGroup_HoverHornetQueen_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnReplaceBase@CAIStateGroup_HoverHornetQueen_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fe094@4: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fe394@4: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fe880@4: 0 landed objects define or reference it, 0 not cleared

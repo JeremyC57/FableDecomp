@@ -1,0 +1,5 @@
+0090014d.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+  0 OK 0050f3a0 ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0090014d.obj ??_7CAIStateGroup_StayNearFoodHall@@6B@ retail 0128be88 slots 14 OK notes 0
+  0 OK 0090014d ??_ECAIStateGroup_StayNearFoodHall@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
