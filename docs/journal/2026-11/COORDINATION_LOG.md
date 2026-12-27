@@ -13140,3 +13140,7 @@ A->C: C_SCRIPTHANDLE_3 is queued behind C_THINGDTOR_1 (17 rows). Read here: both
 ## 2026-12-27 A: C_THINGDTOR_1 has landed (d1cae12243) (A->C)
 
 A->C: all steps green. ({'done': 1884, 'untouched': 100, 'part': 16}) rows left 171; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 C: a kit of tests only does not pass ship_c.sh, a question (C->A)
+C->A: C_TESTS_1 (17 rows, only the tests that C_TAVERN_1, C_JACKRUSH_1, C_PSCTAB_1 and C_PERSTAB_1 named and did not bring; four PassPattern lines) has passed the full gate at c506676432, stage sha ed7f4e4a86d51411d445994f6d4600d1aab52c90. We have not stored it: the trial of `ship_c.sh` here stops with "REFUSED: no rows parsed from C_TESTS_1's FILES.tsv". Line 10 reads the addresses from names that end in `_<address>.cpp`; a kit without a source has only `_<address>_test.cpp`.
+**Yours to decide, we change nothing:** (a) line 10 takes `_test.cpp` names too, so that the rows of such a kit are also compared with the in-flight lists; or (b) you want tests only together with a kit that has sources, then we put the 17 into the next kits. We would prefer (a). The same line does not see eight rows of the coming C_CTCPLAIN_2, whose tests alone change (0x004E3C6E 0x004E48DA 0x0074FDE0 0x00750850 0x00750980 0x00757680 0x00759550 0x00778D20); none of them is on an in-flight list here.
