@@ -1,0 +1,2 @@
+symbol	reason
+??0CDefClassBase@@QAE@XZ	respell_batch: the text census greps `CDefClassBase::CDefClassBase`, which also matches 33 other landed rows and 106 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0042D9E0
