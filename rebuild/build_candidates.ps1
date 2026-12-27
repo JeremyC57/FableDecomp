@@ -189534,7 +189534,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f344c0'
-        Module = 'CVtable_012fb778'
+        Module = 'CFeatDef'
         Source = '00/f3/CVtable012fb778_CVtable012fb778_00f344c0.cpp'
         TestSource = '00/f3/CVtable012fb778_CVtable012fb778_00f344c0_test.cpp'
         PassPattern = '00f344c0_TEST PASS'

@@ -1,38 +1,26 @@
-// CVtable_012fb778::CVtable_012fb778() -- default constructor of a CPSCBase-derived (particle system
-// component) class whose vtable 0x012FB778 has no RTTI locator, so it is named by its vtable address.
+// CFeatDef::CFeatDef() -- the compiler's own default constructor of the feat definition: the base constructor, the class table, and the six CDefString members at -1
+// Leaf: ??0CFeatDef@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F344C0, length 39 bytes.
-// Manifest label "CAIStateGroup_HoverHornetQueen" is propagated. Callee: CPSCBase::CPSCBase @ 0x0042D9E0.
-//
-// Shape: base ctor, own vtable, then the embedded index block: six dwords (+0x28, +0x2c, +0x40, +0x54, +0x58, +0x60) set to
-// -1 from one register (`or eax,-1`, hoisted above the vtable store): unset parameter/track indices of
-// the component. The gaps (+0x30..+0x3c, +0x44..+0x50, +0x5c) are left uninitialised. Names descriptive.
-struct CPSCBase {
-    virtual void v00();
-    CPSCBase();                                 // 0x0042D9E0
-};
+// Callees: CDefClassBase::CDefClassBase() 0x0042D9E0 (the constructor of CSubDefClassBase is expanded; its table store is dead).
+// Identity: stores the class table 0x012FB778 of CFeatDef; ??0CFeatDef@@QAE@XZ in FableWin.pdb and Ego_d.pdb (Ego_r.pdb has no such symbol). The class records of all
+//   three PDBs mark the constructor as made by the compiler, so it has no text here. In FableWin.pdb it stands in register_defs.obj directly behind its first user,
+//   std::_Uninit_def_fill_n<CFeatDef>. Was ??0CVtable_012fb778 with a base called CPSCBase. Called at 0x00F34436 and 0x00F349BB.
+// Shape: FeatName +0x28, Verb +0x2C, ItemReward +0x40, GF_FromRegion +0x54, GF_ToRegion +0x58 and CO_ItemName +0x60; the other members stay as they are.
+// Pick-any: ??0CSubDefClassBase@@QAE@XZ (home 0x0044C0C0) is emitted here but not referenced; the copy is the one the landed 0x00F336F0 emits (PK_DEBT).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTOR_DECL
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
+#define FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CFEATDEF_IMPLICIT_CTOR
+#include "fable_string.h"
+#include "engine/CFeatDef.h"
 
-struct SComponentIndices {                      // embedded block with an inline constructor: that is what keeps
-    long m_trackIndexA;                         // +0x28 = -1   the vtable store AHEAD of the member stores
-    long m_trackIndexB;                         // +0x2c = -1
-    unsigned char _pad1[0x10];                  // +0x30 (uninitialised)
-    long m_paramIndexA;                         // +0x40 = -1
-    unsigned char _pad2[0x10];                  // +0x44 (uninitialised)
-    long m_paramIndexB;                         // +0x54 = -1
-    long m_paramIndexC;                         // +0x58 = -1
-    long m_pad5c;                               // +0x5c (uninitialised)
-    long m_paramIndexD;                         // +0x60 = -1
-    SComponentIndices() : m_trackIndexA(-1), m_trackIndexB(-1), m_paramIndexA(-1), m_paramIndexB(-1), m_paramIndexC(-1), m_paramIndexD(-1) { }
-};
-
-struct CVtable_012fb778 : CPSCBase {
-    unsigned char _pad0[0x24];                  // +0x04 CPSCBase members, untouched here
-    SComponentIndices m_indices;                // +0x28
-    virtual void v00();
-    CVtable_012fb778();
-};
-
-CVtable_012fb778::CVtable_012fb778()
-    : CPSCBase()
-    , m_indices()
-{
+namespace {
+// Two members of the class: VC7.1 calls the constructor for them instead of expanding it, so that this object has its copy. (`inline_depth(0)`, the form of the
+//   row 0x00CD4450, does not work here: the constructor is made by the compiler and would call what Fable.exe expands.)
+struct TwoFeats { CFeatDef First, Second; TwoFeats(); };
+TwoFeats::TwoFeats() { }
+void* ReferenceConstructor() { return new TwoFeats; }
 }

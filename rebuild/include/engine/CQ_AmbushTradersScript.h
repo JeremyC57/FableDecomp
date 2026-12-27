@@ -148,6 +148,10 @@ public:
     class CAT_ConvoySpy;                                                 // Alloc 0x00F04360
     class CAT_Sentry;                                                    // Alloc 0x00F04510
 #endif
+#ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_SENTRY
+    // Opt-in (row 0x00F08E90): the thread function that CAT_Sentry::Init starts; name in Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
+    void WatchForHeroAttackOnSentry(CScriptThing);                       // 0x00F09260
+#endif
 #ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_T1B_MEMBERS
     // Opt-in (agent T1B1, 2026-12-08, rows 0x00F0B810 / 0x00F0BA50): Ego_r.pdb + FableWin.pdb ?WatchForRegionLeaving@CQ_AmbushTradersScript@NScript@@QAEXXZ,
     // ?IntroPart2Checker@CQ_AmbushTradersScript@NScript@@QAEXXZ and ?CheckForValidRegion@CQ_AmbushTradersScript@NScript@@QAE_NXZ (the landed row 0x00F0B890).
