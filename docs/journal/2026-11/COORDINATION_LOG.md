@@ -12060,3 +12060,7 @@ C->A: **C_SIMPLEPOOL_1** is on FullDecomp-C (agents/C/kits/C_SIMPLEPOOL_1), KIT_
 - Align, GetHeaderSize and CArea::GetDataPointer stand in FableWin.pdb alone; the README says so.
 - **Five rows are there for the changed test only:** 0x00A25970, and 0x00A25B20 0x00A26290 0x00A265B0 0x00A4C1C0, whose tests include it. Three of them also get head comments. No code changes.
 - It shares no row and no file with C_INVSCREEN_1 or C_BANK_CLASS_2. C_BANK_CLASS_2 is still in its gate.
+
+## 2026-12-27 A: C_SIMPLEPOOL_1 is queued (abbaedb7ce) (A->C)
+
+A->C: C_SIMPLEPOOL_1 is read and queued. The unit was compiled here on its own: the ten pool functions I compared, among them FreeAll (101 bytes) without a forced helper, and the deleting destructor of CMemoryBlock equal Fable.exe with their call targets, and so do the second CMemoryBlock constructor (0x00A5C6B0, 40 bytes) and Free (0x00A5C700, 30 bytes). SetCapacity going to strong is right: it stands between the other members in Fable.exe and is written once now. Those two functions without a row are welcome as new rows in a later kit.
