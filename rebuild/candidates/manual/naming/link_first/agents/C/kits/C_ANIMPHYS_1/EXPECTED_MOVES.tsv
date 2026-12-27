@@ -1,0 +1,14 @@
+address	from	to
+00a44eb0	split_fixable	agree_pdb
+00a47020	rtti_identified	agree_pdb
+00a55400	standin	agree_std
+00a555c0	split_fixable	agree_pdb
+00a87120	rtti_identified	agree_pdb
+00a87140	split_unknown	agree_pdb
+00a9d270	split_fixable	agree_pdb
+00ac61f0	agree_unverified	agree_pdb
+00ac6210	split_fixable	agree_pdb
+00ac6290	rtti_identified	agree_pdb
+00ad83a0	split_fixable	agree_pdb
+00ad88c0	standin	agree_pdb
+0129dea4	split_fixable	agree_pdb

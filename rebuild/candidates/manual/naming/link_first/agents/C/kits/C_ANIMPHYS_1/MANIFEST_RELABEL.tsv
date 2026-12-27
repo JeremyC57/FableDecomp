@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a55400	C3DAnimation2	`vector deleting destructor'`adjustor{44}'	Override_00a555c0	_unattributed
+00ad88c0	QuadricOptimiserInternals::COptimisedMesh	`scalar deleting destructor'	`scalar deleting destructor'	CLoadedMesh_00ad88c0
