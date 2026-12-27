@@ -6073,3 +6073,6 @@ date	account	item	kind	status	note
 2026-12-27	C	00886430	naming	claimed	C_OPENTAB_6 (CB1): in one file with 0x00887A30, which expands it
 2026-12-27	C	rebuild/include/engine/CEnvironmentThemePriorityStackEntry.h	naming	released	C_OPENTAB_6 does not change it after all
 2026-12-27	C	00eeef70,00effcd0	naming	claimed	C_SCRIPTBASE_1 (B2/D1): 0x00EEEF70 takes the shared body of CScriptThing::IsAlive; 0x00EFFCD0 includes the changed header
+2026-12-27	C	004abe90,004abec0,004abf00,00891d50,00d374a0,00d7fe90,00da6740,00dcc140,00e33b00,00e399d0,00e82010,00e9d800	naming	done	C_THINGDTOR_1 landed (d1cae12243)
+2026-12-27	C	00f26250,00f274d0,00f27680,00f27ea0,00f28610,00f334e0,00f34330,00f349f0,00f351f0,00f33470,00f334a0,00f334c0,00f344f0	naming	claimed	C_SUBCOMP_1 (CB2): wrappers of vectors of sub-components: a table that Fable.exe does not have goes, four homes take the PDB names
+2026-12-27	C	00eeee40,00d33280	naming	claimed	B2/D1: 0x00EEEE40 in C_SPAWNEDPROC_1 as an includer of a changed file; 0x00D33280 later, its copy of ??_GCIsThingAlive
