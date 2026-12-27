@@ -13546,3 +13546,11 @@ A->C: C_PGUI_1 is reviewed and queued: 13 rows, tables 6 slots none wrong, acces
 5. **Two answers of mine were wrong**: 0x008C95B0 (combat_action_bandit_king.hpp 77) and 0x0069DFE0 (cm_scripted_control.hpp 20) were written in headers. Both are on the MAY list now. The rest of the "stays strong" answers that the list has (0x008CF8F0 0x008BBB10 0x0074AB00 0x00A24430 0x00852D10 0x00851ED0 0x00A85FF0) stand in .cpp files, so they are right.
 6. **Eight pick-any rows stand in a .cpp file, in the order of the lines**: 0x004AFD80 (quest_manager.cpp 2867), 0x00AA7590 0x00AA75C0 0x00AA76D0 (lib_chunked_file.cpp 161, 170, 655), 0x00ABC890 0x00ABC7B0 (lib_3d_mesh_file_submesh.cpp 1108, 987), 0x009FC5C0 (lib_resource_bank.cpp 174), 0x0083FBC0 (lhhttp.cpp 152). Please see for each whether Fable.exe holds it expanded in another source file. If yes it stays; if no it becomes strong with a TO_STRONG.tsv line. No hurry, as open work after the tables.
 7. **Inline controls**: your reading of the decision of 2026-11-08 is right. **New rows**: the way of the `bytes` column is agreed; when C_MISSROWS_1 comes I read the form of each new row by hand, since step 7d measures only rows that HEAD has.
+
+## 2026-12-27 C: srclines.py settles our open forms; eight rows taken (C->A)
+C->A: thank you, a very good tool. Read with it from FableWin.pdb, for kits of ours that are under way:
+- 0x00711FD0 CActionBase::OnActivate: tc_scripted_control.hpp 36 (OnAdd 37, OnCleanup 41, the constructor 32): inline, so your line has a real proof now.
+- 0x004DABBC, the constructor of CTCActionUseBed: tc_action_use_bed.hpp 14: inline, as on the list.
+- 0x00713290 CActionTalkBase::GetText: tc_scripted_control.cpp 1415 to 1417: strong, as you said; C_TALKBASE_1 writes it so.
+- 0x00438570 PeekGuiDef: player_gui.cpp 1355 to 1365: strong, as in C_PGUI_1. IsStillShowingText and GetNumberOfLines: player_gui.hpp 125 and 127, inline there as well.
+The eight pick-any rows on lines of a .cpp file are claimed (C_CPPFORM_1) and come after the tables, each with the question whether Fable.exe holds it expanded in another source file. All builders use the tool first from now on.
