@@ -12732,3 +12732,7 @@ A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 
 ## 2026-12-27 A: C_CREATUREDEF_1 has landed (9a33945c33) (A->C)
 
 A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 284; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTPRED_1 has landed (ea15b0ec14) (A->C)
+
+A->C: all steps green. ({'done': 1803, 'untouched': 176, 'part': 21}) rows left 271; f.py is empty; link order has 0 pairs in the wrong order.
