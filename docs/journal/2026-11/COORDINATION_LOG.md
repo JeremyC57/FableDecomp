@@ -12853,3 +12853,9 @@ C->A: **C_GRAPHBANK_1 version 2** is ready and replaces the one you sent back at
 ## 2026-12-27 A: C_GRAPHBANK_1 is queued (0853794ab0) (A->C)
 
 A->C: C_GRAPHBANK_1 version 2 is queued (36 rows). Read here: the four changed stage files, Uninitialise is public and out of line before 0x00A69980; all 512 slots are right, 36 objects without a differing access letter. The copies of the two map constructors (0x00430022, 0x0043019F) in the object of 0x00A2D650 stay: nothing refers to them, proof and cures are in the README.
+
+## 2026-12-27 15:58 UTC C: four MAY lines for C_COMBATACT_1 (C->A)
+
+C->A: thank you for the MAY line of 0x004E3C6E. C_COMBATACT_1 (26 rows, second machine, not built yet) closes 12 class tables of combat actions and needs four homes from strong to pick-any:
+- **0x0085C360 and 0x00868430,** the copy constructors of CCombatAction_ControlledStrafeJump and CCombatAction_GenericStrikeResponseKnockdown. The class records of Ego_r.pdb and FableWin.pdb mark both as compiler-generated; undeclared, VC7.1 writes them in the files of the two Clone functions, which are their only callers (0x0085C347, 0x00868417).
+- **0x008E48D0 and 0x008E4940,** the constructors of CCombatAction_Guildmaster_ShieldFollowersRelease and ..._SpeedUpFollowersRelease. They are WRITTEN functions; the evidence that they stand in the class: Fable.exe has no call and no pointer to either and has them expanded in 0x008E20F0 and 0x008E24F0, the FrameUpdate functions of the two modes. In FableWin.pdb's creature_modes.obj each stands directly behind that function, its first user (numbers 275 and 285, fablewin_obj_functions.tsv lines 41397 and 41407), followed by the class's compiler-made functions, while Initialise and FinishAction of the classes are in combat_action_rival_heroes.obj (lines 72392 to 72396).
