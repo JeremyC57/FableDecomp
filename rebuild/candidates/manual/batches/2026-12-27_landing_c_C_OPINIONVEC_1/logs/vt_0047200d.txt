@@ -1,0 +1,3 @@
+0047200d.obj ??_7COpinionDeedReactionDef@@6B@ retail 012361dc slots 25 OK notes 0
+  0 OK 0047200d ??_ECOpinionDeedReactionDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

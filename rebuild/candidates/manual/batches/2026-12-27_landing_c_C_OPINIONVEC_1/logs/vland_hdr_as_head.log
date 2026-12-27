@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00456ffe   RELOCATION_MATCH PASS   COpinionSourceDef
+006c5d70   RELOCATION_MATCH PASS   ~CTCHeroOpinionDeedLog
+
+WINS: 2
+  00456ffe RELOCATION_MATCH COpinionSourceDef::??0COpinionSourceDef@@QAE@XZ
+  006c5d70 RELOCATION_MATCH CTCHeroOpinionDeedLog::??1CTCHeroOpinionDeedLog@@UAE@XZ
+addr       parity           behav  name
+00471f60   RELOCATION_MATCH PASS   COpinionDeedReactionDef
+006c9c30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00471f60 RELOCATION_MATCH COpinionDeedReactionDef::??0COpinionDeedReactionDef@@QAE@ABV0@@Z
+  006c9c30 RELOCATION_MATCH CTCHeroOpinionDeedLog::??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z
+addr       parity           behav  name
+00479574   RELOCATION_MATCH PASS   COpinionDeedReactionDef
+0047200d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00479574 RELOCATION_MATCH COpinionDeedReactionDef::??0COpinionDeedReactionDef@@QAE@XZ
+  0047200d RELOCATION_MATCH COpinionDeedReactionDef::??_GCOpinionDeedReactionDef@@UAEPAXI@Z

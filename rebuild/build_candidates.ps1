@@ -75424,7 +75424,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00472033'
-        Module = '_global'
+        Module = 'std::vector<EOpinionAttitudeType>'
         Source = '00/47/CActiveFile_OnReadFinished_00472033.cpp'
         TestSource = '00/47/CActiveFile_OnReadFinished_00472033_test.cpp'
         PassPattern = 'PASS_00472033'

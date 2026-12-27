@@ -1,0 +1,5 @@
+??0CAttitudeVector@@QAE@ABV0@@Z	00471f97
+?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	00472033
+?COpinionDeedReactionDef_scalar_deleting_dtor@@YIPAXPAUCEngineSubPrimitiveText@@HI@Z	0047200d
+_ForwardCall_00472033	00472033
+_ForwardTarget_00472038	00472038

@@ -1708,12 +1708,12 @@ address	symbol	status	leaf_given
 00471df4	?_M_clear@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEXXZ
 00471e17	??4COpinionDeedReactionDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4COpinionDeedReactionDef@@QAEAAV0@ABV0@@Z
 00471f52	?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ
-00471f60	??0COpinionDeedReactionDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0COpinionDeedReactionDef
+00471f60	??0COpinionDeedReactionDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0COpinionDeedReactionDef@@QAE@ABV0@@Z
 00471f93	?GetSizeofClass@COpinionDeedReactionDef@@UAEKXZ	MATCH	?GetSizeofClass@COpinionDeedReactionDef@@UAEKXZ
 00471f97	??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z
 00471fd9	??0?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@IABV?$allocator@W4EOpinionAttitudeType@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@
-0047200d	?COpinionDeedReactionDef_scalar_deleting_dtor@@YIPAXPAUCEngineSubPrimitiveText@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00472033	_ForwardCall_00472033	MATCH	_ForwardCall_00472033
+0047200d	??_GCOpinionDeedReactionDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCOpinionDeedReactionDef@@UAEPAXI@Z
+00472033	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	MATCH	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
 00472038	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
 00472046	?Copy@COpinionDeedReactionDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 004720c3	??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
@@ -35585,3 +35585,7 @@ address	symbol	status	leaf_given
 00a5c570	??0CSimpleMemoryPool@@QAE@KK@Z	RELOCATION_MATCH	??0CSimpleMemoryPool@@QAE@KK@Z
 00a5c600	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ	RELOCATION_MATCH	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ
 00a5c9b0	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z
+00456ffe	??0COpinionSourceDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionSourceDef@@QAE@XZ
+00479574	??0COpinionDeedReactionDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionDeedReactionDef@@QAE@XZ
+006c5d70	??1CTCHeroOpinionDeedLog@@UAE@XZ	RELOCATION_MATCH	??1CTCHeroOpinionDeedLog@@UAE@XZ
+006c9c30	??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z

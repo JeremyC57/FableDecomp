@@ -1,0 +1,3 @@
+includer	0047200d	rebuild/src/compiled/00/47/COpinionDeedReactionDef_scalardeletingdestructor_0047200d.cpp	../src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00479574.cpp	rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00479574.cpp	carried
+includer	006c9c30	rebuild/src/compiled/00/6c/CTCHeroOpinionDeedLog_scalardeletingdestructor_006c9c30.cpp	../src/compiled/00/6c/CTCHeroOpinionDeedLog_CTCHeroOpinionDeedLog_006c5d70.cpp	rebuild/src/compiled/00/6c/CTCHeroOpinionDeedLog_CTCHeroOpinionDeedLog_006c5d70.cpp	carried
+include_gate: 9 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 16 file(s)

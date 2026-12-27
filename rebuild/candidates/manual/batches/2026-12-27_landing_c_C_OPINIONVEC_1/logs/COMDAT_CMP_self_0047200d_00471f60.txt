@@ -1,0 +1,9 @@
+selection	2	2	same
+size	38	38	same
+value	0	0	same
+bytes	e42022297fd84eff75c50cab5ca98f322bf126e2	e42022297fd84eff75c50cab5ca98f322bf126e2	same
+relocs	3	3	same
+  reloc	+7	type 20	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+  reloc	+e	type 20	??1CParentDefClassBase@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

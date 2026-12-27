@@ -6,50 +6,30 @@
 // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370, map<EOpinion, float>() 0x004534C4 (ProducedOpinion +0x3C), map<EOpinionReactionType, bool>() 0x00453447 (ReactionFlag +0x50), COpinionSet::COpinionSet() 0x004538EB (OpinionProduced +0x6C).
 // Shape (family K090, representative 0x0044C3AA): the implicit-style default constructor: base call, vtable store, the
 //   members' out-of-line default constructors in declaration order; the POD members stay uninitialised.
-namespace std {
-template <class _Tp> struct less { };
-template <class _Tp> class allocator { };
-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
-class map {                                              // STLport 4.6, 12 bytes (header, count, comparator)
-public:
-    map();                                               // out of line (this map's own COMDAT)
-    void* _M_header;
-    unsigned int _M_node_count;
-    _Compare _M_key_compare;
-};
-}
-enum EOpinion { };
-enum EOpinionReactionType { };
-class COpinionSet {
-public:
-    COpinionSet();                                       // 0x004538EB
-    float* OpinionValues[3];                             // CArray<float> (12 bytes in retail)
-};
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// Class: engine/COpinionSourceDef.h (account C, 2026-12-27). The constructor: both PDBs mark it compiler-generated, so the class leaves the declaration out in this file and the compiler writes the function. The class table 0x01233FF4 comes out with all 25 slots.
+// The size option stands before the class and once more behind the headers, because the container headers end with the option of the command line.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_OPINION_REACTION_MASK_PASS29   // enum EOpinionReactionType
+#define FABLE_RETAIL_OPINION_SET_EXTERNAL_CTOR_PASS30
+#define FABLE_RETAIL_COPINIONSOURCEDEF_IMPLICIT_CTOR
 #include "engine/CParentDefClassBase.h"
-class COpinionSourceDef : public CParentDefClassBase {
-public:
-    COpinionSourceDef();
-    std::map<EOpinion, float>                 ProducedOpinion;                     // +0x3C
-    bool                                      AlwaysAwareOf;                       // +0x48
-    bool                                      UnknownThreatSource;                 // +0x49
-    bool                                      ReactNonstop;                        // +0x4A
-    bool                                      ReactToSelfPermitted;                // +0x4B
-    bool                                      ReactionFlagDefault;                 // +0x4C
-    std::map<EOpinionReactionType, bool>      ReactionFlag;                        // +0x50
-    bool                                      UseNavLineOfSight;                   // +0x5C
-    bool                                      WitnessesWillNotAttack;              // +0x5D
-    bool                                      WitnessesWillOverrideFactionEnemy;   // +0x5E
-    bool                                      BypassesPersonality;                 // +0x5F
-    bool                                      RelativeEffect;                      // +0x60
-    long                                      RestrictToFactionAndAllies;          // +0x64
-    bool                                      RestrictToFactionIsReversed;         // +0x68
-    COpinionSet                               OpinionProduced;                     // +0x6C
-};
-COpinionSourceDef::COpinionSourceDef()
+#include "engine/EOpinion.h"
+#include "engine/EOpinionReactionType.h"
+#include "stlport/fable_map.h"
+#pragma optimize("s", on)
+#include "engine/COpinionSourceDef.h"
+#pragma optimize("s", on)
+
+namespace {
+// Fidelity: scaffolding, not retail; unused: makes the compiler write the constructor of the class out of line
+COpinionSourceDef* NewCOpinionSourceDef()
 {
+    return new COpinionSourceDef;
+}
 }

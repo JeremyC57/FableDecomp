@@ -258,7 +258,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ??$__unguarded_insertion_sort_aux@PAU?$pair@KVCDefString@@@std@@U12@V?$CKeyPairCompareLess@KVCDefString@@@@@std@@YIXPAU?$pair@KVCDefString@@@0@00V?$CKeyPairCompareLess@KVCDefString@@@@@Z	00471239	004711f5
 ??$__insertion_sort@PAU?$pair@KVCDefString@@@std@@V?$CKeyPairCompareLess@KVCDefString@@@@@std@@YIXPAU?$pair@KVCDefString@@@0@0V?$CKeyPairCompareLess@KVCDefString@@@@@Z	0047127a	004711f5
 ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	00471e17
-??0CAttitudeVector@@QAE@ABV0@@Z	00471f97	00471f60
 ??0CParentDefClassBase@@QAE@ABV0@@Z	0046ee98	00471f60
 ??_7COpinionDeedReactionDef@@6B@	012361dc	00471f60
 ?WaypointApplyVtbl_0123543c@@3QBQAXB	0123543c	00472b63
@@ -10284,7 +10283,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AutoTinyCompositeDestructor_00a376a0@@YIXPAX@Z	00a376a0	00a37850
 ??1CVtable_012b5860@@UAE@XZ	00c3c5c0	012142d0
 ??1CBase@NCameraModes@@UAE@XZ	0056e0e0	0056e2d0
-?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	00472033	0047200d
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0094f090
 ?WriteUWORD@CDataOutputStream@@QAEXG@Z	00993e80	00bfc770
 ?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	0099ae00	00a5b260
@@ -37924,7 +37922,6 @@ _CLOUD_MAX_XY_DIAMETER	0143782c	00b61dd0
 _FLEE_MIN_DURATION_SECS	0123088c	00984f60
 _FableSpellWrap_6a4dd0@4	004498c0	00449b40
 ??4CDefClassBase@@QAEAAV0@ABV0@@Z	00431f10	004e0a00
-_ForwardTarget_00472038	00472038	00472033
 _ForwardTarget_004ae040	004ae040	004ae2f0
 _ForwardTarget_004c7d50	004c7d50	006a4cf0
 ??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z	004ead07	004ead02
@@ -40782,7 +40779,6 @@ _OffsetPointer_0071f0c0	0071f0c0	0071f0c0
 ?GetIntMember_0040d870@T@@QAEHXZ	0040d870	0040d870
 ?FreeStorage_00462ca2@@YIXPAUCActiveFile@@@Z	00462ca2	00462ca2
 ?DestroyElements_00471a4f@@YIXPAUAutoTinyActiveFile@@@Z	00471a4f	00471a4f
-_ForwardCall_00472033	00472033	00472033
 ?create_node_0057f525@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	0057f525	0057f525
 ?create_node_00592ad3@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	00592ad3	00592ad3
 ?clear_0062e2b0@CRetailList_CountedPointer@@QAEXXZ	0062e2b0	0062e2b0
@@ -48569,3 +48565,6 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ?ReadIntoBuffer@CSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	00c1ea50	00c1ea50
 ?GetPaddedSize@CSample@@QAEJXZ	00c1ea80	00c1ea80
 ?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z	00c30be0	00c30be0
+??_GCOpinionDeedReactionDef@@UAEPAXI@Z	0047200d	0047200d
+??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	00472033	0047200d
+??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z	006c9c30	006c9c30
