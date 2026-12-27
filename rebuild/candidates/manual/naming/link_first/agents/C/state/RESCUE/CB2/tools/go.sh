@@ -4,16 +4,17 @@ S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; R=$L/r/$K; T=$L
 { [ -s $R/in.txt ] && ! grep -qvE '^[0-9a-f]{8}$' $R/in.txt && [ -z "$(sort $R/in.txt | uniq -d)" ]; } || { echo "GO STOP in.txt: one address per line, none twice"; exit 1; }   # 2026-12-27: a file on one line was read as one row by copychk
 [ "$3" = build ] && bash $T/lowload.sh
 bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO bad rows, once more: $(tail -1 $R/rk1.txt)"; bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO STOP bad rows: $(tail -1 $R/rk1.txt)"; exit 1; }; }   # 2026-12-25: a build ran with a row left over
-bash $T/rk2.sh $K; python3 $T/hp.py $K | tee $R/hp.txt; (. $L/e.sh; python3 $T/rkfix.py $K)
+bash $T/rk2.sh $K; grep "RK2 STOP" $R/rk2.txt && { echo "GO STOP rk2: census/cache not filled for this head"; exit 1; }; python3 $T/hp.py $K | tee $R/hp.txt; (. $L/e.sh; python3 $T/rkfix.py $K)
 bash $T/lmod.sh $K $2; grep -q ", OK$" $R/lmod.txt || lm=1        # A's shipping check on the texts
 exec 5> $L/G.lock; flock 5   # main, 2026-12-26: no gate of mine changes wt_cb2_g while the checks below read it (orphan_check keeps names under the key of the text it read first: wrong entry of 0096af60 in $S/orphan_cache)
 (. $L/e.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/outclash.py $K 40 > $R/outclash.txt 2>&1); grep "^CLASH\|^OUTCLASH\|census failed" $R/outclash.txt | cut -c1-300        # gate step 6b ahead of the build
 (. $L/e_g.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/newdef.py $K > $R/newdef.txt 2>&1); grep "CLASH\|^HEADPAIR\|^SELECTION\|^NEWDEF\|failed" $R/newdef.txt | cut -c1-300        # 2026-12-25: the same for thin rows inside the kit
 bash $L/r/copychk.sh $K > $R/copychk.txt 2>&1; grep -v "THROUGH" $R/copychk.txt | cut -c1-300        # main, 2026-12-25: every copy of the new objects, thin rows through their new parents, against Fable.exe
 if [ "$3" = build ]; then
-  grep -q "COPIES DIFFERENT, NEW 0$" $R/copychk.txt && grep -q " stale 0 " $R/copychk.txt && ! grep -q "READER FAILED" $R/copychk.txt || { echo "GO STOP copychk"; exit 1; }
+  python3 $T/pkdok.py $K && grep -q " stale 0 " $R/copychk.txt && ! grep -q "READER FAILED" $R/copychk.txt || { echo "GO STOP copychk"; exit 1; }
   python3 $L/r/g0.py $K > $R/g0.txt 2>&1; grep "slot 0 in Fable.exe [0-9a-f]" $R/g0.txt | grep -v "not landed$" | cut -c1-260 | tee $R/g0.stop; [ -s $R/g0.stop ] && [ ! -f $R/g0.ok ] && { echo "GO STOP g0: a deleting destructor of the kit has a landed home under another name"; exit 1; }   # 2026-12-25: gate step 5
   python3 $L/r/newspell.py $K > $R/newspell.txt 2>&1; grep NEWSPELL $R/newspell.txt | cut -c1-260; grep -q 'PDBs: 0$' $R/newspell.txt || [ -f $R/newspell.ok ] || { echo "GO STOP newspell: a callee gains a spelling that no table and no PDB has"; exit 1; }   # 2026-12-25: gate step 4, 0x0097D6F0
+  bash $T/selfnames.sh || { echo "GO STOP selfnames"; exit 1; }
   FABLE_EXE="${FABLE_EXE:-/tmp/claude-0/s/912842151751/scratchpad/dl/game/Fable The Lost Chapters/Fable.exe}" python3 $T/calltgt.py $K > $R/calltgt.txt 2>&1 || { echo "GO STOP calltgt: a copy calls a function without a home where Fable.exe calls another one"; grep "NEW\|Error" $R/calltgt.txt | cut -c1-300; exit 1; }; tail -n 1 $R/calltgt.txt   # C_AISTATE_2 0x008FE616, 2026-12-27
   python3 $T/thinflags.py $K > $R/thinflags.txt 2>&1; cat $R/thinflags.txt; grep -q 'other flags 0$' $R/thinflags.txt || [ -f $R/thinflags.ok ] || { echo "GO STOP thinflags"; exit 1; }   # 2026-12-26: a thin row with its own /Os compiled the shared header's speed copy for size (00903216)
   bash $L/r/acc.sh $K > $R/access.txt 2>&1; grep -q 'wrong 0$' $R/access.txt || [ -f $R/access.ok ] || { echo "GO STOP access"; tail -5 $R/access.txt | cut -c1-250; exit 1; }   # main, 2026-12-25

@@ -1,5 +1,4 @@
 006e2550	??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z
-009cc9f0	?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
 00af07a0	?SetIdentity@CRightHandedSet@@QAEXXZ
 00af10c0	??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z
 00af11e0	?GetDataFormatVersion@CParticleDataBank@NParticleEngine@@MAEKXZ

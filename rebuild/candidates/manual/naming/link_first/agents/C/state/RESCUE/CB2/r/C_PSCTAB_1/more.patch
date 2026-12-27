@@ -14,20 +14,6 @@ index 1808dbd..0bb6ba2 100644
  #ifdef FABLE_RETAIL_CPARTICLE_UPDATE_ADD
   // Original both-PDB members and donor02F42CD0..02F42E86.
   void SetClosestAttractorDistance(float distance){ClosestAttractorDistance=distance;}
-diff --git a/rebuild/include/engine/CResourceList.h b/rebuild/include/engine/CResourceList.h
-index 669c5bd..f45d7f5 100644
---- a/rebuild/include/engine/CResourceList.h
-+++ b/rebuild/include/engine/CResourceList.h
-@@ -43,6 +43,9 @@ public:
- #ifdef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
-     unsigned long GetCurrentFrame() const {return CurrentFrame;}
- #endif
-+#ifdef FABLE_RETAIL_CRESOURCELIST_SETRESOURCEUNLOADDELAY   // opt-in (account C, 2026-12-27, row 0x00AF1670): FableWin.pdb and Ego_d.pdb, inline in Fable.exe (0x00AF16B0)
-+    void SetResourceUnloadDelay(unsigned long delay) { UnloadDelay = delay; }
-+#endif
- private:
- #ifdef FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
-     friend class CResource;
 diff --git a/rebuild/include/engine/CRightHandedSet.h b/rebuild/include/engine/CRightHandedSet.h
 index 353d81c..04677bd 100644
 --- a/rebuild/include/engine/CRightHandedSet.h

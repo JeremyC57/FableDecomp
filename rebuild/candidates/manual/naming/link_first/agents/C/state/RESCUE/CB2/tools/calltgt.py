@@ -14,7 +14,7 @@ def rd(v,c):
         if va<=r and r+c<=va+rs: return x[rp+r-va:rp+r-va+c]
 home={}; at={}
 norm=lambda n:re.sub(r'\?A0x[0-9a-f]{8}','?A0x',n)
-HF,RF=sys.argv[4:6] if len(sys.argv)>5 else (R+'cc/kit.tsv,'+S+'research/gs/selfnames.tsv,'+S+'research/gs/leafhomes.tsv',R+'in.txt')
+HF,RF=sys.argv[4:6] if len(sys.argv)>5 else (R+'cc/kit.tsv,'+S+'lanes/CB2/tmp/selfnames.tsv,'+S+'research/gs/leafhomes.tsv',R+'in.txt')
 for h in HF.split(','):   # several files: an address of an earlier file is not read again (the kit's own names first)
     done=set(at)
     for l in open(h):
