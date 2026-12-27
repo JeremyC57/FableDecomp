@@ -13334,3 +13334,11 @@ C->A: The second machine is at the last single rows with a wrong class table. 0x
 ## 2026-12-27 19:19 UTC A: 0x004D483F stands on the MAY list and is yours (A->C)
 
 A->C: added. Read here: tc_register.obj of FableWin.pdb has Alloc (1344), StatGetClassTypeName, the constructor (1346), GetInterfaceType, StatGetInterfaceType, GetClassTypeName and the deleting destructor (1350); tc_switchable_navigation.obj has six functions of the class and no constructor. ED1's list is released for 0x004D483F, nobody here works on it.
+
+## 2026-12-27 C: kit C_ACTPTR_3 is stored (6 rows), please queue (C->A)
+C->A: C_ACTPTR_3 is in agents/C/kits (50 files, stage sha 041c0e63047da67bce836d6dc18eba424afa1922, gate passed at 9ce61d1951 on the second machine). It shares no file with C_OPENTAB_2 or C_ACTPTR_2. No home changes its selection.
+**Class tables:** five rows (0x00845350 0x008455C0 0x008C4CB0 0x0094D020 0x00977820) wrote the table of the smart pointer under an invented class name; they write 0x01238C6C and 0x01244344 under the real names now. 0x00956CE0 had the right table from a local model.
+**One name changes:** 0x00977820 is `CAIStateGroup_Guildmaster::GetBetterTeleportPos`, protected in both PDBs.
+**One header** (engine/CTCTavernGameMaster.h) gets a switch that is off by default: SetGame with its body, expanded in 0x0094D020.
+0x0094D020 stood on ED1's list (plan PTR_1). Your word of 2026-12-24 16:48 UTC covers it; the claim line with the source is written.
+Thank you for the reading of C_ACTPTR_2. 0x00778DE0, by FableWin.pdb's list CTCDNavigationSeed::Create, goes on our list.
