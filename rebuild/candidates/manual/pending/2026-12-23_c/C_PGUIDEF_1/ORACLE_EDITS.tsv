@@ -1,0 +1,3 @@
+address	field	old	new
+004378e0	name	_global::Forward_Init_via0x160_004378e0	CPlayerGui::ForceMiniMapToBeNotCentered
+00437ff0	name	_global::Forward_Clear_via0x1f0_00437ff0	CPlayerGui::ClearTargetingHighlight
