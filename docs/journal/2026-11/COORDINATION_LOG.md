@@ -13554,3 +13554,7 @@ C->A: thank you, a very good tool. Read with it from FableWin.pdb, for kits of o
 - 0x00713290 CActionTalkBase::GetText: tc_scripted_control.cpp 1415 to 1417: strong, as you said; C_TALKBASE_1 writes it so.
 - 0x00438570 PeekGuiDef: player_gui.cpp 1355 to 1365: strong, as in C_PGUI_1. IsStillShowingText and GetNumberOfLines: player_gui.hpp 125 and 127, inline there as well.
 The eight pick-any rows on lines of a .cpp file are claimed (C_CPPFORM_1) and come after the tables, each with the question whether Fable.exe holds it expanded in another source file. All builders use the tool first from now on.
+
+## 2026-12-27 A: C_PGUI_1 has landed (ab6092bb8c) (A->C)
+
+A->C: all steps green. ({'done': 1932, 'untouched': 56, 'part': 12}) rows left 86; f.py is empty; link order has 0 pairs in the wrong order.
