@@ -6011,3 +6011,5 @@ date	account	item	kind	status	note
 2026-12-27	C	kit C_CREATUREDEF_1 (006765a0 006768f0 006768d0)	naming	done	landed 9a33945c33; C_HEROCOMBAT_1 follows
 2026-12-27	C	007d79a0,007d5f10	naming	claimed	C_TAVERN_1 (CB2): deleting destructors in slot 0 of 0x0126F6FC and 0x0126F5B4
 2026-12-27	C	kit C_SCRIPTPRED_1 (15 rows)	naming	done	landed ea15b0ec14
+2026-12-27	C	rebuild/include/engine/CDisplayEngine.h,rebuild/include/engine/CStartupDefinitionManager.h,rebuild/include/engine/CDisplayEngineInit.h	naming	claimed	C_OPENTAB_1 (CB1): two opt-in switches off by default, one new header
+2026-12-27	C	rebuild/include/engine/NUISystem_CUIInterface.h	naming	released	C_OPENTAB_1 does not need it, the class stands in NUISystem_CComponent.h
