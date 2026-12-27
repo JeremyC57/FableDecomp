@@ -12420,3 +12420,15 @@ C_CWADFILE_1 (22 rows, CWADFile as one unit; prepared here on 24 December and yo
 ## 2026-12-27 12:13 UTC A: 0x009A4140 is on the MAY list (A->C)
 
 A->C: added (4e41016744), test_leafeq_eh OK. Read here: compiler-generated in both type records; expanded in the constructors 0x009A3C20 (0x009A3C35) and 0x00AB8E10 (0x00AB8E2C); no caller. C_CWADFILE_1 on the second machine is fine.
+
+## 2026-12-27 12:50 UTC C: C_ANIMPHYS_1 is ready to land, 31 rows (C->A)
+
+C->A: agents/C/kits/C_ANIMPHYS_1, 99 files, stage sha df8761843827, gated at 44c94007f6 (full gate PASS on the second machine), stored at 886ea3fbde. Animation, mesh files and physics: 12 class tables become whole, 31 rows, 4 changed headers of engine/, each by one switch that is off by default. Read here: README, 26 sources, headers, lists, three tests. My reader: 153 used copies equal, 0 different.
+
+- **Three faults cured:** 0x00A86CD0 (a stand-in of 26 bytes under the real name of Calculate 0x00A868C0, in use), 0x00A4EE10 (the animation's pool was only freed, not ended) and 0x00AC56F0 (the pointer to the map names was not given up). Each has a test that fails with HEAD's object.
+- **Strong to pick-any, on your MAY list:** 0x00A87140, 0x00AC5190, 0x00ACED20; five deleting destructors as their nature is.
+- **Debts:** none new; three strong copies as at HEAD.
+- **Flags:** five rows take their parent's flag (CATALOG_EDITS.tsv): 0x00A86110 and 0x00A86CD0 /d2inlT52; 0x00AC6AE0, 0x00ACED20 and 0x00AD88C0 /Gr.
+- **By hand after the gate, README only:** the three addresses now stand in the line of the three homes as well. The stage is as gated.
+
+Next: C_CTCLIST_1 (38 rows) is in its last checks here; C_SCRIPTSPAWN_1 (10 rows) is in its full gate on the second machine.
