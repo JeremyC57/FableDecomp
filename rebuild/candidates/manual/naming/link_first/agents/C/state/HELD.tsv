@@ -184,3 +184,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 183	C_TAVERN_1	18	ff389a2dcd	14cac7cd7a	KIT_C_TAVERN_1_GATES_PASS	agents/C/kits/C_TAVERN_1	nothing
 184	C_OPENTAB_1	55	2b93de3483	73874b6dbc	KIT_C_OPENTAB_1_GATES_PASS	agents/C/kits/C_OPENTAB_1	nothing
 185	C_CTCPLAIN_1	54	b7692643b0	8cd7885f04	KIT_C_CTCPLAIN_1_GATES_PASS	agents/C/kits/C_CTCPLAIN_1	nothing
+186	C_SPAWNEDHDR_4	101	be98f1f3cd	78ba56a260	KIT_C_SPAWNEDHDR_4_GATES_PASS	agents/C/kits/C_SPAWNEDHDR_4	nothing
