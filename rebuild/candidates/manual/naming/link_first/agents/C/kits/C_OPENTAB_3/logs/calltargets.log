@@ -1,0 +1,5 @@
+stand-in 00717450 -> 00713290 ?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ | home self ?CCategory_GetHighlightedItemCountInCategory@@YIJPAUCCategory@@PAXPAUC
+stand-in 00717450 -> 00713290 ?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ | home self ?CCategory_GetHighlightedItemCountInCategory@@YIJPAUCCategory@@PAXPAUC
+stand-in 00717450 -> 00713290 ?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ | home self ?CCategory_GetHighlightedItemCountInCategory@@YIJPAUCCategory@@PAXPAUC
+stand-in 00717450 -> 00713290 ?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ | home self ?CCategory_GetHighlightedItemCountInCategory@@YIJPAUCCategory@@PAXPAUC
+CALLTARGETS C_OPENTAB_3: 238 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
