@@ -50,8 +50,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00467553	C_HEROCOMBAT_1	self	self	hand_port	?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z	00467553	
 00737370	C_HEROCOMBAT_1	self	self	hand_port	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	00737370	
 00739760	C_HEROCOMBAT_1	self	self	hand_port	??0CCombatAbilityBlockingData@@QAE@ABV0@@Z	00739760	
-006765a0	C_HEROCOMBAT_1	self	self	hand_port	??0CCreatureDef@@QAE@XZ	006765a0	
-006768f0	C_HEROCOMBAT_1	self	self	hand_port	??1CCreatureDef@@UAE@XZ	006768f0	
 00431f10	C_HEROCOMBAT_1	binder	binder	hand_port	??4CDefClassBase@@QAEAAV0@ABV0@@Z	00461b98	
 00450ebb	C_HEROCOMBAT_1	binder	binder	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z	00451739	
 00450f08	C_HEROCOMBAT_1	binder	binder	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z	0045177a	

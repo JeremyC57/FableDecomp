@@ -1,7 +1,0 @@
-address	name	evidence
-00af07a0	CRightHandedSet::SetIdentity	FableWin.pdb and Ego_d.pdb
-00af1200	NParticleEngine::CParticleDataBank::PrepareDataForInclusion	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
-00af1280	NParticleEngine::CParticleDataBank::GetParticleEmitterInfo	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
-00af1b30	std::__copy_backward<NParticleEngine::CParticleEmitterInfo*, NParticleEngine::CParticleEmitterInfo*, int>	shared STLport instance, written by the object of 0x00AF16E0
-00af1ce0	std::__copy<NParticleEngine::CParticleEmitterInfo*, NParticleEngine::CParticleEmitterInfo*, int>	shared STLport instance, written by the object of 0x00AF15B0
-00ae8a80	NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate	Ego_r.pdb, FableWin.pdb and Ego_d.pdb (const overload)

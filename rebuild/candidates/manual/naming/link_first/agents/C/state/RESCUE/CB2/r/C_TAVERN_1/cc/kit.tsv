@@ -4,7 +4,9 @@
 005eb9e0	?FrameUpdate@CTCTavernGame@@UAEXXZ
 005ec0f0	?EnterGame@CTCTavernGame@@UAEXXZ
 007d5ad0	??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z
+007d5f10	??_GCTCTavernGameCardSorting@@UAEPAXI@Z
 007d7520	??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z
+007d79a0	??_GCTCTavernGameCardPairs@@UAEPAXI@Z
 007d7ba0	?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ
 007d7fd0	?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
 008ef390	?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
