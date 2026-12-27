@@ -1,0 +1,498 @@
+# C_FILEFONT_1: every changed line against 70f2076585: 13 source files, 621 lines. X is the class the row declares.
+# lines	files	pattern
+41	9	- };
+37	9	- (empty line)
+11	4	- public:
+11	7	- }
+7	6	- {
+5	4	- virtual ~X(); // ...
+4	3	+ (empty line)
+4	2	- virtual void v00();
+3	3	+ #define FABLE_RETAIL_CFONTBANK_DTOR_INLINE
+3	3	- #include "engine/CCountedPointer.h"
+3	3	- class CFontManager;
+2	2	+ #define FABLE_RETAIL_CFONTBANK
+2	2	+ #define FABLE_RETAIL_CFONTBANK_BASE
+2	2	+ #define FABLE_RETAIL_CSTATICFONTBANK
+2	2	+ #include "../src/compiled/00/9b/CXMVPlayer_CXMVPlayer_009bdb00.cpp"
+2	2	- #include "engine/CBaseClassNonCopyable.h"
+2	2	- #include "fable_string.h"
+2	2	- class CFontDataBank;
+2	2	- class CThreadedFile;
+2	2	- protected:
+2	2	- virtual ~X();
+1	1	+ #define FABLE_RETAIL_CARRAY
+1	1	+ #define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+1	1	+ #define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+1	1	+ #define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
+1	1	+ #define FABLE_RETAIL_CBANKFILE_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
+1	1	+ #define FABLE_RETAIL_CBANKFILE_READENTRYDATA
+1	1	+ #define FABLE_RETAIL_CCACHEDFILE_DTOR_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CFONTBANKSTATEBLOCK
+1	1	+ #define FABLE_RETAIL_CINITBASECLASS
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CSTATICFONTBANK_CTOR
+1	1	+ #define FABLE_RETAIL_CSUBTITLE_STRUCT
+1	1	+ #define FABLE_RETAIL_CSYSTEMMANAGER
+1	1	+ #define FABLE_RETAIL_CTEXTURE
+1	1	+ #define FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_CXMVPLAYER_CLASS
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_MOVIE_PARSE_PASS29
+1	1	+ #define FABLE_RETAIL_SCOPED_PTR
+1	1	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_VT_CFONTDATABANK
+1	1	+ #include "../src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a1090.cpp"
+1	1	+ #include "../src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a3c20.cpp"
+1	1	+ #include "../src/compiled/00/a0/CRenderManagerCore_CRenderManagerCore_00a0afe0.cpp"
+1	1	+ #include "../src/compiled/00/a5/CCachedFile_Clone_00a5b710.cpp"
+1	1	+ #include "../src/compiled/00/ab/CStaticFontBank_CStaticFontBank_00ab7a70.cpp"
+1	1	+ #include "engine/CCachedFile.h"
+1	1	+ #include "engine/CFontDataBank.h"
+1	1	+ #include "engine/CStaticFontBank.h"
+1	1	+ #include "engine/CSystemManager.h"
+1	1	+ #include "engine/CTexture.h"
+1	1	+ #include "engine/CXMVPlayer.h"
+1	1	+ {
+1	1	+ }
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #include "engine/CIVCountedPointeeBase.h"
+1	1	- #include "engine/CSystemFont.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #include "stlport/fable_containers.h"
+1	1	- class CCharStringData;
+1	1	- class CDisplayManager;
+1	1	- class CGlyph;
+1	1	- class CTexture;
+1	1	- enum EThreadedFilePriority;
+1	1	- namespace std {
+1	1	- protected: // ...
+1	1	- struct IDirect3DTexture9;
+1	1	- struct _RTL_CRITICAL_SECTION_DEBUG;
+1	1	- virtual CAFile* Clone() const; // ...
+1	1	- virtual bool OnFileReadBegin(void** buffer, EThreadedFilePriority priority);
+1	1	- virtual bool OnFileReadBegin(void** buffer, EThreadedFilePriority priority); // ...
+1	1	- virtual void OnFileReadCompletion(bool success);
+1	1	- virtual void OnFileReadCompletion(bool success); // ...
+1	1	- virtual ~X() { }
+
+# lines that fit no pattern, in full: 414
+009a0b30	- // CFontBank::`scalar deleting destructor'(unsigned int) -- stores the CFontBank vtable, destroys the bank name string (+8), runs CBaseClassNonCopyable::~CBaseClassNonCopyable and frees on bit 0
+009a0b30	- // Leaf: ??_GCFontBank
+009a0b30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009A0B30, length 46 bytes (vtable 0x0129AB38 slot 0).
+009a0b30	- // Callees: CCharString::~CCharString @ 0x0099EAE0 (manifest "_Cons_val<...>", propagated), CBaseClassNonCopyable::~CBaseClassNonCopyable
+009a0b30	- // @ 0x0099A300, operator delete @ 0x00BFE9BC.
+009a0b30	- // The catalog label "CThingTrackNode::vector_deleting_destructor" is propagated: the only reference is
+009a0b30	- // slot 0 of the CFontBank vtable 0x0129AB38.
+009a0b30	- // Layout: engine/CFontBank.h (vptr, FontHeight +4, Name +8 as its string-data word, PManager +0x0c); the
+009a0b30	- // class is modelled locally as a polymorphic CBase-derived class over the same offsets, with the name
+009a0b30	- // as a real CCharString member. Shape: own vtable store, one member destructor, the base destructor.
+009a0b30	+ // CFontBank's deleting destructor -- the destructor expanded, then the memory when bit 0 of the flags is set
+009a0b30	+ // Leaf: ??_GCFontBank@@UAEPAXI@Z
+009a0b30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009A0B30, 46 bytes.
+009a0b30	+ // Unit: include-only row (Option S) of 0x009A1090, whose class derives from CFontBank: the compiler makes this function with the class table 0x0129AB38.
+009a0b30	+ // Callees: ~CCharString 0x0099EAE0, ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+009a0b30	- class CCharString { public:
+009a0b30	-     void* m_pData;
+009a0b30	-     CCharString();                                 // 0x0099E4B0
+009a0b30	-     ~CCharString();                                // 0x0099EAE0
+009a0b30	- class CBaseClassNonCopyable {
+009a0b30	-     CBaseClassNonCopyable();
+009a0b30	- class CFontBank : public CBaseClassNonCopyable { public:                         // vtable 0x0129AB38
+009a0b30	-     unsigned long FontHeight;                      // +0x04
+009a0b30	-     CCharString   Name;                            // +0x08
+009a0b30	-     CFontManager* PManager;                        // +0x0c
+009a0b30	-     CFontBank() : FontHeight(0), PManager(0) { }
+009a0b30	-     FABLE_FORCEINLINE virtual ~CFontBank() { }
+009a0b30	- CFontBank* Create_CFontBank()
+009a0b30	-     return new CFontBank;
+009a3c20	+ // Class table: ~CFontBank stands in the class, so the deleting destructor 0x009A0B30 that comes with the class table 0x0129AB38 expands it, as in Fable.exe.
+009a4140	- // CFontBank::CFontBank() -- base CBaseClassNonCopyable(), own vtable, the Name string at +8
+009a4140	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009A4140, length 26 bytes.
+009a4140	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (stores its vtable
+009a4140	- // 0x0129A7C4 only), CCharString::CCharString() @ 0x0099E4B0. This class's vtable is 0x0129AB38
+009a4140	- // (rtti-vtables.tsv: CFontBank).
+009a4140	- // Layout from engine/CFontBank.h: FontHeight +0x04 (not initialised here), Name +0x08, PManager
+009a4140	- // +0x0c (not initialised here). The base runs, the vtable is stored, the name is constructed
+009a4140	- // out of line and `this` is returned.
+009a4140	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+009a4140	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+009a4140	+ // CFontBank::CFontBank() -- the compiler's constructor: an empty name; height and manager are left as they are
+009a4140	+ // Leaf: ??0CFontBank@@QAE@XZ
+009a4140	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009A4140, 26 bytes.
+009a4140	+ // Unit: include-only row (Option S) of 0x009A3C20, the constructor of a derived class, which expands this constructor.
+009a4140	+ // Name: FableWin.pdb and Ego_d.pdb. The class records of Ego_r.pdb and FableWin.pdb mark it as compiler-generated.
+009a4140	+ // Callees: CBaseClassNonCopyable's constructor 0x0099A2F0, CCharString's constructor 0x0099E4B0. Class table 0x0129AB38.
+009a4140	- struct CBaseClassNonCopyable {
+009a4140	-     protected: CBaseClassNonCopyable(); public:                // 0x0099A2F0
+009a4140	- class CFontBank : public CBaseClassNonCopyable { public:  // vtable 0x0129AB38
+009a4140	-     unsigned long FontHeight;               // +0x04
+009a4140	-     CCharString   Name;                     // +0x08
+009a4140	-     CFontManager* PManager;                 // +0x0c
+009a4140	-     CFontBank();
+009a4140	- CFontBank::CFontBank()
+009a4140	-     : CBaseClassNonCopyable()
+009a4140	-     , Name()
+009bdb00	- // CXMVPlayer::CXMVPlayer(bool, unsigned long) -- construct the XMV movie player: a null threaded-file pointer and an empty subtitle list (STLport list sentinel allocated and self-linked); the two arguments are not used here
+009bdb00	- // Leaf: ??0CXMVPlayer
+009bdb00	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+009bdb00	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BDB00, length 49 bytes.
+009bdb00	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (landed), malloc @ 0x00BFEA0E.
+009bdb00	- // Vtable 0x0129B3BC = CXMVPlayer (RTTI); Ego_r.pdb ??0CXMVPlayer@@QAE@_NK@Z gives the (bool, unsigned long)
+009bdb00	- // signature (`ret 8`).
+009bdb00	- // Identity: the manifest label CPreallocTexturePool::CPreallocTexturePool is propagated.
+009bdb00	- // Layout (Ego_r.pdb = retail up to +0x58): PThreadedFile (CCountedPointer) +0x44, SubTitles +0x58 (retail
+009bdb00	- // list = the sentinel pointer only; node = links + 28-byte CSubTitle = 0x24).
+009bdb00	- // Shape: vtable store, then the counted pointer's inline zeroing constructor, then the STLport list
+009bdb00	- // constructor (`node = 0 ; n = allocate ; n->next = n->prev = n ; node = n`).
+009bdb00	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+009bdb00	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+009bdb00	- extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+009bdb00	+ // CXMVPlayer::CXMVPlayer(bool, unsigned long) -- no file and no subtitles; neither argument is used
+009bdb00	+ // Leaf: ??0CXMVPlayer@@QAE@_NK@Z
+009bdb00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BDB00, 49 bytes, `ret 8`; class table 0x0129B3BC.
+009bdb00	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009bdb00	+ // Callees: CBaseClassNonCopyable's constructor 0x0099A2F0, malloc 0x00BFEA0E (the empty node of the list, 0x24 bytes).
+009bdb00	+ // Unit: the destructor 0x009BDB40 stands in this file and the deleting destructor 0x009BE1B0 comes with the class table; both rows include it.
+009bdb00	- struct CBaseClassNonCopyable {                              // vtable 0x0129A7C4
+009bdb00	-     protected: CBaseClassNonCopyable(); public:                                // 0x0099A2F0
+009bdb00	- struct SSubTitleNode {                                      // list node: links + the 28-byte CSubTitle
+009bdb00	-     SSubTitleNode* Next;
+009bdb00	-     SSubTitleNode* Prev;
+009bdb00	-     unsigned char  SubTitle[0x1c];
+009bdb00	- struct CSubTitleList {                                      // retail std::list<CSubTitle>: the sentinel pointer
+009bdb00	-     SSubTitleNode* m_pNode;
+009bdb00	-     CSubTitleList() : m_pNode(0)
+009bdb00	-         SSubTitleNode* node = (SSubTitleNode*)malloc(sizeof(SSubTitleNode));
+009bdb00	-         node->Next = node;
+009bdb00	-         node->Prev = node;
+009bdb00	-         m_pNode = node;
+009bdb00	- struct CXMVPlayer : CBaseClassNonCopyable {                 // vtable 0x0129B3BC
+009bdb00	-     unsigned char                  _pad04[0x40];            // +0x04 .. +0x44 (critical section, buffers, sizes)
+009bdb00	-     CCountedPointer<CThreadedFile> PThreadedFile;           // +0x44
+009bdb00	-     long                           FilePosition;            // +0x4c
+009bdb00	-     bool                           AllowSkipping;           // +0x50
+009bdb00	-     long                           LocalXMVPlayerRefCount;  // +0x54
+009bdb00	-     CSubTitleList                  SubTitles;               // +0x58
+009bdb00	-     CXMVPlayer(bool allowSkipping, unsigned long fps);
+009bdb00	- CXMVPlayer::CXMVPlayer(bool allowSkipping, unsigned long fps)
+009bdb00	+ // 0x009BDB00
+009bdb00	+ CXMVPlayer::CXMVPlayer(bool allow_skipping, unsigned long flags)
+009bdb00	+ // 0x009BDB40
+009bdb00	+ CXMVPlayer::~CXMVPlayer()
+009bdb40	- // CXMVPlayer::~CXMVPlayer() -- XMV movie player destructor (empty user body): clear and free the SubTitles list, release PThreadedFile, then ~CBaseClassNonCopyable
+009bdb40	+ // CXMVPlayer::~CXMVPlayer() -- ends the list of subtitles and gives up the file
+009bdb40	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009BDB40, int3 padding before and after, thiscall, tail `jmp ~CBaseClassNonCopyable` 0x0099A300.
+009bdb40	- // Identity (proven, two sources): (1) it stores vtable 0x0129B3BC (RTTI .?AVCXMVPlayer@@ : CThreadedFileCallback :
+009bdb40	- //   CBaseClassNonCopyable : CBaseClass; slot 0 ??_G 0x009BE1B0, slots 1/2 OnFileReadBegin 0x009BDC00 / OnFileReadCompletion
+009bdb40	- //   0x009BDC10) and its sole caller is that ??_G; (2) Ego_r.pdb 0x00B22D80 / FableWin.pdb 0x02FE6D50 ??1CXMVPlayer@@UAE@XZ, and the
+009bdb40	- //   body walks Ego_r's SubTitles +0x58 and PThreadedFile +0x44. The ctor 0x009BDB00 (`ret 8`, list sentinel malloc 0x24) matches
+009bdb40	- //   ??0CXMVPlayer@@QAE@_NK@Z. The catalog label "CBankFileEntryUpdateData" is wrong.
+009bdb40	- // Callees: ?clear@?$_List_base@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAEXXZ 0x009BE060, free 0x00BFEA14 (sentinel), the
+009bdb40	- //   counted pointer's DeleteFunc and operator delete (engine/CCountedPointer.h dtor), ??1CBaseClassNonCopyable@@MAE@XZ 0x0099A300 (tail).
+009bdb40	- // Shape: empty user dtor; members in reverse order (SubTitles: ~list -> ~_List_base { clear(); deallocate(sentinel); },
+009bdb40	- //   PThreadedFile), then the implicit ~CThreadedFileCallback (empty) leaves the CBaseClassNonCopyable tail.
+009bdb40	- // Layout: Ego_r.pdb CXMVPlayer with the STLport list (4 bytes), retail sizeof 0x78; CSubTitle per Ego_r (0x1C).
+009bdb40	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+009bdb40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BDB40, 93 bytes.
+009bdb40	+ // Unit: include-only row (Option S) of 0x009BDB00, whose file has the special functions of the class.
+009bdb40	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009bdb40	+ // Callees: _List_base<CSubTitle>::clear 0x009BE060, free 0x00BFEA14, the delete function of the count block, operator delete 0x00BFE9BC, ~CBaseClassNonCopyable 0x0099A300 (a tail
+009bdb40	+ //   jump).
+009bdb40	- template <class _Tp> class allocator {
+009bdb40	-     allocator() { }
+009bdb40	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+009bdb40	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+009bdb40	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+009bdb40	-     _Value _M_data;
+009bdb40	- struct _List_node_base {
+009bdb40	-     _List_node_base* _M_next;
+009bdb40	-     _List_node_base* _M_prev;
+009bdb40	- template <class _Tp> struct _List_node : public _List_node_base {
+009bdb40	-     _Tp _M_data;
+009bdb40	- template <class _Tp, class _Alloc> class _List_base {
+009bdb40	-     typedef _List_node<_Tp> _Node;
+009bdb40	-     typedef allocator<_Node> _Node_allocator_type;
+009bdb40	-     ~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }
+009bdb40	-     void clear();                                                 // _list.c, out of line (0x009BE060)
+009bdb40	-     _STLP_alloc_proxy<_Node*, _Node, _Node_allocator_type> _M_node;   // +0x0: the sentinel node
+009bdb40	- template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+009bdb40	-     ~list() { }
+009bdb40	- template <class T> class CIVCountedPointer {                // Ego_r.pdb: one CIVCountedPointeeBase* (chunk 712 model)
+009bdb40	-     ~CIVCountedPointer() { Release(); }                     // FableWin ??1?$CIVCountedPointer@...@@QAE@XZ (inline here)
+009bdb40	-     void Release()                                          // FableWin ?Release@?$CIVCountedPointer@...@@QAEXXZ (inline here)
+009bdb40	-         CIVCountedPointeeBase* object = Object;
+009bdb40	-         if (object) {
+009bdb40	-             if (object->Release() == 0)
+009bdb40	-                 object->Delete();
+009bdb40	-             Object = 0;
+009bdb40	-     CIVCountedPointeeBase* Object;                          // +0x00
+009bdb40	- struct _RTL_CRITICAL_SECTION {                              // winnt.h layout, 0x18 bytes (no windows.h in the lane)
+009bdb40	-     _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
+009bdb40	-     long LockCount;
+009bdb40	-     long RecursionCount;
+009bdb40	-     void* OwningThread;
+009bdb40	-     void* LockSemaphore;
+009bdb40	-     unsigned long SpinCount;
+009bdb40	- namespace NGameText { class CTextEntry; class CDataBank; }
+009bdb40	- struct CSubTitle {
+009bdb40	-     CIVCountedPointer<const NGameText::CTextEntry> TextEntry;   // +0x00
+009bdb40	-     CWideString FormattedText;                                  // +0x04
+009bdb40	-     CCharString Sound;                                          // +0x08
+009bdb40	-     long FrameStart;                                            // +0x0c
+009bdb40	-     long FrameEnd;                                              // +0x10
+009bdb40	-     float StartTime;                                            // +0x14
+009bdb40	-     float EndTime;                                              // +0x18
+009bdb40	- class CThreadedFileCallback : public CBaseClassNonCopyable {    // RTTI CThreadedFileCallback : CBaseClassNonCopyable : CBaseClass
+009bdb40	-     CThreadedFileCallback() { }
+009bdb40	- class CXMVPlayer : public CThreadedFileCallback {           // vtable 0x0129B3BC
+009bdb40	-     CXMVPlayer(bool allowSkipping, unsigned long flags);
+009bdb40	-     _RTL_CRITICAL_SECTION          CriticalSection;         // +0x04
+009bdb40	-     void*                          ReadCompletionEvent;     // +0x1c
+009bdb40	-     char*                          InputBuffer;             // +0x20
+009bdb40	-     char*                          PlaybackBuffer;          // +0x24
+009bdb40	-     bool                           NewInputReady;           // +0x28
+009bdb40	-     bool                           ReadyToRead;             // +0x29
+009bdb40	-     long                           BufferSize;              // +0x2c
+009bdb40	-     long                           MaxPacketSize;           // +0x30
+009bdb40	-     long                           CurrentPacketSize;       // +0x34
+009bdb40	-     long                           NextPacketPosition;      // +0x38
+009bdb40	-     long                           InputBufferLength;       // +0x3c
+009bdb40	-     long                           PlaybackBufferLength;    // +0x40
+009bdb40	-     CCountedPointer<CThreadedFile> PThreadedFile;           // +0x44
+009bdb40	-     long                           FilePosition;            // +0x4c
+009bdb40	-     bool                           AllowSkipping;           // +0x50
+009bdb40	-     long                           LocalXMVPlayerRefCount;  // +0x54
+009bdb40	-     std::list<CSubTitle>           SubTitles;               // +0x58
+009bdb40	-     CTexture*                      ExternalWorkingTextureDraw;   // +0x5c
+009bdb40	-     CTexture*                      ExternalWorkingTextureShow;   // +0x60
+009bdb40	-     unsigned long                  MyFps;                   // +0x64
+009bdb40	-     const NGameText::CDataBank*    pTextBank;               // +0x68
+009bdb40	-     double                         TimeSinceMovieStarted;   // +0x70
+009bdb40	- FABLE_STATIC_ASSERT(sizeof(CXMVPlayer) == 0x78);
+009bdb40	- CXMVPlayer::~CXMVPlayer()
+009be1b0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+009be1b0	- struct CXMVPlayer { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+009be1b0	- void __cdecl operator delete(void* p);
+009be1b0	- void* CXMVPlayer::ScalarDeletingDestructor(unsigned flags) {
+009be1b0	-     this->Dtor();
+009be1b0	-     if (flags & 1) ::operator delete(this);
+009be1b0	-     return this;
+009be1b0	+ // CXMVPlayer's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+009be1b0	+ // Leaf: ??_GCXMVPlayer@@UAEPAXI@Z
+009be1b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009BE1B0, 30 bytes.
+009be1b0	+ // Unit: include-only row (Option S) of 0x009BDB00, the constructor: the compiler makes this function with the class table 0x0129B3BC.
+009be1b0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009be1b0	+ // Callees: ~CXMVPlayer 0x009BDB40, operator delete 0x00BFE9BC.
+00a0a920	- // CSystemFont::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of the header class: the implicit
+00a0a920	- //   ~CSystemFont, then operator delete when bit 0 of the flags is set; returns this
+00a0a920	+ // CSystemFont's deleting destructor -- the destructor of the base class, then the memory when bit 0 of the flags is set
+00a0a920	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0A920, 30 bytes, thiscall, `ret 4`. Identity: slot 0 of vtable 0x0129C998, whose RTTI type
+00a0a920	- //   descriptor is .?AVCSystemFont@@ (rtti-vtables-full.tsv; its only slot).
+00a0a920	- // Name (NF528, 2026-11-30, HP30 header_lane screen "yes"): FableWin.pdb ??_GCSystemFont@@UAEPAXI@Z; Ego_d carved names ??_ECSystemFont@@UAEPAXI@Z, the vftable slot spelling.
+00a0a920	- //   Was ?CSystemFont_scalar_deleting_destructor@@YIPAXPAUCSystemFont@@HI@Z on a row-local model; now the member VC7.1 emits for the shared
+00a0a920	- //   header class (engine/CSystemFont.h; no header declaration needed: the destructor is implicit and virtual through the base).
+00a0a920	- namespace {
+00a0a920	- // Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
+00a0a920	- // Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+00a0a920	- void EmitCSystemFontDeletingDestructor(const CSystemFont* p)
+00a0a920	-     delete new CSystemFont(*p);   // implicit copy constructor (ruling NF526-1)
+00a0a920	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0A920, 30 bytes.
+00a0a920	+ // Unit: include-only row (Option S) of 0x00A0AFE0, which builds a CSystemFont: the compiler makes this function with the class table 0x0129C998.
+00a0a920	+ // Callees: ~CInitBaseClass 0x0099A410, operator delete 0x00BFE9BC.
+00a5b590	- // CCachedFile::CCachedFile(long bufferSize) -- CBase(), vtable, buffer start 0, a zero-filled byte buffer, empty path, no disk file, flags clear
+00a5b590	+ // CCachedFile::CCachedFile(long) -- a closed file with a buffer of the given size, filled with zeros
+00a5b590	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5B590, oracle length 76 bytes.
+00a5b590	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (landed), CArray<unsigned char>::CArray(count, const uchar& fill, const allocator&)
+00a5b590	- // @ 0x009D2A40 (manifest "Vector_InitFill": allocates count bytes and rep-stos fills them; its third
+00a5b590	- // argument is never read), CWideString::CWideString @ 0x0099AED0. Vtable 0x012724D4 = CCachedFile
+00a5b590	- // (rtti-vtables.tsv; neighbours 0x00A5B210.. are CCachedFile::OpenFromFile/Open/Read). The manifest label
+00a5b590	- // "C3DMeshObject::C3DMeshObject" is propagated and rejected.
+00a5b590	- //
+00a5b590	- // Retail bytes:  push ecx ; push ebx ; push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov edx,[esp+10h] ; lea eax,[esp+10h] ; push eax ;
+00a5b590	- //                lea ecx,[esp+0Fh] ; push ecx ; xor ebx,ebx ; push edx ; lea ecx,[esi+0Ch] ; mov [esi],offset vftable ; mov [esi+8],ebx ;
+00a5b590	- //                mov [esp+17h],bl ; call CArray<uchar>::CArray ; lea ecx,[esi+18h] ; call CWideString::CWideString ; mov [esi+1Ch],ebx ;
+00a5b590	- //                mov [esi+20h],ebx ; mov [esi+24h],bl ; mov [esi+25h],bl ; mov eax,esi ; pop esi ; pop ebx ; pop ecx ; ret 4
+00a5b590	- // Retail layout (PDB struct_layouts_egor.tsv has the same members with a 16-byte debug CArray, so
+00a5b590	- // everything after DataBuffer sits 4 bytes lower): +4 Position (not initialised), +8 BufferStartPosition,
+00a5b590	- // +0xC DataBuffer (12-byte CArray<uchar>), +0x18 Pathname (CWideString), +0x1C PDiskFile
+00a5b590	- // (CCountedPointer<CAFile>, inline zeroing constructor), +0x24 Opened, +0x25 BufferValid; sizeof 0x28.
+00a5b590	- // The fill byte is a one-byte local (esp+0x17) and the allocator temporary is built in the dead
+00a5b590	- // argument's home slot (esp+0x10), which is why `&bufferSize` is pushed for the third parameter.
+00a5b590	- // B_VECFILL_1 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x009D2A40 is called under the home row's own name.
+00a5b590	- class CBaseClassNonCopyable {
+00a5b590	-     CBaseClassNonCopyable();                               // 0x0099A2F0
+00a5b590	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A5B590, 76 bytes; class table 0x012724D4.
+00a5b590	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a5b590	+ // Callees: CBaseClassNonCopyable's constructor 0x0099A2F0, STLport's vector(n, value) 0x009D2A40, CWideString's constructor 0x0099AED0.
+00a5b590	+ // Shape: Position is not set.
+00a5b590	- typedef std::vector<unsigned char> CByteArray;   // retail CArray<unsigned char>; fill constructor 0x009D2A40
+00a5b590	- typedef unsigned short wchar_t;          // VC7.1 without /Zc:wchar_t: wchar_t is the CRT typedef
+00a5b590	- class CWideString { public:
+00a5b590	-     wchar_t* m_pString;
+00a5b590	-     CWideString();                         // 0x0099AED0
+00a5b590	- struct CCountedPointer {
+00a5b590	-     void* m_pObject;
+00a5b590	-     void* m_pCount;
+00a5b590	-     CCountedPointer() : m_pObject(0), m_pCount(0) { }
+00a5b590	- class CCachedFile : public CBaseClassNonCopyable { public:
+00a5b590	-     long            Position;              // +0x04 (not initialised)
+00a5b590	-     long            BufferStartPosition;   // +0x08
+00a5b590	-     CByteArray      DataBuffer;            // +0x0C
+00a5b590	-     CWideString     Pathname;              // +0x18
+00a5b590	-     CCountedPointer PDiskFile;             // +0x1C  CCountedPointer<CAFile>
+00a5b590	-     bool            Opened;                // +0x24
+00a5b590	-     bool            BufferValid;           // +0x25
+00a5b590	-     CCachedFile(long bufferSize);
+00a5b590	-     : CBaseClassNonCopyable(), BufferStartPosition(0), DataBuffer(bufferSize, 0), Pathname(), PDiskFile(), Opened(false), BufferValid(false)
+00a5b590	+     : BufferStartPosition(0), DataBuffer(bufferSize, 0), Opened(false), BufferValid(false)
+00a5b760	- // CCachedFile::CCachedFile(const CCachedFile& other) -- copy constructor: CBase, own vtable, empty data buffer, empty pathname, null disk file, then Copy(other)
+00a5b760	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5B760, length 59 bytes.
+00a5b760	- // Leaf: ??0CCachedFile
+00a5b760	- // Retail bytes:  push esi ; push edi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset CCachedFile::`vftable' ; xor edi,edi ;
+00a5b760	- //                mov [esi+0Ch],edi ; mov [esi+10h],edi ; lea ecx,[esi+18h] ; mov [esi+14h],edi ; call CWideString::CWideString ;
+00a5b760	- //                mov eax,[esp+0Ch] ; push eax ; mov ecx,esi ; mov [esi+1Ch],edi ; mov [esi+20h],edi ; call CCachedFile::Copy ;
+00a5b760	- //                pop edi ; mov eax,esi ; pop esi ; ret 4
+00a5b760	- // Manifest label "CRenderTarget::CRenderTarget" is propagated and wrong: vtable 0x012724D4 is CCachedFile
+00a5b760	- // (rtti-vtables.tsv), and this is the out-of-line copy constructor that the landed CCachedFile::Clone (0x00A5B710)
+00a5b760	- // inlines -- same model. Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CWideString::CWideString @ 0x0099AED0,
+00a5b760	- // CCachedFile::Copy @ 0x00A5B650.
+00a5b760	- // Layout (landed CCachedFile::CCachedFile @ 0x00A5B590): +4 Position, +8 BufferStartPosition (left to Copy), +0xC
+00a5b760	- // DataBuffer ({first,last} zeroed by its inline constructor) and +0x14 its capacity word, +0x18 Pathname, +0x1C
+00a5b760	- // PDiskFile (CCountedPointer<CAFile>, zeroed inline), +0x24 Opened / +0x25 BufferValid (left to Copy). The vtable
+00a5b760	- // store precedes the zero stores because the zeroed members are embedded objects with inline constructors.
+00a5b760	- // Shape: the CWideString `lea ecx,[esi+18h]` sits between the {first,last} stores and the end-of-storage store: the
+00a5b760	- // array's end word is constructed as its own inline-constructed part (a plain three-word array hoists the `lea`
+00a5b760	- // above all three stores; a plain capacity initialiser puts `xor edi,edi` before the vtable store).
+00a5b760	- class CBaseClassNonCopyable {
+00a5b760	-     CBaseClassNonCopyable();                                    // 0x0099A2F0
+00a5b760	+ // CCachedFile::CCachedFile(const CCachedFile&) -- an empty file, then Copy
+00a5b760	+ // Leaf: ??0CCachedFile@@QAE@ABV0@@Z
+00a5b760	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A5B760, 59 bytes.
+00a5b760	+ // Unit: include-only row (Option S) of 0x00A5B710, Clone, which expands this constructor of its class.
+00a5b760	+ // Name: FableWin.pdb and Ego_d.pdb; the class record of Ego_r.pdb has the function too.
+00a5b760	+ // Callees: CBaseClassNonCopyable's constructor 0x0099A2F0, CWideString's constructor 0x0099AED0, CCachedFile::Copy 0x00A5B650. Class table 0x012724D4.
+00a5b760	- class CAFile : public CBaseClassNonCopyable { public:
+00a5b760	- struct CByteArrayRange {                        // retail CArray<unsigned char>: {first, last} ...
+00a5b760	-     unsigned char* m_pFirst;
+00a5b760	-     unsigned char* m_pLast;
+00a5b760	-     CByteArrayRange() : m_pFirst(0), m_pLast(0) { }
+00a5b760	- struct CByteArrayEnd {                          // ... + the end-of-storage word, its own inline-constructed part
+00a5b760	-     unsigned char* m_pEnd;
+00a5b760	-     CByteArrayEnd() : m_pEnd(0) { }
+00a5b760	- struct CByteArray : CByteArrayRange {
+00a5b760	-     CByteArrayEnd m_end;
+00a5b760	- typedef unsigned short wchar_t;                 // VC7.1 without /Zc:wchar_t
+00a5b760	- class CWideString { public:
+00a5b760	-     wchar_t* m_pString;
+00a5b760	-     CWideString();                              // 0x0099AED0
+00a5b760	- struct CCountedPointer {
+00a5b760	-     void* m_pObject;
+00a5b760	-     void* m_pCount;
+00a5b760	-     CCountedPointer() : m_pObject(0), m_pCount(0) { }
+00a5b760	- class CCachedFile : public CAFile { public:
+00a5b760	-     long            Position;                   // +0x04
+00a5b760	-     long            BufferStartPosition;        // +0x08
+00a5b760	-     CByteArray      DataBuffer;                 // +0x0C
+00a5b760	-     CWideString     Pathname;                   // +0x18
+00a5b760	-     CCountedPointer PDiskFile;                  // +0x1C
+00a5b760	-     bool            Opened;                     // +0x24
+00a5b760	-     bool            BufferValid;                // +0x25
+00a5b760	-     CCachedFile(const CCachedFile& other);
+00a5b760	-     private: void Copy(const CCachedFile& other); public:        // 0x00A5B650
+00a5b760	- CCachedFile::CCachedFile(const CCachedFile& other)
+00a5b760	-     : CAFile(), DataBuffer(), Pathname(), PDiskFile()
+00a5b760	-     Copy(other);
+00ab7a50	+ // CStaticFontBank::GetFontMaxHeight() const -- the height of the font
+00ab7a50	+ // Leaf: ?GetFontMaxHeight@CStaticFontBank@@UBEMXZ
+00ab7a50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AB7A50, 19 bytes; slot 2 of the class table 0x0129EAD4.
+00ab7a50	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ab7a50	+ // Shape: the height is unsigned long, so the code adds 2^32 (0x0122DCB4) when the top bit is set.
+00ab7a50	- float __fastcall GetFontMaxHeight(CStaticFontBank* bank)
+00ab7a50	+ float CStaticFontBank::GetFontMaxHeight() const
+00ab7a50	-     return (float)(unsigned long)bank->m_maxHeight;
+00ab7a50	+     return (float)FontHeight;
+00ab7a70	- // Layout: Ego_r.pdb CStaticFontBank (0x2034, retail offsets equal): CFontBank {FontHeight +0x04, Name +0x08, PManager +0x0C},
+00ab7a70	- //   MaxHeight +0x10, Weight +0x14, Italics +0x18, TextureSize +0x1C, MinChar +0x24, MaxChar +0x28, TotalNoGlyphs +0x2C,
+00ab7a70	- //   GlyphBanks[1024] +0x30 (GlyphBank 8 bytes: FirstGlyph, NoGlyphs, CGlyph* Glyphs +4), PTexture +0x2030. CSystemManager :
+00ab7a70	- //   CInitBaseClass (Valid +0x04), PDisplayManager +0x60 (CCountedPointer<CDisplayManager>). engine/CStaticFontBank.h,
+00ab7a70	- //   CFontBank.h and CTexture.h are flattened records, so the classes are local models with their member names and offsets.
+00ab7a70	- // Shape: `if (Glyphs) { delete [] Glyphs; Glyphs = 0; }` per bank (no null test is emitted for a trivial delete[]); the texture
+00ab7a70	- //   release is guarded by `GFGetSystemManager() && ->IsValid() && ->GetDisplayManager()` -- the PDB accessor
+00ab7a70	- //   ?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ (inline `return PDisplayManager.Get();`); reading
+00ab7a70	- //   PDisplayManager.Get() at the call site leaves a dead `add eax,60h` (probe 1). engine/CCountedPointer.h models the member.
+00ab7a70	- // Layout: engine/CTexture.h flattens the ByteLength / AllocationSource bitfields to byte arrays and carries no inline ~CTexture,
+00ab7a70	- //   so CTexture is a local model with the PDB members.
+00ab7a70	- void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+00ab7a70	- void __cdecl operator delete[](void* block);                // 0x00BFEB1C
+00ab7a70	- class CCharString { public:
+00ab7a70	-     ~CCharString();                                         // 0x0099EAE0
+00ab7a70	-     CCharStringData* PStringData;
+00ab7a70	- class CTexture { public:
+00ab7a70	-     ~CTexture() { Uninitialise(); }
+00ab7a70	-     void Uninitialise();                                    // 0x009F9F70
+00ab7a70	-     IDirect3DTexture9* PD3DTexture;                         // +0x00
+00ab7a70	-     unsigned long      ByteLength : 28;                     // +0x04
+00ab7a70	-     unsigned long      AllocationSource : 4;
+00ab7a70	- class CInitBaseClass : public CBaseClass { public:
+00ab7a70	-     bool IsValid() const;                                   // 0x0099A330
+00ab7a70	-     bool Valid;                                             // +0x04
+00ab7a70	- class CSystemManager : public CInitBaseClass { public:
+00ab7a70	-     unsigned char                    _pad_0x08[0x60 - 0x08];
+00ab7a70	-     CCountedPointer<CDisplayManager> PDisplayManager;       // +0x60
+00ab7a70	-     CDisplayManager* GetDisplayManager() { return PDisplayManager.Get(); }
+00ab7a70	- CSystemManager* __fastcall GFGetSystemManager();            // 0x009A4EC0
+00ab7a70	- class CFontBank : public CBaseClassNonCopyable {            // vtable 0x0129AB38
+00ab7a70	-     CFontBank();
+00ab7a70	-     unsigned long FontHeight;                               // +0x04
+00ab7a70	-     CCharString   Name;                                     // +0x08
+00ab7a70	-     CFontManager* PManager;                                 // +0x0C
+00ab7a70	- struct GlyphBank {
+00ab7a70	-     unsigned short FirstGlyph;                              // +0x00
+00ab7a70	-     unsigned short NoGlyphs;                                // +0x02
+00ab7a70	-     CGlyph*        Glyphs;                                  // +0x04
+00ab7a70	- class C2DExtentsI { public: long X, Y; };
+00ab7a70	- class CStaticFontBank : public CFontBank {                  // vtable 0x0129EAD4
+00ab7a70	-     CStaticFontBank(CFontDataBank* dataBank, unsigned long fontIndex);
+00ab7a70	-     unsigned long MaxHeight;                                // +0x10
+00ab7a70	-     long          Weight;                                   // +0x14
+00ab7a70	-     bool          Italics;                                  // +0x18
+00ab7a70	-     C2DExtentsI   TextureSize;                              // +0x1C
+00ab7a70	-     long          MinChar;                                  // +0x24
+00ab7a70	-     long          MaxChar;                                  // +0x28
+00ab7a70	-     long          TotalNoGlyphs;                            // +0x2C
+00ab7a70	-     GlyphBank     GlyphBanks[1024];                         // +0x30
+00ab7a70	-     CTexture*     PTexture;                                 // +0x2030
+00ab7a70	+ // Classes: engine/CStaticFontBank.h, CFontBank.h, CTexture.h and CSystemManager.h. ~CFontBank and ~CTexture stand in their classes and are expanded here.
+00ab7a70	+ // Shape: `if (Glyphs) { delete [] Glyphs; Glyphs = 0; }` for each bank; the texture is freed only while the system manager, its valid flag and the display manager are there.
+00ab7a70	+ // Unit: the deleting destructor 0x00AB9990 comes with the class table 0x0129EAD4; its row includes this file.
+00ab7a70	+ void __cdecl operator delete[](void* memory);                  // 0x00BFEB1C (MSVCR71 import thunk): the glyph arrays
+00ab8e10	+ // Class table: ~CFontBank stands in the class, so the deleting destructor 0x009A0B30 that comes with the class table 0x0129AB38 expands it, as in Fable.exe.
+00ab8e10	- // engine/CBankFile.h is on HOLD and declares neither entry accessor: Ego_r.pdb ?GetEntryDataSize@CBankFile@@QBEKK@Z (0x009CC240)
+00ab8e10	- // and ?ReadEntryData@CBankFile@@QAEXKKPAXK@Z (0x009CC2A0), the landed rows' spellings.
+00ab8e10	- class CBankFile {
+00ab8e10	-     unsigned long GetEntryDataSize(unsigned long index) const;                                   // 0x009CC240
+00ab8e10	-     void ReadEntryData(unsigned long index, unsigned long offset, void* buffer, unsigned long size);   // 0x009CC2A0
+00ab8e10	- class CFontDataBank : public CBankFile { };
+00ab9990	- // CStaticFontBank::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
+00ab9990	+ // CStaticFontBank's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00ab9990	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00AB9990, 30 bytes, thiscall, `ret 4`.
+00ab9990	- // Identity (proven, chunk c671): slot 0 of vtable 0x0129EAD4 (RTTI CStaticFontBank); Ego_r.pdb name set; calls ~CStaticFontBank 0x00AB7A70.
+00ab9990	- // Callees: CStaticFontBank::~CStaticFontBank 0x00AB7A70 (??1CStaticFontBank@@UAE@XZ), operator delete 0x00BFE9BC.
+00ab9990	- // Naming wave 16: landed as the CStaticFontBank::ScalarDeletingDestructor (member stand-in)
+00ab9990	- //   calling CStaticFontBank::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00ab9990	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00ab9990	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AB9990, 30 bytes.
+00ab9990	+ // Unit: include-only row (Option S) of 0x00AB7A70, the destructor: the compiler makes this function with the class table 0x0129EAD4.
+00ab9990	+ // Callees: ~CStaticFontBank 0x00AB7A70, operator delete 0x00BFE9BC.
+00ab9990	- class CStaticFontBank {
+00ab9990	-     CStaticFontBank(CFontDataBank*, unsigned long);   // ??0CStaticFontBank@@QAE@PAVCFontDataBank@@K@Z
+00ab9990	- // TU emitter: the PDB constructor (??0CStaticFontBank@@QAE@PAVCFontDataBank@@K@Z) defined with an empty body emits the vtable and with it this
+00ab9990	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00ab9990	- CStaticFontBank::CStaticFontBank(CFontDataBank*, unsigned long) { }
+CXMVPlayer.h	(header) see README
