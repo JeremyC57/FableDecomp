@@ -67,7 +67,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_SCRIPTCTOR_1 | D1 | KIT_C_SCRIPTCTOR_1_GATES_PASS at c72fa86061, sha 86af602a96, in `kits/C_SCRIPTCTOR_1`; C stores it, A lands it |
 | C_BANKFILE_1 | D2 | LANDED e7b5839dd6 |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
-| C_LEVELWAD_1 | D2 | built and read, sha 7825bce724, `in/C_LEVELWAD_1` (3 rows); waits for C, then full gate |
+| C_LEVELWAD_1 | D2 | KIT_C_LEVELWAD_1_GATES_PASS at c9f0c6e50e, sha 7825bce724, in `kits/C_LEVELWAD_1`; C stores it, A lands it |
 | C_ANIMPHYS_1 | D2 | 31 rows, 3 headers; being built |
 | C_INPUTCON_1 | D2 | 17 rows, 5 headers; build next |
 | C_GRAPHBANK_1 C_FILEFONT_1 C_NAVSOUND_1 | D2 | planned |

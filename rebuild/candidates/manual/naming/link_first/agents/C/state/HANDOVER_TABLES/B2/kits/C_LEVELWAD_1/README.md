@@ -1,6 +1,6 @@
 # C_LEVELWAD_1: the level list of the WAD build step comes from the real function (3 rows)
 
-Account C kit (second builder machine). Rows 0x00501D30 (`CWorldMap::GetLevelFilesFromWorldFile`) and 0x00502170 (`CWorldMap::CreateWorldLevelWad`), and 0x00414E30 (`CStringParser`'s constructor from a text). No header changes. One compiler flag changes, for 0x00501D30 and its thin row. Built with `respell_batch.py prep / build` at 7dc88a4607, gated at GATEDSHA.
+Account C kit (second builder machine). Rows 0x00501D30 (`CWorldMap::GetLevelFilesFromWorldFile`) and 0x00502170 (`CWorldMap::CreateWorldLevelWad`), and 0x00414E30 (`CStringParser`'s constructor from a text). No header changes. One compiler flag changes, for 0x00501D30 and its thin row. Built with `respell_batch.py prep / build` at 7dc88a4607, gated at c9f0c6e50e.
 
 **On top: what needs reading**
 
@@ -22,7 +22,7 @@ Account C kit (second builder machine). Rows 0x00501D30 (`CWorldMap::GetLevelFil
 - Copies: C's reader found no copy that differs from its home in any object, used or unused.
 - 0x00414E30: 88 bytes, equal; its class table is right.
 - Class tables in the joined object: `CDiskFileWin32` 16 slots, `CStringParser` 1, `CWADBank` 20, all right. Gate step 6: 3 OK.
-- Checks before the gate, with the kit applied at 7dc88a4607: pre-check PASS; step 4: 3 of 3 rows; step 4c: 116 references, 0 BAD, 1 call whose name is not that of the home: 0x00501D30 calls 0x004046B0 as the destructor of the list's base class, as it does at HEAD since C_LISTBASE_1; the home's own row still has the name of the list's destructor; step 4d: 3 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
+- Checks before the gate, with the kit applied at 7dc88a4607: pre-check PASS; step 4: 3 of 3 rows; step 4c: 116 references, 0 BAD, 1 call whose name is not that of the home: 0x00501D30 calls 0x004046B0 as the destructor of the list's base class, as it does at HEAD since C_LISTBASE_1; the landed row of the home has that same name (its Leaf line and `reloc_bindings.tsv`), only the generated naming status `naming/status/NAMES.tsv`, which this check reads, still has the older name `~list`; step 4d: 3 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
 - Behaviour tests, `logs/kit_tests.log`: 3 rows, 0 not PASS. All three link the row's own object.
   - 0x00501D30 runs on ten small world files: empty, other words only, one level, several levels, levels out of order, map 0, a map without a name, the proximity switch, a name without its closing sign, and a name without its opening sign (the function throws).
   - 0x00502170 runs through 0x00501D30 in the same object, from the text to the files that go into the bank.
