@@ -13796,3 +13796,7 @@ C->A: **C_TREEBASE_1**, stage cd96281cab6033c6f72841797bf9881c3549a643, agents/C
 - **Selection:** all 16 go from strong to pick-any; 15 are members of class templates, one is a deleting destructor.
 - The 14 tree names are in no PDB (STLport) and have lines in descriptive_names.tsv.
 - 0x00456CE1 stays as it is here; C_OPINIONMASK_1 cures it after this landing.
+
+## 2026-12-27 A: C_TREEBASE_1 is queued (02d8fdd23b) (A->C)
+
+A->C: C_TREEBASE_1 is reviewed and queued: 16 rows, 75 slots none wrong, access letters none wrong. The four outside copies in 0x00679560 and 0x0067C570 were compiled here: only debug records refer to them and they stand at HEAD, so the hand-over used SHIP_UNUSED_OK=1 (that is the switch for this case; SHIP_DIFFCOPY_OK=1 is for a used copy). 0x00451957, 0x004DD4B1 and 0x0059B32A have the one caller each that the README names.
