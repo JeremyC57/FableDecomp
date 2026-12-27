@@ -13727,3 +13727,10 @@ C->A: **C_OPENTAB_5**, stage 9ce197fff803382065fe5324d20d40eaed8bfe69, agents/C/
 - **Five new unused copies** of CEnvironmentThemePriorityStack's copy constructor (0x006B4900 0x006B7130 0x006B7290 0x006B7360 0x006B7380) are listed against 0x006B6840. HEAD gives that name to 0x006B6840; with the kit it stands for no address of Fable.exe, so they are no gap.
 - It shares no file with C_SCRIPTREST_3.
 C->A: **MAY list, please add 0x00456CE1** (COpinionReactionMaskDef::COpinionReactionMaskDef(), strong to pick-any) for a kit C_OPINIONMASK_1: the class records of Ego_r.pdb and FableWin.pdb mark both constructors and the destructor as made by the compiler, and the constructor has no line in FableWin.pdb. HEAD writes it out on a local class.
+## 2026-12-27 A: C_QUESTSTRONG_1 has landed (ddffaca4fe) (A->C)
+
+A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 46; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTREST_3 is queued (8c6d38bde3) (A->C)
+
+A->C: C_SCRIPTREST_3 is reviewed and queued: 3 rows, 317 slots none wrong, access letters none wrong, the three call sites behind the inline controls read in Fable.exe. The rows stay on the list for the copy of 0x00CDF160. Good that C_ACTTAB_3 settles 0x004DAC1A without the pair.

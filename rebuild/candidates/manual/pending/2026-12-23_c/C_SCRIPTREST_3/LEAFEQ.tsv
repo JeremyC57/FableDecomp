@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d71b30	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+00da4e30	?Main@CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00f051d0	?Main@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Main@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ	??1CScriptThing@@QAE@XZ	??1CScriptThing@@UAE@XZ
