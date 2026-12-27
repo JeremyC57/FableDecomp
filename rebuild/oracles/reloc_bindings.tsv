@@ -23666,12 +23666,8 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ??0C3DDummyObject@@QAE@XZ	00a2e4b0	00bf18b0
 ?Render@CLandscapeBackgroundPatch@@QAEX_NAAJAA_N@Z	00be7be0	00bf71d0
 ?Render@CLandscapeBackgroundTreeNode@@QAEXK@Z	00bf71d0	00bf71d0
-?IsObjectOffsetsInRange@@YI_NPAPAVC4DVector@@PAXJ@Z	00bfb750	00bf9cc0
-?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@QAE?AUCAddMeshDesc@@XZ	00bf9bc0	00bf9cc0
-?UpdateRepeatedStaticMesh@CLocalDetailRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	00b31fe0	00bf9cc0
 ?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE?AUCAddPrimitiveDesc@@XZ	00bf9fa0	00bfacc0
 ?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z	00b32f20	00bfa920
-?AddRepeatedStaticMesh@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	00b32f70	00bfaba0
 ?AddRepeatedZSprite@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	00b32ff0	00bfacc0
 ??0CDebugBreak@@QAE@XZ	00c16750	00c08d40
 ??1CString@@QAE@XZ	00c0ba40	00c08d40
@@ -48744,3 +48740,5 @@ __real@3f666666	0125fedc	006e11f0
 ?SetTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z	00887330	006b4900
 ??_GCEnvironment@@UAEPAXI@Z	006b7360	006b7360
 ??1CEnvironment@@UAE@XZ	006b7380	006b7360
+?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	00bf9bc0	00bf9bc0
+??$GFDataIsInsideBlock@PAVC4DVector@@@@YI_NAAPAVC4DVector@@PAXJ@Z	00bfb750	00bf9cc0

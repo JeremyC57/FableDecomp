@@ -1,0 +1,8 @@
+??1CIVPrimitivePointer@@QAE@XZ
+??4CIVPrimitivePointer@@QAEAAU0@ABU0@@Z
+??CCIVPrimitivePointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?Clear@CIVPrimitivePointer@@QAEXXZ
+?DecRef@CIVCountedPointeeBase@@QAEXXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?GetRefCount@CIVPrimitivePointer@@QBEKXZ
+?RemoveReference@CIVCountedPointeeBase@@QAEXXZ

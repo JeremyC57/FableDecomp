@@ -65,18 +65,24 @@ public:
     const CEngineRenderInfoRepeatedStaticMesh* PeekRenderInfo() const { return &RenderInfo; }
     const CEngineLocalLightArray& PeekLights() const { return *PeekRenderInfo()->Lights; }
 #endif
-    C3DMeshInfo*        MeshInfo;                                        // +0x50
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDSTATICMESH_CONST_MEMBERS
+#define FABLE_RSM_CONST const                                            // opt-in (row 0x00B991D0): four members point to const in FableWin.pdb
+#else
+#define FABLE_RSM_CONST
+#endif
+    FABLE_RSM_CONST C3DMeshInfo* MeshInfo;                               // +0x50
     long                ObjectCount;                                     // +0x54
     C3DBoundingBox      BoundingBox;                                     // +0x58
     C3DBoundingSphere   BoundingSphere;                                  // +0x70
     float               MaxScale;                                        // +0x80
     float               AlphaTransformMult;                              // +0x84
     float               AlphaTransformOffset;                            // +0x88
-    float*              VectorNormals;                                   // +0x8c
+    FABLE_RSM_CONST float* VectorNormals;                                // +0x8c
     C4DVector*          ObjectMatricies;                                 // +0x90
     C4DVector*          ObjectOffsets;                                   // +0x94
-    NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement* SubSections;   // +0x98
-    unsigned char*      WindDelayArray;                                  // +0x9c
+    FABLE_RSM_CONST NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement* SubSections;   // +0x98
+    FABLE_RSM_CONST unsigned char* WindDelayArray;                       // +0x9c
+#undef FABLE_RSM_CONST
     float               WindScaleFactor;                                 // +0xa0
     CEngineRenderInfoRepeatedStaticMesh RenderInfo;                      // +0xa4
 };

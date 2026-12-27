@@ -1,0 +1,9 @@
+# leaf ?RelocateData@CLocalDetailPrimitiveRepeatedMesh@@UAEXJPAX0J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$IsInRange@E@@YA_NPAEPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$Relocate@E@@YAXAAPAEPAX1@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$IsInRange@M@@YA_NPAMPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$Relocate@M@@YAXAAPAMPAX1@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$IsInRange@UCSubsectionElement@@@@YA_NPAUCSubsectionElement@@PAXJ@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$Relocate@UCSubsectionElement@@@@YAXAAPAUCSubsectionElement@@PAX1@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$IsInRange@VC4DVector@@@@YA_NPAVC4DVector@@PAXJ@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$Relocate@VC4DVector@@@@YAXAAPAVC4DVector@@PAX1@Z

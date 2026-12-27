@@ -1,0 +1,9 @@
+# leaf ?RelocateData@CLocalDetailPrimitiveRepeatedMesh@@UAEXJPAX0J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$GFDataIsInsideBlock@PAE@@YI_NAAPAEPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$GFRelocateData@PAE@@YIXAAPAEPAX1@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$GFDataIsInsideBlock@PAM@@YI_NAAPAMPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$GFRelocateData@PAM@@YIXAAPAMPAX1@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$GFDataIsInsideBlock@PAUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@@@YI_NAAPAUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@PAXJ@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$GFRelocateData@PAUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@@@YIXAAPAUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@PAX1@Z
+EQ	EQ	00bfb750	a,b	pickany	38	38	y	y	??$GFDataIsInsideBlock@PAVC4DVector@@@@YI_NAAPAVC4DVector@@PAXJ@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$GFRelocateData@PAVC4DVector@@@@YIXAAPAVC4DVector@@PAX1@Z

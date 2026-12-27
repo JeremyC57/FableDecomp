@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00b98da0   RELOCATION_MATCH PASS   GetFadeDistance
+00bf9cc0   RELOCATION_MATCH PASS   RelocateData
+
+WINS: 2
+  00b98da0 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedStaticMesh::?GetFadeDistance@CEngineInternalPrimitiveRepeatedStaticMesh@@UBE?AVCEngineFadeDistance@@XZ
+  00bf9cc0 RELOCATION_MATCH CLocalDetailPrimitiveRepeatedMesh::?RelocateData@CLocalDetailPrimitiveRepeatedMesh@@UAEXJPAX0J@Z
+addr       parity           behav  name
+00b991d0   RELOCATION_MATCH PASS   UpdateRepeatedStaticMesh
+00bfaba0   RELOCATION_MATCH PASS   AddObjectsToPrimitiveRenderer
+
+WINS: 2
+  00b991d0 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+  00bfaba0 RELOCATION_MATCH CLocalDetailPrimitiveRepeatedMesh::?AddObjectsToPrimitiveRenderer@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ
+addr       parity           behav  name
+00bf9bc0   MATCH            PASS   SetupPrimitiveDesc
+
+WINS: 1
+  00bf9bc0 MATCH CLocalDetailPrimitiveRepeatedMesh::?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ

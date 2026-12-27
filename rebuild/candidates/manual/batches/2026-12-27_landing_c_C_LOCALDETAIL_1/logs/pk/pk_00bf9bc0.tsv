@@ -1,0 +1,13 @@
+# leaf ?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekMesh@CLocalDetailObjectCollectionType@@QBEPBVC3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekFadeStartBeforeVideoOptionModifier@CLocalDetailObjectCollectionType@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekFadeEndBeforeVideoOptionModifier@CLocalDetailObjectCollectionType@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekAlphaRef@CLocalDetailObjectCollectionType@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekAlphaMipBias@CLocalDetailObjectCollectionType@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?HasLandscapeNormalLighting@CLocalDetailObjectCollectionType@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekWindSkewRandomFactor@CLocalDetailObjectCollectionType@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CEngineFadeDistance@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0C3DBoundingBox@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	187	-	n	n	??0CAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PBVC3DMeshInfo@@JPAVC4DVector@@1PBMPBUCSubsectionElement@1@PBEMABVC3DBoundingBox@@ABVC3DBoundingSphere@@MABVCEngineFadeDistance@@KJM_NK@Z

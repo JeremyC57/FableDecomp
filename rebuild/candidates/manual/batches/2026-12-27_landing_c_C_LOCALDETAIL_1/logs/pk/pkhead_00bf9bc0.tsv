@@ -1,0 +1,5 @@
+# leaf ?SetupPrimitiveDesc@RepeatedMeshView@@QAE?AUCAddMeshDesc@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0C3DBoundingBox@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CEngineFadeDistance@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	187	-	n	n	??0CAddMeshDesc@@QAE@PBVC3DMeshInfo@@JPAVC4DVector@@1PBMPBUCSubsectionElement@@PBEMABVC3DBoundingBox@@ABVC3DBoundingSphere@@MABVCEngineFadeDistance@@KJM_NK@Z
