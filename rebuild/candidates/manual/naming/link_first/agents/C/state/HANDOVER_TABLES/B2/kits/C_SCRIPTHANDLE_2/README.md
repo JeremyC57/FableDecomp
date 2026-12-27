@@ -1,6 +1,6 @@
 # C_SCRIPTHANDLE_2: 33 cut-scene rows make Fable.exe's own deleting destructor of the scripted-thing handle
 
-Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 33 rows, one switch line out of each, one or two in. No shared header changes, no flag, no name changes. No home changes its selection (strong or pick-any). No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 3d00c2471a, gated at GATEDSHA.
+Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 33 rows, one switch line out of each, one or two in. No shared header changes, no flag, no name changes. No home changes its selection (strong or pick-any). No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 3d00c2471a, gated at f37925e049.
 
 **On top: what needs reading**
 

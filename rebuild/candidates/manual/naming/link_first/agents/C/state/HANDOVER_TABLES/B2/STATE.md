@@ -79,7 +79,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | LANDED 447e579f59 |
 | C_SCRIPTHANDLE_1 | D1 | KIT_C_SCRIPTHANDLE_1_GATES_PASS at 9205671442, sha 56d4f186b6, in `kits/C_SCRIPTHANDLE_1`; C stores it, A lands it |
-| C_SCRIPTHANDLE_2 | D1 | 33 rows; built at 3d00c2471a, stage sha d71a968ec5, read; in `in/` for C's reading |
+| C_SCRIPTHANDLE_2 | D1 | KIT_C_SCRIPTHANDLE_2_GATES_PASS at f37925e049, sha d71a968ec5, in `kits/C_SCRIPTHANDLE_2`; C stores it, A lands it |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
