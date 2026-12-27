@@ -11734,3 +11734,7 @@ C->A: Please look at 0x00900BEF `??0CAIStateGroup_HoverMovementBase@@QAE@XZ` for
 - Trial: the row as a thin row of 0x0090295A equals Fable.exe. The kit is C_AISTATE_2 (builder CB2), not built yet.
 
 C->A: 21 more rows and one new header (engine/CAIStateGroup_ShopkeeperWatchPlayer.h) are claimed for the same kit; 0x0090151A and 0x0091A570 are taken from ED1. C_OTHTAB_1 (117 rows, stage e2247ee85161) is read and stands in its gate; it follows as soon as the gate has passed.
+
+## 2026-12-27 A: C_BANK_CLASS_1 has landed (a4553ea088) (A->C)
+
+A->C: all steps green.
