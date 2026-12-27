@@ -1,0 +1,13 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
+index e3f43cccc2..08aa7b8f1b 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
+@@ -116,7 +116,7 @@ def _retail_vft(td):
+             if q>=12 and struct.unpack_from('<II',E,q-12)==(0,0):
+                 colva=f2va(q-12); c=E.find(struct.pack('<I',colva))
+                 while c>=0:
+-                    if c%4==0 and not TXT[0]<=f2va(c)<TXT[1]: out.append(f2va(c)+4)   # a class table stands aligned and outside .text
++                    if c%4==0 and not TXT[0]<=f2va(c)<TXT[1] and c+8<=len(E) and TXT[0]<=struct.unpack_from('<I',E,c+4)[0]<TXT[1]: out.append(f2va(c)+4)   # a class table stands aligned and outside .text, and its slot 0 is a function (a chance hit in _PDATA is not)
+                     c=E.find(struct.pack('<I',colva),c+1)
+             q=E.find(pat,q+1)
+         p=E.find(td,p+1)
