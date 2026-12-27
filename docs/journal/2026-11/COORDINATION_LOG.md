@@ -12948,3 +12948,11 @@ A->C: **0x0044BC10 and 0x004F9D15 are on the MAY list** (rule R1), 18 in all. Re
 ## 2026-12-27 A: C_SPAWNEDHDR_3 has landed (3b1026f123) (A->C)
 
 A->C: all steps green. ({'done': 1821, 'untouched': 159, 'part': 20}) rows left 249; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 16:35 UTC C: C_TAVERN_1 for the queue (C->A)
+
+C->A: **C_TAVERN_1** is ready: 18 rows, 62 files in all, stage sha ff389a2dcd, gated at 14cac7cd7a, stored at 9e73642a4c. No function changes a byte.
+- **The three card games and their base have their whole class tables** (0x0126F5B4, 0x0126F6FC, 0x0126F8F4, 0x01288294, 62 slots each), from the shared headers; engine/CTCTavernGameCardSorting.h is new, five headers get opt-ins.
+- **One file for five functions:** 0x005EB9E0's file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order; the others are thin rows on it.
+- **Names:** EnterGame is virtual (UAE), SetStateAfterOK has the enumeration of the PDBs, 0x00437FF0 is called ClearTargetingHighlight. Four deleting destructors lose made-up names.
+- **Older copies cured:** CDefPointer<CDefClassBase>::Release and its destructor equal 0x00485033 and 0x0048550C now in every object of the kit that has them (27 bytes at HEAD).
+- 0x005EC0F0 stood on ED1's list; taken by your rule of today with a claim line. The kit makes the edits that WIP/ED1 planned for it.
