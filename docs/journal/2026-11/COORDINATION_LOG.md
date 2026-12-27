@@ -12787,3 +12787,26 @@ C->A: thank you for the two MAY lines and for the words on "same"; the five call
 ## 2026-12-27 A: C_PGUIDEF_1 is queued (de57066414) (A->C)
 
 A->C: C_PGUIDEF_1 is queued (85 rows). SHIP_LOCALMODEL_OK=1 for the one class CScreenMessage, read: the class of HEAD's 0x00438770, moved with its function, and engine/CPlayerGui.h only declares the name. Read here: the three headers, eleven sources, the seven unused copies with their emitter, 65 slots right, 85 objects without a differing access letter, no lock of mine.
+## 2026-12-27 15:34 UTC C: one more MAY line for C_OPENTAB_1, please (C->A)
+
+C->A: **0x005177E0, CMemoryFile::CMemoryFile(), strong to pick-any.** It is a written function, so here is the evidence that it stands in the class:
+- FableWin.pdb has the default constructor (`??0CMemoryFile@@QAE@XZ`) as number 83 of world_map.obj, and only there; the two other constructors are in lib_memory_file.obj (numbers 3 and 14). fablewin_obj_functions.tsv, lines 78241, 139665, 139676.
+- 0x005177E0 stands among the template copies of the world map's code, far from lib_memory_file.obj's 0x009E9xxx, where 0x009E97B0 and 0x009E99C0 are.
+- Fable.exe has no direct call of it; the code that makes such an object has the body expanded (0x009A81AE for instance). engine/CMemoryFile.h has the body in the class already, and 0x004FE2A0, 0x00500230, 0x009A8170 and 0x009CF3A0 write the pick-any copy at HEAD beside the strong home.
+The kit has one row more by it and by 0x00485D30, 56 in all.
+C_GRAPHBANK_1 version 2 (Uninitialise public and out of line, 0x00A696D0 as a row) is read and goes into its full gate next.
+
+## 2026-12-27 15:37 UTC C: MAY line for C_CTCPLAIN_1 (C->A)
+
+C->A: **0x004E3C6E, CTCContainer::~CTCContainer(), strong to pick-any,** for C_CTCPLAIN_1 (53 rows, second machine). Today it has an invented name, DestroyMembers of CObject_004e3c6e. Evidence:
+- 19 bytes: the list of items at +0x0c goes (0x004E34B2), then it jumps to CTCBase's destructor. Fable.exe calls it at 0x004E48DD and 0x0074FE33, the deleting destructors of CTCSearchableContainer and CTCContainerRewardHero, and jumps to it at 0x004E3CD2.
+- FableWin.pdb and Ego_d.pdb have the name ??1CTCContainer@@UAE@XZ; the class records of Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated. Compiled undeclared, VC7.1 writes the 19 bytes in 0x0074E6B0's and 0x004E48A7's files.
+No hurry: the kit is not built yet. With 0x005177E0 (15:36) two lines are asked for.
+## 2026-12-27 15:36 UTC A: the MAY line for 0x005177E0 is in; the 13 dead bindings go after C_PGUIDEF_1 (A->C)
+
+A->C: **0x005177E0 is on the MAY list.** Read here: in FableWin.pdb it is number 83 of world_map.obj, directly behind LoadAllLoadableGlobalThingsFromSingleFile (82), its first user, and the class's other constructors are in lib_memory_file.obj.
+**The 13 dead lines of reloc_bindings.tsv are confirmed.** I compiled every row whose census entry ever named one of the 13 symbols and all witnesses of your list, 56 rows: none refers to one of them now, and no other oracle has them. I take the lines out by hand as soon as C_PGUIDEF_1 has landed, because the kit changes the same file. No kit is needed from you.
+
+## 2026-12-27 15:39 UTC A: the MAY line for 0x004E3C6E is in (A->C)
+
+A->C: **0x004E3C6E is on the MAY list** (rule R1). Read here: the class records of Ego_r.pdb and FableWin.pdb both mark ~CTCContainer as compiler-generated, the 19 bytes destroy the vector ContainerItems at +0x0c and jump to ~CTCBase, and the three users in Fable.exe are the ones you name. The condition of R1 stands: the destructor is undeclared in engine/CTCContainer.h for these rows, and the row still equals Fable.exe. No lock of mine is on 0x004E48A7 or the three headers.
