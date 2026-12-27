@@ -1,111 +1,81 @@
-// CCreatureAction_WaspQueenDeath::Initialise() -- names the "FALL_TO_DEATH" animation, runs the base Initialise, then when the creature definition's special-effects sub-def maps "DEATH" to an effect, spawns it at the creature, keeps it as PDeathEffect and attaches its particle emitter to the creature's "TARGET_CURSOR_POINT" helper
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008C4CB0, length 364 bytes (+ int3 padding).
-// Callees: CCharString ctor/dtor @ 0x0099EBF0 / 0x0099EAE0, CCombatActionBase::SetCombatAnimation @ 0x008574D0 and Initialise @ 0x00857520,
-// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature +8), CDefClassBase::GetSubDef<CSpecialEffectsDef> @ 0x00669580 on a by-value
-// copy of the thing's def (+0x70, add-ref / release around the call), CSpecialEffectsDef::GetEffectFromString @ 0x00669D30, CThing::
-// GetPos @ 0x004C73D0, CreateEffectThing @ 0x006E0880 (`__fastcall`), CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem
-// @ 0x00A01B90 / dtor @ 0x00A01C10 (the `PDeathEffect = CIntelligentPointer<CThing>(effect)` temporary, vtable 0x01238C6C),
-// CTCDParticleEmitter::AttachToThing @ 0x006E0BE0.
-// Layout: retail CCombatActionBase is 0x114 bytes (PCreature +8): PDeathEffect is this class's +0x114. CThing +0x70 the def pointer,
-// +0x91 dead bit, +0x28 present bits (type 0x4B = bit 11) with the particle-emitter component cached at +0x5c.
-// Shape: the GetSubDef out-slot is a plain counted slot (the TeleportIn 0x008B9F20 model) copied into a named pointer and released by
-// hand inside the `if (effects)` block (null test folded); the effect name is a named string in its own block with the result in bl.
-// GetSubDef and GetEffectFromString get same-TU stand-in bodies (write the out slot / `long&` only), so VC7.1 knows neither the def
-// slot nor the effect-type word escapes: the `PDeathEffect = CIntelligentPointer<CThing>(effect)` temporary (forceinline ctor: base
-// ctor, vtable store, SetPItem) then overlays the dead effect-type word as in retail.
-#include "fable_compiler.h"
-// NF49 (round 7): the def classes come from the shared headers (were local CDefSlot / CDefPointer / CCharString / CDefVirtual / CDefBase / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up Find_CSpecialEffectsDef_GetEffectFromString / Find_CDefClassBase_GetSubDef callees): the call at
-// 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
-// (Ego_r.pdb / FableWin.pdb), its body visible and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10
-// idiom), and CSpecialEffectsDef::GetEffectFromString 0x00669D30 is the header's same-TU noinline body
-// (FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY, the 0x007941D0 idiom).
+// CCreatureAction_WaspQueenDeath::Initialise() -- the animation FALL_TO_DEATH, the base class, then the effect DEATH of the creature definition, attached to the
+//   helper TARGET_CURSOR_POINT
+// Leaf: ?Initialise@CCreatureAction_WaspQueenDeath@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008C4CB0, 364 bytes.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Slot 12 of the class table 0x012629BC.
+// Callees: CCombatActionBase::SetCombatAnimation 0x008574D0 and Initialise 0x00857520, CDefClassBase::GetSubDef<CSpecialEffectsDef> 0x00669580,
+//   CSpecialEffectsDef::GetEffectFromString 0x00669D30, CTCDParticleEmitter::Create 0x006E0880 and AttachToThing 0x006E0BE0.
+// Class table in the object: CIntelligentPointer<CThing> 0x01238C6C, of the pointer value that an assignment makes.
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
+#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_TCDRIVER
+#define FABLE_RETAIL_CTHING_GETTCDRIVER
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
 #define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #include "fable_string.h"
-#include "engine/CDefClassBase.h"
-#include "engine/CDefPointer.h"
-#include "engine/CSpecialEffectsDef.h"
-#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/C3DVector.h"
-class CThing;
-class CTCDParticleEmitter {
-public:
-    static CThing* __fastcall Create(long a0, C3DVector const&a1, bool a2);   // 0x006E0880 (Ego_r.pdb ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z)
-private: public:
-    void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
-};
-class CThing { public:
-    unsigned char _pad0[0x28];
-    unsigned long m_presentBits2;               // +0x28 (interface types 0x40..0x5f)
-    unsigned char _pad2c[0x5c - 0x2c];
-    CTCDParticleEmitter* m_pParticleEmitter;    // +0x5c cached component
-    unsigned char _pad60[0x70 - 0x60];
-    CDefPointer<const CDefClassBase> PDef;      // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    const C3DVector& GetPos() const;       // 0x004C73D0
-    CDefPointer<const CDefClassBase> GetDef() const { return PDef; }
-    bool GetTCParticleEmitter(CTCDParticleEmitter** out)
-    {
-        if (m_presentBits2 & (1UL << 11)) {
-            *out = m_pParticleEmitter;
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CRightHandedSet.h"
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentThingPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentThingPointer() : CBaseIntelligentPointer() { }
-    FABLE_FORCEINLINE CIntelligentThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentThingPointer& operator=(const CIntelligentThingPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-class CCombatActionBase { public:                      // retail sizeof 0x114
-    virtual void v00();
-    virtual void Initialise();                  // 0x00857520
-    unsigned char           _pad04[4];
-    CBaseIntelligentPointer PCreature;          // +0x08
-    unsigned char           _pad10[0x114 - 0x10];
-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
-};
-class CCreatureAction_WaspQueenDeath : public CCombatActionBase { public:
-    CIntelligentThingPointer PDeathEffect;      // +0x114
-    virtual void Initialise();
-};
+#include "engine/CDefPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSpecialEffectsDef.h"
+#include "engine/CTCDriverBase.h"
+#include "engine/CTCDParticleEmitter.h"
+#include "engine/CCreatureAction_WaspQueenDeath.h"
 
 void CCreatureAction_WaspQueenDeath::Initialise()
 {
     SetCombatAnimation("FALL_TO_DEATH");
     CCombatActionBase::Initialise();
-    CDefPointer<const CSpecialEffectsDef> effectsSlot;   // NF49: the shared handle; its destructor is the release the row wrote by hand
-    long effectType = 0;
-    ((CThing*)PCreature.GetPItem())->GetDef()->GetSubDef(&effectsSlot);
-    const CSpecialEffectsDef* effects = effectsSlot.Get();
-    if (effects) {
-        bool found;
-        {
-            CCharString name("DEATH");
-            found = effects->GetEffectFromString(name, effectType);
-        }
+    CDefPointer<const CSpecialEffectsDef> effects;
+    long effect_id = 0;
+    PCreature->GetPBaseDef()->GetSubDef(&effects);
+    const CSpecialEffectsDef* effects_def = effects.Get();
+    if (effects_def) {
+        bool found = effects_def->GetEffectFromString("DEATH", effect_id);
         if (found) {
-            CThing* effect = CTCDParticleEmitter::Create(effectType, *(&((CThing*)PCreature.GetPItem())->GetPos()), false);
-            if (effect && !(effect->m_flags91 & 1)) {
-                PDeathEffect = CIntelligentThingPointer(effect);
+            CThing* effect = CTCDParticleEmitter::Create(effect_id, PCreature->GetPos(), false);
+            if (IS_THING_ALIVE(effect)) {
+                PEmitter = effect;
                 CTCDParticleEmitter* emitter;
-                if (effect->GetTCParticleEmitter(&emitter)) {
-                    CCharString helper("TARGET_CURSOR_POINT");
-                    emitter->AttachToThing(*(((CThing*)PCreature.GetPItem())), 0xc, helper, 0, 0.0f);
-                }
+                if (effect->GetTCDriver(&emitter))
+                    emitter->AttachToThing(*PCreature, 12, "TARGET_CURSOR_POINT", 0, 0.0f);
             }
         }
     }

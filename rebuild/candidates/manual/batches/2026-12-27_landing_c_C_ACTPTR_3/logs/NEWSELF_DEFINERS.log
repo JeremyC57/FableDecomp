@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 14 landed candidate objects
+orphan check: preprocessor cache 17 hits, 0 preprocessed, 17 hits repeated in full, 0 differ
+orphan check: symbol cache 14 hits (3 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z: 1 landed objects define or reference it, 1 not cleared

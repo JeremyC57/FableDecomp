@@ -5,22 +5,6 @@
 // Callees: NScript::CV_FishingCompetitionScript::CFishCompOrganiser::~CFishCompOrganiser 0x00E7F210 (??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ), operator delete 0x00BFE9BC.
 // Naming wave 17: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
 //   calling CLandscapeBackgroundPatch_dtor_00e7f210; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
-
-class CScriptDataBase;
-class CScriptThing;
-
-namespace NScript {
-class CV_FishingCompetitionScript {
-public:
-    class CFishCompOrganiser {
-    public:
-        CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&);   // ??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
-        virtual ~CFishCompOrganiser();                      // 0x00E7F210 (??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ)
-    };
-};
-}
-
-// TU emitter: the PDB constructor (??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z) defined with an empty body emits the vtable and with it this
-//   ??_G (the constructor body itself is its own row; not part of this graded body).
-NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&) { }
+// Shape: the compiler writes the deleting destructor beside the class table, in the file with the constructor: the landed row 0x00E7EF70,
+//   included below with no code of its own (Option S: one retail compiland).
+#include "../src/compiled/00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_CFishCompOrganiser_00e7ef70.cpp"

@@ -232199,7 +232199,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00778d60'
-        Module = 'CTCDCameraPoint'
+        Module = 'CTCDNavigationSeed'
         Source = '00/77/CTCDCameraPoint_Construct_00778d60.cpp'
         TestSource = '00/77/CTCDCameraPoint_Construct_00778d60_test.cpp'
         PassPattern = '00778d60_TEST PASS'

@@ -1,93 +1,61 @@
-// CAIStateGroup_Guildmaster::GetBetterTeleportPos(C3DVector&) -- pick the live teleport marker nearest the enemy (closer than the creature is, and further than the minimum), other than the last one used; store its position and remember it
-// Leaf: ?GetBetterTeleportPos@CAIStateGroupGuildmasterMethods@@QAE_NAAVC3DVector@@@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00977820, length 384 bytes (`ret 4`).
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 / ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10
-//          (CIntelligentPointer<CThing> vtable 0x01238C6C), CThing::GetPos @ 0x004C73D0.
-// Globals: the minimum marker distance @ 0x0125916C.
-// Layout: engine/CAIStateGroup_Guildmaster.h (PEnemy +0x18, PLastTeleportMarker +0x20, TeleportMarkers +0x28: retail
-//          vector first +0x28 / last +0x2C) behind CAIStateGroupBase (PBrain +4).
-#include "fable_compiler.h"
+// CAIStateGroup_Guildmaster::GetBetterTeleportPos(C3DVector&) -- the living teleport marker that is nearest to the enemy, nearer than the creature itself, more than
+//   8 away and not the last one used
+// Leaf: ?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00977820, 374 bytes.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Callees: CThing::GetPos 0x004C73D0. GFGetWorld2DDistance is expanded in place.
+// Class table in the object: CIntelligentPointer<CThing> 0x01238C6C, of the pointer value that an assignment makes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER
+#define FABLE_RETAIL_GFGETWORLD2DDISTANCE_X_FIRST
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CWorld.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/GFWorldDistance.h"
 #include "engine/CAIStateGroup_Guildmaster.h"
 
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-
-#include "engine/C3DVector.h"
-class C2DVector { public:
-    float x, y;
-    C2DVector(float x_, float y_) : x(x_), y(y_) { }
-    float GetLength() const { return (float)sqrt(x * x + y * y); }
-};
-inline float Distance2D(const C3DVector& a, const C3DVector& b)
+bool CAIStateGroup_Guildmaster::GetBetterTeleportPos(C3DVector& pos)
 {
-    return C2DVector(a.X - b.X, a.Y - b.Y).GetLength();
-}
-#include "engine/CThing.h"
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-struct CThingPointer : CBaseIntelligentPointer {             // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CThingPointer& operator=(const CThingPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (((CThing*)p.GetPItem()) != 0) {
-        if (!((CThing*)p.GetPItem())->IsDead())
-            return true;
-    }
-    return false;
-}
-FABLE_FORCEINLINE bool IS_THING_ALIVE(CThing* const& thing)
-{
-    if (thing != 0) {
-        if (!thing->IsDead())
-            return true;
-    }
-    return false;
-}
-struct CThingPointerVector {                    // vector<CIntelligentPointer<CThing> > (retail: first, last, end of storage)
-    CThingPointer* first;
-    CThingPointer* last;
-    CThingPointer* endOfStorage;
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-// NF37: 0x0125916C is the VC7.1 literal-pool constant __real@41000000 (8.0f), not a named global; written as the literal.
-
-struct CAIStateGroupGuildmasterMethods : CAIStateGroup_Guildmaster {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
-    CThing* GetCreature() const { return Brain()->PCreature; }
-    CBaseIntelligentPointer& Enemy() { return *(CBaseIntelligentPointer*)PEnemy; }
-    CThingPointer& LastTeleportMarker() { return *(CThingPointer*)PLastTeleportMarker; }
-    CThingPointerVector& Markers() { return *(CThingPointerVector*)TeleportMarkers; }
-    bool GetBetterTeleportPos(C3DVector& pos);
-};
-
-bool CAIStateGroupGuildmasterMethods::GetBetterTeleportPos(C3DVector& pos)
-{
-    CThing* creature = GetCreature();
     CThing* best = 0;
-    double length = Distance2D(creature->GetPos(), ((CThing*)Enemy().GetPItem())->GetPos());
-    float bestDistance = (float)length;
-    for (CThingPointer* it = Markers().first; it != Markers().last; ++it) {
-        if (IS_THING_ALIVE(*it)) {
-            CThing* enemy = ((CThing*)Enemy().GetPItem());
-            float distance = Distance2D(enemy->GetPos(), ((CThing*)it->GetPItem())->GetPos());
-            if (distance < bestDistance && distance > 8.0f) {
-                bestDistance = distance;
-                best = ((CThing*)it->GetPItem());
+    float best_distance = GFGetWorld2DDistance(GetCreature().GetPos(), PEnemy->GetPos());
+    for (std::vector<CIntelligentPointer<CThing> >::iterator marker = TeleportMarkers.begin(); marker != TeleportMarkers.end(); ++marker) {
+        if (IS_THING_ALIVE(*marker)) {
+            float distance = GFGetWorld2DDistance(PEnemy->GetPos(), (*marker)->GetPos());
+            if (distance < best_distance && distance > 8.0f) {
+                best_distance = distance;
+                best = marker->Get();
             }
         }
     }
-    if (IS_THING_ALIVE(best) && best != ((CThing*)LastTeleportMarker().GetPItem())) {
+    if (IS_THING_ALIVE(best) && best != PLastTeleportMarker.Get()) {
         pos = best->GetPos();
-        LastTeleportMarker() = CThingPointer(best);
+        PLastTeleportMarker = best;
         return true;
     }
     return false;

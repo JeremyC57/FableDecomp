@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00715710   RELOCATION_MATCH PASS   OnActivate
+00779d20   RELOCATION_MATCH PASS   Construct
+00833800   RELOCATION_MATCH PASS   Create
+
+WINS: 3
+  00715710 RELOCATION_MATCH NTCScriptedControl::CActionFollowCreature::?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ
+  00779d20 RELOCATION_MATCH CTCDExperienceOrb::?Construct@CTCDExperienceOrb@@AAEXABVC3DVector@@@Z
+  00833800 RELOCATION_MATCH CThingAICreature::?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z
+addr       parity           behav  name
+007158f0   RELOCATION_MATCH PASS   OnCleanup
+0080c250   RELOCATION_MATCH PASS   Construct
+
+WINS: 2
+  007158f0 RELOCATION_MATCH NTCScriptedControl::CActionFollowCreature::?OnCleanup@CActionFollowCreature@NTCScriptedControl@@UAEXXZ
+  0080c250 RELOCATION_MATCH CTCDExplosion::?Construct@CTCDExplosion@@AAEXABVC3DVector@@@Z
+addr       parity           behav  name
+00778d60   RELOCATION_MATCH PASS   Construct
+0082d920   RELOCATION_MATCH PASS   Create
+
+WINS: 2
+  00778d60 RELOCATION_MATCH CTCDNavigationSeed::?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z
+  0082d920 RELOCATION_MATCH CThingBuilding::?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z

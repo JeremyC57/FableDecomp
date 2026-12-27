@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004aa360	CB2	self	self	hand_port	?TransferBinaryIn@?$CPersistTraits@N@@QAEXAAVCMemoryDataInputStream@@AAN@Z	004aa360	
+005ec0f0	CB2	self	self	hand_port	?EnterGame@CTCTavernGame@@UAEXXZ	005ec0f0	
+007d7520	CB2	self	self	hand_port	??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z	007d7520	
+007d7fd0	CB2	self	self	hand_port	?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ	007d7fd0	
+008c3a70	CB2	self	self	hand_port	?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a70	
+008c3a80	CB2	self	self	hand_port	?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a80	
+008c3a90	CB2	self	self	hand_port	?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a90	
+008ef390	CB2	self	self	hand_port	?EnterGame@CTCTavernGameCoinBase@@UAEXXZ	008ef390	
+008f1720	CB2	self	self	hand_port	?EndRound@CTCTavernGameCardBase@@UAEXXZ	008f1720	
+00e02950	CB2	self	self	hand_port	?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ	00e02950	

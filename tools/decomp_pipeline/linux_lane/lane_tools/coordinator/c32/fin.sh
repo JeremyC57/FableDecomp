@@ -39,7 +39,8 @@ if git fetch -q origin FullDecomp-B; then
   git merge -q --no-commit --no-ff FETCH_HEAD >/dev/null 2>&1
   if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
     BBAD=$( { git diff --cached --name-only HEAD; git diff --name-only --diff-filter=U; } | sort -u | grep -Ev "$BALLOW" | head -20)
-    if [ -n "$BBAD" ]; then git merge --abort; echo "B_MERGE_REFUSED: merging FullDecomp-B would change paths outside the allowlist:"; echo "$BBAD"
+    if [ -n "$BBAD" ]; then lockretry git merge --abort; ! git rev-parse -q --verify MERGE_HEAD >/dev/null || stop "the refused trial merge of FullDecomp-B could not be undone"   # 2026-12-27: another git command held index.lock, the refused merge stayed in the tree
+      echo "B_MERGE_REFUSED: merging FullDecomp-B would change paths outside the allowlist:"; echo "$BBAD"
       echo "$(date -u +%FT%T) $(git rev-parse --short FETCH_HEAD) $(echo $BBAD)" >> ${S:?}/b_merge_refused.txt
     else git commit -q --no-edit; python3 $C/mergefix.py || stop "merge conflict"; fi
   fi

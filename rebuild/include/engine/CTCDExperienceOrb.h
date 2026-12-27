@@ -44,6 +44,10 @@ public:
  // instance passes 26 to CTCDriverBase::IsDriverType, `push 1Ah ; call [edx+70h]`), as CTCDNavigationSeed (21) / CTCDRegionExit (25).
  static unsigned long __fastcall StatGetDriverType(){return 26;}
 #endif
+#ifdef FABLE_RETAIL_CTCDEXPERIENCEORB_CONSTRUCT
+private:
+    void Construct(const C3DVector& position);                           // 0x00779D20; private in both PDBs
+#endif
 #ifdef FABLE_RETAIL_CTCDEXPERIENCEORB_PASS22_INITIALACTIVATE
 // Retail opt-in (Codex pass22): both PDBs OnInitialActivate virtual and private const GetDef; native vtable slot6.
 public:

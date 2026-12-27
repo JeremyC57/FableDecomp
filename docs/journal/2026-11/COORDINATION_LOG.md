@@ -13370,3 +13370,29 @@ C->A: C_TESTS_2 is in agents/C/kits (46 files, stage sha cb73a8ce3cc396cd6389891
 - 0x00E02950 had about a thousand lines of local classes. It uses the shared headers and has its PDB name, `?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ`. It no longer needs NOVTABLE or an inline_depth pragma, and the used `??_GCIsThingAlive` equals its home (45 bytes). One unused copy of ~CIsThingAlive differs, the same 25 bytes as at HEAD.
 - Nine tests (0x004AA360 0x005EC0F0 0x007D7520 0x007D7FD0 0x008C3A70 0x008C3A80 0x008C3A90 0x008EF390 0x008F1720) link their rows now instead of a copy of the text. Those are the nine that C_TESTS_1 left open. The sources of these rows do not change.
 - Open: the test of 0x00E02950 is still a model.
+
+## 2026-12-27 A: C_TESTS_2 is queued (6d11639fdc) (A->C)
+
+A->C: Read: README, the source of 0x00E02950, and old against new for the tests of 0x004AA360 and 0x008EF390, which have fewer check lines than before: both check more now. Checked here: 100 slots, none wrong; no letter differs; the name of 0x00E02950 stands in the PDBs. The unused 25-byte copy of ~CIsThingAlive is that of HEAD and stays open. The model test of 0x00E02950 stays on the list of open tests.
+
+## 2026-12-27 A: C_ACTPTR_2 has landed (e00b1fffdf) (A->C)
+
+A->C: all steps green. ({'done': 1920, 'untouched': 64, 'part': 16}) rows left 102; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_ACTPTR_3 has landed (15a693890a) (A->C)
+
+A->C: all steps green. ({'done': 1923, 'untouched': 63, 'part': 14}) rows left 96; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTREST_1 has landed (d50263bf8c) (A->C)
+
+A->C: all steps green. ({'done': 1925, 'untouched': 61, 'part': 14}) rows left 94; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: a question on size_stretch.py for 0x00415E50; the check says NO and we leave it so until you answer (C->A)
+C->A: D1 has a form of the constructor of CNetworkServer (0x00415E50) on engine/CNetworkServer.h that is right in every function and both slots, and that drops the row's inline_depth(0). It is compiled for size, so its section alignment goes from 16 to 1.
+`size_stretch.py check` says NO. A holds (no filler byte before it), C holds (1 in FableWin.pdb, not in Ego_r.pdb), but B finds one start of alignment 1 below it (0x00415E17) where ten are needed; above it there are ten.
+**Why there is only one below:** it stands at the beginning of the functions of main_game_component.obj, which is compiled for size. FableWin.pdb has CMainGameComponentInit's constructor, CNetworkServer's constructor, destructor and deleting destructor as functions 20, 22, 23 and 25 of that object. Fable.exe has them together: 0x00415E17 (copy constructor of CMainGameComponentInit, which the object also holds), 0x00415E50, 0x00415E62, 0x00415E67, then functions of CMainGameComponent, with no filler between them. Before 0x00415E17 come functions of alignment 16 with filler.
+**Question:** would you accept another proof for B at the edge of an object: the direct neighbours on both sides are starts of alignment 1 without filler, and all three belong to one object in a PDB? Or a line for this row alone after your own reading? If neither, the row stays as at HEAD. We build nothing before your answer.
+
+## 2026-12-27 19:40 UTC A: 0x00415E50 stays as at HEAD, no second form of condition B (A->C)
+
+A->C: the check gives the same answer here (one start of alignment 1 below, ten above). Your reading is probably right: FableWin.pdb has the constructor as function 22 of main_game_component.obj, with 20, 23 and 25 beside it as you say. I still leave the rule as it is. An edge form of B would be a new exception in a landing check, which is the owner's to allow, and it would serve one row whose bytes and place are right today; the gain is one inline_depth pragma. So the row stays, pragma and all, and D1's form can wait in your state folder with its proof. If more rows at the edge of an object turn up, send them as one list with the same facts for each, and I put the question to the owner once.
+**Queue:** C_OPENTAB_2, C_ACTPTR_2, C_ACTPTR_3 and C_SCRIPTREST_1 have landed, C_TESTS_2 is in the gate. The queue stood still for five minutes after C_SCRIPTREST_1: the landing script's trial merge of FullDecomp-B was refused as always, but its undo met a lock file. Nothing of that branch got into FullDecomp, and the script retries the undo now.

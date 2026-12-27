@@ -3948,7 +3948,6 @@ _wcsrchr	00bfedb2	009a5340
 ??_7CEngineInternalPrimitive2DAnimatedMesh@@6B@	012a7a44	00bd94e0
 ??_7CEngineInternalPrimitive2DMorphedAnimatedMesh@@6B@	012a7adc	00bd9710
 ??4CShoveHaPennyRegionDefVector@@QAEAAU0@ABU0@@Z	004eae1e	004ead07
-??_7CBuildingPointer@@6B@	01244344	0094d020
 ??_7CThingAICreature@@6B@	0127293c	00831f80
 ?CreateDefaultWeapons@CThingCreatureBase@@IAEXXZ	00664680	00833a70
 ?InitialiseFromDef@CThingAICreature@@IAEXXZ	008338d0	00833a70
@@ -30675,7 +30674,6 @@ _Unlink_0042a34e	0042a34e	006e6e50
 ?Reset@CReaderBase_00c4b300@@QAEXXZ	00c3a9c0	00c3a9e0
 _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CIntelligentPointer@@6B@	01238c6c	004ab270
-??_7CIntelligentThingPointer@@6B@	01238c6c	008455c0
 ??_7CIntelligentPointer@@6B@	0123e7d8	0079fe90
 ??_7CIntelligentPointerCreature@@6B@	0123e7e0	009683a0
 ??_7CBankFile@@6B@	0129b54c	009cd480
@@ -36811,7 +36809,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7CPAAWB_Guard@CV_PicnicAreaAfterWaspBossScript@NScript@@6B@	012f12a0	00ec14e0
 ??_7CPAAWB_Villager@CV_PicnicAreaAfterWaspBossScript@NScript@@6B@	012f1284	00ec13f0
 ??_7CPW_NecklaceDiggingSpot@CV_ParanoidWhispersScript@NScript@@6B@	012f11dc	00ec0900
-??_7CPhysicsSnapshot@@6B@	0125c818	00715710
 ??_7CPreMeleeDummy@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	012cf858	00d51f00
 ??_7CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@6B@	012ce420	00d43cd0
 ??_7CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@6B@	012cf874	00d52230
@@ -37011,7 +37008,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@6B@	012f6a70	00efaa60
 ??_7IAudioStream@@6B@	012beffc	00c885c0
 ?AddOwnedEntityTC@CTCMeshAutomaticEntityCreator@@QAEXPAVCThing@@@Z	0072dd60	0072df50
-?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	004c9d60	00715710
 ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	0064b6da	00438010
 ?AdjustHeap_0073d7c0@@YIXPAUSPair@@JJU1@USLess@@@Z	0073d7c0	007423d0
 ?Align@CBankFileAsync@@QBEKK@Z	009cbb90	009d5970
@@ -48693,3 +48689,4 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCCardPositionsDef@@UAEPAXI@Z	004ebe96	004ebe96
 ??_GCObjectAugmentationsDef@@UAEPAXI@Z	004ecae1	004ecae1
 ??0CIDrawEnvironment@@QAE@XZ	006b2a70	006b2a70
+?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z	00778d60	00778d60

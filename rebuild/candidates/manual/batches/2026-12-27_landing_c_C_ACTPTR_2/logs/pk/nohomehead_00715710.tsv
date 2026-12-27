@@ -1,0 +1,8 @@
+??$GetInterface@VCTCStealth@@@CThing@@QAE_NPAPAVCTCStealth@@J@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CBoundingBox@@QAE@ABU0@@Z
+??0CPhysicsSnapshot@@QAE@ABVC3DVector@@ABUCBoundingBox@@@Z
+??1CPhysicsSnapshot@@UAE@XZ
+??_GCPhysicsSnapshot@@UAEPAXI@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

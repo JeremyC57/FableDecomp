@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00d33280   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d33280 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CSwordVoid::?Main@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00e7f1f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00e7f1f0 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::??_GCFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00e7f210   RELOCATION_MATCH PASS   ~CFishCompOrganiser
+
+WINS: 1
+  00e7f210 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ

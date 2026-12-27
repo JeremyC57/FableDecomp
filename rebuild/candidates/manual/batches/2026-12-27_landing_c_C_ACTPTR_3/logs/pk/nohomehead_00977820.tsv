@@ -1,0 +1,15 @@
+??0C2DVector@@QAE@MM@Z
+??0CThingPointer@@QAE@PAVCThing@@@Z
+??1CThingPointer@@UAE@XZ
+??4CThingPointer@@QAEAAU0@ABU0@@Z
+?Brain@CAIStateGroupGuildmasterMethods@@QBEPAVCAIBrain@@XZ
+?Distance2D@@YAMABVC3DVector@@0@Z
+?Enemy@CAIStateGroupGuildmasterMethods@@QAEAAVCBaseIntelligentPointer@@XZ
+?GetCreature@CAIStateGroupGuildmasterMethods@@QBEPAVCThing@@XZ
+?IS_THING_ALIVE@@YA_NABQAVCThing@@@Z
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?IsDead@CThing@@QBE_NXZ
+?LastTeleportMarker@CAIStateGroupGuildmasterMethods@@QAEAAUCThingPointer@@XZ
+?Markers@CAIStateGroupGuildmasterMethods@@QAEAAUCThingPointerVector@@XZ
+?sqrt@@YAMM@Z
+_sqrtf
