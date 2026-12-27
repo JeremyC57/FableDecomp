@@ -1,6 +1,6 @@
 # C_BANKFILE_1: the bank file classes with their whole class tables (13 tables)
 
-Account C kit (second builder machine): the bank file family from the list of wrong class tables. 50 rows, 11 changed headers of `engine/`, no new header. No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at e340949079, gated at GATEDSHA.
+Account C kit (second builder machine): the bank file family from the list of wrong class tables. 50 rows, 11 changed headers of `engine/`, no new header. No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at e340949079, gated at b6eed413d8.
 
 **On top: what needs reading**
 

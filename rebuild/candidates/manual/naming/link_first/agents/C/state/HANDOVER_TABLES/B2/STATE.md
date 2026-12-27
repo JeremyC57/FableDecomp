@@ -65,7 +65,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | (research) | D1 | all 111 script tables measured, causes and plan of six kits in `research/PLAN.md` |
 | C_SCRIPTBIND_1 | D1 | KIT_C_SCRIPTBIND_1_GATES_PASS at 215e173393, sha afe86a5666, in `kits/C_SCRIPTBIND_1`; C stores it, A lands it |
 | C_SCRIPTCTOR_1 | D1 | 61 rows, 9 headers, claimed; 00cd4490 on the MAY list; checks clean, build started |
-| C_BANKFILE_1 | D2 | built and read, sha 34b95336ef, `in/C_BANKFILE_1` (50 rows, 11 headers, 13 tables); waits for C, then full gate; C_PSCTAB_1 of C waits for it |
+| C_BANKFILE_1 | D2 | KIT_C_BANKFILE_1_GATES_PASS at b6eed413d8, sha 34b95336ef, in `kits/C_BANKFILE_1`; C stores it, A lands it |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | 00501d30 00502170, repairs a real difference in behaviour; asked C; after C_BANKFILE_1 has landed |
 | C_GRAPHBANK_1 C_INPUTCON_1 C_FILEFONT_1 C_ANIMPHYS_1 C_NAVSOUND_1 | D2 | planned |
