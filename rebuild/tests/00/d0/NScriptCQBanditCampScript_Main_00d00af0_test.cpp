@@ -1,70 +1,178 @@
+// Behaviour test for 0x00D00AF0 CQ_BanditCampScript::Main: runs the row's own function to its end and stopped at every frame; the bindings, their names and the threads are read back through the class tables in the row's object.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-// behaviour test: CQ_BanditCampScript::Main -- bindings, first-run quest card + raid activation, four threads, the gate
-// wait with autosave, and taking the pass / key only when the hero carries them
-static int g_frames = 0, g_endAt = 1000, g_openAt = 3, g_bound = 0, g_spawned = 0, g_posted = 0, g_card = 0, g_raid = 0, g_saves = 0, g_takenPass = 0, g_takenKey = 0;
-static bool g_hasPass = true, g_hasKey = false;
-class CScriptThing { public: int id; };
-struct CQ_BanditCampScript;
-static CQ_BanditCampScript* g_script = 0;
-class CGameScriptInterface { public:
-    CScriptThing hero;
-    void NewScriptFrame() const;
-    void PostAddScriptedEntities() const { ++g_posted; }
-    CScriptThing& GetHero() { return hero; }
-    void TakeObjectFromHero(const char* o) const { if (!std::strcmp(o, "OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS")) ++g_takenPass; if (!std::strcmp(o, "OBJECT_BANDIT_CAMP_HOSTAGE_KEY")) ++g_takenKey; }
-    bool IsObjectInThingsPossession(const char* o, const CScriptThing&) const
-    { return (!std::strcmp(o, "OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS") && g_hasPass) || (!std::strcmp(o, "OBJECT_BANDIT_CAMP_HOSTAGE_KEY") && g_hasKey); }
-    void ActivateQuest(const char* q) const { if (!std::strcmp(q, "Q_OakValeBanditRaid")) ++g_raid; }
-    void SetQuestCardObjective(const char* q, const char*, const char*, const char*) const { if (!std::strcmp(q, "Q_BanditCamp")) ++g_card; }
-    void AutoSaveCheckPoint() const { ++g_saves; }
+#include <cstdarg>
+#include <new>
+
+#include "engine/C3DVector.h"
+class CCharString { public:
+    void* PStringData;
+    CCharString(const char* text, long length = -1);
+    CCharString(const CCharString& other);
+    ~CCharString();
 };
-struct CQ_BanditCampScript {
-    CGameScriptInterface* GSI; bool Gate1Open, ActivatedBanditRaid;
-    bool IsActiveThreadTerminating() { return g_frames >= g_endAt; }
-    void AddEntityScriptBinding(const char*) { ++g_bound; }
-    void PostAddScriptedEntities() { ++g_posted; }
-    void SpawnFunction(const char*) { ++g_spawned; }
-    void Main();
-};
-void CGameScriptInterface::NewScriptFrame() const { ++g_frames; if (g_frames >= g_openAt) g_script->Gate1Open = true; }
-void CQ_BanditCampScript::Main()
-{
-    AddEntityScriptBinding("Gate1GuardOuter");
-    AddEntityScriptBinding("Gate1GuardInner");
-    PostAddScriptedEntities();
-    GSI->PostAddScriptedEntities();
-    if (!ActivatedBanditRaid) {
-        if (IsActiveThreadTerminating()) return;
-        GSI->SetQuestCardObjective("Q_BanditCamp", "TEXT_QUEST_BANDIT_CAMP_OBJECTIVE_01", "", "");
-        GSI->ActivateQuest("Q_OakValeBanditRaid");
-        ActivatedBanditRaid = true;
-    }
-    SpawnFunction("WatchForTermination"); SpawnFunction("WatchForCostume"); SpawnFunction("CheckAnyBanditsKilled"); SpawnFunction("WatchForEndOfScript");
-    if (!Gate1Open) {
-        if (IsActiveThreadTerminating()) return;
-        while (!Gate1Open) { GSI->NewScriptFrame(); if (IsActiveThreadTerminating()) return; }
-        if (IsActiveThreadTerminating()) return;
-        GSI->AutoSaveCheckPoint();
-    }
-    if (GSI->IsObjectInThingsPossession("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS", GSI->GetHero())) {
-        if (IsActiveThreadTerminating()) return;
-        GSI->TakeObjectFromHero("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS");
-    }
-    if (GSI->IsObjectInThingsPossession("OBJECT_BANDIT_CAMP_HOSTAGE_KEY", GSI->GetHero())) {
-        if (IsActiveThreadTerminating()) return;
-        GSI->TakeObjectFromHero("OBJECT_BANDIT_CAMP_HOSTAGE_KEY");
-    }
+void* __cdecl operator new(unsigned int size);
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CSpawnedFunc.h"
+class CScriptDataBase;
+class CEntityScriptBase;
+#include "engine/CCountedPointer.h"
+#include "engine/CEntityScriptBinding.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterface.h"
+namespace NScript {
 }
+#include "engine/CScriptBase.h"
+namespace NScript {
+class CQ_BanditCampScript : public CScriptBase {
+public:
+    struct CGate1GuardOuter { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BanditCampScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
+    struct CGate1GuardInner { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BanditCampScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
+    CGameScriptInterface* GSI;
+    void*                 Data;
+    bool AttackedOuterGateGuards;
+    bool Gate1Open;
+    bool BoastBegun;
+    bool MissionSucceeded;
+    bool MissionFailed;
+    bool ActivatedBanditRaid;
+    void Main();
+    void WatchForTermination();
+    void WatchForCostume();
+    void CheckAnyBanditsKilled();
+    void WatchForEndOfScript();
+};
+}
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+// The log: one line for every call the script makes
+static char g_log[400][160]; static int g_lines = 0;
+static void Log(const char* format, ...) { va_list v; va_start(v, format); if (g_lines == 400) Unexpected(__LINE__); _vsnprintf(g_log[g_lines++], 159, format, v); va_end(v); }
+static int g_strings = 0, g_held = 0, g_things = 0, g_frame = 0, g_stopAt = 1000;
+static const void* Str(const char* text) { return text; }
+CCharString::CCharString(const char* text, long) { ++g_strings; *(const void**)this = Str(text); }
+CCharString::CCharString(const CCharString& other) { ++g_strings; *(const void**)this = *(const void* const*)&other; }
+CCharString::~CCharString() { --g_strings; }
+static const char* Text(const CCharString& s) { return *(const char* const*)&s; }
+// The game interface: a table of 920 functions, only the ones named here may be called
+static void __fastcall Never() { Unexpected(__LINE__); }
+static void* g_slots[920]; static void* g_game[1] = { g_slots };
+// Answers of the questions: a row of 0 and 1 for each, the last one stays
+struct SAnswer { const char* Call; const char* Argument; const char* Values; int Asked; };
+static SAnswer g_answers[] = { { "IsObjectInThingsPossession", "OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS", "1", 0 }, { "IsObjectInThingsPossession", "OBJECT_BANDIT_CAMP_HOSTAGE_KEY", "1", 0 }, { 0, 0, 0, 0 } };
+static bool Answer(const char* call, const char* argument = "")
+{
+    for (SAnswer* a = g_answers; a->Call; ++a)
+        if (!std::strcmp(a->Call, call) && !std::strcmp(a->Argument, argument)) { int n = (int)std::strlen(a->Values); int i = a->Asked++; return a->Values[i < n ? i : n - 1] == '1'; }
+    Unexpected(__LINE__); return false;
+}
+// Things: made objects carry their name in the second word
+static void* g_thingSlots[90]; static void* g_hero[3];
+static void* Make(void** thing, const char* name) { thing[0] = g_thingSlots; thing[1] = (void*)name; thing[2] = 0; return thing; }
+static const char* Name(const CScriptThing& thing) { return ((const char* const*)&thing)[1]; }
+struct Script : public NScript::CQ_BanditCampScript { void Run() { NScript::CQ_BanditCampScript::Main(); } void Frame(); void Begin(); bool Done(); };
+static Script* g_script;
+static void EachFrame() { g_script->Frame(); }
+void Script::Frame() { if (g_frame == 2) { Gate1Open = true; } }
+bool Script::Done() { return ActivatedBanditRaid; }   // the members Main writes
+static void __fastcall PostAddScriptedEntities(void* self, int) { CHECK(self == g_game); Log("PostAddScriptedEntities"); }
+static void __fastcall SetQuestCardObjective(void* self, int, const CCharString& a0, const CCharString& a1, const CCharString& a2, const CCharString& a3) { CHECK(self == g_game); Log("SetQuestCardObjective %s %s %s %s", Text(a0), Text(a1), Text(a2), Text(a3)); }
+static void __fastcall ActivateQuest(void* self, int, const CCharString& a0) { CHECK(self == g_game); Log("ActivateQuest %s", Text(a0)); }
+static void __fastcall NewScriptFrame(void* self, int) { CHECK(self == g_game); Log("frame"); ++g_frame; EachFrame(); }
+static void __fastcall AutoSaveCheckPoint(void* self, int) { CHECK(self == g_game); Log("AutoSaveCheckPoint"); }
+static bool __fastcall IsObjectInThingsPossession(void* self, int, const CCharString& a0, const CScriptThing& a1) { CHECK(self == g_game); bool r = Answer("IsObjectInThingsPossession", Text(a0)); Log("IsObjectInThingsPossession %s %s = %d", Text(a0), Name(a1), r); return r; }
+static void* __fastcall GetHero(void* self, int) { CHECK(self == g_game); return Make(g_hero, "hero"); }
+static void __fastcall TakeObjectFromHero(void* self, int, const CCharString& a0) { CHECK(self == g_game); Log("TakeObjectFromHero %s", Text(a0)); }
+void NScript::CQ_BanditCampScript::WatchForEndOfScript() { Log("WatchForEndOfScript"); CHECK((void*)this == (void*)g_script); }
+void NScript::CQ_BanditCampScript::CheckAnyBanditsKilled() { Log("CheckAnyBanditsKilled"); CHECK((void*)this == (void*)g_script); }
+void NScript::CQ_BanditCampScript::WatchForCostume() { Log("WatchForCostume"); CHECK((void*)this == (void*)g_script); }
+void NScript::CQ_BanditCampScript::WatchForTermination() { Log("WatchForTermination"); CHECK((void*)this == (void*)g_script); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_BanditCampScript::CGate1GuardOuter::Alloc(NScript::CQ_BanditCampScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_BanditCampScript::CGate1GuardInner::Alloc(NScript::CQ_BanditCampScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+template <> CCountedPointer<CActiveEntityScriptBase> CEntityScriptBinding<NScript::CQ_BanditCampScript >::CreateActiveEntityScript(const CScriptThing& thing, FableNScriptUInt64 id) { Unexpected(__LINE__); return CreateActiveEntityScript(thing, id); }
+bool CScriptBase::IsActiveThreadTerminating() { CHECK((void*)this == (void*)g_script); return g_frame >= g_stopAt; }
+void CScriptBase::PostAddScriptedEntities() { CHECK((void*)this == (void*)g_script); Log("post"); }
+// A binding: name (through slot 0 of its table), script, Alloc function, flags
+void CScriptBase::AddEntityScriptBinding(CEntityScriptBindingBase* binding)
+{
+    CEntityScriptBinding<NScript::CQ_BanditCampScript >* b = (CEntityScriptBinding<NScript::CQ_BanditCampScript >*)binding; const char* alloc = "?";
+    CHECK((void*)this == (void*)g_script && b->PParentScript == g_script && b->ClassAllocValid && &binding->GetEntityScriptName() == &b->EntityScriptName);
+    if (b->ClassAllocFunc == &NScript::CQ_BanditCampScript::CGate1GuardOuter::Alloc) alloc = "CGate1GuardOuter";
+    if (b->ClassAllocFunc == &NScript::CQ_BanditCampScript::CGate1GuardInner::Alloc) alloc = "CGate1GuardInner";
+    ++g_held; Log("bind %s %s %d", Text(binding->GetEntityScriptName()), alloc, (int)b->Flags);
+}
+CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer() { }
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CASuspendableProcess::CASuspendableProcess(bool, long, float) : StopRunning(false) { }
+CASuspendableProcess::~CASuspendableProcess() { }
+void CASuspendableProcess::SuspendableProcess() STUB
+CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool a, long b, float c) : CASuspendableProcess(a, b, c) { }
+CSuspendableProcessMicrothread::~CSuspendableProcessMicrothread() { }
+void CSuspendableProcessMicrothread::RunSuspendableProcess() STUB
+bool CSuspendableProcessMicrothread::SuspendSuspendableProcess() STUBR(false)
+void CSuspendableProcessMicrothread::Restart() STUB
+void CSpawnedFuncBase::OnPredicateFail() STUB
+void CSpawnedFuncBase::OnInterrupted() STUB
+CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id) : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), Name(name), AssociatedRegionName("") { }
+// A thread: its function is run through slot 4 of the table
+void CScriptBase::AddSpawnedFunction(CSpawnedFuncBase* thread, const CCharString& region)
+{
+    CHECK((void*)this == (void*)g_script); g_held += 2; Log("spawn %s %d %s", Text(thread->Name), (int)thread->ID, Text(region));
+    thread->SuspendableProcess(); CHECK(thread->StopRunning);
+}
+static const char* const g_expected[] = {
+    "bind Gate1GuardOuter CGate1GuardOuter 0",
+    "bind Gate1GuardInner CGate1GuardInner 0",
+    "post",
+    "PostAddScriptedEntities",
+    "SetQuestCardObjective Q_BanditCamp TEXT_QUEST_BANDIT_CAMP_OBJECTIVE_01  ",
+    "ActivateQuest Q_OakValeBanditRaid",
+    "spawn WatchForTermination 0 ",
+    "WatchForTermination",
+    "spawn WatchForCostume 0 ",
+    "WatchForCostume",
+    "spawn CheckAnyBanditsKilled 0 ",
+    "CheckAnyBanditsKilled",
+    "spawn WatchForEndOfScript 0 ",
+    "WatchForEndOfScript",
+    "frame",
+    "frame",
+    "AutoSaveCheckPoint",
+    "IsObjectInThingsPossession OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS hero = 1",
+    "TakeObjectFromHero OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS",
+    "IsObjectInThingsPossession OBJECT_BANDIT_CAMP_HOSTAGE_KEY hero = 1",
+    "TakeObjectFromHero OBJECT_BANDIT_CAMP_HOSTAGE_KEY",
+    0
+};
+static unsigned char g_memory[0x400];
+void Script::Begin() { *(void**)&GSI = g_game;  }
+static void Reset() { std::memset(g_memory, 0, sizeof(g_memory)); g_lines = g_strings = g_held = g_things = g_frame = 0; for (SAnswer* a = g_answers; a->Call; ++a) a->Asked = 0; g_script = (Script*)g_memory; g_script->Begin(); }
 int main()
 {
-    CGameScriptInterface game; CQ_BanditCampScript s; s.GSI = &game; s.Gate1Open = false; s.ActivatedBanditRaid = false; g_script = &s;
-    s.Main();
-    bool ok = g_bound == 2 && g_posted == 2 && g_card == 1 && g_raid == 1 && s.ActivatedBanditRaid && g_spawned == 4 && g_frames == 3 && g_saves == 1 && g_takenPass == 1 && g_takenKey == 0;
-    g_hasKey = true; g_hasPass = false;
-    s.Main();                                           // second run: raid already active, gate already open
-    ok = ok && g_card == 1 && g_raid == 1 && g_saves == 1 && g_takenPass == 1 && g_takenKey == 1 && g_spawned == 8;
-    if (!ok) { std::printf("00d00af0_TEST FAIL\n"); return 1; }
-    std::printf("00d00af0_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never;
+    g_slots[64] = (void*)PostAddScriptedEntities; g_slots[296] = (void*)SetQuestCardObjective; g_slots[276] = (void*)ActivateQuest; g_slots[7] = (void*)NewScriptFrame; g_slots[703] = (void*)AutoSaveCheckPoint; g_slots[184] = (void*)IsObjectInThingsPossession; g_slots[70] = (void*)GetHero; g_slots[125] = (void*)TakeObjectFromHero;
+    for (int j = 0; j < 90; ++j) g_thingSlots[j] = (void*)Never;
+    int lines = 0; while (g_expected[lines]) ++lines;
+    Reset(); g_script->Run(); int frames = g_frame;                      // to the end: exactly the expected calls
+    CHECK(g_lines == lines && g_strings == g_held && g_things == 0 && g_script->Done());
+    for (int n = 0; n < g_lines; ++n) if (n >= lines || std::strcmp(g_log[n], g_expected[n])) { ++g_failed; std::printf("LOG %s\n", g_log[n]); }
+    for (int stop = 1; stop <= frames; ++stop) {                        // stopped in a frame: the calls up to it, nothing left behind
+        Reset(); g_stopAt = stop; g_script->Run(); int seen = 0;
+        for (int k = 0; k < g_lines && k < lines; ++k) { CHECK(!std::strcmp(g_log[k], g_expected[k])); if (!std::strcmp(g_log[k], "frame")) ++seen; }
+        CHECK(g_frame == stop && seen == stop && g_strings == g_held && g_things == 0);
+    }
+    std::printf(g_failed ? "00d00af0_TEST FAIL\n" : "00d00af0_TEST PASS\n");
+    return g_failed;
 }

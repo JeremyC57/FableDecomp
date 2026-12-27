@@ -1,0 +1,7 @@
+00d9e5e0.obj ??_7?$CEntityScriptBinding@VCQ_MinionCampScript@NScript@@@@6B@ retail 012d6d04 slots 2 OK notes 0
+  BOUND 012d6d04 from the landed bindings; stored by the instruction at 00d9e648, 00d9e6ab, 00d9e70f
+  END next table 012d6d0c starts here, stored by the instruction at 00d9e95a
+00d9e5e0.obj ??_7?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@6B@ retail 012d6cac slots 7 OK notes 0
+  BOUND 012d6cac from the landed bindings; stored by the instruction at 00d9e561, 00d9e852, 00da065a
+  0 OK 00d9e5c0 ??_E?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

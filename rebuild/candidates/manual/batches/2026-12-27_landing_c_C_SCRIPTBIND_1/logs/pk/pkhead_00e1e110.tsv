@@ -1,0 +1,9 @@
+# leaf ?Main@CQR_EscortTraderScript@NScript@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEntityScriptBindingBase@@QAE@XZ
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CEntityScriptBinding@VCQR_EscortTraderScript@NScript@@@@QAE@ABVCCharString@@PAVCQR_EscortTraderScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+EQ	EQ	00e1e520	c	pickany	4	4	n	y	?GetEntityScriptName@?$CEntityScriptBinding@VCQR_EscortTraderScript@NScript@@@@UBEABVCCharString@@XZ
+NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQR_EscortTraderScript@NScript@@@@QAE@ABVCCharString@@KPAVCQR_EscortTraderScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00e1dcc0	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQR_EscortTraderScript@NScript@@@@UAEXXZ
+EQ	EQ	00e1dcd0	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCQR_EscortTraderScript@NScript@@@@UAEPAXI@Z

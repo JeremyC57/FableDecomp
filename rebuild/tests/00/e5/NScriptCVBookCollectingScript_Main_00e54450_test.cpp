@@ -1,59 +1,111 @@
-// Behaviour test for 0x00E54450 NScript::CV_BookCollectingScript::Main: wait (frame by frame) for BowerstoneSlums to load,
-// then bind BS_Teacher (this script, the teacher factory, flags 0) and post the scripted entities to the script and the game;
-// a terminating thread binds nothing.
+// Behaviour test for 0x00E54450 CV_BookCollectingScript::Main: runs the row's own function to its end and stopped at every frame; the bindings, their names and the threads are read back through the class tables in the row's object.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <cstdarg>
+#include <new>
 
-static char g_log[256];
-static void Log(const char* s) { std::strcat(g_log, s); std::strcat(g_log, ";"); }
-class CCharString { public: const char* Text; CCharString(const char* t) : Text(t) {} };
-struct CV_BookCollectingScript;
-typedef int (*TAllocFunc)(CV_BookCollectingScript&);
-static int TeacherAlloc(CV_BookCollectingScript&) { return 42; }
-struct CEntityScriptBinding {
-    CCharString EntityScriptName; CV_BookCollectingScript* PParentScript; TAllocFunc ClassAllocFunc; bool ClassAllocValid; unsigned long Flags;
-    CEntityScriptBinding(const CCharString& n, CV_BookCollectingScript* p, TAllocFunc a, unsigned long f)
-        : EntityScriptName(n), PParentScript(p), ClassAllocFunc(a), ClassAllocValid(true), Flags(f) { }
+class CCharStringData;
+class CCharString {
+public:
+    CCharStringData* PStringData;
+    CCharString(const char* text, long length = -1);
+    CCharString(const CCharString& other);
+    ~CCharString();
 };
-class CGameScriptInterface { public:
-    int Frames; int LoadedAt;
-    void NewScriptFrame() { ++Frames; }
-    bool IsRegionLoaded(const CCharString& n) const { return !std::strcmp(n.Text, "BowerstoneSlums") && Frames >= LoadedAt; }
-    void PostAddScriptedEntities() const { Log("game-post"); }
+class CScriptThing;
+class CScriptDataBase;
+class CEntityScriptBase;
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CEntityScriptBinding.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterfaceBase.h"
+class CPersistContext;
+#include "engine/CLevelScriptBase.h"
+namespace NScript {
+class CQ_SunnyvaleMasterData;
+class CV_BookCollectingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+public:
+    class CBS_Teacher {
+    public:
+        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BookCollectingScript& parent, CScriptDataBase* data, const CScriptThing& me);
+    };
+    virtual void Main();
 };
-struct CV_BookCollectingScript {
-    CGameScriptInterface* Game; int TermAt, TermCalls; CEntityScriptBinding* Bound;
-    bool IsActiveThreadTerminating() { return TermAt && ++TermCalls >= TermAt; }
-    void AddEntityScriptBinding(CEntityScriptBinding* b) { Bound = b; Log("bind"); }
-    void PostAddScriptedEntities() { Log("post"); }
-    void Main()
-    {
-        while (!Game->IsRegionLoaded("BowerstoneSlums")) {
-            Game->NewScriptFrame();
-            if (IsActiveThreadTerminating())
-                return;
-        }
-        if (IsActiveThreadTerminating())
-            return;
-        AddEntityScriptBinding(new CEntityScriptBinding("BS_Teacher", this, &TeacherAlloc, 0));
-        PostAddScriptedEntities();
-        Game->PostAddScriptedEntities();
-    }
+}
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+// The log: one line for every call the script makes
+static char g_log[400][160]; static int g_lines = 0;
+static void Log(const char* format, ...) { va_list v; va_start(v, format); if (g_lines == 400) Unexpected(__LINE__); _vsnprintf(g_log[g_lines++], 159, format, v); va_end(v); }
+static int g_strings = 0, g_held = 0, g_things = 0, g_frame = 0, g_stopAt = 1000;
+static const void* Str(const char* text) { return text; }
+CCharString::CCharString(const char* text, long) { ++g_strings; *(const void**)this = Str(text); }
+CCharString::CCharString(const CCharString& other) { ++g_strings; *(const void**)this = *(const void* const*)&other; }
+CCharString::~CCharString() { --g_strings; }
+static const char* Text(const CCharString& s) { return *(const char* const*)&s; }
+// The game interface: a table of 920 functions, only the ones named here may be called
+static void __fastcall Never() { Unexpected(__LINE__); }
+static void* g_slots[920]; static void* g_game[1] = { g_slots };
+// Answers of the questions: a row of 0 and 1 for each, the last one stays
+struct SAnswer { const char* Call; const char* Argument; const char* Values; int Asked; };
+static SAnswer g_answers[] = { { "IsRegionLoaded", "BowerstoneSlums", "001", 0 }, { 0, 0, 0, 0 } };
+static bool Answer(const char* call, const char* argument = "")
+{
+    for (SAnswer* a = g_answers; a->Call; ++a)
+        if (!std::strcmp(a->Call, call) && !std::strcmp(a->Argument, argument)) { int n = (int)std::strlen(a->Values); int i = a->Asked++; return a->Values[i < n ? i : n - 1] == '1'; }
+    Unexpected(__LINE__); return false;
+}
+struct Script : public NScript::CV_BookCollectingScript { void Run() { NScript::CV_BookCollectingScript::Main(); } void Frame(); void Begin(); };
+static Script* g_script;
+static void EachFrame() { g_script->Frame(); }
+void Script::Frame() { }
+static bool __fastcall IsRegionLoaded(void* self, int, const CCharString& a0) { CHECK(self == g_game); bool r = Answer("IsRegionLoaded", Text(a0)); Log("IsRegionLoaded %s = %d", Text(a0), r); return r; }
+static void __fastcall NewScriptFrame(void* self, int) { CHECK(self == g_game); Log("frame"); ++g_frame; EachFrame(); }
+static void __fastcall PostAddScriptedEntities(void* self, int) { CHECK(self == g_game); Log("PostAddScriptedEntities"); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CV_BookCollectingScript::CBS_Teacher::Alloc(NScript::CV_BookCollectingScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+template <> CCountedPointer<CActiveEntityScriptBase> CEntityScriptBinding<NScript::CV_BookCollectingScript >::CreateActiveEntityScript(const CScriptThing& thing, FableNScriptUInt64 id) { Unexpected(__LINE__); return CreateActiveEntityScript(thing, id); }
+bool CScriptBase::IsActiveThreadTerminating() { CHECK((void*)this == (void*)g_script); return g_frame >= g_stopAt; }
+void CScriptBase::PostAddScriptedEntities() { CHECK((void*)this == (void*)g_script); Log("post"); }
+// A binding: name (through slot 0 of its table), script, Alloc function, flags
+void CScriptBase::AddEntityScriptBinding(CEntityScriptBindingBase* binding)
+{
+    CEntityScriptBinding<NScript::CV_BookCollectingScript >* b = (CEntityScriptBinding<NScript::CV_BookCollectingScript >*)binding; const char* alloc = "?";
+    CHECK((void*)this == (void*)g_script && b->PParentScript == g_script && b->ClassAllocValid && &binding->GetEntityScriptName() == &b->EntityScriptName);
+    if (b->ClassAllocFunc == &NScript::CV_BookCollectingScript::CBS_Teacher::Alloc) alloc = "CBS_Teacher";
+    ++g_held; Log("bind %s %s %d", Text(binding->GetEntityScriptName()), alloc, (int)b->Flags);
+}
+static const char* const g_expected[] = {
+    "IsRegionLoaded BowerstoneSlums = 0",
+    "frame",
+    "IsRegionLoaded BowerstoneSlums = 0",
+    "frame",
+    "IsRegionLoaded BowerstoneSlums = 1",
+    "bind BS_Teacher CBS_Teacher 0",
+    "post",
+    "PostAddScriptedEntities",
+    0
 };
-
+static unsigned char g_memory[0x400];
+void Script::Begin() { *(void**)&Game = g_game;  }
+static void Reset() { std::memset(g_memory, 0, sizeof(g_memory)); g_lines = g_strings = g_held = g_things = g_frame = 0; for (SAnswer* a = g_answers; a->Call; ++a) a->Asked = 0; g_script = (Script*)g_memory; g_script->Begin(); }
 int main()
 {
-    CGameScriptInterface game; game.Frames = 0; game.LoadedAt = 4;
-    CV_BookCollectingScript s; s.Game = &game; s.TermAt = 0; s.TermCalls = 0; s.Bound = 0;
-    s.Main();
-    int ok = !std::strcmp(g_log, "bind;post;game-post;") && game.Frames == 4 && s.Bound
-             && !std::strcmp(s.Bound->EntityScriptName.Text, "BS_Teacher") && s.Bound->PParentScript == &s
-             && s.Bound->ClassAllocFunc(s) == 42 && s.Bound->ClassAllocValid && s.Bound->Flags == 0;
-    delete s.Bound;
-    g_log[0] = 0; game.Frames = 0; s.Bound = 0; s.TermAt = 2; s.TermCalls = 0;
-    s.Main();
-    ok = ok && g_log[0] == 0 && !s.Bound && game.Frames == 2;
-    if (!ok) { std::printf("00e54450_TEST FAIL\n"); return 1; }
-    std::printf("00e54450_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never;
+    g_slots[12] = (void*)IsRegionLoaded; g_slots[7] = (void*)NewScriptFrame; g_slots[64] = (void*)PostAddScriptedEntities;
+    int lines = 0; while (g_expected[lines]) ++lines;
+    Reset(); g_script->Run(); int frames = g_frame;                      // to the end: exactly the expected calls
+    CHECK(g_lines == lines && g_strings == g_held && g_things == 0);
+    for (int n = 0; n < g_lines; ++n) if (n >= lines || std::strcmp(g_log[n], g_expected[n])) { ++g_failed; std::printf("LOG %s\n", g_log[n]); }
+    for (int stop = 1; stop <= frames; ++stop) {                        // stopped in a frame: the calls up to it, nothing left behind
+        Reset(); g_stopAt = stop; g_script->Run(); int seen = 0;
+        for (int k = 0; k < g_lines && k < lines; ++k) { CHECK(!std::strcmp(g_log[k], g_expected[k])); if (!std::strcmp(g_log[k], "frame")) ++seen; }
+        CHECK(g_frame == stop && seen == stop && g_strings == g_held && g_things == 0);
+    }
+    std::printf(g_failed ? "00e54450_TEST FAIL\n" : "00e54450_TEST PASS\n");
+    return g_failed;
 }

@@ -1,0 +1,4 @@
+# leaf ?Main@CGuildSealTriggerTestScript@NScript@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEntityScriptBindingBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CEntityScriptBinding@VCGuildSealTriggerTestScript@NScript@@@@QAE@ABVCCharString@@PAVCGuildSealTriggerTestScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+EQ	EQ	00efbd30	c	pickany	4	4	n	y	?GetEntityScriptName@?$CEntityScriptBinding@VCGuildSealTriggerTestScript@NScript@@@@UBEABVCCharString@@XZ

@@ -1,0 +1,3 @@
+00e28de0.obj ??_7?$CEntityScriptBinding@VCQS_MeetSisterScript@NScript@@@@6B@ retail 012e2214 slots 2 OK notes 0
+  BOUND 012e2214 from the landed bindings; stored by the instruction at 00e28e1b, 00e28e7e
+GATE2 OK

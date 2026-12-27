@@ -1,3 +1,4 @@
+// Leaf: ?Main@CQ_OrchardFarmRaidScript@NScript@@UAEXXZ
 // CQ_OrchardFarmRaidScript::Main() -- the Orchard Farm raid quest's main: bind the team-spawn / artefact / Whisper / team-member / rear-entrance / intro-marker entity scripts, make sure the barricade quest is active, wait for OrchardFarm, fetch both teams' crate drop points, then spawn the game-rules thread for the hero's team (evil or good), the cutscene thread and the external-deactivation watcher
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DCC770, length 1981 bytes. Catalog label "CQ_GuildTrainingScript::Main" is
@@ -41,25 +42,13 @@ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other)
 //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
 //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY   // the copy of ~CSpawnedFuncBase calls the predicate pointer destructor, as 0x00CDD4C0 does
 #include "engine/CSpawnedFuncBase.h"
 #include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
 class CScriptDataBase;
 class CEntityScriptBase;
-class __declspec(novtable) CEntityScriptBindingBase { public:
-    virtual const CCharString& GetEntityScriptName() const = 0;
-};
-template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
-    typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
-    CCharString     EntityScriptName;                   // +0x04
-    T*              PParentScript;                      // +0x08
-    void (T::*Func)();                                  // +0x0c
-    TAllocFunc      ClassAllocFunc;                     // +0x10
-    bool            ClassAllocValid;                    // +0x14
-    unsigned long   Flags;                              // +0x18
-    CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
-        : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
-    virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
-};
+// CEntityScriptBinding<T>: the shared retail template. Class table 0x012DB2BC: GetEntityScriptName 0x00DCD0D0, CreateActiveEntityScript 0x00DCF790; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CEntityScriptBinding.h"
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT

@@ -108,21 +108,8 @@ enum ETutorialCategory { TUTORIAL_CATEGORY_NONE };
 #include "engine/CGameScriptInterface.h"
 class CScriptDataBase;
 class CEntityScriptBase;
-class __declspec(novtable) CEntityScriptBindingBase { public:
-    virtual const CCharString& GetEntityScriptName() const = 0;
-};
-template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
-    typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
-    CCharString     EntityScriptName;                   // +0x04
-    T*              PParentScript;                      // +0x08
-    void (T::*Func)();                                  // +0x0c
-    TAllocFunc      ClassAllocFunc;                     // +0x10
-    bool            ClassAllocValid;                    // +0x14
-    unsigned long   Flags;                              // +0x18
-    CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
-        : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
-    virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
-};
+// CEntityScriptBinding<T>: the shared retail template. Class table 0x012D0304: GetEntityScriptName 0x00D565B0, CreateActiveEntityScript 0x00D58300; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CEntityScriptBinding.h"
 namespace NScript {
 }   // namespace NScript (CScriptBase is global in retail)
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :

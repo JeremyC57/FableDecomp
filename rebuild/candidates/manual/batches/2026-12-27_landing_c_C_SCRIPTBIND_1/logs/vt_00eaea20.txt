@@ -1,0 +1,3 @@
+00eaea20.obj ??_7?$CEntityScriptBinding@VCV_MurderTwistFinalScript@NScript@@@@6B@ retail 012ef9f0 slots 2 OK notes 0
+  BOUND 012ef9f0 from the landed bindings; stored by the instruction at 00eaea5c, 00eaeabf, 00eaeb23
+GATE2 OK

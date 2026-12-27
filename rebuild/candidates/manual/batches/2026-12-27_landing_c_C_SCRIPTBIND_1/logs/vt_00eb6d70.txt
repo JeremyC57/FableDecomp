@@ -1,0 +1,6 @@
+00eb6d70.obj ??_7?$CEntityScriptBinding@VCV_MayorsInvitationScript@NScript@@@@6B@ retail 012f0590 slots 2 OK notes 0
+  BOUND 012f0590 from the landed bindings; stored by the instruction at 00eb6e50, 00eb6eb8, 00eb6f20
+00eb6d70.obj ??_7?$CSpawnedFunc@VCV_MayorsInvitationScript@NScript@@@@6B@ retail 012f0548 slots 7 OK notes 0
+  BOUND 012f0548 from the landed bindings; stored by the instruction at 00eb6cf1, 00eb6dde, 00eb6fa0
+  0 OK 00eb6d50 ??_E?$CSpawnedFunc@VCV_MayorsInvitationScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

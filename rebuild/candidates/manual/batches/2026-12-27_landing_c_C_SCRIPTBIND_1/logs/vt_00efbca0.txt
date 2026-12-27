@@ -1,0 +1,3 @@
+00efbca0.obj ??_7?$CEntityScriptBinding@VCGuildSealTriggerTestScript@NScript@@@@6B@ retail 012f6c04 slots 2 OK notes 0
+  BOUND 012f6c04 from the landed bindings; stored by the instruction at 00efbcd9
+GATE2 OK

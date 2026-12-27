@@ -1,0 +1,6 @@
+00e0ea40.obj ??_7?$CEntityScriptBinding@VCQ_WaspBossScript@NScript@@@@6B@ retail 012e01f8 slots 2 OK notes 0
+  BOUND 012e01f8 from the landed bindings; stored by the instruction at 00e0eb4c, 00e0ebb5, 00e0ec19
+00e0ea40.obj ??_7?$CSpawnedFunc@VCQ_WaspBossScript@NScript@@@@6B@ retail 012e0104 slots 7 OK notes 0
+  BOUND 012e0104 from the landed bindings; stored by the instruction at 00e0e921, 00e0f073, 00e0f101
+  0 OK 00e0e980 ??_E?$CSpawnedFunc@VCQ_WaspBossScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

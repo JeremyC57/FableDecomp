@@ -32,6 +32,7 @@ class CWideString { public:
 //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CCountedPointer.h"                     // CCountedPointer<T> for CSpawnedFuncBase::PPredicate (header contract)
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY   // the copy of ~CSpawnedFuncBase calls the predicate pointer destructor, as 0x00CDD4C0 does
 #include "engine/CSpawnedFuncBase.h"
 #include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
 
@@ -44,21 +45,9 @@ class CActiveEntityScriptBase;
 #include "engine/CScriptThing.h"                       // : CBaseClass, vtable 0x01238C8C; ~CBaseClass 0x0099A2E0
 inline CScriptThing::~CScriptThing() { }               // retail expands the temporaries' dtor inline
 
-class __declspec(novtable) CEntityScriptBindingBase { public:
-    virtual const CCharString& GetEntityScriptName() const = 0;
-};
-template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
-    typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
-    CCharString     EntityScriptName;                   // +0x04
-    T*              PParentScript;                      // +0x08
-    void (T::*Func)();                                  // +0x0c
-    TAllocFunc      ClassAllocFunc;                     // +0x10
-    bool            ClassAllocValid;                    // +0x14
-    unsigned long   Flags;                              // +0x18
-    FABLE_FORCEINLINE CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
-        : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
-    virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
-};
+#define FABLE_RETAIL_CENTITYSCRIPTBINDING_FORCEINLINE_CTOR
+// CEntityScriptBinding<T>: the shared retail template. Class table 0x012DCBC4: GetEntityScriptName 0x00DDE220, CreateActiveEntityScript 0x00DDEEE0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CEntityScriptBinding.h"
 
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"

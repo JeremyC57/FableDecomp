@@ -1,0 +1,3 @@
+00e54450.obj ??_7?$CEntityScriptBinding@VCV_BookCollectingScript@NScript@@@@6B@ retail 012e5f2c slots 2 OK notes 0
+  BOUND 012e5f2c from the landed bindings; stored by the instruction at 00e54517
+GATE2 OK

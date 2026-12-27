@@ -1,3 +1,4 @@
+// Leaf: ?Main@CV_FishingCompetitionScript@NScript@@UAEXXZ
 // CV_FishingCompetitionScript::Main() -- wait for the Fisherman region, bind the BountyHuntActivationChecker / FishCompCompetitor / FishCompOrganiser entity scripts and finish adding scripted entities
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E7E370, 485 bytes (496 with padding), plain `ret`.
 // Callees: operator new 0x00BFEA1A, CCharString(const char*, long) 0x0099EBF0 / CCharString(const CCharString&)
@@ -29,21 +30,9 @@ class CScriptDataBase;
 class CEntityScriptBase;
 #include "engine/CCountedPointer.h"
 
-class __declspec(novtable) CEntityScriptBindingBase { public:
-    virtual const CCharString& GetEntityScriptName() const = 0;
-};
-template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
-    typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
-    CCharString     EntityScriptName;                   // +0x04
-    T*              PParentScript;                      // +0x08
-    void (T::*Func)();                                  // +0x0c
-    TAllocFunc      ClassAllocFunc;                     // +0x10
-    bool            ClassAllocValid;                    // +0x14
-    unsigned long   Flags;                              // +0x18
-    CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
-        : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
-    virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
-};
+#define FABLE_RETAIL_NSCRIPT
+// CEntityScriptBinding<T>: the shared retail template. Class table 0x012EA57C: GetEntityScriptName 0x00E7E560, CreateActiveEntityScript 0x00E7ED60; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CEntityScriptBinding.h"
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

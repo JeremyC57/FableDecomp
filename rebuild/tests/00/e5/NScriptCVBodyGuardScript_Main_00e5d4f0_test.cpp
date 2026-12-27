@@ -1,101 +1,161 @@
+// Behaviour test for 0x00E5D4F0 CV_BodyGuardScript::Main: runs the row's own function to its end and stopped at every frame; the bindings, their names and the threads are read back through the class tables in the row's object.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <cstdarg>
+#include <new>
+
 class CCharString { public:
-    const char* p;
-    CCharString(const char* t, long = -1) : p(t) {}
-    CCharString(const CCharString& o) : p(o.p) {}
-    bool is(const char* t) const { return std::strcmp(p, t) == 0; }
+    void* PStringData;
+    CCharString(const char* text, long length = -1);
+    CCharString(const CCharString& other);
+    ~CCharString();
 };
-static int g_fail = 0;
-static void check(bool c, int line) { if (!c) { if (!g_fail) std::printf("check failed at line %d\n", line); g_fail = 1; } }
-#define CHECK(c) check((c), __LINE__)
-class CSpawnedFuncBase { public:
-    CCharString Name; unsigned long Id;
-    CSpawnedFuncBase(const CCharString& name, unsigned long id) : Name(name), Id(id) {}
-    virtual ~CSpawnedFuncBase() {}
-    virtual void SuspendableProcess() = 0;
-};
-template <class T> struct CSpawnedFunc : CSpawnedFuncBase {
-    void (T::*Func)();
-    T* PClass;
-    CSpawnedFunc(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
-    virtual void SuspendableProcess() { (PClass->*Func)(); }
-};
+void* __cdecl operator new(unsigned int size);
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CSpawnedFunc.h"
 class CScriptThing;
 class CScriptDataBase;
 class CEntityScriptBase;
-template <class T> class CCountedPointer { public: T* Data; void* Info; };
-class CEntityScriptBindingBase { public:
-    virtual ~CEntityScriptBindingBase() {}
-    virtual const CCharString& GetEntityScriptName() const = 0;
-};
-template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
-    typedef void* (*TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
-    CCharString EntityScriptName; T* PParentScript; TAllocFunc ClassAllocFunc; unsigned long Flags;
-    CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
-        : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), Flags(flags) {}
-    virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
-};
-static int g_gamePost = 0, g_post = 0, g_order = 0, g_ran = 0;
-class CGameScriptInterface { public: void PostAddScriptedEntities() const { g_gamePost = ++g_order; } };
-static const char* g_bindings[8]; static int g_nb = 0;
-static const char* g_spawned[8]; static int g_ns = 0;
-static CSpawnedFuncBase* g_funcs[8];
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CEntityScriptBinding.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterface.h"
 namespace NScript {
-struct CScriptBase {
-    void AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& region)
-    {
-        if (!region.is("")) g_fail = 1;
-        g_funcs[g_ns] = func; g_spawned[g_ns++] = func->Name.p;
-    }
-    void AddEntityScriptBinding(CEntityScriptBindingBase* binding)
-    {
-        g_bindings[g_nb++] = binding->GetEntityScriptName().p;
-        delete binding;
-    }
-    void PostAddScriptedEntities() { g_post = ++g_order; }
-};
-class CV_BodyGuardScript : public CScriptBase { public:
-    struct CBodyGuard { static void* Alloc(CV_BodyGuardScript&, CScriptDataBase*, const CScriptThing&) { return 0; } };
-    struct CHenchmanComment { static void* Alloc(CV_BodyGuardScript&, CScriptDataBase*, const CScriptThing&) { return 0; } };
-    struct CHenchmanRegionEntranceComment { static void* Alloc(CV_BodyGuardScript&, CScriptDataBase*, const CScriptThing&) { return 0; } };
-    struct CHenchmanRegionExitComment { static void* Alloc(CV_BodyGuardScript&, CScriptDataBase*, const CScriptThing&) { return 0; } };
-    struct CBodyGuardRespawn { static void* Alloc(CV_BodyGuardScript&, CScriptDataBase*, const CScriptThing&) { return 0; } };
+}
+#include "engine/CScriptBase.h"
+namespace NScript {
+class CV_BodyGuardScript : public CScriptBase {
+public:
+    struct CBodyGuard { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
+    struct CHenchmanComment { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
+    struct CHenchmanRegionEntranceComment { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
+    struct CHenchmanRegionExitComment { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
+    struct CM_BodyGuardRespawn { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
     CGameScriptInterface* Game;
-    void HenchmanDeductWages() { g_ran |= 1; }
-    void HenchmanCommentary() { g_ran |= 2; }
-    void FisticuffsWatch() { g_ran |= 4; }
-    void CheckForHenchmanFiredOverride() { g_ran |= 8; }
+    void*                 Data;
+    void HenchmanDeductWages();
+    void HenchmanCommentary();
+    void FisticuffsWatch();
+    void CheckForHenchmanFiredOverride();
     void Main();
 };
-
-void CV_BodyGuardScript::Main()
+}
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+// The log: one line for every call the script makes
+static char g_log[400][160]; static int g_lines = 0;
+static void Log(const char* format, ...) { va_list v; va_start(v, format); if (g_lines == 400) Unexpected(__LINE__); _vsnprintf(g_log[g_lines++], 159, format, v); va_end(v); }
+static int g_strings = 0, g_held = 0, g_things = 0, g_frame = 0, g_stopAt = 1000;
+static const void* Str(const char* text) { return text; }
+CCharString::CCharString(const char* text, long) { ++g_strings; *(const void**)this = Str(text); }
+CCharString::CCharString(const CCharString& other) { ++g_strings; *(const void**)this = *(const void* const*)&other; }
+CCharString::~CCharString() { --g_strings; }
+static const char* Text(const CCharString& s) { return *(const char* const*)&s; }
+// The game interface: a table of 920 functions, only the ones named here may be called
+static void __fastcall Never() { Unexpected(__LINE__); }
+static void* g_slots[920]; static void* g_game[1] = { g_slots };
+// Answers of the questions: a row of 0 and 1 for each, the last one stays
+struct SAnswer { const char* Call; const char* Argument; const char* Values; int Asked; };
+static SAnswer g_answers[] = { { 0, 0, 0, 0 } };
+static bool Answer(const char* call, const char* argument = "")
 {
-    AddEntityScriptBinding(new CEntityScriptBinding<CV_BodyGuardScript>("BodyGuard", this, &CBodyGuard::Alloc, 0));
-    AddEntityScriptBinding(new CEntityScriptBinding<CV_BodyGuardScript>("HenchmanComment", this, &CHenchmanComment::Alloc, 0));
-    AddEntityScriptBinding(new CEntityScriptBinding<CV_BodyGuardScript>("HenchmanRegionEntranceComment", this, &CHenchmanRegionEntranceComment::Alloc, 0));
-    AddEntityScriptBinding(new CEntityScriptBinding<CV_BodyGuardScript>("HenchmanRegionExitComment", this, &CHenchmanRegionExitComment::Alloc, 0));
-    AddEntityScriptBinding(new CEntityScriptBinding<CV_BodyGuardScript>("M_BodyGuardRespawn", this, &CBodyGuardRespawn::Alloc, 0));
-    PostAddScriptedEntities();
-    Game->PostAddScriptedEntities();
-    AddSpawnedFunction(new CSpawnedFunc<CV_BodyGuardScript>("HenchmanDeductWages", 0, this, &CV_BodyGuardScript::HenchmanDeductWages), CCharString(""));
-    AddSpawnedFunction(new CSpawnedFunc<CV_BodyGuardScript>("HenchmanCommentary", 0, this, &CV_BodyGuardScript::HenchmanCommentary), CCharString(""));
-    AddSpawnedFunction(new CSpawnedFunc<CV_BodyGuardScript>("FisticuffsWatch", 0, this, &CV_BodyGuardScript::FisticuffsWatch), CCharString(""));
-    AddSpawnedFunction(new CSpawnedFunc<CV_BodyGuardScript>("CheckForHenchmanFiredOverride", 0, this, &CV_BodyGuardScript::CheckForHenchmanFiredOverride), CCharString(""));
+    for (SAnswer* a = g_answers; a->Call; ++a)
+        if (!std::strcmp(a->Call, call) && !std::strcmp(a->Argument, argument)) { int n = (int)std::strlen(a->Values); int i = a->Asked++; return a->Values[i < n ? i : n - 1] == '1'; }
+    Unexpected(__LINE__); return false;
 }
-
+struct Script : public NScript::CV_BodyGuardScript { void Run() { NScript::CV_BodyGuardScript::Main(); } void Frame(); void Begin(); };
+static Script* g_script;
+static void EachFrame() { g_script->Frame(); }
+void Script::Frame() { }
+static void __fastcall PostAddScriptedEntities(void* self, int) { CHECK(self == g_game); Log("PostAddScriptedEntities"); }
+void NScript::CV_BodyGuardScript::CheckForHenchmanFiredOverride() { Log("CheckForHenchmanFiredOverride"); CHECK((void*)this == (void*)g_script); }
+void NScript::CV_BodyGuardScript::FisticuffsWatch() { Log("FisticuffsWatch"); CHECK((void*)this == (void*)g_script); }
+void NScript::CV_BodyGuardScript::HenchmanCommentary() { Log("HenchmanCommentary"); CHECK((void*)this == (void*)g_script); }
+void NScript::CV_BodyGuardScript::HenchmanDeductWages() { Log("HenchmanDeductWages"); CHECK((void*)this == (void*)g_script); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CV_BodyGuardScript::CBodyGuard::Alloc(NScript::CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CV_BodyGuardScript::CHenchmanComment::Alloc(NScript::CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::Alloc(NScript::CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::Alloc(NScript::CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CV_BodyGuardScript::CM_BodyGuardRespawn::Alloc(NScript::CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+template <> CCountedPointer<CActiveEntityScriptBase> CEntityScriptBinding<NScript::CV_BodyGuardScript >::CreateActiveEntityScript(const CScriptThing& thing, FableNScriptUInt64 id) { Unexpected(__LINE__); return CreateActiveEntityScript(thing, id); }
+//bool CScriptBase::IsActiveThreadTerminating() { CHECK((void*)this == (void*)g_script); return g_frame >= g_stopAt; }
+void CScriptBase::PostAddScriptedEntities() { CHECK((void*)this == (void*)g_script); Log("post"); }
+// A binding: name (through slot 0 of its table), script, Alloc function, flags
+void CScriptBase::AddEntityScriptBinding(CEntityScriptBindingBase* binding)
+{
+    CEntityScriptBinding<NScript::CV_BodyGuardScript >* b = (CEntityScriptBinding<NScript::CV_BodyGuardScript >*)binding; const char* alloc = "?";
+    CHECK((void*)this == (void*)g_script && b->PParentScript == g_script && b->ClassAllocValid && &binding->GetEntityScriptName() == &b->EntityScriptName);
+    if (b->ClassAllocFunc == &NScript::CV_BodyGuardScript::CBodyGuard::Alloc) alloc = "CBodyGuard";
+    if (b->ClassAllocFunc == &NScript::CV_BodyGuardScript::CHenchmanComment::Alloc) alloc = "CHenchmanComment";
+    if (b->ClassAllocFunc == &NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::Alloc) alloc = "CHenchmanRegionEntranceComment";
+    if (b->ClassAllocFunc == &NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::Alloc) alloc = "CHenchmanRegionExitComment";
+    if (b->ClassAllocFunc == &NScript::CV_BodyGuardScript::CM_BodyGuardRespawn::Alloc) alloc = "CM_BodyGuardRespawn";
+    ++g_held; Log("bind %s %s %d", Text(binding->GetEntityScriptName()), alloc, (int)b->Flags);
 }
+CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer() { }
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CASuspendableProcess::CASuspendableProcess(bool, long, float) : StopRunning(false) { }
+CASuspendableProcess::~CASuspendableProcess() { }
+void CASuspendableProcess::SuspendableProcess() STUB
+CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool a, long b, float c) : CASuspendableProcess(a, b, c) { }
+CSuspendableProcessMicrothread::~CSuspendableProcessMicrothread() { }
+void CSuspendableProcessMicrothread::RunSuspendableProcess() STUB
+bool CSuspendableProcessMicrothread::SuspendSuspendableProcess() STUBR(false)
+void CSuspendableProcessMicrothread::Restart() STUB
+void CSpawnedFuncBase::OnPredicateFail() STUB
+void CSpawnedFuncBase::OnInterrupted() STUB
+CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id) : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), Name(name), AssociatedRegionName("") { }
+// A thread: its function is run through slot 4 of the table
+void CScriptBase::AddSpawnedFunction(CSpawnedFuncBase* thread, const CCharString& region)
+{
+    CHECK((void*)this == (void*)g_script); g_held += 2; Log("spawn %s %d %s", Text(thread->Name), (int)thread->ID, Text(region));
+    thread->SuspendableProcess(); CHECK(thread->StopRunning);
+}
+static const char* const g_expected[] = {
+    "bind BodyGuard CBodyGuard 0",
+    "bind HenchmanComment CHenchmanComment 0",
+    "bind HenchmanRegionEntranceComment CHenchmanRegionEntranceComment 0",
+    "bind HenchmanRegionExitComment CHenchmanRegionExitComment 0",
+    "bind M_BodyGuardRespawn CM_BodyGuardRespawn 0",
+    "post",
+    "PostAddScriptedEntities",
+    "spawn HenchmanDeductWages 0 ",
+    "HenchmanDeductWages",
+    "spawn HenchmanCommentary 0 ",
+    "HenchmanCommentary",
+    "spawn FisticuffsWatch 0 ",
+    "FisticuffsWatch",
+    "spawn CheckForHenchmanFiredOverride 0 ",
+    "CheckForHenchmanFiredOverride",
+    0
+};
+static unsigned char g_memory[0x400];
+void Script::Begin() { *(void**)&Game = g_game;  }
+static void Reset() { std::memset(g_memory, 0, sizeof(g_memory)); g_lines = g_strings = g_held = g_things = g_frame = 0; for (SAnswer* a = g_answers; a->Call; ++a) a->Asked = 0; g_script = (Script*)g_memory; g_script->Begin(); }
 int main()
 {
-    CGameScriptInterface g; NScript::CV_BodyGuardScript s; s.Game = &g;
-    s.Main();
-    CHECK(g_nb == 5 && std::strcmp(g_bindings[0], "BodyGuard") == 0 && std::strcmp(g_bindings[4], "M_BodyGuardRespawn") == 0);
-    CHECK(g_post == 1 && g_gamePost == 2);
-    CHECK(g_ns == 4 && std::strcmp(g_spawned[0], "HenchmanDeductWages") == 0 && std::strcmp(g_spawned[3], "CheckForHenchmanFiredOverride") == 0);
-    for (int i = 0; i < g_ns; ++i) { g_funcs[i]->SuspendableProcess(); delete g_funcs[i]; }
-    CHECK(g_ran == 15);
-    if (g_fail) { std::printf("00e5d4f0_TEST FAIL\n"); return 1; }
-    std::printf("00e5d4f0_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never;
+    g_slots[64] = (void*)PostAddScriptedEntities;
+    int lines = 0; while (g_expected[lines]) ++lines;
+    Reset(); g_script->Run(); int frames = g_frame;                      // to the end: exactly the expected calls
+    CHECK(g_lines == lines && g_strings == g_held && g_things == 0);
+    for (int n = 0; n < g_lines; ++n) if (n >= lines || std::strcmp(g_log[n], g_expected[n])) { ++g_failed; std::printf("LOG %s\n", g_log[n]); }
+    for (int stop = 1; stop <= frames; ++stop) {                        // stopped in a frame: the calls up to it, nothing left behind
+        Reset(); g_stopAt = stop; g_script->Run(); int seen = 0;
+        for (int k = 0; k < g_lines && k < lines; ++k) { CHECK(!std::strcmp(g_log[k], g_expected[k])); if (!std::strcmp(g_log[k], "frame")) ++seen; }
+        CHECK(g_frame == stop && seen == stop && g_strings == g_held && g_things == 0);
+    }
+    std::printf(g_failed ? "00e5d4f0_TEST FAIL\n" : "00e5d4f0_TEST PASS\n");
+    return g_failed;
 }
