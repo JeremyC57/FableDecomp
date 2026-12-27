@@ -4397,7 +4397,7 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??1CBaseObjectDtor@@UAE@XZ	0099a430	00ce15e0
 ??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00ce15e0
 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80
-??_7CScriptThingInline@@6B@	01238c8c	00efeb60
+??_7CScriptThingInline@@6B@	01238c8c	00d907b0
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
 ?GlobalConsolePlayCutscene@@3_NA	0143e8fc	00f01480
 __imp__waveOutOpen@24	014404b8	00c5d7f0

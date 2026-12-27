@@ -1,0 +1,2 @@
+00e0f4e0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00e386e0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
