@@ -1,0 +1,42 @@
+diff --git a/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp b/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp
+index b279b87..df4b454 100644
+--- a/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp
++++ b/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp
+@@ -13,7 +13,6 @@
+ #pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
+ #pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
+ #pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
+-#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
+ #pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
+ #pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_Unexpected")
+ #pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_Unexpected")
+@@ -27,7 +26,6 @@
+ #pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
+ #pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
+ #pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
+-#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
+ #pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
+ #pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
+ #pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
+@@ -47,6 +45,11 @@
+ #pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
+ 
+ extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++// The C library has these functions too, and its own definition wins over an alternate name, so the test defines them. malloc is watched from the
++// first line of main on; before that the start of the program uses it.
++static bool g_watch;
++extern "C" void* __cdecl malloc(size_t size) { if (g_watch) Unexpected(); return std::calloc(1, size); }
++extern "C" long __cdecl _ftol2() { Unexpected(); return 0; }
+ struct Data { const char* Chars; long Length; };
+ struct Message { Data* Text; long Frames, Characters, Lines; };
+ // CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
+@@ -84,6 +87,9 @@ static bool Run(const char* chars, bool expected)
+ 
+ int main()
+ {
++    static char output[1024];
++    std::setvbuf(stdout, output, _IOFBF, sizeof output);   // so that printf needs no malloc
++    g_watch = true;
+     static const struct { const char* Text; bool HardCoded; } cases[] = { { "(HC)Press a button", true }, { "(HC)", true }, { "(HC", false }, { " (HC)", false }, { "(hc)", false }, { "Hello", false }, { "", false }, { 0, false } };
+     for (int i = 0; i < 8; ++i) if (!Run(cases[i].Text, cases[i].HardCoded)) { std::printf("004381b0_TEST FAIL case %d\n", i); return 1; }
+     std::printf("004381b0_TEST PASS\n");

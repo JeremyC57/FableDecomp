@@ -1,0 +1,1184 @@
+diff --git a/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp b/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
+index 1b98e51..5660f60 100644
+--- a/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
++++ b/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXPAVCDegradableInfo@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEXPAVCDegradableInfo@@IABV3@@Z
+ #define FABLE_RETAIL_GROUP_REMAP_PASS29
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_VECTOR
+diff --git a/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp b/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp
+index 1a1e032..70960f6 100644
+--- a/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp
++++ b/rebuild/src/compiled/00/75/stdvectorC3DVector_Mfillinsert_0075bb00.cpp
+@@ -1,11 +1,11 @@
+ // std::vector<C3DVector>::_M_fill_insert(position, n, x) -- STLport fill insert: n copies of x go in at position, inside the spare room or through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXPAVC3DVector@@IABV3@@Z
+ // Flags: /O2 /Oy /W3 /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0075BB00, 311 bytes, thiscall, `ret 0Ch`.
+-// Identity: STLport 4.6 stl/_vector.c, a protected member. Called by the vector's resize 0x0075C040.
++// Identity: STLport 4.6 stl/_vector.c; the member is public (stl/_vector.h line 370). Called by the vector's resize 0x0075C040.
+ // Callees: __uninitialized_copy 0x0066DDF0, __copy_backward 0x0075B5B0, fill 0x0075B430 and uninitialized_fill_n 0x0075B470, all
+ //   __fastcall (the unit is /Gr); _M_insert_overflow 0x0066E370.
+-// Text: the shared STLport header. FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE gives the member its protected access.
++// Text: the shared STLport header.
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+diff --git a/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp b/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp
+index 7fc6ed0..55faa48 100644
+--- a/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp
++++ b/rebuild/src/compiled/00/75/stdvector_resize_0075c040.cpp
+@@ -18,7 +18,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ #include "engine/C3DVector.h"
+diff --git a/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp b/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
+index 15256ed..626ae07 100644
+--- a/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
++++ b/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z
+ // Flags: /Gr
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+diff --git a/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp b/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
+index b88c404..ec164d0 100644
+--- a/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
++++ b/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
+@@ -35,7 +35,6 @@ public:
+             insert(end(), __new_size - size(), __x);
+     }
+     void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-protected:
+     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x007B4E00
+ };
+ }
+diff --git a/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp b/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp
+index ed7cd5f..5a5333e 100644
+--- a/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp
++++ b/rebuild/src/compiled/00/7b/STLport_Mfillinsert_007b9b40.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z
+ // Flags: /Gr
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+diff --git a/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp b/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp
+index f4a85f8..191573d 100644
+--- a/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp
++++ b/rebuild/src/compiled/00/81/stdvector_resize_0081d9f0.cpp
+@@ -17,7 +17,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ class CDefString {public:long TablePos;};
+diff --git a/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp b/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
+index f42bfcc..7f571f0 100644
+--- a/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
++++ b/rebuild/src/compiled/00/9d/std_vectorinsertrange12byte_009d3a20.cpp
+@@ -1,9 +1,9 @@
+ // std::vector<CBankFile::CRuntimeData>::_M_fill_insert(CRuntimeData* position, unsigned int n, const CRuntimeData& x) -- STLport 4.6: insert n copies of x at position, preserving the old tail (through _M_insert_overflow when the capacity is short)
+ // Flags: /O2 /Oy /W3
+-// Leaf: ?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009D3A20, thiscall, `ret 0Ch`; its only call site is 0x009D405D in
+ //   vector<CBankFile::CRuntimeData>::resize 0x009D4010 (proven, bound; reached from CBankFile::AllocateBuffers 0x009CEAE0 /
+-//   AddEntryMultipleFiles 0x009CE5E0), which binds the protected IAEX spelling (its landed model declares _M_fill_insert protected).
++//   AddEntryMultipleFiles 0x009CE5E0). The member is public in STLport 4.6 (stl/_vector.h line 370).
+ // Identity: STLport 4.6 stl/_vector.c vector<T>::_M_fill_insert (descriptive-by-library: retail is STLport, both PDBs are Dinkumware
+ //   builds). The element is CBankFile::CRuntimeData (12 bytes, Ego_r.pdb; a class: FableWin ??0CRuntimeData@CBankFile@@QAE@XZ), the
+ //   same instance as its siblings _M_insert_overflow 0x009D3580 and __uninitialized_copy 0x009D23F0 (both already on CRuntimeData).
+@@ -11,8 +11,8 @@
+ //   replaced by stlport/fable_containers.h's vector body over engine/CBankFile.h's CRuntimeData, with the opt-in set of the landed
+ //   sibling 0x00AD85D0 (same five out-of-line __fastcall helpers: __uninitialized_copy 0x009D23F0 `ret 8`, __copy_backward 0x009D1D40
+ //   `ret 0Ch`, fill 0x009D1BB0 `ret 4`, uninitialized_fill_n 0x009D2450 `ret 4`; _M_insert_overflow 0x009D3580 declaration-only) plus
+-//   FABLE_RETAIL_GROUP_REMAP_PASS29 for the protected _M_fill_insert access 0x009D4010 binds (in this header-only use it changes nothing
+-//   else: the two inline uninitialized_fill_n forms it also touches are not the ones the NOINLINE opt-in selects).
++//   FABLE_RETAIL_GROUP_REMAP_PASS29 (in this header-only use it changes nothing: the two inline uninitialized_fill_n forms it touches are not
++//   the ones the NOINLINE opt-in selects).
+ #include "rebuild_abi.h"
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+diff --git a/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp b/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
+index 4740946..3ec270f 100644
+--- a/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
++++ b/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
+@@ -70,7 +70,6 @@ public:
+         else
+             insert(end(), __new_size - size(), __x);
+     }
+-protected:
+     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x009D3A20
+ };
+ }   // namespace std
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+index 7d59dd0..7c71e7d 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+@@ -4,6 +4,12 @@
+ // Inline-budget: /d2inlT106 (smallest N that matches; measured window /d2inlT106..110 on this source: T105 and below change the expand/call set (4170 bytes at T102..105, 5764 at T101), T111 4296 bytes, no flag 5700) -- inline-decision residue carried from the earlier lanes
+ // FITTED (grading only): `if (count)` guard round the vertex-list loop (device a, redundant-but-real guard; zero bytes: the loop's own count test absorbs it). It re-keys a c2 record-count tie: without it the material-loop store 0x00A91BF9 comes out [esi+ecx+1Ch] (SIB base/index swapped, the only differing instruction); any code-free extra IL before the loop flips it (measured: a dead self-assignment of TriangleCount anywhere before the loop does the same; dead asserts / unused locals do not). `unsigned long staticBytes` named + unnamed size sum written twice (guard / AllocateResource argument); `if (IsValidSize) {..material loop} else return false;` block end (EVIDENCED by the packer probe: group/cloth function scope); vector<C3DVector>::resize explicit specialization with the landed body as inline __declspec(noinline) (EVIDENCED: frame slot of the default-argument temporary)
+ // Leaf: ?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z
++// The next five switches are STLport's calls of the /Gr build: with them the copy of vector<C3DVector>::_M_fill_insert equals its home 0x0075BB00.
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_DECL_ONLY
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DClothPrimitive 0x00A93A60, C3DGroup2 0x00A982D0): only declared here
+ #define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
+ #define FABLE_RETAIL_CDEVICEINDEPENDENT_ADDTRIANGLELIST_PRIVATE   // NF314: N3DPrimitive::CDeviceIndependent::AddTriangleList is private in Ego_r / FableWin (friend C3DPrimitive2)
+@@ -32,6 +38,7 @@
+ #define FABLE_RETAIL_C3DGROUP2
+ #define FABLE_RETAIL_CVERTEXBUFFERWIN32
+ #define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_VECTOR_RESIZE_OUTOFLINE   // resize(n, x) is a call; its copy equals the home 0x0075C040
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_ZXY
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+ #define FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR
+@@ -65,13 +72,11 @@ namespace std {
+ template<> CIVCountedPointer<N3DPrimitive::CTriangleList>* __fastcall
+ __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>* first, CIVCountedPointer<N3DPrimitive::CTriangleList>* last,
+        CIVCountedPointer<N3DPrimitive::CTriangleList>* result, const random_access_iterator_tag&, int*);   // 0x00A964C0
++template<> void vector<C3DVertex2>::_M_fill_insert(C3DVertex2*, size_type, const C3DVertex2&);   // 0x00A97040
+ }
+ 
+ template<class T> void FABLE_FASTCALL GFExplicitNew(T* objects, unsigned long count);   // 0x00A94150 / 0x00A96270
+ 
+-template<> inline __declspec(noinline) void std::vector<C3DVector>::resize(std::vector<C3DVector>::size_type n, const C3DVector& x)
+-{if(n<size())erase(begin()+n,end());else _M_fill_insert(end(),n-size(),x);}   // 0x0075C040 (landed text; out of line)
+-
+ namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* DataMemoryPool; }   // 0x013D2D6C: Ego_r.pdb / FableWin.pdb / Ego_d ?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
+ extern bool GLoadMirroredTextureHighlights;                  // 0x013D2D74 (descriptive)
+ 
+diff --git a/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp b/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
+index 41adf7c..6acea3a 100644
+--- a/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
++++ b/rebuild/src/compiled/00/a9/std_vectorInsertRange_00a97f70.cpp
+@@ -1,12 +1,12 @@
+ // std::vector<CCountedPointer<C3DGroup2> >::_M_fill_insert(iterator pos, size_type n, const value_type& x) -- STLport insert of n copies of x at pos: in place through __uninitialized_copy / __copy_backward / fill / __uninitialized_fill_n when capacity allows, else _M_insert_overflow
+ // Flags: /O2 /Oy /W3
+-// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A97F70, oracle length 300 bytes, thiscall, `ret 0Ch`.
+ // Identity: STLport 4.6 stl/_vector.c _M_fill_insert for CCountedPointer<C3DGroup2> (N3DPrimitive::CDeviceIndependent::Groups' element,
+ //   Ego_r.pdb). Callers N3DPrimitive::CDeviceIndependent::RemapBoneIndices 0x00A90D60 (emits the same pick-any COMDAT) and
+-//   vector::resize 0x00A985A0 (calls it) bind the protected (IAE) spelling, the access Ego_r / FableWin give _M_fill_insert.
++//   vector::resize 0x00A985A0 (calls it) call it. The member is public in STLport 4.6 (stl/_vector.h line 370).
+ // Port (B_FILLINSERT_1): the row-local N00a97f70 vector / counted-pointer model is gone; engine/CCountedPointer.h + stlport/fable_containers.h
+-//   under the caller 0x00A90D60's STLport opt-ins (GROUP_REMAP_PASS29: protected _M_fill_insert and the __fastcall uninitialized
++//   under the caller 0x00A90D60's STLport opt-ins (GROUP_REMAP_PASS29: the __fastcall uninitialized
+ //   helpers; the fastcall copy_backward / fill / destroy_aux opt-ins), one explicit instantiation (pick-any; every COMDAT it shares
+ //   with 0x00A90D60 comdat_cmp IDENTICAL).
+ #define FABLE_RETAIL_GROUP_REMAP_PASS29
+diff --git a/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp b/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
+index e60a13f..609fe85 100644
+--- a/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
++++ b/rebuild/src/compiled/00/a9/stdvector_resize_00a985a0.cpp
+@@ -2,8 +2,7 @@
+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VC3DGroup2@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Port (B_FILLINSERT_1): the row-local namespace std vector / _Vector_base / allocator model is gone; stlport/fable_containers.h under
+-//   the opt-ins of the other _M_fill_insert caller 0x00A90D60 (GROUP_REMAP_PASS29 gives _M_fill_insert its Ego_r / FableWin protected
+-//   access, so this row now binds ?_M_fill_insert@...IAEX... = 0x00A97F70 instead of the public QAEX stand-in spelling), with
++//   the opt-ins of the other _M_fill_insert caller 0x00A90D60 and calls the public _M_fill_insert 0x00A97F70 (STLport 4.6 stl/_vector.h line 370), with
+ //   FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY (the existing declaration-only opt-in: retail calls it out of line). __copy and
+ //   __destroy_aux now come from the header bodies as pick-any COMDATs, comdat_cmp IDENTICAL to 0x00A90D60's copies.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A985A0, 88 bytes (+ int3 padding to 96), thiscall, `ret 8`.
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
+index 7f6035b..8b3457a 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
+@@ -9,7 +9,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+-#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // _M_fill_insert protected, 0x0075BB00
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
+ #define FABLE_RETAIL_GFUNPACKFLOAT_GROUP_PRODUCT
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
+index 4c99d90..8ea4f66 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_DatabaseSerialise_00b21e90.cpp
+@@ -43,6 +43,7 @@ class CPersistContext { public:
+ };
+ 
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, x) is only declared: the call goes to its home 0x0075C040
+ #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+ #define FABLE_RETAIL_STLP_VECTOR
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp
+index 0863abc..c5c6f29 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp
+@@ -19,7 +19,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+-#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // _M_fill_insert protected, 0x0075BB00
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #include "fable_compiler.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+diff --git a/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp b/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp
+index 11e430c..9934836 100644
+--- a/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp
++++ b/rebuild/src/compiled/00/b8/stdvector_resize_00b83fc0.cpp
+@@ -23,7 +23,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ typedef CCountedPointer<CParticleSimulation> Element;
+diff --git a/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp b/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
+index 2fc3c7c..0adb7bb 100644
+--- a/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
++++ b/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
+@@ -23,7 +23,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ typedef CCountedPointer<CEngineSceneGrid> Element;
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
+index 7b38875..7064a9a 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
+@@ -1,111 +1,35 @@
+ // CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive&, unsigned long) -- copy the weapon-trail primitive state and rebuild the two vertex tracks and creation-time array
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Native identity: RTTI vtable 0x012A6B24 slot 5 points here; retail class construction/destruction at 00BCD600/00BCDE40 confirms a 0x48 CEngineInternalPrimitiveBase prefix, 12-byte vector headers at +0x5c/+0x68, and the 0x7c native extent. The generated internal-trail donor layout incorrectly expands CArray fields to 16 bytes; this view follows retail accesses and the destructor.
+-// Input view: the function's CEnginePrimitive reference has a weapon-trail extension. Its one-word list head and following members match retail reads (+0x0c..+0x2c); CWeaponTrailEntry Top/Bottom/CreationTime and list-node value offset +8 match Ego_r.pdb. No weapon-trail input header exists.
+-// The base header's __vftable member is the real stored engine vptr. This update entry is modeled as a nonvirtual body method so no incomplete/synthetic vtable is emitted.
+-// Callees: vector<CNativeVector12<C3DVector>>::resize (12-byte element helper, retail 00BCDE70), vector<C3DVector>::resize (0075C040), vector<float>::resize (00B442770), CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults (00B8FD40).
+-
+-// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CEngineInternalPrimitiveBase (its engine header under the landed define
+-// block: the opt-in defines below, copied from the landed includer 00/b3/CEngineInternalPrimitiveBase_SetPosition_00b3aa50.cpp), replacing this row's stand-in `CEngineInternalPrimitiveBase`; CEngineInternalPrimitiveWeaponTrail stays the row's local
+-// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCD660, slot 5 of the RTTI vtable 0x012A6B24.
++// Callees: std::vector<CArray<C3DVector> >::resize 0x00BCDE70, std::vector<C3DVector>::resize 0x0075C040, std::vector<float>::resize 0x00442770,
++//   CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults 0x00B8FD40.
++// Shape: the /Gr object with STLport's bodies in sight. The temporaries of the resize calls have no destructor call left (0x00BCD6CF..0x00BCD707),
++//   because the compiler sees that resize keeps no reference. The helpers it writes beside Update are the functions 0x00BCD850..0x00BCDE70, 0x0066E370,
++//   0x0075BB00 and 0x00441020 byte for byte.
++// Flags: /O2 /Oy /W3 /Gr
++// Pick-any: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z (home 0x006F0810, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++// Pick-any: ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z (home 0x0075B8D0, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#include "engine/CEngineInternalPrimitiveBase.h"
+-
+-#include "engine/C3DVector.h"
+-
+-struct CWeaponTrailEntry {
+-    C3DVector Top;
+-    C3DVector Bottom;
+-    float CreationTime;
+-};
+-
+-struct CWeaponTrailListNode {
+-    CWeaponTrailListNode* Next;
+-    CWeaponTrailListNode* Previous;
+-    CWeaponTrailEntry Entry;
+-};
+-
+-struct CWeaponTrailListHead {
+-    CWeaponTrailListNode* Head;
+-};
+-
+-class CEnginePrimitive { public:
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    unsigned long ThemeChannelDesc;
+-};
+-
+-struct CEnginePrimitiveWeaponTrailUpdateView : CEnginePrimitive {
+-    CWeaponTrailListHead Trail;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned long TrailType;
+-    float SkipPoints;
+-    float FadeDistance;
+-    unsigned char Alpha;
+-    unsigned char _pad_0x25[3];
+-    float CurrentTime;
+-    float FallOffTime;
+-};
+-
+-template <class T>
+-struct CNativeVector12 {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-
+-    CNativeVector12() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    void resize(unsigned long newSize, const T& initialValue = T());
+-    T& operator[](unsigned long index) { return _M_start[index]; }
+-};
+-
+-class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase { public:
+-    unsigned long TrailType;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned char Alpha;
+-    float SkipPoints;
+-    CNativeVector12<CNativeVector12<C3DVector> > Trail;
+-    CNativeVector12<float> TrailElementCreationTime;
+-    float CurrentTime;
+-    float FallOffTime;
+-
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
+-    void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
+-};
+-
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CWeaponTrailEntry) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CWeaponTrailListNode, Entry) == 0x08);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Trail) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicIndex) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicFrame) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, TrailType) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, SkipPoints) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FadeDistance) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Alpha) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, CurrentTime) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FallOffTime) == 0x2c);
+-FABLE_STATIC_ASSERT(sizeof(CNativeVector12<C3DVector>) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailType) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicIndex) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicFrame) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Alpha) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, SkipPoints) == 0x58);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Trail) == 0x5c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailElementCreationTime) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, CurrentTime) == 0x74);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, FallOffTime) == 0x78);
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7c);
+-#endif
+-
+-void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags)
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#include "engine/CEngineInternalPrimitiveWeaponTrail.h"
++
++namespace std {
++template<> void vector<float>::resize(size_type n, const float& x);   // 0x00442770, the function for unsigned int, which Fable.exe calls here
++template<> void FABLE_FASTCALL fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x);   // 0x00BCD8F0
++}
++
++void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long flags)
+ {
+-    const CEnginePrimitiveWeaponTrailUpdateView& source =
+-        (const CEnginePrimitiveWeaponTrailUpdateView&)primitive;
+-    EnginePrimitiveFlags = primitiveFlags;
++    const CEnginePrimitiveWeaponTrail& source = (const CEnginePrimitiveWeaponTrail&)primitive;
++    EnginePrimitiveFlags = flags;
+     TrailType = source.TrailType;
+     GraphicIndex = source.GraphicIndex;
+     GraphicFrame = source.GraphicFrame;
+@@ -114,27 +38,18 @@ void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primiti
+     CurrentTime = source.CurrentTime;
+     FallOffTime = source.FallOffTime;
+ 
+-    unsigned long count = 0;
+-    const CWeaponTrailListNode* node;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next)
+-        ++count;
+-
+-    CNativeVector12<C3DVector> emptyTrack;
+-    Trail.resize(2, emptyTrack);
++    unsigned long count = source.Trail.size();
++    Trail.resize(2);
+     Trail[0].resize(count);
+     Trail[1].resize(count);
+-    TrailElementCreationTime.resize(count, 0.0f);
++    TrailElementCreationTime.resize(count);
+ 
+     unsigned long index = 0;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next, ++index) {
+-        Trail[0][index] = node->Entry.Top;
+-        Trail[1][index] = node->Entry.Bottom;
+-        TrailElementCreationTime[index] = node->Entry.CreationTime;
++    for (std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::const_iterator it = source.Trail.begin(); it != source.Trail.end(); ++it, ++index) {
++        Trail[0][index] = it->Top;
++        Trail[1][index] = it->Bottom;
++        TrailElementCreationTime[index] = it->CreationTime;
+     }
+ 
+-    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeDistance);
+-}
+\ No newline at end of file
++    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeStart);
++}
+diff --git a/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp b/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
+index 6a71021..d3c6e58 100644
+--- a/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
++++ b/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
+@@ -1,73 +1,23 @@
+-// std::vector<CArray<C3DVector>>::resize(size_type new_size) -- STLport one-argument resize: resize(new_size, CArray<C3DVector>()) through the out-of-line two-argument resize; the zero default value needs no destruction
++// std::vector<CArray<C3DVector> >::resize(size_type n) -- STLport one-argument resize: resize(n, CArray<C3DVector>()) through the two-argument resize 0x00BCDE70
+ // Leaf: ?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BCDEE0, 36 bytes, thiscall, `ret 4`.
+-// Identity (proven): FableWin.pdb ?resize@?$vector@V?$CArray@VC3DVector@@@@...@QAEXI@Z; the landed vector<CArray<C3DVector> >::resize(n, x) 0x00BCDE70 lists this one-argument resize 0x00BCDEE0 among its callers.
+-// Callees: vector<CArray<C3DVector>>::resize(size_type, const value_type&) 0x00BCDE70 (thiscall, `ret 8`).
+-// Shape (family K030, representative 0x0086DE40): STLport 4.6 `void resize(size_type __new_size) { resize(__new_size,
+-//   _Tp()); }` -- the default value is three zero words in the frame (a value-initialised pair / an empty CArray), whose
+-//   inline destructor folds to nothing because its storage pointers are known null -- VC7.1 knows that only because the two-argument resize has a same-TU body that never writes through the value reference (the retail TU holds the real one; declaration-only, the temporary's destroy loop and free stay).
+-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
++// Name: stands in all three PDBs; the landed 0x00BCDE70 lists this one-argument resize among its callers.
++// Shape: the default value is three zero words in the frame. Its destructor is gone, because the compiler sees the bodies below resize(n, x) and that none of
++//   them writes to the value. The helpers this file writes beside it are the functions 0x00BCD850..0x00BCDE70.
++// Pick-any: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z (home 0x006F0810, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++// Pick-any: ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z (home 0x0075B8D0, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
++#include "engine/CArray.h"
+ 
+ namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                           // +0x00
+-    _T2 second;                                          // +0x04
+-    pair() : first(_T1()), second(_T2()) { }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { for (; __first != __last; ++__first) _Destroy(__first); }
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-    typedef _Tp* iterator;
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+-    iterator erase(iterator __first, iterator __last);
+-    static unsigned long _M_fill_value_words;               // stand-in sink (see below)
+-    void resize(unsigned int __new_size, const _Tp& __x);   // 0x00BCDE70 for this element
+-    void resize(unsigned int __new_size) { resize(__new_size, _Tp()); }
+-};
++template<> void FABLE_FASTCALL fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x);   // 0x00BCD8F0
+ }
+-// 0x%(R2)s resize(n, x) (out of line in retail): a same-TU noinline stand-in (not graded) that, like the retail body,
+-// reads the value but never writes through the reference (the real one fill-inserts copies of it).
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::resize(unsigned int __new_size, const _Tp& __x)
+-{
+-    if (__new_size < size())
+-        erase(begin() + __new_size, end());
+-    else
+-        _M_fill_value_words = *(const unsigned long*)&__x;
+-}
+-#pragma auto_inline(on)
+-template <class T> class CArray : public std::vector<T> {   // Fable's CArray<T>: an STLport vector<T>, 12 bytes in retail
+-};
+-typedef CArray<C3DVector> TElem;
+-template void std::vector<TElem>::resize(unsigned int);
+\ No newline at end of file
++template void std::vector<CArray<C3DVector> >::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp b/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
+index 0b87aa9..b249dc7 100644
+--- a/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
+@@ -1,5 +1,5 @@
+ // 00f281e0 std::vector<CArenaWaveDef>::_M_fill_insert
+-// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z
+ // Flags: /Og- /d2vol4
+ // Inline-budget: the two placement copies at 00f2828c and 00f28337 call the element copy constructor directly.
+ #define FABLE_RETAIL_ARENA_FILL_UNINITIALIZED_COPY_PASS29
+diff --git a/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp b/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp
+index fee013e..784f49b 100644
+--- a/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp
++++ b/rebuild/tests/00/75/stdvectorC3DVector_Mfillinsert_0075bb00_test.cpp
+@@ -15,7 +15,6 @@ public:
+     _Tp* _M_start;
+     _Tp* _M_finish;
+     _Tp* _M_end_of_storage;
+-protected:
+     void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
+ };
+ }
+diff --git a/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp b/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp
+index 4efbd1c..c004a72 100644
+--- a/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp
++++ b/rebuild/tests/00/75/stdvector_resize_0075c040_test.cpp
+@@ -19,7 +19,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ class C3DVector {public:float X,Y,Z;};
+diff --git a/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp b/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp
+index 06186b9..5caa1ce 100644
+--- a/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp
++++ b/rebuild/tests/00/81/stdvector_resize_0081d9f0_test.cpp
+@@ -19,7 +19,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){_M_finish=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ class CDefString {public:long TablePos;};
+diff --git a/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp b/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp
+index fe0ecbd..116f0c0 100644
+--- a/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp
++++ b/rebuild/tests/00/b8/stdvector_resize_00b83fc0_test.cpp
+@@ -24,7 +24,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ typedef CCountedPointer<CParticleSimulation> Element;
+diff --git a/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp b/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp
+index 7104eaf..47ec4f7 100644
+--- a/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp
++++ b/rebuild/tests/00/b9/stdvector_resize_00b98170_test.cpp
+@@ -24,7 +24,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+     FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+-protected:void _M_fill_insert(T*,unsigned int,const T&);
++void _M_fill_insert(T*,unsigned int,const T&);
+ };
+ }
+ typedef CCountedPointer<CEngineSceneGrid> Element;
+diff --git a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
+index 6875d12..c713e9d 100644
+--- a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
++++ b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
+@@ -1,415 +1,79 @@
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-#include <new>
++// Behaviour test for 0x00BCD660, CEngineInternalPrimitiveWeaponTrail::Update(primitive, flags). It links the row's object.
++// The values of the primitive are taken over, and its list of trail entries is laid out in two rows of points and one of times, whatever was there before.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __cdecl
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-// CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive&, unsigned long) -- copy the weapon-trail primitive state and rebuild the two vertex tracks and creation-time array
+-// Native identity: RTTI vtable 0x012A6B24 slot 5 points here; retail class construction/destruction at 00BCD600/00BCDE40 confirms a 0x48 CEngineInternalPrimitiveBase prefix, 12-byte vector headers at +0x5c/+0x68, and the 0x7c native extent. The generated internal-trail donor layout incorrectly expands CArray fields to 16 bytes; this view follows retail accesses and the destructor.
+-// Input view: the function's CEnginePrimitive reference has a weapon-trail extension. Its one-word list head and following members match retail reads (+0x0c..+0x2c); CWeaponTrailEntry Top/Bottom/CreationTime and list-node value offset +8 match Ego_r.pdb. No weapon-trail input header exists.
+-// The base header's __vftable member is the real stored engine vptr. This update entry is modeled as a nonvirtual body method so no incomplete/synthetic vtable is emitted.
+-// Callees: vector<CNativeVector12<C3DVector>>::resize (12-byte element helper, retail 00BCDE70), vector<C3DVector>::resize (0075C040), vector<float>::resize (00B442770), CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults (00B8FD40).
+-
+-#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CEngineInternalPrimitiveBase = 0x48.
+-// Retail evidence: 1 trusted landed function(s); reconciliation 2 conflict(s) in 1 file(s) vs 0 agreeing; PINNED by 3 retyped file(s) despite conflicts.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-#pragma once
+-
+-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
+-// under VC7.1; modern-only language/library features belong outside Tier 0.
+-#if defined(_MSC_VER)
+-#  define FABLE_CDECL __cdecl
+-#  define FABLE_STDCALL __stdcall
+-#  define FABLE_FASTCALL __fastcall
+-#  define FABLE_THISCALL __fastcall
+-#else
+-#  define FABLE_CDECL
+-#  define FABLE_STDCALL
+-#  define FABLE_FASTCALL
+-#  define FABLE_THISCALL
+-#endif
+-
+-typedef signed char fable_i8;
+-typedef unsigned char fable_u8;
+-typedef signed short fable_i16;
+-typedef unsigned short fable_u16;
+-typedef signed int fable_i32;
+-typedef unsigned int fable_u32;
+-
+-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
+-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
+-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
+-#ifdef _MSC_VER
+-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
+-#endif
+-
+-#define FABLE_JOIN_INNER(a, b) a##b
+-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
+-#ifndef _MSC_VER
+-#define FABLE_STATIC_ASSERT(expression)
+-#else
+-#define FABLE_STATIC_ASSERT(expression) \
+-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
+-#endif
+-
+-
+-class CEngineSceneGridCell;
+-
+-#pragma pack(push, 1)
+-class CEngineInternalPrimitiveBase { public:
+-    void*                         __vftable;                 // +0x00 vptr, or first dword of a flattened base subobject
+-    unsigned char                 _pad_0x04[0x4];            // +0x04
+-    unsigned char                 _pad_0x08[0x4];            // +0x08
+-    unsigned long                 EnginePrimitiveFlags;      // +0x0c
+-    float                         AlphaMipBias;              // +0x10
+-    float                         FadeDistance_FadeBeginDistance; // +0x14 CEngineFadeDistance::FadeBeginDistance
+-    float                         FadeDistance_MaxDrawDistance; // +0x18 CEngineFadeDistance::MaxDrawDistance
+-    unsigned long                 OcclusionLayerBitMask;     // +0x1c
+-    CEngineSceneGridCell*         GridCell;                  // +0x20
+-    signed char                   GridPos_Level;             // +0x24 CEngineSceneGridPos::Level
+-    unsigned char                 GridPos_X;                 // +0x25 CEngineSceneGridPos::X
+-    unsigned char                 GridPos_Y;                 // +0x26 CEngineSceneGridPos::Y
+-    unsigned char                 Alpha;                     // +0x27
+-    unsigned char                 AlphaRef;                  // +0x28
+-    unsigned char                 PreloadStat;               // +0x29
+-    unsigned char                 _pad_0x2a[0x2];            // +0x2a
+-    unsigned char                 InterpolationSet[0x4];     // +0x2c EEngineInterpolationSet
+-    unsigned long                 RenderLayerMask;           // +0x30
+-    unsigned char                 PostRenderEnable[0x2];     // +0x34 bitfield group: uchar:1
+-    unsigned short                LastFrameRendered;         // +0x36
+-    CEngineInternalPrimitiveBase* NextPrimitive;             // +0x38
+-    void*                         RefPrimitive;              // +0x3c CEngineInternalPrimitiveBase * *
+-    CEngineInternalPrimitiveBase* NextLayerMask;             // +0x40
+-    void*                         RefLayerMask;              // +0x44 CEngineInternalPrimitiveBase * *
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveBase) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, EnginePrimitiveFlags) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, AlphaMipBias) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, FadeDistance_FadeBeginDistance) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, FadeDistance_MaxDrawDistance) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, OcclusionLayerBitMask) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridCell) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_Level) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_X) == 0x25);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_Y) == 0x26);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, Alpha) == 0x27);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, AlphaRef) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, PreloadStat) == 0x29);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, InterpolationSet) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RenderLayerMask) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, PostRenderEnable) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, LastFrameRendered) == 0x36);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, NextPrimitive) == 0x38);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RefPrimitive) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, NextLayerMask) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RefLayerMask) == 0x44);
+-
+-#endif // FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-
+-
+-class C3DVector { public:
+-    float X;
+-    float Y;
+-    float Z;
+-    C3DVector() { }
+-};
+-
+-struct CWeaponTrailEntry {
+-    C3DVector Top;
+-    C3DVector Bottom;
+-    float CreationTime;
+-};
+-
+-struct CWeaponTrailListNode {
+-    CWeaponTrailListNode* Next;
+-    CWeaponTrailListNode* Previous;
+-    CWeaponTrailEntry Entry;
+-};
+-
+-struct CWeaponTrailListHead {
+-    CWeaponTrailListNode* Head;
+-};
+-
+-class CEnginePrimitive { public:
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    unsigned long ThemeChannelDesc;
+-};
+-
+-struct CEnginePrimitiveWeaponTrailUpdateView : CEnginePrimitive {
+-    CWeaponTrailListHead Trail;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned long TrailType;
+-    float SkipPoints;
+-    float FadeDistance;
+-    unsigned char Alpha;
+-    unsigned char _pad_0x25[3];
+-    float CurrentTime;
+-    float FallOffTime;
+-};
+-
+-template <class T>
+-struct CNativeVector12 {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-
+-    CNativeVector12() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    void resize(unsigned long newSize, const T& initialValue = T());
+-    T& operator[](unsigned long index) { return _M_start[index]; }
+-};
+ 
+-class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase { public:
+-    unsigned long TrailType;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned char Alpha;
+-    float SkipPoints;
+-    CNativeVector12<CNativeVector12<C3DVector> > Trail;
+-    CNativeVector12<float> TrailElementCreationTime;
+-    float CurrentTime;
+-    float FallOffTime;
+-
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
+-    void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
++#pragma comment(linker, "/alternatename:@UpdateTrail@16=?Update@CEngineInternalPrimitiveWeaponTrail@@UAEXABVCEnginePrimitive@@K@Z")
++#pragma comment(linker, "/alternatename:?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z=@SetFade@12")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@ResizeTimes@16")
++#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Point { float X, Y, Z; };
++struct Node { Node *Next, *Previous; Point Top, Bottom; float Time; };
++struct Primitive { long Head[3]; Node* Trail; unsigned long GraphicIndex, GraphicFrame, TrailType; float SkipPoints, FadeStart; unsigned char Alpha; float CurrentTime, FallOffTime; };
++struct Points { Point *First, *Last, *End; };
++struct Internal {
++    long Before[3]; unsigned long Flags; long Base[14];
++    unsigned long TrailType, GraphicIndex, GraphicFrame; unsigned char Alpha; float SkipPoints;
++    struct { Points *First, *Last, *End; } Trail; struct { float *First, *Last, *End; } Times;
++    float CurrentTime, FallOffTime;
+ };
++extern "C" void __fastcall UpdateTrail(Internal* internal, int, const Primitive* primitive, unsigned long flags);
+ 
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CWeaponTrailEntry) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CWeaponTrailListNode, Entry) == 0x08);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Trail) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicIndex) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicFrame) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, TrailType) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, SkipPoints) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FadeDistance) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Alpha) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, CurrentTime) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FallOffTime) == 0x2c);
+-FABLE_STATIC_ASSERT(sizeof(CNativeVector12<C3DVector>) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailType) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicIndex) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicFrame) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Alpha) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, SkipPoints) == 0x58);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Trail) == 0x5c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailElementCreationTime) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, CurrentTime) == 0x74);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, FallOffTime) == 0x78);
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7c);
+-#endif
+-
+-void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags)
+-{
+-    const CEnginePrimitiveWeaponTrailUpdateView& source =
+-        (const CEnginePrimitiveWeaponTrailUpdateView&)primitive;
+-    EnginePrimitiveFlags = primitiveFlags;
+-    TrailType = source.TrailType;
+-    GraphicIndex = source.GraphicIndex;
+-    GraphicFrame = source.GraphicFrame;
+-    Alpha = source.Alpha;
+-    SkipPoints = source.SkipPoints;
+-    CurrentTime = source.CurrentTime;
+-    FallOffTime = source.FallOffTime;
+-
+-    unsigned long count = 0;
+-    const CWeaponTrailListNode* node;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next)
+-        ++count;
++static Internal* g_internal;
++static int g_fades, g_bad;
++extern "C" void __fastcall SetFade(Internal* internal, int, float distance) { if (internal != g_internal || distance != 12.5f) g_bad = 1; ++g_fades; }
+ 
+-    CNativeVector12<C3DVector> emptyTrack;
+-    Trail.resize(2, emptyTrack);
+-    Trail[0].resize(count);
+-    Trail[1].resize(count);
+-    TrailElementCreationTime.resize(count, 0.0f);
+-
+-    unsigned long index = 0;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next, ++index) {
+-        Trail[0][index] = node->Entry.Top;
+-        Trail[1][index] = node->Entry.Bottom;
+-        TrailElementCreationTime[index] = node->Entry.CreationTime;
+-    }
+-
+-    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeDistance);
+-}
+-
+-
+-#include <cstdio>
+-#include <cstdlib>
+-
+-// Fixture implementations for the retail vector resize callees; the production
+-// body above remains verbatim and is the implementation under test.
+-template <class T>
+-void CNativeVector12<T>::resize(unsigned long newSize, const T& initialValue)
+-{
+-    unsigned long oldSize = _M_start ? (unsigned long)(_M_finish - _M_start) : 0;
+-    unsigned long oldCapacity = _M_start ? (unsigned long)(_M_end_of_storage - _M_start) : 0;
+-    if (newSize <= oldSize) {
+-        _M_finish = _M_start ? _M_start + newSize : 0;
+-        return;
+-    }
+-    if (newSize <= oldCapacity) {
+-        for (unsigned long i = oldSize; i < newSize; ++i)
+-            _M_start[i] = initialValue;
+-        _M_finish = _M_start + newSize;
+-        return;
+-    }
+-    T* replacement = new T[newSize];
+-    for (unsigned long i = 0; i < oldSize; ++i)
+-        replacement[i] = _M_start[i];
+-    for (unsigned long i = oldSize; i < newSize; ++i)
+-        replacement[i] = initialValue;
+-    delete[] _M_start;
+-    _M_start = replacement;
+-    _M_finish = replacement + newSize;
+-    _M_end_of_storage = replacement + newSize;
+-}
+-
+-static unsigned long g_fadeCalls;
+-static float g_lastFadeDistance;
+-
+-void CEngineInternalPrimitiveWeaponTrail::SetFadeDistanceWithGamePrimitiveDefaults(float distance)
+-{
+-    ++g_fadeCalls;
+-    g_lastFadeDistance = distance;
+-    FadeDistance_FadeBeginDistance = distance;
+-    FadeDistance_MaxDrawDistance = distance + 1.0f;
+-}
+-
+-static unsigned long arraySize(const CNativeVector12<float>& values)
++// 0x00442770, the resize of a vector of 4-byte values
++struct Floats { float *First, *Last, *End; };
++extern "C" void __fastcall ResizeTimes(Floats* times, int, unsigned n, const float* x)
+ {
+-    return values._M_start ? (unsigned long)(values._M_finish - values._M_start) : 0;
++    if ((void*)times != &g_internal->Times || *x != 0.0f) g_bad = 1;
++    unsigned size = times->Last - times->First;
++    if (n > (unsigned)(times->End - times->First)) { times->First = (float*)std::realloc(times->First, n * sizeof(float)); times->End = times->First + n; }
++    while (size < n) times->First[size++] = *x;
++    times->Last = times->First + n;
+ }
+-
+-static void releaseVector(CNativeVector12<C3DVector>& values)
+-{
+-    delete[] values._M_start;
+-    values._M_start = 0;
+-    values._M_finish = 0;
+-    values._M_end_of_storage = 0;
++class C3DVector; template<class T> class CArray;
++namespace std {   // std::fill for the rows, 0x00BCD8F0: both rows are made behind the old end, so there is nothing to fill
++template<class I, class V> void __fastcall fill(I first, I last, const V& x);
++template<> void __fastcall fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>&) { if (first != last) g_bad = 1; }
+ }
+ 
+-static void releaseTrail(CNativeVector12<CNativeVector12<C3DVector> >& values)
++static bool Run(Internal* in, int n, unsigned long flags)
+ {
+-    if (values._M_start != 0) {
+-        for (unsigned long i = 0; i < (unsigned long)(values._M_finish - values._M_start); ++i)
+-            releaseVector(values._M_start[i]);
++    Node nodes[7], end; Primitive p;
++    std::memset(&p, 0xCD, sizeof p); std::memset(&end, 0xCD, sizeof end);
++    p.Trail = &end; p.GraphicIndex = 11; p.GraphicFrame = 12 + n; p.TrailType = 2; p.SkipPoints = 0.5f; p.FadeStart = 12.5f; p.Alpha = 200; p.CurrentTime = 3.5f; p.FallOffTime = 4.5f;
++    Node* last = &end;
++    for (int i = 0; i < n; ++i) {
++        Point top = { 1.0f + i, 2.0f + i, 3.0f + i }, bottom = { -1.0f - i, -2.0f - i, -3.0f - i };
++        nodes[i].Top = top; nodes[i].Bottom = bottom; nodes[i].Time = 10.0f * i; nodes[i].Previous = last; last->Next = &nodes[i]; last = &nodes[i];
+     }
+-    delete[] values._M_start;
+-    values._M_start = 0;
+-    values._M_finish = 0;
+-    values._M_end_of_storage = 0;
+-}
+-
+-static bool sameVector(const C3DVector& actual, float x, float y, float z)
+-{
+-    return actual.X == x && actual.Y == y && actual.Z == z;
++    last->Next = &end; end.Previous = last;
++    g_internal = in; g_fades = 0;
++    UpdateTrail(in, 0, &p, flags);
++    if (g_bad || g_fades != 1 || in->Flags != flags || in->TrailType != 2 || in->GraphicIndex != 11 || in->GraphicFrame != 12u + n || in->Alpha != 200 || in->SkipPoints != 0.5f || in->CurrentTime != 3.5f || in->FallOffTime != 4.5f) return false;
++    if (in->Trail.Last - in->Trail.First != 2 || in->Times.Last - in->Times.First != n) return false;
++    for (int row = 0; row < 2; ++row) {
++        if (in->Trail.First[row].Last - in->Trail.First[row].First != n) return false;
++        for (int i = 0; i < n; ++i) if (std::memcmp(&in->Trail.First[row].First[i], row ? &nodes[i].Bottom : &nodes[i].Top, sizeof(Point))) return false;
++    }
++    for (int i = 0; i < n; ++i) if (in->Times.First[i] != 10.0f * i) return false;
++    for (int i = 0; i < 18; ++i) if (i != 3 && ((unsigned long*)in)[i] != 0xABABABAB) return false;                   // the rest of the base is not touched
++    return true;
+ }
+ 
+ int main()
+ {
+-    CWeaponTrailListNode head;
+-    CWeaponTrailListNode entries[3];
+-    head.Next = &entries[0];
+-    head.Previous = &entries[2];
+-    for (unsigned long i = 0; i < 3; ++i) {
+-        entries[i].Next = (i == 2) ? &head : &entries[i + 1];
+-        entries[i].Previous = (i == 0) ? &head : &entries[i - 1];
+-    }
+-    entries[0].Entry.Top.X = 1.0f; entries[0].Entry.Top.Y = 2.0f; entries[0].Entry.Top.Z = 3.0f;
+-    entries[0].Entry.Bottom.X = 4.0f; entries[0].Entry.Bottom.Y = 5.0f; entries[0].Entry.Bottom.Z = 6.0f;
+-    entries[0].Entry.CreationTime = 10.5f;
+-    entries[1].Entry.Top.X = 7.0f; entries[1].Entry.Top.Y = 8.0f; entries[1].Entry.Top.Z = 9.0f;
+-    entries[1].Entry.Bottom.X = 10.0f; entries[1].Entry.Bottom.Y = 11.0f; entries[1].Entry.Bottom.Z = 12.0f;
+-    entries[1].Entry.CreationTime = 20.5f;
+-    entries[2].Entry.Top.X = 13.0f; entries[2].Entry.Top.Y = 14.0f; entries[2].Entry.Top.Z = 15.0f;
+-    entries[2].Entry.Bottom.X = 16.0f; entries[2].Entry.Bottom.Y = 17.0f; entries[2].Entry.Bottom.Z = 18.0f;
+-    entries[2].Entry.CreationTime = 30.5f;
+-
+-    CEnginePrimitiveWeaponTrailUpdateView input;
+-    input.Type = 0x13;
+-    input.InterpolationSet = 2;
+-    input.ThemeChannelDesc = 0;
+-    input.Trail.Head = &head;
+-    input.GraphicIndex = 0x1234;
+-    input.GraphicFrame = 0x5678;
+-    input.TrailType = 3;
+-    input.SkipPoints = 1.25f;
+-    input.FadeDistance = 42.5f;
+-    input.Alpha = 0xA7;
+-    input.CurrentTime = 55.5f;
+-    input.FallOffTime = 66.5f;
+-
+-    CEngineInternalPrimitiveWeaponTrail output;
+-    output.__vftable = 0;
+-    g_fadeCalls = 0;
+-    g_lastFadeDistance = -1.0f;
+-    output.Update(input, 0x87654321UL);
+-
+-    bool ok = output.EnginePrimitiveFlags == 0x87654321UL &&
+-              output.TrailType == input.TrailType &&
+-              output.GraphicIndex == input.GraphicIndex &&
+-              output.GraphicFrame == input.GraphicFrame &&
+-              output.Alpha == input.Alpha &&
+-              output.SkipPoints == input.SkipPoints &&
+-              output.CurrentTime == input.CurrentTime &&
+-              output.FallOffTime == input.FallOffTime &&
+-              output.Trail._M_start &&
+-              (unsigned long)(output.Trail._M_finish - output.Trail._M_start) == 2 &&
+-              output.Trail[0]._M_start && output.Trail[1]._M_start &&
+-              (unsigned long)(output.Trail[0]._M_finish - output.Trail[0]._M_start) == 3 &&
+-              (unsigned long)(output.Trail[1]._M_finish - output.Trail[1]._M_start) == 3 &&
+-              sameVector(output.Trail[0][0], 1.0f, 2.0f, 3.0f) &&
+-              sameVector(output.Trail[1][0], 4.0f, 5.0f, 6.0f) &&
+-              sameVector(output.Trail[0][1], 7.0f, 8.0f, 9.0f) &&
+-              sameVector(output.Trail[1][1], 10.0f, 11.0f, 12.0f) &&
+-              sameVector(output.Trail[0][2], 13.0f, 14.0f, 15.0f) &&
+-              sameVector(output.Trail[1][2], 16.0f, 17.0f, 18.0f) &&
+-              arraySize(output.TrailElementCreationTime) == 3 &&
+-              output.TrailElementCreationTime[0] == 10.5f &&
+-              output.TrailElementCreationTime[1] == 20.5f &&
+-              output.TrailElementCreationTime[2] == 30.5f &&
+-              g_fadeCalls == 1 && g_lastFadeDistance == 42.5f &&
+-              output.FadeDistance_FadeBeginDistance == 42.5f &&
+-              output.FadeDistance_MaxDrawDistance == 43.5f;
+-
+-    head.Next = &head;
+-    head.Previous = &head;
+-    input.FadeDistance = 12.0f;
+-    output.Update(input, 9);
+-    ok = ok && output.EnginePrimitiveFlags == 9 &&
+-         (unsigned long)(output.Trail._M_finish - output.Trail._M_start) == 2 &&
+-         (unsigned long)(output.Trail[0]._M_finish - output.Trail[0]._M_start) == 0 &&
+-         (unsigned long)(output.Trail[1]._M_finish - output.Trail[1]._M_start) == 0 &&
+-         arraySize(output.TrailElementCreationTime) == 0 &&
+-         g_fadeCalls == 2 && g_lastFadeDistance == 12.0f;
+-
+-    releaseTrail(output.Trail);
+-    delete[] output.TrailElementCreationTime._M_start;
+-    if (!ok) {
+-        std::printf("00bcd660_TEST FAIL\n");
+-        return 1;
+-    }
++    static const int counts[] = { 3, 7, 7, 1, 0, 5, 0 };                                                                // growing, the same, shrinking, none
++    Internal in;
++    std::memset(&in, 0xAB, sizeof in); std::memset(&in.Trail, 0, sizeof in.Trail); std::memset(&in.Times, 0, sizeof in.Times);
++    for (int i = 0; i < 7; ++i) if (!Run(&in, counts[i], 100 + i)) { std::printf("00bcd660_TEST FAIL step %d\n", i); return 1; }
++    std::free(in.Trail.First[0].First); std::free(in.Trail.First[1].First); std::free(in.Trail.First); std::free(in.Times.First);
+     std::printf("00bcd660_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp b/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
+index 83144f0..00a56a8 100644
+--- a/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
++++ b/rebuild/tests/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp
+@@ -1,20 +1,66 @@
+-// behaviour test for 0x00BCDEE0 std::vector<CArray<C3DVector>>::resize(n) (model; the two-argument resize records its arguments)
++// Behaviour test for 0x00BCDEE0, std::vector<CArray<C3DVector> >::resize(n). It links the row's object.
++// Behind the old end the vector gets empty arrays; what is cut off gives its block back; when the space does not do, the arrays move to a new block with their contents.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static unsigned g_n = 0; static unsigned char g_x[12]; static int g_calls = 0;
+-struct TElem { unsigned long w[3]; TElem() { w[0] = w[1] = w[2] = 0; } };
+-struct TVec {
+-    void resize(unsigned int n, const TElem& x) { ++g_calls; g_n = n; std::memcpy(g_x, &x, sizeof(g_x)); }
+-    void resize(unsigned int n) { resize(n, TElem()); }
+-};
++
++#pragma comment(linker, "/alternatename:@Resize@12=?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z")
++#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Points { float *First, *Last, *End; };
++struct Rows { Points *First, *Last, *End; };
++extern "C" void __fastcall Resize(Rows* rows, int, unsigned n);
++
++static void* g_freed[64];
++static int g_frees, g_bad;
++extern "C" void __cdecl free(void* p) { if (p && g_frees < 64) g_freed[g_frees++] = p; }                                          // notes every block and gives nothing back
++static int Freed(const void* p) { int n = 0; for (int i = 0; i < g_frees; ++i) n += g_freed[i] == p; return n; }
++class C3DVector; template<class T> class CArray;
++namespace std {   // std::fill for these arrays, 0x00BCD8F0: the new arrays stand behind the old end, so there is nothing to fill
++template<class I, class V> void __fastcall fill(I first, I last, const V& x);
++template<> void __fastcall fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x) { const Points& p = (const Points&)x; if (first != last || p.First || p.Last) g_bad = 1; }
++}
++
++static bool Run(unsigned size, unsigned space, unsigned n)
++{
++    Rows rows = { 0, 0, 0 }; Points old[8]; g_frees = g_bad = 0;
++    if (space) rows.First = new Points[space];
++    rows.Last = rows.First + size; rows.End = rows.First + space;
++    for (unsigned i = 0; i < size; ++i) {
++        Points p = { 0, 0, 0 };
++        if (i != 1) { p.First = new float[6]; p.Last = p.First + 3; p.End = p.First + 6; p.First[0] = (float)i; p.First[1] = i + 0.25f; p.First[2] = i + 0.5f; }   // one array is empty
++        rows.First[i] = old[i] = p;
++    }
++    Points* before = rows.First;
++    Resize(&rows, 0, n);
++    const bool moved = n > space;
++    const unsigned grown = moved ? size + (n - size > size ? n - size : size) : space;
++    if (g_bad || rows.Last != rows.First + n || rows.End != rows.First + grown || (!moved && rows.First != before)) return false;
++    if (before && Freed(before) != (moved ? 1 : 0)) return false;                                                                 // the old block goes once, and only when the arrays moved
++    if (moved && (rows.First == before || Freed(rows.First))) return false;
++    int gone = moved && before ? 1 : 0;
++    for (unsigned i = 0; i < size; ++i) if (old[i].First) {
++        const bool stays = !moved && i < n;                                                                                       // a moved array is copied, and the old one goes
++        if (Freed(old[i].First) != (stays ? 0 : 1) || (stays && rows.First[i].First != old[i].First)) return false;
++        gone += !stays;
++    }
++    if (g_frees != gone) return false;
++    for (unsigned i = 0; i < n; ++i) {
++        const Points& p = rows.First[i];
++        if (i >= size || i == 1) { if (p.First != p.Last || p.First != p.End) return false; continue; }
++        if (Freed(p.First) || p.Last != p.First + 3 || p.First[0] != i || p.First[1] != i + 0.25f || p.First[2] != i + 0.5f) return false;
++        for (unsigned j = 0; j < i; ++j) if (rows.First[j].First == p.First) return false;
++    }
++    return true;
++}
++
+ int main()
+ {
+-    TVec v;
+-    std::memset(g_x, 0xCD, sizeof(g_x));
+-    v.resize(7u);
+-    int ok = g_calls == 1 && g_n == 7;
+-    for (int i = 0; i < 12; ++i) ok = ok && g_x[i] == 0;
+-    if (!ok) { std::printf("00bcdee0_TEST FAIL\n"); return 1; }
++    static const unsigned cases[][3] = { { 0, 0, 0 }, { 0, 0, 1 }, { 0, 0, 2 }, { 0, 4, 2 }, { 2, 4, 4 }, { 2, 2, 3 }, { 3, 3, 8 }, { 4, 6, 4 }, { 4, 6, 1 }, { 4, 4, 0 }, { 3, 5, 2 } };
++    for (int i = 0; i < 11; ++i)
++        if (!Run(cases[i][0], cases[i][1], cases[i][2])) { std::printf("00bcdee0_TEST FAIL case %d\n", i); return 1; }
+     std::printf("00bcdee0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

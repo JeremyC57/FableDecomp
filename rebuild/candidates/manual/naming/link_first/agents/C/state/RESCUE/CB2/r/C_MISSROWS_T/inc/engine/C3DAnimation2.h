@@ -42,7 +42,7 @@ virtual ~C3DAnimation2();
 unsigned long Sizeof() const;
 #endif
 #ifdef FABLE_RETAIL_C3DANIMATION2_ALLOCATION
-// Ego_r.pdb and Ego_d.pdb: ?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z 0x00A4C1D0, ?GetAllocationSize@C3DAnimation2@@QBEKXZ 0x00A4C1E0.
+// Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z 0x00A4C1D0, ?GetAllocationSize@C3DAnimation2@@QBEKXZ 0x00A4C1E0.
 void SetAllocationCapacity(unsigned long capacity);
 unsigned long GetAllocationSize() const;
 #endif

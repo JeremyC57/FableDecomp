@@ -52,10 +52,23 @@ index 88f7a53..8f3bc53 100644
      bool GuessMode;
      void* GuessPos;                  // +0x68 STLport tree iterator
 diff --git a/rebuild/include/engine/CConsoleCommandLine.h b/rebuild/include/engine/CConsoleCommandLine.h
-index 334cae1..f522fd8 100644
+index 334cae1..4653300 100644
 --- a/rebuild/include/engine/CConsoleCommandLine.h
 +++ b/rebuild/include/engine/CConsoleCommandLine.h
-@@ -45,4 +45,10 @@ inline CConsoleCommandLine::CConsoleCommandLine() : CurrentEntry(""), UserEntry(
+@@ -27,8 +27,12 @@ private:
+     // CursorPosition; 0x009EC7CD..0x009EC7E7 reset to "" / false / 0. Bodies only, no layout change.
+     friend class CConsole;
+     void SetString(const CCharString& string) { CurrentEntry = string; CursorPosition = string.GetLength(); }
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_RESET_DECL
++    void Reset();                                                            // 0x009EA4F0, an ordinary function (lib_console2.cpp 401-405 in FableWin.pdb)
++#else
+     void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
+     // Opt-in (row 0x009EB2C0 CConsole::SetHelpBarString): all three PDBs ?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ (private; CConsole is the
+     // caller, so a friend). lib_console2.cpp 383-385 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in
+@@ -45,4 +49,10 @@ inline CConsoleCommandLine::CConsoleCommandLine() : CurrentEntry(""), UserEntry(
  inline CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine& other)
      : CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition) { }
  #endif

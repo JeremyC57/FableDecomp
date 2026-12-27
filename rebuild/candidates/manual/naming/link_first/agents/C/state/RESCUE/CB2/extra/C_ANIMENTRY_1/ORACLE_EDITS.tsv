@@ -1,0 +1,2 @@
+address	field	old	new
+00450bba	name	_global::CIVCountedPointer_Release_00450bba	CAnimationEntry::~CAnimationEntry

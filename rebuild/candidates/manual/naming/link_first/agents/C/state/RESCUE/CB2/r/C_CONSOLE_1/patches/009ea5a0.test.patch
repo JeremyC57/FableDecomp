@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp b/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp
-index 5d99a0b..f38e2b7 100644
+index 5d99a0b..e815241 100644
 --- a/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp
 +++ b/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp
-@@ -1,91 +1,38 @@
+@@ -1,91 +1,39 @@
 +// Behaviour test for 0x009EA5A0, CConsole::ResetCommandLineBuffers(). It links the row's object.
 +// Both command lines become empty (no text, no user entry, cursor 0), the guess and history modes end, and nothing else changes.
  #include <cstdio>
@@ -78,6 +78,7 @@ index 5d99a0b..f38e2b7 100644
 +
 +#pragma comment(linker, "/alternatename:@Reset@4=?ResetCommandLineBuffers@CConsole@@AAEXXZ")
 +#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignText@12")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
 +
 +extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +struct Data { const char* Chars; long Length; };

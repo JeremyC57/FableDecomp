@@ -926,3 +926,9 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - 22:53:44 main: PARSERCTOR stored 631bc0e163. ANIMENTRY header diff accepted, build when chain through; FILLINSERT sha + header diffs + result of 36,000 rows
 - 22:56:14 Pick-any notes for PKD written into e/00bcd660 00bcdee0 009eb220; CONSOLE PKD.tsv (emitter 00501450), CConsole.h order fixed (chain must run again)
 - 22:57:17 ANIMENTRY chain clean, build queued on 5eb9a6a18c
+- 23:00:58 CONSOLE: +009ea4f0 (home of Reset, strong; 5a0 and 660 thin rows of it, cures SD7 clash 2); controls ok; chain runs again; claim 009ea4f0 to ask
+- 23:05:19 ANIMENTRY queued again on head with PARSERCTOR landed (HAND0.tsv was missing); CONSOLE cure MFIND_DECL, chain clean
+- 23:08:49 ANIMENTRY stops at prekit: 2 lines (calls 0x451508, 0x5e1ab0 behind the ends of 004513b9, 005e1a40) asked main; FILLINSERT, CONSOLE queued
+- 23:12:09 newspell stops: FILLINSERT 00b98170/00b97e90 letter, CONSOLE home 009eed20 needs template name (12th row, claim ED4) asked main; ANIMENTRY builds
+- 23:15:44 main YES newspell FILLINSERT (written, queued first), 009eed20 + 009eb430 claimed: C_CONSOLE_1 has 13 rows, LIST CLOSED; next kit later C_SCENEGRID_1 (00b97e90 00b97cb0 00b96760 00b96150 00b95f60 00b96280)
+- 23:20:53 C_CONSOLE_1 13 rows: chain clean, 39 controls caught, rd.py done, queued (3rd). ANIMENTRY pre-check passed, pre6 going on

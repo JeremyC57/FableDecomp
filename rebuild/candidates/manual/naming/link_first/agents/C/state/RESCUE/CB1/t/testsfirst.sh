@@ -9,4 +9,5 @@ good || { bash $L/t/alltests.sh $F $D/all.lst > $L/pm/tests_$F.out 2>&1; good ||
 s=$(python3 $L/t/localdefs.py $F | grep SHARED); [ -z "$s" ] || { echo "TESTS_FIRST STOP $K: a row defines a class that has a shared header:"; echo "$s"; exit 1; }
 python3 $L/t/units.py $F || { echo "TESTS_FIRST STOP $K: rows of one unit include different files"; exit 1; }
 python3 $L/t/altname.py $F || { echo "TESTS_FIRST STOP $K: a stand-in that the C library shadows"; exit 1; }
+python3 $L/t/homes.py --kit $F $K || { echo "TESTS_FIRST STOP $K: a copy in a draft object differs from its home (homes known by a Leaf line only are read too)"; exit 1; }
 echo "TESTS_FIRST $K $(wc -l < $D/all.lst) rows, all PASS on the draft objects"

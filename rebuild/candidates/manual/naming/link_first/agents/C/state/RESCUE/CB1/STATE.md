@@ -1106,3 +1106,13 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 22:51 tr gate started wt_cb4_t on 5eb9a6a18c with SHIP_UNUSED_OK=1 (main fixed outside_ok.py)
 22:55 C_OPINIONMASK_1 draft v12/om 10 rows EQUAL (needs MAY 00456ce1, 0045dd05); GSITAB pretrial: 4 clashes to cure
 22:56 asked main: MAY 008abba0 (GSITAB), MAY 0045dd05 + 6 claims + header text (OPINIONMASK). o7: 008abba0 thin on 008a03f0, inline body; mkkit + pretrial 2
+22:57 main: claims in, MAY asked; header om accepted; compgen2.py = source for 0045dd05 in README; build GSITAB now; OPINIONMASK only after TREEBASE landed
+22:59 C_TREEBASE_1 GATES_PASS on 5eb9a6a18c sha cd96281cab
+23:01 tr stored dc1329b2f9; passed.sh copies OUTSIDE_COPIES.txt
+23:04 MAY 008abba0 + 0045dd05 in; check CClass_008abba0 gone everywhere (A)
+23:06 C_GSITAB_1 build started on bcdd0d7795 (b3); next: tk desc.py, README, hdrpre
+23:08 om: 10 tests PASS; controls next. tr is only in A's queue, not landed
+23:10 rd_om.txt, om/desc.py, om HOME_CHANGE, tk/desc.py, rd_tb.txt ready; mkkit of both waits for W
+23:13 GSITAB build failed: GetTC<CTCBase> copy (112 v 73, 005943a2) in 008a0260 008a03f0 008abba0 is new; plan DIFFCOPY_OK 3 lines via k/C_GSITAB_1/harm (--harmless); t/homes.py new check
+23:17 om = 8 rows (0045dd00/dd05 out: size_stretch, later/); mkkit done on d5c8d19b2c; pretrial+hdrpre then b3
+23:20 OPINIONMASK build started (b3); homes.py in testsfirst; o7 uses GETTCOFLEAFTYPE_HASTC opt-in in CThing.h

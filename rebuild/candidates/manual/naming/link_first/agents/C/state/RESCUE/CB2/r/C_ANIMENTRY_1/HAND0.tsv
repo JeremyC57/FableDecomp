@@ -1,0 +1,5 @@
+00450bba		??1CAnimationEntry@@QAE@XZ	00450bba
+005dcf70		?Remove@CAnimationSet@@QAEXABVCCharString@@@Z	005dcf70
+005e1020	?swap@@YIXAAU?$pair@KVCAnimationEntry@@@@0@Z	??$swap@U?$pair@KVCAnimationEntry@@@std@@@std@@YIXAAU?$pair@KVCAnimationEntry@@@0@0@Z	005e1020
+005e2100	?__unguarded_partition@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@0U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	??$__unguarded_partition@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e2100
+005e3c60		?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z	005e3c60
