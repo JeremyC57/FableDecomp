@@ -18,7 +18,7 @@ only answers for a copy that is gained already. Every condition is measured on t
     rebuild/oracles/slot_copy.tsv lists it: table, slot, home, symbol, the source file (its row) and the hash of the copy. Only the coordinator writes that file; it is read
     from HEAD, never from the kit. Everything else (a), c), d), e)) holds as for any other copy, and step 6 still wants the VT_ACCEPT record of the row.
  c) the copy is pick-any, and the home stands on an earlier line of rebuild/oracles/link_order.txt than the row. A row whose source only includes another row's source
-    (Option S thin row, funclet row) has no object of its own in the link; the line of the row whose source it includes counts (order_link.py, owner()).
+    (Option S thin row, funclet row) has no object of its own in the link; the line of the row whose source it includes counts (order_link.py, owner()), also when a line of its own was left behind.
  d) the hash is that of the copy in OBJ: its bytes, the names its address fields hold, and everything it reaches inside the object (helpers, texts, unwind data).
  e) refused as before: a strong definition on either side; a copy pk_all does not read as NEQ at this home and no other address; a home that is no catalog row or whose
     object does not define the name with retail's bytes; a README without a line "Cures tried for 0x<ROW> 0x<HOME>: ...".
@@ -118,7 +118,7 @@ class Order:
         """the source of row a for order_link.owner(); '' when it has code besides the one #include: such a row is no thin row, it has an object of its own"""
         try: t = open(os.path.join(s.root, 'rebuild/src/compiled', s.src[a]), encoding='utf-8', errors='replace').read()
         except (KeyError, OSError): return ''
-        code = [l for l in re.sub(r'/\*.*?\*/', '', t, flags=re.S).splitlines() if l.strip() and not l.strip().startswith('//')]; return code[0] if len(code) == 1 else ''
+        return order_link().one_include(t)
     def why(s, home, row, sym):
         """'' when the linker meets the home's object first"""
         if not s.pos: return 'no rebuild/oracles/link_order.txt (missing or empty)'

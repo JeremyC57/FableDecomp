@@ -155,7 +155,9 @@ class C_order(Base):
     def test_thin_row_source_before_home(s): s.thin([ROW, OTHER, HOME]); s.assertIn('thin row of 0x' + ROW, s.no('c) home', row=THIN))
     def test_thin_row_source_missing(s): s.thin([HOME, OTHER]); s.assertIn('no thin row of a row that has one', s.no('c) 0x' + THIN, row=THIN))
     def test_thin_row_with_a_comment(s): s.w(s.root, 'rebuild/src/compiled/f_00700000.cpp', '/* a\n b */\n#include "../src/compiled/f_00500000.cpp"   // the parent\n'); s.thin([HOME, OTHER, ROW]); s.assertEqual(s.run_(row=THIN), '')
-    def test_line_of_its_own_wins(s): s.thin([ROW, OTHER, HOME, THIN]); s.assertEqual(s.run_(row=THIN), '')
+    def test_line_left_behind_does_not_count(s):
+        s.thin([ROW, OTHER, HOME, THIN]); s.assertIn('thin row of 0x' + ROW, s.no('c) home', row=THIN))
+        s.thin([THIN, HOME, OTHER, ROW]); s.assertEqual(s.run_(row=THIN), '')
     def test_include_with_code_is_not_thin(s):
         s.w(s.root, 'rebuild/src/compiled/f_00700000.cpp', '#include "../src/compiled/f_00500000.cpp"\nint more;\n'); s.thin([HOME, OTHER, ROW]); s.assertIn('no thin row', s.no('c) 0x' + THIN, row=THIN))
     def test_home_in_the_same_object(s):
@@ -263,7 +265,7 @@ MUTANTS = [("if len(R) != 1: return 'a) DIFF", "if len(R) < 1: return 'a) DIFF")
     ("'HEAD:rebuild/oracles/slot_copy.tsv'", "':rebuild/oracles/slot_copy.tsv'"), ("OK |  END ', l)", "OK |  END |  RTTI', l)"), ("order.read), want)", "order.read), 'x')"), ("if why: return 'b) class", "if False: return 'b) class"),
     ("if not leaf_ok(root, obj, row, pktext)", "if False"), ("if v != 'GATE2 OK'", "if False"), ("s.sel.get(sc) != 2", "s.sel.get(sc) not in (1, 2)"), ("if not s.sec[sc - 1][9] & 0x1000 or s.sel", "if s.sec[sc - 1][9] & 0x1000 and s.sel"),
     ("if not OL.wrong(", "if True or not OL.wrong("), ("if not OL.wrong(", "if OL.wrong("), ("key=s.pos.get)", "key=str)"), ("if hu == ru: return", "if False: return"), ("if not u: return", "if False: return"), ("if not s.pos: return", "if False: return"), ("if home not in s.src: return", "if False: return"),
-    ("if len(code) == 1 else ''", "if code else ''"), ("OL.owner(a, s.pos, s.read)", "(a if a in s.pos else '')"), ("OL.owner(a, s.pos, s.read)", "OL.owner(a, s.pos)"), ("if (home, row) in rings: return", "if False: return"), ("rings, [(home, row)])", "rings, [])"), ("if got != want", "if False"),
+    ("OL.owner(a, s.pos, s.read)", "(a if a in s.pos else '')"), ("return order_link().one_include(t)", "return t"), ("OL.owner(a, s.pos, s.read)", "OL.owner(a, s.pos)"), ("if (home, row) in rings: return", "if False: return"), ("rings, [(home, row)])", "rings, [])"), ("if got != want", "if False"),
     ("+ o.raw(c))", ")"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "''"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "name"), ("ANON.sub('?A0x', name)", "name"), ("            if sc > 0: add(sc)\n", "            if sc > 0: num.setdefault(sc, 0)\n"),
     ("if hk is None: return", "if False: return"), ("if not leaf_ok(root, home_obj, home", "if False and not leaf_ok(root, home_obj, home"),
     ("0x%s 0x%s: \\S.{10,}'", "0x%s 0x%s'"), ("% (row, home), t, re.M", "% (row, '.*'), t, re.M"), ("if not home_obj or not os.path.isfile(home_obj)", "if False"), ("== ['home', 'row', 'symbol', 'reason']", "is not None")]
