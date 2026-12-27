@@ -10,6 +10,8 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 
 `S=/tmp/claude-0/s/912842151751/scratchpad` (fixed path, also when the new session names another scratchpad). Never edit /home/user/FableDecomp (old checkout); commit from `$S/wt_coord` with `bash $S/research/cpush.sh "subject"`.
 
+**Second builder machine (owner, 27 Dec: "have your sub session start 2 agents as well, but make sure it updates its branch first"):** session_011aNt1XhjrfYtU4qDrkUzhG, branch `FullDecomp-B`, builders D1 (script tables) and D2 (engine tables). Told 08:35 UTC to merge FullDecomp-C first. Work page: agents/C/state/HANDOVER_TABLES/RESTART_2026-12-27.md. It asks for claims and readings through send_message; kits are fetched with `readkit.sh KIT b2`. Never merge FullDecomp-B into FullDecomp-C (part of a mail address stands in its history): take files only.
+
 ## Do first
 1. Read this file, then `$S/REFERENCE.md` (rules, paths, helper scripts, backlog; long, sections 2, 3 and 7). Where they differ, this file is newer.
 2. `bash $S/research/sync.sh`, then read A's new entries since 73d5bd81e0 in the log. Check `git ls-remote -q origin refs/heads/FullDecomp-C`.
