@@ -1,0 +1,16 @@
+addr       parity           behav  name
+006765a0   RELOCATION_MATCH PASS   CCreatureDef
+
+WINS: 1
+  006765a0 RELOCATION_MATCH CCreatureDef::??0CCreatureDef@@QAE@XZ
+addr       parity           behav  name
+006768f0   RELOCATION_MATCH PASS   ~CCreatureDef
+
+WINS: 1
+  006768f0 RELOCATION_MATCH CCreatureDef::??1CCreatureDef@@UAE@XZ
+addr       parity           behav  name
+006768d0   WARN STANDIN_LEAF ??_GCCreatureDef@@UAEPAXI@Z (catalog CCreatureDef::`scalar_deleting_destructor'; names another function)
+006768d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  006768d0 RELOCATION_MATCH CCreatureDef::??_GCCreatureDef@@UAEPAXI@Z

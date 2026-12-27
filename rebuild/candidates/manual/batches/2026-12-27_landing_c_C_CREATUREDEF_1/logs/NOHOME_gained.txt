@@ -1,0 +1,2 @@
+006765a0,006768f0,006768d0	??1?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@XZ	listed: unbooked, unreached
+006765a0,006768f0,006768d0	??1CHeroAbilityStatWeight@@QAE@XZ	listed: unbooked, unreached

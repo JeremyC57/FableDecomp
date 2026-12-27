@@ -1,0 +1,1 @@
+006768d0.obj : error LNK2005: "public: virtual __thiscall CCreatureDef::~CCreatureDef(void)" (??1CCreatureDef@@UAE@XZ) already defined in 006768f0.obj
