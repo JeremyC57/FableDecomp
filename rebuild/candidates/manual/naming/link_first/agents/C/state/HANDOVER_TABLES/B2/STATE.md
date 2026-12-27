@@ -64,7 +64,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 |---|---|---|
 | (research) | D1 | all 111 script tables measured, causes and plan of six kits in `research/PLAN.md` |
 | C_SCRIPTBIND_1 | D1 | LANDED 4f218bf912 (gates at 215e173393) |
-| C_SCRIPTCTOR_1 | D1 | accepted by C at 86af602a96; full gate runs |
+| C_SCRIPTCTOR_1 | D1 | KIT_C_SCRIPTCTOR_1_GATES_PASS at c72fa86061, sha 86af602a96, in `kits/C_SCRIPTCTOR_1`; C stores it, A lands it |
 | C_BANKFILE_1 | D2 | LANDED e7b5839dd6 |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | built and read, sha 7825bce724, `in/C_LEVELWAD_1` (3 rows); waits for C, then full gate |

@@ -1,6 +1,6 @@
 # C_SCRIPTCTOR_1: the class tables of the script classes and script entities are whole in 61 rows of their constructors and destructors
 
-Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 61 rows with a new text and one row, 0x00D005C0, that includes the changed file of 0x00CFAD30 (its text stays, its object changes with the file): 62 rows. 9 shared headers (each one switch, off by default), one home changes from strong to pick-any, no own function with a new name, no compiler flag change. Built with `respell_batch.py prep / build` at 90bb69a936, gated at GATEDSHA. Seven calls or data references in five rows get the real name of what they mean (table in section 2). No own function changes a byte.
+Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 61 rows with a new text and one row, 0x00D005C0, that includes the changed file of 0x00CFAD30 (its text stays, its object changes with the file): 62 rows. 9 shared headers (each one switch, off by default), one home changes from strong to pick-any, no own function with a new name, no compiler flag change. Built with `respell_batch.py prep / build` at 90bb69a936, gated at c72fa86061. Seven calls or data references in five rows get the real name of what they mean (table in section 2). No own function changes a byte.
 
 **On top: what needs reading**
 
@@ -130,6 +130,7 @@ Each is harmless for the same reason: the only code line of the thin row is the 
 - **17 thin rows have a host outside the kit and no test on their own object**: 0x00CF91F0 0x00CFAC20 0x00D3AFF0 0x00D782C0 0x00DA2F70 0x00DBEFA0 0x00E1DA20 0x00E46A30 0x00E477D0 0x00E57AA0 0x00E68E90 0x00E7B2C0 0x00E8B730 0x00EB6A90 0x00ED7620 0x00EE40D0 0x00EE8C10. Only the byte comparison covers them. The other 15 have a host with a new test.
 - A new constructor test compares the calls in their order, every word of the object (written, or left alone), each function of the class table, the destructor behind slot 0 with and without freeing the memory, and `Alloc` where the row has it. The expected values were taken from a run of the row and then read against the class layout. The tests of 0x00D907B0 and 0x00D90B30 run `Main` on a frame clock.
 - 0x00D907B0 and 0x00D90B30 still write a wrong table for `CScriptThing` 0x01238C8C (stand-in class `CScriptThingInline`, 1 of 79 slots), as at HEAD. Open work.
+- The rows 0x00D907B0 and 0x00D90B30 still spell their function `?Main@CJamesCommentMarker@@QAEXXZ` and `?Main@CJamesCommentMarkerAdv@@QAEXXZ`, as at HEAD, while all three PDBs have `?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ` and `?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ` (nested class, private virtual). Open work for a later name kit, together with their `CScriptThing` table.
 - Left out: 0x00D9FEB0 and 0x00E7F1F0. Their constructor rows 0x00D9E930 and 0x00E7EF70 carry a wrong copy, in use, of the deleting destructor of the script handle class (0x007E7520, 26 of 81 bytes differ); a thin row would bring it into a second object.
 - The order of functions in a linked image.
 
