@@ -5977,3 +5977,14 @@ date	account	item	kind	status	note
 2026-12-27	C	00cfcca0,00d1eb80,00d43190,00d7b510,00dc7490,00dd3b80,00ddc980,00deb280,00df5000,00e06440,00e0f8a0,00e10e60,00e11670,00e44ea0,00ea8f40,00eaafe0,00eabb30,00eac5b0,00eacf00,00eadbb0,00ec5de0,00eccad0,00ee95c0,00eea460,00eea7c0,00eedc20,00efdc40	naming	done	C_SCRIPTHANDLE_1 landed 2727826d79
 2026-12-27	C	005eb080,005e9b20,005eb9e0	naming	claimed	C_TAVERN_1 (CB2): CTCTavernGame's EnterGame, SetState and FrameUpdate in one file, SetStateAfterOK under its PDB name
 2026-12-27	C	rebuild/include/engine/CTCGamePlayer.h,rebuild/include/engine/CPlayerGui.h,rebuild/include/engine/CTCTavernGame.h	naming	claimed	C_TAVERN_1 (CB2): switches, off by default
+2026-12-27	C	00ae89e0,00ae8a80	naming	claimed	C_PSCTAB_1 (CB2): callers of CParticleDataBank::GetParticleEmitterInfo 0x00AF1280, which the kit names
+2026-12-27	C	004cdb10,004ce1b0,004ce550,006cd7b0,006cd890,006cdd50,006ce670,006ce710,0077f510,007e9250,0090b750,00999e50,00999f50,00999f90,00999fe0,0099a020,0099a0b0,0099a0f0,0099a140,0099a1f0,009d8460,009d84a0,009d84e0,009e1850,00a47d10,00a47d80,00a47ef0,0121a630,0121ef30,0121f430,01221840,01223d40,012240c0,01224140,01224320,01228dd0,01229b20,01229e80,0122a230,0122a4f0,0122a7c0,0122a820,0122aaa0,engine/NProfileTimer_CProfilingInfo.h,engine/CCRCSymbolMap.h,engine/CNavigatorExternalInterface.h,engine/CAFile.h	naming	done	C_STATICS_2 landed 4cc46c5e73
+2026-12-27	C	0090aa40,0090aec0,0090b160,0077f650	naming	done	C_STATICS_2 landed 4cc46c5e73
+2026-12-27	C	00510da0,00512aa0,00514620,005159e0	naming	done	C_STATICS_2 landed 4cc46c5e73
+2026-12-27	C	0050df80	naming	done	C_STATICS_2 landed 4cc46c5e73
+2026-12-27	C	009d8530,009d8570	naming	done	C_STATICS_2 landed 4cc46c5e73
+2026-12-27	C	00d19bd0,00d1a740,00d22f30,00d647f0,00da91a0,00db86b0,00dbcd60,00dca6d0,00dcfa60,00dd9520,00dd9a50,00e19d80,00e26e30,00e46d30,00e57e60,00e7c8e0,00e8dfa0,00e90be0,00ea2720	naming	done	C_SCRIPTHANDLE_2 landed b2870fb6fc
+2026-12-27	C	rebuild/include/engine/CTCTavernGameCardBase.h,rebuild/include/engine/CTCTavernGameCardPairs.h	naming	claimed	C_TAVERN_1 (CB2): the missing overrides, one switch in each, off by default
+2026-12-27	C	00a21f50,00b2e340	naming	claimed	C_NAVSOUND_1 (second machine, D2): corridor, navigator and sound classes, 10 rows, 7 class tables; 00b2e340 catalog name only
+2026-12-27	C	rebuild/include/engine/CSBAgents.h,rebuild/include/engine/CSBCCorridor.h,rebuild/include/engine/CWall.h,rebuild/include/engine/CASoundManager.h,rebuild/include/engine/MicroThread_MicroThreadInfo.h	naming	claimed	C_NAVSOUND_1 (second machine, D2): switches, off by default
+2026-12-27	C	rebuild/include/engine/CParticleEmitterDatabase.h	naming	claimed	C_PSCTAB_1 (CB2): the const overload of GetEmitterTemplate 0x00AE8A80, one switch, off by default
