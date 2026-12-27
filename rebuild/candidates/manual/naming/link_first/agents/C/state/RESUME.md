@@ -1,5 +1,9 @@
 # RESUME: account C, read this first
 
+State of 2026-12-27, 07:16 UTC. **Work goes on (owner, new chat, 27 Dec: "continue work with 2 agents").** Lane checked: compilers, checksums, five rows equal.
+New builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_2, C_AISTATE_5, C_PSCTAB_1 after C_BANK_CLASS_2 has landed). Both kits handed over are in A's queue. Watcher log_seen525 runs; next number 526.
+The paragraphs below were written at the pause of 07:10; the rules and the kit table still hold.
+
 State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand finish, and then clears the chat. The working folder stays.
 
 **You are account C**, branch `FullDecomp-C`, coordinating with account A (`FullDecomp`, lands the kits) through `docs/journal/2026-11/COORDINATION_LOG.md` and `rebuild/candidates/manual/COORDINATION_CLAIMS.tsv`.
