@@ -350,25 +350,4 @@ private:
 }
 FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_Sentry)==0x20);
 #endif
-#if defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_PHASE3GUARD_CLASS) && defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN)
-// Retail opt-in (row 0x00F051D0): the nested entity script CAT_Phase3Guard (Ego_r.pdb: 28 bytes), class table 0x012F7E68. Names: Ego_r.pdb and FableWin.pdb,
-// the virtual functions private.
-#include "engine/CEntityScriptBase.h"
-namespace NScript {
-class CQ_AmbushTradersScript::CAT_Phase3Guard : public CEntityScriptBase {
-public:
-    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AmbushTradersScript&, CScriptDataBase*, const CScriptThing&); // 0x00F050E0
-    virtual CScriptBase* GetParentScript() const;                        // 0x00F05180
-private:
-    virtual void Main();                                                 // 0x00F051D0
-    virtual void Init();                                                 // 0x00F09530
-    virtual void OnPersist(CPersistContext&);                            // 0x00F05190
-    virtual void OnPredicateFail();                                      // 0x00F051A0
-protected:
-    CQ_AmbushTradersScript& ParentClass;                                 // +0x14
-    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
-};
-}
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_Phase3Guard)==0x1c);
-#endif
 #endif

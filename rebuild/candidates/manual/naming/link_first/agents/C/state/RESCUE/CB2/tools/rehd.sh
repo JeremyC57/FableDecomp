@@ -7,3 +7,5 @@ for a in $(ls $R/patches | grep -xE '[0-9a-f]{8}\.patch' | cut -c1-8); do [ -f $
 rm -rf $R/hd; mkdir -p $R/hd/a $R/hd/b
 (cd $R/inc && find . -type f -name '*.h') | sed 's#^\./##' | while read f; do p=rebuild/include/$f; mkdir -p $R/hd/a/$(dirname $p) $R/hd/b/$(dirname $p); git -C $H show HEAD:$p > $R/hd/a/$p 2>/dev/null || { rm -f $R/hd/a/$p; echo "new header $f"; }; cp $R/inc/$f $R/hd/b/$p; done
 (cd $R/hd; git diff --no-index a b | sed 's#a/a/#a/#g;s#b/b/#b/#g' > $R/more.patch); git -C $H apply --check $R/more.patch && echo "REHD $K rows $(ls $R/e/*.cpp | wc -l) headers $(grep -c '^diff' $R/more.patch) apply"
+# 2026-12-27: a draft header that was taken from an older head would take away what landed since (CPlayerGui.h after C_PGUIDEF_1): name every line of HEAD that the patch removes
+grep -E '^-[^-]' $R/more.patch | cut -c1-140 | sed "s/^/REHD $K takes away: /" | head -12

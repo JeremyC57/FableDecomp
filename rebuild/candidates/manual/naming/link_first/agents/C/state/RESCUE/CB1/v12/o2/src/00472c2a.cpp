@@ -1,6 +1,7 @@
 // std::vector<NSpeechGainManager::CDialogueLayerDef>::_M_fill_insert -- STLport 4.6 _vector.c: puts n copies of a layer definition at the position
 // Leaf: ?_M_fill_insert@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXPAVCDialogueLayerDef@NSpeechGainManager@@IABV34@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00472C2A, thiscall, `ret 0Ch`; one call, at 0x00472BD3 in resize 0x00472B9D. A unit compiled for size, with a frame pointer.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
 #define FABLE_RETAIL_STLP_VECTOR

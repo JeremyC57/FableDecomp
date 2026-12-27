@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_SetState_005e9b20.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_SetState_005e9b20.cpp
-index 89c87f4..4605b7b 100644
+index 89c87f4..1a07d84 100644
 --- a/rebuild/src/compiled/00/5e/CTCTavernGame_SetState_005e9b20.cpp
 +++ b/rebuild/src/compiled/00/5e/CTCTavernGame_SetState_005e9b20.cpp
-@@ -1,44 +1,10 @@
+@@ -1,44 +1,8 @@
 -// CTCTavernGame::SetState(ETavernGameStates state) -- change the tavern game's state: a pending quit request turns any new
 -//   state into the quit state 47; state 5 marks the game as played; 47 leaves the game (virtual LeaveGame) without storing.
 +// CTCTavernGame::SetState(ETavernGameStates state) -- change the tavern game's state: a pending quit request turns any new state into the quit state 47; state 5
@@ -54,14 +54,12 @@ index 89c87f4..4605b7b 100644
 +// Callees: virtual LeaveGame [+0x78] (vtable slot 30, 0x005EC650). Data: CTCAIScratchpad::QuitTavernGame 0x013BAE1C.
 +// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order as retail's does; the compiler expands SetState
 +//   there at the constant states. This row had its own copy of the body, a second strong definition beside that file's. Included below with no code of its own.
-+// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-+// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 +#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"
 diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterOK_005eb080.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterOK_005eb080.cpp
-index 43e8176..bec9d65 100644
+index 43e8176..cf6d5e7 100644
 --- a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterOK_005eb080.cpp
 +++ b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterOK_005eb080.cpp
-@@ -1,119 +1,14 @@
+@@ -1,119 +1,12 @@
 -// CTCTavernGame::SetStateAfterOK(CWideString text, CWideString okText, ETavernGameStates state) -- play the selection-change sound, show an OK subtitle prompt, remember the state to enter on OK and enter the OK wait state 44 (or leave the game when a quit is pending)
 -// Leaf: ?SetStateAfterOK@CTCTavernGame@@QAEXVCWideString@@0J@Z
 -// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -193,14 +191,12 @@ index 43e8176..bec9d65 100644
 +// Shape: the quit test runs before the prompt and again inside the expanded SetState(ETGS_WAIT_FOR_OK); VC7.1 merges the two equal exits into the first block.
 +// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order as retail's does. Its local
 +//   classes are gone. Included below with no code of its own.
-+// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-+// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 +#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"
 diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp
-index abb6f01..20cf923 100644
+index abb6f01..fff786f 100644
 --- a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp
 +++ b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp
-@@ -9,79 +9,10 @@
+@@ -9,79 +9,8 @@
  //   CSubtitleRenderer::SetText (four texts) 0x00492F69; virtual LeaveGame (slot 30, +0x78), also through the inline SetState.
  // Data: the quit-request flag 0x013BAE1C, CMainGameComponent::PMainGameComponent 0x013B86A0 (PTextBank +0x14, PCutSceneMainFont
  //   +0x1614C), CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (SubtitleRenderer +0x18).
@@ -285,14 +281,20 @@ index abb6f01..20cf923 100644
 +//   previous / current state stores).
 +// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order. Included
 +//   below with no code of its own; that file also defines the function-local static no_text_entry and its exit destructor 0x01229150.
-+// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-+// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 +#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"
 diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
-index b99c18b..3dbfc75 100644
+index b99c18b..c2cd255 100644
 --- a/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
 +++ b/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
-@@ -40,6 +40,7 @@
+@@ -31,6 +31,7 @@
+ //   full-definer link. The same body now comes from engine/CDefClassBase_GetSubDef.h at the same point of the TU (still visible, still
+ //   out of line), and the object emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88). Was: a same-TU strong
+ //   `template <>` definition.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -40,6 +41,7 @@
  #define FABLE_RETAIL_CTCBASE
  #define FABLE_RETAIL_CTHING
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -300,7 +302,7 @@ index b99c18b..3dbfc75 100644
  #define FABLE_RETAIL_CTHINGPHYSICAL
  #define FABLE_RETAIL_CTHINGGAMEOBJECT
  #define FABLE_RETAIL_CTHINGCREATUREBASE
-@@ -47,11 +48,31 @@
+@@ -47,11 +49,31 @@
  #define FABLE_RETAIL_CTCTAVERNGAME
  #define FABLE_RETAIL_CPLAYERGUI
  #define FABLE_RETAIL_CSUBTITLERENDERER
@@ -332,7 +334,7 @@ index b99c18b..3dbfc75 100644
  #include "engine/CTavernGameDef.h"
  #include "engine/CDefinitionManager.h"
  // GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body): engine/CDefClassBase_GetSubDef.h defines the member template at this point, so
-@@ -65,6 +86,10 @@
+@@ -65,6 +87,10 @@
  #include "engine/CPlayerManager.h"
  #include "engine/CPlayer.h"
  #include "engine/CPlayerGui.h"
@@ -343,7 +345,7 @@ index b99c18b..3dbfc75 100644
  #include "fable_game.h"
  
  // Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
-@@ -74,11 +99,9 @@
+@@ -74,11 +100,9 @@
  #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
  #include "engine/ETCInterfaceType.h"
  #include "engine/CTCAIScratchpad.h"
@@ -358,7 +360,7 @@ index b99c18b..3dbfc75 100644
  
  void CTCTavernGame::SetState(ETavernGameStates state)
  {
-@@ -96,6 +119,49 @@ void CTCTavernGame::SetState(ETavernGameStates state)
+@@ -96,6 +120,49 @@ void CTCTavernGame::SetState(ETavernGameStates state)
      TavernGameState = state;
  }
  
@@ -408,7 +410,7 @@ index b99c18b..3dbfc75 100644
  void CTCTavernGame::FrameUpdate()
  {
      if (IsBeingPlayed) {
-@@ -192,4 +258,41 @@ void CTCTavernGame::FrameUpdate()
+@@ -192,4 +259,41 @@ void CTCTavernGame::FrameUpdate()
      if (StateTimer > 0.0f)
          StateTimer -= 1.0f / CMainGameComponent::GetConstantFPS();
      ParentThing->SetAsRenderedThisFrame(4);
@@ -1027,19 +1029,20 @@ index 0ee4322..33e8dca 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
-index d34d0a5..ad2398c 100644
+index d34d0a5..9e27a1f 100644
 --- a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
 +++ b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
-@@ -27,6 +27,8 @@
+@@ -27,6 +27,9 @@
  // stand-in GetSubDef body): the call at 0x007D9A80 is the member template
  // ??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z (Ego_r.pdb / FableWin.pdb), its body visible
  // and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10 idiom).
 +// Account C (2026-12-27): the local CThing, CRightHandedSet, CTCTavernGame and CTCTavernGameSpotTheAddition are gone; the classes come from engine/CTCTavernGame.h and
 +//   engine/CTCTavernGameSpotTheAddition.h. The base call has the PDB name ?EnterGame@CTCTavernGame@@UAEXXZ (virtual, slot 29).
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
  #define FABLE_RETAIL_CCHARSTRING
  #define FABLE_RETAIL_DEF_CLASS_BASE
  #define FABLE_RETAIL_CDEFINITIONMANAGER
-@@ -34,77 +36,42 @@
+@@ -34,77 +37,42 @@
  #define FABLE_RETAIL_CDEFSTRINGTABLE
  #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
  #define FABLE_RETAIL_CDEFSTRING_FORCEINLINE_GETSTRING
@@ -1254,15 +1257,16 @@ index 30319d3..1a10565 100644
 +//   includes that file and has no code of its own.
 +#include "../src/compiled/00/7d/CTCTavernGameCardBlackjack_CTCTavernGameCardBlackjack_007db280.cpp"
 diff --git a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
-index ead6628..6484e47 100644
+index ead6628..925e80a 100644
 --- a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
 +++ b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
-@@ -14,17 +14,23 @@
+@@ -14,17 +14,24 @@
  //   0x008EF520's opt-ins: engine/CTavernGameCoinBaseDef.h (FABLE_RETAIL_COIN_UPDATE_PASS27; ArrowDefIndex +0x40), engine/CDefPointer.h and the visible out-of-line body (the witness's `template<> inline` explicit specialization, token for token), which keeps the def in a
  //   register as the stand-in did. Its pick-any COMDAT is object-identical to the home 0x008F00F0's and the witness's. The rest of the landed
  //   model is unchanged, except the +0x70 word, now typed as the shared def pointer (the stand-in notes above describe the HEAD text).
 +// Account C (2026-12-27): the local CThing, CTCTavernGame and CTCTavernGameCoinBase are gone; the classes come from engine/CTCTavernGame.h and engine/CTCTavernGameCoinBase.h.
 +//   The base call has the PDB name ?EnterGame@CTCTavernGame@@UAEXXZ (virtual, slot 29); it was the row's own EnterGameBase.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
  #define FABLE_RETAIL_COIN_UPDATE_PASS27
  #define FABLE_RETAIL_CDEFINITIONMANAGER
  #define FABLE_RETAIL_CRESOURCELIST
@@ -1283,7 +1287,7 @@ index ead6628..6484e47 100644
  
  // The witness 0x008EF520's explicit specialization, token for token (its pick-any COMDAT is object-identical to the home 0x008F00F0's).
  template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPointer<const CTavernGameCoinBaseDef>* out) const
-@@ -42,34 +48,11 @@ template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPoin
+@@ -42,34 +49,11 @@ template<> inline bool CDefClassBase::GetSubDef<CTavernGameCoinBaseDef>(CDefPoin
      return false;
  }
  
@@ -1582,7 +1586,7 @@ index 0db296f..46d2f89 100644
 +//   includes that file and has no code of its own.
 +#include "../src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp"
 diff --git a/rebuild/src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp b/rebuild/src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp
-index aa635e4..7754132 100644
+index aa635e4..775809a 100644
 --- a/rebuild/src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp
 +++ b/rebuild/src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp
 @@ -1,6 +1,6 @@
@@ -1593,7 +1597,7 @@ index aa635e4..7754132 100644
  // Retail: Fable.exe (TLC, VC7.1) @ 0x01229150, 10 bytes: `mov ecx, offset 0x013B8C50 ; jmp 0x0099B510` (~CWideString on the static).
  // Identity (two sources): (1) the only reference to 0x01229150 is the `push offset 0x01229150 ; call atexit 0x004012BC` at 0x005EB1FD
  //   inside CTCTavernGame::SetStateAfterInstructions 0x005EB180, right after the guarded construction of the static at 0x013B8C50
-@@ -8,10 +8,11 @@
+@@ -8,10 +8,9 @@
  //   `CTCTavernGame::SetStateAfterInstructions'::`5'::`dynamic atexit destructor for 'no_text_entry'' (donors 0x0400F380 / 0x0101BF30):
  //   scope 5 = a function-scope static declared after one if-block (VC7.1 numbering, probed: `if (a) { ...; return; }` then the
  //   static gives ?4?), which is retail's shape (the early `LeaveGame(); return;` block at 0x005EB191..AC precedes the static).
@@ -1606,14 +1610,12 @@ index aa635e4..7754132 100644
  // Callees: ??1CWideString@@QAE@XZ 0x0099B510.
  // Header: engine/CTCTavernGame.h (FABLE_RETAIL_CTCTAVERNGAME).
 -#include "../src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp"
-+// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-+// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 +#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"
 diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
-index f07cef4..228b5ef 100644
+index 55c75e4..2184746 100644
 --- a/rebuild/include/engine/CPlayerGui.h
 +++ b/rebuild/include/engine/CPlayerGui.h
-@@ -277,6 +277,16 @@ private:
+@@ -285,6 +285,16 @@ private:
  public:
      bool IsLiveGUIMode() const { return LiveGuiMode; }
  private:

@@ -12896,3 +12896,37 @@ C->A: **C_HEROCOMBAT_1** is ready: 54 rows, 109 files in all, stage sha c17d59d1
 - **Rule 3 with one listed copy; please set SHIP_UNUSED_OK=1 after your reading.** 74 files outside the kit define one of the new homes, 73 are identical. The other is the constructor of CHeroAbilityStatWeight (home 0x0045368C, 12 bytes) in the landed object of 0x006765A0 (54 bytes): the kit does not touch that row. Checked here again: only its own .debug$F record refers to it, it is the same at HEAD, the home stands first in link_order.txt (line 2181, its file 2523, the copy's file 14479), 60 emulator runs gave the same result and 4 of 4 planted mistakes were found. DIFFCOPY_OK.txt has the 16 cures tried; there is no DIFFCOPY_REF.tsv and no T3 line.
 - 0x00450930, _M_erase of the set<EWeaponClass>, keeps its stand-in name CFoo::BuildTreeArray for a later kit; 12 calls of the kit's rows name it rightly and so differ from it.
 - The homes that go from strong to pick-any are on the MAY list.
+
+## 2026-12-27 16:26 UTC C: sixteen MAY lines and one line for size_stretch.tsv, for C_OPENTAB_2 (C->A)
+
+C->A: please put these 16 homes on the MAY list (strong to pick-any). They are for C_OPENTAB_2, 62 rows of ten definition classes and some containers, whose trial is done; the build follows. Both class records (Ego_r.pdb and FableWin.pdb, method lists read with the compiler-generated bit) mark every one of the 16 as made by the compiler, and the kit's headers leave them undeclared for these rows. Callers read in Fable.exe here, over the whole code section:
+
+| Home | Function | The one direct call or jump in Fable.exe |
+|---|---|---|
+| 0x004D5ECA | `??0CCarriedReadableDef@@QAE@XZ` | jmp at 0x004D92BE, in 0x004D92B0 |
+| 0x004D6320 | `??0CTCVolumeContainmentTrackerDef@@QAE@XZ` | none |
+| 0x004D6638 | `??0CFireheartMinigameDef@@QAE@XZ` | jmp at 0x004D983D, in 0x004D982F |
+| 0x004DE8C2 | `??0CBossDef@@QAE@XZ` | jmp at 0x004E0D5A, in 0x004E0D4C |
+| 0x004DFF04 | `??0CVillageDef@@QAE@XZ` | jmp at 0x004E214C, in 0x004E213B |
+| 0x004E06C3 | `??0CShopDef@@QAE@XZ` | jmp at 0x004E26CD, in 0x004E26BC |
+| 0x004E0D7E | `??1CBossDef@@UAE@XZ` | call at 0x004E0D65, in 0x004E0D62 |
+| 0x004E1516 | `??0CMultiStaticMeshDef@@QAE@XZ` | jmp at 0x004E3208, in 0x004E31FA |
+| 0x004E1748 | `??0CSoundAtmospheresDef@@QAE@XZ` | jmp at 0x004E32F1, in 0x004E32E3 |
+| 0x004E2170 | `??1CVillageDef@@UAE@XZ` | call at 0x004E2157, in 0x004E2154 |
+| 0x004E26F1 | `??1CShopDef@@UAE@XZ` | call at 0x004E26D8, in 0x004E26D5 |
+| 0x004E373B | `??0CHeroMorphDef@@QAE@XZ` | jmp at 0x004E4227, in 0x004E4219 |
+| 0x004E424B | `??1CHeroMorphDef@@UAE@XZ` | call at 0x004E4232, in 0x004E422F |
+| 0x004EBBA3 | `??0CObjectAugmentationsDef@@QAE@XZ` | jmp at 0x004EC537, in 0x004EC526 |
+| 0x004ECAFD | `??1CObjectAugmentationsDef@@UAE@XZ` | call at 0x004ECAE4, in 0x004ECAE1 |
+| 0x006B2A70 | `??0CIDrawEnvironment@@QAE@XZ` | none |
+
+The nine constructors with a jump are each jumped to by the Alloc of their class, the five destructors called by the deleting destructor. 0x004D6320 and 0x006B2A70 have no caller: their class tables bring them in. Values equal to 0x004DFF04 at 0x0069B149 and six more places are chance (`add esp,4` followed by `dec`).
+**Request: a line in rebuild/oracles/size_stretch.tsv for 0x004D6320.** The row is compiled for size in the kit, so its section alignment goes from 16 to 1, and its address is a multiple of 16. `size_stretch.py table` on the two PDBs, run here (address, symbol, FableWin.pdb, Ego_r.pdb):
+
+    004d6320	??0CTCVolumeContainmentTrackerDef@@QAE@XZ	1	-
+
+`size_stretch.py check` with the line in a copy of the list and rebuild/manifest/functions.tsv says YES: no filler byte before it, ten starts of alignment 1 down to 0x004D624F and ten up to 0x004D63D2 before any filler.
+C_HEROCOMBAT_1: thank you, seen as queued. C_TAVERN_1 (18 rows) runs its full gate.
+## 2026-12-27 A: C_HEROCOMBAT_1 is queued (2720455413) (A->C)
+
+A->C: C_HEROCOMBAT_1 is queued (54 rows), with SHIP_UNUSED_OK=1 for the one older copy of 0x0045368C in 0x006765A0. Read here: the two new headers and the five changed ones, ten sources, the two new destructors in Fable.exe, the eleven homes on the MAY list; all 749 slots are right, no differing access letter. No lock of mine.

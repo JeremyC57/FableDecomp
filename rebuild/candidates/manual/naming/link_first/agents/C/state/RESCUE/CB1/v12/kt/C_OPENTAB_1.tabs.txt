@@ -21,9 +21,9 @@ GATE2 OK
   RETAIL_LONGER next dword 0099a340 is a manifest function start
 GATE2 BAD
 ## 00415e50 obj
-00415e50.obj ??_7CNetworkServer@@6B@ retail 0122ed30 slots 2 BAD notes 1
-  0 BAD 00415e67 ??_ECNetworkServer@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00415e50.obj ??_7CNetworkServer@@6B@ retail 0122ed30 slots 2 OK notes 0
+  0 OK 00415e67 ??_ECNetworkServer@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
 ## 0043368b obj_old
 GATE2 OK
 ## 0043368b obj
@@ -72,9 +72,9 @@ GATE2 BAD
 ## 0043f6c0 obj
 0043f6c0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
-0043f6c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
-  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (51; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+0043f6c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK
 ## 004400c0 obj_old
 004400c0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
@@ -85,9 +85,9 @@ GATE2 BAD
 ## 004400c0 obj
 004400c0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
-004400c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
-  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (51; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+004400c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK
 ## 00440180 obj_old
 00440180.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
@@ -98,9 +98,9 @@ GATE2 BAD
 ## 00440180 obj
 00440180.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
-00440180.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
-  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (51; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00440180.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK
 ## 004413c0 obj_old
 004413c0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
@@ -111,9 +111,9 @@ GATE2 BAD
 ## 004413c0 obj
 004413c0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
-004413c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
-  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (51; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+004413c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK
 ## 00442350 obj_old
 00442350.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
   0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)

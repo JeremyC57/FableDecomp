@@ -16,6 +16,7 @@
 //   model is unchanged, except the +0x70 word, now typed as the shared def pointer (the stand-in notes above describe the HEAD text).
 // Account C (2026-12-27): the local CThing, CTCTavernGame and CTCTavernGameCoinBase are gone; the classes come from engine/CTCTavernGame.h and engine/CTCTavernGameCoinBase.h.
 //   The base call has the PDB name ?EnterGame@CTCTavernGame@@UAEXXZ (virtual, slot 29); it was the row's own EnterGameBase.
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_COIN_UPDATE_PASS27
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST

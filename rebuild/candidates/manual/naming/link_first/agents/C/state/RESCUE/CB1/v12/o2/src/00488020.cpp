@@ -2,7 +2,7 @@
 // the hero's log book and the two creatures
 // Leaf: ??1CPlayer@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00488020, 1200 bytes. Its one call stands at 0x0044BE33, in the deleting destructor 0x0044BE30. Class table: 0x01231CC4 (RTTI .?AVCPlayer@@).
-// Names: Ego_r.pdb and FableWin.pdb; both list the destructor in player.obj.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; Ego_r.pdb and FableWin.pdb list the destructor in player.obj.
 // Callees: ~list<EPlayerMode> 0x0044B970, ~CBaseIntelligentPointer 0x00A01C10, operator delete 0x00BFE9BC, ~CInitBaseClass 0x0099A410.
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CPLAYER_LIFETIME

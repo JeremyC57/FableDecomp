@@ -6032,3 +6032,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CTCTavernGameCardBlackjack.h	naming	claimed	C_TAVERN_1 (CB2), 18 rows
 2026-12-27	C	kit C_GRAPHBANK_1 (36 rows and its headers)	naming	done	landed 871759669c
 2026-12-27	C	00ddd030,00e3e720,00e68b20,00f045e0,00f14770,00f28810,00f280a0,00f342b0,00f34bf0,00f353f0	naming	claimed	C_SCRIPTHANDLE_3 (CB2): short tables of the script handle bases and of CDefPointeeBase
+2026-12-27	C	00f33d00,00f33d20,00f33d40,00f33d70	naming	claimed	C_SCRIPTHANDLE_3 (CB2): private wrapper functions of CFireHeartPatternDef, table 0x01301C40

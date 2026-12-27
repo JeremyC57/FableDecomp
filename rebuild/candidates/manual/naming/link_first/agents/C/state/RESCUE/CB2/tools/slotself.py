@@ -22,6 +22,7 @@ def leaf(a):
     m=re.search(r'(?m)^// Leaf:\s*(\?\S+)',open(f,errors='replace').read()); return m[1] if m else ''
 N=lambda s: g['AN'](s or '').replace('??_E','??_G',1)
 for K in a0[1:]:
+    if not os.path.exists(L+'r/%s/new_names.tsv'%K): print('SLOTSELF',K,'STOP no new_names.tsv: tools/newnames.py writes it'); continue   # main, 2026-12-27: a missing input never passes
     NEW={}
     for l in open(L+'r/%s/new_names.tsv'%K) if os.path.exists(L+'r/%s/new_names.tsv'%K) else ():
         q=l.rstrip('\n').split('\t')

@@ -1,7 +1,7 @@
 // CHeroMorphDef::Alloc() -- the factory of the definition class
 // Leaf: ?Alloc@CHeroMorphDef@@SIPAVCDefClassBase@@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E4219, 22 bytes, compiled for size: operator new 0x00BFEA1A, then a jump to the constructor 0x004E373B.
-// Names: Ego_r.pdb and FableWin.pdb. Class table: 0x01242BCC (RTTI .?AVCHeroMorphDef@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Class table: 0x01242BCC (RTTI .?AVCHeroMorphDef@@).
 // Constructor, destructor 0x004E424B and deleting destructor 0x004E422F are the compiler's own; their rows are this source.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

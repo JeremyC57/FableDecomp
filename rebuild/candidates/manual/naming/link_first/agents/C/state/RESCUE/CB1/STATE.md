@@ -959,3 +959,6 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 15:49 OPENTAB_1 build + chain started (pm/b3.sh, 56 rows)
 15:51 HEROCOMBAT gate: PRE STOP tracker 'MISSING 004536a4' = my newrow.py line too much (name already at HEAD); line out (EXPECTED_MOVES as held, 28), script + README fixed, stage unchanged; gatet.sh again
 15:51 HEROCOMBAT: 2nd gatet stopped in ready.sh (precheck.log was the stopped one); t/pret.sh (new) = pre-check alone, then gatet.sh; newrow.py asks reloc_bindings.tsv; main: gate may go on, README sentence must be in the kit folder, tell main after the gate
+15:55 HEROCOMBAT full gate running; OPENTAB_1 built (sha 3b983beaa8), chain runs. C_OPENTAB_2 = 60 rows drafted (all2.lst), all EQUAL + tables OK; CTC list becomes C_OPENTAB_3. Next: header texts + MAY list to main, mkkit, hdrpre, pretrial
+16:00 o2 = 65 rows (added tree ctors 004dd2d7 004dd301 004dd3c4, ~tree 004eb98f, 004ebdf1, vector copy 004ebe1a); MAY list pm: v12/C_OPENTAB_2.may.txt (16); waits for W (chain OPENTAB_1) for mkkit -> hdrpre -> headers to main. o3 = CTC list (C_OPENTAB_3)
+16:18 OPENTAB_1 second build (56 rows: six rows the packer had left out are cured) started with pm/b3.sh; HEROCOMBAT gate PASS

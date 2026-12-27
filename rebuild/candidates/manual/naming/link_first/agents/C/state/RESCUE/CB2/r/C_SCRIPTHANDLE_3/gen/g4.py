@@ -14,7 +14,7 @@ for a in sys.argv[4:]:
     sw=[x for x in sw if x!='EMPTY_SCRIPT_ALIVE_CTOR_PASS31']; decl='\n'.join(l for l in decl.split('\n') if 'inline NScript::CIsThing' not in l)
     named=body.replace('SetPredicate(%s(Me));'%n,'{\n        %s filter(Me);\n        SetPredicate(filter);\n    }'%n)
     for h,c,p,b in itertools.product(HS,CS,PS,BS):
-        pre=D(*BASE,*sw,HT,'SCRIPT_MOVE_ENUM',*((STB+'OUTOFLINE_DTOR',) if h=='o' else ()),*(('CSCRIPTTHING_IMPLICIT_COPY',) if c=='3' else ()),*MOV)+I('fable_string.h','engine/CCountedPointer.h','engine/CScriptThing.h','engine/CScriptGameResourceObjectScriptedThingBase.h',*inc,*INC1,'engine/ETextGroupSelectionMethod.h',*RET)+(CPY if c=='1' else '')+pred(n,p)+(CPY if c=='4' else CPYF if c=='5' else '')+decl
+        pre=D(*BASE,*sw,HT,'SCRIPT_MOVE_ENUM','CPREDICATEBASE_NOVTABLE',*((STB+'OUTOFLINE_DTOR',) if h=='o' else ()),*(('CSCRIPTTHING_IMPLICIT_COPY',) if c=='3' else ()),*MOV)+I('fable_string.h','engine/CCountedPointer.h','engine/CScriptThing.h','engine/CScriptGameResourceObjectScriptedThingBase.h',*inc,*INC1,'engine/ETextGroupSelectionMethod.h',*RET)+(CPY if c=='1' else '')+pred(n,p)+(CPY if c=='4' else CPYF if c=='5' else '')+decl
         st='SetPredicate(%s(Me));'%n
         bd={'t':body,'n':named,'1':body.replace(st,st+'\n#pragma inline_depth()').replace('TRetVoid _Fail_Val;\n    '+st,'TRetVoid _Fail_Val;\n#pragma inline_depth(1)\n    '+st),'2':body.replace(st,st+'\n#pragma inline_depth()').replace('TRetVoid _Fail_Val;\n    '+st,'TRetVoid _Fail_Val;\n#pragma inline_depth(2)\n    '+st)}[b]
         var(a,h+c+p+b,pre,bd,'')

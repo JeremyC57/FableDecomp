@@ -5,6 +5,4 @@
 // Callees: virtual LeaveGame [+0x78] (vtable slot 30, 0x005EC650). Data: CTCAIScratchpad::QuitTavernGame 0x013BAE1C.
 // TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order as retail's does; the compiler expands SetState
 //   there at the constant states. This row had its own copy of the body, a second strong definition beside that file's. Included below with no code of its own.
-// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 #include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"

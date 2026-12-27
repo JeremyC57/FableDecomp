@@ -1,7 +1,7 @@
 // CPlayer::CPlayer() -- the default constructor: every member starts empty, the body does nothing
 // Leaf: ??0CPlayer@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0044BC10, 533 bytes. Its one call stands at 0x0044A1D0. Class table: 0x01231CC4 (RTTI .?AVCPlayer@@).
-// Names: Ego_r.pdb and FableWin.pdb; both list the constructor in player_manager.obj.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; Ego_r.pdb and FableWin.pdb list the constructor in player_manager.obj.
 // Callees: CInitBaseClass::CInitBaseClass 0x0099A310, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, malloc 0x00BFEA0E (the list's sentinel node).
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CPLAYER_LIFETIME

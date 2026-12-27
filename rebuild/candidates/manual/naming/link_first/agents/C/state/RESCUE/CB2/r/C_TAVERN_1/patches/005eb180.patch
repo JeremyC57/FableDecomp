@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp
-index abb6f01..20cf923 100644
+index abb6f01..fff786f 100644
 --- a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp
 +++ b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp
-@@ -9,79 +9,10 @@
+@@ -9,79 +9,8 @@
  //   CSubtitleRenderer::SetText (four texts) 0x00492F69; virtual LeaveGame (slot 30, +0x78), also through the inline SetState.
  // Data: the quit-request flag 0x013BAE1C, CMainGameComponent::PMainGameComponent 0x013B86A0 (PTextBank +0x14, PCutSceneMainFont
  //   +0x1614C), CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (SubtitleRenderer +0x18).
@@ -87,6 +87,4 @@ index abb6f01..20cf923 100644
 +//   previous / current state stores).
 +// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order. Included
 +//   below with no code of its own; that file also defines the function-local static no_text_entry and its exit destructor 0x01229150.
-+// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
-+// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 +#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"

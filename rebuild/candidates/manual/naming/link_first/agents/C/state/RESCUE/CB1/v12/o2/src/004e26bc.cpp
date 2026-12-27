@@ -1,7 +1,7 @@
 // CShopDef::Alloc() -- the factory of the definition class
 // Leaf: ?Alloc@CShopDef@@SIPAVCDefClassBase@@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E26BC, 22 bytes, compiled for size: operator new 0x00BFEA1A, then a jump to the constructor 0x004E06C3.
-// Names: Ego_r.pdb and FableWin.pdb. Class table: 0x01241F9C (RTTI .?AVCShopDef@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Class table: 0x01241F9C (RTTI .?AVCShopDef@@).
 // Constructor, destructor 0x004E26F1 and deleting destructor 0x004E26D5 are the compiler's own; their rows are this source.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

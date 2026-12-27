@@ -4,6 +4,8 @@
 // Callee: CInitBaseClass::CInitBaseClass 0x0099A310.
 // Name: FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+#include "engine/CInitBaseClass.h"
+#pragma optimize("s", on)   // the deleting destructor 0x00415E67, which the class table takes along, is compiled for size
 #include "engine/CNetworkServer.h"
 
 namespace {

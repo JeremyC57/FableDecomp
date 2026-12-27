@@ -36,4 +36,15 @@ for a,(f,c,t) in M.items():
 // Thin row of 0x{f.upper()} {c}::Alloc: the constructor of {c} calls it, and the file holds the copy.
 '''+inc(f)); allr.append(a)
 allr.append('004d89b4')
+P1='U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@'; P2='U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@'; P3='U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@'
+def tr(k,E,P): return '??%s?$_Rb_tree@W4%s@@%sU?$_Select1st@%s@3@U?$less@W4%s@@@3@V?$allocator@%s@3@@std@@QAE@%s'%(k,E,P,P,E,P,'XZ' if k=='1' else 'ABU?$less@W4%s@@@1@ABV?$allocator@%s@1@@Z'%(E,P))
+for a,f,c,t,k,E,P,w in (('004dd2d7','004ec526','CObjectAugmentationsDef','EObjectAugmentationType, CObjectAugmentationParticleSet','0','EObjectAugmentationType',P1,'0x004EBAB0'),
+  ('004dd301','004ec526','CObjectAugmentationsDef','EObjectAugmentationType, CDefString','0','EObjectAugmentationType',P2,'0x004DF8AD'),
+  ('004dd3c4','004e26bc','CShopDef','EOpinionAttitudeType, float','0','EOpinionAttitudeType',P3,'0x004DF92A'),
+  ('004eb98f','004ec526','CObjectAugmentationsDef','EObjectAugmentationType, CObjectAugmentationParticleSet','1','EObjectAugmentationType',P1,'0x004ECAFD')):
+    open(f'src/{a}.cpp','w').write(f'''// std::_Rb_tree::{'_Rb_tree(const less&, const allocator&)' if k=='0' else '~_Rb_tree()'} of map<{t}> -- {'an empty tree: only the header node' if k=='0' else 'clears the tree and frees the header node'} (STLport 4.6 _tree.h)
+// Leaf: {tr(k,E,P)}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x{a.upper()}, compiled for size; {'its one call is in the constructor of the map' if k=='0' else 'called in ~CObjectAugmentationsDef'} {w}.
+// Thin row of 0x{f.upper()} {c}::Alloc: the file holds the copy.
+'''+inc(f)); allr.append(a)
 open('defs.lst','w').write('\n'.join(allr)+'\n'); print(len(allr))

@@ -54,7 +54,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 006ff930	C_OPENTAB_1	self	self	hand_port	?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z	006ff930	
 00436fb0	C_OPENTAB_1	binder	binder	hand_port	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	004354c0	
 004413c0	C_OPENTAB_1	binder	binder	hand_port	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	00442350	
-00482b08	C_OPENTAB_1	binder	binder	hand_port	??0CBaseClassNonCopyable@@IAE@XZ	005177e0	
 006404b0	C_OPENTAB_1	binder	binder	hand_port	?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z	004354c0	
 006f1770	C_OPENTAB_1	binder	binder	hand_port	??1CCombatSequenceGeneric@@UAE@XZ	006f1750	
+0099a2f0	C_OPENTAB_1	binder	binder	hand_port	??0CBaseClassNonCopyable@@IAE@XZ	005177e0	
 01246044	C_OPENTAB_1	binder	binder	hand_port	??_7CUIInterface@NUISystem@@6B@	0052e360	

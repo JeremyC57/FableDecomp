@@ -29,6 +29,7 @@
 // and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10 idiom).
 // Account C (2026-12-27): the local CThing, CRightHandedSet, CTCTavernGame and CTCTavernGameSpotTheAddition are gone; the classes come from engine/CTCTavernGame.h and
 //   engine/CTCTavernGameSpotTheAddition.h. The base call has the PDB name ?EnterGame@CTCTavernGame@@UAEXXZ (virtual, slot 29).
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER

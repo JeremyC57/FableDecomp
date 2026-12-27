@@ -1,8 +1,16 @@
 diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
-index b99c18b..3dbfc75 100644
+index b99c18b..c2cd255 100644
 --- a/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
 +++ b/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
-@@ -40,6 +40,7 @@
+@@ -31,6 +31,7 @@
+ //   full-definer link. The same body now comes from engine/CDefClassBase_GetSubDef.h at the same point of the TU (still visible, still
+ //   out of line), and the object emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88). Was: a same-TU strong
+ //   `template <>` definition.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -40,6 +41,7 @@
  #define FABLE_RETAIL_CTCBASE
  #define FABLE_RETAIL_CTHING
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -10,7 +18,7 @@ index b99c18b..3dbfc75 100644
  #define FABLE_RETAIL_CTHINGPHYSICAL
  #define FABLE_RETAIL_CTHINGGAMEOBJECT
  #define FABLE_RETAIL_CTHINGCREATUREBASE
-@@ -47,11 +48,31 @@
+@@ -47,11 +49,31 @@
  #define FABLE_RETAIL_CTCTAVERNGAME
  #define FABLE_RETAIL_CPLAYERGUI
  #define FABLE_RETAIL_CSUBTITLERENDERER
@@ -42,7 +50,7 @@ index b99c18b..3dbfc75 100644
  #include "engine/CTavernGameDef.h"
  #include "engine/CDefinitionManager.h"
  // GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body): engine/CDefClassBase_GetSubDef.h defines the member template at this point, so
-@@ -65,6 +86,10 @@
+@@ -65,6 +87,10 @@
  #include "engine/CPlayerManager.h"
  #include "engine/CPlayer.h"
  #include "engine/CPlayerGui.h"
@@ -53,7 +61,7 @@ index b99c18b..3dbfc75 100644
  #include "fable_game.h"
  
  // Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
-@@ -74,11 +99,9 @@
+@@ -74,11 +100,9 @@
  #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
  #include "engine/ETCInterfaceType.h"
  #include "engine/CTCAIScratchpad.h"
@@ -68,7 +76,7 @@ index b99c18b..3dbfc75 100644
  
  void CTCTavernGame::SetState(ETavernGameStates state)
  {
-@@ -96,6 +119,49 @@ void CTCTavernGame::SetState(ETavernGameStates state)
+@@ -96,6 +120,49 @@ void CTCTavernGame::SetState(ETavernGameStates state)
      TavernGameState = state;
  }
  
@@ -118,7 +126,7 @@ index b99c18b..3dbfc75 100644
  void CTCTavernGame::FrameUpdate()
  {
      if (IsBeingPlayed) {
-@@ -192,4 +258,41 @@ void CTCTavernGame::FrameUpdate()
+@@ -192,4 +259,41 @@ void CTCTavernGame::FrameUpdate()
      if (StateTimer > 0.0f)
          StateTimer -= 1.0f / CMainGameComponent::GetConstantFPS();
      ParentThing->SetAsRenderedThisFrame(4);
