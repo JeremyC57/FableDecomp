@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cdbf70	CB2	self	self	hand_port	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	00cdbf70	
+00ddd030	CB2	self	self	hand_port	?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ	00ddd030	
+00e3e720	CB2	self	self	hand_port	?PlayCutscene@CV_BordelloScript@NScript@@QAEXVCCharString@@_N@Z	00e3e720	
+00e68b20	CB2	self	self	hand_port	?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z	00e68b20	
+00f045e0	CB2	self	self	hand_port	?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f045e0	
+00f14770	CB2	self	self	hand_port	?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ	00f14770	
+00f280a0	CB2	self	self	hand_port	?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXI@Z	00f280a0	
+00f28810	CB2	self	self	hand_port	?resize@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXI@Z	00f28810	
+00f2d6e0	CB2	self	self	hand_port	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	00f2d6e0	
+00f33b90	CB2	self	self	hand_port	??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z	00f33b90	
+00f33d00	CB2	self	self	hand_port	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ	00f33d00	
+00f33d20	CB2	self	self	hand_port	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z	00f33d20	
+00f33d40	CB2	self	self	hand_port	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z	00f33d40	
+00f33d70	CB2	self	self	hand_port	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z	00f33d70	
+00f342b0	CB2	self	self	hand_port	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z	00f342b0	
+00f34bf0	CB2	self	self	hand_port	?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXI@Z	00f34bf0	
+00f353f0	CB2	self	self	hand_port	?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXI@Z	00f353f0	
