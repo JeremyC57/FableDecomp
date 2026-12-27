@@ -1,36 +1,57 @@
-#include <cstdio>
-#include <cstring>
-static char g_seq[64] = "";
-static void note(const char* s) { std::strcat(g_seq, s); }
-static const char* g_name = 0;
-static bool* g_value = 0;
-static bool g_default = true;
-class CPersistContext { public:
-    void Transfer(const char* name, bool& value, const bool& defaultValue) { g_name = name; g_value = &value; g_default = defaultValue; note("T"); }
-};
-static bool g_baseFlag = false;
-struct CTCContainer_Calls {
-    virtual void v00() { }
-    virtual void Persist(CPersistContext* context, bool flag) { g_baseFlag = flag; note("C"); }
-    unsigned char _pad04[0x14];
-};
-struct CTCContainerRewardHero_Calls : CTCContainer_Calls { bool Enabled; bool CreateObjectsThatTimeOut; unsigned char _pad1a[2]; };
-class CTCChest : public CTCContainerRewardHero_Calls { public:
-    unsigned char ChestOpener[0x14]; bool ChestOpen;
-    virtual void Persist(CPersistContext* context, bool flag)
-    {
-        CTCContainer_Calls::Persist(context, flag);
-        context->Transfer("ChestOpen", ChestOpen, false);
-    }
-};
+// Behaviour test for 0x00750010: CTCChest::OnSerialise(CPersistContext& context, bool loading) -- the items of the container, then the flag ChestOpen
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCONTAINER
+#define FABLE_RETAIL_VT_CTCCONTAINERREWARDHERO
+#define FABLE_RETAIL_VT_CTCCHEST
+#include "engine/CThing.h"
+#include "engine/CPersistContext.h"
+#include "engine/CTCChest.h"
+#include "engine/CDateAndTime.h"
+
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
+{
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
+}
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+// Stand-ins.
+template<> void CPersistContext::Transfer<bool>(const char* name, bool& value, const bool& normal) { CHECK((void*)this == g_blob); sprintf(g_log + strlen(g_log), "%s%d ", name, (int)normal); Log("at", &value); }
+void CTCContainer::OnSerialise(CPersistContext& context, bool full) { CHECK((void*)&context == g_blob); Log(full ? "items1:" : "items0:", this); }
+
+static void Test() { char* memory = Memory(0xAB); for (int full = 0; full < 2; ++full) { ((CTCChest*)memory)->CTCChest::OnSerialise(*(CPersistContext*)g_blob, full != 0); if (full) EXPECT("items1:0 ChestOpen0 at30 "); else EXPECT("items0:0 ChestOpen0 at30 "); } }
+
 int main()
 {
-    CTCChest chest; chest.ChestOpen = true;
-    CPersistContext ctx;
-    CTCContainer_Calls* base = &chest;
-    base->Persist(&ctx, true);
-    if (std::strcmp(g_seq, "CT") || !g_baseFlag || g_name == 0 || std::strcmp(g_name, "ChestOpen") || g_value != &chest.ChestOpen || g_default)
-    { std::printf("00750010_TEST FAIL\n"); return 1; }
-    std::printf("00750010_TEST PASS\n");
-    return 0;
+    Test();
+    printf(g_fails ? "00750010_TEST FAIL\n" : "00750010_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

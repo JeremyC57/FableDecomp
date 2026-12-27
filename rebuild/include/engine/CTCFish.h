@@ -14,6 +14,13 @@
 class CFishDef;
 class CTCFish : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCFISH
+    // Opt-in (row 0x007DFB20): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x0126FD2C. Declarations only.
+    CTCFish(CThing&);                                                    // 0x007DFB20
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x007DFC50
+    virtual CCharString GetClassTypeName() const;                        // 22 0x007DFC60
+    // Both PDBs mark the destructor as the compiler's.
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_FISH; }
 #ifdef FABLE_RETAIL_CREATEFISH_PASS29
     CDefPointer<const CFishDef> GetPDef() const { return PDef; }

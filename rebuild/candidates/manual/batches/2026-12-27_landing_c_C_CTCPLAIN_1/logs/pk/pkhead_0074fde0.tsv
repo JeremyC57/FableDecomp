@@ -1,0 +1,7 @@
+# leaf ??_GCTCContainer@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1SContainerItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GSContainerItem@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Destroy@CRetailVector_ContainerItem@@SAXPAUSContainerItem@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1CRetailVector_ContainerItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??1CTCContainer@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	72	-	n	n	?DestroyContainer@@YAXPAVCTCContainer@@@Z

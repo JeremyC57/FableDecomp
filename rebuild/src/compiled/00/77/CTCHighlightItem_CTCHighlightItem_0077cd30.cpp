@@ -1,14 +1,6 @@
-// CTCHighlightItem::~CTCHighlightItem() -- pick-up highlight component dtor: stop the highlight run, then ~PParticleEmitter and ~CTCBase
+// CTCHighlightItem::~CTCHighlightItem() -- stops the highlight, then the particle pointer and CTCBase
 // Leaf: ??1CTCHighlightItem@@UAE@XZ
-// Flags: none
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0077CD30.
-// Identity: RTTI vtable 0x0126AF14 (CTCHighlightItem : CTCBase), Ego_r.pdb ??1CTCHighlightItem@@UAE@XZ (catalog name was wrong).
-// Callees: CTCHighlightItem::DoStopRunning 0x0077CCA0 (Ego_r IAE), ~CIntelligentPointer, ~CTCBase.
-// Shape: `DoStopRunning();` then the member and base destructors (overlay FABLE_RETAIL_CTCHIGHLIGHTITEM).
-#define FABLE_RETAIL_CTCHIGHLIGHTITEM
-#include "engine/CTCHighlightItem.h"
-
-CTCHighlightItem::~CTCHighlightItem()
-{
-    DoStopRunning();
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0077CD30, 30 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x0077C920, whose file defines this function.
+#include "../src/compiled/00/77/CTCHighlightItem_CTCHighlightItem_0077c920.cpp"
