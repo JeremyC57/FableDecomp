@@ -9,6 +9,11 @@
 #define FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_VIRTUAL_MODEL
 #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 #define FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_ALLOC_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_IMPLICIT_CTOR   // R1
+// The deleting destructor of CIntelligentPointer<CThingBuilding> is speed-mode code in Fable.exe (0x0050F3A0), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThingBuilding
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_TavernKeeper.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_TavernKeeper::Alloc()

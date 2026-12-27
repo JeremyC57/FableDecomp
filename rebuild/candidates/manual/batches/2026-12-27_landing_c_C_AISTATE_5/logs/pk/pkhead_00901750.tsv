@@ -1,0 +1,5 @@
+# leaf ??1CAIStateGroup_TavernServer@@UAE@XZ  source_a=yes  
+EQ	EQ	008fda24	b,c	pickany	5	5	n	n	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	53	-	n	n	?KillOne@@YAXPAVCAIStateGroup_TavernServer@@@Z

@@ -1,0 +1,5 @@
+00901dc5.obj ??_7CAIStateGroup_ApprenticeHero@@6B@ retail 0128aec4 slots 15 OK notes 0
+  0 OK 00901da9 ??_ECAIStateGroup_ApprenticeHero@@UAEPAXI@Z ??_G bytes EQ (28)
+00901dc5.obj ??_7CAIStateGroup_SkillPractice@@6B@ retail 0128af1c slots 15 OK notes 0
+  0 OK 00901de9 ??_ECAIStateGroup_SkillPractice@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

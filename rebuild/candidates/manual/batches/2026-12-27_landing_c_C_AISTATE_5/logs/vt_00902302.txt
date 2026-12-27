@@ -1,0 +1,5 @@
+00902302.obj ??_7?$CIntelligentPointer@$$CBVCThingTrackNode@@@@6B@ retail 0125a894 slots 1 OK notes 0
+  0 OK 0065e117 ??_E?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902302.obj ??_7CAIStateGroup_NonVillageGuardPatrol@@6B@ retail 0128b87c slots 14 OK notes 0
+  0 OK 008ff5fa ??_ECAIStateGroup_NonVillageGuardPatrol@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

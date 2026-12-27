@@ -26,6 +26,15 @@ public:
     // (retail RTTI vftable of CAIStateGroup_HoverHornetQueen; returns TimingCritical +0x60). Declaration only; no layout change, no new slot.
     virtual bool IsTimingCritical() const;
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ONREPLACE
+public:
+    // Opt-in (rows 0x0095AB30 and 0x0095AA00, which define them; with _ATTACK_PASS23): Ego_r.pdb + FableWin.pdb
+    // ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ (0x0097FC70 / 0x02C10820; the override of slot 10 of the retail vftable 0x0128D484)
+    // and ?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ (0x0097FAB0 / 0x02C125C0). Declarations only: no layout change, no new slot.
+    virtual void OnReplace();                                            // 0x0095AB30
+protected:
+    void ClearUpBabies();                                                // 0x0095AA00
+#endif
 protected:
     bool IsStillRunnable();                                              // 0x0095A420 ?IsStillRunnable@CAIStateGroup_HoverHornetQueen@@IAE_NXZ
     void Attack();
@@ -81,6 +90,11 @@ FABLE_STATIC_ASSERT_AT(41, sizeof(CAIStateGroup_HoverHornetQueen) == 0x68);
 #include "engine/CAIStateGroup_HoverMovementBase.h"
 #include "engine/C3DVector.h"
 class CThing;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR
+class CThing;
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#endif
 class CAIStateGroup_HoverHornetQueen : public CAIStateGroup_HoverMovementBase {
 protected:
     bool IsStillRunnable();                                              // 0x0095A420 ?IsStillRunnable@CAIStateGroup_HoverHornetQueen@@IAE_NXZ
@@ -90,9 +104,17 @@ protected:
     bool bOneTime;                                                       // +0x34
     CThing* PEmitter;                                                    // +0x38
     CThing* PEmitter2;                                                   // +0x3c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR
+    std::vector<CIntelligentPointer<CThing> > Things;
+#else
     unsigned char Things[0xc];                                           // +0x40 vector<CIntelligentPointer<CThing> >
+#endif
     long CurrentCirclePoint;                                             // +0x4c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR
+    std::vector<CIntelligentPointer<CThing> > CircleMarkers;
+#else
     unsigned char CircleMarkers[0xc];                                    // +0x50 vector<CIntelligentPointer<CThing> >
+#endif
     long EnemyKnockDownFrame;                                            // +0x5c
     bool TimingCritical;                                                 // +0x60
     unsigned char RouteDirection[0x4];                                   // +0x64 eWaspDirection
@@ -104,7 +126,19 @@ protected:
     // without it the class is abstract. Declarations only, no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x0090310E), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_HoverHornetQueen();                                     // 0x0090310E
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name); // slot 1  0x0095A890
+    virtual bool IsTimingCritical() const;                                       // slot 7  0x0090313B
+    virtual EAIStateGroupType GetStateGroupType() const;                         // slot 8  0x00903137
+    virtual void OnReplace();                                                    // slot 10 0x0095AB30
+    virtual bool IsRunnable();                                                   // slot 11 0x0095B5A0
+    virtual bool IsCombatStateGroup() const;                                     // slot 20 0x00903134
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
     public: virtual void Update();
 #endif

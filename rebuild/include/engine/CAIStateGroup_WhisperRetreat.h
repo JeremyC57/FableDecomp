@@ -51,6 +51,10 @@ class CCharString;
 class CThingAICreature;
 enum EAIStateGroupType;
 enum EScriptAIPriority;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_IMPLICIT_CTOR
+class CThing;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -70,7 +74,11 @@ protected:
 public:
     virtual bool IsCombatStateGroup() const;                              // slot 20 0x0090188B ?IsCombatStateGroup@CAIStateGroup_WhisperRetreat@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PArenaCentre;
+#else
     unsigned char PArenaCentre[0x8];                         // +0x1c CIntelligentPointer<CThing>
+#endif
     bool          bIsRangeAttack;                            // +0x24
     unsigned char _pad_0x25[0x3];                            // +0x25
     long          NumHits;                                   // +0x28
@@ -80,7 +88,9 @@ public:
     // constructor 0x00901867 ??0CAIStateGroup_WhisperRetreat@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901867), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_WhisperRetreat();                                       // 0x00901867
+#endif
 #endif
 };
 #pragma pack(pop)

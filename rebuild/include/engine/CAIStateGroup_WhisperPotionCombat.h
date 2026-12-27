@@ -21,6 +21,11 @@ class CCharString;
 class CThingAICreature;
 enum EAIStateGroupType;
 enum EScriptAIPriority;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERPOTIONCOMBAT_IMPLICIT_CTOR
+class CThing;
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -51,7 +56,11 @@ protected:
     C3DVector Jump_to_pos;
 #else
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERPOTIONCOMBAT_IMPLICIT_CTOR
+    std::vector<CIntelligentPointer<CThing> > TrapThings;
+#else
     unsigned char TrapThings[0xc];                           // +0x1c vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
+#endif
     long          FrameLastRun;                              // +0x28
     float         Jump_to_pos_X;                             // +0x2c C3DVector::X
     float         Jump_to_pos_Y;                             // +0x30 C3DVector::Y
@@ -62,7 +71,9 @@ public:
     // default constructor 0x009031BA ??0CAIStateGroup_WhisperPotionCombat@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_WHISPERPOTIONCOMBAT_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009031BA), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_WhisperPotionCombat();                                  // 0x009031BA
+#endif
 #endif
 };
 #pragma pack(pop)

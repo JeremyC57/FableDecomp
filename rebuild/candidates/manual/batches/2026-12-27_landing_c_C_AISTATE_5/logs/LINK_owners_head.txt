@@ -1,0 +1,12 @@
+rc=145 LNK2005/LNK1169 lines=11
+008fed9b.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionGuardFollowPlayer::CAIStateGroup_MinionGuardFollowPlayer(void)" (??0CAIStateGroup_MinionGuardFollowPlayer@@QAE@XZ) already defined in 008fd38f.obj
+008fedbf.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionGuardFollowPlayer::CAIStateGroup_MinionGuardFollowPlayer(void)" (??0CAIStateGroup_MinionGuardFollowPlayer@@QAE@XZ) already defined in 008fd38f.obj
+008fedbf.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_MinionGuardFollowPlayer::Alloc(void)" (?Alloc@CAIStateGroup_MinionGuardFollowPlayer@@SIPAVCAIStateGroupBase@@XZ) already defined in 008fed9b.obj
+008ffd02.obj : error LNK2005: "public: __thiscall CAIStateGroup_TellStory::CAIStateGroup_TellStory(void)" (??0CAIStateGroup_TellStory@@QAE@XZ) already defined in 008ffcf0.obj
+0090248a.obj : error LNK2005: "public: __thiscall CAIStateGroup_TellStory::CAIStateGroup_TellStory(void)" (??0CAIStateGroup_TellStory@@QAE@XZ) already defined in 008ffcf0.obj
+0090248a.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_TellStory::Alloc(void)" (?Alloc@CAIStateGroup_TellStory@@SIPAVCAIStateGroupBase@@XZ) already defined in 008ffd02.obj
+00902907.obj : error LNK2005: "public: __thiscall CAIStateGroup_HoverWanderAroundThing::CAIStateGroup_HoverWanderAroundThing(void)" (??0CAIStateGroup_HoverWanderAroundThing@@QAE@XZ) already defined in 008fe105.obj
+0090292e.obj : error LNK2005: "void __cdecl KillOne(class CAIStateGroup_HoverWanderAroundThing *)" (?KillOne@@YAXPAVCAIStateGroup_HoverWanderAroundThing@@@Z) already defined in 008fe105.obj
+00903367.obj : error LNK2005: "public: __thiscall CAIStateGroup_HoverHornetQueen::CAIStateGroup_HoverHornetQueen(void)" (??0CAIStateGroup_HoverHornetQueen@@QAE@XZ) already defined in 0090310e.obj
+00903383.obj : error LNK2005: "public: __thiscall CAIStateGroup_HoverHornetQueen::CAIStateGroup_HoverHornetQueen(void)" (??0CAIStateGroup_HoverHornetQueen@@QAE@XZ) already defined in 0090310e.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_AISTATE_5\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
