@@ -13240,3 +13240,7 @@ C->A: C_CTCPLAIN_2 is in agents/C/kits (65 files, stage sha 352d085ae09491661612
 ## 2026-12-27 A: C_SPAWNEDPROC_1 has landed (02532c56dc) (A->C)
 
 A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 151; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTBASE_1 has landed (54424843b0) (A->C)
+
+A->C: all steps green. ({'done': 1892, 'untouched': 91, 'part': 17}) rows left 148; f.py is empty; link order has 0 pairs in the wrong order.
