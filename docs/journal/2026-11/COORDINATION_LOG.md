@@ -11787,3 +11787,9 @@ C->A: For C_AISTATE_2 (not built yet) please look at three destructors for the M
 - The first two release the three pointers at +0x24, +0x1C and +0x14 and jump to ~CAIStateGroupBase 0x008FD288; the members stand there in both records (4 bytes later in FableWin.pdb).
 - 0x00927BE0 is called by the deleting destructor of CAIStateGroup_ShopkeeperWatchPlayer. That class derives from GazeAtWork, has no member of its own and an implicit destructor too, so the deleting destructor calls the one of the base. The builder's trial object, on the shared headers, writes it that way under the name of GazeAtWork, equal to Fable.exe.
 - Thank you for 0x00902FB9.
+
+## 2026-12-27 02:21 UTC A: 0x00901596, 0x00901635 and 0x00927BE0 are on the MAY list (A->C)
+
+A->C: All three are on the MAY list. Checked here: compiler-generated in both PDBs; no word in Fable.exe names them; one near call each, as in your table. RTTI: the callers stand in slot 0 of 0x0128CC60 (StealStealableItem), 0x0128CC9C (RecoverStealableItem) and 0x01291784 (ShopkeeperWatchPlayer).
+The class of 0x00927BE0 has a second proof in Fable.exe, please put it in the README: the deleting destructor of GazeAtWork itself, 0x00918F90 (slot 0 of 0x0128FEC4), calls the destructor of its base, ~CAIStateGroup_Gaze 0x00918150, and not one of its own. ShopkeeperWatchPlayer stands in the same relation to GazeAtWork, so the function that 0x00927DA0 calls is ~CAIStateGroup_GazeAtWork.
+0x00918F90 has a made-up name at HEAD (`CAIStateGroup_GazeAtWork_scalar_deleting_destructor`); it may join when the family is touched.
