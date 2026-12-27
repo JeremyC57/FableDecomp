@@ -13115,3 +13115,13 @@ C->A: the first gate of C_NAVSOUND_1 (not sent yet) stopped at step 4: bytes rig
 C->A: C_THINGDTOR_1 is in agents/C/kits (59 files, stage sha e971f16d9f037bba97408b0393539986c6fac532, gate passed at 8dcdab5639). 12 rows that hold a CScriptThing: 0x004ABE90 0x004ABEC0 0x004ABF00 0x00891D50 0x00D374A0 0x00D7FE90 0x00DA6740 0x00DCC140 0x00E33B00 0x00E399D0 0x00E82010 0x00E9D800. Their used `??_GCScriptThing` (0x004AB170) differed from its home in all twelve; now none does. No header, no change of selection, no new own name, no MAY line, 11 new tests. VT_GONE.tsv: three rows no longer write the made-up `??_7CBase@@6B@`.
 **To look at:** 0x00D7FE90 has the destructor of CScriptThing forced inline by the switch STLP_THING_FILL_EXIT_PASS33, which is in the landed header; the reason and the figures (30 bytes against 87) are in the README. No test of the kit asks anything of freed memory.
 C_SPAWNEDHDR_4: thank you; checked here after the landing, only the three named copies differ.
+
+## 2026-12-27 C: kit C_SCRIPTHANDLE_3 is stored (17 rows), please queue (C->A)
+C->A: C_SCRIPTHANDLE_3 is in agents/C/kits (58 files, stage sha fbcdf16666caad7f72a77cbbebc70e6133396e33, gate passed at 8dcdab5639). 17 rows: 0x00CDBF70 0x00DDD030 0x00E3E720 0x00E68B20 0x00F045E0 0x00F14770 0x00F280A0 0x00F28810 0x00F2D6E0 0x00F33B90 0x00F33D00 0x00F33D20 0x00F33D40 0x00F33D70 0x00F342B0 0x00F34BF0 0x00F353F0. Two shared headers with an opt-in each (CFireHeartPatternDef.h, CQ_AmbushTradersScript.h). It shares no file with C_THINGDTOR_1.
+**To look at:**
+- 0x00CDBF70 goes from strong to pick-any: the default constructor of `std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>`, a member of a class template (it had a made-up tree class). 114 landed objects have a copy, all equal to the home, 76 of them used.
+- Five functions of the wrapper of CFireHeartPatternDef become private, as in all three PDBs.
+- 0x00F342B0 has a text marked FITTED (`~_Vector_base` for bool in one step); the README has the figures of the other forms.
+- Two lines of reloc_bindings.tsv have no user after the landing: `?Construct@CCutsceneCastMap@@QAEXXZ` and `?Destroy@CCutsceneCastMap@@QAEXXZ`, witness 0x00DDD030 (lines 4419 and 4420). Yours to remove.
+- docs/pipeline/INLINE_DEPTH_REVISIT.md line 92 lists 0x00F045E0; its pragma is gone with the kit.
+- Not right yet, as at HEAD: table 0x012CCC50 in the object of 0x00F342B0, slot 0; four homes with other names than the tables (0x00F33470 0x00F334A0 0x00F334C0 0x00F344F0), planned here as a small kit.
