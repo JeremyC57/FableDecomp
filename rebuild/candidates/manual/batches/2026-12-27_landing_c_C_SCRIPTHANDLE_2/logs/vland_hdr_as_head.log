@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00d9a190   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9a190   RELOCATION_MATCH PASS   Main
+00e18630   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineWWScript (engine/CQ_WhiteBalverineWWScript.h)
+00e18630   RELOCATION_MATCH PASS   Main
+00ea2720   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea2720   RELOCATION_MATCH PASS   WatchForCutscene1
+
+WINS: 3
+  00d9a190 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::?Main@CQ_HobbeToothContestScript@NScript@@UAEXXZ
+  00e18630 RELOCATION_MATCH NScript::CQ_WhiteBalverineWWScript::?Main@CQ_WhiteBalverineWWScript@NScript@@UAEXXZ
+  00ea2720 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?WatchForCutscene1@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00e0b160   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0b160   RELOCATION_MATCH PASS   Main
+00e46d30   WARN SHARED_HEADER_AVAILABLE CV_BanditCampPathScript (engine/CV_BanditCampPathScript.h)
+00e46d30   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00e0b160 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::?Main@CQ_UndeadRisingScript@NScript@@UAEXXZ
+  00e46d30 RELOCATION_MATCH NScript::CV_BanditCampPathScript::?Main@CV_BanditCampPathScript@NScript@@UAEXXZ
+addr       parity           behav  name
+00e13f10   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e13f10   RELOCATION_MATCH PASS   Main
+00e55ce0   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e55ce0   RELOCATION_MATCH PASS   AskForBook
+
+WINS: 2
+  00e13f10 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::?Main@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEXXZ
+  00e55ce0 RELOCATION_MATCH NScript::CV_BookCollectingScript::CBS_Teacher::?AskForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAE_NJVCCharString@@@Z

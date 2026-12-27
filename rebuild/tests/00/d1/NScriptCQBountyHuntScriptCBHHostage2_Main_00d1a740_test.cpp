@@ -1,7 +1,7 @@
 // Behaviour test for 0x00D1A740 NScript::CQ_BountyHuntScript::CBH_Hostage2::Main (links the REAL row object: the row body, the
 // expanded CIsThingAlive constructor / destructor, CScriptThing::GetPos, the handle constructors, the forced-inline handle operator=,
-// the expanded MovieBase destructor, the CWideScreenMagicPauseEntities pair and the TU's own map<CCharString,handle> operator[] /
-// lower_bound / ~map / _M_erase all run as compiled).
+// the expanded MovieBase destructor, the CWideScreenMagicPauseEntities pair, the handle's destructor and ~map of the
+// map<CCharString,handle> all run as compiled; the map's operator[] 0x00CD3D2E and _M_erase 0x00CD344A are other rows' and have stand-ins here).
 // Fixtures (native layout, every offset read by an instruction of the row): the entity (0x1C bytes: Game +4, Me +8, ParentClass +0x14);
 // the parent CQ_BountyHuntScript (0x94 bytes: LeaderKilled +0x4f, Hostage2Safe +0x57, LeaderEscaped +0x59, AllLeaderChargeGruntsKilled
 // +0x60, FishComplete +0x62, LakeComplete +0x6e, BanditCutsceneDone +0x6f, BountyHuntIntroComplete +0x70, TeleportInfo +0x88); the
@@ -80,7 +80,8 @@ extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap c
 #pragma comment(linker, "/alternatename:??1TeleportData@CQ_BountyHuntScript@NScript@@QAE@XZ=@StubTeleportDtor@8")
 #pragma comment(linker, "/alternatename:?push_back@?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_BountyHuntScript@NScript@@@std@@@std@@QAEXABUTeleportData@CQ_BountyHuntScript@NScript@@@Z=@StubPushBack@12")
 #pragma comment(linker, "/alternatename:??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ=@StubMapCtor@8")
-#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@2@@Z=@StubInsertUnique@20")
+#pragma comment(linker, "/alternatename:??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z=@StubMapIndex@12")
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z=@StubMapErase@12")
 #pragma comment(linker, "/alternatename:?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z=@StubRunCutscene@24")
 #pragma comment(linker, "/alternatename:?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z=@StubFadeOut@16")
 #pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z=@StubDistance@12")
@@ -236,26 +237,18 @@ void __fastcall StubMapCtor(void* self, void*)
     Node* h = (Node*)malloc(0x24); h->color = 0; h->parent = 0; h->left = h; h->right = h;
     ((Node**)self)[0] = h; ((int*)self)[1] = 0; Ev("MAP");
 }
-void** __fastcall StubInsertUnique(void* self, void*, void** ret, void* hint, const void* v)
+void* __fastcall StubMapIndex(void* self, void*, const CCharString* key)      // the handle of the key; a new node with an empty handle when there is none
 {
-    Node* h = ((Node**)self)[0]; const CCharString* key = (const CCharString*)v; const Handle* val = (const Handle*)((const char*)v + 4);
-    Node* n = (Node*)malloc(0x24); n->color = 1; n->left = n->right = 0;
-    new ((char*)n + 0x10) CCharString(*key);
-    Handle* hv = (Handle*)((char*)n + 0x14); memcpy(hv, val, 16); hv->ip = 0; ++baseLive; if (hv->info) ++hv->info->RefCount;
-    Node* root = h->parent;
-    if (!root) { h->parent = n; n->parent = h; h->left = h->right = n; }
-    else {
-        Node* p = root;
-        for (;;) {
-            bool less = strcmp(key->Text, ((CCharString*)((char*)p + 0x10))->Text) < 0;
-            Node*& c = less ? p->left : p->right;
-            if (!c) { c = n; n->parent = p; break; }
-            p = c;
-        }
-        if (h->left->left == n) h->left = n;
-        if (h->right->right == n) h->right = n;
-    }
-    ++((int*)self)[1]; ++mapNodes; (void)hint; *ret = n; return ret;
+    Node* h = ((Node**)self)[0]; Node* up = h; Node** at = &h->parent;
+    while (*at) { int c = strcmp(key->Text, ((CCharString*)((char*)*at + 0x10))->Text); up = *at; if (!c) return (char*)up + 0x14; at = c < 0 ? &up->left : &up->right; }
+    Node* n = (Node*)malloc(0x24); n->color = 1; n->left = n->right = 0; n->parent = up; *at = n;
+    new ((char*)n + 0x10) CCharString(*key); memset((char*)n + 0x14, 0, 16); ++baseLive;
+    if (h->left == h || h->left->left == n) h->left = n; if (h->right == h || h->right->right == n) h->right = n;
+    ++((int*)self)[1]; ++mapNodes; return (char*)n + 0x14;
+}
+void __fastcall StubMapErase(void* self, void*, Node* n)                       // the subtree: values destroyed, nodes freed
+{
+    while (n) { StubMapErase(self, 0, n->right); Node* left = n->left; StubHandleDtor((char*)n + 0x14, 0); ((CCharString*)((char*)n + 0x10))->~CCharString(); free(n); --mapNodes; n = left; }
 }
 static void CastOf(Node* n, char* out)
 {
@@ -471,6 +464,7 @@ static void Run(const World& w, const char* term, const char* start, int k)
     else check(tele.count == 0, "no teleport record", k);
     check(liveThings == 0, "every CScriptThing temporary destroyed", k);
     check(baseLive == 0, "every CBaseObject part destroyed (handles, movie, map values)", k);
+    check(mapNodes == 0, "every node of the cast map freed", k);
     check(liveStrings == 0, "every CCharString destroyed", k);
     check(meInfo.RefCount == REF0 && heroInfo.RefCount == REF0, "handle references balanced", k);
 }

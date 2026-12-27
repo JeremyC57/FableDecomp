@@ -1,0 +1,165 @@
+[step 0] 13:54:51 +1s
+[step 0b] 13:55:15 +25s
+[step 0e] 13:55:30 +40s
+header snapshot: 35 staged sources / tests (0 new); HDR_AS_HEAD 7 rows
+[step 1] 13:55:31 +41s
+include_gate: 35 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 66 file(s)
+placeholder_gate: 35 staged files, 0 new placeholder identifiers
+[step 1e] 13:55:39 +49s
+header policy: 35 staged sources / tests, 0 gained warnings, 7 notes (HDR_GATE.txt)
+[step 1b] 13:55:40 +50s
+oracle edits 0
+rows: 0; owners: 33
+[step 2] 13:55:40 +50s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 13:55:42 +52s
+strict headers: 33 rows, 7 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 33 owners, 0 the regrade refuses
+[step 3] 13:55:46 +56s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 777, now 777; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 20 (HEAD 20)
+[step 3d] 13:55:47 +57s
+orphan check: 0 symbols lose their last address
+[step 3b] 13:55:48 +58s
+# residual binders: 0
+[step 4] 13:55:48 +58s
+regrade 33 / 33 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 13:56:27 +97s
+CALLTARGETS C_SCRIPTHANDLE_2: 8987 references, 0 BAD, 0 BAD VALUE, 59 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 13:56:28 +98s
+ROWDATA C_SCRIPTHANDLE_2: 33 rows read, 1587 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 13:56:28 +98s
+[step 4w] 13:56:28 +98s
+datum witnesses: none
+[step 4p] 13:56:28 +98s
+einit proc anchors: none; einit thunks: none
+[step 5] 13:56:28 +98s
+00d13580 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d19bd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d1a740 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d1b200 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d22f30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d647f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d973d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d9a190 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00da91a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00db86b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dbcd60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dc27c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dca6d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dcfa60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dd9520 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dd9a50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e07640 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e0b160 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e13f10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e18630 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e19d80 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e26e30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e46d30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e55ce0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e57e60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e7c8e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e8dfa0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e90be0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ea2720 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00eb9980 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ed5830 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00f0d630 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00f0fb70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 554 NOADDR 655 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 110; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 0 lines in 0 (copies of one unit grouped)
+[step 6] 13:57:36 +166s
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00d13580 tables compared: HEAD 6 of 6, now 6 of 6; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00d19bd0 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00d1a740 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00d1b200 tables compared: HEAD 6 of 6, now 6 of 6; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00d22f30 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00e18630 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00e19d80 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00e90be0 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00ea2720 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00eb9980 tables compared: HEAD 6 of 6, now 6 of 6; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00ed5830 tables compared: HEAD 4 of 4, now 4 of 4; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00f0d630 tables compared: HEAD 6 of 6, now 6 of 6; cured or new 1, gone 0, stopping 0
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00f0fb70 tables compared: HEAD 6 of 6, now 6 of 6; cured or new 1, gone 0, stopping 0
+vtgate2: 33 objects with a vftable, 33 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 13:58:43 +233s
+strong-definition pre-check: 33 row objects, 614 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 13:58:59 +249s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 13:58:59 +249s
+[step 7d] 13:58:59 +249s
+SELECTION_CHANGE summary: 33 rows measured, 33 unchanged, 0 changed, 0 not measured
+leaf equality 00d13580: LEAFEQ PASS (6917 bytes, 425 relocations, map 1 lines)
+leaf equality 00d19bd0: LEAFEQ PASS (2918 bytes, 174 relocations, map 1 lines)
+leaf equality 00d1a740: LEAFEQ PASS (2743 bytes, 145 relocations, map 1 lines)
+leaf equality 00d1b200: LEAFEQ PASS (6100 bytes, 315 relocations, map 1 lines)
+leaf equality 00d22f30: LEAFEQ PASS (3399 bytes, 173 relocations, map 1 lines)
+leaf equality 00d647f0: LEAFEQ PASS (7389 bytes, 300 relocations, map 1 lines)
+leaf equality 00d973d0: LEAFEQ PASS (9821 bytes, 474 relocations, map 1 lines)
+leaf equality 00d9a190: LEAFEQ PASS (4441 bytes, 282 relocations, map 1 lines)
+leaf equality 00da91a0: LEAFEQ PASS (2765 bytes, 143 relocations, map 1 lines)
+leaf equality 00db86b0: LEAFEQ PASS (4325 bytes, 212 relocations, map 1 lines)
+leaf equality 00dbcd60: LEAFEQ PASS (4309 bytes, 199 relocations, map 1 lines)
+leaf equality 00dc27c0: LEAFEQ PASS (4134 bytes, 285 relocations, map 1 lines)
+leaf equality 00dca6d0: LEAFEQ PASS (6395 bytes, 286 relocations, map 1 lines)
+leaf equality 00dcfa60: LEAFEQ PASS (2412 bytes, 137 relocations, map 1 lines)
+leaf equality 00dd9520: LEAFEQ PASS (986 bytes, 52 relocations, map 1 lines)
+leaf equality 00dd9a50: LEAFEQ PASS (4696 bytes, 238 relocations, map 7 lines)
+leaf equality 00e07640: LEAFEQ PASS (11984 bytes, 588 relocations, map 6 lines)
+leaf equality 00e0b160: LEAFEQ PASS (4584 bytes, 266 relocations, map 1 lines)
+leaf equality 00e13f10: LEAFEQ PASS (5589 bytes, 347 relocations, map 1 lines)
+leaf equality 00e18630: LEAFEQ PASS (2150 bytes, 128 relocations, map 1 lines)
+leaf equality 00e19d80: LEAFEQ PASS (2539 bytes, 121 relocations, map 1 lines)
+leaf equality 00e26e30: LEAFEQ PASS (2477 bytes, 126 relocations, map 1 lines)
+leaf equality 00e46d30: LEAFEQ PASS (1971 bytes, 99 relocations, map 1 lines)
+leaf equality 00e55ce0: LEAFEQ PASS (2529 bytes, 157 relocations, map 1 lines)
+leaf equality 00e57e60: LEAFEQ PASS (3567 bytes, 205 relocations, map 1 lines)
+leaf equality 00e7c8e0: LEAFEQ PASS (5358 bytes, 301 relocations, map 1 lines)
+leaf equality 00e8dfa0: LEAFEQ PASS (4056 bytes, 186 relocations, map 1 lines)
+leaf equality 00e90be0: LEAFEQ PASS (4914 bytes, 261 relocations, map 1 lines)
+leaf equality 00ea2720: LEAFEQ PASS (1334 bytes, 62 relocations, map 1 lines)
+leaf equality 00eb9980: LEAFEQ PASS (12753 bytes, 750 relocations, map 1 lines)
+leaf equality 00ed5830: LEAFEQ PASS (1819 bytes, 88 relocations, map 1 lines)
+leaf equality 00f0d630: LEAFEQ PASS (5989 bytes, 307 relocations, map 1 lines)
+leaf equality 00f0fb70: LEAFEQ PASS (18144 bytes, 1155 relocations, map 32 lines)
+[step 7b] 13:59:19 +269s
+owner link: 33 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 13:59:22 +272s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 13:59:38 +288s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 13:59:38 +288s
+[step end] 13:59:38 +288s
+steps (s): 0=24 0b=15 0e=1 1=8 1e=1 1b=0 2=2 2b=4 3=1 3d=1 3b=0 4=39 4c=1 4d=0 4b=0 4w=0 4p=0 5=68 6=67 6b=16 7=0 7c=0 7d=20 7b=3 8=16 9=0 10=0 total=288
+KIT_C_SCRIPTHANDLE_2_GATES_PASS

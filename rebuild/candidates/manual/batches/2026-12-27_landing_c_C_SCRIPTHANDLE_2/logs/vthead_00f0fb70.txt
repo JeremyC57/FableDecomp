@@ -1,0 +1,14 @@
+00f0fb70.obj ??_7?$CEntityScriptBinding@VCQ_ArenaScript@NScript@@@@6B@ retail 012f8f54 slots 2 OK notes 0
+  BOUND 012f8f54 from the landed bindings; stored by the instruction at 00f0fc38, 00f0fc9b, 00f0fd03
+00f0fb70.obj ??_7?$CSpawnedFunc@VCQ_ArenaScript@NScript@@@@6B@ retail 012c7834 slots 7 OK notes 0
+  BOUND 012c7834 from the landed bindings; stored by the instruction at 00cfaa91, 00f1028f, 00f1030c
+  0 OK 00cfaaf0 ??_E?$CSpawnedFunc@VCQ_ArenaScript@NScript@@@@UAEPAXI@Z ??_G by name
+00f0fb70.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00f0fb70.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00f0fb70.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00f0fb70.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

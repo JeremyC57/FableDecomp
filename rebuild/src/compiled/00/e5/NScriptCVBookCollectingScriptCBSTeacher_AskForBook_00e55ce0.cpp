@@ -29,9 +29,12 @@
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
 #define FABLE_RETAIL_STLP_MAP
+// Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+//   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h). _MAP_INDEX_DECL_ONLY does the same for operator[] (0x00CD3D2E).
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "fable_string.h"
 CCharString __fastcall GFIntToCharString(long value);       // 0x0099F830

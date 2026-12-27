@@ -1,0 +1,2 @@
+address	from	to	rule
+009e1690	NODUPLICATES	ANY	constructor written in the class: in lib_render_manager_2d.obj of FableWin.pdb it is number 166, directly behind number 165, the initializer that is its first user (home_change.py MAY list)
