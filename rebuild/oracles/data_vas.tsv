@@ -1063,7 +1063,7 @@ va	section	kind	evidence
 0x0125F9F4	.rdata	vftable	RTTI .?AVCCreatureAction_ShowToSheatheTrophy@@
 0x0125FB14	.rdata	vftable	RTTI .?AVCCreatureAction_SheatheTrophy@@
 0x0125FC54	.rdata	vftable	RTTI .?AVCTCTrophy@@
-0x0125FEDC	.rdata	bound	?Scale@X_006e11f0@@3MB (witness 006e11f0)
+0x0125FEDC	.rdata	bound	__real@3f666666 (witness 006e11f0)
 0x0125FEE4	.rdata	vftable	RTTI .?AV?$CParticleUpdateParamDesc@KK@NParticleEngine@@
 0x0125FEEC	.rdata	vftable	RTTI .?AVCTCDParticleEmitter@@
 0x0125FFDC	.rdata	vftable	RTTI .?AV?$CParticleUpdateParameters@KK@NParticleEngine@@
@@ -4720,7 +4720,7 @@ va	section	kind	evidence
 0x0137FAE8	.data	bound	_MusicFadeTimes (witness 006bd9b0)
 0x0137FBC0	.data	bound	?GOpinionDeedDefinitionNames@@3PAPBDA (witness 006c5a80)
 0x0137FE44	.data	bound	?vertical_offset@?1??DrawPreparePrimitivesForRendering@CTCCreatureNavigation@@UAEXABVCEnginePrimitivePrepareInfo@@@Z@4MA (witness 006cc270)
-0x01380104	.data	bound	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A (witness 006e11f0)
+0x01380104	.data	bound	?DEFAULT_RHSET@?A0x@@3VCRightHandedSet@@B (witness 006dfe70)
 0x01380BDA	.data	bound	?g_AnimationLOD@@3_NA (witness 0070d940)
 0x01380C30	.data	bound	?g_movieSeqCameraFixed@@3EA (witness 0088e500)
 0x01380C34	.data	bound	?CurrentCameraTagIndex@CActionTalkBase@NTCScriptedControl@@1JA (witness 00716b30)
@@ -5500,7 +5500,7 @@ va	section	kind	evidence
 0x013BAD74	.data	bound	?g_physicsReachedTime@@3MA (witness 0075ad50)
 0x013BAD78	.data	bound	?g_physicsStepTime@@3MA (witness 0075ad50)
 0x013BAD7C	.data	bound	?g_cameraPointsEnabled@@3_NA (witness 0075d8f0)
-0x013BAD80	.data	bound	?g_ShapeManagers@@3V?$vector@PAVCTCShapeManager@@@std@@A (witness 00762090)
+0x013BAD80	.data	bound	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A (witness 01229ab0)
 0x013BAD8C	.data	bound	?CLOSED_STRING_NAME@?A0xd1d0d6e9@@3VCCharString@@A (witness 00761c00)
 0x013BAD90	.data	bound	?LINE_STRING_NAME@?A0xd1d0d6e9@@3VCCharString@@A (witness 00761c00)
 0x013BAD94	.data	bound	?LEGACY_SHAPE_TYPE@?A0xa370d781@@3VCCharString@@A (witness 00762620)
@@ -6146,8 +6146,6 @@ va	section	kind	evidence
 0x0143E8DC	.data	bound	?bNoReentrance@?DB@??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4_NA (witness 00cb48a0)
 0x0143E8DD	.data	bound	?bImcObtained@?BH@??ImeUi_Initialize@@YI_NPAUHWND__@@_N@Z@4_NA (witness 00cb5180)
 0x0143E8E0	.data	bound	?g_ZeroVector@@3VC3DVector@@A (witness 00d6b240)
-0x0143E8E4	.data	bound	?NullCoord@CScriptThing@@1VC3DVector@@A (witness 004aa940)
-0x0143E8E8	.data	bound	?NullCoord@CScriptThing@@1VC3DVector@@A (witness 004aa940)
 0x0143E8EC	.data	bound	?NullString@CScriptThing@@1VCCharString@@A (witness 01224c50)
 0x0143E8F0	.data	bound	?g_pGameScriptInterfaceInstance@@3PAVCGameScriptInterface@@A (witness 006e7740)
 0x0143E8F4	.data	bound	?g_bSkipCutsceneWithActionButton@@3_NA (witness 00cbeb7e)

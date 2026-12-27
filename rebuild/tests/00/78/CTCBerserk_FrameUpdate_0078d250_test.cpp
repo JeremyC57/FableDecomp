@@ -182,6 +182,9 @@ extern "C" void __fastcall StubAddDamage(void*, int, long attribute, float damag
 #pragma comment(linker, "/alternatename:?AddDamageWithAttribute@CHitParameters@@QAEXW4EDamageAttribute@@M@Z=@StubAddDamage@16")
 extern "C" void __fastcall StubHitDtor(void*) { Log('x'); }
 #pragma comment(linker, "/alternatename:??1CHitParameters@@QAE@XZ=@StubHitDtor@4")
+// the damage map's constructor (declared only in the row object since the CHitParameters constructor carries its own name): empty map
+extern "C" void* __fastcall StubMapCtor(void* map) { memset(map, 0, 8); return map; }
+#pragma comment(linker, "/alternatename:??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ=@StubMapCtor@4")
 extern "C" void __fastcall StubOnHit(void* self, int, void* hit)
 {
     unsigned long flags = 0; int i;

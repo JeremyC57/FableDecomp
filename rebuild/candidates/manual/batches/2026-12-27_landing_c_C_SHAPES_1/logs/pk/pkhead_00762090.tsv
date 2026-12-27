@@ -1,0 +1,11 @@
+# leaf ??0CTCShapeManager@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCTCShapeManager@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NEQ	NEQ	00765210	a	pickany	220	216	y	y	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCTCShapeManager@@@std@@QAEXABQAVCTCShapeManager@@@Z
+EQ	EQ	00765810	b,c	pickany	30	30	n	y	??_GCTCShapeManager@@UAEPAXI@Z

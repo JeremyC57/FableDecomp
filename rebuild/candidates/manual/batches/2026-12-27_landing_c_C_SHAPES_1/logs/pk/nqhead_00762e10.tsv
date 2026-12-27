@@ -1,0 +1,4 @@
+006f0810	??0CPointVector@@QAE@ABU0@@Z
+0075b8d0	??4CPointVector@@QAEAAU0@ABU0@@Z
+00761200	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z
+007624e0	?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z

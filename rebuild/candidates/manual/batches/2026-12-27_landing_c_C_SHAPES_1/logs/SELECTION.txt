@@ -1,0 +1,6 @@
+SELECTION_CHANGE 00755f40 NODUPLICATES -> ANY NOT STATED (template) ?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
+SELECTION_CHANGE 007640f0 NODUPLICATES -> ANY NOT STATED (template) ??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+SELECTION_CHANGE 00764bc0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00765810 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShapeManager@@UAEPAXI@Z
+SELECTION_CHANGE 00789238 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z
+SELECTION_CHANGE summary: 27 rows measured, 22 unchanged, 5 changed, 0 not measured

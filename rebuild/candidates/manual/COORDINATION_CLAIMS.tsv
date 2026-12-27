@@ -6111,3 +6111,14 @@ date	account	item	kind	status	note
 2026-12-27	C	00845350,008455c0,008c4cb0,0094d020,00956ce0,00977820,rebuild/include/engine/CTCTavernGameMaster.h	naming	done	C_ACTPTR_3 landed
 2026-12-27	C	00d33280,00d9e930,00d9feb0,00d9fed0,00e7ef70,00e7f1f0,00e7f210	naming	done	C_SCRIPTREST_1 landed
 2026-12-27	C	006e3890	naming	claimed	test only: it names CTCEmoteIcon::SetEmoteText (0071ac70) by an old spelling, goes with C_OPENTAB_3 (CB1)
+2026-12-27	C	00438770,00438990,00438a20,0043b570,rebuild/include/engine/NPlayerGui_CScriptScreenText.h,rebuild/include/engine/NPlayerGui_CDrawAutoPickups.h,rebuild/include/engine/CSubtitleRenderer.h,rebuild/include/engine/NHeroInformationScreens_CManager.h,rebuild/include/engine/NPlayerGui_CDrawGuildSeal.h,rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h,rebuild/include/engine/NPlayerGui_CDrawPerceivers.h,rebuild/include/engine/NPlayerGui_CDrawQuestInfo.h,rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h	naming	claimed	C_PGUI_1 (CB2)
+2026-12-27	C	004aa360,005ec0f0,007d7520,007d7fd0,008c3a70,008c3a80,008c3a90,008ef390,008f1720,00e02950	naming	done	C_TESTS_2 landed
+2026-12-27	C	00e0f4e0,00e386e0,rebuild/include/engine/NScript_CQ_WaspBossScript.h	naming	claimed	after the NullCoord lines are out (A 403b5a8faa); B2/D1
+2026-12-27	C	00efeb60,rebuild/include/engine/CBenTestScriptsScript.h	naming	claimed	C_SCRIPTREST_2 (B2/D1)
+2026-12-27	C	rebuild/include/engine/QuadricOptimiserTypes.h,rebuild/include/engine/COptimisedPrimitive.h	naming	claimed	C_QUADRICS_2 (CB1)
+2026-12-27	C	006dfe70,006e11f0,006e13e0,00755f40,00761200,00762090,00762110,007624e0,00762620,00762e10,00763060,007634e0,007640f0,00764bc0,00765810,00789238,0078d250,0082fb90,00854dd0,0096c2e0,00b12ef0,00761f40,00762440,00762ab0,00764fc0,00765080,00765b10,rebuild/include/engine/CTCShapeManager.h,rebuild/include/engine/NShape_STLHelpers.h	naming	done	C_SHAPES_1 landed
+2026-12-27	C	004dac1a,007ebdd0,rebuild/include/engine/CTCActionUseBed.h	naming	claimed	C_ACTTAB_3 (B2/D1), after C_APPEAR_1; also 004dabbc and 00693c70
+2026-12-27	C	007132c0	naming	claimed	C_TALKBASE_1 (CB1): one unit with 00713290 00714f60 00717450
+2026-12-27	C	0090027f	naming	claimed	thin row of 00900241, its object changes with C_ENGCLASS_1; source unchanged
+2026-12-27	C	00a63db0,007020d0,00bcd660	naming	claimed	C_NULLCHAR_1 (CB2): 0x0129AAF4 is CCharString::NullChar, 0x00442770 is vector<float>::resize; with 00404720 005dcf70 009eb2c0 009eb590
+2026-12-27	C	00a5c6b0,00a5c700,00761b90,0067f590,0067f5a0,0067f6d0,0067f730,00af1e50,00af1fd0,00a4c1d0,00a4c1e0,00af1d70,00a4c1c0,rebuild/include/engine/C3DAnimation2.h	naming	claimed	C_MISSROWS_1 (CB2): 12 functions without a row; waits for the owner on the bytes column

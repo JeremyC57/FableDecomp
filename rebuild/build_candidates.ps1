@@ -306349,6 +306349,7 @@ $catalog = @(
         Module = 'map'
         Source = '00/82/map_operator_0082fb90.cpp'
         TestSource = '00/82/map_operator_0082fb90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0082fb90_TEST PASS'
     }
     [pscustomobject]@{

@@ -1032,3 +1032,16 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 19:29 pm/rd_o8.txt written; 004fa277 ??4CCardDef copy: DIFFCOPY_OK proof (emu same 56 runs, 6/6), no PK_DEBT (no landed identical copy); PK_DEBT 0067cad0/cc50/cdd0 x2 emitter 0067c720
 19:29 o7: CQuestManager.h merged on m3's text; orb.h merges clean with C_ACTPTR_2 (cb1tmp/orb_m.h) when that has landed
 19:29 C_OPENTAB_2 has LANDED (1bbcc76911/e28ad46d54): _3 gate possible after build + yes
+19:31 q2 = C_QUADRICS_2 (v12/q2, 20 rows): refreshed on head_26005b61f7, all EQUAL, 0 draftnames, claims ok; tests running (pm/tests_q2.out); README old in v12/rst/C_QUADRICS_2
+19:32 disk list sent to main (delete nothing before main's word); q2 tests 20 PASS
+19:32 dn_* and rfiles.lst removed (main yes), draftnames.sh cleans up; landed kits' folders STAY (user has the question); build _5 after _3's build with >=2.3 GB, tell main the figure; C_QUADRICS_2 yes, after C_CARDVEC_1, README: old resting kit refreshed
+19:34 _3 build 2: packer exit 0, 111 proven; stop at LEFT.tsv 1 line (0071ac70 SetEmoteText long, callers 00714f60 00717450 outside, D2's family); asked main for LEFT_OK (then: LEFT_OK=1 rest of build_check from selfmulti, chain.sh)
+19:35 main YES LEFT_OK 0071ac70 (whole line, t/leftck.sh tested); pm/rest3.sh C_OPENTAB_3 runs the rest (background). Later small kit: callers 00714f60 00717450 00864580 of SetEmoteText on CTCEmoteIcon.h, with or after C_QUADRICS_2; then the 2 old binding lines go
+19:36 q2: 00aca5f0 00ad04e0 00ad4010 moved to shared headers (QuadricOptimiserTypes.h opt-in ..._COPTIMISEDVERTEX_CGROUP), EQUAL, draftnames 0; header text -> main first
+19:40 _3: precheck census STOP on SetEmoteText + 12 tests LINK_FAIL -> 3 callers (00714f60 00717450 00864580) join v12/m3, 12 new tests, then rebuild; told main
+19:40 main YES: 3 callers join _3 (114 rows), 006e3890 claimed for its test, LEFT_OK falls away; alltests as a stop in the build script; tell disk figure at start (not below 2 GB)
+19:45 t/testsfirst.sh: alltests on drafts is a stop in build_check.sh (folder from k/KIT/folder.txt by mkkit.sh); m3 = 115 rows (00713290 GetText thin row joined), 13 tests in m3/test, controls fail (t/ctlobj.sh)
+19:46 build 2's remaining chain steps run by pm/chain_tail.sh (-> pm/chaintail_C_OPENTAB_3.out); build 3 will stand on origin/FullDecomp-C 9011113f89 (has _2, ACTPTR_3, SCRIPTREST_1)
+19:48 main removed the 9 build folders of landed kits (owner's yes); later landed kits: send main the list, main deletes. kt head = 896945cdab; t/headtree.sh new
+19:51 m5: test 006b7290 new (deep copies, blocks freed once), 7 controls fail; m5 49/49, o7 29/29, m3 115/115 PASS on head 896945cdab; README texts of _5 to say 1 test changed
+19:53 sent main: _3 = 115 rows, headers of q2 (claims asked: QuadricOptimiserTypes.h COptimisedPrimitive.h)

@@ -1,0 +1,19 @@
+# leaf ??1CTCShapeManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCTCShapeManager@@@std@@QAEPAPAVCTCShapeManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCTCShapeManager@@@std@@QAEPAPAVCTCShapeManager@@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?erase@?$vector@PAVCTCShapeManager@@@std@@QAEPAPAVCTCShapeManager@@PAPAV3@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$remove_copy@PAPAVCTCShapeManager@@PAPAV1@PAV1@@std@@YAPAPAVCTCShapeManager@@PAPAV1@00ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iterator_category@PAVCTCShapeManager@@@std@@YA?AUrandom_access_iterator_tag@0@PBQAVCTCShapeManager@@@Z
+NEQ	NEQ	007640f0	a,b,c	pickany	30	112	y	y	??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find@PAPAVCTCShapeManager@@PAV1@@std@@YAPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCShape@NShape@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$remove@PAPAVCTCShapeManager@@PAV1@@std@@YAPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@@Z
+EQ	EQ	00764c40	a,b	pickany	76	76	y	y	??$__destroy_aux@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YIXPAV?$CCountedPointer@VCShape@NShape@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCShape@NShape@@@@V1@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAE@XZ
+EQ	EQ	00765810	b,c	pickany	30	30	n	y	??_GCTCShapeManager@@UAEPAXI@Z

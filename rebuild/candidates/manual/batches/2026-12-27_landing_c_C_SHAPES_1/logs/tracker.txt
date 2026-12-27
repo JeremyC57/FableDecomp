@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	004c9b80	split_fixable	->	agree_pdb	1	?Kill@CThing@@QAEX_N@Z
+MOVE	006e11f0	split_fixable	->	agree_pdb	1	?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z
+MOVE	006e2640	split_fixable	->	agree_pdb	1	??0CParticleCreationParameters@CTCDParticleEmitter@@QAE@JJMABVCRightHandedSet@@@Z
+MOVE	006e2710	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAEXPAVCParticleCreationParameters@CTCDParticleEmitter@@@Z
+MOVE	00755f40	split_fixable	->	agree_pdb	1	?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
+MOVE	00762110	split_fixable	->	agree_pdb	1	??1CTCShapeManager@@UAE@XZ
+MOVE	007624e0	split_fixable	->	agree_pdb	1	?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+MOVE	00762580	split_fixable	->	agree_pdb	1	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
+MOVE	007640f0	split_unknown	->	agree_std	1	??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+MOVE	00764bc0	split_unknown	->	agree_std	1	??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00764d10	split_unknown	->	agree_std	1	?erase@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@@Z
+MOVE	00765210	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@IAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	00765810	agree_unverified	->	agree_pdb	1	??_GCTCShapeManager@@UAEPAXI@Z
+MOVE	00789238	split_fixable	->	agree_pdb	1	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z
+MOVE	0082f0d0	split_unknown	->	agree_std	1	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z
+MOVE	0082f930	split_unknown	->	agree_std	1	?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@2@U32@ABU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@2@@Z
+MOVE	008e3240	split_fixable	->	agree_pdb	1	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z
+MOVE	0099ebf0	split_fixable	->	agree_pdb	1	??0CCharString@@QAE@PBDJ@Z
+MOVE	0125fedc	standin	->	agree_std	1	
+MOVE	01380104	split_unknown	->	agree_unverified	1	
+MOVE	013b8a1c	split_fixable	->	agree_pdb	1	
+MOVE	013bad80	split_unknown	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

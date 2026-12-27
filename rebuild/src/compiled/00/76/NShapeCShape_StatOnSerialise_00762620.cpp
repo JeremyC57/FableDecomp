@@ -30,6 +30,9 @@
 //   fastcall tail copy 0x0066DDF0); without them the leaf is unchanged (p14 RELOCATION_MATCH) but the copy is 254 bytes, NEQ retail 0x0066E370.
 //   Every emitted copy with a retail address is EQ under both checkers (22 table-bound + 6 by hand).
 // Headers (overlay hdr/, hdr/README.md): FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS, FABLE_RETAIL_NSHAPE_CBASICSHAPE_CTOR_BODY, FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE.
+// Unit (C_SHAPES_1): this file is retail's tc_geometric_shapes object as far as it is landed: 0x00761200, 0x00761F40, 0x00762440, 0x007624E0,
+//   this function, 0x00762AB0 and 0x00762E10 in the order of their addresses. 0x00762E10 needs the bodies of both constructors in its file:
+//   with declarations only it has 305 bytes, not 311.
 // Names: CTrack modelled row-locally as the landed 0x00761F40 / 0x007650D0 rows do (no engine header). NAME_FIXES.tsv: AddNewShape 0x00762580
 //   and LEGACY_SHAPE_TYPE 0x013BAD94 landed spellings.
 #define FABLE_RETAIL_CCHARSTRING
@@ -62,8 +65,14 @@
 #define FABLE_RETAIL_NSHAPE_CSHAPE_STATONSERIALISE
 #define FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS
 #define FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTSLIST
+#define FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTS
 #define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
 #define FABLE_RETAIL_CTCSHAPEMANAGER_EDITUPDATE
+#define FABLE_RETAIL_CTCSHAPEMANAGER_GETINSTANTIATIONFROMENUM
+#define FABLE_RETAIL_NSHAPE_CSHAPE_EDITUPDATES
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22   // _M_allocate_and_copy is protected, as its home 0x0075B800 has it
 #include <math.h>
 #pragma intrinsic(sqrt)
 #include "fable_string.h"
@@ -94,6 +103,7 @@ inline NShape::CClosedShapeBase::~CClosedShapeBase()
 {
 }
 namespace NShape {
+enum EShape { SHAPE_BASIC = 0, SHAPE_TRACK = 1 };   // enumerator names descriptive (values from the switch)
 class CTrack : public CShape {                                              // vtable 0x0126A288, 0x28 bytes
 public:
     CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points);  // 0x00761F40
@@ -104,6 +114,16 @@ public:
     long  TrackTraverser;                                                               // +0x20
     float TrackLength;                                                                  // +0x24
 };
+}
+// 0x00761200
+bool NShape::CShape::UpdateDisplacePoints(const C3DVector& delta)
+{
+    bool moved = false;
+    for (std::vector<C3DVector*>::iterator it = SelectedPoints.begin(); it != SelectedPoints.end(); ++it) {
+        moved = true;
+        **it += delta;
+    }
+    return moved;
 }
 // Same-TU body: retail 0x00761F40 (see the header note).
 NShape::CTrack::CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points)
@@ -128,6 +148,21 @@ NShape::CBasicShape::CBasicShape(CTCShapeManager& owner, const std::vector<C3DVe
     : CClosedShapeBase(owner, pnts)
 {
 }
+// 0x007624E0
+CCountedPointer<NShape::CShape> CTCShapeManager::GetInstantiationFromEnum(NShape::EShape type, std::vector<C3DVector>& points)
+{
+    CCountedPointer<NShape::CShape> shape;
+    switch (type) {
+    case NShape::SHAPE_BASIC:
+        shape.Reset(new NShape::CBasicShape(*this, points));
+        break;
+    case NShape::SHAPE_TRACK:
+        shape.Reset(new NShape::CTrack(*this, points));
+        break;
+    }
+    return shape;
+}
+// 0x00762620
 void FABLE_FASTCALL NShape::CShape::StatOnSerialise(CTCShapeManager& owner, CPersistContext& context, long shape_number, const C2DCoordI& offset, C2DBoxF& bounds)
 {
     CCharString shape_def = CCharString("Shape[") + GFIntToCharString(shape_number) + CCharString("]");
@@ -170,5 +205,24 @@ void CTCShapeManager::InitialiseFrom(CTCShapeManager& other)
     for (std::vector<CCountedPointer<NShape::CShape> >::iterator it = other.PersistantShapes.begin(); it != other.PersistantShapes.end(); ++it) {
         std::vector<C3DVector> points = (*it)->GetPointsList();
         AddNewShape(CCountedPointer<NShape::CShape>(new NShape::CBasicShape(*this, points)));
+    }
+}
+// 0x00762E10
+void CTCShapeManager::EditUpdateDisplacement(const C3DVector& displacement)
+{
+    C3DVector delta(displacement.X, displacement.Y, 0.0f);
+    if (SelectedShape != PersistantShapes.end()) {
+        NShape::CShape* shape = SelectedShape->Data;
+        std::vector<C3DVector> points;
+        if (shape->UpdateDisplacePoints(delta)) {
+            points = shape->GetPoints();
+        } else {
+            points = shape->GetPoints();
+            for (std::vector<C3DVector>::iterator p = points.begin(); p != points.end(); ++p)
+                *p += delta;
+        }
+        NShape::EShape type = shape->GetType();
+        SelectedShape = PersistantShapes.erase(SelectedShape);
+        AddNewShape(GetInstantiationFromEnum(type, points));
     }
 }

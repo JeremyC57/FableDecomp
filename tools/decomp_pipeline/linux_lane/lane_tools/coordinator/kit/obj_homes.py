@@ -14,11 +14,25 @@ def load():
     for build, f, k in (('Ego_r', 'egor_obj_functions', 6), ('FableWin', 'fablewin_obj_functions', 6)):
         for l in open('ghidra_out/%s.tsv' % f, encoding='utf-8', errors='replace'):
             q = l.rstrip('\n').split('\t')
-            if len(q) > k and q[k].startswith('?'): by[q[k]].setdefault(build, set()).add(obj(q[0])); names[q[5]].add(q[k])
+            if len(q) > k and q[k].startswith('?') and same(q[k], q[5]): by[q[k]].setdefault(build, set()).add(obj(q[0])); names[q[5]].add(q[k])
     for l in open('ghidra_out/egod_carved_functions.tsv', encoding='utf-8', errors='replace'):
         q = l.rstrip('\n').split('\t')
         if len(q) > 4: plain[q[4]]['Ego_d'].add(obj(q[0]))
     return by, plain, names
+def same(dec, proc):
+    """the object really has the function `dec`: the linker folds equal functions, and then the last column (the public name of the address) belongs to only one of them, while proc_name is
+    each object's own (account C, 2026-12-27: OnActivate of CActionBase seemed to come from four objects of Ego_r.pdb, three of them had another function of five bytes)"""
+    d, t = 0, ''
+    for c in proc.replace('operator<', 'operator_').replace('operator->', 'operator_').replace('operator>', 'operator_'):
+        d += (c == '<') - (c == '>'); t += c if d == 0 and c != '>' else ''
+    q = t.replace(' ', '').split('::'); last = q[-1]; scope = q[-2] if len(q) > 1 else ''
+    if scope and '@' + scope + '@' not in '@' + re.sub(r'^\?\??(_?[0-9A-Z])?|\$', '@', dec).replace('?', '@'): return "'" in scope   # an unnamed namespace
+    if dec.startswith('??0'): return last == scope
+    if dec.startswith('??1'): return last.startswith('~')
+    if dec.startswith('??$?'): return True
+    if dec.startswith('??$'): return dec[3:].startswith(last + '@')
+    if dec.startswith('??'): return 'operator' in last or "'" in last
+    return dec[1:].startswith(last + '@') or dec[1:].startswith('?')
 def obj(x): return x.replace('/', '\\').split('\\')[-1].lower()
 def judge(name, by, plain, names):
     d = dict(by.get(name, {})); und = [n for n, s in names.items() if name in s]

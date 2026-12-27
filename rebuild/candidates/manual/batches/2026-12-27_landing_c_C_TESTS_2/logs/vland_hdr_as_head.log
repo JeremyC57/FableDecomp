@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00e02950   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00e02950 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CInfectedBalverine::?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ

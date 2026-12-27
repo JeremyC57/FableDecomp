@@ -1,4 +1,5 @@
 // CPersistTraits<std::pair<EReactionSpeechType, long> >::TransferIn(CPersistContext*, CStringParser*, pair*) -- parse a "(type,value)" voice entry from a text save
+// Leaf: ?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00755F40, 227 bytes (+ int3 padding), `ret 0Ch` (__fastcall, the empty traits `this` is unused).
 // Label: the catalog name "CPersistTraits<CSimVoice>::TransferIn" is propagated; the body parses one two-long record --
 //   the pair<EReactionSpeechType, long> entry of CSimVoice's Voices map (the landed CSimVoice::TransferBinaryOut
@@ -38,24 +39,26 @@ class CPersistContext;
 #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
 #include "engine/CPersistTraits.h"
 
-enum EReactionSpeechType { REACTION_SPEECH_NONE = 0 };
+namespace std {
 template<class A, class B> struct pair {
     A first;
     B second;
 };
+}
 
-template<class T> struct CPersistTraits;
-template<> struct CPersistTraits<pair<EReactionSpeechType, long> > {
-    void TransferIn(CPersistContext* context, CStringParser* parser, pair<EReactionSpeechType, long>* value);
+template<class T> class CPersistTraits;
+template<class T1, class T2> class CPersistTraits<std::pair<T1, T2> > { public:   // the class of the landed caller 0x00756D00: its members are pick-any
+    void TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value);
 };
 
-void CPersistTraits<pair<EReactionSpeechType, long> >::TransferIn(CPersistContext* context, CStringParser* parser, pair<EReactionSpeechType, long>* value)
+template<class T1, class T2> void CPersistTraits<std::pair<T1, T2> >::TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value)
 {
-    if (parser->ReadAsSymbol() == "(") {
-        value->first = (EReactionSpeechType)CPersistTraitsSLONG::TransferIn(*context, *parser);
-        if (parser->ReadAsSymbol() == ",") {
-            value->second = CPersistTraitsSLONG::TransferIn(*context, *parser);
-            parser->ReadAsSymbol();
+    if (parser.ReadAsSymbol() == "(") {
+        value.first = CPersistTraitsSLONG::TransferIn(context, parser);
+        if (parser.ReadAsSymbol() == ",") {
+            value.second = CPersistTraitsSLONG::TransferIn(context, parser);
+            parser.ReadAsSymbol();
         }
     }
 }
+template void CPersistTraits<std::pair<long, long> >::TransferIn(CPersistContext&, CStringParser&, std::pair<long, long>&);

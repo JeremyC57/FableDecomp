@@ -1,0 +1,11 @@
+row	calls of 0x006E7AB0 / 0x006E7B80 in Fable.exe	own function, retail bytes	D: release declared only (landed way), own / ??1 (66) / ??_G (87)	P: release visible, plain inline	S: FABLE_RETAIL_SCOPED_MOVIE_PASS33
+00deb000	1/2	636	equal / 25 / 46	590 / 66 / 87	590 / 66 / 87
+00eb10c0	2/2	1274	equal / 25 / 46	1194 / 66 / 87	1194 / 66 / 87
+00eb15c0	2/3	1010	equal / 25 / 46	935 / 66 / 87	935 / 66 / 87
+00eb19c0	2/2	1274	equal / 25 / 46	1194 / 66 / 87	1194 / 66 / 87
+00eb23e0	3/3	1298	equal / 25 / 46	1185 / 66 / 87	1185 / 66 / 87
+00eb3740	2/2	1108	equal / 25 / 46	1045 / 66 / 87	1045 / 66 / 87
+00eb4f80	2/2	1044	equal / 25 / 46	981 / 66 / 87	981 / 66 / 87
+00edf3a0	2/1	1387	equal / 25 / 46	1350 / 66 / 87	1350 / 66 / 87
+00edfa00	2/1	1387	equal / 25 / 46	1350 / 66 / 87	1350 / 66 / 87
+00efc500	2/1	721	equal / 25 / 46	687 / 66 / 87	687 / 66 / 87

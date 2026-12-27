@@ -1,11 +1,14 @@
 // CAIStateGroup_Thunder::IsRunnable() -- when the creature's target (interface 8) is a creature: on a fresh hit, latch the "ThunderArenaCentre" thing and count the hit, and once the count reaches the def's threshold latch the target; otherwise latch the target when the creature's interface-0xAD value exceeds the def's limit
 // Leaf: ?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ
+// Pick-any: this TU also carries an unused copy of ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+// Pick-any: (retail 0x0048550C, size mode; here /O2), byte for byte that of the landed row 0x007677E0.
+// Pick-any: this TU also carries an unused copy of ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+// Pick-any: (retail 0x00485033, size mode; here /O2), byte for byte that of the landed row 0x007677E0.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096C2E0, length 524 bytes (plain `ret`).
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (non-const; interfaces 8 and 0xAD, inlined GetInterface ternary form),
-//          interface 8 slot 29 (+0x74, the current target), CDefClassBase::GetSubDef @ 0x008E3240 (manifest
-//          GetSubDef<CAICreatureWillPowerIndicatorDef> label is propagated: this def reads +0x3c/+0x40), FindHitEvent
+//          interface 8 slot 29 (+0x74, the current target), CDefClassBase::GetSubDef @ 0x008E3240 (CThunderBattleDef: +0x3c, +0x40), FindHitEvent
 //          @ 0x0096C250 (labelled CAIStateGroup_JackDragon), CCharString 0x0099EBF0/0x0099EC30/0x0099EAE0,
 //          PeekThingSearchTools 0x008FD000, GetPFirstThing<HasScriptName> 0x0056D050, CBaseIntelligentPointer
 //          0x00A01B10/0x00A01B50/0x00A01B90/0x00A01C10, CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) 0x00668B60,
@@ -19,16 +22,19 @@
 // ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
 #include "fable_compiler.h"
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CTHUNDERBATTLEDEF_TYPENAME_INLINE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThunderBattleDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-};
 class CThingFilter_HasScriptName {
 public:
     CCharString ScriptName;
@@ -47,30 +53,6 @@ template<class F, class T> __declspec(noinline) bool CThingSearchTools::GetPFirs
     if (!thing)
         return false;
     *ppThing = (T*)thing;
-    return true;
-}
-#pragma auto_inline(on)
-struct CDefVirtual {
-    virtual ~CDefVirtual();
-    virtual void Destroy();                            // slot 1
-};
-struct CThunderDef : CDefVirtual {
-    long          RefCount;                            // +0x04
-    unsigned char _pad08[0x3c - 0x08];
-    long          HitsBeforeTarget;                    // +0x3c
-    long          EnvironmentThreshold;                // +0x40
-};
-class CDefClassBase { public:
-    template <class T> bool GetSubDef(T** out);        // 0x008E3240
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(T** out)
-{
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    *out = (T*)def;
     return true;
 }
 #pragma auto_inline(on)
@@ -162,7 +144,7 @@ bool CAIStateGroup_Thunder::IsRunnable()
     }
     if (target == 0 || target->ThingClass != 2)
         return false;
-    CThunderDef* def = 0;
+    CDefPointer<const CThunderBattleDef> def;
     PBrain->PCreature->m_pDef->GetSubDef(&def);
     if (FindHitEvent()) {
         CThing* arena = 0;
@@ -171,25 +153,19 @@ bool CAIStateGroup_Thunder::IsRunnable()
             PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(name), &arena);
         }
         PArenaCentre = CIntelligentPointerThing(arena);
-        if (++HitCount == def->HitsBeforeTarget) {
+        if (++HitCount == def->NumGetHitsBeforeStormAttack) {
             {
                 CIntelligentPointer<CThingCreatureBase> targetPointer((CThingCreatureBase*)target);
                 PTargetThing = targetPointer;
             }
-            if (--def->RefCount == 0)
-                def->Destroy();
             return true;
         }
     }
     CTCEnvironmentValue* env;
     PBrain->PCreature->GetInterface(&env, 0xad);
-    if (env->GetValue() > def->EnvironmentThreshold) {
+    if (env->GetValue() > def->NumMissesBeforeStormAttack) {
         PTargetThing = CIntelligentPointerCreature(target);
-        if (--def->RefCount == 0)
-            def->Destroy();
         return true;
     }
-    if (--def->RefCount == 0)
-        def->Destroy();
     return false;
 }

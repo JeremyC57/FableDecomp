@@ -1,0 +1,7 @@
+??$max@I@std@@YAABIABI0@Z
+??0?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+?push_back@?$vector@PAVCTCShapeManager@@@std@@QAEXABQAVCTCShapeManager@@@Z
+?size@?$vector@PAVCTCShapeManager@@@std@@QBEIXZ

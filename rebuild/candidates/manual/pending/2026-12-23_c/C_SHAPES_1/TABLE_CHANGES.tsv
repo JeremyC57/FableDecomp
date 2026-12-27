@@ -1,0 +1,36 @@
+action	symbol	target	witness	note
+delete	??$GetSubDef@UCThunderDef@@@CDefClassBase@@QAE_NPAPAUCThunderDef@@@Z	008e3240	0096c2e0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (0096c2e0)
+delete	??0CCharString@X_006e11f0@@QAE@PBDH@Z	0099ebf0	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+rewitness	??0CDamageMap@@QAE@XZ	00453554	007a3bc0	respell_batch: 0x007A3BC0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??0CParticleCreationParameters@X_006e11f0@@QAE@HHMABUCRightHandedSet@1@@Z	006e2640	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+delete	??0CPointVector@@QAE@ABU0@@Z	006f0810	00762e10	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00762e10,00b12ef0)
+delete	??1CCharString@X_006e11f0@@QAE@XZ	0099eae0	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+delete	??4CPointVector@@QAEAAU0@ABU0@@Z	0075b8d0	00762e10	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00762e10)
+delete	?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	00762580	00762e10	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00762e10)
+delete	?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z	007624e0	00762e10	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00762e10)
+delete	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380104	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+delete	?Dtor@CTCShapeManager@@QAEXXZ	00762110	00765810	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00765810)
+delete	?Kill@CThing@X_006e11f0@@QAEX_N@Z	004c9b80	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+delete	?Reset@?$CCountedPointer@UCParticleCreationParameters@X_006e11f0@@@X_006e11f0@@QAEXPAUCParticleCreationParameters@2@@Z	006e2710	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+delete	?Scale@X_006e11f0@@3MB	0125fedc	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+delete	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z	00765210	00762090	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00762090)
+delete	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z	0082f0d0	0082fb90	respell_batch C_SHAPES_1: every binder of this spelling is respelt (0082fb90)
+delete	?erase@CShapeVector@@QAEPAUCShapePointer@@PAU2@@Z	00764d10	00762e10	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00762e10)
+delete	?g_IdentityRHSet@@3VCRightHandedSet@@B	01380104	006e13e0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006dfe70,006e13e0)
+delete	?g_ShapeManagers@@3V?$vector@PAVCTCShapeManager@@@std@@A	013bad80	00762090	respell_batch C_SHAPES_1: every binder of this spelling is respelt (00762090,00762110)
+delete	?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A	013b8a1c	006e11f0	respell_batch C_SHAPES_1: every binder of this spelling is respelt (006e11f0)
+delete	?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U32@ABU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@2@@Z	0082f930	0082fb90	respell_batch C_SHAPES_1: every binder of this spelling is respelt (0082fb90)
+add	?DEFAULT_RHSET@?A0x@@3VCRightHandedSet@@B	01380104	006dfe70	respell_batch C_SHAPES_1: the PDB spelling, bound by 006dfe70
+add	__real@3f666666	0125fedc	006e11f0	respell_batch C_SHAPES_1: the PDB spelling, bound by 006e11f0
+add	??0CParticleCreationParameters@CTCDParticleEmitter@@QAE@JJMABVCRightHandedSet@@@Z	006e2640	006e11f0	respell_batch C_SHAPES_1: the PDB spelling, bound by 006e11f0
+add	?OnCreate@CTCDParticleEmitter@@UAEXXZ	006e13e0	006e13e0	respell_batch C_SHAPES_1: the PDB spelling, bound by 006e13e0
+add	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@IAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z	00765210	00762090	respell_batch C_SHAPES_1: the PDB spelling, bound by 00762090
+add	??1CTCShapeManager@@UAE@XZ	00762110	00762110	respell_batch C_SHAPES_1: the PDB spelling, bound by 00762110
+add	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z	00762e10	00762e10	respell_batch C_SHAPES_1: the PDB spelling, bound by 00762e10
+add	??_GCTCShapeManager@@UAEPAXI@Z	00765810	00765810	respell_batch C_SHAPES_1: the PDB spelling, bound by 00765810
+add	?FrameUpdate@CTCBerserk@@UAEXXZ	0078d250	0078d250	respell_batch C_SHAPES_1: the PDB spelling, bound by 0078d250
+add	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z	0082f0d0	0082fb90	respell_batch C_SHAPES_1: the PDB spelling, bound by 0082fb90
+add	?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@2@U32@ABU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@2@@Z	0082f930	0082fb90	respell_batch C_SHAPES_1: the PDB spelling, bound by 0082fb90
+add	?PerformAction@CCreatureAction_SpiritAttack@@UAEXXZ	00854dd0	00854dd0	respell_batch C_SHAPES_1: the PDB spelling, bound by 00854dd0
+add	?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ	0096c2e0	0096c2e0	respell_batch C_SHAPES_1: the PDB spelling, bound by 0096c2e0
+add	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b12ef0	00b12ef0	respell_batch C_SHAPES_1: the PDB spelling, bound by 00b12ef0

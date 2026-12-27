@@ -1,0 +1,22 @@
+selection	2	2	same
+size	227	227	same
+value	0	0	same
+bytes	358fa1e4cffa1437f3dea2290a951f52655f2a99	358fa1e4cffa1437f3dea2290a951f52655f2a99	same
+relocs	16	16	same
+  reloc	+10	type 20	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+  reloc	+1b	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+20	type 6	??_C@_01ODHLEDKK@?$CI?$AA@
+  reloc	+33	type 6	??_C@_01ODHLEDKK@?$CI?$AA@
+  reloc	+38	type 20	??8?$CBasicString@D@@QBE_NPBD@Z
+  reloc	+43	type 20	??1CCharString@@QAE@XZ
+  reloc	+5b	type 20	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
+  reloc	+71	type 20	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+  reloc	+7c	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+81	type 6	??_C@_01IHBHIGKO@?0?$AA@
+  reloc	+94	type 6	??_C@_01IHBHIGKO@?0?$AA@
+  reloc	+99	type 20	??8?$CBasicString@D@@QBE_NPBD@Z
+  reloc	+a4	type 20	??1CCharString@@QAE@XZ
+  reloc	+b8	type 20	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
+  reloc	+cf	type 20	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+  reloc	+d8	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

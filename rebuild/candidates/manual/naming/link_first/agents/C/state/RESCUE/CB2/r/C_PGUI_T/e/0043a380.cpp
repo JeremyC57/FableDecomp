@@ -1,141 +1,16 @@
-// CPlayerGui::PeekGuiDef() -- the player GUI definition; loaded by name on first use
-// Leaf: ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
-// Name: Ego_r.pdb and FableWin.pdb, public static.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
-// Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
-//   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
-// Unit: Ego_r.pdb and FableWin.pdb have PeekGuiDef in player_gui.obj as an ordinary function, and Fable.exe holds it expanded in the three functions below; so they stand in
-//   one file with it, and their rows 0x00438770, 0x00438990 and 0x00438A20 are thin rows of this one.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
-#define FABLE_RETAIL_CPLAYERGUI_ABILITYBUTTONS_DRAW
-#define FABLE_RETAIL_CPLAYERGUI
-#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
-#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_CTEXTURE
-#define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_SCOPED_PTR_RESET
-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
-#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
-#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES
-#define FABLE_RETAIL_CSUBTITLERENDERER_CLEAR
-#define FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32
-#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
-#define FABLE_RETAIL_CDRAWQUESTINFO_HP28_GUIMODE
-#include "stlport/fable_containers.h"
-#include "engine/CPlayerGui.h"
-#include "engine/CPlayerGuiDef.h"
-#include "engine/CGameDefinitionManager.h"
-#include "engine/NPlayerGui_CScreenMessage.h"
-#include "engine/NPlayerGui_CDrawStatUpdates.h"
-#include "engine/CFontBank.h"
-#include "engine/CFontManager.h"
-#include "engine/CMainGameComponent.h"
-#include "engine/NPlayerGui_CStatBar.h"
-#include "engine/NPlayerGui_CCrimeStatBar.h"
-#include "engine/NPlayerGui_CMultiStatBar.h"
-#include "engine/NPlayerGui_CAutoPickupBar.h"
-#include "engine/NPlayerGui_CDrawQuestInfo.h"
-
-void CPlayerGui::UpdateTimer(const CInterpolationInfo::CInterpolationInfoSet& set, float opening_time, float closing_time, EPlayerGuiMode& mode, float& timer) const
-{
-    switch ((long)mode) {
-    case 2:
-        timer += set.GTPredictedTimeSinceLastRenderFrame / opening_time;
-        break;
-    case 3:
-        timer -= set.GTPredictedTimeSinceLastRenderFrame / closing_time;
-        break;
-    }
-    if (timer <= 0.0f) {
-        mode = (EPlayerGuiMode)1;
-        timer = 0.0f;
-    } else if (timer >= 1.0f) {
-        mode = (EPlayerGuiMode)0;
-        timer = 1.0f;
-    }
-}
-
-const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
-{
-    if (PGuiDef.IsNull())
-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
-    return *PGuiDef;
-}
-
-// 0x00438770
-void NPlayerGui::CScreenMessage::Update()
-{
-    --FramesToShowFor;
-    NumberOfCharactersShowing += CPlayerGui::PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame;
-    long length = Text.GetLength();
-    if (NumberOfCharactersShowing < 0)
-        NumberOfCharactersShowing = 0;
-    else if (NumberOfCharactersShowing > length)
-        NumberOfCharactersShowing = length;
-}
-
-// 0x00438990
-void CPlayerGui::RenderUpdateGuiTimers(const CInterpolationInfo::CInterpolationInfoSet& set) const
-{
-    UpdateTimer(set, 0.5f, 0.5f, GuiMode, FadeInTimer);
-    const CPlayerGuiDef& def = PeekGuiDef();
-    float opening_time = def.SecondsForStatsBarsToAppear;
-    float closing_time = def.SecondsForStatsBarsToDisappear;
-    UpdateTimer(set, opening_time, closing_time, PMoney->GuiMode, PMoney->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PRenown->GuiMode, PRenown->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PMorality->GuiMode, PMorality->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PExperience->GuiMode, PExperience->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PCrime->GuiMode, PCrime->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PStatUpdates->GuiMode, PStatUpdates->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PAutoPickups->GuiMode, PAutoPickups->FadeInTimer);
-    if (PDrawQuestInfo->GuiMode != 1) {
-        UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, PDrawQuestInfo->GuiMode, PDrawQuestInfo->FadeInTimer);
-        if (PDrawQuestInfo->MiniMode) {
-            EPlayerGuiMode mode = (EPlayerGuiMode)2;
-            UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, mode, PDrawQuestInfo->MiniModeTimer);
-        }
-    }
-}
-
-long CPlayerGui::GetAbilityButton(long index)
-{
-    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
-        return AbilityButtons[index];
-    return 0;
-}
-
-// 0x00438A20
-void CPlayerGui::SetAbilityButton(long index, long button)
-{
-    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
-        AbilityButtons[index] = button;
-}
-
-void CPlayerGui::InitialActivate()
-{
-    SubtitleRenderer.Clear(false);
-    PDrawQuestInfo->Clear();
-    PMoney->ValueInitialised = false;
-    PRenown->ValueInitialised = false;
-    PMorality->ValueInitialised = false;
-    PExperience->ValueInitialised = false;
-    PCrime->ValueInitialised = false;
-    AbilityButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
-    QuickAccessButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
-    PDrawStatUpdates->SetAsInitialised(false);
-    OldDrawGui = true;
-}
+// Leaf: ?InitialActivate@CPlayerGui@@QAEXXZ
+// CPlayerGui::InitialActivate() -- first activation of the player GUI: clear the subtitle renderer and the quest-info illustrator, hide the five stat bars, size the ability- and quick-access-button alpha arrays to the GUI definition's ability-button table (all fully opaque), clear the stat-update illustrator's flag and mark the GUI as drawn
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A380, length 332 bytes (+ int3 padding), plain `ret`.
+// Callees: CSubtitleRenderer::Clear(bool) 0x00492BAB, NPlayerGui::CDrawQuestInfo::Clear 0x00647319, CCharString(const
+// char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::
+// GetDef<T> 0x0043FF30, vector<float>::resize(n, const float&) 0x00442770. Global: the GUI def pointer 0x013B878C
+// ("PLAYER_GUI_PC", 0x0123173C), as the landed CPlayerGui::GetAbilityButton 0x00438990.
+// Layout (retail offsets, local view): engine/CPlayerGui.h is the PDB layout and retail sits 8 bytes lower after the
+// subtitle renderer (+0x18) and 0x14 lower after the three button vectors (12-byte STLport vectors; the landed
+// GetAbilityButton puts AbilityButtons at +0x254): PDrawStatUpdates +0x1A8, PDrawQuestInfo +0x1C8, AbilityButtonsAlpha
+// +0x260, QuickAccessButtonsAlpha +0x26C, OldDrawGui +0x291, the stat bars PMoney/PRenown/PMorality/PExperience/PCrime
+// +0x2CC/+0x2D4/+0x2DC/+0x2E4/+0x2EC (each bar's Active flag at +8; UpdateMorality/UpdateCrime read +0x2DC/+0x2EC).
+// Shape: the lazily loaded def through the landed inline helper; each resize's `1.0f` reference temporary is stored
+// before the def test (right-to-left argument evaluation) and the count is the signed `/0x5c` of the def's table.
+// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
