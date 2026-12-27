@@ -1,0 +1,3 @@
+n=$W/q_$1$2$3$4; (echo "#define F 1"; echo "#define A_IN $1"; echo "#define B_IN $2"; echo "#define C_IN $3"; echo "#define D_VIRT $4"; cat $W/u.cpp) > $n.cpp; setsid -w timeout 55 python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $n.cpp $n.obj /O2 /Oy /W3 2>&1 | grep -v rc=0
+o="$(objdump -t $n.obj | grep -E 'ty   20' | grep -v 'sec  0' | sed -E 's/^\[ *([0-9]+)\]\(sec +([0-9]+)\).* 0x([0-9a-f]+) (.*)/\2 \4/' | sort -k1,1n | grep -vE 'std@|\?\$|YAPAX|CBaseClass' | awk '{print $2}' | sed -E 's/@@[QU]AE.*//; s/@@UBE.*//' | tr '\n' ' ')"
+echo "Info=$1 Emitter=$2 Snd=$3 dtor=$4 :: $o"
