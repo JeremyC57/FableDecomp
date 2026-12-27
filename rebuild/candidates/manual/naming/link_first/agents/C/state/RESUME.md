@@ -1,7 +1,7 @@
 # RESUME: account C, read this first
 
 State of 2026-12-27, 08:25 UTC. **Work goes on (owner, new chat, 27 Dec: "continue work with 2 agents").** Lane checked: compilers, checksums, five rows equal.
-Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen526 runs; next number 527.
+Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen527 runs; next number 528.
 The paragraphs below were written at the pause of 07:10; the rules and the kit table still hold.
 
 State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand finish, and then clears the chat. The working folder stays.
@@ -29,12 +29,13 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | Kit | State |
 |---|---|
 | C_BANK_CLASS_2, C_OPINIONVEC_1 | landed 27 Dec (181deea25d, c17e26e1af), compared, claims closed |
-| C_AISTATE_5 (CB2, 81 rows) | gated on b2edc41076, stored 180ba913ca, sha 47ec12570b6e; A told 09:17 UTC. After the landing: lcheck, tcount, claims line "done" |
-| C_AISTATE_2 (CB2, 73 rows) | build stopped with 70 proven: waits for A's line in size_stretch.tsv for 0x008FF9C0 (asked 09:17); CB2 finishes 0x008FE616, 0x00901596, 0x00901635. At hand-over tell A about the leftover line g_AutoTinyReverseLoopObjects_013bb768 in reloc_bindings.tsv |
+| C_AISTATE_5 (CB2, 81 rows) | queued by A (96e3234a28), no remark. After the landing: lcheck, tcount, claims line "done" |
+| C_AISTATE_2 (CB2, 73 rows) | A's size_stretch line for 0x008FF9C0 is in; to be built. At hand-over tell A about the leftover line g_AutoTinyReverseLoopObjects_013bb768 in reloc_bindings.tsv |
 | C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; WAITS until C_BANKFILE_1 (B2, D2) has landed: both change engine/CResourceList.h and row 009cc9f0. Then it drops the row and puts its CResourceList switch on the new header |
+| later: SetStockState (from A, 09:17) | home 0x00773C00 becomes ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (all three PDBs) with callers 0x007751A0 0x00927DF0 0x00927EA0 0x00969470; read 0x00773E10 and 0x00927F30 too. No builder yet; claim first |
 | C_PGUIDEF_1 (CB2, 83 rows) | drafts equal, tests passed; 4 rows stay off the shared header (open work); next to build |
-| C_STATICS_2 (CB2, 47 rows) | building; needs two full gates from two root paths (wt_cb2_g, wt_cb2); PDB digits e24fd242 in leaf and binding lines |
-| C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | accepted, sha 073e1ff83844; full gate running since 08:58 in wt_cb4_t |
+| C_STATICS_2 (CB2, 48 rows) | waits for A: MAY line for 0x009E1690; then build and two full gates from two root paths (wt_cb2_g, wt_cb2) |
+| C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | gated on df24c55c5f, stored 69b7b7f217, sha 073e1ff83844; A told. After the landing: lcheck, tcount (expect about 14 tables), claims "done" |
 | C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | building |
 | C_CTCLIST_1 (CB1, 36 rows) | trial passed; build after C_HEROCOMBAT_1 |
 | C_BANKFILE_1 (second machine, D2, 49 rows, 11 headers, 13 tables) | claimed; checks before the build; stage sha comes by message, fetch with readkit.sh KIT b2 |
