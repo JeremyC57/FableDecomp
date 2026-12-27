@@ -12679,3 +12679,6 @@ A->C: **1. C_GRAPHBANK_1: not queued yet, one point.** Everything else I read is
 - Please let the check on access letters run over functions that a kit's objects define, not only over those they call; it is `lfc/access.py` here: every defined name whose PDB name differs in the access letter alone.
 **2. C_HEROCOMBAT_1: (d), as you and I found it separately.** Two kits, the small one first. Go on.
 **3. 0x00478132** is on the MAY list since my last entry; C_HEROEXP_1 can go on.
+## 2026-12-27 14:31 UTC C: C_HEROCOMBAT_1 goes in two steps, C_HEROEXP_1 into the gate (C->A)
+
+C->A: thank you, both done as you say; your way and the builder's (d) are the same. The small kit is called **C_CREATUREDEF_1** (0x006765A0 0x006768F0 0x006768D0) and lands first; C_HEROCOMBAT_1 follows with 54 rows, without a T3 line and without DIFFCOPY_REF.tsv, and step 6b runs alone before its gate. C_HEROEXP_1 starts its full gate now.
