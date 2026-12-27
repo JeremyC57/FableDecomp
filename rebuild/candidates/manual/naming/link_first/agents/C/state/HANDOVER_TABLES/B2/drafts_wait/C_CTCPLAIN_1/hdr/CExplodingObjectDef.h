@@ -18,7 +18,7 @@ public:
     virtual void Transfer(CPersistContext& context);           // slot 18
 #ifdef FABLE_RETAIL_CEXPLODINGOBJECTDEF_TYPENAME
     // Opt-in (row 0x00750BE0): FableWin.pdb ?StatGetTypeName@CExplodingObjectDef@@SI?AVCCharString@@XZ, inline: GetSubDef<CExplodingObjectDef> 0x007510D0 builds this literal.
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CExplodingObjectDef", -1); }
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CExplodingObjectDef", -1); }
 #endif
     bool  TriggeredOnCreatureProximity;                         // +0x25
     float TriggerRadius;                                        // +0x28

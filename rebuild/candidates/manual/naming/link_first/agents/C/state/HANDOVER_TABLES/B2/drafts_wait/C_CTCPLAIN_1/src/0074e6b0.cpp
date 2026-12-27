@@ -14,6 +14,14 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCContainerRewardHero.h"
 
+#pragma optimize("s", on)
+namespace {   // Fidelity: scaffolding, not retail: VC7.1 writes the compiler's destructor of CTCContainer 0x004E3C6E where it is used first; here that is for size, as in Fable.exe
+void DestroyContainer(CTCContainer* container) { container->CTCContainer::~CTCContainer(); }
+}
+#pragma optimize("", on)
+
+inline CTCContainer::CTCContainer(CThing& thing) : CTCBase(thing) { }
+
 CTCContainerRewardHero::CTCContainerRewardHero(CThing& thing)
     : CTCContainer(thing), Enabled(true), CreateObjectsThatTimeOut(true)
 {

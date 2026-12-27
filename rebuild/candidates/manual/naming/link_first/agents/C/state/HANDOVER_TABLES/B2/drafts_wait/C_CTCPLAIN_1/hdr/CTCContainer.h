@@ -9,7 +9,7 @@ class CTCContainer : public CTCBase {
 #ifdef FABLE_RETAIL_VT_CTCCONTAINER
     // Opt-in (kit C_CTCPLAIN_1): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x012693AC. Declarations only.
 public:
-    CTCContainer(CThing& thing) : CTCBase(thing) { }                     // expanded in 0x0074E6B0; Fable.exe has no copy
+    CTCContainer(CThing&);                                               // expanded in 0x0074E6B0, whose file defines it; Fable.exe has no copy
     virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x004E48C3
     virtual bool IsComponentSerialisable() const;                        // 23 0x0074FCA0
 protected:

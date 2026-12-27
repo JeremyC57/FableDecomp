@@ -12,6 +12,7 @@ class CTCContainerRewardHero : public CTCContainer {
     // Opt-in (kit C_CTCPLAIN_1): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x01269424. Declarations only.
 public:
     CTCContainerRewardHero(CThing&);                                     // 0x0074E6B0
+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);                       // 0x004D37C6
     virtual CCharString GetClassTypeName() const;                        // 22 0x0074FCB0
     virtual void OnDie();                                                // 13 0x0074F080
 protected:

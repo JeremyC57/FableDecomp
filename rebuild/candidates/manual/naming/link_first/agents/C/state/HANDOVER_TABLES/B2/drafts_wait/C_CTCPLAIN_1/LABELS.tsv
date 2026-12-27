@@ -1,4 +1,5 @@
 address	name	evidence
+004e3c6e	CTCContainer::~CTCContainer	FableWin.pdb: ??1CTCContainer@@UAE@XZ; the deleting destructors 0x004E48DA and 0x0074FE30 call it for the base class
 004e48c3	CTCContainer::GetInterfaceType	FableWin.pdb: ?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ; slot 21 of the class table 0x012693AC (CTCContainer)
 0074e240	CTCContainerRewardHero::OnSerialise	Ego_r.pdb and FableWin.pdb: ?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z; slot 1 of the class table 0x01269424
 0074fde0	CTCContainer::`scalar deleting destructor'	Ego_d.pdb: ??_GCTCContainer@@UAEPAXI@Z; slot 0 of the class table 0x012693AC

@@ -66,6 +66,7 @@ CBaseIntelligentPointer::CBaseIntelligentPointer() : PData((CBaseObjectPointer*)
 CCharString::CCharString(const CCharString&) { *(void**)this = 0; }
 CCharString::CCharString(const char* text, long length) { CHECK(length == -1); PStringData = 0; sprintf(g_log + strlen(g_log), "%s ", text); }
 CTCBase::CTCBase(CThing& thing) : ParentThing(&thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { CHECK((char*)&thing == g_thing); Log("base+", this); }
+CTCContainer::CTCContainer(CThing& thing) : CTCBase(thing) { }
 CTCContainerRewardHero::CTCContainerRewardHero(CThing& thing) : CTCContainer(thing) { g_log[0] = 0; Log("reward+", this); At<unsigned char>(this, 0x18) = At<unsigned char>(this, 0x19) = 0x77; }
 CBaseClass::~CBaseClass() { }
 CBaseClassNonCopyable::~CBaseClassNonCopyable() { }

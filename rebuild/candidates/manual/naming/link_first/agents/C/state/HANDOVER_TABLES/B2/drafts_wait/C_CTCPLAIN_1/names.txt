@@ -1,4 +1,9 @@
+004d37c6=?Alloc@CTCContainerRewardHero@@SIPAVCTCBase@@AAVCThing@@@Z
+004d3e13=?Alloc@CTCWeaponTrail@@SIPAVCTCBase@@AAVCThing@@@Z
+004e3c6e=??1CTCContainer@@UAE@XZ
+004e48a7=??0CTCSearchableContainer@@QAE@AAVCThing@@@Z
 004e48c3=?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ
+004e48da=??_GCTCSearchableContainer@@UAEPAXI@Z
 00732780=??0CTCClock@@QAE@AAVCThing@@@Z
 0074e240=?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z
 0074e6b0=??0CTCContainerRewardHero@@QAE@AAVCThing@@@Z
@@ -42,6 +47,7 @@
 007c30e0=??0CTCDrainLife@@QAE@AAVCThing@@@Z
 007dfb20=??0CTCFish@@QAE@AAVCThing@@@Z
 007e5970=??0CTCLifeTimer@@QAE@AAVCThing@@@Z
+00812370=?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z
 008ec850=??0CTCDegradableBase@@IAE@AAVCThing@@@Z
 009002c9=??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z
 009a4e40=??_GCStreamingFontBank@@UAEPAXI@Z

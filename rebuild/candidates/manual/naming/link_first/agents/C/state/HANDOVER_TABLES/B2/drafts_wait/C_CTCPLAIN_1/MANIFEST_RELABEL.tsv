@@ -1,4 +1,5 @@
 address	module	name	manifest_name_now	manifest_module_now
+004e3c6e	CTCContainer	~CTCContainer	~CTCContainerRewardHero	CTCContainerRewardHero
 004e48c3	CTCContainer	GetInterfaceType	GetInterfaceType	CTCSearchableContainer
 0074e240	CTCContainerRewardHero	OnSerialise	Persist	CTCContainerRewardHero
 0074fde0	CTCContainer	`scalar deleting destructor'	ScalarDeletingDestructor	CTCContainer

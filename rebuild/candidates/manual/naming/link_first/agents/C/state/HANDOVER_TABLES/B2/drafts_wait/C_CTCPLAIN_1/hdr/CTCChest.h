@@ -16,9 +16,23 @@ class CCharString;
 // Members: Ego_r.pdb, 64 bytes; its vector is 16 bytes, Fable.exe's 12, so its offsets run 4 higher.
 #include "engine/CTCContainerRewardHero.h"
 #include "engine/CIntelligentPointer.h"
-class COpenCloseHelper {                                                 // 0x14 bytes; functions: the class records, the bodies are expanded in Fable.exe
+class COpenCloseHelper {                                                 // 0x14 bytes; functions, members and their access: the class records of Ego_r.pdb and FableWin.pdb. Fable.exe expands the two with a body here
 public:
     COpenCloseHelper() { InitClosed(); TotalTimeToOpen = 1.0f; TotalTimeToClose = 1.0f; }
+    COpenCloseHelper(float, float);
+    void Reset(float, float);
+    float GetOpenCloseTransitionAmount(float) const;
+    float GetOpenCloseTransitionAmount() const;
+    float GetUpdateTransitionAmount() const;
+    void Open();
+    bool IsOpened() const;
+    bool IsOpening() const;
+    void Close();
+    bool IsClosed() const;
+    bool IsClosing() const;
+    bool IsFrameUpdateNeeded();
+    void FrameUpdate(float);
+    void InitOpened();
     void InitClosed() { Opened = false; Closed = true; OpenCloseTransitionAmount = LastOpenCloseTransitionAmount = 0.0f; Opening = false; Closing = false; }
 private:
     bool Opened, Closed, Opening, Closing;                               // +0x00

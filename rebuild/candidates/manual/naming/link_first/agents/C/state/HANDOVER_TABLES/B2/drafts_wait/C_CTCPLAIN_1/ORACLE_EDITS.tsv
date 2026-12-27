@@ -1,4 +1,5 @@
 address	field	old	new
+004e3c6e	name	CTCContainerRewardHero::~CTCContainerRewardHero	CTCContainer::~CTCContainer
 004e48c3	name	CTCSearchableContainer::GetInterfaceType	CTCContainer::GetInterfaceType
 0074e240	name	CTCContainerRewardHero::Persist	CTCContainerRewardHero::OnSerialise
 0074fde0	name	CTCContainer::ScalarDeletingDestructor	CTCContainer::`scalar deleting destructor'

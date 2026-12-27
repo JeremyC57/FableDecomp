@@ -22,6 +22,12 @@
 #include "engine/ThingAlive.h"
 #include "engine/ECutsceneBehaviour.h"
 #include "engine/CTCChest.h"
+
+#pragma optimize("s", on)
+namespace {   // Fidelity: scaffolding, not retail: VC7.1 writes the compiler's destructor of CTCContainer 0x004E3C6E where it is used first; here that is for size, as in Fable.exe
+void DestroyContainer(CTCContainer* container) { container->CTCContainer::~CTCContainer(); }
+}
+#pragma optimize("", on)
 // Scaffolding, not retail: the destructor and the constructor of engine/CIntelligentPointer.h once more, with the same bodies. They stand here so that the pragma at the end of the file does not
 // reach the copy of the deleting destructor 0x004A9710.
 template<> inline CIntelligentPointer<CThing>::~CIntelligentPointer() { }

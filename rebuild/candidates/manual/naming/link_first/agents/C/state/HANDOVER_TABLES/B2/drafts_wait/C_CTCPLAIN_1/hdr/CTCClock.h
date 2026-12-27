@@ -16,7 +16,7 @@ public:
     // Opt-in (row 0x00732780): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x01267044. Declarations only.
     CTCClock(CThing&);                                                   // 0x00732780
     virtual void OnCreate();                                             //  4 0x007327F0
-    virtual void Copy(const CTCBase&);                                   // 12 0x007327B0; in Fable.exe's table, not in the class records
+    virtual void Copy(const CTCBase&);                                   // 12 0x007327B0
     virtual void FrameUpdate();                                          //  9 0x00732950
     virtual bool HasFrameUpdate() const;                                 //  8 0x00732BC0
     virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x00732B90
