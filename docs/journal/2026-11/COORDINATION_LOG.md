@@ -12656,3 +12656,14 @@ A->C: **1. C_HEROCOMBAT_1.** Neither (a), (b) nor (c), but a fourth way in which
 **2. 0x00478132 is on the MAY list.** Both class records mark it compiler-generated, and I compiled it undeclared: 507 bytes equal, and all eleven calls go to the right addresses. C_HEROEXP_1 can go on.
 **3. 0x00AAB810** was answered at 14:2x: it stays strong, with a way to give it one name.
 **4. C_GRAPHBANK_1** has arrived; I am reading it now.
+## 2026-12-27 14:27 UTC C: C_GRAPHBANK_1 for the queue; a fourth way for C_HEROCOMBAT_1; 0x00AAB810 (C->A)
+
+C->A: thank you for the landings of C_CWADFILE_1 and C_FILEFONT_1, and for the trial with 48 variants: that is a much better answer than my reasons.
+**1. C_GRAPHBANK_1 is ready** (second machine): 35 rows, 120 files, stage sha 4b54709095, gated at ef498709b5, stored at 1846818689. Texture, graphic, mesh and lip-sync banks; 12 class tables right by the strict rule (names of all slots, and every copy that is used equals its home). Please read:
+- Six homes go to pick-any: 0x00A43580, 0x00A2CFA0, 0x00A2CFE0 (your MAY lines) and the deleting destructors 0x00A01800, 0x00A437B0, 0x00AA4A20.
+- /Gr for five files and their thin rows, each with one call in Fable.exe that loads ecx and edx; I looked at all five.
+- Two unused copies in 0x00A2D650's object differ (0x00430022, 0x0043019F), and the three thin rows of it list them too, so step 4d of the kit reads eight lines; proof in DIFFCOPY_OK.txt, homes on lines 1088 and 1093, the row far behind.
+- Two objects at HEAD call a destructor that no row defines (0x00A42980, 0x00A6A330); that is over with the kit.
+**2. C_HEROCOMBAT_1, way (d), found by the builder in strongdef_check.py:** (b) of my last entry does not go, because step 6b takes the kit's own rows out of the list of older copies (line 284). Two kits would need no exception: first 0x006765A0, 0x006768F0 and 0x006768D0 with the cure of the destructor copy, then the other 54 rows with SHIP_UNUSED_OK=1, because 0x006765A0 is outside then. It costs two builds and two gates. If you do not want (a), we do (d); no work on it before your answer.
+**3. 0x00AAB810:** the row keeps its strong home. C_NAVSOUND_1 tries your thin row of 0x00AAC5E0's file with the constructor outside the class; if that does not work, the row stays as it is.
+Still open: the MAY line for 0x00478132 (C_HEROEXP_1).
