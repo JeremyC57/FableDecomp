@@ -1,0 +1,89 @@
+action	symbol	target	witness	note
+delete	??0CStatic_009e5200@@QAE@XZ	009e5200	0121ef30	respell_batch C_STATICS_2: every binder of this spelling is respelt (0121ef30)
+delete	??0CStatic_00a38500@@QAE@XZ	00a38500	0121a630	respell_batch C_STATICS_2: every binder of this spelling is respelt (0121a630)
+delete	??F?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@QAEAAU01@XZ	0050df80	00514b50	respell_batch C_STATICS_2: every binder of this spelling is respelt (0050df80,00514b50)
+delete	?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	013d2834	01224320	respell_batch C_STATICS_2: every binder of this spelling is respelt (01224320)
+delete	?CUnprovenGlobal_013CA8A8@@3VCVertexShaderConstantLayoutEmpty@@A	013ca8a8	01224140	respell_batch C_STATICS_2: every binder of this spelling is respelt (01224140)
+delete	?Detach_00510da0@CTCCarryable@@QAEXI@Z	00510da0	00512aa0	respell_batch C_STATICS_2: every binder of this spelling is respelt (00512aa0)
+delete	?Detach_00999e50@CTCCarryable@@QAEXI@Z	00999e50	00999f50	respell_batch C_STATICS_2: every binder of this spelling is respelt (00999f50)
+delete	?Detach_009d8460@CTCCarryable@@QAEXI@Z	009d8460	009d84a0	respell_batch C_STATICS_2: every binder of this spelling is respelt (009d84a0)
+delete	?DistMap@CTCAvoidRegionExit@@2UCDistMap@@A	013baf00	007e9250	respell_batch C_STATICS_2: every binder of this spelling is respelt (007e9250)
+delete	?Erase@CRetailTree_erase00510da0@@QAEXPAUnode@1@@Z	00510da0	00514620	respell_batch C_STATICS_2: every binder of this spelling is respelt (00514620,005159e0)
+delete	?Erase@CRetailTree_erase00999e50@@QAEXPAUnode@1@@Z	00999e50	0099a020	respell_batch C_STATICS_2: every binder of this spelling is respelt (0099a020,0099a0f0)
+delete	?Erase@CRetailTree_erase009d8460@@QAEXPAUnode@1@@Z	009d8460	009d84e0	respell_batch C_STATICS_2: every binder of this spelling is respelt (009d84e0,009d8570)
+delete	?Erase_007e8fe0@CRetailTree@@QAEXPAUSNode@@@Z	007e8fe0	01229e80	respell_batch C_STATICS_2: every binder of this spelling is respelt (01229e80)
+delete	?Erase_00999e50@CRetailTree@@QAEXPAUSNode@@@Z	00999e50	0122a4f0	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a4f0)
+delete	?Erase_009d8460@CRetailTree@@QAEXPAUSNode@@@Z	009d8460	0122a7c0	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a7c0)
+delete	?FreeTree_CTreeOwner_00510da0@CTreeOwner_00510da0@@QAEXPAUSNode@@@Z	00510da0	00510da0	respell_batch C_STATICS_2: every binder of this spelling is respelt (00510da0)
+delete	?FreeTree_CTreeOwner_00999e50@CTreeOwner_00999e50@@QAEXPAUSNode@@@Z	00999e50	00999e50	respell_batch C_STATICS_2: every binder of this spelling is respelt (00999e50)
+delete	?FreeTree_CTreeOwner_009d8460@CTreeOwner_009d8460@@QAEXPAUSNode@@@Z	009d8460	009d8460	respell_batch C_STATICS_2: every binder of this spelling is respelt (009d8460)
+delete	?GetDoorTypeSymbolMap@@YIPAVCSymbolMap@@XZ	0077f510	0077f650	respell_batch C_STATICS_2: every binder of this spelling is respelt (0077f510,0077f650)
+delete	?Invoke_004d1d50@AutoTinyThunkTarget@@QAEXXZ	004d1d50	01228dd0	respell_batch C_STATICS_2: every binder of this spelling is respelt (01228dd0)
+delete	?Invoke_0090b750@AutoTinyThunkTarget@@QAEXXZ	0090b750	0122a230	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a230)
+delete	?Invoke_0098d710@AutoTinyThunkTarget@@QAEXXZ	0098d710	0122a820	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a820)
+delete	?Invoke_00a47ef0@AutoTinyThunkTarget@@QAEXXZ	00a47ef0	0122aaa0	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122aaa0)
+delete	?ListOfSocketContainers@LSocketServer@LHNetworkLib@@2V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A	013bb664	0090aa40	respell_batch C_STATICS_2: every binder of this spelling is respelt (0090aa40,0090aec0,0090b160)
+delete	?_M_copy@?$_Rb_tree@UCUnprovenKey_00999e50@@UCUnprovenValue_00999e50@@UCUnprovenKeyOfValue_00999e50@@U?$less@UCUnprovenKey_00999e50@@@std@@V?$allocator@UCUnprovenValue_00999e50@@@5@@std@@AAEPAU?$_Rb_tree_node@UCUnprovenValue_00999e50@@@2@PAU32@0@Z	0099a140	0099a140	respell_batch C_STATICS_2: every binder of this spelling is respelt (0099a140,0099a1f0)
+delete	?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z	00510da0	004fe7f0	respell_batch C_STATICS_2: every binder of this spelling is respelt (004fe7f0)
+delete	?_M_erase@?$_Rb_tree@UCUnprovenKey_00999e50@@UCUnprovenValue_00999e50@@UCUnprovenKeyOfValue_00999e50@@U?$less@UCUnprovenKey_00999e50@@@std@@V?$allocator@UCUnprovenValue_00999e50@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00999e50@@@2@@Z	00999e50	0099a1f0	respell_batch C_STATICS_2: every binder of this spelling is respelt (0099a1f0)
+delete	?_M_insert@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAE?AU?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@2@PAU_Rb_tree_node_base@2@0ABD0@Z	00513880	00514b50	respell_batch C_STATICS_2: every binder of this spelling is respelt (00513880,00514b50)
+delete	?clear_00512aa0@@YIXPAVCTCCarryable@@@Z	00512aa0	00512aa0	respell_batch C_STATICS_2: every binder of this spelling is respelt (00512aa0)
+delete	?clear_00999f50@@YIXPAVCTCCarryable@@@Z	00999f50	00999f50	respell_batch C_STATICS_2: every binder of this spelling is respelt (00999f50)
+delete	?clear_009d84a0@@YIXPAVCTCCarryable@@@Z	009d84a0	009d84a0	respell_batch C_STATICS_2: every binder of this spelling is respelt (009d84a0)
+delete	?dtor_0090b750@@YIXPAUTreeList@@@Z	0090b750	0090b750	respell_batch C_STATICS_2: every binder of this spelling is respelt (0090b750)
+delete	?dtor_00a47ef0@@YIXPAUTreeList@@@Z	00a47ef0	00a47ef0	respell_batch C_STATICS_2: every binder of this spelling is respelt (00a47ef0)
+delete	?g_AutoTinyThunkObject_013b8a54@@3UAutoTinyThunkTarget@@A	013b8a54	01228dd0	respell_batch C_STATICS_2: every binder of this spelling is respelt (01228dd0)
+delete	?g_AutoTinyThunkObject_013badb4@@3UAutoTinyThunkTarget@@A	013badb4	01229b20	respell_batch C_STATICS_2: every binder of this spelling is respelt (01229b20)
+delete	?g_AutoTinyThunkObject_013bb664@@3UAutoTinyThunkTarget@@A	013bb664	0122a230	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a230)
+delete	?g_AutoTinyThunkObject_013ca8a8@@3UAutoTinyThunkTarget@@A	013ca8a8	0122a820	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a820)
+delete	?g_AutoTinyThunkObject_013d2834@@3UAutoTinyThunkTarget@@A	013d2834	0122aaa0	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122aaa0)
+delete	?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A	013badb4	0121ef30	respell_batch C_STATICS_2: every binder of this spelling is respelt (0121ef30)
+delete	?g_CStatic_00a38500_013b8a54@@3UCStatic_00a38500@@A	013b8a54	0121a630	respell_batch C_STATICS_2: every binder of this spelling is respelt (0121a630)
+delete	?g_DoorTypeSymbolMap@@3VCSymbolMap@@A	013badb4	0077f510	respell_batch C_STATICS_2: every binder of this spelling is respelt (0077f510)
+delete	?g_MiscDefTypesSymbolMap@@3VCCRCSymbolMap@@A	013b8a54	004cdb10	respell_batch C_STATICS_2: every binder of this spelling is respelt (004cdb10,004ce1b0,004ce550)
+delete	?g_list_013bb664@@3UCRetailList_node0xc@@A	013bb664	01221840	respell_batch C_STATICS_2: every binder of this spelling is respelt (01221840)
+delete	?g_tree_013baf00@@3UCRetailTree_node0x18@@A	013baf00	0121f430	respell_batch C_STATICS_2: every binder of this spelling is respelt (0121f430)
+delete	?g_tree_013bca04@@3UCRetailTree_node0x14@@A	013bca04	01223d40	respell_batch C_STATICS_2: every binder of this spelling is respelt (01223d40)
+delete	?g_tree_013ca86c@@3UCRetailTree_node0x28@@A	013ca86c	012240c0	respell_batch C_STATICS_2: every binder of this spelling is respelt (012240c0)
+delete	?insert_unique@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@_N@2@ABD@Z	00514b50	004fe7f0	respell_batch C_STATICS_2: every binder of this spelling is respelt (004fe7f0,00514b50)
+delete	?s_loaded@?1??GetDoorTypeSymbolMap@@YIPAVCSymbolMap@@XZ@4_NA	013badb0	0077f510	respell_batch C_STATICS_2: every binder of this spelling is respelt (0077f510)
+delete	_g_Cleanup_LTextTreeWalker_0_01229e80	013baf00	01229e80	respell_batch C_STATICS_2: every binder of this spelling is respelt (01229e80)
+delete	_g_Cleanup_LTextTreeWalker_5_0122a4f0	013bca04	0122a4f0	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a4f0)
+delete	_g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0	respell_batch C_STATICS_2: every binder of this spelling is respelt (0122a7c0)
+add	?GetSoundThemesUsedInCurrentRegion@CWorldMap@@QBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z	004fe7f0	004fe7f0	respell_batch C_STATICS_2: the PDB spelling, bound by 004fe7f0
+add	?insert_unique@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@_N@2@ABC@Z	00514b50	004fe7f0	respell_batch C_STATICS_2: the PDB spelling, bound by 004fe7f0
+add	?_M_erase@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAEXPAU?$_Rb_tree_node@C@2@@Z	00510da0	004fe7f0	respell_batch C_STATICS_2: the PDB spelling, bound by 004fe7f0
+add	??F?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@QAEAAU01@XZ	0050df80	0050df80	respell_batch C_STATICS_2: the PDB spelling, bound by 0050df80
+add	?clear@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAEXXZ	00512aa0	00512aa0	respell_batch C_STATICS_2: the PDB spelling, bound by 00512aa0
+add	?_M_insert@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAE?AU?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@2@PAU_Rb_tree_node_base@2@0ABC0@Z	00513880	00513880	respell_batch C_STATICS_2: the PDB spelling, bound by 00513880
+add	??1?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE@XZ	00514620	00514620	respell_batch C_STATICS_2: the PDB spelling, bound by 00514620
+add	??1?$set@CU?$less@C@std@@V?$allocator@C@2@@std@@QAE@XZ	005159e0	005159e0	respell_batch C_STATICS_2: the PDB spelling, bound by 005159e0
+add	?AgentLists@CNavigatorExternalInterface@@1V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	013d2834	006cd890	respell_batch C_STATICS_2: the PDB spelling, bound by 006cd890
+add	?GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ	0077f510	0077f510	respell_batch C_STATICS_2: the PDB spelling, bound by 0077f510
+add	?s_loaded@?1??GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ@4_NA	013badb0	0077f510	respell_batch C_STATICS_2: the PDB spelling, bound by 0077f510
+add	?DoorTypeSymbolMap@?A0xe24fd242@@3VCSymbolMap@@A	013badb4	0077f510	respell_batch C_STATICS_2: the PDB spelling, bound by 0077f510
+add	?OnSerialise@CTCHeroCentreDoorMarker@@UAEXAAVCPersistContext@@_N@Z	0077f650	0077f650	respell_batch C_STATICS_2: the PDB spelling, bound by 0077f650
+add	?ListOfSocketContainers@LSocketServer@LHNetworkLib@@0V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A	013bb664	0090aa40	respell_batch C_STATICS_2: the PDB spelling, bound by 0090aa40
+add	?Think@LSocketServer@LHNetworkLib@@SIX_N@Z	0090b160	0090b160	respell_batch C_STATICS_2: the PDB spelling, bound by 0090b160
+add	??1?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ	0090b750	0090b750	respell_batch C_STATICS_2: the PDB spelling, bound by 0090b750
+add	?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z	00999e50	00999e50	respell_batch C_STATICS_2: the PDB spelling, bound by 00999e50
+add	?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ	00999f50	00999f50	respell_batch C_STATICS_2: the PDB spelling, bound by 00999f50
+add	??0?$_Rb_tree_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z	00999f90	00999f90	respell_batch C_STATICS_2: the PDB spelling, bound by 00999f90
+add	??0?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@D@1@@Z	00999fe0	00999fe0	respell_batch C_STATICS_2: the PDB spelling, bound by 00999fe0
+add	??1?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@XZ	0099a020	0099a020	respell_batch C_STATICS_2: the PDB spelling, bound by 0099a020
+add	??0?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ	0099a0b0	0099a0b0	respell_batch C_STATICS_2: the PDB spelling, bound by 0099a0b0
+add	??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ	0099a0f0	0099a0f0	respell_batch C_STATICS_2: the PDB spelling, bound by 0099a0f0
+add	?_M_copy@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEPAU?$_Rb_tree_node@D@2@PAU32@0@Z	0099a140	0099a140	respell_batch C_STATICS_2: the PDB spelling, bound by 0099a140
+add	??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z	0099a1f0	0099a1f0	respell_batch C_STATICS_2: the PDB spelling, bound by 0099a1f0
+add	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@Z	009d8460	009d8460	respell_batch C_STATICS_2: the PDB spelling, bound by 009d8460
+add	?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ	009d84a0	009d84a0	respell_batch C_STATICS_2: the PDB spelling, bound by 009d84a0
+add	??1?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAE@XZ	009d84e0	009d84e0	respell_batch C_STATICS_2: the PDB spelling, bound by 009d84e0
+add	??0?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ	009d8530	009d8530	respell_batch C_STATICS_2: the PDB spelling, bound by 009d8530
+add	??1?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ	009d8570	009d8570	respell_batch C_STATICS_2: the PDB spelling, bound by 009d8570
+add	?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z	00a47d10	00a47d10	respell_batch C_STATICS_2: the PDB spelling, bound by 00a47d10
+add	??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ	00a47ef0	00a47ef0	respell_batch C_STATICS_2: the PDB spelling, bound by 00a47ef0
+add	?DebugReadOnlyDrives@CAFile@@0V?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@A	013bca04	01223d40	respell_batch C_STATICS_2: the PDB spelling, bound by 01223d40
+add	?ProfilingInfo@NProfileTimer@@3V?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@A	013ca86c	012240c0	respell_batch C_STATICS_2: the PDB spelling, bound by 012240c0
+add	??1CCRCSymbolMap@@UAE@XZ	004d1d50	01228dd0	respell_batch C_STATICS_2: the PDB spelling, bound by 01228dd0
+add	??_GCVertexShaderConstantLayoutEmpty@@UAEPAXI@Z	009e1850	009e1850	respell_batch C_STATICS_2: the PDB spelling, bound by 009e1850
+delete	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A	013d2834	00a47d80	every binder of this spelling is respelt (006cd890,006cdd50,006ce670,00a47d10,00a47d80); respell_batch left the line, because it took the kit rows without a staged file (006ce670, 00a47d10) for rows outside the kit
