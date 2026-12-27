@@ -1,129 +1,243 @@
-// Behaviour test for CFishCompOrganiser::CFishCompOrganiser (0x00E7EF70): interface/parent/master-data/Me wiring,
-// cleared handles, empty self-linked map header and empty vectors, built over garbage-filled storage.
+// Behaviour test for 0x00E7EF70 CFishCompOrganiser, the constructor: runs the row's own function from the row's object. Every field, the class table with its functions, and that the destructor gives every owner and string back.
 #include <cstdio>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdlib>
+#include <cstring>
+#include <cstdarg>
 #include <new>
-class CBaseClass { public:                           // vtable 0x01231710
-    virtual void v00() {}
-    CBaseClass() {}
-};
-struct CCountedPointerWords {                 // {Data, Info}
-    void* Data;
-    void* Info;
-    CCountedPointerWords() : Data(0), Info(0) { }
-};
-class CScriptThing : public CBaseClass { public:            // vtable 0x01238C8C, 12 bytes (PImp_Data +4, PImp_Info +8)
-    CCountedPointerWords PImp;                // +0x04
-    virtual void v00() {}
-    CScriptThing() {}
-    CScriptThing(const CScriptThing& other) : CBaseClass() { PImp.Data = other.PImp.Data; PImp.Info = other.PImp.Info; }
-};
-class CBaseObject { public:                          // CBaseIntelligentPointer root
-    virtual void v00() {}
-    void* m_pIntelligentPointer;
-    CBaseObject() : m_pIntelligentPointer(0) {}
-};
-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
-    CCountedPointerWords PImp;                // +0x08 Data, +0x0c Info
-    virtual void v00() {}
-    CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
-};
-class CCharString { public:
-    void* m_pStringData;
-    CCharString() : m_pStringData(0) {}
-};
-
-struct _Rb_tree_node_base {
-    char                _M_color;             // +0x00
-    _Rb_tree_node_base* _M_parent;            // +0x04
-    _Rb_tree_node_base* _M_left;              // +0x08
-    _Rb_tree_node_base* _M_right;             // +0x0c
-};
-template <unsigned int NodeSize> struct _Rb_tree_base {
-    _Rb_tree_node_base* _M_header;
-    _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(NodeSize * sizeof(void*) / 4); }   // host-width node (32-bit: NodeSize)
-};
-template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {   // STLport map/_Rb_tree (12 bytes in retail)
-    unsigned long _M_node_count;
-    unsigned char _M_key_compare;
-    CRetailMap() : _M_node_count(0) { _M_empty_initialize(); }
-    void _M_empty_initialize()
-    {
-        this->_M_header->_M_color = 0;
-        this->_M_header->_M_parent = 0;
-        this->_M_header->_M_left = this->_M_header;
-        this->_M_header->_M_right = this->_M_header;
-    }
-};
-
-template <class T> struct allocator { allocator() { } };
-template <class T, class A> struct _STLP_alloc_proxy : A {
-    T _M_data;
-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
-};
-template <class T> struct _Vector_base {
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
-};
-template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<T>: three pointers (12 bytes in retail)
-    CRetailVector() : _Vector_base<T>(allocator<T>()) { }
-};
-
-struct CScriptOwner {                         // the quest script that owns this entity script
-    unsigned char _pad00[0x40];
-    void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
-};
-class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
-    virtual void v00() {}
-    void*        Game;                        // +0x04 (a plain initialiser: stored before the vtable)
-    CScriptThing Me;                          // +0x08
-    CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
-};
-
-class CFishCompOrganiser : public CEntityScriptBase {   // vtable 0x012EA620
-public:
-    CScriptOwner* ParentClass;                // +0x14 CV_FishingCompetitionScript*
-    void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
-    CScriptGameResourceObjectScriptedThingBase seh_Hero;        // +0x1c
-    CScriptGameResourceObjectScriptedThingBase seh_Organiser;   // +0x2c
-    CRetailMap<0x18> csargs;                  // +0x3c map<CCharString, CCharString>
-    bool          CommentHitByHero;           // +0x48
-    long          Conversation;               // +0x4c
-    long          FishingRodsInGame;          // +0x50
-    long          FishTypesInGame;            // +0x54
-    long          FishingPrizes;              // +0x58
-    CCharString   CompetitionEntry;           // +0x5c
-    CRetailVector<CCharString> RodDef;        // +0x60
-    CRetailVector<CCharString> FishDef;       // +0x6c
-    virtual void v00() {}
-    CFishCompOrganiser(CScriptOwner* parent, void* masterData, const CScriptThing& me);
-};
-
-CFishCompOrganiser::CFishCompOrganiser(CScriptOwner* parent, void* masterData, const CScriptThing& me)
-    : CEntityScriptBase(me, parent->m_pInterface), ParentClass(parent), seh_Hero(), seh_Organiser()
-{
-    PMasterData = masterData;
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CScriptBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+// The script and the entity as far as their names go; the row's object has the function
+namespace NScript {
+class CV_FishingCompetitionScript { public: class CFishCompOrganiser : public CEntityScriptBase { public: CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me); virtual CScriptBase* GetParentScript() const; private: virtual void Main(); virtual void OnPredicateFail(); }; };
 }
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+static char g_log[200][160]; static int g_lines = 0;
+static void Log(const char* format, ...) { va_list v; va_start(v, format); if (g_lines == 200) Unexpected(__LINE__); _vsnprintf(g_log[g_lines++], 159, format, v); va_end(v); }
+// Memory: every block is counted, and a scene can go without
+static int g_blocks, g_noMemory;
+void* __cdecl operator new(unsigned int size) { if (g_noMemory) return 0; ++g_blocks; return std::malloc(size); }
+void __cdecl operator delete(void* block) { if (block) { --g_blocks; std::free(block); } }
+// Strings: a cell whose first word is the text, as in the string data of the game
+static int g_strings = 0; struct SCell { const char* Text; long Rest[6]; };
+static const void* Str(const char* text) { static SCell cells[64]; static char texts[64][90]; int n = 0; while (cells[n].Text && std::strcmp(cells[n].Text, text)) ++n; if (n == 63) Unexpected(__LINE__); if (!cells[n].Text) { std::strcpy(texts[n], text); cells[n].Text = texts[n]; } return &cells[n]; }
+static const char* Text(const CCharString& s) { return (*(const SCell* const*)&s)->Text; }
+CCharString::CCharString(const char* text, long) { ++g_strings; *(const void**)this = Str(text); }
+CCharString::~CCharString() { --g_strings; }
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+const CCharString& CScriptThing::GetName() const { Unexpected(__LINE__); return *(const CCharString*)0; }
+CCharString CScriptThing::GetDefName() const { Unexpected(__LINE__); return GetDefName(); }
+CCharString CScriptThing::GetDataString() const { Unexpected(__LINE__); return GetDataString(); }
+void CScriptThing::SetDataString(const CCharString& a0) STUB
+C3DVector CScriptThing::GetFocalPos() const { Unexpected(__LINE__); return GetFocalPos(); }
+const C3DVector& CScriptThing::GetPos() const { Unexpected(__LINE__); return *(const C3DVector*)0; }
+C3DVector CScriptThing::GetHomePos() const { Unexpected(__LINE__); return GetHomePos(); }
+CCharString CScriptThing::GetCurrentMapName() const { Unexpected(__LINE__); return GetCurrentMapName(); }
+CCharString CScriptThing::GetHomeMapName() const { Unexpected(__LINE__); return GetHomeMapName(); }
+float CScriptThing::GetAngleXY() const STUBR(0)
+CThing* CScriptThing::GetPThing() const STUBR(0)
+FableNScriptUInt64 CScriptThing::GetPThingUniqueID() const { Unexpected(__LINE__); return GetPThingUniqueID(); }
+EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const { Unexpected(__LINE__); return GetCurrentStateGroupType(); }
+EScriptAIPriority CScriptThing::GetCurrentScriptPriority() const { Unexpected(__LINE__); return GetCurrentScriptPriority(); }
+bool CScriptThing::IsSneaking() const STUBR(0)
+bool CScriptThing::IsAwareOfHero() const STUBR(0)
+bool CScriptThing::MsgIsTriggeredBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsKilledBy(const CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoKilledMe() const { Unexpected(__LINE__); return MsgWhoKilledMe(); }
+bool CScriptThing::MsgIsUsedBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithFlourish(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithDecapitate(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithWeapon(const CCharString& a0, const CCharString& a1) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& a0, float& a1) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoHitMe() const { Unexpected(__LINE__); return MsgWhoHitMe(); }
+bool CScriptThing::MsgIsTalkedToBy(const CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoTalkedToMe() const { Unexpected(__LINE__); return MsgWhoTalkedToMe(); }
+bool CScriptThing::MsgExpressionPerformedTo(CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoExpressedToMe() const { Unexpected(__LINE__); return MsgWhoExpressedToMe(); }
+long CScriptThing::MsgHowLongWasExpressionPerformed() const STUBR(0)
+bool CScriptThing::MsgIsKnockedOutBy(const CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoKnockedMeOut() const { Unexpected(__LINE__); return MsgWhoKnockedMeOut(); }
+bool CScriptThing::MsgReceivedMoney(long& a0) const STUBR(0)
+bool CScriptThing::MsgIsPresentedWithItem(CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgReceivedInventoryItem() const STUBR(0)
+bool CScriptThing::MsgPerformedSpecialAbility(EHeroAbility a0) const STUBR(0)
+bool CScriptThing::MsgPerformedAnySpecialAbility() const STUBR(0)
+bool CScriptThing::MsgPerformedAnyAggressiveSpecialAbility() const STUBR(0)
+bool CScriptThing::MsgPerformedAnyNonAggressiveSpecialAbility() const STUBR(0)
+bool CScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility a0, const CCharString& a1) const STUBR(0)
+bool CScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgOpenedChest() const STUBR(0)
+bool CScriptThing::MsgHitEnemyWithMeleeWeapon() const STUBR(0)
+bool CScriptThing::MsgHitFriendWithMeleeWeapon() const STUBR(0)
+bool CScriptThing::MsgHitEnemyWithRangedWeapon() const STUBR(0)
+bool CScriptThing::MsgHitFriendWithRangedWeapon() const STUBR(0)
+bool CScriptThing::MsgHitEnemyWithBareHands() const STUBR(0)
+bool CScriptThing::MsgHitFriendWithBareHands() const STUBR(0)
+bool CScriptThing::MsgAttackedWithMeleeWeaponWithoutHittingAnything() const STUBR(0)
+bool CScriptThing::MsgAttackedWithBareHandsWithoutHittingAnything() const STUBR(0)
+bool CScriptThing::MsgTalkedToAnyone() const STUBR(0)
+bool CScriptThing::MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >& a0) const STUBR(0)
+bool CScriptThing::MsgPerformedFlourish() const STUBR(0)
+bool CScriptThing::MsgPerformedSuccessfulFlourish() const STUBR(0)
+bool CScriptThing::MsgOnMoralityChanged(long& a0) const STUBR(0)
+bool CScriptThing::MsgOnCutSceneAnimEvent(CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsKicked() const STUBR(0)
+bool CScriptThing::IsUnconscious() const STUBR(0)
+bool CScriptThing::IsUsable() const STUBR(0)
+bool CScriptThing::IsBeingCarriedBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::IsOpenDoor() const STUBR(0)
+bool CScriptThing::IsSummonedCreature() const STUBR(0)
+void CScriptThing::SetAsUsable(bool a0) STUB
+void CScriptThing::SetFriendsWithEverythingFlag(bool a0) STUB
+bool CScriptThing::GetActivationTriggerStatus() const STUBR(0)
+void CScriptThing::SetActivationTriggerStatus(bool a0) STUB
+void CScriptThing::SetToKillOnLevelUnload(bool a0) STUB
+void CScriptThing::UpdateThingAttachment() STUB
+void CScriptThing::IncrementScriptCounter() STUB
+void CScriptThing::DecrementScriptCounter() STUB
+long CScriptThing::GetScriptCounter() STUBR(0)
+bool CScriptThing::IsAlive() const STUBR(0)
+bool CScriptThing::IsDead() const STUBR(0)
+bool CScriptThing::IsNull() const STUBR(0)
+bool CScriptThing::IsEqualTo(const CScriptThing& a0) const STUBR(0)
 
+CScriptThing::~CScriptThing() { }
+CScriptThing::CScriptThing(const CScriptThing& other) : PImp(other.PImp) { *(const void**)this = *(const void* const*)&other; }
+// Script objects: class table, the object behind (its own table and its name), and the count of owners
+static long g_owners[3]; static void* g_thingSlots[90]; static void* g_implSlots[90]; struct SImpl { void** Table; const char* Name; };
+static SImpl* Impl(const char* name) { static SImpl all[16]; static char names[16][40]; int n = 0; while (all[n].Name && std::strcmp(all[n].Name, name)) ++n; if (n == 15) Unexpected(__LINE__); if (!all[n].Name) { all[n].Table = g_implSlots; std::strcpy(names[n], name); all[n].Name = names[n]; } return &all[n]; }
+static void* Make(void** thing, const char* name) { thing[0] = g_thingSlots; thing[1] = Impl(name); thing[2] = g_owners; return thing; }
+static void* Give(void** thing, const char* name) { ++g_owners[0]; return Make(thing, name); }                          // by value: one owner more
+static const char* Name(const CScriptThing& thing) { const SImpl* i = ((const SImpl* const*)&thing)[1]; return i ? i->Name : "nobody"; }
+static void* g_hero[3]; static void* Hero() { return Make(g_hero, "hero"); }
+static void* g_slots[920]; static void* g_game[1] = { g_slots }; static unsigned long g_entity[0x20], g_script[0x100], g_entityWas[0x20], g_scriptWas[0x100];
+static int g_threads, g_asked, g_stopAt, g_stopFrame, g_frame, g_scene, g_lamp, g_talking, g_conversations; static float g_health; static const char* g_yes;
+static bool Is(const CCharString& a) { return g_yes && !std::strcmp(g_yes, Text(a)); }
+static void __fastcall Never() { Unexpected(__LINE__); }
+// The script and the entity: bytes that the function has written, against the last look
+static bool g_watch = true;
+static void Look()
+{
+    if (!g_watch) return;
+    for (int i = 0; i < 0x400; ++i) if (((unsigned char*)g_script)[i] != ((unsigned char*)g_scriptWas)[i]) Log("script +%x = %d", i, ((unsigned char*)g_script)[i]);
+    for (int j = 0; j < 0x80; ++j) if (((unsigned char*)g_entity)[j] != ((unsigned char*)g_entityWas)[j]) Log("entity +%x = %d", j, ((unsigned char*)g_entity)[j]);
+    std::memcpy(g_scriptWas, g_script, sizeof(g_script)); std::memcpy(g_entityWas, g_entity, sizeof(g_entity));
+}
+static void Set(int at, int value) { ((unsigned char*)g_script)[at] = ((unsigned char*)g_scriptWas)[at] = (unsigned char)value; }
+static bool Ends(const void* self, const void* owner) { CHECK(self == owner); Look(); ++g_asked; return g_asked == g_stopAt || (g_stopFrame && g_frame >= g_stopFrame); }
+// The handle of the scripted object: made and destroyed once, empty until StartScriptingEntity has filled it
+static int g_objects; static long g_handle[3];
+CBaseObject::CBaseObject() { ++g_objects; }
+CBaseObject::~CBaseObject() { --g_objects; }
+void CBaseObject::Validate() const STUB
+void CScriptGameResourceObjectScriptedThingBase::SummonerLightningOrbAttackTarget(const CScriptThing& a0) STUB
+void CScriptGameResourceObjectScriptedThingBase::FireProjectileWeaponAtTarget(const CScriptThing& a0) STUB
+void CScriptGameResourceObjectScriptedThingBase::MoveToThing(const CScriptThing& a0, float a1, EScriptEntityMoveType a2, bool a3, bool a4, bool a5, bool a6) STUB
+void CScriptGameResourceObjectScriptedThingBase::FollowPreCalculatedRoute(const CScriptThing& a0, EScriptEntityMoveType a1, bool a2, bool a3) STUB
+void CScriptGameResourceObjectScriptedThingBase::FollowThing(const CScriptThing& a0, float a1, bool a2) STUB
+void CScriptGameResourceObjectScriptedThingBase::StopFollowingThing(const CScriptThing& a0) STUB
+bool CScriptGameResourceObjectScriptedThingBase::IsFollowActionRunning(const CScriptThing& a0) const STUBR(0)
+void CScriptGameResourceObjectScriptedThingBase::ClearCommands() STUB
+void CScriptGameResourceObjectScriptedThingBase::WaitWhilePerformingTasks() STUB
+CScriptThing CScriptGameResourceObjectScriptedThingBase::GetScriptThing() const { Unexpected(__LINE__); return GetScriptThing(); }
+void CScriptGameResourceObjectScriptedThingBase::Speak(const CScriptThing& a0, unsigned long a1, ETextGroupSelectionMethod a2, bool a3, bool a4, bool a5) STUB
+void CScriptGameResourceObjectScriptedThingBase::Speak(const CScriptThing& a0, const char* a1, ETextGroupSelectionMethod a2, bool a3, bool a4, bool a5) STUB
+void CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion(const CScriptThing& a0, const char* a1, const CCharString& a2, const CCharString& a3, const CCharString& a4, bool a5, bool a6) STUB
+void CScriptGameResourceObjectScriptedThingBase::Converse(const CScriptGameResourceObjectScriptedThingBase& a0, const char* a1) STUB
+void CScriptGameResourceObjectScriptedThingBase::PerformExpression(const CScriptThing& a0, const CCharString& a1) STUB
+void CScriptGameResourceObjectScriptedThingBase::PlayAnimation(const CCharString& a0, bool a1, bool a2, bool a3, bool a4, bool a5, bool a6, bool a7) STUB
+void CScriptGameResourceObjectScriptedThingBase::PlayCombatAnimation(const CCharString& a0, bool a1, bool a2, bool a3, bool a4, bool a5, bool a6) STUB
+void CScriptGameResourceObjectScriptedThingBase::PlayLoopingAnimation(const CCharString& a0, long a1, bool a2, bool a3, bool a4, bool a5, bool a6, bool a7, bool a8) STUB
+void CScriptGameResourceObjectScriptedThingBase::ClearAllActions() STUB
+void CScriptGameResourceObjectScriptedThingBase::ClearAllActionsIncludingLoopingAnimations() STUB
+void CScriptGameResourceObjectScriptedThingBase::MoveToAndPickUpGenericBox(CScriptThing& a0, EScriptEntityMoveType a1, bool a2) STUB
+void CScriptGameResourceObjectScriptedThingBase::DropGenericBox() STUB
+void CScriptGameResourceObjectScriptedThingBase::UnsheatheWeapons() STUB
+bool CScriptGameResourceObjectScriptedThingBase::IsPerformingScriptTask() const STUBR(0)
+bool CScriptGameResourceObjectScriptedThingBase::IsFollowingThing() const STUBR(0)
+void CScriptGameResourceObjectScriptedThingBase::WaitForEntityToFinishPerformingTasks(const CScriptGameResourceObjectScriptedThingBase& a0) STUB
+void CScriptGameResourceObjectScriptedThingBase::Wait(float a0) STUB
+void CScriptGameResourceObjectScriptedThingBase::Validate() const STUB
+bool CScriptGameResourceObjectScriptedThingBase::IsValid() const { return ((void**)this)[3] != 0; }
+void CScriptGameResourceObjectScriptedThingBase::Release() { Log("Release"); CHECK(((void**)this)[3] == g_handle); --g_handle[0]; ((void**)this)[2] = ((void**)this)[3] = 0; }
+
+void CScriptGameResourceObjectScriptedThingBase::MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool) STUB
+static const void* g_at; static const CScriptDataBase* const g_data = (const CScriptDataBase*)0x12345678;
+CEntityScriptBase::~CEntityScriptBase() { CHECK((void*)this == g_at); Log("base destructor"); }
+void CEntityScriptBase::Init() STUB
+void CEntityScriptBase::OnPersist(CPersistContext&) STUB
+void CEntityScriptBase::OnPredicateFail() STUB
+void CEntityScriptBase::OnInterrupted() STUB
+void NScript::CV_FishingCompetitionScript::CFishCompOrganiser::Main() { CHECK((void*)this == g_at); Log("Main"); }
+CScriptBase* NScript::CV_FishingCompetitionScript::CFishCompOrganiser::GetParentScript() const { CHECK((void*)this == g_at); Log("GetParentScript"); return 0; }
+void NScript::CV_FishingCompetitionScript::CFishCompOrganiser::OnPredicateFail() { CHECK((void*)this == g_at); Log("OnPredicateFail"); }
+CCharString::CCharString() { ++g_strings; *(const void**)this = Str(""); }
+CASuspendableProcess::CASuspendableProcess(bool, long, float) : StopRunning(false) { }
+CASuspendableProcess::~CASuspendableProcess() { }
+void CASuspendableProcess::SuspendableProcess() STUB
+CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool a, long b, float c) : CASuspendableProcess(a, b, c) { }
+CSuspendableProcessMicrothread::~CSuspendableProcessMicrothread() { }
+void CSuspendableProcessMicrothread::RunSuspendableProcess() STUB
+bool CSuspendableProcessMicrothread::SuspendSuspendableProcess() STUBR(false)
+void CSuspendableProcessMicrothread::Restart() STUB
+void CSpawnedFuncBase::OnPredicateFail() STUB
+void CSpawnedFuncBase::OnInterrupted() STUB
+CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id) : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), Name(Text(name)), AssociatedRegionName("") { }
+template <> CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer() { }
+static void Reset(int scene)
+{
+    std::memset(g_entity, 0, sizeof(g_entity)); std::memset(g_script, 0, sizeof(g_script)); g_lines = g_strings = g_threads = g_asked = g_stopAt = g_stopFrame = g_frame = g_lamp = g_talking = g_conversations = g_blocks = g_noMemory = 0; g_health = 0.0f; g_yes = 0; g_owners[0] = 5; g_scene = scene;
+    g_script[16] = (unsigned long)g_game; g_entity[1] = (unsigned long)g_game; Make((void**)(g_entity + 2), "me"); g_entity[5] = (unsigned long)g_script; g_objects = 0; 
+    switch (scene) {
+    }
+    std::memcpy(g_scriptWas, g_script, sizeof(g_script)); std::memcpy(g_entityWas, g_entity, sizeof(g_entity));
+}
 int main()
 {
-    void* mem = malloc(sizeof(CFishCompOrganiser)); memset(mem, 0xcd, sizeof(CFishCompOrganiser));
-    CScriptOwner owner; int iface = 0, master = 0, impData = 0, impInfo = 0;
-    owner.m_pInterface = &iface;
-    CScriptThing me; me.PImp.Data = &impData; me.PImp.Info = &impInfo;
-    CFishCompOrganiser* p = new (mem) CFishCompOrganiser(&owner, &master, me);
-    int bad = 0;
-    if (p->Game != &iface || p->ParentClass != &owner || p->PMasterData != &master) bad = 1;
-    if (p->Me.PImp.Data != &impData || p->Me.PImp.Info != &impInfo) bad = 2;
-    if (p->seh_Hero.PImp.Data || p->seh_Organiser.PImp.Info || p->seh_Hero.m_pIntelligentPointer) bad = 3;
-    _Rb_tree_node_base* h = p->csargs._M_header;
-    if (!h || h->_M_color || h->_M_parent || h->_M_left != h || h->_M_right != h || p->csargs._M_node_count) bad = 4;
-    if (p->CompetitionEntry.m_pStringData || p->RodDef._M_start || p->RodDef._M_finish || p->RodDef._M_end_of_storage._M_data) bad = 5;
-    if (p->FishDef._M_start || p->FishDef._M_finish || p->FishDef._M_end_of_storage._M_data) bad = 6;
-    if (bad) { std::printf("00e7ef70_TEST FAIL\n"); return 1; }
-    std::printf("00e7ef70_TEST PASS\n");
-    return 0;
+    typedef void* (__fastcall* TDelete)(void* self, int, unsigned int flags); typedef void (__fastcall* TCall)(void* self); const CScriptThing& me = *(const CScriptThing*)(g_entity + 2);
+    for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never; for (int j = 0; j < 90; ++j) g_thingSlots[j] = g_implSlots[j] = (void*)Never;
+    for (unsigned int flags = 0; flags < 1; ++flags) {
+        Reset(0); unsigned long* raw = (unsigned long*)::operator new(0x78); std::memset(raw, 0xee, 0x78); g_at = raw;
+        void* back = new ((void*)raw) NScript::CV_FishingCompetitionScript::CFishCompOrganiser(*(NScript::CV_FishingCompetitionScript*)g_script, (CScriptDataBase*)g_data, me); CHECK(back == raw);
+        CHECK(raw[1] == (unsigned long)g_game && raw[2] && 0 == std::strcmp(Name(*(CScriptThing*)(raw + 2)), "me") && raw[4] == (unsigned long)g_owners && g_owners[0] == 6);    // the game, and the thing with one owner more
+        CHECK(raw[5] == (unsigned long)g_script && raw[6] == (unsigned long)g_data && g_objects == 2);                               // parent, data
+        for (int h = 7; h < 15; h += 4) CHECK(raw[h] && !raw[h + 2] && !raw[h + 3]);                                              // two empty handles
+        unsigned long* node = (unsigned long*)raw[15]; CHECK(node && !*(char*)node && !node[1] && node[2] == raw[15] && node[3] == raw[15] && !raw[16]);        // the empty map
+        for (int n = 18; n < 23; ++n) CHECK(raw[n] == 0xeeeeeeee);                                                                // not set
+        CHECK(g_strings == 1 && !std::strcmp(Text(*(CCharString*)(raw + 23)), "")); for (int v = 24; v < 30; ++v) CHECK(!raw[v]);     // the empty name and the two empty vectors
+        void** table = (void**)raw[0];
+        ((TCall)table[1])(raw); ((TCall)table[3])(raw); ((TCall)table[5])(raw);
+        CHECK(g_lines == 3 && !std::strcmp(g_log[0], "Main") && !std::strcmp(g_log[1], "GetParentScript") && !std::strcmp(g_log[2], "OnPredicateFail"));
+        g_lines = 0; back = ((TDelete)table[0])(raw, 0, flags);                                  // slot 0 of the class table
+        CHECK(back == raw && g_lines == 1 && !std::strcmp(g_log[g_lines - 1], "base destructor") && g_owners[0] == 5 && g_objects == 0 && g_strings == 0 && g_blocks == ((flags & 1) ? 0 : 1));       // the memory goes only with bit 0
+        if (!(flags & 1)) ::operator delete(raw);
+    }
+    std::printf(g_failed ? "00e7ef70_TEST FAIL\n" : "00e7ef70_TEST PASS\n");
+    return g_failed != 0;
 }

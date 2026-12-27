@@ -1,0 +1,1 @@
+00d33280 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0

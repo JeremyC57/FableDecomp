@@ -17,47 +17,6 @@
 //   ~CScriptThing inline (vtable 0x01238C8C, CCountedPointer release, ~CBaseClass 0x0099A2E0), seh_me's implicit dtor inline
 //   (PImp release, vtable 0x0126008C, ~CBaseObject 0x0099A430), operator delete 0x00BFE9BC, ~CEntityScriptBase 0x00F35B40.
 // TU: the PDB ctor is defined (retail keeps it out of line at 0x00D9E930), which emits the vtable, ??_G and this implicit dtor.
-void operator delete(void* p);                          // 0x00BFE9BC
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-#include "engine/CTimer.h"
-inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"
-#include "engine/CScriptThing.h"
-inline CScriptThing::~CScriptThing() {}
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-#include "engine/CEntityScriptBase.h"
-#include "engine/CLevelScriptBase.h"
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_MinionCampScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CBriarRose : public CEntityScriptBase {
-    public:
-        CQ_MinionCampScript*    ParentClass;                            // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;                            // +0x18
-        CScriptGameResourceObjectScriptedThingBase seh_me;              // +0x1c
-        CScriptThing            MyDestination;                          // +0x2c
-        CScriptThing            Target;                                 // +0x38
-        long                    NumHitsBetweenForcePushes;              // +0x44
-        CTimer                  SpeechTimer;                            // +0x48
-        bool                    IsPlayingChantAnim;                     // +0x4c
-        CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-        virtual void Main();
-    public:
-        virtual CScriptBase* GetParentScript() const;
-    private:
-        virtual void Init();
-        virtual void OnPredicateFail();
-    };
-};
-CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00D9E930
-    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-{
-    PMasterData = (CQ_SunnyvaleMasterData*)data;
-}
-}
+// Shape: the compiler writes the implicit destructor in the file with the constructor: the landed row 0x00D9E930, included below with no code
+//   of its own (Option S: one retail compiland).
+#include "../src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_CBriarRose_00d9e930.cpp"

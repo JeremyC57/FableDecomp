@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00d9e930   RELOCATION_MATCH PASS   CBriarRose
+00e7ef70   RELOCATION_MATCH PASS   CFishCompOrganiser
+
+WINS: 2
+  00d9e930 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e7ef70 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00d9feb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e7f1f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00d9feb0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::??_GCBriarRose@CQ_MinionCampScript@NScript@@UAEPAXI@Z
+  00e7f1f0 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::??_GCFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d9fed0   RELOCATION_MATCH PASS   ~CBriarRose
+00e7f210   RELOCATION_MATCH PASS   ~CFishCompOrganiser
+
+WINS: 2
+  00d9fed0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::??1CBriarRose@CQ_MinionCampScript@NScript@@UAE@XZ
+  00e7f210 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ
