@@ -1,6 +1,6 @@
 # C_SPAWNEDPROC_1: the threads of 37 script rows run their function as Fable.exe does, on the shared thread classes
 
-Account C kit, made on C's second machine. 37 rows and the includer 0x00EEEE40 (38 in the row list), 19 new tests, one shared header with two more declarations behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at c689aaf94e, gated at GATEDSHA.
+Account C kit, made on C's second machine. 37 rows and the includer 0x00EEEE40 (38 in the row list), 19 new tests, one shared header with two more declarations behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at c689aaf94e, gated at f4bd3c1c29.
 
 **On top: what needs reading**
 
