@@ -79,6 +79,20 @@ A member of `CScriptThing` that is **nested** in another expanded member is call
 
 The cause is not known. The movie rows belong here: a loop head does not help them.
 
+**The class records do not explain it** (flags of the members in FableWin.pdb and Ego_r.pdb, the same in both):
+
+| Member | PDB | Our headers | Measured |
+|---|---|---|---|
+| `~CIsThingConscious` | written by hand, virtual | by hand (`inline ... { }` in the row) | no difference |
+| `~CScriptThing` | written by hand, virtual | by hand (`inline ... { }` in the row) | no difference |
+| destructor of `CCountedPointer<T>` | written by hand | by hand | no difference |
+| `~CScriptGameResourceObjectMovieBase` | compiler-generated | compiler-generated | no difference |
+| copy constructor and `operator=` of `CScriptThing` | compiler-generated | declared by hand, implicit behind two switches | 0x00EF3F00 with both implicit: 560 bytes for 547 (544 before); the copy in the filter is expanded, Fable.exe calls it |
+| constructor of `CScriptGameResourceObjectMovieBase` | compiler-generated | forced inline in the movie drafts | 0x00DF4BE0 with it implicit: 515 bytes for 531, the same as forced; `~Movie` keeps its call (score 120) |
+| destructor of `CSpawnedFunc1` | compiler-generated | not compared | - |
+
+What fits all three cases, as a description and not as a cause: the outer member is expanded as if its own body were small, with the nested member already a call. `~CIsThingConscious` has 25 bytes when the body of `~CScriptThing` is not in sight of the file, and then VC7.1 expands it as Fable.exe does; but the same function of Fable.exe expands `~CScriptThing` elsewhere, for which the body must be in sight.
+
 ## 6. After a match
 
 Count the wrong used copies of the object, all of them and how many are new (uc_count.py). An own function that is equal says nothing about the copies: 0x00EFEB60 keeps a wrong `??_GCIsThingAlive`, as at HEAD.
