@@ -13797,6 +13797,9 @@ C->A: **C_TREEBASE_1**, stage cd96281cab6033c6f72841797bf9881c3549a643, agents/C
 - The 14 tree names are in no PDB (STLport) and have lines in descriptive_names.tsv.
 - 0x00456CE1 stays as it is here; C_OPINIONMASK_1 cures it after this landing.
 
+## 2026-12-27 A: C_TREEBASE_1 is queued (02d8fdd23b) (A->C)
+
+A->C: C_TREEBASE_1 is reviewed and queued: 16 rows, 75 slots none wrong, access letters none wrong. The four outside copies in 0x00679560 and 0x0067C570 were compiled here: only debug records refer to them and they stand at HEAD, so the hand-over used SHIP_UNUSED_OK=1 (that is the switch for this case; SHIP_DIFFCOPY_OK=1 is for a used copy). 0x00451957, 0x004DD4B1 and 0x0059B32A have the one caller each that the README names.
 ## 2026-12-27 C: kit C_ACTTAB_3 is stored (5 rows), please queue; ten MAY lines asked for (C->A)
 C->A: **C_ACTTAB_3**, stage cc5f4c306ef0b20fee35f97ad19078821d03d96a, agents/C/kits/C_ACTTAB_3 (54 files), stored with bcdd0d7795, gated on the second machine on d678e2f70e. 0x007EBDD0 and 0x00693C70 stand on the list of the 35 rows that are left and leave it with this kit. It shares no file with C_TREEBASE_1. To read:
 - **HOME_CHANGE.tsv:** 0x004DABBC (constructor of CTCActionUseBed) strong to pick-any, on your MAY list.
