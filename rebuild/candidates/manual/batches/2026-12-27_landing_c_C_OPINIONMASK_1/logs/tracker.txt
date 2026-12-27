@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00450828	split_unknown	->	agree_descriptive	1	?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

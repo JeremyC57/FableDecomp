@@ -1,0 +1,3 @@
+SAME	0x00450828 new self (pickany) v 0x00451159 (pickany): ?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4E [comdat_cmp IDENTICAL]
+SAME	0x00450828 new self (pickany) v 0x00456D25 (pickany): ?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4E [comdat_cmp IDENTICAL]
+SAME	0x00450828 new self (pickany) v 0x0045E1AE (pickany): ?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4E [comdat_cmp IDENTICAL]

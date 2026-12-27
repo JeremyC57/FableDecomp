@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00456ce1   RELOCATION_MATCH PASS   COpinionReactionMaskDef
+
+WINS: 1
+  00456ce1 RELOCATION_MATCH COpinionReactionMaskDef::??0COpinionReactionMaskDef@@QAE@XZ
+addr       parity           behav  name
+00456cfb   MATCH            PASS   GetSizeofClass
+
+WINS: 1
+  00456cfb MATCH COpinionReactionMaskDef::?GetSizeofClass@COpinionReactionMaskDef@@UAEKXZ

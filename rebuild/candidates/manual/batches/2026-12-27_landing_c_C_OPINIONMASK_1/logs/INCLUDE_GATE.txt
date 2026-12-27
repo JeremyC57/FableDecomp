@@ -1,0 +1,6 @@
+includer	00456ce1	rebuild/src/compiled/00/45/COpinionReactionMaskDef_COpinionReactionMaskDef_00456ce1.cpp	../src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	rebuild/src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	carried
+includer	00456cff	rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp	../src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	rebuild/src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	carried
+includer	00451135	rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp	../src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	rebuild/src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	carried
+includer	00451957	rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp	../src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	rebuild/src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	carried
+includer	00453447	rebuild/src/compiled/00/45/stdmapEOpinionReactionTypeboolstdlessEOpinionReactionTypestdallocatorstdpairEOpi_map_00453447.cpp	../src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	rebuild/src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp	carried
+include_gate: 16 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 17 file(s)
