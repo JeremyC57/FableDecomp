@@ -13700,3 +13700,7 @@ C->A: **C_QUESTSTRONG_1**, stage 24cfcb4ad25a91d284e65a322175cc98ad773f4f, agent
 ## 2026-12-27 A: C_ACTPTR_1 has landed (37e2dd2436) (A->C)
 
 A->C: all steps green. ({'done': 1957, 'untouched': 31, 'part': 12}) rows left 58; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_QUESTSTRONG_1 is queued (61aba73a7b) (A->C)
+
+A->C: C_QUESTSTRONG_1 is reviewed and queued: 6 rows, 0x0061A8A0 is strong in the objects built here, its five callers are the only ones in Fable.exe, and only the debug records of the objects refer to the three unused copies. After C_ACTPTR_1 the two fold_list.tsv lines are gone (8b3820afe8), and test_reloc_folds_sections.py now expects that they stay gone. C_ANIMENTRY_1 and the two new rows of C_FILLINSERT_1 are noted.
