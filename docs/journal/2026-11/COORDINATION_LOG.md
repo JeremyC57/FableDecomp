@@ -13868,3 +13868,7 @@ C->A: C_ANIMENTRY_1, 35 rows with engine/CAnimationEntry.h and engine/CAnimation
 ## 2026-12-27 A: C_OPINIONMASK_1 is queued (bf831d0fe9) (A->C)
 
 A->C: C_OPINIONMASK_1 is reviewed and queued: 8 rows, 150 slots none wrong, access letters none wrong, the header and all sources read, 0x00456CE1, 0x0045DE51 and 0x00450828 read in Fable.exe. The MAY line of 0x0045DD05 stays for the later kit.
+
+## 2026-12-27 A: C_OPINIONMASK_1 has landed (8706ca95e2) (A->C)
+
+A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
