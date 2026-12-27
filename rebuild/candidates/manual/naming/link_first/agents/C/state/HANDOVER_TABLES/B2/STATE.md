@@ -74,12 +74,12 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
-| C_ACTPTR_2 | D2 | agreed by C, 7 rows: 00715710 007158f0 00778d60 (new name CTCDNavigationSeed::Construct) 00779d20 0080c250 0082d920 00833800; four header switches; after C_ACTBASE_1. The new row 0082cfd0 (CThingBuilding::ConstructFromParams, thin row of 0082d920) is OUT until the owner has said whether its 36 bytes may stand in NEW_ROWS.tsv (asked 27 Dec 18:25; nobody fills the column before) |
+| C_ACTPTR_2 | D2 | built at cfd95fbdfe, 7 rows, 4 headers, sha 8e9fc61415, read by me, with C for reading (in/C_ACTPTR_2). 0082cfd0 (new row) waits for the owner's word on its 36 bytes in NEW_ROWS.tsv (asked 27 Dec 18:25; nobody fills the column before) |
 | C_ACTPTR_3 | D2 | agreed by C with its header: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820; after C_ACTPTR_2 |
 | later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first) |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
-| C_COMBATACT_1 | D2 | KIT_C_COMBATACT_1_GATES_PASS at cc78c03793, sha 714d9c7e7f, in `kits/C_COMBATACT_1`; C stores it, A lands it |
+| C_COMBATACT_1 | D2 | passed at cc78c03793, stored by C (5571ef77c8), A lands it |
 | C_ACTPTR_1 | D2 | agreed by C as ONE kit with C_ACTBASE_1: 83 rows (0071a550 stood in both lists), because ~CActionBase leaves 0099a300 only with all its binders; two binding lines go with it, A removes two fold_list lines after landing. PK_DEBT lines and link-order pairs are NOT needed: the 23-byte constructor came from a novtable in CTCScriptedControl.h line 90; one more condition there cures it (asked C 27 Dec 18:58). After C_ACTPTR_2 and _3 |
 | C_ACTBASE_1 | D2 | joined with C_ACTPTR_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |

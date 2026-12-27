@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??_7CPhysicsSnapshot@@6B@	0125c818	00715710	respell_batch C_ACTPTR_2: every binder of this spelling is respelt (00715710)
+delete	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	004c9d60	00715710	respell_batch C_ACTPTR_2: every binder of this spelling is respelt (00715710)
+add	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z	00778d60	00778d60	respell_batch C_ACTPTR_2: the PDB spelling, bound by 00778d60
