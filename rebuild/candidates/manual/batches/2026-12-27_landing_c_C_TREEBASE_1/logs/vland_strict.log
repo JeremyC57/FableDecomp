@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00451135   RELOCATION_MATCH PASS   _Rb_tree_base
+00451998   RELOCATION_MATCH PASS   _Rb_tree
+004dd383   RELOCATION_MATCH PASS   _Rb_tree
+00593b3f   RELOCATION_MATCH PASS   _Rb_tree
+0059b32a   RELOCATION_MATCH PASS   map
+
+WINS: 5
+  00451135 RELOCATION_MATCH std::_Rb_tree_base<pair<const EOpinionReactionType, bool>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
+  00451998 RELOCATION_MATCH std::_Rb_tree<EOpinionDeedType>::??0?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionDeedType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
+  004dd383 RELOCATION_MATCH std::_Rb_tree<EObjectAugmentationType>::??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z
+  00593b3f RELOCATION_MATCH std::_Rb_tree<CDateAndTime>::??0?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE@ABU?$less@VCDateAndTime@@@1@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
+  0059b32a RELOCATION_MATCH std::map<FRONTEND_SCREEN, NUISystem::CComponent*>::??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
+addr       parity           behav  name
+00451182   RELOCATION_MATCH PASS   _Rb_tree_base
+004dba62   RELOCATION_MATCH PASS   _Rb_tree_base
+004dd4b1   RELOCATION_MATCH PASS   _Rb_tree
+0059af5f   RELOCATION_MATCH PASS   _Rb_tree_base
+005bac2e   RELOCATION_MATCH PASS   _Rb_tree_base
+
+WINS: 5
+  00451182 RELOCATION_MATCH std::_Rb_tree_base<pair<const EOpinionDeedType, bool>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
+  004dba62 RELOCATION_MATCH std::_Rb_tree_base<pair<const EObjectAugmentationType, long>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z
+  004dd4b1 RELOCATION_MATCH std::_Rb_tree<void*>::??0?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABU?$less@PAX@1@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z
+  0059af5f RELOCATION_MATCH std::_Rb_tree_base<pair<const FRONTEND_SCREEN, NUISystem::CComponent*>>::??0?$_Rb_tree_base@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+  005bac2e RELOCATION_MATCH std::_Rb_tree_base<pair<const EClothingSuitPart, bool>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z
+addr       parity           behav  name
+00451957   RELOCATION_MATCH PASS   _Rb_tree
+004dbbba   RELOCATION_MATCH PASS   _Rb_tree_base
+00593351   RELOCATION_MATCH PASS   _Rb_tree_base
+0059b06e   RELOCATION_MATCH PASS   _Rb_tree
+005bb066   RELOCATION_MATCH PASS   _Rb_tree
+
+WINS: 5
+  00451957 RELOCATION_MATCH std::_Rb_tree<EOpinionReactionType>::??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
+  004dbbba RELOCATION_MATCH std::_Rb_tree_base<pair<void* const, float>>::??0?$_Rb_tree_base@U?$pair@QAXM@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z
+  00593351 RELOCATION_MATCH std::_Rb_tree_base<pair<const CDateAndTime, CWideString>>::??0?$_Rb_tree_base@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
+  0059b06e RELOCATION_MATCH std::_Rb_tree<FRONTEND_SCREEN>::??0?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4FRONTEND_SCREEN@@@1@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+  005bb066 RELOCATION_MATCH std::_Rb_tree<EClothingSuitPart>::??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z
