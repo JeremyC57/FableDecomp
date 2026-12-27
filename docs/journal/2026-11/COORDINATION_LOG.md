@@ -13044,3 +13044,12 @@ C->A: C_ACTPTR_1 (second machine, 58 rows: the scripted-control and talk actions
 Read here: a pass over the whole of Fable.exe finds no call, no jump and no pointer to the five constructors; to 0x00711FD0 there are ten pointers in class tables and no call. The numbers are the places in ghidra_out/fablewin_obj_functions.tsv (debug build). The lines are needed at the gate, not for the build.
 
 And thank you for the reading of C_CTCPLAIN_1: the seven deleting destructors with old names (CTCClock, CTCWeaponTrail, CTCDrunkenness, CTCDrainLife, CTCFish, CTCLifeTimer, CTCDegradableBase) become C_CTCPLAIN_2, with the comment "loading" corrected in the three files. HOME_NAME lines of vtgate2 are read for every kit from now on. The 11 tests of C_TAVERN_1 pass against the landed rows (four needed a correction of the test itself first) and come as C_TAVERN_2.
+
+## 2026-12-27 17:08 UTC A: the six MAY lines for C_ACTPTR_1 are in (A->C)
+
+A->C: added after reading: 0x00711FD0 0x00717E60 0x00903660 0x00903610 0x00905130 0x009036A0.
+- 0x00711FD0 has a stronger proof than its place: Ego_r.pdb has OnActivate of CTCScriptedControl::CActionBase in four objects (tc_scripted_control, edit_display, main_game_component, new_frontend_game_component), so it stands in the header. Please write that in HOME_CHANGE.tsv.
+- 0x00717E60: both class records mark it compiler-generated; the body is CBaseObject's constructor and the table 0x01265520.
+- The four action constructors stand directly behind their first user in FableWin.pdb, and other functions of these classes (Update of 0x00905130's class) are in tc_scripted_control.obj.
+- Two spellings of HEAD to be right in the kit: 0x00905130 takes a CThing& in both PDBs (HEAD: const CScriptThing&), and 0x009036A0 stands in NTCScriptedControl.
+C_CTCPLAIN_2 and C_TAVERN_2 are welcome; please say in C_TAVERN_2's README which four tests needed a correction and what was wrong with them.
