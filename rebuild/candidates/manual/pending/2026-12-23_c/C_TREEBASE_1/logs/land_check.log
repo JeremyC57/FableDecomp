@@ -1,0 +1,155 @@
+[gate_slot] slot 1 22:53:41 nice -n 10 bash $S/wt_cb4_t/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_TREEBASE_1/land_check.sh $S/lanes/CB1/run_C_TREEBASE_1
+[step 0] 22:53:45 +3s
+[step 0b] 22:54:00 +18s
+[step 0e] 22:54:07 +25s
+header snapshot: 32 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 22:54:09 +27s
+include_gate: 32 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 15 src/compiled include(s) checked in 32 file(s)
+placeholder_gate: 32 staged files, 0 new placeholder identifiers
+[step 1e] 22:54:16 +34s
+header policy: 32 staged sources / tests, 0 gained warnings, 24 notes (HDR_GATE.txt)
+[step 1b] 22:54:17 +35s
+catalog edits 15
+oracle edits 15
+rows: 0; owners: 16
+[step 2] 22:54:18 +36s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 15 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 22:54:23 +41s
+strict headers: 16 rows, 1 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 16 owners, 0 the regrade refuses
+[step 3] 22:54:26 +44s
+table lines 17 to apply; 0 adds already in the table
+{'delete': 8, 'add': 9} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 0 replaced (in-place rows) 16
+descriptive lines added/replaced 14 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 16; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3d] 22:54:28 +46s
+orphan check: 24 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13718 live self addresses added)
+orphan check: 24 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Alloc_24ByteStruct_11@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_24ByteStruct_7@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_48ByteStruct_2@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate_24Byte@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate_24Bytes@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?COpinionReactionMaskDef_scalar_deleting_destructor@@YIPAXPAVCOpinionReactionMaskDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HashBucket_Init@ListNodeOwner_00593b3f@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd383@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd4b1@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_00593b3f@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_0059b06e@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_005bb066@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_J@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_J@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_K@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_Variant_K@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_Init_J@ListNodeOwner_00451957@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_Init_K@ListNodeOwner_00451998@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?List_InitializeEmpty_24Bytes@ListNodeOwner_005bb066@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render_InitializeNode_24Byte@ListNodeOwner_0059b06e@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_10@ListNodeOwner_004dd383@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_15@ListNodeOwner_004dd4b1@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_0059b06e@map_T_0059b32a@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_0059b32a@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 22:54:39 +57s
+# residual binders: 0
+[step 4] 22:55:01 +79s
+regrade 16 / 16 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 22:55:37 +115s
+CALLTARGETS C_TREEBASE_1: 18 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 22:55:38 +116s
+ROWDATA C_TREEBASE_1: 16 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 22:55:38 +116s
+[step 4w] 22:55:38 +116s
+datum witnesses: none
+[step 4p] 22:55:38 +116s
+einit proc anchors: none; einit thunks: none
+[step 5] 22:55:38 +116s
+00451135 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+00451182 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00451957 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+00451998 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00456cff no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+004dba62 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+004dbbba no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+004dd383 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+004dd4b1 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00593351 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+00593b3f no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+0059af5f no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+0059b06e no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+0059b32a no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+005bac2e no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+005bb066 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 82 NOADDR 195 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 195 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 195 lines in 85 (copies of one unit grouped)
+[step 6] 22:56:37 +175s
+vtgate2: 3 objects with a vftable, 3 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 22:56:42 +180s
+new-self definers (N4_TOOLS3): 20 landed objects outside the kit define 13 of the 16 new selves (orphan cache census)
+strong-definition pre-check: 16 row objects, 40 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 16 new selves (0 homes define no copy, 0 anonymous-namespace), 243 candidate objects read (25 landed compiled, 0 not compilable), 24 define the self: 20 identical pick-any copies, 0 T3 pick-any debt, 4 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 22:57:25 +223s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 22:57:25 +223s
+[step 7d] 22:57:26 +224s
+SELECTION_CHANGE 00451135 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
+SELECTION_CHANGE 00451182 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
+SELECTION_CHANGE 00451957 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
+SELECTION_CHANGE 00451998 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionDeedType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
+SELECTION_CHANGE 00456cff NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCOpinionReactionMaskDef@@UAEPAXI@Z
+SELECTION_CHANGE 004dba62 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z
+SELECTION_CHANGE 004dbbba NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@QAXM@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z
+SELECTION_CHANGE 004dd383 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z
+SELECTION_CHANGE 004dd4b1 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABU?$less@PAX@1@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z
+SELECTION_CHANGE 00593351 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
+SELECTION_CHANGE 00593b3f NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE@ABU?$less@VCDateAndTime@@@1@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
+SELECTION_CHANGE 0059af5f NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+SELECTION_CHANGE 0059b06e NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4FRONTEND_SCREEN@@@1@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+SELECTION_CHANGE 0059b32a NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
+SELECTION_CHANGE 005bac2e NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z
+SELECTION_CHANGE 005bb066 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z
+SELECTION_CHANGE summary: 16 rows measured, 0 unchanged, 16 changed, 0 not measured
+leaf equality 00451135: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 00451182: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 00451957: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+leaf equality 00451998: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+leaf equality 00456cff: LEAFEQ PASS (38 bytes, 3 relocations, map 1 lines)
+leaf equality 004dba62: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 004dbbba: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 004dd383: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+leaf equality 004dd4b1: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+leaf equality 00593351: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 00593b3f: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+leaf equality 0059af5f: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 0059b06e: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+leaf equality 0059b32a: LEAFEQ PASS (25 bytes, 1 relocations, map 2 lines)
+leaf equality 005bac2e: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 005bb066: LEAFEQ PASS (42 bytes, 1 relocations, map 2 lines)
+[step 7b] 22:57:46 +244s
+owner link: 16 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 22:57:47 +245s
+moves 16 expected 16
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 22:58:08 +266s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 22:58:08 +266s
+[step end] 22:58:08 +266s
+steps (s): 0=15 0b=7 0e=2 1=7 1e=1 1b=1 2=5 2b=3 3=2 3d=11 3b=22 4=36 4c=1 4d=0 4b=0 4w=0 4p=0 5=59 6=5 6b=43 7=0 7c=1 7d=20 7b=1 8=21 9=0 10=0 total=266
+KIT_C_TREEBASE_1_GATES_PASS
