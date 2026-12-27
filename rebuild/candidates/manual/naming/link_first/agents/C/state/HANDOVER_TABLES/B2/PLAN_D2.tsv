@@ -1,0 +1,149 @@
+kit	row	note
+C_NAVSOUND_1	00991910	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	009937b0	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	009d88d0	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00a19d00	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00a21f50	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00a22330	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00a47110	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00a873c0	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00aab810	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00aac5e0	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_NAVSOUND_1	00aac7d0	agreed by C and A; built when C_GRAPHBANK_1 has landed
+C_CTCPLAIN_1	004e48c3	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00732780	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0074e240	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0074e6b0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0074fde0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0074fe30	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00750010	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00750850	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007508d0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00750980	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00750be0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00750cd0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00750e20	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007512a0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007573c0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00757680	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00758b00	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00759550	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0076e620	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00778ae0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00778d00	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	00778d20	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0077c920	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0077cd30	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0077cde0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0077d140	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0078f5a0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007934d0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0079c200	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0079c240	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0079c570	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0079e990	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	0079f510	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007a5460	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007a54a0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007a62d0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007b0150	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007b0300	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007b06c0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007b6610	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007bb800	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007c30e0	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007dfb20	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	007e5970	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	008ec850	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	009002c9	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	009a4e40	list accepted by C; waits for the MAY lines
+C_CTCPLAIN_1	004e3c6e	joins: ~CTCContainer, cure found; needs a MAY line
+C_CTCPLAIN_1	004d3e13	callers with a false name: tried now, otherwise open lines
+C_CTCPLAIN_1	004d37c6	callers with a false name: tried now, otherwise open lines
+C_CTCPLAIN_1	00812370	callers with a false name: tried now, otherwise open lines
+C_CTCPLAIN_1	004e48da	callers with a false name: tried now, otherwise open lines
+C_COMBATACT_1	0085c360	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008679c0	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	00868430	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008c3930	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008e20f0	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008e24f0	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008e43a0	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008e4860	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008e48d0	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	008e4940	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	00956760	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	009567f0	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	009784a0	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	00978510	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	00978580	combat actions, class tables of 81 slots; drafts not started
+C_COMBATACT_1	00867a70	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	008c3cb0	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	008e4e00	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	008e5070	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	008e50a0	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	008e50d0	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	00978650	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	00978680	neighbour: Clone or constructor with the whole table
+C_COMBATACT_1	009786b0	neighbour: Clone or constructor with the whole table
+C_ACTPTR_1	009034f0	scripted-control actions, 6 slots
+C_ACTPTR_1	00903590	scripted-control actions, 6 slots
+C_ACTPTR_1	00903610	scripted-control actions, 6 slots
+C_ACTPTR_1	00903660	scripted-control actions, 6 slots
+C_ACTPTR_1	009036a0	scripted-control actions, 6 slots
+C_ACTPTR_1	00905130	scripted-control actions, 6 slots
+C_ACTPTR_1	00905180	scripted-control actions, 6 slots
+C_ACTPTR_1	00712df0	talk actions (CB1 named them); from the coordinator
+C_ACTPTR_1	00714d30	talk actions (CB1 named them); from the coordinator
+C_ACTPTR_1	00717950	talk actions (CB1 named them); from the coordinator
+C_ACTPTR_1	00717bc0	talk actions (CB1 named them); from the coordinator
+C_ACTPTR_1	00717e60	talk actions (CB1 named them); from the coordinator
+C_ACTPTR_1	007190c0	neighbour of the talk actions
+C_ACTPTR_1	00713240	neighbour of the talk actions
+C_ACTPTR_1	00718d90	neighbour of the talk actions
+C_ACTPTR_1	0071a530	neighbour of the talk actions
+C_ACTPTR_1	0071a5a0	neighbour of the talk actions
+C_ACTPTR_1	0071a500	neighbour of the talk actions
+C_ACTPTR_1	00718840	neighbour of the talk actions
+C_ACTPTR_1	00903710	neighbour of the scripted-control actions; 00903710 is left out if it does not come right
+C_ACTPTR_1	00905360	neighbour of the scripted-control actions; 00903710 is left out if it does not come right
+C_ACTPTR_2	00778d60	CTCParamsPhysicsBase, table 0125C818; second kit when both together have more than 45 rows
+C_ACTPTR_2	00779d20	CTCParamsPhysicsBase, table 0125C818; second kit when both together have more than 45 rows
+C_ACTPTR_2	0080c250	CTCParamsPhysicsBase, table 0125C818; second kit when both together have more than 45 rows
+C_ACTPTR_2	0082d920	CTCParamsPhysicsBase, table 0125C818; second kit when both together have more than 45 rows
+C_ACTPTR_2	00833800	CTCParamsPhysicsBase, table 0125C818; second kit when both together have more than 45 rows
+C_ACTPTR_2	00715710	neighbour, same table
+C_ACTPTR_2	007158f0	neighbour, same table
+C_ACTPTR_2	00845350	thing and building pointers, tables of 1 slot
+C_ACTPTR_2	008455c0	thing and building pointers, tables of 1 slot
+C_ACTPTR_2	008c4cb0	thing and building pointers, tables of 1 slot
+C_ACTPTR_2	0094d020	thing and building pointers, tables of 1 slot
+C_ACTPTR_2	00956ce0	thing and building pointers, tables of 1 slot
+C_ACTPTR_2	00977820	thing and building pointers, tables of 1 slot
+C_APPEAR_1	00727580	appearance components with two tables
+C_APPEAR_1	00727b40	appearance components with two tables
+C_APPEAR_1	00728000	appearance components with two tables
+C_APPEAR_1	00753170	appearance components with two tables
+C_APPEAR_1	00753290	appearance components with two tables
+C_APPEAR_1	007a66a0	appearance components with two tables
+C_APPEAR_1	007a69f0	appearance components with two tables
+C_APPEAR_1	007e14c0	appearance components with two tables
+C_APPEAR_1	007a66f0	neighbour of the appearance components
+C_APPEAR_1	007a6650	neighbour of the appearance components
+C_APPEAR_1	007e1510	neighbour of the appearance components
+C_APPEAR_1	0075a480	components on another base (physics, trap, action)
+C_APPEAR_1	0075aa80	components on another base (physics, trap, action)
+C_APPEAR_1	00787ddc	components on another base (physics, trap, action)
+C_APPEAR_1	007ebdd0	components on another base (physics, trap, action)
+C_APPEAR_1	004dabbc	bed, table 0123F784; with 007ebdd0
+C_APPEAR_1	004dac1a	bed, table 0123F784; with 007ebdd0
+ASK_FIRST	004cbfb0	neighbours; I tell the coordinator before a draft
+ASK_FIRST	006a06e0	neighbours; I tell the coordinator before a draft
+ASK_FIRST	00713140	neighbours; I tell the coordinator before a draft
+HARD	007876d0	left out of C_CTCPLAIN_1: copy of 004d486f has 30 bytes, home 28; goes with 004d483f
+HARD	00850410	CPhysicsForceModelBase: no other row has the table right, no proven form
+HARD	009e99c0	CMemoryFile: single row, proven form in another row, not started
+HARD	00b0f310	CParticleUpdateParamDesc: no shared header
+HARD	00900241	CAIStateGroup_MinionHawkingFromStall: no shared header, no right table in another row
+GIVEN	007db280	to CB2 (2026-12-27); I have no draft
+GIVEN	00891d50	to D1 (2026-12-27); I have no draft
