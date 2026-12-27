@@ -78,7 +78,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ACTPTR_3 | D2 | LANDED (15a693890a), 6 rows |
 | C_APPEAR_1 | D2 | 26 rows agreed by C; two copies in 00727c20 and 007e1990 being looked at, then the build |
 | C_ENGCLASS_1 | D1 | LANDED (8a7ca3c84c), 7 rows. 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv). Later: the home of 009e9900 gets the CArray spelling in a kit that touches it |
-| C_SCRIPTREST_2 | D1 | built at dadc03fe30, sha c3d851f448614913760f03669163bffa38b4894c, read by B2 and accepted by C 21:06; full gate runs. Wrong used copies 1 (00efeb60, as at HEAD), 0 new |
+| C_SCRIPTREST_2 | D1 | KIT_C_SCRIPTREST_2_GATES_PASS at 1dac7cf42d, sha c3d851f448, in `kits/C_SCRIPTREST_2`; C stores it, A lands it |
 | C_ACTTAB_3 | D1 | plan agreed by C: five rows: 004dabbc (constructor into the class, on the MAY list) 004dac1a 007ebdd0 (form of 007876d0) 00693c70 00696830; three DIFFCOPY entries and three order pairs for 00693c70; build after C_APPEAR_1 has landed; header text of CTCActionUseBed.h to C first. Then 00f051d0: loop heads, four compiles |
 | C_QUESTSTRONG_1 | D1 | from C 27 Dec 20:37: 0061a8a0 becomes strong (body out of CTCInventoryQuests.h into the row, TO_STRONG.tsv), with its callers 0061a9d0 0061aa80 0061ab30 0061ac60 0061ad60; header text to C first. C's yes is given: source lines 1042 to 1061 of tc_inventory_quests.cpp prove it strong. 00b7c510 is settled: pick-any (engine_water_renderer_inline.hpp 769 to 802), nothing to do |
 | later rows | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 007e8870 (local parameter classes). 00778de0 (CTCDNavigationSeed::Create) has no row and waits for the owner like 0082cfd0 |

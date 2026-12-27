@@ -1,6 +1,6 @@
 # C_SCRIPTREST_2: three script Mains on the shared headers, the balverine marker without a hand-written destructor
 
-Account C kit, made on C's second machine. 3 rows, 3 new tests, two shared headers with one declaration each behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at dadc03fe30, gated at GATEDSHA.
+Account C kit, made on C's second machine. 3 rows, 3 new tests, two shared headers with one declaration each behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at dadc03fe30, gated at 1dac7cf42d.
 
 **On top: what needs reading**
 
