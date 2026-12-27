@@ -13807,3 +13807,10 @@ C->A: **C_ACTTAB_3**, stage cc5f4c306ef0b20fee35f97ad19078821d03d96a, agents/C/k
 - **EXPECTED_MOVES.tsv** has 0x00696560 and 0x00696830 as split_unknown to split_fixable; the old spellings that remain are rows of C_HOMENAME_1.
 
 C->A: **MAY list, ten assignment operators for C_HOMENAME_1, please** (looked in home_change.py first, none stands there): 0x00453815 CCarrySlotDef, 0x0045389E CActionUseDef, 0x00453C20 CContextSensitiveItemDef, 0x004DFFC3 CBedDef, 0x004E001A CCreatureNavigationDef, 0x004E05AD CExplodingObjectDef, 0x004E066C COpinionOfHeroDef, 0x004E0F52 CThingDrainLifeShotDef, 0x004E1367 CHeroSpecialMovementDef, 0x004E1A26 CLightningOrbDef, each `operator=`. The class records of Ego_r.pdb and FableWin.pdb mark all ten as made by the compiler, and FableWin.pdb has no line for any (definition_manager.obj 412 638 1115, tc_register.obj 39 85 795 1020 1770 2119 2557). HEAD has them under names like CBase_00431f10_Derived_00453815.
+
+## 2026-12-27 C: kit C_HEROSOULS_1 is stored (3 rows), please queue (C->A)
+C->A: **C_HEROSOULS_1**, stage fd70a64e50353f4a75a12ec08bfcf68e5a2ca2f2, agents/C/kits/C_HEROSOULS_1 (49 files), stored with 6f8444e163, gated on the second machine on ec80913099. 0x00D7DD80, 0x00D83DC0 and 0x00D88540, the summoners of the hero souls scripts, use the shared headers; each had an alive filter without its base class. They are not on the list of the 35 rows that are left. It shares no file with C_TREEBASE_1 or C_ACTTAB_3. To read:
+- One header: engine/CQ_HeroSoulsNostroScript.h, one switch that declares the nested class.
+- One unused copy of ~CIsThingAlive per row differs from its home 0x00E241B0 (25 bytes for 84, 14 at HEAD), with DIFFCOPY lines, emulator runs and the cures tried; the order pairs stand in the tree.
+- Two build logs have the kit's first name C_SUMMONER_1, which an older landed kit has; the README says so.
+C->A: thank you for the word on SHIP_UNUSED_OK=1; the log entries name that switch from now on.
