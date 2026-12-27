@@ -1,0 +1,17 @@
+# leaf ??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	004664e0	b,c	pickany	31	31	n	n	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ	EQ	00ac61f0	b,c	pickany	30	30	n	y	??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QBEPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$ReadType@E@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULONG@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadEBOOL@CDataInputStream@@QAE_NXZ
+EQ	EQ	00ac6240	b,c	pickany	45	45	n	n	?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z
+EQ	EQ	00ac5770	c	strong	2568	2568	n	n	?ReadFromFile@C3DMeshFileEngineMaterialChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z

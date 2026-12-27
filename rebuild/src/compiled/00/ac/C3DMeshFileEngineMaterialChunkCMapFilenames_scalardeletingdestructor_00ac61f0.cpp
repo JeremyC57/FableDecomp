@@ -1,14 +1,6 @@
-struct CMapFilenames {
-    void* vftable;
-};
-
-void __fastcall CMapFilenames_dtor(CMapFilenames* filenames);
-void operator delete(void*);
-
-void* __fastcall CMapFilenames_scalar_deleting_destructor(CMapFilenames* filenames, int edx_unused, unsigned int flags)
-{
-    CMapFilenames_dtor(filenames);
-    if (flags & 1)
-        operator delete(filenames);
-    return filenames;
-}
+// C3DMeshFileEngineMaterialChunk::CMapFilenames's deleting destructor -- calls the destructor 0x00AC6210, then frees the memory
+// Leaf: ??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC61F0, 30 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Unit: the compiler makes it with the class table 0x0129EFBC in the file of ReadFromFile 0x00AC5770.
+#include "../src/compiled/00/ac/C3DMeshFileEngineMaterialChunk_ReadFromFile_00ac5770.cpp"

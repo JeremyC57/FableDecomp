@@ -1,0 +1,9 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	a5d42d8fae3e484cef2a8f06d1081d738614d024	a5d42d8fae3e484cef2a8f06d1081d738614d024	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7CPhysicsFacesSegmentLeaf@@6B@
+  reloc	+12	type 20	_free
+  reloc	+1b	type 6	??_7CIPhysicsFacesSegmentBase@@6B@
+IDENTICAL

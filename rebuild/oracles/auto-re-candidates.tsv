@@ -22587,7 +22587,7 @@ address	name	length	bytes
 00553fe0	NUISystem::CTable::`vector deleting destructor'`adjustor{24}'	8	83e918e9e8000000
 0055c200	NUISystem::CHoverable::`vector deleting destructor'`adjustor{24}'	8	83e918e998020000
 009d80a0	CBankFileAsyncData::`vector deleting destructor'`adjustor{4}'	8	83e904e9d8000000
-00a55400	_unattributed::Override_00a555c0	8	83e92ce9b8010000
+00a55400	C3DAnimation2::`vector deleting destructor'`adjustor{44}'	8	83e92ce9b8010000
 00b38cc0	CEnginePrimitiveRenderer::`vector deleting destructor'	11	81e968020000e945000000
 00b4a480	CEngineLightingManager::`vector deleting destructor'	8	83e90ce918000000
 00b86510	CEngineSubPrimitiveRenderer::`vector deleting destructor'`adjustor{4}'	8	83e904e988010000
@@ -28970,7 +28970,7 @@ address	name	length	bytes
 00a44a40	CSuspendableProcessMicrothread::`scalar deleting destructor'	44	558bec51894dfc8b4dfce8d1fbffff8b450883e001740c8b4dfc51e85c9f1b0083c4048b45fc8be55dc20400
 00abf0c0	C3DMeshMaterial::CFilenames::`scalar deleting destructor'	63	568bf18d4e14e815faedff8d4e10e80dfaedff8d4e0ce805faedff8d4e08e8fdf9edfff644240801c706d0542301740956e8c6f8130083c4048bc65ec20400
 00ac2070	CIndexBuffer::`scalar deleting destructor'	42	568bf1c7062cef2901e862fefffff644240801c70660b82901740956e82bc9130083c4048bc65ec20400
-00ad88c0	CLoadedMesh_00ad88c0::`scalar deleting destructor'	46	568bf18d4e04e8d5faffff8bcec70648f02901e8281aecfff644240801740956e8d760120083c4048bc65ec20400
+00ad88c0	QuadricOptimiserInternals::COptimisedMesh::`scalar deleting destructor'	46	568bf18d4e04e8d5faffff8bcec70648f02901e8281aecfff644240801740956e8d760120083c4048bc65ec20400
 00beaa00	CWaterPatchMesh::ReleaseBuffers	36	568bf18b461085c0741850a1a86e43018b88b0060000e8b5f6feffc74610000000005ec3
 00bf6c80	CLandscapeBackgroundSubNodeSplitBranch::UpdateTesselation	69	568bf18a86e700000084c075168b8ea400000085c974058b01ff5014c686e7000000018a86cf01000084c075168b8e8c01000085c974058b11ff5214c686cf010000015ec3
 00bf6cd0	CLandscapeBackgroundSubNodeSplitBranch::InvalidateEdge	60	8b442404538b5c2410558b6c241056578b7c242057538bf155508d4e04e8fefaffff8b4c2414575355518d8eec000000e8ebfaffff5f5e5d5bc21000

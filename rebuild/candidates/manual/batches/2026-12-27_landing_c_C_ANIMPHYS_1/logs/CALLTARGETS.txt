@@ -1,0 +1,3 @@
+stand-in 00a55400 -> 00a555c0 ??_EC3DAnimation2@@UAEPAXI@Z | home self ??_GC3DAnimation2@@UAEPAXI@Z
+stand-in 00ac53f0 -> 00abfcd0 ?HasExtendedProperties@C3DMeshFileMaterialChunk@@QBE_NXZ | home self ?HasExtendedProperties@C3DMeshFileMaterialChunk_Methods@@QAE_NXZ
+CALLTARGETS C_ANIMPHYS_1: 204 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

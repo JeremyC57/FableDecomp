@@ -2801,7 +2801,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ??0CSimpleMemoryPool@@QAE@KK@Z	00a5c570	00a4ee10
 ??_7C3DAnimation2@@6BC3DAnimationStats@@@	0129d548	00a4ee10
 ??_7C3DAnimation2@@6BCMovableResource@@@	0129d534	00a4ee10
-?Override_00a555c0@CMulti_00a555c0@@UAEXXZ	00a555c0	00a55400
 ??_7CCachedFile@@6B@	012724d4	00a5b590
 ??_7CMemoryBlock@CSimpleMemoryPool@@6B@	0129d568	00a5c670
 ?Reset@CSimpleMemoryPool@@QAEXXZ	00a5c790	00a5c7e0
@@ -2858,7 +2857,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?Resize@CRetailVector_long@@QAEXKABJ@Z	004428f0	00a86ea0
 ?g_collisionStamp_013d2d44@@3JA	013d2d44	00a86ea0
 ?g_mapStamps_013d2d48@@3UCRetailVector_long@@A	013d2d48	00a86ea0
-??_7CPhysicsFacesSegmentLeaf_Retail@@6B@	0129dea4	00a87140
 ??_7CSBAgents@@6B@	0129debc	00a873c0
 ??0C3DMeshStats@@QAE@XZ	00a2f210	00a89190
 ??_7C3DMesh2@@6B@	0129def0	00a89190
@@ -2970,7 +2968,6 @@ __chkstk	00bfea30	00ab6060
 ??0C3DMeshFileEngineMaterialChunk@@QAE@XZ	00ac56f0	00ac6180
 ??_7C3DMeshFileClothChunk@@6B@	0129f008	00ac66a0
 ??_7C3DOptimisedMeshBase@@6B@	0129f048	00ac6ae0
-??1CMember_00ad83a0@@QAE@XZ	00ad83a0	00ad88c0
 ?AddGroup@CVertexGroupBlock@@QAEXK@Z	00ad91f0	00ad9260
 ?PaintCurrentBlockSegment@CVertexGroupBlockOptimiser@@AAEXK@Z	00ad9380	00ad9b20
 ??$__insertion_sort@PAVCBlockInfo@CVertexGroupBlockOptimiser@@U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@YIXPAVCBlockInfo@CVertexGroupBlockOptimiser@@0U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@0@@Z	00adbe70	00adc080
@@ -37213,9 +37210,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?BaseReadDone_007a3910@@YIXPAUCActiveFile@@@Z	007a3910	007a3c80
 ?BeginFlush@CBaseInputPin@@UAGJXZ	00ca8e10	00ca5030
 ?BossBlockingPrisonPassage@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0200	00deff60
-?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z	00a9d270	00ac6290
 ?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z	00a9a900	00aa7440
-?C3DSkeletalMorph_dtor@@YIXPAVC3DSkeletalMorph@@@Z	00a44eb0	00a47020
 ?CActionBase_dtor@@YIXPAUCActionBase@@@Z	0099a300	007185b0
 ?CActionDropGenericBox_dtor@@YIXPAUCActionDropGenericBox@@@Z	0099a300	00905110
 ?CActionOverheadTalkToThing_dtor@@YIXPAUCActionOverheadTalkToThing@@@Z	0071a430	0071a5a0
@@ -37245,7 +37240,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6da30	00c6e1d0
 ?CLandscapeBackgroundPatch_dtor_00c6e780@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6e780	00c6ecb0
 ?CLandscapeBackgroundPatch_dtor_00cdbc50@@YIXPAVCLandscapeBackgroundPatch@@@Z	00cdbc50	00cdbd00
-?CMapFilenames_dtor@@YIXPAUCMapFilenames@@@Z	00ac6210	00ac61f0
 ?CModeBlock_dtor@@YIXPAUCModeBlock@@@Z	00739e20	00740140
 ?CModeDragonFlying_dtor@@YIXPAUCModeDragonFlying@@@Z	00743000	00743880
 ?CModeSummonerLightningOrb_dtor@@YIXPAUCModeSummonerLightningOrb@@@Z	008cc280	008cc260
@@ -37256,7 +37250,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CPSCSingleSprite_dtor@@YIXPAUCPSCSingleSprite@@@Z	00b0a160	00b0a140
 ?CParticleDataBank_dtor@@YIXPAUCParticleDataBank@@@Z	00af1600	00af21e0
 ?CParticleEmitter_dtor@@YIXPAUCParticleEmitter@@@Z	00af10e0	00af10c0
-?CPhysicsFacesSegmentLeaf_dtor@@YIXPAUCPhysicsFacesSegmentLeaf@@@Z	00a87140	00a87120
 ?CRetailBank_dtor@@YIXPAUCRetailBank@@@Z	009ac7c0	009ac7a0
 ?CRotateAround_dtor@@YIXPAUCRotateAround@@@Z	0056e0e0	0069e750
 ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ	00884b60	00884bc0
@@ -48650,3 +48643,15 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a63420	00a63420
 ??0CFontDataBankEntry@@QAE@KKPAVCFontDataBank@@@Z	00a63440	00a63440
 ?IsDiskFile@CFontDataBank@@MAE_NKK@Z	00a63ac0	00a63ac0
+??1C3DSkeletalMorph@@UAE@XZ	00a44eb0	00a47020
+??_GC3DSkeletalMorph@@UAEPAXI@Z	00a47020	00a47020
+??_EC3DAnimation2@@WCM@AEPAXI@Z	00a55400	00a55400
+?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	009b4a20	00a868c0
+??1CPhysicsFacesSegmentLeaf@@MAE@XZ	00a87140	00a87120
+??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	00a87120	00a87120
+??1CMapFilenames@C3DMeshFileEngineMaterialChunk@@UAE@XZ	00ac6210	00ac61f0
+??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z	00ac61f0	00ac61f0
+??1C3DMeshFileEngineMaterialChunk@@UAE@XZ	00a9d270	00ac6290
+??_GC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z	00ac6290	00ac6290
+??1?$vector@VCOptimisedSubMesh@QuadricOptimiserInternals@@V?$allocator@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	00ad83a0	00ad88c0
+??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z	00ad88c0	00ad88c0

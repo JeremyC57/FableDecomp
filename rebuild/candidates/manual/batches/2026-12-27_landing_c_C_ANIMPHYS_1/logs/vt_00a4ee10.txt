@@ -1,0 +1,11 @@
+00a4ee10.obj ??_7C3DAnimation2@@6BC3DAnimationStats@@@ retail 0129d548 slots 7 OK notes 0
+  BOUND 0129d548 from the landed bindings; stored by the instruction at 00a4ee23, 00a4eecb
+  BASE C3DAnimationStats@@ at offset 0 by the type descriptor
+  0 OK 00a555c0 ??_EC3DAnimation2@@UAEPAXI@Z ??_G by name
+00a4ee10.obj ??_7C3DAnimation2@@6BCMovableResource@@@ retail 0129d534 slots 4 OK notes 0
+  BOUND 0129d534 from the landed bindings; stored by the instruction at 00a4ee29, 00a4eed1
+  BASE CMovableResource@@ at offset 44 by the type descriptor
+  0 OK 00a55400 ??_EC3DAnimation2@@WCM@AEPAXI@Z ??_G by name
+00a4ee10.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
