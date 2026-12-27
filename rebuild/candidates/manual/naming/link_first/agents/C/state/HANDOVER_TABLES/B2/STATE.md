@@ -70,16 +70,16 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
 | C_ANIMPHYS_1 | D2 | LANDED e1bf454bb9 |
 | C_INPUTCON_1 | D2 | gates passed at 301c18398e; stored by C (3c3dd19e10) |
-| C_FILEFONT_1 | D2 | gates passed at bc115f6703; stored by C (d53d56f1a7) |
-| C_CWADFILE_1 | D2 | gates passed at bc115f6703; stored by C (01e83f7bf0) |
-| C_GRAPHBANK_1 | D2 | KIT_C_GRAPHBANK_1_GATES_PASS at ef498709b5, sha 4b54709095, in `kits/C_GRAPHBANK_1`; C stores it, A lands it |
-| C_NAVSOUND_1 | D2 | 10 rows and the catalog name of 00b2e340; C agrees, claims in; waits for A's MAY line of 00aab810 |
+| C_FILEFONT_1 | D2 | LANDED 568427b6b8 |
+| C_CWADFILE_1 | D2 | LANDED ef0014969c |
+| C_GRAPHBANK_1 | D2 | gates passed at ef498709b5; stored by C (1846818689) |
+| C_NAVSOUND_1 | D2 | 10 rows and the catalog name of 00b2e340; A refuses the MAY line of 00aab810: try it outside the class in the unit of 00aac5e0, else 00aab810 and 00aac7d0 leave; build after C_GRAPHBANK_1 has landed |
 | C_SPAWNEDHDR_2 _3 _4 | D1 | taken over from C, made anew from HEAD's text: one line per row (FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY), 343 rows, 303 first, three kits of about 100 (none above 115), one after the other; the trial over all rows runs |
-| C_SCRIPTPRED_1 | D1 | 13 rows; built at ef498709b5, stage sha 29ec9a8738, read; in `in/` for C's reading; two link order pairs (00ef5c00 before 00ef5b80 and 00ef6ec0) proposed. Out: 00da6d50 00da7830 00ef87d0, 00d71b30 (draft in `drafts_later/`) |
+| C_SCRIPTPRED_1 | D1 | 15 rows (00ef5b80 and 00ef6ec0 joined: their copies of 0x00EF5C00 were not "same"); sha 29ec9a8738 is VOID, is built again; no pairs needed |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | LANDED 447e579f59 |
 | C_SCRIPTHANDLE_1 | D1 | LANDED 2727826d79 |
-| C_SCRIPTHANDLE_2 | D1 | gates passed at f37925e049; stored by C, queued at A (4a48fec01c) |
+| C_SCRIPTHANDLE_2 | D1 | LANDED |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
@@ -88,3 +88,5 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - **Count of right tables (A, 2026-12-27):** a table counts as right only when the names of all slots fit and no copy that the table uses differs from its home. Before an unused copy is called harmless, look up home and row in link_order.txt: the home must stand first.
 - **Open: `??_GCIsThingAlive` (home 0x00CDF160) wrong behind a right name** in 16 rows of C_SCRIPTHANDLE_1 and 7 of C_SCRIPTHANDLE_2; D1 tries one row after the predicate kit.
 - **Script list, recount of 27 Dec 14:15 (strict rule):** 96 of 111 lines closed. Causes in all script rows: ~CSpawnedFuncBase 343 rows (proven), ??_GCIsThingAlive 233, ??_GCIsThingConscious 32, movie ??_G 180 (no cure), handle ??_G 69, ??_GCScriptThing 46 (no cure), SuspendableProcess 25. Order agreed with C: SPAWNEDHDR kits, then SuspendableProcess after one more proof row, then ONE trial for the predicates with the local classes.
+- **Engine list (D2, 27 Dec 14:20):** 51 of 52 tables right with C_CWADFILE_1, C_FILEFONT_1, C_GRAPHBANK_1 and C_NAVSOUND_1; open 0129ab38 in 009a4e40.
+- **New list for both (C):** `../../OPEN_TABLES_2026-12-27.tsv`. D2: rows 0x00727000 to 0x00B10000 in no kit (about 90; not 007d5ad0 007d7520 00762090 00762110, not C_PSCTAB_1); first a plan by family, no build. D1: script rows from 0x00CB0000 after the C_SPAWNEDHDR kits. C's own builder has everything below 0x00727000.
