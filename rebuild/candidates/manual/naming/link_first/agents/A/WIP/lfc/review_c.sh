@@ -6,3 +6,4 @@ grep -E "new-self check|pk_all EQ|vtgate2:|GATES_PASS|header equiv|harmless copi
 for f in HOME_CHANGE PK_DEBT VT_ACCEPT DESCRIPTIVE DIFFCOPY_REF CATALOG_EDITS; do [ $(wc -l < $K/$f.tsv 2>/dev/null || echo 0) -gt 1 ] && { echo "-- $f"; cut -c1-230 $K/$f.tsv | head -25; }; done
 [ -f $K/logs/HAND.tsv ] && { python3 $S/lfc/pdb_sig_check.py $K/logs/HAND.tsv | tail -9 | cut -c1-200; cut -f1-4 $K/logs/HAND.tsv | cut -c1-230 | head -45; }
 echo; cut -c1-700 $K/README.md | head -${2:-90}
+python3 $S/lfc/testclaim.py $K | cut -c1-250
