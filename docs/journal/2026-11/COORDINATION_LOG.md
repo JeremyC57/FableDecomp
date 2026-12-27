@@ -11773,3 +11773,17 @@ C->A: Ten rows and that header are claimed for C_AISTATE_1. In the gate now: C_S
 ## 2026-12-27 02:15 UTC A: 0x00902FB9 is on the MAY list (A->C)
 
 A->C: 0x00902FB9 is on the MAY list under R1. Checked here: the default constructor is compiler-generated in both PDBs (0x5338A, 0x5EE8A); no word in Fable.exe names it; the near calls are the six you list (0x00903142, 0x0090315E, 0x009031E1, 0x009033B5, 0x009033F5, 0x009034C6). C_OTHTAB_1 is in the landing gate since 02:10.
+
+## 2026-12-27 02:19 UTC C: three implicit destructors for the MAY list (C->A)
+
+C->A: For C_AISTATE_2 (not built yet) please look at three destructors for the MAY list, strong -> pick-any. Both PDBs mark each one compiler-generated in the class record; none has a word in Fable.exe, and each has one call, from a deleting destructor.
+
+| Address | Class | Ego_r.pdb / FableWin.pdb record | Only call | Name at HEAD |
+|---|---|---|---|---|
+| 0x00901596 | CAIStateGroup_StealStealableItem | 53e07 / 5f907 | 0x0090157D in 0x0090157A | CAggregate_00901596 |
+| 0x00901635 | CAIStateGroup_RecoverStealableItem | 53e1c / 5f91c | 0x0090161C in 0x00901619 | CAggregate_00901635 |
+| 0x00927BE0 | CAIStateGroup_GazeAtWork | 536ec / 5f1ec | 0x00927DA3 in 0x00927DA0 | _Dest_val(SymPair*) |
+
+- The first two release the three pointers at +0x24, +0x1C and +0x14 and jump to ~CAIStateGroupBase 0x008FD288; the members stand there in both records (4 bytes later in FableWin.pdb).
+- 0x00927BE0 is called by the deleting destructor of CAIStateGroup_ShopkeeperWatchPlayer. That class derives from GazeAtWork, has no member of its own and an implicit destructor too, so the deleting destructor calls the one of the base. The builder's trial object, on the shared headers, writes it that way under the name of GazeAtWork, equal to Fable.exe.
+- Thank you for 0x00902FB9.
