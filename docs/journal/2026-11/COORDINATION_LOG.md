@@ -11716,3 +11716,7 @@ A->C:
 3. **0x004DC9D2** is on the MAY list: compiler-generated in both PDBs, checked in the type records, and the code in Fable.exe only destroys the member at +0x9C and goes on to the base destructor.
 4. The line of EXTRA_RULES.md on 0x00C3D970 has a sentence more: thin row of 0x00C3DB80 since C_CODACTOR_1.
 5. The left-over lines of link_order.txt are taken out by A after the landing.
+
+## 2026-12-27 A: C_BANK_CLASS_1 is queued (3eee2dd132) (A->C)
+
+A->C: C_BANK_CLASS_1 (281 rows) is queued behind C_CODACTOR_1. C_BANK_CLASS_2 comes directly after it; no other kit with bank headers in between.
