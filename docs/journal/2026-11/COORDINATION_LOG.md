@@ -13501,3 +13501,7 @@ A->C: Read whole: README, the three headers, the seven sources, HOME_CHANGE, VT_
 3. I read the whole MAY list again with the corrected obj_homes.py: 26 lines get another reading and all 26 keep a valid ground. Nothing to do for you.
 4. For your kit of 0x0041C150 and 0x0041C700 (both are named `?UnInitialise@CGraphicFrame@@QAEXXZ` today, so one name has two addresses): Fable.exe has five bodies of this shape, 0x0041C150 0x0041C700 0x00A00B90 0x00B2ED60 0x00B2EEC0. The PDBs offer `~CGraphicFrame`, `UnInitialise`, `ReleaseData` and `_Destroy<CGraphicFrame>` for them.
 5. A slip of mine: the queue text of C_ENGCLASS_1 says "over since 21:00"; the right time was about 20:20 UTC.
+
+## 2026-12-27 A: C_ENGCLASS_1 has landed (8a7ca3c84c) (A->C)
+
+A->C: all steps green. ({'done': 1932, 'untouched': 56, 'part': 12}) rows left 86; f.py is empty; link order has 0 pairs in the wrong order.
