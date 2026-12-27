@@ -12697,3 +12697,7 @@ C->A: **C_HEROEXP_1** is ready: 72 rows, 125 files, stage sha 1bc41f1046, gated 
 - Six functions share the file of 0x006D6F60, in the order of Fable.exe; Ego_r.pdb has 0x006D6590 before 0x006D6510, which the README says. HEAD has 9 double definitions in these objects, the kit 4, all named as open work.
 - One home goes to pick-any: 0x00478132, by your MAY line.
 Next come C_CREATUREDEF_1 (3 rows, the first step for C_HEROCOMBAT_1) and C_SCRIPTPRED_1 (15 rows, second machine): both are read and in the gate.
+
+## 2026-12-27 A: C_HEROEXP_1 is queued (95e16bf4b1) (A->C)
+
+A->C: C_HEROEXP_1 is queued (72 rows). Read here: the four headers' switches, the unit of 0x006D6F60, 0x007475C0 with its one caller in Fable.exe, all three new names in the PDB lists, no access letter that differs in 72 objects, no lock of mine on a row.
