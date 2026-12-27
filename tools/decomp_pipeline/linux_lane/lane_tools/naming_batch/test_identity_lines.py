@@ -23,7 +23,7 @@ def run(d):
     ent = {a: dict(Source='00/41/%s' % next(f for f in os.listdir('rebuild/src/compiled/00/41') if f.endswith('_%s.cpp' % a))) for a in (KEEP, ROW)}
     os.makedirs(d + '/_work'); asked = []
     with open(d + '/_work/head_pairs.json', 'w') as f: json.dump(dict(pairs={KEEP + '#self': SAME, ROW + '#self': OLD}), f)
-    def residual(tch, ent_, files, P_, left, L, renamed=()): asked.extend(renamed); return tch, []
+    def residual(tch, ent_, files, P_, left, L, renamed=(), respelt=None): asked.extend(renamed); return tch, []
     a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_IDENT', _vac=[], _retc=[], _pkdebt=[], _hdrs=[], harmless='')
     leafeq = [(ROW, OLD, NEW), (KEEP, SAME, SAME)]
     with mock.patch.object(RB, 'residual_ok', residual), mock.patch.object(RB, 'definer_check', lambda tch, *_: tch):

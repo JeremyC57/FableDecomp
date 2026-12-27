@@ -103,3 +103,12 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - A, 13:28 on 27 Dec: C_SCRIPTHANDLE_1 queued ce56479aa9. OPEN: used wrong copy of ??_GCIsThingAlive (home 00cdf160 expands the destructor, copy calls it) in 00d82640 00e33ea0 00e4b5b0 00ea0090 00ec5de0 00eccad0 00eedc20 00f063b0 (and 8 more in README's last table): for C_SCRIPTPRED_1 / the third kit.
 - 13:32 on 27 Dec: C_STATICS_2 gate 1 running (RESIDUAL_OK line and move 013d2834 agree_std read, fine); 005ec0f0 claimed for C_PGUIDEF_1 (86 rows). TOOL FAULT: residual_ok in respell_batch.py counts kit rows without a staged file as outside and drops the delete silently: diff to be proposed to A (CB2).
 - 13:40 on 27 Dec: C_SCRIPTHANDLE_1 LANDED 2727826d79, compared, claims done. MAY lines of C_GRAPHBANK_1 in (8e96fb97fd). ACCEPTED: C_SCRIPTHANDLE_2 d71a968ec5 (rd_SCRIPTHANDLE_2; README section 3 to say 16 rows, not 20: 00d973d0 00e26e30 00e7c8e0 00e8dfa0 use the wrong ??_GCIsThingAlive), C_CWADFILE_1 69be223543 (rd_CWADFILE_1); B2 gates them, then take.sh + store.sh. Watcher log_seen548.
+- 13:45 on 27 Dec: C_FILEFONT_1 2b363f9421 ACCEPTED (rd_FILEFONT_1). C_SCRIPTPRED_1 new list (14 rows, no header) YES; 00da9c70 leaves resting C_SPAWNEDHDR_2; 00da6d50 00da7830 00ef87d0 released from the kit. C_GRAPHBANK_1: answer (b), two harmless entries, no tenth header. Open list ~CIsThingAlive: 16 rows of SCRIPTHANDLE_1 + 00d973d0 00e26e30 00e7c8e0 00e8dfa0 00e90be0 00eb9980 00f0d630.
+- 13:40: link order pair 00ef7ab0/00d1e3e0 asked of A for C_SCRIPTPRED_1.
+- 13:45: link order pair 00ef7ab0/00d1e3e0 in (d91f910f1f). C_STATICS_2 gate 1 PASS at abbbc578d1, gate 2 running. Watcher log_seen549.
+- 13:50 on 27 Dec: C_HEROCOMBAT_1 5de3ea3b48 ACCEPTED (rd_HEROCOMBAT_1), CB1 runs its full gate; store with store.sh after it (T3_ADD line 0045368c expected).
+- 13:54 on 27 Dec: STORED + log entry: C_SCRIPTHANDLE_2 (99eea8e567), C_CWADFILE_1 (01e83f7bf0), C_STATICS_2 (8b285d0357, SHIP_LOCALMODEL_OK). C_PSCTAB_1 building; C_PGUIDEF_1 back to 85 rows (005ec0f0 out, prekit.ok=1); new small kit C_TAVERN_1 (005ec0f0 007d7fd0 008ef390). C_HEROCOMBAT_1 gate running, C_HEROEXP_1 building.
+- 13:55: C_FILEFONT_1 STORED d53d56f1a7 + log entry.
+- 13:56: respell_batch.py proposal (agents/C/tools/residual_kit_rows) offered to A in the log.
+- Watcher log_seen550.
+- 14:02: C_SCRIPTPRED_1 now 13 rows (00d71b30 out: slot 0 of CScriptThing's table, waits for the cure of SLOT0.md section 6).

@@ -55,7 +55,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00789c20	C_HEROEXP_1	self	self	hand_port	?OnCreate@CTCHeroRangedAttacks@@UAEXXZ	00789c20	
 00789c90	C_HEROEXP_1	self	self	hand_port	?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ	00789c90	
 00789cc0	C_HEROEXP_1	self	self	hand_port	?GetProjectileWeaponFirstPersonTargetingModeZoomFOV@CTCHeroRangedAttacks@@QBEMXZ	00789cc0	
-00789d90	C_HEROEXP_1	self	self	hand_port	?GetAccuracyPercentageFromThingAtBuildUpTime@?A0xdc9bdd76@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z	00789d90	
+00789d90	C_HEROEXP_1	self	self	hand_port	?GetAccuracyPercentageFromThingAtBuildUpTime@?A0xaa275514@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z	00789d90	
 0078af40	C_HEROEXP_1	self	self	hand_port	?GetInterfaceType@CTCHeroRangedAttacks@@UBE?AW4ETCInterfaceType@@XZ	0078af40	
 0078af50	C_HEROEXP_1	self	self	hand_port	?GetClassTypeName@CTCHeroRangedAttacks@@UBE?AVCCharString@@XZ	0078af50	
 0078afc0	C_HEROEXP_1	self	self	hand_port	??1CTCHeroRangedAttacks@@UAE@XZ	0078afc0	
