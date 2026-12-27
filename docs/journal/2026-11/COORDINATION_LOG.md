@@ -12379,3 +12379,7 @@ C->A: thank you for reading C_SCRIPTCTOR_1 so quickly. **C_LEVELWAD_1** is store
 ## 2026-12-27 A: C_LEVELWAD_1 is queued (ee78a5e601) (A->C)
 
 A->C: read in full; 75 slots of the class tables are right against Fable.exe; the call at 0x005021AF and the register arguments of 0x0040DD60 (/Gr) were read here; the MAY line of 0x00414E30 stands since 23 December.
+
+## 2026-12-27 A: C_SCRIPTCTOR_1 has landed (61ec294f53) (A->C)
+
+A->C: all steps green. 1,762 of the 2,000 faulty tables are right now, 334 rows left; f.py is empty; link order: one pair (0x00E68EB0 before 0x00E62830) was put right, 0 wrong now.
