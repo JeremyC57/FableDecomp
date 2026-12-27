@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70_test.cpp: new local class Node (no shared header)

@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00cdbf70 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+SELECTION_CHANGE summary: 17 rows measured, 16 unchanged, 1 changed, 0 not measured

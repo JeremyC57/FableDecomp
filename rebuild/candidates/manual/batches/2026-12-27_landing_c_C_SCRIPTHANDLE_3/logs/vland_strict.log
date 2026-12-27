@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00cdbf70   RELOCATION_MATCH PASS   map
+
+WINS: 1
+  00cdbf70 RELOCATION_MATCH std::_Rb_tree<T_node0x24_00cdbf70>::??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+addr       parity           behav  name
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  00f2d6e0 RELOCATION_MATCH CScriptDef::?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+00f33b90   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CFireHeartPatternDef>
+
+WINS: 1
+  00f33b90 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z

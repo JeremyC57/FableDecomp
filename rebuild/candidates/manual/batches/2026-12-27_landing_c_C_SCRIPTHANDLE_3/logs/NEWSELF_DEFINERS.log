@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 43038 landed candidate objects
+orphan check: preprocessor cache 46877 hits, 182 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43037 hits (4021 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ: 158 landed objects define or reference it, 158 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?resize@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXI@Z: 1 landed objects define or reference it, 1 not cleared

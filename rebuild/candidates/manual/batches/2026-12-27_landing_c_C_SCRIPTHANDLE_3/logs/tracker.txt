@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	0042d9e0	split_fixable	->	agree_pdb	1	??0CDefClassBase@@AAE@XZ
+MOVE	007e72a0	split_fixable	->	agree_pdb	1	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+MOVE	00cdbf70	split_fixable	->	agree_pdb	1	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+MOVE	00f33d00	agree_unverified	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ
+MOVE	00f33d20	agree_unverified	->	agree_pdb	1	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z
+MOVE	00f33d40	agree_unverified	->	agree_pdb	1	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z
+MOVE	00f33d70	agree_unverified	->	agree_pdb	1	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z
+MOVE	00f342b0	agree_unverified	->	agree_pdb	1	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

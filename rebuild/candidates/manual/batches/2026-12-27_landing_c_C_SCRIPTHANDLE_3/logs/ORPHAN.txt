@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13704 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 34774 landed candidate objects
+orphan check: preprocessor cache 36970 hits, 567 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34633 hits (2763 of them thin rows read from their unit), 141 compiled ($S/orphan_cache)
+  ??0CDefClassBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CCutsceneCastMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CScriptedThingStorage@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CCutsceneCastMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared

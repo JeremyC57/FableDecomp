@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00ddd030   RELOCATION_MATCH PASS   Main
+00f045e0   RELOCATION_MATCH PASS   Main
+00f28810   RELOCATION_MATCH PASS   resize
+00f33d40   MATCH            PASS   SetDefaultValsApplied
+00f34bf0   RELOCATION_MATCH PASS   resize
+
+WINS: 5
+  00ddd030 RELOCATION_MATCH NScript::CQ_PrisonRaceScript::CPrisonRaceWarden::?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ
+  00f045e0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_Sentry::?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+  00f28810 RELOCATION_MATCH std::vector<CHeroSoulsWaveDef>::?resize@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXI@Z
+  00f33d40 MATCH CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z
+  00f34bf0 RELOCATION_MATCH std::vector<CArenaRoundDef>::?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+00e3e720   RELOCATION_MATCH PASS   PlayCutscene
+00f14770   RELOCATION_MATCH PASS   Main
+00f33d00   MATCH            PASS   Size
+00f33d70   MATCH            PASS   Transfer
+00f353f0   RELOCATION_MATCH PASS   resize
+
+WINS: 5
+  00e3e720 RELOCATION_MATCH NScript::CV_BordelloScript::?PlayCutscene@CV_BordelloScript@NScript@@QAEXVCCharString@@_N@Z
+  00f14770 RELOCATION_MATCH NScript::CQ_ArenaScript::CCham::?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ
+  00f33d00 MATCH CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ
+  00f33d70 MATCH CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z
+  00f353f0 RELOCATION_MATCH std::vector<CHeroSoulsRoundDef>::?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+00e68b20   RELOCATION_MATCH PASS   PlayCutscene
+00f280a0   RELOCATION_MATCH PASS   resize
+00f33d20   MATCH            PASS   AreDefaultValsApplied
+00f342b0   WARN RELOC_NAME: ??0?$_STLP_alloc_proxy@PA_N_NV?$allocator@_N@std@@@std@@QAE@ABV?$allocator@_N@1@PA_N@Z -> 0045036f labelled '__EH_epilog3'
+00f342b0   RELOCATION_MATCH PASS   Resize
+
+WINS: 4
+  00e68b20 RELOCATION_MATCH NScript::CV_ChickenKickingScript::?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z
+  00f280a0 RELOCATION_MATCH std::vector<CArenaWaveDef>::?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXI@Z
+  00f33d20 MATCH CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z
+  00f342b0 RELOCATION_MATCH CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z
