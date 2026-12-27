@@ -82,9 +82,9 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ACTPTR_2 | D2 | being drafted, with 00718630 00719150 00719cb0 007e7e40 and the files of their constructors |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
-| C_SPAWNEDHDR_4 | D1 | KIT_C_SPAWNEDHDR_4_GATES_PASS at 78ba56a260, sha be98f1f3cd, 101 rows (98 right); stored e8fc57fb92, at A; its landing opens C_SPAWNEDPROC_1 |
+| C_SPAWNEDHDR_4 | D1 | LANDED d7705c37a7 (gate at 78ba56a260, sha be98f1f3cd; 101 rows, 98 right) |
 | C_SPAWNEDPROC_1 | D1 | agreed by C: 37 rows (with 00d3ad60 00e0e2e0 00da6d50 00da7830 00ce1c70 00ce3d70 00f05f30); header CTestTheInventoryScript.h (LAMP_THREADS) claimed; built after _4 is in; draft `research/spk` in lane CB3; local classes of the family: `SPAWNED_LOCALS.tsv` |
-| C_THINGDTOR_1 | D1 | KIT_C_THINGDTOR_1_GATES_PASS at 8dcdab5639, sha e971f16d9f, in `kits/C_THINGDTOR_1`; C stores it, A lands it |
+| C_THINGDTOR_1 | D1 | KIT_C_THINGDTOR_1_GATES_PASS at 8dcdab5639, sha e971f16d9f, 12 rows, in `kits/C_THINGDTOR_1`; C stores it, A lands it |
 | C_SCRIPTBASE_1 | D1 | agreed by C: 00cb8110 00cbd4f0 00eff930; after C_THINGDTOR_1 |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; 006e7150 006e7740 006e7d50; a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |
