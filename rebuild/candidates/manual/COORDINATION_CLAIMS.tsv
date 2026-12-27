@@ -6178,3 +6178,5 @@ date	account	item	kind	status	note
 2026-12-27	C	00475dfa	naming	claimed	moved from B_CALLERNAMES_6 (never built) to C_SHARED_1: the pragma for the frame pointer goes, name and callees stay
 2026-12-27	C	009eed20	naming	claimed	C_CONSOLE_1: the search of the console map under its template name; given by A 2026-12-27 21:07 UTC (ED4)
 2026-12-27	C	00b97e90,00b97cb0,00b96760,00b96150,00b95f60,00b96280	naming	claimed	C_SCENEGRID_1: the vector of CCountedPointer<CEngineSceneGrid> under its real element, five made-up names go
+2026-12-27	C	00451135,00451182,00451957,00451998,00456cff,004dba62,004dbbba,004dd383,004dd4b1,00593351,00593b3f,0059af5f,0059b06e,0059b32a,005bac2e,005bb066	naming	done	C_TREEBASE_1 landed 63dd024a13: 16 rows
+2026-12-27	C	00456ce1,00456cff,00451135,00451957	naming	claimed	C_OPINIONMASK_1
