@@ -1,0 +1,764 @@
+# C_INPUTCON_1: every changed line against 44c94007f6: 15 source files, 1024 lines. X is the class the row declares.
+# lines	files	pattern
+62	12	- };
+51	10	- (empty line)
+40	9	- public:
+37	12	- {
+23	11	- }
+10	7	+ (empty line)
+9	6	- virtual ~X();
+6	6	- protected:
+5	4	+ }
+4	4	+ #define FABLE_RETAIL_CGENERICVAR_PASS27
+4	4	+ #define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+4	4	+ {
+4	4	- namespace std {
+4	4	- virtual ~X(); // ...
+3	3	+ #define FABLE_RETAIL_CMOUSE
+3	3	+ #include "engine/CInputEvent.h"
+3	3	+ #include "stlport/fable_containers.h"
+3	3	- } // ...
+2	2	+ #define FABLE_RETAIL_CCHARSTRING
+2	2	+ #define FABLE_RETAIL_CCONSOLECOMMAND
+2	2	+ #define FABLE_RETAIL_CCONSOLECOMMANDBASE_INLINE_DTOR
+2	2	+ #define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
+2	2	+ #define FABLE_RETAIL_CCONSOLEINPUTBASE_INLINE_DTOR
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR
+2	2	+ #include "../src/compiled/00/a0/CAInputProcess_CAInputProcess_00a0d3d0.cpp"
+2	2	+ #include "../src/compiled/00/a0/CInputProcessManager_CInputProcessManager_00a0d4a0.cpp"
+2	2	+ #include "engine/CConsoleCommandBase.h"
+2	2	+ #include "engine/CMaintainedEvent.h"
+2	2	+ #include "engine/CMouse.h"
+2	2	- virtual void v00();
+1	1	+ #define FABLE_RETAIL_CCONSOLECOMMANDBASE_TYPE_CTOR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
+1	1	+ #define FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE
+1	1	+ #define FABLE_RETAIL_CCONSOLECOMMAND_PARAMETER_CTORS
+1	1	+ #define FABLE_RETAIL_CCONSOLEVARIABLE_CTORS
+1	1	+ #define FABLE_RETAIL_CGAMEEVENT_DEFAULT_CONSTRUCTOR_PASS26
+1	1	+ #define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
+1	1	+ #define FABLE_RETAIL_CGENERICVAR_DEFAULT_CTOR
+1	1	+ #define FABLE_RETAIL_CINPUTMANAGER_DEVICES
+1	1	+ #define FABLE_RETAIL_CJOYSTICK
+1	1	+ #define FABLE_RETAIL_CJOYSTICK_VIRTUALS
+1	1	+ #define FABLE_RETAIL_CKEYBOARD
+1	1	+ #define FABLE_RETAIL_CLINKEDLISTPOSITION
+1	1	+ #define FABLE_RETAIL_CLINKEDLIST_INLINE_CTOR
+1	1	+ #define FABLE_RETAIL_EXPRESSION_FRAME
+1	1	+ #define FABLE_RETAIL_INPUTPROCESS
+1	1	+ #define FABLE_RETAIL_SCOPED_PTR
+1	1	+ #define FABLE_RETAIL_SCOPED_PTR_RESET
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+1	1	+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+1	1	+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+1	1	+ #include "../src/compiled/00/9e/CConsoleCommandParameters_GetCorrectlyTypedParameter_009ea6c0.cpp"
+1	1	+ #include "../src/compiled/00/a5/CInputManagerDX_CInputManagerDX_00a5ffd0.cpp"
+1	1	+ #include "engine/CConsoleCommandLine.h"
+1	1	+ #include "engine/CConsoleVariable.h"
+1	1	+ #include "engine/CGenericVar.h"
+1	1	+ #include "engine/CInputManagerDX.h"
+1	1	+ #include "engine/CInputProcessManager.h"
+1	1	+ #include "engine/CKeyboard.h"
+1	1	+ #include "engine/CMouseDX.h"
+1	1	+ #include "engine/DirectInputDevice8.h"
+1	1	+ #include "stlport/fable_map.h"
+1	1	+ class CEnginePrimitivePrepareInfo;
+1	1	+ class CFontBank;
+1	1	- #define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+1	1	- #define FABLE_RETAIL_CAINPUTPROCESS_INIT
+1	1	- #define FABLE_RETAIL_CAINPUTPROCESS_REMOVEFROMINTERFACE
+1	1	- #define FABLE_RETAIL_CINPUTPROCESSMANAGER_FRIEND_CAINPUTPROCESS
+1	1	- #define FABLE_RETAIL_INPUTPROCESS
+1	1	- #define FABLE_RETAIL_INPUTPROCESS_VTABLE
+1	1	- #include "engine/CAInputProcess.h"
+1	1	- #include "engine/CInputProcessManager.h"
+1	1	- #include "fable_string.h"
+1	1	- class CBaseClass;
+1	1	- class CConsoleCommandLine;
+1	1	- class CConsoleInputBase;
+1	1	- class CEnginePrimitivePrepareInfo; // ...
+1	1	- class CFontBank;
+1	1	- class CGenericVar;
+1	1	- class CInputManager;
+1	1	- class CInputProcessManager;
+1	1	- private: // ...
+1	1	- struct SCountBlock;
+1	1	- virtual long __stdcall QueryInterface(const void* iid, void** out);
+1	1	- virtual unsigned long __stdcall AddRef();
+1	1	- virtual unsigned long __stdcall Release(); // ...
+1	1	- virtual void v00(); // ...
+1	1	- virtual void v01(); // ...
+1	1	- virtual ~X() {}
+
+# lines that fit no pattern, in full: 669
+00414f30	- // CConsoleCommandBase::CConsoleCommandBase(const CCharString&, const long&) -- the inlined CConsoleInputBase(name) (its vtable, the Name copy), own vtable, the parameter-type list built from the single type
+00414f30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00414F30, length 49 bytes (+ int3 padding).
+00414f30	- // Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30, CConsoleCommandParameters::
+00414f30	- // CConsoleCommandParameters(long) @ 0x009EBB30 (a one-element vector constructor taking the 4-byte type
+00414f30	- // by value; the manifest calls it "Vector_PushElementOrReallocate"). Vtables: 0x0122E5B0 =
+00414f30	- // CConsoleInputBase (the inlined base constructor's store), 0x0122E638 = CConsoleCommandBase
+00414f30	- // (rtti-vtables.tsv); the manifest's "CConsoleClasslessCommand" label is propagated.
+00414f30	- // Layout = Ego_r.pdb: CConsoleInputBase {vptr, CCharString Name +4}, ParamTypes at +8 -- a 12-byte
+00414f30	- // retail vector (engine/CConsoleCommandBase.h, retail STLport 4.6 layout: sizeof 0x14; the `_Retail` model carries the
+00414f30	- // base-class constructor shape the flat header cannot). The second
+00414f30	- // argument arrives by reference and its dword is pushed for the list constructor (`mov edx,[ecx]`).
+00414f30	+ // CConsoleCommandBase::CConsoleCommandBase(const CCharString&, const EGenericVarType&) -- a console command with a name and one parameter
+00414f30	+ // Leaf: ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z
+00414f30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00414F30, 49 bytes. Callers: 0x009ED190 (four times) and the constructor of CConsoleCommand<CConsole> 0x009F0010.
+00414f30	+ // Name: FableWin.pdb and Ego_d.pdb; the class record of Ego_r.pdb has the function too.
+00414f30	+ // Callees: CCharString's copy constructor 0x0099EC30, CConsoleCommandParameters' constructor for one type 0x009EBB30.
+00414f30	+ // Class tables: 0x0122E5B0 (CConsoleInputBase), then 0x0122E638 (CConsoleCommandBase).
+00414f30	+ // The body stands in the class (engine/CConsoleCommandBase.h): Fable.exe expands it in CGameTimeManager's constructor 0x006BBC30 and calls it in 0x009ED190. So the
+00414f30	+ //   row emits it as a pick-any copy, like the landed 0x006BBC30.
+00414f30	- class CCharString { public:
+00414f30	-     void* PStringData;
+00414f30	-     CCharString(const CCharString& other);                      // 0x0099EC30
+00414f30	+ namespace {
+00414f30	+ // Fidelity: scaffolding, not retail (as in the landed 0x00414F90, 0x00414FC0 and 0x009EFFF0): the construction of a derived command, which
+00414f30	+ // uses the constructor of the row. The class table and the deleting destructor 0x00414FC0 come with it. Internal to this file.
+00414f30	+ CConsoleCommandBase* ReferenceConsoleCommandVtable(const CCharString& name, CConsole& console, CConsoleCommand<CConsole>::TFunction function, const EGenericVarType& type)
+00414f30	+     return new CConsoleCommand<CConsole>(name, console, function, type);
+00414f30	- class CConsoleInputBase { public:                                      // vtable 0x0122E5B0
+00414f30	-     CCharString Name;                                           // +0x04
+00414f30	-     CConsoleInputBase(const CCharString& name) : Name(name) { }
+00414f30	- enum EGenericVarType { };
+00414f30	- class CConsoleCommandParameters { public:                       // 12 bytes: a retail std::vector of parameter types
+00414f30	-     long* first; long* last; long* end_of_storage;
+00414f30	-     CConsoleCommandParameters(EGenericVarType type);            // 0x009EBB30: one element ??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z (Ego_r / FableWin)
+00414f30	- struct CConsoleCommandBase_Retail : CConsoleInputBase {
+00414f30	-     CConsoleCommandParameters ParamTypes;                       // +0x08
+00414f30	-     CConsoleCommandBase_Retail(const CCharString& name, const long& type);
+00414f30	- FABLE_STATIC_ASSERT(sizeof(CConsoleCommandBase_Retail) == 0x14);
+00414f30	- FABLE_STATIC_ASSERT(sizeof(CConsoleCommandBase) == sizeof(CConsoleCommandBase_Retail));
+00414f30	- FABLE_STATIC_ASSERT(offsetof(CConsoleCommandBase, ParamTypes) == 0x08);
+00414f30	- CConsoleCommandBase_Retail::CConsoleCommandBase_Retail(const CCharString& name, const long& type)
+00414f30	-     : CConsoleInputBase(name)
+00414f30	-     , ParamTypes((EGenericVarType)type)
+009ea150	- // CGenericVar::CGenericVar() -- default constructor of a generic script/console variable: own vtable, an empty value string, type none
+009ea150	+ // CGenericVar::CGenericVar() -- an empty string and no type; the other values are left as they are
+009ea150	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009EA150, 28 bytes, __fastcall `ret`, returns `this`.
+009ea150	- // Identity (label correction): the catalog's "pair<unsigned_long,C3DMeshVolume>" is propagated. The body stores vtable
+009ea150	- //   0x0129C3E4 (RTTI .?AVCGenericVar@@, six slots from 0x009EA230 down), default-constructs the CCharString at +8 and
+009ea150	- //   zeroes the dword at +4: Ego_r.pdb CGenericVar (vptr, Type +4, ValString +8, ValSLONG +0xC, ValULONG +0x10, ValBool
+009ea150	- //   +0x14, ValFloat +0x18); the PDB name sets have ??0CGenericVar@@QAE@XZ and the virtual ??1CGenericVar@@UAE@XZ. No direct
+009ea150	- //   callers (reached through the inlined constructors of its users).
+009ea150	- // Callee: CCharString::CCharString() @ 0x0099E4B0.
+009ea150	- // Shape: the string member is constructed first, then the body sets Type (the landed CConsoleCommandParameters models
+009ea150	- //   use the same `CGenericVar() { Type = GENERIC_VAR_TYPE_NONE; }`); the value fields are left unset.
+009ea150	- class CCharString {
+009ea150	-     void* PStringData;                                  // +0x00
+009ea150	-     CCharString();                                      // 0x0099E4B0
+009ea150	-     ~CCharString();                                     // 0x0099EAE0
+009ea150	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009EA150, 28 bytes.
+009ea150	+ // Unit: include-only row (Option S) of 0x009EA6C0, which expands this constructor.
+009ea150	+ // Callee: CCharString's constructor 0x0099E4B0. Class table 0x0129C3E4. Name: FableWin.pdb and Ego_d.pdb; the class record of Ego_r.pdb has the function too.
+009ea150	- enum EGenericVarType { GENERIC_VAR_TYPE_NONE = 0 };
+009ea150	- class CGenericVar {                                     // vtable 0x0129C3E4
+009ea150	-     EGenericVarType Type;                               // +0x04
+009ea150	-     CCharString     ValString;                          // +0x08
+009ea150	-     long            ValSLONG;                           // +0x0C
+009ea150	-     unsigned long   ValULONG;                           // +0x10
+009ea150	-     bool            ValBool;                            // +0x14
+009ea150	-     float           ValFloat;                           // +0x18
+009ea150	-     CGenericVar();
+009ea150	- CGenericVar::CGenericVar()
+009ea150	-     Type = GENERIC_VAR_TYPE_NONE;
+009ea6c0	- // CConsoleCommandParameters::GetCorrectlyTypedParameter(long) -- a default generic variable typed as parameter <index>
+009ea6c0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009EA6C0, 124 bytes (128 with padding). PDB: ?GetCorrectlyTypedParameter@CConsoleCommandParameters@@QBE?AVCGenericVar@@J@Z.
+009ea6c0	- // Catalog label "Command_CreateAnonymousObject" is wrong. Single caller 0x009EBEF4.
+009ea6c0	- // Callees: CCharString() 0x0099E4B0, CCharString copy ctor 0x0099EC30, ~CCharString 0x0099EAE0; vtable 0x0129C3E4.
+009ea6c0	- // Shape: a default-constructed local (vptr, ValString ctor, then the dead Type = 0 body store), its Type set from
+009ea6c0	- //   ParamTypes._M_start[index], returned by value through the hidden pointer (implicit copy ctor: vptr, Type, string
+009ea6c0	- //   copy, then the dwords / bool byte / float dword), then the local's inline virtual dtor (vptr re-store + ~CCharString).
+009ea6c0	- // Layout: Ego_r.pdb CGenericVar (0x1C); CConsoleCommandParameters = STLport vector<EGenericVarType> ParamTypes +0.
+009ea6c0	+ // CConsoleCommandParameters::GetCorrectlyTypedParameter(long) -- an empty generic variable that has the type of parameter <index>
+009ea6c0	- class CCharString
+009ea6c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009EA6C0, 124 bytes. Caller: 0x009EBDD0.
+009ea6c0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009ea6c0	+ // Callees: CCharString's constructors 0x0099E4B0 and 0x0099EC30 and its destructor 0x0099EAE0; class table 0x0129C3E4.
+009ea6c0	+ // Unit: CGenericVar's default constructor 0x009EA150 stands in this file; its row includes it. This function expands it, as Fable.exe does.
+009ea6c0	+ // 0x009EA150
+009ea6c0	+ CGenericVar::CGenericVar()
+009ea6c0	-     void* PStringData;
+009ea6c0	-     CCharString();                                      // 0x0099E4B0
+009ea6c0	-     CCharString(const CCharString& other);              // 0x0099EC30
+009ea6c0	-     ~CCharString();                                     // 0x0099EAE0
+009ea6c0	- enum EGenericVarType { GENERIC_VAR_TYPE_NONE };
+009ea6c0	- class CGenericVar                                       // vtable 0x0129C3E4
+009ea6c0	-     EGenericVarType Type;                               // +0x04
+009ea6c0	-     CCharString     ValString;                          // +0x08
+009ea6c0	-     long            ValSLONG;                           // +0x0C
+009ea6c0	-     unsigned long   ValULONG;                           // +0x10
+009ea6c0	-     bool            ValBool;                            // +0x14
+009ea6c0	-     float           ValFloat;                           // +0x18
+009ea6c0	-     CGenericVar() { Type = GENERIC_VAR_TYPE_NONE; }
+009ea6c0	- template <class _Tp> class vector
+009ea6c0	-     _Tp* _M_start;
+009ea6c0	-     _Tp* _M_finish;
+009ea6c0	-     _Tp* _M_end_of_storage;
+009ea6c0	-     const _Tp& operator[](unsigned int n) const { return *(_M_start + n); }
+009ea6c0	+     Type = GENERIC_VAR_NULL;
+009ea6c0	- class CConsoleCommandParameters
+009ea6c0	-     std::vector<EGenericVarType> ParamTypes;           // +0x00
+009ea6c0	-     CGenericVar GetCorrectlyTypedParameter(long index) const;
+009ea6c0	+ // 0x009EA6C0
+009ea6c0	-     var.Type = ParamTypes[index];
+009ea6c0	+     var.InitAsType(ParamTypes[index]);
+009ed190	- // Model: local, as the landed CConsole siblings (CConsole::CConsole 0x009ECD80, NGlobalConsole::Initialise 0x00419D90): no CConsole
+009ed190	- //   header exists and engine/CConsoleCommandBase.h is data-only (no vptr, no ctors). Layout from the landed CConsole::CConsole.
+009ed190	- //   EGenericVarType enumerator names are descriptive (1 long, 2 unsigned long, 5 string: the CGenericVarRef union order).
+009ed190	- // Name fix (agentNF23): STLport 4.6 declares _Rb_tree::_M_erase private (mangled AAE, the landed _M_erase row's own spelling, queue land1011da); was public (QAE).
+009ed190	- #include <new>
+009ed190	+ // Unit of declarations: the command classes, the variable class and the parameter list are the shared ones (engine/CConsoleCommandBase.h, engine/CConsoleVariable.h); CConsole
+009ed190	+ //   stays local, because engine/CConsole.h has the map and the list as bytes.
+009ed190	+ // Shape: the list of one type is expanded in this function (the inline definition below; its own address is 0x009EBB30), those of two and three types are calls. The
+009ed190	+ //   growth insert 0x009EF900 is a call whose body the compiler sees: Fable.exe puts the empty tag on a stack word that is still in use.
+009ed190	- extern "C" void* __cdecl malloc(unsigned int size);      // 0x00BFEA0E
+009ed190	- extern "C" void __cdecl free(void* p);                   // 0x00BFEA14
+009ed190	+ enum EInputKey { };
+009ed190	- enum EGenericVarType { GENERIC_VAR_TYPE_NONE, GENERIC_VAR_TYPE_SLONG, GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_FLOAT,
+009ed190	-     GENERIC_VAR_TYPE_BOOL, GENERIC_VAR_TYPE_STRING };
+009ed190	- enum EInputKey { };
+009ed190	- struct __false_type { __false_type() {} };
+009ed190	- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+009ed190	- template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+009ed190	- template <class _InputIter, class _ForwardIter>
+009ed190	- inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+009ed190	+ inline CConsoleCommandParameters::CConsoleCommandParameters(EGenericVarType type)
+009ed190	-     _ForwardIter __cur = __result;
+009ed190	-     for (; __first != __last; ++__first, ++__cur)
+009ed190	-         _Construct(&*__cur, *__first);
+009ed190	-     return __cur;
+009ed190	+     ParamTypes.push_back(type);
+009ed190	- template <class _ForwardIter, class _Size, class _Tp>
+009ed190	- inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+009ed190	-     _ForwardIter __cur = __first;
+009ed190	-     for (; __n > 0; --__n, ++__cur)
+009ed190	-         _Construct(&*__cur, __x);
+009ed190	-     return __cur;
+009ed190	- template <class _Tp> class allocator { public: allocator() {}
+009ed190	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+009ed190	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+009ed190	- template <class _Tp> struct less { };
+009ed190	- template <class _Pair> struct _Select1st { };
+009ed190	- template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+009ed190	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+009ed190	- class _STLP_alloc_proxy : public _MaybeReboundAlloc
+009ed190	-     _Value _M_data;
+009ed190	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+009ed190	- template <class _Tp, class _Alloc> class _Vector_base
+009ed190	-     _Tp* _M_start;
+009ed190	-     _Tp* _M_finish;
+009ed190	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+009ed190	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) {}
+009ed190	-     ~_Vector_base() { if (_M_start) free(_M_start); }
+009ed190	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc>
+009ed190	-     typedef _Tp* pointer;
+009ed190	-     typedef unsigned int size_type;
+009ed190	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) {}
+009ed190	-     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+009ed190	-     void _M_clear() { this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start); }
+009ed190	-     void _M_set(pointer __s, pointer __f, pointer __e) { this->_M_start = __s; this->_M_finish = __f; this->_M_end_of_storage._M_data = __e; }
+009ed190	-     void _M_insert_overflow(_Tp* __pos, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);  // 0x009EF900
+009ed190	-     void push_back(const _Tp& __x)
+009ed190	-         if (this->_M_finish != this->_M_end_of_storage._M_data) {
+009ed190	-             _Construct(this->_M_finish, __x);
+009ed190	-             ++this->_M_finish;
+009ed190	-         else
+009ed190	-             _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+009ed190	- // The growth insert 0x009EF900 with the body of its home row (STLport 4.6 vector.c), kept out of line: retail homes the empty tag on the live
+009ed190	- // name-string slot, which VC7.1 only does when it can see that the callee never reads the tag.
+009ed190	- #pragma auto_inline(off)
+009ed190	- template <class _Tp, class _Alloc>
+009ed190	- __declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
+009ed190	-                                                         unsigned int __fill_len, bool __atend)
+009ed190	-     const size_type __old_size = size();
+009ed190	-     const size_type __len = __old_size + (max)(__old_size, __fill_len);
+009ed190	-     pointer __new_start = this->_M_end_of_storage.allocate(__len);
+009ed190	-     pointer __new_finish = __new_start;
+009ed190	-     __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+009ed190	-     // handle insertion
+009ed190	-     if (__fill_len == 1) {
+009ed190	-         _Construct(__new_finish, __x);
+009ed190	-         ++__new_finish;
+009ed190	-     } else
+009ed190	-         __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+009ed190	-     if (!__atend)
+009ed190	-         // copy remainder
+009ed190	-         __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+009ed190	-     _M_clear();
+009ed190	-     _M_set(__new_start, __new_finish, __new_start + __len);
+009ed190	- #pragma auto_inline(on)
+009ed190	- struct _Rb_tree_node_base {
+009ed190	-     char                _M_color;
+009ed190	-     _Rb_tree_node_base* _M_parent;
+009ed190	-     _Rb_tree_node_base* _M_left;
+009ed190	-     _Rb_tree_node_base* _M_right;
+009ed190	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base { _Value _M_value_field; };
+009ed190	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> class _Rb_tree
+009ed190	-     _Rb_tree_node<_Value>* _M_header;
+009ed190	-     unsigned int           _M_node_count;
+009ed190	-     _Compare               _M_key_compare;
+009ed190	-     void _M_erase(_Rb_tree_node<_Value>* __x);           // 0x009EF6E0
+009ed190	-     void clear()
+009ed190	-         if (_M_node_count != 0) {
+009ed190	-             _M_erase((_Rb_tree_node<_Value>*)_M_header->_M_parent);
+009ed190	-             _M_header->_M_left = _M_header;
+009ed190	-             _M_header->_M_parent = 0;
+009ed190	-             _M_header->_M_right = _M_header;
+009ed190	-             _M_node_count = 0;
+009ed190	- template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > > class map
+009ed190	-     _Rb_tree<_Key, pair<const _Key, _Tp>, _Select1st<pair<const _Key, _Tp> >, _Compare, _Alloc> _M_t;
+009ed190	-     void clear() { _M_t.clear(); }
+009ed190	- struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
+009ed190	- template <class _Tp> struct _List_node : public _List_node_base { };
+009ed190	- template <class _Tp> struct _List_iterator { _List_node_base* _M_node; _List_iterator(_List_node_base* __x) : _M_node(__x) {} _List_iterator() {} };
+009ed190	- template <class _Tp, class _Alloc> class _List_base
+009ed190	-     _List_node_base* _M_node;
+009ed190	-     void clear();                                        // 0x009EE7B0
+009ed190	- template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc>
+009ed190	-     typedef _List_iterator<_Tp> iterator;
+009ed190	-     iterator begin() { return iterator(this->_M_node->_M_next); }
+009ed190	-     void clear() { _List_base<_Tp, _Alloc>::clear(); }
+009ed190	- class CConsoleCommandParameters                          // retail 12 bytes: the STLport vector<EGenericVarType>
+009ed190	-     std::vector<EGenericVarType> ParamTypes;
+009ed190	-     CConsoleCommandParameters(EGenericVarType type1) { ParamTypes.push_back(type1); }   // retail: AddParameterType 0x009EBD90, expanded
+009ed190	-     CConsoleCommandParameters(EGenericVarType type1, EGenericVarType type2);                          // 0x009EBB80
+009ed190	-     CConsoleCommandParameters(EGenericVarType type1, EGenericVarType type2, EGenericVarType type3);   // 0x009EBC00
+009ed190	-     CConsoleCommandParameters(const CConsoleCommandParameters& other);                                // 0x00419F50
+009ed190	-     CConsoleCommandParameters() { }
+009ed190	- class CConsoleInputBase                                  // vtable 0x0122E5B0
+009ed190	-     CConsoleInputBase(const CCharString& name) : Name(name) { }
+009ed190	-     CCharString Name;                                    // +0x04
+009ed190	- class CConsoleCommandBase : public CConsoleInputBase     // vtable 0x0122E638
+009ed190	-     CConsoleCommandBase(const CCharString& name) : CConsoleInputBase(name) { }
+009ed190	-     CConsoleCommandBase(const CCharString& name, const CConsoleCommandParameters& params) : CConsoleInputBase(name), ParamTypes(params) { }
+009ed190	-     CConsoleCommandBase(const CCharString& name, const EGenericVarType& type);   // 0x00414F30
+009ed190	-     CConsoleCommandParameters ParamTypes;                // +0x08
+009ed190	- template <class T> class CConsoleCommand : public CConsoleCommandBase   // CConsoleCommand<CConsole> vtable 0x0129C4E0
+009ed190	-     typedef void (__fastcall *TFunction)(T& object, const std::vector<CGenericVar>& args);
+009ed190	-     CConsoleCommand(const CCharString& name, T& object, TFunction function)
+009ed190	-         : CConsoleCommandBase(name), Object(&object), Function(function) { }
+009ed190	-     CConsoleCommand(const CCharString& name, T& object, TFunction function, const EGenericVarType& type)
+009ed190	-         : CConsoleCommandBase(name, type), Object(&object), Function(function) { }
+009ed190	-     CConsoleCommand(const CCharString& name, T& object, TFunction function, const CConsoleCommandParameters& params)
+009ed190	-         : CConsoleCommandBase(name, params), Object(&object), Function(function) { }
+009ed190	-     // no declared destructor: retail's ??_G 0x009EFFF0 calls ~CConsoleCommandBase 0x00414F90 directly (the implicit destructor, inlined)
+009ed190	-     T*        Object;                                    // +0x14
+009ed190	-     TFunction Function;                                  // +0x18
+009ed190	- class CGenericVarRef                                     // Ego_r.pdb, 8 bytes
+009ed190	-     CGenericVarRef(long& value) : Type(GENERIC_VAR_TYPE_SLONG), PValSLONG(&value) { }   // ??0CGenericVarRef@@QAE@AAJ@Z
+009ed190	-     EGenericVarType Type;                                // +0x00
+009ed190	-     union {                                              // +0x04
+009ed190	-         long*          PValSLONG;
+009ed190	-         unsigned long* PValULONG;
+009ed190	-         float*         PValFloat;
+009ed190	-         bool*          PValBool;
+009ed190	-         CCharString*   PValString;
+009ed190	- class CConsoleVariable : public CConsoleInputBase        // vtable 0x0122E5C8
+009ed190	-     CConsoleVariable(const CCharString& name, long& value) : CConsoleInputBase(name), Var(value) { }   // ??0CConsoleVariable@@QAE@ABVCCharString@@AAJ@Z
+009ed190	-     CGenericVarRef Var;                                  // +0x08
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_STRING, GENERIC_VAR_TYPE_STRING)));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_STRING, GENERIC_VAR_STRING)));
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_STRING)));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_STRING)));
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_STRING, GENERIC_VAR_TYPE_STRING)));
+009ed190	-     AddInput(new CConsoleCommand<CConsole>("RunScript", *this, ConsoleRunScript, GENERIC_VAR_TYPE_STRING));
+009ed190	-     AddInput(new CConsoleCommand<CConsole>("ConsoleListContaining", *this, ConsoleConsoleListContainingString, GENERIC_VAR_TYPE_STRING));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_STRING, GENERIC_VAR_STRING)));
+009ed190	+     AddInput(new CConsoleCommand<CConsole>("RunScript", *this, ConsoleRunScript, GENERIC_VAR_STRING));
+009ed190	+     AddInput(new CConsoleCommand<CConsole>("ConsoleListContaining", *this, ConsoleConsoleListContainingString, GENERIC_VAR_STRING));
+009ed190	-     AddInput(new CConsoleCommand<CConsole>("CommandListContaining", *this, ConsoleCommandListContainingString, GENERIC_VAR_TYPE_STRING));
+009ed190	+     AddInput(new CConsoleCommand<CConsole>("CommandListContaining", *this, ConsoleCommandListContainingString, GENERIC_VAR_STRING));
+009ed190	-     AddInput(new CConsoleCommand<CConsole>("VarListContaining", *this, ConsoleVariableListContainingString, GENERIC_VAR_TYPE_STRING));
+009ed190	+     AddInput(new CConsoleCommand<CConsole>("VarListContaining", *this, ConsoleVariableListContainingString, GENERIC_VAR_STRING));
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG)));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_ULONG, GENERIC_VAR_ULONG, GENERIC_VAR_ULONG)));
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG)));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_ULONG, GENERIC_VAR_ULONG, GENERIC_VAR_ULONG)));
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG)));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_ULONG, GENERIC_VAR_ULONG, GENERIC_VAR_ULONG)));
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG)));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_ULONG, GENERIC_VAR_ULONG, GENERIC_VAR_ULONG)));
+009ed190	-         CConsoleCommandParameters(GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG, GENERIC_VAR_TYPE_ULONG)));
+009ed190	+         CConsoleCommandParameters(GENERIC_VAR_ULONG, GENERIC_VAR_ULONG, GENERIC_VAR_ULONG)));
+009efdf0	- // std::vector<CGenericVar>::push_back(const CGenericVar&) -- append a copy of a generic variable, reallocating through _M_insert_overflow when full
+009efdf0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009EFDF0, 113 bytes (`ret 4`). Catalog label "Vector_PushBackPolymorphicEntry" is
+009efdf0	- //   descriptive; the element vtable 0x0129C3E4 is CGenericVar (the console parameter vector).
+009efdf0	- // Callees: CCharString copy ctor 0x0099EC30, vector<CGenericVar>::_M_insert_overflow(pos, x, const __false_type&, 1, true)
+009efdf0	- //   0x009EFA50 (landed).
+009efdf0	- // Shape: STLport push_back over the _Vector_base + _STLP_alloc_proxy model: placement-new null test, the implicit
+009efdf0	- //   CGenericVar copy, ++_M_finish re-read from memory; when full, x is loaded first and the empty tag lands in its now
+009efdf0	- //   dead argument slot (a declared callee is enough here).
+009efdf0	+ // std::vector<CGenericVar>::push_back(const CGenericVar&) -- appends a copy of a generic variable
+009efdf0	- inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+009efdf0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009EFDF0, 113 bytes. The copy writes the class table 0x0129C3E4.
+009efdf0	+ // Callees: CCharString's copy constructor 0x0099EC30, _M_insert_overflow 0x009EFA50 when the vector is full.
+009efdf0	+ // The file makes the function by an explicit instantiation, as the landed rows of its neighbours 0x009EFA50, 0x009EE0A0 and 0x009EE100 do.
+009efdf0	+ template void std::vector<CGenericVar>::push_back(const CGenericVar&);
+009efdf0	- class CCharString
+009efdf0	-     void* PStringData;
+009efdf0	-     CCharString(const CCharString& other);          // 0x0099EC30
+009efdf0	- enum EGenericVarType { GENERIC_VAR_TYPE_NONE };
+009efdf0	- class CGenericVar                                   // vtable 0x0129C3E4, 28 bytes
+009efdf0	-     EGenericVarType Type;                           // +0x04
+009efdf0	-     CCharString     ValString;                      // +0x08
+009efdf0	-     long            ValSLONG;                       // +0x0C
+009efdf0	-     unsigned long   ValULONG;                       // +0x10
+009efdf0	-     bool            ValBool;                        // +0x14
+009efdf0	-     float           ValFloat;                       // +0x18
+009efdf0	- struct __false_type { __false_type() {} };          // user ctor: the 1-byte tag is not zero-filled
+009efdf0	- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+009efdf0	- template <class _Tp> class allocator { public: allocator() {} };
+009efdf0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+009efdf0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc
+009efdf0	-     _Value _M_data;
+009efdf0	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+009efdf0	- template <class _Tp, class _Alloc> class _Vector_base
+009efdf0	-     _Tp* _M_start;
+009efdf0	-     _Tp* _M_finish;
+009efdf0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+009efdf0	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) {}
+009efdf0	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc>
+009efdf0	-     void _M_insert_overflow(_Tp* __pos, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);  // 0x009EFA50 (landed)
+009efdf0	-     void push_back(const _Tp& __x)
+009efdf0	-         if (this->_M_finish != this->_M_end_of_storage._M_data) {
+009efdf0	-             _Construct(this->_M_finish, __x);
+009efdf0	-             ++this->_M_finish;
+009efdf0	-         else
+009efdf0	-             _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+009efdf0	- template void vector<CGenericVar>::push_back(const CGenericVar&);
+00a0d290	- // CAInputProcess::CAInputProcess() -- base, null manager, this vtable, empty list position
+00a0d290	- // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+00a0d290	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D290, length 31 bytes (+ int3 padding).
+00a0d290	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0 (vtable 0x0129A7C4).
+00a0d290	- // Vtable 0x0129CA10 CAInputProcess (rtti-vtables.tsv). Members from engine/CAInputProcess.h:
+00a0d290	- // PPlayerInterface +0x4, InputProcessListPos (CLinkedListPosition: Data, Next, Previous) +0x8.
+00a0d290	- // Shape: the manager pointer is zeroed BEFORE the vtable store, so it belongs to an inlined
+00a0d290	- // intermediate base constructor (its own vtable store is dead and dropped); the three zero stores
+00a0d290	- // after the vtable are the list position member's inline constructor, all from one zeroed eax.
+00a0d290	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00a0d290	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00a0d290	+ // CAInputProcess::CAInputProcess() -- no manager yet, and an empty list position
+00a0d290	+ // Leaf: ??0CAInputProcess@@QAE@XZ
+00a0d290	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D290, 32 bytes.
+00a0d290	+ // Unit: include-only row (Option S) of 0x00A0D3D0, the file with the destructor of the class: the deleting destructor 0x00A0D410, which comes with the class table 0x0129CA10, expands it.
+00a0d290	+ // Callee: CBaseClassNonCopyable's constructor 0x0099A2F0.
+00a0d290	- struct CBaseClassNonCopyable {
+00a0d290	-     protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
+00a0d290	- struct CInputProcessOwner : CBaseClassNonCopyable {
+00a0d290	-     CInputProcessManager* PPlayerInterface;     // +0x04
+00a0d290	-     CInputProcessOwner() : CBaseClassNonCopyable(), PPlayerInterface(0) {}
+00a0d290	- class CLinkedListPosition { public:
+00a0d290	-     CBaseClass* Data;                           // +0x00
+00a0d290	-     CLinkedListPosition* Next;                  // +0x04
+00a0d290	-     CLinkedListPosition* Previous;              // +0x08
+00a0d290	-     CLinkedListPosition() : Data(0), Next(0), Previous(0) {}
+00a0d290	- class CAInputProcess : public CInputProcessOwner { public:
+00a0d290	-     CLinkedListPosition InputProcessListPos;    // +0x08
+00a0d290	-     CAInputProcess();
+00a0d290	- CAInputProcess::CAInputProcess()
+00a0d290	-     : CInputProcessOwner(), InputProcessListPos()
+00a0d2d0	- // CAInputProcess::RemoveFromInterface() -- if attached to an input-process manager: Cleanup (virtual slot 3), leave the manager, clear the link
+00a0d2d0	+ // CAInputProcess::RemoveFromInterface() -- cleans up and leaves the manager, if there is one
+00a0d2d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D2D0, 33 bytes: push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je R ; mov eax,[esi] ;
+00a0d2d0	- //   call [eax+0Ch] ; mov ecx,[esi+4] ; push esi ; call CInputProcessManager::RemoveInputProcess ; mov dword ptr [esi+4],0 ; R: pop esi ; ret
+00a0d2d0	- // Name: Ego_r.pdb + FableWin.pdb ?RemoveFromInterface@CAInputProcess@@QAEXXZ (NAME_FIXES_QUEUE land1123nf295); the landed CPlayer
+00a0d2d0	- //   UninitMode<X> binders (reloc_bindings.tsv witness 0x00633420) already bind it. Was ?RemoveFromInterface@CAInputProcess_Methods@@QAEXXZ
+00a0d2d0	- //   on a local alias with a made-up slot-3 name (OnRemovedFromInterface).
+00a0d2d0	- // Header route: the real class of engine/CAInputProcess.h (FABLE_RETAIL_INPUTPROCESS + the landed _REMOVEFROMINTERFACE declaration),
+00a0d2d0	- //   as the landed AddToInterface 0x00A0D2B0. Slot 3 is Cleanup (retail vftable 0x0129CA10 slot 3 = 0x00486370, FableWin.pdb
+00a0d2d0	- //   ?Cleanup@CAInputProcess@@UAEXXZ; the landed destructor 0x00A0D3D0 expands this body with the same call), declared by
+00a0d2d0	- //   FABLE_RETAIL_INPUTPROCESS_VTABLE (which needs _ADDTOINTERFACE and _INIT).
+00a0d2d0	- // Callee: ?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z 0x00A0D780 (Ego_r.pdb, protected, by reference: the friend
+00a0d2d0	- //   opt-in FABLE_RETAIL_CINPUTPROCESSMANAGER_FRIEND_CAINPUTPROCESS; reloc_bindings.tsv binds it under 0x00A0D3D0). Was the stand-in
+00a0d2d0	- //   ?RemoveInputProcess@CInputProcessManagerCalls@@QAEXPAVCAInputProcess@@@Z.
+00a0d2d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D2D0, 33 bytes.
+00a0d2d0	+ // Unit: include-only row (Option S) of 0x00A0D3D0, whose destructor expands this function.
+00a0d2d0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a0d2d0	+ // Callees: slot 3 of the class table (Cleanup), CInputProcessManager::RemoveInputProcess 0x00A0D780.
+00a0d2d0	- void CAInputProcess::RemoveFromInterface()
+00a0d2d0	-     if (PPlayerInterface) {
+00a0d2d0	-         Cleanup();
+00a0d2d0	-         PPlayerInterface->RemoveInputProcess(*this);
+00a0d2d0	-         PPlayerInterface = 0;
+00a0d3d0	- // Shape: RemoveFromInterface (out of line at 0x00A0D2D0 with this exact body, row 0x00A0D2D0 defines it) is defined `inline` above the
+00a0d3d0	- //   destructor: VC7.1 expands it and binds the virtual Cleanup() to the vtable just stored; no out-of-line copy (a strong same-TU copy
+00a0d3d0	- //   would be a second definer of ?RemoveFromInterface@CAInputProcess@@QAEXXZ beside row 0x00A0D2D0).
+00a0d3d0	+ // Shape: RemoveFromInterface 0x00A0D2D0 stands above the destructor. VC7.1 expands it there and takes Cleanup() from the class table that was just stored.
+00a0d3d0	+ // Unit: the constructor 0x00A0D290 and RemoveFromInterface 0x00A0D2D0 stand in this file too, and the deleting destructor 0x00A0D410 comes with the class table; the
+00a0d3d0	+ //   three rows include it. The constructor
+00a0d3d0	+ //   writes the class table, and only a file that has the destructor's body expands it in the deleting destructor, as Fable.exe does.
+00a0d3d0	- inline void CAInputProcess::RemoveFromInterface()
+00a0d3d0	+ // 0x00A0D290: the class table is stored between the manager pointer and the three words of the list position, whose own constructor clears them.
+00a0d3d0	+ CAInputProcess::CAInputProcess()
+00a0d3d0	+     : PPlayerInterface(0)
+00a0d3d0	+ // 0x00A0D2D0
+00a0d3d0	+ void CAInputProcess::RemoveFromInterface()
+00a0d4a0	- // CInputProcessManager::CInputProcessManager() -- CBase, own vtable, the input-process list (+4) cleared by its inline constructor, the ten queued CProcessedInput records (+0x14) built by an inlined counted loop (each runs the vector constructor iterator over its four CGameEvents), then NoQueuedProcessedInputs (+0x6f4) cleared
+00a0d4a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D4A0, length 76 bytes (+ int3 padding). Vtable 0x0129CA38 (CInputProcessManager).
+00a0d4a0	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, `vector constructor iterator' @ 0x004038C0 (element size 0x28, count 4, CGameEvent::CGameEvent @ 0x004159A0).
+00a0d4a0	- // Layout from Ego_r.pdb: CLinkedList<CAInputProcess> {Head, Tail, NoEntries, FirstScanInfo} +4; CProcessedInput {Player +0, Type +4,
+00a0d4a0	- // CGameEvent[4] +8, NoGameEvents +0xa8, Priority +0xac} = 0xb0 (engine/CProcessedInput.h); NoQueuedProcessedInputs +0x6f4.
+00a0d4a0	- // Shape: as the landed CGameEventPackageSet constructor (0x009F1A80): the list's four zero stores sit after the vtable store (a member
+00a0d4a0	- // object with an inline constructor), the outer array is `dec ebx ; jne` over `add edi,0B0h`, and the count is stored after the loop
+00a0d4a0	- // (a body assignment; an initialiser would be stored first).
+00a0d4a0	- // Leaf: ??0CInputProcessManager
+00a0d4a0	- class CGameEvent { public:
+00a0d4a0	-     long          Type;                             // +0x00
+00a0d4a0	-     signed char   Player;                           // +0x04
+00a0d4a0	-     unsigned char Data[32];                         // +0x05
+00a0d4a0	-     unsigned char EndPos;                           // +0x25
+00a0d4a0	-     bool          Valid;                            // +0x26
+00a0d4a0	-     bool          Replacement;                      // +0x27
+00a0d4a0	-     CGameEvent();                                   // 0x004159A0
+00a0d4a0	- class CProcessedInput { public:                            // 0xb0 bytes
+00a0d4a0	-     long          Player;                           // +0x00
+00a0d4a0	-     long          Type;                             // +0x04 EProcessedEventType
+00a0d4a0	-     CGameEvent    GameEvents[4];                    // +0x08
+00a0d4a0	-     unsigned char NoGameEvents;                     // +0xa8
+00a0d4a0	-     long          Priority;                         // +0xac EGameEventPriority
+00a0d4a0	-     CProcessedInput() { }
+00a0d4a0	- struct CLinkedList_CAInputProcess {                 // 16 bytes
+00a0d4a0	-     void* Head;                                     // +0x00
+00a0d4a0	-     void* Tail;                                     // +0x04
+00a0d4a0	-     long  NoEntries;                                // +0x08
+00a0d4a0	-     void* FirstScanInfo;                            // +0x0c
+00a0d4a0	-     CLinkedList_CAInputProcess() : Head(0), Tail(0), NoEntries(0), FirstScanInfo(0) { }
+00a0d4a0	- class CBaseClassNonCopyable {
+00a0d4a0	-     CBaseClassNonCopyable();                                        // 0x0099A2F0
+00a0d4a0	- class CInputProcessManager : public CBaseClassNonCopyable { public:               // vtable 0x0129CA38
+00a0d4a0	-     CLinkedList_CAInputProcess InputProcessList;    // +0x04
+00a0d4a0	-     CProcessedInput QueuedProcessedInputs[10];      // +0x14
+00a0d4a0	-     long            NoQueuedProcessedInputs;        // +0x6f4
+00a0d4a0	-     CInputProcessManager();
+00a0d4a0	+ // CInputProcessManager::CInputProcessManager() -- an empty list of input processes, ten queued inputs and none of them in use
+00a0d4a0	+ // Leaf: ??0CInputProcessManager@@QAE@XZ
+00a0d4a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D4A0, 76 bytes; class table 0x0129CA38.
+00a0d4a0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a0d4a0	+ // Callees: CBaseClassNonCopyable's constructor 0x0099A2F0, the vector constructor iterator 0x004038C0 with CGameEvent's constructor 0x004159A0 (4 events in each of 10 inputs).
+00a0d4a0	+ // Unit: the destructor 0x00A0D810 and the deleting destructor 0x00A0D950 come from this file too; their rows include it.
+00a0d4a0	+ // Shape: the list's own constructor is inline and clears four words behind the class table store. CProcessedInput's constructor is the compiler's
+00a0d4a0	+ //   (Ego_r.pdb and FableWin.pdb mark it so) and only builds the events. The count is set after the loop, so it is an assignment in the body.
+00a0d4a0	+ // 0x00A0D4A0
+00a0d4a0	-     : CBaseClassNonCopyable(), InputProcessList()
+00a0d4a0	+ // 0x00A0D810
+00a0d4a0	+ CInputProcessManager::~CInputProcessManager()
+00a0d4a0	+     RemoveAllInputProcesses();
+00a0d810	- // CInputProcessManager::~CInputProcessManager() -- this class's vtable (0x0129CA38), every input process removed (0x00A0D530), then the CBase destructor (0x0099A300, a tail jump)
+00a0d810	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D810, length 22 bytes.
+00a0d810	+ // CInputProcessManager::~CInputProcessManager() -- takes every input process out, then the base class
+00a0d810	- // The base label "CBase::CBase" is propagated onto the destructor. Shape: `this` in esi, `jmp` for the base.
+00a0d810	- class CBaseClassNonCopyable { public:   // CBaseClassNonCopyable (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ; was stand-in CBase_0099a300, naming wave 15)
+00a0d810	- class CInputProcessManager : public CBaseClassNonCopyable { public:    // vtable 0x0129CA38
+00a0d810	-     void RemoveAllInputProcesses();                // 0x00A0D530
+00a0d810	-     ~CInputProcessManager();
+00a0d810	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D810, 22 bytes.
+00a0d810	+ // Unit: include-only row (Option S) of 0x00A0D4A0, whose file has the three special functions of the class.
+00a0d810	+ // Callees: RemoveAllInputProcesses 0x00A0D530, CBaseClassNonCopyable's destructor 0x0099A300 (a tail jump).
+00a0d810	- CInputProcessManager::~CInputProcessManager()
+00a0d810	-     RemoveAllInputProcesses();
+00a0d950	- // CInputProcessManager::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the inline user destructor (own vtable store, then RemoveAllInputProcesses()) and the out-of-line ~CBaseClassNonCopyable, then operator delete when bit 0 of the flags is set; returns this
+00a0d950	+ // CInputProcessManager's deleting destructor -- the destructor expanded, then the memory when bit 0 of the flags is set
+00a0d950	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D950, 43 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable
+00a0d950	- //   0x0129CA38 slot 0.
+00a0d950	- // Identity (proven): CInputProcessManager; evidence: vtable 0x0129CA38 slot 0, RTTI .?AVCInputProcessManager@@ : CBaseClassNonCopyable : CBaseClass; 0x00A0D530 is the landed CInputProcessManager::RemoveAllInputProcesses; 0x0099A300 is ~CBaseClassNonCopyable (the destructor CTCBase's 0x00686830 also chains to; it leaves the CBaseClass vtable, the non-copyable vtable store being dead); FableWin.pdb names ??1CInputProcessManager@@UAE@XZ.
+00a0d950	- // Label: the manifest's "`vector_deleting_destructor'" is propagated across family H025 (seven bodies with the same shape: vtable store, one call,
+00a0d950	- //   the base destructor, the flag test; retail has no identical-code folding, so each address is one class).
+00a0d950	- // Callees: CInputProcessManager::RemoveAllInputProcesses() 0x00A0D530, CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+00a0d950	- // Shape: VC7.1 resets the vptr in a user-written destructor, so the store is the class's own vtable; the destructor body is
+00a0d950	- //   one call (`this` is already in ecx), the base destructor follows. The deleting destructor is emitted with the vtable, in
+00a0d950	- //   a TU that constructs the class: MakeOne is that construction, nothing more.
+00a0d950	- class CBaseClassNonCopyable {                           // RTTI: CBaseClassNonCopyable : CBaseClass
+00a0d950	-     CBaseClassNonCopyable();
+00a0d950	- class CInputProcessManager : public CBaseClassNonCopyable {
+00a0d950	-     CInputProcessManager() { }
+00a0d950	-     virtual ~CInputProcessManager() { RemoveAllInputProcesses(); }
+00a0d950	-     void RemoveAllInputProcesses();                     // 0x00A0D530
+00a0d950	- void* MakeOne_00a0d950()
+00a0d950	-     return new CInputProcessManager;
+00a0d950	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D950, 43 bytes.
+00a0d950	+ // Unit: include-only row (Option S) of 0x00A0D4A0, whose file has the constructor and the destructor: the compiler makes this function with the class table 0x0129CA38.
+00a0d950	+ // Callees: RemoveAllInputProcesses 0x00A0D530, CBaseClassNonCopyable's destructor 0x0099A300, operator delete 0x00BFE9BC.
+00a5fda0	- // _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+00a5fda0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5FDA0, oracle length 115 bytes.
+00a5fda0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00a5fda0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00a5fda0	- //
+00a5fda0	- // Retail bytes:  push ecx ; push ebx ; mov ebx,ecx ; sub edx,ebx ; sar edx,3 ; test edx,edx ; jle Z ; push ebp ; push esi ; mov esi,[dest] ; push edi ; mov [esp+10h],edx ; L: mov edi,[ebx+4] ; mov eax,[esi+4] ; cmp eax,edi ; mov ebp,[ebx] ; je N ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: test edi,edi ; mov [esi],ebp ; mov [esi+4],edi ; je N ; inc dword ptr [edi] ; N: mov eax,[esp+10h] ; add ebx,8 ; add esi,8 ; dec eax ; mov [esp+10h],eax ; jne L ; mov eax,esi ; ... ret 0Ch ; Z: mov eax,[dest] ; ... ret 0Ch
+00a5fda0	- // Retail std::copy back end for CCountedPointer elements (`__fastcall`: first in ecx, last in edx,
+00a5fda0	- // dest and two empty tag arguments on the stack, `ret 0Ch`): the signed element count is kept in
+00a5fda0	- // a stack local and counted down; each assignment is the inlined CCountedPointer::operator= --
+00a5fda0	- // when the count blocks differ, release the destination's block (destroy function @ slot +4
+00a5fda0	- // with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
+00a5fda0	- // object and block, and bump its counter. Returns the advanced destination (the untouched dest
+00a5fda0	- // for an empty range). One of 12 bodies of this shape.
+00a5fda0	- struct SCountBlock {
+00a5fda0	-     long m_references;                     // +0
+00a5fda0	-     void (__fastcall* m_pfnDestroy)(void*);// +4
+00a5fda0	-     void* m_pObject;                       // +8
+00a5fda0	+ // std::__copy for CCountedPointer<CJoystick> -- assigns the pointers of a range one by one and returns the end of the copy
+00a5fda0	+ // Leaf: ??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a5fda0	+ // Flags: /O2 /Oy /W3 /Gr
+00a5fda0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A5FDA0, 115 bytes.
+00a5fda0	+ // Unit: include-only row (Option S) of 0x00A5FFD0, which calls it to empty the list of joysticks.
+00a5fda0	+ // Name: STLport 4.6 (_algobase.h) and VC7.1's spelling of it for this element, as in the landed rows of the other elements (0x00A2B340, 0x00A95C00). The PDB builds use
+00a5fda0	+ //   another STL and do not have it.
+00a5fda0	+ // Callee: operator delete 0x00BFE9BC.
+00a5fda0	- struct CCountedPointer {
+00a5fda0	-     void* m_pObject;                       // +0
+00a5fda0	-     SCountBlock* m_pCount;                 // +4
+00a5fda0	-     CCountedPointer& operator=(const CCountedPointer& other)
+00a5fda0	-         SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
+00a5fda0	-         void* object = other.m_pObject;
+00a5fda0	-         if (m_pCount != count) {
+00a5fda0	-             if (m_pCount) {
+00a5fda0	-                 --m_pCount->m_references;
+00a5fda0	-                 if (m_pCount->m_references == 0) {
+00a5fda0	-                     m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+00a5fda0	-                     delete m_pCount;
+00a5fda0	-             m_pObject = object;
+00a5fda0	-             m_pCount = count;
+00a5fda0	-             if (count)
+00a5fda0	-                 ++count->m_references;
+00a5fda0	-         return *this;
+00a5fda0	- struct SIteratorTag { SIteratorTag() { } };
+00a5fda0	- CCountedPointer* __fastcall Move_CountedPointer_00a5fda0(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
+00a5fda0	-     for (long count = last - first; 0 < count; --count, ++first, ++dest)
+00a5fda0	-         *dest = *first;
+00a5fda0	-     return dest;
+00a5ffd0	- // CInputManagerDX::~CInputManagerDX() -- DirectInput input manager teardown: delete the mouse and keyboard, empty the joystick vector, release the DirectInput object, then the CInputManager base destructor
+00a5ffd0	- // Leaf: ??1CInputManagerDX
+00a5ffd0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5FFD0, length 119 bytes. Vtable 0x0129D620 (CInputManagerDX).
+00a5ffd0	- // Callees: the mouse / keyboard virtual deleting destructors (slot 0, flag 1), the CCountedPointer<CJoystick> range
+00a5ffd0	- // `_Move` @ 0x00A5FDA0 and `_Destroy` @ 0x009F6750 (both landed, `__fastcall` with empty tag arguments), the DirectInput
+00a5ffd0	- // object's IUnknown::Release (slot 2, `__stdcall`), CInputManager::~CInputManager @ 0x009F5C80.
+00a5ffd0	- // Layout: retail CInputManager (0x80 bytes): PMouse +0x24, PKeyboard +0x28, PJoysticks +0x2c; CInputManagerDX's
+00a5ffd0	- // DirectInput interface at +0x80.
+00a5ffd0	- // Shape: the scoped_ptr resets clear the member before the null test; the joystick `clear()` is the VC7.1
+00a5ffd0	- // `erase(begin(), end())` without its empty-range test, written as an inline member of the vector (in the body the
+00a5ffd0	- // last-pointer store sinks below the DirectInput load) -- as the landed CLipSyncDataBank::Close 0x00A42DA0: last then
+00a5ffd0	- // first read into locals, both empty tags homed in the high byte of the `push ecx` frame word).
+00a5ffd0	- struct SMoveTag { SMoveTag() { } };
+00a5ffd0	- struct SAllocatorTag { SAllocatorTag() { } };
+00a5ffd0	- struct CJoystickPointer {                          // CCountedPointer<CJoystick>: {object, count block}
+00a5ffd0	-     void*        m_pObject;
+00a5ffd0	-     SCountBlock* m_pCount;
+00a5ffd0	- CJoystickPointer* __fastcall Move_00a5fda0(CJoystickPointer* first, CJoystickPointer* last, CJoystickPointer* dest, const SMoveTag& tag, bool overlap);   // 0x00A5FDA0
+00a5ffd0	- void __fastcall Destroy_009f6750(CJoystickPointer* first, CJoystickPointer* last, const SAllocatorTag& allocator);   // 0x009F6750
+00a5ffd0	- class CMouse { public: virtual ~CMouse(); };
+00a5ffd0	- class CKeyboard { public: virtual ~CKeyboard(); };
+00a5ffd0	- struct CJoystickVector {                           // VC7.1 Dinkumware vector: first / last / end
+00a5ffd0	-     CJoystickPointer* m_first;
+00a5ffd0	-     CJoystickPointer* m_last;
+00a5ffd0	-     CJoystickPointer* m_end;
+00a5ffd0	-     void clear()                                   // erase(begin(), end()) without the empty-range test
+00a5ffd0	-         CJoystickPointer* last = m_last;
+00a5ffd0	-         CJoystickPointer* first = m_first;
+00a5ffd0	-         CJoystickPointer* kept = Move_00a5fda0(last, last, first, SMoveTag(), false);
+00a5ffd0	-         Destroy_009f6750(kept, m_last, SAllocatorTag());
+00a5ffd0	-         m_last = kept;
+00a5ffd0	- template <class T> struct scoped_ptr {
+00a5ffd0	-     T* m_p;
+00a5ffd0	-     void reset()
+00a5ffd0	-         T* old = m_p;
+00a5ffd0	-         m_p = 0;
+00a5ffd0	-         if (old)
+00a5ffd0	-             delete old;
+00a5ffd0	- struct IDirectInput8 {
+00a5ffd0	- class CInputManager {
+00a5ffd0	-     unsigned char           _pad04[0x20];          // +0x04 ProcessedEvents, EventStore, counters
+00a5ffd0	-     scoped_ptr<CMouse>      PMouse;                // +0x24
+00a5ffd0	-     scoped_ptr<CKeyboard>   PKeyboard;             // +0x28
+00a5ffd0	-     CJoystickVector         PJoysticks;            // +0x2c vector<CCountedPointer<CJoystick> >
+00a5ffd0	-     unsigned char           _pad38[0x48];
+00a5ffd0	- class CInputManagerDX : public CInputManager {
+00a5ffd0	-     IDirectInput8*          m_pDirectInput;        // +0x80
+00a5ffd0	+ // CInputManagerDX::~CInputManagerDX() -- ends the mouse, the keyboard and the joysticks, then lets DirectInput go
+00a5ffd0	+ // Leaf: ??1CInputManagerDX@@UAE@XZ
+00a5ffd0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A5FFD0, 119 bytes; class table 0x0129D620.
+00a5ffd0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a5ffd0	+ // Flags: /Gr
+00a5ffd0	+ // Callees: slot 0 of the mouse and of the keyboard, STLport's __copy 0x00A5FDA0 and __destroy_aux 0x009F6750 for CCountedPointer<CJoystick>, slot 2 (Release) of the
+00a5ffd0	+ //   DirectInput object, CInputManager's destructor 0x009F5C80.
+00a5ffd0	+ // Shape: scoped_ptr::reset clears the member before it tests the old pointer; vector::clear is erase(begin(), end()).
+00a5ffd0	+ // Flag: Fable.exe passes the two pointers of __destroy_aux in ecx and edx and the tag on the stack, and its code at 0x009F6750 reads them there. STLport declares no
+00a5ffd0	+ //   calling convention for this function, so the file was compiled with /Gr.
+00a5ffd0	-     if (m_pDirectInput)
+00a5ffd0	-         m_pDirectInput->Release();
+00a5ffd0	+     if (DInput)
+00a5ffd0	+         DInput->Release();
+00a66f20	- // CMouse::CMouse(CInputManager& inputManager, bool) -- build the CBaseClassNonCopyable base, default-construct the 256-entry CInputEvent store, create the empty maintained-event list, zero both counters and remember the input manager (the bool is unused in the retail body)
+00a66f20	+ // CMouse::CMouse(CInputManager&, bool) -- 256 empty input events, no maintained events, and the manager it belongs to
+00a66f20	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66F20, 96 bytes, `ret 8`, vtable 0x0129DBC4 (RTTI CMouse).
+00a66f20	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CInputEvent::CInputEvent @ 0x00A04410 (256 x 0x34,
+00a66f20	- //   an inline counted loop: CInputEvent has no destructor), malloc @ 0x00BFEA0E (0x40-byte STLport list sentinel).
+00a66f20	- // Label: the manifest's `NHeroInformationScreens_Mouse_Constructor` is a guess; FableWin.pdb names
+00a66f20	- //   `??0CMouse@@QAE@AAVCInputManager@@_N@Z`.
+00a66f20	- // Layout (Ego_r.pdb, list shrunk to the 4-byte STLport list): EventStore +0x4, NoStoredEvents +0x3404,
+00a66f20	- //   NoEventScansRunning +0x3408, MaintainedEventsList +0x340C, InputManager +0x3410 (the PDB's +0x3418 is the 12-byte list).
+00a66f20	- // Shape: the two counters and the manager pointer are body assignments (NoEventScansRunning first), after the member list's inline
+00a66f20	- //   _List_base ctor (zero store, malloc, self-link, publish).
+00a66f20	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00a66f20	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00a66f20	- extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+00a66f20	- class CBaseClassNonCopyable {
+00a66f20	-     protected: CBaseClassNonCopyable(); public:                            // 0x0099A2F0
+00a66f20	- class CInputEvent {                                     // 0x34 bytes
+00a66f20	-     unsigned char Data[0x34];
+00a66f20	-     CInputEvent();                                      // 0x00A04410
+00a66f20	- class CMaintainedEvent {                                // 0x38 bytes (list node 0x40)
+00a66f20	-     unsigned char Data[0x38];
+00a66f20	- template <class _Tp> class allocator {
+00a66f20	-     allocator() {}
+00a66f20	-     allocator(const allocator<_Tp>&) {}
+00a66f20	-     _Tp* allocate(unsigned int n) { return n != 0 ? (_Tp*)malloc(n * sizeof(_Tp)) : 0; }
+00a66f20	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00a66f20	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00a66f20	-     _Value _M_data;
+00a66f20	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+00a66f20	- struct _List_node_base {
+00a66f20	-     _List_node_base* _M_next;           // +0x00
+00a66f20	-     _List_node_base* _M_prev;           // +0x04
+00a66f20	- template <class _Tp> struct _List_node : _List_node_base {
+00a66f20	-     _Tp _M_data;                        // +0x08
+00a66f20	- template <class _Tp, class _Alloc>
+00a66f20	- class _List_base {
+00a66f20	-     typedef _List_node<_Tp> _Node;
+00a66f20	-     typedef _Alloc allocator_type;
+00a66f20	-     typedef allocator<_Node> _Node_allocator_type;
+00a66f20	-     _List_base(const allocator_type&) : _M_node(_Node_allocator_type(), (_Node*)0)
+00a66f20	-         _Node* __n = _M_node.allocate(1);
+00a66f20	-         __n->_M_next = __n;
+00a66f20	-         __n->_M_prev = __n;
+00a66f20	-         _M_node._M_data = __n;
+00a66f20	-     _STLP_alloc_proxy<_Node*, _Node, _Node_allocator_type> _M_node;   // +0x00 the sentinel
+00a66f20	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00a66f20	- class list : public _List_base<_Tp, _Alloc> {
+00a66f20	-     typedef _Alloc allocator_type;
+00a66f20	-     explicit list(const allocator_type& __a = allocator_type()) : _List_base<_Tp, _Alloc>(__a) {}
+00a66f20	- class CMouse : public CBaseClassNonCopyable {
+00a66f20	-     CInputEvent                     EventStore[256];        // +0x0004
+00a66f20	-     long                            NoStoredEvents;         // +0x3404
+00a66f20	-     long                            NoEventScansRunning;    // +0x3408
+00a66f20	-     std::list<CMaintainedEvent>    MaintainedEventsList;   // +0x340c
+00a66f20	-     CInputManager*                  InputManager;           // +0x3410
+00a66f20	-     CMouse(CInputManager& inputManager, bool);
+00a66f20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A66F20, 96 bytes; class table 0x0129DBC4.
+00a66f20	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a66f20	+ // Callees: CBaseClassNonCopyable's constructor 0x0099A2F0, CInputEvent's constructor 0x00A04410 (256 times), malloc 0x00BFEA0E for the empty node of the list.
+00a66f20	+ // Unit: the deleting destructor 0x00A673B0 comes with the class table; its row includes this file.
+00a66f20	+ // Shape: the two counters and the manager are set in the body, NoEventScansRunning first.
+00a673a0	- void __stdcall CMouse_SetHasInputFocus(int arg0) {}
+00a673a0	+ // CMouse::SetHasInputFocus(bool) -- does nothing; CMouseDX has its own
+00a673a0	+ // Leaf: ?SetHasInputFocus@CMouse@@UAEX_N@Z
+00a673a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A673A0, 3 bytes; slot 14 of CMouse's class table 0x0129DBC4.
+00a673a0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a673a0	+ void CMouse::SetHasInputFocus(bool)
+CAInputProcess.h	(header) see README
+CConsoleCommandBase.h	(header) see README
+CConsoleVariable.h	(header) see README
+CGenericVar.h	(header) see README
+CLinkedList.h	(header) see README

@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??_7CConsoleCommandBase_Retail@@6B@	0122e638	00414f30	respell_batch C_INPUTCON_1: every binder of this spelling is respelt (00414f30)
+delete	?Destroy_009f6750@@YIXPAUCJoystickPointer@@0ABUSAllocatorTag@@@Z	009f6750	00a5ffd0	respell_batch C_INPUTCON_1: every binder of this spelling is respelt (00a5ffd0)
+delete	?Move_00a5fda0@@YIPAUCJoystickPointer@@PAU1@00ABUSMoveTag@@_N@Z	00a5fda0	00a5ffd0	respell_batch C_INPUTCON_1: every binder of this spelling is respelt (00a5ffd0)
+add	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a5fda0	00a5fda0	respell_batch C_INPUTCON_1: the PDB spelling, bound by 00a5fda0
+add	?SetHasInputFocus@CMouse@@UAEX_N@Z	00a673a0	00a673a0	respell_batch C_INPUTCON_1: the PDB spelling, bound by 00a673a0
