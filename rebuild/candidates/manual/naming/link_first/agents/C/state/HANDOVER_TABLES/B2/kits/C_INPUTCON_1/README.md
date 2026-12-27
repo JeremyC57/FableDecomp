@@ -1,6 +1,6 @@
 # C_INPUTCON_1: input and console classes with their whole class tables (8 tables)
 
-Account C kit (second builder machine): input and console from the list of wrong class tables. 17 rows, 5 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at 44c94007f6, gated at GATEDSHA.
+Account C kit (second builder machine): input and console from the list of wrong class tables. 17 rows, 5 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at 44c94007f6, gated at 301c18398e.
 
 **On top: what needs reading**
 

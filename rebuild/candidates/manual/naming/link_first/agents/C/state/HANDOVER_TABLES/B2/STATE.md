@@ -69,7 +69,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
 | C_ANIMPHYS_1 | D2 | KIT_C_ANIMPHYS_1_GATES_PASS at 44c94007f6, sha df87618438, in `kits/C_ANIMPHYS_1`; C stores it, A lands it |
-| C_INPUTCON_1 | D2 | 17 rows; second build at 44c94007f6, stage sha fd3b66be16, read; in `in/` for C's reading |
+| C_INPUTCON_1 | D2 | KIT_C_INPUTCON_1_GATES_PASS at 301c18398e, sha fd3b66be16, in `kits/C_INPUTCON_1`; C stores it, A lands it |
 | C_FILEFONT_1 | D2 | 13 rows; MAY line 009a4140 is in (4e41016744); queued behind those two. 00a0a920: thin row of 00a0afe0 |
 | C_CWADFILE_1 | D2 | 22 rows, taken over from CB2; trial equal, tests pass; queued behind C_FILEFONT_1 |
 | C_GRAPHBANK_1 C_NAVSOUND_1 | D2 | planned; 00a2d650, 00a01800, 009febc0 are ours |
