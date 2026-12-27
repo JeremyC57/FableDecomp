@@ -6108,3 +6108,5 @@ date	account	item	kind	status	note
 2026-12-27	C	00715710,007158f0,00778d60,00779d20,0080c250,0082d920,00833800,rebuild/include/engine/CTCDExperienceOrb.h,rebuild/include/engine/CTCDExplosion.h,rebuild/include/engine/CTCDNavigationSeed.h,rebuild/include/engine/CThingBuilding.h	naming	done	C_ACTPTR_2 landed e00b1fffdf
 2026-12-27	C	00717450	naming	claimed	calls CTCEmoteIcon::SetEmoteText with a long: takes the PDB name after C_OPENTAB_3 (CB1)
 2026-12-27	C	00864580	naming	claimed	calls CTCEmoteIcon::SetEmoteText with a local enum: takes the PDB name after C_OPENTAB_3 (CB1)
+2026-12-27	C	00845350,008455c0,008c4cb0,0094d020,00956ce0,00977820,rebuild/include/engine/CTCTavernGameMaster.h	naming	done	C_ACTPTR_3 landed
+2026-12-27	C	00d33280,00d9e930,00d9feb0,00d9fed0,00e7ef70,00e7f1f0,00e7f210	naming	done	C_SCRIPTREST_1 landed
