@@ -1,13 +1,7 @@
-#pragma optimize("s", on)
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-void* __fastcall CMeleeCombatKnockdownEffects_ScalarDeletingDestructor(void* effects, int, unsigned int flags)
-{
-    ((CParentDefClassBase*)(effects))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-        operator delete(effects);
-    return effects;
-}
+// CMeleeCombatKnockdownEffects::`scalar deleting destructor'(unsigned int): slot 0 of the class table 0x01234DC4
+// Leaf: ??_GCMeleeCombatKnockdownEffects@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00458D23, 28 bytes, thiscall, `ret 4`, returns this.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// The compiler writes this function itself: it is a copy in the object of 0x00458C87, equal to Fable.exe here in bytes and calls.
+//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+#include "../src/compiled/00/45/CMeleeCombatKnockdownEffects_CMeleeCombatKnockdownEffects_00458c87.cpp"

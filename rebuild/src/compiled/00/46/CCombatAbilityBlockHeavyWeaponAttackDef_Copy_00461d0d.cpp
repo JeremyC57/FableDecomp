@@ -1,18 +1,25 @@
-
-struct CMember { void Copy_00461bb7(const CMember* src); };
+// CCombatAbilityBlockHeavyWeaponAttackDef::Copy(const CDefClassBase*) -- the implicit copy assignment of the whole def
+// Leaf: ?Copy@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00461D0D.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
-// def vtable 0x01232F3C: slot 0 0x00454A64 (implicit inline dtor); real overrides from the def vtable scan
-class CCombatAbilityBlockHeavyWeaponAttackDef : public CDefClassBase { public:
-    unsigned char _pad[0x48];
-    virtual void Transfer(CPersistContext& context);         // slot 18 0x00465C54
-    virtual void Copy(const CDefClassBase* other);           // slot 19 0x00461D0D
-    virtual unsigned long GetSizeofClass();                  // slot 20 0x00453EB4
-};
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_COMPGEN_DTOR
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_CTOR
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKHEAVYWEAPONATTACKDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKHEAVYWEAPONATTACKDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN
+#include "engine/CDefString.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)   // this module is compiled for size
+#include "engine/CCombatAbilityBlockHeavyWeaponAttackDef.h"
 
-void __fastcall CCombatAbilityBlockHeavyWeaponAttackDef_Copy(CCombatAbilityBlockHeavyWeaponAttackDef* self, void* edx, const CCombatAbilityBlockHeavyWeaponAttackDef* src)
+#pragma optimize("", on)   // the member function itself is compiled for speed: both base assignments stand in line
+void CCombatAbilityBlockHeavyWeaponAttackDef::Copy(const CDefClassBase* other)
 {
-    ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)src);
-    CMember* m = (CMember*)((unsigned char*)self + 0x28);
-    m->Copy_00461bb7((const CMember*)((const unsigned char*)src + 0x28));
+    *this = static_cast<const CCombatAbilityBlockHeavyWeaponAttackDef&>(*other);
 }

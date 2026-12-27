@@ -57,12 +57,16 @@ public:
  float ProjectileWeaponAnalogueZoomControlWeight;
  CHeroAbilityStatPackage HeavyWeapons;
  virtual void Transfer(CPersistContext & p0);
+#ifndef FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_CTOR   // opt-in (row 0x00458AA7): both PDBs mark the default and the copy constructor compiler-generated
  CHeroCombatDef(const CHeroCombatDef & p0);
  CHeroCombatDef();
+#endif
 #ifndef FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_DTOR   // opt-in: both PDBs mark the destructor compiler-generated (0x00458B9D stores no class table)
  virtual ~CHeroCombatDef();
 #endif
+#ifndef FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_ASSIGN   // opt-in (row 0x00461F7C): both PDBs mark the assignment compiler-generated
  CHeroCombatDef & operator=(const CHeroCombatDef & p0);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(65, sizeof(CHeroCombatDef)==328);
 #else

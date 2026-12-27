@@ -1,0 +1,9 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	2162f8864e96e9e9dd80c11ae07123ba980e448c	2162f8864e96e9e9dd80c11ae07123ba980e448c	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CCombatAbilityBlockingData@@UAE@XZ
+  reloc	+d	type 6	??_7CDefPointeeBase@@6B@
+  reloc	+15	type 20	??1CResource@@UAE@XZ
+IDENTICAL

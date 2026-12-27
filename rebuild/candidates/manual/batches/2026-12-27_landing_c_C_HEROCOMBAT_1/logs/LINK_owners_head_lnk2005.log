@@ -1,0 +1,1 @@
+00458b81.obj : error LNK2005: "public: __thiscall CHeroCombatDef::CHeroCombatDef(void)" (??0CHeroCombatDef@@QAE@XZ) already defined in 00458aa7.obj

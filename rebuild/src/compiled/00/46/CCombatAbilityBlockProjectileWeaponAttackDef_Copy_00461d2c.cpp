@@ -1,30 +1,25 @@
-// Byte-exact reconstruction of CCombatAbilityBlockProjectileWeaponAttackDef::Copy @ 0x00461d2c
-// Native __fastcall throughout (real member functions), so no edx is ever set.
-//   push esi; push edi; mov edi,[esp+0xc]; push edi; mov esi,ecx;
-//   call BaseDef::Copy (this=self, src pushed)
-//   add edi,0x28; push edi; lea ecx,[esi+0x28]; call Member28::Copy
-//   pop edi; pop esi; ret 4
+// CCombatAbilityBlockProjectileWeaponAttackDef::Copy(const CDefClassBase*) -- the implicit copy assignment of the whole def
+// Leaf: ?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00461D2C.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_COMPGEN_DTOR
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_CTOR
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKPROJECTILEWEAPONATTACKDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKPROJECTILEWEAPONATTACKDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN
+#include "engine/CDefString.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)   // this module is compiled for size
+#include "engine/CCombatAbilityBlockProjectileWeaponAttackDef.h"
 
-
-// Member subobject type living at self+0x28.  Copy @ 0x461bb7.
-struct Member28 {
-    void Copy(const Member28* src);   // extern (masked rel32)
-};
-
-// Base def of the combat-ability def.  Copy @ 0x431f10 (takes CDefClassBase const*).
-class CDefClassBase { public:
-    CDefClassBase& operator=(const CDefClassBase& other);   // extern (masked rel32)
-};
-
-class CCombatAbilityBlockProjectileWeaponAttackDef { public:
-    CDefClassBase  base;                                 // +0x00 .. +0x28
-    char     _pad[0x28 - sizeof(CDefClassBase)];
-    Member28 sub28;                                // +0x28
-    void Copy(const CDefClassBase* src);
-};
-
-void CCombatAbilityBlockProjectileWeaponAttackDef::Copy(const CDefClassBase* src)
+#pragma optimize("", on)   // the member function itself is compiled for speed: both base assignments stand in line
+void CCombatAbilityBlockProjectileWeaponAttackDef::Copy(const CDefClassBase* other)
 {
-    base.operator=(*(const CDefClassBase*)(src));
-    sub28.Copy((const Member28*)((const char*)src + 0x28));
+    *this = static_cast<const CCombatAbilityBlockProjectileWeaponAttackDef&>(*other);
 }

@@ -1,42 +1,18 @@
-// Leaf: ??4CCombatAbilityBlockingData_Retail@@QAEAAU0@ABU0@@Z
-// CCombatAbilityBlockingData::operator=(const CCombatAbilityBlockingData&) -- memberwise assignment: CCombatAbilityData::operator= out of line, block angle, two flags, the weapon-class set assigned out of line, the weapon class
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00461BB7, length 55 bytes.
-// Callees: CCombatAbilityData::operator= @ 0x00453F18 (five dword copies), std::set<EWeaponClass>::
-// operator= @ 0x00461BF0 (landed as CRetailTree00461c63_operator_00461bf0: clear + clone).
-// Retail layout (engine header +4 from +0x30 on, because the PDB set is 16 bytes): base
-// CCombatAbilityData 0x18, BlockAngle +0x18, BlockCanBeBroken +0x1c, ForceRecoilWhenBlocking +0x1d,
-// ValidBlockWeaponTypes (12-byte set) +0x20, WeaponClass +0x2c; size 0x30 -- hence `_Retail`. The
-// float is copied with a plain dword move; the operator is spelled out memberwise so the symbol is
-// emitted out of line and returns *this. The un-interleaved byte copies through `al` and the
-// `pop edi` after the last store are the size optimiser's schedule (`#pragma optimize("s", on)`),
-// as in the landed set operator= of the same TU.
-#pragma optimize("s", on)
-// NF70 (round 7, land1117fu): the stand-in tree struct(s) CRetailSet_EWeaponClass are now the STLport std::set<EWeaponClass> from stlport/fable_map.h; the implicit map/set operator= is inline and calls the instance's out-of-line _Rb_tree::operator=.
-#include "stlport/fable_map.h"
-#include "engine/EWeaponClass.h"
-// The base comes from engine/CCombatAbilityData.h (kit C_DEFTAB_3F); its operator= is the compiler's own, home 0x00453F18.
+// CCombatAbilityBlockingData::operator=(const CCombatAbilityBlockingData&) -- the memberwise assignment: the base, the block angle, two flags, the set of weapon classes and the weapon class
+// Leaf: ??4CCombatAbilityBlockingData@@QAEAAV0@ABV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00461BB7, 57 bytes, thiscall, `ret 4`, returns this.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_CCOMBATABILITYDATA
-#include "fable_string.h"
-#include "engine/CCombatAbilityData.h"
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_COMPGEN_DTOR
+#include "engine/CDefString.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)   // this module is compiled for size
+#include "engine/CCombatAbilityBlockingData.h"
 
-struct CCombatAbilityBlockingData_Retail : CCombatAbilityData {
-    float BlockAngle;                                       // +0x18
-    bool  BlockCanBeBroken;                                 // +0x1c
-    bool  ForceRecoilWhenBlocking;                          // +0x1d
-    std::set<EWeaponClass> ValidBlockWeaponTypes;          // +0x20
-    long  WeaponClass;                                      // +0x2c EWeaponClass
-    CCombatAbilityBlockingData_Retail& operator=(const CCombatAbilityBlockingData_Retail& other);
-};
-
-CCombatAbilityBlockingData_Retail& CCombatAbilityBlockingData_Retail::operator=(const CCombatAbilityBlockingData_Retail& other)
-{
-    CCombatAbilityData::operator=(other);
-    BlockAngle = other.BlockAngle;
-    BlockCanBeBroken = other.BlockCanBeBroken;
-    ForceRecoilWhenBlocking = other.ForceRecoilWhenBlocking;
-    ValidBlockWeaponTypes = other.ValidBlockWeaponTypes;
-    WeaponClass = other.WeaponClass;
-    return *this;
+namespace {
+void AssignOne(CCombatAbilityBlockingData& to, const CCombatAbilityBlockingData& from) { to = from; }
 }

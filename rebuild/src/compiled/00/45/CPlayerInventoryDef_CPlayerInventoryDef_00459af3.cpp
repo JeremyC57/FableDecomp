@@ -1,70 +1,42 @@
-// CPlayerInventoryDef::CPlayerInventoryDef() -- default constructor: def base, own vtable, three vector<long>(6, 0) slot tables, the vector<bool>(6, false) IsUsable table, InitialSelectedSlot = 0
-// Grade: RELOCATION_MATCH (near-miss retry agent901) -- same-TU noinline stand-in for the vector<bool>(n, value, allocator) ctor 0x00451583 (allocator parameter unnamed, value read) homes the 4th allocator temporary on the live false byte
+// CPlayerInventoryDef::CPlayerInventoryDef() -- the base, three slot tables of six zeros, six flags of false and the first selected slot 0
 // Leaf: ??0CPlayerInventoryDef@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00459AF3, length 96 bytes, plain `ret` (returns this).
-// Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370, vector<long>::vector<int>(int, int, const allocator&)
-// @ 0x00453659 (STLport's iterator-range template ctor; with two ints it dispatches to the fill path), vector<bool>::vector
-// (unsigned int, const bool&, const allocator&) @ 0x00451583 (this chunk).
-// Label: the catalog "CParentDefClassBase_ConstructorWithVectors" is behavioural. The body is reached from the factory's
-// `jmp` at 0x00462F8B and stores vtable 0x01235274 = CPlayerInventoryDef (rtti-vtables.tsv). PDB CPlayerInventoryDef: Slot,
-// MaxInSlot, InitialAmount (vector<long>), IsUsable (vector<bool>), InitialSelectedSlot; retail puts them at
-// +0x3C/+0x48/+0x54/+0x60/+0x6C (0x3C-byte def base, 12-byte STLport vectors), the layout of the landed 0x00462E2D operator=.
-// The PDB header (engine/CParentDefClassBase.h) describes the Ego layout, so the retail base is modelled locally.
-// Shape: frame pointer with one frame byte = size TU with /Oy off (#pragma optimize("y", off) + ("s", on)). The default
-// allocator temporaries (a user-declared empty ctor, so no zero store) and the `false` temporary share the one frame byte;
-// `Slot(6, 0)` binds STLport's template range ctor (two ints), `IsUsable(6, false)` the (n, value) ctor.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00459AF3, 96 bytes, thiscall, plain `ret`, returns this.
+// Name: Ego_r.pdb and FableWin.pdb. The class table 0x01235274 (RTTI .?AVCPlayerInventoryDef@@) that it stores proves the class.
+// Callees: CParentDefClassBase() 0x00430370; vector<long>(int, int) 0x00453659, STLport's constructor from a range, which two int arguments select (three times);
+//   vector<bool>(size, value) 0x00451583.
+// Shape: the four empty allocators and the `false` share one byte of the frame. VC7.1 does this when it sees that 0x00451583 does not use its allocator, so the
+//   body of that constructor stands below; the copy in this object is equal to 0x00451583.
+// Model: the shared engine/CPlayerInventoryDef.h; the class table has the 25 slots of Fable.exe.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_FILL_OUTOFLINE
+#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26
+#include "engine/CDefString.h"
+#include "engine/CParentDefClassBase.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)   // this module is compiled for size
+#include "engine/CPlayerInventoryDef.h"
 
-extern "C" void* __cdecl malloc(unsigned int);
-
+// 0x00451583, called for the last vector. VC7.1 has to see the body: only then the temporary allocator and the temporary `false` share one byte of the stack, as in
+// Fable.exe. The body is STLport's. Not inline, as the landed file had it: other files hold differing copies of this function, and an inline one here would stand in for them.
+#pragma optimize("y", off)   // this function keeps its frame pointer
 namespace std {
-template <class T> class allocator {             // STLport 4.6: a class (V?$allocator; naming wave 17)
-public:
-    allocator() { }
-};
-
-template <class T, class A = allocator<T> > class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector(unsigned int n, const T& value, const A& a = A());                       // 0x00451583 (vector<bool>)
-    template <class InputIter> vector(InputIter first, InputIter last, const A& a = A());   // 0x00453659 (vector<long>, int)
-};
-
-// Same-TU stand-in for the out-of-line vector<bool>(n, value, allocator) @ 0x00451583 (explicit specialisation, so it is
-// compiled before the caller): it reads `value` and never touches the empty allocator, which lets VC7.1 home the
-// allocator temporary on the live `false` temporary's byte, as retail does.
-#pragma auto_inline(off)
-template <> __declspec(noinline) vector<bool, allocator<bool> >::vector(unsigned int n, const bool& value, const allocator<bool>&)
+template<>
+#ifdef FABLE_PLAYER_INVENTORY_UNIT_INLINE_FILL   // for 0x00459B57, which includes this file: its object may not hold a second strong definition
+inline __declspec(noinline)
+#endif
+vector<bool>::vector(size_type n, const bool& value, const allocator<bool>& a)
+    : _Vector_base<bool, allocator<bool> >(n, a)
 {
-    _M_start = (bool*)malloc(n);
-    _M_end_of_storage = _M_start + n;
-    for (unsigned int i = 0; i < n; ++i)
-        _M_start[i] = value;
-    _M_finish = _M_end_of_storage;
+    bool* first = this->_M_start;
+    for (; n > 0; --n, ++first)      // uninitialized_fill_n(this->_M_start, n, value), written out: Fable.exe has it expanded here
+        *first = value;
+    this->_M_finish = first;
 }
-#pragma auto_inline(on)
 }
-
-class CParentDefClassBase {                        // 0x3C bytes in retail
-public:
-    virtual void v000();
-    unsigned long _body[0x0E];
-    CParentDefClassBase();                         // 0x00430370
-};
-
-class CPlayerInventoryDef : public CParentDefClassBase {   // vtable 0x01235274
-public:
-    virtual void v000();
-    std::vector<long> Slot;                        // +0x3C
-    std::vector<long> MaxInSlot;                   // +0x48
-    std::vector<long> InitialAmount;               // +0x54
-    std::vector<bool> IsUsable;                    // +0x60
-    long              InitialSelectedSlot;         // +0x6C
-    CPlayerInventoryDef();
-};
+#pragma optimize("y", on)
 
 CPlayerInventoryDef::CPlayerInventoryDef()
     : Slot(6, 0), MaxInSlot(6, 0), InitialAmount(6, 0), IsUsable(6, false), InitialSelectedSlot(0)

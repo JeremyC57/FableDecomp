@@ -1,0 +1,4 @@
+# leaf ??0CPlayerInventoryDef@@QAE@XZ  source_a=yes  
+NEQ	NEQ	00451583	a,b	strong	59	49	y	y	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@_N@std@@QAE@XZ

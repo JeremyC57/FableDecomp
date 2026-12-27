@@ -94197,14 +94197,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045324f'
-        Module = 'std::map<T_0045324f>'
+        Module = 'std::map<EHeroTrainableStatType, long>'
         Source = '00/45/std_map_T_0045324f_map_0045324f.cpp'
         TestSource = '00/45/std_map_T_0045324f_map_0045324f_test.cpp'
         PassPattern = '0045324f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0045326d'
-        Module = 'std::map<T_0045326d>'
+        Module = 'std::map<EHeroTrainableStatType, float>'
         Source = '00/45/std_map_T_0045326d_map_0045326d.cpp'
         TestSource = '00/45/std_map_T_0045326d_map_0045326d_test.cpp'
         PassPattern = '0045326d_TEST PASS'
@@ -123792,14 +123792,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450ebb'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, long>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantB_00450ebb.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantB_00450ebb_test.cpp'
         PassPattern = 'LISTNODE_B_PASS'
     }
     [pscustomobject]@{
         Address = '00450f08'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, float>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantC_00450f08.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantC_00450f08_test.cpp'
         PassPattern = 'LISTNODE_C_PASS'
@@ -124206,14 +124206,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451739'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long>>, std::less<EHeroTrainableStatType>>'
         Source = '00/45/global_ListNodeInitB_00451739.cpp'
         TestSource = '00/45/global_ListNodeInitB_00451739_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
     }
     [pscustomobject]@{
         Address = '0045177a'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float>>, std::less<EHeroTrainableStatType>>'
         Source = '00/45/global_ListNodeInitC_0045177a.cpp'
         TestSource = '00/45/global_ListNodeInitC_0045177a_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -146660,14 +146660,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045368c'
-        Module = '_unattributed'
+        Module = 'CHeroAbilityStatWeight'
         Source = '00/45/unattributed_CStringOwner0045368c_0045368c.cpp'
         TestSource = '00/45/unattributed_CStringOwner0045368c_0045368c_test.cpp'
         PassPattern = '0045368c_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00453698'
-        Module = '_unattributed'
+        Module = 'CHeroAbilityStatPackage'
         Source = '00/45/unattributed_CStringOwner00453698_00453698.cpp'
         TestSource = '00/45/unattributed_CStringOwner00453698_00453698_test.cpp'
         PassPattern = '00453698_TEST PASS'
@@ -417768,6 +417768,20 @@ $catalog = @(
         Source = '00/af/NParticleEngineCParticleEmitterInfo_BeginLoading_00af1550.cpp'
         TestSource = '00/af/NParticleEngineCParticleEmitterInfo_BeginLoading_00af1550_test.cpp'
         PassPattern = '00af1550_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00453687'
+        Module = 'CHeroAbilityStatWeight'
+        Source = '00/45/CHeroAbilityStatWeight_CHeroAbilityStatWeight_00453687.cpp'
+        TestSource = '00/45/CHeroAbilityStatWeight_CHeroAbilityStatWeight_00453687_test.cpp'
+        PassPattern = '00453687_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004536a4'
+        Module = 'CHeroAbilityStatPackage'
+        Source = '00/45/CHeroAbilityStatPackage_CHeroAbilityStatPackage_004536a4.cpp'
+        TestSource = '00/45/CHeroAbilityStatPackage_CHeroAbilityStatPackage_004536a4_test.cpp'
+        PassPattern = '004536a4_TEST PASS'
     }
 )
 

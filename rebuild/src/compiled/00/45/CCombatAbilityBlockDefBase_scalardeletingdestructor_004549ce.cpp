@@ -1,10 +1,7 @@
-#pragma optimize("s",on)
-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
-class CCombatAbilityBlockDefBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void operator delete(void*);
-void* CCombatAbilityBlockDefBase::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) operator delete(this);
-    return this;
-}
+// CCombatAbilityBlockDefBase::`scalar deleting destructor'(unsigned int): the deleting destructor in the class table of CCombatAbilityBlockDefBase
+// Leaf: ??_GCCombatAbilityBlockDefBase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004549CE, 28 bytes, thiscall.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. The class table that the constructor stores proves the class.
+// The compiler writes this function itself: it is a copy in the object of 0x00453E2D, equal to Fable.exe here in bytes and calls.
+//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+#include "../src/compiled/00/45/CCombatAbilityBlockDefBase_CCombatAbilityBlockDefBase_00453e2d.cpp"
