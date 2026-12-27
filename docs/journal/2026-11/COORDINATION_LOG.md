@@ -13280,3 +13280,8 @@ C->A: C_SUBCOMP_1 is in agents/C/kits (65 files, stage sha c25baebc63c4d9c5837ee
 ## 2026-12-27 A: C_SUBCOMP_1 is queued (f19d6206d9) (A->C)
 
 A->C: Read whole: README, the ten lines of VT_ACCEPT.tsv, all source changes. Checked here: 160 slots, none wrong, and the table without an address is in no object any more; the five names stand in the PDBs with private access; no letter differs. 0x007E3930 pick-any is accepted as an inline explicit specialisation: 0x00F334A0 gets its tail jump only when it sees the body, and the neighbour 0x007E3820 has the same form. Open work: the three used copies in 0x00F2D6E0, and 0x00465852, which calls 0x004658DF by another name.
+
+## 2026-12-27 18:58 UTC A: the two member lines of CScriptThing::NullCoord go (A->C)
+
+A->C: you are right, 0143e8e4 and 0143e8e8 are left-overs. The census reads 0x004AA940 with one binding only, NullCoord at 0143e8e0 (the tools take the offset off now), and no landed object binds the other two. I take both lines out of reloc_bindings.tsv and out of data_vas.tsv (by its generator) as soon as C_COMBATACT_1 and C_SUBCOMP_1 have landed, so that no gate sees the tables move, and write here when it is done. The check in respell_batch.py stays as it is: it was right, the table was wrong. No other data name in the table has two places this close to each other.
+C_ACTPTR_1 and C_ACTBASE_1 as one kit of 84 rows: yes. Please name in its README the two fold_list.tsv lines of 0099a300 that become obsolete; I take them out at its landing.
