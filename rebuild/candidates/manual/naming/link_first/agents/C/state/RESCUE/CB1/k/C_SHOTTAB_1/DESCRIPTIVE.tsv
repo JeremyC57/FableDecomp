@@ -1,9 +1,0 @@
-action	address	symbol	basis	note
-delete	004d545a	??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z	the row has its PDB name now: ??0CTCShotDefinitionThrow@NThingShot@@QAE@AAVCThing@@@Z (FableWin.pdb)	was:??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z
-delete	004d54b2	??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z	the row has its PDB name now: ??0CTCShotDefinitionThrowPredictive@NThingShot@@QAE@AAVCThing@@@Z (FableWin.pdb)	was:??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z
-delete	004d5500	??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z	the row has its PDB name now: ??0CTCShotDefinitionTearInGround@NThingShot@@QAE@AAVCThing@@@Z (FableWin.pdb)	was:??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z
-delete	004d5575	??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z	the row has its PDB name now: ??0CTCShotDefinitionDragonFireball@NThingShot@@QAE@AAVCThing@@@Z (FableWin.pdb)	was:??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z
-delete	004dca3a	??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAVCThing@@@Z	the row has its PDB name now: ??0CTCShotDefinitionSpreadShotProjectile@NThingShot@@QAE@AAVCThing@@@Z (FableWin.pdb)	was:??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAVCThing@@@Z
-delete	004dca91	??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z	the row has its PDB name now: ??0CTCShotDefinitionProjectilePredictive@NThingShot@@QAE@AAVCThing@@@Z (FableWin.pdb)	was:??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z
-delete	004dcae9	??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z	the row has its PDB name now: ??0CTCShotDefinitionFireballSpell@NThingShot@@QAE@AAVCThing@@@Z (FableWin.pdb)	was:??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z
-delete	007bcf67	??0CTCShotDefinitionQueenHornetShot@@QAE@PAX@Z	the row has its PDB name now: ??0CTCShotDefinitionQueenHornetShot@NThingShot@@QAE@AAVCThing@@@Z (Ego_r.pdb, FableWin.pdb)	was:??0CTCShotDefinitionQueenHornetShot@@QAE@PAX@Z

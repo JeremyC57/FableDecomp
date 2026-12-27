@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp
-index 17d3eb6..ccccf96 100644
+index 17d3eb6..18af5ab 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp
-@@ -1,24 +1,19 @@
+@@ -1,24 +1,17 @@
 -// CAIStateGroup_ServeFood::CAIStateGroup_ServeFood() -- base CAIStateGroupBase() then this class's vtable
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FE616, oracle length 18 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -42,7 +42,5 @@ index 17d3eb6..ccccf96 100644
 +namespace {
 +// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 +class __declspec(novtable) CAIStateGroup_ServeFoodScaffold : public CAIStateGroup_ServeFood { public: CAIStateGroup_ServeFoodScaffold(); };
-+#pragma inline_depth(0)
 +CAIStateGroup_ServeFoodScaffold::CAIStateGroup_ServeFoodScaffold() { }
-+#pragma inline_depth()
 +}

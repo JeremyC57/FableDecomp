@@ -1,0 +1,78 @@
+# C_HEROEXP_1: the hero's experience, ranged attacks and stats, taken from the shared headers
+
+Account C link-first kit, @@NALL@@ rows, all edited. Three names change; the other rows had the right name on local copies of the classes.
+
+## What was wrong
+
+- 62 of the 68 rows declared their classes in the file: 392 local classes in all, many with invented member names.
+- **0x007475C0** had the name `CTCHearabilityManager::GetSoundRadiusWithModifiers`. No PDB file has a class CTCHearabilityManager.
+- **0x006D73D0** was public (`QBEJJ`). It is private in all three PDB files.
+- **0x006D8B50** took a `CRetailVector<long>`, a stand-in for `std::vector<long>`.
+
+## What changes
+
+- **Shared classes.** Every row reads its classes from the shared headers. The one local class that stays is the predicate of 0x006D73D0, which stands in the anonymous namespace of its file in Fable.exe too. Before a local copy went, its members were compared with Ego_r.pdb: the order is the same, and the offsets differ only by the smaller STLport containers and the smaller base class. Members with invented names have the PDB's names now, among them CHeroCombatDef 0x9C `RangedWeaponReloadSpeedWeighting`, 0xE4 `TargetingPressureFractionThresholdForToggle`, 0x128 `ProjectileWeaponFirstPersonModeMaxFOVValues` and 0x136 `ProjectileTargetingUseAnalogueZoom`, CWeaponDef 0xBC `ReloadSpeedRange`, CTCHeroStats 0x48 `TotalMoneyEarned` and 0x7C `RenownTotal`.
+- **Three headers get opt-ins**, all off by default, without a change of the layout:
+
+| header | opt-in | what it adds |
+|---|---|---|
+| engine/CTCHeroExperience.h | FABLE_RETAIL_CTCHEROEXPERIENCE_CLASSTYPENAME | static `StatGetClassTypeName`, with its body |
+| engine/CTCHeroExperience.h | ..._ALLOC | static `Alloc` 0x004D2F79 |
+| engine/CTCHeroExperience.h | ..._SETABLETOGAIN | `SetAsAbleToGainExperience`, with its body |
+| engine/CTCHeroExperience.h | ..._STRIKEWITHHITPARAMS | `AddSuccessfulStrikeWithHitParams` 0x006D8D00 |
+| engine/CTCHeroExperience.h | ..._OUT_OF_LINE_MEMBERS | eight members that are functions of their own in Fable.exe, with the access of the PDBs |
+| engine/CTCHeroExperience.h | ..._FALLBACKMULTIPLIER, ..._INLINE | the fallback multiplier and the index of it; `_INLINE` gives the bodies that Fable.exe expands |
+| engine/CTCHeroRangedAttacks.h | FABLE_RETAIL_CTCHERORANGEDATTACKS_CLASSTYPENAME | the body of `StatGetClassTypeName` |
+| engine/CTCHeroRangedAttacks.h | ..._STATE_INLINE | the bodies of `IsLoadingRangedWeapon` and `IsInProcessOfFiringRangedWeapon` |
+| engine/CTCHeroRangedAttacks.h | ..._IMPLICIT_DTOR | the destructor is not declared |
+| engine/CTCHeroStats.h | FABLE_RETAIL_CTCHEROSTATS_EXTRAMAX | `GetExtraMaxHealth` and `GetExtraMaxStamina`, with their bodies |
+
+- **The callers of the names that change.** Fable.exe calls 0x006D73D0 from five functions: 0x006D7DE0, 0x006D7E10, 0x006D7F20 (twice), 0x006D80E0 and 0x006D86D0. All five are in the kit and use the private spelling (`ABEJJ`); no caller with `QBEJJ` is left. 0x007475C0 has one caller, 0x007479B0, which called it `CTCStealth::GetHearabilityModifier`; it is in the kit too. No landed row calls 0x006D8B50.
+- **0x006D6590 and 0x006D6F60 are one unit.** Fable.exe expands the overload of `SpendExperience` for a category (0x006D6590) in the overload for a stat (0x006D6F60). The file of 0x006D6F60 defines both in the order of Fable.exe, and the file of 0x006D6590 includes it. The home of 0x006D6590 stays strong (NODUPLICATES), as at HEAD. Before, each file had a strong definition of 0x006D6590.
+- **0x007479B0** calls the slots 79 and 80 of the thing's class table. They are `GetMaxWalkingSpeed` and `GetMaxJoggingSpeed`; the landed file called them walk and run speed.
+
+## Names
+
+Every name was searched in the raw bytes of the three PDB files. 65 names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; one of them, 0x00789D90, stands in an anonymous namespace. Three stand in FableWin.pdb and Ego_d.pdb (0x004D2F96, 0x004D4A30, 0x0078AFC0). No name of this kit is descriptive. The head of each row names every file that has its name.
+- **0x007475C0 is `CTCStealth::GetAudibilityMultiplier`.** The PDB files give the spelling. The address rests on the form and the caller: it reads the parent thing at +4 as a CTCBase does and multiplies the two factors for hearing, its only caller is CTCStealth::UpdateHearability 0x007479B0, and CTCStealth::GetVisibilityMultiplier 0x00747660 follows it.
+
+## Tests
+
+- Six tests are written again and run the row's own code: 0x0047812D and 0x004F9145 (the assignment is in the row's object now; the test supplies and records what it calls), 0x006D7DE0, 0x006D7E10, 0x007475C0 and 0x007479B0 (before, they checked a copy of the function in the test).
+- All other tests are as at HEAD. Many of them check a model of the function, not the row's code.
+
+## Proof
+
+- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers (--headers).** @@INCL@@
+- **Call targets (step 4c).** @@CALLT@@
+- **Things (ROWDATA).** @@ROWDATA@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIGS@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Not checked.** The game was not run.
+
+## Open work
+
+- 0x0064A060 `NPlayerGui::CDrawStatUpdates::Update` belongs to the family, but its header engine/CPlayerGui.h is open in another kit. A draft on the shared headers exists and equals Fable.exe.
+- 0x006D7F20 passes the scoreboard activity as a number (2, `OSA_MULTIPLIER` in the PDBs): the shared header has the enumerators only together with the network part.
+- 0x0078B410 has a copy of 0x005812AE `CTCHaste::SetActionSpeedMultiplier` that differs from its home and is not used, as at HEAD.
+- Copies of functions with a strong home stay as at HEAD (a linker would report them twice): 0x006D7DE0 in 0x006D7E10, 0x006D7F20, 0x006D80E0 and 0x006D86D0, where Fable.exe expands it; 0x006D6520 in 0x006D65E0 and 0x006D6620; 0x006D6850 in 0x006D6F60; and 0x006D6660 and 0x006D66E0 in 0x006D83B0, which is not in this kit. The cure is one file for the functions of a unit.
+
+## Landing
+
+- Queue subject: land: the hero's experience, ranged attacks and stats use the shared classes, @@NALL@@ rows
+- Body: @@NALL@@ rows. 392 local classes are gone. 0x007475C0 has its PDB name CTCStealth::GetAudibilityMultiplier, and the private lookup of the fallback multiplier has the access of the PDBs in all five callers.
