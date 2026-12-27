@@ -3,6 +3,7 @@
 // Grade: RELOCATION_MATCH(1819v1819) -- exact original spawned-function header ctor needs stronger expansion.
 // Annotation: Newest Owner conditional header-helper preference; original keyword unproven, ordinary history retained.
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT

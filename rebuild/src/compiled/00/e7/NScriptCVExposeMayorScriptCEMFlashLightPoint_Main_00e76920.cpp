@@ -25,6 +25,7 @@
 // Naming wave 35: identity reg 00e75cb4 "EM_FlashLightPoint" in 00e75ba0; Alloc 00e76730; vtable 012e98ec slot 1; PDB ?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CEM_FlashLightPoint::Main (wave3/labels_alloc.tsv); PDB ?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic); method declaration made private virtual in place); same bytes.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:

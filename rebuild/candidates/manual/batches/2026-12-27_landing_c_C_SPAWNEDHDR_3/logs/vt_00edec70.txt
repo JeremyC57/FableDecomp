@@ -1,0 +1,4 @@
+00edec70.obj ??_7?$CSpawnedFunc@VCV_TravellingHeroesScript@NScript@@@@6B@ retail 012f4090 slots 7 OK notes 0
+  BOUND 012f4090 from the landed bindings; stored by the instruction at 00edecb1, 00ee272e
+  0 OK 00ee1d70 ??_E?$CSpawnedFunc@VCV_TravellingHeroesScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

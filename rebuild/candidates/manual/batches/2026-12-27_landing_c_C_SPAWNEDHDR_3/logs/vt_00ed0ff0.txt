@@ -1,0 +1,4 @@
+00ed0ff0.obj ??_7?$CSpawnedFunc@VCV_SingingStonesScript@NScript@@@@6B@ retail 012f2b20 slots 7 OK notes 0
+  BOUND 012f2b20 from the landed bindings; stored by the instruction at 00ed0f91, 00ed125e, 00ed12d6
+  0 OK 00ed0ff0 ??_E?$CSpawnedFunc@VCV_SingingStonesScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

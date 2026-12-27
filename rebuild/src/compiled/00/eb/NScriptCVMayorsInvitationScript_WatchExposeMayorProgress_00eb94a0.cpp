@@ -1,3 +1,4 @@
+// Leaf: ?WatchExposeMayorProgress@CV_MayorsInvitationScript@NScript@@QAEXXZ
 // CV_MayorsInvitationScript::WatchExposeMayorProgress() -- once the bribe path is taken hand the hero the Mayor's Invitation quest card (once) and set its objective; if the hero duel has not been fought yet also start MonitorThunderHeroDuel
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -20,6 +21,7 @@ class CCharString { public:                                     // 4 bytes: the 
 };
 void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
 
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/C3DVector.h"

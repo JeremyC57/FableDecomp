@@ -1,0 +1,4 @@
+00ea1630.obj ??_7?$CSpawnedFunc@VCV_KnotholeGladeGatesScript@NScript@@@@6B@ retail 012ed9e8 slots 7 OK notes 0
+  BOUND 012ed9e8 from the landed bindings; stored by the instruction at 00e9fc51, 00e9fe03, 00e9fe7f
+  0 OK 00e9fcb0 ??_E?$CSpawnedFunc@VCV_KnotholeGladeGatesScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

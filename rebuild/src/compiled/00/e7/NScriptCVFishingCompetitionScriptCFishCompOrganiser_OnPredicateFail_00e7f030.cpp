@@ -29,6 +29,7 @@ CCharString __fastcall operator+(const CCharString& left, const CCharString& rig
 void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
 
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 

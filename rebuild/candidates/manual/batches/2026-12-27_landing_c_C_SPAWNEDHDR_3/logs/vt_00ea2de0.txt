@@ -1,0 +1,4 @@
+00ea2de0.obj ??_7?$CSpawnedFunc@VCV_LostTraderScript@NScript@@@@6B@ retail 012edcfc slots 7 OK notes 0
+  BOUND 012edcfc from the landed bindings; stored by the instruction at 00ea2e21, 00ea3380
+  0 OK 00ea58e0 ??_E?$CSpawnedFunc@VCV_LostTraderScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

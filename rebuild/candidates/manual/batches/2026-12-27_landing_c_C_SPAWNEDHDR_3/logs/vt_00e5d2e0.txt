@@ -1,0 +1,4 @@
+00e5d2e0.obj ??_7?$CSpawnedFunc@VCV_BodyGuardScript@NScript@@@@6B@ retail 012e6e60 slots 7 OK notes 0
+  BOUND 012e6e60 from the landed bindings; stored by the instruction at 00e5d281, 00e5d738, 00e5d7af
+  0 OK 00e5d2e0 ??_E?$CSpawnedFunc@VCV_BodyGuardScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,5 @@
+00e985c0.obj ??_7?$CSpawnedFunc@VCV_HeroDollsScript@NScript@@@@6B@ retail 012ece90 slots 7 OK notes 0
+  BOUND 012ece90 from the landed bindings; stored by the instruction at 00e96eb1
+  0 OK 00e985c0 ??_E?$CSpawnedFunc@VCV_HeroDollsScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012eceac starts here, stored by the instruction at 00e96f49
+GATE2 OK

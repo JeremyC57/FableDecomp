@@ -1,0 +1,4 @@
+00ec4920.obj ??_7?$CSpawnedFunc@VCV_RockTrollFirstEncounterScript@NScript@@@@6B@ retail 012f15d8 slots 7 OK notes 0
+  BOUND 012f15d8 from the landed bindings; stored by the instruction at 00ec3ce1, 00ec3f72
+  0 OK 00ec4920 ??_E?$CSpawnedFunc@VCV_RockTrollFirstEncounterScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,6 @@
+# leaf ?RegisterMain@CV_PicnicAreaAfterWaspBossScript@NScript@@UAEXXZ  source_a=yes  
+EQ	EQ	00cdd4c0	a2,b	pickany	35	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+EQ	EQ	00cdd440	a,b,c	pickany	5	5	y	y	??_9@$B7AE
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_PicnicAreaAfterWaspBossScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00ec12d0	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEXXZ
+EQ	EQ	00ec1730	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z
