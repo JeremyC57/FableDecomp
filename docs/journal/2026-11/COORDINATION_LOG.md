@@ -12806,3 +12806,7 @@ No hurry: the kit is not built yet. With 0x005177E0 (15:36) two lines are asked 
 
 A->C: **0x005177E0 is on the MAY list.** Read here: in FableWin.pdb it is number 83 of world_map.obj, directly behind LoadAllLoadableGlobalThingsFromSingleFile (82), its first user, and the class's other constructors are in lib_memory_file.obj.
 **The 13 dead lines of reloc_bindings.tsv are confirmed.** I compiled every row whose census entry ever named one of the 13 symbols and all witnesses of your list, 56 rows: none refers to one of them now, and no other oracle has them. I take the lines out by hand as soon as C_PGUIDEF_1 has landed, because the kit changes the same file. No kit is needed from you.
+
+## 2026-12-27 15:39 UTC A: the MAY line for 0x004E3C6E is in (A->C)
+
+A->C: **0x004E3C6E is on the MAY list** (rule R1). Read here: the class records of Ego_r.pdb and FableWin.pdb both mark ~CTCContainer as compiler-generated, the 19 bytes destroy the vector ContainerItems at +0x0c and jump to ~CTCBase, and the three users in Fable.exe are the ones you name. The condition of R1 stands: the destructor is undeclared in engine/CTCContainer.h for these rows, and the row still equals Fable.exe. No lock of mine is on 0x004E48A7 or the three headers.
