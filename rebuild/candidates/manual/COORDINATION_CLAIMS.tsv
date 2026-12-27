@@ -6047,3 +6047,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CTCPlot.h,rebuild/include/engine/CTCGatherPointBuilding.h,rebuild/include/engine/CTCGatherPointRadialArea.h,rebuild/include/engine/CTCCreatureItemLevitationHero.h,rebuild/include/engine/CTCActionUseReadable.h,rebuild/include/engine/CTCVillageMember.h,rebuild/include/engine/CTCNamedUserActionPoints.h	naming	claimed	C_OPENTAB_3 (CB1): four new headers, three with opt-ins, off by default
 2026-12-27	C	004663ae,004e78d4,004e793c	naming	claimed	C_OPENTAB_2 (CB1): homes of three pick-any copies in the kit's objects, compiler-generated in both PDBs
 2026-12-27	C	rebuild/include/engine/CQ_AmbushTradersScript.h	naming	claimed	C_SCRIPTHANDLE_3 (CB2): the nested class CAT_Sentry, opt-in, off by default
+2026-12-27	C	00f33b90	naming	claimed	C_SCRIPTHANDLE_3 (CB2): declares Resize of the CFireHeartPatternDef wrapper, whose home is 0x00F342B0
