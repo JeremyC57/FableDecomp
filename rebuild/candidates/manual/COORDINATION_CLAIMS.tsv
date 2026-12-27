@@ -6030,3 +6030,4 @@ date	account	item	kind	status	note
 2026-12-27	C	0085c330,00868400,rebuild/include/engine/CCombatAction_ControlledStrafeJump.h,rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdown.h,rebuild/include/engine/CCombatAction_Guildmaster_FollowersInto.h,rebuild/include/engine/CCombatAction_Guildmaster_FollowersRelease.h,rebuild/include/engine/CCombatAction_RecoverFromDazed.h,rebuild/include/engine/CCombatAction_WillEnflameInto.h,rebuild/include/engine/CCombatAction_WillHealRelease.h,rebuild/include/engine/CCombatAction_WillShieldInto.h	naming	claimed	C_COMBATACT_1 (second machine, D2): the editors' header is free (A, 2026-12-24)
 2026-12-27	C	kit C_SPAWNEDHDR_2 (101 rows)	naming	done	landed 10e12365a1; 3 rows keep one wrong table (README section 3)
 2026-12-27	C	rebuild/include/engine/CTCTavernGameCardBlackjack.h	naming	claimed	C_TAVERN_1 (CB2), 18 rows
+2026-12-27	C	kit C_GRAPHBANK_1 (36 rows and its headers)	naming	done	landed 871759669c
