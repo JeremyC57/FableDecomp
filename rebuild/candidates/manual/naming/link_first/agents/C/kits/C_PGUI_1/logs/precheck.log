@@ -1,0 +1,51 @@
+[step 0] 20:35:06 +1s
+[step 0b] 20:35:15 +10s
+[step 0e] 20:35:18 +13s
+header snapshot: 25 staged sources / tests (0 new); HDR_AS_HEAD 8 rows
+[step 1] 20:35:19 +14s
+include_gate: 25 changed path(s), 10 includer line(s) (0 not carried, 0 flags_differ); 10 src/compiled include(s) checked in 37 file(s)
+placeholder_gate: 36 staged files, 0 new placeholder identifiers
+[step 1e] 20:35:22 +17s
+header policy: 25 staged sources / tests, 0 gained warnings, 22 notes (HDR_GATE.txt)
+[step 1b] 20:35:22 +17s
+oracle edits 0
+rows: 0; owners: 13
+[step 2] 20:35:23 +18s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 20:35:24 +19s
+strict headers: 13 rows, 8 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 13 owners, 0 the regrade refuses
+[step 3] 20:35:25 +20s
+table lines 5 to apply; 0 adds already in the table
+{'delete': 3, 'add': 2} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 0 replaced (in-place rows) 13
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3b] 20:35:26 +21s
+# residual binders: 0
+[step 8] 20:35:27 +22s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 20:35:37 +32s
+KIT_C_PGUI_1_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_PGUI_1_PRECHECK_PASS
+3d:   ?resize@CFloatVector@@QAEXKABM@Z: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 13, stops 0
+4c: CALLTARGETS C_PGUI_1: 391 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_PGUI_1: 13 rows read, 25 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 13 row objects, 207 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 5 candidate objects read (1 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (O
+6: 13 rows pass, 0 stop
+owner link: 13 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=2; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=14; LNK2005 symbols or definers gained 0
+7b:  OK
+PRE6 OK C_PGUI_1 20:36:59
