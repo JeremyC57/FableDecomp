@@ -6191,3 +6191,4 @@ date	account	item	kind	status	note
 2026-12-27	C	004ac030,00518dc0,005fe840,0064dd9a,0068dd00,007032f0,00802e00,0082afa0	naming	claimed	C_LEAFTYPE_1: CThing::GetTCOfLeafType in the form of FableWin.exe (0064dd9a released by B 2026-12-23 to be given to C)
 2026-12-27	C	004afdd0,004b01b0	naming	claimed	C_CPPFORM_1 (released by B 2026-12-23 to be given to C); one line of engine/CQuestManager.h, which C_SHARED_1B has claimed, goes after that kit
 2026-12-27	C	00abc890,00abc7b0,009fc5c0,0083fbc0	naming	released	C_CPPFORM_1: strong at HEAD already, nothing to do
+2026-12-27	C	00450828,00451135,00451957,00453447,00456ce1,00456cfb,00456cff,0045de51,rebuild/include/engine/COpinionReactionMaskDef.h	naming	done	C_OPINIONMASK_1 landed 8706ca95e2: 8 rows, 1 header
