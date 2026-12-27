@@ -1,5 +1,5 @@
 diff --git a/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp b/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp
-index 2b316ea..8c01c94 100644
+index 2b316ea..1b30f9b 100644
 --- a/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp
 +++ b/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp
 @@ -1,55 +1,133 @@
@@ -41,6 +41,9 @@ index 2b316ea..8c01c94 100644
 +#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
 +#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
@@ -58,9 +61,6 @@ index 2b316ea..8c01c94 100644
 +#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
 +
 +extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +struct Data { const char* Chars; long Length; };

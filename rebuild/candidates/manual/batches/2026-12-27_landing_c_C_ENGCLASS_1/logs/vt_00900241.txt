@@ -1,0 +1,7 @@
+00900241.obj ??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@ retail 01289890 slots 14 OK notes 0
+  0 OK 008fda2e ??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00900241.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00900241.obj ??_7CAIStateGroup_MinionHawkingFromStall@@6B@ retail 0128bf48 slots 14 OK notes 0
+  0 OK 0090027f ??_ECAIStateGroup_MinionHawkingFromStall@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

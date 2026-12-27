@@ -1045,3 +1045,17 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 19:48 main removed the 9 build folders of landed kits (owner's yes); later landed kits: send main the list, main deletes. kt head = 896945cdab; t/headtree.sh new
 19:51 m5: test 006b7290 new (deep copies, blocks freed once), 7 controls fail; m5 49/49, o7 29/29, m3 115/115 PASS on head 896945cdab; README texts of _5 to say 1 test changed
 19:53 sent main: _3 = 115 rows, headers of q2 (claims asked: QuadricOptimiserTypes.h COptimisedPrimitive.h)
+19:55 main: 115 ok, build 3 go after build 2's checks; q2 headers accepted + claimed
+19:56 o7: CTCDExperienceOrb.h now = landed C_ACTPTR_2 text + opt-in; only NTCScriptedControl_CActionTalkBase.h waits for C_ACTPTR_1
+19:56 pm/rd_q2.txt written (README text of C_QUADRICS_2; table of HEAD copies to re-verify on the present tree)
+19:56 build 2's remaining checks all through: nothing new beside tests + SetEmoteText (HDREQ outside 0, 7b gained 0, access 0 wrong). Now mkkit m3 on 896945cdab
+20:05 00713290 taken out of m3 (needs MAY; mixed evidence, NOTES_LATER): _3 = 114 rows, 12 tests; mkkit again
+20:06 pm/ck_C_CARDVEC_1/PK_DEBT.tsv ready (copy to k/C_CARDVEC_1/kitfiles after mkkit). main asked A for MAY 00713290; trial idea (strong home, header declares) : test 007132c0/00714f60 for own copies
+20:07 00713290 stays out (007132c0 at HEAD and 00714f60 both emit a pick-any GetText: a strong home would clash). t/censuspre.py = step 3b ahead of the build: 0 stops for _3 (114). testsfirst 114 PASS
+20:12 A: GetText 00713290 was in the .cpp (strong); README changed. Later kit C_TALKBASE_1 (after C_QUADRICS_2): unit in address order 007132c0? 00713290 00714f60 00717450 with GetText out of line, header text to main first; tool coordinator/fwcallers.py for class-or-cpp
+20:12 C_TALKBASE_1 draft v12/tb: unit 00713290 (4 rows, GetText out of line) all EQUAL first try; header NTCScriptedControl_CActionTalkBase.h (declares GetText) to main when its turn comes; tests/copies to do. _3 pretrial 114 clean, hdrpre runs
+20:14 tb: headings, tests of 007132c0 and 00713290 link with the unit (stubs), 4/4 PASS, names clean. Open: controls, table check (slotn), README, header text to main
+20:14 tb: 4 controls of 00713290 fail, ok copy passes
+20:20 C_OPENTAB_3 build 3 started (114 rows, hdrpre 34330 rows 0 outside, 4.1 GB free)
+20:21 main: TALKBASE header ACCEPTED, 4 rows claimed; before build: hdrpre all readers (C_ACTPTR_1's InitialiseDefaultCameraTags merge), strongdef, tables, README with function order; may go earlier if build free
+20:21 pm/rd_tb.txt written

@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 783 landed candidate objects
+orphan check: preprocessor cache 850 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 783 hits (67 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCSwitchableNavigation@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

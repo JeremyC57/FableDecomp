@@ -6,28 +6,18 @@
 // Label: the manifest's "CCrimeStatBar" is propagated (family H073: six TC constructors that zero one member, the shape of the landed
 //   family G056, e.g. CTCCreatureHive::CTCCreatureHive 0x004D45C7).
 // Callees: CTCBase::CTCBase(CThing&) 0x00686800.
-// Layout: Ego_r.pdb CTCSwitchableNavigation::MapIndex (long) at retail +0x0c; CTCBase modelled locally as the landed G056 rows do (engine/CTCBase.h
-//   has no constructor), Review at landing.
+// Layout: Ego_r.pdb CTCSwitchableNavigation::MapIndex (long) at retail +0x0c.
+// Model: engine/CTCSwitchableNavigation.h, FABLE_RETAIL_VT_CTCSWITCHABLENAVIGATION: the constructor is written in the class. In FableWin.pdb tc_register.obj has it
+//   (function 1346) between Alloc, StatGetClassTypeName and GetInterfaceType, GetClassTypeName, the deleting destructor (1347 to 1350); tc_switchable_navigation.obj
+//   has the destructor and no constructor. Fable.exe has the same order: 0x004D483F, 0x004D485B, 0x004D485F, 0x004D486F, and 0x007876D0 far away.
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCSWITCHABLENAVIGATION
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCBase.h"
-class CCharString; enum ETCInterfaceType;
 #pragma optimize("s", on)
-class CThing;
-class CTCSwitchableNavigation : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual ~CTCSwitchableNavigation();
-    virtual void OnCreate();
-    virtual void InitialActivate();
-    virtual void OnSetInLimbo(bool);
-
-public:
-    CTCSwitchableNavigation(CThing& thing);
-    long MapIndex;                    // +0x0c
-};
-CTCSwitchableNavigation::CTCSwitchableNavigation(CThing& thing)
-    : CTCBase(thing), MapIndex(0)
-{
+#include "engine/CTCSwitchableNavigation.h"
+namespace {
+// Fidelity: scaffolding, not retail (never called): makes the unit write the constructor, the class table and its deleting destructor, compiled for size.
+CTCSwitchableNavigation* MakeNavigation(CThing& thing) { return new CTCSwitchableNavigation(thing); }
 }

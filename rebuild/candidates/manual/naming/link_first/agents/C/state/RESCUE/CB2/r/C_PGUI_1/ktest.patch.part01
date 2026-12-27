@@ -1,0 +1,2930 @@
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_UpdateTimer_00437500.cpp b/rebuild/src/compiled/00/43/CPlayerGui_UpdateTimer_00437500.cpp
+index d0b9cf0..fc06984 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_UpdateTimer_00437500.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_UpdateTimer_00437500.cpp
+@@ -1,51 +1,9 @@
+-// CPlayerGui::UpdateTimer  (retail 0x00437500)
+-// Float literals (NF418, 2026-11-25): retail's merged __real@ pool constants were modelled as data: CPlayerGui_UpdateTimer_00437500_Upper (table ?CPlayerGui_UpdateTimer_00437500_Upper@@3MB -> 0x0122DEDC) -> 0.0f. Spelled at the use
+-//   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
+-//
+-// Genuine C++ decompilation.  VC7.1 `cl /c /O2 /Oy /W3` compiles this to the
+-// exact retail bytes; the only masked bytes are the two `fcomp disp32` operands
+-// (the upper/lower threshold float globals), which are relocation-masked in
+-// parity.
+-//
+-// ABI: the retail body reads every argument from the stack ([esp+4]..[esp+14h])
+-// with no register this/edx and closes with `ret 14h` (5 dword args popped),
+-// i.e. a __stdcall free helper.  The `sub eax,2 / je / dec eax / jne` entry
+-// guard and the shared `fstp [pTimer]` tail are the classic MSVC codegen for a
+-// switch(*pMode) over the two adjacent cases 2 and 3.  The trailing clamp is
+-// two float compares against the extern threshold globals.
+-//
+-// Params (byte layout inferred from the disasm):
+-//   [esp+04] const float* pRate     (fld [pRate])
+-//   [esp+08] float        stepUp    (fdiv divisor, case 2 add branch)
+-//   [esp+0C] float        stepDown  (fdiv divisor, case 3 subr branch)
+-//   [esp+10] int*         pMode     (switch selector; also written on clamp)
+-//   [esp+14] float*       pTimer    (accumulator; fld/fstp [pTimer])
+-//
+-// The two masked absolute float constants are the comparison thresholds
+-// (g_Upper == 1.0f trigger, g_Lower == 0.0f floor).
+-
+-
+-void __stdcall CPlayerGui_UpdateTimer_00437500(
+-    const float* pRate,
+-    float stepUp,
+-    float stepDown,
+-    int* pMode,
+-    float* pTimer)
+-{
+-    switch (*pMode) {
+-    case 2:
+-        *pTimer = *pTimer + *pRate / stepUp;
+-        break;
+-    case 3:
+-        *pTimer = *pTimer - *pRate / stepDown;
+-        break;
+-    }
+-
+-    if (*pTimer <= 0.0f) {
+-        *pMode = 1;
+-        *pTimer = 0.0f;
+-    } else if (*pTimer >= 1.0f) {
+-        *pMode = 0;
+-        *pTimer = 1.0f;
+-    }
+-}
+\ No newline at end of file
++// CPlayerGui::UpdateTimer(set, opening_time, closing_time, mode, timer) const -- step one fade timer by the time since the last rendered frame and end the opening or closing
++// Leaf: ?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z
++// Name: Ego_r.pdb and FableWin.pdb, private const. The body does not use `this`; its only caller, RenderUpdateGuiTimers 0x004387F0, sets ecx to the CPlayerGui
++//   before each call (0x00438816, 0x00438885).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00437500, 106 bytes, `ret 14h`. No callees.
++// Shape: a switch over the two moving modes (`sub eax,2 ; je ; dec eax ; jne`), then the clamp: at or below 0.0f (0x0122DEDC) the mode is closed and the timer 0,
++//   at or above 1.0f (0x0122DED8) the mode is open and the timer 1.
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp b/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp
+index 6c01ff8..1e7a9c6 100644
+--- a/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp
++++ b/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp
+@@ -1,55 +1,15 @@
+ // Leaf: ??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
+ // CScreenMessage::CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing) -- copy the message text and timings, then count its lines (one plus every newline before the last character)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438020, length 126 bytes (+2 int3 padding).
+ // PDB layout (16 bytes): CWideString Text +0x00, FramesToShowFor +0x04, NumberOfCharactersShowing +0x08,
+ // LinesInText +0x0C.
+ // Callees: CWideString::CWideString(const CWideString&) @ 0x0099B720, CWideString::ToCharString() const
+ // @ 0x0099B2C0 (CCharString through a hidden pointer), ~CCharString @ 0x0099EAE0, CWideString::GetLength
+-// @ 0x0099B220 (manifest says CCharString::GetLength; it is called on the wide string). "" = 0x0129AAF4.
++// @ 0x0099B220 (called on the wide string). "" = 0x0129AAF4.
+ // Shape: the newline scan reads the narrow characters through a pointer taken from a temporary converted copy
+ // that dies at the end of its full expression (retail keeps the stale pointer in ebp; VC puts the temporary in
+ // the dead `text` argument slot); GetLength is called again every pass and inside the test.
+-class CCharStringData { public:
+-    const char* m_pText;                             // +0x00
+-};
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    ~CCharString();                                  // 0x0099EAE0
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pText; }
+-};
+-
+-class CWideString {
+-public:
+-    CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
+-private: public:
+-    void* m_pData;
+-    CWideString(const CWideString& other);           // 0x0099B720
+-    long GetLength() const;                          // 0x0099B220
+-};
+-
+-// Naming (N3 S1_NST1): Ego_r + FableWin nest CScreenMessage in namespace NPlayerGui (player_gui.obj; engine/CPlayerGui.h forward declares
+-// NPlayerGui::CScreenMessage); the row keeps its local layout model.
+-namespace NPlayerGui {
+-class CScreenMessage {
+-public:
+-    CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing);
+-private:
+-    CWideString Text;                                // +0x00
+-    long        FramesToShowFor;                     // +0x04
+-    long        NumberOfCharactersShowing;           // +0x08
+-    long        LinesInText;                         // +0x0C
+-};
+-}
+-
+-// ??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
+-NPlayerGui::CScreenMessage::CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing)
+-    : Text(text), FramesToShowFor(framesToShowFor), NumberOfCharactersShowing(numberOfCharactersShowing), LinesInText(1)
+-{
+-    const char* chars = ((CWideString*)&text)->ToCharString().GetPString();
+-    for (long i = 0; i < text.GetLength(); ++i)
+-    {
+-        if (chars[i] == '\n' && i < text.GetLength() - 1)
+-            ++LinesInText;
+-    }
+-}
+\ No newline at end of file
++// Class: engine/NPlayerGui_CScreenMessage.h (Ego_r.pdb and FableWin.pdb: namespace NPlayerGui).
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp b/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp
+index 470dd46..651f7a9 100644
+--- a/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp
++++ b/rebuild/src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
+ // CScreenMessage::IsHardCoded() const -- true when the message text starts with the "(HC)" hard-coded marker
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004381B0, length 117 bytes (+11 int3 padding).
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("(HC)" @ 0x0123172C, length -1),
+@@ -9,49 +10,6 @@
+ // arguments are read, the temporary gets its own frame word (+8, live for the whole full expression) and is read through
+ // the returned pointer (`mov eax,[eax]`), and it dies before the marker. GetPString/GetLength are the inline null-safe
+ // accessors (`p == 0 ? 0 : p->len` shares the tested zero); `!strncmp(...)` returns through `neg ; sbb ; inc`.
+-#include <string.h>
+-
+-class CCharStringData { public:
+-    const char* m_pText;                             // +0x00
+-    long        m_Length;                            // +0x04
+-};
+-
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString(const char* text, long length = -1); // 0x0099EBF0
+-    ~CCharString();                                  // 0x0099EAE0
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pText; }
+-    long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_Length; }
+-    bool StartsWith(const CCharString& prefix) const
+-    {
+-        return !strncmp(GetPString(), prefix.GetPString(), prefix.GetLength());
+-    }
+-};
+-
+-class CWideString {
+-public:
+-    CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
+-private: public:
+-    void* m_pData;
+-};
+-
+-// Naming (N3 S1_NST1): Ego_r + FableWin nest CScreenMessage in namespace NPlayerGui (player_gui.obj; engine/CPlayerGui.h forward declares
+-// NPlayerGui::CScreenMessage); the row keeps its local layout model.
+-namespace NPlayerGui {
+-class CScreenMessage {
+-public:
+-    bool IsHardCoded() const;
+-private:
+-    CWideString Text;                                // +0x00
+-    long        FramesToShowFor;                     // +0x04
+-    long        NumberOfCharactersShowing;           // +0x08
+-    long        LinesInText;                         // +0x0C
+-};
+-}
+-
+-// ?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ
+-bool NPlayerGui::CScreenMessage::IsHardCoded() const
+-{
+-    CCharString marker("(HC)");
+-    return ((CWideString*)&Text)->ToCharString().StartsWith(marker);
+-}
+\ No newline at end of file
++// Class: engine/NPlayerGui_CScreenMessage.h (Ego_r.pdb and FableWin.pdb: namespace NPlayerGui).
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+index 4e59f73..6ff6ed5 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+@@ -4,8 +4,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
+ // Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
+ //   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
+-// Unit: Ego_r.pdb and FableWin.pdb have PeekGuiDef in player_gui.obj as an ordinary function, and Fable.exe holds it expanded in the three functions below; so they stand in
+-//   one file with it, and their rows 0x00438770, 0x00438990 and 0x00438A20 are thin rows of this one.
++// Unit: player_gui.obj in both PDBs. PeekGuiDef and UpdateTimer are ordinary functions there, and Fable.exe holds PeekGuiDef expanded in the functions
++//   around it; so the functions of the object that are written in shared classes stand here in one file, in address order. The rows 0x00437500, 0x00438020,
++//   0x004381B0, 0x00438770, 0x004387F0, 0x00438990, 0x00438A20, 0x00438AA0, 0x0043A080 and 0x0043A380 include this file.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
+@@ -13,27 +14,98 @@
+ #define FABLE_RETAIL_CPLAYERGUI
+ #define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+ #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_PLAYER_GUI_UNIT
+ #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#define FABLE_RETAIL_CTEXTURE
+ #define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_SCOPED_PTR_RESET
+-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+ #define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CRESOURCELIST
+-#include "stlport/fable_containers.h"
+-#include "engine/CPlayerGui.h"
++#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CPLAYERGUI_CTOR
++#define FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_PASS23
++#define FABLE_RETAIL_STLP_QUEUE
++#define FABLE_RETAIL_CFONTBANK
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES
++#define FABLE_RETAIL_CSUBTITLERENDERER_CLEAR
++#define FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32
++#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
++#define FABLE_RETAIL_CDRAWQUESTINFO_HP28_GUIMODE
+ #include "engine/CPlayerGuiDef.h"
+ #include "engine/CGameDefinitionManager.h"
++#include "engine/NPlayerGui_CScreenMessage.h"
++#include "engine/NPlayerGui_CScriptScreenText.h"
++#include "engine/CPlayer.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CWorld.h"
++#include "engine/NPlayerGui_CDrawAutoPickups.h"
++#include "engine/NPlayerGui_CDrawPerceivers.h"
++#include "engine/NPlayerGui_CDrawDamage.h"
++#include "engine/NPlayerGui_CDrawGuildSeal.h"
++#include "engine/NPlayerGui_CDrawQuickAccessIcons.h"
++#include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"
++#include "engine/NPlayerGui_CDrawStatUpdates.h"
++#include "engine/CDisplayManager.h"
++extern CDisplayManager* GPDisplayManager;                  // 0x013B8390
++#include "engine/CFontBank.h"
++#include "engine/CFontManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NPlayerGui_CCrimeStatBar.h"
++#include "engine/NPlayerGui_CMultiStatBar.h"
++#include "engine/NPlayerGui_CAutoPickupBar.h"
++#include "engine/NPlayerGui_CDrawQuestInfo.h"
+ 
++// 0x00437500
++void CPlayerGui::UpdateTimer(const CInterpolationInfo::CInterpolationInfoSet& set, float opening_time, float closing_time, EPlayerGuiMode& mode, float& timer) const
++{
++    switch (mode) {
++    case PLAYER_GUI_OPENING:
++        timer += set.GTPredictedTimeSinceLastRenderFrame / opening_time;
++        break;
++    case PLAYER_GUI_CLOSING:
++        timer -= set.GTPredictedTimeSinceLastRenderFrame / closing_time;
++        break;
++    }
++    if (timer <= 0.0f) {
++        mode = PLAYER_GUI_CLOSED;
++        timer = 0.0f;
++    } else if (timer >= 1.0f) {
++        mode = PLAYER_GUI_OPEN;
++        timer = 1.0f;
++    }
++}
++
++// 0x00438020
++NPlayerGui::CScreenMessage::CScreenMessage(const CWideString& text, long frames_to_show_for, long number_of_characters_showing)
++    : Text(text), FramesToShowFor(frames_to_show_for), NumberOfCharactersShowing(number_of_characters_showing), LinesInText(1)
++{
++    const char* chars = text.ToCharString().GetAsCharArray();
++    for (long i = 0; i < text.GetLength(); ++i) {
++        if (chars[i] == '\n' && i < text.GetLength() - 1)
++            ++LinesInText;
++    }
++}
++
++// 0x004381B0
++bool NPlayerGui::CScreenMessage::IsHardCoded() const
++{
++    CCharString marker("(HC)");
++    return Text.ToCharString().StartsWith(marker);
++}
++
++// 0x00438570
+ const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+ {
+     if (PGuiDef.IsNull())
+@@ -42,19 +114,6 @@ const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+ }
+ 
+ // 0x00438770
+-namespace NPlayerGui { 
+-class CScreenMessage {
+-public:
+-    void Update();
+-private:
+-    CWideString Text;                                       // +0x00
+-    long        FramesToShowFor;                            // +0x04
+-    long        NumberOfCharactersShowing;                  // +0x08
+-    long        LinesInText;                                // +0x0C
+-};
+-}
+-using NPlayerGui::CScreenMessage;
+-
+ void NPlayerGui::CScreenMessage::Update()
+ {
+     --FramesToShowFor;
+@@ -66,6 +125,29 @@ void NPlayerGui::CScreenMessage::Update()
+         NumberOfCharactersShowing = length;
+ }
+ 
++// 0x004387F0
++void CPlayerGui::RenderUpdateGuiTimers(const CInterpolationInfo::CInterpolationInfoSet& set) const
++{
++    UpdateTimer(set, 0.5f, 0.5f, GuiMode, FadeInTimer);
++    const CPlayerGuiDef& def = PeekGuiDef();
++    float opening_time = def.SecondsForStatsBarsToAppear;
++    float closing_time = def.SecondsForStatsBarsToDisappear;
++    UpdateTimer(set, opening_time, closing_time, PMoney->GuiMode, PMoney->FadeInTimer);
++    UpdateTimer(set, opening_time, closing_time, PRenown->GuiMode, PRenown->FadeInTimer);
++    UpdateTimer(set, opening_time, closing_time, PMorality->GuiMode, PMorality->FadeInTimer);
++    UpdateTimer(set, opening_time, closing_time, PExperience->GuiMode, PExperience->FadeInTimer);
++    UpdateTimer(set, opening_time, closing_time, PCrime->GuiMode, PCrime->FadeInTimer);
++    UpdateTimer(set, opening_time, closing_time, PStatUpdates->GuiMode, PStatUpdates->FadeInTimer);
++    UpdateTimer(set, opening_time, closing_time, PAutoPickups->GuiMode, PAutoPickups->FadeInTimer);
++    if (PDrawQuestInfo->GuiMode != PLAYER_GUI_CLOSED) {
++        UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, PDrawQuestInfo->GuiMode, PDrawQuestInfo->FadeInTimer);
++        if (PDrawQuestInfo->MiniMode) {
++            EPlayerGuiMode mode = PLAYER_GUI_OPENING;
++            UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, mode, PDrawQuestInfo->MiniModeTimer);
++        }
++    }
++}
++
+ // 0x00438990
+ long CPlayerGui::GetAbilityButton(long index)
+ {
+@@ -80,3 +162,85 @@ void CPlayerGui::SetAbilityButton(long index, long button)
+     if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
+         AbilityButtons[index] = button;
+ }
++
++// 0x00438AA0
++void CPlayerGui::AddScreenMessage(const CWideString& text)
++{
++    C2DBoxF area = GPDisplayManager->GetVVisibleTelevisionScreenArea();
++    float margin = GFAXToVX(PeekGuiDef().ScreenMessageTextPos.X);
++    if (area.TLX < margin)
++        area.TLX = margin;
++    CFontBank* font = PFontManager->GetFont(PeekGuiDef().ScreenMessageFont).Data;
++    CWideString formatted;
++    FormatStringForArea(area, *font, text, formatted);
++    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * PeekGuiDef().NumberOfSecondsScreenMessageStaysOnScreen), PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame));
++}
++
++// 0x0043A080
++void CPlayerGui::Update(bool paused)
++{
++    if (DrawGui != OldDrawGui) {
++        if (DrawGui && GuiMode == PLAYER_GUI_CLOSED) {
++            if (!ForcedClosed)
++                GuiMode = PLAYER_GUI_OPENING;
++        } else if (!DrawGui && (GuiMode == PLAYER_GUI_OPEN || GuiMode == PLAYER_GUI_OPENING)) {
++            GuiMode = PLAYER_GUI_CLOSED;
++            FadeInTimer = 0.0f;
++            ClearGui();
++        }
++        OldDrawGui = DrawGui;
++    }
++    PHeroInfoScreensManager->Update();
++    SubtitleRenderer.Update(paused);
++    if (!paused) {
++        UpdateMoney();
++        UpdateRenown();
++        UpdateMorality();
++        UpdateCrime();
++        CThing* hero = PlayerManager->GetMainPlayer().GetPPlayerCharacter();
++        if (hero && !hero->IsDead())
++            PDrawQuestInfo->Update();
++        PDrawMeleeActionButtonEffects->Update();
++        PDrawPerceivers->Update();
++        PDrawDamage->Update();
++        PDrawStatUpdates->Update();
++        PDrawAutoPickups->Update();
++        PDrawGuildSeal->Update();
++        PDrawQuickAccessIcons->Update();
++    }
++    for (std::list<NPlayerGui::CScriptScreenText>::iterator text = ScriptScreenText.begin(); text != ScriptScreenText.end();) {
++        if (text->FrameAdded < CWorld::GetFrame() - 1)
++            text = ScriptScreenText.erase(text);
++        else
++            ++text;
++    }
++    long lines = 0;
++    for (std::list<NPlayerGui::CScreenMessage>::iterator message = ScreenMessages.begin(); message != ScreenMessages.end();) {
++        NPlayerGui::CScreenMessage& screen_message = *message;
++        screen_message.Update();
++        if (screen_message.IsStillShowingText()) {
++            lines += screen_message.GetNumberOfLines();
++            if (lines >= PeekGuiDef().MaximumNumberOfScreenMessages)
++                break;
++            ++message;
++        } else {
++            message = ScreenMessages.erase(message);
++        }
++    }
++}
++
++// 0x0043A380
++void CPlayerGui::InitialActivate()
++{
++    SubtitleRenderer.Clear(false);
++    PDrawQuestInfo->Clear();
++    PMoney->ValueInitialised = false;
++    PRenown->ValueInitialised = false;
++    PMorality->ValueInitialised = false;
++    PExperience->ValueInitialised = false;
++    PCrime->ValueInitialised = false;
++    AbilityButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
++    QuickAccessButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
++    PDrawStatUpdates->SetAsInitialised(false);
++    OldDrawGui = true;
++}
+diff --git a/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp b/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
+index 9b441d7..93b6b0c 100644
+--- a/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
++++ b/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
+@@ -1,5 +1,6 @@
+ // CScreenMessage::Update() -- per-frame tick: one frame less to show, reveal the GUI def's characters-per-frame more characters, clamped to [0, text length]
+ // Leaf: ?Update@CScreenMessage@NPlayerGui@@QAEXXZ
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438770, length 117 bytes (+11 int3 padding).
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("PLAYER_GUI_PC" @ 0x0123173C),
+ // CGameDefinitionManager::Get @ 0x0044C6B0, CDefinitionManager::GetDef<T> @ 0x0043FF30, ~CCharString @ 0x0099EAE0,
+@@ -7,5 +8,5 @@
+ // number of characters revealed per frame (Ego_r.pdb CPlayerGuiDef::NumberOfCharactersScreenMessageAddsPerFrame).
+ // Shape: the lazy def load is CPlayerGui::PeekGuiDef expanded, as in CPlayerGui::GetAbilityButton (0x00438990); the
+ // sum is stored before the length call; the clamp is `if (n < 0) n = 0; else if (n > len) n = len;`.
+-// Unit: one file with CPlayerGui::PeekGuiDef (0x00438570), which this function holds expanded; both PDBs have PeekGuiDef in player_gui.obj as an ordinary function.
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
+ #include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp b/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
+index 9f00241..09947c5 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
+@@ -1,89 +1,10 @@
+-// CPlayerGui::RenderUpdateGuiTimers(float dt) -- advance the open/close fade timers of the GUI itself, of the seven stat bars (money, renown, morality, experience, crime, stat updates, auto pickups) and of the quest-info illustrator (plus its secondary fade, forced open while it is showing)
+-// Leaf: ?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Ptr->Data, Count->Info are the header CCountedPointer's (same offsets).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004387F0, 406 bytes + padding (`ret 4`). Callees: CPlayerGui::UpdateGuiTimer @ 0x00437500,
+-// CCharString(const char*, long) @ 0x0099EBF0 / dtor @ 0x0099EAE0, CGameDefinitionManager::Get @ 0x0044C6B0, GetDef<T> @ 0x0043FF30.
+-// Data: the GUI def pointer @ 0x013B878C, "PLAYER_GUI_PC" @ 0x0123173C. The def's three fade times are Ego_r.pdb members; the
+-// quest-info illustrator's secondary timer/flag (+0x30/+0x34) are named descriptively, EPlayerGuiMode values other than 1/2 unnamed.
+-// Layout: retail CPlayerGui view as the landed GetAbilityButton 0x00438990 / UpdateMorality 0x00439F20 (PDB - 8 before the subtitle
+-// renderer's tail, - 0x14 after it): PDrawQuestInfo +0x1c8, GuiMode +0x294, FadeInTimer +0x298, the stat bars +0x2cc..+0x2fc.
+-// Shape: the lazily loaded def via CPlayerGui::PeekGuiDef (home 0x00438570) expanded; the two stat-bar times are float locals; the
+-// quest-info secondary fade passes the address of a local mode forced to 2.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFINITIONMANAGER
+-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CRESOURCELIST
+-#include "stlport/fable_containers.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CGameDefinitionManager.h"
+-enum EPlayerGuiMode { GUI_MODE_CLOSED, GUI_MODE_1, GUI_MODE_OPENING, GUI_MODE_CLOSING };
+-namespace NPlayerGui {
+-class CStatBase { public:                                          // CStatBase (Ego_r.pdb offsets)
+-    unsigned char  _pad00[0x28];
+-    EPlayerGuiMode GuiMode;                                 // +0x28
+-    float          FadeInTimer;                             // +0x2c
+-};
+-class CDrawQuestInfo { public:
+-    unsigned char  _pad00[0x28];
+-    EPlayerGuiMode GuiMode;                                 // +0x28
+-    float          FadeInTimer;                             // +0x2c
+-    float          SecondaryFadeTimer;                      // +0x30 (descriptive)
+-    bool           ShowingSecondary;                        // +0x34 (descriptive)
+-};
+-}
+-#include "engine/CCountedPointer.h"
+-class CPlayerGui { public:                                         // retail-offset view (PDB - 8 / - 0x14)
+-private:
+-    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
+-public:
+-    unsigned char _pad000[0x1c8];
+-    CCountedPointer<NPlayerGui::CDrawQuestInfo> PDrawQuestInfo;   // +0x1c8 (PDB +0x1d0)
+-    unsigned char _pad1d0[0x294 - 0x1d0];
+-    EPlayerGuiMode GuiMode;                                 // +0x294 (PDB +0x2a8)
+-    float          FadeInTimer;                             // +0x298
+-    unsigned char _pad29c[0x2cc - 0x29c];
+-    CCountedPointer<NPlayerGui::CStatBase> PMoney;          // +0x2cc
+-    CCountedPointer<NPlayerGui::CStatBase> PRenown;         // +0x2d4
+-    CCountedPointer<NPlayerGui::CStatBase> PMorality;       // +0x2dc
+-    CCountedPointer<NPlayerGui::CStatBase> PExperience;     // +0x2e4
+-    CCountedPointer<NPlayerGui::CStatBase> PCrime;          // +0x2ec
+-    CCountedPointer<NPlayerGui::CStatBase> PStatUpdates;    // +0x2f4
+-    CCountedPointer<NPlayerGui::CStatBase> PAutoPickups;    // +0x2fc
+-    void UpdateGuiTimer(float dt, float openTime, float closeTime, EPlayerGuiMode* mode, float* timer);   // 0x00437500
+-    void RenderUpdateGuiTimers(float dt);
+-};
+-
+-namespace {
+-// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+-FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
+-{
+-    if (def.IsNull())
+-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+-    return *def;
+-}
+-}
+-
+-void CPlayerGui::RenderUpdateGuiTimers(float dt)
+-{
+-    UpdateGuiTimer(dt, 0.5f, 0.5f, &GuiMode, &FadeInTimer);
+-    const CPlayerGuiDef& def = GetPlayerGuiDef(PGuiDef);
+-    float openTime = def.SecondsForStatsBarsToAppear;
+-    float closeTime = def.SecondsForStatsBarsToDisappear;
+-    UpdateGuiTimer(dt, openTime, closeTime, &PMoney->GuiMode, &PMoney->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PRenown->GuiMode, &PRenown->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PMorality->GuiMode, &PMorality->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PExperience->GuiMode, &PExperience->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PCrime->GuiMode, &PCrime->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PStatUpdates->GuiMode, &PStatUpdates->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PAutoPickups->GuiMode, &PAutoPickups->FadeInTimer);
+-    if (PDrawQuestInfo->GuiMode != GUI_MODE_1) {
+-        UpdateGuiTimer(dt, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, &PDrawQuestInfo->GuiMode, &PDrawQuestInfo->FadeInTimer);
+-        if (PDrawQuestInfo->ShowingSecondary) {
+-            EPlayerGuiMode mode = GUI_MODE_OPENING;
+-            UpdateGuiTimer(dt, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, &mode, &PDrawQuestInfo->SecondaryFadeTimer);
+-        }
+-    }
+-}
+\ No newline at end of file
++// CPlayerGui::RenderUpdateGuiTimers(set) const -- advance the open/close fade timers of the GUI itself, of the seven stat bars (money, renown, morality, experience, crime, stat updates, auto pickups) and of the quest info (plus its mini-mode timer, always opening while the mini mode is on)
++// Leaf: ?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z
++// Name: Ego_r.pdb and FableWin.pdb, private const; the landed caller 0x00439070 CPlayerGui::DrawPreparePrimitivesForEngine already calls it so.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004387F0, 406 bytes, `ret 4`. Callees: CPlayerGui::UpdateTimer 0x00437500, CCharString(const char*, long) 0x0099EBF0 /
++//   ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef> 0x0043FF30.
++// Data: CPlayerGui::PGuiDef 0x013B878C, "PLAYER_GUI_PC" 0x0123173C. Def members (Ego_r.pdb): SecondsForStatsBarsToAppear +0x4E4,
++//   SecondsForStatsBarsToDisappear +0x4F0, QuestInfoSecondsToScroll +0x584.
++// Shape: the definition through PeekGuiDef, expanded; the two stat-bar times are float locals; the mini-mode call passes a local mode set to PLAYER_GUI_OPENING.
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp b/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
+index 7e5099d..c84519e 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
+@@ -1,5 +1,6 @@
+ // CPlayerGui::GetAbilityButton(long index) -- the ability bound to an ability-button slot (0 for a slot outside the GUI definition's button table)
+ // Leaf: ?GetAbilityButton@CPlayerGui@@QAEJJ@Z
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438990, length 129 bytes.
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0,
+ // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer<T>*) @ 0x0043FF30 (manifest instantiation label
+@@ -8,5 +9,5 @@
+ // renderer); the def's 0x5c-byte ability table vector is AbilityButtons (+0x7fc, Ego_r.pdb).
+ // Shape: a lazily loaded def (PeekGuiDef, expanded), the bound `(unsigned long)index < size()` after a signed `index >= 0`
+ // test, the size as a pointer difference divided by 0x5c (`imul 0B21642C9h`), the element as `*(begin() + n)`.
+-// Unit: one file with CPlayerGui::PeekGuiDef (0x00438570), which this function holds expanded; both PDBs have PeekGuiDef in player_gui.obj as an ordinary function.
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
+ #include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp b/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
+index c0ec4ca..35bb822 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
+@@ -1,5 +1,6 @@
+ // CPlayerGui::SetAbilityButton(long index, long button) -- bind an ability to an ability-button slot (ignored for a slot outside the GUI definition's button table)
+ // Leaf: ?SetAbilityButton@CPlayerGui@@QAEXJJ@Z
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438A20, length 126 bytes.
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0,
+ // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer<T>*) @ 0x0043FF30 (manifest instantiation label
+@@ -8,5 +9,5 @@
+ // renderer); the def's 0x5c-byte ability table vector is AbilityButtons (+0x7fc, Ego_r.pdb).
+ // Shape: a lazily loaded def (PeekGuiDef, expanded), the bound `(unsigned long)index < size()` after a signed `index >= 0`
+ // test, the size as a pointer difference divided by 0x5c (`imul 0B21642C9h`), the element as `*(begin() + n)`.
+-// Unit: one file with CPlayerGui::PeekGuiDef (0x00438570), which this function holds expanded; both PDBs have PeekGuiDef in player_gui.obj as an ordinary function.
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
+ #include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp b/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
+index 07d38a6..82f3c55 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
+@@ -1,11 +1,11 @@
+ // Leaf: ?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z
++// Name: FableWin.pdb and Ego_d.pdb; the class records of Ego_r.pdb and FableWin.pdb have the function, public.
+ // CPlayerGui::AddScreenMessage(const CWideString& text) -- word-wrap a message into the visible screen area (left edge pushed in to the GUI def's message margin) with the def's message font, and queue it on the screen-message list with its display time (frames-per-second x the def's seconds) and reveal speed
+ // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
+-// Names (NF223, 2026-11-22): the font comes from CFontManager::GetFont (engine/CFontManager.h; FableWin.pdb / Ego_r.pdb ?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z, the self leaf of 0x009E2C80; was a local CFontBankManager stand-in cast from PFontManager); the temporary is engine/CCountedPointer.h (was a local CCountedPointer / CCPPointerInfo model).
+-// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
++// Names (NF223, 2026-11-22): the font comes from CFontManager::GetFont (engine/CFontManager.h; FableWin.pdb and Ego_r.pdb, 0x009E2C80); the temporary is engine/CCountedPointer.h.
++//   Frames per second (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the inline static accessor GetConstantFPS().
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438AA0, length 528 bytes, `ret 4`.
+-// Callees: CDisplayManager::GetVVisibleTelevisionScreenArea 0x009BECE0 (g_pDisplayManager 0x013B8390, hidden result),
++// Callees: CDisplayManager::GetVVisibleTelevisionScreenArea 0x009BECE0 (GPDisplayManager 0x013B8390, hidden result),
+ // the lazily loaded "PLAYER_GUI_PC" def (CCharString 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, GetDef<T>
+ // 0x0043FF30, ~CCharString 0x0099EAE0; global 0x013B878C), GFAXToVX 0x009E1DA0 (__fastcall float, the float on the stack; actual-to-virtual X `K * x / width`, Ego_r / FableWin ?GFAXToVX@@YIMM@Z, the first of GFAXToVX / GFAYToVY / GFVXToAX / GFVYToAY = 0x009E1DA0 / 0x009E1DD0 / 0x009E1E10 / 0x009E1E40), the font bank's
+ // GetFont 0x009E2C80 (bank 0x013B838C, CCountedPointer by hidden pointer; count-block destroy +4 and operator delete
+@@ -18,95 +18,5 @@
+ // Shape: the message is a temporary passed straight to the inline push_back (retail keeps the ctor's eax as the source);
+ // the insert reads the old tail into a local before linking; the font counted pointer is a temporary whose dtor does not
+ // clear its words; the margin clamp is `if (area.TLX < margin) area.TLX = margin;`.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#include "fable_string.h"
+-#define FABLE_RETAIL_CDEFINITIONMANAGER
+-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CRESOURCELIST
+-#include "stlport/fable_containers.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CGameDefinitionManager.h"
+-class C2DBoxF { public:
+-    float TLX, TLY, BRX, BRY;
+-    C2DBoxF(float tlx, float tly, float brx, float bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) { }
+-};
+-class CDisplayManager { public:
+-    C2DBoxF GetVVisibleTelevisionScreenArea() const;        // 0x009BECE0
+-};
+-extern CDisplayManager* GPDisplayManager;                  // 0x013B8390
+-float __fastcall GFAXToVX(float x);                          // 0x009E1DA0
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-
+-#include "engine/CFontManager.h"                         // CFontManager::GetFont 0x009E2C80 (FableWin.pdb / Ego_r.pdb), PFontManager 0x013B838C;
+-                                                          // engine/CCountedPointer.h for the temporary (was a local CCountedPointer / CFontBankManager stand-in)
+-
+-namespace NPlayerGui {
+-class CScreenMessage { public:
+-    CWideString Text;
+-    long        FramesToShowFor;
+-    long        NumberOfCharactersShowing;
+-    long        LinesInText;
+-    CScreenMessage(const CWideString& text, long frames, long charsPerFrame);   // 0x00438020
+-};
+-}
+-struct SScreenMessageNode {
+-    SScreenMessageNode*        _M_next;
+-    SScreenMessageNode*        _M_prev;
+-    NPlayerGui::CScreenMessage _M_data;
+-};
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E (MSVCR71.DLL import thunk)
+-struct CScreenMessageList {                                 // STLport list<CScreenMessage>
+-    SScreenMessageNode* _M_node;
+-    void push_back(const NPlayerGui::CScreenMessage& value)
+-    {
+-        SScreenMessageNode* pos = _M_node;
+-        SScreenMessageNode* node = (SScreenMessageNode*)malloc(sizeof(SScreenMessageNode));
+-        new (&node->_M_data) NPlayerGui::CScreenMessage(value);
+-        SScreenMessageNode* prev = pos->_M_prev;
+-        node->_M_next = pos;
+-        node->_M_prev = prev;
+-        prev->_M_next = node;
+-        pos->_M_prev = node;
+-    }
+-};
+-
+-class CPlayerGui { public:
+-private:
+-    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
+-public:
+-    unsigned char      _pad000[0x328];
+-    CScreenMessageList ScreenMessages;                      // +0x328
+-    static void __fastcall FormatStringForArea(const C2DBoxF& area, const CFontBank& font, const CWideString& text, CWideString& out);   // 0x00437D10
+-    void AddScreenMessage(const CWideString& text);
+-};
+-
+-namespace {
+-// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+-FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
+-{
+-    if (def.IsNull())
+-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+-    return *def;
+-}
+-}
+-
+-void CPlayerGui::AddScreenMessage(const CWideString& text)
+-{
+-    C2DBoxF area = GPDisplayManager->GetVVisibleTelevisionScreenArea();
+-    float margin = GFAXToVX(GetPlayerGuiDef(PGuiDef).ScreenMessageTextPos.X);
+-    if (area.TLX < margin)
+-        area.TLX = margin;
+-    CFontBank* font = PFontManager->GetFont(GetPlayerGuiDef(PGuiDef).ScreenMessageFont).Data;
+-    CWideString formatted;
+-    FormatStringForArea(area, *font, text, formatted);
+-    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * GetPlayerGuiDef(PGuiDef).NumberOfSecondsScreenMessageStaysOnScreen), GetPlayerGuiDef(PGuiDef).NumberOfCharactersScreenMessageAddsPerFrame));
+-}
+\ No newline at end of file
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+index 8340efc..9e4117b 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+@@ -1,7 +1,7 @@
+ // CPlayerGui::Update(bool paused) -- per-frame GUI tick: react to a DrawGui toggle (open/close the GUI mode, clearing the GUI on close), update the hero-information screens and subtitles, and when not paused the stat bars and per-frame illustrators; then drop expired script screen texts and age the screen messages, discarding finished ones and stopping once the def's line budget is filled
+ // Leaf: ?Update@CPlayerGui@@QAEX_N@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A080, length 544 bytes, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A080, length 542 bytes, `ret 4`.
+ // Callees: CPlayerGui::ClearGui 0x00438230, NHeroInformationScreens::CManager::Update 0x0066E8EE, CSubtitleRenderer::Update
+ // 0x004930D7, CPlayerGui::UpdateMoney 0x00439BB0 / UpdateRenown 0x00439E00 / UpdateMorality 0x00439F20 / UpdateCrime
+ // 0x004385F0, CPlayerManager::GetMainPlayer 0x00449970, CBaseIntelligentPointer::GetPItem 0x00A01B50 (the player's
+@@ -10,196 +10,12 @@
+ // 0x00644CE2, 0x0064A060, 0x00643EB1, 0x0065196C, 0x0064D6A8), CWorld::GetFrame 0x0049D870, ~CCharString 0x0099EAE0,
+ // ~CWideString 0x0099B510, free 0x00BFEA14 (STLport list node release), CScreenMessage::Update 0x00438770, the lazily
+ // loaded "PLAYER_GUI_PC" def (0x0099EBF0 / 0x0044C6B0 / 0x0043FF30; global 0x013B878C).
+-// Layout (retail; engine/CPlayerGui.h is the PDB view): the illustrator counted pointers sit 8 below the PDB (narrower
+-// CSubtitleRenderer, as the landed UpdateRenown 0x00439E00), DrawGui/OldDrawGui/GuiMode/FadeInTimer/ForcedClosed 0x14 below
+-// (+0x290/+0x291/+0x294/+0x298/+0x29c: three 12-byte vectors before them), ScriptScreenText +0x324, ScreenMessages +0x328
+-// and PHeroInfoScreensManager +0x32c (4-byte STLport lists, as the landed AddScreenMessage 0x00438AA0). The def's screen
+-// message budget +0x904 is MaximumNumberOfScreenMessages (Ego_r.pdb); retail compares the number of lines with it.
++// Layout: engine/CPlayerGui.h (Fable.exe offsets under FABLE_RETAIL_CPLAYERGUI). The def's screen message budget +0x904 is MaximumNumberOfScreenMessages (Ego_r.pdb);
++//   retail compares the number of lines with it.
+ // Shape: STLport list loops over the sentinel's _M_next with an inline erase (next/prev locals, implicit element dtor,
+ // free(node)); the player's character is an inline GetPItem accessor on the CPlayer intelligent pointer +0x34.
+-#include "fable_compiler.h"
+-#include <stdlib.h>
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#include "engine/CThing.h"
+-
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFINITIONMANAGER
+-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CRESOURCELIST
+-#include "stlport/fable_containers.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CGameDefinitionManager.h"
+-class CWorld { public: static long __fastcall GetFrame(); };                              // 0x0049D870
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-class CPlayer { public:
+-    unsigned char           _pad00[0x34];
+-    CIntelligentPointer<CThing> PCharacter;                     // +0x34
+-    CThing* GetPlayerCharacter() const { return PCharacter.Get(); }
+-};
+ // CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+ //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+ //   GetMainPlayerNumber 0x00449700).
+-#include "engine/CPlayerManager.h"
+-class CSubtitleRenderer { public:
+-    void Update(bool paused);                               // 0x004930D7
+-};
+-namespace NHeroInformationScreens { class CManager { public: void Update(); }; }   // 0x0066E8EE
+-#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES               // HP17 (RHP16-2): the class from its shared header
+-#include "engine/NPlayerGui_CDrawStatUpdates.h"
+-namespace NPlayerGui {
+-class CDrawAutoPickups { public: void Update(); };                 // 0x00643EB1
+-class CDrawPerceivers { public: void Update(); };                  // 0x0064A1AE
+-class CDrawDamage { public: void Update(); };                      // 0x00644CE2
+-class CDrawQuestInfo { public: void Update(); };                   // 0x0064A32E
+-class CDrawGuildSeal { public: void Update(); };                   // 0x0065196C
+-class CDrawQuickAccessIcons { public: void Update(); };            // 0x0064D6A8
+-class CDrawMeleeActionButtonEffects { public: void Update(); };    // 0x0064BE45
+-class CScriptScreenText { public:
+-    CWideString   Text;                                     // +0x00
+-    float         VPos[2];                                  // +0x04
+-    unsigned long Colour;                                   // +0x0c
+-    CCharString   FontName;                                 // +0x10
+-    unsigned long FrameAdded;                               // +0x14
+-};
+-class CScreenMessage { public:
+-    CWideString Text;                                       // +0x00
+-    long        FramesToShowFor;                            // +0x04
+-    long        NumberOfCharactersShowing;                  // +0x08
+-    long        LinesInText;                                // +0x0c
+-    void Update();                                          // 0x00438770
+-};
+-}
+-template <class T> struct SListNode {
+-    SListNode* _M_next;
+-    SListNode* _M_prev;
+-    T          _M_data;
+-};
+-template <class T> struct CList {                           // STLport list (sentinel pointer)
+-    SListNode<T>* _M_node;
+-    SListNode<T>* erase(SListNode<T>* pos)
+-    {
+-        SListNode<T>* next = pos->_M_next;
+-        SListNode<T>* prev = pos->_M_prev;
+-        prev->_M_next = next;
+-        next->_M_prev = prev;
+-        pos->_M_data.~T();
+-        free(pos);
+-        return next;
+-    }
+-};
+-#include "engine/CCountedPointer.h"
+-
+-class CPlayerGui { public:
+-private:
+-    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
+-public:
+-    void*                                                   __vftable;
+-    void*                                                   World;                      // +0x04
+-    CPlayerManager*                                         PlayerManager;              // +0x08
+-    unsigned char                                           _pad00c[0x18 - 0xc];
+-    CSubtitleRenderer                                       SubtitleRenderer;           // +0x18
+-    unsigned char                                           _pad019[0x1a8 - 0x19];
+-    CCountedPointer<NPlayerGui::CDrawStatUpdates>           PDrawStatUpdates;           // +0x1a8
+-    CCountedPointer<NPlayerGui::CDrawAutoPickups>           PDrawAutoPickups;           // +0x1b0
+-    CCountedPointer<NPlayerGui::CDrawPerceivers>            PDrawPerceivers;            // +0x1b8
+-    CCountedPointer<NPlayerGui::CDrawDamage>                PDrawDamage;                // +0x1c0
+-    CCountedPointer<NPlayerGui::CDrawQuestInfo>             PDrawQuestInfo;             // +0x1c8
+-    CCountedPointer<NPlayerGui::CDrawGuildSeal>             PDrawGuildSeal;             // +0x1d0
+-    CCountedPointer<NPlayerGui::CDrawQuickAccessIcons>      PDrawQuickAccessIcons;      // +0x1d8
+-    unsigned char                                           _pad1e0[0x220 - 0x1e0];
+-    CCountedPointer<NPlayerGui::CDrawMeleeActionButtonEffects> PDrawMeleeActionButtonEffects;   // +0x220
+-    unsigned char                                           _pad228[0x290 - 0x228];
+-    bool                                                    DrawGui;                    // +0x290
+-    bool                                                    OldDrawGui;                 // +0x291
+-    long                                                    GuiMode;                    // +0x294
+-    float                                                   FadeInTimer;                // +0x298
+-    bool                                                    ForcedClosed;               // +0x29c
+-    unsigned char                                           _pad29d[0x324 - 0x29d];
+-    CList<NPlayerGui::CScriptScreenText>                    ScriptScreenText;           // +0x324
+-    CList<NPlayerGui::CScreenMessage>                       ScreenMessages;             // +0x328
+-    NHeroInformationScreens::CManager*                      PHeroInfoScreensManager;    // +0x32c
+-    void ClearGui();                                        // 0x00438230
+-    private: void UpdateMoney(); public:                                     // 0x00439BB0
+-    private:
+-    void UpdateRenown();
+-    public:
+-                                    // 0x00439E00
+-    private:
+-    void UpdateMorality();
+-    public:
+-                                  // 0x00439F20
+-    private: void UpdateCrime(); public:                                     // 0x004385F0
+-    void Update(bool paused);
+-};
+-
+-namespace {
+-// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+-FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
+-{
+-    if (def.IsNull())
+-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+-    return *def;
+-}
+-}
+-
+-void CPlayerGui::Update(bool paused)
+-{
+-    if (DrawGui != OldDrawGui) {
+-        if (DrawGui && GuiMode == 1) {
+-            if (!ForcedClosed)
+-                GuiMode = 2;
+-        } else if (!DrawGui && (GuiMode == 0 || GuiMode == 2)) {
+-            GuiMode = 1;
+-            FadeInTimer = 0.0f;
+-            ClearGui();
+-        }
+-        OldDrawGui = DrawGui;
+-    }
+-    PHeroInfoScreensManager->Update();
+-    SubtitleRenderer.Update(paused);
+-    if (!paused) {
+-        UpdateMoney();
+-        UpdateRenown();
+-        UpdateMorality();
+-        UpdateCrime();
+-        CThing* hero = PlayerManager->GetMainPlayer().GetPlayerCharacter();
+-        if (hero && !hero->IsDead())
+-            PDrawQuestInfo->Update();
+-        PDrawMeleeActionButtonEffects->Update();
+-        PDrawPerceivers->Update();
+-        PDrawDamage->Update();
+-        PDrawStatUpdates->Update();
+-        PDrawAutoPickups->Update();
+-        PDrawGuildSeal->Update();
+-        PDrawQuickAccessIcons->Update();
+-    }
+-    SListNode<NPlayerGui::CScriptScreenText>* text = ScriptScreenText._M_node->_M_next;
+-    while (text != ScriptScreenText._M_node) {
+-        if (text->_M_data.FrameAdded < CWorld::GetFrame() - 1)
+-            text = ScriptScreenText.erase(text);
+-        else
+-            text = text->_M_next;
+-    }
+-    long lines = 0;
+-    SListNode<NPlayerGui::CScreenMessage>* message = ScreenMessages._M_node->_M_next;
+-    while (message != ScreenMessages._M_node) {
+-        NPlayerGui::CScreenMessage& m = message->_M_data;
+-        m.Update();
+-        if (m.FramesToShowFor > 0) {
+-            lines += m.LinesInText;
+-            if (lines >= GetPlayerGuiDef(PGuiDef).MaximumNumberOfScreenMessages)
+-                break;
+-            message = message->_M_next;
+-        } else {
+-            message = ScreenMessages.erase(message);
+-        }
+-    }
+-}
+\ No newline at end of file
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
+index 2de70c4..e1e4fdf 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
+@@ -1,100 +1,13 @@
+ // Leaf: ?InitialActivate@CPlayerGui@@QAEXXZ
+-// CPlayerGui::InitialActivate() -- first activation of the player GUI: clear the subtitle renderer and the quest-info illustrator, hide the five stat bars, size the ability- and quick-access-button alpha arrays to the GUI definition's ability-button table (all fully opaque), clear the stat-update illustrator's flag and mark the GUI as drawn
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
++// CPlayerGui::InitialActivate() -- first activation of the player GUI: clear the subtitle renderer and the quest-info illustrator, mark the values of the five stat bars as not initialised, size the ability- and quick-access-button alpha arrays to the GUI definition's ability-button table (all fully opaque), clear the stat-update illustrator's flag and mark the GUI as drawn
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A380, length 332 bytes (+ int3 padding), plain `ret`.
+ // Callees: CSubtitleRenderer::Clear(bool) 0x00492BAB, NPlayerGui::CDrawQuestInfo::Clear 0x00647319, CCharString(const
+ // char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::
+ // GetDef<T> 0x0043FF30, vector<float>::resize(n, const float&) 0x00442770. Global: the GUI def pointer 0x013B878C
+ // ("PLAYER_GUI_PC", 0x0123173C), as the landed CPlayerGui::GetAbilityButton 0x00438990.
+-// Layout (retail offsets, local view): engine/CPlayerGui.h is the PDB layout and retail sits 8 bytes lower after the
+-// subtitle renderer (+0x18) and 0x14 lower after the three button vectors (12-byte STLport vectors; the landed
+-// GetAbilityButton puts AbilityButtons at +0x254): PDrawStatUpdates +0x1A8, PDrawQuestInfo +0x1C8, AbilityButtonsAlpha
+-// +0x260, QuickAccessButtonsAlpha +0x26C, OldDrawGui +0x291, the stat bars PMoney/PRenown/PMorality/PExperience/PCrime
+-// +0x2CC/+0x2D4/+0x2DC/+0x2E4/+0x2EC (each bar's Active flag at +8; UpdateMorality/UpdateCrime read +0x2DC/+0x2EC).
+-// Shape: the lazily loaded def through the landed inline helper; each resize's `1.0f` reference temporary is stored
++// Layout: engine/CPlayerGui.h (Fable.exe offsets under FABLE_RETAIL_CPLAYERGUI); the flag at +8 of each stat bar is CStatBase::ValueInitialised (Ego_r.pdb).
++// Shape: the lazily loaded def through PeekGuiDef, expanded; each resize's `1.0f` reference temporary is stored
+ // before the def test (right-to-left argument evaluation) and the count is the signed `/0x5c` of the def's table.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFINITIONMANAGER
+-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CRESOURCELIST
+-#include "stlport/fable_containers.h"
+-#include "engine/CPlayerGuiDef.h"
+-#include "engine/CGameDefinitionManager.h"
+-struct CFloatVector {                                       // STLport vector<float> (12 bytes)
+-    float* _M_start;
+-    float* _M_finish;
+-    float* _M_end_of_storage;
+-    void resize(unsigned long n, const float& value);       // 0x00442770
+-};
+-
+-class CSubtitleRenderer { public:
+-    void Clear(bool immediately);                           // 0x00492BAB
+-};
+-namespace NPlayerGui {
+-class CDrawQuestInfo { public:
+-    void Clear();                                           // 0x00647319
+-};
+-class CDrawStatUpdates { public:
+-    unsigned char _pad00[0x30];
+-    bool          Updating;                                 // +0x30 (descriptive)
+-};
+-class CStatBar { public:
+-    unsigned char _pad00[8];
+-    bool          Active;                                   // +0x08
+-};
+-}
+-
+-class CPlayerGui { public:                                         // retail-offset view (see Layout)
+-private:
+-    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
+-public:
+-    unsigned char                   _pad000[0x18];
+-    CSubtitleRenderer               SubtitleRenderer;       // +0x18
+-    unsigned char                   _pad019[0x1a8 - 0x19];
+-    NPlayerGui::CDrawStatUpdates*   PDrawStatUpdates;       // +0x1a8 (CCountedPointer data)
+-    unsigned char                   _pad1ac[0x1c8 - 0x1ac];
+-    NPlayerGui::CDrawQuestInfo*     PDrawQuestInfo;         // +0x1c8 (CCountedPointer data)
+-    unsigned char                   _pad1cc[0x260 - 0x1cc];
+-    CFloatVector                    AbilityButtonsAlpha;    // +0x260
+-    CFloatVector                    QuickAccessButtonsAlpha;// +0x26c
+-    unsigned char                   _pad278[0x291 - 0x278];
+-    bool                            OldDrawGui;             // +0x291
+-    unsigned char                   _pad292[0x2cc - 0x292];
+-    NPlayerGui::CStatBar*           PMoney;                 // +0x2cc
+-    void*                           PMoney_Info;
+-    NPlayerGui::CStatBar*           PRenown;                // +0x2d4
+-    void*                           PRenown_Info;
+-    NPlayerGui::CStatBar*           PMorality;              // +0x2dc
+-    void*                           PMorality_Info;
+-    NPlayerGui::CStatBar*           PExperience;            // +0x2e4
+-    void*                           PExperience_Info;
+-    NPlayerGui::CStatBar*           PCrime;                 // +0x2ec
+-    void InitialActivate();
+-};
+-
+-namespace {
+-// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+-FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
+-{
+-    if (def.IsNull())
+-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+-    return *def;
+-}
+-}
+-
+-void CPlayerGui::InitialActivate()
+-{
+-    SubtitleRenderer.Clear(false);
+-    PDrawQuestInfo->Clear();
+-    PMoney->Active = false;
+-    PRenown->Active = false;
+-    PMorality->Active = false;
+-    PExperience->Active = false;
+-    PCrime->Active = false;
+-    AbilityButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
+-    QuickAccessButtonsAlpha.resize(GetPlayerGuiDef(PGuiDef).AbilityButtons.size(), 1.0f);
+-    PDrawStatUpdates->Updating = false;
+-    OldDrawGui = true;
+-}
+\ No newline at end of file
++// Unit: written in the file of CPlayerGui::PeekGuiDef (0x00438570); both PDBs have the two functions in player_gui.obj.
++#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp b/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+index f0c28a9..a7aca51 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+@@ -63,7 +63,7 @@
+ #define FABLE_RETAIL_SCOPED_PTR
+ #define FABLE_RETAIL_SCOPED_PTR_RESET
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
+ #define FABLE_RETAIL_CSUBTITLERENDERER_CTOR
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+@@ -81,6 +81,8 @@
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CPlayerGui.h"
++#include "engine/NPlayerGui_CScreenMessage.h"
++#include "engine/NPlayerGui_CScriptScreenText.h"
+ #include "engine/CPlayerGuiDef.h"
+ #include "engine/NPlayerGui_CDrawNPCName.h"
+ #include "engine/CDefinitionManager.h"
+@@ -142,8 +144,6 @@ namespace { extern CCharString GUI_FONT_NAME; }                               //
+ 
+ namespace NPlayerGui {
+ // List elements (Ego_r.pdb sizes; only the node size matters to the list constructors here).
+-class CScriptScreenText { public: unsigned char _body[0x18]; };          // Text, VPos, Colour, FontName, FrameAdded
+-class CScreenMessage { public: unsigned char _body[0x10]; };             // Text, FramesToShowFor, NumberOfCharactersShowing, LinesInText
+ // Stat bars (ctor ??0<bar>@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z; sizes from the `new` here).
+ // Illustrators: ??0<draw>@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@...@std@@@Z, sizes from the `new` here.
+ class CDrawCombatMultiplier : public CDrawBase { public: CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E2A6
+diff --git a/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp b/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp
+index 15b0ae0..1c486c9 100644
+--- a/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp
++++ b/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp
+@@ -4,21 +4,11 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043CB60, oracle length 31 bytes: restores the class's vtable (0x01231720, RTTI
+ //   .?AV?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@), frees the object when bit 0 of the flag is set (operator delete 0x00BFE9BC) and
+ //   returns `this`; no ??1 call, so the destructor is inline and empty.
+-// Header port (NF524, 2026-11-30; R522-3): the template of engine/CTBaseSingletonNoDefaultAlloc.h under HP28's
+-//   FABLE_RETAIL_SINGLETON_INLINE_DTOR (the virtual destructor inline and empty). Self ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+-//   is in Ego_r.pdb only (one PDB, used as proven); 0x0043B570 binds the slot-0 alias ??_E of the same class at this address. Was the
+-//   non-template local struct (??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Fable.exe's class table of CPlayerGui's base has it in slot 0.
++// Template: engine/CTBaseSingletonNoDefaultAlloc.h with the virtual destructor inline and empty and the constructor protected, as in Ego_r.pdb and FableWin.pdb.
++//   The explicit instantiation writes the class table and this function; Fable.exe has them from player_gui.obj, whose constructor 0x0043B570 is a row of its own.
+ #define FABLE_RETAIL_SINGLETON_INLINE_DTOR
++#define FABLE_RETAIL_SINGLETON_PROTECTED_CTOR
+ #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+ class CPlayerGui;
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation unit that constructs the object; this
+-// helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CTBaseSingletonNoDefaultAlloc<CPlayerGui>;
+-}
+-}
++template class CTBaseSingletonNoDefaultAlloc<CPlayerGui>;
+diff --git a/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp b/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp
+index e649315..8eafebe 100644
+--- a/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp
+@@ -1,27 +1,83 @@
+-// Behaviour test for 0x00437500 CPlayerGui_UpdateTimer_00437500: steps a fade timer up (mode 2) or down (mode 3) and clamps it at
+-// 0.0 (mode 1; retail's pooled 0.0f, 0x0122DEDC) and 1.0 (mode 0).
+-// NF420 (2026-11-25): LINKED test -- it links the row object (the row function is declared here, not defined); callees are defined
+-// here under the row spellings (or as thiscall-compatible __fastcall fixtures), so the test observes the float literal the row uses:
+-// a mutated literal (0.0f -> 0.5f) changes the result and fails.
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
+-extern "C" char NF420TrapData[4096] = { 0 };
+-void __stdcall CPlayerGui_UpdateTimer_00437500(const float* pRate, float stepUp, float stepDown, int* pMode, float* pTimer);
+-// Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data
+-// symbol reads a zeroed buffer.
+-// (none)
++// Behaviour test for 0x00437500 CPlayerGui::UpdateTimer. It links the row's object.
++// An opening timer grows by time / opening time, a closing one falls by time / closing time, the two resting modes leave it. At or below 0 the mode is closed (1) and
++// the timer 0; at or above 1 the mode is open (0) and the timer 1.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@UpdateTimer@28=?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void __fastcall UpdateTimer(const void* gui, int, const float* set, float openingTime, float closingTime, long* mode, float* timer);
++enum { OPEN, CLOSED, OPENING, CLOSING };
++
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
++{
++    Unexpected();
++    return false;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++
++static bool Step(long mode, float timer, long newMode, float newTimer)
++{
++    float set[2] = { 0.25f, 100.0f };                      // the time since the last rendered frame, and the interpolation, which is not used
++    UpdateTimer(0, 0, set, 2.0f, 4.0f, &mode, &timer);     // one step: +0.125 opening, -0.0625 closing
++    if (mode == newMode && timer == newTimer) return true;
++    std::printf("FAIL mode=%ld timer=%f\n", mode, timer);
++    return false;
++}
++
+ int main()
+ {
+-    float rate = 0.1f, timer = 0.3f; int mode = 3;
+-    CPlayerGui_UpdateTimer_00437500(&rate, 1.0f, 1.0f, &mode, &timer);          // 0.3 - 0.1: still above zero
+-    bool ok = mode == 3 && timer > 0.19f && timer < 0.21f;
+-    timer = 0.05f; CPlayerGui_UpdateTimer_00437500(&rate, 1.0f, 1.0f, &mode, &timer);   // below zero: clamped
+-    ok = ok && mode == 1 && timer == 0.0f;
+-    mode = 2; timer = 0.95f; CPlayerGui_UpdateTimer_00437500(&rate, 1.0f, 1.0f, &mode, &timer);
+-    ok = ok && mode == 0 && timer == 1.0f;
+-    if (ok) printf("PASS CPlayerGui::UpdateTimer 0x00437500\n");
+-    else printf("FAIL mode=%d timer=%f\n", mode, timer);
+-    return ok ? 0 : 1;
++    if (!Step(OPENING, 0.5f, OPENING, 0.625f) || !Step(CLOSING, 0.5f, CLOSING, 0.4375f)) return 1;
++    if (!Step(OPEN, 0.5f, OPEN, 0.5f) || !Step(CLOSED, 0.5f, CLOSED, 0.5f)) return 1;
++    if (!Step(OPENING, 0.875f, OPEN, 1.0f) || !Step(OPENING, 0.95f, OPEN, 1.0f)) return 1;       // exactly 1, and above 1
++    if (!Step(CLOSING, 0.0625f, CLOSED, 0.0f) || !Step(CLOSING, 0.03f, CLOSED, 0.0f)) return 1;  // exactly 0, and below 0
++    if (!Step(OPEN, 0.0f, CLOSED, 0.0f) || !Step(CLOSED, 1.5f, OPEN, 1.0f)) return 1;            // the ends count in every mode
++    std::printf("PASS CPlayerGui::UpdateTimer 0x00437500\n");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/43/CScreenMessage_CScreenMessage_00438020_test.cpp b/rebuild/tests/00/43/CScreenMessage_CScreenMessage_00438020_test.cpp
+index 84dbfba..f9c0f98 100644
+--- a/rebuild/tests/00/43/CScreenMessage_CScreenMessage_00438020_test.cpp
++++ b/rebuild/tests/00/43/CScreenMessage_CScreenMessage_00438020_test.cpp
+@@ -1,29 +1,91 @@
+-// Behaviour test for 0x00438020: CScreenMessage ctor: copies text/timings, LinesInText = 1 + newlines that are not the last character
++// Behaviour test for 0x00438020, the constructor of NPlayerGui::CScreenMessage. It links the row's object.
++// The text is copied, the two numbers are stored, and LinesInText is 1 plus the newlines that are not the last character. The one converted text is destroyed again.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static int g_fail = 0;
+-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %%d\n", __LINE__); } } while (0)
+-struct Msg {
+-    const char* text; long frames, chars, lines;
+-    Msg(const char* t, long f, long c) : text(t), frames(f), chars(c), lines(1)
+-    {
+-        long len = (long)std::strlen(t);
+-        for (long i = 0; i < len; ++i)
+-            if (t[i] == '\n' && i < len - 1) ++lines;
+-    }
+-};
+-static void Run()
++
++#pragma comment(linker, "/alternatename:@Construct@20=??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@CopyText@12")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=@ToCharString@12")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=@GetLength@4")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Message { Data* Text; long Frames, Characters, Lines; };
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
+ {
+-    Msg a("one", 10, 2); CHECK(a.lines == 1 && a.frames == 10 && a.chars == 2);
+-    Msg b("one\ntwo\nthree", 1, 0); CHECK(b.lines == 3);
+-    Msg c("trailing\n", 1, 0); CHECK(c.lines == 1);
+-    Msg d("", 1, 0); CHECK(d.lines == 1);
++    Unexpected();
++    return false;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++extern "C" Message* __fastcall Construct(Message* message, int, Data** text, long frames, long characters);
++
++static Data** g_text;
++static int g_copies, g_converted, g_destroyed, g_bad;
++extern "C" const char g_nullChar = 0;
++extern "C" void* __fastcall CopyText(Data** to, int, Data** from) { ++g_copies; if (from != g_text) g_bad = 1; *to = *from; return to; }
++extern "C" Data** __fastcall ToCharString(Data** text, int, Data** result) { ++g_converted; if (text != g_text) g_bad = 1; *result = *text; return result; }
++extern "C" long __fastcall GetLength(Data** text) { if (text != g_text) g_bad = 1; return *text ? (*text)->Length : 0; }
++extern "C" void __fastcall StringDestructor(Data** text) { ++g_destroyed; if (*text != *g_text) g_bad = 1; }
++
++static bool Run(const char* chars, long lines)
++{
++    Data data = { chars, chars ? (long)std::strlen(chars) : 0 };
++    Data* text = chars ? &data : 0;
++    Message m[3];
++    std::memset(m, 0xAB, sizeof m);
++    g_text = &text; g_copies = g_converted = g_destroyed = 0;
++    if (Construct(&m[1], 0, &text, 90, 7) != &m[1]) return false;
++    if (m[1].Text != text || m[1].Frames != 90 || m[1].Characters != 7 || m[1].Lines != lines) return false;
++    for (int i = 0; i < (int)sizeof m[0]; ++i) if (((unsigned char*)&m[0])[i] != 0xAB || ((unsigned char*)&m[2])[i] != 0xAB) return false;
++    return g_copies == 1 && g_converted == 1 && g_destroyed == 1 && !g_bad;
+ }
+ 
+ int main()
+ {
+-    Run();
+-    if (g_fail) { std::printf("00438020_TEST FAIL\n"); return 1; }
++    static const struct { const char* Text; long Lines; } cases[] = { { "one line", 1 }, { "two\nlines", 2 }, { "newline last\n", 1 }, { "\n\n", 2 }, { "\na\n\nb", 4 }, { "\n", 1 }, { "", 1 }, { 0, 1 } };
++    for (int i = 0; i < 8; ++i) if (!Run(cases[i].Text, cases[i].Lines)) { std::printf("00438020_TEST FAIL case %d\n", i); return 1; }
+     std::printf("00438020_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp b/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp
+index 4798d90..b279b87 100644
+--- a/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp
++++ b/rebuild/tests/00/43/CScreenMessage_IsHardCoded_004381b0_test.cpp
+@@ -1,87 +1,91 @@
+-// Behaviour test for 004381b0: src/004381b0.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
+-// and arguments are observable. CScreenMessage::IsHardCoded() const
++// Behaviour test for 0x004381B0 NPlayerGui::CScreenMessage::IsHardCoded. It links the row's object.
++// True only when the text starts with "(HC)". The marker and the converted text are each destroyed once, the converted text first.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-// ---- source (verbatim) ----
+-// CScreenMessage::IsHardCoded() const -- true when the message text starts with the "(HC)" hard-coded marker
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004381B0, length 117 bytes (+11 int3 padding).
+-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("(HC)" @ 0x0123172C, length -1),
+-// CWideString::ConvertToCharString() const @ 0x0099B2C0 (hidden result pointer), strncmp @ 0x00BFEAF8,
+-// ~CCharString @ 0x0099EAE0 (temporary first, then the marker). "" = 0x0129AAF4.
+-// Shape: the marker (frame +4) is a named local; the converted text is the temporary OBJECT of an inline
+-// StartsWith(const CCharString&) member call in the return expression, so the conversion runs before the strncmp
+-// arguments are read, the temporary gets its own frame word (+8, live for the whole full expression) and is read through
+-// the returned pointer (`mov eax,[eax]`), and it dies before the marker. GetPString/GetLength are the inline null-safe
+-// accessors (`p == 0 ? 0 : p->len` shares the tested zero); `!strncmp(...)` returns through `neg ; sbb ; inc`.
+-#include <string.h>
+-
+-class CCharStringData { public:
+-    const char* m_pText;                             // +0x00
+-    long        m_Length;                            // +0x04
+-};
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString(const char* text, long length = -1); // 0x0099EBF0
+-    ~CCharString();                                  // 0x0099EAE0
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pText; }
+-    long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_Length; }
+-    bool StartsWith(const CCharString& prefix) const
+-    {
+-        return !strncmp(GetPString(), prefix.GetPString(), prefix.GetLength());
+-    }
+-};
++#pragma comment(linker, "/alternatename:@IsHardCoded@4=?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=@ToCharString@12")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
+ 
+-class CWideString { public:
+-    void* m_pData;
+-    CCharString ConvertToCharString() const;         // 0x0099B2C0
+-};
+-
+-class CScreenMessage {
+-public:
+-    bool IsHardCoded() const;
+-private:
+-    CWideString Text;                                // +0x00
+-    long        FramesToShowFor;                     // +0x04
+-    long        NumberOfCharactersShowing;           // +0x08
+-    long        LinesInText;                         // +0x0C
+-};
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Message { Data* Text; long Frames, Characters, Lines; };
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
++{
++    Unexpected();
++    return false;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++extern "C" bool __fastcall IsHardCoded(const Message* message);
+ 
+-bool CScreenMessage::IsHardCoded() const
++static Message g_message;
++static Data g_marker;
++static int g_markers, g_converted, g_destroyed, g_bad;
++extern "C" const char g_nullChar = 0;
++extern "C" void* __fastcall StringConstructor(Data** string, int, const char* text, long length)
+ {
+-    CCharString marker("(HC)");
+-    return Text.ConvertToCharString().StartsWith(marker);
++    ++g_markers;
++    if (length != -1 || std::strcmp(text, "(HC)") != 0) g_bad = 1;
++    g_marker.Chars = text; g_marker.Length = 4; *string = &g_marker;
++    return string;
+ }
++extern "C" Data** __fastcall ToCharString(Data** text, int, Data** result) { ++g_converted; if (text != &g_message.Text) g_bad = 1; *result = *text; return result; }
++extern "C" void __fastcall StringDestructor(Data** string) { if (*string != (g_destroyed ? &g_marker : g_message.Text)) g_bad = 1; ++g_destroyed; }
+ 
+-// ---- stubs and driver ----
+-#include <cstdlib>
+-static int g_live = 0, g_ctors = 0, g_dtors = 0;
+-CCharString::CCharString(const char* text, long length)
++static bool Run(const char* chars, bool expected)
+ {
+-    ++g_ctors; ++g_live; CHECK(length == -1);
+-    m_pData = (CCharStringData*)malloc(sizeof(CCharStringData));
+-    m_pData->m_pText = text; m_pData->m_Length = (long)strlen(text);
++    Data data = { chars, chars ? (long)std::strlen(chars) : 0 };
++    g_message.Text = chars ? &data : 0;
++    g_markers = g_converted = g_destroyed = 0;
++    return IsHardCoded(&g_message) == expected && g_markers == 1 && g_converted == 1 && g_destroyed == 2 && !g_bad;
+ }
+-CCharString::~CCharString() { ++g_dtors; --g_live; free(m_pData); }
+-CCharString CWideString::ConvertToCharString() const { return CCharString((const char*)m_pData); }
++
+ int main()
+ {
+-    static unsigned char raw[sizeof(CScreenMessage)];
+-    CScreenMessage* m = (CScreenMessage*)raw;
+-    CWideString* text = (CWideString*)raw;   // Text at +0x00
+-    text->m_pData = (void*)"(HC)Quest complete";
+-    CHECK(m->IsHardCoded());
+-    text->m_pData = (void*)"(HC)";
+-    CHECK(m->IsHardCoded());
+-    text->m_pData = (void*)"Quest (HC)";
+-    CHECK(!m->IsHardCoded());
+-    text->m_pData = (void*)"(H";
+-    CHECK(!m->IsHardCoded());
+-    text->m_pData = (void*)"";
+-    CHECK(!m->IsHardCoded());
+-    CHECK(g_live == 0 && g_ctors == 10 && g_dtors == 10);
+-    if (fails == 0) printf("004381b0_TEST PASS\n");
+-    return fails;
++    static const struct { const char* Text; bool HardCoded; } cases[] = { { "(HC)Press a button", true }, { "(HC)", true }, { "(HC", false }, { " (HC)", false }, { "(hc)", false }, { "Hello", false }, { "", false }, { 0, false } };
++    for (int i = 0; i < 8; ++i) if (!Run(cases[i].Text, cases[i].HardCoded)) { std::printf("004381b0_TEST FAIL case %d\n", i); return 1; }
++    std::printf("004381b0_TEST PASS\n");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+index df09668..ab5e20c 100644
+--- a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+@@ -1,36 +1,81 @@
+-// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef: on first use loads the definition "PLAYER_GUI_PC" (retail 0x0123173C, length -1)
+-// through the game's definition manager into CPlayerGui::PGuiDef, then returns the cached definition without loading again.
+-// The row function is declared here, not defined: the test links the row object, and defines its callees under their real names.
++// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef. It links the row's object.
++// The first call loads the definition "PLAYER_GUI_PC" into CPlayerGui::PGuiDef; the second gives it back without a load.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-class CPlayerGuiDef { public: int v; };
+-class CCharString { public: const char* Text; CCharString(const char* text, long length); ~CCharString(); };
+-template <class T> class CDefPointer { public: T* PDef; };
++
++#pragma comment(linker, "/alternatename:@PeekGuiDef@0=?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void* __fastcall PeekGuiDef();
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
+ class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
+-class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };
+-class CPlayerGui { friend class CDefinitionManager; static CDefPointer<const CPlayerGuiDef> PGuiDef; public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+-CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
+-static CPlayerGuiDef g_def; static CGameDefinitionManager g_manager;
+-static const char* g_s = 0; static long g_n = 0; static int g_ctor = 0, g_dtor = 0, g_get = 0, g_load = 0; static const CCharString* g_name = 0;
+-CCharString::CCharString(const char* text, long length) { Text = text; g_s = text; g_n = length; ++g_ctor; g_name = this; }
+-CCharString::~CCharString() { ++g_dtor; }
+-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { ++g_get; return g_manager; }
+-template <> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString& name, CDefPointer<const CPlayerGuiDef>* out) const
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
+ {
+-    ++g_load; if (&name != g_name || out != &CPlayerGui::PGuiDef || g_dtor != 0) g_load += 100;
+-    out->PDef = &g_def; return true;
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
+ }
+-// The row's file also holds 0x00438770, which calls this one; it is not reached from here.
+-class CWideString { public: long GetLength() const; };
+-long CWideString::GetLength() const { return 0; }
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++
+ int main()
+ {
+-    const CPlayerGuiDef& d = CPlayerGui::PeekGuiDef();
+-    if (&d != &g_def || g_ctor != 1 || g_dtor != 1 || g_get != 1 || g_load != 1 || g_n != -1 || g_s == 0 || std::strcmp(g_s, "PLAYER_GUI_PC") != 0) {
+-        std::printf("FAIL first ctor=%d get=%d load=%d s=%s\n", g_ctor, g_get, g_load, g_s ? g_s : "(null)"); return 1;
+-    }
+-    const CPlayerGuiDef& d2 = CPlayerGui::PeekGuiDef();
+-    if (&d2 != &g_def || g_ctor != 1 || g_load != 1) { std::printf("FAIL cached\n"); return 1; }
++    if (PeekGuiDef() != g_def || g_loads != 1 || g_strings != 0 || g_guiDef != g_def || g_bad) { std::printf("FAIL first call\n"); return 1; }
++    if (PeekGuiDef() != g_def || g_loads != 1 || g_bad) { std::printf("FAIL second call\n"); return 1; }
++    int other;
++    g_guiDef = &other;
++    if (PeekGuiDef() != &other || g_loads != 1) { std::printf("FAIL other definition\n"); return 1; }
+     std::printf("_global_00438570_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/43/CScreenMessage_Update_00438770_test.cpp b/rebuild/tests/00/43/CScreenMessage_Update_00438770_test.cpp
+index 98df695..ae26b8a 100644
+--- a/rebuild/tests/00/43/CScreenMessage_Update_00438770_test.cpp
++++ b/rebuild/tests/00/43/CScreenMessage_Update_00438770_test.cpp
+@@ -1,34 +1,88 @@
+-// Behaviour test for 0x00438770: CScreenMessage::Update: frames - 1, characters += the GUI def's per-frame count (def loaded once), clamped to [0, length]
++// Behaviour test for 0x00438770 NPlayerGui::CScreenMessage::Update. It links the row's object.
++// One frame less to show; the characters shown grow by the definition's number (+0x90C) and stay between 0 and the length of the text. The definition is loaded once.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static int g_fail = 0;
+-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %%d\n", __LINE__); } } while (0)
+-struct Def { long perFrame; };
+-static Def g_defStore = { 3 };
+-static Def* g_def = 0; static int g_loads = 0;
+-static const Def* GetDef() { if (!g_def) { ++g_loads; g_def = &g_defStore; } return g_def; }
+-struct Msg {
+-    long length; long frames, chars;
+-    void Update()
+-    {
+-        --frames;
+-        chars += GetDef()->perFrame;
+-        long len = length;
+-        if (chars < 0) chars = 0; else if (chars > len) chars = len;
+-    }
+-};
+-static void Run()
++
++#pragma comment(linker, "/alternatename:@Update@4=?Update@CScreenMessage@NPlayerGui@@QAEXXZ")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=@GetLength@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Message { long Text, Frames, Characters, Lines; };
++extern "C" void __fastcall Update(Message* message);
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
+ {
+-    Msg m; m.length = 7; m.frames = 5; m.chars = 0;
+-    m.Update(); CHECK(m.frames == 4 && m.chars == 3 && g_loads == 1);
+-    m.Update(); m.Update(); CHECK(m.chars == 7 && m.frames == 2 && g_loads == 1);
+-    g_defStore.perFrame = -20; m.Update(); CHECK(m.chars == 0);
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++static Message g_message;
++extern "C" long __fastcall GetLength(void* text) { if (text != &g_message.Text) g_bad = 1; return 10; }
++
++static bool Step(long characters, long perFrame, long expected)
++{
++    g_message.Text = 5; g_message.Frames = 20; g_message.Characters = characters; g_message.Lines = 3;
++    g_def[0x90C / 4] = perFrame;
++    Update(&g_message);
++    return g_message.Text == 5 && g_message.Frames == 19 && g_message.Characters == expected && g_message.Lines == 3 && g_loads == 1 && g_strings == 0 && !g_bad;
+ }
+ 
+ int main()
+ {
+-    Run();
+-    if (g_fail) { std::printf("00438770_TEST FAIL\n"); return 1; }
++    if (!Step(4, 3, 7) || !Step(7, 3, 10) || !Step(9, 3, 10) || !Step(-5, 3, 0) || !Step(2, -2, 0) || !Step(1, 0, 1)) { std::printf("00438770_TEST FAIL characters %ld\n", g_message.Characters); return 1; }
+     std::printf("00438770_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0_test.cpp b/rebuild/tests/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0_test.cpp
+index 3d6118c..e69376e 100644
+--- a/rebuild/tests/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0_test.cpp
+@@ -1,132 +1,112 @@
+-// Behaviour test for 004387f0 (CPlayerGui::RenderUpdateGuiTimers): GUI timer at 0.5/0.5, seven stat bars at the def's times,
+-// quest-info timer unless in mode 1, secondary fade with a forced mode 2 when flagged; the def is loaded once.
+-#include "fable_compiler.h"
++// Behaviour test for 0x004387F0 CPlayerGui::RenderUpdateGuiTimers. It links the row's object; UpdateTimer (0x00437500) is the object's own.
++// One frame of 0.0625 s. The GUI's timer runs with 0.5 s both ways, the seven stat bars with the definition's times (+0x4E4 opening, +0x4F0 closing), the quest info with
++// +0x584 both ways and only while it is not closed; its mini-mode timer always opens, and only in the mini mode. Every other word stays.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-class CCharString { public:
+-    const char* text;
+-    CCharString(const char* t, long) : text(t) {}
+-    ~CCharString() {}
+-};
+-class CPlayerGuiDef { public:
+-    unsigned char _pad000[0x4e4];
+-    float         StatBarOpenTime;
+-    unsigned char _pad4e8[0x4f0 - 0x4e8];
+-    float         StatBarCloseTime;
+-    unsigned char _pad4f4[0x584 - 0x4f4];
+-    float         QuestInfoFadeTime;
+-};
+-struct CPlayerGuiDefPointer { CPlayerGuiDef* Object; };
+-CPlayerGuiDefPointer g_PlayerGuiDef = { 0 };
+-static CPlayerGuiDef s_def;
+-static int s_loads = 0;
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out)
+-    { if (std::strcmp(name.text, "PLAYER_GUI_PC") == 0) { out->Object = &s_def; ++s_loads; } return true; }
+-};
+-static CDefinitionManager s_mgr;
+-class CGameDefinitionManager { public: static CDefinitionManager& __fastcall Get() { return s_mgr; } };
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
++
++#pragma comment(linker, "/alternatename:@RenderUpdateGuiTimers@12=?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void __fastcall RenderUpdateGuiTimers(void* gui, int, const float* set);
++enum { OPEN, CLOSED, OPENING, CLOSING };
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
+ {
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
+ }
+-enum EPlayerGuiMode { GUI_MODE_CLOSED, GUI_MODE_1, GUI_MODE_OPENING, GUI_MODE_CLOSING };
+-namespace NPlayerGui {
+-class CStatBase { public:                                          // CStatBase (Ego_r.pdb offsets)
+-    unsigned char  _pad00[0x28];
+-    EPlayerGuiMode GuiMode;                                 // +0x28
+-    float          FadeInTimer;                             // +0x2c
+-};
+-class CDrawQuestInfo { public:
+-    unsigned char  _pad00[0x28];
+-    EPlayerGuiMode GuiMode;                                 // +0x28
+-    float          FadeInTimer;                             // +0x2c
+-    float          SecondaryFadeTimer;                      // +0x30 (descriptive)
+-    bool           ShowingSecondary;                        // +0x34 (descriptive)
+-};
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++union Word { long L; float F; void* P; };
++static Word g_gui[0x340 / 4], g_guiBefore[0x340 / 4], g_bars[7][0x40 / 4], g_barsBefore[7][0x40 / 4], g_quest[0x40 / 4], g_questBefore[0x40 / 4];
++
++static bool Same(const Word* now, const Word* before, int words, int a, int b, int c)
++{
++    for (int i = 0; i < words; ++i) if (i * 4 != a && i * 4 != b && i * 4 != c && now[i].L != before[i].L) { std::printf("word +0x%x changed\n", i * 4); return false; }
++    return true;
+ }
+-template<class T> class CCountedPointer { public:
+-    T*    Ptr;
+-    void* Count;
+-    T* operator->() const { return Ptr; }
+-};
+-class CPlayerGui { public:                                         // retail-offset view (PDB - 8 / - 0x14)
+-    unsigned char _pad000[0x1c8];
+-    CCountedPointer<NPlayerGui::CDrawQuestInfo> PDrawQuestInfo;   // +0x1c8 (PDB +0x1d0)
+-    unsigned char _pad1d0[0x294 - 0x1d0];
+-    EPlayerGuiMode GuiMode;                                 // +0x294 (PDB +0x2a8)
+-    float          FadeInTimer;                             // +0x298
+-    unsigned char _pad29c[0x2cc - 0x29c];
+-    CCountedPointer<NPlayerGui::CStatBase> PMoney;          // +0x2cc
+-    CCountedPointer<NPlayerGui::CStatBase> PRenown;         // +0x2d4
+-    CCountedPointer<NPlayerGui::CStatBase> PMorality;       // +0x2dc
+-    CCountedPointer<NPlayerGui::CStatBase> PExperience;     // +0x2e4
+-    CCountedPointer<NPlayerGui::CStatBase> PCrime;          // +0x2ec
+-    CCountedPointer<NPlayerGui::CStatBase> PStatUpdates;    // +0x2f4
+-    CCountedPointer<NPlayerGui::CStatBase> PAutoPickups;    // +0x2fc
+-    struct Call { float dt, open, close; EPlayerGuiMode* mode; EPlayerGuiMode modeVal; float* timer; };
+-    Call calls[16]; int ncalls;
+-    void UpdateGuiTimer(float dt, float openTime, float closeTime, EPlayerGuiMode* mode, float* timer)
+-    { Call c = { dt, openTime, closeTime, mode, *mode, timer }; calls[ncalls++] = c; }
+-    void RenderUpdateGuiTimers(float dt);
+-};
+ 
+-void CPlayerGui::RenderUpdateGuiTimers(float dt)
++static bool Run(long guiMode, float guiTimer, long questMode, float questTimer, bool mini, float miniTimer)
+ {
+-    UpdateGuiTimer(dt, 0.5f, 0.5f, &GuiMode, &FadeInTimer);
+-    const CPlayerGuiDef* def = GetPlayerGuiDef();
+-    float openTime = def->StatBarOpenTime;
+-    float closeTime = def->StatBarCloseTime;
+-    UpdateGuiTimer(dt, openTime, closeTime, &PMoney->GuiMode, &PMoney->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PRenown->GuiMode, &PRenown->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PMorality->GuiMode, &PMorality->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PExperience->GuiMode, &PExperience->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PCrime->GuiMode, &PCrime->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PStatUpdates->GuiMode, &PStatUpdates->FadeInTimer);
+-    UpdateGuiTimer(dt, openTime, closeTime, &PAutoPickups->GuiMode, &PAutoPickups->FadeInTimer);
+-    if (PDrawQuestInfo->GuiMode != GUI_MODE_1) {
+-        UpdateGuiTimer(dt, def->QuestInfoFadeTime, def->QuestInfoFadeTime, &PDrawQuestInfo->GuiMode, &PDrawQuestInfo->FadeInTimer);
+-        if (PDrawQuestInfo->ShowingSecondary) {
+-            EPlayerGuiMode mode = GUI_MODE_OPENING;
+-            UpdateGuiTimer(dt, def->QuestInfoFadeTime, def->QuestInfoFadeTime, &mode, &PDrawQuestInfo->SecondaryFadeTimer);
+-        }
++    std::memset(g_gui, 0xAB, sizeof g_gui); std::memset(g_bars, 0xAB, sizeof g_bars); std::memset(g_quest, 0xAB, sizeof g_quest);
++    ((float*)g_def)[0x4E4 / 4] = 0.25f; ((float*)g_def)[0x4F0 / 4] = 1.0f; ((float*)g_def)[0x584 / 4] = 0.125f;
++    g_gui[0x294 / 4].L = guiMode; g_gui[0x298 / 4].F = 0.5f;
++    for (int i = 0; i < 7; ++i) {
++        g_gui[(0x2CC + 8 * i) / 4].P = g_bars[i];
++        g_bars[i][0x28 / 4].L = i & 1 ? CLOSING : OPENING; g_bars[i][0x2C / 4].F = 0.25f + i / 64.0f;
+     }
++    g_gui[0x1C8 / 4].P = g_quest;
++    g_quest[0x28 / 4].L = questMode; g_quest[0x2C / 4].F = 0.25f; g_quest[0x30 / 4].F = 0.125f; *(bool*)&g_quest[0x34 / 4] = mini;
++    std::memcpy(g_guiBefore, g_gui, sizeof g_gui); std::memcpy(g_barsBefore, g_bars, sizeof g_bars); std::memcpy(g_questBefore, g_quest, sizeof g_quest);
++    float set[2] = { 0.0625f, 100.0f };
++    RenderUpdateGuiTimers(g_gui, 0, set);
++    if (g_gui[0x294 / 4].L != guiMode || g_gui[0x298 / 4].F != guiTimer) return false;
++    for (int i = 0; i < 7; ++i)
++        if (g_bars[i][0x28 / 4].L != (i & 1 ? CLOSING : OPENING) || g_bars[i][0x2C / 4].F != 0.25f + i / 64.0f + (i & 1 ? -0.0625f : 0.25f)) return false;
++    if (g_quest[0x28 / 4].L != questMode || g_quest[0x2C / 4].F != questTimer || g_quest[0x30 / 4].F != miniTimer) return false;
++    for (int i = 0; i < 7; ++i) if (!Same(g_bars[i], g_barsBefore[i], 16, 0x28, 0x2C, 0x2C)) return false;
++    return Same(g_gui, g_guiBefore, 0x340 / 4, 0x294, 0x298, 0x298) && Same(g_quest, g_questBefore, 16, 0x28, 0x2C, 0x30) && g_loads == 1 && g_strings == 0 && !g_bad;
+ }
+ 
+-static int fails = 0;
+-static void check(bool c, int n) { if (!c) { std::printf("fail %d\n", n); ++fails; } }
+ int main()
+ {
+-    s_def.StatBarOpenTime = 1.5f; s_def.StatBarCloseTime = 2.5f; s_def.QuestInfoFadeTime = 0.75f;
+-    static NPlayerGui::CStatBase bars[7];
+-    static NPlayerGui::CDrawQuestInfo qi;
+-    static CPlayerGui gui;
+-    std::memset(bars, 0, sizeof(bars)); std::memset(&qi, 0, sizeof(qi)); std::memset(&gui, 0, sizeof(gui));
+-    CCountedPointer<NPlayerGui::CStatBase>* ptrs[7] = { &gui.PMoney, &gui.PRenown, &gui.PMorality, &gui.PExperience, &gui.PCrime, &gui.PStatUpdates, &gui.PAutoPickups };
+-    for (int i = 0; i < 7; ++i) ptrs[i]->Ptr = &bars[i];
+-    gui.PDrawQuestInfo.Ptr = &qi;
+-    qi.GuiMode = GUI_MODE_CLOSED; qi.ShowingSecondary = true;
+-    gui.RenderUpdateGuiTimers(0.1f);
+-    check(gui.ncalls == 10 && s_loads == 1, 1);
+-    check(gui.calls[0].open == 0.5f && gui.calls[0].close == 0.5f && gui.calls[0].mode == &gui.GuiMode && gui.calls[0].timer == &gui.FadeInTimer, 2);
+-    for (int i = 0; i < 7; ++i)
+-        check(gui.calls[1 + i].open == 1.5f && gui.calls[1 + i].close == 2.5f && gui.calls[1 + i].mode == &bars[i].GuiMode && gui.calls[1 + i].timer == &bars[i].FadeInTimer && gui.calls[1 + i].dt == 0.1f, 10 + i);
+-    check(gui.calls[8].open == 0.75f && gui.calls[8].mode == &qi.GuiMode && gui.calls[8].timer == &qi.FadeInTimer, 3);
+-    check(gui.calls[9].modeVal == GUI_MODE_OPENING && gui.calls[9].timer == &qi.SecondaryFadeTimer && gui.calls[9].close == 0.75f, 4);
+-    gui.ncalls = 0; qi.ShowingSecondary = false;
+-    gui.RenderUpdateGuiTimers(0.2f);
+-    check(gui.ncalls == 9 && s_loads == 1, 5);
+-    gui.ncalls = 0; qi.GuiMode = GUI_MODE_1;
+-    gui.RenderUpdateGuiTimers(0.2f);
+-    check(gui.ncalls == 8, 6);
+-    if (fails == 0) std::printf("004387f0_TEST PASS\n");
+-    return fails;
+-}
+\ No newline at end of file
++    if (!Run(OPENING, 0.625f, OPENING, 0.75f, true, 0.625f)) { std::printf("004387f0_TEST FAIL opening\n"); return 1; }
++    if (!Run(CLOSING, 0.375f, OPEN, 0.25f, true, 0.625f)) { std::printf("004387f0_TEST FAIL mini mode with an open quest info\n"); return 1; }
++    if (!Run(OPEN, 0.5f, OPENING, 0.75f, false, 0.125f)) { std::printf("004387f0_TEST FAIL no mini mode\n"); return 1; }
++    if (!Run(CLOSED, 0.5f, CLOSED, 0.25f, true, 0.125f)) { std::printf("004387f0_TEST FAIL closed quest info\n"); return 1; }
++    std::printf("004387f0_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/43/CPlayerGui_GetAbilityButton_00438990_test.cpp b/rebuild/tests/00/43/CPlayerGui_GetAbilityButton_00438990_test.cpp
+index 118a113..f802edc 100644
+--- a/rebuild/tests/00/43/CPlayerGui_GetAbilityButton_00438990_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_GetAbilityButton_00438990_test.cpp
+@@ -1,19 +1,91 @@
+-// Behaviour test for 0x00438990: GetAbilityButton: bounded read after the lazy def load.
+-// The reconstructed logic runs over a host model of the retail classes and callees.
++// Behaviour test for 0x00438990 CPlayerGui::GetAbilityButton. It links the row's object.
++// Inside the definition's table of buttons (+0x7FC .. +0x800, 0x5C bytes each) the function returns the word of the GUI's own list (+0x254); outside it returns 0.
+ #include <cstdio>
+-static int g_fail = 0;
+-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %d\n", __LINE__); } } while (0)
+-static unsigned long g_defCount = 0; static bool g_loaded = false; static int g_loads = 0;
+-static unsigned long NumButtons() { if (!g_loaded) { g_loaded = true; ++g_loads; g_defCount = 4; } return g_defCount; }
+-struct Gui { long buttons[4];
+-  long Get(long i) { if (i >= 0 && (unsigned long)i < NumButtons()) return buttons[i]; return 0; }
+-  void Set(long i, long b) { if (i >= 0 && (unsigned long)i < NumButtons()) buttons[i] = b; } };
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@GetAbilityButton@12=?GetAbilityButton@CPlayerGui@@QAEJJ@Z")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" long __fastcall GetAbilityButton(void* gui, int, long index);
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
++{
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++static long g_buttons[5];
++static long g_gui[0x340 / 4];
++
++static void SetUp()
++{
++    for (int i = 0; i < 0x340 / 4; ++i) g_gui[i] = 0x01010101;
++    for (int i = 0; i < 5; ++i) g_buttons[i] = 40 + i;
++    g_gui[0x254 / 4] = (long)&g_buttons[1];
++    g_def[0x7FC / 4] = 0x10000; g_def[0x800 / 4] = 0x10000 + 3 * 0x5C;       // three buttons of 0x5C bytes in the definition
++}
+ 
+-static int run() { Gui g = {{5,6,7,8}}; CHECK(g.Get(-1) == 0 && g_loads == 0); CHECK(g.Get(3) == 8 && g_loads == 1); CHECK(g.Get(4) == 0 && g.Get(0) == 5 && g_loads == 1); return 0; }
+ int main()
+ {
+-    run();
+-    if (g_fail) { std::printf("00438990_TEST FAIL\n"); return 1; }
++    static const long expected[5] = { 0, 41, 42, 43, 0 };
++    SetUp();
++    if (GetAbilityButton(g_gui, 0, -1) != 0 || g_loads != 0) { std::printf("00438990_TEST FAIL index -1\n"); return 1; }    // no definition is needed for it
++    for (long i = -1; i < 4; ++i) if (GetAbilityButton(g_gui, 0, i) != expected[i + 1]) { std::printf("00438990_TEST FAIL index %ld\n", i); return 1; }
++    if (g_loads != 1 || g_strings != 0 || g_bad) { std::printf("00438990_TEST FAIL definition\n"); return 1; }
+     std::printf("00438990_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CPlayerGui_SetAbilityButton_00438a20_test.cpp b/rebuild/tests/00/43/CPlayerGui_SetAbilityButton_00438a20_test.cpp
+index e2553fa..ec7b56f 100644
+--- a/rebuild/tests/00/43/CPlayerGui_SetAbilityButton_00438a20_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_SetAbilityButton_00438a20_test.cpp
+@@ -1,19 +1,93 @@
+-// Behaviour test for 0x00438a20: SetAbilityButton: bounded write after the lazy def load.
+-// The reconstructed logic runs over a host model of the retail classes and callees.
++// Behaviour test for 0x00438A20 CPlayerGui::SetAbilityButton. It links the row's object.
++// Inside the definition's table of buttons (+0x7FC .. +0x800, 0x5C bytes each) the word of the GUI's own list (+0x254) is set; outside nothing is written.
+ #include <cstdio>
+-static int g_fail = 0;
+-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %d\n", __LINE__); } } while (0)
+-static unsigned long g_defCount = 0; static bool g_loaded = false; static int g_loads = 0;
+-static unsigned long NumButtons() { if (!g_loaded) { g_loaded = true; ++g_loads; g_defCount = 4; } return g_defCount; }
+-struct Gui { long buttons[4];
+-  long Get(long i) { if (i >= 0 && (unsigned long)i < NumButtons()) return buttons[i]; return 0; }
+-  void Set(long i, long b) { if (i >= 0 && (unsigned long)i < NumButtons()) buttons[i] = b; } };
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@SetAbilityButton@16=?SetAbilityButton@CPlayerGui@@QAEXJJ@Z")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void __fastcall SetAbilityButton(void* gui, int, long index, long button);
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
++{
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++static long g_buttons[5];
++static long g_gui[0x340 / 4];
++
++static void SetUp()
++{
++    for (int i = 0; i < 0x340 / 4; ++i) g_gui[i] = 0x01010101;
++    for (int i = 0; i < 5; ++i) g_buttons[i] = 40 + i;
++    g_gui[0x254 / 4] = (long)&g_buttons[1];
++    g_def[0x7FC / 4] = 0x10000; g_def[0x800 / 4] = 0x10000 + 3 * 0x5C;       // three buttons of 0x5C bytes in the definition
++}
+ 
+-static int run() { Gui g = {{0,0,0,0}}; g.Set(2, 9); g.Set(4, 1); g.Set(-1, 1); CHECK(g.buttons[2] == 9 && g.buttons[3] == 0 && g.buttons[0] == 0 && g_loads == 1); return 0; }
+ int main()
+ {
+-    run();
+-    if (g_fail) { std::printf("00438a20_TEST FAIL\n"); return 1; }
++    for (long i = -1; i < 4; ++i) {
++        SetUp();
++        SetAbilityButton(g_gui, 0, i, 99);
++        for (long k = 0; k < 5; ++k)
++            if (g_buttons[k] != (k == i + 1 && i >= 0 && i < 3 ? 99 : 40 + k)) { std::printf("00438a20_TEST FAIL index %ld word %ld\n", i, k); return 1; }
++        if (g_loads != (i < 0 ? 0 : 1) || g_strings != 0 || g_bad) { std::printf("00438a20_TEST FAIL definition\n"); return 1; }
++    }
+     std::printf("00438a20_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp b/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp
+index 2b316ea..1b30f9b 100644
+--- a/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_AddScreenMessage_00438aa0_test.cpp
+@@ -1,55 +1,133 @@
+-// Behaviour test for CPlayerGui::AddScreenMessage @ 0x00438AA0: the area's left edge is clamped up to the def's
+-// message margin, the text is formatted for that area, and the message is queued with fps x seconds frames.
++// Behaviour test for 0x00438AA0 CPlayerGui::AddScreenMessage. It links the row's object; the constructor of CScreenMessage (0x00438020) is the object's own.
++// The left edge of the visible area is moved in to the definition's margin (+0x8E0, converted), the text is formatted for that area with the definition's font (+0x8F8),
++// and one message goes to the end of the list (+0x328): the formatted text, frames per second * seconds (+0x908), the characters per frame (+0x90C) and its lines.
++// Every text is destroyed as often as it is made, except the one the list keeps; the font's count block is deleted once, and only with the last reference.
+ #include <cstdio>
+-#include <list>
+-#include <string>
+-struct Box { float TLX, TLY, BRX, BRY; };
+-struct Def { float MessageLeftMargin; float MessageDisplaySeconds; int MessageCharactersPerFrame; int MessageFont; };
+-struct Msg { std::string Text; int Frames; int Speed; };
+-static Box g_lastArea;
+-static int g_lastFont;
+-static void FormatStringForArea(const Box& area, int font, const std::string& in, std::string& out)
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@AddScreenMessage@12=?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_g_display")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_g_fonts")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_g_framesPerSecond")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=@GetArea@12")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=@ConvertX@4")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=@GetFont@16")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=@Format@16")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=@TextConstructor@4")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@CopyText@12")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@TextDestructor@4")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=@ToCharString@12")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=@GetLength@4")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Area { float Left, Top, Right, Bottom; };
++struct Node { Node* Next; Node* Previous; Data* Text; long Frames, Characters, Lines; };
++struct Count { long References; void (__fastcall* Delete)(void*); void* Object; };
++struct Font { void* Object; Count* Info; };
++extern "C" void __fastcall AddScreenMessage(void* gui, int, Data** text);
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
+ {
+-    g_lastArea = area;
+-    g_lastFont = font;
+-    out = "[" + in + "]";
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
+ }
+-struct Gui {
+-    Def def;
+-    std::list<Msg> ScreenMessages;
+-    void AddScreenMessage(const std::string& text, Box screen, float fps)
+-    {
+-        Box area = screen;
+-        float margin = def.MessageLeftMargin;
+-        if (area.TLX < margin)
+-            area.TLX = margin;
+-        std::string formatted;
+-        FormatStringForArea(area, def.MessageFont, text, formatted);
+-        Msg m;
+-        m.Text = formatted;
+-        m.Frames = (int)(fps * def.MessageDisplaySeconds);
+-        m.Speed = def.MessageCharactersPerFrame;
+-        ScreenMessages.push_back(m);
+-    }
+-};
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++static int g_displayObject, g_fontsObject, g_fontObject;
++extern "C" void* g_display = &g_displayObject;
++extern "C" void* g_fonts = &g_fontsObject;
++extern "C" long g_framesPerSecond = 30;
++extern "C" const char g_nullChar = 0;
++static Data g_given = { "given", 5 }, g_formatted = { "two\nlines", 9 };
++static Data* g_text = &g_given;
++static Count g_count;
++static float g_left;
++static int g_texts, g_formats, g_fontDeletes, g_blockDeletes;
++
++void operator delete(void* block) { ++g_blockDeletes; if (block != &g_count) g_bad = 1; }
++extern "C" Area* __fastcall GetArea(void* display, int, Area* area) { if (display != &g_displayObject) g_bad = 1; area->Left = 10; area->Top = 20; area->Right = 600; area->Bottom = 400; return area; }
++extern "C" float __fastcall ConvertX(float x) { return x * 2; }
++static void __fastcall DeleteFont(void* object) { ++g_fontDeletes; if (object != &g_fontObject || g_blockDeletes) g_bad = 1; }
++extern "C" Font* __fastcall GetFont(void* fonts, int, Font* font, void* name)
++{
++    if (fonts != &g_fontsObject || name != (char*)g_def + 0x8F8) g_bad = 1;
++    ++g_count.References; font->Object = &g_fontObject; font->Info = &g_count;
++    return font;
++}
++extern "C" void* __fastcall TextConstructor(Data** text) { ++g_texts; *text = 0; return text; }
++extern "C" void* __fastcall CopyText(Data** to, int, Data** from) { ++g_texts; *to = *from; return to; }
++extern "C" void __fastcall TextDestructor(Data**) { --g_texts; }
++extern "C" Data** __fastcall ToCharString(Data** text, int, Data** result) { ++g_strings; *result = *text; return result; }
++extern "C" long __fastcall GetLength(Data** text) { return *text ? (*text)->Length : 0; }
++extern "C" void __fastcall Format(const Area* area, void* font, Data** text, Data** out)
++{
++    ++g_formats;
++    if (area->Left != g_left || area->Top != 20 || area->Right != 600 || area->Bottom != 400 || font != &g_fontObject || text != &g_text || *out != 0) g_bad = 1;
++    *out = &g_formatted;
++}
++
++static bool Run(float margin, float left, float seconds, long frames, long references)
++{
++    static long gui[0x340 / 4];
++    Node head, first;
++    head.Next = head.Previous = &first; first.Next = first.Previous = &head;
++    gui[0x328 / 4] = (long)&head;
++    ((float*)g_def)[0x8E0 / 4] = margin; ((float*)g_def)[0x908 / 4] = seconds; g_def[0x90C / 4] = 3;
++    g_count.References = references; g_count.Delete = &DeleteFont; g_count.Object = &g_fontObject;
++    g_left = left; g_texts = g_formats = g_fontDeletes = g_blockDeletes = 0;
++    AddScreenMessage(gui, 0, &g_text);
++    Node* added = head.Previous;
++    if (head.Next != &first || first.Previous != &head || first.Next != added || added == &first || added->Previous != &first || added->Next != &head) return false;
++    if (added->Text != &g_formatted || added->Frames != frames || added->Characters != 3 || added->Lines != 2) return false;
++    if (g_texts != 1 || g_strings != 0 || g_formats != 1 || g_loads != 1 || g_bad || gui[0x328 / 4] != (long)&head) return false;
++    int last = references == 0;
++    return g_count.References == references && g_fontDeletes == last && g_blockDeletes == last;
++}
++
+ int main()
+ {
+-    Gui g;
+-    g.def.MessageLeftMargin = 40.0f;
+-    g.def.MessageDisplaySeconds = 2.5f;
+-    g.def.MessageCharactersPerFrame = 3;
+-    g.def.MessageFont = 7;
+-    Box s = { 10.0f, 0.0f, 640.0f, 480.0f };
+-    g.AddScreenMessage("hello", s, 30.0f);
+-    Box s2 = { 60.0f, 0.0f, 640.0f, 480.0f };
+-    g.AddScreenMessage("bye", s2, 30.0f);
+-    bool ok = g.ScreenMessages.size() == 2 && g.ScreenMessages.front().Text == "[hello]" &&
+-              g.ScreenMessages.front().Frames == 75 && g.ScreenMessages.front().Speed == 3 &&
+-              g_lastArea.TLX == 60.0f && g_lastFont == 7 && g.ScreenMessages.back().Text == "[bye]";
+-    Box s3 = { 10.0f, 0.0f, 640.0f, 480.0f };
+-    g.AddScreenMessage("x", s3, 30.0f);
+-    ok = ok && g_lastArea.TLX == 40.0f && g_lastArea.BRX == 640.0f;
+-    if (!ok) { std::printf("00438aa0_TEST FAIL\n"); return 1; }
++    if (!Run(40, 80, 2.5f, 75, 1)) { std::printf("00438aa0_TEST FAIL margin inside the area\n"); return 1; }
++    if (!Run(4, 10, 1.05f, 31, 0)) { std::printf("00438aa0_TEST FAIL margin outside the area\n"); return 1; }
+     std::printf("00438aa0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CPlayerGui_Update_0043a080_test.cpp b/rebuild/tests/00/43/CPlayerGui_Update_0043a080_test.cpp
+index bc804fc..84135c3 100644
+--- a/rebuild/tests/00/43/CPlayerGui_Update_0043a080_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_Update_0043a080_test.cpp
+@@ -1,71 +1,188 @@
+-// Behaviour test for CPlayerGui::Update @ 0x0043A080: the DrawGui toggle state machine, the paused gate on the stat
+-// updates, expiry of script screen texts older than the previous frame, and screen-message ageing with the line budget.
++// Behaviour test for 0x0043A080 CPlayerGui::Update. It links the row's object; CScreenMessage::Update (0x00438770) is the object's own.
++// (1) A change of DrawGui (+0x290 against +0x291) starts the opening of a closed GUI unless it is forced closed (+0x29C), and closes and clears an open or opening one.
++// (2) The screens manager and the subtitles are updated always, the four stats and the eight drawers only when the game is not paused, the quest info only with a living hero.
++// (3) Script texts older than the previous frame leave their list. (4) Every message ages; finished ones leave the list, and the loop ends when the lines shown reach +0x904.
+ #include <cstdio>
+-#include <list>
+-struct ScriptText { int FrameAdded; };
+-struct ScreenMessage { int FramesToShowFor; int LinesInText; void Update() { --FramesToShowFor; } };
+-struct Gui {
+-    bool DrawGui, OldDrawGui, ForcedClosed;
+-    int GuiMode;
+-    float FadeInTimer;
+-    int Cleared, StatUpdates, Managers;
+-    std::list<ScriptText> Texts;
+-    std::list<ScreenMessage> Messages;
+-    int MaxLines;
+-    void Update(bool paused, int worldFrame)
+-    {
+-        if (DrawGui != OldDrawGui) {
+-            if (DrawGui && GuiMode == 1) {
+-                if (!ForcedClosed)
+-                    GuiMode = 2;
+-            } else if (!DrawGui && (GuiMode == 0 || GuiMode == 2)) {
+-                GuiMode = 1;
+-                FadeInTimer = 0.0f;
+-                ++Cleared;
+-            }
+-            OldDrawGui = DrawGui;
+-        }
+-        ++Managers;
+-        if (!paused)
+-            ++StatUpdates;
+-        std::list<ScriptText>::iterator t = Texts.begin();
+-        while (t != Texts.end()) {
+-            if (t->FrameAdded < worldFrame - 1)
+-                t = Texts.erase(t);
+-            else
+-                ++t;
+-        }
+-        int lines = 0;
+-        std::list<ScreenMessage>::iterator m = Messages.begin();
+-        while (m != Messages.end()) {
+-            m->Update();
+-            if (m->FramesToShowFor > 0) {
+-                lines += m->LinesInText;
+-                if (lines >= MaxLines)
+-                    break;
+-                ++m;
+-            } else {
+-                m = Messages.erase(m);
+-            }
+-        }
+-    }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Update@12=?Update@CPlayerGui@@QAEX_N@Z")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=@UpdateMoney@4")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=@UpdateRenown@4")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=@UpdateMorality@4")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=@UpdateCrime@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=@UpdateQuestInfo@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=@UpdateButtonEffects@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=@UpdatePerceivers@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=@UpdateDamage@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=@UpdateStatUpdates@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=@UpdateAutoPickups@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=@UpdateGuildSeal@4")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=@UpdateQuickAccessIcons@4")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=@UpdateScreens@4")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=@ClearGui@4")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=@UpdateSubtitles@12")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@GetMainPlayer@4")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetPItem@4")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@GetFrame@0")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=@GetLength@4")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@TextDestructor@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Node { Node* Next; Node* Previous; long Word[6]; };      // a message: text, frames, characters, lines; a script text: text, position, colour, font name, frame
++extern "C" void __fastcall Update(void* gui, int, bool paused);
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++static long* g_nameDestroyed;
++extern "C" void __fastcall StringDestructor(void** string) { --g_strings; g_nameDestroyed = (long*)string; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
++{
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++static long g_gui[0x340 / 4];
++static long g_draw[9], g_player[0x40 / 4], g_playerManager;
++static unsigned char g_hero[0xA0];
++static void* g_heroPointer;
++static char g_log[64];
++static bool g_paused;
++static void Note(char c, bool good) { char s[2] = { c, 0 }; if (std::strlen(g_log) < 60) std::strcat(g_log, s); if (!good) g_bad = 1; }
++extern "C" void __fastcall UpdateMoney(void* object) { Note('m', object == g_gui); }
++extern "C" void __fastcall UpdateRenown(void* object) { Note('r', object == g_gui); }
++extern "C" void __fastcall UpdateMorality(void* object) { Note('o', object == g_gui); }
++extern "C" void __fastcall UpdateCrime(void* object) { Note('c', object == g_gui); }
++extern "C" void __fastcall UpdateQuestInfo(void* object) { Note('Q', object == &g_draw[0]); }
++extern "C" void __fastcall UpdateButtonEffects(void* object) { Note('B', object == &g_draw[1]); }
++extern "C" void __fastcall UpdatePerceivers(void* object) { Note('P', object == &g_draw[2]); }
++extern "C" void __fastcall UpdateDamage(void* object) { Note('D', object == &g_draw[3]); }
++extern "C" void __fastcall UpdateStatUpdates(void* object) { Note('S', object == &g_draw[4]); }
++extern "C" void __fastcall UpdateAutoPickups(void* object) { Note('A', object == &g_draw[5]); }
++extern "C" void __fastcall UpdateGuildSeal(void* object) { Note('G', object == &g_draw[6]); }
++extern "C" void __fastcall UpdateQuickAccessIcons(void* object) { Note('I', object == &g_draw[7]); }
++extern "C" void __fastcall UpdateScreens(void* object) { Note('h', object == &g_draw[8]); }
++extern "C" void __fastcall ClearGui(void* object) { Note('x', object == g_gui); }
++extern "C" void __fastcall UpdateSubtitles(void* object, int, bool paused) { Note('s', object == (char*)g_gui + 0x18 && paused == g_paused); }
++extern "C" void* __fastcall GetMainPlayer(void* manager) { if (manager != &g_playerManager) g_bad = 1; return g_player; }
++extern "C" void* __fastcall GetPItem(void* pointer) { if (pointer != (char*)g_player + 0x34) g_bad = 1; return g_heroPointer; }
++extern "C" long __fastcall GetFrame() { return 100; }
++extern "C" long __fastcall GetLength(void*) { return 50; }
++
++// the lists: a node must lose its text (and a script text its font name) once, and then be freed once
++static Node g_scriptHead, g_script[3], g_messageHead, g_message[4];
++static int g_scriptTexts[3], g_scriptFrees[3], g_messageTexts[4], g_messageFrees[4];
++extern "C" void __fastcall TextDestructor(void* text)
++{
++    for (int i = 0; i < 3; ++i) if (text == g_script[i].Word) { ++g_scriptTexts[i]; if (g_nameDestroyed != &g_script[i].Word[4]) g_bad = 1; ++g_strings; return; }
++    for (int i = 0; i < 4; ++i) if (text == g_message[i].Word) { ++g_messageTexts[i]; return; }
++    g_bad = 1;
++}
++extern "C" void __cdecl free(void* block)
++{
++    for (int i = 0; i < 3; ++i) if (block == &g_script[i]) { ++g_scriptFrees[i]; if (!g_scriptTexts[i]) g_bad = 1; return; }
++    for (int i = 0; i < 4; ++i) if (block == &g_message[i]) { ++g_messageFrees[i]; if (!g_messageTexts[i]) g_bad = 1; return; }
++}
++static void Link(Node& head, Node* nodes, int count)
++{
++    head.Next = head.Previous = &head;
++    for (int i = 0; i < count; ++i) { nodes[i].Next = &head; nodes[i].Previous = head.Previous; head.Previous->Next = &nodes[i]; head.Previous = &nodes[i]; }
++}
++static bool Holds(Node& head, Node* nodes, const char* which)
++{
++    Node* node = &head;
++    for (; *which; ++which) { Node* next = &nodes[*which - '0']; if (node->Next != next || next->Previous != node) return false; node = next; }
++    return node->Next == &head && head.Previous == node;
++}
++static void SetUp()
++{
++    static const int slots[9] = { 0x1C8, 0x220, 0x1B8, 0x1C0, 0x1A8, 0x1B0, 0x1D0, 0x1D8, 0x32C };
++    std::memset(g_gui, 0, sizeof g_gui);
++    for (int i = 0; i < 9; ++i) g_gui[slots[i] / 4] = (long)&g_draw[i];
++    g_gui[8 / 4] = (long)&g_playerManager; g_gui[0x324 / 4] = (long)&g_scriptHead; g_gui[0x328 / 4] = (long)&g_messageHead;
++    g_gui[0x298 / 4] = 7;
++    g_def[0x904 / 4] = 100; g_def[0x90C / 4] = 2;
++    Link(g_scriptHead, g_script, 0); Link(g_messageHead, g_message, 0);
++    std::memset(g_scriptTexts, 0, sizeof g_scriptTexts); std::memset(g_scriptFrees, 0, sizeof g_scriptFrees);
++    std::memset(g_messageTexts, 0, sizeof g_messageTexts); std::memset(g_messageFrees, 0, sizeof g_messageFrees);
++    g_strings = 0; g_nameDestroyed = 0; g_log[0] = 0;
++}
++
++static bool Mode(bool draw, bool old, long mode, bool forced, long newMode, long newTimer, const char* log)
++{
++    SetUp();
++    unsigned char* flags = (unsigned char*)g_gui;
++    flags[0x290] = draw; flags[0x291] = old; flags[0x29C] = forced; g_gui[0x294 / 4] = mode;
++    g_paused = true;
++    Update(g_gui, 0, true);
++    return !std::strcmp(g_log, log) && g_gui[0x294 / 4] == newMode && g_gui[0x298 / 4] == newTimer && flags[0x290] == (int)draw && flags[0x291] == (int)draw && flags[0x29C] == (int)forced && !g_bad;
++}
++static bool Drawers(void* hero, unsigned char state, const char* log)
++{
++    SetUp();
++    g_heroPointer = hero; g_hero[0x91] = state; g_paused = false;
++    Update(g_gui, 0, false);
++    return !std::strcmp(g_log, log) && !g_bad;
++}
++
+ int main()
+ {
+-    Gui g;
+-    g.DrawGui = true; g.OldDrawGui = false; g.ForcedClosed = false; g.GuiMode = 1; g.FadeInTimer = 5.0f;
+-    g.Cleared = 0; g.StatUpdates = 0; g.Managers = 0; g.MaxLines = 3;
+-    ScriptText a = { 8 }, b = { 9 }, c = { 10 };
+-    g.Texts.push_back(a); g.Texts.push_back(b); g.Texts.push_back(c);
+-    ScreenMessage m1 = { 1, 1 }, m2 = { 5, 2 }, m3 = { 5, 2 }, m4 = { 1, 1 };
+-    g.Messages.push_back(m1); g.Messages.push_back(m2); g.Messages.push_back(m3); g.Messages.push_back(m4);
+-    g.Update(false, 10);
+-    bool ok = g.GuiMode == 2 && g.OldDrawGui && g.StatUpdates == 1 && g.Texts.size() == 2 &&
+-              g.Messages.size() == 3 && g.Messages.back().FramesToShowFor == 1;
+-    g.DrawGui = false;
+-    g.Update(true, 10);
+-    ok = ok && g.GuiMode == 1 && g.FadeInTimer == 0.0f && g.Cleared == 1 && g.StatUpdates == 1 && g.Managers == 2;
+-    if (!ok) { std::printf("0043a080_TEST FAIL\n"); return 1; }
++    enum { OPEN, CLOSED, OPENING, CLOSING };
++    if (!Mode(true, false, CLOSED, false, OPENING, 7, "hs") || !Mode(true, false, CLOSED, true, CLOSED, 7, "hs") || !Mode(true, false, CLOSING, false, CLOSING, 7, "hs")
++        || !Mode(false, true, OPEN, false, CLOSED, 0, "xhs") || !Mode(false, true, OPENING, false, CLOSED, 0, "xhs") || !Mode(false, true, CLOSING, false, CLOSING, 7, "hs")
++        || !Mode(false, true, CLOSED, false, CLOSED, 7, "hs") || !Mode(true, true, CLOSED, false, CLOSED, 7, "hs") || !Mode(false, false, OPEN, false, OPEN, 7, "hs")) {
++        std::printf("0043a080_TEST FAIL mode, log %s\n", g_log); return 1;
++    }
++    if (!Drawers(g_hero, 0xFE, "hsmrocQBPDSAGI") || !Drawers(g_hero, 0x01, "hsmrocBPDSAGI") || !Drawers(0, 0, "hsmrocBPDSAGI")) { std::printf("0043a080_TEST FAIL drawers, log %s\n", g_log); return 1; }
++
++    // the current frame is 100: a text of frame 98 is too old, those of 99 and 100 stay
++    SetUp(); g_paused = true;
++    g_script[0].Word[5] = 98; g_script[1].Word[5] = 99; g_script[2].Word[5] = 100; Link(g_scriptHead, g_script, 3);
++    Update(g_gui, 0, true);
++    if (!Holds(g_scriptHead, g_script, "12") || g_scriptTexts[0] != 1 || g_scriptFrees[0] != 1 || g_scriptTexts[1] || g_scriptFrees[1] || g_scriptTexts[2] || g_scriptFrees[2] || g_strings != 0 || g_bad) { std::printf("0043a080_TEST FAIL script texts\n"); return 1; }
++
++    // four messages: the first ends now, the next two have 2 and 3 lines, which is the definition's most, so the fourth is not reached
++    SetUp(); g_def[0x904 / 4] = 5;
++    static const long frames[4] = { 1, 5, 6, 1 }, lines[4] = { 9, 2, 3, 1 };
++    for (int i = 0; i < 4; ++i) { g_message[i].Word[1] = frames[i]; g_message[i].Word[2] = 10; g_message[i].Word[3] = lines[i]; }
++    Link(g_messageHead, g_message, 4);
++    Update(g_gui, 0, true);
++    if (!Holds(g_messageHead, g_message, "123") || g_messageTexts[0] != 1 || g_messageFrees[0] != 1 || g_messageTexts[3] || g_messageFrees[3]
++        || g_message[1].Word[1] != 4 || g_message[1].Word[2] != 12 || g_message[2].Word[1] != 5 || g_message[3].Word[1] != 1 || g_message[3].Word[2] != 10 || g_bad) { std::printf("0043a080_TEST FAIL most lines\n"); return 1; }
++    // with room for more the fourth is reached, and it ends
++    g_def[0x904 / 4] = 6;
++    Update(g_gui, 0, true);
++    if (!Holds(g_messageHead, g_message, "12") || g_messageTexts[3] != 1 || g_messageFrees[3] != 1 || g_messageTexts[0] != 1 || g_messageFrees[0] != 1 || g_message[1].Word[1] != 3 || g_message[2].Word[1] != 4 || g_loads != 1 || g_bad) { std::printf("0043a080_TEST FAIL last message\n"); return 1; }
+     std::printf("0043a080_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CPlayerGui_InitialActivate_0043a380_test.cpp b/rebuild/tests/00/43/CPlayerGui_InitialActivate_0043a380_test.cpp
+index 6c20291..7867af1 100644
+--- a/rebuild/tests/00/43/CPlayerGui_InitialActivate_0043a380_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_InitialActivate_0043a380_test.cpp
+@@ -1,36 +1,107 @@
+-// Behaviour test for 0043a380 (CPlayerGui::InitialActivate): the subtitles and quest info are cleared, all five stat
+-// bars hidden, both alpha arrays sized to the GUI def's ability-button count and filled with 1.0, the stat-update
+-// flag cleared and OldDrawGui set; the def is loaded once.
++// Behaviour test for 0x0043A380 CPlayerGui::InitialActivate. It links the row's object.
++// The subtitles and the quest info are cleared, the values of the five stat bars (+0x2CC .. +0x2EC) are marked as not initialised (+8), the two lists of alphas (+0x260,
++// +0x26C) get one value for each button of the definition (0x5C bytes each), 1.0 for the new ones, the stat updates are marked as not initialised (+0x30), OldDrawGui is true.
+ #include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@InitialActivate@4=?InitialActivate@CPlayerGui@@QAEXXZ")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=@ClearSubtitles@12")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=@ClearQuestInfo@4")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@Resize@16")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GetManager@0")
++#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_g_guiDef")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
++#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PFontManager@@3PAVCFontManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawDamage@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateCrime@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMorality@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateRenown@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateMoney@CPlayerGui@@AAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Floats { float* Start; float* Finish; float* End; };
++extern "C" void __fastcall InitialActivate(void* gui);
++
++// the definition: found by its name in the definition manager and kept in CPlayerGui::PGuiDef
++static long g_def[0xA00 / 4];
++extern "C" void* g_guiDef = 0;
++static int g_manager, g_loads, g_strings, g_bad;
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long length) { if (length != -1) g_bad = 1; ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++extern "C" void* __fastcall GetManager() { return &g_manager; }
++// CDefinitionManager::GetDef<CPlayerGuiDef>, defined here because the linker does not take an alternate name for it
++class CCharString; class CPlayerGuiDef; template <class T> class CDefPointer;
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
++{
++    ++g_loads;
++    if (this != (void*)&g_manager || std::strcmp(*(const char* const*)&name, "PLAYER_GUI_PC") != 0 || (void*)out != &g_guiDef) g_bad = 1;
++    *(void**)out = g_def;
++    return true;
++}
++template bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const;
++static long g_gui[0x340 / 4];
++static unsigned char g_bars[5][0x40], g_statUpdates[0x40];
++static long g_quest;
++static int g_subtitles, g_questInfos;
++extern "C" void __fastcall ClearSubtitles(void* subtitles, int, bool now) { ++g_subtitles; if (subtitles != (char*)g_gui + 0x18 || now) g_bad = 1; }
++extern "C" void __fastcall ClearQuestInfo(void* quest) { ++g_questInfos; if (quest != &g_quest || g_subtitles != g_questInfos) g_bad = 1; }
++extern "C" void __fastcall Resize(Floats* floats, int, unsigned int count, const float* value)
++{
++    if (floats->Finish - floats->Start > (long)count) floats->Finish = floats->Start + count;
++    while (floats->Finish - floats->Start < (long)count) *floats->Finish++ = *value;
++}
+ 
+-static int g_defLoads = 0;
+-struct Def { unsigned long buttons; };
+-static Def* g_def = 0;
+-static Def g_theDef = { 6 };
+-static const Def* GetDef() { if (!g_def) { ++g_defLoads; g_def = &g_theDef; } return g_def; }
+-struct Bar { bool Active; };
+-struct FloatVec { float v[16]; unsigned long n; void resize(unsigned long count, const float& x) { for (unsigned long i = n; i < count; ++i) v[i] = x; n = count; } };
+-struct Gui {
+-    int subtitleClears, questClears; bool updating, oldDrawGui; Bar bars[5]; FloatVec alpha, quick;
+-    void InitialActivate()
+-    {
+-        ++subtitleClears; ++questClears;
+-        for (int i = 0; i < 5; ++i) bars[i].Active = false;
+-        alpha.resize(GetDef()->buttons, 1.0f);
+-        quick.resize(GetDef()->buttons, 1.0f);
+-        updating = false; oldDrawGui = true;
+-    }
+-};
+ int main()
+ {
+-    Gui g; g.subtitleClears = g.questClears = 0; g.updating = true; g.oldDrawGui = false;
+-    for (int i = 0; i < 5; ++i) g.bars[i].Active = true;
+-    g.alpha.n = 0; g.quick.n = 0;
+-    g.InitialActivate();
+-    int ok = g.subtitleClears == 1 && g.questClears == 1 && !g.updating && g.oldDrawGui && g.alpha.n == 6 && g.quick.n == 6 &&
+-             g.alpha.v[5] == 1.0f && g.quick.v[0] == 1.0f && g_defLoads == 1;
+-    for (int i = 0; i < 5; ++i) if (g.bars[i].Active) ok = 0;
+-    if (!ok) { std::printf("0043a380_TEST FAIL\n"); return 1; }
++    static float alphas[2][8];
++    static const int bars[5] = { 0x2CC, 0x2D4, 0x2DC, 0x2E4, 0x2EC };
++    std::memset(g_gui, 0xAB, sizeof g_gui); std::memset(g_bars, 0xAB, sizeof g_bars); std::memset(g_statUpdates, 0xAB, sizeof g_statUpdates);
++    for (int i = 0; i < 5; ++i) g_gui[bars[i] / 4] = (long)g_bars[i];
++    g_gui[0x1C8 / 4] = (long)&g_quest; g_gui[0x1A8 / 4] = (long)g_statUpdates;
++    Floats* ability = (Floats*)&g_gui[0x260 / 4];
++    Floats* quick = (Floats*)&g_gui[0x26C / 4];
++    ability->Start = alphas[0]; ability->Finish = alphas[0] + 1; ability->End = alphas[0] + 8; alphas[0][0] = 0.25f;    // one value: two more are needed
++    quick->Start = alphas[1]; quick->Finish = alphas[1] + 5; quick->End = alphas[1] + 8;                                 // five values: two too many
++    for (int i = 0; i < 5; ++i) alphas[1][i] = 0.5f;
++    g_def[0x7FC / 4] = 0x10000; g_def[0x800 / 4] = 0x10000 + 3 * 0x5C;
++    InitialActivate(g_gui);
++    if (g_subtitles != 1 || g_questInfos != 1 || g_loads != 1 || g_strings != 0 || g_bad) { std::printf("0043a380_TEST FAIL calls\n"); return 1; }
++    for (int i = 0; i < 5; ++i) for (int k = 0; k < 0x40; ++k) if (g_bars[i][k] != (k == 8 ? 0 : 0xAB)) { std::printf("0043a380_TEST FAIL stat bar %d byte %d\n", i, k); return 1; }
++    for (int k = 0; k < 0x40; ++k) if (g_statUpdates[k] != (k == 0x30 ? 0 : 0xAB)) { std::printf("0043a380_TEST FAIL stat updates\n"); return 1; }
++    if (ability->Start != alphas[0] || ability->Finish != alphas[0] + 3 || alphas[0][0] != 0.25f || alphas[0][1] != 1.0f || alphas[0][2] != 1.0f || alphas[0][3] != 0) { std::printf("0043a380_TEST FAIL ability alphas\n"); return 1; }
++    if (quick->Start != alphas[1] || quick->Finish != alphas[1] + 3 || alphas[1][0] != 0.5f || alphas[1][2] != 0.5f) { std::printf("0043a380_TEST FAIL quick access alphas\n"); return 1; }
++    if (((unsigned char*)g_gui)[0x291] != 1 || ((unsigned char*)g_gui)[0x290] != 0xAB) { std::printf("0043a380_TEST FAIL OldDrawGui\n"); return 1; }
+     std::printf("0043a380_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60_test.cpp b/rebuild/tests/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60_test.cpp
+index e793c1f..0fceb1c 100644
+--- a/rebuild/tests/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60_test.cpp
++++ b/rebuild/tests/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60_test.cpp
+@@ -1,9 +1,27 @@
++// Behaviour test for 0x0043CB60, the deleting destructor of CTBaseSingletonNoDefaultAlloc<CPlayerGui>. It links the row's object.
++// The first word becomes the class table, whose slot 0 is this function, the rest stays; the object is returned, and with bit 0 of the flag it is freed once.
+ #include <cstdio>
+-struct X { virtual ~X() { } };
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Destroy@12=??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z")
++#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void* __fastcall Destroy(void* object, int, unsigned int flags);
++
++static void* g_freed;
++static int g_frees;
++void operator delete(void* block) { ++g_frees; g_freed = block; }
++
+ int main()
+ {
+-    X* x = new X; delete x;
+-
++    for (unsigned int flags = 0; flags < 4; ++flags) {
++        void* object[2] = { 0, &object[0] };
++        g_frees = 0; g_freed = 0;
++        if (Destroy(object, 0, flags) != object || g_frees != (int)(flags & 1) || g_freed != (flags & 1 ? (void*)object : 0)) { std::printf("0043cb60_TEST FAIL flags %u\n", flags); return 1; }
++        if (!object[0] || *(void**)object[0] != (void*)&Destroy || object[1] != &object[0]) { std::printf("0043cb60_TEST FAIL class table\n"); return 1; }
++    }
+     std::printf("0043cb60_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+index 2184746..f0787eb 100644
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -39,6 +39,9 @@ class CEnginePrimitivePrepareInfo;
+ #include "engine/CTexture.h"
+ #include "engine/C2DBoxF.h"
+ #include "engine/NHeroInformationScreens_CManager.h"
++#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
++#include "engine/CInterpolationInfo.h"                           // parameter type of UpdateTimer and RenderUpdateGuiTimers (nested class)
++#endif
+ #include "stlport/fable_containers.h"
+ #include "boost/scoped_ptr.h"
+ class CFontBank; class CPlayerGuiDef;
+@@ -52,8 +55,12 @@ class CDrawMeleeActionButtonEffects; class CDrawSpiritScores; class CDrawSpiritT
+ class CDrawNPCName; class CDrawBase; class CStatBar; class CCrimeStatBar; class CMultiStatBar; class CAutoPickupBar;
+ class CScriptScreenText; class CScreenMessage;
+ }
++#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
++enum EPlayerGuiMode { PLAYER_GUI_OPEN, PLAYER_GUI_CLOSED, PLAYER_GUI_OPENING, PLAYER_GUI_CLOSING };   // Ego_r.pdb and FableWin.pdb
++#else
+ enum EPlayerGuiMode { };                                             // W4EPlayerGuiMode@@ (enumerators not needed here)
+ #endif
++#endif
+ #if defined(FABLE_RETAIL_CPLAYERGUI_GUIMODE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
+ // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw reads its own EPlayerGuiMode GuiMode): the enum alone, for TUs
+ // that do not take the full member list.
+@@ -210,8 +217,15 @@ private: unsigned char _pad_0x04[0x14];                              // +0x04 Wo
+     C2DBoxF VWindow;                                                     // +0x280
+     bool DrawGui;                                                        // +0x290
+     bool OldDrawGui;                                                     // +0x291
++#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
++    // mutable is a conclusion, no PDB records it: RenderUpdateGuiTimers and UpdateTimer are const in both PDBs, and the first passes these two members
++    // to the second by non-const reference (Fable.exe 0x004387FD..0x00438818).
++    mutable EPlayerGuiMode GuiMode;                                      // +0x294
++    mutable float FadeInTimer;                                           // +0x298
++#else
+     EPlayerGuiMode GuiMode;                                              // +0x294
+     float FadeInTimer;                                                   // +0x298
++#endif
+     bool ForcedClosed;                                                   // +0x29c
+     bool ShowTime;                                                       // +0x29d
+     bool ShowMoneyBag;                                                   // +0x29e
+@@ -521,6 +535,23 @@ public:
+     void Close(bool);                                                    // 0x00438400
+     void ForceClearGui();                                                // 0x004382C0
+ #endif
++#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT
++    // Opt-in (account C, 2026-12-27, kit C_PGUI_1; needs FABLE_RETAIL_CPLAYERGUI_MEMBERS): the functions of player_gui.obj that stand in the file of
++    // PeekGuiDef (0x00438570) and those they call, spelling, const and access as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    void ClearGui();                                                     // 0x00438230
++    void InitialActivate();                                              // 0x0043A380
++    void AddScreenMessage(const CWideString& text);                      // 0x00438AA0
++private:
++    void UpdateRenown();                                                 // 0x00439E00
++    void UpdateMorality();                                               // 0x00439F20
++    void UpdateCrime();                                                  // 0x004385F0
++    void UpdateTimer(const CInterpolationInfo::CInterpolationInfoSet& set, float opening_time, float closing_time,
++                     EPlayerGuiMode& mode, float& timer) const;          // 0x00437500
++#ifndef FABLE_RETAIL_CPLAYERGUI_DRAWPREPAREPRIMITIVES
++    void RenderUpdateGuiTimers(const CInterpolationInfo::CInterpolationInfoSet& set) const;   // 0x004387F0
++#endif
++public:
++#endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_DRAWPREPAREPRIMITIVES
+     // Retail opt-in (wfA2, row 0x00439070): Ego_r.pdb / FableWin.pdb ?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+     // (retail 0x00439070, the per-frame HUD build), ?SetMoneyAsDisplaying@CPlayerGui@@QAEXXZ (Ego_r 0x0044A350, first of the seven
+diff --git a/rebuild/include/engine/CSubtitleRenderer.h b/rebuild/include/engine/CSubtitleRenderer.h
+index 56e5bd1..5e87ada 100644
+--- a/rebuild/include/engine/CSubtitleRenderer.h
++++ b/rebuild/include/engine/CSubtitleRenderer.h
+@@ -317,6 +317,9 @@ public:
+     bool IsWaitingForClickPast() const;                                  // 0x0048DB46
+     void SetAsUpdatingTimer(bool update) { UpdateTimer = update; }
+ #endif
++#ifdef FABLE_RETAIL_PLAYER_GUI_UNIT   // kit C_PGUI_1, row 0x0043A080: public in Ego_r.pdb and FableWin.pdb; declaration only
++    void Update(bool paused);                                            // 0x004930D7
++#endif
+ #ifdef FABLE_RETAIL_CSUBTITLERENDERER_CLEAR
+     // Retail opt-in (chunk 800, row 0x007D8E20 CTCTavernGameSpotTheAddition::FrameUpdate): Ego_r.pdb / FableWin.pdb
+     // ?Clear@CSubtitleRenderer@@QAEX_N@Z, out of line in retail at 0x00492BAB (the call `mov ecx,[0x013B8790] ; push 0 ; add ecx,18h ;
+diff --git a/rebuild/include/engine/NHeroInformationScreens_CManager.h b/rebuild/include/engine/NHeroInformationScreens_CManager.h
+index 0702bfc..8d01867 100644
+--- a/rebuild/include/engine/NHeroInformationScreens_CManager.h
++++ b/rebuild/include/engine/NHeroInformationScreens_CManager.h
+@@ -21,6 +21,9 @@ class CManager {
+ public:
+     const CBase* GetCurrentScreen();                    // 0x0066E7BD

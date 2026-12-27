@@ -1,8 +1,13 @@
 diff --git a/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp b/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp
-index 6c01ff8..883f028 100644
+index 6c01ff8..1e7a9c6 100644
 --- a/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp
 +++ b/rebuild/src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp
-@@ -5,51 +5,10 @@
+@@ -1,55 +1,15 @@
+ // Leaf: ??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
+ // CScreenMessage::CScreenMessage(const CWideString& text, long framesToShowFor, long numberOfCharactersShowing) -- copy the message text and timings, then count its lines (one plus every newline before the last character)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438020, length 126 bytes (+2 int3 padding).
+ // PDB layout (16 bytes): CWideString Text +0x00, FramesToShowFor +0x04, NumberOfCharactersShowing +0x08,
  // LinesInText +0x0C.
  // Callees: CWideString::CWideString(const CWideString&) @ 0x0099B720, CWideString::ToCharString() const
  // @ 0x0099B2C0 (CCharString through a hidden pointer), ~CCharString @ 0x0099EAE0, CWideString::GetLength

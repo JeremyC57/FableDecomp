@@ -1698,8 +1698,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_PutDownJugFromFilling@@6B@	01275634	0084cb40
 ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	00661aa0	0084d8b0
 ?ForEachReset@@YI?AUCCallResetMFInSubComponent@@PAUCCountedSubComponent@@0U1@@Z	0084f280	0084dfe0
-??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z	008fb170	00850410
-??_7CPhysicsForceModelBase@@6B@	0127592c	00850410
 ??_7CSubComponentBase@NCameraModes@@6B@	012758f4	00850670
 ??1?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@XZ	00850530	00850670
 ??_7CScriptModuleSelfTerminateBase@NCameraModes@@6B@	012759cc	00852490
@@ -2977,7 +2975,7 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??0CPSCSpline@NParticleEngine@@QAE@XZ	00b1b350	00af8090
 ??0CPSCDecalRenderer@NParticleEngine@@QAE@XZ	00b1dfd0	00af8100
 ??0CDynamicObjectHeapBase@@QAE@XZ	00f36c60	00af8b40
-??_7CParticleUpdateParamDesc@@6B@	0125fee4	00b0f310
+??_7CParticleUpdateParamDesc@@6B@	0125fee4	00b0f670
 ??0CPSCBase@NParticleEngine@@QAE@XZ	00af2620	00b18020
 ??_7CPSCAttractor@NParticleEngine@@6B@	012a04ac	00b18020
 ??0CPSCSplineBase@NParticleEngine@@QAE@XZ	00b21530	00b1b350
@@ -28096,7 +28094,6 @@ __beginthread	00bfed3a	0098f3a0
 ?Erase@CStringMap@@QAEXPAUSRbTreeNode@@@Z	0043020a	009d4ce0
 ??_7CVertexBufferBase@@6B@	0129ba08	009e27e0
 ?ParseBuffer@CSymbolMap@@IAE_NPBD@Z	009e5ad0	009e5c90
-?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z	009e9900	009e99c0
 ??_7CInputManager@@6B@	0129c79c	009f5bd0
 ??_7CResourceBank@@6B@	0129c814	009fc5f0
 ??0CDeviceState@CRenderStateManager@@QAE@XZ	00a079b0	00a05970
@@ -48683,3 +48680,7 @@ __real@3f666666	0125fedc	006e11f0
 ?PerformAction@CCreatureAction_SpiritAttack@@UAEXXZ	00854dd0	00854dd0
 ?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ	0096c2e0	0096c2e0
 ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b12ef0	00b12ef0
+??_GCTCSwitchableNavigation@@UAEPAXI@Z	004d486f	004d486f
+??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z	008fb170	00850410
+??_7CPhysicsForceModelBase@NCameraModes@@6B@	0127592c	00850410
+??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z	00b0f310	00b0f310

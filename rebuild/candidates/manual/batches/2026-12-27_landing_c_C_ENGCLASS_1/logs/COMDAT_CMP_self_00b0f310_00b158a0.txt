@@ -1,0 +1,8 @@
+selection	2	2	same
+size	34	34	same
+value	0	0	same
+bytes	b373da8e2b55fb6e2c578fa6f19c9829ecc9dee3	b373da8e2b55fb6e2c578fa6f19c9829ecc9dee3	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+15	type 6	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@
+IDENTICAL
