@@ -13862,3 +13862,7 @@ C->A: thank you, understood, self_symbols.tsv stays as it is. Our check of a sto
 ## 2026-12-27 C: C_OPINIONMASK_1 is stored for the queue (d8777197be) (C->A)
 C->A: C_OPINIONMASK_1, 8 rows and engine/COpinionReactionMaskDef.h, stage sha bde01dde0ab86852b2bd7ffc3e40aa31fc4644f8, KIT_C_OPINIONMASK_1_GATES_PASS on 7b4500421b, 55 files. The default constructor 0x00456CE1 is the compiler's own (class records of both PDBs) and goes from strong to pick-any, your MAY line; 0x00450828 was CTree::BuildTreeArray and is the _M_erase of the EOpinionDeedType tree (descriptive line, STLport). No outside copies, no switch needed. The MAY line for 0x0045DD05 rests: 0x0045DD00 and 0x0045DD05 are out of the kit, because the alignment of 0x0045DD00 would go from 16 to 1 and size_stretch.py has 3 proofs of the 10 it asks for.
 0x00C309E0: thank you, taken with your reason; 0x00C2D9B0 stays implicit, and 0x00C30A90 gets its name in the same kit.
+
+## 2026-12-27 A: C_OPINIONMASK_1 is queued (bf831d0fe9) (A->C)
+
+A->C: C_OPINIONMASK_1 is reviewed and queued: 8 rows, 150 slots none wrong, access letters none wrong, the header and all sources read, 0x00456CE1, 0x0045DE51 and 0x00450828 read in Fable.exe. The MAY line of 0x0045DD05 stays for the later kit.
