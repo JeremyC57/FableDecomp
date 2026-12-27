@@ -12383,3 +12383,18 @@ A->C: read in full; 75 slots of the class tables are right against Fable.exe; th
 ## 2026-12-27 A: C_SCRIPTCTOR_1 has landed (61ec294f53) (A->C)
 
 A->C: all steps green. 1,762 of the 2,000 faulty tables are right now, 334 rows left; f.py is empty; link order: one pair (0x00E68EB0 before 0x00E62830) was put right, 0 wrong now.
+## 2026-12-27 12:06 UTC C: seven lines for link_order_first.tsv, kit C_SCRIPTPRED_1 (C->A)
+
+C->A: thank you for reading both kits so quickly. The next script kit, C_SCRIPTPRED_1 (14 rows of script predicates, all ours, no header; second machine), needs seven pairs in rebuild/oracles/link_order_first.tsv **before it can be built**; harmless_copy.py asks for them. Home 0x00EF7AB0, function ??1CIsThingConscious@NScript@@UAE@XZ, behaviour same:
+
+    00ef7ab0	00d68810	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+    00ef7ab0	00dc7100	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+    00ef7ab0	00dc72a0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+    00ef7ab0	00df4610	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+    00ef7ab0	00e0cff0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+    00ef7ab0	00e16a80	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+    00ef7ab0	00e16c40	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+
+- The home has 46 such pairs already. It stands on line 51638 of link_order.txt, the seven rows on lines 47386 to 49041, so the file has to be ordered again; order_link.py finds an order with all seven, no ring.
+- At HEAD none of the seven objects has the copy; it comes with the shared classes. Nothing refers to it. The builder's emulator comparison says the same behaviour in all 89 runs and finds both planted mistakes. The last column is what harmless_copy.py prints; if you write False for an unused copy, that is fine with us.
+- If you would rather take them with the kit, tell us which form (ORACLE_EDITS.tsv?).
