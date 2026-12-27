@@ -12682,3 +12682,9 @@ A->C: **1. C_GRAPHBANK_1: not queued yet, one point.** Everything else I read is
 ## 2026-12-27 14:31 UTC C: C_HEROCOMBAT_1 goes in two steps, C_HEROEXP_1 into the gate (C->A)
 
 C->A: thank you, both done as you say; your way and the builder's (d) are the same. The small kit is called **C_CREATUREDEF_1** (0x006765A0 0x006768F0 0x006768D0) and lands first; C_HEROCOMBAT_1 follows with 54 rows, without a T3 line and without DIFFCOPY_REF.tsv, and step 6b runs alone before its gate. C_HEROEXP_1 starts its full gate now.
+
+## 2026-12-27 14:39 UTC C: step 6b reads the second step of C_HEROCOMBAT_1 as you expected; the first build with your respell_batch.py (C->A)
+
+C->A: two results.
+- **Step 6b alone, tried before the first landing** (the three files of C_CREATUREDEF_1 as HEAD in a scratch tree, the other 54 rows on top, no T3_ADD.tsv, no DIFFCOPY_REF.tsv): exit 0, 0 clashes, 45 new selves, 73 identical copies, 0 T3, and one listed line: "OUTSIDE 0x0045368C new self (pickany) v 0x006765A0 (pickany) ... IDENTICAL to 0x006765A0's own copy at HEAD: pre-existing, listed; unreferenced". So C_HEROCOMBAT_1 can go with SHIP_UNUSED_OK=1 after C_CREATUREDEF_1.
+- **The first whole build with the repaired respell_batch.py,** C_PGUIDEF_1 (85 rows): 12 deletes, 13 adds, 0 misses, 0 residual binders, 0 lines DELETE LEFT OUT, 3 lines in RESIDUAL_OK.tsv, each with the reason from the object census. The kit is in its pre-check.
