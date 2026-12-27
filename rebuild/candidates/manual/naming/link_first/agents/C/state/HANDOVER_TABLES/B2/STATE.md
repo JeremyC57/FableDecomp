@@ -71,7 +71,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ANIMPHYS_1 | D2 | LANDED e1bf454bb9 |
 | C_INPUTCON_1 | D2 | KIT_C_INPUTCON_1_GATES_PASS at 301c18398e, sha fd3b66be16, in `kits/C_INPUTCON_1`; C stores it, A lands it |
 | C_FILEFONT_1 | D2 | 13 rows; first build 9e51386e77 read; rebuild with CBankFile.h / CFontDataBank.h in 00ab8e10 |
-| C_CWADFILE_1 | D2 | 22 rows; built at 70f2076585, stage sha 69be223543; coordinator reads it |
+| C_CWADFILE_1 | D2 | 22 rows; built at 70f2076585, stage sha 69be223543, read; in `in/` for C's reading |
 | (third handle kit) | D1 | 00dfb320 00d1e3e0 00da9c70 on the shared headers; each gains one unused copy (~CIsThingAlive / ~CIsThingConscious), declaring it only does not work |
 | C_GRAPHBANK_1 | D2 | 35 rows, 12 tables; list sent to C, waits for its yes, claims and three MAY lines (00a43580 00a2cfa0 00a2cfe0) |
 | C_NAVSOUND_1 | D2 | planned |
