@@ -1,2 +1,0 @@
-home	row	symbol	reason
-0059422b	008039a0	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z	the bitset test is expanded, the home calls it at 0x00410DE0; nothing in the object refers to the copy. Cures tried: README

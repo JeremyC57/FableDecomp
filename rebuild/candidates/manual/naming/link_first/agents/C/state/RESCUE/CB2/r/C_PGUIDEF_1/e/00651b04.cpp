@@ -142,6 +142,8 @@
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
 #include "engine/NPlayerGui_CDrawBase.h"
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_DRAW
+#include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"
 #include "engine/NPlayerGui_CDrawAbilityButtons.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/EHeroAbility.h"
@@ -217,16 +219,6 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
 }
 #pragma auto_inline(on)
 
-class CDrawMeleeActionButtonEffects : public CDrawBase {
-public:
-    void Draw(const CEnginePrimitivePrepareInfo& info);
-protected:
-    std::vector<CIntelligentPointer<CParticleEmitter> > Effects;   // +0x28
-    long FlashTimer;                                               // +0x34
-    long ComboLoadingIconTimer;                                    // +0x38
-    long FlourishCounter;                                          // +0x3c
-    long FlourishEffect;                                           // +0x40
-};
 void CDrawMeleeActionButtonEffects::Draw(const CEnginePrimitivePrepareInfo& info)   // 0x00646580
 {
     if (!PlayerGui.IsShowSpecialAbilityButtons()) {

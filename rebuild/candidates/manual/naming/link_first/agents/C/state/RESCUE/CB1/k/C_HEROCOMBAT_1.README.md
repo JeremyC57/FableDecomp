@@ -18,7 +18,7 @@ Account C link-first kit, @@NALL@@ rows: 53 edited, two new (0x00453687, 0x00453
 | engine/CHeroCombatDef.h | FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_ASSIGN | the assignment is not declared |
 | engine/CMeleeCombatAbilityDef.h | FABLE_RETAIL_CMELEECOMBATABILITYDEF_ASSIGN_DECL | the assignment 0x00462451, declared for its caller 0x0046244C |
 | engine/CCombatAbilityBlockDefBase.h | FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_CTOR | the constructor 0x00453E2D |
-| engine/CCombatAbilityBlockingData.h | FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN | the assignment 0x00461BB7, declared for its four callers |
+| engine/CCombatAbilityBlockingData.h | FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN | the assignment 0x00461BB7, declared for its four callers (calls at 0x00461BAD, 0x00461D22, 0x00461D41 and 0x00463BF0) |
 | engine/CCombatAbilityBlockingData.h | FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_IMPLICIT_COPY | the copy constructor is not declared |
 | stlport/fable_containers.h | FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR_OUTOFLINE | the constructor of `vector` from a range, declared only (0x00453659) |
 

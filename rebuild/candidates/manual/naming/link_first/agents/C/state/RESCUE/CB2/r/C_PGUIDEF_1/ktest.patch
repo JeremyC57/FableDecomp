@@ -1371,7 +1371,7 @@ index d7408bb..bf39e67 100644
 +//   (player_gui_draw_modules.obj in Ego_r.pdb); this row compiles that file.
 +#include "../src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp"
 diff --git a/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
-index 625c5f3..aa27471 100644
+index 625c5f3..1df70b4 100644
 --- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
 +++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
 @@ -9,7 +9,7 @@
@@ -1430,18 +1430,20 @@ index 625c5f3..aa27471 100644
  #include "engine/CEnginePrimitivePrepareInfo.h"
  #include "engine/CIEngine.h"
  #include "engine/CParticleEmitterManager.h"
-@@ -127,7 +139,10 @@
+@@ -127,7 +139,12 @@
  #include "engine/CDisplayManager.h"
  #include "engine/CPlayerGuiDef.h"
  #include "engine/CPlayerGui.h"
 +#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23
 +#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
  #include "engine/NPlayerGui_CDrawBase.h"
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_DRAW
++#include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"
 +#include "engine/NPlayerGui_CDrawAbilityButtons.h"
  #include "engine/ETCInterfaceType.h"
  #include "engine/EHeroAbility.h"
  #include "engine/CThing.h"
-@@ -149,7 +164,9 @@
+@@ -149,7 +166,9 @@
  #include "engine/CTCSpecialAbilities.h"
  #include "engine/CTCHeroSpecialMovement.h"
  #include "engine/CActionInputControl.h"
@@ -1451,7 +1453,7 @@ index 625c5f3..aa27471 100644
  #include "engine/CInputEvent.h"
  #include "engine/CInputManager.h"
  #include "engine/CFontBank.h"
-@@ -161,38 +178,20 @@ namespace NGlobalConsole { extern long GCloverLeafAlpha; }   // 0x01375744 (Ego_
+@@ -161,38 +180,20 @@ namespace NGlobalConsole { extern long GCloverLeafAlpha; }   // 0x01375744 (Ego_
  void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
  using NParticleEngine::CParticleEmitter;
  extern CDisplayManager* GPDisplayManager;                             // 0x013B8390 ?GPDisplayManager@@3PAVCDisplayManager@@A
@@ -1493,7 +1495,7 @@ index 625c5f3..aa27471 100644
  {
      CPlayerGui::PeekGuiDef();
      std::vector<CEnginePrimitiveHandle>* handles = special ? &SpecialPrimitiveHandles : &PrimitiveHandles;
-@@ -201,14 +200,14 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
+@@ -201,14 +202,14 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
          scaled = false;
          alpha = -alpha;
      }
@@ -1511,20 +1513,10 @@ index 625c5f3..aa27471 100644
              buttonAlpha = special ? 255.0f : 0.0f;
          CEnginePrimitive2DSprite sprite(0, C2DVector(position), layer, graphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0,
                                          0.0f, 0.0f, ScaleAlpha((unsigned char)(long)buttonAlpha), 0xff, 0xff, 0xff, 0,
-@@ -218,9 +217,103 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
+@@ -218,9 +219,93 @@ void CDrawAbilityButtons::DrawButton(const CEnginePrimitivePrepareInfo& info, co
  }
  #pragma auto_inline(on)
  
-+class CDrawMeleeActionButtonEffects : public CDrawBase {
-+public:
-+    void Draw(const CEnginePrimitivePrepareInfo& info);
-+protected:
-+    std::vector<CIntelligentPointer<CParticleEmitter> > Effects;   // +0x28
-+    long FlashTimer;                                               // +0x34
-+    long ComboLoadingIconTimer;                                    // +0x38
-+    long FlourishCounter;                                          // +0x3c
-+    long FlourishEffect;                                           // +0x40
-+};
 +void CDrawMeleeActionButtonEffects::Draw(const CEnginePrimitivePrepareInfo& info)   // 0x00646580
 +{
 +    if (!PlayerGui.IsShowSpecialAbilityButtons()) {
@@ -1616,7 +1608,7 @@ index 625c5f3..aa27471 100644
      if (!IS_THING_ALIVE(creature))
          return;
      SetAsDrawing(true);
-@@ -236,7 +329,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -236,7 +321,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
      const C2DVector& ringsPos = def.ABXYRingsPos;
      C2DVector pos = GFAnchorToBottomRight(ringsPos);
      bool normal = false;
@@ -1625,7 +1617,7 @@ index 625c5f3..aa27471 100644
          normal = true;
      else {
          const CTCQuickAccessMenu* menu = 0;
-@@ -310,13 +403,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -310,13 +395,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
                              || CUserProfileManager::Get().GetAssignedInputForAction((EGameAction)0x0d, false, &control)) {
                              CWideString name;
                              if (CGamePlayerInterface::GetActionName(control, name, false)) {
@@ -1641,7 +1633,7 @@ index 625c5f3..aa27471 100644
                              }
                          }
                      }
-@@ -351,13 +444,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -351,13 +436,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
                              || CUserProfileManager::Get().GetAssignedInputForAction((EGameAction)0x0e, false, &control)) {
                              CWideString name;
                              if (CGamePlayerInterface::GetActionName(control, name, false)) {
@@ -1657,7 +1649,7 @@ index 625c5f3..aa27471 100644
                              }
                          }
                      }
-@@ -368,14 +461,14 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -368,14 +453,14 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
      UpdateWeaponAbilities();
      if (normal) {
          for (unsigned long i = 0; i < def.AbilityButtons.size(); ++i) {
@@ -1675,7 +1667,7 @@ index 625c5f3..aa27471 100644
              if (ability == def.ABXYRunGraphic) {
                  const CTCHeroSpecialMovement* movement;
                  if (creature->PeekTC(TCI_HERO_SPECIAL_MOVEMENT, &movement) && movement != 0 && !NCreatureMode::IsAvailableForHeroRun(*creature))
-@@ -392,9 +485,9 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -392,9 +477,9 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
                          C2DVector tip = buttonPos + def.InteractButtonTooltipOffset;
                          C2DVector text;
                          GFACoordToVCoord(tip, text);
@@ -1687,7 +1679,7 @@ index 625c5f3..aa27471 100644
                      }
                  }
              }
-@@ -410,14 +503,14 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -410,14 +495,14 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
                  info.Engine.SetPersistentPrimitive(InteractBorderPrimitiveHandle, sprite, 0xc0);
              }
      }
@@ -1705,7 +1697,7 @@ index 625c5f3..aa27471 100644
                      ringsGraphic = def.SpecialAbilityButtons[k].ButtonGraphic;
              }
              const CAbilityButtonGuiDef& buttonDef = def.SpecialAbilityButtons[k];
-@@ -455,7 +548,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -455,7 +540,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
              }
          }
          if (abilities) {
@@ -1714,7 +1706,7 @@ index 625c5f3..aa27471 100644
                  if (abilities->GetNumAssignedReceivedAbilities() > 0) {
                      if (abilities->GetNumAssignedAbilityRows() > 1) {
                          C2DVector switchPos = GFAnchorToBottomRight(ringsPos) + def.AbilityButtons[0].Offset;
-@@ -467,9 +560,9 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -467,9 +552,9 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
                  DrawExpressionList(info, specialAlpha);
          }
      } else
@@ -1727,7 +1719,7 @@ index 625c5f3..aa27471 100644
          alpha = 255;
      if (ringsGraphic == 0)
          ringsGraphic = def.ABXYButtonMiddleGraphic;
-@@ -478,13 +571,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
+@@ -478,13 +563,13 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
              ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(alpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
          info.Engine.SetPersistentPrimitive(BackgroundPrimitiveHandle, sprite, 0xc0);
      }
@@ -2302,3 +2294,17 @@ index 061fd4a..927e205 100644
  public:
  #ifdef FABLE_RETAIL_SINGLETON_INLINE_DTOR
      // HP28 opt-in (2026-11-30, R522-3; for row 0x0043CB60's `new CTBaseSingletonNoDefaultAlloc<CPlayerGui>`): the template's virtual
+diff --git a/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h b/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
+index c4f8de4..cfcf29d 100644
+--- a/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
+@@ -21,6 +21,9 @@ class CDrawMeleeActionButtonEffects : public CDrawBase {
+ public:
+ #ifdef FABLE_RETAIL_DRAW_MELEE_CTOR_PASS33
+     virtual void ClearPrimitivesIfNecessary();
++#endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_DRAW   // opt-in (account C, 2026-12-27, row 0x00646580): declaration only; public in Ego_r.pdb
++    void Draw(const CEnginePrimitivePrepareInfo& info);   // 0x00646580
+ #endif
+     void SetFlourishEffect(long effect) { FlourishEffect = effect; }
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24

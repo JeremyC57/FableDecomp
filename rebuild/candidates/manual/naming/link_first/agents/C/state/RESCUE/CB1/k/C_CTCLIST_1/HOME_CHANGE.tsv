@@ -1,6 +1,0 @@
-address	from	to	rule
-004d7a76	NODUPLICATES	ANY	inline function of the shared header engine/NPlayerTargeting.h: home in tc_register.obj, expanded in 0x00804020 of tc_targeting_player.obj (both PDBs)
-004e2763	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
-004e3ee1	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
-004e74f8	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
-0075fc40	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list

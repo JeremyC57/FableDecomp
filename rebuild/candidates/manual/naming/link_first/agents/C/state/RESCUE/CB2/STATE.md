@@ -611,3 +611,11 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 12:33:04 tools/cenfull.sh (CB1 censusfull) in go.sh, wgate_g.sh, wgate_w.sh; 0 missing now
 12:35:18 asked claims: 00af2010 (PSCTAB, thin of 00af16e0, draft add_2010); 009d8570+009d8530 optional for _STATICS_2. go.sh PGUIDEF without build started
 12:35:51 claims written: 009d8570+009d8530 for _STATICS_2 (ONE trial; else out), 00af2010 for PSCTAB (README: copy of 1b30 with 113 bytes was in use at HEAD; look at 00af2170)
+12:36:45 main: GO, both caches full at 2dd7ffee32; one trial of 009d8530/8570 EQUAL; build _STATICS_2 (58 rows) -> sha + list of new things vs trial; then _PGUIDEF_1, then PSCTAB
+12:38:07 _STATICS_2 58 rows: GO queued; trial kit tables in tmp/trial_ST2
+12:38:18 PSCTAB 31 rows: 00af2010 in, README item, 00af2170 looked at (declares only; fits)
+12:55:57 PSCTAB 31 rows all checks 0; _STATICS_2 build 58 proven, against the trial only the two map rows new (+ move 009d8460); pre6 running
+13:09:46 _STATICS_2 stage 382a87d021 (57 files), post checks fine; README has SOURCE? marks -> fill
+13:10:43 _PGUIDEF_1: local class -> shared header NPlayerGui_CDrawMeleeActionButtonEffects.h with switch _DRAW; all checks again (all.sh); header claim to ask
+13:11:58 _STATICS_2 sha 382a87d021bd to main; waits for accepted (two gates: wt_cb2_g gate.sh, wt_cb2 wgate_w.sh)
+13:14:02 main: 382a87d021 ACCEPTED + add delete line ?AgentLists...@@2V?$list 013d2834 witness 00a47d80 to TABLE_CHANGES (find why skipped; check resting kits); then 2 gates; PGUIDEF header claimed
