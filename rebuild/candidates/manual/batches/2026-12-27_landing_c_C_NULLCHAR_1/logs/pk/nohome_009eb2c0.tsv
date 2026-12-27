@@ -1,0 +1,8 @@
+??0CParsedItem@@QAE@XZ
+??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+??1CParsedItem@@QAE@XZ
+??8CCharString@@QBE_ND@Z
+?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ
+?IsString@CParsedItem@@QBE_NXZ
+?IsSymbol@CParsedItem@@QBE_NXZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ

@@ -1,248 +1,67 @@
-#include "fable_compiler.h"
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include <new>
+// Behaviour test for 0x00A63DB0, CGenericVarRef::ReadFromParserAsBool(parser). It links the row's object.
+// The word true or false, in any letters, sets the bool and gives true; anything else leaves it alone and gives false.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __declspec(x)
-#define __int64 long long
-#endif
 
-// CGenericVarRef::ReadFromParserAsBool
-// Leaf: ReadFromParserAsBool
-#pragma once
+#pragma comment(linker, "/alternatename:@ReadBool@12=?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z")
+#pragma comment(linker, "/alternatename:?ReadNextItem@CStringParser@@QAE_NAAVCParsedItem@@@Z=@ReadNextItem@12")
+#pragma comment(linker, "/alternatename:?GetString@CParsedItem@@QBEABVCCharString@@XZ=@ItemString@4")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@EmptyString@4")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
 
-#include <stddef.h>
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Data { const char* Chars; long Length; };
+struct Item { long Type; long Value; Data* String; };
+struct Var { long Type; bool* PBool; };
+extern "C" bool __fastcall ReadBool(Var* var, int, void* parser);
 
-#pragma once
-
-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
-// under VC7.1; modern-only language/library features belong outside Tier 0.
-#if defined(_MSC_VER)
-#  define FABLE_CDECL __cdecl
-#  define FABLE_STDCALL __stdcall
-#  define FABLE_FASTCALL __fastcall
-#  define FABLE_THISCALL __fastcall
-#else
-#  define FABLE_CDECL
-#  define FABLE_STDCALL
-#  define FABLE_FASTCALL
-#  define FABLE_THISCALL
-#endif
-
-typedef signed char fable_i8;
-typedef unsigned char fable_u8;
-typedef signed short fable_i16;
-typedef unsigned short fable_u16;
-typedef signed int fable_i32;
-typedef unsigned int fable_u32;
-
-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
-#ifdef _MSC_VER
-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
-#endif
-
-#define FABLE_JOIN_INNER(a, b) a##b
-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
-#ifndef _MSC_VER
-#define FABLE_STATIC_ASSERT(expression)
-#else
-#define FABLE_STATIC_ASSERT(expression) \
-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
-#endif
-
-
-class CWideStringData
-{ public:
-    wchar_t* text;
-    fable_u32 unknown04;
-    fable_u32 unknown08;
-    fable_i32 owners;
-};
-
-#pragma pack(push, 1)
-class CCharStringData
-{ public:
-    char* text;
-    fable_u32 unknown04;
-    fable_u32 unknown08;
-    fable_u8 flags0C;
-    fable_i32 owners;
-};
-#pragma pack(pop)
-
-class CCharString;
-
-class CWideString
+static int g_live, g_bad, g_parser, g_reads;
+static long g_type;
+static bool g_read;
+static Data g_word, g_made[2];
+extern "C" const char g_nullChar = 0;
+extern "C" bool __fastcall ReadNextItem(void* parser, int, Item* item)
 {
-public:
-    CWideString();
-    CWideString(const CWideString& other);
-    explicit CWideString(const wchar_t* text);
-    ~CWideString();
-    operator const wchar_t*() const;
-    long GetLength() const;
-    const CWideString& operator=(const CWideString& other);
-    const CWideString& operator=(const wchar_t* text);
-    const CWideString& operator+=(const CWideString& other);
-    const CWideString& operator+=(const wchar_t* text);
-    bool operator!=(const wchar_t* other) const;
-
-    static CWideString FABLE_FASTCALL CreateFromCharString(
-        const CCharString& text);
-
-private:
-    explicit CWideString(const CCharString& text);
-    void UnassignString();
-    CWideStringData* AllocStringData(
-        const wchar_t* text,
-        long length);
-
-    CWideStringData* storage_;
-};
-
-CWideString FABLE_FASTCALL operator+(
-    const CWideString& left,
-    const CWideString& right);
-CWideString FABLE_FASTCALL operator+(
-    const CWideString& left,
-    const wchar_t* right);
-CWideString FABLE_FASTCALL operator+(
-    const wchar_t* left,
-    const CWideString& right);
-
-class CCharString
+    if (parser != &g_parser || item->String != 0) g_bad = 1;
+    ++g_reads; item->Type = g_type; item->String = g_word.Chars ? &g_word : 0;
+    return g_read;
+}
+extern "C" Data** __fastcall ItemString(Item* item) { return &item->String; }
+extern "C" void* __fastcall EmptyString(Data** string) { ++g_live; *string = 0; return string; }
+extern "C" void* __fastcall MakeString(Data** string, int, const char* chars, long length)
 {
-public:
-    CCharString();
-    CCharString(const char* text, long length);
-    ~CCharString();
-    operator const char*() const;
-    const CCharString& operator=(const CCharString& other);
-    const CCharString& operator=(const char* text);
-    CWideString ToWideString() const;
+    if (length != -1 || g_live < 1 || g_live > 2) g_bad = 1;
+    Data* d = &g_made[g_live++ & 1]; d->Chars = chars; *string = d; return string;
+}
+extern "C" void __fastcall StringDestructor(Data**) { --g_live; }
 
-private:
-    void UnassignString();
-    CCharStringData* AllocStringData(
-        const char* text,
-        long length);
-
-    CCharStringData* storage_;
-};
-
-CCharString FABLE_FASTCALL operator+(
-    const CCharString& left,
-    const char* right);
-
-// Retail folds equivalent narrow/wide string lifetime helpers. These counters
-// remain separate because their addresses and object families are distinct.
-extern fable_i32 g_CWideStringInstanceCount_013BCA20;
-extern fable_i32 g_CCharStringInstanceCount_013BD800;
-extern wchar_t g_FableEmptyWideString_0129A8E0[1];
-
-FABLE_STATIC_ASSERT(sizeof(CWideStringData) == 0x10);
-FABLE_STATIC_ASSERT(sizeof(CCharStringData) == 0x11);
-FABLE_STATIC_ASSERT(sizeof(CWideString) == 0x04);
-FABLE_STATIC_ASSERT(sizeof(CCharString) == 0x04);
-
-#define CStringParser CStringParserDonor
-#ifndef FABLE_ENGINE_CSTRINGPARSER_H
-#define FABLE_ENGINE_CSTRINGPARSER_H
-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CStringParser = 0x30.
-// Retail evidence: 0 trusted landed function(s); reconciliation clean.
-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
-#include <stddef.h>
-
-
-class CCharStringData;
-struct _func___cdecl_void_CCharString_ptr;
-
-#pragma pack(push, 1)
-class CStringParser { public:
-    void*                               __vftable;           // +0x00 vptr, or first dword of a flattened base subobject
-    void*                               String;              // +0x04 char *
-    unsigned long                       BaseLineOffset;      // +0x08
-    CCharStringData*                    Filename_PStringData; // +0x0c CCharString::PStringData
-    CCharStringData*                    TempCharString_PStringData; // +0x10 CCharString::PStringData
-    unsigned char                       Comments[0xc];       // +0x14 list<CStringParserCommentBoundaries,std::allocator<CStringParserCommentBoundaries>_>
-    _func___cdecl_void_CCharString_ptr* ErrorCallback;       // +0x20
-    unsigned char                       CursorPos[0xc];      // +0x24 CCursorPos
-};
-#pragma pack(pop)
-
-FABLE_STATIC_ASSERT(sizeof(CStringParser) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, String) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, BaseLineOffset) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, Filename_PStringData) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, TempCharString_PStringData) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, Comments) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, ErrorCallback) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CStringParser, CursorPos) == 0x24);
-
-#endif // FABLE_ENGINE_CSTRINGPARSER_H
-
-#undef CStringParser
-// Native parser is0x28 vs donor0x30 due to the native list. Only the true thiscall member is used.
-class CParsedItem;
-class CStringParser { public:CStringParser();void*VTable;unsigned char NativeState[0x24];bool ReadNextItem(CParsedItem&);}; // ctor PDB00492230, ReadNextItem009BA080/PDB00B0EB60
-class CParsedItem { public:CParsedItem(){} long Type;long Value;CCharString String;const CCharString& GetSymbol()const;}; // real ctor PDB01911740 constructs only String; GetSymbol009B9880/PDB00B0E400
-extern char EmptyString[]; //0129AAF4
-FABLE_FORCEINLINE CCharString::operator const char*()const{return !storage_?EmptyString:storage_->text;}
-extern "C" int __cdecl _stricmp(const char*,const char*); // MSVCR71.dll IAT014400EC via00BFEBA8
-FABLE_FORCEINLINE bool operator==(const CCharString&a,const CCharString&b){return _stricmp(a,b)==0;}
-class CGenericVar { public:CGenericVar();long Padding;long Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;bool ReadFromParserAsBool(CStringParser&);}; // actual ctor PDB030A8B30; bool+14h
-struct CGenericVarRef {CGenericVarRef(bool&);long Type;union{bool*ValBool;void*Value;};bool ReadFromParserAsBool(CStringParser&);bool ReadFromParserAsSLONG(CStringParser&);bool ReadFromParserAsFloat(CStringParser&);bool ReadFromParserAsString(CStringParser&);bool ReadFromParser(CStringParser&);}; // actual bool-ref ctor PDB018A3D80
-
-bool CGenericVarRef::ReadFromParserAsBool(CStringParser& parser){
- CParsedItem item;
- if(parser.ReadNextItem(item)&&item.Type==2){
- bool same;{CCharString text("TRUE",-1);same=item.GetSymbol()==text;}
- if(same){*ValBool=true;return true;}
- {CCharString text("FALSE",-1);same=item.GetSymbol()==text;}
- if(same){*ValBool=false;return true;}
- }return false;
+static bool Run(const char* word, long type, bool read, bool before, bool result, bool after)
+{
+    Var v[3];
+    std::memset(v, 0xAB, sizeof v);
+    bool value[3]; std::memset(value, 0xAB, sizeof value); value[1] = before; v[1].PBool = &value[1];
+    g_word.Chars = word; g_type = type; g_read = read; g_live = g_reads = 0;
+    bool got = ReadBool(&v[1], 0, &g_parser);
+    if (g_bad || g_live != 0 || g_reads != 1 || got != result || value[1] != after) return false;
+    if (v[1].PBool != &value[1] || *(unsigned char*)&value[0] != 0xAB || *(unsigned char*)&value[2] != 0xAB) return false;
+    std::memset(&v[1].PBool, 0xAB, sizeof v[1].PBool);
+    for (int i = 0; i < (int)sizeof v; ++i) if (((unsigned char*)v)[i] != 0xAB) return false;
+    return true;
 }
 
-
-#include <stdio.h>
-#include <string.h>
-#ifndef _MSC_VER
-#include <strings.h>
-extern "C" int _stricmp(const char*a,const char*b){return strcasecmp(a,b);}
-#endif
-char EmptyString[]={0};
-static CCharStringData Pool[128];static int PoolN,Live,Destroyed,Constructed,Reads,Symbols,Comparisons;
-static bool ReadResult;static long ReadType;static const char*ReadText;
-CCharString::CCharString():storage_(0){++Live;++Constructed;}
-CCharString::CCharString(const char*t,long n):storage_(&Pool[PoolN++]){storage_->text=const_cast<char*>(t);storage_->owners=1;++Live;++Constructed;if(n!=-1)ReadResult=false;}
-CCharString::~CCharString(){--Live;++Destroyed;}
-const CCharString& CCharString::operator=(const char*t){if(t){storage_=&Pool[PoolN++];storage_->text=const_cast<char*>(t);storage_->owners=1;}else storage_=0;return *this;}
-CStringParser::CStringParser():VTable(0){}
-bool CStringParser::ReadNextItem(CParsedItem&i){++Reads;i.Type=ReadType;i.String=ReadText;return ReadResult;}
-const CCharString& CParsedItem::GetSymbol()const{++Symbols;return String;}
-CGenericVar::CGenericVar():Padding(0),Type(4),ValSLONG(0),ValULONG(0),ValBool(false),ValFloat(0){}
-CGenericVarRef::CGenericVarRef(bool&b):Type(4),ValBool(&b){}
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(CParsedItem)==12);
-FABLE_STATIC_ASSERT(sizeof(CStringParser)==0x28);
-FABLE_STATIC_ASSERT(sizeof(CGenericVar)==28);
-FABLE_STATIC_ASSERT(offsetof(CGenericVar,ValBool)==20);
-FABLE_STATIC_ASSERT(sizeof(CGenericVarRef)==8);
-#endif
-#define CHECK(x) do{if(!(x)){printf("GENERIC TEST FAIL %d\n",__LINE__);return 1;}}while(0)
-int main(){CStringParser parser; bool result;CGenericVarRef object(result);const char*texts[]={"TRUE","tRuE","FALSE","fAlSe","invalid",0};
-for(int i=0;i<6;++i){ReadResult=true;ReadType=2;ReadText=texts[i];result=true;int before=Live;Destroyed=Constructed=Reads=Symbols=0;bool r=object.ReadFromParserAsBool(parser);CHECK(r==(i<4));CHECK(result==(i<2||i>=4));CHECK(Live==before&&Reads==1);CHECK(Constructed==Destroyed);CHECK(Symbols==(i<2?1:2));CHECK(Destroyed==(i<2?2:3));}
-for(int i=0;i<2;++i){ReadResult=i!=0;ReadType=i==0?2:3;ReadText="FALSE";result=true;int before=Live;Destroyed=Constructed=Reads=Symbols=0;CHECK(!object.ReadFromParserAsBool(parser));CHECK(result&&Live==before&&Reads==1&&Symbols==0&&Destroyed==1&&Constructed==1);}
-printf("00a63db0_TEST PASS\n");return 0;}
+int main()
+{
+    bool ok = true;
+    for (int before = 0; before < 2; ++before) {
+        bool b = before != 0;
+        ok = ok && Run("TRUE", 2, true, b, true, true) && Run("true", 2, true, b, true, true) && Run("True", 2, true, b, true, true);
+        ok = ok && Run("FALSE", 2, true, b, true, false) && Run("false", 2, true, b, true, false);
+        ok = ok && Run("truer", 2, true, b, false, b) && Run("1", 2, true, b, false, b) && Run("", 2, true, b, false, b) && Run(0, 2, true, b, false, b);
+        ok = ok && Run("TRUE", 1, true, b, false, b) && Run("FALSE", 3, true, b, false, b) && Run("TRUE", 0, true, b, false, b) && Run("TRUE", 2, false, b, false, b);
+    }
+    std::printf(ok ? "00a63db0_TEST PASS\n" : "00a63db0_TEST FAIL\n");
+    return ok ? 0 : 1;
+}

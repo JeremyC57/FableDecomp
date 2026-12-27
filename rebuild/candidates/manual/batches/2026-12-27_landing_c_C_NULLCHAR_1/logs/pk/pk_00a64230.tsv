@@ -1,0 +1,7 @@
+# leaf ?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsString@CParsedItem@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CParsedItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CParsedItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z

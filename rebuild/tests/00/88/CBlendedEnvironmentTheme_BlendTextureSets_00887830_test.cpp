@@ -1,34 +1,56 @@
+// Behaviour test for 0x00887830, CBlendedEnvironmentTheme::BlendTextureSets(from, to, result, blend). It links the row's object.
+// The result holds from's textures and then to's; from's weights are scaled by 1 - blend and to's by blend, then the result is compacted to from's count.
 #include <cstdio>
-#include <vector>
-// Behaviour model of CBlendedEnvironmentTheme::BlendTextureSets: result = from's textures then to's, blends scaled by
-// (1 - t) and t; CompactTextureSet receives the original count.
-struct Set { std::vector<long> Textures; std::vector<float> Blends; };
-static long g_compactCount = -1;
-struct Theme {
-    void CompactTextureSet(Set&, long count) { g_compactCount = count; }
-    void BlendTextureSets(const Set& from, const Set& to, Set& result, float blend)
-    {
-        long count = (long)from.Textures.size();
-        result.Textures.resize(count * 2, 0);
-        result.Blends.resize(count * 2, 0.0f);
-        for (long i = 0; i < count; ++i) {
-            result.Textures[count + i] = to.Textures[i];
-            result.Textures[i] = from.Textures[i];
-            result.Blends[count + i] = to.Blends[i] * blend;
-            result.Blends[i] = from.Blends[i] * (1.0f - blend);
-        }
-        CompactTextureSet(result, count);
-    }
-};
+#include <cstdlib>
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@BlendSets@24=?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z")
+#pragma comment(linker, "/alternatename:?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z=@ResizeLongs@16")
+#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@ResizeFloats@16")
+#pragma comment(linker, "/alternatename:?CompactTextureSet@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXAAUCIDrawEnvironmentTextureSet@@J@Z=@Compact@16")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Set { long *First, *Last, *End; float *FirstBlend, *LastBlend, *EndBlend; };
+extern "C" void __fastcall BlendSets(void* theme, int, const Set* from, const Set* to, Set* result, float blend);
+
+static Set* g_result;
+static void* g_theme;
+static long g_textures[24], g_compacted;
+static float g_blends[24];
+static int g_steps, g_bad;
+extern "C" void __fastcall ResizeLongs(long** array, int, unsigned long count, const long* value)
+{
+    if (array != &g_result->First || *value != 0 || g_steps++ != 0 || count > 22) g_bad = 1;
+    for (unsigned long i = 0; i < count; ++i) g_textures[i] = 0;
+    array[0] = g_textures; array[1] = array[2] = g_textures + count;
+}
+extern "C" void __fastcall ResizeFloats(float** array, int, unsigned long count, const float* value)
+{
+    if (array != &g_result->FirstBlend || *value != 0.0f || g_steps++ != 1 || count > 22) g_bad = 1;
+    for (unsigned long i = 0; i < count; ++i) g_blends[i] = 0.0f;
+    array[0] = g_blends; array[1] = array[2] = g_blends + count;
+}
+extern "C" void __fastcall Compact(void* theme, int, Set* set, long count) { if (theme != g_theme || set != g_result || g_steps++ != 2) g_bad = 1; g_compacted = count; }
+
+static bool Run(int n)
+{
+    long a[12], b[12]; float x[12], y[12]; Set from, to, result; int theme;
+    for (int i = 0; i < 12; ++i) { a[i] = 10 + i; b[i] = 30 + i; x[i] = 1.0f + i; y[i] = 0.5f * i; }
+    from.First = a; from.Last = from.End = a + n; from.FirstBlend = x; from.LastBlend = from.EndBlend = x + n;
+    to.First = b; to.Last = to.End = b + n; to.FirstBlend = y; to.LastBlend = to.EndBlend = y + n;
+    std::memset(&result, 0, sizeof result);
+    for (int i = 0; i < 24; ++i) { g_textures[i] = -5; g_blends[i] = -5.0f; }
+    g_theme = &theme; g_result = &result; g_steps = 0; g_compacted = -1;
+    BlendSets(&theme, 0, &from, &to, &result, 0.25f);
+    if (g_bad || g_steps != 3 || g_compacted != n) return false;
+    for (int i = 0; i < n; ++i)
+        if (g_textures[i] != 10 + i || g_textures[n + i] != 30 + i || g_blends[i] != 0.75f * (1.0f + i) || g_blends[n + i] != 0.125f * i) return false;
+    return g_textures[2 * n] == -5 && g_blends[2 * n] == -5.0f;
+}
+
 int main()
 {
-    Set a, b, r; Theme th;
-    for (int i = 0; i < 5; ++i) { a.Textures.push_back(10 + i); a.Blends.push_back(1.0f); b.Textures.push_back(20 + i); b.Blends.push_back(0.5f); }
-    th.BlendTextureSets(a, b, r, 0.25f);
-    bool ok = r.Textures.size() == 10 && r.Blends.size() == 10 && g_compactCount == 5;
-    for (int i = 0; ok && i < 5; ++i)
-        ok = r.Textures[i] == 10 + i && r.Textures[5 + i] == 20 + i && r.Blends[i] == 0.75f && r.Blends[5 + i] == 0.125f;
-    if (!ok) { std::printf("00887830_TEST FAIL\n"); return 1; }
+    for (int n = 0; n < 11; ++n) if (!Run(n)) { std::printf("00887830_TEST FAIL count %d\n", n); return 1; }      // the compiler does four at a time
     std::printf("00887830_TEST PASS\n");
     return 0;
 }

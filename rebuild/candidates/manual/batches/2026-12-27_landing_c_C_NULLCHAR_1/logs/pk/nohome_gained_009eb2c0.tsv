@@ -1,0 +1,5 @@
+?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ
+?IsString@CParsedItem@@QBE_NXZ
+?IsSymbol@CParsedItem@@QBE_NXZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+??8CCharString@@QBE_ND@Z

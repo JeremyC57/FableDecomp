@@ -1,0 +1,6 @@
+stand-in 007020d0 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 00887830 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 009eb2c0 -> 009eb220 ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCChar | home self ?GetRegisteredConsoleInput@CConsole_Retail@@QAEPAVCConsoleInputBase@@A
+stand-in 009eb2c0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 009eb590 -> 009eb260 ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z | home self ?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z
+CALLTARGETS C_NULLCHAR_1: 90 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

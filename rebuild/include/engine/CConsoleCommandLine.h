@@ -29,6 +29,13 @@ private:
     void SetString(const CCharString& string) { CurrentEntry = string; CursorPosition = string.GetLength(); }
     void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
 #endif
+#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
+    // Opt-in (row 0x009EB2C0 CConsole::SetHelpBarString): all three PDBs ?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ (private; CConsole is the
+    // caller, so a friend). lib_console2.cpp 383-385 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in
+    // SetHelpBarString (0x009EB2C8..0x009EB2D0); its own copy in Fable.exe is 0x009EA4B0, which has no row yet. No layout change.
+    friend class CConsole;
+    CCharString GetString() const { return CurrentEntry; }
+#endif
 };
 FABLE_STATIC_ASSERT_AT(16, sizeof(CConsoleCommandLine)==0x10);
 #ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES

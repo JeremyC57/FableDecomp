@@ -1233,7 +1233,6 @@ __CIfmod	00bfeb28	006f99b0
 ?IntrosortLoop_006fd1e0@@YIXPAUSElement12@@00JUSCompare@@@Z	006fd1e0	006fd380
 ??_7CGameCameraBase@@6B@	01264a8c	006fe780
 ?PushNewSourceDef@CTCOpinionSource@@QAE_NJ@Z	007714b0	00700820
-?resize@?$CArray@M@@QAEXKABM@Z	00442770	007020d0
 ??_7CTCQuestCard@@6B@	01264c44	007026a0
 ??_7CThingObject@@6B@	01264dcc	007031c0
 ?IsFrameUpdated@CThing@@UBE_NXZ	004c7bf0	007040e0
@@ -2769,7 +2768,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ??_7CVertexShaderData@@6B@	0129da50	00a62fc0
 ??_7CFontDataBankEntry@@6B@	0129da70	00a63440
 ??_7CFontDataBank@@6B@	0129da84	00a63b30
-?EmptyString@@3PADA	0129aaf4	00a63db0
 ??_7CMemoryAllocatorVariableSize@@6B@	0129db1c	00a65690
 ??0CMemoryAllocatorBase@@QAE@K@Z	00a65ad0	00a65930
 ??_7CMemoryAllocatorBase@@6B@	0129dadc	00a65ad0
@@ -4779,11 +4777,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??$__introsort_loop@U?$pair@IU?$pair@II@FableSort_0086da30@@@FableSort_0086da30@@UCKeyPairCompareLess@2@@FableSort_0086da30@@YIXPAU?$pair@IU?$pair@II@FableSort_0086da30@@@0@00HUCKeyPairCompareLess@0@@Z	0086da30	0086da30
 ?__partial_sort@FableSort_0086da30@@YIXPAU?$pair@IU?$pair@II@FableSort_0086da30@@@1@000UCKeyPairCompareLess@1@@Z	0086d0c0	0086da30
 ?__unguarded_partition@FableSort_0086da30@@YIPAU?$pair@IU?$pair@II@FableSort_0086da30@@@1@PAU21@0U21@UCKeyPairCompareLess@1@@Z	0086b320	0086da30
-??0CCharString@X_009eb590@@QAE@ABU01@@Z	0099ec30	009eb590
-??1CCharString@X_009eb590@@QAE@XZ	0099eae0	009eb590
-?EmptyString@X_009eb590@@3QBDB	0129aaf4	009eb590
-?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ	0099ed10	009eb590
-?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z	009eb260	009eb590
 ?GetCombatManager@CThingCreatureBase@CombatLists@@QAEPAUCCombatManager@2@XZ	00661ec0	006eba60
 ?sort@list@CombatLists@@QAEXUCCompareByDistance@2@@Z	006f3a30	006eba60
 ?_M_clear@CBrainBehaviourVector@@QAEXXZ	00462ca2	00462b4e
@@ -19429,9 +19422,7 @@ __aullrem	00bfebb0	00770e80
 ?SetHornTaskAsCompleted@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskHorn@@@@@Z	0065a00f	00940960
 ?TOTAL_FRAMES_TO_RUN@?A0x47506c74@@3JB	013bb738	0095e430
 ?GNullName@@3VCCharString@@A	013caa30	009e5420
-?FindInput@CConsole_Retail@@QAEPAVCConsoleInputBase@@ABVCCharString@@@Z	009eb220	009eb2c0
 ?OPEN_BRACKET@?A0xf6214067@@3VCCharString@@A	013caa48	009eb2c0
-?g_emptyText_0129aaf4@@3QBDB	0129aaf4	009eb2c0
 ?m_strProfileName@CUserProfileManager@@0VCWideString@@A	013b7d54	01219ec0
 ?RelaunchSaveGameName@@3VCWideString@@A	013b7d5c	01219ee0
 ?GVersionString@@3VCCharString@@A	013b85e0	01219f20
@@ -37240,7 +37231,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?PostAttackStuff@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbeb20	00dbde40
 ?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0b70	00df0a50
 ?Read3DVector@CMemoryDataInputStream@@QAE?AVC3DVector@@XZ	009950f0	00a2f2d0
-?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	00a64230	00a64360
 ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z	00c36430	00c36cb0
 ?Redefine@CKeyRedefiner@NUISystem@@QAEXABUCActionInputControl@2@_N@Z	00557d20	00557eb0
 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	00f35b10	00d7dd80
@@ -37546,7 +37536,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?reserve@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z	009b4d80	009aed70
 ?reserve@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAEXI@Z	00800ca0	008008b0
 ?resize@?$CArray@E@@QAEXKABE@Z	00486189	00a3add0
-?resize@?$CArray@J@@QAEXKABJ@Z	004428f0	00887830
 ?resize@?$vector@K@@QAEXKABK@Z	004428f0	005c770c
 ?resize@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXIABQBVCTexture@@@Z	00bee5d0	00bec950
 ?resize@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@QAEXIABVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@Z	00728f20	007280c0
@@ -48732,3 +48721,6 @@ __real@3f666666	0125fedc	006e11f0
 ?IsPointInside@CTCGatherPointRadialArea@@MBE_NABVC3DVector@@@Z	007ffd60	007ffd60
 ?OnSerialiseLeaf@CTCGatherPointRadialArea@@MAEXAAVCPersistContext@@@Z	007ffe80	007ffe80
 ?OnInitialActivate@CTCNymph@@UAEXXZ	0080fd90	0080fd90
+?SetHelpBarString@CConsole@@AAEXXZ	009eb2c0	009eb2c0
+?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z	009eb220	009eb2c0
+?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z	00a64230	00a64230

@@ -14,6 +14,13 @@
 #include "stlport/fable_containers.h"
 #include "engine/CGenericVar.h"
 #endif
+#ifdef FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
+// (opt-in below: RegisteredConsoleInputs as the map of all three PDBs; engine/CConsoleCommandBase.h with FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29 and
+// FABLE_RETAIL_CCONSOLECOMMAND_CTORS has CConsoleInputBase)
+#include "stlport/fable_map.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CConsoleCommandBase.h"
+#endif
 class CFontBank;
 
 // FableWin complete TPI record 0xBCAD. Retail 009ECD80 gives the STLport
@@ -54,7 +61,19 @@ private:
     CConsoleCommandLine FrontCommandLine;       // +0x1C
     CConsoleCommandLine BackCommandLine;        // +0x2C
     CCharString HelpBarString;                  // +0x3C
+#ifdef FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
+    // Opt-in (rows 0x009EB2C0, 0x009EB590): the PDBs' type of the member, same offset, and the members of CConsole that go with it. Declarations only.
+    typedef std::map<CCharString, CCountedPointer<CConsoleInputBase> > TInputsMap;
+    TInputsMap RegisteredConsoleInputs;         // +0x40
+    void SetHelpBarString();                                                                          // 0x009EB2C0
+    CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name);                            // 0x009EB220
+public:
+    void SendMessageToUser(const CCharString& message);                                               // 0x009EB260
+    static void FABLE_FASTCALL ConsoleConsoleListContainingString(CConsole&, const std::vector<CGenericVar>&);   // 0x009EB590
+private:
+#else
     unsigned char RegisteredConsoleInputs[0xC]; // +0x40 TInputsMap
+#endif
     unsigned char CommandLineHistory[4];        // +0x4C STLport list
     void* VisibleHistoryStart;       // +0x50 STLport list iterator
     void* VisibleHistoryFinish;      // +0x54 STLport list iterator

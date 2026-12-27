@@ -1,0 +1,9 @@
+# leaf ?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@M@@AAEPAMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@MV?$allocator@M@std@@@std@@QAEAAMXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULONG@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@M@@QAEPAMXZ

@@ -1,0 +1,13 @@
+??0CCharString@X_009eb590@@QAE@ABU01@@Z	0099ec30
+??1CCharString@X_009eb590@@QAE@XZ	0099eae0
+?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?$vector@UCGenericVar@X_009eb590@@@std@2@@Z	009eb590
+?EmptyString@@3PADA	0129aaf4
+?EmptyString@X_009eb590@@3QBDB	0129aaf4
+?FindInput@CConsole_Retail@@QAEPAVCConsoleInputBase@@ABVCCharString@@@Z	009eb220
+?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ	0099ed10
+?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	00a64230
+?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z	009eb260
+?SetHelpBarString@CConsole_Retail@@QAEXXZ	009eb2c0
+?g_emptyText_0129aaf4@@3QBDB	0129aaf4
+?resize@?$CArray@J@@QAEXKABJ@Z	004428f0
+?resize@?$CArray@M@@QAEXKABM@Z	00442770

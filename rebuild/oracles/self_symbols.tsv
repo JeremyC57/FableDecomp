@@ -8929,7 +8929,7 @@ address	symbol	status	leaf_given
 00701ab0	??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 00701e40	?TransferBinaryOut@CPODVector_00701e40@@QBEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut
 00701fc0	??$find@W4EOpinionAttitudeType@@@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@1@ABW4EOpinionAttitudeType@@@Z	MATCH	??$find@W4EOpinionAttitudeType@@@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@1@ABW4EOpinionAttitudeType@@@Z
-007020d0	?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	TransferBinaryIn@COpinionSet
+007020d0	?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z
 007022a0	?IsExclusive@CTCQuestCard@@QBE_NXZ	MATCH	?IsExclusive@CTCQuestCard@@QBE_NXZ
 007022e0	?IsVignette@CTCQuestCard@@QBE_NXZ	MATCH	?IsVignette@CTCQuestCard@@QBE_NXZ
 007022f0	?IsRouteToAppearOnMinimap@CTCQuestCard@@QBE_NXZ	MATCH	IsRouteToAppearOnMinimap
@@ -13008,7 +13008,7 @@ address	symbol	status	leaf_given
 008865c0	?BuildFromSource@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@ABVCEnvironmentThemeDaySetDef@@ABVCEnvironmentThemeDef@@J@Z	RELOCATION_MATCH	?BuildFromSource@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@ABVCEnvironmentThemeDaySetDef@@ABVCEnvironmentThemeDef@@J@Z
 00886d70	?SetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM_N@Z	RELOCATION_MATCH	SetThemeWeight
 00887330	?SetOnlyTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z	RELOCATION_MATCH	SetOnlyTheme
-00887830	?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z	RELOCATION_MATCH	BlendTextureSets
+00887830	?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z	RELOCATION_MATCH	?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z
 00887a30	?ProcessTransitions@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ	RELOCATION_MATCH	ProcessTransitions
 00888260	?GetBlendedTheme@CEnvironmentThemeSetDay@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@M@Z	RELOCATION_MATCH	GetBlendedTheme
 00888410	?Build@CEnvironmentThemeSetDay@NEnvironmentInternal@@QAEXABVCGameDefinitionManager@@ABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@ABVCEnvironmentThemeDaySetDef@@@Z	RELOCATION_MATCH	?Build@CEnvironmentThemeSetDay@NEnvironmentInternal@@QAEXABVCGameDefinitionManager@@ABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@ABVCEnvironmentThemeDaySetDef@@@Z
@@ -17884,9 +17884,9 @@ address	symbol	status	leaf_given
 009eab80	?SetHistoryMode@CConsole@@AAEXXZ	RELOCATION_MATCH	?SetHistoryMode@CConsole@@AAEXXZ
 009ead60	?DrawHistoryScrollBar@CConsole@@AAEXABVC2DBoxF@@@Z	RELOCATION_MATCH	?DrawHistoryScrollBar@CConsole@@AAEXABVC2DBoxF@@@Z
 009eb260	?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SendMessageToUser
-009eb2c0	?SetHelpBarString@CConsole_Retail@@QAEXXZ	RELOCATION_MATCH	SetHelpBarString
+009eb2c0	?SetHelpBarString@CConsole@@AAEXXZ	RELOCATION_MATCH	?SetHelpBarString@CConsole@@AAEXXZ
 009eb430	?RunCommandLine@CConsole@@AAEXXZ	RELOCATION_MATCH	?RunCommandLine@CConsole@@AAEXXZ
-009eb590	?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?$vector@UCGenericVar@X_009eb590@@@std@2@@Z	RELOCATION_MATCH	ConsoleConsoleListContainingString
+009eb590	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 009ebd90	?AddParameterType@CConsoleCommandParameters@@QAEXABW4EGenericVarType@@@Z	RELOCATION_MATCH	?AddParameterType@CConsoleCommandParameters@@QAEXABW4EGenericVarType@@@Z
 009ec710	?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z
 009ecd80	??0CConsole@@QAE@XZ	RELOCATION_MATCH	??0CConsole
@@ -19144,8 +19144,8 @@ address	symbol	status	leaf_given
 00a63db0	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
 00a63fc0	?ReadFromParser@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	ReadFromParser
 00a641a0	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z
-00a64230	?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	ReadFromParserAsBool
-00a64360	?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParser@CGenericVar
+00a64230	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z
+00a64360	?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z
 00a643b0	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ	RELOCATION_MATCH	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
 00a64420	?SetPermanent@CMemoryAreaChunk@@QAEXXZ	MATCH	SetPermanent
 00a64440	?SetDemandPaged@CMemoryAreaChunk@@QAEX_N@Z	MATCH	SetDemandPaged

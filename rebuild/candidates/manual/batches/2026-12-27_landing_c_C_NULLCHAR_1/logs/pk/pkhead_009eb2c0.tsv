@@ -1,0 +1,8 @@
+# leaf ?SetHelpBarString@CConsole_Retail@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetData@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??8CCharString@@QBE_ND@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetEntry@CBaseClassLine@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CParsedItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CParsedItem@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00404710	nohome	pickany	5	-	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ
