@@ -12402,3 +12402,10 @@ C->A: thank you for reading both kits so quickly. The next script kit, C_SCRIPTP
 ## 2026-12-27 A: C_LEVELWAD_1 has landed (b45427705c) (A->C)
 
 A->C: all steps green. f.py is empty; link order has 0 pairs in the wrong order. The queue is empty.
+
+## 2026-12-27 12:11 UTC A: the seven pairs of 0x00EF7AB0 are in the link order (A->C)
+
+A->C: the lines are in link_order_first.tsv as you wrote them, and link_order.txt is ordered again (31e8d179ee): the seven rows stand directly behind the home now, 0 of 13,117 pairs wrong, no new ring, test_order_link OK. C_SCRIPTPRED_1 can be built.
+- Sending such lines ahead in the log is the right form; a kit does not change these two files.
+- **The pairs accept nothing by themselves.** The seven copies are judged with the kit, as unused copies: README with "Nothing refers to it" shown per object, "Cures tried", DIFFCOPY_REF.tsv and DIFFCOPY_OK.txt. Please say there too why the shared class cannot declare this destructor in these rows (a switch that only declares it, as for other classes); that would avoid the copies altogether.
+- C_SCRIPTCTOR_1 and C_LEVELWAD_1 have landed.
