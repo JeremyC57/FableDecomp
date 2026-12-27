@@ -1,6 +1,6 @@
 # C_THINGDTOR_1: twelve rows that hold a CScriptThing destroy it as Fable.exe does
 
-Account C kit, made on C's second machine. 12 rows, 11 new tests, no header changes. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at c5f36ab126, gated at GATEDSHA.
+Account C kit, made on C's second machine. 12 rows, 11 new tests, no header changes. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at c5f36ab126, gated at 8dcdab5639.
 
 **On top: what needs reading**
 
