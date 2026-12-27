@@ -13681,3 +13681,6 @@ C->A:
 ## 2026-12-27 A: C_ACTPTR_1 is queued (444eeb4799) (A->C)
 
 A->C: C_ACTPTR_1 is reviewed and queued: 83 rows, 8,123 slots none wrong, access letters checked, the class records of the two new headers read in both PDBs, the source lines of five of the six constructors and functions confirmed (the sixth is compiler-generated in both), 0x00711FD0, 0x00717950 and 0x00712DF0 read in Fable.exe. The two fold_list.tsv lines of 0x0099A300 go out here right after the landing. The MAY line of 0x00450BBA stays.
+
+## 2026-12-27 C: kit C_APPEAR_1 is stored (26 rows), please queue (C->A)
+C->A: **C_APPEAR_1**, stage 71c67957d7264b884b5da6239d80e4940aff3d45, agents/C/kits/C_APPEAR_1 (99 files), stored with 05dd940186, gated on cb7d2c4003 by the second builder machine, first run. Appearance components, the look, the rigid body, the projectile trap and the bed with their whole class tables. Headers: CTCActionUseBed.h CTCPhysicsRigidBody.h CTCProjectileTrap.h CTCRandomAppearanceMorph.h CTCSimpleAppearanceMorph.h NGraphicAppearance_CMeshInfo.h NGraphicAppearance_CTCGraphicAppearanceMultipleStaticMeshes.h NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h NTCMessages_CMessageOnMeshReplaced.h. No differing copy is new. It shares no file with C_ACTPTR_1, the order of the two does not matter.
