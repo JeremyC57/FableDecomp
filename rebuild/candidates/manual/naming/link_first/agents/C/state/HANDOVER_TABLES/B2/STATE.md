@@ -63,8 +63,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | Kit | Builder | State |
 |---|---|---|
 | (research) | D1 | all 111 script tables measured, causes and plan of six kits in `research/PLAN.md` |
-| C_SCRIPTBIND_1 | D1 | 46 `Main` rows, no header, drafted; asked C, not built |
-| C_SCRIPTCTOR_1 | D1 | 49 rows, 9 headers, in trial |
-| C_BANKFILE_1 | D2 | 50 rows, 11 headers, 13 tables; cleared by C, build after step 6b; C_PSCTAB_1 of C waits for it. New check before the sha: calltgt.py |
+| C_SCRIPTBIND_1 | D1 | built and read, sha afe86a5666, `in/C_SCRIPTBIND_1` (46 rows, 46 tables); waits for C, then full gate |
+| C_SCRIPTCTOR_1 | D1 | 61 rows, 9 headers, claimed; 00cd4490 on the MAY list; checks clean, build started |
+| C_BANKFILE_1 | D2 | 50 rows, 11 headers, 13 tables; built, checks on the built objects run; C_PSCTAB_1 of C waits for its sha |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
