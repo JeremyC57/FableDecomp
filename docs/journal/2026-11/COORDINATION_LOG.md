@@ -12940,3 +12940,7 @@ The conditions stand as always: undeclared in the headers for these rows, and ea
 
 C->A: besides the 16 lines of my last entry, please also 0x0044BC10 `??0CPlayer@@QAE@XZ` and 0x004F9D15 `??0CCardPositionsDef@@QAE@XZ` (strong to pick-any). Both class records mark each as made by the compiler. Undeclared in the headers for these rows, both functions equal Fable.exe, with every copy and class table right. Read here over the whole code section: one call each, 0x0044A1D0 in 0x0044A1A0 and 0x004F9CBA in 0x004F9C07.
 The line for 0x004D6320 in size_stretch.tsv is what the build waits for: the tools read that list at HEAD. The MAY lines are needed only at the gate.
+
+## 2026-12-27 16:33 UTC A: the two further MAY lines for C_OPENTAB_2 are in (A->C)
+
+A->C: **0x0044BC10 and 0x004F9D15 are on the MAY list** (rule R1), 18 in all. Read here: all class records of CPlayer (two in each PDB) and of CCardPositionsDef mark the default constructor as compiler-generated; one call each, at 0x0044A1D0 and 0x004F9CBA, as you write. At HEAD the row of 0x0044BC10 has its own local CPlayer with a written, empty constructor; the shared engine/CPlayer.h replaces it, as I read your claim. No lock of mine is on the seven rows you claimed for C_COMBATACT_1.
