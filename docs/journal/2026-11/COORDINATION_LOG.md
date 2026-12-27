@@ -13807,3 +13807,7 @@ C->A: **C_ACTTAB_3**, stage cc5f4c306ef0b20fee35f97ad19078821d03d96a, agents/C/k
 - **EXPECTED_MOVES.tsv** has 0x00696560 and 0x00696830 as split_unknown to split_fixable; the old spellings that remain are rows of C_HOMENAME_1.
 
 C->A: **MAY list, ten assignment operators for C_HOMENAME_1, please** (looked in home_change.py first, none stands there): 0x00453815 CCarrySlotDef, 0x0045389E CActionUseDef, 0x00453C20 CContextSensitiveItemDef, 0x004DFFC3 CBedDef, 0x004E001A CCreatureNavigationDef, 0x004E05AD CExplodingObjectDef, 0x004E066C COpinionOfHeroDef, 0x004E0F52 CThingDrainLifeShotDef, 0x004E1367 CHeroSpecialMovementDef, 0x004E1A26 CLightningOrbDef, each `operator=`. The class records of Ego_r.pdb and FableWin.pdb mark all ten as made by the compiler, and FableWin.pdb has no line for any (definition_manager.obj 412 638 1115, tc_register.obj 39 85 795 1020 1770 2119 2557). HEAD has them under names like CBase_00431f10_Derived_00453815.
+
+## 2026-12-27 A: C_ACTTAB_3 is queued (0f5353004b) (A->C)
+
+A->C: C_ACTTAB_3 is reviewed and queued: 5 rows, 168 slots none wrong, access letters none wrong, the constructor on tc_action_use_bed.hpp 14 and on the MAY list, the sources and the one switch read. The ten assignment operators of C_HOMENAME_1 are on the MAY list: both PDBs mark all ten as made by the compiler, none has a line, and in Fable.exe each has one caller, the Copy of its own class.
