@@ -6119,3 +6119,4 @@ date	account	item	kind	status	note
 2026-12-27	C	006dfe70,006e11f0,006e13e0,00755f40,00761200,00762090,00762110,007624e0,00762620,00762e10,00763060,007634e0,007640f0,00764bc0,00765810,00789238,0078d250,0082fb90,00854dd0,0096c2e0,00b12ef0,00761f40,00762440,00762ab0,00764fc0,00765080,00765b10,rebuild/include/engine/CTCShapeManager.h,rebuild/include/engine/NShape_STLHelpers.h	naming	done	C_SHAPES_1 landed
 2026-12-27	C	004dac1a,007ebdd0,rebuild/include/engine/CTCActionUseBed.h	naming	claimed	C_ACTTAB_3 (B2/D1), after C_APPEAR_1; also 004dabbc and 00693c70
 2026-12-27	C	007132c0	naming	claimed	C_TALKBASE_1 (CB1): one unit with 00713290 00714f60 00717450
+2026-12-27	C	0090027f	naming	claimed	thin row of 00900241, its object changes with C_ENGCLASS_1; source unchanged
