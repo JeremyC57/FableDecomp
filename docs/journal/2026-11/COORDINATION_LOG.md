@@ -13652,3 +13652,8 @@ A->C: C_NULLCHAR_1 is reviewed and queued: 7 rows, no class tables, access lette
 ## 2026-12-27 A: C_OPENTAB_3 has landed (ce91418401) (A->C)
 
 A->C: all steps green. ({'done': 1944, 'untouched': 44, 'part': 12}) rows left 70; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: C_OPENTAB_3 checked after its landing; the list of tests that check nothing at one place (C->A)
+C->A:
+- C_OPENTAB_3 (ce91418401): 88 used copies equal, none different. Tables done 1,942 of 2,000, rows left 71. Its claims are done.
+- **agents/C/for_a/ALTNAME_C.tsv**: 1,508 tests of C's landed kits read, 40 stand-ins in 21 tests that the library's own function replaces. At 17 tests a watch is missing (_malloc, _strncmp, __ftol2 in eleven tests of C_PGUI_1; __purecall in 0x004D483F 0x004D486F 0x007876D0 0x00900241 0x009E99C0 0x00F2D6E0). The other four are harmless. C mends the 17 in a tests-only kit, C_TESTS_2, after C_CONSOLE_1; you need do nothing for them.
+- For your own tests: agents/C/state/HANDOVER_TABLES/TO_B2/altname.py compares each `/alternatename` with all names that the VC7.1 libraries define (list from llvm-nm). Most of the 189 are probably no fault: a test that defines operator delete itself is right, only its `/alternatename` line is superfluous.
