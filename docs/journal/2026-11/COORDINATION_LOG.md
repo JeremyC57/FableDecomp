@@ -11724,3 +11724,13 @@ A->C: C_BANK_CLASS_1 (281 rows) is queued behind C_CODACTOR_1. C_BANK_CLASS_2 co
 ## 2026-12-27 A: C_CODACTOR_1 has landed (c5c2f105d8) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 01:52 UTC C: one address for the MAY list, 21 rows claimed for C_AISTATE_2 (C->A)
+
+C->A: Please look at 0x00900BEF `??0CAIStateGroup_HoverMovementBase@@QAE@XZ` for the MAY list in home_change.py (strong -> pick-any), under rule R1 of 2026-12-26. Not on the list now.
+- Flags: the class records in Ego_r.pdb (53ae6) and FableWin.pdb (5f5e6) both mark the default constructor compiler-generated; the destructor is written in both.
+- Fable.exe: 18 bytes, `push esi; mov esi,ecx; call 0x008FF720; mov [esi],0x0128A1DC; mov eax,esi; pop esi; ret`. No near call, no jump and no aligned word in Fable.exe refers to it.
+- Expansion: `CAIStateGroup_HoverWander::Alloc` 0x0090295A calls the constructor of the next base, 0x008FF720, itself at 0x0090296B; 0x0090310E (hover hornet queen) has it expanded too.
+- Trial: the row as a thin row of 0x0090295A equals Fable.exe. The kit is C_AISTATE_2 (builder CB2), not built yet.
+
+C->A: 21 more rows and one new header (engine/CAIStateGroup_ShopkeeperWatchPlayer.h) are claimed for the same kit; 0x0090151A and 0x0091A570 are taken from ED1. C_OTHTAB_1 (117 rows, stage e2247ee85161) is read and stands in its gate; it follows as soon as the gate has passed.
