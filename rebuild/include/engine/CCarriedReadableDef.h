@@ -13,9 +13,14 @@
 // 0x0123DB94 (RTTI .?AVCCarriedReadableDef@@ : CSubDefClassBase), 25 slots; the declared slots are this class's overrides (RTTI-port labels name CCarriedReadableDef); every other slot stays the base's.
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
 #include "engine/CSubDefClassBase.h"
+#ifdef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
+#include "engine/CDefString.h"
+#endif
 class CDefClassBase;
 class CPersistContext;
+#ifndef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
 #pragma pack(push, 1)
+#endif
 class CCarriedReadableDef : public CSubDefClassBase {
 public:
     virtual void Transfer(CPersistContext&);                              // slot 18 0x007E1E30 ?Transfer@CCarriedReadableDef@@UAEXAAVCPersistContext@@@Z
@@ -27,16 +32,27 @@ public:
     // builds the "CCarriedReadableDef" literal in place, as the landed home models it. Needs fable_string.h. No layout change.
     static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CCarriedReadableDef", -1); }
 #endif
+#ifdef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
+    // Opt-in (rows 0x004D92B0 0x004D5ECA 0x004D92C6 0x004E157C): the two strings with their type (Ego_r.pdb: CDefString), and Alloc. No layout change.
+    static CDefClassBase* FABLE_FASTCALL Alloc();                         // 0x004D92B0
+    CDefString    TitleTextTag;                                           // +0x28
+    CDefString    BodyTextTag;                                            // +0x2c
+#else
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          TitleTextTag_TablePos;                     // +0x28 CDefString::TablePos
     long          BodyTextTag_TablePos;                      // +0x2c CDefString::TablePos
+#endif
 };
+#ifndef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
 #pragma pack(pop)
+#endif
 FABLE_STATIC_ASSERT_AT(30, sizeof(CCarriedReadableDef) == 0x30);
+#ifndef FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
 FABLE_STATIC_ASSERT_AT(31, offsetof(CCarriedReadableDef, _pad_0x25) == 0x25);
 FABLE_STATIC_ASSERT_AT(32, offsetof(CCarriedReadableDef, TitleTextTag_TablePos) == 0x28);
 FABLE_STATIC_ASSERT_AT(33, offsetof(CCarriedReadableDef, BodyTextTag_TablePos) == 0x2c);
+#endif
 #else
 #pragma pack(push, 1)
 class CCarriedReadableDef {

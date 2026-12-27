@@ -70063,7 +70063,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004eb98f'
-        Module = 'std'
+        Module = 'std::_Rb_tree'
         Source = '00/4e/std_list_T_004eb98f_dtor_004eb98f.cpp'
         TestSource = '00/4e/std_list_T_004eb98f_dtor_004eb98f_test.cpp'
         PassPattern = '004eb98f_TEST PASS'
@@ -94075,7 +94075,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440d60'
-        Module = '_unattributed'
+        Module = 'std::vector<C2DVector>'
         Source = '00/44/_unattributed_ReleaseFirstMember_00440d60_00440d60.cpp'
         TestSource = '00/44/_unattributed_ReleaseFirstMember_00440d60_00440d60_test.cpp'
         PassPattern = '00440d60_TEST PASS'
@@ -94428,14 +94428,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df8ad'
-        Module = 'std::map<EObjectAugmentationType,CDefString,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CDefString>>>'
+        Module = 'std::map<EObjectAugmentationType, CDefString>'
         Source = '00/4d/stdmapEObjectAugmentationTypeCDefStringstdlessEObjectAugmentationTypestdallocato_map_004df8ad.cpp'
         TestSource = '00/4d/stdmapEObjectAugmentationTypeCDefStringstdlessEObjectAugmentationTypestdallocato_map_004df8ad_test.cpp'
         PassPattern = '004df8ad_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004df92a'
-        Module = 'std::map<T_004df92a>'
+        Module = 'std::map<EOpinionAttitudeType, float>'
         Source = '00/4d/std_map_T_004df92a_map_004df92a.cpp'
         TestSource = '00/4d/std_map_T_004df92a_map_004df92a_test.cpp'
         PassPattern = '004df92a_TEST PASS'
@@ -94506,7 +94506,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ebab0'
-        Module = 'std::map<EObjectAugmentationType,CObjectAugmentationParticleSet,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CObjectAugmentationParticleSet>>>'
+        Module = 'std::map<EObjectAugmentationType, CObjectAugmentationParticleSet>'
         Source = '00/4e/stdmapEObjectAugmentationTypeCObjectAugmentationParticleSetstdlessEObjectAugment_map_004ebab0.cpp'
         TestSource = '00/4e/stdmapEObjectAugmentationTypeCObjectAugmentationParticleSetstdlessEObjectAugment_map_004ebab0_test.cpp'
         PassPattern = '004ebab0_TEST PASS'
@@ -125565,14 +125565,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd2d7'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4d/global_TextureFormatHandler07_004dd2d7.cpp'
         TestSource = '00/4d/global_TextureFormatHandler07_004dd2d7_test.cpp'
         PassPattern = 'LISTINIT_004dd2d7_PASS'
     }
     [pscustomobject]@{
         Address = '004dd301'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4d/global_TextureFormatHandler08_004dd301.cpp'
         TestSource = '00/4d/global_TextureFormatHandler08_004dd301_test.cpp'
         PassPattern = 'LISTINIT_004dd301_PASS'
@@ -125593,7 +125593,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd3c4'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4d/global_TextureFormatHandler11_004dd3c4.cpp'
         TestSource = '00/4d/global_TextureFormatHandler11_004dd3c4_test.cpp'
         PassPattern = 'LISTINIT_004dd3c4_PASS'
@@ -203894,7 +203894,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e26f1'
-        Module = 'CDefPointeeBase_Derived_004e26f1'
+        Module = 'CShopDef'
         Source = '00/4e/CDefPointeeBaseDerived004e26f1_CDefPointeeBaseDerived004e26f1_004e26f1.cpp'
         TestSource = '00/4e/CDefPointeeBaseDerived004e26f1_CDefPointeeBaseDerived004e26f1_004e26f1_test.cpp'
         PassPattern = '004e26f1_TEST PASS'
@@ -282529,7 +282529,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ebdf1'
-        Module = 'CCardPositionsDef'
+        Module = 'std'
         Source = '00/4e/std_Construct_004ebdf1.cpp'
         TestSource = '00/4e/std_Construct_004ebdf1_test.cpp'
         PassPattern = '004ebdf1_TEST PASS'

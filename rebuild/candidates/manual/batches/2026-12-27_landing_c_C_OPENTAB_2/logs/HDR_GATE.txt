@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/44/CPlayer_CPlayer_0044bc10.cpp: new local class Two (no shared header)
+NOTE	rebuild/src/compiled/00/6b/CIDrawEnvironment_CIDrawEnvironment_006b2a70.cpp: new local class CNamed (no shared header)

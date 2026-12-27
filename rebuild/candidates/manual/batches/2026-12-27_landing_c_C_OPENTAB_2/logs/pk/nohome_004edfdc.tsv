@@ -1,0 +1,14 @@
+??$_Construct@VCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@ABV1@@Z
+??$__copy_backward@PAVCMultiStaticMeshEntryDef@@PAV1@H@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward_ptrs@PAVCMultiStaticMeshEntryDef@@PAV1@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCMultiStaticMeshEntryDef@@PAV1@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z
+??$fill@PAVCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@0ABV1@@Z
+??0CSubDefClassBase@@QAE@ABV0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+??1CMultiStaticMeshEntryDef@@UAE@XZ
+??1CSubDefClassBase@@UAE@XZ
+??4CSubDefClassBase@@QAEAAV0@ABV0@@Z

@@ -1,9 +1,6 @@
-#pragma optimize("s", on)
-extern void __fastcall CShopDef_Destruct(void* def);
-void* __fastcall CShopDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
-{
-    CShopDef_Destruct(def);
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CShopDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table
+// Leaf: ??_GCShopDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E26D5. Class table: 0x01241F9C (RTTI .?AVCShopDef@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Thin row of 0x004E26BC CShopDef::Alloc: the class declares no such member (both PDBs mark it as the compiler's), and that file makes VC7.1 write it.
+#include "../src/compiled/00/4e/CShopDef_Alloc_004e26bc.cpp"

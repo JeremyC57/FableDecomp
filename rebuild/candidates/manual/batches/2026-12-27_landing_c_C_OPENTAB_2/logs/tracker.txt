@@ -1,0 +1,38 @@
+moves 35 expected 35
+
+MOVE	00440d60	split_unknown	->	agree_pdb	1	??1?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+MOVE	0046ee98	split_fixable	->	agree_pdb	1	??0CParentDefClassBase@@QAE@ABV0@@Z
+MOVE	004d4fe6	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CInterestingToVillagersDef@@UAEKXZ
+MOVE	004d89b4	split_fixable	->	agree_pdb	1	?Alloc@CInterestingToVillagersDef@@SIPAVCDefClassBase@@XZ
+MOVE	004d89ca	rtti_identified	->	agree_pdb	1	??_GCInterestingToVillagersDef@@UAEPAXI@Z
+MOVE	004d92b0	split_fixable	->	agree_pdb	1	?Alloc@CCarriedReadableDef@@SIPAVCDefClassBase@@XZ
+MOVE	004d92c6	rtti_identified	->	agree_pdb	1	??_GCCarriedReadableDef@@UAEPAXI@Z
+MOVE	004d982f	split_fixable	->	agree_pdb	1	?Alloc@CFireheartMinigameDef@@SIPAVCDefClassBase@@XZ
+MOVE	004d9845	rtti_identified	->	agree_pdb	1	??_GCFireheartMinigameDef@@UAEPAXI@Z
+MOVE	004dd2d7	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@1@@Z
+MOVE	004dd301	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@1@@Z
+MOVE	004dd3c4	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@ABU?$less@W4EOpinionAttitudeType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z
+MOVE	004dd3ee	split_unknown	->	agree_descriptive	1	??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@XZ
+MOVE	004de916	rtti_identified	->	agree_pdb	1	?Transfer@CInterestingToVillagersDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004df8ad	split_fixable	->	agree_pdb	1	??0?$map@W4EObjectAugmentationType@@VCDefString@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@4@@std@@QAE@XZ
+MOVE	004df92a	split_unknown	->	agree_pdb	1	??0?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@XZ
+MOVE	004e0701	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CShopDef@@UAEKXZ
+MOVE	004e0d62	rtti_identified	->	agree_pdb	1	??_GCBossDef@@UAEPAXI@Z
+MOVE	004e0d7e	split_fixable	->	agree_pdb	1	??1CBossDef@@UAE@XZ
+MOVE	004e157c	rtti_identified	->	agree_pdb	1	?Copy@CCarriedReadableDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004e26d5	rtti_identified	->	agree_pdb	1	??_GCShopDef@@UAEPAXI@Z
+MOVE	004e26f1	split_unknown	->	agree_pdb	1	??1CShopDef@@UAE@XZ
+MOVE	004e3210	rtti_identified	->	agree_pdb	1	??_GCMultiStaticMeshDef@@UAEPAXI@Z
+MOVE	004e32f9	rtti_identified	->	agree_pdb	1	??_GCSoundAtmospheresDef@@UAEPAXI@Z
+MOVE	004e422f	rtti_identified	->	agree_pdb	1	??_GCHeroMorphDef@@UAEPAXI@Z
+MOVE	004e424b	split_fixable	->	agree_pdb	1	??1CHeroMorphDef@@UAE@XZ
+MOVE	004eb98f	split_unknown	->	agree_descriptive	1	??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@QAE@XZ
+MOVE	004ebab0	split_fixable	->	agree_pdb	1	??0?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@@std@@QAE@XZ
+MOVE	004ebbec	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CObjectAugmentationsDef@@UAEKXZ
+MOVE	004ebe1a	split_fixable	->	agree_pdb	1	??0?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@ABV01@@Z
+MOVE	004ebe62	split_unknown	->	agree_std	1	??0?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@IABV?$allocator@VC2DVector@@@1@@Z
+MOVE	004ebe96	rtti_identified	->	agree_pdb	1	??_GCCardPositionsDef@@UAEPAXI@Z
+MOVE	004ec526	split_fixable	->	agree_pdb	1	?Alloc@CObjectAugmentationsDef@@SIPAVCDefClassBase@@XZ
+MOVE	004ecae1	rtti_identified	->	agree_pdb	1	??_GCObjectAugmentationsDef@@UAEPAXI@Z
+MOVE	012439dc	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
