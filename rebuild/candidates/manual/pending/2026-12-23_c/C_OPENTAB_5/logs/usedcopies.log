@@ -1,0 +1,4 @@
+005e41e0	004855a3	47	bytes	unused	DIFF at b CALL _free not 75a18cf8	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+005e41e0	00485aa7	58	bytes	unused	DIFF at 0 CALL _memmove not 004857bc	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z
+005e41e0	00485d25	41	bytes	unused	DIFF at 0 CALL _memmove not fa7d463c	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+006b42f0	006b6d90	108	bytes	USED by ?resize@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$, ?RenderUpdate@CEnvironment@@QAEXM@Z	DIFF at 1 CALL ?_M_fill_insert@?$vector@UCThemeChannel@CIDrawEnvi not cff6bf45	?resize@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXIABUCThemeChan

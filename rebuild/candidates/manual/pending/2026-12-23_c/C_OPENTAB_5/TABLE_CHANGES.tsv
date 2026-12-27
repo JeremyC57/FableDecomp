@@ -1,0 +1,49 @@
+action	symbol	target	witness	note
+delete	??0CBaseObject@N_0099a2f0@@QAE@XZ	0099a2f0	006b4900	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b4900)
+delete	??0CBlendedEnvironmentTheme@@QAE@XZ	008864a0	006b4900	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b4900)
+rewitness	??0CEnginePrimitiveHandleVector@@QAE@K@Z	00485d30	0049166e	respell_batch C_OPENTAB_5: the witness is respelt; 1 binders remain
+delete	??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@ABV01@@Z	006b6840	006b7130	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b4900,006b7130,006b7290)
+delete	??0CSignatureMap@@QAE@XZ	00486055	0047df8a	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (0047df8a)
+delete	??0CTCBase_Calls@@QAE@PAVCThing@@@Z	00686800	005da6a0	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (005da6a0)
+delete	??0CTCWeapon@@QAE@PAVCThing@@@Z	005da6a0	004d3c91	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (004d3c91,005da6a0)
+delete	??1CEnvironmentSpellEffectSubState@@QAE@XZ	008814c0	006b4900	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b4900)
+rewitness	??1CPrimitiveHandleVector@@QAE@XZ	00440c40	007b80b0	respell_batch: 0x007B80B0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?BuildThemes@CEnvironment@@QAEXXZ	006b3350	006b4900	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b4900)
+delete	?CEnvironment_dtor@@YIXPAVCEnvironment@@@Z	006b7380	006b7360	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b7360)
+delete	?CTCQuestCompletionUI_dtor@@YIXPAVCTCQuestCompletionUI@@@Z	005e41e0	005e9800	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (005e9800)
+delete	?CTCWeapon_dtor@@YIXPAVCTCWeapon@@@Z	005dae40	005dae20	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (005dae20)
+delete	?Ctor@CTCInGameMenu@@QAEPAV1@PAX@Z	0047df8a	004d559d	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (004d559d)
+delete	?GetBlendedTheme@CEnvironmentThemeSetDay@@QAEXPAUCBlendedEnvironmentTheme@@M@Z	00888260	006b4900	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b4900)
+delete	?GetDisplayEngine@CView3DBase@NDisplayView@@QAEPAUCDisplayEngine@2@XZ	00640030	0069e940	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (0069e940)
+delete	?ListNode_AllocateNode_00485ac5@@YGXK@Z	004857bc	00485ac5	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (00485ac5)
+delete	?SetOnlyTheme@CEnvironmentThemePriorityStackEntry@@QAEXJ@Z	00887330	006b4900	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (006b4900)
+delete	?SetOnlyTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z	00887330	00887a30	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (00887330,00887a30)
+delete	?_Rb_tree_00485ac5@map_T_00486055@std@@QAEXPAD0@Z	00485ac5	00486055	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (00486055)
+delete	?erase@?$CPODVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z	00485aa7	0047e07f	respell_batch C_OPENTAB_5: every binder of this spelling is respelt (0047e07f)
+add	??0CTCInGameMenu@@QAE@AAVCThing@@@Z	0047df8a	0047df8a	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0047df8a
+add	??0?$_Rb_tree_base@U?$pair@$$CBVCWideString@@_N@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z	004857bc	004857bc	respell_batch C_OPENTAB_5: the PDB spelling, bound by 004857bc
+add	??0?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@ABU?$less@VCWideString@@@1@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z	00485ac5	00485ac5	respell_batch C_OPENTAB_5: the PDB spelling, bound by 00485ac5
+add	?GetInterfaceType@CTCInGameMenu@@UBE?AW4ETCInterfaceType@@XZ	0048616c	0048616c	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0048616c
+add	?GetClassTypeName@CTCInGameMenu@@UBE?AVCCharString@@XZ	00486172	00486172	respell_batch C_OPENTAB_5: the PDB spelling, bound by 00486172
+add	??_GCTCInGameMenu@@UAEPAXI@Z	004861c3	004861c3	respell_batch C_OPENTAB_5: the PDB spelling, bound by 004861c3
+add	??0CTCWeapon@@AAE@AAVCThing@@@Z	005da6a0	004d3c91	respell_batch C_OPENTAB_5: the PDB spelling, bound by 004d3c91
+add	?GetInterfaceType@CTCWeapon@@UBE?AW4ETCInterfaceType@@XZ	005dade0	005dade0	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005dade0
+add	?GetClassTypeName@CTCWeapon@@UBE?AVCCharString@@XZ	005dadf0	005dadf0	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005dadf0
+add	??_GCTCWeapon@@UAEPAXI@Z	005dae20	005dae20	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005dae20
+add	??1CTCWeapon@@UAE@XZ	005dae40	005dae20	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005dae20
+add	??1CTCQuestCompletionUI@@UAE@XZ	005e41e0	005e41e0	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005e41e0
+add	?GetInterfaceType@CTCQuestCompletionUI@@UBE?AW4ETCInterfaceType@@XZ	005e9720	005e9720	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005e9720
+add	?GetClassTypeName@CTCQuestCompletionUI@@UBE?AVCCharString@@XZ	005e9730	005e9730	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005e9730
+add	?IsComponentSerialisable@CTCQuestCompletionUI@@UBE_NXZ	005e9750	005e9750	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005e9750
+add	??_GCTCQuestCompletionUI@@UAEPAXI@Z	005e9800	005e9800	respell_batch C_OPENTAB_5: the PDB spelling, bound by 005e9800
+add	?OnInit@CViewBase@NDisplayView@@UAEXXZ	0069e840	0069e840	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0069e840
+add	?SetVWindow@CViewBase@NDisplayView@@UAEXABVC2DBoxF@@@Z	0069e850	0069e850	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0069e850
+add	?Render@CViewBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z	0069e860	0069e860	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0069e860
+add	?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z	0069e870	0069e870	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0069e870
+add	?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z	0069e8f0	0069e8f0	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0069e8f0
+add	?SetVWindow@CView3DBase@NDisplayView@@UAEXABVC2DBoxF@@@Z	0069edc0	0069edc0	respell_batch C_OPENTAB_5: the PDB spelling, bound by 0069edc0
+add	??_GCInputProcessControlSpirit@@UAEPAXI@Z	006a91d0	006a91d0	respell_batch C_OPENTAB_5: the PDB spelling, bound by 006a91d0
+add	?BuildThemes@CEnvironment@@AAEXXZ	006b3350	006b3350	respell_batch C_OPENTAB_5: the PDB spelling, bound by 006b3350
+add	?SetTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z	00887330	006b4900	respell_batch C_OPENTAB_5: the PDB spelling, bound by 006b4900
+add	??_GCEnvironment@@UAEPAXI@Z	006b7360	006b7360	respell_batch C_OPENTAB_5: the PDB spelling, bound by 006b7360
+add	??1CEnvironment@@UAE@XZ	006b7380	006b7360	respell_batch C_OPENTAB_5: the PDB spelling, bound by 006b7360
