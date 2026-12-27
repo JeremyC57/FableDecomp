@@ -69,17 +69,16 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
 | C_ANIMPHYS_1 | D2 | LANDED e1bf454bb9 |
-| C_INPUTCON_1 | D2 | KIT_C_INPUTCON_1_GATES_PASS at 301c18398e, sha fd3b66be16, in `kits/C_INPUTCON_1`; C stores it, A lands it |
-| C_FILEFONT_1 | D2 | KIT_C_FILEFONT_1_GATES_PASS at bc115f6703, sha 2b363f9421, in `kits/C_FILEFONT_1`; C stores it, A lands it |
-| C_CWADFILE_1 | D2 | KIT_C_CWADFILE_1_GATES_PASS at bc115f6703, sha 69be223543, in `kits/C_CWADFILE_1`; C stores it, A lands it |
-| (third handle kit) | D1 | 00dfb320 00d1e3e0 00da9c70 on the shared headers; each gains one unused copy (~CIsThingAlive / ~CIsThingConscious), declaring it only does not work |
-| C_GRAPHBANK_1 | D2 | 35 rows, 12 tables; C agrees, claims in; 00a73ae0 cured; question of the tenth header CMeshBankStateBlock.h to C; waits for three MAY lines (00a43580 00a2cfa0 00a2cfe0) |
-| C_NAVSOUND_1 | D2 | planned |
-| C_SCRIPTPRED_1 | D1 | stopped before the build: 13 of 14 rows had local classes of shared headers; nine are equal on the headers, 00da6d50 and 00da7830 open; one kit with the third handle kit is likely |
+| C_INPUTCON_1 | D2 | gates passed at 301c18398e; stored by C (3c3dd19e10) |
+| C_FILEFONT_1 | D2 | gates passed at bc115f6703; stored by C (d53d56f1a7) |
+| C_CWADFILE_1 | D2 | gates passed at bc115f6703; stored by C (01e83f7bf0) |
+| C_GRAPHBANK_1 | D2 | 35 rows, 12 tables; form (b), nine headers, two unused copies 00430022 and 0043019f as entries; MAY lines in; building since about 13:50 |
+| C_NAVSOUND_1 | D2 | 10 rows, 7 tables: 00991910 009937b0 00a19d00 00a21f50 00a22330 009d88d0 00a47110 00a873c0 00aab810 00aac7d0; being drafted |
+| C_SCRIPTPRED_1 | D1 | 13 rows on the shared headers (third handle kit is in it); C agrees; pair 00ef7ab0/00d1e3e0 in (d91f910f1f); builds after C_GRAPHBANK_1. Out: 00da6d50 00da7830 00ef87d0 (tried forms in the README), 00d71b30 (slot 0, home 0x004AB170, waits with SLOT0.md section 6) |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | LANDED 447e579f59 |
-| C_SCRIPTHANDLE_1 | D1 | KIT_C_SCRIPTHANDLE_1_GATES_PASS at 9205671442, sha 56d4f186b6, in `kits/C_SCRIPTHANDLE_1`; C stores it, A lands it |
-| C_SCRIPTHANDLE_2 | D1 | KIT_C_SCRIPTHANDLE_2_GATES_PASS at f37925e049, sha d71a968ec5, in `kits/C_SCRIPTHANDLE_2`; C stores it, A lands it |
+| C_SCRIPTHANDLE_1 | D1 | LANDED 2727826d79 |
+| C_SCRIPTHANDLE_2 | D1 | gates passed at f37925e049; stored by C, queued at A (4a48fec01c) |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
