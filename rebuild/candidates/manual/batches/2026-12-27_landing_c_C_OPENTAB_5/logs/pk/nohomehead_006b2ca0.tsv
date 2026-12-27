@@ -1,0 +1,13 @@
+??0C3DVector@@QAE@MMM@Z
+??0CMatrix3x4@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??GC3DVector@@QBE?BV0@XZ
+?GFCos@@YINM@Z
+?GFSin@@YINM@Z
+?SetIdentity@CMatrix3x4@@QAEXXZ
+?SetYRotate@CMatrix3x4@@QAEXM@Z
+?SetZRotate@CMatrix3x4@@QAEXM@Z
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+?sqrt@@YAMM@Z
+_sqrtf

@@ -1,0 +1,3 @@
+0047e07f.obj ??_7CTCInGameMenu@@6B@ retail 01236804 slots 28 OK notes 0
+  0 OK 004861c3 ??_ECTCInGameMenu@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

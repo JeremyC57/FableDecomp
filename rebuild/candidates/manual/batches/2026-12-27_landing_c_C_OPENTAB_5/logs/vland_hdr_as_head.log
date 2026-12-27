@@ -1,0 +1,78 @@
+addr       parity           behav  name
+0047df8a   RELOCATION_MATCH PASS   CTCInGameMenu
+004861c3   WARN STANDIN_LEAF ??_GCTCInGameMenu@@UAEPAXI@Z (catalog CTCInGameMenu::`scalar_deleting_destructor'; names another function)
+004861c3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d62ed   RELOCATION_MATCH PASS   Alloc
+005dadf0   RELOCATION_MATCH PASS   GetClassTypeName
+005e4030   RELOCATION_MATCH PASS   CTCQuestCompletionUI
+005e9730   RELOCATION_MATCH PASS   GetClassTypeName
+0069e940   RELOCATION_MATCH PASS   CView3DThirdPerson
+006a91d0   WARN STANDIN_LEAF ??_GCInputProcessControlSpirit@@UAEPAXI@Z (catalog CInputProcessControlSpirit::`scalar_deleting_destructor'; names another function)
+006a91d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006b7130   RELOCATION_MATCH PASS   _M_insert_overflow
+00886430   RELOCATION_MATCH PASS   SetDefaultThemeWeight
+00887a30   RELOCATION_MATCH PASS   ProcessTransitions
+
+WINS: 11
+  0047df8a RELOCATION_MATCH CTCInGameMenu::??0CTCInGameMenu@@QAE@AAVCThing@@@Z
+  004861c3 RELOCATION_MATCH CTCInGameMenu::??_GCTCInGameMenu@@UAEPAXI@Z
+  004d62ed RELOCATION_MATCH CTCQuestCompletionUI::?Alloc@CTCQuestCompletionUI@@SIPAVCTCBase@@AAVCThing@@@Z
+  005dadf0 RELOCATION_MATCH CTCWeapon::?GetClassTypeName@CTCWeapon@@UBE?AVCCharString@@XZ
+  005e4030 RELOCATION_MATCH CTCQuestCompletionUI::??0CTCQuestCompletionUI@@QAE@AAVCThing@@@Z
+  005e9730 RELOCATION_MATCH CTCQuestCompletionUI::?GetClassTypeName@CTCQuestCompletionUI@@UBE?AVCCharString@@XZ
+  0069e940 RELOCATION_MATCH NDisplayView::CView3DThirdPerson::??0CView3DThirdPerson@NDisplayView@@QAE@XZ
+  006a91d0 RELOCATION_MATCH CInputProcessControlSpirit::??_GCInputProcessControlSpirit@@UAEPAXI@Z
+  006b7130 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack>::?_M_insert_overflow@?$vector@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
+  00886430 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z
+  00887a30 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::?ProcessTransitions@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ
+addr       parity           behav  name
+0047e07f   RELOCATION_MATCH PASS   ~CTCInGameMenu
+004d3c91   RELOCATION_MATCH PASS   Alloc
+005da6a0   RELOCATION_MATCH PASS   CTCWeapon
+005dae20   WARN STANDIN_LEAF ??_GCTCWeapon@@UAEPAXI@Z (catalog CTCWeapon::`scalar_deleting_destructor'; names another function)
+005dae20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005e41e0   RELOCATION_MATCH PASS   ~CTCQuestCompletionUI
+005e9800   WARN STANDIN_LEAF ??_GCTCQuestCompletionUI@@UAEPAXI@Z (catalog CTCQuestCompletionUI::`scalar_deleting_destructor'; names another function)
+005e9800   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0069edc0   MATCH            PASS   SetVWindow
+006b3350   RELOCATION_MATCH PASS   BuildThemes
+006b7360   WARN STANDIN_LEAF ??_GCEnvironment@@UAEPAXI@Z (catalog CEnvironment::`scalar_deleting_destructor'; names another function)
+006b7360   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00887330   RELOCATION_MATCH PASS   SetTheme
+00887b00   RELOCATION_MATCH PASS   ProcessTransitions
+
+WINS: 11
+  0047e07f RELOCATION_MATCH CTCInGameMenu::??1CTCInGameMenu@@UAE@XZ
+  004d3c91 RELOCATION_MATCH CTCWeapon::?Alloc@CTCWeapon@@SIPAVCTCBase@@AAVCThing@@@Z
+  005da6a0 RELOCATION_MATCH CTCWeapon::??0CTCWeapon@@AAE@AAVCThing@@@Z
+  005dae20 RELOCATION_MATCH CTCWeapon::??_GCTCWeapon@@UAEPAXI@Z
+  005e41e0 RELOCATION_MATCH CTCQuestCompletionUI::??1CTCQuestCompletionUI@@UAE@XZ
+  005e9800 RELOCATION_MATCH CTCQuestCompletionUI::??_GCTCQuestCompletionUI@@UAEPAXI@Z
+  0069edc0 MATCH NDisplayView::CView3DBase::?SetVWindow@CView3DBase@NDisplayView@@UAEXABVC2DBoxF@@@Z
+  006b3350 RELOCATION_MATCH CEnvironment::?BuildThemes@CEnvironment@@AAEXXZ
+  006b7360 RELOCATION_MATCH CEnvironment::??_GCEnvironment@@UAEPAXI@Z
+  00887330 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::?SetTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z
+  00887b00 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStack::?ProcessTransitions@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEXXZ
+addr       parity           behav  name
+00486172   RELOCATION_MATCH PASS   GetClassTypeName
+004d559d   RELOCATION_MATCH PASS   Alloc
+005dade0   MATCH            PASS   GetInterfaceType
+005dae40   RELOCATION_MATCH PASS   ~CTCWeapon
+005e9720   MATCH            PASS   GetInterfaceType
+0069e870   MATCH            PASS   UpdateCameraMovementInfo
+006a9140   RELOCATION_MATCH PASS   CInputProcessControlSpirit
+006b4900   RELOCATION_MATCH PASS   CEnvironment
+006b7380   RELOCATION_MATCH PASS   ~CEnvironment
+00887380   RELOCATION_MATCH PASS   RestoreDefaultTheme
+
+WINS: 10
+  00486172 RELOCATION_MATCH CTCInGameMenu::?GetClassTypeName@CTCInGameMenu@@UBE?AVCCharString@@XZ
+  004d559d RELOCATION_MATCH CTCInGameMenu::?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z
+  005dade0 MATCH CTCWeapon::?GetInterfaceType@CTCWeapon@@UBE?AW4ETCInterfaceType@@XZ
+  005dae40 RELOCATION_MATCH CTCWeapon::??1CTCWeapon@@UAE@XZ
+  005e9720 MATCH CTCQuestCompletionUI::?GetInterfaceType@CTCQuestCompletionUI@@UBE?AW4ETCInterfaceType@@XZ
+  0069e870 MATCH NDisplayView::CView3DBase::?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z
+  006a9140 RELOCATION_MATCH CInputProcessControlSpirit::??0CInputProcessControlSpirit@@QAE@ABVCInputProcessGameBaseInit@@@Z
+  006b4900 RELOCATION_MATCH CEnvironment::??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z
+  006b7380 RELOCATION_MATCH CEnvironment::??1CEnvironment@@UAE@XZ
+  00887380 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ

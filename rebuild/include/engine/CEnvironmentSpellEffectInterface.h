@@ -102,6 +102,10 @@ public:
  // the PrevFrame* slots); UpdateInterpolation tail-jumps to it on SpellEffectInterface +0x1960. Declaration only.
  void FrameUpdate();                                                                          // 0x00885010
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_CTOR
+ // Opt-in (row 0x006B4900): the constructor of both PDBs. Declaration only.
+ CEnvironmentSpellEffectInterface(CEnvironment* environment);                                 // 0x008852E0
+#endif
 private:
  CEnvironment* Environment;
  CRadialBlurParams RadialBlurParams;

@@ -1,54 +1,55 @@
-// CEnvironment::BuildThemes() -- build theme resources from the full lighting-table path.
-// Retail006b3350 165bytes. String calls0099b6b0/e480/b8d0/b510/9110/b7d0/b720; lookup00885f50, palette00888a60, delete[]00bfeb1c.
-#include <stddef.h>
-#include <new>
-#ifdef _MSC_VER
-#include "engine/CEnvironment.h"
+// CEnvironment::BuildThemes() -- the themes from the lighting table of the environment definition
+// Leaf: ?BuildThemes@CEnvironment@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006B3350, 165 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, private in the class records.
+// Callees: CCharString::ToWideString 0x0099E480, CAFile::ConvertPathToFullPath 0x00999110, CEnvironmentLookupTexture::CEnvironmentLookupTexture 0x00885F50, CEnvironmentThemeResourcePallette::Build 0x00888A60.
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#define FABLE_RETAIL_CENVIRONMENTLOOKUPTEXTURE_LIFETIME
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_ENVIRONMENTDEF
+#define FABLE_RETAIL_CENVIRONMENTDEF_PARENT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
+#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+#define FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
+#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
+#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_IMPLICIT
+#define FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_CTOR
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_CTOR
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CTOR
+#define FABLE_RETAIL_CENVIRONMENT_THEMESTACKS
+#define FABLE_RETAIL_CENVIRONMENT_TICKSTATES
+#define FABLE_RETAIL_CENVIRONMENT_UPDATE
+#define FABLE_RETAIL_CENVIRONMENT_VIRTUALS
+#define FABLE_RETAIL_CENVIRONMENT_CTOR
+#define FABLE_RETAIL_CENVIRONMENT_LIFETIME
 #include "fable_string.h"
-#define CEnvironmentDef CEnvironmentDefDonor
-#include "engine/_quarantine/CEnvironmentDef.h"
-#undef CEnvironmentDef
-#else
-#define __fastcall
-// Host declarations mirror fable_string.h while avoiding its mandatory 32-bit ABI assertions.
-class CWideString { public:
- void* Data;
- CWideString(const wchar_t*); //0099b6b0
- CWideString(const CWideString&); //0099b720
- ~CWideString(); //0099b510
- const CWideString& operator+=(const CWideString&); //0099b8d0
- const CWideString& operator=(const CWideString&); //0099b7d0
-};
-class CCharString { public: void* Data; CWideString ToWideString() const; }; //0099e480
-#endif
-class CAFile { public: static CWideString __fastcall ConvertPathToFullPath(const CWideString&); }; //00999110 (LTCG result ecx,source edx)
-// Donor CEnvironmentDef ColourLookupTexture is+40; native+3c reflects a four-byte base-layout difference.
-class CEnvironmentDef { public: unsigned char beforeLookup[0x3c]; CCharString ColourLookupTexture; };
-// Generated _quarantine/CGameDefinitionManager.h is unusable: sizeof1 contradicts its void* vptr. Native EnvironmentDef is audited+d8.
-class CGameDefinitionManager { public: unsigned char beforeEnvironment[0xd8]; CEnvironmentDef* EnvironmentDef; };
-// DDK <new> omits the ordinary array-delete declaration; declare it before the inline destructor.
-void operator delete[](void*) throw();
-namespace NEnvironmentInternal {
-struct CEnvironmentLookupTexture {
- long Width,Height,Pitch; unsigned char* Data;
- CEnvironmentLookupTexture(CWideString); //00885f50
- ~CEnvironmentLookupTexture() { delete[] Data; }
-};
-class CEnvironmentThemeResourcePallette { public:
- void Build(const CGameDefinitionManager&,const CEnvironmentDef&,const CEnvironmentLookupTexture&); //00888a60
-};
-}
-// Donor CEnvironment::ThemeSet is +1a7c, native +1954 due to smaller native theme game-state/STL layouts.
-struct CEnvironmentNativeView {
- void* vtable; CGameDefinitionManager* DefinitionManager;
- unsigned char priorState[0x1954-8]; NEnvironmentInternal::CEnvironmentThemeResourcePallette ThemeSet;
- void BuildThemes();
-};
-void CEnvironmentNativeView::BuildThemes() {
- CEnvironmentDef* def=DefinitionManager->EnvironmentDef;
- CWideString path(L"data\\LightingTable\\");
- path+=def->ColourLookupTexture.ToWideString();
- path=CAFile::ConvertPathToFullPath(path);
- NEnvironmentInternal::CEnvironmentLookupTexture texture(path);
- ThemeSet.Build(*DefinitionManager,*def,texture);
+void operator delete[](void*) throw();   // 0x00BFEB1C, declared before the inline destructor that calls it
+#include "stlport/fable_containers.h"
+#include "engine/CEnvironmentLookupTexture.h"
+#include "engine/CEnvironment.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CEnvironmentDef.h"
+#include "engine/CAFile.h"
+
+void CEnvironment::BuildThemes()
+{
+    const CEnvironmentDef& def = DefinitionManager.PeekEnvironmentDef();
+    CWideString path(L"data\\LightingTable\\");
+    path += def.ColourLookupTexture.ToWideString();
+    path = CAFile::ConvertPathToFullPath(path);
+    NEnvironmentInternal::CEnvironmentLookupTexture texture(path);
+    ThemeSet.Build(DefinitionManager, def, texture);
 }

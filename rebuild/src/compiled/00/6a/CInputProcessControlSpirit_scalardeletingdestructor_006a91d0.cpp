@@ -1,18 +1,6 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#pragma optimize("t", on)
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CAInputProcess {
-public:
-    virtual ~CAInputProcess();   // 0x00A0D3D0
-};
-void* __fastcall CInputProcessControlSpirit_CompositeScalarDeletingDestructor(void* process, int, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(process) + 40))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CAInputProcess*)(process))->CAInputProcess::~CAInputProcess();
-    if (flags & 1)
-        operator delete(process);
-    return process;
-}
+// CInputProcessControlSpirit::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0125D110
+// Leaf: ??_GCInputProcessControlSpirit@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006A91D0, 40 bytes, `ret 4`. The implicit destructor stands expanded in it.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Thin row of 0x006A9140: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the table.
+#include "../src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp"

@@ -1,19 +1,20 @@
-// CTCWeapon::GetInterfaceType() const -- the component's interface type: 72 (0x48)
+// CTCWeapon::GetInterfaceType() const -- TCI_WEAPON (72)
 // Leaf: ?GetInterfaceType@CTCWeapon@@UBE?AW4ETCInterfaceType@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x005DADE0, 6 bytes (`mov eax,48h; ret`).
-// Identity (sweep3 GetInterfaceType family; was "CTCWeapon::vfunc_21"): slot 21 of the CTCWeapon vtable 0x012554FC, directly before
-//   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
-//   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
-//   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). Ego_r/FableWin ?GetInterfaceType@CTCWeapon@@UBE?AW4ETCInterfaceType@@XZ.
-// The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
-enum ETCInterfaceType { };
-
-class CTCWeapon {
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005DADE0, 6 bytes, slot 21 of the class table 0x012554FC.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_MEMBERS
+#define FABLE_RETAIL_CTCWEAPON_ONCREATE
+#define FABLE_RETAIL_CTCWEAPON_VSLOTS
+#define FABLE_RETAIL_CTCWEAPON_VSLOTS3
+#define FABLE_RETAIL_CTCWEAPON_LIFETIME
+#include "fable_string.h"
+#include "engine/CTCWeapon.h"
 
 ETCInterfaceType CTCWeapon::GetInterfaceType() const
 {
-    return (ETCInterfaceType)0x48;
+    return TCI_WEAPON;
 }

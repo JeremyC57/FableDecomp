@@ -1,0 +1,1 @@
+leaf equality 0048616c: LEAFEQ_R1C ALIGN_ACCEPT head align 16, new align 1: retail 0x0048616C mod 1 = 0, mod 16 = 12; step-4 grade MATCH = HEAD MATCH (R1c / R1d, measured)

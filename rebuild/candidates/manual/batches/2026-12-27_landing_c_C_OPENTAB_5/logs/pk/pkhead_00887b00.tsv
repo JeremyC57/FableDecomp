@@ -1,0 +1,4 @@
+# leaf ?ProcessTransitions@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEXXZ  source_a=yes  
+EQ	EQ	00886430	b,c	strong	70	70	n	n	?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAEAAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QBEIXZ

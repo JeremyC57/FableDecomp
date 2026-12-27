@@ -1,0 +1,7 @@
+006b7380.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006b7380.obj ??_7CEnvironment@@6B@ retail 0125d53c slots 6 OK notes 0
+  0 OK 006b7360 ??_ECEnvironment@@UAEPAXI@Z ??_G bytes EQ (30)
+006b7380.obj ??_7CIDrawEnvironment@@6B@ retail 0125d4e4 slots 2 OK notes 0
+  0 OK 006b2ad0 ??_ECIDrawEnvironment@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -11,6 +11,10 @@ namespace NEnvironmentInternal {
 class CEnvironmentThemePriorityStack {
     CArray<CEnvironmentThemePriorityStackEntry> Ents;
 public:
+#ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_CTOR
+    // Opt-in (row 0x006B4900): the constructor of both PDBs, ??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@J@Z. Declaration only.
+    CEnvironmentThemePriorityStack(long count);                                                     // 0x008883C0
+#endif
 #ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_COPY_DECL
     // Opt-in (row 0x006B7290 push_back of the vector of stacks): the copy constructor, called out of line in retail. Declaration only.
     CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack& other);                    // 0x006B6840

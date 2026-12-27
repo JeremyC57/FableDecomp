@@ -1,0 +1,13 @@
+selection	2	2	same
+size	286	286	same
+value	0	0	same
+bytes	56c6c18a749c5016f7e267f58486c17f69e44884	56c6c18a749c5016f7e267f58486c17f69e44884	same
+relocs	7	7	same
+  reloc	+44	type 20	_malloc
+  reloc	+78	type 20	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+9b	type 20	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+b8	type 20	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+da	type 20	??$__uninitialized_copy@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+  reloc	+eb	type 20	??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@0ABU__false_type@0@@Z
+  reloc	+f9	type 20	_free
+IDENTICAL
