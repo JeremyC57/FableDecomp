@@ -1,0 +1,5 @@
+004dda37.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004dda37.obj ??_7CTCTargetingAI@@6B@ retail 012411fc slots 40 OK notes 0
+  0 OK 004e0064 ??_ECTCTargetingAI@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

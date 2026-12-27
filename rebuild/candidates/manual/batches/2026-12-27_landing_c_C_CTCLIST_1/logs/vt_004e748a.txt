@@ -1,0 +1,3 @@
+004e748a.obj ??_7CTCCarrying@@6B@ retail 012433f4 slots 28 OK notes 0
+  0 OK 004e74dc ??_ECTCCarrying@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

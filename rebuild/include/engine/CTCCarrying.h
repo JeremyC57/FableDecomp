@@ -140,5 +140,17 @@ public:
     virtual void FrameUpdate();  // slot 9, 0x006A0FE0
 public:
 #endif
+#ifdef FABLE_RETAIL_VT_CTCCARRYING
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x012433F4. Declarations only.
+public:
+    CTCCarrying(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnKill();
+    virtual void OnCreate();
+    virtual void OnSetInLimbo(bool);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+#endif // FABLE_RETAIL_VT_CTCCARRYING
 };
 #endif

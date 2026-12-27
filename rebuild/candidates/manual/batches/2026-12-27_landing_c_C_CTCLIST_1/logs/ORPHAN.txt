@@ -1,0 +1,32 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13723 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 35436 landed candidate objects
+orphan check: preprocessor cache 37600 hits, 429 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35423 hits (2593 of them thin rows read from their unit), 13 compiled ($S/orphan_cache)
+  ??0CCreatureList@@QAE@ABUCEmptyAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailList_CIntelligentPointer@@QAE@ABUCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailList_node0x10@@QAE@ABUCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTargetPoint@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CThingList@@QAE@ABUCEmptyAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThingPointerList@@QAE@ABUCThingPointerAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0list_T_0x8_004b8920@std@@QAE@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0list_T_0x8_00512870@std@@QAE@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineInternalPrimitiveMeshBase_004e2763@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCDExplosion@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1HeadStr@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1MidObj@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_48ByteStruct@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCarrying_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCarrying_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear98@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackBuffer_FormatStep@@YGXPA_N0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCTargetingDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTargetedPos@CTCTargetingPlayer@@QAE_NAAVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTargetingRangeForTargetType@@YIMKPBVCTargetingDef@@PAVCThing@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd487@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_InitSelfLinked_14@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_14@ListNodeOwner_004dd487@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_38@CTCTargetingPlayer@@QAE_NK@Z: 0 landed objects define or reference it, 0 not cleared

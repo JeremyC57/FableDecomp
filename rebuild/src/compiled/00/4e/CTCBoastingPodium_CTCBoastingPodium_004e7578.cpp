@@ -7,7 +7,7 @@
 // Identity (proven): CTCBoastingPodium::~CTCBoastingPodium(); evidence: its only caller is the scalar deleting destructor 0x004E755C in slot 0 of vtable 0x0124346C, whose RTTI is .?AVCTCBoastingPodium@@ : CTCBase : CBaseClassNonCopyable : CBaseClass; the PDB name sets hold ??1CTCBoastingPodium@@UAE@XZ; the released and destroyed offsets +0x28 / +0xC are Ego_r.pdb CTCBoastingPodium::PDef / BoastingPositions (rebased: one 16-byte PDB container precedes PDef), and the tail jump is the base's destructor.
 // Label: the manifest's "~CCreatureAction_FireMissileWeapon" is propagated across byte-identical bodies (family J081: five implicit destructors of five
 //   classes, identical up to member offsets and callees; retail has no identical-code folding, so each address is one function).
-// Callees: CIVCountedPointeeBase::Delete() const (the def's vtable slot 1, on the last release); CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing> > >::~CVectorMap 0x004E34EC (FableWin.pdb ??1?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAE@XZ); CTCBase::~CTCBase 0x00686830 (tail jmp; ??1CTCBase@@UAE@XZ, the PDB-confirmed virtual spelling).
+// Callees: CIVCountedPointeeBase::Delete() const (the def's vtable slot 1, on the last release); std::vector<std::pair<long, CIntelligentPointer<CThing> > >::~vector 0x004E34EC, through the implicit destructors of CVectorMap and CArray; CTCBase::~CTCBase 0x00686830 (tail jmp; ??1CTCBase@@UAE@XZ, the PDB-confirmed virtual spelling).
 // Layout: Ego_r.pdb CTCBoastingPodium members rebased after the 0x10-byte retail CVectorMap (PDef Ego_r +0x2C -> retail +0x28, as the body's release shows).
 // Shape: the J072 model (no vtable store -- VC7.1 resets the vptr only in user-written destructors; members destroyed in reverse
 //   declaration order, the last one the tail `jmp`) with a CDefPointer member whose inline destructor is the IV release
@@ -50,6 +50,7 @@ public:
     }
     CDefPointeeBase* Object;                             // +0x0
 };
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE           // ~vector 0x004E34EC is called
 #include "engine/CArray.h"
 class CThing;
 class CTCBase {                                          // retail 0x0C bytes (agent951 G056 / J079 model)
@@ -63,7 +64,6 @@ public:
 template <class K, class V> class CKeyPairCompareLess { };
 template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes
 public:
-    ~CVectorMap();                                       // 0x004E34EC for <long, CIntelligentPointer<CThing>, CKeyPairCompareLess<...> >
     CArray<std::pair<K, V> > Data;                       // +0x00
     TCompare                 Compare;                    // +0x0C
     bool                     Dirty;                      // +0x0D

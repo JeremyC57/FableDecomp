@@ -1,49 +1,25 @@
-// CTCTargetingAI::CTCTargetingAI(CThing* thing) -- CTCTargetingBase(thing), own vtable, the two creature intelligent pointers constructed, the ThingsToNotAttack list constructed
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DDA37, length 72 bytes; a frame-pointer size TU
-// (`push ebp ; mov ebp,esp`, `push dword ptr [ebp+8]` pass-through, the allocator tag homed in the
-// dead argument slot `lea eax,[ebp+0Bh]`): `#pragma optimize("y", off)` + `#pragma optimize("s", on)`.
-// Callees: CTCTargetingBase::CTCTargetingBase(CThing&) @ 0x007F58E0, CBaseIntelligentPointer::
-// CBaseIntelligentPointer() @ 0x00A01B10 (x2), the sentinel-node std::list constructor @ 0x004B8920
-// (landed as CRetailList_node0x10). Vtables: 0x012411FC = CTCTargetingAI, 0x0123E7D8 =
-// CIntelligentPointer<CThingCreatureBase> (rtti-vtables.tsv; held in edi for both member stores).
-// Identity: the manifest label "CTCAvoidRegionExit::CTCAvoidRegionExit" is propagated; the vtable names the class.
-// Layout = Ego_r.pdb CTCTargetingAI: PBestEnemyCreatureForAttack +0x38, PScriptTargetOverride +0x40,
-// ThingsToNotAttack +0x48 (list, 4 bytes in retail). Shape as the landed CTCThingOwner 0x004DDAED:
-// the list takes its allocator by const reference to an empty temporary with a user constructor.
+// CTCTargetingAI::CTCTargetingAI(CThing& thing) -- the base component, two empty creature pointers, the empty list of things that are not attacked
 // Leaf: ??0CTCTargetingAI@@QAE@AAVCThing@@@Z
-// Respelled 2026-11-16: CTCTargetingBase(CThing&) (0x007F58E0, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (Ego_r.pdb and FableWin.pdb).
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-class CThing;
-class CBaseObject;
-
-class CTCTargetingBase { public:
-    virtual void v00();
-    unsigned char _pad04[0x38 - 0x04];                      // CTCBase + the targeting base state
-    CTCTargetingBase(CThing& thing);                        // 0x007F58E0
-};
-
-class CBaseObjectPointer;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DDA37, 72 bytes, `ret 4`. Name: Ego_r.pdb and FableWin.pdb.
+// Class table: 0x012411FC (retail RTTI .?AVCTCTargetingAI@@).
+// Calls: CTCTargetingBase::CTCTargetingBase(CThing&) 0x007F58E0, CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10 (twice), the constructor of the list 0x004B8920.
+// Shape: compiled for size; the empty allocator of the list stands in the top byte of the dead argument slot (`lea eax,[ebp+0Bh]`).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-class CThingCreatureBase;
-
-struct CRetailAllocator { CRetailAllocator() { } };
-
-struct CRetailList_node0x10 {                               // retail std::list, one sentinel-node pointer
-    void* head;
-    CRetailList_node0x10(const CRetailAllocator& al = CRetailAllocator());   // 0x004B8920
-};
-
-class CTCTargetingAI : public CTCTargetingBase { public:                  // vtable 0x012411FC
-    CIntelligentPointer<CThingCreatureBase> PBestEnemyCreatureForAttack;    // +0x38
-    CIntelligentPointer<CThingCreatureBase> PScriptTargetOverride;          // +0x40
-    CRetailList_node0x10        ThingsToNotAttack;              // +0x48
-    virtual void v00();
-    CTCTargetingAI(CThing& thing);
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
+#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // the copies of ~list and ~_List_base are speed code, as their homes 0x004B96F0 and 0x004B8940
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#define FABLE_RETAIL_CTCTARGETINGBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+#define FABLE_RETAIL_CTCTARGETINGAI_IMPLICIT_DTOR
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCTargetingAI.h"
+typedef std::allocator<CIntelligentPointer<CThing> > CThingPointerAllocator;
+extern template std::_List_base<CIntelligentPointer<CThing>, CThingPointerAllocator>::_List_base(const CThingPointerAllocator&);   // 0x004B8920, called out of line
+#pragma optimize("s", on)   // behind the headers: the opt-in above ends in the command-line mode
 
 CTCTargetingAI::CTCTargetingAI(CThing& thing)
     : CTCTargetingBase(thing)

@@ -1,0 +1,6 @@
+# leaf ?CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	004b8940	a,b,c	pickany	25	25	y	y	??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+EQ	EQ	004b96f0	b,c	pickany	25	25	n	n	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ

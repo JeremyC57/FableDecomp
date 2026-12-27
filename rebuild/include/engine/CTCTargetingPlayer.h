@@ -50,6 +50,22 @@ public:
     // Opt-in (row 0x008039A0): both PDBs' ?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z, override of base slot 38. Declaration only.
     virtual bool IsTargetedThingInRange(unsigned long targeting_types) const;
 #endif
+#ifdef FABLE_RETAIL_VT_CTCTARGETINGPLAYER
+public:
+    // Opt-in for the class table 0x0124280C (rows 0x004E2250 and 0x004E37A3): the constructor and the overrides that no other opt-in of this
+    // class declares, as both PDBs spell them. Declarations only; both PDBs mark the destructor compiler-generated.
+    CTCTargetingPlayer(CThing& thing);                          // 0x004E2250
+    virtual void OnInitialActivate();                           // slot 6, 0x008026A0
+    virtual CCharString GetClassTypeName() const;               // slot 22, 0x004E230A
+    virtual CThing* GetPProjectileTargetedThing() const;        // slot 35, 0x004E231D
+protected:
+    virtual void UpdateNearestInterestingThing();               // slot 39, 0x008023E0
+#endif
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_GETTARGETEDPOS
+public:
+    // Opt-in (row 0x00802420, slot 37 of the class table 0x0124280C): both PDBs' ?GetTargetedPos@CTCTargetingPlayer@@UBE_NAAVC3DVector@@M@Z. Declaration only.
+    virtual bool GetTargetedPos(C3DVector& pos, float time) const;
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_FRAMEUPDATE
     // e06 egod opt-in (row 0x00805600): Ego_r.pdb ?FrameUpdate@CTCTargetingPlayer@@UAEXXZ (the CTCBase slot-9 override),
     // ?UpdateTargetThreatening@CTCTargetingPlayer@@QAEXXZ (0x00803280) and the protected ?PostProcessTargetedThing@CTCTargetingPlayer@@IAEXXZ

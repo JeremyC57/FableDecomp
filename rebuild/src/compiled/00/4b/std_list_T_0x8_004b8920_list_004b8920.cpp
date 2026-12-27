@@ -1,21 +1,12 @@
-// std::list<T_0x8_004b8920>::list -- STLport list constructor
-// Leaf: ??0list_T_0x8_004b8920@std@@
-// Renamed (fistp2, 2026-10-24) from CRetailList_node0x10::CRetailList_node0x10 @ 00/4b/CRetailListnode0x10_CRetailListnode0x10_004b8920.cpp: STLport list constructor: sentinel node of 0x10 bytes (= 8 bytes of links + a 0x8-byte element) malloc'd and self-linked, allocator by value (ret 4); T is not recoverable from the bytes, so the name carries the element size and the address
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004B8920, 32 bytes.
-extern "C" void* __cdecl malloc(unsigned int size);
-struct CRetailAllocator { };                      // empty by-value allocator argument (ret 4)
-namespace std {
-struct list_T_0x8_004b8920 {
-    struct node { node* next; node* prev; unsigned char value[0x10 - 8]; };
-    node* head;
-    list_T_0x8_004b8920(CRetailAllocator allocator);
-};
-}
-std::list_T_0x8_004b8920::list_T_0x8_004b8920(CRetailAllocator allocator)
-    : head(0)
-{
-    node* sentinel = (node*)malloc(sizeof(node));   // linked to itself before it is stored into head
-    sentinel->next = sentinel;
-    sentinel->prev = sentinel;
-    head = sentinel;
-}
+// std::_List_base<CIntelligentPointer<CThing> >::_List_base(const allocator&) -- STLport list base constructor: makes the header node, linked to itself
+// Leaf: ??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B8920, 32 bytes, thiscall, `ret 4`.
+// Identity: called only by code that is compiled for size and builds a list<CIntelligentPointer<CThing> > member (layouts of Ego_r.pdb). VC7.1 expands
+//   STLport's list constructor there and calls this one. Its destructor is 0x004B8940.
+//   The name is STLport's; the PDB builds use Dinkumware, which has no _List_base.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
+class CThing;
+template std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::_List_base(const std::allocator<CIntelligentPointer<CThing> >&);

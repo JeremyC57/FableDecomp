@@ -1,0 +1,3 @@
+004e141b.obj : error LNK2005: "public: __thiscall CTCKraken::CTCKraken(class CThing &)" (??0CTCKraken@@QAE@AAVCThing@@@Z) already defined in 004defa7.obj
+004e183a.obj : error LNK2005: "public: __thiscall CTCAISummon::CTCAISummon(class CThing &)" (??0CTCAISummon@@QAE@AAVCThing@@@Z) already defined in 004df2d4.obj
+004e4029.obj : error LNK2005: "public: __thiscall CTCDExplosiveTrail::CTCDExplosiveTrail(class CThing &)" (??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z) already defined in 004e3401.obj

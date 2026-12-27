@@ -1,0 +1,5 @@
+HOME_CHANGE 004d7a76 NODUPLICATES -> ANY, as measured (inline function of the shared header engine/NPlayerTargeting.h: home in tc_register.obj, expanded in 0x00804020 of tc_targeting_player.obj (both PDBs))
+HOME_CHANGE 004e2763 NODUPLICATES -> ANY, as measured (both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list)
+HOME_CHANGE 004e3ee1 NODUPLICATES -> ANY, as measured (both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list)
+HOME_CHANGE 004e74f8 NODUPLICATES -> ANY, as measured (both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list)
+HOME_CHANGE 0075fc40 NODUPLICATES -> ANY, as measured (both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list)

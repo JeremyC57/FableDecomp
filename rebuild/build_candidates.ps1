@@ -62247,7 +62247,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e4082'
-        Module = '_global'
+        Module = 'std::map<unsigned __int64, CGroupMemberData>'
         Source = '00/4e/global_CopyBackBufferToTexture_004e4082.cpp'
         TestSource = '00/4e/global_CopyBackBufferToTexture_004e4082_test.cpp'
         PassPattern = 'PARITY_OK_004e4082'
@@ -125108,7 +125108,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbb6d'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<unsigned __int64 const, CGroupMemberData>>'
         Source = '00/4d/global_Alloc48ByteStruct_004dbb6d.cpp'
         TestSource = '00/4d/global_Alloc48ByteStruct_004dbb6d_test.cpp'
         PassPattern = 'ALLOC22_004dbb6d_PASS'
@@ -125605,7 +125605,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd487'
-        Module = '_global'
+        Module = 'std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>>'
         Source = '00/4d/global_TextureFormatHandler14_004dd487.cpp'
         TestSource = '00/4d/global_TextureFormatHandler14_004dd487_test.cpp'
         PassPattern = 'LISTINIT_004dd487_PASS'
@@ -126355,7 +126355,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db72d'
-        Module = '_global'
+        Module = 'std::_List_base<std::pair<CIntelligentPointer<CThing>, long>>'
         Source = '00/4d/global_ListNodeInitSelfLinked14_004db72d.cpp'
         TestSource = '00/4d/global_ListNodeInitSelfLinked14_004db72d_test.cpp'
         PassPattern = 'CIRCULARINIT_004db72d_PASS'
@@ -137124,7 +137124,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004b8920'
-        Module = 'std::list<T_0x8_004b8920>'
+        Module = 'std::_List_base<CIntelligentPointer<CThing>>'
         Source = '00/4b/std_list_T_0x8_004b8920_list_004b8920.cpp'
         TestSource = '00/4b/std_list_T_0x8_004b8920_list_004b8920_test.cpp'
         PassPattern = '004b8920_TEST PASS'
@@ -137222,7 +137222,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00512870'
-        Module = 'std::list<T_0x8_00512870>'
+        Module = 'std::_List_base<CIntelligentPointer<CThingAICreature>>'
         Source = '00/51/std_list_T_0x8_00512870_list_00512870.cpp'
         TestSource = '00/51/std_list_T_0x8_00512870_list_00512870_test.cpp'
         PassPattern = '00512870_TEST PASS'
@@ -200202,7 +200202,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e2763'
-        Module = 'CEngineInternalPrimitiveMeshBase_004e2763'
+        Module = 'CTCDHeroSuit'
         Source = '00/4e/CEngineInternalPrimitiveMeshBase004e2763_CEngineInternalPrimitiveMeshBase004e2763_004e2763.cpp'
         TestSource = '00/4e/CEngineInternalPrimitiveMeshBase004e2763_CEngineInternalPrimitiveMeshBase004e2763_004e2763_test.cpp'
         PassPattern = '004e2763_TEST PASS'
@@ -417732,6 +417732,13 @@ $catalog = @(
         TestSource = '00/40/CAFile_CAFile_00401620_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00401620_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e1b46'
+        Module = 'std::list<std::pair<CIntelligentPointer<CThing>,long> >'
+        Source = '00/4e/stdlistpairCIntelligentPointerCThinglong_list_004e1b46.cpp'
+        TestSource = '00/4e/stdlistpairCIntelligentPointerCThinglong_list_004e1b46_test.cpp'
+        PassPattern = '004e1b46_TEST PASS'
     }
 )
 

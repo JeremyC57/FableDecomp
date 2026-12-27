@@ -1,40 +1,81 @@
+// Behaviour test for 0x004E74F8, the destructor of CTCCarrying. It runs the row's own code: the constructor and the destructor of the class.
+// The callees are stand-ins that note who was called and for which offset of the object.
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "../src/compiled/00/4e/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004e74f8.cpp"
+#pragma optimize("", on)
+#include "fable_string.h"
 
-struct HeadStr { char pad[0x0c]; ~HeadStr(); };
-struct MidObj  { char pad[0x18]; ~MidObj();  };
-class CThing;
-template <class T> class CIntelligentPointer;
-namespace std {
-template <class T> class allocator;
-template <class T, class A> class _List_base { public: void* _M_node; void clear(); };
-}
-typedef std::_List_base<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > > TailObj;   // list member; ~_List_base 0x004B8940 comes with the row
-struct PairType { HeadStr first; MidObj mid; TailObj tail; };
+static char* g_object;
+static char g_log[256];
+static std::pair<long, CIntelligentPointer<CThing> >* g_slots;
+static void Log(const char* what, const void* where) { sprintf(g_log + strlen(g_log), "%s%x ", what, (unsigned)((const char*)where - g_object)); }
 
-void __fastcall _Dest_val_CSymbolInfo___(PairType *self);
-
-static int g_order[3];
-static int g_n = 0;
-HeadStr::~HeadStr() { g_order[g_n++] = 3; }
-MidObj::~MidObj()   { g_order[g_n++] = 2; }
-static void* g_clearThis = 0;
-template <> void TailObj::clear() { g_order[g_n++] = 1; g_clearThis = this; }   // the first call of ~_List_base
+// Stand-ins for the functions that the object calls.
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CTCBase::CTCBase(CThing&) { }
+CTCBase::~CTCBase() { Log("base ", this); }
+typedef std::_List_base<CIntelligentPointer<CThing>, CThingPointerAllocator> TListBase;
+typedef std::pair<long, CIntelligentPointer<CThing> > TSlot;
+template<> TListBase::_List_base(const CThingPointerAllocator& allocator) : _M_node(allocator, (std::_List_node<CIntelligentPointer<CThing> >*)0) { }
+template<> void TListBase::clear() { Log("clear ", this); }
+namespace std { template<> void __fastcall __destroy_aux(TSlot* first, TSlot* last, const __false_type&) { if (first == g_slots) sprintf(g_log + strlen(g_log), "slots %d ", (int)(last - first)); } }
+// Stand-ins for the class table; the test calls none of them.
+void CTCBase::HandleMessage(const NTCMessages::CMessageBase&) { }
+void CTCBase::GlobalUpdate(bool) { }
+bool CTCBase::IsCopyable() const { return false; }
+bool CTCBase::IsDriver() const { return false; }
+bool CTCBase::IsComponentSerialisable() const { return false; }
+bool CTCBase::IsSerialisableForHeroState() const { return false; }
+bool CTCBase::IsSerialiseCreatable() const { return false; }
+bool CTCBase::IsFreeForDeletion() const { return false; }
+bool CTCBase::Validate(CCharString&) const { return false; }
+void CTCBase::OnLevelUnload() { }
+void CTCBase::OnDie() { }
+void CTCBase::Copy(const CTCBase&) { }
+void CTCBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) { }
+void CTCBase::BulletTimeFrameUpdate() { }
+void CTCBase::RenderUpdate(float) { }
+void CTCBase::OnInitialActivate() { }
+void CTCBase::InitialActivate() { }
+void CTCBase::ConstructFromParams(const CTCParamsBase&) { }
+void CTCBase::OnRemove() { }
+void CTCBase::OnSetInLimbo(bool) { }
+void CTCBase::OnKill() { }
+void CTCBase::FrameUpdate() { }
+bool CTCBase::HasFrameUpdate() const { return false; }
+void CTCBase::OnCreate() { }
+void CTCBase::OnSerialise(CPersistContext&, bool) { }
+CCharString CTCCarrying::GetClassTypeName() const { return *(const CCharString*)g_object; }
+CCharString::CCharString(const CCharString&) { }
+CCharString::~CCharString() { }
+ETCInterfaceType CTCCarrying::GetInterfaceType() const { return TCI_CARRYING; }
+void CTCCarrying::OnSetInLimbo(bool) { }
+void CTCCarrying::OnKill() { }
+void CTCCarrying::FrameUpdate() { }
+bool CTCCarrying::HasFrameUpdate() const { return false; }
+void CTCCarrying::OnCreate() { }
 
 int main()
 {
-    // Verify offsets match the disasm expectations.
-    static unsigned char raw[sizeof(PairType)];   // zero: an empty list has no head node to free
-    PairType& p = *(PairType*)raw;
-    if (sizeof(HeadStr) != 0x0c) { printf("FAIL size head\n"); return 1; }
-    if (sizeof(PairType) < 0x28) { printf("FAIL size pair %d\n", (int)sizeof(PairType)); return 1; }
+    static double owner[32];
+    CTCCarrying* carrying = (CTCCarrying*)malloc(sizeof(CTCCarrying));
+    memset(carrying, 0, sizeof(CTCCarrying));
+    g_object = (char*)carrying;
+    new (carrying) CTCCarrying(*(CThing*)owner);
+    if (sizeof(CTCCarrying) != 0x28) { printf("FAIL size %x\n", (unsigned)sizeof(CTCCarrying)); return 1; }
 
-    _Dest_val_CSymbolInfo___(&p);
-
-    // Expected destroy order: tail(1), mid(2), head(3).
-    if (g_n == 3 && g_order[0] == 1 && g_order[1] == 2 && g_order[2] == 3 && g_clearThis == raw + 0x24) {
-        printf("DESTVAL_OK order=%d%d%d\n", g_order[0], g_order[1], g_order[2]);
-        return 0;
-    }
-    printf("FAIL order n=%d %d %d %d\n", g_n, g_order[0], g_order[1], g_order[2]);
-    return 1;
+    // Two carry slots, in storage of their own at +0x0C. The list of the primary slot at +0x24 goes first, then the slots, and the base last.
+    g_slots = (TSlot*)malloc(2 * sizeof(TSlot));
+    TSlot** storage = (TSlot**)(g_object + 0x0c);
+    storage[0] = g_slots; storage[1] = storage[2] = g_slots + 2;
+    carrying->CTCCarrying::~CTCCarrying();
+    if (strcmp(g_log, "clear 24 slots 2 base 0 ") != 0) { printf("FAIL log %s\n", g_log); return 1; }
+    printf("DESTVAL_OK\n");
+    free(carrying);
+    return 0;
 }

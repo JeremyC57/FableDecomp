@@ -1,5 +1,5 @@
 #include <cstdio>
-// Behaviour test for CTCTargetingPlayer::vfunc_38 (0x008039A0): the body of src/ over stand-ins -- false with no target or
+// Behaviour test for CTCTargetingPlayer::IsTargetedThingInRange (0x008039A0): the body of src/ over stand-ins -- false with no target or
 // a type the target rejects, true under free targeting (except type 2), otherwise the squared-distance range test.
 class C3DVector { public:
     float X, Y, Z;
@@ -52,10 +52,10 @@ class CTCTargetingPlayer { public:
     CThing* GetPTargetedThing() const { return target; }
     CThing* ParentThing;
     const CWorld* GetWorld() const { return &g_world; }
-    bool vfunc_38(unsigned long typeMask);
+    bool IsTargetedThingInRange(unsigned long typeMask);
 };
 
-bool CTCTargetingPlayer::vfunc_38(unsigned long typeMask)
+bool CTCTargetingPlayer::IsTargetedThingInRange(unsigned long typeMask)
 {
     if (!GetPTargetedThing())
         return false;
@@ -90,16 +90,16 @@ int main()
     CThing owner; owner.PDef = &pdef; owner.pos = C3DVector(0, 0, 0); owner.carrying = &carrying;
     CThing target; target.pos = C3DVector(3, 4, 0); target.targeted = &targeted;
     CTCTargetingPlayer tp; tp.ParentThing = &owner; tp.target = 0;
-    CHECK(!tp.vfunc_38(2));
+    CHECK(!tp.IsTargetedThingInRange(2));
     tp.target = &target;
-    CHECK(!tp.vfunc_38(1));                         // type rejected by the target
-    CHECK(tp.vfunc_38(4));                          // distance 5 <= range 5
+    CHECK(!tp.IsTargetedThingInRange(1));                         // type rejected by the target
+    CHECK(tp.IsTargetedThingInRange(4));                          // distance 5 <= range 5
     CHECK(g_rangeType == 4 && g_rangeDef == &g_tdef && g_rangeWeapon == &weapon && g_tdef.m_count == 1);
     target.pos = C3DVector(3, 4, 1);
-    CHECK(!tp.vfunc_38(4));                         // out of range
+    CHECK(!tp.IsTargetedThingInRange(4));                         // out of range
     g_settings.FreeTargeting = true;
-    CHECK(tp.vfunc_38(4));                          // free targeting
-    CHECK(!tp.vfunc_38(2));                         // type 2 always range-checked
+    CHECK(tp.IsTargetedThingInRange(4));                          // free targeting
+    CHECK(!tp.IsTargetedThingInRange(2));                         // type 2 always range-checked
     CHECK(g_tdef.m_count == 1 && g_tdef.destroyed == 0);
     printf("008039a0_TEST PASS\n");
     return 0;

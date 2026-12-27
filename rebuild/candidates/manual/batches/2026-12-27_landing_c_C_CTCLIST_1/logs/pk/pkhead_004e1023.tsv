@@ -1,0 +1,6 @@
+# leaf ?CTCTargetingSpirit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004d6954	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ
+EQ	EQ	004d9947	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ
+EQ	EQ	004da8b7	a,b	pickany	64	64	y	y	??1CTCTargetingBase@@UAE@XZ

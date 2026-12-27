@@ -1,0 +1,37 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: 47532 landed candidate objects
+orphan check: preprocessor cache 51560 hits, 182 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 47506 hits (4210 of them thin rows read from their unit), 26 compiled ($S/orphan_cache)
+  ??0?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z: 27 landed objects define or reference it, 27 not cleared
+  ??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABU?$less@_K@1@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CTCAISummon@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCCarrying@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCKraken@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCParticleAttachmentTracker@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCTargetingAI@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCTargetingPlayer@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCThingOwner@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CTargetPoint@NPlayerTargeting@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCAISummon@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCBoastingPodium@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CTCCameraPointScriptedSpline@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CTCCarrying@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCDExplosion@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CTCDHeroSuit@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CTCTargetingAI@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCarrying@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCParticleAttachmentTracker@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTargetingAI@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTargetingPlayer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTargetingSpirit@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCThingOwner@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTargetedPos@CTCTargetingPlayer@@UBE_NAAVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared

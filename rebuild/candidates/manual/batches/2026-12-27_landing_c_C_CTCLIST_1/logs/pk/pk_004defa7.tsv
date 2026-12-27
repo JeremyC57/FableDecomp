@@ -1,0 +1,20 @@
+# leaf ??0CTCKraken@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0_List_iterator_base@std@@QAE@XZ
+EQ	EQ	004d6b08	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCKrakenDef@@@@QAEXXZ
+EQ	EQ	004d9aaf	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCKrakenDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCKrakenDef@@@@QAE@W4ENullDef@@@Z
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	004b8940	a2,b,c	pickany	25	25	n	y	??1?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+EQ	EQ	004b96f0	b,c	pickany	25	25	n	n	??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+EQ	EQ	004e141b	b,c	pickany	28	28	n	y	??_GCTCKraken@@UAEPAXI@Z
+EQ	EQ	004e1437	a2,b,c	pickany	88	88	n	y	??1CTCKraken@@UAE@XZ

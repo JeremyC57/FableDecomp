@@ -11,5 +11,13 @@ public:
     void SetParticleAsAttached(CThing&);
 private:
     std::list<CIntelligentPointer<CThing> > AttachedParticles;
+#ifdef FABLE_RETAIL_VT_CTCPARTICLEATTACHMENTTRACKER
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x01241AB4, slot beside each. Declarations only.
+public:
+    CTCParticleAttachmentTracker(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;                                              // slot 21
+    virtual CCharString GetClassTypeName() const;                                                   // slot 22
+    virtual void OnSetInLimbo(bool);                                                                // slot 16
+#endif // FABLE_RETAIL_VT_CTCPARTICLEATTACHMENTTRACKER
 };
 #endif

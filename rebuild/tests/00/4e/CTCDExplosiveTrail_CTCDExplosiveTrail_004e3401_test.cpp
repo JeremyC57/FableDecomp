@@ -20,7 +20,8 @@ class CThing;
 template<> inline CIntelligentPointer<const CThing>::~CIntelligentPointer() {}
 template<> inline CIntelligentPointer<const CThing>::CIntelligentPointer() {}
 #include "engine/CTCDExplosiveTrail.h"
-template <> std::list<std::pair<CIntelligentPointer<CThing>, long> >::list(const std::allocator<std::pair<CIntelligentPointer<CThing>, long> >&);        // 0x004DB72D, a call here
+typedef std::pair<CIntelligentPointer<CThing>, long> TTrap;
+template <> std::_List_base<TTrap, std::allocator<TTrap> >::_List_base(const std::allocator<TTrap>&);        // 0x004DB72D, called by the list constructor 0x004E1B46 of the row's own object
 static int g_fails;
 #define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
 static unsigned char g_thing[0x100], g_blob[0x400];
@@ -45,8 +46,9 @@ CBaseClassNonCopyable::CBaseClassNonCopyable() { }
 CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
 CTCBase::CTCBase(CThing& thing) : ParentThing(&thing) { ToBeRemoved = false; IsInGlobalUpdateTCs = false; CHECK((void*)&thing == (void*)g_thing); Log("base+", this); }
 CTCBase::~CTCBase() { Log("base-", this); }
-template<> std::list<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >::list(const std::allocator<std::pair<CIntelligentPointer<CThing>, long> >& a) : std::_List_base<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >(a) { Log("list+", this); }
-void Write3() { new (g_blob) std::list<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >; }
+template<> std::_List_base<TTrap, std::allocator<TTrap> >::_List_base(const std::allocator<TTrap>& a) : _M_node(a, (std::_List_node<TTrap>*)malloc(sizeof(std::_List_node<TTrap>)))
+{ _M_node._M_data->_M_next = _M_node._M_data; _M_node._M_data->_M_prev = _M_node._M_data; Log("list+", this); }
+void Write3() { new (g_blob) std::_List_base<TTrap, std::allocator<TTrap> >(std::allocator<TTrap>()); }
 CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) { Log("ptr+", this); }
 CTCDriverBase::CTCDriverBase(CThing& thing) : CTCBase(thing) { Instead("driver+", this); }
 CBaseIntelligentPointer::~CBaseIntelligentPointer() { Log("ptr-", this); }

@@ -16,7 +16,7 @@ void __cdecl OperatorDelete(void*)
 {
     ++g_AutoTinyCompositeDeleteCalls;
 }
-void* __fastcall CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor(void* tracker, int, unsigned int flags)
+void* __fastcall DeletingDestructorModel(void* tracker, int, unsigned int flags)
 {
     DestructMember_004b8940(static_cast<unsigned char*>(tracker) + 12);
     CTCParticleAttachmentTracker_Destruct(tracker);
@@ -27,13 +27,13 @@ void* __fastcall CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor(
 int main()
 {
     unsigned char object[256] = {0};
-    if (CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor(object, 0, 0) != object ||
+    if (DeletingDestructorModel(object, 0, 0) != object ||
         g_AutoTinyObservedMember != object + 12 ||
         g_AutoTinyMemberDestructorCalls != 1 ||
         g_AutoTinyCompositeDestructorCalls != 1 ||
         g_AutoTinyCompositeDeleteCalls != 0)
         return 1;
-    CTCParticleAttachmentTracker_CompositeScalarDeletingDestructor(object, 0, 1);
+    DeletingDestructorModel(object, 0, 1);
     if (g_AutoTinyMemberDestructorCalls != 2 ||
         g_AutoTinyCompositeDestructorCalls != 2 ||
         g_AutoTinyCompositeDeleteCalls != 1)

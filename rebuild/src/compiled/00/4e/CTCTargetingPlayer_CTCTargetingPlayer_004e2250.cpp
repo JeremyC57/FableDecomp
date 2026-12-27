@@ -1,96 +1,55 @@
-// CTCTargetingPlayer::CTCTargetingPlayer(CThing* thing) -- the targeting base, then a cleared player-targeting state: no target-next request, an empty targeted point and point lists, no Z target, zeroed targeted positions and four empty thing pointers
+// CTCTargetingPlayer::CTCTargetingPlayer(CThing& thing) -- the targeting base, then no target: no request for a next one, empty target points and lists, no Z target,
+//   zero targeted positions and four empty pointers
 // Leaf: ??0CTCTargetingPlayer@@QAE@AAVCThing@@@Z
-// Respelled 2026-11-16: CTCTargetingBase(CThing&) (0x007F58E0, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (Ego_r.pdb and FableWin.pdb).
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-#pragma optimize("s", on)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E2250, 184 bytes (`ret 4`; size TU: `or [m],-1`, `fldz ; fstp` zeros);
-// vtable 0x0124280C CTCTargetingPlayer.
-// Callees: CTCTargetingBase::CTCTargetingBase(CThing&) @ 0x007F58E0, NPlayerTargeting::CTargetPoint::CTargetPoint() @ 0x004D7A76,
-// CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0 (out of line, with null), CBaseIntelligentPointer
-// ctor @ 0x00A01B10 (the three default-constructed pointers; vtable 0x01238C6C stored inline).
-// Layout: engine/CTCTargetingPlayer.h carries the PDB offsets (16-byte vectors); retail has 12-byte vectors, so from
-// CurrentZTargetIndex on every member sits 8 below the header (local model): FrameSetAsTargetNextThing +0x44, TargetedPoint +0x4c,
-// Targets +0x68, RejectedTargetPoints +0x74, CurrentZTargetIndex +0x80, TargetedPos +0x84, OldTargetedPos +0x90,
-// PLastThreatenedThing +0xd4, PProjectileTargetedThing +0xdc, PTargetLockedThing +0xe4, PTargetOnlyThing +0xec,
-// LockedOntoEnemy +0xf4.
-// Shape: everything through the initialiser list in declaration order (the -1 store is scheduled above the vtable store);
-// both vectors are the STLport _Vector_base + _STLP_alloc_proxy; the two positions are C3DVector(0, 0, 0) built through
-// their address (x87 zero stores); one zero register serves the remaining zeros.
-class CThing;
-class CBaseObject;
-class CTCTargetingBase { public:
-    virtual void v00();
-    unsigned char _base[0x34];                          // +0x04 CTCBase rest, ScriptOverride.., PTargetedThing, PTargetingDef, LookAtCamera
-    CTCTargetingBase(CThing& thing);                    // 0x007F58E0
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                    // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-    CIntelligentPointer(T* item);                       // 0x004A96F0 (CThing)
-};
-namespace NPlayerTargeting {
-class CTargetPoint { public:
-    unsigned char _data[0x1c];
-    CTargetPoint();                                     // 0x004D7A76
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E2250, 186 bytes, `ret 4`. Name: Ego_r.pdb and FableWin.pdb.
+// Class table: 0x0124280C (retail RTTI .?AVCTCTargetingPlayer@@).
+// Calls: CTCTargetingBase::CTCTargetingBase(CThing&) 0x007F58E0, NPlayerTargeting::CTargetPoint::CTargetPoint() 0x004D7A76, CIntelligentPointer<CThing>::CIntelligentPointer(CThing*)
+//   0x004A96F0, CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10 (three times).
+// Shape: compiled for size; every member is set in the initialiser list, in the order of declaration.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // the constructor from a thing 0x004A96F0 stays a call
+#define FABLE_RETAIL_CTCTARGETINGPLAYER
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_VSLOTS
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_FRAMEUPDATE
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_MELEE
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_PROJECTILELOCK
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_GETTARGETEDPOS
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_ISTARGETEDTHINGINRANGE
+#define FABLE_RETAIL_VT_CTCTARGETINGPLAYER
+#define FABLE_RETAIL_CTCTARGETINGBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE           // ~vector 0x004E1AAF stays a call in the destructor
+#pragma optimize("s", on)   // before the headers: CTargetPoint() 0x004D7A76 is size code too
+#include "engine/CThing.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTargetingDef.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+class CTargetingDef;
+// Fidelity: scaffolding, not retail. The bodies of engine/CDefPointer.h, compiled for size as their homes 0x004D6954 and 0x004D9947 are. Members of a class template
+// take the setting that stands at the end of the file, and there the deleting destructor of CIntelligentPointer<CThing> needs the command line's (home 0x004A9710).
+template<> FABLE_FORCEINLINE void CDefPointer<const CTargetingDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0) object->Delete();
+        Object = 0;
+    }
 }
-template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
-    CAllocator() { }
-};
-template <class T> struct CAllocProxy : CAllocator<T> { // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
-    T* m_data;
-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
-};
-template <class T> struct CVectorBase {                 // STLport _Vector_base<T, allocator<T> >
-    T* _M_start;
-    T* _M_finish;
-    CAllocProxy<T> _M_end_of_storage;
-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
-};
-template <class T> struct CRetailVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) { }
-};
-#include "engine/C3DVector.h"
-class C2DVector { public:
-    float X, Y;
-    C2DVector() { }
-};
-class CTCTargetingPlayer : public CTCTargetingBase { public:
-    long ZLockTargetSelectionTimer;                     // +0x38
-    bool TargetNextThing;                               // +0x3c
-    bool ForcedToHaveNoTarget;                          // +0x3d
-    long TargetNextThingMethod;                         // +0x40 ETargetNextThingMethod
-    long FrameSetAsTargetNextThing;                     // +0x44
-    float MaxTargetingDistance;                         // +0x48
-    NPlayerTargeting::CTargetPoint TargetedPoint;       // +0x4c
-    CRetailVector<NPlayerTargeting::CTargetPoint> Targets;              // +0x68
-    CRetailVector<NPlayerTargeting::CTargetPoint> RejectedTargetPoints; // +0x74
-    long CurrentZTargetIndex;                           // +0x80
-    C3DVector TargetedPos;                              // +0x84
-    C3DVector OldTargetedPos;                           // +0x90
-    C3DVector TargetedPosOffset3D;                      // +0x9c
-    C3DVector OldTargetedPosOffset3D;                   // +0xa8
-    C2DVector TargetedPosOffset;                        // +0xb4
-    C2DVector DeltaTargetedPosOffset;                   // +0xbc
-    C2DVector DesiredTargetedPosOffset;                 // +0xc4
-    C2DVector TargetedPosOffsetSecondOrder;             // +0xcc
-    CIntelligentPointer<CThing> PLastThreatenedThing;   // +0xd4
-    CIntelligentPointer<CThing> PProjectileTargetedThing;   // +0xdc
-    CIntelligentPointer<CThing> PTargetLockedThing;     // +0xe4
-    CIntelligentPointer<CThing> PTargetOnlyThing;       // +0xec
-    bool LockedOntoEnemy;                               // +0xf4
-    virtual void v00();
-    CTCTargetingPlayer(CThing& thing);
-};
+template<> FABLE_FORCEINLINE CDefPointer<const CTargetingDef>::~CDefPointer() { Release(); }
+#include "engine/CTCTargetingPlayer.h"
 
 CTCTargetingPlayer::CTCTargetingPlayer(CThing& thing)
-    : CTCTargetingBase(thing), TargetNextThing(false), ForcedToHaveNoTarget(false), FrameSetAsTargetNextThing(-1),
-      CurrentZTargetIndex(-1), TargetedPos(0.0f, 0.0f, 0.0f), OldTargetedPos(0.0f, 0.0f, 0.0f), PLastThreatenedThing(0),
-      LockedOntoEnemy(false)
+    : CTCTargetingBase(thing), TargetNextThing(false), ForcedToHaveNoTarget(false), FrameSetAsTargetNextThing(-1), CurrentZTargetIndex(-1),
+      TargetedPos(0.0f, 0.0f, 0.0f), OldTargetedPos(0.0f, 0.0f, 0.0f), PLastThreatenedThing(0), LockedOntoEnemy(false)
 {
 }
+
+#pragma optimize("", on)   // back to the command line, for the members of the class templates

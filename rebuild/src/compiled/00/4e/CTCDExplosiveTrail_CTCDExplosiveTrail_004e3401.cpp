@@ -26,7 +26,8 @@ class CThing;
 template<> inline CIntelligentPointer<const CThing>::~CIntelligentPointer() {}
 template<> inline CIntelligentPointer<const CThing>::CIntelligentPointer() {}
 #include "engine/CTCDExplosiveTrail.h"
-template <> std::list<std::pair<CIntelligentPointer<CThing>, long> >::list(const std::allocator<std::pair<CIntelligentPointer<CThing>, long> >&);        // 0x004DB72D, a call here
+typedef std::allocator<std::pair<CIntelligentPointer<CThing>, long> > CTrapAllocator;
+extern template std::_List_base<std::pair<CIntelligentPointer<CThing>, long>, CTrapAllocator>::_List_base(const CTrapAllocator&);        // 0x004DB72D, a call here
 // The deleting destructor of the pointer class takes the setting of the function that stores its table; its home 0x0048A4F0 is compiled for speed.
 #pragma optimize("s", on)
 

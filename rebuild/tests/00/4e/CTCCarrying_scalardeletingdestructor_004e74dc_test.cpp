@@ -9,7 +9,7 @@ void __cdecl OperatorDelete(void*)
 {
     ++g_AutoTinyScalarDeleteCalls;
 }
-void* __fastcall CTCCarrying_ScalarDeletingDestructor(void* carrying, int, unsigned int flags)
+void* __fastcall DeletingDestructorModel(void* carrying, int, unsigned int flags)
 {
     CTCCarrying_Destruct(carrying);
     if (flags & 1)
@@ -19,11 +19,11 @@ void* __fastcall CTCCarrying_ScalarDeletingDestructor(void* carrying, int, unsig
 int main()
 {
     int object = 0;
-    if (CTCCarrying_ScalarDeletingDestructor(&object, 0, 0) != &object ||
+    if (DeletingDestructorModel(&object, 0, 0) != &object ||
         g_AutoTinyScalarDestructorCalls != 1 ||
         g_AutoTinyScalarDeleteCalls != 0)
         return 1;
-    CTCCarrying_ScalarDeletingDestructor(&object, 0, 1);
+    DeletingDestructorModel(&object, 0, 1);
     if (g_AutoTinyScalarDestructorCalls != 2 ||
         g_AutoTinyScalarDeleteCalls != 1)
         return 1;

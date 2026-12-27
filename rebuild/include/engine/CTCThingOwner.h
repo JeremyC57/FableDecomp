@@ -30,6 +30,16 @@ public:
 #endif
     const std::list<CIntelligentPointer<CThing> >& GetObjectList() const { return ObjectList; }
     std::list<CIntelligentPointer<CThing> >& GetObjectList() { return ObjectList; }
+#ifdef FABLE_RETAIL_VT_CTCTHINGOWNER
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x012412A4, slot beside each. Declarations only.
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                                              // slot 21
+    virtual CCharString GetClassTypeName() const;                                                   // slot 22
+    virtual void OnKill();                                                                          // slot 14
+    virtual void OnDie();                                                                           // slot 13
+    virtual void OnSetInLimbo(bool);                                                                // slot 16
+    virtual void OnLevelUnload();                                                                   // slot 15
+#endif // FABLE_RETAIL_VT_CTCTHINGOWNER
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CTCThingOwner)==0x14);
 #endif

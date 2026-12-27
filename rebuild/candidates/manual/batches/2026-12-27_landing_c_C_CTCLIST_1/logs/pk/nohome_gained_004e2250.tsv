@@ -1,0 +1,11 @@
+??0?$_STLP_alloc_proxy@PAVCTargetPoint@NPlayerTargeting@@V12@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@ABV?$allocator@VCTargetPoint@NPlayerTargeting@@@1@PAVCTargetPoint@NPlayerTargeting@@@Z
+??0?$_Vector_base@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@ABV?$allocator@VCTargetPoint@NPlayerTargeting@@@1@@Z
+??0?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAE@XZ
+??0?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@ABV?$allocator@VCTargetPoint@NPlayerTargeting@@@1@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_STLP_alloc_proxy@PAVCTargetPoint@NPlayerTargeting@@V12@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@XZ
+??1?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAE@XZ
+??1CTargetPoint@NPlayerTargeting@@QAE@XZ
+?deallocate@?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAEXPAVCTargetPoint@NPlayerTargeting@@I@Z
