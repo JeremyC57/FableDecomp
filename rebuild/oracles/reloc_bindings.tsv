@@ -7,7 +7,6 @@ symbol	target	address
 ___dllonexit	004013de	00401296
 ?__imp_free_01440190@@3P6AXPAX@ZA	01440190	00401356
 __controlfp	004013e4	0040135c
-?g_emptyLiteral_0129aaf4@@3PADA	0129aaf4	00404720
 ??3@YAXPAX@Z	00bfe9bc	00403db0
 _malloc	00bfea0e	00404690
 ??0CCharString@@QAE@XZ	0099e4b0	00404720
@@ -4782,7 +4781,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?resize@?$vector@VCThingTypeInfo@@V?$allocator@VCThingTypeInfo@@@std@@@std@@QAEXIABVCThingTypeInfo@@@Z	0052bea0	0052bf50
 ?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCMemoryDataInputStream@@AAVCReactionFrequencyTraitsArray@@@Z	006778a0	0067b820
 ?TransferBinaryOut@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCDataOutputStream@@ABVCReactionFrequencyTraitsArray@@@Z	00677840	0067b820
-??0CBase@N_0099a2d0@@QAE@XZ	0099a2d0	00404720
 ??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@	0125ffdc	006e24d0
 ??_7CSymbolMap@@6B@	0129c158	009e5200
 ?UnloadFrame@CGraphicInfo@@QAEXK@Z	009fe8e0	009fea00
@@ -48742,3 +48740,4 @@ __real@3f666666	0125fedc	006e11f0
 ??1CEnvironment@@UAE@XZ	006b7380	006b7360
 ?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	00bf9bc0	00bf9bc0
 ??$GFDataIsInsideBlock@PAVC4DVector@@@@YI_NAAPAVC4DVector@@PAXJ@Z	00bfb750	00bf9cc0
+?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00ae8d50	00ae8d50

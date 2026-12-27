@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00404720 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z
+SELECTION_CHANGE summary: 2 rows measured, 1 unchanged, 1 changed, 0 not measured

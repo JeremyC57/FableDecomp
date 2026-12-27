@@ -1,0 +1,14 @@
+selection	2	2	same
+size	117	117	same
+value	0	0	same
+bytes	5ca523d0beeab106d8f4c7591aba6ef67289270a	5ca523d0beeab106d8f4c7591aba6ef67289270a	same
+relocs	8	8	same
+  reloc	+6	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+f	type 6	??_7CStringParser@@6B@
+  reloc	+14	type 20	??0CCharString@@QAE@XZ
+  reloc	+1e	type 20	??0CCharString@@QAE@XZ
+  reloc	+2c	type 20	_malloc
+  reloc	+43	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+4e	type 6	?NullChar@CCharString@@1DB
+  reloc	+69	type 20	?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z
+IDENTICAL
