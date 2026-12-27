@@ -1,0 +1,5 @@
+address	field	old	new
+007d5f10	PassPattern	PASS_007d5f10	007d5f10_TEST PASS
+007d79a0	PassPattern	CLandscapeBackgroundPatch_007d79a0_TEST PASS	007d79a0_TEST PASS
+007dca70	PassPattern	CLandscapeBackgroundPatch_007dca70_TEST PASS	007dca70_TEST PASS
+008f2ac0	PassPattern	CLandscapeBackgroundPatch_008f2ac0_TEST PASS	008f2ac0_TEST PASS

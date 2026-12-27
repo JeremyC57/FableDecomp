@@ -962,3 +962,15 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 15:55 HEROCOMBAT full gate running; OPENTAB_1 built (sha 3b983beaa8), chain runs. C_OPENTAB_2 = 60 rows drafted (all2.lst), all EQUAL + tables OK; CTC list becomes C_OPENTAB_3. Next: header texts + MAY list to main, mkkit, hdrpre, pretrial
 16:00 o2 = 65 rows (added tree ctors 004dd2d7 004dd301 004dd3c4, ~tree 004eb98f, 004ebdf1, vector copy 004ebe1a); MAY list pm: v12/C_OPENTAB_2.may.txt (16); waits for W (chain OPENTAB_1) for mkkit -> hdrpre -> headers to main. o3 = CTC list (C_OPENTAB_3)
 16:18 OPENTAB_1 second build (56 rows: six rows the packer had left out are cured) started with pm/b3.sh; HEROCOMBAT gate PASS
+16:24 main: HEROCOMBAT_1 stored (7f9d9b1841). o2 = 62 rows (dropped, sources in o2/dropped: 004f9df8 0067cc50 0067cdd0, unused copies differ); headers + MAY list sent to main; next mkkit o2 when W is clean. New: t/packleft.py (mkkit stops), LEFT.tsv stop in build_check.sh, t/handtgt.py
+16:31 o2 62 rows, 18 MAY + size_stretch line for 004d6320 asked of A; plan: mkkit/hdrpre/pretrial when W free, build when main says the line is merged, or 61 rows without 004d6320 30 min after a clean pretrial. OPENTAB_1 = 55 rows (00415e50 as at HEAD, README: three forms tried)
+16:34 OPENTAB_1 chain ended CHAIN END (55 rows, precheck PASS, 7b gained 0, access 0): post-build steps now; W free for o2 mkkit
+16:36 OPENTAB_1 READY, sha 2b93de34 sent to main; waits for yes -> gatet.sh C_OPENTAB_1 $S/wt_cb4_t. Next mkkit o2
+16:37 main: OPENTAB_1 ACCEPTED, full gate yes -> gatet.sh C_OPENTAB_1; every kit from now: claimchk.py over rows.txt + look in $S/p7_inflight/*.txt before the sha; o2: hdrpre_kit runs (bg ba14hc14i), HOME_CHANGE written, model rows to add: 0044be30 006b2ad0
+16:39 OPENTAB_1 gate: first start stopped at census (101 rows, filled by main meanwhile); gatet again
+16:39 main: all claims for o2 written, build 64 rows when pretrial clean (README: 004eb98f calls clear() under full tree name = ED1's wish: check); o3 closed at 68 rows: 004ab470 name evidence + header texts to main, then main writes claims; rest CTC classes -> C_OPENTAB_4
+16:41 main: o3 headers ACCEPTED, claims written; mkkit/hdrpre/pretrial after o2, build when lock free; #error added in CTCActionUseReadable.h. o2 pretrial (bg buckela1z) + hdrpre (bg ba14hc14i, ~25 min) + OPENTAB_1 full gate (bg bwqmh9shu) run. o4 = v12/o4 next CTC classes draft
+16:48 o2: pretrial clash found 3 strong homes outside: 004e793c 004e78d4 004663ae (made by both PDBs) taken in as thin rows -> 65 rows + 2 joined = 67; 21 MAY lines (3 new asked of main); mkkit again after pretrial ends
+16:52 OPENTAB_1 GATES_PASS sent to main. HEROCOMBAT_1 landed. o2: 67 rows yes by main, claims written, README draft k/C_OPENTAB_2.README.md (gen pm/rd_o2.py+rd_o2.txt); pretrial 2 (b30vh7xxi) + hdrpre (ba14hc14i) run, then b3.sh
+16:55 o2 pretrial 2 clean (0 clash, hdrpre outside 0): build b3.sh C_OPENTAB_2 started
+16:56 o2 rebuilt inputs on 76ef07733f (mkkit), A's 2 points checked ok (no header change), build b3.sh C_OPENTAB_2 again

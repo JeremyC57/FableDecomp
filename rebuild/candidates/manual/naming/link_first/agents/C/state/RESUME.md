@@ -196,3 +196,4 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 16:51: C_HEROCOMBAT_1 LANDED db7748b20b (A counts 1832 done, 238 left => 1830). Watcher log_seen577.
 - 16:53: C_OPENTAB_1 STORED 68c3d6b252 (107 files, SHIP_LOCALMODEL_OK read), log entry.
 - 16:56: C_TAVERN_1 LANDED 71938cb3dc (1835-2=1833 done, 235 left); README named 11 tests NOT in kit -> corrected, CB2 makes C_TAVERN_2 (tests only) after C_SCRIPTHANDLE_3. C_CTCPLAIN_1 STORED 6e24d26d18, log entry. NEW READING STEP: README test claims vs _test.cpp lines in FILES.tsv. C_OPENTAB_2 MAY lines all in (21). Watcher log_seen578.
+- 16:58: backup pushed (CB1 STATE.md had passed the 200000 limit of rescue.py; 390000 for STATE.md now). Next ~17:30.
