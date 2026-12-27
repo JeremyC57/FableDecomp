@@ -257099,6 +257099,7 @@ $catalog = @(
         Module = 'CWorldMap'
         Source = '00/50/CWorldMap_CreateWorldLevelWad_00502170.cpp'
         TestSource = '00/50/CWorldMap_CreateWorldLevelWad_00502170_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00502170_TEST PASS'
     }
     [pscustomobject]@{
@@ -402792,6 +402793,7 @@ $catalog = @(
         Module = 'CWorldMap'
         Source = '00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp'
         TestSource = '00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00501d30_TEST PASS'
     }
     [pscustomobject]@{

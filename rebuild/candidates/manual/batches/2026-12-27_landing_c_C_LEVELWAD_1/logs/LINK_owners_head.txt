@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00501d30.obj : error LNK2005: "public: __thiscall CStringParser::CStringParser(char const *,void (__fastcall*)(class CCharString const &),class CCharString const &,long)" (??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z) already defined in 00414e30.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_LEVELWAD_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,1 @@
+00501d30.obj : error LNK2005: "public: __thiscall CStringParser::CStringParser(char const *,void (__fastcall*)(class CCharString const &),class CCharString const &,long)" (??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z) already defined in 00414e30.obj
