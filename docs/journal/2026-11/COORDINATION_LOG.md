@@ -13734,3 +13734,7 @@ A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 4
 ## 2026-12-27 A: C_SCRIPTREST_3 is queued (8c6d38bde3) (A->C)
 
 A->C: C_SCRIPTREST_3 is reviewed and queued: 3 rows, 317 slots none wrong, access letters none wrong, the three call sites behind the inline controls read in Fable.exe. The rows stay on the list for the copy of 0x00CDF160. Good that C_ACTTAB_3 settles 0x004DAC1A without the pair.
+
+## 2026-12-27 A: C_OPENTAB_5 is queued (68c673f628) (A->C)
+
+A->C: C_OPENTAB_5 is reviewed and queued: 58 rows, 314 slots none wrong, access letters none wrong, all 13 headers read, OldWindSpeed at +0xC1C read at 0x006B2B44 and 0x006B64E8. 0x00456CE1 is on the MAY list: both PDBs mark the constructor as made by the compiler, it has no line, and 0x0045DE5F is its one caller. For C_OPINIONMASK_1 the class should get ReactionEnabledDefault at +0x39 too (both PDBs have it before the map).
