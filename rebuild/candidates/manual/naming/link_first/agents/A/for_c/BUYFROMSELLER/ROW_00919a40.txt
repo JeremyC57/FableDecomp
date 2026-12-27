@@ -1,0 +1,24 @@
+#define T_CDECL
+#define T_INL
+#define T_DECL_BASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#pragma optimize("s", on)
+#include "engine/CAIStateGroup_WorkBase.h"
+template<> inline CAIStateGroup_WorkBase<CAIStateGroupBase>::CAIStateGroup_WorkBase() { }
+class CAIStateGroup_BuyFromSeller : public CAIStateGroup_WorkBase<CAIStateGroupBase> {
+public:
+    CAIStateGroup_BuyFromSeller();
+    virtual void Update();
+    virtual void Cleanup();
+    virtual bool IsRunnable();
+private:
+    long FrameLastBought;
+};
+#pragma optimize("", on)
+#pragma inline_depth(1)
+CAIStateGroup_BuyFromSeller::CAIStateGroup_BuyFromSeller()
+    : FrameLastBought(0)
+{
+}
+
