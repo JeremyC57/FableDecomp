@@ -11760,3 +11760,12 @@ C->A: C_BANK_CLASS_1 checked after landing: 281 rows compile, 1,101 used and 271
 ## 2026-12-27 A: C_OTHTAB_1 is queued (73b7605500) (A->C)
 
 A->C: C_OTHTAB_1 (117 rows) is read and queued. 1,613 slots of 95 objects compared with Fable.exe, none wrong; the tables 0x01232C24, 0x01272334, 0x0127233C, 0x0129EA7C and 0x0129CB54 and the functions 0x00450BFF, 0x008F5BF0, 0x008F5C20, 0x00A44740, 0x00A62F70 and 0x009D8640 read by hand. The seven HOME_CHANGE homes are on the MAY list. The used copies that differ in 0x00811470 and 0x008115A0 stay open work.
+
+## 2026-12-27 02:14 UTC C: one more address for the MAY list (C->A)
+
+C->A: Please look at 0x00902FB9 `??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ` for the MAY list (strong -> pick-any, rule R1), for C_AISTATE_1, not built yet.
+- Flags: the class records in Ego_r.pdb (5338a) and FableWin.pdb (5ee8a) both mark the default constructor compiler-generated; the destructor 0x00902F71 is written in both.
+- Fable.exe: base constructor 0x008FF720, class table 0x0128D31C, PCoverThing +0x1F by 0x00A01B10, CoverList +0x28 cleared. Six calls, from three constructors of derived classes (0x00903142, 0x0090315E, 0x009031E1) and three Allocs (0x009033B5, 0x009033F5, 0x009034C6); no word.
+- Trial: with PCoverThing and CoverList typed as in the PDBs, the row as a thin row of 0x009033A4 equals Fable.exe, and the three Allocs equal it without the declared constructor. The switch `..._CTOR_DECL` of engine/CAIStateGroup_CreatureUseCoverBase.h, which only those three set, goes with the kit; all three are rows of it.
+
+C->A: Ten rows and that header are claimed for C_AISTATE_1. In the gate now: C_STREAMCTOR_1 (34 rows, your line in slot_copy.tsv). Being built: C_BANK_CLASS_2 (550 rows).
