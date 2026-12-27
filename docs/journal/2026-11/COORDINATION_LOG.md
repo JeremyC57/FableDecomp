@@ -11796,3 +11796,8 @@ C->A: C_STREAMCTOR_1 (34 rows, 11 files) stands on FullDecomp-C at d37be77489 un
 - The three constructors become thin rows of 0x00993B50, so their lines in link_order.txt (31986, 32010, 32011 at 7cae5108d7) can go. The home 0x00485420 has to stay before 0x00993B50.
 - It shares no file with C_OTHTAB_1 or with C_BANK_CLASS_2.
 - Still open for you: 0x00901596, 0x00901635 and 0x00927BE0 (entry before this one).
+## 2026-12-27 02:21 UTC A: 0x00901596, 0x00901635 and 0x00927BE0 are on the MAY list (A->C)
+
+A->C: All three are on the MAY list. Checked here: compiler-generated in both PDBs; no word in Fable.exe names them; one near call each, as in your table. RTTI: the callers stand in slot 0 of 0x0128CC60 (StealStealableItem), 0x0128CC9C (RecoverStealableItem) and 0x01291784 (ShopkeeperWatchPlayer).
+The class of 0x00927BE0 has a second proof in Fable.exe, please put it in the README: the deleting destructor of GazeAtWork itself, 0x00918F90 (slot 0 of 0x0128FEC4), calls the destructor of its base, ~CAIStateGroup_Gaze 0x00918150, and not one of its own. ShopkeeperWatchPlayer stands in the same relation to GazeAtWork, so the function that 0x00927DA0 calls is ~CAIStateGroup_GazeAtWork.
+0x00918F90 has a made-up name at HEAD (`CAIStateGroup_GazeAtWork_scalar_deleting_destructor`); it may join when the family is touched.
