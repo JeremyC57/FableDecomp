@@ -1,0 +1,9 @@
+address	home_name	caller_names <rows>	made_up	descriptive
+00515ad0	??0?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAE@I@Z	??0?$CArray@VCMapInfo@@@@QAE@I@Z <005066e0>		
+00675230	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z <006758b0>		
+006755a0	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ <00675820>		
+006f15e0	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	??$iter_swap@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z <006f2b30>		
+00a3cdd0	??0?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VC3DAnimationStateAlpha@@@@QAE@ABV0@@Z <00a3d330>		
+00a49c60	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z	??0CLipSyncFrameData@@QAE@ABV0@@Z <00a495f0>		
+00aeef40	?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z	?AddParticleSystem@CParticleEmitter@NParticleEngine@@QAEXPAVCParticleSystem@2@@Z <00aeefe0>		
+00af0710	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z <00aeef40>		descriptive

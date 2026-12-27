@@ -1,2 +1,0 @@
-// Leaf: ??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z
-#include "../src/compiled/00/5b/stdmapEClothingSuitPartboolstdlessEClothingSuitPartstdallocatorstdpairEClothingS_map_005bb3d1.cpp"

@@ -1071,3 +1071,16 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 20:57 _3 chain end: READY, 7b gained 0, HDREQ 34333/0
 20:59 _3 sha fd2c77f18d sent to main with README; WAIT for yes -> gatet.sh C_OPENTAB_3 $S/wt_cb4_t. CView3DBase change reported. Next: m5 alltests, base commit with _3 in W, mkkit C_OPENTAB_5
 21:00 main YES _3 fd2c77f18d: gate in wt_cb4_t started. NEW RULE: for each body srclines puts in a .cpp and that has no row, search Fable.exe once for its own copy (missing row -> Open work)
+21:04 0069E910 = own copy of CView3DBase ctor, missing row, in _5's Open work (header/src/README changed). OVERLAP: tr shares 004857bc 00485ac5 00486055 with m5 and 004db9c8 004dbaaf 004db97b with o8 -> drop all six from tr (16 rows left); tell main
+21:05 C_OPENTAB_5 build started (57 rows, base 86e215d765, hdrpre 0 outside, pretrial 0 clashes/missing/gain)
+21:05 main: missing functions list = agents/A/for_c/UNCATALOGUED_STARTS.tsv (look there first for 'own copy'); no new rows from it, no drafts; compare new kits with waiting kits before the first trial; TREEBASE 16 rows OK
+21:07 tr cut to 16 rows (README, desc, controls 50+16), overlap.py new; srclines lines in rd_o7, rd_q2; o8's CCardDef copy ctor = compiler's own (no lines)
+21:17 _5 build 1 FAILED: orphan copy of ??0CEnvironmentThemePriorityStack(const&) in landed 006b6e10 keeps the table line 006b6840; 006b6e10 joins as 9th model row (58 rows, claimed C); build 2 started
+21:21 _3 GATES_PASS (86e215d765); base commit 902baa106f; _5 build 2 failed too (a --model row must have an edit), 006b6e10 now edited (comment) = 50 edited + 8; build 3 started on ec30de953b
+21:23 _3 stored for A (2f2c303f7d), keep its build folders until landed. main: _5 58 rows OK. NEW: before each build whoref.py for every name a kit takes away
+21:24 runs 2 and 3 of _5's build had overlapped (I read an old log: run 2 still ran); both void, stopped my group 12128; b3.sh: no chain after BUILD_FAILED; desc.py m5: one =flags line; clean build 4 next. RULE: rm bc log before a build, wait for the task's end
+21:25 t/taken.py (names a kit takes away v. landed definers) new, in build_check.sh; _5 build 4 runs on 2f2c303f7d
+21:31 _5 BUILD OK (58 rows, 0 left); chain runs. o7 q2 tk tr still EQUAL on head 2f2c303f7d
+21:38 _5 build 4 was good but catmod STOP (006b6f50 class text) and used copy 006b42f0 (HEAD-identical, USED_OK.txt + README); build 5 on b6133be335 started
+21:39 main: grep tests for /alternatename of _malloc _free ??2 ??3 (library wins, checks nothing) in _5, tr and later; mend + control
+21:40 t/altname.py: stand-ins shadowed by the C library: m5 0 of 59, tr 4 mended (operator delete defined in the test; 4 controls), o7 o8 q2 tk 0

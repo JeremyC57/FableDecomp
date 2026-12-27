@@ -56,7 +56,7 @@ public:
 protected:
 #ifdef FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS
     // Opt-in (rows 0x00A64230, 0x00A64360): the five protected readers, one per type, as all three PDBs have them. ReadFromParserAsString is
-    // inline in 0x00A64360 and has no address of its own; it needs FABLE_RETAIL_CSTRINGPARSER_READQUOTED. The others are declarations only.
+    // expanded in 0x00A64360; its own copy 0x00A64190 has no row yet. It needs FABLE_RETAIL_CSTRINGPARSER_READQUOTED. All are declarations only.
     bool ReadFromParserAsFloat(class CStringParser& parser);               // 0x00A641A0
     bool ReadFromParserAsBool(class CStringParser& parser);                // 0x00A64230
     bool ReadFromParserAsSLONG(class CStringParser& parser);               // 0x00A640D0

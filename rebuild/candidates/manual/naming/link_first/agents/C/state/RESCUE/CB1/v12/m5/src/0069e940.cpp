@@ -8,7 +8,7 @@
 #include "engine/NDisplayView_CView3DThirdPerson.h"
 #include "engine/CDisplayEngine.h"
 
-// The base constructor, written in the same file (display_view_3d.cpp, lines 25 to 27 by FableWin.pdb); Fable.exe has no copy of its own, so it is inline here.
+// The base constructor 0x0069E910, written in the same file (display_view_3d.cpp, lines 25 to 27 by FableWin.pdb) and expanded here. inline: its own row is still missing.
 inline NDisplayView::CView3DBase::CView3DBase()
 {
     PEngine = &GetDisplayEngine().Get3DEngine();

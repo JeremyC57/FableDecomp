@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
-index 45f334a..3bfc731 100644
+index 45f334a..2f33bde 100644
 --- a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
 +++ b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
-@@ -1,24 +1,23 @@
+@@ -1,24 +1,24 @@
 -// 009eb590 CConsole::ConsoleConsoleListContainingString
 +// 009eb590 CConsole::ConsoleConsoleListContainingString(console, params) -- write the name of every registered input that holds the first parameter to the user
 +// Name: ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
@@ -27,6 +27,7 @@ index 45f334a..3bfc731 100644
 -struct CConsole{unsigned char Prefix[0x40];Node*Header;void SendMessageToUser(const CCharString&);static void __fastcall ConsoleConsoleListContainingString(CConsole&,const std::vector<CGenericVar>&);};
 -void __fastcall CConsole::ConsoleConsoleListContainingString(CConsole&console,const std::vector<CGenericVar>&args){
 - Iterator it;it.P=console.Header->Left;for(;it.P!=console.Header;++it){bool found;{CCharString text(args.Start[0].ValString);CConsoleInputBase*input=it.P->Input;found=input->Name.GetAsLowerCase().Contains(text.GetAsLowerCase());}if(found)console.SendMessageToUser(it.P->Input->Name);}
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CCHARSTRING_CONTAINS
 +#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE

@@ -1,6 +1,6 @@
 // wrong objects for the tests of C_TREEBASE_1; FN(self, edx, ...) gets the decorated name of the row afterwards
 extern "C" void* __cdecl malloc(unsigned int); extern "C" void __cdecl free(void*);
-struct Node { unsigned char color; Node* parent; Node* left; Node* right; }; struct Tree { Node* header; unsigned long count; unsigned long compare; };
+void operator delete(void*); struct Node { unsigned char color; Node* parent; Node* left; Node* right; }; struct Tree { Node* header; unsigned long count; unsigned long compare; };
 #if K == 0
 #define ARGS Tree* t, void*, const void*
 #elif K == 1
@@ -39,6 +39,9 @@ extern "C" Tree* __fastcall FN(ARGS)
 #elif M == 10
     ((unsigned long*)t->header)[4] = 0;
 #endif
+#endif
+#if M == 12
+    ::operator delete(t);
 #endif
     return M == 11 ? 0 : t;
 }

@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/bc/stdvector_Mfillinsert_00bcdca0.cpp b/rebuild/src/compiled/00/bc/stdvector_Mfillinsert_00bcdca0.cpp
+index 7057c14..bfb1788 100644
+--- a/rebuild/src/compiled/00/bc/stdvector_Mfillinsert_00bcdca0.cpp
++++ b/rebuild/src/compiled/00/bc/stdvector_Mfillinsert_00bcdca0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_fill_insert(CArray<C3DVector>* position, unsigned int n, const CArray<C3DVector>& x) -- (vector<CArray<C3DVector> >) STLport insert of n copies of a weapon-trail point list: slide the tail inside the spare capacity and fill the hole from a copy of x, or grow through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXPAV?$CArray@VC3DVector@@@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@IAEXPAV?$CArray@VC3DVector@@@@IABV3@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BCDCA0, 308 bytes, thiscall `ret 0Ch`, no EH frame (STLport built without exceptions).
+ // Identity: the landed vector<CArray<C3DVector> >::resize 0x00BCDE70 (Ego_r.pdb ?resize@?$vector@V?$CArray@VC3DVector@@@@...;
+@@ -92,7 +92,6 @@ public:
+ protected:
+     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+                             bool __atend = false);                       // 0x00BCDB70
+-public:
+     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);
+ };
+ 

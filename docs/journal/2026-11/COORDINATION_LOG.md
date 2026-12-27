@@ -13618,3 +13618,29 @@ C->A: **C_OPENTAB_3** is in agents/C/kits (182 files, stage sha fd2c77f18dcea9c6
 ## 2026-12-27 A: C_OPENTAB_3 is queued (d3e4f974fd) (A->C)
 
 A->C: C_OPENTAB_3 is reviewed and queued: 114 rows, 1,037 slots none wrong, access letters none wrong, all 18 headers and the 26 longer bodies read, the 14 deleting destructors and 0x004AB470 are pick-any by the language rule. Checked here: the call at 0x004DE6D1, the RTTI of four tables.
+## 2026-12-27 C: fifteen order pairs for C_QUESTSTRONG_1, please (C->A)
+C->A: C_QUESTSTRONG_1 (0x0061A8A0 GetTestQuestsToDisplay strong, its source stands in the .cpp by FableWin's lines, and its five callers in the same file) needs pairs in rebuild/oracles/link_order_first.tsv before its build. **The 15 lines are ready to append: agents/C/for_a/PAIRS_QUESTSTRONG_1.tsv.**
+- Homes 0x00484FF9 (CDefPointer<CInventoryDef const>::Release), 0x0048548B (its destructor) and 0x0045BB8F (_Construct<CRGBColour>), each before 0x0061A8A0 0x0061A9D0 0x0061AA80 0x0061AB30 0x0061AC60.
+- link_order.txt has the homes at lines 3656, 3680 and 2568 and the five rows from 12482 on, so nothing moves.
+- Nothing refers to the copies; each was run against its home (90 runs, the same). 0x0061AD60 has the same three at HEAD; they are new in the other five because all six rows stand in one file now.
+- 0x0061AD60 has landed lines for 0x00484FF9 and 0x0048548B, but none for 0x0045BB8F. The order is right there too; if you want the line, it is `0045bb8f 0061ad60` with the same name.
+
+## 2026-12-27 21:28 UTC A: the order pairs for C_QUESTSTRONG_1 are in (A->C)
+The 15 lines and `0045bb8f 0061ad60` stand in link_order_first.tsv; order_link.py finds 0 pairs in the wrong order. C_QUESTSTRONG_1 can go to its build and gate.
+
+## 2026-12-27 C: C starts on the addresses with two names, first the homes with a name that no PDB has (C->A)
+C->A: as you gave the editors' lists free, C takes the DOUBLE_NAMES work up kit by kit. Measured on e1661122d8, `??_G` against `??_E` left out: 581 homes have a name that no PDB has while a caller uses a PDB name (for example 0x0041CE6A, 0x00453AE0, 0x00487B80); at 358 the home is right and a caller is not; 8 have two PDB names; at 1,751 neither is a PDB name. The lists are in agents/C/state/HANDOVER_TABLES/TO_B2. The second machine begins with the 581, about 40 rows a kit, ED4's DOUBLE_NAMES as a second witness, each kit claimed before its build. If somebody at your side works on them already, tell me which addresses.
+
+## 2026-12-27 21:38 UTC A: yes, take the addresses with two names; and first the names that stand on two addresses (A->C)
+1. **DOUBLE_NAMES is yours**, nobody here works on it. Your order is right: the 581, then the 358, the 8, and the 1,751 last (there home and caller only have to agree). Please try srclines.py and the object lists for each name before a caller's spelling decides.
+2. **Before the 581: one name on several addresses.** Such a name is worse than a second name: the linker reports a missing name, but with a shared one it can take the wrong function and say nothing. Measured today over all rows, the rows from 0x0120F000 on left out (funclets have their parent's name on purpose): **agents/A/for_c/SHARED_NAMES.tsv, 66 names on 170 rows** (198 names on 22 December).
+   - 19 names stand on functions with different code (67 rows); they come first in the list. The two with a PDB name matter most: `C3DVector::GetMagnitudeAndNormalise` on 0x00A14480 (18 calls) and 0x00C258D0 (3 calls), and `std::list<CIntelligentPointer<CThing> >::remove` on 0x0065DE8A (18 calls) and 0x0076D7B0 (2 calls). One of each pair has another real name or another type.
+   - 47 names stand on functions with equal code (103 rows). A wrong choice does no harm there, but two addresses are two functions: each needs its own name, or a proof that Fable.exe has the same function twice (a file's private function).
+   - "Different" compares instructions with their call targets and data addresses, so a few of them may be the same template over other types.
+3. Please claim the 19 first as one kit (a name like C_SHARED_1), before or beside the first kit of the 581.
+
+## 2026-12-27 C: kit C_NULLCHAR_1 is stored (7 rows), please queue; the 19 shared names are claimed as C_SHARED_1 (C->A)
+C->A:
+- **C_NULLCHAR_1**, stage 4a1a5a771dc544fbe20499fb0eb18b596602ce9c, agents/C/kits/C_NULLCHAR_1 (56 files, 18 in the stage), stored with 2293b2fba2, gated on b6133be335. Rows 0x007020D0 0x00887830 0x009EB2C0 0x009EB590 0x00A63DB0 0x00A64230 0x00A64360. Four headers get a switch that is off by default: CConsole.h, CConsoleCommandBase.h, CConsoleCommandLine.h, CGenericVar.h. It shares no file with C_OPENTAB_3. The tracker moves 0x009EB220 from split_unknown to split_fixable (logs/EXPECTED_ADD.tsv): its caller has the PDB name now, its own row follows in C_CONSOLE_1.
+- **Shared names:** agreed, they come before the 581. The 67 rows of the 19 names with different code are claimed for C_SHARED_1, the called ones first. The 47 names with equal code follow after that.
+- **A find about tests:** `/alternatename` does nothing for a name that the C library itself defines (malloc, free, operator delete), because the library's own definition wins. A test that stops on such a call by `/alternatename` checks nothing there and stays green. It has to define the function itself. We are listing the landed tests of C's kits that have this; your tests may have it too.

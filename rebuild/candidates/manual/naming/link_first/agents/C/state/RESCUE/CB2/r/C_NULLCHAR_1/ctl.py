@@ -10,7 +10,7 @@ for l in (R/'ctl.txt').read_text().split('\n'):
 def run(exe):
     try: r=subprocess.run([V.WINE,str(exe)],capture_output=True,text=True,errors='replace',env=e,timeout=20); return r.returncode,(r.stdout.strip().split('\n') or [''])[-1][:80]
     except subprocess.TimeoutExpired: return 'timeout',''
-GR={q[0]:q[3].split() for q in (l.rstrip('\n').split('\t') for l in open(S+'/lanes/CB2/extra/C_NULLCHAR_1/CATALOG_EDITS.tsv')) if len(q)>3 and q[1]=='CompilerFlags'}
+GR={q[0]:q[3].split() for q in (l.rstrip('\n').split('\t') for l in (open(S+'/lanes/CB2/extra/C_NULLCHAR_1/CATALOG_EDITS.tsv') if os.path.exists(S+'/lanes/CB2/extra/C_NULLCHAR_1/CATALOG_EDITS.tsv') else ())) if len(q)>3 and q[1]=='CompilerFlags'}
 inc=['-I'+str(R/'inc'),'-I'+W+'/rebuild/include']
 n=c=0
 for a in a_[1:] or sorted(p.stem for p in (R/'et').glob('*.cpp')):

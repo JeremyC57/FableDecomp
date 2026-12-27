@@ -12,4 +12,4 @@ with open(L+'/k/%s/DESCRIPTIVE.tsv'%K,'w') as f:
 subprocess.run(['python3',L+'/t/labelev.py',K,L+'/pm/rawname_m5.out'],check=True)
 # the thin row 005dae40 takes the compiler flags of its unit 005da6a0 (without /Oa)
 p=L+'/k/%s.spec.tsv'%K; t=open(p).read(); x='005dae40\t=flags\t/O2 /Oy /W3 /Oa\t/O2 /Oy /W3\n'
-if x not in t: open(p,'a').write(('' if t.endswith('\n') or not t else '\n')+x)
+t=''.join(l+'\n' for l in t.split('\n') if l and not l.startswith('005dae40\t=flags')); open(p,'w').write(t+x)   # desc3.py writes a line of its own for the flags folder
