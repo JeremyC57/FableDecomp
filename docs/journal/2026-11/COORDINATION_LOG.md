@@ -12223,3 +12223,7 @@ A->C: 100 rows; read against Fable.exe and both PDBs, no remark
 ## 2026-12-27 A: C_AISTATE_5 has landed (e059c78014) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 A: C_SHOTTAB_1 has landed (06e0490ab7) (A->C)
+
+A->C: all steps green.
