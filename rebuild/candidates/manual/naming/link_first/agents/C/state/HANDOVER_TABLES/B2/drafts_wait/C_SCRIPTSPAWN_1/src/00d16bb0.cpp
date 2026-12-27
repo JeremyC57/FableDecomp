@@ -1,7 +1,5 @@
 // NScript::CQ_BountyHuntScript::CBH_Hostage2::Init() -- bounty-hunt hostage 2 setup: disable opinion reaction 34, mark the thing scared and a villager-hostage opinion source, then spawn the parent's WatchForHostage2Killed watcher on it
-// Revisit: inline-depth -- `#pragma inline_depth(0)` stands only around the constructor of CSpawnedFunc1: Fable.exe calls the copy 0x004ABE90 and the destructor
-//   0x004AA840 of CScriptThing inside the constructor it expands here, and expands the copy at the call. The natural form (no pragma) and the row flags /d2inlS1..40 and
-//   /d2inlT14..200 do not give the function (2026-12-27); same form as the landed 0x00F083A0 (docs/pipeline/INLINE_DEPTH_REVISIT.md).
+// Inline-budget: #pragma inline_depth(0) around the constructor of CSpawnedFunc1 only -- Fable.exe calls the copy 0x004ABE90 and the destructor 0x004AA840 of CScriptThing inside that constructor, which it expands here, and expands the same copy at the call; the natural form and the row flags (/d2inlS1-40 and /d2inlT14-200, every value tried on 0x00D16BB0) do not give the function. Revisit: inline-depth (docs/pipeline/INLINE_DEPTH_REVISIT.md)
 // Leaf: ?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D16BB0, length 336 bytes (plain `ret`; vtable slot 2 = Init of the entity
 //          script contract). Same TU family and model as the landed CAT_Phase3Archer::Init @ 0x00D169E0.

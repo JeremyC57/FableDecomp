@@ -6,6 +6,7 @@
 //   three PDBs mark the constructor as made by the compiler, so it has no text here. In FableWin.pdb it stands in register_defs.obj directly behind its first user,
 //   std::_Uninit_def_fill_n<CFeatDef>. Was ??0CVtable_012fb778 with a base called CPSCBase. Called at 0x00F34436 and 0x00F349BB.
 // Shape: FeatName +0x28, Verb +0x2C, ItemReward +0x40, GF_FromRegion +0x54, GF_ToRegion +0x58 and CO_ItemName +0x60; the other members stay as they are.
+// Pick-any: ??0CSubDefClassBase@@QAE@XZ (home 0x0044C0C0) is emitted here but not referenced; the copy is the one the landed 0x00F336F0 emits (PK_DEBT).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

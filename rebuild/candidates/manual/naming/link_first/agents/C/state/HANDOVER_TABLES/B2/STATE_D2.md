@@ -2,7 +2,7 @@
 - C_BANKFILE_1: LANDED (4f868dd7c4 has it).
 - C_ANIMPHYS_1: 31 rows, build runs (ap/line.sh, base in ap/base.txt); then finkit.sh, calltgt.sh, stagecheck.sh.
 - C_INPUTCON_1: 17 rows, 5 headers, agreed; build after C_ANIMPHYS_1 (BASEREF=... ic/line.sh). Inputs made by ic/fill.sh; HOME_CHANGE.tsv written by hand.
-- C_LEVELWAD_1: BUILT at 7dc88a4607, pre-check PASS, 3 rows, stage sha 7825bce724; README filled, one sentence corrected by hand in the kit's README (step 4c); waits for the full gate.
+- C_LEVELWAD_1: BUILT at 7dc88a4607, pre-check PASS, 3 rows, stage sha 7825bce724; accepted by C, full gate runs. The README's sentence on step 4c was corrected by the coordinator: 0x004046B0 has the right name in its Leaf line and in reloc_bindings.tsv, step 4c reads the older ~list from naming/status/NAMES.tsv. Do not fill the README again.
 - Next: C_FILEFONT_1 (ff/: 00a5b590, 00ab7a70 with 00ab9990 equal; do not edit 00a5b710), C_GRAPHBANK_1 (gb/: textures belong into one file, lib_texture_manager_2.obj), the search research/LESS_THAN_HOME.tsv in between (only when no kit waits), C_NAVSOUND_1. tools/headfault.py shows a cured fault with HEAD's object.
 - Before each build: tools/thinof.sh COMMIT rows.txt (landed rows that include a source of the kit). They belong in the kit when their object changes; the builder does not say so for all of them.
 - sd6b.py reads only rows with a text in in/KIT/src: put unchanged thin rows there for the check, take them out again before the build.

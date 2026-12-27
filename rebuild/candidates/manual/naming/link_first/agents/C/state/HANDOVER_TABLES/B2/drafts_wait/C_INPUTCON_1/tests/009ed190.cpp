@@ -1,6 +1,6 @@
 // Behaviour test for 0x009ED190: CConsole::Initialise(char, EInputKey, const CFontBank*) -- store the toggle key and font, empty the registered-input map, register the console's own commands and the ConsoleAlpha variable, clear the history and greet the user
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
-// the expected values were read from the code of Fable.exe..
+// the expected values were read from the code of Fable.exe.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

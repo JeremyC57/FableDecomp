@@ -1,7 +1,5 @@
 // NScript::CQ_AmbushTradersScript::CAT_ConvoyMember::Init() -- a trader convoy member: a non-trader becomes an enemy of the hero and of every living bandit in the parent's AllBandits (stopping if the script is done); a trader (CREATURE_TRADER_01) gets a green mini-map marker; then register the parent's WatchForEnemyDeath callback
-// Revisit: inline-depth -- `#pragma inline_depth(0)` stands only around the constructor of CSpawnedFunc1: Fable.exe calls the copy 0x004ABE90 and the destructor
-//   0x004AA840 of CScriptThing inside the constructor it expands here, and expands the copy at the call. The natural form (no pragma) and the row flags /d2inlS1..40 and
-//   /d2inlT14..200 do not give the function (2026-12-27); same form as the landed 0x00F083A0 (docs/pipeline/INLINE_DEPTH_REVISIT.md).
+// Inline-budget: #pragma inline_depth(0) around the constructor of CSpawnedFunc1 only -- Fable.exe calls the copy 0x004ABE90 and the destructor 0x004AA840 of CScriptThing inside that constructor, which it expands here, and expands the same copy at the call; the natural form and the row flags (/d2inlS1-40 and /d2inlT14-200, every value tried on 0x00D16BB0) do not give the function. Revisit: inline-depth (docs/pipeline/INLINE_DEPTH_REVISIT.md)
 // Leaf: ?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F08C30, length 592 bytes.
 // Callees: CScriptThing::GetDefName slot 2 (+8, 0x004AA8D0), CCharString::operator!=(const char*) @ 0x0099E960,

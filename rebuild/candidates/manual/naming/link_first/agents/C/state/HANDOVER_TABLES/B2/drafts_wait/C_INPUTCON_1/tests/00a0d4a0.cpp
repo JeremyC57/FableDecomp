@@ -1,6 +1,6 @@
 // Behaviour test for 0x00A0D4A0: CInputProcessManager::CInputProcessManager() -- an empty list of input processes, ten queued inputs and none of them in use
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
-// the expected values were read from the code of Fable.exe..
+// the expected values were read from the code of Fable.exe.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,11 +53,11 @@ static void Test()
         for (int e = 0; e < 4; ++e) { char* event = input + 8 + e * 0x28; for (int i = 0; i < 0x28; ++i) CHECK((unsigned char)event[i] == (i == 4 ? 0xFF : i == 0x26 ? 0 : 0xAB)); }   // each event: player -1, not valid
     }
     void** table = *(void***)memory;
-    ((CInputProcessManager*)memory)->CInputProcessManager::~CInputProcessManager(); EXPECT("CInputProcessManager::RemoveAllInputProcesses0 CBaseClassNonCopyable::~CBaseClassNonCopyable0 ");   // 0x00A0D810
     for (unsigned int flag = 0; flag < 2; ++flag) {                               // 0x00A0D950
         *(void***)memory = table; CHECK((((Any*)memory)->*SlotOf(table, 0))(flag) == memory);
         if (flag) EXPECT("CInputProcessManager::RemoveAllInputProcesses0 CBaseClassNonCopyable::~CBaseClassNonCopyable0 delete "); else EXPECT("CInputProcessManager::RemoveAllInputProcesses0 CBaseClassNonCopyable::~CBaseClassNonCopyable0 ");
     }
+    *(void***)memory = table; ((CInputProcessManager*)memory)->CInputProcessManager::~CInputProcessManager(); EXPECT("CInputProcessManager::RemoveAllInputProcesses0 CBaseClassNonCopyable::~CBaseClassNonCopyable0 ");   // 0x00A0D810
 }
 
 int main()

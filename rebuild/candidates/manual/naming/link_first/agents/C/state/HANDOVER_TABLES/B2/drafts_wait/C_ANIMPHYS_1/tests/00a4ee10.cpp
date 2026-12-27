@@ -75,6 +75,8 @@ static void CheckTable(void* object, const Slot* slots)
 }
 static void Note(const char* s) { if (!g_quiet) strcat(g_log, s); }
 static void* g_pool;
+struct Pool { void* Gone(unsigned int flag) { sprintf(g_log + strlen(g_log), "PoolGone:%u ", flag); return this; } };
+static void* (Pool::*g_poolGone)(unsigned int) = &Pool::Gone;
 // Stand-ins.
 C3DAnimationStats::C3DAnimationStats() { Note("NewStats "); }
 CBaseClass::CBaseClass() { }
@@ -119,6 +121,8 @@ static void Test()
     char* memory = Memory(0xAB); int i; new (memory) C3DAnimation2;
     EXPECT("NewStats Pool "); CHECK(At<void*>(memory, 0x30) == g_pool); long* info = At<long*>(memory, 0x34); CHECK(info && info[0] == 1 && (void*)info[2] == g_pool);
     CHECK(At<long>(memory, 0x38) == 0 && At<long>(memory, 0x3c) == -1 && At<long>(memory, 8) == 0 && At<float>(memory, 0x50) == 0);
+    static void* poolTable[1] = { *(void**)&g_poolGone }; void* pool[1] = { poolTable }; ((void (__fastcall*)(void*))info[1])(pool); EXPECT("PoolGone:1 ");   // the last owner ends the pool with its slot 0
+    ((void (__fastcall*)(void*))info[1])(0); EXPECT("");
     for (i = 0x40; i < 0x74; i += 4) CHECK(At<long>(memory, i) == 0); CHECK(!At<bool>(memory, 0x74));
     void** head = At<void**>(memory, 0x78); CHECK(head && head[0] == head && head[1] == head); CHECK(At<unsigned long>(memory, 0x7c) == 0xABABABAB);
     CheckTable(memory, g_stats); CheckTable(memory + 0x2c, g_resource);

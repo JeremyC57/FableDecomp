@@ -1,6 +1,6 @@
 // Behaviour test for 0x00A0D3D0: CAInputProcess::~CAInputProcess() -- leave the input-process manager (the inlined RemoveFromInterface: Cleanup, RemoveInputProcess, clear the pointer), then ~CBaseClassNonCopyable
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
-// the expected values were read from the code of Fable.exe..
+// the expected values were read from the code of Fable.exe.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -95,18 +95,19 @@ static void Test()
 {
     char* memory = Memory(0xAB); Probe* probe = new (memory) Probe; EXPECT("CBaseClassNonCopyable::CBaseClassNonCopyable0 ");      // 0x00A0D290
     CHECK(At<int>(memory, 4) == 0 && At<int>(memory, 8) == 0 && At<int>(memory, 0xC) == 0 && At<int>(memory, 0x10) == 0);
-    void** table = probe->Look::Table; *(void***)memory = table; CheckTable(memory, g_slots);
-    for (int run = 0; run < 6; ++run) {                                          // the destructor 0x00A0D3D0, then the deleting destructor 0x00A0D410; with and without a manager
+    void** table = probe->Look::Table; *(void***)memory = table;
+    for (int run = 0; run < 6; ++run) {                                          // the deleting destructor 0x00A0D410 (runs 2 and 3 free the memory), then the destructor 0x00A0D3D0; with and without a manager
         *(void***)memory = table; At<void*>(memory, 4) = run & 1 ? g_blob : 0; g_removed = 0;
-        if (run < 2) ((CAInputProcess*)memory)->CAInputProcess::~CAInputProcess(); else CHECK((((Any*)memory)->*SlotOf(table, 0))(run >= 4) == memory);
-        if (run & 1) { CHECK(g_removed == memory); if (run >= 4) EXPECT("CAInputProcess::Cleanup0 Remove CBaseClassNonCopyable::~CBaseClassNonCopyable0 delete "); else EXPECT("CAInputProcess::Cleanup0 Remove CBaseClassNonCopyable::~CBaseClassNonCopyable0 "); }
-        else { CHECK(g_removed == 0); if (run >= 4) EXPECT("CBaseClassNonCopyable::~CBaseClassNonCopyable0 delete "); else EXPECT("CBaseClassNonCopyable::~CBaseClassNonCopyable0 "); }
+        if (run >= 4) ((CAInputProcess*)memory)->CAInputProcess::~CAInputProcess(); else CHECK((((Any*)memory)->*SlotOf(table, 0))(run >= 2) == memory);
+        if (run & 1) { CHECK(g_removed == memory); if (run == 2 || run == 3) EXPECT("CAInputProcess::Cleanup0 Remove CBaseClassNonCopyable::~CBaseClassNonCopyable0 delete "); else EXPECT("CAInputProcess::Cleanup0 Remove CBaseClassNonCopyable::~CBaseClassNonCopyable0 "); }
+        else { CHECK(g_removed == 0); if (run == 2 || run == 3) EXPECT("CBaseClassNonCopyable::~CBaseClassNonCopyable0 delete "); else EXPECT("CBaseClassNonCopyable::~CBaseClassNonCopyable0 "); }
         CHECK(At<int>(memory, 4) == 0);
     }
     for (int run = 0; run < 2; ++run) {                                          // 0x00A0D2D0
         *(void***)memory = table; At<void*>(memory, 4) = run ? g_blob : 0; ((CAInputProcess*)memory)->RemoveFromInterface(); CHECK(At<int>(memory, 4) == 0 && *(void***)memory == table);
         if (run) EXPECT("CAInputProcess::Cleanup0 Remove "); else EXPECT("");
     }
+    *(void***)memory = table; CheckTable(memory, g_slots);
 }
 
 int main()

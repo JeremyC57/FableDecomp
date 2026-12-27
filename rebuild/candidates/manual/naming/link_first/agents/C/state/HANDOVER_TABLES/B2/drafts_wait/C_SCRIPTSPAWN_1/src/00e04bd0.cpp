@@ -1,7 +1,5 @@
 // NScript::CQ_TraderEscortScript::CDarkwoodTrader::Init() -- the Darkwood escort trader's entity-script Init: reset the brain/AI states (brain state 1 when Me's data string is "INFECTED"), the infection count, the incubation and comment timers (banter 60) and the three flags; put a green orb on the mini map, make Me persistent and not following the hero through teleporters, pick the INFECTED_TRADER / SCARED_TRADER / FRIENDLY_TRADER narrator from the data string, and spawn the parent's WatchForPickpocketing thread on Me
-// Revisit: inline-depth -- `#pragma inline_depth(0)` stands only around the constructor of CSpawnedFunc1: Fable.exe calls the copy 0x004ABE90 and the destructor
-//   0x004AA840 of CScriptThing inside the constructor it expands here, and expands the copy at the call. The natural form (no pragma) and the row flags /d2inlS1..40 and
-//   /d2inlT14..200 do not give the function (2026-12-27); same form as the landed 0x00F083A0 (docs/pipeline/INLINE_DEPTH_REVISIT.md).
+// Inline-budget: #pragma inline_depth(0) around the constructor of CSpawnedFunc1 only -- Fable.exe calls the copy 0x004ABE90 and the destructor 0x004AA840 of CScriptThing inside that constructor, which it expands here, and expands the same copy at the call; the natural form and the row flags (/d2inlS1-40 and /d2inlT14-200, every value tried on 0x00D16BB0) do not give the function. Revisit: inline-depth (docs/pipeline/INLINE_DEPTH_REVISIT.md)
 // Leaf: ?Init@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E04BD0, 826 bytes, plain `ret`; slot 2 (Init) of the entity-script vtable
 //   0x012DF424 that the landed CDarkwoodTrader ctor 0x00E01670 stores (slot 1 Main 0x00E07640, slot 4 the landed

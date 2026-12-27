@@ -1,7 +1,5 @@
 // NScript::CQ_BountyHuntScript::CBH_GangLeader::Init() -- reset the gang leader's hit count, stage flags and health marks, then register the parent bounty-hunt script's WatchForLeaderKilled and WatchForDecapitation callbacks
-// Revisit: inline-depth -- `#pragma inline_depth(0)` stands only around the constructor of CSpawnedFunc1: Fable.exe calls the copy 0x004ABE90 and the destructor
-//   0x004AA840 of CScriptThing inside the constructor it expands here, and expands the copy at the call. The natural form (no pragma) and the row flags /d2inlS1..40 and
-//   /d2inlT14..200 do not give the function (2026-12-27); same form as the landed 0x00F083A0 (docs/pipeline/INLINE_DEPTH_REVISIT.md).
+// Inline-budget: #pragma inline_depth(0) around the constructor of CSpawnedFunc1 only -- Fable.exe calls the copy 0x004ABE90 and the destructor 0x004AA840 of CScriptThing inside that constructor, which it expands here, and expands the same copy at the call; the natural form and the row flags (/d2inlS1-40 and /d2inlT14-200, every value tried on 0x00D16BB0) do not give the function. Revisit: inline-depth (docs/pipeline/INLINE_DEPTH_REVISIT.md)
 // Leaf: ?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D16DC0, length 519 bytes (vtable 0x012CA5CC).
 // Callees: operator new @ 0x00BFEA1A (0x48), CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0,

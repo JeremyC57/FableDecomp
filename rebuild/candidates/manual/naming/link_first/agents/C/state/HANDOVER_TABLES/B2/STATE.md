@@ -64,14 +64,17 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 |---|---|---|
 | (research) | D1 | all 111 script tables measured, causes and plan of six kits in `research/PLAN.md` |
 | C_SCRIPTBIND_1 | D1 | LANDED 4f218bf912 (gates at 215e173393) |
-| C_SCRIPTCTOR_1 | D1 | KIT_C_SCRIPTCTOR_1_GATES_PASS at c72fa86061, sha 86af602a96, in `kits/C_SCRIPTCTOR_1`; C stores it, A lands it |
+| C_SCRIPTCTOR_1 | D1 | LANDED 61ec294f53 |
 | C_BANKFILE_1 | D2 | LANDED e7b5839dd6 |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
-| C_LEVELWAD_1 | D2 | KIT_C_LEVELWAD_1_GATES_PASS at c9f0c6e50e, sha 7825bce724, in `kits/C_LEVELWAD_1`; C stores it, A lands it |
-| C_ANIMPHYS_1 | D2 | 31 rows, 3 headers; being built |
-| C_INPUTCON_1 | D2 | 17 rows, 5 headers; build next |
-| C_GRAPHBANK_1 C_FILEFONT_1 C_NAVSOUND_1 | D2 | planned |
-| C_SCRIPTSPAWN_1 | D1 | 10 rows, 2 headers; flag search on one row, then build |
+| C_LEVELWAD_1 | D2 | LANDED b45427705c |
+| C_ANIMPHYS_1 | D2 | 31 rows; second build runs |
+| C_INPUTCON_1 | D2 | 17 rows; build after those |
+| C_FILEFONT_1 | D2 | 21 rows drafted, tests to write |
+| C_GRAPHBANK_1 C_NAVSOUND_1 | D2 | planned |
+| C_SCRIPTPRED_1 | D1 | 14 rows, agreed; waits for seven link order pairs of A |
+| (slot 0 research) | D1 | handle class first, one proven row to C; kits 5 and 6 wait for it |
+| C_SCRIPTSPAWN_1 | D1 | 10 rows; third build queued |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.

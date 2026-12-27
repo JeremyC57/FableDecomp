@@ -1,6 +1,6 @@
 // Behaviour test for 0x00A673B0: CMouse::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CMouse, then operator
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
-// the expected values were read from the code of Fable.exe..
+// the expected values were read from the code of Fable.exe.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

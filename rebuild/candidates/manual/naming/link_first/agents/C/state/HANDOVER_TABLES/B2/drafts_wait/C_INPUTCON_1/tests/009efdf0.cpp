@@ -1,6 +1,6 @@
 // Behaviour test for 0x009EFDF0: std::vector<CGenericVar>::push_back(const CGenericVar&) -- appends a copy of a generic variable
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
-// the expected values were read from the code of Fable.exe..
+// the expected values were read from the code of Fable.exe.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

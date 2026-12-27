@@ -1,7 +1,5 @@
 // NScript::CQ_AmbushTradersScript::CAT_Sentry::Init() -- the ambush-traders sentry: wander about where it stands (minimum 0, maximum the def's AmbushTradersSentryWanderDistance) in scripting state group 4, make it and the hero enemies of each other, then each living bandit of the parent's AllBandits (stopping if the thread is done), spawn the parent's WatchForHeroAttackOnSentry and WatchForEnemyDeath threads on it, and clear SentrySeenSpy
-// Revisit: inline-depth -- `#pragma inline_depth(0)` stands only around the constructor of CSpawnedFunc1: Fable.exe calls the copy 0x004ABE90 and the destructor
-//   0x004AA840 of CScriptThing inside the constructor it expands here, and expands the copy at the call. The natural form (no pragma) and the row flags /d2inlS1..40 and
-//   /d2inlT14..200 do not give the function (2026-12-27); same form as the landed 0x00F083A0 (docs/pipeline/INLINE_DEPTH_REVISIT.md).
+// Inline-budget: #pragma inline_depth(0) around the constructor of CSpawnedFunc1 only -- Fable.exe calls the copy 0x004ABE90 and the destructor 0x004AA840 of CScriptThing inside that constructor, which it expands here, and expands the same copy at the call; the natural form and the row flags (/d2inlS1-40 and /d2inlT14-200, every value tried on 0x00D16BB0) do not give the function. Revisit: inline-depth (docs/pipeline/INLINE_DEPTH_REVISIT.md)
 // Leaf: ?Init@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00F08E90, 961 bytes, plain `ret`; entity-script vtable 0x012F7E30 slot 2 (Init), stored
 //   by the landed CAT_Sentry::Alloc 0x00F04510 (Main 0x00F045E0 is slot 1); PDB

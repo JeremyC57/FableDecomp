@@ -119,13 +119,14 @@ static void Test()
     char* memory = Memory(0xAB); g_strings = 0; new (memory) C3DMeshFileEngineMaterialChunk; int i;      // 0x00AC56F0
     EXPECT("Chunk(EMTL) "); CHECK(g_strings == 1 && At<void*>(memory, 0x30) == 0);
     for (i = 0x2c; i < 0x54; i += 4) CHECK(At<unsigned long>(memory, i) == 0);
-    CheckTable(memory, g_table0); void** table = *(void***)memory;
+    void** table = *(void***)memory;
     for (unsigned long owners = 0; owners < 3; ++owners) {                         // 0x00AC6290: no map names, the last owner, one of two
         memory = Memory(0); *(void***)memory = table; Pointee* names = owners ? Owned(owners) : 0; At<void*>(memory, 0x34) = names;
         CHECK((((Any*)memory)->*SlotOf(table, 0))(owners == 1) == memory);
         if (owners == 1) EXPECT("Gone Text SuperEnd delete "); else EXPECT("Text SuperEnd ");
         if (names) CHECK(names->owners == owners - 1); CHECK(At<void*>(memory, 0x34) == 0);
     }
+    *(void***)memory = table; CheckTable(memory, g_table0);
 }
 
 int main()

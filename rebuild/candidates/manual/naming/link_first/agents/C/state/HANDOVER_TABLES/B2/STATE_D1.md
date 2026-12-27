@@ -33,6 +33,12 @@ C_CTCTAB_4 IS BUILT at 708b09973c, stage sha d50fe358f88e908a845e96dc2c81b73f410
 C_CTCPHYS_1 IS BUILT at 1e7dee9a42, stage sha ec1a76595712f12d27685dd0198595ed8ec9d48e; pre-check PASS, not gated, nothing committed. Logs C_CTCPHYS_1.*, d1/finkitp.out, d1/postp.out.
 C_CTCTAB_4 passed its gate; C_CTCPHYS_1 is with C: do not touch. Next: kit C_SCRIPTSLOTS_1 (SCRIPT order 1, 31 tables), folder script1/
 
+## 2026-12-27 11:51 UTC (D1)
+- Kit 3 C_SCRIPTSPAWN_1: C agreed, MAY line of 00f344c0 on the list. Flag search on 00d16bb0 with every value (spawn3/allflags.out): none. Heads have one `Inline-budget` line. Checks repeated (spawn3/k). First build at e70c8c8fd9 stopped: chain_hdr.sh did not hand PK_DEBT.tsv to the builder; fixed in tools/chain_hdr.sh (--pk-debt, --harmless in/KIT/harm). Second build: `spawn3/build.sh`, output spawn3/build.out, C_SCRIPTSPAWN_1.chain.log. After it: calltgt on built objects, uc_count, finkit.sh KIT spawn3/README_draft.md (placeholder @CHECKS@ to fill first), sha to B2.
+- Kit 4 C_SCRIPTPRED_1 (14 rows) drafted: in/C_SCRIPTPRED_1, pred4/ (src, mt = tests, mktests.py, mut_all.out = control of the tests, harm4.py = DIFFCOPY files, mkreadme.py, checks.sh -> pred4/k). Needs before the build: MAY line for 00ef5c00, claims, seven link order pairs 00ef7ab0:ROW entered at HEAD, B2's word. Left out: 00da4e30 00e386e0 (pred4/left) 00ef6f40 00ef6fe0 00ef7060 (pred4/v).
+- Kit 2 accepted by C, in its gate. Later small kit: 00d907b0, 00d90b30 (nested Main names with private access, CScriptThing table).
+- Next: kits 5, 6.
+
 ## Inputs, in/C_CTCTAB_4 (old state with 49 rows: d1/bak/in_49rows)
 - 61 rows, 19 headers (11 changed, 8 new), 25 tests (d1/mktests.py, d1/mktests_n2.py). New rows: 004c7000 004c7820 004c8cf0 004cb750 004cb780 005d8c90 005d8d50 005d9f50 0071b800 0071ee30 0079dc90 007eddf0. All claimed for C.
 - HAND.tsv, HOME_CHANGE.tsv (004c6fb0, 0071b800, 004cb750, 005d8c90; all on the MAY list), VT_GONE.tsv (2), DESCRIPTIVE.tsv (3 deletes), CATALOG_EDITS, ORACLE_EDITS, EDITS (empty, for the README tool), OPEN_CALLERS.tsv (007275c0), LABELS, MANIFEST_RELABEL.
