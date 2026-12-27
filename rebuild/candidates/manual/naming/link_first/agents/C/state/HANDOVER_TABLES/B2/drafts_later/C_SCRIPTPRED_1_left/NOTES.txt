@@ -1,0 +1,5 @@
+0x00D71B30 NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::Main, left out of C_SCRIPTPRED_1 (2026-12-27)
+Finished on the shared classes: own function equal (1,453 bytes); tables of CIsThingAlive (0x012C32F0) and CPredicateBase (0x012C2FF4) right; slot 1 of the thing is GetName (0x004AA8B0), HEAD's text called it GetDataString; the test runs the row's own function, 49 of 49 turned jumps noticed.
+Open: slot 0 of the CScriptThing table (0x01238C8C). The object writes ??_GCScriptThing with 30 bytes (calls ~CScriptThing), home 0x004AB170 has it expanded. The other 78 slots have the right names. The gate takes a table that stays wrong only word for word as at HEAD, so the row waits.
+Tried: inline ~CScriptThing in the row (own function 1,469 bytes, ??_GCIsThingAlive wrong).
+Needs with it: unused copy of ~CIsThingAlive (home 0x00E241B0, 25 bytes, harmless entry as in C_SCRIPTPRED_1); no link order pair.
