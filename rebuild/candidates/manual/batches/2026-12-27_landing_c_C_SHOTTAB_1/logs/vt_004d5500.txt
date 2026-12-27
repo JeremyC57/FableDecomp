@@ -1,0 +1,3 @@
+004d5500.obj ??_7CTCShotDefinitionTearInGround@NThingShot@@6B@ retail 0123cf9c slots 44 OK notes 0
+  0 OK 004d8e34 ??_ECTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

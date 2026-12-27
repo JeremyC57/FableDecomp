@@ -1,0 +1,7 @@
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPBestCollisionThing@CTCShotDefinitionBase@NThingShot@@QBEPAVCThing@@XZ
+?GetPTargetThing@CTCShotDefinitionBase@NThingShot@@QBEPBVCThing@@XZ
+?GetTypeFlags@CThing@@QBEKXZ
+?SetBestCollisionType@CTCShotDefinitionBase@NThingShot@@QAEXW4ECollideType@@@Z

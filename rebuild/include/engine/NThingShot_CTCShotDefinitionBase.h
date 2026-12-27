@@ -9,6 +9,21 @@
 // Name set (Ego_r.pdb, donor order CanBeHitByMeleeStrike / GetInitialVelocity / GetPWeapon = retail 0x007BEFA0 / 0x007BEFB0 /
 //   0x007BEFF0): ?GetPWeapon@CTCShotDefinitionBase@NThingShot@@QBEPAVCThing@@XZ.
 // Includers define FABLE_RETAIL_CTCBASE, FABLE_RETAIL_CTHING and FABLE_RETAIL_CINTELLIGENTPOINTER first.
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+// Opt-in (kit C_SHOTTAB_1): the shot definitions as whole classes, with every virtual function of their class tables (44 slots), the constructors and the members.
+// Order, access and signatures: the class records of Ego_r.pdb and FableWin.pdb. The derived classes stand in the other NThingShot_CTCShotDefinition*.h.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+#define FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONBASE_VSLOTS3
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CThing.h"   // the inline getters below cast to CThing
+#endif
 #include "engine/CTCBase.h"
 #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
 #include "engine/CThingShotDef.h"
@@ -40,12 +55,12 @@ class CMeleeCombatAbilityDef;
 #endif
 namespace NThingShot {
 class CTCShotDefinitionBase : public CTCBase {
-#ifdef FABLE_RETAIL_SHOT_BASE_CTOR_PASS33
+#if defined(FABLE_RETAIL_SHOT_BASE_CTOR_PASS33) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
 public:
     virtual void OnRemove();
     virtual ETCInterfaceType GetInterfaceType() const;
 #endif
-#ifdef FABLE_RETAIL_MULTISHOT_LIFETIMES_PASS23
+#if defined(FABLE_RETAIL_MULTISHOT_LIFETIMES_PASS23) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
 // Both complete original PDB type records; real lifetimes for self-contained fixtures.
 public: CTCShotDefinitionBase(CThing&); virtual ~CTCShotDefinitionBase();
 #endif
@@ -86,18 +101,24 @@ public:
 public:
     bool CanBeHitByMeleeStrike() const;                                 // 0x007BEFA0
 #endif
-#ifdef FABLE_RETAIL_PREDICTIVE_SUBSHOT_PASS26
+#if defined(FABLE_RETAIL_PREDICTIVE_SUBSHOT_PASS26) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     CThing* GetPShooter() const { return PShooter.Get(); }
 #endif
-#ifdef FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26
+#if defined(FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // Original donor call graph0270d6c7/027096fc; access through named const pointer getter.
     const CThing* GetPTargetThing()const{return PTargetThing.Get();}
+#endif
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+    void SetMultiArrowShotType(bool multi_arrow) { MultiArrowShotType = multi_arrow; }   // both PDBs; expanded in 0x007BBC65
+    bool IsToDie() const;                                               // 0x007BED10
+    CThing* GetPBestCollisionThing() const { return PBestCollisionThing.Get(); }                        // both PDBs; expanded in 0x007BDAC7
+    void SetBestCollisionType(ECollideType type) { BestCollisionType = type; }                          // both PDBs; expanded in 0x007BDAC7
 #endif
 #ifdef FABLE_RETAIL_SHOT_ONHIT_PASS29
     bool IsMultiArrowShotType() const { return MultiArrowShotType; }
 #endif
     CThing* GetPWeapon() const;                                         // 0x007BEFF0
-#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_UPDATE
+#if defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_UPDATE) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // NF66 opt-in (row 0x006666A0 CThingCreatureBase::WorldUpdate): Ego_r.pdb ?Update@CTCShotDefinitionBase@NThingShot@@QAEXXZ (public,
     // out of line at 0x007C21A0). Declaration only: no layout change.
     void Update();                                                      // 0x007C21A0
@@ -144,6 +165,10 @@ protected:
  virtual void UpdateCollision(bool&);virtual void UpdateEffects();virtual void UpdateCreatureAwarenessOfMe();virtual void OnSubShotTrigger();virtual void OnPassingTarget();
  virtual bool IsNegatedHit()const;virtual bool IsCreateParticleEffectOnHit()const;
  void OnCollisionProper(bool& killed_me);
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+ bool HasPassedTarget() const;   // 0x007BF3D0
+ float GetInitialVelocity() const;   // 0x007BEFB0
+#endif
 #else
 protected:
     virtual void UpdateFacingDirection(); // slot32
@@ -151,7 +176,7 @@ protected:
 #endif
     C3DVector GetShootAtPos() const; // 007bedd0, Ego_r protected const IBE
 #endif
-#if defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SHOTACCESSORS) && defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT)
+#if (defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SHOTACCESSORS) && defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT)) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // Retail opt-in (chunk Q20, rows 0x007BCF7F MultiArrow / 0x007BD845 DrainLife InitMovement): the protected inline accessors
     // Ego_r.pdb / FableWin.pdb ?GetShotAccuracyPercentage@CTCShotDefinitionBase@NThingShot@@IBEJXZ (the float AccuracyPercentage +0x40
     // truncated to long: `fld [ebx+40h] ; call _ftol`, 0x007BCFDF) and ?GetShotDef@CTCShotDefinitionBase@NThingShot@@IBEABVCThingShotDef@@XZ
@@ -160,7 +185,7 @@ protected:
     long GetShotAccuracyPercentage() const { return (long)AccuracyPercentage; }
     const CThingShotDef& GetShotDef() const { return *PShotDef; }
 #endif
-#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_GETINITIALVELOCITY
+#if defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_GETINITIALVELOCITY) && !defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // Retail opt-in (hand2b, row 0x007BBB3B): Ego_r.pdb ?GetInitialVelocity@CTCShotDefinitionBase@NThingShot@@IBEMXZ (protected const),
     // out of line in retail at 0x007BEFB0 (landed). Declaration only.
 protected:
@@ -218,7 +243,7 @@ public:
     virtual void OnKill();  // slot 14, 0x007BED00
 public:
 #endif // FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONBASE_VSLOTS3
-#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SELFROWS_P3_A1_1
+#if defined(FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SELFROWS_P3_A1_1) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
     // row 0x007BED90: ?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z
 protected:

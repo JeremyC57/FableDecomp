@@ -10,9 +10,17 @@ namespace NThingShot {
 class CTCShotDefinitionNymphFun : public CTCShotDefinitionProjectile {
 public:
     virtual void InitMovement();                                        // 0x007BC004 (slot 33)
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+    CTCShotDefinitionNymphFun(CThing&);
+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCShotDefinitionNymphFun", -1); }
+    virtual CCharString GetClassTypeName() const;
+    virtual void UpdateMovement();
+    virtual void OnCollision(ECollideType, const C3DVector&, const C3DVector&, CThing*);
+#endif
 protected:
     bool TrapCreated;                                                   // +0xa4
 };
-FABLE_STATIC_ASSERT(sizeof(CTCShotDefinitionNymphFun)==0xa8);
+FABLE_STATIC_ASSERT_AT(16, sizeof(CTCShotDefinitionNymphFun)==0xa8);
 }
 #endif

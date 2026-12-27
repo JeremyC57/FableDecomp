@@ -1,45 +1,44 @@
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cmath>
+#include <new>
+#define private public     // the test sets the members the row reads
+#define protected public
+#include "../src/compiled/00/7b/CTCShotDefinitionProjectile_UpdateMovement_007bbc47.cpp"   // the row's own code
+#undef private
+#undef protected
 
-// Behaviour model of UpdateMovement: if predicate true, invoke slot on m4->m60 with arg 1.
-
-static int g_called_arg = -1;
-static bool g_pred = true;
-
-struct HasVtbl { void** vtbl; };
-struct M4 { char pad[0x60]; HasVtbl* m60; };
-struct Self { void* m0; M4* m4; };
-
-static void slotfn(void* self, int a) { g_called_arg = a; }
-
-static bool pred(Self*) { return g_pred; }
-
-static void UpdateMovement_model(Self* self) {
-    if (pred(self)) {
-        HasVtbl* o = self->m4->m60;
-        typedef void (*VFn)(void*, int);
-        VFn fn = (VFn)o->vtbl[0x98/4];
-        fn(o, 1);
-    }
+template <class T> static T* Raw()   // storage of the class, all zero: no constructor runs
+{
+    void* block = std::malloc(sizeof(T)); std::memset(block, 0, sizeof(T)); return static_cast<T*>(block);
 }
 
-int main() {
-    void* vt[64] = {0};
-    vt[0x98/4] = (void*)&slotfn;
-    HasVtbl o; o.vtbl = vt;
-    M4 m4; m4.m60 = &o;
-    Self s; s.m4 = &m4;
+static void SetTable(void* object, void** table) { *static_cast<void***>(object) = table; }
 
-    // predicate true -> slot called with 1
-    g_pred = true; g_called_arg = -1;
-    UpdateMovement_model(&s);
-    bool ok1 = (g_called_arg == 1);
+static bool g_passed = true;
+static int g_calls = 0, g_argument = -1;
+static void* g_self = 0;
+bool NThingShot::CTCShotDefinitionBase::HasPassedTarget() const { return g_passed; }
+static void __fastcall EnableGravity(void* self, void*, bool enable) { ++g_calls; g_self = self; g_argument = enable; }
 
-    // predicate false -> slot NOT called
-    g_pred = false; g_called_arg = -1;
-    UpdateMovement_model(&s);
-    bool ok2 = (g_called_arg == -1);
+static int g_fails = 0;
+#define CHECK(c) do { if (!(c)) { ++g_fails; std::printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
 
-    if (ok1 && ok2) printf("BEHAVIOR_OK\n");
-    else printf("BEHAVIOR_FAIL a1=%d a2=%d\n", ok1, ok2);
+int main()
+{
+    void* table[72] = { 0 }; table[38] = (void*)&EnableGravity;   // slot 38 of CTCPhysicsBase
+    CTCPhysicsBase* physics = Raw<CTCPhysicsBase>(); SetTable(physics, table);
+    CThing* thing = Raw<CThing>(); thing->PhysicsTC = physics;
+    NThingShot::CTCShotDefinitionProjectile* shot = Raw<NThingShot::CTCShotDefinitionProjectile>(); shot->ParentThing = thing;
+    // the target is passed: the slot is called with true
+    shot->NThingShot::CTCShotDefinitionProjectile::UpdateMovement();
+    CHECK(g_calls == 1 && g_argument == 1 && g_self == physics);
+    // not passed: the slot is not called
+    g_passed = false; g_argument = -1;
+    shot->NThingShot::CTCShotDefinitionProjectile::UpdateMovement();
+    CHECK(g_calls == 1 && g_argument == -1);
+    if (g_fails) { std::printf("BEHAVIOR_FAIL\n"); return 1; }
+    std::printf("BEHAVIOR_OK\n");
     return 0;
 }

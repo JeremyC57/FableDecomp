@@ -1,0 +1,4 @@
+# leaf ?GetInitialVelocity@CTCShotDefinitionBase@NThingShot@@IBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ

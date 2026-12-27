@@ -1,0 +1,138 @@
+addr       parity           behav  name
+004d53bb   RELOCATION_MATCH PASS   Alloc
+004d5401   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d5447   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d549f   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d54da   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d5519   RELOCATION_MATCH PASS   GetClassTypeName
+004d554f   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d558d   RELOCATION_MATCH PASS   GetClassTypeName
+004d8dd8   RELOCATION_MATCH PASS   Alloc
+004d8e34   WARN STANDIN_LEAF ??_GCTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionTearInGround::`scalar_deleting_destructor'; names another function)
+004d8e34   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004db15e   RELOCATION_MATCH PASS   CTCShotDefinitionDrainLife
+004db1a0   MATCH            PASS   IsNegatedHit
+004dc9d2   RELOCATION_MATCH PASS   ~CTCShotDefinitionProjectile
+004dcaa9   RELOCATION_MATCH PASS   GetClassTypeName
+004dcb11   MATCH            PASS   GetStatToModifyOnHit
+004dea93   RELOCATION_MATCH PASS   Alloc
+004deb47   RELOCATION_MATCH PASS   Alloc
+007bbb36   RELOCATION_MATCH PASS   OnCollision
+007bd80a   RELOCATION_MATCH PASS   ~CTCShotDefinitionDrainLife
+007be9d5   RELOCATION_MATCH PASS   GetClassTypeName
+
+WINS: 20
+  004d53bb RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::?Alloc@CTCShotDefinitionMultiArrow@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d5401 RELOCATION_MATCH NThingShot::CTCShotDefinitionNymphFun::?StatGetClassTypeName@CTCShotDefinitionNymphFun@NThingShot@@SI?AVCCharString@@XZ
+  004d5447 RELOCATION_MATCH NThingShot::CTCShotDefinitionThrow::?StatGetClassTypeName@CTCShotDefinitionThrow@NThingShot@@SI?AVCCharString@@XZ
+  004d549f RELOCATION_MATCH NThingShot::CTCShotDefinitionThrowPredictive::?StatGetClassTypeName@CTCShotDefinitionThrowPredictive@NThingShot@@SI?AVCCharString@@XZ
+  004d54da RELOCATION_MATCH NThingShot::CTCShotDefinitionProjectilePredictive::?StatGetClassTypeName@CTCShotDefinitionProjectilePredictive@NThingShot@@SI?AVCCharString@@XZ
+  004d5519 RELOCATION_MATCH NThingShot::CTCShotDefinitionTearInGround::?GetClassTypeName@CTCShotDefinitionTearInGround@NThingShot@@UBE?AVCCharString@@XZ
+  004d554f RELOCATION_MATCH NThingShot::CTCShotDefinitionDrainLife::?StatGetClassTypeName@CTCShotDefinitionDrainLife@NThingShot@@SI?AVCCharString@@XZ
+  004d558d RELOCATION_MATCH NThingShot::CTCShotDefinitionDragonFireball::?GetClassTypeName@CTCShotDefinitionDragonFireball@NThingShot@@UBE?AVCCharString@@XZ
+  004d8dd8 RELOCATION_MATCH NThingShot::CTCShotDefinitionThrowPredictive::?Alloc@CTCShotDefinitionThrowPredictive@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d8e34 RELOCATION_MATCH NThingShot::CTCShotDefinitionTearInGround::??_GCTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z
+  004db15e RELOCATION_MATCH NThingShot::CTCShotDefinitionDrainLife::??0CTCShotDefinitionDrainLife@NThingShot@@QAE@AAVCThing@@@Z
+  004db1a0 MATCH NThingShot::CTCShotDefinitionDrainLife::?IsNegatedHit@CTCShotDefinitionDrainLife@NThingShot@@MBE_NXZ
+  004dc9d2 RELOCATION_MATCH NThingShot::CTCShotDefinitionProjectile::??1CTCShotDefinitionProjectile@NThingShot@@UAE@XZ
+  004dcaa9 RELOCATION_MATCH NThingShot::CTCShotDefinitionProjectilePredictive::?GetClassTypeName@CTCShotDefinitionProjectilePredictive@NThingShot@@UBE?AVCCharString@@XZ
+  004dcb11 MATCH NThingShot::CTCShotDefinitionFireballSpell::?GetStatToModifyOnHit@CTCShotDefinitionFireballSpell@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+  004dea93 RELOCATION_MATCH NThingShot::CTCShotDefinitionSpreadShotProjectile::?Alloc@CTCShotDefinitionSpreadShotProjectile@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004deb47 RELOCATION_MATCH NThingShot::CTCShotDefinitionForcePushBall::?Alloc@CTCShotDefinitionForcePushBall@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  007bbb36 RELOCATION_MATCH NThingShot::CTCShotDefinitionQueenHornetShot::?OnCollision@CTCShotDefinitionQueenHornetShot@NThingShot@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+  007bd80a RELOCATION_MATCH NThingShot::CTCShotDefinitionDrainLife::??1CTCShotDefinitionDrainLife@NThingShot@@UAE@XZ
+  007be9d5 RELOCATION_MATCH NThingShot::CTCShotDefinitionQueenHornetShot::?GetClassTypeName@CTCShotDefinitionQueenHornetShot@NThingShot@@UBE?AVCCharString@@XZ
+addr       parity           behav  name
+004d53db   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d5414   RELOCATION_MATCH PASS   Alloc
+004d545a   RELOCATION_MATCH PASS   CTCShotDefinitionThrow
+004d54b2   RELOCATION_MATCH PASS   CTCShotDefinitionThrowPredictive
+004d54ed   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d5529   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d5562   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d8d9c   RELOCATION_MATCH PASS   Alloc
+004d8df8   WARN STANDIN_LEAF ??_GCTCShotDefinitionThrowPredictive@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionThrowPredictive::`scalar_deleting_destructor'; names another function)
+004d8df8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8e50   RELOCATION_MATCH PASS   Alloc
+004db18b   RELOCATION_MATCH PASS   GetClassTypeName
+004db1a3   MATCH            PASS   IsCreateParticleEffectOnHit
+004dca52   RELOCATION_MATCH PASS   GetClassTypeName
+004dcad9   RELOCATION_MATCH PASS   GetClassTypeName
+004dcb20   WARN STANDIN_LEAF ??_GCTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionFireballSpell::`scalar_deleting_destructor'; names another function)
+004dcb20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004deacf   RELOCATION_MATCH PASS   Alloc
+004deb83   RELOCATION_MATCH PASS   Alloc
+007bbc65   RELOCATION_MATCH PASS   CTCShotDefinitionMultiArrow
+007be5e0   RELOCATION_MATCH PASS   GetClassTypeName
+007bedd0   MATCH            PASS   GetShootAtPos
+
+WINS: 20
+  004d53db RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::?StatGetClassTypeName@CTCShotDefinitionMultiArrow@NThingShot@@SI?AVCCharString@@XZ
+  004d5414 RELOCATION_MATCH NThingShot::CTCShotDefinitionQueenHornetShot::?Alloc@CTCShotDefinitionQueenHornetShot@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d545a RELOCATION_MATCH NThingShot::CTCShotDefinitionThrow::??0CTCShotDefinitionThrow@NThingShot@@QAE@AAVCThing@@@Z
+  004d54b2 RELOCATION_MATCH NThingShot::CTCShotDefinitionThrowPredictive::??0CTCShotDefinitionThrowPredictive@NThingShot@@QAE@AAVCThing@@@Z
+  004d54ed RELOCATION_MATCH NThingShot::CTCShotDefinitionTearInGround::?StatGetClassTypeName@CTCShotDefinitionTearInGround@NThingShot@@SI?AVCCharString@@XZ
+  004d5529 RELOCATION_MATCH NThingShot::CTCShotDefinitionForcePushBall::?StatGetClassTypeName@CTCShotDefinitionForcePushBall@NThingShot@@SI?AVCCharString@@XZ
+  004d5562 RELOCATION_MATCH NThingShot::CTCShotDefinitionDragonFireball::?StatGetClassTypeName@CTCShotDefinitionDragonFireball@NThingShot@@SI?AVCCharString@@XZ
+  004d8d9c RELOCATION_MATCH NThingShot::CTCShotDefinitionThrow::?Alloc@CTCShotDefinitionThrow@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d8df8 RELOCATION_MATCH NThingShot::CTCShotDefinitionThrowPredictive::??_GCTCShotDefinitionThrowPredictive@NThingShot@@UAEPAXI@Z
+  004d8e50 RELOCATION_MATCH NThingShot::CTCShotDefinitionDragonFireball::?Alloc@CTCShotDefinitionDragonFireball@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004db18b RELOCATION_MATCH NThingShot::CTCShotDefinitionDrainLife::?GetClassTypeName@CTCShotDefinitionDrainLife@NThingShot@@UBE?AVCCharString@@XZ
+  004db1a3 MATCH NThingShot::CTCShotDefinitionDrainLife::?IsCreateParticleEffectOnHit@CTCShotDefinitionDrainLife@NThingShot@@MBE_NXZ
+  004dca52 RELOCATION_MATCH NThingShot::CTCShotDefinitionSpreadShotProjectile::?GetClassTypeName@CTCShotDefinitionSpreadShotProjectile@NThingShot@@UBE?AVCCharString@@XZ
+  004dcad9 RELOCATION_MATCH NThingShot::CTCShotDefinitionForcePushBall::?GetClassTypeName@CTCShotDefinitionForcePushBall@NThingShot@@UBE?AVCCharString@@XZ
+  004dcb20 RELOCATION_MATCH NThingShot::CTCShotDefinitionFireballSpell::??_GCTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z
+  004deacf RELOCATION_MATCH NThingShot::CTCShotDefinitionNymphFun::?Alloc@CTCShotDefinitionNymphFun@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004deb83 RELOCATION_MATCH NThingShot::CTCShotDefinitionFireballSpell::?Alloc@CTCShotDefinitionFireballSpell@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  007bbc65 RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::??0CTCShotDefinitionMultiArrow@NThingShot@@QAE@AAVCThing@@@Z
+  007be5e0 RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::?GetClassTypeName@CTCShotDefinitionMultiArrow@NThingShot@@UBE?AVCCharString@@XZ
+  007bedd0 MATCH NThingShot::CTCShotDefinitionBase::?GetShootAtPos@CTCShotDefinitionBase@NThingShot@@IBE?AVC3DVector@@XZ
+addr       parity           behav  name
+004d53ee   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d5434   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d548a   RELOCATION_MATCH PASS   GetClassTypeName
+004d54ca   RELOCATION_MATCH PASS   GetClassTypeName
+004d5500   RELOCATION_MATCH PASS   CTCShotDefinitionTearInGround
+004d553c   RELOCATION_MATCH PASS   StatGetClassTypeName
+004d5575   RELOCATION_MATCH PASS   CTCShotDefinitionDragonFireball
+004d8dbc   WARN STANDIN_LEAF ??_GCTCShotDefinitionThrow@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionThrow::`scalar_deleting_destructor'; names another function)
+004d8dbc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8e14   RELOCATION_MATCH PASS   Alloc
+004d8e70   WARN STANDIN_LEAF ??_GCTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionDragonFireball::`scalar_deleting_destructor'; names another function)
+004d8e70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004db19b   MATCH            PASS   GetStatToModifyOnHit
+004db1a6   WARN STANDIN_LEAF ??_GCTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionDrainLife::`scalar_deleting_destructor'; names another function)
+004db1a6   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dca81   RELOCATION_MATCH PASS   GetClassTypeName
+004dcb01   RELOCATION_MATCH PASS   GetClassTypeName
+004dcb3c   RELOCATION_MATCH PASS   Alloc
+004deb0b   RELOCATION_MATCH PASS   Alloc
+007bbb35   MATCH            PASS   UpdateMovement
+007bbe24   WARN RELOC_NAME: ?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z -> 007bed90 labelled 'CTCShotDefinitionBase::SetTimeToDie'
+007bbe24   RELOCATION_MATCH PASS   OnPassingTarget
+007be696   WARN STANDIN_LEAF ??_GCTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionMultiArrow::`scalar_deleting_destructor'; names another function)
+007be696   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007c2cf0   WARN STANDIN_LEAF ??_GCTCShotDefinitionBase@NThingShot@@UAEPAXI@Z (catalog NThingShot::CTCShotDefinitionBase::`scalar_deleting_destructor'; names another function)
+007c2cf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 20
+  004d53ee RELOCATION_MATCH NThingShot::CTCShotDefinitionSpreadShotProjectile::?StatGetClassTypeName@CTCShotDefinitionSpreadShotProjectile@NThingShot@@SI?AVCCharString@@XZ
+  004d5434 RELOCATION_MATCH NThingShot::CTCShotDefinitionQueenHornetShot::?StatGetClassTypeName@CTCShotDefinitionQueenHornetShot@NThingShot@@SI?AVCCharString@@XZ
+  004d548a RELOCATION_MATCH NThingShot::CTCShotDefinitionThrow::?GetClassTypeName@CTCShotDefinitionThrow@NThingShot@@UBE?AVCCharString@@XZ
+  004d54ca RELOCATION_MATCH NThingShot::CTCShotDefinitionThrowPredictive::?GetClassTypeName@CTCShotDefinitionThrowPredictive@NThingShot@@UBE?AVCCharString@@XZ
+  004d5500 RELOCATION_MATCH NThingShot::CTCShotDefinitionTearInGround::??0CTCShotDefinitionTearInGround@NThingShot@@QAE@AAVCThing@@@Z
+  004d553c RELOCATION_MATCH NThingShot::CTCShotDefinitionFireballSpell::?StatGetClassTypeName@CTCShotDefinitionFireballSpell@NThingShot@@SI?AVCCharString@@XZ
+  004d5575 RELOCATION_MATCH NThingShot::CTCShotDefinitionDragonFireball::??0CTCShotDefinitionDragonFireball@NThingShot@@QAE@AAVCThing@@@Z
+  004d8dbc RELOCATION_MATCH NThingShot::CTCShotDefinitionThrow::??_GCTCShotDefinitionThrow@NThingShot@@UAEPAXI@Z
+  004d8e14 RELOCATION_MATCH NThingShot::CTCShotDefinitionTearInGround::?Alloc@CTCShotDefinitionTearInGround@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d8e70 RELOCATION_MATCH NThingShot::CTCShotDefinitionDragonFireball::??_GCTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z
+  004db19b MATCH NThingShot::CTCShotDefinitionDrainLife::?GetStatToModifyOnHit@CTCShotDefinitionDrainLife@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+  004db1a6 RELOCATION_MATCH NThingShot::CTCShotDefinitionDrainLife::??_GCTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z
+  004dca81 RELOCATION_MATCH NThingShot::CTCShotDefinitionNymphFun::?GetClassTypeName@CTCShotDefinitionNymphFun@NThingShot@@UBE?AVCCharString@@XZ
+  004dcb01 RELOCATION_MATCH NThingShot::CTCShotDefinitionFireballSpell::?GetClassTypeName@CTCShotDefinitionFireballSpell@NThingShot@@UBE?AVCCharString@@XZ
+  004dcb3c RELOCATION_MATCH NThingShot::CTCShotDefinitionDrainLife::?Alloc@CTCShotDefinitionDrainLife@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  004deb0b RELOCATION_MATCH NThingShot::CTCShotDefinitionProjectilePredictive::?Alloc@CTCShotDefinitionProjectilePredictive@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+  007bbb35 MATCH NThingShot::CTCShotDefinitionNymphFun::?UpdateMovement@CTCShotDefinitionNymphFun@NThingShot@@UAEXXZ
+  007bbe24 RELOCATION_MATCH NThingShot::CTCShotDefinitionTearInGround::?OnPassingTarget@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ
+  007be696 RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::??_GCTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z
+  007c2cf0 RELOCATION_MATCH NThingShot::CTCShotDefinitionBase::??_GCTCShotDefinitionBase@NThingShot@@UAEPAXI@Z

@@ -1,0 +1,10 @@
+??$GetTC@VCTCNymph@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCNymph@@@Z
+??$GetTC@VCTCTrapBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCTrapBase@@@Z
+??D?$CDefPointer@$$CBVCNymphDef@@@@QBEABVCNymphDef@@XZ
+?Get@?$CDefPointer@$$CBVCNymphDef@@@@QBEPBVCNymphDef@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetNymphDef@CTCNymph@@QBEABVCNymphDef@@XZ
+?GetPShooter@CTCShotDefinitionBase@NThingShot@@QBEPAVCThing@@XZ
+?GetPlayerNumber@CThing@@QBEKXZ
+?GetTypeFlags@CThing@@QBEKXZ
+??0C3DVector@@QAE@ABV0@@Z

@@ -1,0 +1,4 @@
+007bdb66 harmless copy (EXTRA_RULES 2026-12-23): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0
+007bdcfc harmless copy (EXTRA_RULES 2026-12-23): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0
+007bde31 harmless copy (EXTRA_RULES 2026-12-23): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0
+007be0f9 harmless copy (EXTRA_RULES 2026-12-23): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0

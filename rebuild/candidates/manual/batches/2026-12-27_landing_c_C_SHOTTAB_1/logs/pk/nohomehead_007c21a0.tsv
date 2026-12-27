@@ -1,0 +1,9 @@
+??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z
+??0random_access_iterator_tag@@QAE@XZ
+??1CIntelligentPointerConstThing@@UAE@XZ
+??_GCIntelligentPointerConstThing@@UAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?begin@CPtrVector@@QAEPAUCIntelligentPointerConstThing@@XZ
+?end@CPtrVector@@QAEPAUCIntelligentPointerConstThing@@XZ
+?remove@@YAPAUCIntelligentPointerConstThing@@PAU1@0ABU1@@Z

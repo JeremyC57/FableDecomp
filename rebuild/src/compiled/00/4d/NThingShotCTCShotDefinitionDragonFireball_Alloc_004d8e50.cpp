@@ -1,24 +1,14 @@
-// Leaf: ?CTCShotDefinitionDragonFireball_Alloc@@YIPAUCTCShotDefinitionDragonFireball@@PAX@Z
-#pragma optimize("s",on)
-// NThingShot::CTCShotDefinitionDragonFireball::Alloc(CThing&) -- factory: new CTCShotDefinitionDragonFireball(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8E50, oracle length 32 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x9c ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCShotDefinitionDragonFireball::CTCShotDefinitionDragonFireball ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCShotDefinitionDragonFireball) = 0x9c bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x004D5575 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+// NThingShot::CTCShotDefinitionDragonFireball::Alloc(CThing& thing) -- the class's factory: a new CTCShotDefinitionDragonFireball with its constructor 0x004D5575,
+//   returned as CTCBase
+// Leaf: ?Alloc@CTCShotDefinitionDragonFireball@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+// Retail: Fable.exe 0x004D8E50, 32 bytes.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Calls: NThingShot::CTCShotDefinitionDragonFireball::CTCShotDefinitionDragonFireball 0x004D5575.
+#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+#include "engine/NThingShot_CTCShotDefinitionDragonFireball.h"
+#pragma optimize("s", on)
 
-class CThing;
-// Naming (N3 S1_SIG2): the constructor at 0x004D5575 takes CThing* (registered descriptive name ??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z, its landed self and callers).
-struct CTCShotDefinitionDragonFireball {
-    unsigned char _body[0x9c];       // sizeof(CTCShotDefinitionDragonFireball) = 0x9c
-    CTCShotDefinitionDragonFireball(CThing* owner);                   // 0x004D5575
-};
-
-CTCShotDefinitionDragonFireball* __fastcall CTCShotDefinitionDragonFireball_Alloc(void* owner)
+CTCBase* FABLE_FASTCALL NThingShot::CTCShotDefinitionDragonFireball::Alloc(CThing& thing)
 {
-    return new CTCShotDefinitionDragonFireball(static_cast<CThing*>(owner));
+    return new CTCShotDefinitionDragonFireball(thing);
 }

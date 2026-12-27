@@ -1,0 +1,14 @@
+??$_Destroy@PAV?$CIntelligentPointer@$$CBVCThing@@@@@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+??$__destroy@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingShotDef@@@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ
+?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCThingShotDef@@@@QAEXXZ
+?deallocate@?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@$$CBVCThing@@@@I@Z

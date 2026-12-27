@@ -1,0 +1,17 @@
+SELECTION_CHANGE 004d8dbc NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionThrow@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004d8df8 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionThrowPredictive@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004d8e34 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004d8e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004db1a6 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004dc9d2 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCShotDefinitionProjectile@NThingShot@@UAE@XZ
+SELECTION_CHANGE 004dcb20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004dea77 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deab3 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionSpreadShotProjectile@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deaef NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionNymphFun@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deb2b NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionProjectilePredictive@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deb67 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionForcePushBall@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 00771030 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCSolidToThing@@UAEPAXI@Z
+SELECTION_CHANGE 007be696 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 007be9ec NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionQueenHornetShot@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 007c2cf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionBase@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE summary: 100 rows measured, 84 unchanged, 16 changed, 0 not measured

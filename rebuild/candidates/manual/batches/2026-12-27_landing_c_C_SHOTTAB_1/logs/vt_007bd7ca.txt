@@ -1,0 +1,5 @@
+007bd7ca.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+007bd7ca.obj ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@ retail 01241064 slots 44 OK notes 0
+  0 OK 004dcb20 ??_ECTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

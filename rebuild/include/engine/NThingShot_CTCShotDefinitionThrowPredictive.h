@@ -7,9 +7,13 @@
 // ?InitMovement@CTCShotDefinitionThrowPredictive@NThingShot@@MAEXXZ (retail 0x007BC38A, vtable 0x0123CE9C slot 33).
 namespace NThingShot {
 class CTCShotDefinitionThrow : public CTCShotDefinitionBase {
-#ifdef FABLE_RETAIL_THROW_CTOR_PASS33
+#if defined(FABLE_RETAIL_THROW_CTOR_PASS33) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
 public:
     CTCShotDefinitionThrow(CThing&);
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCShotDefinitionThrow", -1); }
+#endif
     virtual CCharString GetClassTypeName() const;
 #endif
 protected:
@@ -17,9 +21,13 @@ protected:
     virtual void OnSubShotTrigger();
 };
 class CTCShotDefinitionThrowPredictive : public CTCShotDefinitionThrow {
-#ifdef FABLE_RETAIL_THROW_CTOR_PASS33
+#if defined(FABLE_RETAIL_THROW_CTOR_PASS33) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
 public:
     CTCShotDefinitionThrowPredictive(CThing&);
+#ifdef FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCShotDefinitionThrowPredictive", -1); }
+#endif
     virtual CCharString GetClassTypeName() const;
 #endif
 protected:

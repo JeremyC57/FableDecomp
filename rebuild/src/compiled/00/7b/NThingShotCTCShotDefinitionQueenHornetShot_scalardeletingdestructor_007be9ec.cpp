@@ -1,11 +1,7 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DC9D2 now binds its PDB spelling ??1CTCShotDefinitionProjectile@NThingShot@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCShotDefinitionQueenHornetShot_Destruct@@YIXPAX@Z.
-namespace NThingShot { class CTCShotDefinitionProjectile { public: virtual ~CTCShotDefinitionProjectile(); }; }
-void* __fastcall CTCShotDefinitionQueenHornetShot_ScalarDeletingDestructor(void* shot, int, unsigned int flags)
-{
-    reinterpret_cast<NThingShot::CTCShotDefinitionProjectile*>(shot)->NThingShot::CTCShotDefinitionProjectile::~CTCShotDefinitionProjectile();
-    if (flags & 1)
-        operator delete(shot);
-    return shot;
-}
+// NThingShot::CTCShotDefinitionQueenHornetShot, deleting destructor (`scalar deleting destructor'(unsigned int flags)) -- destroys the object
+//   (NThingShot::CTCShotDefinitionProjectile::~CTCShotDefinitionProjectile 0x004DC9D2), frees it if bit 0 of the flags is set, returns it
+// Leaf: ??_GCTCShotDefinitionQueenHornetShot@NThingShot@@UAEPAXI@Z
+// Retail: Fable.exe 0x007BE9EC, 28 bytes. Slot 0 of the class table 0x0126DFEC (CTCShotDefinitionQueenHornetShot).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
+#include "../src/compiled/00/7b/NThingShotCTCShotDefinitionQueenHornetShot_CTCShotDefinitionQueenHornetShot_007bcf67.cpp"

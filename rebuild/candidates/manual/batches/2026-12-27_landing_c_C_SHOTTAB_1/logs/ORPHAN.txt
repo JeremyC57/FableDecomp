@@ -1,0 +1,74 @@
+orphan check: 68 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13717 live self addresses added)
+orphan check: 68 symbols lose their last address
+orphan check: 34329 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 36627 hits, 826 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34297 hits (3124 of them thin rows read from their unit), 32 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CIntelligentPointer_CThing@NThingShot@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionBase@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionBase@NThingShot@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionBase_Calls@NThingShot@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionNymphFun@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionProjectile@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionProjectile@NThingShot@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionQueenHornetShot@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionDragonFireball@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionFireballSpell@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionProjectilePredictive@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionQueenHornetShot@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionSpreadShotProjectile@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionTearInGround@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionThrow@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCShotDefinitionThrowPredictive@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionBase_dtor@@YIXPAUCTCShotDefinitionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionBase_scalar_deleting_destructor@@YIPAXPAUCTCShotDefinitionBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionDragonFireball_Alloc@@YIPAUCTCShotDefinitionDragonFireball@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionDragonFireball_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionDrainLife_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionFireballSpell_Alloc@@YIPAUCTCShotDefinitionFireballSpell@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionFireballSpell_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionForcePushBall_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionNymphFun_Alloc@@YIPAUCTCShotDefinitionNymphFun@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionNymphFun_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionProjectilePredictive_Alloc@@YIPAUCTCShotDefinitionProjectilePredictive@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionProjectilePredictive_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionProjectile_Alloc@@YIPAUCTCShotDefinitionProjectile@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionProjectile_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionQueenHornetShot_Alloc@@YIPAUCTCShotDefinitionQueenHornetShot@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionQueenHornetShot_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionSpreadShotProjectile_Alloc@@YIPAUCTCShotDefinitionSpreadShotProjectile@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionSpreadShotProjectile_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionTearInGround_Alloc@@YIPAUCTCShotDefinitionTearInGround@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionTearInGround_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionThrowPredictive_Alloc@@YIPAUCTCShotDefinitionThrowPredictive@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionThrowPredictive_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionThrow_Alloc@@YIPAUCTCShotDefinitionThrow@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShotDefinitionThrow_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSolidToThing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_004df88a@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCShotDefinitionMultiArrow@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasPassedTarget@CTCShotDefinitionBase@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasPassedTarget@CTCShotDefinitionBase@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitAttachedEffects@CTCShotDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToDie@@YIHPAUCTCShotDefinitionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnCollisionProper@CTCShotDefinitionBase@@QAEXPA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCShotDefinitionMultiArrow@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ShouldUpdate@@YI_NPAUCTCShotDefinitionProjectile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CTCShotDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateCollision@CTCShotDefinitionBase@@QAEXPA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateCollision@CTCShotDefinitionDrainLife@@QAEXPA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateEffects@CTCShotDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMovement@CTCShotDefinitionNymphFun@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMovement@CTCShotDefinitionTearInGround@NThingShot@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CPtrVector@@QAEPAUCIntelligentPointerConstThing@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@@YIPAUCIntelligentPointerConstThing@@PAU1@0ABU1@ABUrandom_access_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?remove_copy@@YIPAUCIntelligentPointerConstThing@@PAU1@00ABU1@@Z: 0 landed objects define or reference it, 0 not cleared

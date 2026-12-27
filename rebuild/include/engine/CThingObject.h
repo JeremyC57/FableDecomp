@@ -142,6 +142,16 @@ public:
 public:
     CThingObject();                                                      // 0x007031C0
 #endif
+#ifdef FABLE_RETAIL_CTHINGOBJECT_WORLDUPDATE
+    // Opt-in (row 0x00704150): the world update and what it calls. Spelling and access: Ego_r.pdb + FableWin.pdb. Declarations only.
+protected:
+    void WorldUpdateWeaponTrails();                                      // 0x007034D0
+#ifndef FABLE_RETAIL_CTHINGOBJECT_OVERRIDES
+public:
+    virtual bool WorldUpdate();                                          // slot 19, 0x00704150
+#endif
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHINGOBJECT_OVERRIDES
     // Opt-in (agent BEH26, 2026-12-06, rows 0x00702D00 / 0x00703470, for the 0x007031C0 ctor unit): the CThingObject slot owners of the retail vftable 0x01264DCC (71 slots, RTTI) that
     // no other opt-in declares, so the ??_7CThingObject@@6B@ the ctor (0x007031C0) will emit names retail's slots together with _DEFINITION (3, 4, 58),

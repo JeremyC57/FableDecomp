@@ -1,21 +1,14 @@
-#pragma optimize("s",on)
-// NThingShot::CTCShotDefinitionQueenHornetShot::Alloc(CThing&) -- factory: new CTCShotDefinitionQueenHornetShot(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D5414, oracle length 32 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0xa4 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCShotDefinitionQueenHornetShot::CTCShotDefinitionQueenHornetShot ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCShotDefinitionQueenHornetShot) = 0xa4 bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x007BCF67 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+// NThingShot::CTCShotDefinitionQueenHornetShot::Alloc(CThing& thing) -- the class's factory: a new CTCShotDefinitionQueenHornetShot with its constructor 0x007BCF67,
+//   returned as CTCBase
+// Leaf: ?Alloc@CTCShotDefinitionQueenHornetShot@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+// Retail: Fable.exe 0x004D5414, 32 bytes.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Calls: NThingShot::CTCShotDefinitionQueenHornetShot::CTCShotDefinitionQueenHornetShot 0x007BCF67.
+#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+#include "engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h"
+#pragma optimize("s", on)
 
-struct CTCShotDefinitionQueenHornetShot {
-    unsigned char _body[0xa4];       // sizeof(CTCShotDefinitionQueenHornetShot) = 0xa4
-    CTCShotDefinitionQueenHornetShot(void* owner);                   // 0x007BCF67
-};
-
-CTCShotDefinitionQueenHornetShot* __fastcall CTCShotDefinitionQueenHornetShot_Alloc(void* owner)
+CTCBase* FABLE_FASTCALL NThingShot::CTCShotDefinitionQueenHornetShot::Alloc(CThing& thing)
 {
-    return new CTCShotDefinitionQueenHornetShot(owner);
+    return new CTCShotDefinitionQueenHornetShot(thing);
 }

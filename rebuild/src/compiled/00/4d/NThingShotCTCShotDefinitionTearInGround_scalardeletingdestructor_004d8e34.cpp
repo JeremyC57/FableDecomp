@@ -1,11 +1,7 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x007BF2B0 now binds its PDB spelling ??1CTCShotDefinitionBase@NThingShot@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCShotDefinitionTearInGround_Destruct@@YIXPAX@Z.
-namespace NThingShot { class CTCShotDefinitionBase { public: virtual ~CTCShotDefinitionBase(); }; }
-void* __fastcall CTCShotDefinitionTearInGround_ScalarDeletingDestructor(void* ground, int, unsigned int flags)
-{
-    reinterpret_cast<NThingShot::CTCShotDefinitionBase*>(ground)->NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase();
-    if (flags & 1)
-        operator delete(ground);
-    return ground;
-}
+// NThingShot::CTCShotDefinitionTearInGround, deleting destructor (`scalar deleting destructor'(unsigned int flags)) -- destroys the object
+//   (NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase 0x007BF2B0), frees it if bit 0 of the flags is set, returns it
+// Leaf: ??_GCTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z
+// Retail: Fable.exe 0x004D8E34, 28 bytes. Slot 0 of the class table 0x0123CF9C (CTCShotDefinitionTearInGround).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
+#include "../src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_CTCShotDefinitionTearInGround_004d5500.cpp"

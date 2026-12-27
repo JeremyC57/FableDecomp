@@ -1,0 +1,5 @@
+# leaf ??1CTCShotDefinitionDrainLife@NThingShot@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NEQ	NEQ	004db1a6	b,c	pickany	80	28	n	y	??_GCTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z

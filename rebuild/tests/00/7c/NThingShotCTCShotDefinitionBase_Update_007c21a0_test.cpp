@@ -1,147 +1,90 @@
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-// Behaviour test for NThingShot::CTCShotDefinitionBase::Update (0x007C21A0): the body of src/ over stand-ins -- the
-// passed-target latch, the null-pointer strip of the hit list, the collision early-out, the sub-shot timer (with kill) and
-// the post-update steps.
+#include <cmath>
+#include <new>
+#define private public     // the test sets the members the row reads
+#define protected public
+#include "../src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp"   // the row's own code
+#undef private
+#undef protected
+
+template <class T> static T* Raw()   // storage of the class, all zero: no constructor runs
+{
+    void* block = std::malloc(sizeof(T)); std::memset(block, 0, sizeof(T)); return static_cast<T*>(block);
+}
+
+static void SetTable(void* object, void** table) { *static_cast<void***>(object) = table; }
+
+// CIntelligentPointer over the thing itself: what the header leaves to other rows
+CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) { }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return reinterpret_cast<CBaseObject*>(PData); }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { PData = reinterpret_cast<CBaseObjectPointer*>(item); }
+typedef CIntelligentPointer<const CThing> CThingPointer;
+static bool Same(const CBaseIntelligentPointer& a, const CBaseIntelligentPointer& b) { return a.GetPItem() == b.GetPItem(); }
+namespace std {
+template <class I, class T> I __fastcall __find(I first, I last, const T& value, const random_access_iterator_tag&) { while (first != last && !Same(*first, value)) ++first; return first; }
+template <class I, class O, class T> O __fastcall remove_copy(I first, I last, O out, const T& value) { for (; first != last; ++first) if (!Same(*first, value)) { out->SetPItem(first->GetPItem()); ++out; } return out; }
+template <class T, class A> typename vector<T, A>::iterator vector<T, A>::erase(iterator first, iterator last) { this->_M_finish = first + (this->_M_finish - last); return first; }
+}
 static char g_log[256];
-static void logc(const char* s) { strcat(g_log, s); strcat(g_log, ","); }
-class CWorld { public:
-    static long s_frame;
-    static long __fastcall GetFrame() { return s_frame; }
-};
-long CWorld::s_frame = 0;
-class CTCPhysicsBase { public:
-    bool moving;
-    void SetAsMoving(bool m) { moving = m; logc("moving"); }
-};
-class CThing { public:
-    CTCPhysicsBase* PhysicsTC;
-    bool killed;
-    void Kill(bool removeNow) { killed = removeNow; logc("kill"); }
-};
-struct CPtr {
-    const CThing* PItem;
-    CPtr(const CThing* item) : PItem(item) {}
-    bool operator==(const CPtr& o) const { return PItem == o.PItem; }
-};
-static CPtr* remove(CPtr* first, CPtr* last, const CPtr& value)
-{
-    CPtr* out = first;
-    for (; first != last; ++first)
-        if (!(*first == value)) *out++ = *first;
-    return out;
-}
-struct CPtrVector {
-    CPtr* _M_start;
-    CPtr* _M_finish;
-    CPtr* begin() { return _M_start; }
-    CPtr* end() { return _M_finish; }
-    CPtr* erase(CPtr* first, CPtr* last) { _M_finish = first + (_M_finish - last); return first; }
-};
-class CThingShotDef { public: long NumSubShots; float SubShotDelay; bool KillOnSubShots; };
-static long g_framesPerSecond = 30;
-struct CTCShotDefinitionBase {
-    CThing* ParentThing;
-    CPtrVector HitThingsList;
-    CThingShotDef* PShotDef;
-    long StartFrame;
-    bool SubShotsTriggered;
-    bool PassedTarget;
-    bool passedNow;
-    bool collideNow;
-    CWorld world;
-    void UpdateMovement() { logc("move"); }
-    void UpdateOrientation() { logc("orient"); }
-    void CheckForCollisions(bool* collided) { *collided = collideNow; logc("check"); }
-    void PostUpdate() { logc("post"); }
-    void UpdateSound() { logc("sound"); }
-    void TriggerSubShots() { logc("sub"); }
-    void OnPassedTarget() { logc("passed"); }
-    CWorld* GetWorld() { return &world; }
-    bool HasPassedTarget() { return passedNow; }
-    void OnCollisionProper(bool* collided) { logc(*collided ? "proper1" : "proper0"); }
-    void Update();
-};
+static void Log(const char* text) { std::strcat(g_log, text); std::strcat(g_log, ","); }
+static bool g_passed = true, g_collides = true, g_moving = false, g_killed = false; static long g_frame = 0; static CWorld* g_world = 0;
+long CMainGameComponent::ConstantFPS = 30;
+long __fastcall CWorld::GetFrame() { return g_frame; }
+CWorld& CTCBase::GetWorld() const { return *g_world; }
+bool NThingShot::CTCShotDefinitionBase::HasPassedTarget() const { return g_passed; }
+void NThingShot::CTCShotDefinitionBase::OnCollisionProper(bool& killed_me) { Log(killed_me ? "proper1" : "proper0"); }
+void CThing::Kill(bool now) { g_killed = now; Log("kill"); }
+void CTCPhysicsBase::SetAsMoving(bool moving) { g_moving = moving; Log("moving"); }
+static void __fastcall UpdateMovement(void*, void*) { Log("move"); }
+static void __fastcall UpdateFacingDirection(void*, void*) { Log("orient"); }
+static void __fastcall UpdateCollision(void*, void*, bool& killed_me) { killed_me = g_collides; Log("check"); }
+static void __fastcall UpdateEffects(void*, void*) { Log("post"); }
+static void __fastcall UpdateCreatureAwarenessOfMe(void*, void*) { Log("aware"); }
+static void __fastcall OnSubShotTrigger(void*, void*) { Log("sub"); }
+static void __fastcall OnPassingTarget(void*, void*) { Log("passed"); }
 
-void CTCShotDefinitionBase::Update()
-{
-    if (!PassedTarget && HasPassedTarget()) {
-        OnPassedTarget();
-        PassedTarget = true;
-    }
-    UpdateMovement();
-    UpdateOrientation();
-    {
-        HitThingsList.erase(remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
-    }
-    {
-        bool collided;
-        CheckForCollisions(&collided);
-        OnCollisionProper(&collided);
-        if (collided)
-            return;
-    }
-    long frame = GetWorld()->GetFrame();
-    if (PShotDef->NumSubShots > 0 && !SubShotsTriggered
-        && (float)(frame - StartFrame) / g_framesPerSecond >= PShotDef->SubShotDelay) {
-        TriggerSubShots();
-        SubShotsTriggered = true;
-        if (PShotDef->KillOnSubShots)
-            ParentThing->Kill(true);
-    }
-    PostUpdate();
-    UpdateSound();
-    ParentThing->PhysicsTC->SetAsMoving(true);
-}
-
-static int fail(int line) { printf("007c21a0_TEST FAIL (line %d)\n", line); return 1; }
-#define CHECK(c) do { if (!(c)) return fail(__LINE__); } while (0)
+static int g_fails = 0;
+#define CHECK(c) do { if (!(c)) { ++g_fails; std::printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
 
 int main()
 {
-    CTCPhysicsBase phys = { false };
-    CThing owner = { &phys, false };
-    CThing a = { 0, false }, b = { 0, false };
-    CPtr items[4] = { CPtr(&a), CPtr(0), CPtr(&b), CPtr(0) };
-    CThingShotDef def = { 2, 1.0f, true };
-    CTCShotDefinitionBase shot;
-    shot.ParentThing = &owner;
-    shot.HitThingsList._M_start = items;
-    shot.HitThingsList._M_finish = items + 4;
-    shot.PShotDef = &def;
-    shot.StartFrame = 100;
-    shot.SubShotsTriggered = false;
-    shot.PassedTarget = false;
-    shot.passedNow = true;
-    shot.collideNow = true;
-    // collision: early return after the strip, no post steps
+    void* table[44] = { 0 };
+    table[35] = (void*)&UpdateMovement; table[36] = (void*)&UpdateFacingDirection; table[37] = (void*)&UpdateCollision; table[38] = (void*)&UpdateEffects;
+    table[39] = (void*)&UpdateCreatureAwarenessOfMe; table[40] = (void*)&OnSubShotTrigger; table[41] = (void*)&OnPassingTarget;
+    CThing* owner = Raw<CThing>(); owner->PhysicsTC = Raw<CTCPhysicsBase>(); g_world = Raw<CWorld>();
+    CBaseObject* a = reinterpret_cast<CBaseObject*>(Raw<CThing>()); CBaseObject* b = reinterpret_cast<CBaseObject*>(Raw<CThing>());
+    CThingPointer* items = static_cast<CThingPointer*>(std::malloc(4 * sizeof(CThingPointer)));
+    for (int i = 0; i < 4; ++i) new (static_cast<void*>(items + i)) CThingPointer;
+    items[0].SetPItem(a); items[2].SetPItem(b);
+    CThingShotDef* def = Raw<CThingShotDef>(); def->NumSubShots = 2; def->SubShotCreationTime = 1.0f; def->RemoveMainShotOnSubShotCreation = true;
+    NThingShot::CTCShotDefinitionBase* shot = Raw<NThingShot::CTCShotDefinitionBase>(); SetTable(shot, table);
+    shot->ParentThing = owner; shot->HitThingsList._M_start = items; shot->HitThingsList._M_finish = items + 4; shot->PShotDef.Object = def; shot->StartFrame = 100;
+    // collision: early return after the empty pointers are taken out, no later steps
+    shot->Update();
+    CHECK(std::strcmp(g_log, "passed,move,orient,check,proper1,") == 0);
+    CHECK(shot->PassedTarget && shot->HitThingsList.end() - shot->HitThingsList.begin() == 2);
+    CHECK(items[0].GetPItem() == a && items[1].GetPItem() == b);
+    // no collision, creation time not reached (frame 115 => 0.5 s < 1 s)
+    g_collides = false; g_frame = 115; g_log[0] = 0;
+    shot->Update();
+    CHECK(std::strcmp(g_log, "move,orient,check,proper0,post,aware,moving,") == 0);
+    CHECK(!shot->SubShotsTriggered && g_moving);
+    // creation time reached: the sub-shots fire once and the shot is killed
+    g_frame = 130; g_log[0] = 0;
+    shot->Update();
+    CHECK(std::strcmp(g_log, "move,orient,check,proper0,sub,kill,post,aware,moving,") == 0);
+    CHECK(shot->SubShotsTriggered && g_killed);
     g_log[0] = 0;
-    shot.Update();
-    CHECK(strcmp(g_log, "passed,move,orient,check,proper1,") == 0);
-    CHECK(shot.PassedTarget && shot.HitThingsList.end() - shot.HitThingsList.begin() == 2);
-    CHECK(items[0].PItem == &a && items[1].PItem == &b);
-    // no collision, delay not reached (frame 115 => 0.5 s < 1 s)
-    shot.collideNow = false;
-    CWorld::s_frame = 115;
-    g_log[0] = 0;
-    shot.Update();
-    CHECK(strcmp(g_log, "move,orient,check,proper0,post,sound,moving,") == 0);
-    CHECK(!shot.SubShotsTriggered && phys.moving);
-    // delay reached: sub-shots fire once and the shot is killed
-    CWorld::s_frame = 130;
-    g_log[0] = 0;
-    shot.Update();
-    CHECK(strcmp(g_log, "move,orient,check,proper0,sub,kill,post,sound,moving,") == 0);
-    CHECK(shot.SubShotsTriggered && owner.killed);
-    g_log[0] = 0;
-    shot.Update();
-    CHECK(strcmp(g_log, "move,orient,check,proper0,post,sound,moving,") == 0);
+    shot->Update();
+    CHECK(std::strcmp(g_log, "move,orient,check,proper0,post,aware,moving,") == 0);
     // no sub-shots defined
-    def.NumSubShots = 0;
-    shot.SubShotsTriggered = false;
-    g_log[0] = 0;
-    shot.Update();
-    CHECK(!shot.SubShotsTriggered);
-    printf("007c21a0_TEST PASS\n");
+    def->NumSubShots = 0; shot->SubShotsTriggered = false; g_log[0] = 0;
+    shot->Update();
+    CHECK(!shot->SubShotsTriggered);
+    if (g_fails) { std::printf("007c21a0_TEST FAIL\n"); return 1; }
+    std::printf("007c21a0_TEST PASS\n");
     return 0;
 }

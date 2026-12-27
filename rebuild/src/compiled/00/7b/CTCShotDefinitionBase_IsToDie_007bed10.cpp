@@ -1,16 +1,14 @@
-struct CTCShotDefinitionBase {
-    char pad[0x60];
-    int TimeToDie;   // +0x60
-};
+// NThingShot::CTCShotDefinitionBase::IsToDie() const -- true once the frame at which the shot is to end is past
+// Leaf: ?IsToDie@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+// Retail: Fable.exe 0x007BED10, 31 bytes.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Calls: CWorld::GetFrame 0x0049D870.
+#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
+#define FABLE_RETAIL_CWORLD
+#include "engine/CWorld.h"
+#include "engine/NThingShot_CTCShotDefinitionBase.h"
 
-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-
-int __fastcall IsToDie(CTCShotDefinitionBase *self)
+bool NThingShot::CTCShotDefinitionBase::IsToDie() const
 {
-    int t = self->TimeToDie;
-    if (t > 0) {
-        if (CWorld::GetFrame() > self->TimeToDie)
-            return 1;
-    }
-    return 0;
+    return DieOnFrame > 0 && CWorld::GetFrame() > DieOnFrame;
 }

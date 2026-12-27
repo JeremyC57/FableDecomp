@@ -1,39 +1,34 @@
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cmath>
+#include <new>
+#define private public     // the test sets the members the row reads
+#define protected public
+#include "../src/compiled/00/7b/CTCShotDefinitionBase_IsToDie_007bed10.cpp"   // the row's own code
+#undef private
+#undef protected
 
-struct Shot { char pad[0x60]; int TimeToDie; };
-
-static int g_now = 0;
-extern "C" int __cdecl GetCurrentGameTime(void) { return g_now; }
-
-int __fastcall IsToDie(Shot *self)
+template <class T> static T* Raw()   // storage of the class, all zero: no constructor runs
 {
-    int t = self->TimeToDie;
-    if (t > 0) {
-        if (GetCurrentGameTime() > self->TimeToDie)
-            return 1;
-    }
-    return 0;
+    void* block = std::malloc(sizeof(T)); std::memset(block, 0, sizeof(T)); return static_cast<T*>(block);
 }
+
+static long g_frame = 0;
+long __fastcall CWorld::GetFrame() { return g_frame; }
+
+static int g_fails = 0;
+#define CHECK(c) do { if (!(c)) { ++g_fails; std::printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
 
 int main()
 {
-    Shot s;
-    bool ok = true;
-
-    // TimeToDie <= 0 -> false, no call effect
-    s.TimeToDie = 0;  g_now = 100; if (IsToDie(&s) != 0) ok = false;
-    s.TimeToDie = -5; g_now = 100; if (IsToDie(&s) != 0) ok = false;
-
-    // TimeToDie > 0, now > TimeToDie -> true
-    s.TimeToDie = 10; g_now = 20;  if (IsToDie(&s) != 1)  ok = false;
-
-    // TimeToDie > 0, now == TimeToDie -> false (jle)
-    s.TimeToDie = 10; g_now = 10;  if (IsToDie(&s) != 0) ok = false;
-
-    // TimeToDie > 0, now < TimeToDie -> false
-    s.TimeToDie = 10; g_now = 5;   if (IsToDie(&s) != 0) ok = false;
-
-    if (ok) printf("BEHAVIOR_PASS\n");
-    else    printf("BEHAVIOR_FAIL\n");
+    NThingShot::CTCShotDefinitionBase* shot = Raw<NThingShot::CTCShotDefinitionBase>();
+    shot->DieOnFrame = 0;  g_frame = 100; CHECK(!shot->IsToDie());   // no frame set: never
+    shot->DieOnFrame = -5; g_frame = 100; CHECK(!shot->IsToDie());
+    shot->DieOnFrame = 10; g_frame = 20;  CHECK(shot->IsToDie());    // the frame is past
+    shot->DieOnFrame = 10; g_frame = 10;  CHECK(!shot->IsToDie());   // on the frame itself: not yet
+    shot->DieOnFrame = 10; g_frame = 5;   CHECK(!shot->IsToDie());
+    if (g_fails) { std::printf("BEHAVIOR_FAIL\n"); return 1; }
+    std::printf("BEHAVIOR_PASS\n");
     return 0;
 }
