@@ -1,0 +1,53 @@
+[step 0] 14:53:18 +1s
+[step 0b] 14:53:29 +12s
+[step 0e] 14:53:33 +16s
+header snapshot: 36 staged sources / tests (2 new); HDR_AS_HEAD 26 rows
+[step 1] 14:53:33 +16s
+include_gate: 34 changed path(s), 15 includer line(s) (0 not carried, 0 flags_differ); 15 src/compiled include(s) checked in 73 file(s)
+placeholder_gate: 41 staged files, 0 new placeholder identifiers
+[step 1e] 14:53:36 +19s
+header policy: 36 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 14:53:37 +20s
+catalog edits 1
+oracle edits 6
+rows: 1; owners: 33
+[step 2] 14:53:37 +20s
+catalog 1 manifest 1 oracle 1
+bounds added 1
+relabel 6 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 14:53:39 +22s
+strict headers: 34 rows, 26 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 33 owners, 0 the regrade refuses
+[step 3] 14:53:41 +24s
+table lines 44 to apply; 0 adds already in the table
+{'delete': 20, 'rewitness': 1, 'add': 23} misses 0
+multi-target before 20 after 20 new []
+self_symbols lines added 5 replaced (in-place rows) 29
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 21; descriptive lines left on an old spelling 0
+names with several addresses: 20 (HEAD 20)
+[step 3b] 14:53:42 +25s
+# residual binders: 0
+[step 8] 14:53:52 +35s
+moves 33 expected 33
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 14:54:05 +48s
+KIT_C_PSCTAB_1_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_PSCTAB_1_PRECHECK_PASS
+3d:   ?__copy@@YIPAVCParticleEmitterInfo@NParticleEngine@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 34, stops 0
+4c: CALLTARGETS C_PSCTAB_1: 119 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_PSCTAB_1: 34 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+new-self definers (N4_TOOLS3): 27 landed objects outside the kit define 5 of the 21 new selves (orphan cache census)
+strong-definition pre-check: 34 row objects, 87 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 21 new selves (0 homes define no copy, 0 anonymous-namespace), 705 candidate objects read (34 landed compiled, 0 not compilable), 34 define the self: 34 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies lis
+6: 33 rows pass, 0 stop
+owner link: 33 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols or definers gained 0
+7b:  OK
+PRE6 OK C_PSCTAB_1 14:56:48

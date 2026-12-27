@@ -175,3 +175,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 174	C_HEROEXP_1	72	1bc41f1046	7a5ea4c06d	KIT_C_HEROEXP_1_GATES_PASS	agents/C/kits/C_HEROEXP_1	nothing
 175	C_CREATUREDEF_1	3	cf0ed443cc	c6c8d4fc65	KIT_C_CREATUREDEF_1_GATES_PASS	agents/C/kits/C_CREATUREDEF_1	nothing
 176	C_SCRIPTPRED_1	15	5bcb5a795d	c6c8d4fc65	KIT_C_SCRIPTPRED_1_GATES_PASS	agents/C/kits/C_SCRIPTPRED_1	nothing
+177	C_PSCTAB_1	34	b41f43b775	fd6a97b46b	KIT_C_PSCTAB_1_GATES_PASS	agents/C/kits/C_PSCTAB_1	nothing
