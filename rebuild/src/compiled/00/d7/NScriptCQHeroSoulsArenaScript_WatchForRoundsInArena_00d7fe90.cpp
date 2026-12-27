@@ -13,6 +13,7 @@
 //   frame; the expanded vector-destructor exits after the second ret belong to the row (next function GetJackSpeech 0x00D80AE0 landed).
 // Identity (proven, two sources): Ego_r.pdb / FableWin.pdb name sets hold ?WatchForRoundsInArena@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ;
 //   one reference, from the landed CQ_HeroSoulsArenaScript::Main 0x00D7C890 (0x00D7D5E9, reloc_bindings.tsv), which spawns it.
+#define FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
@@ -36,7 +37,6 @@ inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
-inline CScriptThing::~CScriptThing() {}
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
 

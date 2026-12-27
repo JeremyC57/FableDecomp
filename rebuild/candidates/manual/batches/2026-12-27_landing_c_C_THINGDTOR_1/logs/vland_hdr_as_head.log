@@ -1,0 +1,31 @@
+addr       parity           behav  name
+004abe90   RELOCATION_MATCH PASS   CScriptThing
+00891d50   RELOCATION_MATCH PASS   GetThingWithUID
+00dcc140   RELOCATION_MATCH PASS   Init
+00e82010   RELOCATION_MATCH PASS   Init
+
+WINS: 4
+  004abe90 RELOCATION_MATCH CScriptThing::??0CScriptThing@@QAE@ABV0@@Z
+  00891d50 RELOCATION_MATCH CGameScriptInterface::?GetThingWithUID@CGameScriptInterface@@UBE?AVCScriptThing@@_K@Z
+  00dcc140 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::?Init@CQ_OrchardFarmRaidScript@NScript@@UAEXXZ
+  00e82010 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::?Init@CV_FisticuffsClubScript@NScript@@UAEXXZ
+addr       parity           behav  name
+004abec0   RELOCATION_MATCH PASS   MsgWhoHitMe
+00d374a0   RELOCATION_MATCH PASS   Init
+00e33b00   RELOCATION_MATCH PASS   Main
+00e9d800   RELOCATION_MATCH PASS   Main
+
+WINS: 4
+  004abec0 RELOCATION_MATCH CScriptThing::?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ
+  00d374a0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Villager::?Init@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+  00e33b00 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::CM_AC_DummyMoving::?Main@CM_AC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@EAEXXZ
+  00e9d800 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::CTrophiesBriarTrophy::?Main@CTrophiesBriarTrophy@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
+addr       parity           behav  name
+004abf00   RELOCATION_MATCH PASS   MsgWhoTalkedToMe
+00da6740   RELOCATION_MATCH PASS   Main
+00e399d0   RELOCATION_MATCH PASS   Init
+
+WINS: 3
+  004abf00 RELOCATION_MATCH CScriptThing::?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ
+  00da6740 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CM_NotThisWay::?Main@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00e399d0 RELOCATION_MATCH NScript::CV_BordelloScript::?Init@CV_BordelloScript@NScript@@UAEXXZ

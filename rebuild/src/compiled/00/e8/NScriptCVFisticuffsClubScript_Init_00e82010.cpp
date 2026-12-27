@@ -12,80 +12,23 @@
 //          re-stores its vtable, releases its (null) block, zeroes the words and calls the base destructor.
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
-//   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+//   class-keyed); the class is the one of engine/CV_FisticuffsClubScript.h.
 // Naming wave 35: identity outer script vtable 012eaf14 slot 3 (slot 1 RegisterMain pushes "Main" 0x012C2F94); enclosing 00e82220 (slot 2) registers 4 entity scripts whose PDB Alloc outer is CV_FisticuffsClubScript; PDB ?Init@CV_FisticuffsClubScript@NScript@@; refs=1; was NScript::CV_FisticuffsClubScript::ResetRegion_00e82010 (wave3/labels_alloc.tsv); PDB ?Init@CV_FisticuffsClubScript@NScript@@UAEXXZ in Ego_r.pdb / FableWin.pdb.
-//   Was `?ResetRegion_00e82010@CV_FisticuffsClubScript@NScript@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own)); same bytes.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-struct SScriptThingInfo {                          // the counted block behind CScriptThing::PImp_Info
-    long m_references;                             // +0
-    void (__fastcall* m_pfnDestroy)(void*);        // +4
-    void* m_pObject;                               // +8
-};
-
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
-    void* PImp_Data;                               // +0x04
-    SScriptThingInfo* PImp_Info;                   // +0x08
-    CScriptThing() : PImp_Data(0), PImp_Info(0) { }
-    ~CScriptThing()
-    {
-        if (PImp_Info) {
-            --PImp_Info->m_references;
-            if (PImp_Info->m_references == 0) {
-                PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
-                delete PImp_Info;
-            }
-        }
-        PImp_Data = 0;
-        PImp_Info = 0;
-    }
-    CScriptThing& operator=(const CScriptThing& other)
-    {
-        SScriptThingInfo* info = other.PImp_Info;
-        void* data = other.PImp_Data;
-        if (PImp_Info != info) {
-            if (PImp_Info) {
-                --PImp_Info->m_references;
-                if (PImp_Info->m_references == 0) {
-                    PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
-                    delete PImp_Info;
-                }
-            }
-            PImp_Data = data;
-            PImp_Info = info;
-            if (info)
-                ++info->m_references;
-        }
-        return *this;
-    }
-public:
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-};
-
-namespace NScript {
-class CV_FisticuffsClubScript {
-public:
-    unsigned char _base[0x44];   // (-4: now the vptr of the virtual member)
-    long RelevantRegion;                           // +0x48
-    unsigned char _pad_0x4c[0x95 - 0x4c];
-    bool CompletedKnotholePunchClub;               // +0x95
-    bool CompletedBowerstonePunchClub;             // +0x96
-    bool CompletedBanditPunchClub;                 // +0x97
-    bool CompletedOakvalePunchClub;                // +0x98
-    unsigned char _pad_0x99[0x3];
-    CScriptThing Village;                          // +0x9c
-public:
-    virtual void Init();                          // PDB ?Init@CV_FisticuffsClubScript@NScript@@UAEXXZ
-};
-} // namespace NScript
-using NScript::CV_FisticuffsClubScript;
+//   Was `?ResetRegion_00e82010@CV_FisticuffsClubScript@NScript@@QAEXXZ`; the PDB member since then.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CV_FisticuffsClubScript.h"
+inline CScriptThing::CScriptThing() { }
 
 void NScript::CV_FisticuffsClubScript::Init()
 {
-    RelevantRegion = 6;
+    RelevantRegion = NOT_GOT_REGION;
     Village = CScriptThing();
     CompletedKnotholePunchClub = false;
     CompletedBowerstonePunchClub = false;

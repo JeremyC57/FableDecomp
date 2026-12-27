@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d7fe90   RELOCATION_MATCH PASS   WatchForRoundsInArena
+
+WINS: 1
+  00d7fe90 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::?WatchForRoundsInArena@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ
