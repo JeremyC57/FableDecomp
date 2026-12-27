@@ -32,6 +32,12 @@ class CPersistContext;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_UndeadRisingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CTOR
+    // Opt-in (row 0x00E0AFE0): the constructor (name in FableWin.pdb, Ego_d.pdb) and Alloc 0x00E0E760 (Ego_r.pdb, FableWin.pdb, Ego_d.pdb).
+public:
+    CQ_UndeadRisingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+#endif
 #ifdef FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_EMIT_VFTABLE
 public:
     // Opt-in (row 0x00E0E7B0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that

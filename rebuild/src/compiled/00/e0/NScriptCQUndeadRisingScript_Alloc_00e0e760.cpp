@@ -10,43 +10,5 @@
 //   store), the CGameScriptInterface model is the landed 88-slot one (RegisterTimer = slot 87, +0x15C).
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterface* g_pGameScriptInterface;    // 0x0143E8F8
-// NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
-//   CGameScriptInterfaceBase& (Ego_r + FableWin).
-#include "engine/CLevelScriptBase.h"
-#include "fable_string.h"
-#include "engine/CCountedPointer.h"
-#include "engine/CScriptThing.h"
-#include "stlport/fable_containers.h"
-class CScriptThing;
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_UndeadRisingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    unsigned long number_of_zombie_tokens_in_right_area;   // +0x48
-    unsigned long number_of_boss_kills_in_right_area;      // +0x4c
-    bool HeroReachedCentre;                             // +0x50
-    bool BossCutscenePlayed;
-    bool MissionSucceeded;
-    bool MissionFailed;                                 // +0x53
-    bool LightsActivated[8];                            // +0x54
-    long quest_status;                                  // +0x5c (an unnamed enum in the PDB)
-    std::vector<CScriptThing> activation_points;             // +0x60
-    std::vector<CScriptThing> boss_points;                   // +0x6c
-    CQ_UndeadRisingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
-    static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-public:
-    virtual void RegisterMain();
-    virtual void Main();
-    virtual void Init();
-};
-CScriptBase* __fastcall CQ_UndeadRisingScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-{
-    return new CQ_UndeadRisingScript(data, game);
-}
-}
+// TU: the compiler writes this function in the file of 0x00E0AFE0, which is included with no code of its own.
+#include "../src/compiled/00/e0/NScriptCQUndeadRisingScript_CQ_UndeadRisingScript_00e0afe0.cpp"

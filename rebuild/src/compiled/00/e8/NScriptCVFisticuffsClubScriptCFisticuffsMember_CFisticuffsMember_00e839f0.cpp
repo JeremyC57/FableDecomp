@@ -14,53 +14,5 @@
 //   ShoutTimer +0x24, CheerName +0x28, BooName +0x2c.
 // Callees: CCharString::~CCharString 0x0099EAE0 (x2), CTimer::~CTimer inline (engine/CTimer.h: interface slot 88 DeregisterTimer,
 //   +0x160, through pDSTGame 0x0143E8F8), ~CEntityScriptBase 0x00F35B40 (tail).
-// TU: retail's own out-of-line ctor (0x00E83920, landed) is defined here, which emits the vtable, ??_G and this implicit dtor (the
-//   landed CQ_MinionCampScript::CBriarRose dtor 0x00D9FED0 model).
-void operator delete(void* p);                          // 0x00BFE9BC
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-#include "engine/CTimer.h"
-inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
-inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"
-#include "engine/CScriptThing.h"
-inline CScriptThing::~CScriptThing() {}
-#include "engine/CEntityScriptBase.h"
-#include "engine/CLevelScriptBase.h"
-class CCharStringData;
-class CCharString {
-public:
-    CCharString();                                      // 0x0099E4B0
-    ~CCharString();                                     // 0x0099EAE0
-    CCharStringData* PStringData;
-};
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_FisticuffsClubScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CFisticuffsMember : public CEntityScriptBase {
-    public:
-        CV_FisticuffsClubScript* ParentClass;                           // +0x14
-        CQ_SunnyvaleMasterData*  PMasterData;                           // +0x18
-        bool                     PerformingCheerOrBoo;                  // +0x1c
-        long                     FC_Status;                             // +0x20
-        CTimer                   ShoutTimer;                            // +0x24
-        CCharString              CheerName;                             // +0x28
-        CCharString              BooName;                               // +0x2c
-        CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-        virtual void Main();
-        virtual void Init();
-        virtual void OnPredicateFail();
-    public:
-        virtual CScriptBase* GetParentScript() const;
-    };
-};
-CV_FisticuffsClubScript::CFisticuffsMember::CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00E83920
-    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-{
-    PMasterData = (CQ_SunnyvaleMasterData*)data;
-}
-}
+// TU: the compiler writes this function in the file of 0x00E83920, which is included with no code of its own.
+#include "../src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_CFisticuffsMember_00e83920.cpp"

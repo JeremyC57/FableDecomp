@@ -15,61 +15,18 @@
 //   Was `??0CPermanentBarrier@@QAE@PAUCQ_EndGameFocalSitesScript@@PAUCQ_SunnyvaleMasterData@@ABUCScriptThing_Calls@@@Z`: the class is nested in NScript::CQ_EndGameFocalSitesScript with the PDB parameter types; the row's
 //   CScriptThing_Calls stand-in is spelled CScriptThing (its copy ctor 0x004ABE90 is ??0CScriptThing@@QAE@ABV0@@Z); same bytes.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_ALLOC_INCLASS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-
-struct CGameScriptInterface_Calls;
-
-struct CQuestScriptBase_Retail {                            // the parent quest script: interface pointer at +0x40
-    unsigned char         _pad[0x40];
-    CGameScriptInterface_Calls* GSI;                              // +0x40
-};
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_EndGameFocalSitesScript : public CQuestScriptBase_Retail {
-public:
-    class CPermanentBarrier;            // the entity class below (naming wave 35)
-};
-}
-using NScript::CQ_EndGameFocalSitesScript;
-using NScript::CQ_SunnyvaleMasterData;
-class CScriptDataBase;
-
-struct CEntityScriptRoot {                                  // root: its vtable store is dead
-    virtual void v00();
-    CGameScriptInterface_Calls* PQuest;                           // +0x04
-    CEntityScriptRoot(CGameScriptInterface_Calls* quest) : PQuest(quest) { }
-};
-
-class CEntityScriptBase : public CEntityScriptRoot { public:              // vtable 0x012C3224
-    virtual void v00();
-    CScriptThing Thing;                                     // +0x08
-    CEntityScriptBase(CQuestScriptBase_Retail* parent, const CScriptThing& thing)
-        : CEntityScriptRoot(parent->GSI), Thing(thing) { }
-};
-
-struct CScriptThingVector {                                 // retail std::vector<CScriptThing> (12 bytes)
-    CScriptThing* m_pFirst;
-    CScriptThing* m_pLast;
-    CScriptThing* m_pEnd;
-    CScriptThingVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-};
-
-namespace NScript {
-class CQ_EndGameFocalSitesScript::CPermanentBarrier : public CEntityScriptBase {
-public:              // vtable 0x012CC48C, 0x34 bytes
-    virtual void v00();
-    CQ_EndGameFocalSitesScript* ParentClass;                // +0x14
-    CQ_SunnyvaleMasterData*     PMasterData;                // +0x18
-    CScriptThingVector          particle_effectVector;      // +0x1c
-    CScriptThingVector          MyMarkerVector;             // +0x28
-    CPermanentBarrier(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me);
-};
-}
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CQ_EndGameFocalSitesScript.h"
 
 NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier::CPermanentBarrier(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CEntityScriptBase(&parent, me), ParentClass(&parent)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
 {
     PMasterData = (CQ_SunnyvaleMasterData*)data;
 }

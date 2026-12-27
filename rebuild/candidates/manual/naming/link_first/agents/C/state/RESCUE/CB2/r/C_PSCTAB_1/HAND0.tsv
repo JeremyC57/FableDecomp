@@ -1,5 +1,4 @@
 006e2550	?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z	??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z	006e2550
-009cc9f0	?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	009cc9f0
 00af07a0	?SetDefault@CRightHandedSet@@QAEXXZ	?SetIdentity@CRightHandedSet@@QAEXXZ	00af07a0
 00af10c0	?CParticleEmitter_scalar_deleting_destructor@@YIPAXPAUCParticleEmitter@@HI@Z	??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z	00af10c0
 00af11e0	?GetDataFormatVersion@CParticleDataBank@@QAEHXZ	?GetDataFormatVersion@CParticleDataBank@NParticleEngine@@MAEKXZ	00af11e0

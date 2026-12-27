@@ -27,6 +27,12 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_AwakeningTheOracleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CTOR
+    // Opt-in (row 0x00CFAD30): the constructor, and slot 4 of the class table 0x012C78B0; names in Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
+public:
+    CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    virtual void OnPersist(CPersistContext&);                            // 0x00CFAF70 (slot 4)
+#endif
 public:
 #ifdef FABLE_RETAIL_SCYTHE_BEFORE_TABLETS_PASS27
     CQ_AwakeningTheOracleScript(CScriptDataBase*, CGameScriptInterfaceBase&);

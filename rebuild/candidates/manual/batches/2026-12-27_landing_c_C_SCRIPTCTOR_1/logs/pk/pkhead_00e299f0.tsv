@@ -1,0 +1,10 @@
+# leaf ??0CQS_ScytheInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptRecordSetBase_00e299f0@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptRecordSetBase_00e299f0@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$CRetailMap@$0BI@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$CRetailMap@$0CE@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@$0CE@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailMap@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailMap@$0CE@@@QAE@XZ
+NEQ	NEQ	00e2ab30	c	pickany	30	48	n	y	??_GCQS_ScytheInfoScript@NScript@@UAEPAXI@Z

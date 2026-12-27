@@ -1,0 +1,13 @@
+# leaf ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cd4490	c	pickany	23	23	n	n	??0CCounter@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CQuestScriptObject@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCScriptThing@@U?$allocator@VCScriptThing@@@@@@QAE@ABU?$allocator@VCScriptThing@@@@PAVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCScriptThing@@@@QAE@ABU?$allocator@VCScriptThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCScriptThing@@@@QAE@XZ
+EQ	EQ	00e62760	c	pickany	30	30	n	y	??_GCV_BodyGuardScript@NScript@@UAEPAXI@Z
+NEQ	NEQ	00e62780	a2,b	pickany	71	163	n	y	??1CV_BodyGuardScript@NScript@@UAE@XZ

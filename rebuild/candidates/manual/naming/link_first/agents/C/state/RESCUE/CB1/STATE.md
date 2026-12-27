@@ -889,3 +889,9 @@ C_CTCLIST_1 k/: USED_OK.txt = 00804020; README ends with "## Cures tried" + the 
 10:30-10:56 C_HEROCOMBAT_1 built with 57 rows (build exit 0), its chain was running; everything of that is lost. After its build: references to ??0CHeroAbilityStatWeight in the final 006765a0 object again (only .debug$F), nrtest, calltgt (11 NEW lines on 00450930, accepted), sha to main. Then C_HEROEXP_1.
 C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd stays until C_HEROEXP_1 is built. main removed wt_cb4 at 10:50 (it is back by the restore, unused)
 11:37 trees at 4f868dd7; CTC k/ completed (newrow.py, kitfiles, emu_valid.py written again), tools redone, CTC build STARTED at 4f868dd7
+11:39 main: CTC sha same -> full gate without asking; HEROEXP 72 rows without 0064a060; remove v12/kb2 after look
+11:40 disk cleared to 6 GB (v12/kb2 trees, v12/kt trees, old BANK_CLASS_2 folders); v12/kt/head_* must be made again by ktree.sh before a draft compile or trial. k/C_CTCLIST_1/fixreadme.py = README texts after fillauto
+11:53 CTC built, stage sha 803c183878 EQUAL; LEFT 6 lines (was 0) being read; chain runs
+11:54 census/cache is from 02:14: 6313 rows without entry; 4 kit rows filled (run_cen.sh); asked main who fills; CTC to be built again after the fill, no gate before
+11:57 main fills the census (wt_census c04f0b1815, 4 workers, about 30 min); t/censusfull.py added, build_check.sh and gatet.sh stop on a gap. After main's word: rebuild CTC at newest head, compare sha + tables with KEEP copy, then full gate if sha equal
+12:06 stopped my own check run of the first CTC build (build_check.sh was edited while it ran; the kit is built again anyway). RULE: replace scripts by mv, never in place while they may run. Tables of this build kept in pm/keep_ctc_b1

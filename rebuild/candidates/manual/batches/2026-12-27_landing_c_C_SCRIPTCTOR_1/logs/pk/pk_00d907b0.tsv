@@ -1,0 +1,16 @@
+# leaf ?Main@CJamesCommentMarker@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Thing@CScriptThingLocal@@QBEABVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Destroy@CScriptThingLocal@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00e241b0	b,c	pickany	25	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+EQ	EQ	00cd4490	c	pickany	23	23	n	n	??0CCounter@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CScriptThingInline@@UAE@XZ
+EQ	EQ	004ab170	t	pickany	87	87	n	y	??_GCScriptThingInline@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?DestroyInline@CScriptThingLocal@@QAEXXZ
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ

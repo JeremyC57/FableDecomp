@@ -3,10 +3,10 @@
 //   (the Adv variant also requires the Nymph to be dead)
 //   passes HC_BanditTimeBeforeComment seconds, then has James say the marker's data string (MakeBanditComment) and removes
 //   the marker; the counter restarts when James is away and is pulled back one second when a comment is refused
-// Leaf: ?Main@CJamesCommentMarkerAdv@@
+// Leaf: ?Main@CJamesCommentMarkerAdv@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D90B30, 851 bytes (+ int3 padding).
-// Callees: GameCalls (g_pGameScriptInterface 0x0143E8F8) slots 7 NewScriptFrame, 72 GetThingWithScriptName, 108 RemoveThing,
+// Callees: the game interface (pDSTGame 0x0143E8F8) slots 7 NewScriptFrame, 72 GetThingWithScriptName, 108 RemoveThing,
 //   653 GetWorldFrame (the inline CCounter ctor); CIsThingAlive predicate (vtable 0x012C32F0, CScriptThing copy 0x004ABE90 /
 //   dtor 0x004AA840), SetPredicate 0x00F35B10, IsActiveThreadTerminating 0x00F35B30, IsDistanceBetweenThingsUnder 0x00CBE2FF
 //   (__fastcall), CCounter::operator> 0x00D90670 / operator= 0x00D90550 (landed), CQ_HobbeCaveScript::MakeBanditComment
@@ -1030,11 +1030,11 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public: 
   reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
  }
 };
-extern GameCalls* g_pGameScriptInterface;          // 0x0143E8F8
+extern CGameScriptInterfaceBase* pDSTGame;          // 0x0143E8F8 (Ego_r.pdb, FableWin.pdb)
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
 class CCounter { public:
  long RelevantWorldFrame;
- CCounter() { RelevantWorldFrame = g_pGameScriptInterface->GetWorldFrame(); }
+ CCounter() : RelevantWorldFrame(pDSTGame->GetWorldFrame()) { }
  bool operator>(float seconds) const;               // 0x00D90670
  CCounter& operator=(float seconds);                // 0x00D90550
 };

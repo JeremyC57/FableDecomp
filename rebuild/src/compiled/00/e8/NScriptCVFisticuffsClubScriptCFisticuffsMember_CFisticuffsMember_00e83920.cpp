@@ -16,53 +16,22 @@
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-class CScriptDataBase;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSMEMBER_ALLOC_INCLASS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::~CScriptThing() { }
-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
-    virtual void v00();
-    CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
-    CScriptThing          Me;                 // +0x08
-    CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
-};
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
-#include "engine/CTimer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CGameScriptInterface.h"
+#include "engine/CV_FisticuffsClubScript.h"
+extern CGameScriptInterfaceBase* pDSTGame;               // 0x0143E8F8
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
-class CCharString { public:
-    void* PStringData;
-    CCharString();                            // 0x0099E4B0
-};
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_FisticuffsClubScript {                         // the owning quest script: only Game is read
-public:
-    unsigned char         _pad00[0x40];                 // CScriptBase
-    CGameScriptInterface* Game;                         // +0x40 (CLevelScriptBase<T>::Game)
-    class CFisticuffsMember;
-};
-class CV_FisticuffsClubScript::CFisticuffsMember : public CEntityScriptBase {   // vtable 0x012EB0F8
-public:
-    CV_FisticuffsClubScript* ParentClass;               // +0x14
-    CQ_SunnyvaleMasterData*  PMasterData;               // +0x18
-    bool                     PerformingCheerOrBoo;      // +0x1c
-    long                     FC_Status;                 // +0x20
-    CTimer                   ShoutTimer;                // +0x24
-    CCharString              CheerName;                 // +0x28
-    CCharString              BooName;                   // +0x2c
-    virtual void v00();
-    CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);
-};
-CV_FisticuffsClubScript::CFisticuffsMember::CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CEntityScriptBase(me, parent.Game), ParentClass(&parent)
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+
+NScript::CV_FisticuffsClubScript::CFisticuffsMember::CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
 {
     PMasterData = (CQ_SunnyvaleMasterData*)data;
-}
 }

@@ -16,57 +16,21 @@
 //   `__declspec(novtable)` CLevelScriptBase<T> before the derived vtable store; arrays of classes with an inline constructor
 //   and no destructor in the TU become inline counted loops (`mov ebx,12h` ... `dec ebx ; jne`); the scalars stay
 //   uninitialised; CScriptThing() is CBaseClass() + its vtable + the two zeroed counted-pointer words.
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-class CScriptBase { public:                                    // 0x40 bytes, the quest-script root
-    virtual ~CScriptBase();
-    unsigned char _body[0x3c];                          // +0x04..+0x3f
-    CScriptBase();                                      // 0x00CB8110
-};
-template <class TData>
-struct __declspec(novtable) CLevelScriptBase : CScriptBase {
-    CGameScriptInterfaceBase* Game;                     // +0x40
-    TData*                MasterScriptData;             // +0x44
-    CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
-};
-class CCharString { public: void* PStringData; CCharString(); };   // default ctor 0x0099E4B0
-#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::CScriptThing() : CBaseClass(), PImp() { }
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_TourGuideScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {   // vtable 0x012F46B8
-public:
-    struct WaypointData {                               // 12 bytes
-        CCharString locMarker;                          // +0x0
-        CCharString locTextOverheard;                   // +0x4
-        CCharString locTextRequested;                   // +0x8
-        WaypointData() { }
-    };
-    WaypointData WaypointInfo[18];                      // +0x48
-    bool TourGuideKilled;                               // +0x120
-    bool AllFollowersDead;
-    bool QuestFinished;
-    bool TourFinished;
-    bool QuestActivated;
-    bool Initialise;
-    bool SpawnedQuestFinishThread;                      // +0x126
-    CCharString RandomGuideResponse[5];                 // +0x128
-    CCharString RandomFollowerResponseM[5];             // +0x13c
-    CCharString RandomFollowerResponseF[5];             // +0x150
-    long WaypointCounter;                               // +0x164
-    CScriptThing NextTourWaypoint;                      // +0x168
-    bool GuideSpokenToHeroThisWaypoint;                 // +0x174
-    bool OverheardTourGuideThisWaypoint;                // +0x175
-    CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-};
-CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+#include "engine/CGameScriptInterface.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CV_TourGuideScript.h"
+inline CScriptThing::CScriptThing() { }
+
+NScript::CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
-}
 }

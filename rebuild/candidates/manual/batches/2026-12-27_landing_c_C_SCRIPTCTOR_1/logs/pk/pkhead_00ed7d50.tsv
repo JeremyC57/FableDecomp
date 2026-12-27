@@ -1,0 +1,6 @@
+# leaf ??0CTB_Bard@CV_TalentlessBardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@ABVCScriptThing@@PAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??1CEntityScriptBase@@QAE@XZ

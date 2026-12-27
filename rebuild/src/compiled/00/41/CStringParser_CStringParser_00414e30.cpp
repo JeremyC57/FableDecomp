@@ -1,72 +1,21 @@
-// CStringParser::CStringParser(char*, void (*)(CCharString*), const CCharString&, long) -- constructs the parser members and initialises it over the given text
-// Leaf: ??0CStringParser@@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00414E30, 88 bytes. Callees: CBaseClass::CBaseClass @ 0x0099A2D0,
-// CCharString::CCharString() @ 0x0099E4B0 (Filename, TempCharString), malloc @ 0x00BFEA0E (the comment list's head
-// node), CStringParser::Init(char*, callback, const CCharString&, long) @ 0x009B9530. Manifest label
-// "CStringParser::ConstructorInitialize".
-// Layout: retail CStringParser is 0x28 bytes, not the PDB's 0x30 (engine/CStringParser.h): the comment list is ONE word
-// here (head pointer, 16-byte self-linked head node) where the PDB has 12 bytes, so ErrorCallback sits at +0x18 and
-// CursorPos (InQuotes, StringPos, Line) at +0x1C. The header disagrees with the bytes, so the class is modelled locally
-// with the PDB member names (CBase root with the vtable 0x0122D874).
-// Shape: the comment list's inline constructor zeroes the head, allocates the 16-byte node, self-links it and stores it
-// after the `add esp,4` (as the landed default constructor 0x00485C90); ErrorCallback and CursorPos are left to Init.
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+// CStringParser::CStringParser(const char*, error function, const CCharString&, long) -- a parser on a text, with its error function, the name of the file and the first line's number
+// Leaf: ??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00414E30, 88 bytes, `ret 10h`; class table 0x0122D874. Ten callers, 0x009EC890 among them.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CBaseClass's constructor 0x0099A2D0, CCharString's constructor 0x0099E4B0 (Filename, TempCharString), malloc 0x00BFEA0E (the empty node of the list of comments),
+//   CStringParser::Init 0x009B9530.
+// The body stands in the class's header (engine/CStringParser.h): Fable.exe expands it in 0x00501D30 (0x00501DD2..0x00501E0D), and both Ego_r.pdb and FableWin.pdb have the
+//   function in command_line.obj, the first file that uses it, not in the parser's own file. So it is a pick-any function.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
+#include "engine/CStringParser.h"
 
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class CCharStringData { public:
-    char*         PData;                           // +0x0
-    unsigned long Length;                          // +0x4
-};
-extern char g_emptyLiteral_0129aaf4[];             // 0x0129AAF4: ""
-
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString();                                 // 0x0099E4B0
-    CCharString(const CCharString& other);         // 0x0099EC30
-    CCharString(const char* text, long length);    // 0x0099EBF0 (-1 = strlen)
-    ~CCharString();                                // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
-};
-
-struct CStringParserCommentList {                  // retail list<CStringParserCommentBoundaries>: the head pointer only
-    struct SNode { SNode* Next; SNode* Prev; char* PStart; char* PEnd; };
-    SNode* m_pHead;
-    CStringParserCommentList() : m_pHead(0)
-    {
-        SNode* node = (SNode*)malloc(sizeof(SNode));
-        node->Next = node;
-        node->Prev = node;
-        m_pHead = node;
-    }
-    CStringParserCommentList(const CStringParserCommentList& other);   // 0x00463871
-};
-
-struct CCursorPos {
-    bool          InQuotes;                        // +0x0
-    unsigned long StringPos;                       // +0x4
-    unsigned long Line;                            // +0x8
-};
-
-class CParsedItem;
-typedef void (__fastcall* TStringParserErrorCallback)(const CCharString&);
-
-class CStringParser : public CBaseClass {               // vtable 0x0122D874
-public:
-    char*                      String;             // +0x04
-    unsigned long              BaseLineOffset;     // +0x08
-    CCharString                Filename;           // +0x0C
-    CCharString                TempCharString;     // +0x10
-    CStringParserCommentList   Comments;           // +0x14
-    TStringParserErrorCallback ErrorCallback;      // +0x18
-    CCursorPos                 CursorPos;          // +0x1C
-    CStringParser(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);
-    void Init(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);   // 0x009B9530
-};
-
-CStringParser::CStringParser(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset)
+namespace {
+// Fidelity: scaffolding, not retail: the smallest use of the constructor and of the destructor, so this file emits both functions of the class table. Internal to this file.
+void ReferenceConstructorFromText(const char* text, void (__fastcall* callback)(const CCharString&), const CCharString& filename, long base_line_offset)
 {
-    Init(text, errorCallback, filename, baseLineOffset);
+    CStringParser parser(text, callback, filename, base_line_offset);
+}
 }

@@ -1,0 +1,2 @@
+address	from	to	rule
+00414e30	NODUPLICATES	ANY	written in the class; expanded in 0x00501D30 (0x00501DD2 to 0x00501E0D); Ego_r.pdb and FableWin.pdb take it from command_line.obj, the parser's own functions stand in lib_string_parser.obj

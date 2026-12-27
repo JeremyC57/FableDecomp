@@ -1,11 +1,11 @@
 """wholeobj.py HEADPAT NEWPAT ROW.. (@ in a pattern stands for the row): the whole object files before and after -- every section in order (name, flags, bytes, selection, relocations with the
-names of their targets) and every symbol (name, value, section, type, class, weak default). Only the header's time stamp, the .file symbol (path of the source) and the compiler's .debug$S record are left out."""
-import sys,struct
+names of their targets) and every symbol (name, value, section, type, class, weak default). Only the header's time stamp, the .file symbol (path of the source) and the compiler's .debug$S record are left out; the digits of ?A0x........ (they follow the path of the source) too."""
+import sys,struct,re
 def read(p):
     d=open(p,'rb').read(); n=struct.unpack_from('<H',d,2)[0]; so,ns,oh=struct.unpack_from('<IIH',d,8); st=so+18*ns
     def nm(q):
         if q[:4]!=b'\0\0\0\0': return q.rstrip(b'\0').decode('latin-1')
-        o=st+struct.unpack_from('<I',q,4)[0]; return d[o:d.index(b'\0',o)].decode('latin-1')
+        o=st+struct.unpack_from('<I',q,4)[0]; return re.sub(r'\?A0x[0-9a-f]{8}','?A0x',d[o:d.index(b'\0',o)].decode('latin-1'))
     N={}; Y=[]; i=0
     while i<ns:
         o=so+18*i; v,s,t,c,a=struct.unpack_from('<IhHBB',d,o+8); N[i]=nm(d[o:o+8]); Y.append([N[i],v,s,t,c,d[o+18:o+18+18*a],a]); i+=1+a

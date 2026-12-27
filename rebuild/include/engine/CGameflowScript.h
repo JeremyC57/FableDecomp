@@ -20,6 +20,12 @@ class CPersistContext;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CGameflowScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CGAMEFLOWSCRIPT_CTOR
+    // Opt-in (rows 0x00CE6CB0 and 0x00CEF950): the constructor and Alloc, which expands it; names in FableWin.pdb, Ego_d.pdb / Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
+public:
+    CGameflowScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+#endif
 #ifdef FABLE_RETAIL_CGAMEFLOWSCRIPT_EMIT_VFTABLE
 public:
     // Opt-in (row 0x00CEF9A0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that

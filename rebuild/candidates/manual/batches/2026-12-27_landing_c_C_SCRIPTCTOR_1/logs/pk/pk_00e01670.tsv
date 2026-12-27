@@ -1,0 +1,7 @@
+# leaf ??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	y	??_GCEntityScriptBase@@UAEPAXI@Z
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+EQ	EQ	00e016f0	c	pickany	30	30	n	y	??_GCDarkwoodTrader@CQ_TraderEscortScript@NScript@@UAEPAXI@Z
+EQ	EQ	00e01710	a2,b	pickany	65	65	n	y	??1CDarkwoodTrader@CQ_TraderEscortScript@NScript@@UAE@XZ

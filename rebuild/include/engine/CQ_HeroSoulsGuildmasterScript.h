@@ -35,6 +35,10 @@ public:
     virtual void RegisterMain();                                         // 0x00D84C20 (slot 1)
     virtual void Main();                                                 // 0x00D84D60 (slot 2)
     virtual void Init();                                                 // 0x00D84BB0 (slot 3)
+#ifdef FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_VIRTUALS
+    // Opt-in (row 0x00D84B50): slot 4 of the class table 0x012D4804; names in Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
+    virtual void OnPersist(CPersistContext&);                            // 0x00D84CE0 (slot 4)
+#endif
     void PlayCutscene(CCharString);                                      // 0x00D872D0
     bool PlayedBriarCS;                                                  // +0x48
     bool PlayedGuildMasterCS;                                            // +0x49

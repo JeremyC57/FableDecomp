@@ -65,6 +65,7 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
 #include "engine/CTimer.h"
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) {}
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 
 namespace NScript {
 class CQ_RansomVictimScript : public CQuestScriptBase {

@@ -1,0 +1,7 @@
+# leaf ??_GCSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	a,b	pickany	49	49	y	y	??_I@YGXPAXIHP6EX0@Z@Z
+NEQ	NEQ	00dc3df0	b	pickany	85	79	n	n	??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?EmitSkeleton@?A0x721d84f1@@YAPAVCEntityScriptBase@@AAVCQ_OpeningGraveyardSecretPassageScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@Z

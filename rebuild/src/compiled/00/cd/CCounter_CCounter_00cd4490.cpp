@@ -1,5 +1,5 @@
 // CCounter::CCounter() -- a frame counter: records the thing manager's current world frame as its reference frame
-// Leaf: ??0CCounter
+// Leaf: ??0CCounter@@QAE@XZ
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD4490, length 23 bytes.
@@ -11,15 +11,21 @@
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
+#include <new>
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
 
 class CCounter { public:
     long RelevantWorldFrame;                       // +0x00
-    CCounter();
+    CCounter() : RelevantWorldFrame(pDSTGame->GetWorldFrame()) { }   // inline in retail: the script constructors that hold a counter expand it (0x00E5D140)
 };
 
-CCounter::CCounter()
-    : RelevantWorldFrame(pDSTGame->GetWorldFrame())
+namespace {
+// Refers to the constructor without expanding it, so that this object has its copy (as the row 0x00CD4450 for CTimer)
+#pragma inline_depth(0)
+void ReferenceCounterCtor(void* where)
 {
+    new (where) CCounter;
+}
+#pragma inline_depth()
 }

@@ -10,21 +10,5 @@
 // Emission: the PDB constructor (header opt-in FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS) is defined inline here and
 //   expanded by an anonymous-namespace helper. VC7.1 still emits an unreferenced out-of-line ??0CSecretPassageSkeleton copy (HEAD emitted
 //   the same name as a strong local-model definition; retail has none: the skeleton Alloc expands it).
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
-#define FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
-#include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
-inline NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::CSecretPassageSkeleton(
-    CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CEntityScriptBase(*parent.Game, me), ParentClass(parent), PMasterData((CQ_SunnyvaleMasterData*)data)
-{
-}
-namespace {
-// Fidelity: scaffolding, not retail -- expands the constructor so the TU emits the vftable and the ??_G leaf (anonymous namespace,
-//   hashed name; the 0x00BB1740 / 0x00BCA060 pattern).
-CEntityScriptBase* EmitSkeleton(NScript::CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return new NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton(parent, data, me);
-}
-}
+// TU: VC7.1 writes the function beside the class table; the file of 0x00DC3DF0 emits both and is included with no code of its own.
+#include "../src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_CSecretPassageSkeleton_00dc3df0.cpp"

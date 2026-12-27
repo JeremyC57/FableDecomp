@@ -3550,8 +3550,6 @@ _rand	00bfeb16	00d2c530
 ??1CIsThingAlive@NScript@@UAE@XZ	00e241b0	00e4a060
 ??4CRetailVector_CCharString@@QAEAAU0@ABU0@@Z	00432ee9	00e54c50
 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e72a0	00eb6a00
-??0CScriptBaseNative@@QAE@XZ	00cb8110	00ed76e0
-??_7CScriptThingConstructorView@@6B@	01238c8c	00ed76e0
 ??0CArenaCreatureDefVector@@QAE@ABU0@@Z	00f25d20	00f25f50
 ??_7CArenaWaveDef@@6B@	012fb2f0	00f25c60
 ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z	00f25f90	00f25ca0
@@ -6417,7 +6415,6 @@ _ImmAssociateContext@8	00cb5564	00cb5130
 ??$__make_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@0PAH@Z	00cbbc00	00cbd0f0
 ??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@PAH@Z	00cbbad0	00cbd0f0
 ??$sort_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z	00cbc580	00cbd0f0
-?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	0143e8f8	00ed76e0
 ?AtmosMusicType@@3PAVCSymbolMap@@A	0143e900	00cbeb1a
 ?g_bSkipCutsceneWithActionButton@@3_NA	0143e8f4	00cbeb7e
 ?Append@CCharString@@QAEXDK@Z	0099f3b0	00cbf050
@@ -10290,7 +10287,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_7CQ_RansomVictimScript@NScript@@6B@	012dce70	00de0320
 ??_7CQ_SecretPassageScript@NScript@@6B@	012ddc30	00dec7f0
 ?MotherTortureThread@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0750	00df06a0
-??_7CVtable_012c3224@@6B@	012c3224	00eb2000
 ??_7CV_TravellingHeroesScript@NScript@@6B@	012f407c	00edeba0
 ?Normalise@C2DVector@@QAEAAV1@XZ	00a14540	00979260
 ??_7?$CEntityScriptBinding@VCQ_BanditCampScript@NScript@@@@6B@	012c850c	00d00af0
@@ -28144,7 +28140,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?_M_insert_overflow@CTutorialCategoryVector@@QAEXPAW4ETutorialCategory@@ABW42@ABU__true_type@@I_N@Z	00411a10	00408a70
 ??$sort@PAVCWideString@@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@@Z	004977d0	00495890
 ?AddFile@CWADBank@@QAEXABVCWideString@@@Z	00a3a410	00502170
-?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z	00501d30	00502170
 ?g_WADBuildLevels@@3_NA	0137545a	00502170
 ??0CVideoSys@@QAE@XZ	00a3bc70	00547c90
 ??8CDateAndTime@@QBE_NABV0@@Z	009e9ad0	0071d3b0
@@ -37803,7 +37798,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA	013bae14	007a1380
 ?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA	013bae10	007a1380
 ?g_pConsole@@3UCCountedPointer_CConsole@@A	013caa40	00687fd0
-?g_pGameScriptInterface@@3PAUGameCalls@@A	0143e8f8	00d907b0
 ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	00cbfb7d
 ?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	0143bb2c	00c191b0
 ?g_three@@3MA	0122ded4	0092b800

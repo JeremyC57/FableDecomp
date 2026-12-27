@@ -32,6 +32,7 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
 #include "engine/CTimer.h"
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 class CCounter { public:                                           // a frame counter: the world frame it started at
     long StartFrame;
     CCounter() : StartFrame(pDSTGame->GetWorldFrame()) { }
@@ -47,20 +48,9 @@ struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument
     CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
 
-template <class T> struct allocator { allocator() { } };
-template <class T, class A> struct _STLP_alloc_proxy : A {
-    T _M_data;
-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
-};
-template <class T> struct _Vector_base {
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
-};
-template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<T>: three pointers (12 bytes in retail)
-    CRetailVector() : _Vector_base<T>(allocator<T>()) { }
-};
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "stlport/fable_containers.h"
 
 namespace NScript {
 class CV_BodyGuardScript : public CQuestScriptObject {
@@ -73,7 +63,7 @@ public:            // vtable 0x012E6E4C
     CTimer   HenchmanLastBoredChatTimer;                    // +0x58
     CTimer   CommentaryTimer;                               // +0x5c
     CTimer   HenchmanFreakedOutThePlayerTimer;              // +0x60
-    CRetailVector<CScriptThing> HenchmanList;               // +0x64
+    std::vector<CScriptThing> HenchmanList;               // +0x64
     long     ConversationIndex;                             // +0x70
     CTimer   HenchmanDeadRespawnTimer[4];                   // +0x74
     long     HenchmanGlobalStatus[4];                       // +0x84

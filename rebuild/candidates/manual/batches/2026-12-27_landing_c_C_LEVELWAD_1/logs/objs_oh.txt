@@ -1,0 +1,1 @@
+$S/land_c_C_LEVELWAD_1/own_head/00414e30.obj $S/land_c_C_LEVELWAD_1/own_head/00501d30.obj $S/land_c_C_LEVELWAD_1/own_head/00502170.obj

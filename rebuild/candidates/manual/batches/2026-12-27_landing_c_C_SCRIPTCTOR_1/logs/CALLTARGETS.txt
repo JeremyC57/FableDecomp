@@ -1,0 +1,4 @@
+stand-in 00d907b0 -> 00d905c0 ?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScript | home self ?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@AB
+stand-in 00d90b30 -> 00d905c0 ?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScript | home self ?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@AB
+stand-in 00dc3ea0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+CALLTARGETS C_SCRIPTCTOR_1: 312 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

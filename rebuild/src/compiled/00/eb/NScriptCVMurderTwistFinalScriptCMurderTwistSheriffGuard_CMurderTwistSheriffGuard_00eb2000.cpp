@@ -19,57 +19,20 @@
 // Naming wave 35: identity reg 00eaeacd "MurderTwistSheriffGuard" in 00eaea20; Alloc 00eb1f80; vtable 012efee8; called by the Alloc after operator new; PDB ??0CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@; refs(call)=Alloc; Anniversary RTTI agrees (confirmed); was CVtable_012efee8::CVtable_012efee8 (wave3/labels_alloc.tsv); PDB ??0CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z in FableWin.pdb.
 //   Was `??0CVtable_012efee8@@QAE@PAUCScriptOwner@@JABVCScriptThing@@@Z`: the parent stand-in CScriptOwner is the PDB outer NScript::CV_MurderTwistFinalScript and the class is nested in it with the PDB
 //   parameter types (the parent by reference, as the PDB spells it; same pointer ABI); same bytes.
-class CScriptDataBase;
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTSHERIFFGUARD_CTOR
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-
-namespace NScript {
-class CV_MurderTwistFinalScript {
-public:                              // the quest script owning this helper
-    unsigned char _pad00[0x40];
-    void*         m_pInterface;                    // +0x40
-public:
-    class CMurderTwistSheriffGuard;  // the entity class below (naming wave 35)
-};
-}
-using NScript::CV_MurderTwistFinalScript;
-
-struct CVtable_012c3224 {                          // vtable 0x012C3224
-    virtual void v00();
-    void*        m_pInterface;                     // +0x04 (a plain initialiser: its store is scheduled before the vtable store)
-    CScriptThing m_thing;                          // +0x08
-    CVtable_012c3224(const CScriptThing& thing, void* iface) : m_pInterface(iface), m_thing(thing) { }   // (thing, iface): the interface argument is evaluated first (right to left)
-};
-
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
-
-#include "engine/CScriptGameResourceObjectBase.h"
-#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-
-class CCharString { public:
-    void* m_pStringData;
-    CCharString();                                 // 0x0099E4B0
-};
-
-namespace NScript {
-class CV_MurderTwistFinalScript::CMurderTwistSheriffGuard : public CVtable_012c3224 {
-public:       // vtable 0x012EFEE8
-    CV_MurderTwistFinalScript* m_pOwner;                        // +0x14 (a plain initialiser: stored before this class's vtable)
-    long          m_index;                         // +0x18 (body assignment: stored last)
-    CScriptGameResourceObjectScriptedThingBase m_scriptedThing;   // +0x1c
-    unsigned char _pad2c[8];                       // +0x2c..+0x33
-    CCharString   m_name;                          // +0x34
-    virtual void v00();
-    CMurderTwistSheriffGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me);
-};
-}
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CV_MurderTwistFinalScript.h"
 
 NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::CMurderTwistSheriffGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CVtable_012c3224(me, parent.m_pInterface), m_pOwner((&parent)), m_scriptedThing(), m_name()
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
 {
-    m_index = ((long)data);
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }

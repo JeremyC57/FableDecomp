@@ -14,44 +14,25 @@
 // Naming wave 35: identity CScriptInfoManager::RegisterScripts 00cd52d0 stores Alloc 00cef950 at 00cd55aa with name "Gameflow"; Alloc news + stores script vtable 012c3fa4; PDB ?Alloc@CGameflowScript@NScript@@SIPAVCScriptBase@@; out-of-line copy of the ctor the Alloc inlines: base CScriptBase ctor 0x00CB8110 on ecx, stores the script vtable, ret 8 = PDB arity; PDB ??0CGameflowScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z; was CVtable_012c3fa4::CVtable_012c3fa4 (wave3/labels_alloc.tsv); PDB ??0CGameflowScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in FableWin.pdb.
 //   Was `??0CVtable_12c3fa4@@QAE@PAVCScriptBase@@J@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
 //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
-class CScriptDataBase;
-class CGameScriptInterfaceBase;
-class CScriptBase { public:
-    virtual void v00();
-    CScriptBase();                              // 0x00CB8110
-};
-
-struct __declspec(novtable) CScriptOwnedBase : CScriptBase {   // abstract intermediate base: stores no vtable of its own
-    unsigned char _scriptBody[0x3c];            // +0x04 CScriptBase members, untouched here
-    long m_argument;                            // +0x40 (second argument)
-    CScriptBase* m_pOwner;                      // +0x44 (first argument)
-    CScriptOwnedBase(CScriptBase* pOwner, long argument) : CScriptBase(), m_argument(argument), m_pOwner(pOwner) { }
-};
-
-struct SScriptState {                           // embedded block: six zeroed dwords at +4c
-    long m_stage;
-    long m_frame;
-    long m_counter;
-    void* m_pThingA;
-    void* m_pThingB;
-    void* m_pThingC;
-    SScriptState() : m_stage(0), m_frame(0), m_counter(0), m_pThingA(0), m_pThingB(0), m_pThingC(0) { }
-};
-
-namespace NScript {
-class CGameflowScript : public CScriptOwnedBase {
-public:
-    unsigned char _pad[4];                     // +0x48 (uninitialised here)
-    SScriptState m_state;                       // +4c
-    virtual void v00();
-    CGameflowScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CGameflowScript();    // ??1CGameflowScript@NScript@@UAE@XZ
-};
-}
-using NScript::CGameflowScript;
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CGAMEFLOWSCRIPT_CTOR
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterface.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CGameflowScript.h"
 
 NScript::CGameflowScript::CGameflowScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-    : CScriptOwnedBase((CScriptBase*)data, (long)&game)
-    , m_state()
+    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
+}
+
+CScriptBase* FABLE_FASTCALL NScript::CGameflowScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+{
+    return new CGameflowScript(data, game);
 }

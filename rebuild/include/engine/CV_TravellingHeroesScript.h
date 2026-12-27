@@ -62,6 +62,10 @@ public:
     };
     class CTH_SnowTroll : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_CTOR
+        // Opt-in (row 0x00EE02C0): the constructor; names in FableWin.pdb, Ego_d.pdb.
+        CTH_SnowTroll(CV_TravellingHeroesScript&, CScriptDataBase*, const CScriptThing&);   // 0x00EE02C0 ??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+#endif
 #ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_EMIT_VFTABLE
         // Opt-in (row 0x00EE1BE0, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
         // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.

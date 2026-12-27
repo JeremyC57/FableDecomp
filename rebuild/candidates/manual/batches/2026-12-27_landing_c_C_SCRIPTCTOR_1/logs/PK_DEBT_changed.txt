@@ -1,0 +1,3 @@
+00e57aa0 no-home debt copy changed: ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+00e57aa0 no-home debt copy changed: ?deallocate@?$allocator@VCConversation@@@std@@QAEXPAVCConversation@@I@Z
+00e57aa0 no-home debt copy changed: ?deallocate@?$allocator@_N@std@@QAEXPA_NI@Z

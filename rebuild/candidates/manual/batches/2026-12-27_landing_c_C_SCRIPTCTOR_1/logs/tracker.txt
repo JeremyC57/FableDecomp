@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00cb8110	split_fixable	->	agree_pdb	1	??0CScriptBase@@QAE@XZ
+MOVE	012c3224	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

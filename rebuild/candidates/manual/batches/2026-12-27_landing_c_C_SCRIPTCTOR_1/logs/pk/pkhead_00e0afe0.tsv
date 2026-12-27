@@ -1,0 +1,4 @@
+# leaf ??0CQ_UndeadRisingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptOwnedBase@@QAE@PAVCScriptBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0SScriptState@@QAE@XZ
+NEQ	NEQ	00e0e7b0	b,c	pickany	30	48	n	y	??_GCQ_UndeadRisingScript@NScript@@UAEPAXI@Z

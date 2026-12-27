@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00414e30   RELOCATION_MATCH PASS   CStringParser
+
+WINS: 1
+  00414e30 RELOCATION_MATCH CStringParser::??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z
+addr       parity           behav  name
+00501d30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00501d30   RELOCATION_MATCH PASS   GetLevelFilesFromWorldFile
+
+WINS: 1
+  00501d30 RELOCATION_MATCH CWorldMap::?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+addr       parity           behav  name
+00502170   RELOCATION_MATCH PASS   CreateWorldLevelWad
+
+WINS: 1
+  00502170 RELOCATION_MATCH CWorldMap::?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z

@@ -1,0 +1,9 @@
+NOTE	rebuild/tests/00/41/CStringParser_CStringParser_00414e30_test.cpp: new local class Any (no shared header)
+NOTE	rebuild/tests/00/41/CStringParser_CStringParser_00414e30_test.cpp: 2 declarations added to the local model of CBaseClass, which has a shared header
+NOTE	rebuild/tests/00/41/CStringParser_CStringParser_00414e30_test.cpp: new local class _List_base (no shared header)
+NOTE	rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp: 2 declarations added to the local model of CWorldMap, which has a shared header
+NOTE	rebuild/tests/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30_test.cpp: gains SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+NOTE	rebuild/tests/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30_test.cpp: new local class Any (no shared header)
+NOTE	rebuild/tests/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30_test.cpp: new local class Block (no shared header)
+NOTE	rebuild/tests/00/50/CWorldMap_CreateWorldLevelWad_00502170_test.cpp: new local class Block (no shared header)
+NOTE	rebuild/tests/00/50/CWorldMap_CreateWorldLevelWad_00502170_test.cpp: 1 declarations added to the local model of CWorldMap, which has a shared header

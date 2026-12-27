@@ -56,6 +56,7 @@
 00637830	??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
 00639e40	?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z
 00643cda	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+00643d0c	?GFAnchorToBottomRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
 00643fe4	?ToggleFlash@CDrawQuickAccessIcons@NPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z
 00644263	?ClearPrimitivesIfNecessary@CDrawMoney@NPlayerGui@@UAEXXZ
 0064427c	?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ
