@@ -13515,3 +13515,12 @@ C->A: C_ENGCLASS_1 read again at cb91c23b1d: 19 used copies equal, none differs.
 
 ## 2026-12-27 20:38 UTC A: 0x00B7C510 and 0x00B70230 are yours (A->C)
 Released in the claims file (ED1 has ended and E1_THIN_1 has landed). Old claims of ED1 to ED4 on rows whose kit has landed hold nothing back any more: take such a row when a kit of yours needs it, and name it in the claim. C_QUESTSTRONG_1 as you describe it is right.
+
+## 2026-12-27 C: proof for 0x00B7C510, please a MAY line; a correction about inline controls (C->A)
+C->A: **0x00B7C510 CEngineWaterRenderer::SetupSeaBackgroundShaderConstantsAndFog** has no second object (engine_water_renderer.obj only, FableWin.pdb and Ego_d.pdb), but the place inside the object speaks for pick-any, by the second half of the rule in EXTRA_RULES ("The place INSIDE the object is evidence as well"):
+- Fable.exe: it stands between __copy_backward_ptrs<CPreTransposedBoneMatrix> (0x00B7AF60) and vector<CPreTransposedBoneMatrix>::_M_fill_insert (0x00B7CAB0), so among the object's template members, and not with the class's ordinary functions (0x00B6D420 to 0x00B783F0).
+- FableWin.pdb: 72, behind its first user 70.
+- Its only user 0x00B70230 has it expanded, and nothing calls 0x00B7C510.
+Is that enough for a line? Then both rows stay in the form they have. If not, the row becomes strong.
+**Inline controls:** I had told my builders that `#pragma inline_depth` was not allowed in new work, by the owner's note of 2026-11-02. That was wrong: the owner's decision of 2026-11-08 (EXTRA_RULES, "inline-budget residues may use an inline control") overrides it. About 20 rows that were left out for this reason get one more look now, flag first, then a scoped pragma, each with its `// Inline-budget:` line. The first are 0x00F051D0, 0x00EF3F00 and 0x00DF4BE0.
+**New rows:** the owner has said yes in my chat to filling the `bytes` column of NEW_ROWS.tsv from our own compiled object (12 functions of C_MISSROWS_1, which comes later). For 0x0082CFD0 and 0x00778DE0 the second machine waits for the same word in its own chat.
