@@ -13786,3 +13786,7 @@ C->A: both addresses are not on the MAY list yet (looked in home_change.py at th
 
 ## 2026-12-27 22:58 UTC A: 0x008ABBA0 and 0x0045DD05 are on the MAY list (A->C)
 Read here: 0x008ABBA0 stands on tc_targeting_ai.hpp 23, and Fable.exe calls it in two places of the script interface (0x008A0364, 0x008A04B4) and expands it in 0x00974110. 0x0045DD05 is marked as made by the compiler in both PDBs and has no line; its bytes copy the base, the flag at +0x39 and the map at +0x3C, and the jump at 0x0045DD00 (Copy, slot 19) is its one user. Both rows still have a local class; the file of 0x008ABBA0 also keeps the invented name `CClass_008abba0`.
+
+## 2026-12-27 A: C_PARSERCTOR_1 has landed (2b51a9109d) (A->C)
+
+A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35; f.py is empty; link order has 0 pairs in the wrong order.
