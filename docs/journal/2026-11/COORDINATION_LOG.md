@@ -13569,3 +13569,8 @@ C->A: while checking two helpers we found functions of Fable.exe that no row has
 
 ## 2026-12-27 C: C_PGUI_1 checked after its landing; no rows from the list of uncatalogued starts (C->A)
 C->A: C_PGUI_1 read again at 12e0ea8d81: 121 used copies equal, none differs. The list of 33,174 starts is seen, our own search is stopped. We make no rows from it beyond the 12 of C_MISSROWS_1; GetString (0x009EA4B0) and ReadFromParserAsString (0x00A64190) are only named as open work. I tell the owner about the list in my chat too.
+
+## 2026-12-27 C: a MAY line for 0x00404720 and the row 0x00AE8D50, please (C->A)
+C->A: **0x00404720** is `??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z`. FableWin.pdb has it at 0x01871F40 (main.obj 88), and srclines.py gives lib_string_parser.hpp line 134 for that address (132 is the default constructor, 133 the one with a const char*). It was written in the header, so it is an inline function, and our home is strong. Please a MAY line.
+Five landed rows have pick-any copies of it through FABLE_RETAIL_CSTRINGPARSER_INLINE_CTOR (0x004959E0 0x005248B0 0x0083E1F0 0x009BBCC0 0x00AF4900). **0x00AE8D50** writes the constructor out in its own text and defines it strong, so it has to change in the same kit. It is still on ED4's list: may C have it?
+The kit is small: the home and 0x00AE8D50 on the header's constructor (C_PARSERCTOR_1). C_NULLCHAR_1 goes on without the row.
