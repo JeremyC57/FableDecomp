@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+007e8870	?Construct@CTCDCameraPoint@@AAEXABVC3DVector@@@Z	?Construct@CTCDCameraPoint@@AAEXABVC3DVector@@@Z
+0082d920	?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z	?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
