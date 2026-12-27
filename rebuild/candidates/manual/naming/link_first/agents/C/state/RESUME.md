@@ -266,3 +266,20 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 18:29: C_SHAPES_1 = 27 rows (+006dfe70 006e13e0): 01380104 is anon DEFAULT_RHSET (3 PDBs; verified). If the measured move line differs: read it again.
 - 18:30: watcher log_seen593. C_OPENTAB_2 sha 9281b9f7.. being read.
 - 18:31: C_OPENTAB_2 ACCEPTED 9281b9f7.., rd_C_OPENTAB_2, gate at CB1. Store with SHIP_UNUSED_OK=1 (3 copies as at HEAD, read; 004F9DF8's one is held by its own table: say so in the log entry).
+- 18:32: backup pushed b428253bc5; next ~19:05.
+- 18:33: C_CTCPLAIN_2 STORED deb64aeebc 65=65, log entry.
+- 18:37: CB2 wanted to remove w_/run_ of C_TESTS_1, C_SCRIPTHANDLE_3 and w_C_TAVERN_1 in lanes/CB2 (658 MB, landed kits); declined by the safety check -> USER asked; nobody removes before a yes. C_SUBCOMP_1 then C_SHAPES_1 build.
+- 18:39: watcher log_seen594.
+- 18:39: SPAWNEDPROC_1 02532c56dc and SCRIPTBASE_1 54424843b0 LANDED; lcheck ok (10 differing = README section 3 / 0); tcount 1892-2=1890, 148 rows left; claims done, census to refill.
+- 18:43: C_COMBATACT_1 ACCEPTED 714d9c7e.., rd_C_COMBATACT_1, gate at B2.
+- 18:45: movie handle ??_G (006e7bd0): right when a function of the object calls ~Movie 006e7b80 (D1; B2/MOVIE_LEFT.tsv 196 rows, 89 only 006e7ab0). Asked D1 to try never-called scaffolding on 00ce15e0 00df4be0 00d22880 (<=12 compiles); if ok: read text, ask A before many rows. C_COMBATACT_1 gate runs at cc78c03793. CB2 told: rows with 'both' first.
+- 18:48: watcher log_seen596.
+- 18:49: C_CTCPLAIN_2 LANDED e646d4f0eb, lcheck 0 differing, claims done, census full.
+- 18:50: B2 asks: C_ACTPTR_1+C_ACTBASE_1 = one kit 84 rows: YES; 13 PK_DEBT lines (home 00711fa0 via 00905360, emitter 00903710): YES, A's order_link pairs, no ring.
+- 18:51: C_SUBCOMP_1 ACCEPTED c25baebc.., rd_C_SUBCOMP_1, gate at CB2 (VT_ACCEPT 10 lines, A's yes 18:16).
+- 18:52: asked A about NullCoord bindings 0143e8e4/e8 (00e0f4e0 waits; draft kept at B2). C_SCRIPTREST_1 = 7 rows. Movie ??_G helper idea: does NOT work (3 of 3), closed; 00ce15e0 00df4be0 00d22880 00d29db0 00d2a180 open until whole files.
+- 18:53: C_COMBATACT_1 STORED 5571ef77c8 100=100, log entry. After landing release 008e4be0 008e4d20 009785f0 00978610 00978630.
+- 18:55: C_SHAPES_1 third line yes (01380104 for DEFAULT_RHSET only), build again. MOVIE rows: ten 'both' rows tried by CB2, none usable -> ALL movie-handle rows rest (B2 told). CB2 next: 00e02950 00f051d0, then nine tests of C_TESTS_1. C_SUBCOMP_1 gate since 18:51.
+- 18:56: C_SUBCOMP_1 STORED e37d69d18e 65=65, log entry.
+- 18:58: C_ACTPTR_1 = 83 rows (with C_ACTBASE_1), novtable condition in CTCScriptedControl.h:90 YES (new switch FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE); no PK_DEBT, no order pairs. C_ACTPTR_2 building.
+- 19:02: C_OPENTAB_2 STORED 3d2c231972 120=120 (overrides FORCE_STOP_READ SHIP_UNUSED_OK SHIP_DIFFCOPY_OK SHIP_LOCALMODEL_OK), log entry asks A about 004F9DF8's copy. _3 builds on 26005b61f7, gate after _2 landed. watcher log_seen597.

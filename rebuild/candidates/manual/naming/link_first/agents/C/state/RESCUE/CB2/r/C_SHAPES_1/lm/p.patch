@@ -1,5 +1,38 @@
+diff --git a/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp b/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp
+index 9c0a1c9..1cff48f 100644
+--- a/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp
++++ b/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp
+@@ -4,8 +4,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006DFE70, 178 bytes, `ret 10h` (0x28-byte frame = the params temporary). Ego_r.pdb (private).
+ // Callees: CBaseClassNonCopyable ctor 0x0099A2F0 / dtor 0x0099A300 (the CTCParamsPhysicsBase temporary, vtable 0x0125C818, its
+ //   ctor ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z expanded in place); the physics TC's
+-//   CTCBase::ConstructFromParams(const CTCParamsBase&) (virtual slot 3, +0x0C). Global g_IdentityRHSet 0x01380104 (as the landed
+-//   CTCDParticleEmitter::OnCreate 0x006E13E0).
++//   CTCBase::ConstructFromParams(const CTCParamsBase&) (virtual slot 3, +0x0C). Datum `anonymous namespace'::DEFAULT_RHSET 0x01380104, a
++//   file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb).
+ // Shape: CTCBase::GetParentThing().GetPhysicsTC() is the call's object; the temporary binds to the const reference parameter;
+ //   the two one-bit stores merge into one read-modify-write. Layout (Ego_r.pdb): ParticleTypeID +0x10, the bool:1 group +0x44.
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -22,7 +22,7 @@
+ #include "engine/CThing.h"
+ #include "engine/CTCBase.h"
+ #include "engine/CTCPhysicsBase.h"
+-extern const CRightHandedSet g_IdentityRHSet;   // 0x01380104
++namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104
+ class CTCParamsBase : public CBaseClassNonCopyable { };
+ class CTCParamsPhysicsBase : public CTCParamsBase {   // vtable 0x0125C818
+ public:
+@@ -47,7 +47,7 @@ class CTCDParticleEmitter : public CTCBase {
+ 
+ void CTCDParticleEmitter::Construct(long particleType, const C3DVector& position, bool independent, bool forceLoad)
+ {
+-    GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, g_IdentityRHSet));
++    GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, DEFAULT_RHSET));
+     ParticleTypeID = particleType;
+     IndependantObject = independent;
+     ForceParticleToLoad = forceLoad;
 diff --git a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
-index 4c769e7..4f9836e 100644
+index 4c769e7..0749310 100644
 --- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
 +++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
 @@ -1,123 +1,81 @@
@@ -169,7 +202,7 @@ index 4c769e7..4f9836e 100644
 -}
 \ No newline at end of file
 +
-+extern const CRightHandedSet g_IdentityRHSet;            // 0x01380104 (spelling of landed 006E13E0)
++namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104, file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)
 +
 +CThing* FABLE_FASTCALL CTCDParticleEmitter::Create(long start_id, long end_id, float blend, const C3DVector& pos, bool force)
 +{
@@ -180,7 +213,7 @@ index 4c769e7..4f9836e 100644
 +    if (map_no > 0) {
 +        long def_global_index = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("PARTICLE_EMITTER_NORMAL");
 +        pthing = CThing::Create(def_global_index, 4, map_no, true);
-+        CRightHandedSet axes = g_IdentityRHSet;
++        CRightHandedSet axes = DEFAULT_RHSET;
 +        pthing->GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(pos, axes));   // +0x60; take the header's accessor if the member is not reachable
 +        CTCDParticleEmitter* ptcd = 0;
 +        pthing->GetTCDriver(&ptcd);
@@ -203,6 +236,38 @@ index 4c769e7..4f9836e 100644
 +    }
 +    return pthing;
 +}
+diff --git a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp
+index de4ddd1..609e538 100644
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp
+@@ -8,8 +8,8 @@
+ //   is a byte twin), CParticleEmitterManager::CreateEmitter(long, const C3DVector&, bool, const CRightHandedSet&) @
+ //   0x00AEB6D0, SetPEmitter @ 0x006E1080, __ftol2 @ 0x00BFEA70, operator new @ 0x00BFEA1A, CTCDParticleEmitter::CParticleCreationParameters(
+ //   long, const CRightHandedSet&) @ 0x006E25C0, CCountedPointer<CTCDParticleEmitter::CParticleCreationParameters>::Reset @ 0x006E2710.
+-// Globals: the particles-enabled flag @ 0x01375754, CMainGameComponent::GetConstantFPS() @ 0x01375550, the identity CRightHandedSet @
+-//   0x01380104 (descriptive names), 0.9f @ 0x0125FEDC.
++// Globals: the particles-enabled flag @ 0x01375754, CMainGameComponent::GetConstantFPS() @ 0x01375550, `anonymous namespace'::DEFAULT_RHSET @
++//   0x01380104 (file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)), 0.9f @ 0x0125FEDC.
+ // Layout = Ego_r.pdb CTCDParticleEmitter (matches retail): ParentThing +0x04, ParticleTypeID +0x10,
+ //   FramesLeftToWaitForParticleToCreate +0x38, PCreationParameters +0x3c, the flag bits of +0x44
+ //   (WaitingForParticleToLoad 0, ForceParticleToLoad 1, IndependantObject 2).
+@@ -83,7 +83,7 @@
+ #include "engine/CTCDParticleEmitter.h"
+ #include "engine/CParticleEmitterManager.h"
+ 
+-extern const CRightHandedSet g_IdentityRHSet;
++namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104
+ extern bool g_bParticlesEnabled;
+ 
+ void CTCDParticleEmitter::OnCreate()
+@@ -103,6 +103,6 @@ void CTCDParticleEmitter::OnCreate()
+         }
+         WaitingForParticleToLoad = true;
+         FramesLeftToWaitForParticleToCreate = long(CMainGameComponent::GetConstantFPS() * 0.9f);
+-        PCreationParameters.Reset(new CParticleCreationParameters(ParticleTypeID, g_IdentityRHSet));
++        PCreationParameters.Reset(new CParticleCreationParameters(ParticleTypeID, DEFAULT_RHSET));
+     }
+ }
 diff --git a/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp b/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp
 index c42a6eb..4b66f95 100644
 --- a/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp

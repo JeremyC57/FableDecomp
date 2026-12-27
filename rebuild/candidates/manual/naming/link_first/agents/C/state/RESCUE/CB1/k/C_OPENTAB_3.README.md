@@ -103,7 +103,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part three; C_OPENTAB_1 and
 | 0x0071AC70 | `CTCEmoteIcon::SetEmoteText(EEmotePriority, const CWideString&, float, float)` | a `long` for the priority |
 | 0x007F8760 | `std::for_each<CIntelligentPointer<CThing>*, CKillParticle>` | the same with `SKillThing` |
 
-- **The deleting destructors in the class tables.** The homes of all 14 are rows of this kit, and all 14 get the right name (HOME_NAME lines of vtgate2.py).
+- **The deleting destructors in the class tables.** The homes of all 14 are rows of this kit, and all 14 get the right name (vtgate2.py reads slot 0 of each of these tables as OK, with equal bytes).
 - **0x004AB470 is a best guess** and has a descriptive line.
   - Its one call is at 0x004DE6D1 in the constructor 0x004DE6B6, whose member LevitatingItems is a std::list<CThing*> by Ego_r.pdb.
   - `list(alloc)` 0x004AC030 has the same 32 bytes under its own name, with its own calls at 0x004A4915 and 0x004A53F7. The linker keeps one copy of each symbol, so a second function with the same bytes has another name. In STLport 4.6 that is the constructor of the list's base. Another element type is ruled out for that call.
@@ -174,6 +174,8 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 - 0x0071AB20 of CTCEmoteIcon keeps its own classes: it needs another spelling of the squared length in engine/C3DVector.h.
 - CTCInGameMenu and CTCQuestCompletionUI are not in this kit. Their destructors are written functions.
+- **Old names in rows outside the kit.** Their bindings stay valid; they get the right name when they are rows of a kit: 0x00714F60 and 0x00717450 call 0x0071AC70 with a `long` for the priority, 0x00864580 with an `EEmotePriority` outside the class; 0x00B18110 and 0x00B18390 call 0x0075C040 as `CVector3D::resize`.
+- **0x007F8890** (CTCNymph) calls 0x007F8760 too, at 0x007F8B2A. It is not in this kit.
 
 ## Landing
 
