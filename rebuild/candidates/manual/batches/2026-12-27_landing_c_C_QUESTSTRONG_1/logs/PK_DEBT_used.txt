@@ -1,0 +1,5 @@
+0061a8a0 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061a9d0 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061aa80 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061ab30 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061ac60 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy

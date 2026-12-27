@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0061a8a0   RELOCATION_MATCH PASS   GetTestQuestsToDisplay
+0061ab30   RELOCATION_MATCH PASS   ActivateSelectedTestQuest
+
+WINS: 2
+  0061a8a0 RELOCATION_MATCH CTCInventoryQuests::?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+  0061ab30 RELOCATION_MATCH CTCInventoryQuests::?ActivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+addr       parity           behav  name
+0061a9d0   RELOCATION_MATCH PASS   MoveToNextTestQuest
+0061ac60   RELOCATION_MATCH PASS   DeactivateSelectedTestQuest
+
+WINS: 2
+  0061a9d0 RELOCATION_MATCH CTCInventoryQuests::?MoveToNextTestQuest@CTCInventoryQuests@@QAEXXZ
+  0061ac60 RELOCATION_MATCH CTCInventoryQuests::?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+addr       parity           behav  name
+0061aa80   RELOCATION_MATCH PASS   MoveToPreviousTestQuest
+0061ad60   RELOCATION_MATCH PASS   DrawActiveTestQuests
+
+WINS: 2
+  0061aa80 RELOCATION_MATCH CTCInventoryQuests::?MoveToPreviousTestQuest@CTCInventoryQuests@@QAEXXZ
+  0061ad60 RELOCATION_MATCH CTCInventoryQuests::?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
