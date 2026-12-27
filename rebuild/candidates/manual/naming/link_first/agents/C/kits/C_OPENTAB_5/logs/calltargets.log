@@ -1,0 +1,8 @@
+stand-in 005e41e0 -> 004b8c00 ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuest | home self ?clear@CRetailList_StringRecord@@QAEXXZ
+stand-in 006b3ff0 -> 006b63c0 ??4CEnvironmentGameTickState@CEnvironment@@QAEAAV01@ABV01@@Z | home self ??4CEnvironmentGameTickState@@QAEAAU0@ABU0@@Z
+stand-in 006b3ff0 -> 006b63c0 ??4CEnvironmentGameTickState@CEnvironment@@QAEAAV01@ABV01@@Z | home self ??4CEnvironmentGameTickState@@QAEAAU0@ABU0@@Z
+stand-in 006b42f0 -> 006b5fb0 ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ | home self ??0CThemeChannel@@QAE@XZ
+stand-in 006b42f0 -> 004012bc _atexit | home self _atexit_impl
+stand-in 006b7380 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 006b7380 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+CALLTARGETS C_OPENTAB_5: 281 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
