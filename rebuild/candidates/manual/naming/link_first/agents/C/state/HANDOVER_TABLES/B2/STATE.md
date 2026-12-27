@@ -75,7 +75,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_GRAPHBANK_1 C_NAVSOUND_1 | D2 | planned; 00a2d650, 00a01800, 009febc0 are ours |
 | C_SCRIPTPRED_1 | D1 | 14 rows, agreed; link order pairs are in (31e8d179ee); build after C_SCRIPTHANDLE_1 |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
-| C_SCRIPTSPAWN_1 | D1 | 10 rows; sha 4f6f37bb5b accepted by C; full gate running since 12:47 UTC |
+| C_SCRIPTSPAWN_1 | D1 | KIT_C_SCRIPTSPAWN_1_GATES_PASS at 44c94007f6, sha 4f6f37bb5b, in `kits/C_SCRIPTSPAWN_1`; C stores it, A lands it |
 | C_SCRIPTHANDLE_1 | D1 | 38 rows, one `#define` out per row; claims in; C agrees; build next |
 | C_SCRIPTHANDLE_2 | D1 | 00dfb320 00d1e3e0 00da9c70 and 33 rows; waits for a cure of the map copies 0x00CD27B4 and 0x00CD344A, one proven row to C first |
 

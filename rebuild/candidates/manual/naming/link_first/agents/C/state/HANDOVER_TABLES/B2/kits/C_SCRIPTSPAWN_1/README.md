@@ -1,6 +1,6 @@
 # C_SCRIPTSPAWN_1: eight script entities start their threads through the shared thread classes, and the constructors of CFeatDef and CScriptDef write whole class tables
 
-Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 10 rows, 2 shared headers (each one switch, off by default), one home changes from strong to pick-any and gets its real name, no compiler flag change. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at c872c59974, gated at GATEDSHA.
+Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 10 rows, 2 shared headers (each one switch, off by default), one home changes from strong to pick-any and gets its real name, no compiler flag change. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at c872c59974, gated at 44c94007f6.
 
 **On top: what needs reading**
 
