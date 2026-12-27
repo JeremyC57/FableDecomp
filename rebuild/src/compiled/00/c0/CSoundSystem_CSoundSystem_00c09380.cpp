@@ -13,60 +13,14 @@
 //   object is the CAudioParamBlock (deleted through 0x00C0A9A0, which restores vtable 0x012B1E84, the vtable the block
 //   constructor 0x00C0B200 stores); the +0x60 object is the sprite the landed CSoundSystem::WaitForSprite 0x00C08AE0
 //   polls. Retail calls both owned objects' destructors directly here (`call ; push ; call operator delete`), so this
-//   TU declares them non-virtual. Callee names follow their landed rows (FrameUpdate 0x00C08A80, ProcessAll
-//   0x00C08A00, ReleaseDevice 0x00C088D0); the other member classes keep their address names.
+//   TU declares them non-virtual. Callee names follow their landed rows (FrameUpdate 0x00C08A80, DeleteAllBanks
+//   0x00C08A00, DeleteAtmosSystem 0x00C088D0); of the member classes only the loader's (+0x5C) keeps an address name, CProcessor_00c09110.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 void __cdecl operator delete(void* block);
 extern unsigned char g_bJumping_0143baf8;  // 0x0143BAF8
-// Binder respell (pass 34 r02): the +0x6c object is the shared libpk/PKCCustomDrivers.h class (best-guess name; was a local placeholder);
-//   its non-virtual destructor 0x00C16580 is called directly, then operator delete.
-#include "libpk/PKCCustomDrivers.h"
-
-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
-#include "libpk/PKCTRRedblackTree.h"
-// Binder port (NFB17 sndsys, 2026-12-09; F-NFB16-8, R-NFB17-1): the +0x38 manager is the shared libpk/CSoundEventManager.h class (was a
-//   local model of the same name), with the opt-in declaring its non-virtual destructor 0x00C13470 (??1CSoundEventManager@@QAE@XZ, spelling
-//   unchanged). The delete below also emits the pick-any ??_GCSoundEventManager@@QAEPAXI@Z, retail 0x00C09810 in this compiland.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR
-#include "libpk/CSoundEventManager.h"
-struct CRoot_00c09380 {                    // vtable 0x012B1AB0
-    virtual void v00();
-    PKCTRRedblackTree* m_pNode;               // +4
-    ~CRoot_00c09380() { }
-};
-struct CContainer_00c09380 : CRoot_00c09380 {   // vtable 0x012B1C98, +4
-    PKCTRRedblackTree m_node;
-    ~CContainer_00c09380() { }
-};
-
-struct CAudioParamBlock { unsigned char _body[4]; ~CAudioParamBlock(); };       // 0x00C0A9A0
-#include "libpk/CItemList.h"      // CItemDispatcher, the member at +0x3c, destructor 0x00C10320 (kit NE3_ITEM_LISTS_1, 2026-12-23; was CPart3c_00c09380)
-struct IObject60_00c09380 { virtual ~IObject60_00c09380(); };   // slot 0 destroys
-struct IObject5c_00c09380 { virtual void v00(); virtual ~IObject5c_00c09380(); };   // slot 1 destroys
-
-struct CActionBase_00c09380 {              // vtable 0x012B1A64: a vptr-only base
-    virtual ~CActionBase_00c09380() { }
-};
-
-struct CSoundSystem : CActionBase_00c09380 {
-    CContainer_00c09380 m_container;       // +4
-    CAudioParamBlock* m_pParams;            // +0x34
-    CSoundEventManager* m_pEventManager;    // +0x38
-    CItemDispatcher m_3c;                 // +0x3c
-    IObject5c_00c09380* m_p5c;             // +0x5c
-    IObject60_00c09380* m_p60;             // +0x60
-    long m_64;
-    char* m_pBlock;                        // +0x68
-    PKCCustomDrivers* CustomDrivers;       // +0x6c
-    void FrameUpdate();                    // 0x00C08A80
-    void WaitForSprite();                  // 0x00C08AE0
-    void ProcessAll();                     // 0x00C08A00
-    void ReleaseDevice();                  // 0x00C088D0
-    virtual ~CSoundSystem();
-};
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystemOwner.h"
 
 CSoundSystem::~CSoundSystem()
 {
@@ -76,23 +30,23 @@ CSoundSystem::~CSoundSystem()
         delete CustomDrivers;
         CustomDrivers = 0;
     }
-    ProcessAll();
+    DeleteAllBanks();
     Sleep(200);
-    ReleaseDevice();
-    if (m_p60) {
-        delete m_p60;
-        m_p60 = 0;
+    DeleteAtmosSystem();
+    if (Player) {
+        delete Player;
+        Player = 0;
     }
-    delete m_pBlock;
-    m_pBlock = 0;
-    if (m_pEventManager)
-        delete m_pEventManager;
-    m_pEventManager = 0;
-    if (m_pParams)
-        delete m_pParams;
-    m_pParams = 0;
-    if (m_p5c)
-        delete m_p5c;
-    m_p5c = 0;
+    delete Triggers;
+    Triggers = 0;
+    if (EventManager)
+        delete EventManager;
+    EventManager = 0;
+    if (Params)
+        delete Params;
+    Params = 0;
+    if (Loader)
+        delete Loader;
+    Loader = 0;
     g_bJumping_0143baf8 = 0;
 }

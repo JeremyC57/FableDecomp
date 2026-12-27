@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C09E80 (PKCTRList<CScriptHost>::Remove): the list hands the call to its container implementation (+4), slot 6, with itself and the item
+// Behaviour test for 0x00C09E80 (PKCTRList<CStreamSoundBank>::Remove): the list hands the call to its container implementation (+4), slot 6, with itself and the item
 #include <cstdio>
 struct Container {              // recording stand-in for the container interface: which slot ran, with what
     int slot; void* first; const void* second; void* result;

@@ -22,7 +22,7 @@
 #define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
 #define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK
-#define FABLE_RETAIL_CSTREAMSOUNDBANK_SAMPLE_ARRAY
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
 struct CPhysicalPlayer;
@@ -40,11 +40,11 @@ void CSoundEventManager::ReleaseBank(CStreamSoundBank* bank)
     PKCProtectionInstance lock(&g_lock_0143bb14);
     for (unsigned long i = 0; i < m_events.Events.m_count; ++i) {
         CSoundEvent* event = m_events.Events.Get(i);
-        if (event->IsActive() && event->Field18 && ((CSample*)event->Field18)->m_pHost == (CScriptHost*)bank)
+        if (event->IsActive() && event->Field18 && ((CSample*)event->Field18)->m_pHost == (CStreamSoundBank*)bank)
             event->Stop(this);
     }
-    for (unsigned long k = 0; k < bank->SampleCount; ++k) {
-        CSample* sample = bank->Samples[k];
+    for (unsigned long k = 0; k < bank->m_samples.m_count; ++k) {
+        CSample* sample = bank->m_samples.m_data[k];
         CStreamBuffer* buffer = m_events.CachedBuffers.FindBySample(&sample);
         if (buffer) {
             buffer->Release(this);

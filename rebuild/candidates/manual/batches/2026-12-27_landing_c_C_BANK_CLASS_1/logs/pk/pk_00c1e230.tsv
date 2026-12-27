@@ -1,0 +1,4 @@
+# leaf ??_GCBufferedSample@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c1e110	b,c	strong	110	110	n	n	??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2702
+EQ	EQ	012125d8	a2	static	10	-	n	n	__ehhandler$??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z

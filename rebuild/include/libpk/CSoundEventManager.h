@@ -9,20 +9,17 @@
 #endif
 #include "rebuild_abi.h"
 #include <stddef.h>
-// Descriptive shared libpk type; existing00C26090 model and native00C262E0.
-// Layout: native00C26260/00C262E0 address the embedded pool at+360.
+// Descriptive shared libpk type; existing00C26090 model and native00C262E0. Layout: native00C26260/00C262E0 address the embedded pool at+360.
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
 #include "libpk/CSoundEventList.h"
 class CSoundSample;
 #endif
 #if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE)
-// F-NFB20-2 opt-in (naming follow-on g01, 2026-12-14): the manager as the implementation of LHA::CEngine. All 37 slots of table
-// 0x012B2748 carry the method names, vftable offsets and parameter lists of LHA::CEngine in Ego_r.pdb (LF_CLASS 0x62CC0, field list
+// F-NFB20-2 opt-in (naming follow-on g01, 2026-12-14): the manager as the implementation of LHA::CEngine. All 37 slots of table 0x012B2748 carry the method names, vftable offsets and parameter lists of LHA::CEngine in Ego_r.pdb (LF_CLASS 0x62CC0, field list
 // 0x62CBF) and FableWin.pdb (the same names at the same offsets); every retail slot's `ret N` agrees with its record
 // (rebuild/candidates/manual/pending/2026-12-14_naming_followon/g01/SLOTS.tsv). The class name stays descriptive (libpk has no PDB or
 // RTTI). This branch names no other libpk class: the event set and the fader are storage, and a row that needs them casts to its own
-// view. The members are the ones the slot bodies read or write, at the offsets of the R-NFB20-2 (b) layout below.
-// Rows that construct or destroy the manager do not define this macro.
+// view. The members are the ones the slot bodies read or write, at the offsets of the R-NFB20-2 (b) layout below. Rows that construct or destroy the manager do not define this macro.
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
 #define FABLE_RETAIL_LHA_CENGINE_INTERFACE
 #define FABLE_RETAIL_CFADER_STEPS
@@ -187,6 +184,9 @@ struct CSoundEventManager {                              // vtable 0x012B2748
 #endif
  ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
  void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK
+ void ReleaseBank(class CStreamSoundBank* bank);         // 0x00C12140
+#endif
  CSoundSystem* Owner;                                    // +0x004 (rate float at its +0x70)
  C3DVector ListenerPosition;                             // +0x008 (0,0,0)
  C3DVector ListenerFront;                                // +0x014 (0,1,0)

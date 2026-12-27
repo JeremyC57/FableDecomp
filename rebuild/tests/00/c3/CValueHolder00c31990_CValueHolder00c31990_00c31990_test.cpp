@@ -1,14 +1,11 @@
+// 0x00C31990: the constructor of the serialise parser for writing clears the reader and keeps the writer. Runs the row's own code.
 #include <cstdio>
-// Behaviour model of 0x00C31990: first word cleared, argument kept.
-struct CValueHolder {
-    void* m_pFirst; void* m_pValue;
-    CValueHolder(void* value) : m_pFirst(0), m_pValue(value) {}
-};
+#include "../src/compiled/00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990.cpp"
 int main()
 {
-    int v = 3;
-    CValueHolder h(&v);
-    if (h.m_pFirst != 0 || h.m_pValue != &v) { std::printf("00c31990_TEST FAIL\n"); return 1; }
+    static int writer;
+    PKSerialiseCParser parser(reinterpret_cast<PKSerialiseCWriter*>(&writer));
+    if (parser.pReader != 0 || parser.pWriter != reinterpret_cast<PKSerialiseCWriter*>(&writer)) { std::printf("00c31990_TEST FAIL\n"); return 1; }
     std::printf("00c31990_TEST PASS\n");
     return 0;
 }

@@ -1,4 +1,4 @@
-// behaviour test for 0x00C0EAF0 CScriptHost::DeleteAllScripts: delete the first Script of the list until the list is empty
+// behaviour test for 0x00C0EAF0 CStreamSoundBank::DeleteAllDrivers: delete the first Script of the list until the list is empty
 #include <cstdio>
 
 struct CScript { int m_id; };
@@ -19,17 +19,17 @@ struct CScriptList {
 
 static int g_deleted = 0, g_lastId = -1;
 
-struct CScriptHost {
+struct CStreamSoundBank {
     CScriptList m_scripts;
-    void DeleteScript(CScript* item) { m_scripts.Remove(item); ++g_deleted; g_lastId = item->m_id; }   // stand-in for the out-of-line delete
-    void DeleteAllScripts();
+    void DeleteDriver(CScript* item) { m_scripts.Remove(item); ++g_deleted; g_lastId = item->m_id; }   // stand-in for the out-of-line delete
+    void DeleteAllDrivers();
 };
 
-void CScriptHost::DeleteAllScripts()
+void CStreamSoundBank::DeleteAllDrivers()
 {
     CScript* item = m_scripts.GetFirst();
     while (item) {
-        DeleteScript(item);
+        DeleteDriver(item);
         item = m_scripts.GetFirst();
     }
 }
@@ -37,11 +37,11 @@ void CScriptHost::DeleteAllScripts()
 int main()
 {
     CScript items[3] = { { 1 }, { 2 }, { 3 } };
-    CScriptHost host;
-    host.DeleteAllScripts();
+    CStreamSoundBank host;
+    host.DeleteAllDrivers();
     if (g_deleted != 0) { std::printf("00c0eaf0_TEST FAIL\n"); return 1; }
     for (int i = 0; i < 3; ++i) host.m_scripts.Add(&items[i]);
-    host.DeleteAllScripts();
+    host.DeleteAllDrivers();
     if (g_deleted != 3 || g_lastId != 3 || host.m_scripts.m_count != 0) { std::printf("00c0eaf0_TEST FAIL\n"); return 1; }
     std::printf("00c0eaf0_TEST PASS\n");
     return 0;

@@ -1,0 +1,4 @@
+# leaf ?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L342
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ

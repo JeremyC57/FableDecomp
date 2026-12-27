@@ -1,0 +1,4 @@
+# leaf ??1CFindDriverByIndex@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CDriverVisitor@@UAE@XZ
+EQ	EQ	00c0f010	b,c	pickany	31	31	n	y	??_GCDriverVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?DestroyVisitor@@YAXPAUCFindDriverByIndex@@@Z

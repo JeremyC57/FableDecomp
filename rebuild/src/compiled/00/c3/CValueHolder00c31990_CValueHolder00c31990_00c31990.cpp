@@ -1,18 +1,13 @@
-// CValueHolder_00c31990::CValueHolder_00c31990(void* value) -- one-argument constructor of a two-word record: clears the first word and keeps the argument at +4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C31990, length 18 bytes.
-// Leaf: ??0CValueHolder_00c31990
-// Retail bytes: mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],0 ; mov [eax+4],ecx ; ret 4
-// The manifest label "CSBAgents::CSBAgents" is propagated over byte-identical constructor bodies of many
-// classes. The first store is an immediate zero (the retail image is fixed-base without a .reloc table,
-// but no vtable can sit at address 0), so this is a plain two-word record: the first word zeroed and the
-// argument at +4, both through the initialiser list in declaration order, `this` returned in eax.
-struct CValueHolder_00c31990 {
-    void* m_pFirst;                        // +0x00 cleared
-    void* m_pValue;                        // +0x04
-    CValueHolder_00c31990(void* value);
-};
+// PKSerialiseCParser::PKSerialiseCParser(PKSerialiseCWriter* writer) -- libpk's serialise parser for writing: no reader, keeps the writer
+// Leaf: ??0PKSerialiseCParser@@QAE@PAVPKSerialiseCWriter@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C31990, 18 bytes, `ret 4`, returns this.
+// Identity (descriptive; libpk is in no PDB and has no RTTI): the only caller, SerialiseBankMetaData 0x00C17820, makes the parser from its second argument and hands it to
+//   CBankData::Transfer 0x00C2EE80. The writer is the one that ValidateWriter 0x00C31A70 returns.
+#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
+#define FABLE_RETAIL_PKSERIALISECPARSER_CONSTRUCTORS
+#include "engine/PKSerialiseCParser.h"
 
-CValueHolder_00c31990::CValueHolder_00c31990(void* value)
-    : m_pFirst(0), m_pValue(value)
+PKSerialiseCParser::PKSerialiseCParser(PKSerialiseCWriter* writer)
+    : pReader(0), pWriter(writer)
 {
 }

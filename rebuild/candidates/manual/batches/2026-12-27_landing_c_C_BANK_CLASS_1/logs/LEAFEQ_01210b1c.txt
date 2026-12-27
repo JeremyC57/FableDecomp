@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L2406 in HEAD, $L3216 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??_7CRequest_00c09110@@6B@ -> ??_7PKSerialiseCWriter@@6B@
+LEAFEQ_EH map line used: ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z -> ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+LEAFEQ_EH map line used: ?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z -> ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
+LEAFEQ_EH map line used: __ehhandler$?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z -> __ehhandler$?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 141 bytes, 2 tied and 0 named sections, 70 bytes, 17 relocations, 4 map lines used)

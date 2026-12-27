@@ -1,0 +1,5 @@
+  NEW_OK ??_7CSoundSystemList@@6B@ 012b1c98
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRList@VCStreamSoundBank@@@@6B@: ??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail 012b1c00 slots 16 BAD notes 0 | BINDING_BY_KIT 012b1c00: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b1c00 from the landed bindings; stored by the instruction at 00c09e26 | BAD the address 012b1c00 is no landed class table: o
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@: ??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail 012b1de0 slots 17 BAD notes 0 | BINDING_BY_KIT 012b1de0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b1de0 from the landed bindings; stored by the instruction at 00c0a519 | BAD the address 012b1de0 is no landed class t
+VTBETTER 00c0a530 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2

@@ -1,5 +1,5 @@
 // PKCCustomDrivers::Add16BitDriver(void* data, const LHA::C16BitDescriptor&, const LHA::CResourceOptions&) -- under the libpk lock, builds the audio
-//   format from the descriptor (loop points converted to bytes and dropped unless start <= end < length), makes a memory sample on the script host and
+//   format from the descriptor (loop points converted to bytes and dropped unless start <= end < length), makes a memory sample on the sound bank and
 //   creates a driver for it with the resource options as play parameters
 // Leaf: ?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C16310, 408 bytes, `ret 0Ch`, /EHsc; vftable 0x012B2AB0 slot 0 (LHA::CCustomDrivers::Add16BitDriver).
@@ -8,11 +8,11 @@
 //   the LHA::CCustomDrivers interface and the override signatures are PDB-backed. Was the placeholder CVtable012b2ab0 (pass 34 r02).
 // Text: the Codex pass 33 respell unit (read as data), class respelt from the placeholder.
 // Flags: /O2 /Oy /W3 /EHsc
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
 #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 #include "libpk/CSoundPlayParameters.h"
 #include "libpk/PKCCustomDrivers.h"
 #include "libpk/CAudioFormat.h"

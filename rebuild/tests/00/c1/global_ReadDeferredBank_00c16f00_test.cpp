@@ -1,4 +1,5 @@
-// Self-contained shared-object bank-loader behavior and unwind test.
+// Behaviour and unwind test for 0x00C16F00: the whole load chain of a sound bank, every file kind, fault and option. It runs the row's own code.
+#define FABLE_RETAIL_CSTRING_APPEND_POINTER
 #define FABLE_RETAIL_PASS23_HOST_TEST_ABI
 #ifndef _MSC_VER
 #define __fastcall
@@ -13,140 +14,10 @@
 #if !defined(_MSC_VER) || defined(_CPPUNWIND)
 #define TEST_UNWIND
 #endif
-// 00c16f00 ReadDeferredBank
-// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
-// Flags: /EHsc
-#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
-#include "libpk/CBankProcessor.h"
-#include "libpk/PKCAutoFile.h"
-// Complete genuine four-logical-argument deferred loader. Under its native
-// EHsc policy this selected857Bbody is exact; genuine callers below supply
-// optimizer visibility, with their own code-generation residues unclaimed.
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#include "libpk/CScriptHost.h"
-#if defined(_MSC_VER)
-// RTM selects scalar allocation for POD arrays unless array operators are declared.
-// Native PE imports prove array new[]/delete[]; GNU uses its standard declarations.
-void* __cdecl operator new[](size_t size);
-void __cdecl operator delete[](void* pointer) throw();
-#endif
-static long HasBankSegments(CSegmentFile* file);
-static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CScriptHost* host, const SBankRequest* request)
-{
-    CSegmentFile reader(file, request->Chunk);
-    if (reader.ErrorCount) {
-        log->AddError() << "There were problems decoding the file segment structure";
-        return;
-    }
-    long version = ReadBankInfoCount(&reader);
-    if (version < 0) {
-        log->AddError() << "Could not extract the version number";
-        return;
-    }
-    if (!HasBankSegments(&reader)) {
-        log->AddError() << "This bank is not a normal LUG!";
-        return;
-    }
-    if (version != 4) {
-        log->AddError() << "Expecting deferred bank version number " << 4L << "... got " << version;
-        return;
-    }
-    if (reader.OpenSegment(CString("LHAudioBankCompData")) < 0) {
-        log->AddError() << "Could not open the composite data segment";
-        return;
-    }
-    fable_u32 compData = reader.GetPosition();
-    if (reader.OpenSegment(CString("LHAudioBankLookupTable")) < 0) {
-        log->AddError() << "Could not open the lookup table";
-        return;
-    }
-    fable_i32 highestPriority;
-    if (reader.Read(&highestPriority, 4) < 4) {
-        log->AddError() << "Could not read the highest priority";
-        return;
-    }
-    fable_u32 count;
-    if (reader.Read(&count, 4) < 4) {
-        log->AddError() << "Could not read the number of samples";
-        return;
-    }
-    if (count == 0)
-        return;
-    SLookupEntry* table = new SLookupEntry[count];
-    if (reader.Read(table, count * sizeof(SLookupEntry)) < (int)(count * sizeof(SLookupEntry))) {
-        delete[] table;
-        log->AddError() << "Could not read in the lookup table";
-        return;
-    }
-    for (unsigned long i = 0; i < count; ++i)
-        host->QueueEvent(table[i].Key, table[i].Offset + compData, table[i].Length);
-    host->HighestPriority = highestPriority;
-    host->Deferred = 1;
-    delete[] table;
-}
-
-// Genuine complete file-local helper body recovered from both native203B and
-// historicalhand433/766. Ordinary static visibility is tried before any policy.
-// Native private convention consumesESI; audit must verify actual emitted ABI.
-static long HasBankSegments(CSegmentFile* file)
-{
-    bool missing = file->OpenSegment(CString("LHAudioBankLookupTable")) < 0
-                || file->OpenSegment(CString("LHAudioBankCompData")) < 0;
-    return !missing;
-}
-
-void __fastcall WideToMultiByte(const unsigned short*,char*,int);
-void __fastcall ReadBankData(void*,CBankData*,unsigned long,CLoadLog*);
-CBankData* __fastcall ReadMetadataData(void*);
-static void __stdcall RunBankProcessor(CScriptHost* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
-{
- CBankProcessor processor(data,bank,log);
- processor.m_pCriteriaTriggers=settings->CriteriaTriggers;
- processor.m_pNumberTriggers=settings->NumberTriggers;
- processor.m_bSampleNameTriggers=settings->SampleNameTriggers;
- processor.m_bNamedTriggers=settings->NamedTriggers;
- processor.m_option76=settings->Option76;
- processor.m_option74=settings->Option74;
- processor.m_option75=settings->Option75;
- if(settings->EnableBothExtra){processor.m_option77=true;processor.m_option78=true;}
- processor.Load();
-}
-static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,CLoadLog* log,CScriptHost* bank)
-{
- CBankData data;
- ReadBankData(file,&data,settings->Chunk,log);
- if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
-}
-// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
-CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
-static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CScriptHost* bank,const SBankRequest* settings)
-{
- CBankDataOwner data(ReadMetadataData(file));
- if(!data.Pointer){log->AddError()<<"Could not load from file";return;}
- RunBankProcessor(bank,data.GetChecked(),log,settings);
-}
-static void __stdcall LoadBankByFormat(PKCFileManager* owner,CLoadLog* log,CScriptHost* bank,const unsigned short* path,const SBankRequest* settings)
-{
- PKCAutoFile file(owner->Open(path));
- if(!file.m_pFile){log->AddError()<<"Could not open "<<path;return;}
- char name[256];WideToMultiByte(path,name,256);
- CString filename(name);CString extension=filename.Right(4);
- if(extension.CompareNoCase(".lug")==0)ProcessBankEntry(settings,file.GetChecked(),log,bank);
- else if(extension.CompareNoCase(".lut")==0)ReadDeferredBank(log,file.GetChecked(),bank,settings);
- else if(extension.CompareNoCase(".met")==0)ReadMetadataBank(log,file.GetChecked(),bank,settings);
- else log->AddError()<<"This bank is not a recognised format (.lug, .lut, .met)";
-}
-bool __fastcall OpenBankFile(PKCFileManager* owner,const unsigned short* path,CScriptHost* bank,const SBankRequest* settings)
-{
- CLoadLog log;
- LoadBankByFormat(owner,&log,bank,path,settings);
- char name[256];WideToMultiByte(path,name,256);
- log.SetSourceName(name);
- if(!log.IsOk())return false;
- return true;
-}
-
-
+#include "../src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp"
+static void Check(bool ok, int line) { if (!ok) { printf("failed at line %d\n", line); exit(1); } }
+#undef assert
+#define assert(x) Check(!!(x), __LINE__)
 static bool WActive,WInsideRight,WLogAlive,WFileOpen,WCanOpen,WParseFail,WProcessFail,WMetadataNull,WAllocating;
 static unsigned WDataAlive,WProcessorAlive,WFileDtors,WConversions,WLoads,WNormal,WThrows;
 static const unsigned short* WPath;static char WName[256];
@@ -159,7 +30,7 @@ PFNASSERTHOOK g_pfnAssertHook=0;CDebugBreak::CDebugBreak(){assert(false);}
 static CString ErrorText;
 static char ErrorBuffer[256];
 static unsigned char SourceToken;
-static CLoadLog* Log;static CScriptHost* Host;
+static CLoadLog* Log;static CStreamSoundBank* Host;static unsigned char HostRaw[sizeof(CStreamSoundBank)];
 static unsigned Mode,Count,OpenCalls,ReadCalls,Queued,ReaderDtors,LiveTemps;
 static unsigned FaultAt,FaultCalls,ExpectedFaults,NormalCases,ExceptionCases;
 static long Version,Priority;
@@ -186,7 +57,7 @@ void* __cdecl operator new[](size_t n) throw(std::bad_alloc){
 void __cdecl operator delete[](void* p) throw(){
  assert(Active&&p==Array&&Array);Record(17);++Deletions;free(p);Array=0;
 }
-PKCCriticalSection::PKCCriticalSection(){memset(m_section,0,sizeof(m_section));}
+PKCCriticalSection::PKCCriticalSection(){memset(&m_section,0,sizeof(m_section));}
 PKCCriticalSection::~PKCCriticalSection(){}
 void PKCCriticalSection::Enter(){}void PKCCriticalSection::Leave(){}
 PKCSemaphore::PKCSemaphore(long,long):m_hSemaphore(0){}
@@ -195,7 +66,7 @@ PKCMailbox::PKCMailbox(void*q,long n):m_pQueue(q),m_semaphore(0,n){}
 PKCBufferedReader::PKCBufferedReader(void* source,const PKCBufferedReaderParams&p)
  :m_mailbox(0,(long)(p.ExtraBuffers+p.BaseBuffers)),m_outstanding(0),m_completedReadOffset(0){
  assert(source==(WActive?(void*)WFileAddress:(void*)&SourceToken)&&p.Granularity==ExpectedChunk&&p.ExtraBuffers==0&&p.BaseBuffers==2);
- memset(_unknown00,0,sizeof(_unknown00));
+ memset(this,0,0x48);
 }
 CBufferedRangeReader::CBufferedRangeReader(void* source,unsigned long chunk)
  :Reader(source,PKCBufferedReaderParams(chunk,0,2)),RangeStart(0),RangeLength(0),ReadOffset(0){}
@@ -235,20 +106,13 @@ bool CLoadLog::IsOk()const{if(WActive)Record(97);return Valid;}
 CString& CLoadLog::AddError(){assert(this==Log);Boundary(18);Valid=false;return ErrorText;}
 CString& __fastcall CString::operator<<(const char* t){assert(this==&ErrorText);Boundary(19);strcat(ErrorBuffer,t);return *this;}
 CString& __fastcall CString::operator<<(long n){assert(this==&ErrorText);Boundary(20);char b[32];sprintf(b,"%ld",n);strcat(ErrorBuffer,b);return *this;}
-CScriptHost::CScriptHost(void* p):Payload(0),Owner(p),Deferred(0),HighestPriority(1){memset(Unrecovered0c,0xa5,sizeof(Unrecovered0c));memset(Unrecovered50,0xa5,sizeof(Unrecovered50));}
-CScriptHost::~CScriptHost(){}
-void CScriptHost::QueueEvent(long key,long offset,long length){
- assert(this==Host&&Queued<Count&&Deferred==55&&HighestPriority==99);
+void CStreamSoundBank::AddDeferredTrigger(unsigned long key,unsigned long offset,unsigned long length){
+ assert(this==Host&&Queued<Count&&m_bDeferred==55&&m_highestPriority==99);
  Boundary(16);const SLookupEntry& entry=Input[Queued++];
  assert((fable_u32)key==(fable_u32)entry.Key&&(fable_u32)length==(fable_u32)entry.Length);
  assert((fable_u32)offset==(fable_u32)((fable_u32)entry.Offset+Composite));
 }
-void CScriptHost::Post(){assert(false);}long CScriptHost::GetEventCount(){assert(false);return 0;}
-void* CScriptHost::GetEventByIndex(unsigned long){assert(false);return 0;}
-void CScriptHost::ClearEvents(){assert(false);}
-long CScriptHost::GetQueuedEvent(long,long*,long*){assert(false);return 0;}
-bool CScriptHost::TryActivate(void*){assert(false);return false;}
-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
+CLoadLog::CLoadLog():m_messages(0),Valid(true){if(WActive){Boundary(80);assert(!WLogAlive);WLogAlive=true;Log=this;}}
 CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;}}
 #define COMPARATORS(K) \
  int K::IsEqual(const void*,const void*)const{assert(false);return 0;} \
@@ -260,10 +124,11 @@ CLoadLog::~CLoadLog(){if(WActive){Record(198);assert(WLogAlive);WLogAlive=false;
  template<> int K::IsLess(const void*,const void*)const{assert(false);return 0;} \
  template<> int K::IsKeyEqual(const void*,const void*)const{assert(false);return 0;} \
  template<> int K::IsKeyLess(const void*,const void*)const{assert(false);return 0;}
-COMPARATORS(CLoadLog)
+typedef PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence> CMessageKeyedList;
+KEYED_COMPARATORS(CMessageKeyedList)
 KEYED_COMPARATORS(CSegmentKeyedList)
-void CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
-CLoadMessage* CLoadLog::FindByKey(const unsigned long&){assert(false);return 0;}
+template<> void CMessageKeyedList::TransferAllFrom(PKCTRList<CLoadMessage>*){assert(false);}
+template<> CLoadMessage* CMessageKeyedList::FindByKey(const unsigned long&){assert(false);return 0;}
 template<> void CSegmentKeyedList::TransferAllFrom(PKCTRList<CSegment>*){assert(false);}
 template<> CSegment* CSegmentKeyedList::FindByKey(const CString&){assert(false);return 0;}
 template<class T> void PKCTRList<T>::Add(T*){assert(false);}
@@ -313,9 +178,9 @@ static Plan Oracle(){
  for(unsigned n=0;n<Count;++n)Add(p,16);
  Add(p,17);Add(p,40);p.Success=true;return p;
 }
-static void Reset(){OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->Deferred=55;Host->HighestPriority=99;Log->Valid=true;}
+static void Reset(){OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->m_bDeferred=55;Host->m_highestPriority=99;Log->Valid=true;}
 static void Run(const Plan& p,unsigned fault){
- Reset();FaultAt=fault;SBankRequest request={0,0,(unsigned long)ExpectedChunk};bool caught=false;Active=true;
+ Reset();FaultAt=fault;SBankRequest request;assert(!request.CriteriaTriggers&&!request.NumberTriggers&&request.Chunk==0x1000);request.Chunk=(unsigned long)ExpectedChunk;bool caught=false;Active=true;
 #ifdef TEST_UNWIND
  try{ReadDeferredBank(Log,&SourceToken,Host,&request);}catch(const std::bad_alloc&){caught=true;}
 #else
@@ -327,7 +192,7 @@ static void Run(const Plan& p,unsigned fault){
   assert(FaultCalls==p.Boundaries&&strcmp(ErrorBuffer,p.Error)==0);
   assert(Log->IsOk()==(p.Error[0]==0));
   assert(Queued==(p.Success?Count:0));
-  assert(Host->Deferred==(p.Success?1:55)&&Host->HighestPriority==(p.Success?Priority:99));
+  assert(Host->m_bDeferred==(p.Success?1:55)&&Host->m_highestPriority==(p.Success?Priority:99));
   assert(!Array&&Allocations==Deletions);++NormalCases;
  }else{
   assert(caught&&FaultCalls==fault);
@@ -336,12 +201,11 @@ static void Run(const Plan& p,unsigned fault){
   if(Array){assert(Allocations==1&&Deletions==0);free(Array);Array=0;}
   ++ExceptionCases;
  }
- for(unsigned n=0;n<sizeof(Host->Unrecovered0c);++n)assert(Host->Unrecovered0c[n]==0xa5);
- for(unsigned n=0;n<sizeof(Host->Unrecovered50);++n)assert(Host->Unrecovered50[n]==0xa5);
+ for(unsigned n=0;n<sizeof(CStreamSoundBank);++n)assert(n/8==0x48/8||HostRaw[n]==0xa5);
  Active=false;
 }
 static int TestDeferredBody(){
- CLoadLog log;CScriptHost host(0);Log=&log;Host=&host;
+ CLoadLog log;memset(HostRaw,0xa5,sizeof(HostRaw));Log=&log;Host=reinterpret_cast<CStreamSoundBank*>(HostRaw);
  const long versions[]={-1,3,4,5},priorities[]={-7,11};const unsigned counts[]={0,1,3};
  const fable_u32 positions[]={0,64,0xfffffff0U};const unsigned long chunks[]={1,2048,8192};
  for(Mode=0;Mode<9;++Mode)for(unsigned v=0;v<4;++v)for(unsigned c=0;c<3;++c)for(unsigned z=0;z<2;++z)for(unsigned b=0;b<3;++b){
@@ -377,7 +241,7 @@ int CString::CompareNoCase(const char* text)const{
  Boundary(!strcmp(text,".lug")?87:!strcmp(text,".lut")?88:89);const unsigned char*a=(const unsigned char*)m_pchData,*b=(const unsigned char*)text;
  while(*a&&WLower(*a)==WLower(*b)){++a;++b;}return WLower(*a)-WLower(*b);
 }
-CString& __fastcall CString::operator<<(const unsigned short* text){assert(this==&ErrorText&&text==WPath);Boundary(99);strcat(ErrorBuffer,WName);return *this;}
+CString& __fastcall CString::operator<<(const void* text){assert(this==&ErrorText&&text==WPath);Boundary(99);strcat(ErrorBuffer,WName);return *this;}
 void __fastcall WideToMultiByte(const unsigned short* path,char* out,int size){
  assert(WActive&&path==WPath&&size==256);Boundary(82);++WConversions;unsigned i=0;for(;path[i]&&i<255;++i)out[i]=path[i]<128?(char)path[i]:'?';out[i]=0;assert(!strcmp(out,WName));
 }
@@ -398,7 +262,6 @@ class FixtureFileManager:public PKCFileManager {public:
 PKCAutoFile::PKCAutoFile(CAudioFile* p):m_pFile(p){}
 PKCAutoFile::~PKCAutoFile(){assert(WActive);Record(194);++WFileDtors;if(m_pFile)m_pFile->Close();}
 CAudioFile* PKCAutoFile::GetChecked(){assert(WActive&&m_pFile==WFileAddress&&WFileOpen);return m_pFile;}
-CBankData* CBankDataOwner::GetChecked(){assert(WActive&&Pointer&&WDataAlive);return Pointer;}
 void* __cdecl operator new(size_t n)throw(std::bad_alloc){void*p=malloc(n);assert(p);if(WActive&&WAllocating){assert(!WHeap&&n==sizeof(CBankData));WHeap=p;}return p;}
 void __cdecl operator delete(void* p)throw(){if(p&&p==WHeap){Record(195);WHeap=0;}free(p);}
 CONTAINER(PKCTRMorphable)
@@ -423,20 +286,20 @@ SIndexNode_00c3abd0* CIndexMap_00c3abd0::FindByKey(const unsigned long&){assert(
 void* CIndexMap_00c3abd0::Get(unsigned long){assert(false);return 0;}
 void CSampleIndexMap::TransferAllFrom(PKCTRList<SSampleIndexNode>*){assert(false);}
 SSampleIndexNode* CSampleIndexMap::FindByKey(const unsigned long&){assert(false);return 0;}
-CBankProcessor::CBankProcessor(CBankData*data,void*manager,CLoadLog*log):m_pData(data),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_option74(false),m_option75(false),m_option76(false),m_option77(false),m_option78(false),m_bSampleNameTriggers(false),m_bNamedTriggers(false){
+CBankProcessor::CBankProcessor(CBankData*data,CStreamSoundBank*manager,CLoadLog*log):m_pData(data),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_option74(false),m_option75(false),m_option76(false),m_option77(false),m_option78(false),m_bSampleNameTriggers(false),m_bNamedTriggers(false){
  assert(WActive&&data&&WDataAlive&&manager==Host&&log==Log);Boundary(92);++WProcessorAlive;
 }
 CBankProcessor::~CBankProcessor(){assert(WActive&&WProcessorAlive);Record(193);--WProcessorAlive;}
 void CBankProcessor::Load(){
  assert(WActive&&WProcessorAlive&&m_pData&&m_pManager==Host&&m_pLog==Log);
- assert(m_pCriteriaTriggers==WSettings->CriteriaTriggers&&m_pNumberTriggers==WSettings->NumberTriggers);
+ assert((void*)m_pCriteriaTriggers==(void*)WSettings->CriteriaTriggers&&m_pNumberTriggers==WSettings->NumberTriggers);
  assert(m_bSampleNameTriggers==WSettings->SampleNameTriggers&&m_bNamedTriggers==WSettings->NamedTriggers);
  assert(m_option74==WSettings->Option74&&m_option75==WSettings->Option75&&m_option76==WSettings->Option76);
  assert(m_option77==WSettings->EnableBothExtra&&m_option78==WSettings->EnableBothExtra);
  Boundary(93);++WLoads;if(WProcessFail)Log->Valid=false;
 }
 void __fastcall ReadBankData(void*file,CBankData*data,unsigned long chunk,CLoadLog*log){assert(WActive&&file==WFileAddress&&data&&WDataAlive&&chunk==ExpectedChunk&&log==Log);Boundary(91);if(WParseFail)Log->Valid=false;}
-CBankData* __fastcall ReadMetadataData(void*file){assert(WActive&&file==WFileAddress);Boundary(94);if(WMetadataNull)return 0;WAllocating=true;CBankData*p=new CBankData;WAllocating=false;return p;}
+template<class T> T* __fastcall PKSerialiseLoad(IRemoteSource* source){void* file=source;assert(WActive&&file==WFileAddress);Boundary(94);if(WMetadataNull)return 0;WAllocating=true;CBankData*p=new CBankData;WAllocating=false;return p;}
 CNamedIndex::CNamedIndex():PKCTRList<CItem>(0){}
 COMPARATORS(CNamedIndex)
 void CNamedIndex::TransferAllFrom(PKCTRList<CItem>*){assert(false);}
@@ -464,7 +327,7 @@ static WPlan WOracle(unsigned codec){
 }
 static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned fault){
  WLogAlive=WFileOpen=WInsideRight=WAllocating=false;WDataAlive=WProcessorAlive=WFileDtors=WConversions=WLoads=WStringCount=0;WHeap=0;
- OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->Deferred=55;Host->HighestPriority=99;FaultAt=fault;
+ OpenCalls=ReadCalls=Queued=ReaderDtors=LiveTemps=FaultCalls=Allocations=Deletions=0;TraceSize=0;Array=0;ErrorBuffer[0]=0;ErrorText.m_pchData=ErrorBuffer;Host->m_bDeferred=55;Host->m_highestPriority=99;FaultAt=fault;
  bool caught=false,result=false;WActive=Active=true;
 #ifdef TEST_UNWIND
  try{result=OpenBankFile(&manager,WPath,Host,WSettings);}catch(const std::bad_alloc&){caught=true;}
@@ -480,13 +343,13 @@ static unsigned WRun(FixtureFileManager& manager,const WPlan& plan,unsigned faul
 }
 int main(){
  assert(TestDeferredBody()==0);
- FixtureFile file;FixtureFileManager manager;WFileAddress=&file;CScriptHost host(0);Host=&host;CNamedSet criteria;unsigned long numbers=1;
+ FixtureFile file;FixtureFileManager manager;WFileAddress=&file;memset(HostRaw,0xa5,sizeof(HostRaw));Host=reinterpret_cast<CStreamSoundBank*>(HostRaw);static unsigned char criteria[0x20],numbers[0x20];
  const char*names[]={"a.lug","UPPER.LUG","b.lut","UPPER.LUT","c.met","UPPER.MET","x.ogg","","x","wide?.bad"};
  const unsigned codecs[]={0,0,1,1,2,2,3,3,3,3};const unsigned long chunks[]={1,2048,8192};
  for(unsigned name=0;name<10;++name)for(unsigned open=0;open<2;++open)for(unsigned mode=0;mode<4;++mode)for(unsigned cfg=0;cfg<3;++cfg)for(unsigned bits=0;bits<64;++bits){
   strcpy(WName,names[name]);unsigned short path[256];unsigned i=0;for(;WName[i];++i)path[i]=(unsigned char)WName[i];path[i]=0;if(name==9)path[4]=0x1234;WPath=path;
   WCanOpen=open!=0;WParseFail=mode==1;WProcessFail=mode==2;WMetadataNull=mode==3;ExpectedChunk=chunks[cfg];
-  SBankRequest settings={bits&1?&criteria:0,bits&2?(void*)&numbers:0,chunks[cfg],(bits&1)!=0,(bits&2)!=0,(bits&4)!=0,(bits&8)!=0,(bits&16)!=0,(bits&32)!=0};WSettings=&settings;
+  SBankRequest settings;settings.CriteriaTriggers=bits&1?reinterpret_cast<CItemDispatcher*>(criteria):0;settings.NumberTriggers=bits&2?reinterpret_cast<CItemDispatcher*>(numbers):0;settings.Chunk=chunks[cfg];settings.SampleNameTriggers=(bits&1)!=0;settings.NamedTriggers=(bits&2)!=0;settings.Option76=(bits&4)!=0;settings.Option74=(bits&8)!=0;settings.Option75=(bits&16)!=0;settings.EnableBothExtra=(bits&32)!=0;WSettings=&settings;
   Mode=mode==3?2:0;Version=mode==1?-1:4;Count=mode==2?0:2;Priority=-7;Composite=64;
   for(i=0;i<5;++i){Input[i].Key=(fable_i32)i-2;Input[i].Length=10+(fable_i32)i;Input[i].Offset=(fable_i32)i*16;}
   WPlan p=WOracle(codecs[name]);unsigned boundaries=WRun(manager,p,0);

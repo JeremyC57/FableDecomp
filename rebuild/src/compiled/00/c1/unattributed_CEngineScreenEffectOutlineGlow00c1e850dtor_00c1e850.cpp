@@ -6,14 +6,13 @@
 // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esp+10h],1 ; call Release ; mov eax,[esi] ; lea ecx,[eax+74h] ; mov eax,[ecx] ; push esi ; call [eax+20h] ; mov eax,[esi+14h] ; test eax,eax ; mov byte ptr [esp+10h],0 ; je skip1 ; push eax ; call Release_00bfeb1c ; add esp,4 ; mov dword ptr [esi+14h],0 ; skip1: mov eax,[esi+8] ; test eax,eax ; mov dword ptr [esp+10h],-1 ; je skip2 ; push eax ; call Release_00bfeb1c ; add esp,4 ; mov dword ptr [esi+8],0 ; skip2: mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
 // No vtable store (not polymorphic): the bank pointer is the first member. The arrays' inline destructors run last to first; the clean-up code
 //   calls their out-of-line copy 0x00C1E600.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_CPTRARRAY_DTOR                  // out of line at 0x00C1E600 for CBlendEntry*
 #include "libpk/CDriverGroup.h"
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#define FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 
 CDriverGroup::~CDriverGroup()
 {
     RemoveAllDrivers();
-    m_pBank->Groups.Remove(this);
+    m_pBank->m_groups.Remove(this);
 }

@@ -1,0 +1,13 @@
+LEAFEQ_EH funclet: label $L1586 in HEAD, $L3319 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ??1CActionBase_00c09380@@UAE@XZ -> ??1CSystem@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c09380@@QAE@XZ -> ??1CSoundSystemList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c09380@@QAE@XZ -> ??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+LEAFEQ_EH map line used: ??1CSoundSystem@@UAE@XZ -> ??1CSoundSystem@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CActionBase_00c09380@@6B@ -> ??_7CSystem@LHA@@6B@
+LEAFEQ_EH map line used: ??_7CContainer_00c09380@@6B@ -> ??_7CSoundSystemList@@6B@
+LEAFEQ_EH map line used: ??_7CRoot_00c09380@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ?ProcessAll@CSoundSystem@@QAEXXZ -> ?DeleteAllBanks@CSoundSystem@@QAEXXZ
+LEAFEQ_EH map line used: ?ReleaseDevice@CSoundSystem@@QAEXXZ -> ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??1CSoundSystem@@UAE@XZ -> __ehhandler$??1CSoundSystem@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 9 in HEAD, 13 in new
+LEAFEQ PASS (--eh: leaf 287 bytes, 2 tied and 0 named sections, 108 bytes, 34 relocations, 10 map lines used)

@@ -1,4 +1,4 @@
-// behaviour test for 0x00C0EB40 CScriptHost::DeleteAllWatchers: delete the first Watcher of the list until the list is empty
+// behaviour test for 0x00C0EB40 CStreamSoundBank::DeleteAllWatchers: delete the first Watcher of the list until the list is empty
 #include <cstdio>
 
 struct CWatcher { int m_id; };
@@ -19,13 +19,13 @@ struct CWatcherList {
 
 static int g_deleted = 0, g_lastId = -1;
 
-struct CScriptHost {
+struct CStreamSoundBank {
     CWatcherList m_watchers;
     void DeleteWatcher(CWatcher* item) { m_watchers.Remove(item); ++g_deleted; g_lastId = item->m_id; }   // stand-in for the out-of-line delete
     void DeleteAllWatchers();
 };
 
-void CScriptHost::DeleteAllWatchers()
+void CStreamSoundBank::DeleteAllWatchers()
 {
     CWatcher* item = m_watchers.GetFirst();
     while (item) {
@@ -37,7 +37,7 @@ void CScriptHost::DeleteAllWatchers()
 int main()
 {
     CWatcher items[3] = { { 1 }, { 2 }, { 3 } };
-    CScriptHost host;
+    CStreamSoundBank host;
     host.DeleteAllWatchers();
     if (g_deleted != 0) { std::printf("00c0eb40_TEST FAIL\n"); return 1; }
     for (int i = 0; i < 3; ++i) host.m_watchers.Add(&items[i]);

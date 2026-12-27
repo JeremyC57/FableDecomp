@@ -1,0 +1,15 @@
+LEAFEQ_EH funclet: label $L643 in HEAD, $L4800 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CUnprovenPKObject_00c099f0@@QAE@PAVCSystem@@@Z -> ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+LEAFEQ_EH map line used: ??1?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAE@XZ -> ??1?$PKCAutoDelete@VCStreamSoundBank@@@@QAE@XZ
+LEAFEQ_EH map line used: ?GetAlignment@CUnprovenPKObject_00c099f0@@QBEKXZ -> ?GetAlignment@CStreamSoundBank@@QBEKXZ
+LEAFEQ_EH map line used: ?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ -> ?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+LEAFEQ_EH map line used: ?Load@CProcessor_00c09110@@QAI_NPBGPAVCUnprovenPKObject_00c099f0@@PAUCBankLoadDesc_00c08d40@@@Z -> ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+LEAFEQ_EH map line used: ?LoadBank@CSystem@@UAEPAVCUnprovenPKObject_00c099f0@@PBGABUCBankParams_00c08d40@@@Z -> ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+LEAFEQ_EH map line used: ?Lock@CLockPair_00c10100@@QAEXXZ -> ?Lock@CItemDispatcher@@QAEXXZ
+LEAFEQ_EH map line used: ?Lock@CUnprovenPKObject_00c099f0@@QAEXXZ -> ?Lock@CStreamSoundBank@@QAEXXZ
+LEAFEQ_EH map line used: ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ -> ?Release@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+LEAFEQ_EH map line used: ?Unlock@CLockPair_00c10100@@QAEXXZ -> ?Unlock@CItemDispatcher@@QAEXXZ
+LEAFEQ_EH map line used: ?Unlock@CUnprovenPKObject_00c099f0@@QAEXXZ -> ?Unlock@CStreamSoundBank@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?LoadBank@CSystem@@UAEPAVCUnprovenPKObject_00c099f0@@PBGABUCBankParams_00c08d40@@@Z -> __ehhandler$?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+LEAFEQ_EH other functions in the objects, not compared: 8 in HEAD, 9 in new
+LEAFEQ PASS (--eh: leaf 964 bytes, 2 tied and 0 named sections, 220 bytes, 67 relocations, 12 map lines used)

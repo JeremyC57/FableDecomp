@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x0121266B of _unattributed::unattributed_CEngineScreenEffectOutlineGlow00c1e850dtor_00c1e850 (parent @ 0x00C1E850): VC7.1 emits the
+// EH unwind funclet @ 0x0121266B of CDriverGroup::~CDriverGroup (parent @ 0x00C1E850): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

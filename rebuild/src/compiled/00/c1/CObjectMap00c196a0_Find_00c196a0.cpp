@@ -21,6 +21,7 @@
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CNAMEDSET_FINDBYHASH
 #define FABLE_RETAIL_CITEMDISPATCHER_FINDITEM
+#include "libpk/CSoundSystemOwner.h"     // the owner; its named items stand at +0x3C
 #include "libpk/CItem.h"
 #include "libpk/CBankProcessor.h"
 struct SScopeRecord {                     // the part of the bank read here
@@ -29,12 +30,11 @@ struct SScopeRecord {                     // the part of the bank read here
 };
 #include "engine/LHA_CET.h"                // the key
 #include "libpk/PKCEventTriggers.h"
-#include "libpk/CSoundSystemOwner.h"     // the owner; its named items stand at +0x3C (member Locks, a CItemDispatcher by 0x00C094F9)
 
 #pragma auto_inline(off)
 CItemDispatcher* PKCEventTriggers::GetScope(LHA::CBank* bank)       // 0x00C19680
 {
-    CItemDispatcher* scope = reinterpret_cast<CItemDispatcher*>(&m_pOwner->Locks);
+    CItemDispatcher* scope = &m_pOwner->m_items;
     if (bank)
         scope = (CItemDispatcher*)reinterpret_cast<SScopeRecord*>(bank)->m_set;
     return scope;

@@ -2,15 +2,15 @@
 #define FABLE_RETAIL_STREAM_SAMPLE_READ_PASS33
 #define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
 #define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
 #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
 #define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 FABLE_STATIC_ASSERT(sizeof(CSample)==0x20);
 FABLE_STATIC_ASSERT(sizeof(CMemorySample)==0x28);
-FABLE_STATIC_ASSERT(offsetof(CScriptHost,Samples)==0x2c);
+FABLE_STATIC_ASSERT(offsetof(CStreamSoundBank,m_samples)==0x2c);
 FABLE_STATIC_ASSERT(offsetof(CMemorySample,Data)==0x20);
 
 #include <new>
@@ -18,12 +18,12 @@ FABLE_STATIC_ASSERT(offsetof(CMemorySample,Data)==0x20);
 #include <stdlib.h>
 #include <assert.h>
 #include <string.h>
-typedef CPtrArray<CSample*> Samples;
-union HostSpace { unsigned long words[sizeof(CScriptHost)/4]; };
+typedef CPtrArray<CSample*> m_samples;
+union HostSpace { unsigned long words[sizeof(CStreamSoundBank)/4]; };
 union SampleSpace { unsigned long words[sizeof(CMemorySample)/4]; };
 
 static unsigned stage,baseDone,derivedDone,grows,removes;
-static CScriptHost* expected;
+static CStreamSoundBank* expected;
 static CAudioFormat format;
 static void* block;
 static unsigned int encoding;
@@ -36,13 +36,13 @@ void* __cdecl operator new(size_t n) {
 }
 void __cdecl operator delete(void* p) throw() { free(p); }
 
-CSample::CSample(CScriptHost* host,const CAudioFormat& source)
+CSample::CSample(CStreamSoundBank* host,const CAudioFormat& source)
     : m_pHost(host),m_format(source),m_state(1),m_references(0) {
     assert(!stage && expected==host && !memcmp(&source,&format,sizeof(source)));
     ++stage;
 }
 
-CMemorySample::CMemorySample(CScriptHost* host,void* data,unsigned int riff,const CAudioFormat& source)
+CMemorySample::CMemorySample(CStreamSoundBank* host,void* data,unsigned int riff,const CAudioFormat& source)
     : CSample(host,source),Data(data),ContainsRiffEncoding(riff) {
     assert(expected==host && data==block && riff==encoding);
 }
@@ -60,11 +60,11 @@ int main() {
     for (unsigned i=0;i<8192;++i) {
 
         HostSpace space;
-        expected=reinterpret_cast<CScriptHost*>(&space);
+        expected=reinterpret_cast<CStreamSoundBank*>(&space);
         CSample* entries[2]={0,0};
-        expected->Samples.m_capacity=i&1;
-        expected->Samples.m_count=0;
-        expected->Samples.m_data=entries;
+        expected->m_samples.m_capacity=i&1;
+        expected->m_samples.m_count=0;
+        expected->m_samples.m_data=entries;
         memset(&format,i,sizeof(format));
         format.m_sampleRate=8000+i;
         block=i&2 ? entries : 0;

@@ -1,4 +1,4 @@
-// behaviour test for 0x00C0EC10 CScriptHost::DestroyOwner: delete every script the owner holds (Find by owner), then the owner itself
+// behaviour test for 0x00C0EC10 CStreamSoundBank::DeleteSample: delete every script the owner holds (Find by owner), then the owner itself
 #include <cstdio>
 
 static int g_ownersDeleted = 0, g_scriptsDeleted = 0;
@@ -27,17 +27,17 @@ struct CScriptList {
     }
 };
 
-struct CScriptHost {
+struct CStreamSoundBank {
     CScriptList m_scripts;
-    void DeleteScript(CScript* script) { m_scripts.Remove(script); ++g_scriptsDeleted; }   // stand-in for 0x00C0EAD0
-    void DestroyOwner(CScriptOwnerThing* owner);
+    void DeleteDriver(CScript* script) { m_scripts.Remove(script); ++g_scriptsDeleted; }   // stand-in for 0x00C0EAD0
+    void DeleteSample(CScriptOwnerThing* owner);
 };
 
-void CScriptHost::DestroyOwner(CScriptOwnerThing* owner)
+void CStreamSoundBank::DeleteSample(CScriptOwnerThing* owner)
 {
     CScript* script = m_scripts.Find(owner);
     while (script) {
-        DeleteScript(script);
+        DeleteDriver(script);
         script = m_scripts.Find(owner);
     }
     delete owner;
@@ -48,13 +48,13 @@ int main()
     CScriptOwnerThing* a = new CScriptOwnerThing;
     CScriptOwnerThing* b = new CScriptOwnerThing;
     CScript s[4] = { { a }, { b }, { a }, { a } };
-    CScriptHost host;
+    CStreamSoundBank host;
     for (int i = 0; i < 4; ++i) host.m_scripts.Add(&s[i]);
-    host.DestroyOwner(a);
+    host.DeleteSample(a);
     if (g_scriptsDeleted != 3 || g_ownersDeleted != 1 || host.m_scripts.m_count != 1 || host.m_scripts.m_items[0] != &s[1]) { std::printf("00c0ec10_TEST FAIL\n"); return 1; }
-    host.DestroyOwner(b);
+    host.DeleteSample(b);
     if (g_scriptsDeleted != 4 || g_ownersDeleted != 2 || host.m_scripts.m_count != 0) { std::printf("00c0ec10_TEST FAIL\n"); return 1; }
-    host.DestroyOwner(0);                                         // delete of null is a no-op
+    host.DeleteSample(0);                                         // delete of null is a no-op
     if (g_ownersDeleted != 2) { std::printf("00c0ec10_TEST FAIL\n"); return 1; }
     std::printf("00c0ec10_TEST PASS\n");
     return 0;

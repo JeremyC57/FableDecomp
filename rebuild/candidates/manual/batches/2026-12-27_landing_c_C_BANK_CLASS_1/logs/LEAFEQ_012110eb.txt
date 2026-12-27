@@ -1,0 +1,13 @@
+LEAFEQ_EH funclet: label $L2288 in HEAD, $L4954 in new, at section 1 (.text$x) +0x5a
+LEAFEQ_EH map line used: ??1CBuffer_00c0ece0@@QAE@XZ -> ??1?$CPtrArray@PAUCSample@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ -> ??1CStreamSoundBank@@UAE@XZ
+LEAFEQ_EH map line used: ??1CDefBase_00c0ece0@@QAE@XZ -> ??1CBank@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CCombatAbilityStrafeDef_00c0ece0@@6B@ -> ??_7CStreamSoundBank@@6B@
+LEAFEQ_EH map line used: ??_7CDefBase_00c0ece0@@6B@ -> ??_7CBank@LHA@@6B@
+LEAFEQ_EH map line used: ?Stop1@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> ?DeleteAllGroups@CStreamSoundBank@@QAEXXZ
+LEAFEQ_EH map line used: ?Stop2@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> ?DeleteAllDrivers@CStreamSoundBank@@QAEXXZ
+LEAFEQ_EH map line used: ?Stop3@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> ?DeleteAllSamples@CStreamSoundBank@@QAEXXZ
+LEAFEQ_EH map line used: ?Stop4@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> ?RemoveDeferredTriggerTable@CStreamSoundBank@@UAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ -> __ehhandler$??1CStreamSoundBank@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 24 in HEAD, 69 in new
+LEAFEQ PASS (--eh: leaf 271 bytes, 2 tied and 0 named sections, 232 bytes, 49 relocations, 10 map lines used)

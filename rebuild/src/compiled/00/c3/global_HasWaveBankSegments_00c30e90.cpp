@@ -14,10 +14,10 @@
 // Callees: CString::CString(const char*) 0x00C0BFE0, CSegmentFile::OpenSegment 0x00C2D9C0 (its key is the address of the name string,
 //   handed to the segment table's slot-17 Find), ~CString 0x00C0BA40 -- on the shared engine/CString.h / libpk/CSegmentFile.h, the
 //   include set of the landed caller 0x00C30F60, whose same-TU copy of this body is the text below.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #include "libpk/CBankProcessor.h"
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 
 static __declspec(noinline) long HasWaveBankSegments(CSegmentFile* file)
 {

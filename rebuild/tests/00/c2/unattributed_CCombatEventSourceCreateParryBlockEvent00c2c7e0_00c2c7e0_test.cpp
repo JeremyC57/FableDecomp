@@ -74,7 +74,7 @@ template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedLi
 template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
 template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
 {
-    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
+    Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(reinterpret_cast<CSoundAtmosChannel*>(this->GetItemByIndex(i))->m_pGroup) == bank) return this->GetItemByIndex(i);
     return 0;
 }
 static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
@@ -83,7 +83,7 @@ static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere s
     return system;
 }
 static int g_noMemory = 0; void* __cdecl operator new(unsigned int size) { return g_noMemory ? 0 : std::malloc(size); }
-static CDriverGroup* g_group = 0; CDriverGroup* CScriptHost::FindGroup(unsigned long number) { Log("FindGroup"); g_a[2] = this; g_n[0] = (long)number; return g_group; }
+static CDriverGroup* g_group = 0; CDriverGroup* CStreamSoundBank::FindGroup(unsigned long number) { Log("FindGroup"); g_a[2] = this; g_n[0] = (long)number; return g_group; }
 void CDispatcherA_00c2c7e0::Register(CEvent_00c2c7e0* channel) { Log("first"); g_a[3] = this; g_a[4] = channel; }  void CDispatcherB_00c2c7e0::Register(CEvent_00c2c7e0* channel) { Log("second"); g_a[5] = this; g_a[6] = channel; }
 static int Check()
 {

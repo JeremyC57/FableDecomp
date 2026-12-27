@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L2455 in HEAD, $L3265 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ -> ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ -> __ehhandler$?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 6 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 65 bytes, 2 tied and 0 named sections, 54 bytes, 10 relocations, 2 map lines used)

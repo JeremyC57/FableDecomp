@@ -9,14 +9,15 @@
 static bool observe;
 static unsigned stage;
 static unsigned destroyed;
-inline CLockPair_00c10100::CLockPair_00c10100() {}
-inline CLockPair_00c10100::~CLockPair_00c10100() {}
-inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
+inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
+inline CItemDispatcher::~CItemDispatcher() {}
+inline PKCTRMorphable::PKCTRMorphable(long) {}
+inline PKCTRMorphable::~PKCTRMorphable() {}
+inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
 inline CSoundSystem::~CSoundSystem() { ++destroyed; }
 inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
 inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
 inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
-inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
 inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
 inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
 inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
@@ -45,10 +46,31 @@ inline long PKCContainer_00c17b70::GetCount() { abort(); return 0; }
 inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
 inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
 inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
-inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
-inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
-inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
+template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
+template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
+template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
+inline int PKCTRMorphable::IsArray() { abort(); return 0; }
+inline int PKCTRMorphable::IsTree() { abort(); return 0; }
+inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
+inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
+inline void PKCTRMorphable::Reserve(long) { abort(); }
+inline void PKCTRMorphable::Add(void*,void*) { abort(); }
+inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
+inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
+inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
+inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
+inline long PKCTRMorphable::GetCount() { abort(); return 0; }
+inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
+inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
+inline void PKCTRMorphable::ForEach(void*) { abort(); }
 template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
 template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
 template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }

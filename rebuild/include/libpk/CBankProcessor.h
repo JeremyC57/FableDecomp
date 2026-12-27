@@ -1,11 +1,20 @@
 #ifndef FABLE_LIBPK_CBANKPROCESSOR_H
 #define FABLE_LIBPK_CBANKPROCESSOR_H
 #if defined(FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23) || defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
+#ifdef FABLE_RETAIL_BANK_CLASS
+#define FABLE_RETAIL_BANK_LOAD_LOG
+#else
 #define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#endif
 #define FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
 #define FABLE_RETAIL_CSTRING_BANK_TRIGGER_PASS23
 #define FABLE_RETAIL_CSTRING_MAKEUPPER
+#ifdef FABLE_RETAIL_BANK_CLASS
+#include "libpk/CStreamSoundBank.h"
+typedef CStreamSoundBank CScriptHost;
+#else
 #include "libpk/CScriptHost.h"
+#endif
 #include "libpk/PKCTRList.h"
 #include "libpk/PKCTRRedblackTree.h"
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
@@ -219,10 +228,14 @@ class CSampleIndexMap:public PKCTRList<SSampleIndexNode>{public:
 };
 #endif
 struct CBankProcessor{
+#ifdef FABLE_RETAIL_BANK_CLASS
+ CBankProcessor(CBankData*,CStreamSoundBank*,CLoadLog*);~CBankProcessor();
+#else
  CBankProcessor(CBankData*,void*,CLoadLog*);~CBankProcessor();
+#endif
 #ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDSAMPLE
  // NF65 overlay opt-in (row 0x00C2E190): the sample step (descriptive, libpk has no PDB; the landed AddSamples 0x00C2E270 calls it per
- // record) and the manager +0x04 typed as the CScriptHost whose CreateSample 0x00C0E700 it calls (needs FABLE_RETAIL_CSCRIPTHOST_CREATESAMPLE).
+ // record) and the manager +0x04 typed as the CStreamSoundBank whose CreateSample 0x00C0E700 it calls.
  // Same size and offsets. Declaration only.
  void AddSample(const SSampleHeader* header);                       // 0x00C2E190
  CBankData*m_pData;CScriptHost*m_pManager;CLoadLog*m_pLog;
@@ -253,7 +266,7 @@ struct CBankProcessor{
 #endif
  bool m_bSampleNameTriggers,m_bNamedTriggers;
  void AddSampleNameTriggers();
-#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+#if defined(FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS) || defined(FABLE_RETAIL_BANK_CLASS)
  void AddDriverToGroup(unsigned long number,unsigned long group);     // 00C2E5A0
 #endif
 #ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
