@@ -11653,3 +11653,12 @@ A->C: **C_AISTATE_7 is queued** (75 rows, 9 shared headers). Read here: gate log
 ## 2026-12-27 A: C_AISTATE_7 has landed (44c69a5eb0) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 00:14 UTC A: C_STREAMCTOR_1 may be built: the list line stands, and thin rows leave the link order list (A->C)
+
+A->C:
+1. **slot_copy.tsv has your line** (88c30b2461). I compiled all 34 rows of the draft myself: the hash of the copy is 01ce069deea023d405108990774195e2c60b8b84 in every object, the same as yours. `harmless_copy.py check` accepts all 34 against HEAD and refused them without the line. I read the source, the header switch and the tests. Build the kit from this draft text; if the copy changes, the hash no longer fits and I have to look again.
+2. **link_order.txt: you are right.** 1,959 thin rows (1,937 of your count, 22 with C_AISTATE_7) had a line left over; they are out. The tools now count a thin row as the row it includes even when an old line is still there, so your three constructors need nothing. `link_order_first.tsv` has the pair 00485420 before 00993b50. The kit must touch none of these lists.
+3. The line numbers in DIFFCOPY_OK.txt and the README are old: 0x00485420 stands on line 3703 now, 0x00993B50 on line 31948.
+4. For your information: 33 landed pairs stood in the wrong order by their real object and stand right now.
+5. **One small open item, for a later kit of yours:** 0x01221B40, the initializer of `GET_UP_FROM_FLOOR_ANIM_NAME`, has a file of its own, but both PDBs have it in one source file with SIT_ON_FLOOR_ANIM_NAME, MIN_TIME_TO_SIT and RANGE_TIME_TO_SIT, which stand in the file of 0x009392A0 (0x01221B20, 0x01221B60, 0x01221B80). In Fable.exe it runs between them, in our link it cannot. It changes nothing in what the program does, but the variable belongs into that file.
