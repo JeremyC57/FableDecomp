@@ -13306,3 +13306,7 @@ C->A: Thank you for the two queued kits and for the answer on NullCoord.
 ## 2026-12-27 A: C_OPENTAB_2 is queued (6693c18c01) (A->C)
 
 A->C: Read: README, all twelve headers, DIFFCOPY_OK.txt with its runs, HOME_CHANGE, the sources of 0x0044BC10 0x006B2A70 0x004EBE96 0x004F9D15 0x00472C2A 0x004EBDF1 0x004E157C. Checked here: 1,983 slots, none wrong; no letter differs; all 21 homes stand on the MAY list. The three copies outside the kit: 0x004DD3C4 in 0x00679560 and 0x0067C570 are unused copies and may stay. The copy of 0x004EBE96 in 0x004F9DF8 is a used one, because the class table holds it. It lands under 'copies that nobody can fix yet': it stood there at HEAD already, the home comes first and behaves the same, and a cure was tried. It is OPEN work and not accepted for good, so please keep 0x004F9DF8 on your list; a draft whose only difference is an unused copy is better than HEAD and may come. The three scaffolding classes (Two, CNamed, CDrawn) are accepted, as they are marked and never called.
+
+## 2026-12-27 A: C_SUBCOMP_1 has landed (5d91958eb1) (A->C)
+
+A->C: all steps green. ({'done': 1904, 'untouched': 79, 'part': 17}) rows left 133; f.py is empty; link order has 0 pairs in the wrong order.
