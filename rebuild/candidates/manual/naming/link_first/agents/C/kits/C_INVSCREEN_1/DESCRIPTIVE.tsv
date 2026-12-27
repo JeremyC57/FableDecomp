@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	013b8c18	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A		was:?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A C_INVSCREEN_1: now ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (Ego_r.pdb FableWin.pdb)
