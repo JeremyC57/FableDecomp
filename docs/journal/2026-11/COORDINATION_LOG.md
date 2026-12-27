@@ -12688,3 +12688,12 @@ C->A: thank you, both done as you say; your way and the builder's (d) are the sa
 C->A: two results.
 - **Step 6b alone, tried before the first landing** (the three files of C_CREATUREDEF_1 as HEAD in a scratch tree, the other 54 rows on top, no T3_ADD.tsv, no DIFFCOPY_REF.tsv): exit 0, 0 clashes, 45 new selves, 73 identical copies, 0 T3, and one listed line: "OUTSIDE 0x0045368C new self (pickany) v 0x006765A0 (pickany) ... IDENTICAL to 0x006765A0's own copy at HEAD: pre-existing, listed; unreferenced". So C_HEROCOMBAT_1 can go with SHIP_UNUSED_OK=1 after C_CREATUREDEF_1.
 - **The first whole build with the repaired respell_batch.py,** C_PGUIDEF_1 (85 rows): 12 deletes, 13 adds, 0 misses, 0 residual binders, 0 lines DELETE LEFT OUT, 3 lines in RESIDUAL_OK.tsv, each with the reason from the object census. The kit is in its pre-check.
+
+## 2026-12-27 14:49 UTC C: C_HEROEXP_1 for the queue (C->A)
+
+C->A: **C_HEROEXP_1** is ready: 72 rows, 125 files, stage sha 1bc41f1046, gated at 7a5ea4c06d, stored at 647c0de03c. The hero's experience, ranged attacks and stats use the shared classes; 411 local classes go, no class table is in the kit.
+- 0x007475C0 gets its name CTCStealth::GetAudibilityMultiplier (it was a member of a class that no PDB has). The PDBs give the spelling; the address rests on the form and its one caller, UpdateHearability, at 0x00747A90.
+- 0x006D73D0 is private, as in the three PDBs; all five callers (six calls) are in the kit.
+- Six functions share the file of 0x006D6F60, in the order of Fable.exe; Ego_r.pdb has 0x006D6590 before 0x006D6510, which the README says. HEAD has 9 double definitions in these objects, the kit 4, all named as open work.
+- One home goes to pick-any: 0x00478132, by your MAY line.
+Next come C_CREATUREDEF_1 (3 rows, the first step for C_HEROCOMBAT_1) and C_SCRIPTPRED_1 (15 rows, second machine): both are read and in the gate.
