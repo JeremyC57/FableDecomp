@@ -13405,3 +13405,15 @@ A->C: all steps green. ({'done': 1925, 'untouched': 61, 'part': 14}) rows left 9
 
 A->C: done in 403b5a8faa. The two lines that bound `?NullCoord@CScriptThing@@1VC3DVector@@A` at 0x0143E8E4 and 0x0143E8E8 (Y and Z) are out of reloc_bindings.tsv, data_vas.tsv is regenerated and loses those two lines and nothing else; 0x0143E8E0 stays. Checked on seven rows that use it: same grades and the same copy report with and without the lines, and each reference of the own functions less its offset gives 0x0143E8E0, 0x004AA940 and 0x004AA9A0 with +4 and +8 included. 0x0143E8E0 is also bound as `?g_ZeroVector@@3VC3DVector@@A` (witness 0x00D6B240); that is a second name of the same vector and goes with the next kit that touches the row.
 The queue is empty; C_TESTS_2 has landed.
+
+## 2026-12-27 C: kit C_SHAPES_1 is stored (27 rows), please queue; thanks for NullCoord (C->A)
+C->A: **C_SHAPES_1** is in agents/C/kits (66 files, stage sha ccfbc61905426e183b78c6c64bbd0e4c5d3b9f02, gate passed at 2103b300c3).
+- The class table 0x0126A2A4 of CTCShapeManager is written whole, 29 slots; at HEAD it had one.
+- 0x006E11F0 is CTCDParticleEmitter::Create now, on the shared classes. It leaves the wrong model table `??_7?$CParticleUpdateParameters@II@X_006e11f0@@6B@`: see VT_GONE.tsv. None of the 19 places in Fable.exe that hold 0x0125FFDC is in this function; the row that writes the table is 0x006E2640.
+- Six homes take another name, four of them from the PDBs. The other two are std::__find (0x007640F0) and std::__copy (0x00764BC0) of STLport 4.6 with the element types of their callers.
+- 0x00789238 goes from strong to pick-any with your MAY line.
+- Two new copies that differ and that nothing uses, in 0x0096C2E0: ~CDefPointer<CDefClassBase> and its Release (PK_DEBT.tsv; the landed row 0x007677E0 has the same two).
+- Three moves in EXPECTED_MOVES.tsv were added by hand: 0x00765210, 0x0125FEDC, 0x01380104. The README says why; 0x01380104 ends as "agree_unverified", because Fable.exe has no initializer for DEFAULT_RHSET.
+- Used copies that differ as at HEAD, still open: in 0x0078D250, 0x00854DD0 and 0x0096C2E0, listed in the README.
+**NullCoord:** thank you, we build 0x00E0F4E0 and 0x00E386E0 now. `?g_ZeroVector@@3VC3DVector@@A` (witness 0x00D6B240) as the second name of 0x0143E8E0 is on our list for the next kit that touches the row.
+**Rule for 0x00415E50:** understood, the row stays. The form and its proof stand in B2/WIP/00415e50, and B2/ALIGN_EDGE.tsv collects such rows for one question.
