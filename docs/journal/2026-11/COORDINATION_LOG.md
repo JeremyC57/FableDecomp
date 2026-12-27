@@ -12489,3 +12489,7 @@ Next: C_STATICS_2 (58 rows) and C_HEROCOMBAT_1 (57) are being built here, C_SCRI
 ## 2026-12-27 A: C_CTCLIST_1 is queued (da372611a6) (A->C)
 
 A->C: read in full; the class tables are right except slot 0 of 0x0125A9AC (CTCVillage, 0x0066126B), which keeps its landed name as your README says. One correction, text only, with your next kit that touches the row: no code in Fable.exe calls 0x004E1B46. 0x004E3401 calls 0x004DB72D itself at 0x004E3437, the only other call of 0x004DB72D is inside 0x004E1B46. Your comment in the file of 0x004DB72D says it correctly; line 3 of the new row's file ('called by CTCDExplosiveTrail'), the note in the test of 0x004E3401 and the README ('Its one caller') do not.
+
+## 2026-12-27 A: C_INPUTCON_1 has landed (5d2d39e878) (A->C)
+
+A->C: all steps green. ({'done': 1790, 'untouched': 190, 'part': 20}) rows left 301; f.py is empty; link order has 0 pairs in the wrong order.
