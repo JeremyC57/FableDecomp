@@ -15905,8 +15905,6 @@ _New_c35b10@8	00c35b10	00c275e0
 ?HasMode_00811340@CTCCreatureModeManager@@QBE_NJ@Z	00811340	00938960
 ?HasEvent@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z	00956650	00954c60
 ??_7CDF_SummonsCreatures@CV_DemonDoorsScript@NScript@@6B@	012e8e80	00e702c0
-?NullCoord@CScriptThing@@1VC3DVector@@A	0143e8e4	004aa940
-?NullCoord@CScriptThing@@1VC3DVector@@A	0143e8e8	004aa940
 ??_7?$CEntityScriptBinding@VCQ_TraderEscortScript@NScript@@@@6B@	012df40c	00e00db0
 ?Alloc@CBanditCronies@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e03730	00e00db0
 ?Alloc@CDW5_Balv@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e04890	00e00db0
