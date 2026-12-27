@@ -1,0 +1,4 @@
+old	new	address	note
+??_7CPhysicsSnapshot@@6B@	??_7CTCParamsPhysicsBase@@6B@	00715710	the call / reference to 0x0125C818 (respell_batch)
+?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	00715710	the call / reference to 0x004C9D60 (respell_batch)
+?Construct@CTCDCameraPoint@@QAEXABVC3DVector@@@Z	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z	00778d60	the self (respell_batch)
