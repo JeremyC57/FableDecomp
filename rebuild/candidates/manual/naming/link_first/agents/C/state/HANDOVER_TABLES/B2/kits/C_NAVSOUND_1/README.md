@@ -1,6 +1,6 @@
 # C_NAVSOUND_1: navigator, steering, sound and micro-thread classes with their whole class tables (7 tables)
 
-Account C kit (second builder machine): the last rows of the list of wrong class tables. 15 rows, 6 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at 51c1225f21, gated at GATEDSHA.
+Account C kit (second builder machine): the last rows of the list of wrong class tables. 15 rows, 6 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at 51c1225f21, gated at a7156b8ee1.
 
 **On top: what needs reading**
 

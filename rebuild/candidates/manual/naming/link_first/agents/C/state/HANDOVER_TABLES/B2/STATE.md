@@ -73,7 +73,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_FILEFONT_1 | D2 | LANDED 568427b6b8 |
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
-| C_NAVSOUND_1 | D2 | second version, sha e5fa05ef93 at 51c1225f21, read by me, with C for reading (in/C_NAVSOUND_1). Only the three repaired tests 009d88d0 00a21f50 00a22330 and README differ from c969692a1f. First gate stopped at step 4 (467e256dca), trigger not found |
+| C_NAVSOUND_1 | D2 | KIT_C_NAVSOUND_1_GATES_PASS at a7156b8ee1, sha e5fa05ef93, in `kits/C_NAVSOUND_1`; C stores it, A lands it |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | agreed by C: ten rows and the repair of eight landed tests (004e3c6e 004e48da 0074fde0 00750850 00750980 00757680 00759550 00778d20): 18 test files; to be built again; goes before every larger kit (A asks), no other draft holds one of the eight rows |
 | C_COMBATACT_1 | D2 | accepted by C: 26 rows, 8 headers, draft in `drafts_wait/`; A's four MAY lines are in (d4d682104b); built after C_CTCPLAIN_1 |
