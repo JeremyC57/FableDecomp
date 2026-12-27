@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007020d0	CB2	self	self	hand_port	?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z	007020d0	
+00887830	CB2	self	self	hand_port	?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z	00887830	
+009eb2c0	CB2	self	self	hand_port	?SetHelpBarString@CConsole@@AAEXXZ	009eb2c0	
+009eb590	CB2	self	self	hand_port	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	009eb590	
+00a63db0	CB2	self	self	hand_port	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	00a63db0	
+00a64230	CB2	self	self	hand_port	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z	00a64230	
+00a64360	CB2	self	self	hand_port	?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z	00a64360	

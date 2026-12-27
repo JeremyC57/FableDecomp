@@ -1,0 +1,7 @@
+007020d0	?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z
+00887830	?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z	RELOCATION_MATCH	?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z
+009eb2c0	?SetHelpBarString@CConsole@@AAEXXZ	RELOCATION_MATCH	?SetHelpBarString@CConsole@@AAEXXZ
+009eb590	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+00a63db0	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+00a64230	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z
+00a64360	?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z
