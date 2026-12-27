@@ -1,6 +1,6 @@
 # C_HEROCOMBAT_1: hero stats and combat abilities as one family, with 11 class tables
 
-Account C link-first kit, @@NALL@@ rows: 51 edited, two new (0x00453687, 0x004536A4) and one that joins without a change (0x00458B81 includes the file of 0x00458AA7).
+Account C link-first kit, @@NALL@@ rows: 51 edited, two new (0x00453687, 0x004536A4) and one that joins without a change (0x00458B81 includes the file of 0x00458AA7). The build got 0x00458B81 on its --model list: its own text and its name stay, but the class behind them comes from the shared header now, so the object can only be proved with its unchanged name (leafeq.py), not by a rename.
 
 ## What was wrong
 

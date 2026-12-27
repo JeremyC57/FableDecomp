@@ -542,3 +542,10 @@ ED1 lists vs PGUIDEF: all right at HEAD except GetAssignedInputForAction(..,CAct
 15:55 queued C_STATICS_2 go
 16:05 main: PSCTAB_1 WAITS for landing of C_BANKFILE_1 (D2), then drop 009cc9f0, CResourceList switch on landed header, retrial; order: _5 gate, _2, STATICS_2, PGUIDEF. _2 stop: 008fe616 ??1ServeFood copy not inlined in ??_G; 008ff9c0 leafeq fail
 16:20 _5 PASSED at b2edc41076
+16:40 _2: 008ff9c0 needs size_stretch line (asked main, check YES); go.sh uses tools/alignok.py now; 008fe616 cured by dropping inline_depth(0) (variant c), to apply+trial
+17:00 _2: inline_depth dropped in 008fe616+008ff1f8 (same objects); STATICS_2 GO STOP sd7 0122a820 v 009e1690
+17:10 main: _5 on FullDecomp-C 180ba913ca, stage stays; _2 waits for size_stretch 008ff9c0 (A adds); do: whole copychk again + why not flagged (gap -> also STATICS_2, PGUIDEF_1), 00901596/00901635 cause; STATICS_2 sha before gate; PGUIDEF_1 may be prepared
+17:35 asked main: claim+MAY line 009e1690 (48 rows) for STATICS_2; calltgt.py in go.sh; _2 waits size_stretch; now PGUIDEF_1 go
+17:45 main: 009e1690 joins (48 rows), claimed; wait for A's MAY line before build; README: FableWin+Ego_d separate function, Ego_r not. calltgt.py to CB1. as-at-HEAD cases 004ce550 (STATICS_2), 0043b570 004b3a20 (PGUIDEF_1) = open work or cure without new switch
+18:00 A's line 008ff9c0 on FullDecomp-C c8c9c14799: build _2 now (PGUIDEF_1 stopped at access 0043b570 + newdef PeekGuiDef). Later: 00773c00 SetStockState + callers (main writes claims)
+18:20 calltgt.py homes = kit.tsv,selfnames,leafhomes (main); BYTES DIFFER always cured, 'bytes equal' -> compare references + README. PGUIDEF_1: access follows the PDB (0043b570 ctor protected), PeekGuiDef forceinline emits copy: open. _2 building

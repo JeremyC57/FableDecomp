@@ -1953,10 +1953,10 @@ index 938b0cef4a..c88e564799 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp
-index d03351529a..3125393815 100644
+index d03351529a..9eff1d17ee 100644
 --- a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp
 +++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp
-@@ -1,224 +1,15 @@
+@@ -1,230 +1,6 @@
 -// CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory, long) -- subtracts the amount from the category's experience pool; an overdraft is returned to the spendable pool and the category pool is zeroed
 +// CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount) -- pays from the points of the category, the rest from the free points
  // Leaf: ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z
@@ -2179,31 +2179,25 @@ index d03351529a..3125393815 100644
 -    long GetExperienceMultiplierFallbackIndex() const;
 -    void OnComboMultiplierDecrease();
 -};
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6590, 40 bytes, thiscall, `ret 8`.
-+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTCHEROEXPERIENCE
-+#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
-+#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
-+#define FABLE_RETAIL_CTCHEROEXPERIENCE_SPENDEXPERIENCE
-+#include "engine/ETCInterfaceType.h"
-+#include "engine/CTCHeroExperience.h"
- 
- void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
- {
-@@ -227,4 +18,4 @@ void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, lo
-         ExperiencePointsAvailableToSpend += StatExperiencePoints[category];
-         StatExperiencePoints[category] = 0;
-     }
+-
+-void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
+-{
+-    StatExperiencePoints[category] -= amount;
+-    if (StatExperiencePoints[category] < 0) {
+-        ExperiencePointsAvailableToSpend += StatExperiencePoints[category];
+-        StatExperiencePoints[category] = 0;
+-    }
 -}
 \ No newline at end of file
-+}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6590, 40 bytes, thiscall, `ret 8`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// TU: the unit of SpendExperience(EHeroTrainableStatType, long) 0x006D6F60 defines the function; included below with no code of its own (Option S thin row, EXTRA_RULES).
++#include "../src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp"
 diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp
-index b10bf12ff3..eabcb9f436 100644
+index b10bf12ff3..bbd1d9971d 100644
 --- a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp
 +++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp
-@@ -1,224 +1,21 @@
+@@ -1,222 +1,20 @@
 -// CTCHeroExperience::SpendExperience(EHeroTrainableStatType, long) -- spends experience on the category the trainable stat belongs to (GetCategoryTrainableStatIsIn + the category overload, both inlined)
 +// CTCHeroExperience::SpendExperience(EHeroTrainableStatType stat, long amount) -- pays from the points of the category of the stat
  // Leaf: ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z
@@ -2424,11 +2418,10 @@ index b10bf12ff3..eabcb9f436 100644
 -    long GetExperienceMultiplierFallbackIndex() const;
 -    void OnComboMultiplierDecrease();
 -};
--
--void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6F60, 59 bytes, thiscall, `ret 8`.
 +// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
-+// The overload for the category (0x006D6590) and GetCategoryTrainableStatIsIn (0x006D6850) are expanded.
++// GetCategoryTrainableStatIsIn (0x006D6850) and the overload for the category (0x006D6590) are expanded. The overload is defined here too, before its caller, as in
++//   Fable.exe; the file of 0x006D6590 includes this one.
 +#define FABLE_RETAIL_CTCBASE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CTCHEROEXPERIENCE
@@ -2440,12 +2433,10 @@ index b10bf12ff3..eabcb9f436 100644
 +#define FABLE_RETAIL_CHEROCOMBATDEF_BLOCK_THRESHOLDS
 +#include "engine/ETCInterfaceType.h"
 +#include "engine/CTCHeroExperience.h"
-+
-+inline void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
+ 
+ void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
  {
-     StatExperiencePoints[category] -= amount;
-     if (StatExperiencePoints[category] < 0) {
-@@ -230,4 +27,4 @@ void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, lo
+@@ -230,4 +28,4 @@ void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, lo
  void CTCHeroExperience::SpendExperience(EHeroTrainableStatType stat, long amount)
  {
      SpendExperience(GetCategoryTrainableStatIsIn(stat), amount);
@@ -3577,3 +3568,5 @@ index 7bcf0f08b7..247567a1d7 100644
 @@ -1,52 +1,16 @@
 -// CTCHeroRangedAttacks::AttemptToLoadRangedWeapon() -- start a ranged fire cycle: mark the cycle in progress and the hero as aiming
 +// CTCHeroRangedAttacks::AttemptToLoadRangedWeapon() -- the fire cycle begins and the hero aims
+ // Leaf: ?AttemptToLoadRangedWeapon@CTCHeroRangedAttacks@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x007899D0, 9 bytes, plain `ret`.

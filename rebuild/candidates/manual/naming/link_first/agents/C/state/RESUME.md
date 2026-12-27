@@ -33,12 +33,14 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | C_AISTATE_2 (CB2, 73 rows) | A's size_stretch line for 0x008FF9C0 is in; to be built. At hand-over tell A about the leftover line g_AutoTinyReverseLoopObjects_013bb768 in reloc_bindings.tsv |
 | C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; WAITS until C_BANKFILE_1 (B2, D2) has landed: both change engine/CResourceList.h and row 009cc9f0. Then it drops the row and puts its CResourceList switch on the new header |
 | later: SetStockState (from A, 09:17) | home 0x00773C00 becomes ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (all three PDBs) with callers 0x007751A0 0x00927DF0 0x00927EA0 0x00969470; read 0x00773E10 and 0x00927F30 too. No builder yet; claim first |
-| C_PGUIDEF_1 (CB2, 83 rows) | drafts equal, tests passed; 4 rows stay off the shared header (open work); next to build |
+| C_PGUIDEF_1 (CB2, 83 rows) | two findings cured in the trial (protected constructor by an opt-in in CTBaseSingletonNoDefaultAlloc.h, claimed; PeekGuiDef stays strong, 3 thin rows of 0x00438570); builds after C_AISTATE_2; open work 004387F0 00438AA0 0043A080 0043A380 |
 | C_STATICS_2 (CB2, 48 rows) | waits for A: MAY line for 0x009E1690; then build and two full gates from two root paths (wt_cb2_g, wt_cb2) |
 | C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | gated on df24c55c5f, stored 69b7b7f217, sha 073e1ff83844; A told. After the landing: lcheck, tcount (expect about 14 tables), claims "done" |
 | C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | building |
 | C_CTCLIST_1 (CB1, 36 rows) | trial passed; build after C_HEROCOMBAT_1 |
-| C_BANKFILE_1 (second machine, D2, 49 rows, 11 headers, 13 tables) | claimed; checks before the build; stage sha comes by message, fetch with readkit.sh KIT b2 |
+| C_BANKFILE_1 (B2/D2, 50 rows with 0050f2b0) | builds when step 6b is clean; stage sha comes by message, fetch with readkit.sh KIT b2; watch the leftover line ?clear@list_T_0057988c 005795c3 0057988c |
+| C_SCRIPTBIND_1 (B2/D1, 46 script Main rows, 46 tables, no header) | claimed 09:27, may build when copy check, tests and census are clean |
+| C_SCRIPTCTOR_1 (B2/D1, 49 rows, 9 script headers, 45 tables) | in trial; row and header lists follow, claim them. Plan of six kits: FullDecomp-B 09a70076d2, HANDOVER_TABLES/B2/research/PLAN.md. Kit 3 needs a MAY line for 0x00F344C0 (??0CFeatDef@@QAE@XZ) from A |
 | C_HEROEXP_1 (CB1, 68 rows) | drafts equal; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 
 

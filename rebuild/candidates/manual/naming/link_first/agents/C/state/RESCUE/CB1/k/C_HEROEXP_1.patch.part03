@@ -1,5 +1,3 @@
- // Leaf: ?AttemptToLoadRangedWeapon@CTCHeroRangedAttacks@@QAEXXZ
--// Retail: Fable.exe (TLC, VC7.1) @ 0x007899D0, 9 bytes, plain `ret`.
 -// Identity: Ego_r.pdb `?AttemptToLoadRangedWeapon@CTCHeroRangedAttacks@@QAEXXZ`. The Ego_r.pdb donor lays the
 -//   CTCHeroRangedAttacks TU out in the same order as retail (AttemptToLoadRangedWeapon 0x7909B0, SetButtonPressure
 -//   0x7909C0, SetProjectileTargetingZoomDelta, GetProjectileTargetingZoomParameter, GetShotBuildupTime, GetPullBackAmount,
