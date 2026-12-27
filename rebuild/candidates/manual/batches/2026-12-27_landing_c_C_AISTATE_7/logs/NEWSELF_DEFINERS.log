@@ -1,0 +1,52 @@
+orphan check: 48 symbols to census (--symbols)
+orphan check: 8578 landed candidate objects
+orphan check: preprocessor cache 9118 hits, 209 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 8560 hits (749 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??0CAIStateGroupBehaviourBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_SellToBuyer@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_SleepOnFloor@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_StayNearSchool@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAIStateGroupBehaviourBase@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?AllocChairSittingMode@CAIStateGroup_MinionSitAtSchool@@MBEPAVCModeSitBase@NCreatureMode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName@CAIStateGroup_BoastingCrowdMember@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_MinionBehaviourGreetCreature@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_MinionBehaviourSad@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_MinionReactToBurglary@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_MinionReactToEnemy@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_MinionReactToUnconsciousPerson@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_MinionSitAtSchool@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_SleepOnFloor@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_StayNearSchool@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetPOwnerObject@CAIStateGroup_MinionSitAtSchool@@MAE_NPAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroup_SleepOnFloor@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CAIStateGroup_SleepOnFloor@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_MinionReactToUnconsciousPerson@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -15263,9 +15263,9 @@ address	symbol	status	leaf_given
 008fd99e	?AllowPriorityOverlap@CAIStateGroup_KidWanderNearKids@@UAE_NXZ	MATCH	?AllowPriorityOverlap@CAIStateGroup_KidWanderNearKids@@UAE_NXZ
 008fd9da	??0CAIStateGroup_KidHurtSelfRunToMother@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_KidHurtSelfRunToMother@
 008fda12	??0CAIStateGroup_WorkBase@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_WorkBase@
-008fda2e	?CAIStateGroup_WorkBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008fda2e	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
 008fda5d	??0CAIStateGroup_MoveGoodsBase@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MoveGoodsBase@
-008fdac8	??0CAIStateGroup_StayNearSchool@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_StayNearSchool@
+008fdac8	??0CAIStateGroup_StayNearSchool@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_StayNearSchool@@QAE@XZ
 008fdaed	??0CAIStateGroup_ThrowLogsOnFire@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_ThrowLogsOnFire@
 008fdb12	??0CAIStateGroup_IdleAtHome@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_IdleAtHome@
 008fdb24	?AllowPriorityOverlap@CAIStateGroup_IdleAtHome@@UAE_NXZ	MATCH	?AllowPriorityOverlap@CAIStateGroup_IdleAtHome@@UAE_NXZ
@@ -15283,7 +15283,7 @@ address	symbol	status	leaf_given
 008fde40	??0CAIStateGroup_BalverineWander@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_BalverineWander@
 008fde9e	??0CAIStateGroup_NymphAttack@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_NymphAttack@
 008fdf0f	??1CAIStateGroup_MazeBase@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_MazeBase@@UAE@XZ
-008fe006	@FableDestVal_008fe006@4	RELOCATION_MATCH	@FableDestVal_008fe006@4
+008fe006	??1CAIStateGroupBehaviourBase@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroupBehaviourBase@@UAE@XZ
 008fe06f	??0CAIStateGroup_MinionReactToNoise@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionReactToNoise@
 008fe094	@FableDestVal_008fe094@4	RELOCATION_MATCH	@FableDestVal_008fe094@4
 008fe0cd	??0CAIStateGroup_MinionReactToApology@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionReactToApology@
@@ -15382,8 +15382,8 @@ address	symbol	status	leaf_given
 008ff071	?AllowPriorityOverlap@CAIStateGroup_MinionWatchFires@@UAE_NXZ	MATCH	AllowPriorityOverlap
 008ff074	?CAIStateGroup_MinionWatchFires_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff0be	??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z
-008ff108	?CAIStateGroup_MinionReactToUnconsciousPerson_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008ff152	?CAIStateGroup_MinionReactToEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008ff108	??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z
+008ff152	??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z
 008ff19c	??_GCAIStateGroup_MinionReactToAlert@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff1dc	??_GCAIStateGroup_MinionHasInformation@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff22b	?CAIStateGroup_UsesSeat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -15393,7 +15393,7 @@ address	symbol	status	leaf_given
 008ff29f	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z
 008ff2cd	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ	MATCH	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ
 008ff2d0	?CAIStateGroup_MinionSitAtInn_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008ff2fe	?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008ff2fe	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z
 008ff33e	??_GCAIStateGroup_MinionListenToStory@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff36c	?AllowPriorityOverlap@CAIStateGroup_MinionSitAtHome@@UAE_NXZ	MATCH	?AllowPriorityOverlap@CAIStateGroup_MinionSitAtHome@@UAE_NXZ
 008ff36f	??_GCAIStateGroup_MinionSitAtHome@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionSitAtHome@@UAEPAXI@Z
@@ -15515,15 +15515,15 @@ address	symbol	status	leaf_given
 009008e9	??_GCAIStateGroup_BriarRose@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_BriarRose@@UAEPAXI@Z
 00900933	?GetStateGroupType@CAIStateGroup_BriarRoseWillUse@@UBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_BriarRoseWillUse@@UBE?AW4EAIStateGroupType@@XZ
 00900937	??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z
-00900981	?CAIStateGroup_MinionBehaviourGreetCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00900981	??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z
 009009cb	?InitLeaf@CAIStateGroupBehaviourBase@@MAEXXZ	MATCH	?InitLeaf@CAIStateGroupBehaviourBase@@MAEXXZ
 009009cc	?OnActivateLeaf@CAIStateGroupBehaviourBase@@MAEXXZ	MATCH	?OnActivateLeaf@CAIStateGroupBehaviourBase@@MAEXXZ
 009009cd	?CleanupLeaf@CAIStateGroupBehaviourBase@@MAEXXZ	MATCH	?CleanupLeaf@CAIStateGroupBehaviourBase@@MAEXXZ
-009009ce	?CAIStateGroupBehaviourBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009009ce	??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z
 009009ea	??0CAIStateGroup_MinionBehaviourCrowdBase@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionBehaviourCrowdBase@
 00900a2e	??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ
 00900a51	??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z
-00900a91	?CAIStateGroup_MinionReactToBurglary_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00900a91	??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z
 00900adb	??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z
 00900b25	??_GCAIStateGroup_MinionReactToNoise@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionReactToNoise@@UAEPAXI@Z
 00900b65	??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z
@@ -15556,7 +15556,7 @@ address	symbol	status	leaf_given
 0090101e	??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z
 0090105e	??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z
 0090109e	??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z
-009010e8	?CAIStateGroup_BoastingCrowdMember_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009010e8	??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z
 0090110e	??0CAIStateGroup_OpinionReactionRoot@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_OpinionReactionRoot@
 00901152	?CAIStateGroup_OpinionReactionRoot_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0090119c	?CAIStateGroup_DeedReactionRoot_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -15598,7 +15598,7 @@ address	symbol	status	leaf_given
 00901783	??0CAIStateGroup_TavernKeeper@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_TavernKeeper
 009017d6	?CAIStateGroup_TavernKeeper_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009017f2	??1CAIStateGroup_CarryCrateAndFollow@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_CarryCrateAndFollow@
-00901841	?CAIStateGroup_SleepOnFloor_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00901841	??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z
 0090188b	?IsCombatStateGroup@CAIStateGroup_WhisperRetreat@@UBE_NXZ	MATCH	IsCombatStateGroup
 0090188e	?GetStateGroupType@CAIStateGroup_WhisperRetreat@@UBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_WhisperRetreat@@UBE?AW4EAIStateGroupType@@XZ
 00901892	?CAIStateGroup_WhisperRetreat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -15644,8 +15644,8 @@ address	symbol	status	leaf_given
 009026b5	??0CAIStateGroup_MazeTeleport@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MazeTeleport@
 009026c7	?GetStateGroupType@CAIStateGroup_MazeTeleport@@UBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_MazeTeleport@@UBE?AW4EAIStateGroupType@@XZ
 009026cb	??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z
-00902849	?CAIStateGroup_MinionBehaviourSad_GetLeafConfrontationSpeech@@YIHXZ	MATCH	GetLeafConfrontationSpeech
-0090284d	?CAIStateGroup_MinionBehaviourSad_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00902849	?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ	MATCH	?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ
+0090284d	??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z
 00902873	??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@
 00902885	??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z
 0090292b	?CAIStateGroup_HoverWanderAroundThing_IsCombatStateGroup@@YI_NXZ	MATCH	IsCombatStateGroup
@@ -15945,8 +15945,8 @@ address	symbol	status	leaf_given
 00916600	?GetAnimExtraFlags@CCreatureAction_PickUpGoods@@UBEKXZ	MATCH	?GetAnimExtraFlags@CCreatureAction_PickUpGoods@@UBEKXZ
 00916610	??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z
 00916760	?Clone@CCreatureAction_PutGoodsDown@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_PutGoodsDown@@UBEPAVCCreatureActionBase@@XZ
-009167f0	?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
-00916910	?Update@CAIStateGroup_StayNearSchool@@UAEXXZ	RELOCATION_MATCH	Update
+009167f0	?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ
+00916910	?Update@CAIStateGroup_StayNearSchool@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_StayNearSchool@@UAEXXZ
 00916a50	??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ	MATCH	??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ
 00916ce0	??0?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@
 00916ef0	?PushBack_dword_00916ef0@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_00916ef0
@@ -16262,7 +16262,7 @@ address	symbol	status	leaf_given
 00937b10	?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ	RELOCATION_MATCH	?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
 00937c20	?FindUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ	RELOCATION_MATCH	?FindUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
 00937da0	?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ
-00937f70	?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
+00937f70	?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ
 00938180	??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z
 00938250	??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z
 009385f0	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	RELOCATION_MATCH	?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z
@@ -16523,7 +16523,7 @@ address	symbol	status	leaf_given
 00957450	?Clone@CCreatureAction_BriarRoseForcePush@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 00957480	??0CCreatureAction_BriarRoseForcePush@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureAction_BriarRoseForcePush@@QAE@ABV0@@Z
 009574d0	?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ
-009575c0	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
+009575c0	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ
 009576c0	?OnActivate@CAIStateGroupBehaviourBase@@UAEXXZ	MATCH	OnActivate
 00957750	?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ	RELOCATION_MATCH	?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ
 00957790	?Cleanup@CAIStateGroupBehaviourBase@@UAEXXZ	RELOCATION_MATCH	Cleanup
@@ -16710,7 +16710,7 @@ address	symbol	status	leaf_given
 0096f010	?InitLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	MATCH	?InitLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
 0096f020	?OnActivateLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	RELOCATION_MATCH	?OnActivateLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
 0096f180	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ	RELOCATION_MATCH	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ
-0096f240	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ	RELOCATION_MATCH	IsRunnableLeaf
+0096f240	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ
 0096f4a0	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAE_NXZ	MATCH	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAE_NXZ
 0096f6f0	?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 0096f730	?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
@@ -27254,7 +27254,7 @@ address	symbol	status	leaf_given
 008444a0	?PerformAction@CCreatureAction_KickCreature@@UAEXXZ	RELOCATION_MATCH	
 008b0780	?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ
 009061e0	?OnCreate@CCombatSequence_BanditAdvanceFar@@UAEXXZ	RELOCATION_MATCH	
-00937d20	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ	RELOCATION_MATCH	
+00937d20	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ
 00954190	?OnActivate@CAIStateGroup_MazeTutorialBattle@@UAEXXZ	RELOCATION_MATCH	
 009621f0	?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
 00977c40	?OnActivate@CAIStateGroup_Guildmaster@@UAEXXZ	RELOCATION_MATCH	
@@ -35351,3 +35351,38 @@ address	symbol	status	leaf_given
 009c7060	??0CCompressorZlib@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCompressorZlib@@QAE@ABV0@@Z
 00a3a7f0	?CompressStream@CCompressorZlib@@QAEKPAXK@Z	RELOCATION_MATCH	?CompressStream@CCompressorZlib@@QAEKPAXK@Z
 00a3a8c0	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z	RELOCATION_MATCH	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
+008fd4d4	?GetName@CAIStateGroup_MinionReactToUnconsciousPerson@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_MinionReactToUnconsciousPerson@@SI?AVCCharString@@XZ
+008fd4e7	?GetName@CAIStateGroup_MinionReactToEnemy@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_MinionReactToEnemy@@SI?AVCCharString@@XZ
+008fd5a8	?GetName@CAIStateGroup_MinionSitAtSchool@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_MinionSitAtSchool@@SI?AVCCharString@@XZ
+008fdab5	?GetName@CAIStateGroup_StayNearSchool@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_StayNearSchool@@SI?AVCCharString@@XZ
+008fdfe0	?GetName@CAIStateGroup_MinionBehaviourGreetCreature@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_MinionBehaviourGreetCreature@@SI?AVCCharString@@XZ
+008fdff3	?GetName@CAIStateGroup_MinionBehaviourSad@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_MinionBehaviourSad@@SI?AVCCharString@@XZ
+008fe036	?GetName@CAIStateGroup_MinionReactToBurglary@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_MinionReactToBurglary@@SI?AVCCharString@@XZ
+008fe35b	?GetName@CAIStateGroup_BoastingCrowdMember@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_BoastingCrowdMember@@SI?AVCCharString@@XZ
+008fe534	?GetName@CAIStateGroup_SleepOnFloor@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CAIStateGroup_SleepOnFloor@@SI?AVCCharString@@XZ
+008ff0e4	??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ
+008ff12e	??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ
+008ff2ec	??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ
+008ffe18	?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ
+009002a5	??0CAIStateGroup_SellToBuyer@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_SellToBuyer@@QAE@XZ
+0090095d	??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ
+009009a7	??0CAIStateGroupBehaviourBase@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroupBehaviourBase@@QAE@XZ
+00900a6d	??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ
+009010c4	??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ
+0090181d	??0CAIStateGroup_SleepOnFloor@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_SleepOnFloor@@QAE@XZ
+009020f6	?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ
+0090210c	?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ
+009021a4	?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ
+009025b1	?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ
+0090280f	?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ
+00902825	??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ
+009028a1	?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ
+00902aa0	?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ
+00902c13	?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ
+00902e25	?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ
+0090f7a0	?GetPOwnerObject@CAIStateGroup_MinionSitAtSchool@@MAE_NPAPAVCThing@@@Z	RELOCATION_MATCH	?GetPOwnerObject@CAIStateGroup_MinionSitAtSchool@@MAE_NPAPAVCThing@@@Z
+0090f7d0	?AllocChairSittingMode@CAIStateGroup_MinionSitAtSchool@@MBEPAVCModeSitBase@NCreatureMode@@XZ	RELOCATION_MATCH	?AllocChairSittingMode@CAIStateGroup_MinionSitAtSchool@@MBEPAVCModeSitBase@NCreatureMode@@XZ
+009378f0	?Update@CAIStateGroup_MinionReactToUnconsciousPerson@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionReactToUnconsciousPerson@@UAEXXZ
+0095e870	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ
+00969a80	?OnActivate@CAIStateGroup_SleepOnFloor@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_SleepOnFloor@@UAEXXZ
+00969e70	?IsRunnable@CAIStateGroup_SleepOnFloor@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_SleepOnFloor@@UAE_NXZ

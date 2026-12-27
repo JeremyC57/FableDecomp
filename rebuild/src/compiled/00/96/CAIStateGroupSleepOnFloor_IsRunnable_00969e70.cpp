@@ -61,6 +61,7 @@ class CTCMapwho;                                                    // engine/CT
 #include "engine/C2DBoxF.h"
 #include "engine/CFilter_Bind2.h"
 #include "stlport/fable_containers.h"
+#include "engine/CAIStateGroup_SleepOnFloor.h"
 
 long __fastcall GFROR13(unsigned long value);                       // 0x00497890 ?GFROR13@@YIJK@Z
 FABLE_FORCEINLINE unsigned long __fastcall GFRandom(unsigned long range, unsigned long* seed)
@@ -94,13 +95,6 @@ public:
 };
 template <class _Predicate> inline unary_negate<_Predicate> not1(const _Predicate& pred) { return unary_negate<_Predicate>(pred); }
 }
-
-class CAIStateGroup_SleepOnFloor : public CAIStateGroupBase {
-public:
-    virtual bool IsRunnable();
-    CIntelligentPointer<CThing> PSleepPoint;                        // +0x14
-    bool Asleep;                                                    // +0x1c
-};
 
 bool CAIStateGroup_SleepOnFloor::IsRunnable()
 {

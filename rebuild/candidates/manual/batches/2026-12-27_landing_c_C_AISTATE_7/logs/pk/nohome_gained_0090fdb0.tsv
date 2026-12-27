@@ -1,0 +1,11 @@
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetDaySpeed@CGameTimeManager@@QBEMXZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?GetVillageTime@CGameTimeManager@@QBEMXZ
+?IsTeacherTeaching@CTCVillage@@QAE_NXZ
+?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ
+?sqrt@@YAMM@Z
+_sqrtf

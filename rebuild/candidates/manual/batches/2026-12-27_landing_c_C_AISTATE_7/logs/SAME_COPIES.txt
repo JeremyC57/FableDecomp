@@ -1,0 +1,8 @@
+SAME	0x008FDA2E new self (pickany) v 0x009000BC (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008FDA2E new self (pickany) v 0x00900241 (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008FDA2E new self (pickany) v 0x0090027F (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008FDA2E new self (pickany) v 0x009002A5 (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008FDA2E new self (pickany) v 0x009002C9 (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008FDA2E new self (pickany) v 0x009002EF (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008FDA2E new self (pickany) v 0x00900313 (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008FDA2E new self (pickany) v 0x009025B1 (pickany): ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]

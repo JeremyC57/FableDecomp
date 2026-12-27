@@ -1,0 +1,6 @@
+# leaf ?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+EQ	EQ	008fd544	a2,b,c	pickany	19	19	n	y	??1CAIStateGroup_UsesSeat@@UAE@XZ
+EQ	EQ	008fd56a	a,b,c	pickany	19	19	y	y	??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ

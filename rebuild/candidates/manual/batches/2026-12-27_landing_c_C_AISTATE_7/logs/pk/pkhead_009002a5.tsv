@@ -1,0 +1,9 @@
+# leaf ??0CAIStateGroup_SellToBuyer@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	y	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+NEQ	NEQ	008fda2e	b,c	pickany	40	28	n	n	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+NEQ	NEQ	009002c9	c	pickany	40	38	n	y	??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z
