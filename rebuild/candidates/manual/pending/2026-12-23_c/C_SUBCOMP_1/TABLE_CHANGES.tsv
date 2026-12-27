@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@PAVCDefString@@@Z	007e3930	00f334a0	respell_batch C_SUBCOMP_1: every binder of this spelling is respelt (00f334a0)
+delete	?mv@Alloc@@QAEPAUEWeaponClass@@PAU2@PAI@Z	004658df	00f334c0	respell_batch C_SUBCOMP_1: every binder of this spelling is respelt (00f334c0)
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ	00f26400	00f26400	respell_batch C_SUBCOMP_1: the PDB spelling, bound by 00f26400
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ	00f27680	00f27680	respell_batch C_SUBCOMP_1: the PDB spelling, bound by 00f27680
+add	?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ	00f33470	00f33470	respell_batch C_SUBCOMP_1: the PDB spelling, bound by 00f33470
+add	?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00f334a0	00f334a0	respell_batch C_SUBCOMP_1: the PDB spelling, bound by 00f334a0
+add	?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z	00f334c0	00f334c0	respell_batch C_SUBCOMP_1: the PDB spelling, bound by 00f334c0
+add	?resize@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEXIABVCDefString@@@Z	004658df	00f334c0	respell_batch C_SUBCOMP_1: the PDB spelling, bound by 00f334c0
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ	00f344f0	00f344f0	respell_batch C_SUBCOMP_1: the PDB spelling, bound by 00f344f0

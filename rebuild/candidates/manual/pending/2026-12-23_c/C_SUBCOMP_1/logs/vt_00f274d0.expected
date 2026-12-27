@@ -1,0 +1,8 @@
+VTG_EXTRA 00f26400 ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+VTG_EXTRA 00f33470 ?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+VTG_EXTRA 00f334a0 ?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharStr
+VTG_EXTRA 00f334c0 ?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z
+VTG_EXTRA 00f344f0 ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
+00f274d0.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@6B@ retail 012fb570 slots 5 OK notes 0
+  BOUND 012fb570 from the landed bindings; stored by the instruction at 00f2761d
+GATE2 OK
