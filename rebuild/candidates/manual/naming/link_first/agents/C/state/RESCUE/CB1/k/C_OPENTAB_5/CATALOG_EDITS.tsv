@@ -1,7 +1,0 @@
-address	field	old	new
-004857bc	Module	_global	std::_Rb_tree_base<pair<const CWideString, bool> >
-00485ac5	Module	_global	std::_Rb_tree<CWideString, pair<const CWideString, bool> >
-00486055	Module	std::map<T_00486055>	std::map<CWideString, bool>
-0069e870	Module	CView3DBase	NDisplayView::CView3DBase
-00887330	Module	CEnvironmentThemePriorityStackEntry	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry
-005dae40	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3

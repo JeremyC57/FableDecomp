@@ -275,3 +275,6 @@ C_APPEAR_1 71c67957d7264b884b5da6239d80e4940aff3d45 accepted (gate on B2)
 C_NULLCHAR_1 4a1a5a771dc544fbe20499fb0eb18b596602ce9c accepted
 C_CAMPOINT_1 31c204a3c71657d8cb28188a863a677ec0602b21 accepted (gate on B2)
 C_QUESTSTRONG_1 24cfcb4ad25a91d284e65a322175cc98ad773f4f accepted (gate on B2)
+C_OPENTAB_5 9ce197fff803382065fe5324d20d40eaed8bfe69 accepted
+C_SCRIPTREST_3 6e96f1d2c5964171899e4adea9fa69bb2c6e2bef accepted (gate on B2)
+C_LOCALDETAIL_1 de412c5b76f4e7baf7404b9e673799fcbdfb08e2 accepted (gate on B2)

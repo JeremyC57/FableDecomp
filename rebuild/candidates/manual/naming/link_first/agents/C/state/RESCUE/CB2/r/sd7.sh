@@ -32,5 +32,6 @@ for a in rows:
 for n,x in (('SELF_SYMBOLS',s),('OPTION_S',o),('FILES',f)): open(D+'kit/%s.tsv'%n,'w').write('\n'.join(x)+'\n')
 print(K,'rows',len(rows),'left out',miss)
 P
+if [ -d $R/inc ]; then ih=$(cd $R/inc; find . -type f | sort | xargs sha1sum | sha1sum | cut -c1-12); [ "$(cat $D/INC 2>/dev/null)" = $ih ] || { rm -rf "${L:?}/r/${K:?}/sd7/out/sd"; echo $ih > $D/INC; }; export FABLE_HDR_OVERLAY=$R/inc; fi   # 2026-12-27, C_FILLINSERT_1: outside objects are read with the kit's headers, as in the gate
 CENSUS_CACHE=${CENSUS_CACHE:-$S/census/cache} GATE_JOBS=1 ORPHAN_JOBS=1 python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py $D/kit $D/out $(cat $R/in.txt) > $D/out.txt 2>&1
 grep -vE "^warning" $D/out.txt | grep -E "clashes|new-self|0x" | cut -c1-330 | tail -40; grep "^CLASH" $D/out/STRONGDEF.txt | cut -c1-260; echo SD7 $K clashes $(grep -c "^CLASH" $D/out/STRONGDEF.txt) $(grep -c "strong-definition pre-check" $D/out.txt)
