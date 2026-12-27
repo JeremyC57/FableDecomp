@@ -72,7 +72,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_INPUTCON_1 | D2 | gates passed at 301c18398e; stored by C (3c3dd19e10) |
 | C_FILEFONT_1 | D2 | gates passed at bc115f6703; stored by C (d53d56f1a7) |
 | C_CWADFILE_1 | D2 | gates passed at bc115f6703; stored by C (01e83f7bf0) |
-| C_GRAPHBANK_1 | D2 | 35 rows, 12 tables; form (b), nine headers, two unused copies 00430022 and 0043019f as entries; MAY lines in; building since about 13:50 |
+| C_GRAPHBANK_1 | D2 | 35 rows, 12 tables, nine headers; built at bc115f6703, stage sha 4b54709095, read; in `in/` for C's reading |
 | C_NAVSOUND_1 | D2 | 10 rows, 7 tables: 00991910 009937b0 00a19d00 00a21f50 00a22330 009d88d0 00a47110 00a873c0 00aab810 00aac7d0; being drafted |
 | C_SCRIPTPRED_1 | D1 | 13 rows on the shared headers (third handle kit is in it); C agrees; pair 00ef7ab0/00d1e3e0 in (d91f910f1f); builds after C_GRAPHBANK_1. Out: 00da6d50 00da7830 00ef87d0 (tried forms in the README), 00d71b30 (slot 0, home 0x004AB170, waits with SLOT0.md section 6) |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |

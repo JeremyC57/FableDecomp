@@ -1,0 +1,61 @@
+// CMeshDataBank::~CMeshDataBank() -- closes the meshes and uninitialises the animation manager, then the members are destroyed from the last to the first
+// Leaf: ??1CMeshDataBank@@UAE@XZ
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A27350, 886 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CloseMeshes 0x00A26900, C3DAnimationManager::Uninitialise 0x00A9D740, ~CMeshBankStateBlock 0x00A2D710, the lip-sync map's _M_erase 0x00A2DC20, ~CCharString 0x0099EAE0,
+//   __destroy_aux of the entries 0x00A2BD20, ~CResourceBank 0x009FC690, ~CBankFileAsync 0x009D6490, operator delete 0x00BFE9BC, free 0x00BFEA14.
+// Class table: 0x0129CE94.
+// Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx (__destroy_aux 0x00A2BD20); STLport gives these functions no calling convention.
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CMESHDATABANK_CTOR
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
+#define FABLE_RETAIL_C3DMESHINFO_RESET
+#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
+#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
+#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_VT_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_CLOSE
+#define FABLE_RETAIL_CMESHBANKSTATEBLOCK
+#define FABLE_RETAIL_CMESHDATABANK_MEMBERS
+#define FABLE_RETAIL_C3DANIMATIONMANAGER_HP7_DECLS
+#include "engine/C3DMeshFileXLoader.h"
+#include "engine/C3DAnimFileXLoader.h"
+#include "engine/C3DAnimationManager.h"
+#include "engine/CMeshDataBank.h"
+#include "engine/C3DMeshInfo.h"
+#include "engine/C3DAnimationInfo.h"
+#include "engine/CPhysicsMeshInfo.h"
+
+CMeshDataBank::~CMeshDataBank()
+{
+    CloseMeshes();
+    AnimationManager->Uninitialise();
+}
