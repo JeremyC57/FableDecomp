@@ -54,3 +54,17 @@ index 061fd4a..927e205 100644
  public:
  #ifdef FABLE_RETAIL_SINGLETON_INLINE_DTOR
      // HP28 opt-in (2026-11-30, R522-3; for row 0x0043CB60's `new CTBaseSingletonNoDefaultAlloc<CPlayerGui>`): the template's virtual
+diff --git a/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h b/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
+index c4f8de4..cfcf29d 100644
+--- a/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h
+@@ -21,6 +21,9 @@ class CDrawMeleeActionButtonEffects : public CDrawBase {
+ public:
+ #ifdef FABLE_RETAIL_DRAW_MELEE_CTOR_PASS33
+     virtual void ClearPrimitivesIfNecessary();
++#endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_DRAW   // opt-in (account C, 2026-12-27, row 0x00646580): declaration only; public in Ego_r.pdb
++    void Draw(const CEnginePrimitivePrepareInfo& info);   // 0x00646580
+ #endif
+     void SetFlourishEffect(long effect) { FlourishEffect = effect; }
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24

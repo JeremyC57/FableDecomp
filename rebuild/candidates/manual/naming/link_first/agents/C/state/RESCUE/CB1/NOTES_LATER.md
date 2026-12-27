@@ -28,3 +28,9 @@ C_MAPCTOR_2 (draft of CB4, lanes/CB4/in/C_MAPCTOR_2): 00450ebb 00450f08 00451739
 - (27 Dec, 07:55) C_CTCLIST_1: the size copies of 0x004A9710 are cured: `#pragma optimize("", on)` as last line (members of a class template take the setting at the end of the file) and the CDefPointer members that need the size form as explicit specializations inside `#pragma optimize("s", on)`. Entry taken out of UNCURED_COPIES.tsv. The same method, an explicit specialization compiled for size, may fit 0x00B0D360 and 0x00B1A870 there (CPersistContext::Transfer<C3DVector>, home 0x004859AD): not tried.
 - (27 Dec) `FABLE_RETAIL_TARGET_SIZE_OWNERS_PASS33` (engine/NPlayerTargeting.h) cures the copies of 0x004D7A76 0x004DBE58 0x004DFBC6 0x004E1AAF in a file that includes that header; 0x00804020 still uses differing copies of 0x006A7270 0x008060C0 0x00806CF0 0x008092D0.
 - (27 Dec) 20 landed rows use a differing copy of vector<bool>(n, value, alloc) 0x00451583 (list in the README of C_HEROCOMBAT_1): a kit of their own.
+
+## 2026-12-27, from main (A read C_CTCLIST_1): text only, take along in the next kit that touches these rows
+- 0x004E1B46 has no caller in Fable.exe. 0x004E3401 calls the list base 0x004DB72D itself at 0x004E3437; the other call of 0x004DB72D is at 0x004E1B4D, inside 0x004E1B46.
+- Wrong: line 3 of the file of 004e1b46 ("called by CTCDExplosiveTrail"); line 24 of the test of 004e3401 ("called by the list constructor 0x004E1B46 of the row's own object").
+- Rule for READMEs: "its one caller is X" needs the address of the call instruction beside it.
+- 0x00450930: home for a later name kit (11 callers in C_HEROCOMBAT_1 bind another spelling, bytes and references equal).

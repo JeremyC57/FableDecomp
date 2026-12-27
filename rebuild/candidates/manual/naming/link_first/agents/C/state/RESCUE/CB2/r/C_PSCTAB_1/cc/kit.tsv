@@ -15,6 +15,7 @@
 00af1b30	??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 00af1bd0	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
 00af1ce0	??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+00af2010	?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z
 00af2160	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
 00af21e0	??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
 00af7a90	??0CParticle@NParticleEngine@@QAE@XZ

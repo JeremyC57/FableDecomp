@@ -1,4 +1,0 @@
-== 008039a0.obj
-0059422b  67/75  same  60 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
-   mistakes found 10 of 10
-   runs: 25 with the bit set and the type in the map, 23 with the bit set only, 12 without the bit

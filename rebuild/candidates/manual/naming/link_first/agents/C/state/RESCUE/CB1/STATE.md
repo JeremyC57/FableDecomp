@@ -897,3 +897,9 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 12:06 stopped my own check run of the first CTC build (build_check.sh was edited while it ran; the kit is built again anyway). RULE: replace scripts by mv, never in place while they may run. Tables of this build kept in pm/keep_ctc_b1
 12:30 census complete at 4f868dd7; 64 rows open at c872c599, asked main who fills. then: b3.sh CTC
 12:32 main GO: census full at c872c599. CTC build STARTED (2nd after restart). I may fill up to 200 rows with run_cen.sh, 2 workers
+12:38 CTC 2nd build: sha 803c183878 EQUAL, LEFT 0; chain runs
+12:51 CTC READY, emulator 60 runs same again, nrtest 38 PASS; full gate STARTED in wt_cb4_t at 3b8c2bbb0f; HERO build STARTED at the same head. final.sh needs v12/kt/head_* (ktree.sh)
+13:02 CTC FULL GATE PASSED (GATED_AT 3b8c2bbb0f), sha to main
+13:05 CTC STORED by main (f4c6018a7b). next: HERO sha + README, then HEROEXP
+13:11 correction 0x004E1B46 (no caller) noted in NOTES_LATER.md
+13:13 HERO built, 57 rows, sha 5de3ea3b48 = the lost build; chain runs
