@@ -6136,3 +6136,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00ae8d50	naming	claimed	given by A 2026-12-27 21:07 UTC (taken from ED4): C_PARSERCTOR_1 (CB2) with 0x00404720
 2026-12-27	C	00471a09,rebuild/include/engine/CAnimationSet.h	naming	claimed	C_PARSERCTOR_1 (CB2): implicit operator= of CAnimationEntry; kit = 00404720 00ae8d50 005dcf70 00471a09
 2026-12-27	C	0067ef00,0075bb00,007afe20,007b9b40,009d3a20,00a97f70,00f281e0,rebuild/include/stlport/fable_containers.h	naming	claimed	C_FILLINSERT_1 (CB2): _M_fill_insert is public in STLport 4.6; seven homes and the header switch say protected; with 00bcd660
+2026-12-27	C	00bcdee0	naming	claimed	C_FILLINSERT_1 (CB2): resize(n) on the shared STLport header, its used copy of resize(n, x) equal to the home 0x00BCDE70
