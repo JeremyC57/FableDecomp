@@ -1,6 +1,6 @@
 # C_QUESTSTRONG_1: CTCInventoryQuests::GetTestQuestsToDisplay is an ordinary function again, in one unit with its five callers
 
-Account C kit, made on C's second machine. 6 rows, no new test, one shared header that loses a block. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at cb7d2c4003, gated at GATEDSHA.
+Account C kit, made on C's second machine. 6 rows, no new test, one shared header that loses a block. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at cb7d2c4003, gated at d4fb431884.
 
 **On top: what needs reading**
 

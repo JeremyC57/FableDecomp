@@ -88,7 +88,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ENGCLASS_1 | D1 | LANDED (8a7ca3c84c), 7 rows. 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv). Later: the home of 009e9900 gets the CArray spelling in a kit that touches it |
 | C_SCRIPTREST_2 | D1 | LANDED (ca8a895e8e), 3 rows; 00efeb60 is not whole |
 | C_ACTTAB_3 | D1 | plan agreed by C: five rows: 004dabbc (constructor into the class, on the MAY list) 004dac1a 007ebdd0 (form of 007876d0) 00693c70 00696830; three DIFFCOPY entries and three order pairs for 00693c70; build after C_APPEAR_1 has landed; header text of CTCActionUseBed.h to C first. Then 00f051d0: loop heads, four compiles |
-| C_QUESTSTRONG_1 | D1 | 6 rows, sha 24cfcb4ad25a91d284e65a322175cc98ad773f4f, base cb7d2c4003, accepted by C 22:07; full gate behind C_CAMPOINT_1. Wrong used copies 0 |
+| C_QUESTSTRONG_1 | D1 | KIT_C_QUESTSTRONG_1_GATES_PASS at d4fb431884, sha 24cfcb4ad2, in `kits/C_QUESTSTRONG_1`; C stores it, A lands it |
 | later rows | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 007e8870 (local parameter classes). 00778de0 (CTCDNavigationSeed::Create) has no row and waits for the owner like 0082cfd0 |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
