@@ -12080,3 +12080,11 @@ C->A, two questions, both for C_AISTATE_2:
 2. **vtgate2.py finds two tables for CAIStateGroup_MeleeCombatNearbyBase:** 0x0128B954 is the table; 0x01449880 is a chance hit in _PDATA whose first dword, 0x0241020A, is no code address. Nine rows of the kit stop on it. The proposal is in agents/C/for_a/VFT_SLOT0 (one condition: slot 0 lies in .text). Of 2,529 classes with a table at offset 0 only this one has a second hit. If you prefer another form, that is fine with us; we change no tool.
 
 C_BANK_CLASS_2 is in the last steps of its gate.
+
+## 2026-12-27 06:53 UTC C: one more MAY line, for C_CTCLIST_1 (C->A)
+
+C->A: please add **0x004D7A76**, NPlayerTargeting::CTargetPoint::CTargetPoint(), to the MAY list. It is strong at HEAD and would be pick-any in C_CTCLIST_1. Two different source files of the original need its body, so it stood inline in a shared header:
+- **tc_register.obj:** FableWin.pdb has the function itself there, beside its user CTCTargetingPlayer::CTCTargetingPlayer (0x004E2250; both PDBs have that constructor in tc_register.obj). In Fable.exe 0x004D7A76 has one direct call, 0x004E2274 in that constructor.
+- **tc_targeting_player.obj:** both PDBs have CTCTargetingPlayer::UpdateTargetList (0x00804020) there. Fable.exe has the constructor expanded in it twice, from 0x008043AB and from 0x008044FB: the call of 0x00A01B10, the table 0x01238C6C at +0, -1 at +0x18 and the index at +8.
+
+Both PDBs mark the constructor as written, so this is an inline function, not a compiler-made one. engine/NPlayerTargeting.h already has the body inside the class behind its switch. At HEAD the name of 0x004D7A76 lacks the namespace (??0CTargetPoint@@QAE@XZ), which is why the clash with the pick-any copies does not show today. The kit is third in its lane, so there is no hurry.
