@@ -1,6 +1,6 @@
 # C_CTCPLAIN_2: seven deleting destructors of plain components get their real names
 
-Account C kit (second builder machine): the rest of C_CTCPLAIN_1. 18 rows, no header, no switch: seven change, three get another title comment, eight only another test. Built with `respell_batch.py prep / build` at e5f38ce309, gated at GATEDSHA.
+Account C kit (second builder machine): the rest of C_CTCPLAIN_1. 18 rows, no header, no switch: seven change, three get another title comment, eight only another test. Built with `respell_batch.py prep / build` at e5f38ce309, gated at d62ec3cc05.
 
 **On top: what needs reading**
 
