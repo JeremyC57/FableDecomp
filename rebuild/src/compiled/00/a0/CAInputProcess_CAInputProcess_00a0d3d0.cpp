@@ -13,20 +13,29 @@
 //   (FABLE_RETAIL_INPUTPROCESS: vptr through CBaseClassNonCopyable, PPlayerInterface +0x04, InputProcessListPos +0x08, sizeof 0x14) with the
 //   landed opt-ins _ADDTOINTERFACE, _INIT, FABLE_RETAIL_INPUTPROCESS_VTABLE (the retail 9-slot list of vftable 0x0129CA10, slot 3 Cleanup)
 //   and _REMOVEFROMINTERFACE, and the friend opt-in for the protected RemoveInputProcess; was a row-local polymorphic model (4 slots).
-// Shape: RemoveFromInterface (out of line at 0x00A0D2D0 with this exact body, row 0x00A0D2D0 defines it) is defined `inline` above the
-//   destructor: VC7.1 expands it and binds the virtual Cleanup() to the vtable just stored; no out-of-line copy (a strong same-TU copy
-//   would be a second definer of ?RemoveFromInterface@CAInputProcess@@QAEXXZ beside row 0x00A0D2D0).
+// Shape: RemoveFromInterface 0x00A0D2D0 stands above the destructor. VC7.1 expands it there and takes Cleanup() from the class table that was just stored.
+// Unit: the constructor 0x00A0D290 and RemoveFromInterface 0x00A0D2D0 stand in this file too, and the deleting destructor 0x00A0D410 comes with the class table; the
+//   three rows include it. The constructor
+//   writes the class table, and only a file that has the destructor's body expands it in the deleting destructor, as Fable.exe does.
 #define FABLE_RETAIL_INPUTPROCESS
 #define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
 #define FABLE_RETAIL_CAINPUTPROCESS_INIT
 #define FABLE_RETAIL_INPUTPROCESS_VTABLE
 #define FABLE_RETAIL_CAINPUTPROCESS_REMOVEFROMINTERFACE
 #define FABLE_RETAIL_CINPUTPROCESSMANAGER_FRIEND_CAINPUTPROCESS
+#define FABLE_RETAIL_CLINKEDLISTPOSITION
 #include "engine/CAInputProcess.h"
 class CEnginePrimitivePrepareInfo;   // engine/CInputProcessManager.h names it undeclared (PreparePrimitivesForEngine); declared before the include
 #include "engine/CInputProcessManager.h"
 
-inline void CAInputProcess::RemoveFromInterface()
+// 0x00A0D290: the class table is stored between the manager pointer and the three words of the list position, whose own constructor clears them.
+CAInputProcess::CAInputProcess()
+    : PPlayerInterface(0)
+{
+}
+
+// 0x00A0D2D0
+void CAInputProcess::RemoveFromInterface()
 {
     if (PPlayerInterface) {
         Cleanup();

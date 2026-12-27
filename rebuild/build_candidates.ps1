@@ -173314,9 +173314,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5fda0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a5/global_MoveCountedPointer00a5fda0_00a5fda0.cpp'
         TestSource = '00/a5/global_MoveCountedPointer00a5fda0_00a5fda0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a5fda0_TEST PASS'
     }
     [pscustomobject]@{
@@ -228035,6 +228036,7 @@ $catalog = @(
         Module = 'CInputManagerDX'
         Source = '00/a5/CInputManagerDX_CInputManagerDX_00a5ffd0.cpp'
         TestSource = '00/a5/CInputManagerDX_CInputManagerDX_00a5ffd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a5ffd0_TEST PASS'
     }
     [pscustomobject]@{

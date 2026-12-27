@@ -10,13 +10,32 @@
 // Needs FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29 (the polymorphic CConsoleInputBase of engine/CConsoleCommandBase.h).
 #include "rebuild_abi.h"
 #include "engine/CConsoleCommandBase.h"
+#ifdef FABLE_RETAIL_CCONSOLEVARIABLE_CTORS
+// Opt-in (row 0x009ED190 CConsole::Initialise): the constructor for a variable of type long, and the member as the class that it is (Ego_r.pdb and FableWin.pdb,
+// 8 bytes). Both constructors are inline in Fable.exe.
+class CGenericVarRef {
+public:
+    CGenericVarRef(long& value) : Type(GENERIC_VAR_SLONG), PSLONG(&value) { }
+private:
+    EGenericVarType Type;                                                // +0x00
+    union { CCharString* PString; long* PSLONG; bool* PBool; float* PFloat; };   // +0x04
+};
+#endif
 class CConsoleVariable : public CConsoleInputBase {
+#ifdef FABLE_RETAIL_CCONSOLEVARIABLE_CTORS
+public:
+    CConsoleVariable(const CCharString& name, long& value) : CConsoleInputBase(name), Var(value) { }
+#endif
 private:
     virtual bool ProcessCommandLine(const CCharString&, CConsole&);      // slot 1 0x009EC430
     virtual CCharString GetFormattedName() const;                        // slot 2 0x009EA490
     virtual CCharString GetTypeAsString() const;                         // slot 3 0x00413700
     virtual CCharString GetHelp();                                       // slot 4 0x009EA3C0
+#ifdef FABLE_RETAIL_CCONSOLEVARIABLE_CTORS
+    CGenericVarRef Var;                                                  // +0x08
+#else
     unsigned char Var[0x8];                                              // +0x08 CGenericVarRef
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CConsoleVariable) == 0x10);
+FABLE_STATIC_ASSERT_AT(21, sizeof(CConsoleVariable) == 0x10);
 #endif // FABLE_ENGINE_CCONSOLEVARIABLE_H

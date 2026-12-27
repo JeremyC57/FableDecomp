@@ -1,0 +1,38 @@
+addr       parity           behav  name
+009ea150   RELOCATION_MATCH PASS   CGenericVar
+009efdf0   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@IAEXPAVCGenericVar@@ABV3@ABU__false_type@2@I_N@Z -> 009efa50 labelled 'std::std::vector_insert_fill_range'
+009efdf0   RELOCATION_MATCH PASS   push_back
+00a0d810   RELOCATION_MATCH PASS   ~CInputProcessManager
+00a5ffd0   RELOCATION_MATCH PASS   ~CInputManagerDX
+
+WINS: 4
+  009ea150 RELOCATION_MATCH CGenericVar::??0CGenericVar@@QAE@XZ
+  009efdf0 RELOCATION_MATCH std::vector<CGenericVar>::?push_back@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QAEXABVCGenericVar@@@Z
+  00a0d810 RELOCATION_MATCH _global::??1CInputProcessManager@@UAE@XZ
+  00a5ffd0 RELOCATION_MATCH CInputManagerDX::??1CInputManagerDX@@UAE@XZ
+addr       parity           behav  name
+009ea6c0   RELOCATION_MATCH PASS   GetCorrectlyTypedParameter
+00a0d290   RELOCATION_MATCH PASS   CAInputProcess
+00a0d950   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a66f20   RELOCATION_MATCH PASS   CMouse
+
+WINS: 4
+  009ea6c0 RELOCATION_MATCH CConsoleCommandParameters::?GetCorrectlyTypedParameter@CConsoleCommandParameters@@QBE?AVCGenericVar@@J@Z
+  00a0d290 RELOCATION_MATCH CAInputProcess::??0CAInputProcess@@QAE@XZ
+  00a0d950 RELOCATION_MATCH CInputProcessManager::??_GCInputProcessManager@@UAEPAXI@Z
+  00a66f20 RELOCATION_MATCH CMouse::??0CMouse@@QAE@AAVCInputManager@@_N@Z
+addr       parity           behav  name
+009ed190   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009ed190   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ed190   RELOCATION_MATCH PASS   Initialise
+00a0d4a0   WARN RELOC_NAME: ??0CGameEvent@@QAE@XZ -> 004159a0 labelled 'InitFlags_Field4_26'
+00a0d4a0   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00a0d4a0   RELOCATION_MATCH PASS   CInputProcessManager
+00a5fda0   RELOCATION_MATCH PASS   __copy<CCountedPointer<CJoystick> *, CCountedPointer<CJoystick> *, int>
+00a673b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  009ed190 RELOCATION_MATCH CConsole::?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+  00a0d4a0 RELOCATION_MATCH CInputProcessManager::??0CInputProcessManager@@QAE@XZ
+  00a5fda0 RELOCATION_MATCH std::??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a673b0 RELOCATION_MATCH CMouse::??_GCMouse@@UAEPAXI@Z

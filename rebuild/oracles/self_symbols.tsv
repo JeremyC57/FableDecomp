@@ -181,7 +181,7 @@ address	symbol	status	leaf_given
 00414e00	??$_Destroy@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	RELOCATION_MATCH	_Destroy<CCharString *>
 00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	RELOCATION_MATCH	??0CStringParser@@
 00414ef0	?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z	RELOCATION_MATCH	ResetRings
-00414f30	??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z	RELOCATION_MATCH	??0CConsoleCommandBase@
+00414f30	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z	RELOCATION_MATCH	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z
 00414f70	?GetTypeAsString@CConsoleCommandBase@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	GetTypeAsString@CConsoleCommandBase
 00415050	??_GCConsoleClasslessCommand@@UAEPAXI@Z	RELOCATION_MATCH	??_GCConsoleClasslessCommand@@UAEPAXI@Z
 00415890	??$GetDef@VCUILocaleGraphicsDef@NUISystem@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@@Z	RELOCATION_MATCH	??$GetDef@VCUILocaleGraphicsDef@NUISystem@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@@Z
@@ -19073,7 +19073,7 @@ address	symbol	status	leaf_given
 00a5fac0	?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z	MATCH	GetChar
 00a5fc30	??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z
 00a5fca0	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z
-00a5fda0	?Move_CountedPointer_00a5fda0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a5fda0
+00a5fda0	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a5fef0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCJoystick@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@
 00a5ffd0	??1CInputManagerDX@@UAE@XZ	RELOCATION_MATCH	??1CInputManagerDX
 00a601e0	??_GCInputManagerDX@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -19216,7 +19216,7 @@ address	symbol	status	leaf_given
 00a66c00	?ClearAllMaintainedEvents@CMouse@@QAEXXZ	RELOCATION_MATCH	?ClearAllMaintainedEvents@CMouse@@QAEXXZ
 00a66c20	?UpdateMaintainedEvents@CMouse@@IAEXXZ	RELOCATION_MATCH	?UpdateMaintainedEvents@CMouse@@IAEXXZ
 00a66ed0	?AddMaintainedEventsToEventStore@CMouse@@IAEXXZ	MATCH	?AddMaintainedEventsToEventStore@CMouse@@IAEXXZ
-00a673a0	?CMouse_SetHasInputFocus@@YGXH@Z	MATCH	SetHasInputFocus
+00a673a0	?SetHasInputFocus@CMouse@@UAEX_N@Z	MATCH	?SetHasInputFocus@CMouse@@UAEX_N@Z
 00a673b0	??_GCMouse@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00a673e0	??0CVolume@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CVolume
 00a67410	?Unlock@CVolume@@QBEXXZ	MATCH	?Unlock@CVolume@@QBEXXZ

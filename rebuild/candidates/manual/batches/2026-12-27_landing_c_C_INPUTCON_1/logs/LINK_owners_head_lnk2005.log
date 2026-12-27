@@ -1,0 +1,6 @@
+009ea6c0.obj : error LNK2005: "public: __thiscall CGenericVar::CGenericVar(void)" (??0CGenericVar@@QAE@XZ) already defined in 009ea150.obj
+00a0d3d0.obj : error LNK2005: "public: void __thiscall CAInputProcess::RemoveFromInterface(void)" (?RemoveFromInterface@CAInputProcess@@QAEXXZ) already defined in 00a0d2d0.obj
+00a0d410.obj : error LNK2005: "public: void __thiscall CAInputProcess::RemoveFromInterface(void)" (?RemoveFromInterface@CAInputProcess@@QAEXXZ) already defined in 00a0d2d0.obj
+00a0d410.obj : error LNK2005: "public: virtual __thiscall CAInputProcess::~CAInputProcess(void)" (??1CAInputProcess@@UAE@XZ) already defined in 00a0d3d0.obj
+00a0d950.obj : error LNK2005: "public: __thiscall CInputProcessManager::CInputProcessManager(void)" (??0CInputProcessManager@@QAE@XZ) already defined in 00a0d4a0.obj
+00a673b0.obj : error LNK2005: "public: __thiscall CMouse::CMouse(class CInputManager &,bool)" (??0CMouse@@QAE@AAVCInputManager@@_N@Z) already defined in 00a66f20.obj

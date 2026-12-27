@@ -1,0 +1,3 @@
+00a0d810.obj ??_7CInputProcessManager@@6B@ retail 0129ca38 slots 1 OK notes 0
+  0 OK 00a0d950 ??_ECInputProcessManager@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

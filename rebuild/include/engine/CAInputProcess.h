@@ -8,6 +8,9 @@
 // (Data, Next, Previous), flattened as in the generated layout below. sizeof 0x14.
 #include "rebuild_abi.h"
 #include "engine/CBaseClassNonCopyable.h"
+#ifdef FABLE_RETAIL_CLINKEDLISTPOSITION
+#include "engine/CLinkedList.h"
+#endif
 class CBaseClass;
 class CInputProcessManager;
 class CLinkedListPosition;
@@ -57,9 +60,13 @@ public:
     void RemoveFromInterface();                                          // 0x00A0D2D0
 #endif
     CInputProcessManager* PPlayerInterface;                              // +0x04
+#ifdef FABLE_RETAIL_CLINKEDLISTPOSITION
+    CLinkedListPosition   InputProcessListPos;                           // +0x08 opt-in (row 0x00A0D290): the member as in Ego_r.pdb, with its own constructor
+#else
     CBaseClass*           InputProcessListPos_Data;                      // +0x08 CLinkedListPosition::Data
     CLinkedListPosition*  InputProcessListPos_Next;                      // +0x0c CLinkedListPosition::Next
     CLinkedListPosition*  InputProcessListPos_Previous;                  // +0x10 CLinkedListPosition::Previous
+#endif
 };
 FABLE_STATIC_ASSERT_AT(33, sizeof(CAInputProcess) == 0x14);
 #else // the generated Ego_r layout (the landed default, unchanged)

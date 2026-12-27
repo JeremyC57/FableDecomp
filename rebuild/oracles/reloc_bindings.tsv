@@ -22,7 +22,6 @@ __ftol2	00bfea70	00405f40
 ?InsertGrow@CRetailVector_00412970@@QAEXPAUSInputRecord_00412970@@ABU2@ABUSScalarTag@@K_N@Z	004125a0	00412970
 ??0CInitBaseClass@@QAE@XZ	0099a310	00413200
 ??_7CGame@@6B@	0122e59c	00413200
-??_7CConsoleCommandBase_Retail@@6B@	0122e638	00414f30
 ??_7CConsoleInputBase@@6B@	0122e5b0	00414f30
 ??_7CAFile@@6B@	0122eccc	00415c10
 ??_7CDiskFileWin32@@6B@	0122d06c	00415c30
@@ -2814,8 +2813,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ??_7CStreamingFontDataBankEntry@@6B@	0129d5b4	00a5f110
 ??1CInputManager@@UAE@XZ	009f5c80	00a5ffd0
 ??_7CInputManagerDX@@6B@	0129d620	00a5ffd0
-?Destroy_009f6750@@YIXPAUCJoystickPointer@@0ABUSAllocatorTag@@@Z	009f6750	00a5ffd0
-?Move_00a5fda0@@YIPAUCJoystickPointer@@PAU1@00ABUSMoveTag@@_N@Z	00a5fda0	00a5ffd0
 ?Open@CChecksumCacheFile@@QAEXABVCWideString@@@Z	00a60d40	00a61150
 ??_7CShaderBankStateBlock@@6B@	0129d630	00a62020
 ??_7CShaderDataBank@@6B@	0129d644	00a62020
@@ -48641,3 +48638,5 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16920	00d167c0
 ?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16d00	00d16bb0
 ??_7?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@6B@	012e37bc	00e38f80
+??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a5fda0	00a5fda0
+?SetHasInputFocus@CMouse@@UAEX_N@Z	00a673a0	00a673a0
