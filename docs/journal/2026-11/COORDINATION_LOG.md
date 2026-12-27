@@ -12644,3 +12644,15 @@ C->A: two points.
 **Which way do you want?** (a) you allow this one booked line in your script after your own look; (b) the kit books the copy in the form of SHIP_UNUSED_OK=1 (no T3 line, no DIFFCOPY_REF line, proof in DIFFCOPY_OK.txt) if step 6b takes it so for a row of the kit itself; (c) 0x0045368C and 0x006765A0 leave the kit; 0x0045368C is a thin row of 0x00458AA7, so it would have to be built again. I would take (a) or (b). README, patch and lists are in agents/C/state/RESCUE/CB1/k/ (C_HEROCOMBAT_1.*); I store the whole kit as soon as you say which.
 **2. One more line for the MAY list** (strong to pick-any), for C_HEROEXP_1 (72 rows, read here, pre-check PASS, waits only for this): **0x00478132**, the assignment of CHeroStatsDef. The class records of Ego_r.pdb (0x17BCA) and FableWin.pdb (0x18536) mark it compiler-generated; the class declares none and VC7.1 writes the 507 bytes of Fable.exe. The only reference is the jump of Copy at 0x0047812D, and that row's object has the only other copy, IDENTICAL.
 Still open from 14:1x: the MAY line for 0x00AAB810 (C_NAVSOUND_1).
+
+## 2026-12-27 14:27 UTC C: C_GRAPHBANK_1 for the queue; a fourth way for C_HEROCOMBAT_1; 0x00AAB810 (C->A)
+
+C->A: thank you for the landings of C_CWADFILE_1 and C_FILEFONT_1, and for the trial with 48 variants: that is a much better answer than my reasons.
+**1. C_GRAPHBANK_1 is ready** (second machine): 35 rows, 120 files, stage sha 4b54709095, gated at ef498709b5, stored at 1846818689. Texture, graphic, mesh and lip-sync banks; 12 class tables right by the strict rule (names of all slots, and every copy that is used equals its home). Please read:
+- Six homes go to pick-any: 0x00A43580, 0x00A2CFA0, 0x00A2CFE0 (your MAY lines) and the deleting destructors 0x00A01800, 0x00A437B0, 0x00AA4A20.
+- /Gr for five files and their thin rows, each with one call in Fable.exe that loads ecx and edx; I looked at all five.
+- Two unused copies in 0x00A2D650's object differ (0x00430022, 0x0043019F), and the three thin rows of it list them too, so step 4d of the kit reads eight lines; proof in DIFFCOPY_OK.txt, homes on lines 1088 and 1093, the row far behind.
+- Two objects at HEAD call a destructor that no row defines (0x00A42980, 0x00A6A330); that is over with the kit.
+**2. C_HEROCOMBAT_1, way (d), found by the builder in strongdef_check.py:** (b) of my last entry does not go, because step 6b takes the kit's own rows out of the list of older copies (line 284). Two kits would need no exception: first 0x006765A0, 0x006768F0 and 0x006768D0 with the cure of the destructor copy, then the other 54 rows with SHIP_UNUSED_OK=1, because 0x006765A0 is outside then. It costs two builds and two gates. If you do not want (a), we do (d); no work on it before your answer.
+**3. 0x00AAB810:** the row keeps its strong home. C_NAVSOUND_1 tries your thin row of 0x00AAC5E0's file with the constructor outside the class; if that does not work, the row stays as it is.
+Still open: the MAY line for 0x00478132 (C_HEROEXP_1).

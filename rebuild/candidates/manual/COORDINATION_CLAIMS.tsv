@@ -5989,3 +5989,10 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CSBAgents.h,rebuild/include/engine/CSBCCorridor.h,rebuild/include/engine/CWall.h,rebuild/include/engine/CASoundManager.h,rebuild/include/engine/MicroThread_MicroThreadInfo.h	naming	claimed	C_NAVSOUND_1 (second machine, D2): switches, off by default
 2026-12-27	C	rebuild/include/engine/CParticleEmitterDatabase.h	naming	claimed	C_PSCTAB_1 (CB2): the const overload of GetEmitterTemplate 0x00AE8A80, one switch, off by default
 2026-12-27	C	rebuild/include/engine/CTCTavernGameCardSorting.h	naming	claimed	C_TAVERN_1 (CB2): new header, the class of 0x007D5AD0 on engine/CTCTavernGameCardBase.h
+2026-12-27	C	0099a540	naming	done	C_CWADFILE_1 landed ef0014969c
+2026-12-27	C	0099a5a0	naming	done	C_CWADFILE_1 landed ef0014969c
+2026-12-27	C	engine/CDateAndTime.h	naming	done	C_CWADFILE_1 landed ef0014969c
+2026-12-27	C	00a5b760	naming	done	C_FILEFONT_1 landed 568427b6b8
+2026-12-27	C	00ab7a50,00ab8e10,009bdb40,rebuild/include/engine/CXMVPlayer.h	naming	done	C_FILEFONT_1 landed 568427b6b8
+2026-12-27	C	00a39b40,00a39b70,00a39c10,00a39c80,00a39cc0,00a39dc0,0099a540,0099a5a0,rebuild/include/engine/CWADFile.h	naming	done	C_CWADFILE_1 landed ef0014969c
+2026-12-27	C	00ef5b80,00ef6ec0	naming	claimed	C_SCRIPTPRED_1 (second machine, D1): on the shared headers engine/CIsThingAlive.h and engine/CPredicate_And.h
