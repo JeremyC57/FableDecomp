@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
+index 7f6035b..8b3457a 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp
+@@ -9,7 +9,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+-#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // _M_fill_insert protected, 0x0075BB00
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
+ #define FABLE_RETAIL_GFUNPACKFLOAT_GROUP_PRODUCT

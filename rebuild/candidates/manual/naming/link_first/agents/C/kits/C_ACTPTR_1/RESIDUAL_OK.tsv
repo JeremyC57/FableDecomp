@@ -1,0 +1,4 @@
+symbol	reason
+??0CScriptConversation@@QAE@XZ	respell_batch: the text census greps `CScriptConversation::CScriptConversation`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00717E60
+?GetActionName@CActionDoCreatureAction@@QAE?AVCCharString@@XZ	respell_batch: the text census greps `CActionDoCreatureAction::GetActionName`, which also matches 16 other landed rows and 6 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00718DB0
+??0CActionFollowCreature@@QAE@PAVCThing@@J_N@Z	respell_batch: the text census greps `CActionFollowCreature::CActionFollowCreature`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00905180

@@ -1,8 +1,10 @@
 # C_OPENTAB_5: in-game menu, quest screen, weapon component, the 3D views and CEnvironment from the shared headers
 
-Account C link-first kit, @@NALL@@ rows: 50 edited and eight that join without a change of their own (see "On top"; the build got them on its --model list). Part four; C_OPENTAB_1, C_OPENTAB_2 and C_OPENTAB_3 are the parts before it.
+Account C link-first kit, 58 rows: 50 edited and eight that join without a change of their own (see "On top"; the build got them on its --model list). Part four; C_OPENTAB_1, C_OPENTAB_2 and C_OPENTAB_3 are the parts before it.
 
 **Two families in one kit.** They share no file, no header and no row. Family A has 36 rows: CTCInGameMenu, CTCQuestCompletionUI, CTCWeapon, CInputProcessControlSpirit, std::map<CWideString, bool> and the views of NDisplayView. Family B has 14 edited rows and the eight that join: CEnvironment and the classes that its constructor needs.
+
+**Not whole: 0x006B42F0.** `CEnvironment::RenderUpdate` joins without a change and stays as at HEAD. Its object has a copy of `vector<CThemeChannel>::resize(n, value)` that the row uses and that differs from the home 0x006B6D90: the copy has 108 bytes, the home 112. They part at the second byte, 0x006B6D91: `mov ebx,[ecx]` in the copy, `push esi` in the home. The copy calls `erase`; the home has it expanded (calls of 0x006B65C0 and 0x006B6610 at 0x006B6DCB and 0x006B6DDC). The object is identical to HEAD's, compared section by section. The pair has its line in link_order_first.tsv, so the home is linked. The row does not count as whole.
 
 **Claims.** The claim lines name family B's rows and headers under C_OPENTAB_6. That name is not used for a kit.
 
@@ -52,7 +54,7 @@ Account C link-first kit, @@NALL@@ rows: 50 edited and eight that join without a
 | 0x00887A30 `NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::ProcessTransitions()` | 0x00886430 0x00887B00 |
 
 - **0x005DAE40 loses the compiler flag /Oa** (catalog). It is a thin row of 0x005DA6A0, which is compiled without it, and the gate wants the same flags for both. Its 35 bytes equal Fable.exe without the flag.
-- **0x00886430, 0x00887A30 and 0x00887B00 are one file.** Fable.exe expands `SetDefaultThemeWeight` 0x00886430 in both `ProcessTransitions` functions, the entry's 0x00887A30 and the stack's 0x00887B00. With the three functions in one file VC7.1 does the same, and the header needs no body. At HEAD `SetDefaultThemeWeight` has two strong definitions, in 0x00886430's object and in 0x00887B00's; now it has one.
+- **0x00886430, 0x00887A30 and 0x00887B00 are one file.** They were written in environment_theme.cpp, lines 520 to 530, 444 to 478 and 706 to 713 (line table of FableWin.pdb). Fable.exe expands `SetDefaultThemeWeight` 0x00886430 in both `ProcessTransitions` functions, the entry's 0x00887A30 and the stack's 0x00887B00. With the three functions in one file VC7.1 does the same, and the header needs no body. At HEAD `SetDefaultThemeWeight` has two strong definitions, in 0x00886430's object and in 0x00887B00's; now it has one.
 - **One function goes from strong to pick-any** (HOME_CHANGE.tsv): `CEnvironment::~CEnvironment()` 0x006B7380. Both PDBs mark it as the compiler's own. Its one caller is the deleting destructor 0x006B7360, call at 0x006B7363; no table points to it.
 - **pick-any, as members of a class template:** the three constructors of std::map<CWideString, bool>, 0x004857BC, 0x00485AC5 and 0x00486055. The five deleting destructors become pick-any by the language's rule.
 - **No scaffolding** is in the sources of this kit.
@@ -91,7 +93,7 @@ Account C link-first kit, @@NALL@@ rows: 50 edited and eight that join without a
 - **Planned names of the other accounts.** ED1 had planned the same names as here for 0x004D3C91, 0x006B3350 and 0x006B7380.
 - **Search.** Every name was searched in the raw bytes of the three PDB files; the head of each row names the files that have its name.
   - Family A: 30 rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; four stand in FableWin.pdb and Ego_d.pdb (0x00486055, 0x005DAE40, 0x0069E850, 0x0069E860); 0x004857BC and 0x00485AC5 stand in none.
-  - Family B: ten rows stand in all three; 0x006B7290 stands in FableWin.pdb and Ego_d.pdb; 0x006B7130 and 0x006B6F50 stand in none.
+  - Family B: ten rows stand in all three; 0x006B7290 stands in FableWin.pdb and Ego_d.pdb; 0x006B7130, 0x006B6F50 and 0x006B6E10 stand in none.
 - **Best guesses, each with a descriptive line:** 0x004857BC, 0x00485AC5 and 0x006B6F50. They are instances of STLport 4.6 templates; the PDB builds use another STL. The name of 0x006B7130 does not change.
 
 ## Tables
@@ -119,38 +121,38 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 ## Proof
 
-- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Call targets (step 4c).** @@CALLS@@
-- **Things (ROWDATA).** @@ROWDATA@@
-- **Local models.** @@LOCALS@@
+- **Bytes.** All 58 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** 16 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
+- **Copies that the rows use.** Four copies differ from their home, all four as at HEAD. One is used: `vector<CThemeChannel>::resize` in 0x006B42F0 (see the top). Three in 0x005E41E0 are used by nothing: `_List_base<NUISystem::CList*>::clear` (home 0x004855A3), and `erase` and `clear` of vector<NUISystem::CComponent*> (0x00485AA7, 0x00485D25). Every other copy equals its home. Six objects (0x006B4900, 0x006B6E10, 0x006B7130, 0x006B7290, 0x006B7360, 0x006B7380) hold an unused pick-any copy of the copy constructor of CEnvironmentThemePriorityStack, a name that no longer stands for an address of Fable.exe after this kit.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 10 homes, 0x004857BC, 0x00485AC5, 0x00486055, 0x004861C3, 0x005DAE20, 0x005E9800, 0x006A91D0, 0x006B6F50, 0x006B7360, 0x006B7380, go from strong to pick-any. 5 of them are deleting destructors (0x004861C3 0x005DAE20 0x005E9800 0x006A91D0 0x006B7360), which VC7.1 always makes pick-any. 4 are members of class templates (0x004857BC 0x00485AC5 0x00486055 0x006B6F50): the language rule makes them pick-any. 0x006B7380, the destructor of CEnvironment that the compiler makes, stands in HOME_CHANGE.tsv and on the MAY list of home_change.py. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 58 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 321 landed rows outside the kit include one of the 10 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Call targets (step 4c).** 281 references to landed or bound functions, 0 to a wrong address or value. Seven go to a home whose own row still has another name; the bytes and addresses are right: 0x005E41E0 to 0x004B8C00, 0x006B3FF0 twice to 0x006B63C0, 0x006B42F0 to 0x006B5FB0 and 0x004012BC (`_atexit`), 0x006B7380 twice to 0x00401400 (the vector destructor helper `??_I`). The copies of ~CEnvironment in 0x006B4900 and 0x006B7360 call 0x00401400 in the same way.
+- **Things (ROWDATA).** 58 rows read, 49 things compared, 0 rows differ, 0 not read.
+- **Local models.** local_models.py: 50 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 24 addresses that got a name: 19 end as agree_pdb, 3 end as agree_descriptive, 2 end as split_fixable.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIG@@
+**Signature check** (pdb_sig_check.py): One name. 0x00485AA7 `vector<NUISystem::CComponent*>::erase` takes and returns plain pointers in STLport 4.6; the PDB builds use another STL with iterator classes.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: the build proved all 58 rows that have a HEAD object.
 
 **Not checked.** The game was not run.
 
 ## Open work
 
 - **0x006B3FF0** has a strong body of CEnvironment::GetRainStrength beside its home 0x006B2BD0, as at HEAD; the kit does not change it. Fable.exe calls 0x006B2BD0 at 0x006B227F and 0x007B1DB8 and expands it in 0x006B3FF0. It was written in environment.cpp, lines 276 to 279 by FableWin.pdb, in line order, so the home is rightly strong; the cure is one unit with 0x006B3FF0.
-- **0x006B42F0** `CEnvironment::RenderUpdate` uses a copy of `vector<CThemeChannel>::resize(n, value)` that differs from its home 0x006B6D90: the copy calls `erase`, the home has it expanded (calls of 0x006B65C0 and 0x006B6610 at 0x006B6DCB and 0x006B6DDC). The row joins without a change; its whole object is the same as at HEAD (compared section by section), and the pair has its line in link_order_first.tsv, so the home is linked.
+- **0x006B42F0** is not whole: see the top.
 - **0x006B2B10 and 0x006B63C0** of CEnvironment keep their local classes. The names of 0x006B63C0 and 0x006B5FB0 lack the outer class.
-- **0x0069E910 is a missing row:** `NDisplayView::CView3DBase::CView3DBase()`, 44 bytes, up to 0x0069E93B. It stores the class table 0x0125C7E0 at 0x0069E915 and stands right before 0x0069E940. No call goes to it, which is why no list has it. The cure is one unit with 0x0069E940: the function written out of line and VC7.1 expanding it there.
+- **0x0069E910 is a missing row:** `NDisplayView::CView3DBase::CView3DBase()`, 44 bytes, up to 0x0069E93B. It stores the class table 0x0125C7E0 at 0x0069E915 and stands right before 0x0069E940. No call goes to it; it stands in agents/A/for_c/UNCATALOGUED_STARTS.tsv. The cure is one unit with 0x0069E940: the function written out of line and VC7.1 expanding it there.
 - **0x0069E980** `CView3DBase::Render` stays out of the kit. It calls 0x0069E870 as a public member; both PDBs have it protected.
 - **Old names in rows outside the kit.** Their bindings stay valid: 0x0049166E calls 0x00485D30 as `CEnginePrimitiveHandleVector::CEnginePrimitiveHandleVector`, 0x009E2E30 calls 0x0099A2F0 as `N_0099a2f0::CBaseObject::CBaseObject`.
 
 ## Landing
 
-- Queue subject: land: in-game menu, quest screen, weapon component, 3D views and CEnvironment from the shared headers, @@NALL@@ rows
-- Body: @@NALL@@ rows. 173 local class definitions are gone. Constructors, destructors, factories, class names and small overrides stand on their shared classes, with the class tables of Fable.exe; three new headers hold the views of NDisplayView. 17 functions get their right names, and the offset of CEnvironment's OldWindSpeed is corrected in the shared header.
+- Queue subject: land: in-game menu, quest screen, weapon component, 3D views and CEnvironment from the shared headers, 58 rows
+- Body: 58 rows. 173 local class definitions are gone. Constructors, destructors, factories, class names and small overrides stand on their shared classes, with the class tables of Fable.exe; three new headers hold the views of NDisplayView. 17 functions get their right names, and the offset of CEnvironment's OldWindSpeed is corrected in the shared header.

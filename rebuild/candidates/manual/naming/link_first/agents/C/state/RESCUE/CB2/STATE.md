@@ -885,3 +885,16 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - 21:38:49 C_NULLCHAR_1 sha 4a1a5a771d sent; WAIT accepted -> gate.sh. Mending operator delete traps in tests of C_PARSERCTOR_1, C_FILLINSERT_1
 - 21:39:38 main ACCEPTED C_NULLCHAR_1 4a1a5a771d; gate started. With gate result tell where TWONAME_OK lines stand and if the gate reads them. Mended traps: one control each that really frees wrongly. Read-only list of landed account C tests with /alternatename for _malloc _free new delete -> lanes/CB2/state (address, file), number to main. With C_PARSERCTOR_1 sha send CAnimationEntry.h + CAnimationSet.h text
 - 21:41:06 traps mended + proven (PARSERCTOR 25/25, FILLINSERT 11/11). List: state/alt_tests.tsv: 190 landed tests, 14 of account C kits (10 of C_PGUI_1 with a dead _malloc/_strncmp trap; 3 define operator delete themselves; 1 C_ACTION_1 dead ??3 slot), 176 before 12-23 not attributable. Gate C_NULLCHAR_1 running. Next: draft C_CONSOLE_1
+- 21:41:47 C_NULLCHAR_1 PASSED at b6133be335 (sha 4a1a5a771d). Order: run CB1 t/altname.py on tests of C's landed kits
+- 21:43:11 altname: 1508 tests of C kits, 40 shadowed stand-ins in 21 tests -> state/altname_c.tsv; sent to main
+- 21:43:26 C_NULLCHAR_1 stored 2293b2fba2, with A for landing. C_PARSERCTOR_1 build after it is at HEAD
+- 21:43:35 main: 17 tests with missing watch -> tests-only kit C_TESTS_2 (check the name is free!) after C_CONSOLE_1; form of C_TESTS_1; test defines watched function or renames symbol; 1 control per name; __purecall: first find out what happens today, write in README; superfluous lines of 007db280 008f1cd0 008beb40 0046642a out if free. NOW C_PARSERCTOR_1
+- 21:45:42 C_PARSERCTOR_1 queued (chain clean again)
+- 21:46:18 C_FILLINSERT_1: HAND0.tsv (7 homes), DESCRIPTIVE.tsv (2 replace), 00bcdee0's copies IDENTICAL to 00bcde70 + 00bcdca0; chain started
+- 21:46:24 C_PARSERCTOR_1 go stopped: census gap 114 rows at head; wait for main's word, then queue again
+- 21:48:07 new head 8386f72f5c, C_PARSERCTOR_1 queued again; folder list sent to main; C_TESTS_3 = kit for 17 tests; FILLINSERT header made anew; 0075bb00 test calls it as protected -> new test text needed
+- 21:51:04 C_PARSERCTOR_1: fifth row 00450bba drafted (calltgt stop); WAIT main's claim + MAY; both chains running
+- 21:52:29 main: 00450bba claimed (MAY line asked from A, needed only for gate 7d); C_NULLCHAR_1 LANDED ff844d5b81; C_PARSERCTOR_1 queued, 5 rows
+- 21:55:50 A: 00450bba on MAY list (07d7b0ba4e). C_TESTS_3 gets 9 more tests from A (for_c/ALTNAME_A.tsv: 00de8370 00e54e90 00e72630 00e7c010 00e97070 00e9e420 00ece7f0 purecall; 0070e8b0 delete; 00b94540 new), 26 together. C_CONSOLE_1: trials v/ equal: 009ea5a0 009ea660 009ea980 009ea9e0 009eab80 009eac80 009eaf80(a1: INSERT_OUTOFLINE; needs claim, 10th row, binding ResetHistory->009eac80 wrong)
+- 21:57:26 C_PARSERCTOR_1 STOP: 28 unused outside copies of ??1CAnimationEntry; asked main: A = 4 rows + CALLTGT_OK line (yes needed), B = C_ANIMENTRY_1 later; asked claim 009eaf80
+- 21:59:35 main: YES A (4 rows, CALLTGT_OK line for own check only, README on top, compare with HEAD) and B (C_ANIMENTRY_1 after C_TESTS_3); 009eaf80 is ours, C_CONSOLE_1 = ten rows, ResetHistory out of class in 009eaf80's file in line order. 00450bba moved to r/C_ANIMENTRY_1

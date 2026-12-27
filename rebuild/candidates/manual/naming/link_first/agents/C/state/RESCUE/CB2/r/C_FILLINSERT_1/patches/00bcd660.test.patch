@@ -1,14 +1,17 @@
 diff --git a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
-index 6875d12..b930eeb 100644
+index 6875d12..c713e9d 100644
 --- a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
 +++ b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
-@@ -1,415 +1,62 @@
+@@ -1,415 +1,79 @@
 -#include <stdio.h>
 -#include <string.h>
 -#include <stdlib.h>
 -#include <new>
--#include <cstdio>
--#include <cstring>
++// Behaviour test for 0x00BCD660, CEngineInternalPrimitiveWeaponTrail::Update(primitive, flags). It links the row's object.
++// The values of the primitive are taken over, and its list of trail entries is laid out in two rows of points and one of times, whatever was there before.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
 -#ifndef _MSC_VER
 -#define __forceinline inline
 -#define __fastcall
@@ -179,7 +182,7 @@ index 6875d12..b930eeb 100644
 -    void resize(unsigned long newSize, const T& initialValue = T());
 -    T& operator[](unsigned long index) { return _M_start[index]; }
 -};
--
+ 
 -class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase { public:
 -    unsigned long TrailType;
 -    unsigned long GraphicIndex;
@@ -193,8 +196,25 @@ index 6875d12..b930eeb 100644
 -
 -    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
 -    void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
--};
--
++#pragma comment(linker, "/alternatename:@UpdateTrail@16=?Update@CEngineInternalPrimitiveWeaponTrail@@UAEXABVCEnginePrimitive@@K@Z")
++#pragma comment(linker, "/alternatename:?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z=@SetFade@12")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@ResizeTimes@16")
++#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Point { float X, Y, Z; };
++struct Node { Node *Next, *Previous; Point Top, Bottom; float Time; };
++struct Primitive { long Head[3]; Node* Trail; unsigned long GraphicIndex, GraphicFrame, TrailType; float SkipPoints, FadeStart; unsigned char Alpha; float CurrentTime, FallOffTime; };
++struct Points { Point *First, *Last, *End; };
++struct Internal {
++    long Before[3]; unsigned long Flags; long Base[14];
++    unsigned long TrailType, GraphicIndex, GraphicFrame; unsigned char Alpha; float SkipPoints;
++    struct { Points *First, *Last, *End; } Trail; struct { float *First, *Last, *End; } Times;
++    float CurrentTime, FallOffTime;
+ };
++extern "C" void __fastcall UpdateTrail(Internal* internal, int, const Primitive* primitive, unsigned long flags);
+ 
 -#ifdef _MSC_VER
 -FABLE_STATIC_ASSERT(sizeof(CWeaponTrailEntry) == 0x1c);
 -FABLE_STATIC_ASSERT(offsetof(CWeaponTrailListNode, Entry) == 0x08);
@@ -239,7 +259,10 @@ index 6875d12..b930eeb 100644
 -         node != source.Trail.Head;
 -         node = node->Next)
 -        ++count;
--
++static Internal* g_internal;
++static int g_fades, g_bad;
++extern "C" void __fastcall SetFade(Internal* internal, int, float distance) { if (internal != g_internal || distance != 12.5f) g_bad = 1; ++g_fades; }
+ 
 -    CNativeVector12<C3DVector> emptyTrack;
 -    Trail.resize(2, emptyTrack);
 -    Trail[0].resize(count);
@@ -259,12 +282,9 @@ index 6875d12..b930eeb 100644
 -}
 -
 -
-+// Behaviour test for 0x00BCD660, CEngineInternalPrimitiveWeaponTrail::Update(primitive, flags). It links the row's object.
-+// The values of the primitive are taken over, and its list of trail entries is laid out in two rows of points and one of times, whatever was there before.
- #include <cstdio>
- #include <cstdlib>
-+#include <cstring>
- 
+-#include <cstdio>
+-#include <cstdlib>
+-
 -// Fixture implementations for the retail vector resize callees; the production
 -// body above remains verbatim and is the implementation under test.
 -template <class T>
@@ -275,52 +295,13 @@ index 6875d12..b930eeb 100644
 -    if (newSize <= oldSize) {
 -        _M_finish = _M_start ? _M_start + newSize : 0;
 -        return;
-+#pragma comment(linker, "/alternatename:@UpdateTrail@16=?Update@CEngineInternalPrimitiveWeaponTrail@@UAEXABVCEnginePrimitive@@K@Z")
-+#pragma comment(linker, "/alternatename:?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z=@SetFade@12")
-+#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_Unexpected")
-+
-+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
-+struct Point { float X, Y, Z; };
-+struct Node { Node *Next, *Previous; Point Top, Bottom; float Time; };
-+struct Primitive { long Head[3]; Node* Trail; unsigned long GraphicIndex, GraphicFrame, TrailType; float SkipPoints, FadeStart; unsigned char Alpha; float CurrentTime, FallOffTime; };
-+struct Points { Point *First, *Last, *End; };
-+struct Internal {
-+    long Before[3]; unsigned long Flags; long Base[14];
-+    unsigned long TrailType, GraphicIndex, GraphicFrame; unsigned char Alpha; float SkipPoints;
-+    struct { Points *First, *Last, *End; } Trail; struct { float *First, *Last, *End; } Times;
-+    float CurrentTime, FallOffTime;
-+};
-+extern "C" void __fastcall UpdateTrail(Internal* internal, int, const Primitive* primitive, unsigned long flags);
-+
-+static Internal* g_internal;
-+static int g_fades, g_bad;
-+extern "C" void __fastcall SetFade(Internal* internal, int, float distance) { if (internal != g_internal || distance != 12.5f) g_bad = 1; ++g_fades; }
-+
-+static bool Run(Internal* in, int n, unsigned long flags)
-+{
-+    Node nodes[7], end; Primitive p;
-+    std::memset(&p, 0xCD, sizeof p); std::memset(&end, 0xCD, sizeof end);
-+    p.Trail = &end; p.GraphicIndex = 11; p.GraphicFrame = 12 + n; p.TrailType = 2; p.SkipPoints = 0.5f; p.FadeStart = 12.5f; p.Alpha = 200; p.CurrentTime = 3.5f; p.FallOffTime = 4.5f;
-+    Node* last = &end;
-+    for (int i = 0; i < n; ++i) {
-+        Point top = { 1.0f + i, 2.0f + i, 3.0f + i }, bottom = { -1.0f - i, -2.0f - i, -3.0f - i };
-+        nodes[i].Top = top; nodes[i].Bottom = bottom; nodes[i].Time = 10.0f * i; nodes[i].Previous = last; last->Next = &nodes[i]; last = &nodes[i];
-     }
+-    }
 -    if (newSize <= oldCapacity) {
 -        for (unsigned long i = oldSize; i < newSize; ++i)
 -            _M_start[i] = initialValue;
 -        _M_finish = _M_start + newSize;
 -        return;
-+    last->Next = &end; end.Previous = last;
-+    g_internal = in; g_fades = 0;
-+    UpdateTrail(in, 0, &p, flags);
-+    if (g_bad || g_fades != 1 || in->Flags != flags || in->TrailType != 2 || in->GraphicIndex != 11 || in->GraphicFrame != 12u + n || in->Alpha != 200 || in->SkipPoints != 0.5f || in->CurrentTime != 3.5f || in->FallOffTime != 4.5f) return false;
-+    if (in->Trail.Last - in->Trail.First != 2 || in->Times.Last - in->Times.First != n) return false;
-+    for (int row = 0; row < 2; ++row) {
-+        if (in->Trail.First[row].Last - in->Trail.First[row].First != n) return false;
-+        for (int i = 0; i < n; ++i) if (std::memcmp(&in->Trail.First[row].First[i], row ? &nodes[i].Bottom : &nodes[i].Top, sizeof(Point))) return false;
-     }
+-    }
 -    T* replacement = new T[newSize];
 -    for (unsigned long i = 0; i < oldSize; ++i)
 -        replacement[i] = _M_start[i];
@@ -344,9 +325,17 @@ index 6875d12..b930eeb 100644
 -}
 -
 -static unsigned long arraySize(const CNativeVector12<float>& values)
--{
++// 0x00442770, the resize of a vector of 4-byte values
++struct Floats { float *First, *Last, *End; };
++extern "C" void __fastcall ResizeTimes(Floats* times, int, unsigned n, const float* x)
+ {
 -    return values._M_start ? (unsigned long)(values._M_finish - values._M_start) : 0;
--}
++    if ((void*)times != &g_internal->Times || *x != 0.0f) g_bad = 1;
++    unsigned size = times->Last - times->First;
++    if (n > (unsigned)(times->End - times->First)) { times->First = (float*)std::realloc(times->First, n * sizeof(float)); times->End = times->First + n; }
++    while (size < n) times->First[size++] = *x;
++    times->Last = times->First + n;
+ }
 -
 -static void releaseVector(CNativeVector12<C3DVector>& values)
 -{
@@ -354,14 +343,26 @@ index 6875d12..b930eeb 100644
 -    values._M_start = 0;
 -    values._M_finish = 0;
 -    values._M_end_of_storage = 0;
--}
--
++class C3DVector; template<class T> class CArray;
++namespace std {   // std::fill for the rows, 0x00BCD8F0: both rows are made behind the old end, so there is nothing to fill
++template<class I, class V> void __fastcall fill(I first, I last, const V& x);
++template<> void __fastcall fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>&) { if (first != last) g_bad = 1; }
+ }
+ 
 -static void releaseTrail(CNativeVector12<CNativeVector12<C3DVector> >& values)
--{
++static bool Run(Internal* in, int n, unsigned long flags)
+ {
 -    if (values._M_start != 0) {
 -        for (unsigned long i = 0; i < (unsigned long)(values._M_finish - values._M_start); ++i)
 -            releaseVector(values._M_start[i]);
--    }
++    Node nodes[7], end; Primitive p;
++    std::memset(&p, 0xCD, sizeof p); std::memset(&end, 0xCD, sizeof end);
++    p.Trail = &end; p.GraphicIndex = 11; p.GraphicFrame = 12 + n; p.TrailType = 2; p.SkipPoints = 0.5f; p.FadeStart = 12.5f; p.Alpha = 200; p.CurrentTime = 3.5f; p.FallOffTime = 4.5f;
++    Node* last = &end;
++    for (int i = 0; i < n; ++i) {
++        Point top = { 1.0f + i, 2.0f + i, 3.0f + i }, bottom = { -1.0f - i, -2.0f - i, -3.0f - i };
++        nodes[i].Top = top; nodes[i].Bottom = bottom; nodes[i].Time = 10.0f * i; nodes[i].Previous = last; last->Next = &nodes[i]; last = &nodes[i];
+     }
 -    delete[] values._M_start;
 -    values._M_start = 0;
 -    values._M_finish = 0;
@@ -371,6 +372,15 @@ index 6875d12..b930eeb 100644
 -static bool sameVector(const C3DVector& actual, float x, float y, float z)
 -{
 -    return actual.X == x && actual.Y == y && actual.Z == z;
++    last->Next = &end; end.Previous = last;
++    g_internal = in; g_fades = 0;
++    UpdateTrail(in, 0, &p, flags);
++    if (g_bad || g_fades != 1 || in->Flags != flags || in->TrailType != 2 || in->GraphicIndex != 11 || in->GraphicFrame != 12u + n || in->Alpha != 200 || in->SkipPoints != 0.5f || in->CurrentTime != 3.5f || in->FallOffTime != 4.5f) return false;
++    if (in->Trail.Last - in->Trail.First != 2 || in->Times.Last - in->Times.First != n) return false;
++    for (int row = 0; row < 2; ++row) {
++        if (in->Trail.First[row].Last - in->Trail.First[row].First != n) return false;
++        for (int i = 0; i < n; ++i) if (std::memcmp(&in->Trail.First[row].First[i], row ? &nodes[i].Bottom : &nodes[i].Top, sizeof(Point))) return false;
++    }
 +    for (int i = 0; i < n; ++i) if (in->Times.First[i] != 10.0f * i) return false;
 +    for (int i = 0; i < 18; ++i) if (i != 3 && ((unsigned long*)in)[i] != 0xABABABAB) return false;                   // the rest of the base is not touched
 +    return true;

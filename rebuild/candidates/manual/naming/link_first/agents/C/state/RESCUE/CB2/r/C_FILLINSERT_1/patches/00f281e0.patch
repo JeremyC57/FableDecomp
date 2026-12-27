@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp b/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
+index 0b87aa9..b249dc7 100644
+--- a/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorclassCArenaWaveDefclassstdallocatorclassCArenaWaveDef_Mfillinsert_00f281e0.cpp
+@@ -1,5 +1,5 @@
+ // 00f281e0 std::vector<CArenaWaveDef>::_M_fill_insert
+-// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z
+ // Flags: /Og- /d2vol4
+ // Inline-budget: the two placement copies at 00f2828c and 00f28337 call the element copy constructor directly.
+ #define FABLE_RETAIL_ARENA_FILL_UNINITIALIZED_COPY_PASS29

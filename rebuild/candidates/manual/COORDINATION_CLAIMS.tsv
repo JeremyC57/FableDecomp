@@ -6150,3 +6150,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00bfb750,rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h,rebuild/include/engine/CEngineInternalPrimitiveRepeatedStaticMesh.h,rebuild/include/engine/GFRelocateData.h	naming	claimed	C_LOCALDETAIL_1 (second machine, D2): opt-in switches, off by default; one new header for the two templates of lib_handle_based_memory_pool.hpp
 2026-12-27	C	00450bba	naming	claimed	C_PARSERCTOR_1: CAnimationEntry::~CAnimationEntry, called by copies in 005dcf70
 2026-12-27	C	007020d0,00887830,009eb2c0,009eb590,00a63db0,00a64230,00a64360,rebuild/include/engine/CConsoleCommandLine.h,rebuild/include/engine/CGenericVar.h	naming	done	C_NULLCHAR_1 landed ff844d5b81
+2026-12-27	C	rebuild/include/engine/CIDrawEnvironment.h	naming	claimed	C_OPENTAB_5: one switch, off by default

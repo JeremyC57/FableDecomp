@@ -1,5 +1,5 @@
 diff --git a/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp b/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp
-index 74f8930..6b39f11 100644
+index 74f8930..1c61e6f 100644
 --- a/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp
 +++ b/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp
 @@ -1,41 +1,65 @@
@@ -46,10 +46,10 @@ index 74f8930..6b39f11 100644
 +#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:??_GCStringParser@@UAEPAXI@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +
 +extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
 +struct Data { const char* Chars; long Length; };
 +struct Node { Node* Next; Node* Previous; const char* Range[2]; };
 +struct Parser { void* Table; const char* String; unsigned long BaseLineOffset; Data* Filename; Data* TempCharString; Node* Comments; void* ErrorCallback; long Cursor[3]; };
