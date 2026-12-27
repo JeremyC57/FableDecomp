@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp b/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
+index b88c404..ec164d0 100644
+--- a/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
++++ b/rebuild/src/compiled/00/7b/stdvectorCCrimeWaitingForBribe_resize_007b5210.cpp
+@@ -35,7 +35,6 @@ public:
+             insert(end(), __new_size - size(), __x);
+     }
+     void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+-protected:
+     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x007B4E00
+ };
+ }

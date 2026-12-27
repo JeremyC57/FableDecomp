@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp b/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
+index 4740946..3ec270f 100644
+--- a/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
++++ b/rebuild/src/compiled/00/9d/stdvectorCBankFileCRuntimeData_resize_009d4010.cpp
+@@ -70,7 +70,6 @@ public:
+         else
+             insert(end(), __new_size - size(), __x);
+     }
+-protected:
+     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x009D3A20
+ };
+ }   // namespace std

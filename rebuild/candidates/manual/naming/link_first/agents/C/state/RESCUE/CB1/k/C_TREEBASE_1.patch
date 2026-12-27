@@ -1,0 +1,1350 @@
+diff --git a/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp b/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp
+index 88abd88579..e068ab1c19 100644
+--- a/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp
++++ b/rebuild/src/compiled/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff.cpp
+@@ -1,26 +1,6 @@
+-// Leaf: ?COpinionReactionMaskDef_scalar_deleting_destructor@@YIPAXPAVCOpinionReactionMaskDef@@HI@Z
+-#pragma optimize("s",on)
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+-#define FABLE_RETAIL_OPINION_FILTER_PASS27   // enum EOpinionReactionType
+-#include "engine/EOpinionReactionType.h"
+-#include "stlport/fable_map.h"
+-typedef std::pair<const EOpinionReactionType, bool> CReactionPair;
+-typedef std::_Rb_tree<EOpinionReactionType, CReactionPair, std::_Select1st<CReactionPair>, std::less<EOpinionReactionType>, std::allocator<CReactionPair> > CReactionTree;
+-class COpinionReactionMaskDef { public:
+-    char pad[0x3c];
+-    CReactionTree m;   // ReactionEnabled, map<EOpinionReactionType, bool> (Ego_r.pdb)
+-};
+-
+-void* __fastcall COpinionReactionMaskDef_scalar_deleting_destructor(COpinionReactionMaskDef* def, int, unsigned int flags)
+-{
+-    def->m.~CReactionTree();
+-    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// COpinionReactionMaskDef::`scalar deleting destructor'(unsigned int) -- destroys the map and the base, then frees the object when bit 0 of the flag is set
++// Leaf: ??_GCOpinionReactionMaskDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00456CFF, compiled for size, `ret 4`; slot 0 of the class table 0x01233D84.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row: the file of the constructor 0x00456CE1 holds the copy.
++#include "../src/compiled/00/45/COpinionReactionMaskDef_COpinionReactionMaskDef_00456ce1.cpp"
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
+index f4ffb5742a..44fe3447a2 100644
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_J(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const EOpinionReactionType, bool>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451135, 22 bytes, compiled for size, `ret 4`; its one call is at 0x0045195E in the tree constructor 0x00451957.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor 0x00453447 holds the copy.
++#include "../src/compiled/00/45/stdmapEOpinionReactionTypeboolstdlessEOpinionReactionTypestdallocatorstdpairEOpi_map_00453447.cpp"
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
+index 2390bb90cb..52578766c1 100644
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_K(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const EOpinionDeedType, bool>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451182, 22 bytes, compiled for size, `ret 4`; its one call is at 0x0045199F in the tree constructor 0x00451998.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor 0x00453465 holds the copy.
++#include "../src/compiled/00/45/stdmapEOpinionDeedTypeboolstdlessEOpinionDeedTypestdallocatorstdpairEOpinionDeed_map_00453465.cpp"
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
+index 0c8f889002..6b30f0c7f5 100644
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
+@@ -1,5 +1,6 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_J(unsigned long variant);
+-struct ListNodeOwner_00451957 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451957* ListNode_Init_J(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451957* ListNodeOwner_00451957::ListNode_Init_J(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_J(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// std::_Rb_tree<EOpinionReactionType>::_Rb_tree(const less&, const allocator&) of map<EOpinionReactionType, bool> -- an empty tree: only the header node (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451957, 42 bytes, compiled for size, `ret 8`; its one call is at 0x00453456 in the map constructor 0x00453447.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor holds the copy.
++#include "../src/compiled/00/45/stdmapEOpinionReactionTypeboolstdlessEOpinionReactionTypestdallocatorstdpairEOpi_map_00453447.cpp"
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
+index 14fc1380d8..59e2d9f05f 100644
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitK_00451998.cpp
+@@ -1,5 +1,6 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_K(unsigned long variant);
+-struct ListNodeOwner_00451998 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451998* ListNode_Init_K(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451998* ListNodeOwner_00451998::ListNode_Init_K(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_K(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// std::_Rb_tree<EOpinionDeedType>::_Rb_tree(const less&, const allocator&) of map<EOpinionDeedType, bool> -- an empty tree: only the header node (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionDeedType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451998, 42 bytes, compiled for size, `ret 8`; its one call is at 0x00453474 in the map constructor 0x00453465.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor holds the copy.
++#include "../src/compiled/00/45/stdmapEOpinionDeedTypeboolstdlessEOpinionDeedTypestdallocatorstdpairEOpinionDeed_map_00453465.cpp"
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp
+index f89bbe841d..645ae86e69 100644
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct11_004dbbba.cpp
+@@ -1,3 +1,6 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct_11(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const void*, float>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@QAXM@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBBBA, 22 bytes, compiled for size, `ret 4`; its one call is at 0x004DD4B8 in the tree constructor 0x004DD4B1.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor 0x004DF9A0 holds the copy.
++#include "../src/compiled/00/4d/std_map_T_004df9a0_map_004df9a0.cpp"
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct7_004dba62.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct7_004dba62.cpp
+index 5c82d5acd8..222bb4cc2c 100644
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct7_004dba62.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct7_004dba62.cpp
+@@ -1,3 +1,6 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct_7(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const EObjectAugmentationType, long>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBA62, 22 bytes, compiled for size, `ret 4`; its one call is at 0x004DD38A in the tree constructor 0x004DD383.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor 0x004DF8E9 holds the copy.
++#include "../src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp"
+diff --git a/rebuild/src/compiled/00/4d/global_TextureFormatHandler10_004dd383.cpp b/rebuild/src/compiled/00/4d/global_TextureFormatHandler10_004dd383.cpp
+index 44d643929f..018c7bf2d2 100644
+--- a/rebuild/src/compiled/00/4d/global_TextureFormatHandler10_004dd383.cpp
++++ b/rebuild/src/compiled/00/4d/global_TextureFormatHandler10_004dd383.cpp
+@@ -1,5 +1,6 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_004dd383(unsigned long variant);
+-struct ListNodeOwner_004dd383 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd383* TextureFormat_Handler_10(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_004dd383* ListNodeOwner_004dd383::TextureFormat_Handler_10(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd383(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<EObjectAugmentationType>::_Rb_tree(const less&, const allocator&) of map<EObjectAugmentationType, long> -- an empty tree: only the header node (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD383, 42 bytes, compiled for size, `ret 8`; its one call is at 0x004DF8F8 in the map constructor 0x004DF8E9.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor holds the copy.
++#include "../src/compiled/00/4d/global_CopyBackBufferToTexture_004df8e9.cpp"
+diff --git a/rebuild/src/compiled/00/4d/global_TextureFormatHandler15_004dd4b1.cpp b/rebuild/src/compiled/00/4d/global_TextureFormatHandler15_004dd4b1.cpp
+index 6059e5f37e..aae9874349 100644
+--- a/rebuild/src/compiled/00/4d/global_TextureFormatHandler15_004dd4b1.cpp
++++ b/rebuild/src/compiled/00/4d/global_TextureFormatHandler15_004dd4b1.cpp
+@@ -1,5 +1,6 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_004dd4b1(unsigned long variant);
+-struct ListNodeOwner_004dd4b1 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd4b1* TextureFormat_Handler_15(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_004dd4b1* ListNodeOwner_004dd4b1::TextureFormat_Handler_15(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd4b1(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<void*>::_Rb_tree(const less&, const allocator&) of map<void*, float> -- an empty tree: only the header node (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABU?$less@PAX@1@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD4B1, 42 bytes, compiled for size, `ret 8`; its one call is at 0x004DF9AF in the map constructor 0x004DF9A0.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor holds the copy.
++#include "../src/compiled/00/4d/std_map_T_004df9a0_map_004df9a0.cpp"
+diff --git a/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp b/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp
+index 70ef6209bd..4b4ce3a7bf 100644
+--- a/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp
++++ b/rebuild/src/compiled/00/59/global_Alloc48ByteStruct2_00593351.cpp
+@@ -1,3 +1,6 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_48ByteStruct_2(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x30);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const CDateAndTime, CWideString>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x30 bytes (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00593351, 22 bytes, compiled for size, `ret 4`; its one call is at 0x00593B46 in the tree constructor 0x00593B3F.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor 0x00594803 holds the copy.
++#include "../src/compiled/00/59/stdmapCDateAndTimeCWideStringstdlessCDateAndTimestdallocatorstdpairCDateAndTimec_map_00594803.cpp"
+diff --git a/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp b/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp
+index 4926bc194b..39f4ac9939 100644
+--- a/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp
++++ b/rebuild/src/compiled/00/59/global_Allocate24Byte_0059af5f.cpp
+@@ -1,3 +1,6 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Allocate_24Byte(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const FRONTEND_SCREEN, NUISystem::CComponent*>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059AF5F, 22 bytes, compiled for size, `ret 4`; its one call is at 0x0059B075 in the tree constructor 0x0059B06E.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor 0x0059B32A holds the copy.
++#include "../src/compiled/00/59/std_map_T_0059b32a_map_0059b32a.cpp"
+diff --git a/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp b/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
+index 08586b6dc1..ef55a83634 100644
+--- a/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
++++ b/rebuild/src/compiled/00/59/global_HashBucketInit_00593b3f.cpp
+@@ -1,5 +1,6 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_00593b3f(unsigned long variant);
+-struct ListNodeOwner_00593b3f { ListNodeEntry* node; unsigned long count; ListNodeOwner_00593b3f* HashBucket_Init(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_00593b3f* ListNodeOwner_00593b3f::HashBucket_Init(unsigned long,unsigned long variant){ListNode_AllocateNode_00593b3f(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<CDateAndTime>::_Rb_tree(const less&, const allocator&) of map<CDateAndTime, CWideString> -- an empty tree: only the header node (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE@ABU?$less@VCDateAndTime@@@1@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00593B3F, 42 bytes, compiled for size, `ret 8`; its one call is at 0x00594812 in the map constructor 0x00594803.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor holds the copy.
++#include "../src/compiled/00/59/stdmapCDateAndTimeCWideStringstdlessCDateAndTimestdallocatorstdpairCDateAndTimec_map_00594803.cpp"
+diff --git a/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp b/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp
+index 0edfb798ec..0a697df467 100644
+--- a/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp
++++ b/rebuild/src/compiled/00/59/global_RenderInitializeNode24Byte_0059b06e.cpp
+@@ -1,5 +1,6 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_0059b06e(unsigned long variant);
+-struct ListNodeOwner_0059b06e { ListNodeEntry* node; unsigned long count; ListNodeOwner_0059b06e* Render_InitializeNode_24Byte(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_0059b06e* ListNodeOwner_0059b06e::Render_InitializeNode_24Byte(unsigned long,unsigned long variant){ListNode_AllocateNode_0059b06e(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<FRONTEND_SCREEN>::_Rb_tree(const less&, const allocator&) of map<FRONTEND_SCREEN, NUISystem::CComponent*> -- an empty tree: only the header node (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4FRONTEND_SCREEN@@@1@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059B06E, 42 bytes, compiled for size, `ret 8`; its one call is at 0x0059B339 in the map constructor 0x0059B32A.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor holds the copy.
++#include "../src/compiled/00/59/std_map_T_0059b32a_map_0059b32a.cpp"
+diff --git a/rebuild/src/compiled/00/59/std_map_T_0059b32a_map_0059b32a.cpp b/rebuild/src/compiled/00/59/std_map_T_0059b32a_map_0059b32a.cpp
+index e2cc4c317c..654d089852 100644
+--- a/rebuild/src/compiled/00/59/std_map_T_0059b32a_map_0059b32a.cpp
++++ b/rebuild/src/compiled/00/59/std_map_T_0059b32a_map_0059b32a.cpp
+@@ -1,31 +1,10 @@
+-// std::map<T_0059b32a>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x0059B06E); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_0059b32a@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/59/CDisplayManager_CopyBackBufferToTexture_0059b32a.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x0059B06E (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_0059b32a {
+-    void _Rb_tree_0059b06e(char* a, char* b);
+-    map_T_0059b32a* map();
+-};
+-}
+-
+-std::map_T_0059b32a* std::map_T_0059b32a::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_0059b06e(p, q);
+-    return (map_T_0059b32a*)this;
+-}
+\ No newline at end of file
++// std::map<FRONTEND_SCREEN, NUISystem::CComponent*>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
++// Leaf: ??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059B32A, 25 bytes, compiled for size; its one call is at 0x0059541D in 0x005953E2 (NUISystem::CFrontEndManager::m_mapScreens).
++// Name: FableWin.pdb and Ego_d.pdb. Callee: the tree constructor 0x0059B06E.
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/FRONTEND_SCREEN.h"
++#include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; }
++#pragma optimize("s", on)
++template std::map<FRONTEND_SCREEN, NUISystem::CComponent*, std::less<FRONTEND_SCREEN>, std::allocator<std::pair<const FRONTEND_SCREEN, NUISystem::CComponent*> > >::map();
+diff --git a/rebuild/src/compiled/00/5b/global_Allocate24Bytes_005bac2e.cpp b/rebuild/src/compiled/00/5b/global_Allocate24Bytes_005bac2e.cpp
+index f3e303256f..d43b5e3a31 100644
+--- a/rebuild/src/compiled/00/5b/global_Allocate24Bytes_005bac2e.cpp
++++ b/rebuild/src/compiled/00/5b/global_Allocate24Bytes_005bac2e.cpp
+@@ -1,3 +1,6 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Allocate_24Bytes(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const EClothingSuitPart, bool>>::_Rb_tree_base(const allocator&) -- allocates the header node of an empty tree, 0x18 bytes (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BAC2E, 22 bytes, compiled for size, `ret 4`; its one call is at 0x005BB06D in the tree constructor 0x005BB066.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor 0x005BB3D1 holds the copy.
++#include "../src/compiled/00/5b/stdmapEClothingSuitPartboolstdlessEClothingSuitPartstdallocatorstdpairEClothingS_map_005bb3d1.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_ListInitializeEmpty24Bytes_005bb066.cpp b/rebuild/src/compiled/00/5b/global_ListInitializeEmpty24Bytes_005bb066.cpp
+index 15684e4949..c943b4d198 100644
+--- a/rebuild/src/compiled/00/5b/global_ListInitializeEmpty24Bytes_005bb066.cpp
++++ b/rebuild/src/compiled/00/5b/global_ListInitializeEmpty24Bytes_005bb066.cpp
+@@ -1,5 +1,6 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_005bb066(unsigned long variant);
+-struct ListNodeOwner_005bb066 { ListNodeEntry* node; unsigned long count; ListNodeOwner_005bb066* List_InitializeEmpty_24Bytes(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_005bb066* ListNodeOwner_005bb066::List_InitializeEmpty_24Bytes(unsigned long,unsigned long variant){ListNode_AllocateNode_005bb066(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<EClothingSuitPart>::_Rb_tree(const less&, const allocator&) of map<EClothingSuitPart, bool> -- an empty tree: only the header node (STLport 4.6 _tree.h)
++// Leaf: ??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB066, 42 bytes, compiled for size, `ret 8`; its one call is at 0x005BB3E0 in the map constructor 0x005BB3D1.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
++// Thin row: the file of the map constructor holds the copy.
++#include "../src/compiled/00/5b/stdmapEClothingSuitPartboolstdlessEClothingSuitPartstdallocatorstdpairEClothingS_map_005bb3d1.cpp"
+diff --git a/rebuild/tests/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff_test.cpp b/rebuild/tests/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff_test.cpp
+index 1f61d23804..48ec23c04d 100644
+--- a/rebuild/tests/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff_test.cpp
++++ b/rebuild/tests/00/45/COpinionReactionMaskDef_scalardeletingdestructor_00456cff_test.cpp
+@@ -1,42 +1,89 @@
+-#include <cstdio>
++// Behaviour test for 0x00456CFF, the deleting destructor of COpinionReactionMaskDef, linked with the row's object: the nodes of the map are freed, then its header node, then the
++// destructor of the base runs on the object, and only a flag with bit 0 set frees the object, last. The order is logged by the test's own free, base destructor and operator delete.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ 
+-struct Member { int pad[16]; };
+-class COpinionReactionMaskDef { public:
+-    char pad[0x3c];
+-    Member m;
+-};
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; unsigned long value[2]; };
++static Node g_header, g_first, g_second;
++static unsigned char g_object[0x48];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0;
++static int g_watch = 0, g_steps = 0;
++static struct { char what; const void* on; } g_log[16];
++static void Log(char what, const void* on) { if (g_steps < 16) { g_log[g_steps].what = what; g_log[g_steps].on = on; } ++g_steps; }
+ 
+-static int g_member_dtor = 0;
+-static int g_base_dtor = 0;
+-static int g_deleted = 0;
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { Log('m', 0); return 0; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void* p) { if (g_watch) Log('f', p); }
++extern "C" void __fastcall BaseDestructor(void* self) { Log('b', self); }
++extern "C" void __cdecl Delete(void* p) { Log('d', p); }
++#pragma comment(linker, "/alternatename:??1CParentDefClassBase@@UAE@XZ=@BaseDestructor@4")
++void operator delete(void* p) { Delete(p); }
+ 
+-extern "C" void __fastcall Member_dtor(Member* def) { (void)def; g_member_dtor++; }
+-extern "C" void __fastcall Base_dtor_00430300(COpinionReactionMaskDef* def) { (void)def; g_base_dtor++; }
+-extern "C" void __cdecl op_delete(void* p) { (void)p; g_deleted++; }
++extern "C" void* __fastcall Destroy(void* self, void*, unsigned int flags);
++#pragma comment(linker, "/alternatename:@Destroy@12=??_GCOpinionReactionMaskDef@@UAEPAXI@Z")
+ 
+-void* __fastcall COpinionReactionMaskDef_scalar_deleting_destructor(COpinionReactionMaskDef* def, int, unsigned int flags)
++static int Check(int nodes, unsigned int flags)
+ {
+-    Member_dtor(&def->m);
+-    Base_dtor_00430300(def);
+-    if (flags & 1)
+-        op_delete(def);
+-    return def;
++    memset(g_object, 0x5a, sizeof g_object); memset(&g_header, 0, sizeof g_header); memset(&g_first, 0, sizeof g_first); memset(&g_second, 0, sizeof g_second);
++    g_header.left = g_header.right = &g_header;
++    if (nodes > 0) { g_header.parent = g_header.left = g_header.right = &g_first; g_first.parent = &g_header; g_first.color = 1; }
++    if (nodes > 1) { g_first.right = g_header.right = &g_second; g_second.parent = &g_first; }
++    *(Node**)(g_object + 0x3c) = &g_header; *(unsigned long*)(g_object + 0x40) = nodes;
++    g_steps = 0; g_watch = 1;
++    void* result = Destroy(g_object, 0, flags);
++    g_watch = 0;
++    if (result != g_object) { printf("FAIL result\n"); return 0; }
++    int n = 0, first = 0, second = 0;
++    for (; n < nodes; ++n) { if (g_log[n].what != 'f') break; if (g_log[n].on == &g_first) ++first; if (g_log[n].on == &g_second) ++second; }
++    if (n != nodes || first != (nodes > 0) || second != (nodes > 1)) { printf("FAIL nodes\n"); return 0; }
++    if (g_log[n].what != 'f' || g_log[n].on != &g_header) { printf("FAIL header node\n"); return 0; }
++    ++n;
++    if (g_log[n].what != 'b' || g_log[n].on != g_object) { printf("FAIL base destructor\n"); return 0; }
++    ++n;
++    if (flags & 1) { if (g_log[n].what != 'd' || g_log[n].on != g_object) { printf("FAIL delete\n"); return 0; } ++n; }
++    if (g_steps != n) { printf("FAIL number of steps\n"); return 0; }
++    return 1;
+ }
+ 
+ int main()
+ {
+-    COpinionReactionMaskDef obj;
+-    void* r = COpinionReactionMaskDef_scalar_deleting_destructor(&obj, 0, 0);
+-    if (r != &obj || g_member_dtor != 1 || g_base_dtor != 1 || g_deleted != 0) {
+-        std::printf("FAIL no-delete path\n");
+-        return 1;
+-    }
+-    g_member_dtor = g_base_dtor = g_deleted = 0;
+-    r = COpinionReactionMaskDef_scalar_deleting_destructor(&obj, 0, 1);
+-    if (r != &obj || g_member_dtor != 1 || g_base_dtor != 1 || g_deleted != 1) {
+-        std::printf("FAIL delete path\n");
+-        return 1;
+-    }
+-    std::printf("CEngineSubPrimitiveText_00456cff_TEST PASS\n");
++    for (int nodes = 0; nodes < 3; ++nodes)
++        for (unsigned int flags = 0; flags < 4; ++flags)
++            if (!Check(nodes, flags)) return 1;
++    printf("CEngineSubPrimitiveText_00456cff_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
++
++// The other functions of the object do not run here; what they call ends the test.
++extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
++#pragma comment(linker, "/alternatename:??0CParentDefClassBase@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?CanAbortResourceLoad@CResource@@UBE_NJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Copy@COpinionReactionMaskDef@@UAEXPBVCDefClassBase@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDebugMemoryInUse@CResource@@UBEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetSizeofClass@COpinionReactionMaskDef@@UAEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetUnloadableMemory@CResource@@UBEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsParentDef@CParentDefClassBase@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsResourceLoaded@CResource@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?OnResourceLoadAborted@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?OnResourceLoaded@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PostTransfer@CDefClassBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?ResetDebugMemoryInUse@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?UnloadResource@CDefClassBase@@UAE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z=_NotReached")
+diff --git a/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantJ_00451135_test.cpp b/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantJ_00451135_test.cpp
+index 29f76e0186..0b7f343868 100644
+--- a/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantJ_00451135_test.cpp
++++ b/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantJ_00451135_test.cpp
+@@ -1,3 +1,75 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x18);return out;}int main(){void* node=(void*)1;void** returned=Run(&node,0,0);if(returned!=&node||node==0)return 1;unsigned char* bytes=(unsigned char*)node;for(int i=0;i<0x18;++i)bytes[i]=(unsigned char)i;std::free(node);std::printf("LISTNODE_J_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x00451135, the constructor of the tree base of map<EOpinionReactionType, bool>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0x11111111 || tree.compare != 0x22222222) return Fail("write behind the base");
++    if (memcmp(g_block, before, sizeof before) != 0) return Fail("write to the node");
++    printf("LISTNODE_J_PASS\n");
++    return 0;
++}
++
++// The other functions of the object do not run here; what they call ends the test.
++extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
++void __cdecl operator delete(void*) { NotReached(); }   // defined here: the library has one too, so /alternatename would not be taken
++#pragma comment(linker, "/alternatename:??0CParentDefClassBase@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:??1CParentDefClassBase@@UAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?CanAbortResourceLoad@CResource@@UBE_NJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Copy@COpinionReactionMaskDef@@UAEXPBVCDefClassBase@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDebugMemoryInUse@CResource@@UBEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetSizeofClass@COpinionReactionMaskDef@@UAEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetUnloadableMemory@CResource@@UBEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsParentDef@CParentDefClassBase@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsResourceLoaded@CResource@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?OnResourceLoadAborted@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?OnResourceLoaded@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PostTransfer@CDefClassBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?ResetDebugMemoryInUse@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?UnloadResource@CDefClassBase@@UAE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z=_NotReached")
+diff --git a/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantK_00451182_test.cpp b/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantK_00451182_test.cpp
+index aa98c3b39b..fd7af51d28 100644
+--- a/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantK_00451182_test.cpp
++++ b/rebuild/tests/00/45/global_ListNodeAllocateNodeVariantK_00451182_test.cpp
+@@ -1,3 +1,45 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x18);return out;}int main(){void* node=(void*)1;void** returned=Run(&node,0,0);if(returned!=&node||node==0)return 1;unsigned char* bytes=(unsigned char*)node;for(int i=0;i<0x18;++i)bytes[i]=(unsigned char)i;std::free(node);std::printf("LISTNODE_K_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x00451182, the constructor of the tree base of map<EOpinionDeedType, bool>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0x11111111 || tree.compare != 0x22222222) return Fail("write behind the base");
++    if (memcmp(g_block, before, sizeof before) != 0) return Fail("write to the node");
++    printf("LISTNODE_K_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/45/global_ListNodeInitJ_00451957_test.cpp b/rebuild/tests/00/45/global_ListNodeInitJ_00451957_test.cpp
+index 0e271b1b5e..5ed344535e 100644
+--- a/rebuild/tests/00/45/global_ListNodeInitJ_00451957_test.cpp
++++ b/rebuild/tests/00/45/global_ListNodeInitJ_00451957_test.cpp
+@@ -1,2 +1,79 @@
++// Behaviour test for 0x00451957, the tree constructor of map<EOpinionReactionType, bool>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
+ #include <stdio.h>
+-struct Node { unsigned long state,payload; Node* next; Node* prev; }; struct Owner { Node* node; unsigned long count; }; static Owner* Init(Owner* owner, Node* node) { owner->node=node; owner->count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return owner; } int main(){Node node={1,2,0,0};Owner owner={0,9};if(Init(&owner,&node)!=&owner)return 1;if(owner.node!=&node||owner.count!=0||node.state!=0||node.payload!=0)return 2;if(node.next!=&node||node.prev!=&node)return 3;puts("LISTNODE_INIT_FAMILY_PASS");return 0;}
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("LISTNODE_INIT_FAMILY_PASS\n");
++    return 0;
++}
++
++// The other functions of the object do not run here; what they call ends the test.
++extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
++void __cdecl operator delete(void*) { NotReached(); }   // defined here: the library has one too, so /alternatename would not be taken
++#pragma comment(linker, "/alternatename:??0CParentDefClassBase@@QAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:??1CParentDefClassBase@@UAE@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?CanAbortResourceLoad@CResource@@UBE_NJ@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Copy@COpinionReactionMaskDef@@UAEXPBVCDefClassBase@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetDebugMemoryInUse@CResource@@UBEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetSizeofClass@COpinionReactionMaskDef@@UAEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?GetUnloadableMemory@CResource@@UBEKXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?IsParentDef@CParentDefClassBase@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?IsResourceLoaded@CResource@@UBE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?OnResourceLoadAborted@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?OnResourceLoaded@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?PostTransfer@CDefClassBase@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?ResetDebugMemoryInUse@CResource@@UAEXXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?UnloadResource@CDefClassBase@@UAE_NXZ=_NotReached")
++#pragma comment(linker, "/alternatename:?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z=_NotReached")
+diff --git a/rebuild/tests/00/45/global_ListNodeInitK_00451998_test.cpp b/rebuild/tests/00/45/global_ListNodeInitK_00451998_test.cpp
+index 0e271b1b5e..ca24e78559 100644
+--- a/rebuild/tests/00/45/global_ListNodeInitK_00451998_test.cpp
++++ b/rebuild/tests/00/45/global_ListNodeInitK_00451998_test.cpp
+@@ -1,2 +1,49 @@
++// Behaviour test for 0x00451998, the tree constructor of map<EOpinionDeedType, bool>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
+ #include <stdio.h>
+-struct Node { unsigned long state,payload; Node* next; Node* prev; }; struct Owner { Node* node; unsigned long count; }; static Owner* Init(Owner* owner, Node* node) { owner->node=node; owner->count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return owner; } int main(){Node node={1,2,0,0};Owner owner={0,9};if(Init(&owner,&node)!=&owner)return 1;if(owner.node!=&node||owner.count!=0||node.state!=0||node.payload!=0)return 2;if(node.next!=&node||node.prev!=&node)return 3;puts("LISTNODE_INIT_FAMILY_PASS");return 0;}
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionDeedType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("LISTNODE_INIT_FAMILY_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/4d/global_Alloc24ByteStruct11_004dbbba_test.cpp b/rebuild/tests/00/4d/global_Alloc24ByteStruct11_004dbbba_test.cpp
+index a492ea0302..4db489b9cf 100644
+--- a/rebuild/tests/00/4d/global_Alloc24ByteStruct11_004dbbba_test.cpp
++++ b/rebuild/tests/00/4d/global_Alloc24ByteStruct11_004dbbba_test.cpp
+@@ -1,3 +1,45 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x18);return out;}int main(){void* node=(void*)1;if(Run(&node,0,0)!=&node||!node)return 1;((unsigned char*)node)[0x17]=0x5a;std::free(node);std::printf("ALLOC22_004dbbba_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x004DBBBA, the constructor of the tree base of map<void*, float>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$_Rb_tree_base@U?$pair@QAXM@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0x11111111 || tree.compare != 0x22222222) return Fail("write behind the base");
++    if (memcmp(g_block, before, sizeof before) != 0) return Fail("write to the node");
++    printf("ALLOC22_004dbbba_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/4d/global_Alloc24ByteStruct7_004dba62_test.cpp b/rebuild/tests/00/4d/global_Alloc24ByteStruct7_004dba62_test.cpp
+index 4147a191a3..92a9b309a5 100644
+--- a/rebuild/tests/00/4d/global_Alloc24ByteStruct7_004dba62_test.cpp
++++ b/rebuild/tests/00/4d/global_Alloc24ByteStruct7_004dba62_test.cpp
+@@ -1,3 +1,45 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x18);return out;}int main(){void* node=(void*)1;if(Run(&node,0,0)!=&node||!node)return 1;((unsigned char*)node)[0x17]=0x5a;std::free(node);std::printf("ALLOC22_004dba62_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x004DBA62, the constructor of the tree base of map<EObjectAugmentationType, long>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0x11111111 || tree.compare != 0x22222222) return Fail("write behind the base");
++    if (memcmp(g_block, before, sizeof before) != 0) return Fail("write to the node");
++    printf("ALLOC22_004dba62_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/4d/global_TextureFormatHandler10_004dd383_test.cpp b/rebuild/tests/00/4d/global_TextureFormatHandler10_004dd383_test.cpp
+index 3d20edc0d6..6d56e79684 100644
+--- a/rebuild/tests/00/4d/global_TextureFormatHandler10_004dd383_test.cpp
++++ b/rebuild/tests/00/4d/global_TextureFormatHandler10_004dd383_test.cpp
+@@ -1,2 +1,49 @@
++// Behaviour test for 0x004DD383, the tree constructor of map<EObjectAugmentationType, long>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
+ #include <stdio.h>
+-struct Node{unsigned long state,payload;Node* next;Node* prev;};struct Owner{Node* node;unsigned long count;};static Owner* Init(Owner* owner,Node* node){owner->node=node;owner->count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return owner;}int main(){Node node={1,2,0,0};Owner owner={0,9};if(Init(&owner,&node)!=&owner)return 1;if(owner.node!=&node||owner.count!=0||node.state!=0||node.payload!=0)return 2;if(node.next!=&node||node.prev!=&node)return 3;puts("LISTINIT_004dd383_PASS");return 0;}
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("LISTINIT_004dd383_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/4d/global_TextureFormatHandler15_004dd4b1_test.cpp b/rebuild/tests/00/4d/global_TextureFormatHandler15_004dd4b1_test.cpp
+index 5167186538..d1a8b27177 100644
+--- a/rebuild/tests/00/4d/global_TextureFormatHandler15_004dd4b1_test.cpp
++++ b/rebuild/tests/00/4d/global_TextureFormatHandler15_004dd4b1_test.cpp
+@@ -1,2 +1,49 @@
++// Behaviour test for 0x004DD4B1, the tree constructor of map<void*, float>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
+ #include <stdio.h>
+-struct Node{unsigned long state,payload;Node* next;Node* prev;};struct Owner{Node* node;unsigned long count;};static Owner* Init(Owner* owner,Node* node){owner->node=node;owner->count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return owner;}int main(){Node node={1,2,0,0};Owner owner={0,9};if(Init(&owner,&node)!=&owner)return 1;if(owner.node!=&node||owner.count!=0||node.state!=0||node.payload!=0)return 2;if(node.next!=&node||node.prev!=&node)return 3;puts("LISTINIT_004dd4b1_PASS");return 0;}
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABU?$less@PAX@1@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("LISTINIT_004dd4b1_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/global_Alloc48ByteStruct2_00593351_test.cpp b/rebuild/tests/00/59/global_Alloc48ByteStruct2_00593351_test.cpp
+index e0dcc88121..8d12c639eb 100644
+--- a/rebuild/tests/00/59/global_Alloc48ByteStruct2_00593351_test.cpp
++++ b/rebuild/tests/00/59/global_Alloc48ByteStruct2_00593351_test.cpp
+@@ -1,3 +1,50 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x30);return out;}int main(){void* node=(void*)1;if(Run(&node,0,0)!=&node||!node)return 1;((unsigned char*)node)[0x2f]=0x5a;std::free(node);std::printf("ALLOC22_00593351_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x00593351, the constructor of the tree base of map<CDateAndTime, CWideString>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$_Rb_tree_base@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x30) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0x11111111 || tree.compare != 0x22222222) return Fail("write behind the base");
++    if (memcmp(g_block, before, sizeof before) != 0) return Fail("write to the node");
++    printf("ALLOC22_00593351_PASS\n");
++    return 0;
++}
++
++// The other functions of the object do not run here; what they call ends the test.
++extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
++void __cdecl operator delete(void*) { NotReached(); }   // defined here: the library has one too, so /alternatename would not be taken
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_NotReached")
+diff --git a/rebuild/tests/00/59/global_Allocate24Byte_0059af5f_test.cpp b/rebuild/tests/00/59/global_Allocate24Byte_0059af5f_test.cpp
+index 83fa712287..7f3d7b2b5d 100644
+--- a/rebuild/tests/00/59/global_Allocate24Byte_0059af5f_test.cpp
++++ b/rebuild/tests/00/59/global_Allocate24Byte_0059af5f_test.cpp
+@@ -1,3 +1,45 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x18);return out;}int main(){void* node=(void*)1;if(Run(&node,0,0)!=&node||!node)return 1;((unsigned char*)node)[0x17]=0x5a;std::free(node);std::printf("ALLOC22_0059af5f_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x0059AF5F, the constructor of the tree base of map<FRONTEND_SCREEN, NUISystem::CComponent*>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$_Rb_tree_base@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0x11111111 || tree.compare != 0x22222222) return Fail("write behind the base");
++    if (memcmp(g_block, before, sizeof before) != 0) return Fail("write to the node");
++    printf("ALLOC22_0059af5f_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/global_HashBucketInit_00593b3f_test.cpp b/rebuild/tests/00/59/global_HashBucketInit_00593b3f_test.cpp
+index 2385fd1bc6..b12ba6864e 100644
+--- a/rebuild/tests/00/59/global_HashBucketInit_00593b3f_test.cpp
++++ b/rebuild/tests/00/59/global_HashBucketInit_00593b3f_test.cpp
+@@ -1,2 +1,54 @@
++// Behaviour test for 0x00593B3F, the tree constructor of map<CDateAndTime, CWideString>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
+ #include <stdio.h>
+-struct Node{unsigned long state,payload;Node* next;Node* prev;};struct Owner{Node* node;unsigned long count;};static Owner* Init(Owner* owner,Node* node){owner->node=node;owner->count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return owner;}int main(){Node node={1,2,0,0};Owner owner={0,9};if(Init(&owner,&node)!=&owner)return 1;if(owner.node!=&node||owner.count!=0||node.state!=0||node.payload!=0)return 2;if(node.next!=&node||node.prev!=&node)return 3;puts("LISTINIT_00593b3f_PASS");return 0;}
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE@ABU?$less@VCDateAndTime@@@1@ABV?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x30) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("LISTINIT_00593b3f_PASS\n");
++    return 0;
++}
++
++// The other functions of the object do not run here; what they call ends the test.
++extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
++void __cdecl operator delete(void*) { NotReached(); }   // defined here: the library has one too, so /alternatename would not be taken
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_NotReached")
+diff --git a/rebuild/tests/00/59/global_RenderInitializeNode24Byte_0059b06e_test.cpp b/rebuild/tests/00/59/global_RenderInitializeNode24Byte_0059b06e_test.cpp
+index 3c773e5bfd..0da91920f0 100644
+--- a/rebuild/tests/00/59/global_RenderInitializeNode24Byte_0059b06e_test.cpp
++++ b/rebuild/tests/00/59/global_RenderInitializeNode24Byte_0059b06e_test.cpp
+@@ -1,2 +1,49 @@
++// Behaviour test for 0x0059B06E, the tree constructor of map<FRONTEND_SCREEN, NUISystem::CComponent*>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
+ #include <stdio.h>
+-struct Node{unsigned long state,payload;Node* next;Node* prev;};struct Owner{Node* node;unsigned long count;};static Owner* Init(Owner* owner,Node* node){owner->node=node;owner->count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return owner;}int main(){Node node={1,2,0,0};Owner owner={0,9};if(Init(&owner,&node)!=&owner)return 1;if(owner.node!=&node||owner.count!=0||node.state!=0||node.payload!=0)return 2;if(node.next!=&node||node.prev!=&node)return 3;puts("LISTINIT_0059b06e_PASS");return 0;}
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4FRONTEND_SCREEN@@@1@ABV?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("LISTINIT_0059b06e_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/59/std_map_T_0059b32a_map_0059b32a_test.cpp b/rebuild/tests/00/59/std_map_T_0059b32a_map_0059b32a_test.cpp
+index f041fc89da..e0bb04ee3f 100644
+--- a/rebuild/tests/00/59/std_map_T_0059b32a_map_0059b32a_test.cpp
++++ b/rebuild/tests/00/59/std_map_T_0059b32a_map_0059b32a_test.cpp
+@@ -1,4 +1,49 @@
+-#include <cstdio>
+-static int g_calls = 0; static char* g_a = 0; static char* g_b = 0;
+-namespace std { struct map_T_0059b32a { void _Rb_tree_ctor(char* a, char* b) { ++g_calls; g_a = a; g_b = b; } map_T_0059b32a* map() { char* p; char* q; { char a; p = &a; } { char b; q = &b; } _Rb_tree_ctor(p, q); return (map_T_0059b32a*)this; } }; }
+-int main() { std::map_T_0059b32a m; bool ok = m.map() == &m && g_calls == 1 && g_a && g_b; std::printf(ok ? "0059b32a_TEST PASS\n" : "0059b32a_TEST FAIL\n"); return ok ? 0 : 1; }
++// Behaviour test for 0x0059B32A, the constructor of map<FRONTEND_SCREEN, NUISystem::CComponent*>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*);
++#pragma comment(linker, "/alternatename:@Construct@8=??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("0059b32a_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5b/global_Allocate24Bytes_005bac2e_test.cpp b/rebuild/tests/00/5b/global_Allocate24Bytes_005bac2e_test.cpp
+index d3eb972bb5..264d5f7c20 100644
+--- a/rebuild/tests/00/5b/global_Allocate24Bytes_005bac2e_test.cpp
++++ b/rebuild/tests/00/5b/global_Allocate24Bytes_005bac2e_test.cpp
+@@ -1,3 +1,45 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x18);return out;}int main(){void* node=(void*)1;if(Run(&node,0,0)!=&node||!node)return 1;((unsigned char*)node)[0x17]=0x5a;std::free(node);std::printf("ALLOC22_005bac2e_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x005BAC2E, the constructor of the tree base of map<EClothingSuitPart, bool>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@12=??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0x11111111 || tree.compare != 0x22222222) return Fail("write behind the base");
++    if (memcmp(g_block, before, sizeof before) != 0) return Fail("write to the node");
++    printf("ALLOC22_005bac2e_PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/5b/global_ListInitializeEmpty24Bytes_005bb066_test.cpp b/rebuild/tests/00/5b/global_ListInitializeEmpty24Bytes_005bb066_test.cpp
+index bb0a4bc92b..622ca73e62 100644
+--- a/rebuild/tests/00/5b/global_ListInitializeEmpty24Bytes_005bb066_test.cpp
++++ b/rebuild/tests/00/5b/global_ListInitializeEmpty24Bytes_005bb066_test.cpp
+@@ -1,2 +1,49 @@
++// Behaviour test for 0x005BB066, the tree constructor of map<EClothingSuitPart, bool>, linked with the row's object.
++// malloc and free are the test's own, so the number and the size of the allocations are seen.
+ #include <stdio.h>
+-struct Node{unsigned long state,payload;Node* next;Node* prev;};struct Owner{Node* node;unsigned long count;};static Owner* Init(Owner* owner,Node* node){owner->node=node;owner->count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return owner;}int main(){Node node={1,2,0,0};Owner owner={0,9};if(Init(&owner,&node)!=&owner)return 1;if(owner.node!=&node||owner.count!=0||node.state!=0||node.payload!=0)return 2;if(node.next!=&node||node.prev!=&node)return 3;puts("LISTINIT_005bb066_PASS");return 0;}
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++
++struct Node { unsigned long color; Node* parent; Node* left; Node* right; };   // _Rb_tree_node_base; color is the first byte only
++struct Tree { Node* header; unsigned long count; unsigned long compare; };
++
++static unsigned long g_block[32];
++static unsigned long g_pool[0x4000];
++static size_t g_used = 0, g_size = 0;
++static int g_watch = 0, g_allocations = 0, g_frees = 0;
++
++extern "C" void* __cdecl malloc(size_t size)
++{
++    if (g_watch) { ++g_allocations; g_size = size; return g_block; }
++    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;               // for the C library itself
++    return g_used > sizeof g_pool / 4 ? 0 : p;
++}
++extern "C" void __cdecl free(void*) { if (g_watch) ++g_frees; }
++
++extern "C" Tree* __fastcall Construct(Tree* self, void*, const void*, const void*);
++#pragma comment(linker, "/alternatename:@Construct@16=??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@1@@Z")
++
++static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
++
++int main()
++{
++    static unsigned long before[32];
++    static const char g_empty = 0;
++    memset(g_block, 0x5a, sizeof g_block); memcpy(before, g_block, sizeof before);
++    Tree tree = { (Node*)1, 0x11111111, 0x22222222 };
++    g_watch = 1;
++    Tree* result = Construct(&tree, 0, &g_empty, &g_empty);
++    g_watch = 0;
++    if (result != &tree) return Fail("result");
++    if (g_allocations != 1 || g_frees != 0) return Fail("number of allocations");
++    if (g_size != 0x18) return Fail("size of the node");
++    if (tree.header != (Node*)g_block) return Fail("header");
++    if (tree.count != 0) return Fail("count");
++    Node* node = tree.header;
++    if (*(unsigned char*)node != 0) return Fail("the header is not red");
++    if (node->parent != 0 || node->left != node || node->right != node) return Fail("links of the empty tree");
++    if (memcmp(g_block + 4, before + 4, sizeof before - 16) != 0) return Fail("write behind the links");
++    if ((tree.compare & 0xffffff00) != 0x22222200) return Fail("write behind the tree");
++    printf("LISTINIT_005bb066_PASS\n");
++    return 0;
++}

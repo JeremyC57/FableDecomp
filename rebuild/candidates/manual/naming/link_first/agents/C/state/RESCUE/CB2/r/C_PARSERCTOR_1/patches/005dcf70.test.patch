@@ -1,5 +1,5 @@
 diff --git a/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp b/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp
-index 6bb68cf..c828ab4 100644
+index 6bb68cf..fe2cdd2 100644
 --- a/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp
 +++ b/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp
 @@ -1,81 +1,82 @@
@@ -66,9 +66,9 @@ index 6bb68cf..c828ab4 100644
 +#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
 +#pragma comment(linker, "/alternatename:??8CDefString@@QBE_NABVCCharString@@@Z=@SameString@12")
 +#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
-+#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_Unexpected")
 +
 +extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
 +struct Data { const char* Chars; unsigned long Length; };
 +struct Components { void** Table; long Count; int Deleted; };
 +struct Entry { unsigned long Key; long BankIndex, AnimName, GroupName; Components* Parts; };

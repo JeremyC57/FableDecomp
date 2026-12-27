@@ -1,5 +1,5 @@
 diff --git a/rebuild/include/engine/CAnimationEntry.h b/rebuild/include/engine/CAnimationEntry.h
-index 2f0ea7f..eecbdca 100644
+index 2f0ea7f..48e47bf 100644
 --- a/rebuild/include/engine/CAnimationEntry.h
 +++ b/rebuild/include/engine/CAnimationEntry.h
 @@ -78,6 +78,9 @@ public:
@@ -17,9 +17,9 @@ index 2f0ea7f..eecbdca 100644
  #pragma optimize("", on)
  #endif
 +#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
-+// Opt-in (row 0x005DCF70 CAnimationSet::Remove). Fidelity: scaffolding, not retail; the destructor is the implicit one, kept from a
-+// size-optimised TU (0x00450BBA). The same body under optimize("s"), so a row's pick-any copy equals its home. Needs
-+// FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR; no row-head optimize pragma before this include.
++// Opt-in (rows 0x00450BBA, 0x005DCF70). The destructor is written in the header (animation_set.hpp line 80 in FableWin.pdb, 0x019F5FC4). Fable.exe
++// has it from a size-optimised TU (0x00450BBA), hence optimize("s") here: scaffolding, not retail, so that a row's pick-any copy equals its
++// home. Needs FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR; no row-head optimize pragma before this include.
 +#pragma optimize("s", on)
 +inline CAnimationEntry::~CAnimationEntry() {}
 +#pragma optimize("", on)

@@ -1,5 +1,5 @@
 TITLE='the string parser\'s constructor and the animation set stand on their shared classes, NROWS rows'
-SUBJECT='the inline constructor of CStringParser and its user, CAnimationSet::Remove and the assignment of CAnimationEntry (NROWS rows)'
+SUBJECT='the inline constructor of CStringParser and its user, CAnimationSet::Remove, and the assignment of CAnimationEntry (NROWS rows)'
 BODY='0x005DCF70 stood in a namespace NErase005dcf70 with classes of its own; it is CAnimationSet::Remove on the shared headers now. The constructor of CStringParser is the inline one of its header, in its own row 0x00404720 and in 0x00AE8D50, which had written it out a second time. The assignment of CAnimationEntry is the compiler\'s own.'
 PROBLEM='0x005DCF70 wrote its classes out by hand in a namespace `NErase005dcf70`, under the made-up name `Manager::RemoveMatching`, and gave seven shared addresses names in that namespace, among them `CCharString::NullChar` (0x0129AAF4). 0x00404720 had a name of its own for the same address and hand-written classes. The constructor and the assignment 0x00471A09 were strong functions, although the first stands in a header and the second is made by the compiler.'
 WHAT={
@@ -16,11 +16,13 @@ TESTS='All four tests are written anew and link the row\'s object: they call the
 COMMENTS='The head comments name the PDBs, the callees by their shared names, and the helpers.'
 TOP='''**On top: what needs reading**
 
-- **Two homes go from strong to pick-any**, 0x00404720 and 0x00471A09, with the proof in HOME_CHANGE.tsv (sections 4 and 5).
+- **One name in the object of 0x005DCF70 has no right home yet.** `??1CAnimationEntry@@QAE@XZ` is 0x00450BBA, whose row still stands under a made-up name (`??1CIVPointerRecord@@QAE@XZ`). Until that row is mended a linker would take another copy for this name: 28 landed objects hold one, 24 of them with 28 bytes and 4 with 17, for 26 in Fable.exe. In the object of 0x005DCF70 only the copy of the list entry's deleting destructor (home 0x00451C83) refers to it. CAnimationSet::Remove does not call that copy: the destructor is expanded in it, as in Fable.exe. So the kit adds no call that would land in a wrong copy, and its own copy of the destructor has the 26 bytes of 0x00450BBA. At HEAD the row used four copies that differ from Fable.exe (at 0x0099EC30, 0x009D49B0, 0x004B7980 and 0x005E18B0) and one that called a name without a home; with the kit it uses none. The right home follows in the kit C_ANIMENTRY_1.
+- **Two homes go from strong to pick-any**, 0x00404720 and 0x00471A09, with the proof in HOME_CHANGE.tsv and in the paragraphs on them below.
 - **The new text in CAnimationEntry.h**: two bodies under `optimize("s")`, marked "scaffolding, not retail". Fable.exe has both functions in the small form of another source file.
-- **GetDefaultGroupName\'s body** is a reading of the code (section 3).
+- **GetDefaultGroupName\'s body** is a reading of the code (see the paragraph on it below).
 
 '''
-OPEN='''- The switches with `optimize("s")` in CAnimationEntry.h go when the files that write 0x00450BBA, 0x00451C83 and 0x00471A09 in Fable.exe stand as units: then the linker takes the copy of the right file by itself.'''
+OPEN='''- 0x00450BBA is the destructor of CAnimationEntry, `??1CAnimationEntry@@QAE@XZ` in all three PDBs, on line 80 of animation_set.hpp (FableWin.pdb 0x019F5FC4). Its row keeps the made-up name `??1CIVPointerRecord@@QAE@XZ` here and gets the right one in C_ANIMENTRY_1, together with the 28 rows that hold another copy.
+- The switches with `optimize("s")` in CAnimationEntry.h go when the files that write 0x00450BBA, 0x00451C83 and 0x00471A09 in Fable.exe stand as units: then the linker takes the copy of the right file by itself.'''
 FROM=', from the shared addresses that had more than one name'
 SLOTLINE=''

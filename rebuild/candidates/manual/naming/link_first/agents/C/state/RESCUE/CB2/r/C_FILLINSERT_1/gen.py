@@ -11,7 +11,7 @@ for f in sorted(os.listdir(N+'b')):
     L=[(n,s) for n,s in re.findall(r'(?m)^//@T (\S+) (\S+)$',t)]+st+[(s,'_Unexpected') for s in O if s not in keep and s not in dict(st)]
     LIB={'??3@YAXPAX@Z':'void operator delete(void*) { Unexpected(); }\n','??_V@YAXPAX@Z':'void operator delete[](void*) { Unexpected(); }\n'}   # the C library defines these too, so an alternate name does nothing: the test defines them
     own=''.join(LIB[a] for a,b in L if b=='_Unexpected' and a in LIB); L=[x for x in L if not (x[1]=='_Unexpected' and x[0] in LIB)]
-    assert not [x for x in L if x[1]!=x[0] and re.match(r'_(malloc|free|calloc|realloc|str\w+|mem\w+|exit|sprintf|printf)$|\?\?[23_][@UV]',x[0])],L
+    CRT=set(open(os.environ['S']+'/cb1tmp/crtsyms.txt').read().split('\n')); assert not [x for x in L if x[0] in CRT],[x for x in L if x[0] in CRT]   # the C library's own definition would win
     t=re.sub(r'(?m)^//@[TSK] .*\n','',t); i=re.search(r'(?m)^(?!//)',t).start()
     head='#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n\n'+''.join('#pragma comment(linker, "/alternatename:%s=%s")\n'%x for x in L)+'\nextern "C" void Unexpected() { std::printf("FAIL unexpected call\\n"); std::exit(2); }\n'+own
     open(N+'et/%s.cpp'%a,'w').write(t[:i]+head+t[i:]); print(a,'outside',len(O),'stand-ins',len(st),'traps',sum(n=='_Unexpected' for _,n in L))

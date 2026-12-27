@@ -1,0 +1,3 @@
+00451135.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+00451957.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+00456cff.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0

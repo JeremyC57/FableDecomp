@@ -2792,10 +2792,10 @@ index 773567088f..0cb98a6c62 100644
 +// Thin row of 0x006A9140: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the table.
 +#include "../src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp"
 diff --git a/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp b/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp
-index 234e791929..cc1730ad33 100644
+index 234e791929..05b8db80b3 100644
 --- a/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp
 +++ b/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp
-@@ -1,54 +1,54 @@
+@@ -1,54 +1,55 @@
 -// CEnvironment::BuildThemes() -- build theme resources from the full lighting-table path.
 -// Retail006b3350 165bytes. String calls0099b6b0/e480/b8d0/b510/9110/b7d0/b720; lookup00885f50, palette00888a60, delete[]00bfeb1c.
 -#include <stddef.h>
@@ -2810,6 +2810,7 @@ index 234e791929..cc1730ad33 100644
 +#define FABLE_RETAIL_PALETTE_BUILD_PASS30
 +#define FABLE_RETAIL_CENVIRONMENTLOOKUPTEXTURE_LIFETIME
 +#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CAFILE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CRESOURCELIST
 +#define FABLE_RETAIL_CDEFINITIONMANAGER
@@ -2877,7 +2878,7 @@ index 234e791929..cc1730ad33 100644
 +#include "engine/CEnvironment.h"
 +#include "engine/CGameDefinitionManager.h"
 +#include "engine/CEnvironmentDef.h"
-+class CAFile { public: static CWideString __fastcall ConvertPathToFullPath(const CWideString& path); };   // 0x00999110
++#include "engine/CAFile.h"
 +
 +void CEnvironment::BuildThemes()
 +{
@@ -3192,3 +3193,7 @@ index 859ee1f5cc..6f7c1e88af 100644
 -
 -class CBaseClassNonCopyable {
 -protected:
+-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
+-};
+-
+-class CThing;
