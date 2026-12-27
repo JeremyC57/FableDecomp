@@ -19,8 +19,13 @@ public:
  CCoda3DSource();
 #endif
 #ifdef FABLE_RETAIL_CCODACONTEXT_CREATE3D
+#ifndef FABLE_RETAIL_CCODA3DSOURCE_IMPLICIT_CTOR
  // SDK empty derived constructor calls the complete source constructor and installs the derived table.
  CCoda3DSource() {}
+#else
+ // Retail opt-in (C_CODACTOR_1, rows 0x00C3D970 and 0x00C3DB80; default off): the class declares no default constructor, the compiler makes it.
+ // The type records of GameCODA 2.10 CODAApiDbg.lib mark it as compiler-generated (method attribute 0x103), CODAApi.lib emits it as a pick-any COMDAT.
+#endif
  virtual bool Create(unsigned int);
 #endif
 #if defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE) && !defined(FABLE_RETAIL_CCODACONTEXT_CREATE3D)

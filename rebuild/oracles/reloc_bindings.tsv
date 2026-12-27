@@ -3442,9 +3442,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?SetTarget@CInterpolatedFloat@@QAEXMM@Z	00c3a950	00c3a970
 ??0CShaderResourceBase_00c3b710@@QAE@ABU0@@Z	00c0dab0	00c3b670
 ??1CSlot_00c3cb30@@QAE@XZ	00c3caa0	01214f08
-??_7CVtable_012b5a84@@6B@	012b5a84	00c3cea0
-??0CIcicleData@@QAE@XZ	00c42d60	00c3d970
-??_7C3DAnimationUtil@@6B@	012b5ab0	00c3d970
 ?GetFallbackRenderScale@CCombatRenderer@@QAEJJ@Z	00c3f280	00c3f710
 ?SetRenderScale@CCombatRenderer@@QAE_NJ@Z	00c3f110	00c3f710
 ?g_flags_0143bc28@@3KA	0143bc28	00c40800

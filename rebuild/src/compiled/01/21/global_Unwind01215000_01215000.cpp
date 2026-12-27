@@ -2,7 +2,7 @@
 // __ehhandler thunk of an EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row
 // has no code of its own: it is produced by the parent's translation unit, included below.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x01215000, 21 bytes (11-byte cleanup + 10-byte frame handler). The cleanup frees the memory of the
-//   CCoda3DSource (CCodaObjectBase::operator delete 0x00C33100).
+//   CCoda3DSource (CCodaObjectBase::operator delete 0x00C33100). It runs when CCodaSource::CCodaSource (0x00C42D60) throws; the parent has the constructor of CCoda3DSource expanded (0x00C3DC7D, 0x00C3DC84).
 // Leaf: ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
 // Flags: /EHsc
 // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 21-byte `$L` block. Proof

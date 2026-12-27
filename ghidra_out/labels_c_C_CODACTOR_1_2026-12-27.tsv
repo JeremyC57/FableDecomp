@@ -1,0 +1,3 @@
+address	name	evidence
+00c3cea0	CCodaEnvironment::CCodaEnvironment	GameCODA SDK 2.10 CODAApi.lib, CodaContext.obj: the same name and the same 25 bytes, relocations masked; CCodaContext::Create 0x00C3DFD0 passes it on for its array of environments; no PDB name
+00c3d970	CCoda3DSource::CCoda3DSource	GameCODA SDK 2.10 CODAApi.lib, CodaContext.obj: the same name and the same 18 bytes, relocations masked; CCodaContext::Create 0x00C3DFD0 passes it on for its array of 3D sources; no PDB name

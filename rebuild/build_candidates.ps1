@@ -134402,9 +134402,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d970'
-        Module = 'CVtable_012b5ab0'
+        Module = 'CCoda3DSource'
         Source = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970.cpp'
         TestSource = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3d970_TEST PASS'
     }
     [pscustomobject]@{
@@ -168707,9 +168708,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3cea0'
-        Module = 'CVtable_012b5a84'
+        Module = 'CCodaEnvironment'
         Source = '00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp'
         TestSource = '00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3cea0_TEST PASS'
     }
     [pscustomobject]@{

@@ -23280,7 +23280,7 @@ address	symbol	status	leaf_given
 00c3cb30	??1CCodaContext@@UAE@XZ	RELOCATION_MATCH	??1CCodaContext@@UAE@XZ
 00c3cd00	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	RELOCATION_MATCH	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z
 00c3cde0	?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z	RELOCATION_MATCH	?CodaReleaseBuffer@@YAXPAVCSalBuffer@@@Z
-00c3cea0	??0CVtable_012b5a84@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b5a84@@QAE@XZ
+00c3cea0	??0CCodaEnvironment@@QAE@XZ	RELOCATION_MATCH	??0CCodaEnvironment@@QAE@XZ
 00c3cec0	??1CCodaEnvironment@@UAE@XZ	RELOCATION_MATCH	??1CCodaEnvironment@@UAE@XZ
 00c3cfa0	?Is3D@CCodaSource@@UBE_NXZ	MATCH	?Is3D@CCodaSource@@UBE_NXZ
 00c3cfb0	?IsCreated@CCodaSource@@UBE_NXZ	MATCH	?IsCreated@CCodaSource@@UBE_NXZ
@@ -23293,7 +23293,7 @@ address	symbol	status	leaf_given
 00c3d660	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z	RELOCATION_MATCH	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z
 00c3d6a0	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	RELOCATION_MATCH	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z
 00c3d710	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z	RELOCATION_MATCH	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z
-00c3d970	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
+00c3d970	??0CCoda3DSource@@QAE@XZ	RELOCATION_MATCH	??0CCoda3DSource@@QAE@XZ
 00c3d990	?Is3D@CCoda3DSource@@UBE_NXZ	MATCH	?Is3D@CCoda3DSource@@UBE_NXZ
 00c3da00	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z	RELOCATION_MATCH	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
 00c3dcd0	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	RELOCATION_MATCH	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ

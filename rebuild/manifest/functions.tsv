@@ -46278,7 +46278,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3cd00	CodaCreateBuffer	global	unknown	undefined	0		0	yes	accepted									
 00c3cde0	RecycleGlobalNode_00c3cde0	_global	unknown	undefined	0		0	yes	accepted									
 00c3ce50	CMorphAction_00c3dcd0	CMorphAction_00c3dcd0	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
-00c3cea0	CVtable_012b5a84	CVtable_012b5a84	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
+00c3cea0	CCodaEnvironment	CCodaEnvironment	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
 00c3cec0	~CScriptDefinitionManager	CScriptDefinitionManager	__thiscall	void	1	CScriptDefinitionManager *	1	yes	accepted									
 00c3cf30	TailJmp_Release_00c3cf30	_global	__thiscall	void	2	CEngineResourceManager *,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CEngineResourceManager_WorldFrameUpdate_00c3cf30.cpp
 00c3cf40	~CAIStateGroup_CreatureUseCoverBase	CAIStateGroup_CreatureUseCoverBase	__thiscall	void	1	CAIStateGroup_CreatureUseCoverBase *	1	yes	accepted									
@@ -46311,7 +46311,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3d7d0	CVtable_012b5870	CVtable_012b5870	__thiscall	undefined	1	SExpSpendUndo *	0	yes	accepted									
 00c3d8b0	`vector deleting destructor'	CCoda2DSource	unknown	undefined	0		0			discovered	gapscan							
 00c3d910	`vector deleting destructor'	CCoda3DSource	unknown	undefined	0		0			discovered	gapscan							
-00c3d970	CVtable_012b5ab0	CVtable_012b5ab0	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c3d970	CCoda3DSource	CCoda3DSource	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c3d990	Is3D	CCoda3DSource	unknown	undefined	0		0			discovered	gapscan							
 00c3d9a0	`vector deleting destructor'	CCodaListener	unknown	undefined	0		0			discovered	gapscan							
 00c3da00	AddChildPrimitiveWithSettings	CEnginePrimitive	unknown	undefined	0		0	yes	accepted									

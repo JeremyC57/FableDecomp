@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00c3cea0   RELOCATION_MATCH PASS   CCodaEnvironment
+01215000   RELOCATION_MATCH PASS   Unwind@01215000
+
+WINS: 2
+  00c3cea0 RELOCATION_MATCH CCodaEnvironment::??0CCodaEnvironment@@QAE@XZ
+  01215000 RELOCATION_MATCH _global::?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+addr       parity           behav  name
+00c3d970   RELOCATION_MATCH PASS   CCoda3DSource
+
+WINS: 1
+  00c3d970 RELOCATION_MATCH CCoda3DSource::??0CCoda3DSource@@QAE@XZ
+addr       parity           behav  name
+00c3db80   WARN RELOC_NAME: ?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z -> 00c3d610 labelled 'CAudioSystem::DiscardEvent'
+00c3db80   RELOCATION_MATCH PASS   Create3DSource
+
+WINS: 1
+  00c3db80 RELOCATION_MATCH CCodaContext::?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
