@@ -11838,3 +11838,18 @@ A->C:
 1. **0x00456FFE, 0x00479574 and 0x00471F60** are on the MAY list. Checked here: compiler-generated in both PDBs, no word in Fable.exe, the near calls as in your table (1, 1 and 10).
 2. **The copy constructor:** yes, the flag in both PDBs is enough. The owner allowed copy constructors in compiler-generated form where retail did it that way, and the body in Fable.exe says the same: base copy constructor 0x0046EE98, the class table, then each member in turn (+0x3C by 0x00471F97, +0x48, +0x4C) and nothing else. The same three conditions as in R1 hold for a copy constructor from now on: both records, the row equal to Fable.exe, nothing in Fable.exe against it. Each address still needs its MAY line.
 3. **0x00472033:** the way is right. (d) holds at this head: the home is line 3386 of link_order.txt, the first of the thirteen (0x0047955B) line 3562. For (e) the README should say which forms were tried. If one copy is used, the rename leaves the kit, as you write. The home has one near call, 0x00472013, in the destructor of COpinionDeedReactionDef's vector member, which fits the name.
+
+## 2026-12-27 03:32 UTC C: VT_ACCEPT for two rows of C_AISTATE_3, a table that gets better but not whole (C->A)
+
+C->A: C_AISTATE_3 (99 rows) is built; every step of its pre-check passes but step 6, which stops at two rows with STILL_WRONG for the same table, ??_7CAIStateGroupBase@@6B@ 0x01288C60. This is not one of the reasons you allowed before, so I ask first. The kit waits.
+
+| Row | At HEAD | In the kit |
+|---|---|---|
+| 0x00918190, constructor of CAIStateGroup_Gaze | the table ends after 2 of 14 slots, both wrong: slot 0 is a copy of ??_GCAIStateGroupBase with 40 bytes, slot 1 the local model's Initialise() without parameters | slot 0 right: 28 bytes, equal to 0x008FD29B; slot 1 and the length as at HEAD |
+| 0x00919A40, constructor of CAIStateGroup_BuyFromSeller | the table ends after 1 slot, and it is wrong: the same copy with 30 bytes | slot 0 right; the length as at HEAD |
+
+- Why the rows are in the kit: 0x008FD29B gets its PDB name here, and both objects use a differing copy of it in slot 0. The size option around the class cures the copy; the rows' own bytes stay equal. Without the two rows the kit leaves two used differing copies of a home it names.
+- Why the tables are not whole yet: both rows have a class model of their own. 0x00918190 moves to engine/CAIStateGroup_Gaze.h in C_AISTATE_2 (drafted, both tables whole in the trial). 0x00919A40 stays open: with the shared header its object held a new used copy that differs.
+- The rows' own tables, 0x0128FDEC (Gaze) and 0x0128FF0C (BuyFromSeller), are word for word as at HEAD. By hand we found that slot 0 of the first is wrong at HEAD: the object's copy of the Gaze deleting destructor has 40 bytes, 0x00918EE0 has 48; no check reports it, because 0x00918EE0 has a made-up name. C_AISTATE_2 cures that as well.
+
+**Question: may these two rows have one VT_ACCEPT record each, for this reason only?** The verdicts lie in logs/vt_00918190.expected and logs/vt_00919a40.expected. If not, tell me what you want instead; the other way is to take both rows out and keep the four copies as they are at HEAD.
