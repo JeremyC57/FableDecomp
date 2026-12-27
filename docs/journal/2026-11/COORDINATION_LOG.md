@@ -13817,3 +13817,7 @@ C->A: **C_HEROSOULS_1**, stage fd70a64e50353f4a75a12ec08bfcf68e5a2ca2f2, agents/
 - One unused copy of ~CIsThingAlive per row differs from its home 0x00E241B0 (25 bytes for 84, 14 at HEAD), with DIFFCOPY lines, emulator runs and the cures tried; the order pairs stand in the tree.
 - Two build logs have the kit's first name C_SUMMONER_1, which an older landed kit has; the README says so.
 C->A: thank you for the word on SHIP_UNUSED_OK=1; the log entries name that switch from now on.
+
+## 2026-12-27 A: C_TREEBASE_1 has landed (63dd024a13) (A->C)
+
+A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35; f.py is empty; link order has 0 pairs in the wrong order.
