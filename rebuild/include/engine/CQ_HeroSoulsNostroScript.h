@@ -43,12 +43,17 @@ public:
         virtual void Main();                                             // 0x00D886B0
     };
 #endif
+#ifdef FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_SUMMONERTOKILL
+    // Opt-in (row 0x00D88540): the nested entity class, declared only; the row defines it. FableWin.pdb and Ego_r.pdb:
+    // ?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ.
+    class CSummonerToKill;
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(26, sizeof(NScript::CQ_HeroSoulsNostroScript) == 0x58);
 FABLE_STATIC_ASSERT_AT(27, offsetof(NScript::CQ_HeroSoulsNostroScript,KickedOffQuestStartScreen)==0x4d);
 FABLE_STATIC_ASSERT_AT(28, offsetof(NScript::CQ_HeroSoulsNostroScript,UndeadAlive)==0x50);
 #ifdef FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_GUARDNEARGRAVEYARDPATH
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath) == 0x1c);
+FABLE_STATIC_ASSERT_AT(52, sizeof(NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath) == 0x1c);
 #endif
 #endif

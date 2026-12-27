@@ -1,0 +1,3 @@
+00d7dd80 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_HEROSOULS_1/pk/debtcmp)
+00d83dc0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_HEROSOULS_1/pk/debtcmp)
+00d88540 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_HEROSOULS_1/pk/debtcmp)
