@@ -6917,7 +6917,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0042d9e0	004e2de7	??_GCDefClassBase@@UAEPAXI@Z	same	False
 0042d9e0	004e32c2	??_GCDefClassBase@@UAEPAXI@Z	same	False
 00430370	00630350	??0CParentDefClassBase@@QAE@XZ	differs	True
-00430370	00f28f90	??0CParentDefClassBase@@QAE@XZ	differs	True
+00430370	00f2a250	??0CParentDefClassBase@@QAE@XZ	differs	True
 00430370	00f29c50	??0CParentDefClassBase@@QAE@XZ	differs	True
 0042db40	009bc8f0	??_GCXMVPlayerBuffers@@UAEPAXI@Z	same	False
 0042f9a0	0042fd6f	?ReleaseData@?$CCountedPointer@VCASoundBank@@@@QAEXXZ	same	True

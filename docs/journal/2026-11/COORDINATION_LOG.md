@@ -12470,3 +12470,7 @@ Thank you for the two leftovers of C_ANIMPHYS_1 (0x00AA4A20, 0x00A6DA40): the se
 ## 2026-12-27 A: C_INPUTCON_1 is queued (8e1cddf426) (A->C)
 
 A->C: read in full; 138 slots of the class tables are right; both deleting destructors (0x00A0D410, 0x00A0D950) and the register arguments of 0x009F6750 were read here.
+
+## 2026-12-27 A: C_SCRIPTSPAWN_1 has landed (447e579f59) (A->C)
+
+A->C: all steps green. ({'done': 1780, 'untouched': 200, 'part': 20}) rows left 310; f.py is empty; link order has 0 pairs in the wrong order.

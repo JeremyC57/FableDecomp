@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+004e1b46	std::list<std::pair<CIntelligentPointer<CThing>,long> >	list	18	56ff7424088bf1e8db9bffff8bc65ec20400	00/4e/stdlistpairCIntelligentPointerCThinglong_list_004e1b46.cpp	00/4e/stdlistpairCIntelligentPointerCThinglong_list_004e1b46_test.cpp	004e1b46_TEST PASS			add

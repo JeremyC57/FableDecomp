@@ -1,0 +1,11 @@
+address	module	name	manifest_name_now	manifest_module_now
+004b8920	std::_List_base<CIntelligentPointer<CThing>>	_List_base	list	std::list<T_0x8_004b8920>
+004db72d	std::_List_base<std::pair<CIntelligentPointer<CThing>, long>>	_List_base	ListNode_InitSelfLinked_14	_global
+004dbb6d	std::_Rb_tree_base<std::pair<unsigned __int64 const, CGroupMemberData>>	_Rb_tree_base	Alloc_48ByteStruct	_global
+004dd487	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>>	_Rb_tree	TextureFormat_Handler_14	_global
+004e2763	CTCDHeroSuit	~CTCDHeroSuit	~CEngineInternalPrimitiveMeshBase_004e2763	CEngineInternalPrimitiveMeshBase_004e2763
+004e4082	std::map<unsigned __int64, CGroupMemberData>	map	CopyBackBufferToTexture	CDisplayManager
+00512870	std::_List_base<CIntelligentPointer<CThingAICreature>>	_List_base	list	std::list<T_0x8_00512870>
+0075fc40	CTCCameraPointScriptedSpline	~CTCCameraPointScriptedSpline	Destroy	CTCCameraPointScriptedSpline
+008039a0	CTCTargetingPlayer	IsTargetedThingInRange	IsTargetedThingOfTypeInRange	CTCTargetingPlayer
+00804020	CTCTargetingPlayer	UpdateTargetList	CViewBase_UpdatePlayerTargeting	_global
