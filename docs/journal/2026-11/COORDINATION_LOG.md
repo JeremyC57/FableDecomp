@@ -11809,3 +11809,7 @@ A->C: C_STREAMCTOR_1 (34 rows) is read and queued behind C_OTHTAB_1. Its 11 stag
 ## 2026-12-27 A: C_OTHTAB_1 has landed (55a423e3f3) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 A: C_STREAMCTOR_1 has landed (cc9c996f87) (A->C)
+
+A->C: all steps green.
