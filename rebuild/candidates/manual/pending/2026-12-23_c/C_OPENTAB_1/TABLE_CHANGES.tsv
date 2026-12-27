@@ -1,0 +1,33 @@
+action	symbol	target	witness	note
+delete	??0CBaseClass@N_0099a2f0@@QAE@XZ	0099a2f0	005177e0	respell_batch C_OPENTAB_1: every binder of this spelling is respelt (005177e0)
+delete	??_7CUIInterface@@6B@	01246044	0052e360	respell_batch C_OPENTAB_1: every binder of this spelling is respelt (0052e360)
+delete	?CCombatSequenceGeneric_dtor@@YIXPAUCCombatSequenceGeneric@@@Z	006f1770	006f1750	respell_batch C_OPENTAB_1: every binder of this spelling is respelt (006f1750)
+delete	?FableDisplayGetSubsystem_004354c0@@YGPAUCDisplaySubsystem@@PAUCDisplayRenderTarget@@@Z	00436fb0	004354c0	respell_batch C_OPENTAB_1: every binder of this spelling is respelt (004354c0)
+delete	?Flush@CDisplaySubsystem@@QAEXXZ	006404b0	004354c0	respell_batch C_OPENTAB_1: every binder of this spelling is respelt (004354c0)
+delete	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	00442350	00442350	respell_batch C_OPENTAB_1: every binder of this spelling is respelt (00442350)
+delete	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	004413c0	00442350	respell_batch C_OPENTAB_1: every binder of this spelling is respelt (004413c0,00442350)
+add	?IsOpen@CMemoryFile@@UBE_NXZ	00405d30	00405d30	respell_batch C_OPENTAB_1: the PDB spelling, bound by 00405d30
+add	?InitAndCompile@CStartupDefinitionManager@@UAEXXZ	0043368b	0043368b	respell_batch C_OPENTAB_1: the PDB spelling, bound by 0043368b
+add	?UninitEngine@CDisplayEngine@@MAEXXZ	004354a0	004354a0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 004354a0
+add	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	004413c0	004413c0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 004413c0
+add	??_GCInputTypeBase@@UAEPAXI@Z	004455d0	004455d0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 004455d0
+add	??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z	00447ab0	00447ab0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 00447ab0
+add	??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z	0048d390	0048d390	respell_batch C_OPENTAB_1: the PDB spelling, bound by 0048d390
+add	??_GCIDrawWorldMap@@UAEPAXI@Z	004fa550	004fa550	respell_batch C_OPENTAB_1: the PDB spelling, bound by 004fa550
+add	??0CMemoryFile@@QAE@XZ	005177e0	005177e0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 005177e0
+add	??_GCUIInterface@NUISystem@@UAEPAXI@Z	0052e360	0052e360	respell_batch C_OPENTAB_1: the PDB spelling, bound by 0052e360
+add	?GlobalUpdate@CTCPhotojournalCapture@@UAEX_N@Z	0055d4d0	0055d4d0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 0055d4d0
+add	??1CTCPhotojournalCapture@@UAE@XZ	0055d590	0055d590	respell_batch C_OPENTAB_1: the PDB spelling, bound by 0055d590
+add	??_GCTCPhotojournalCapture@@UAEPAXI@Z	0055de40	0055de40	respell_batch C_OPENTAB_1: the PDB spelling, bound by 0055de40
+add	??1CTCRegionDisplay@@UAE@XZ	00639900	00639900	respell_batch C_OPENTAB_1: the PDB spelling, bound by 00639900
+add	??_GCTCRegionDisplay@@UAEPAXI@Z	0063a230	0063a230	respell_batch C_OPENTAB_1: the PDB spelling, bound by 0063a230
+add	??_GCInputProcessGameBase@@UAEPAXI@Z	00687df0	00687df0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 00687df0
+add	?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ	00690df0	00690df0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 00690df0
+add	?Clone@CCombatAction_GenericBreakOffDrain@@UBEPAVCCreatureActionBase@@XZ	00690e30	00690e30	respell_batch C_OPENTAB_1: the PDB spelling, bound by 00690e30
+add	??_GCAIGameCameraBase@@UAEPAXI@Z	006971a0	006971a0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 006971a0
+add	??_GCTCTrophy@@UAEPAXI@Z	006dfb40	006dfb40	respell_batch C_OPENTAB_1: the PDB spelling, bound by 006dfb40
+add	??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z	006e7c90	006e7c90	respell_batch C_OPENTAB_1: the PDB spelling, bound by 006e7c90
+add	??_GCCombatSequenceGeneric@@UAEPAXI@Z	006f1750	006f1750	respell_batch C_OPENTAB_1: the PDB spelling, bound by 006f1750
+add	??1CCombatSequenceGeneric@@UAE@XZ	006f1770	006f1750	respell_batch C_OPENTAB_1: the PDB spelling, bound by 006f1750
+add	??1CGameCameraBase@@UAE@XZ	006fd9f0	006fd9f0	respell_batch C_OPENTAB_1: the PDB spelling, bound by 006fd9f0
+add	??_GCGameCameraBase@@UAEPAXI@Z	006fe780	006fe780	respell_batch C_OPENTAB_1: the PDB spelling, bound by 006fe780
