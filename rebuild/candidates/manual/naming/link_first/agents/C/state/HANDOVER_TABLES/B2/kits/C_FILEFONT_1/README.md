@@ -1,6 +1,6 @@
 # C_FILEFONT_1: cached file, font and movie player classes with their whole class tables (5 tables)
 
-Account C kit (second builder machine): files and fonts from the list of wrong class tables. 13 rows, 1 changed header of `engine/`, no new header. Built with `respell_batch.py prep / build` at 70f2076585, gated at GATEDSHA.
+Account C kit (second builder machine): files and fonts from the list of wrong class tables. 13 rows, 1 changed header of `engine/`, no new header. Built with `respell_batch.py prep / build` at 70f2076585, gated at bc115f6703.
 
 **On top: what needs reading**
 
