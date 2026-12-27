@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a25970	CB2	self	self	hand_port	??1C3DAnimationInfo@@UAE@XZ	00a25970	
+00a25b20	CB2	self	self	hand_port	?Sizeof@CAnimationData@C3DAnimationInfo@@QBEKXZ	00a25b20	
+00a26290	CB2	self	self	hand_port	?UpdateSize@CAnimationData@C3DAnimationInfo@@QAEXXZ	00a26290	
+00a265b0	CB2	self	self	hand_port	?Sizeof@C3DAnimationInfo@@UBEKXZ	00a265b0	
+00a5c570	CB2	self	self	hand_port	??0CSimpleMemoryPool@@QAE@KK@Z	00a5c570	
+00a5c5c0	CB2	self	self	hand_port	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	00a5c5c0	
+00a5c5e0	CB2	self	self	hand_port	?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ	00a5c5e0	
+00a5c600	CB2	self	self	hand_port	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ	00a5c600	
+00a5c670	CB2	self	self	hand_port	??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z	00a5c670	
+00a5c6e0	CB2	self	self	hand_port	??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ	00a5c6e0	
+00a5c720	CB2	self	self	hand_port	?FreeAll@CSimpleMemoryPool@@QAEXXZ	00a5c720	
+00a5c790	CB2	self	self	hand_port	?Reset@CSimpleMemoryPool@@QAEXXZ	00a5c790	
+00a5c7e0	CB2	self	self	hand_port	?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z	00a5c7e0	
+00a5c850	CB2	self	self	hand_port	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ	00a5c850	
+00a5c890	CB2	self	self	hand_port	?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z	00a5c890	
+00a5c910	CB2	self	self	hand_port	?Allocate@CSimpleMemoryPool@@QAEPAXK@Z	00a5c910	
+00a5c9b0	CB2	self	self	hand_port	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z	00a5c9b0	
