@@ -1,4 +1,6 @@
 006e2550	??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z
+00ae89e0	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+00ae8a80	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QBEPBVCParticleEmitter@2@J_N@Z
 00af0380	??0CParticleEmitter@NParticleEngine@@QAE@XZ
 00af07a0	?SetIdentity@CRightHandedSet@@QAEXXZ
 00af10c0	??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z

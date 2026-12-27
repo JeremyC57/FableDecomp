@@ -112,3 +112,12 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 13:56: respell_batch.py proposal (agents/C/tools/residual_kit_rows) offered to A in the log.
 - Watcher log_seen550.
 - 14:02: C_SCRIPTPRED_1 now 13 rows (00d71b30 out: slot 0 of CScriptThing's table, waits for the cure of SLOT0.md section 6).
+- Watcher log_seen551. Backup 14:03.
+- 14:05: A queued all four kits (SCRIPTHANDLE_2, STATICS_2, CWADFILE_1, FILEFONT_1); respell_batch.py repair in (5a51dbb667): look at the RESIDUAL_OK text and moves of the first kit built with it. After they land: sync, lcheck x4, tcount, claims done, census refill (113+13 rows).
+- 14:10: C_TAVERN_1 = up to 10 rows (005ec0f0 007d7fd0 008ef390 + 005e9b20 005eb9e0 as one unit + 007d7ba0 008f1720 007d5ad0 007d7520 005eb080), claimed; after C_PGUIDEF_1 (both edit CPlayerGui.h). 005e9a60 (KillThing?) unsolved.
+- 14:20: C_GRAPHBANK_1 4b54709095 ACCEPTED (rd_GRAPHBANK_1); store with FORCE_NEWDIFF_READ=1 (6 lines: 00430022, 0043019f in 00a2cfa0 00a2cfe0 00a2d650, unused, proven). 00b2e340 catalog name goes into C_NAVSOUND_1 (B2).
+- 14:22: LANDED C_SCRIPTHANDLE_2 b2870fb6fc, C_STATICS_2 4cc46c5e73, compared (37 and 3 used differing copies, all as in the READMEs), claims done, census refilled. C_PSCTAB_1 to be rebuilt with 00ae89e0 (and 00ae8a80 if equal).
+- 14:16: C_NAVSOUND_1 list YES (10 rows + catalog 00b2e340), claims written, MAY 00aab810 asked of A. D1 takes C_SPAWNEDHDR_2.._4 anew: up to 115 rows per kit, 303 rows first.
+- Watcher log_seen552.
+- 14:23: C_HEROCOMBAT_1 gate PASS 5de3ea3b48 but NOT STORED: ship.sh line 39 (rule 3) wants 0 T3; one booked debt copy (0045368c in 006765a0, unused, uncurable). No override fits; ship.sh is A's: decision asked of A in the log. README/T3_ADD say link order line 14499 for 006765a0, right is 14486: correct when the kit is touched again.
+- 14:23: C_HEROEXP_1 1bc41f1046 READ here, good; waits for A's MAY line 00478132, then HOME_CHANGE.tsv into the kit (lanes/CB1/k/C_HEROEXP_1/kitfiles), pre-check, gate. CB1 has ended its turn (resume by SendMessage).

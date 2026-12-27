@@ -908,3 +908,8 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 13:46 main: YES for HERO gate (sha 5de3ea3b48); gate STARTED. Before each build from now on: CB2's oldpre.py check (dropped deletes)
 13:47 CTC LANDED (b4aab4d6d4). New check t/olddel.py KIT (after each build: stale table lines that nothing deletes): HERO 23 stale = 23 deletes, open 0; CTC open 0
 13:55 HEROEXP first build: 71 of 72, 0x00789D90 left out (anonymous-namespace name; KIT.tsv had the hash of self_symbols.tsv, the census has another). Cure: KIT.tsv hash as in the census + model.tsv (documented --model case). Built AGAIN. olddel: 2 stale, 2 deletes, open 0
+14:06 HEROEXP built, 72 rows, LEFT 0, sha 1bc41f1046; chain runs. HERO gate in step 4b (29264 includers)
+14:16 HERO FULL GATE PASSED, sha to main
+14:18 HEROEXP READY, 72 rows; open: MAY line for 0x00478132 (HOME_CHANGE.tsv lies in k/C_HEROEXP_1/kitfiles, not in the kit yet)
+14:19 HEROEXP sha 1bc41f1046 + README + MAY ask (0x00478132) sent to main; waits
+14:19 MISTAKE: ran git fetch --dry-run in W (fetching is main's); no ref changed; told main. Census: 22 rows of d9cc484aa8 filled
