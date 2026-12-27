@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
+index 9e27a1f..d38d7d1 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
+@@ -72,7 +72,6 @@ void CTCTavernGameSpotTheAddition::EnterGame()
+     }
+     CDefPointer<const CTavernGameSpotTheAdditionDef> def;
+     ParentThing->PeekBaseDef().GetSubDef(&def);
+-    CurrentTime = 0;
+     Pointer = CreateGamePiece(def->PointerModel);
+     PositionMesh(Pointer, GamePositionPos, GamePositionRHSet, C3DVector(0.0f, 0.0f, def->PointerHeightOffset), 0.0f, 0.0f);
+ }
+\ No newline at end of file

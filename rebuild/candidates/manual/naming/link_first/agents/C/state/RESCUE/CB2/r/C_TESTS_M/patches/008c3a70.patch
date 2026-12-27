@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp
+index 80097fb..5af823b 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp
+@@ -29,5 +29,5 @@
+ 
+ bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToEvadeAllHits() const
+ {
+-    return true;
++    return false;
+ }

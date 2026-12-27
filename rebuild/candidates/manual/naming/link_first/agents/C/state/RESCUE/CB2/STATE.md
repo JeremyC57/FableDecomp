@@ -786,3 +786,19 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - C_SUBCOMP_1 stored e37d69d18e, announced to A
 - FOUND 00e02950: equal in natural form (no HAUNTED switch, no NOVTABLE, no inline_depth; in r/C_ALIVE_T/e, var.py form 6): ~CScriptThing only declared. Copies being checked. Then 00f051d0
 - 00f051d0 RESTS (four natural forms 1272/1384/1416/1480 of 1224, extra_note.txt). Next kit C_TESTS_2 = 00e02950 (r/C_ALIVE_T form 6) + the nine tests that hold a copy of the text
+- C_TESTS_2 (10 rows): rows EQUAL, nine linking tests written (b/, gen.py), all fail on planted error (r/C_TESTS_M). To do: comments of 00e02950, HAND0, chain, README; C_SHAPES_1 build past tracker (PRECHECK_PASS), on steps 6..7
+- C_TESTS_2: chain clean (10 rows, tests 10/10, copies 43 equal 1 as HEAD). C_SHAPES_1: PRE6 STOP 19:06:37 at step 6, one row, being read
+- C_SHAPES_1 stop: 006e11f0 table of the local class gone; VT_GONE line (emitter 006e2640, 0125ffdc, trial GONE_OK) sent to main, NOT yet in extra/; after yes: write extra/C_SHAPES_1/VT_GONE.tsv, README line, rebuild. vt6.sh now prints STOP for such rows
+- C_TESTS_2 build queued 19:08:28
+- main YES to VT_GONE 006e11f0 (written, README TOP too) and to C_TESTS_2 (10 rows). ORDER: C_SHAPES_1 build first, then C_TESTS_2.
+- 00f051d0 RESTS, own function 1224 bytes in Fable.exe: A HAUNTED switch 1272; B = A without the declared ~ScriptedThingBase 1384; C (= G, INLINE_DTOR switch) copy constructor visible too 1416; D (= H) both 1480
+- C_TESTS_2 build had started 19:10 before main's order; finishes first, C_SHAPES_1 is next in the queue
+- C_TESTS_2 PRE6 OK 19:16:22; shaseq + README next
+- C_TESTS_2 sha cb73a8ce3c sent to main; C_SHAPES_1 build running (go.sh since 19:16)
+- C_TESTS_2 ACCEPTED cb73a8ce3c, gate next; README: both lengths of ~CIsThingAlive + link order
+- C_TESTS_2 gate started 19:19:33
+- next kit draft r/C_PGUI_T (CPlayerGui rows 00437500 004387f0 00438aa0 0043a080 0043a380 0043cb60; not yet proposed to main): 00437500 + 004387f0 EQUAL in the shared class with PDB names; CDrawQuestInfo data GuiMode.. public by both PDBs
+- C_TESTS_2 GATE PASSED
+- C_TESTS_2 stored by main (9fdc1b8987). Finished.
+- C_PGUI_1 (new name of the CPlayerGui kit): main YES as a draft (claims 00437500 0043cb60 00438020 004381b0 + CPlayerGui.h + NPlayerGui_CScreenMessage.h; 0064560d stays A's unless it needs no edit). Header text to main BEFORE the build; mutable = conclusion, said in the comment; header check over all readers; no new inline_depth; used copies = homes.
+- C_PGUI_T: 00438aa0 0043a380 EQUAL too (engine/CDisplayManager.h needs CDISPLAYMANAGER/CPIXELFORMAT/CSURFACE switches; windows.h+d3d9.h there hangs cl)

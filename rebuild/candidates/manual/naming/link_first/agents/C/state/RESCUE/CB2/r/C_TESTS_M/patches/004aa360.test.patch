@@ -1,0 +1,140 @@
+diff --git a/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp b/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp
+index 9dbf140..ab7fdb9 100644
+--- a/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp
++++ b/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp
+@@ -1,86 +1,59 @@
+-#include "fable_compiler.h"
++// Behaviour test for 0x004AA360, CPersistTraits<double>::TransferBinaryIn: the stream holds a 4-byte integer, the caller gets it as a double. It links the row's object.
++// Checked: the value, the chunk pointer, the position and the bytes left; the call for the overflow when the chunk has less than 4 bytes; nothing is read when the position leaves 0 to 0x7FFFFFFF.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __stdcall
+-#define __fastcall
+-#define __forceinline inline
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-typedef int LONG32;   // the retail 4-byte long (the g++ host is LP64)
+-#define TEST_ADDR "004aa360"
+-// Copy of the candidate's inline CMemoryDataInputStream::Read model (member access only).
+-class CMemoryDataInputStream { public:
+-    void* m_pVtable;
+-    unsigned long position;
+-    long sourceLength;
+-    const unsigned char* chunkBase;
+-    long chunkPosition;
+-    long chunkLength;
+-    int overflowCalls;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size)
+-    {
+-        ++overflowCalls;
+-        for (long i = 0; i < size; ++i) buffer[i] = (unsigned char)(0xA0 + i);
+-        position += size;
+-    }
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(unsigned long)(position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (chunkLength >= size) {
+-            memcpy(buffer, chunkBase, size);
+-            chunkBase += size;
+-            chunkLength -= size;
+-            position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-};
+-static void InitStream(CMemoryDataInputStream& s, const unsigned char* data, long available, unsigned long pos)
++
++#pragma comment(linker, "/alternatename:@TransferBinaryIn@16=?TransferBinaryIn@?$CPersistTraits@N@@QAEXAAVCMemoryDataInputStream@@AAN@Z")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@Overflow@16")
++
++extern "C" void __fastcall TransferBinaryIn(void* traits, int, void* stream, double* value);
++
++// +0x04 position, +0x0C chunk pointer, +0x14 bytes left in the chunk
++static unsigned long g_stream[8];
++static unsigned char g_data[8];
++static int g_overflows, g_bad;
++
++extern "C" void __fastcall Overflow(void* stream, int, unsigned char* buffer, long size)
+ {
+-    s.m_pVtable = 0; s.position = pos; s.sourceLength = 0; s.chunkBase = data; s.chunkPosition = 0;
+-    s.chunkLength = available; s.overflowCalls = 0;
++    ++g_overflows;
++    if (stream != g_stream || size != 4) { g_bad = 1; return; }
++    long value = -7;
++    std::memcpy(buffer, &value, 4);
+ }
+-#define CHECK(c) do { if (!(c)) { std::printf("%s_TEST FAIL (line %d)\n", TEST_ADDR, __LINE__); return 1; } } while (0)
+ 
+-template <class T> struct CPersistTraits {
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& out);
+-};
+-template <> void CPersistTraits<double>::TransferBinaryIn(CMemoryDataInputStream& stream, double& out)
++static void Set(long value, unsigned long position, long left)
+ {
+-    LONG32 value;
+-    stream.Read(&value, sizeof(value));
+-    out = (double)value;
++    for (int i = 0; i < 8; ++i) g_stream[i] = 0xABABABAB;
++    std::memcpy(g_data, &value, 4);
++    g_stream[1] = position; g_stream[3] = (unsigned long)g_data; g_stream[5] = left;
+ }
++
++static bool Others()
++{
++    return g_stream[0] == 0xABABABAB && g_stream[2] == 0xABABABAB && g_stream[4] == 0xABABABAB && g_stream[6] == 0xABABABAB && g_stream[7] == 0xABABABAB;
++}
++
+ int main()
+ {
+-    CPersistTraits<double> traits;
+-    unsigned char data[16];
+-    for (int i = 0; i < 16; ++i) data[i] = 0;
+-    LONG32 src = (LONG32)-123456;
+-    memcpy(data, &src, sizeof(src));
+-    CMemoryDataInputStream s;
+-    // fast path: enough bytes in the chunk
+-    InitStream(s, data, 16, 100);
+-    double out = 0;
+-    traits.TransferBinaryIn(s, out);
+-    CHECK(out == -123456.0);
+-    CHECK(s.position == 100 + sizeof(LONG32) && s.chunkLength == (long)(16 - sizeof(LONG32)) && s.chunkBase == data + sizeof(LONG32) && s.overflowCalls == 0);
+-    // overflow path: chunk too short, the overflow reader fills 0xA0, 0xA1, ...
+-    InitStream(s, data, 2, 100);
+-    traits.TransferBinaryIn(s, out);
+-    CHECK(s.overflowCalls == 1 && s.chunkBase == data && s.chunkLength == 2);
+-    CHECK(out == (double)(LONG32)0xA3A2A1A0);
+-    // range failure: position + size beyond 0x7FFFFFFF reads nothing
+-    InitStream(s, data, 16, 0x7ffffffeUL);
+-    traits.TransferBinaryIn(s, out);
+-    CHECK(s.position == 0x7ffffffeUL && s.chunkBase == data && s.overflowCalls == 0);
++    static const long values[] = { 0, 1, -1, 123456789, 0x7fffffff, (long)0x80000000 };
++    double value;
++    for (int i = 0; i < 6; ++i) {
++        Set(values[i], 100, 8); value = 0.5;
++        TransferBinaryIn(0, 0, g_stream, &value);
++        if (value != (double)values[i] || g_stream[1] != 104 || g_stream[3] != (unsigned long)(g_data + 4) || g_stream[5] != 4 || !Others()) { std::printf("004aa360_TEST FAIL value %d\n", i); return 1; }
++    }
++    // exactly 4 bytes left: still from the chunk
++    Set(42, 0, 4); TransferBinaryIn(0, 0, g_stream, &value);
++    if (value != 42.0 || g_stream[5] != 0 || g_overflows != 0) { std::printf("004aa360_TEST FAIL last bytes\n"); return 1; }
++    // 3 bytes left: the overflow function reads
++    Set(42, 0, 3); TransferBinaryIn(0, 0, g_stream, &value);
++    if (value != -7.0 || g_overflows != 1 || g_bad || g_stream[1] != 0 || g_stream[3] != (unsigned long)g_data || g_stream[5] != 3) { std::printf("004aa360_TEST FAIL overflow\n"); return 1; }
++    // the last allowed position, and the first one behind it, where the stream stays as it is
++    Set(42, 0x7ffffffb, 8); TransferBinaryIn(0, 0, g_stream, &value);
++    if (value != 42.0 || g_stream[1] != 0x7fffffff || g_stream[5] != 4) { std::printf("004aa360_TEST FAIL last position\n"); return 1; }
++    Set(42, 0x7ffffffc, 8); TransferBinaryIn(0, 0, g_stream, &value);
++    if (g_stream[1] != 0x7ffffffc || g_stream[3] != (unsigned long)g_data || g_stream[5] != 8 || g_overflows != 1 || !Others()) { std::printf("004aa360_TEST FAIL position outside\n"); return 1; }
+     std::printf("004aa360_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp b/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp
+index df0760c..d5727a2 100644
+--- a/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp
++++ b/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp
+@@ -19,7 +19,7 @@
+ 
+ template <> void CPersistTraits<double>::TransferBinaryIn(CMemoryDataInputStream& stream, double& value)
+ {
+-    long number;
++    unsigned long number;
+     stream.Read(&number, sizeof(number));
+     value = number;
+ }
