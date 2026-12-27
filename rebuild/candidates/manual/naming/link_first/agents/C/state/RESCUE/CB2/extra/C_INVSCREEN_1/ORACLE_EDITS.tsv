@@ -1,0 +1,7 @@
+address	field	old	new
+0121ae20	name	_static_init::g_CStatic_01229030_01229030	CTCInventoryItem::`dynamic initializer for 'MostRecentThingDef''
+0121ae30	name	_static_init::g_CStatic_01229060_01229060	CTCInventoryItem::`dynamic initializer for 'MostRecentInventoryItemDef''
+005b2706	name	std::map<T_005b2706>::map	std::map<NUISystem::CComponent *, std::pair<long, long>, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, std::pair<long, long>, std::less<NUISystem::CComponent *>>
+005b2724	name	std::map<T_005b2724>::map	std::map<NUISystem::CComponent *, NUISystem::CList *, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, NUISystem::CList *, std::less<NUISystem::CComponent *>>
+005b2747	name	std::map<T_005b2747>::map	std::map<NUISystem::CComponent *, NUISystem::CComponent *, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, NUISystem::CComponent *, std::less<NUISystem::CComponent *>>
+005b2e6c	name	std::map<T_005b2e6c>::map	std::map<NUISystem::CComponent *, std::pair<CWideString, long>, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, std::pair<CWideString, long>, std::less<NUISystem::CComponent *>>

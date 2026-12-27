@@ -1063,6 +1063,70 @@ index 31cd2e4036..b135748fa0 100644
  #define FABLE_RETAIL_ITEM_ADAPTERS
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012111c0_012111c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012111c0_012111c0.cpp
+index 6f4a300cc8..3ed8dd6829 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012111c0_012111c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012111c0_012111c0.cpp
+@@ -1,7 +1,7 @@
+-// EH unwind funclet @ 0x012111C0 of _unattributed::unattributed_Call00c0f6e0_00c0f6e0 (parent @ 0x00C0F6E0): VC7.1 emits the
++// EH unwind funclet @ 0x012111C0 of PKCTRList<CDriver>::ForEach (parent @ 0x00C0F6E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRItemAdapter<CDriver> at ebp-0x14 (0x00C0F730).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012111C0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211200_01211200.cpp b/rebuild/src/compiled/01/21/global_Unwind01211200_01211200.cpp
+index 205be82aa9..fd3c892f3a 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01211200_01211200.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211200_01211200.cpp
+@@ -1,7 +1,7 @@
+-// EH unwind funclet @ 0x01211200 of _unattributed::unattributed_Call00c0f8e0_00c0f8e0 (parent @ 0x00C0F8E0): VC7.1 emits the
++// EH unwind funclet @ 0x01211200 of PKCTRList<CDeferredTrigger>::ForEach (parent @ 0x00C0F8E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRItemAdapter<CDeferredTrigger> at ebp-0x14 (0x00C0F930).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211200, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211240_01211240.cpp b/rebuild/src/compiled/01/21/global_Unwind01211240_01211240.cpp
+index e0515eefaa..3f903afbe9 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01211240_01211240.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211240_01211240.cpp
+@@ -1,7 +1,7 @@
+-// EH unwind funclet @ 0x01211240 of _unattributed::unattributed_Call00c0fae0_00c0fae0 (parent @ 0x00C0FAE0): VC7.1 emits the
++// EH unwind funclet @ 0x01211240 of PKCTRList<CDriverGroup>::ForEach (parent @ 0x00C0FAE0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRItemAdapter<CDriverGroup> at ebp-0x14 (0x00C0FB30).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211240, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012117a5_012117a5.cpp b/rebuild/src/compiled/01/21/global_Unwind012117a5_012117a5.cpp
+index 9491395c3b..0d8666d8e2 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012117a5_012117a5.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012117a5_012117a5.cpp
+@@ -7,4 +7,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012117A5, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Leaf: ?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
+ #include "../src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012117ad_012117ad.cpp b/rebuild/src/compiled/01/21/global_Unwind012117ad_012117ad.cpp
+index 2387f3bed5..a15b5c8b93 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012117ad_012117ad.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012117ad_012117ad.cpp
+@@ -7,4 +7,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012117AD, oracle length 21 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Leaf: ?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
+ #include "../src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01212148_01212148.cpp b/rebuild/src/compiled/01/21/global_Unwind01212148_01212148.cpp
 index 21d036e51b..dc4b93986d 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01212148_01212148.cpp
@@ -1076,6 +1140,63 @@ index 21d036e51b..dc4b93986d 100644
  // Flags: /O2 /Oy /W3 /EHsc
  #include "../src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp"
 \ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
+index bb7e35348a..b7b26d13a0 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
+@@ -5,5 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213BF0, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp b/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp
+index db3f877345..4dc1657a99 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp
+@@ -1,9 +1,10 @@
+ // EH unwind funclet @ 0x01213C05 of CBankProcessor::~CBankProcessor (parent @ 0x00C2E140): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the driver map at +0x0C (0x00C3AC40).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213C05, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBankProcessor@@QAE@XZ
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213f90_01213f90.cpp b/rebuild/src/compiled/01/21/global_Unwind01213f90_01213f90.cpp
+index d5b3af8453..316af6334b 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01213f90_01213f90.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213f90_01213f90.cpp
+@@ -1,7 +1,7 @@
+-// EH unwind funclet @ 0x01213F90 of CGameScriptInterface::CGameScriptInterface_EntitySetAsOpinionSource_00c308a0 (parent @ 0x00C308A0): VC7.1 emits the
++// EH unwind funclet @ 0x01213F90 of CLoadLog::SetSourceName (parent @ 0x00C308A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CLoadMessageVisitor at ebp-0x10 (0x00C30A40).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213F90, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213fd0_01213fd0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213fd0_01213fd0.cpp
+index 12c93338ff..372263c267 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01213fd0_01213fd0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213fd0_01213fd0.cpp
+@@ -1,7 +1,7 @@
+-// EH unwind funclet @ 0x01213FD0 of _unattributed::unattributed_Call00c30be0_00c30be0 (parent @ 0x00C30BE0): VC7.1 emits the
++// EH unwind funclet @ 0x01213FD0 of PKCTRList<CLoadMessage>::ForEach (parent @ 0x00C30BE0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRItemAdapter<CLoadMessage> at ebp-0x14 (0x00C30C30).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213FD0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
 diff --git a/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp b/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp
 index 8f23e6d478..1a23f279e0 100644
 --- a/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp

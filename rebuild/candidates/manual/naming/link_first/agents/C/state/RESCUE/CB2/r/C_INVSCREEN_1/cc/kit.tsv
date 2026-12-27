@@ -13,6 +13,9 @@
 005b2747	??0?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@XZ
 005b2e6c	??0?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@XZ
 005b320f	??_GCTCInventoryTrade@@UAEPAXI@Z
+005bc754	?OnKill@CCategory@NInventory@@QAEXXZ
+005bc9c8	?OnKill@CTCInventoryBase@NInventory@@UAEXXZ
+005bd597	?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ
 005be119	?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ
 005bec92	?AddItem@CItem@NInventory@@QAEXJJJ@Z
 005bff07	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z

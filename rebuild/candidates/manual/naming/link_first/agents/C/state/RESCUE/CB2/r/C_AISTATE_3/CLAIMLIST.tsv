@@ -26,3 +26,4 @@ CAIStateGroup_SitForMeal	008fff74	compiler-generated	compiler-generated	009024f0
 CAIStateGroup_PrepareMeal	008fffbe	compiler-generated	compiler-generated	00902506	jumps to the constructor	008fffe2	0128bd7c	engine/CAIStateGroup_PrepareMeal.h	FREE FREE ? FREE
 CAIStateGroup_WanderAroundShops	009000bc	compiler-generated	compiler-generated	00902556	jumps to the constructor	009000f2	0128be4c	engine/CAIStateGroup_WanderAroundShops.h	FREE FREE ? FREE
 CAIStateGroup_GoToPub	00900173	compiler-generated	compiler-generated	00902582	jumps to the constructor	009001d6	0128bec4	engine/CAIStateGroup_GoToPub.h	FREE FREE ? FREE
+CAIStateGroup_WorkInWarehouse	008ffd3a	compiler-generated	compiler-generated	009024ae	jumps to the constructor	008ffd5e	0128bc80	engine/CAIStateGroup_WorkInWarehouse.h	FREE FREE FREE FREE

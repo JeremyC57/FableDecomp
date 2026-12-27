@@ -45,6 +45,8 @@
 008ffbc8	??_GCAIStateGroup_KidWatchHopscotch@@UAEPAXI@Z
 008ffc78	??0CAIStateGroup_KidReactToBlockage@@QAE@XZ
 008ffc9c	??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z
+008ffd3a	??0CAIStateGroup_WorkInWarehouse@@QAE@XZ
+008ffd5e	??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z
 008ffd84	??0CAIStateGroup_WorkSawingWood@@QAE@XZ
 008ffda8	??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z
 008ffdce	??0CAIStateGroup_WorkHammerAnvil@@QAE@XZ
@@ -79,6 +81,7 @@
 0090240e	?Alloc@CAIStateGroup_VillageTaskHorn@@SIPAVCAIStateGroupBase@@XZ
 00902424	?Alloc@CAIStateGroup_KidWatchHopscotch@@SIPAVCAIStateGroupBase@@XZ
 00902450	?Alloc@CAIStateGroup_KidReactToBlockage@@SIPAVCAIStateGroupBase@@XZ
+009024ae	?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ
 009024c4	?Alloc@CAIStateGroup_WorkSawingWood@@SIPAVCAIStateGroupBase@@XZ
 009024da	?Alloc@CAIStateGroup_WorkHammerAnvil@@SIPAVCAIStateGroupBase@@XZ
 009024f0	?Alloc@CAIStateGroup_SitForMeal@@SIPAVCAIStateGroupBase@@XZ

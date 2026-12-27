@@ -9,7 +9,6 @@
 0090348f	?CAIStateGroup_WhisperPotionCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z	0090348f
 00902f2d	?CAIStateGroup_SummonerCharge_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z	00902f2d
 00902ed3	?CAIStateGroup_SummonerLightningAttack_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z	00902ed3
-008ffd5e	?CAIStateGroup_WorkInWarehouse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z	008ffd5e
 00901734	?CAIStateGroup_TavernServer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_TavernServer@@UAEPAXI@Z	00901734
 009017d6	?CAIStateGroup_TavernKeeper_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_TavernKeeper@@UAEPAXI@Z	009017d6
 008feead	?CAIStateGroup_MinionMotherProtectFamily_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionMotherProtectFamily@@UAEPAXI@Z	008feead

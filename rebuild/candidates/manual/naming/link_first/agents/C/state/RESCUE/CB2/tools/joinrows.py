@@ -2,7 +2,7 @@
 HEAD = wt_cb2_h. Waiting kits = the list below; a kit that has landed is taken out by hand."""
 import subprocess,re,os,sys
 S='/tmp/claude-0/s/912842151751/scratchpad/'; W=S+'wt_cb2_h'; g=lambda *a: subprocess.run(['git','-C',W,*a],capture_output=True).stdout.decode('latin-1')
-WAIT=[k for k in 'C_AISTATE_1 C_AISTATE_2 C_AISTATE_3 C_AISTATE_5 C_SIMPLEPOOL_1 C_INVSCREEN_1 C_OPINIONVEC_1 C_PSCTAB_1'.split()]
+WAIT=[k for k in 'C_AISTATE_2 C_AISTATE_3 C_AISTATE_5 C_SIMPLEPOOL_1 C_INVSCREEN_1 C_OPINIONVEC_1 C_PSCTAB_1'.split()]
 F={f[-12:-4]:f for f in g('ls-files','rebuild/src/compiled').split('\n') if f.endswith('.cpp')}; inc={}
 for l in g('grep','-n','#include "../src/compiled/','HEAD','--','rebuild/src/compiled').split('\n'):
     m=re.match(r'HEAD:\S*_([0-9a-f]{8})\.cpp:\d+:.*?([0-9a-f]{8})\.cpp"',l)

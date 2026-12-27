@@ -16,6 +16,7 @@
 008ffa60	?CAIStateGroup_VillageTaskPatrol_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VillageTaskPatrol@@UAEPAXI@Z	008ffa60
 008ffaaa	?CAIStateGroup_VillageTaskSecuritySweep_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z	008ffaaa
 008ffb3e	?CAIStateGroup_VillageTaskHorn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z	008ffb3e
+008ffd5e	?CAIStateGroup_WorkInWarehouse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z	008ffd5e
 008ffda8	?CAIStateGroup_WorkSawingWood_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z	008ffda8
 008ffdf2	?CAIStateGroup_WorkHammerAnvil_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z	008ffdf2
 008fff98	?CAIStateGroup_SitForMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z	008fff98

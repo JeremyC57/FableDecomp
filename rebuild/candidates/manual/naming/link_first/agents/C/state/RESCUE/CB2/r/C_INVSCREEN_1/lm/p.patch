@@ -596,6 +596,242 @@ index e7a493f..f1a46ab 100644
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x005B320F, 28 bytes, thiscall `ret 4` (built for size). Name: FableWin.pdb 0x02304AD6 (??_G),
 +// Ego_r.pdb 0x0061F257 (??_E); a class without an array delete gets the scalar form.
 +#include "../src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp b/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp
+index db8bda1..23fc26c 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp
+@@ -1,41 +1,7 @@
+-// CCategory::OnKill() -- per-item kill notification over the category's item stacks; the per-item hook is inline and empty in the shipped build, so only the counting loop remains
+-// Leaf: ?OnKill@CCategory@@QAEXXZ
+-#pragma optimize("s", on)
++// NInventory::CCategory::OnKill() -- per-item kill notification over the category's item stacks; the per-item hook is inline and empty in the shipped build, so only the counting loop remains
++// Leaf: ?OnKill@CCategory@NInventory@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC754, length 39 bytes.
+-// Callers: CTCInventoryBase::OnKill @ 0x005BC9C8 (once per category).
+-// Label: the manifest's "CTCInventoryBase::SetQuestPersistentFlagForItems" is propagated; the body works on a
+-//        CCategory (item vector at +0x08, 0x14-byte elements) and takes no argument (`ret`).
+-// Pragma: optimize("s", on) -- size TU (`push 14h ; pop edi` divisor).
+-// Shape: VC7.1 keeps an empty loop: the entry test computes size(), the loop-invariant size() is hoisted into
+-//        the preheader (computed a second time, with `ecx` reused for the divisor) and the body is `inc ; cmp ; jb`.
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte vector<CItem>; the
+-// shipped vector is {first, last, end} (12 bytes) -- the landed CCategory sources (0x005BC7A6, 0x005BC8AC, ...)
+-// use the same local view. CItem is 0x14 bytes in the shipped build.
+-
+-struct CItem {
+-    unsigned char _body[0x14];
+-    void OnKill() { }                             // inline, empty in the shipped build
+-};
+-
+-// Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
+-// converted to the unsigned size_type; elements are reached through `first`.
+-struct CItemVector {
+-    CItem* first;                                 // +0x00
+-    CItem* last;                                  // +0x04
+-    CItem* end_of_storage;                        // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CItem& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory {
+-    unsigned char PAssociatedThing[0x8];          // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;                // +0x08
+-    unsigned char _rest_0x14[0x2C - 0x14];        // PDef, PInventory, indices, flags
+-    void OnKill();
+-};
+-
+-void CCategory::OnKill()
+-{
+-    for (unsigned long i = 0; i < ItemsInCategory.size(); ++i)
+-        ItemsInCategory[i].OnKill();
+-}
+\ No newline at end of file
++// Name: Ego_r.pdb and FableWin.pdb (public).
++// Callers: NInventory::CTCInventoryBase::OnKill @ 0x005BC9C8 (once per category).
++// Unit (account C, 2026-12-27): thin row of 0x005BC9C8, whose file defines this function: that caller shows that both stood in one source file.
++#include "../src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
+index aa3b401..ee6fdba 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
+@@ -1,43 +1,27 @@
+-// CTCInventoryBase::OnKill() -- marks the inventory as dying and passes the kill on to every category (virtual, NInventory::CTCInventoryBase vtable 0x01253DBC slot 14)
+-// Leaf: ?OnKill@CTCInventoryBase_Retail@@QAEXXZ
++// NInventory::CTCInventoryBase::OnKill() -- marks the inventory as dying and passes the kill on to every category (virtual, slot 14 of the vtable 0x01253DBC)
++// Leaf: ?OnKill@CTCInventoryBase@NInventory@@UAEXXZ
+ #pragma optimize("s", on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC9C8, length 61 bytes.
+-// Callees: CCategory::OnKill() @ 0x005BC754 (same TU; its real body is reproduced below and grades MATCH from this
+-//          file as well).
+-// Label: the manifest's "CTCInventoryBase::SetQuestPersistentFlagForItems" is propagated; vtable slot 14 is OnKill
+-//        across the CTCBase family (CTCGraphicAppearance, CTCVillage, CTCCarrying, ... rtti-vtables.tsv), and the
+-//        byte store is Dying (Ego_r.pdb +0x90, retail +0x88 after two 12-byte vectors).
++// Callees: NInventory::CCategory::OnKill() @ 0x005BC754, written in this file as well (its row includes this file).
++// Name: Ego_r.pdb and FableWin.pdb (public virtual); the byte store is Dying (+0x88).
+ // Pragma: optimize("s", on) -- size TU (`push 2Ch ; pop esi` divisor).
+ // Shape: the category count is computed ONCE and `this` is dropped (ecx reused for the element): VC7.1 knows the
+ //        callee, defined EARLIER IN THE SAME TU, writes no memory, so Categories cannot change across the calls.
+ //        With CCategory::OnKill only declared the loop re-reads Categories each iteration and keeps `this`.
+-// Layout: CTCInventoryBase has no engine header; Ego_r.pdb with the shipped 12-byte vectors gives Components
+-//         +0x0C, Categories +0x20 (vector<CCategory>, 0x2C-byte elements), Dying +0x88.
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte vector<CItem>; the
+-// shipped vector is {first, last, end} (12 bytes) -- the landed CCategory sources (0x005BC7A6, 0x005BC8AC, ...)
+-// use the same local view. CItem is 0x14 bytes in the shipped build.
++// Shape of CCategory::OnKill: VC7.1 keeps an empty loop: the entry test computes size(), the loop-invariant size() is hoisted into
++//        the preheader (computed a second time, with `ecx` reused for the divisor) and the body is `inc ; cmp ; jb`.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_NINVENTORY_CITEM_ONKILL
++#define FABLE_RETAIL_CCATEGORY_ONKILL
++#include "engine/NInventory_CTCInventoryBase.h"
+ 
+-struct CItem {
+-    unsigned char _body[0x14];
+-    void OnKill() { }                             // inline, empty in the shipped build
+-};
+-
+-// Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
+-// converted to the unsigned size_type; elements are reached through `first`.
+-struct CItemVector {
+-    CItem* first;                                 // +0x00
+-    CItem* last;                                  // +0x04
+-    CItem* end_of_storage;                        // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CItem& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory {
+-    unsigned char PAssociatedThing[0x8];          // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;                // +0x08
+-    unsigned char _rest_0x14[0x2C - 0x14];        // PDef, PInventory, indices, flags
+-    void OnKill();
+-};
++namespace NInventory {
+ 
+ void CCategory::OnKill()
+ {
+@@ -45,26 +29,11 @@ void CCategory::OnKill()
+         ItemsInCategory[i].OnKill();
+ }
+ 
+-// Retail std::vector<CCategory> (12 bytes).
+-struct CCategoryVector {
+-    CCategory* first;                             // +0x00
+-    CCategory* last;                              // +0x04
+-    CCategory* end_of_storage;                    // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CCategory& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
+-    CCategoryVector Categories;                   // +0x20 (PDB +0x24)
+-    unsigned char   _pad_0x2c[0x88 - 0x2C];
+-    bool            Dying;                        // +0x88 (PDB +0x90)
+-    void OnKill();
+-};
+-
+-void CTCInventoryBase_Retail::OnKill()
++void CTCInventoryBase::OnKill()
+ {
+     Dying = true;
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+         Categories[i].OnKill();
+-}
+\ No newline at end of file
++}
++
++}
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp
+index 2210ae9..d390dbc 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp
+@@ -1,55 +1,35 @@
+-// Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-//   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
++// NInventory::CTCInventoryBase::CloseInventory() -- clears InventoryOpen, notifies the GUI owner, walks the categories (an inlined empty per-category hook) and resets the two animation def indices
++// Leaf: ?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ
+ #pragma optimize("s", on)
+-// NInventory::CTCInventoryBase::CloseInventory() -- clears InventoryOpen, notifies the global GUI owner, walks the categories (an inlined empty per-category hook) and resets the two animation def indices
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BD597, length 68 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
+-// Callees: the global object at 0x013B8790 (method @ 0x004374B0, manifest "CPlayerGui::Open", propagated). CTCInventoryBase virtual slot 31 (vtable 0x01253DBC); the manifest label "CCategory::SetQuestPersistentFlagForItems" is propagated and rejected.
+-// Retail CTCInventoryBase: the PDB layout minus 4 bytes per vector before each member -- Categories
+-// (vector<CCategory>, 0x2C-byte elements) at +0x20, InventoryOpen at +0x58 (PDB +0x60),
+-// InventoryAnimThingDefIndex at +0x124 and RHSetInvItemDefIndex at +0x128 (PDB +0x138/+0x13C).
+-// The category loop survives with an empty body: size() is re-read every iteration.
+-#include "engine/CCountedPointer.h"
+-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
+-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
+-public:
+-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
+-};
+-class CPlayerGui { public:
+-public:
+-    void Open();   // 0x004374B0
+-};
++// Name: Ego_r.pdb and FableWin.pdb (public virtual); slot 31 of the vtable 0x01253DBC.
++// Callees: CPlayerGui::Open @ 0x004374B0 on CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (0x013B8790), read through the inline static accessor Get().
++// Members: Categories +0x20, InventoryOpen +0x58, InventoryAnimThingDefIndex +0x124, RHSetInvItemDefIndex +0x128.
++// The category loop survives with an empty body (CCategory::OnInventoryClose): size() is re-read every iteration.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_ONINVENTORYCLOSE
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_OPEN
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+ 
+-struct CCategory_Retail {
+-    unsigned char _body[0x2C];
+-    void CloseInventory() { }                 // inlined to nothing; the loop remains
+-};
++namespace NInventory {
+ 
+-struct CCategoryVector {                         // retail std::vector<CCategory>
+-    CCategory_Retail* first;
+-    CCategory_Retail* last;
+-    CCategory_Retail* end_of_storage;
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CCategory_Retail& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
+-    CCategoryVector Categories;                  // +0x20
+-    unsigned char   _pad_0x2c[0x2C];
+-    bool            InventoryOpen;               // +0x58
+-    unsigned char   _pad_0x59[0xCB];
+-    long            InventoryAnimThingDefIndex;  // +0x124
+-    long            RHSetInvItemDefIndex;        // +0x128
+-    void CloseInventory();
+-};
+-
+-void CTCInventoryBase_Retail::CloseInventory()
++void CTCInventoryBase::CloseInventory()
+ {
+     InventoryOpen = false;
+     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Open();
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+-        Categories[i].CloseInventory();
++        Categories[i].OnInventoryClose();
+     InventoryAnimThingDefIndex = 0;
+     RHSetInvItemDefIndex = 0;
+-}
+\ No newline at end of file
++}
++
++}
 diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
 index 047452c..ec03880 100644
 --- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp

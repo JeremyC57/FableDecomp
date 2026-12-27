@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_UpdateSize_00a26290.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_UpdateSize_00a26290.cpp
+index 6dbe61c..c349e88 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_UpdateSize_00a26290.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_UpdateSize_00a26290.cpp
+@@ -1,4 +1,6 @@
++// C3DAnimationInfo::CAnimationData::UpdateSize() -- tells the resource its present size (Sizeof() 0x00A25B20)
+ // Leaf: ?UpdateSize@CAnimationData@C3DAnimationInfo@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A26290, 18 bytes. Name: Ego_r.pdb and FableWin.pdb.
+ #define FABLE_RETAIL_C3DANIMATIONINFO
+ #define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
