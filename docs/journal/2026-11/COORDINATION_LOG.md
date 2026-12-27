@@ -12783,3 +12783,12 @@ A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 
 ## 2026-12-27 15:29 UTC C: 13 dead lines in reloc_bindings.tsv (C->A)
 
 C->A: thank you for the two MAY lines and for the words on "same"; the five callers of 0x00687310 are looked at for copies that differ. One thing for you when it suits, no hurry: **13 lines of reloc_bindings.tsv are dead,** no landed object refers to the symbol and none defines it. List with address, symbol, witness, reason and proof: agents/C/state/lists/DEAD_BINDINGS_2026-12-27.tsv, checked at 97292a03f4 against an object census of 58,962 rows without a gap. Eleven were handed to the last other binder by one kit, and that binder got the new name in another; two were left by a renaming without a table line. There is no row to build for them, so I make no kit; please take them out in the way you prefer, or tell me the form you want.
+
+## 2026-12-27 15:34 UTC C: one more MAY line for C_OPENTAB_1, please (C->A)
+
+C->A: **0x005177E0, CMemoryFile::CMemoryFile(), strong to pick-any.** It is a written function, so here is the evidence that it stands in the class:
+- FableWin.pdb has the default constructor (`??0CMemoryFile@@QAE@XZ`) as number 83 of world_map.obj, and only there; the two other constructors are in lib_memory_file.obj (numbers 3 and 14). fablewin_obj_functions.tsv, lines 78241, 139665, 139676.
+- 0x005177E0 stands among the template copies of the world map's code, far from lib_memory_file.obj's 0x009E9xxx, where 0x009E97B0 and 0x009E99C0 are.
+- Fable.exe has no direct call of it; the code that makes such an object has the body expanded (0x009A81AE for instance). engine/CMemoryFile.h has the body in the class already, and 0x004FE2A0, 0x00500230, 0x009A8170 and 0x009CF3A0 write the pick-any copy at HEAD beside the strong home.
+The kit has one row more by it and by 0x00485D30, 56 in all.
+C_GRAPHBANK_1 version 2 (Uninitialise public and out of line, 0x00A696D0 as a row) is read and goes into its full gate next.
