@@ -11,7 +11,7 @@ Account C link-first kit, @@NALL@@ rows: 65 edited and two that join without a c
 
 ## What changes
 
-- **Shared classes.** No row declares a class of its own any more, except two scaffolding classes: `Two` in 0x0044BC10 and `CDrawn` in 0x006B2A70. All 24 class tables in the objects have the length of Fable.exe and the right function in every slot, the pure slots included (tabchk.py; the list is under "Tables").
+- **Shared classes.** No row declares a class of its own any more, except three scaffolding classes: `Two` in 0x0044BC10, `CNamed` and `CDrawn` in 0x006B2A70. All 24 class tables in the objects have the length of Fable.exe and the right function in every slot, the pure slots included (tabchk.py; the list is under "Tables").
 - **Definition classes.** Ten `Alloc` factories (CInterestingToVillagersDef, CCarriedReadableDef, CFireheartMinigameDef, CBossDef, CVillageDef, CShopDef, CMultiStaticMeshDef, CSoundAtmospheresDef, CHeroMorphDef, CObjectAugmentationsDef) stand as the static member of the class. The constructor, the destructor and the deleting destructor of these classes are the compiler's own by the class records of both PDBs. They are not declared, and the factory's file makes VC7.1 write them; their rows are thin.
 - **Two headers are new:** engine/CMultiStaticMeshDef.h and engine/CSoundAtmospheresDef.h. Base and class table come from the RTTI of Fable.exe, members and offsets from Ego_r.pdb, with the 12-byte vector of Fable.exe. The old files of the same names under engine/_quarantine/, and engine/_quarantine/CHeroMorphDef.h, stay where they are. No row and no other header includes them, so they can go; CHeroMorphDef stands in engine/CTCHeroMorph.h.
 - **These headers get opt-ins,** all off by default:
@@ -74,7 +74,8 @@ Account C link-first kit, @@NALL@@ rows: 65 edited and two that join without a c
 
 - **0x004EB98F calls `clear()` under the full name of the tree.** The destructor of the tree in map<EObjectAugmentationType, CObjectAugmentationParticleSet> calls 0x004E8212 by the name that 0x004E8212 has in self_symbols.tsv, `?clear@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@…`. That comes from the class itself: the row is a thin row of 0x004EC526.
 - **0x004D6320** stands at a multiple of 16 in Fable.exe and is compiled for size here, so its section goes from alignment 16 to 1. rebuild/oracles/size_stretch.tsv has its line.
-- **Scaffolding.** The functions that make VC7.1 write a constructor, a deleting destructor or a copy with the right setting are never called and are marked "Fidelity: scaffolding, not retail": `MakeTwo` in 0x0044BC10, `CDrawn` in 0x006B2A70, `DeleteCopy` in 0x004EBE96, `MakeOne` in 0x004F9D15, `FirstUse` and `ElementUse` in 0x00472C2A and 0x004EDFDC.
+- **Scaffolding.** The functions that make VC7.1 write a constructor, a deleting destructor or a copy with the right setting are never called and are marked "Fidelity: scaffolding, not retail": `MakeTwo` in 0x0044BC10, `CNamed` and `CDrawn` in 0x006B2A70, `DeleteCopy` in 0x004EBE96, `MakeOne` in 0x004F9D15, `FirstUse` and `ElementUse` in 0x00472C2A and 0x004EDFDC.
+- **On top: `CNamed` in 0x006B2A70.** Fable.exe's deleting destructor 0x006B2AD0 calls `~CBaseClassNonCopyable` 0x0099A300 itself, at 0x006B2AD3. With `CDrawn` alone our copy called a separate `~CIDrawEnvironment`, which Fable.exe does not have, and --headers stopped the first build there. `CNamed` makes VC7.1 compile the deleting destructor for speed and expand the destructor in it; the call goes to 0x0099A300 now.
 - **0x004E157C `CCarriedReadableDef::Copy`** writes the two copies out. The sister rows have `*this = *other`; for that line VC7.1 calls the compiler's operator= here, and Fable.exe has the copies in place.
 
 ## Names
@@ -94,6 +95,7 @@ Account C link-first kit, @@NALL@@ rows: 65 edited and two that join without a c
 | 0x004DD2D7 0x004DD301 0x004DD3C4 0x004EB98F | the constructors of their trees, and the destructor of one |
 | 0x004EBDF1 | `std::_Construct<CCardPositionsDef, CCardPositionsDef>` |
 
+- **The deleting destructors in the class tables.** The homes of all ten are rows of this kit, and all ten get the right name (HOME_NAME lines of vtgate2.py).
 - **Search.** Every name was searched in the raw bytes of the three PDB files. 50 of the 65 edited rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Seven stand in FableWin.pdb and Ego_d.pdb: 0x004D6320, 0x004DF8AD, 0x004DF92A, 0x004E78D4, 0x004E793C, 0x004EBAB0 and 0x006B2A70. 0x004EBDF1 stands in Ego_d.pdb only. The other seven are instances of STLport templates (0x00472C2A 0x004DD2D7 0x004DD301 0x004DD3C4 0x004EB98F 0x004EDFDC 0x00632FF0); the PDB builds use another STL. Four of them get a line in DESCRIPTIVE.tsv, because their spelling changes: 0x004DD2D7, 0x004DD301, 0x004DD3C4 and 0x004EB98F. The head of each row names the files that have its name.
 - **0x004EBDF1 is called by its old name** in 0x004EBCA9, 0x004EBEDB and 0x004FA087, which are not in this kit. See "Open work".
 

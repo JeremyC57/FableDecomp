@@ -1,19 +1,16 @@
-"""refs.py REGEX OBJ.. : who refers to the symbols of an object that match REGEX: section (its function), and weak aliases with the symbol as default"""
-import sys,struct,re
-for p in sys.argv[2:]:
-    d=open(p,'rb').read(); n=struct.unpack_from('<H',d,2)[0]; so,ns,oh=struct.unpack_from('<IIH',d,8); st=so+18*ns
-    nm=lambda q:q.rstrip(b'\0').decode('latin-1') if q[:4]!=b'\0\0\0\0' else (lambda o:d[o:d.index(b'\0',o)].decode('latin-1'))(st+struct.unpack_from('<I',q,4)[0])
-    N={};sec={};W=[];i=0
-    while i<ns:
-        o=so+18*i; v,s,t,c,a=struct.unpack_from('<IhHBB',d,o+8); N[i]=(nm(d[o:o+8]),s,c)
-        if s>0 and c==2 and s not in sec: sec[s]=N[i][0]
-        if c==105: W.append((N[i][0],struct.unpack_from('<I',d,o+18)[0]))
-        i+=1+a
-    T={i for i,x in N.items() if re.search(sys.argv[1],x[0])}; out=[]
-    for k in range(n):
-        o=20+oh+40*k; pr=struct.unpack_from('<I',d,o+24)[0]; nr=struct.unpack_from('<H',d,o+32)[0]
-        for j in range(nr):
-            r,s,t=struct.unpack_from('<IIH',d,pr+10*j)
-            if s in T: out.append('%s+%x -> %s'%(sec.get(k+1,d[o:o+8].rstrip(b'\0').decode()),r,N[s][0][:60]))
-    out+=['weak %s = %s'%(w,N[s][0][:60]) for w,s in W if s in T]
-    print(p.rsplit('/',1)[1][:8],'defined',sum(1 for i in T if N[i][1]>0),'referred to by',len(out),out[:4])
+"""refs.py OBJ PATTERN : every function or data section of OBJ that refers to a symbol with PATTERN in its name; and the definition's kind (selection, size)"""
+import sys,struct
+d=open(sys.argv[1],'rb').read(); P=sys.argv[2]; _,ns,_,sp,ny,op,_=struct.unpack_from('<HHIIIHH',d,0); st=sp+ny*18; nm={}; own={}; sel={}; i=0
+ch=[struct.unpack_from('<8sIIIIIIHHI',d,20+op+k*40) for k in range(ns)]
+while i<ny:
+    o=sp+i*18; r=d[o:o+8]; v,sec,typ,cls,na=struct.unpack_from('<IhHBB',d,o+8); n=d[st+struct.unpack_from('<I',r,4)[0]:].split(b'\0',1)[0] if r[:4]==b'\0'*4 else r.rstrip(b'\0'); nm[i]=n.decode('latin1')
+    if cls==3 and na and sec>0 and v==0: sel.setdefault(sec,d[o+18+14])
+    if cls==2 and sec>0: own.setdefault(sec,[]).append(nm[i])
+    i+=1+na
+for k in range(ns):
+    for n in own.get(k+1,()):
+        if P in n: print('DEF',n,'size',ch[k][3],'comdat' if ch[k][9]&0x1000 else 'plain','sel',sel.get(k+1))
+    if ch[k][0].startswith(b'.debug'): continue
+    for j in range(ch[k][7]):
+        x,y=struct.unpack_from('<II',d,ch[k][5]+10*j)
+        if P in nm.get(y,'') : print('  ref from',(own.get(k+1) or ['?'])[0][:110],'+%x'%x,'->',nm[y][:110])

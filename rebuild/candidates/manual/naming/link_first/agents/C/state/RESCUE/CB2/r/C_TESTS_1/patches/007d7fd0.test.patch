@@ -1,0 +1,49 @@
+diff --git a/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp b/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp
+index 512d1dd..bee7142 100644
+--- a/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp
++++ b/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp
+@@ -111,8 +111,8 @@ class CTCTavernGame { public:
+     virtual void v00();
+     CThing*       ParentThing;                  // +0x04 (CTCBase)
+     unsigned char _pad_0x08[0xe8];
+-    void EnterGame();                           // 0x005EC0F0
+-    void GetTavernGameDef(CDefPointer* out);    // 0x005EA000
++    virtual void EnterGame();                   // 0x005EC0F0
++    void GetDef(CDefPointer* out);              // 0x005EA000
+     void CameraUseCameraPoint(const CCharString& name);   // 0x005EBFA0
+     CThingObject* CreateGamePiece(long model);  // 0x005EA9B0
+     static void __fastcall PositionMesh(CThing* thing, const C3DVector& position, const CRightHandedSet& orientation,
+@@ -138,21 +138,20 @@ struct CTCTavernGameSpotTheAddition : CTCTavernGame {
+     bool          FirstRound;                   // +0x14c
+     CRightHandedSet GamePositionRHSet;          // +0x14d
+     C3DVector     GamePositionPos;              // +0x165
+-    void GetDef(CSpotTheAdditionDefPointer* out) { ParentThing->PDef->GetSubDef_007d9a80(*out); }
+-    void EnterGame();
++    virtual void EnterGame();
+ };
+ 
+ void CTCTavernGameSpotTheAddition::EnterGame()
+ {
+     CTCTavernGame::EnterGame();
+     CDefPointer gameDef;
+-    GetTavernGameDef(&gameDef);
++    GetDef(&gameDef);
+     {
+         CCharString camera = g_DefStringTable.GetString(gameDef->CameraName);
+         CameraUseCameraPoint(camera);
+     }
+     CSpotTheAdditionDefPointer def;
+-    GetDef(&def);
++    ParentThing->PDef->GetSubDef_007d9a80(def);
+     CurrentTime = 0;
+     Pointer = CreateGamePiece(def->PointerModel);
+     PositionMesh(Pointer, GamePositionPos, GamePositionRHSet, C3DVector(0.0f, 0.0f, def->PointerHeightOffset), 0.0f, 0.0f);
+@@ -171,7 +170,7 @@ void CTCTavernGame::v00() {}
+ static char g_log[16]; static int g_n;
+ static void Log(char c) { if (g_n < 15) g_log[g_n++] = c; g_log[g_n] = 0; }
+ void CTCTavernGame::EnterGame() { Log('E'); }
+-void CTCTavernGame::GetTavernGameDef(CDefPointer* out) { Log('G'); out->Object = &g_gameDef; ++g_gameDef.m_count; }
++void CTCTavernGame::GetDef(CDefPointer* out) { Log('G'); out->Object = &g_gameDef; ++g_gameDef.m_count; }
+ CCharString::~CCharString() {}
+ CDefStringTable g_DefStringTable;
+ static long g_nameId = -1;

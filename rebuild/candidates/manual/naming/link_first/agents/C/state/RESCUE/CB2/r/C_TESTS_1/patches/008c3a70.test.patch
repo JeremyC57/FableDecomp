@@ -1,0 +1,25 @@
+diff --git a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp
+index 6fec21b..f1a5110 100644
+--- a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp
++++ b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp
+@@ -1,11 +1,16 @@
+ #include <cstdio>
+-bool __fastcall CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits()
++class CCombatAction_StrikeResponseJackOfBladesIntoRush { public:
++    virtual bool IsToEvadeAllHits() const;
++};
++bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToEvadeAllHits() const
+ {
+     return true;
+ }
+ int main()
+ {
+-    if (CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits() == true) { std::printf("AUTO_TINY_008c3a70_TEST PASS\n"); return 0; }
++    CCombatAction_StrikeResponseJackOfBladesIntoRush action;
++    const CCombatAction_StrikeResponseJackOfBladesIntoRush* p = &action;
++    if (p->IsToEvadeAllHits() == true) { std::printf("AUTO_TINY_008c3a70_TEST PASS\n"); return 0; }
+     std::printf("AUTO_TINY_008c3a70_TEST FAIL\n");
+     return 1;
+-}
+\ No newline at end of file
++}

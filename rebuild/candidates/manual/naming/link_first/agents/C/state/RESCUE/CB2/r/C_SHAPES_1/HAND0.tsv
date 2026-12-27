@@ -1,0 +1,5 @@
+006e11f0	?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z	?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	006e11f0
+00755f40	?TransferIn@?$CPersistTraits@U?$pair@W4EReactionSpeechType@@J@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAU?$pair@W4EReactionSpeechType@@J@@@Z	?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z	00755f40
+007640f0	?Find_007640f0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	007640f0
+00764bc0	?Move_CountedPointer_00764bc0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00764bc0
+00789238	??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N333@Z	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	00789238

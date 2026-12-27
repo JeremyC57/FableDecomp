@@ -197,3 +197,25 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 16:53: C_OPENTAB_1 STORED 68c3d6b252 (107 files, SHIP_LOCALMODEL_OK read), log entry.
 - 16:56: C_TAVERN_1 LANDED 71938cb3dc (1835-2=1833 done, 235 left); README named 11 tests NOT in kit -> corrected, CB2 makes C_TAVERN_2 (tests only) after C_SCRIPTHANDLE_3. C_CTCPLAIN_1 STORED 6e24d26d18, log entry. NEW READING STEP: README test claims vs _test.cpp lines in FILES.tsv. C_OPENTAB_2 MAY lines all in (21). Watcher log_seen578.
 - 16:58: backup pushed (CB1 STATE.md had passed the 200000 limit of rescue.py; 390000 for STATE.md now). Next ~17:30.
+- 17:00: watcher log_seen579.
+- 17:00: C_THINGDTOR_1 = 12 rows (+00da6740 00e33b00); C_SPAWNEDPROC_1 waits for landing of C_SPAWNEDHDR_4 (both change 00eeea90 00eeed20).
+- 17:05: C_SPAWNEDHDR_4 ACCEPTED be98f1f3cd (gate on B2). C_CTCPLAIN_1 QUEUED da35d54ac6; A: 7 deleting dtors with old names -> C_CTCPLAIN_2 (D2): 00732c90 00770aa0 007bba30 007c3e70 007dfc80 007e5b10 008ece80. C_OPENTAB_4 (CB1, 43): headers ACCEPTED, claims in. C_SCRIPTHANDLE_3 17 rows (+00cdbf70). C_TAVERN_2: 11 tests + 4 PassPattern edits agreed. Watcher log_seen580.
+- 17:07: C_ACTPTR_1 (B2/D2, 58): headers ACCEPTED, claims in, SIX MAY lines asked (00711fd0 00717e60 00903610 00903660 00905130 009036a0).
+- 17:08: test audit CB2: C_JACKRUSH_1 C_PSCTAB_1 C_PERSTAB_1 C_SHADERTAB_1 READMEs corrected, A told; C_TESTS_1 = 17 tests (11 tavern + 6), CB2. CB1 to audit its kits.
+- 17:09: C_OPENTAB_1 LANDED 2dd4be12f3 (A 1861 => 1859 done, 198 left), census full. Watcher log_seen581.
+- 17:10: watcher log_seen582.
+- 17:13: test audit finished for CB1 and CB2 lanes; C_BANK_LISTS_1 C_LISTDEL_1 C_TABREST_1 corrected; tests of 00c0f8e0 01211200 are still models (later). C_ACTPTR_1 MAY lines IN.
+- 17:14: watcher log_seen583.
+- 17:15: C_CTCPLAIN_1 LANDED 16307bd522 (A 1884 => 1882 done, 172 left), census full.
+- 17:16: wt_cb4 removed again (clean, pushed 835e36e5c1, unused; recreate: git -C wt_coord worktree add --detach $S/wt_cb4 835e36e5c1).
+- 17:17: C_ACTPTR_1 59 rows (+009054d0). ~CActionBase users 00713180 00713200 00716790 00717c50 007e71d0 009051f0 00905290 (+thin 00719120 0071a430) -> C_ACTPTR_2 with 00718630 00719150 00719cb0 007e7e40.
+- 17:18: watcher log_seen584.
+- 17:21: open rows 172 divided: research/PLAN_D1.md (D1 script rows + C_SCRIPTBASE_1 00cb8110 00cbd4f0 00eff930).
+- 17:21: C_CTCPLAIN_2 (10 rows) yes; C_ACTBASE_1 = own kit for ~CActionBase (D2).
+- 17:22: D2 HARD: 007876d0 00850410 009e99c0 00b0f310 00900241; 00d71b30 THING_LEFT.
+- 17:25: C_SPAWNEDHDR_4 STORED e8fc57fb92 (138), log entry + question to A (fold_list lines 3,4 for C_ACTBASE_1). C_ACTPTR_1 10th header yes. C_ACTBASE_1 23 rows, claims in.
+- 17:27: C_OPENTAB_5 (CB1, 36 rows): headers ACCEPTED (6; CTCWeapon #error asked), claims in. CEnvironment kit drafted next (006b4900 006b7360 006b7380), headers to me first.
+- 17:28: C_NAVSOUND_1 (15) ACCEPTED c969692a1f, gate on B2. CB1: _3 and _4 merge into C_OPENTAB_3 (111 rows), _5 alone.
+- 17:31: watcher log_seen585.
+- 17:31: C_SPAWNEDHDR_4 QUEUED 377c482181. A takes the two fold_list lines out itself after C_ACTBASE_1; sources 00712000 007e7280 still spell ~CActionBase (told B2).
+- 17:33: C_THINGDTOR_1 (12) ACCEPTED e971f16d9f, gate on B2. C_SCRIPTBASE_1: header CShowTargetedThingHealthScript.h yes, claim in. ??_GCIsThingAlive: figures first (233 rows).

@@ -1,0 +1,16 @@
+fun('0071ab20','CTCEmoteIcon::DrawEmoteTypeText(const CEnginePrimitivePrepareInfo&) const -- the text over the head of a thing that is near the centre of detail','?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z','244 bytes, `ret 4`. It draws within 24 units (576 = 24 * 24).\n// Callees: CTCBase::PeekWorld 0x00686A80, CThing::GetPos 0x004C73D0, CWorld::GetGameLODCentre (slot 8), CTCGraphicAppearance::GetStaticFocalPosIfLoaded 0x004C11F0,\n// CTCBase::PeekComponent 0x00686D60, CEnginePrimitiveText 0x004C3120, CIEngine::AddPrimitive (slot 20), ~CWideString 0x0099B510.\n// Global: g_EmoteTextHeight 0x01381044 (descriptive name).',ED.replace(B,B+'#define FABLE_RETAIL_STEALTH_DRAW\n#define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_ZYX\n#define FABLE_RETAIL_CWORLD\n#define FABLE_RETAIL_CTCBASE_COMPONENT\n#define FABLE_RETAIL_CRGBCOLOUR\n#define FABLE_RETAIL_CIENGINE\n#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL\n',1),EI+'#include "engine/CWorld.h"\n#include "engine/CMainGameComponent.h"\n#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"\n#include "engine/EEngineInterpolationSet.h"\n#include "engine/CEnginePrimitiveText.h"\n#include "engine/CEnginePrimitivePrepareInfo.h"\n#include "engine/CIEngine.h"\n\nextern float g_EmoteTextHeight;                                          // 0x01381044\n','''void CTCEmoteIcon::DrawEmoteTypeText(const CEnginePrimitivePrepareInfo& info) const
+{
+    const CWorld& world = PeekWorld();
+    const C3DVector& pos = ParentThing->GetPos();
+    if ((world.GetGameLODCentre() - pos).GetSquaredMagnitude() < 576.0f) {
+        C3DVector focal;
+        if (ParentThing->GetTCGraphicAppearance()->GetStaticFocalPosIfLoaded(focal)) {
+            focal.Z += g_EmoteTextHeight;
+            const CFontBank& font = PeekComponent().PeekDebugFont();
+            CEnginePrimitiveText text(ParentThing->GetUniqueID(), focal, EmoteScale * 1.4f, EmoteText, font, CRGBColour(255, 255, 255, 255), true,
+                                      ENGINE_INTERPOLATION_SET_ALWAYSUPDATE);
+            info.Engine.AddPrimitive(text);
+        }
+    }
+}
+''')

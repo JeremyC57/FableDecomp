@@ -1,0 +1,117 @@
+diff --git a/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp b/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp
+index 949ca02..2c6474f 100644
+--- a/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp
++++ b/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp
+@@ -1,10 +1,10 @@
+ #include <cstdio>
+ // Behaviour test for CTCTavernGame::EnterGame (0x005EC0F0): the body of src/ over stand-ins -- the game starts in state 1,
+-// the hero is hidden in limbo and bound to the game, the hero menu closes, the game UI opens, the bet is clamped to the
++// the hero is hidden in limbo and bound to the game, the hero menu and the player GUI close, subtitles are allowed by force, the targeting highlight is cleared, the bet is clamped to the
+ // hero's money and the round counters reset.
+ typedef long ETavernGameStates;
+ static bool g_bTavernGameQuitRequested = false;
+-static int g_visible = -1, g_limbo = -1, g_menuClose = 0, g_guiClose = 0, g_openUI = 0, g_releases = 0, g_leave = 0;
++static int g_visible = -1, g_limbo = -1, g_menuClose = 0, g_guiClose = 0, g_clearHighlight = 0, g_releases = 0, g_leave = 0;
+ static void* g_boundGame = 0;
+ class CTavernGameDef { public: long m_count; long MinBet; void Release() { --m_count; ++g_releases; } };
+ static CTavernGameDef g_def = { 1, 10 };
+@@ -19,12 +19,12 @@ class CDefClassBase { public:
+ };
+ class CTCTavernGame;
+ class CTCGamePlayer { public: void SetGame(CTCTavernGame* game) { g_boundGame = game; } };
+-struct CHeroMenuComponent { void RequestClose() { ++g_menuClose; } };
++struct CTCQuickAccessMenu { void Deactivate() { ++g_menuClose; } };
+ static CTCGamePlayer g_gamePlayer;
+-static CHeroMenuComponent g_menu;
++static CTCQuickAccessMenu g_menu;
+ class CThing { public:
+     CDefClassBase* PDef;
+-    void SetVisible(bool v) { g_visible = v; }
++    void SetAsDrawable(bool v) { g_visible = v; }
+     template<class T> bool GetInterface(T** ppOut, long type) { if (type != 0xd0) return false; *ppOut = (T*)(void*)&g_gamePlayer; return true; }
+     template<class T> bool GetInterfaceDirect(T** ppOut, long type) { if (type != 0xf6) return false; *ppOut = (T*)(void*)&g_menu; return true; }
+     void SetInLimbo(bool v) { g_limbo = v; }
+@@ -40,7 +40,7 @@ static CPlayerManager g_pm;
+ class CMainGameComponent { public: CPlayerManager* PlayerManager; };
+ static CMainGameComponent g_mgc = { &g_pm };
+ static CMainGameComponent* g_pMainGameComponent = &g_mgc;
+-class CPlayerGui { public: bool m_bShowing; void Close(bool) { ++g_guiClose; } void OpenGameUI() { ++g_openUI; } };
++class CPlayerGui { public: bool ForceAllowSubtitleToRender; void Close(bool) { ++g_guiClose; } void SetForceAllowSubtitleToRender(bool allow) { ForceAllowSubtitleToRender = allow; } void ClearTargetingHighlight() { ++g_clearHighlight; } };
+ static CPlayerGui g_gui;
+ static CPlayerGui* g_pPlayerGui = &g_gui;
+ class CTCTavernGame { public:
+@@ -57,16 +57,6 @@ class CTCTavernGame { public:
+     ETavernGameStates PreviousTavernGameState;
+     bool              GamePlayed;
+     void LeaveGame() { ++g_leave; }
+-    void SetState(ETavernGameStates state)
+-    {
+-        if (g_bTavernGameQuitRequested) {
+-            g_bTavernGameQuitRequested = false;
+-            LeaveGame();
+-            return;
+-        }
+-        PreviousTavernGameState = TavernGameState;
+-        TavernGameState = state;
+-    }
+     void GetDef(CDefPointer* out) { ParentThing->PDef->GetSubDef_005ed4a0(*out); }
+     void GetHeroStats(CTCHeroStats** stats) { *stats = &g_stats; }
+     void EnterGame();
+@@ -75,12 +65,18 @@ class CTCTavernGame { public:
+ void CTCTavernGame::EnterGame()
+ {
+     IsBeingPlayed = true;
+-    SetState(1);
++    if (g_bTavernGameQuitRequested) {
++        g_bTavernGameQuitRequested = false;
++        LeaveGame();
++    } else {
++        PreviousTavernGameState = TavernGameState;
++        TavernGameState = 1;
++    }
+     GamePlayed = false;
+     GameFinished = false;
+     GameWon = false;
+     CThing* hero = g_pMainGameComponent->PlayerManager->GetMainPlayer()->GetHeroThing();
+-    hero->SetVisible(false);
++    hero->SetAsDrawable(false);
+     hero->SetInLimbo(true);
+     CDefPointer def;
+     GetDef(&def);
+@@ -90,13 +86,13 @@ void CTCTavernGame::EnterGame()
+         gamePlayer->SetGame(this);
+     }
+     {
+-        CHeroMenuComponent* menu;
++        CTCQuickAccessMenu* menu;
+         hero->GetInterfaceDirect(&menu, 0xf6);
+-        menu->RequestClose();
++        menu->Deactivate();
+     }
+     g_pPlayerGui->Close(false);
+-    g_pPlayerGui->m_bShowing = true;
+-    g_pPlayerGui->OpenGameUI();
++    g_pPlayerGui->SetForceAllowSubtitleToRender(true);
++    g_pPlayerGui->ClearTargetingHighlight();
+     TotalWinnings = 0;
+     {
+         CTCHeroStats* stats;
+@@ -123,12 +119,16 @@ int main()
+     game.EnterGame();
+     CHECK(game.IsBeingPlayed && game.TavernGameState == 1 && !game.GamePlayed && !game.GameFinished && !game.GameWon);
+     CHECK(g_visible == 0 && g_limbo == 1 && g_boundGame == &game && g_menuClose == 1);
+-    CHECK(g_guiClose == 1 && g_gui.m_bShowing && g_openUI == 1);
++    CHECK(g_guiClose == 1 && g_gui.ForceAllowSubtitleToRender && g_clearHighlight == 1);
+     CHECK(game.TotalWinnings == 0 && game.BaseBet == 75 && game.LastBet == 10 && game.CurrentMoney == 75);
+     CHECK(game.NumConsecutiveRoundsWon == 0 && g_releases == 1 && g_def.m_count == 1);
+     game.BaseBet = 20;                                   // a bet within the money is kept
+     game.EnterGame();
+     CHECK(game.BaseBet == 20 && g_leave == 0);
++    g_bTavernGameQuitRequested = true;                   // a pending quit leaves the game instead of changing the state
++    game.TavernGameState = 3; game.PreviousTavernGameState = 2;
++    game.EnterGame();
++    CHECK(g_leave == 1 && !g_bTavernGameQuitRequested && game.TavernGameState == 3 && game.PreviousTavernGameState == 2 && game.IsBeingPlayed);
+     printf("005ec0f0_TEST PASS\n");
+     return 0;
+ }
+\ No newline at end of file
