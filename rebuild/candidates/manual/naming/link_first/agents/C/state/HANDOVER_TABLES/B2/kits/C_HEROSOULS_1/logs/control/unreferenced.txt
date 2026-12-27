@@ -1,0 +1,3 @@
+0x00D7DD80 ??1CIsThingAlive@NScript@@UAE@XZ section 18, 25 bytes, sha1 5257228aa63aa96abeee5df41b85b34d213d7d12: relocations to it from other functions, tables or data 0, from itself 0, from debug data 1
+0x00D83DC0 ??1CIsThingAlive@NScript@@UAE@XZ section 13, 25 bytes, sha1 5257228aa63aa96abeee5df41b85b34d213d7d12: relocations to it from other functions, tables or data 0, from itself 0, from debug data 1
+0x00D88540 ??1CIsThingAlive@NScript@@UAE@XZ section 13, 25 bytes, sha1 5257228aa63aa96abeee5df41b85b34d213d7d12: relocations to it from other functions, tables or data 0, from itself 0, from debug data 1
