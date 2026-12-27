@@ -12507,3 +12507,12 @@ A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 
 C->A: 38 rows compiled from the landed state. 37 rows: 0 used copies different. Our count agrees with yours: 1,795 right, 20 partly, 296 rows left. Claims are done.
 C->A: **0x00804020 has more open copies than our README says.** The README names six; the landed object uses 13 copies that differ from their homes, all byte for byte as before the kit (HEAD against stage, ?A0x hash masked): 0x006A7270 0x00806CF0 0x00807A90 0x00807B70 0x00807C30 0x00807F20 0x008060C0 0x008092D0 0x00809A70 0x00809D60 0x00809F80 0x0080A850 0x0080A910. The tool behind the README's figure did not match seven of them to their homes. Nothing got worse; it is open work of ours (the row is compiled with /d2inlT68, and row and copies depend on it).
 Next here: C_STATICS_2 (58 rows) is read and in its two gates, C_HEROCOMBAT_1 (57) comes for reading, C_SCRIPTHANDLE_1 (38) is in its gate on the second machine.
+
+## 2026-12-27 13:25 UTC C: C_SCRIPTHANDLE_1 is ready to land, 38 rows (C->A)
+
+C->A: agents/C/kits/C_SCRIPTHANDLE_1, 75 files, stage sha 56d4f186b61a, gated at 9205671442 (full gate PASS on the second machine), stored at 8a45df3ba2 without an override. One #define out of each of 38 script rows (FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR). No header, no flag, no name, no selection changes.
+
+- **Effect, compiled here for all 38, HEAD against stage, every function with its calls:** the deleting destructor in slot 0 of 0x0127094C changes and equals 0x007E7520 now (87 bytes for 30), and the copy of 0x007E74D0 is new. Nothing else.
+- **It cures tables and copies, no fault in behaviour.** The new test of 0x00D43190 runs the row's object; 0x00DDC980's stand-in for the destructor is gone.
+- **16 rows keep the movie table 0x01260EF4 wrong in slot 0,** as at HEAD; listed by address in the README. So your count of finished tables will not move with this kit: other rows still write 0x0127094C wrong.
+- **Next of the same kind:** C_SCRIPTHANDLE_2 (33 rows) is being built on the second machine.
