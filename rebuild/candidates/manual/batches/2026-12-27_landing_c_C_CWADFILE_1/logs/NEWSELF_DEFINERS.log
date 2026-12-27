@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 4080 landed candidate objects
+orphan check: preprocessor cache 4524 hits, 36 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 4079 hits (480 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CFileInformation@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CWADFile@@QAE@AAVCWADBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z: 6 landed objects define or reference it, 6 not cleared
+  ?Clone@CWADFile@@UBEPAVCAFile@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPosition@CWADFile@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z: 0 landed objects define or reference it, 0 not cleared

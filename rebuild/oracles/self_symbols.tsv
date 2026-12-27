@@ -18704,13 +18704,13 @@ address	symbol	status	leaf_given
 00a39be0	?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z	MATCH	?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
 00a39bf0	?SetPosition@CWADFile@@UAEXJ@Z	MATCH	?SetPosition@CWADFile@@UAEXJ@Z
 00a39c00	?MovePosition@CWADFile@@UAEXJ@Z	MATCH	?MovePosition@CWADFile@@UAEXJ@Z
-00a39c10	?CWADFile_GetPosition@@YIHPBE@Z	MATCH	GetPosition
+00a39c10	?GetPosition@CWADFile@@UBEJXZ	MATCH	?GetPosition@CWADFile@@UBEJXZ
 00a39c20	?GetLength@CWADFile@@UBEJXZ	RELOCATION_MATCH	?GetLength@CWADFile@@UBEJXZ
 00a39c30	?IsIOFinished@CWADFile@@UBE_NXZ	MATCH	?IsIOFinished@CWADFile@@UBE_NXZ
 00a39c40	?GetPathname@CWADFile@@UBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetPathname@CWADFile@@UBE?AVCWideString@@XZ
 00a39c70	?GetAlignment@CWADFile@@UBEJXZ	RELOCATION_MATCH	?GetAlignment@CWADFile@@UBEJXZ
-00a39c80	?Clone@CWADFile@@UAEPAV1@XZ	RELOCATION_MATCH	Clone
-00a39cc0	?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	RELOCATION_MATCH	?Open@CWADFile@@
+00a39c80	?Clone@CWADFile@@UBEPAVCAFile@@XZ	RELOCATION_MATCH	?Clone@CWADFile@@UBEPAVCAFile@@XZ
+00a39cc0	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z	RELOCATION_MATCH	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
 00a39dd0	?SetLength@CWADFile@@UAEXJ@Z	MATCH	?SetLength@CWADFile@@UAEXJ@Z
 00a39de0	?IsOpen@CWADFile@@UBE_NXZ	MATCH	?IsOpen@CWADFile@@UBE_NXZ
 00a39df0	??_GCWADFile@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -35728,3 +35728,6 @@ address	symbol	status	leaf_given
 0122a230	_$E2	RELOCATION_MATCH	_$E2
 0122a820	_$E2	RELOCATION_MATCH	_$E2
 0122aaa0	_$E2	RELOCATION_MATCH	_$E2
+00a39b40	??0CWADFile@@QAE@AAVCWADBank@@@Z	RELOCATION_MATCH	??0CWADFile@@QAE@AAVCWADBank@@@Z
+00a39d80	??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z	RELOCATION_MATCH	??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z
+00a39dc0	?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	RELOCATION_MATCH	?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z

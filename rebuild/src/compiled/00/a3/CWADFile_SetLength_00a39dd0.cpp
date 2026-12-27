@@ -1,6 +1,4 @@
+// CWADFile::SetLength(long) -- empty in retail
 // Leaf: ?SetLength@CWADFile@@UAEXJ@Z
-#define FABLE_RETAIL_CWADFILE
-#include "engine/CWADFile.h"
-void CWADFile::SetLength(long arg0)
-{}
-// Flatten route (flatten_pilot v4, NF324): CWADFile_SetLength -> CWADFile::SetLength, the RTTI-placed PDB member; class model: engine/CWADFile.h under FABLE_RETAIL_CWADFILE.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DD0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
+#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"

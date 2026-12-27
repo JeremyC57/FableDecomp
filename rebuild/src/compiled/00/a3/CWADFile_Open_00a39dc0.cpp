@@ -1,5 +1,4 @@
-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
-// Leaf: _CWADFile_Open
-extern "C" void ForwardTarget_00a39cc0();
-extern "C" void CWADFile_Open() { ForwardTarget_00a39cc0(); }
-// Stand-in (owner rule 2026-11-05): CWADFile_Open for CWADFile::Open; RTTI vtable slot ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z + PDB name set (egor/fablewin).
+// CWADFile::Open(const CWideString&, FileAccessType, unsigned long) -- a jump to InternalOpen 0x00A39CC0
+// Leaf: ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DC0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
+#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"

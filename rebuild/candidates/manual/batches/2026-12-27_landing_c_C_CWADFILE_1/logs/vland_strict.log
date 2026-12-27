@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00a39ba0   MATCH            PASS   Close
+00a39c00   MATCH            PASS   MovePosition
+00a39c70   RELOCATION_MATCH PASS   GetAlignment
+00a39de0   MATCH            PASS   IsOpen
+
+WINS: 4
+  00a39ba0 MATCH CWADFile::?Close@CWADFile@@UAEXXZ
+  00a39c00 MATCH CWADFile::?MovePosition@CWADFile@@UAEXJ@Z
+  00a39c70 RELOCATION_MATCH CWADFile::?GetAlignment@CWADFile@@UBEJXZ
+  00a39de0 MATCH CWADFile::?IsOpen@CWADFile@@UBE_NXZ
+addr       parity           behav  name
+00a39be0   MATCH            PASS   Write
+00a39c10   MATCH            PASS   GetPosition
+00a39dc0   RELOCATION_MATCH PASS   Open
+00a39df0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00a39be0 MATCH CWADFile::?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
+  00a39c10 MATCH CWADFile::?GetPosition@CWADFile@@UBEJXZ
+  00a39dc0 RELOCATION_MATCH CWADFile::?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  00a39df0 RELOCATION_MATCH CWADFile::??_GCWADFile@@UAEPAXI@Z
+addr       parity           behav  name
+00a39bf0   MATCH            PASS   SetPosition
+00a39c30   MATCH            PASS   IsIOFinished
+00a39dd0   MATCH            PASS   SetLength
+
+WINS: 3
+  00a39bf0 MATCH CWADFile::?SetPosition@CWADFile@@UAEXJ@Z
+  00a39c30 MATCH CWADFile::?IsIOFinished@CWADFile@@UBE_NXZ
+  00a39dd0 MATCH CWADFile::?SetLength@CWADFile@@UAEXJ@Z

@@ -1,0 +1,2 @@
+SELECTION_CHANGE 0099a540 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CFileInformation@@QAE@XZ
+SELECTION_CHANGE summary: 22 rows measured, 21 unchanged, 1 changed, 0 not measured

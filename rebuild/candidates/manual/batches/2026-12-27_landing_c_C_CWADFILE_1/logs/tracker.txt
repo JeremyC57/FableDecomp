@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00a39b40	agree_unverified	->	agree_pdb	1	??0CWADFile@@QAE@AAVCWADBank@@@Z
+MOVE	00a39c10	rtti_identified	->	agree_pdb	1	?GetPosition@CWADFile@@UBEJXZ
+MOVE	00a39c80	rtti_identified	->	agree_pdb	1	?Clone@CWADFile@@UBEPAVCAFile@@XZ
+MOVE	00a39cc0	split_unknown	->	agree_pdb	1	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
+MOVE	00a39d80	split_fixable	->	agree_pdb	1	??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z
+MOVE	00a39dc0	rtti_identified	->	agree_pdb	1	?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

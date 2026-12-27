@@ -1,0 +1,4 @@
+?CWADFile_GetPosition@@YIHPBE@Z	00a39c10
+?Clone@CWADFile@@UAEPAV1@XZ	00a39c80
+?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	00a39cc0
+_ForwardTarget_00a39cc0	00a39cc0

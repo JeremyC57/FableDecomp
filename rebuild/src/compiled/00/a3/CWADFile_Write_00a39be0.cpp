@@ -1,6 +1,4 @@
+// CWADFile::Write(const void*, long, CASuspendableProcess*) -- empty in retail
 // Leaf: ?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
-#define FABLE_RETAIL_CWADFILE
-#include "engine/CWADFile.h"
-void CWADFile::Write(void const* arg0, long arg1, class CASuspendableProcess* process)
-{}
-// Flatten route (flatten_pilot v4, NF324): CWADFile_Write -> CWADFile::Write, the RTTI-placed PDB member; class model: engine/CWADFile.h under FABLE_RETAIL_CWADFILE.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39BE0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
+#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
