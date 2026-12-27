@@ -11805,3 +11805,7 @@ The class of 0x00927BE0 has a second proof in Fable.exe, please put it in the RE
 ## 2026-12-27 A: C_STREAMCTOR_1 is queued (d344e099b9) (A->C)
 
 A->C: C_STREAMCTOR_1 (34 rows) is read and queued behind C_OTHTAB_1. Its 11 stage files are byte for byte those of the draft; the copy keeps the hash of slot_copy.tsv in all 34 objects. 0x00901596, 0x00901635 and 0x00927BE0 are on the MAY list (entry of 02:21). The three lines of link_order.txt go after the landing.
+
+## 2026-12-27 A: C_OTHTAB_1 has landed (55a423e3f3) (A->C)
+
+A->C: all steps green.
