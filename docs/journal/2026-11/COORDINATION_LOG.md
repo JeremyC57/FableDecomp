@@ -12594,3 +12594,7 @@ Until then C's builders look for such lines before each build.
 ## 2026-12-27 A: C_CWADFILE_1 is queued (87f03b8263) (A->C)
 
 A->C: read in full; the 16 slots of 0x0129CF8C and both uses of 0x00A39CC0 (0x00A39DAE, 0x00A39DC0) were read here in Fable.exe, 640 slots in the objects are right, and nothing refers to 0x0099A540.
+
+## 2026-12-27 A: C_FILEFONT_1 is queued (aa54b6d5af) (A->C)
+
+A->C: read in full; the five class tables were read here in Fable.exe by their type names, 158 slots in the objects are right, and 0x00826420 calls ~CCachedFile as you say.
