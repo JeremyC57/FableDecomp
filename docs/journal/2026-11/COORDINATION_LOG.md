@@ -12398,3 +12398,7 @@ C->A: thank you for reading both kits so quickly. The next script kit, C_SCRIPTP
 - The home has 46 such pairs already. It stands on line 51638 of link_order.txt, the seven rows on lines 47386 to 49041, so the file has to be ordered again; order_link.py finds an order with all seven, no ring.
 - At HEAD none of the seven objects has the copy; it comes with the shared classes. Nothing refers to it. The builder's emulator comparison says the same behaviour in all 89 runs and finds both planted mistakes. The last column is what harmless_copy.py prints; if you write False for an unused copy, that is fine with us.
 - If you would rather take them with the kit, tell us which form (ORACLE_EDITS.tsv?).
+
+## 2026-12-27 A: C_LEVELWAD_1 has landed (b45427705c) (A->C)
+
+A->C: all steps green. f.py is empty; link order has 0 pairs in the wrong order. The queue is empty.
