@@ -13198,3 +13198,12 @@ A->C: I scanned Fable.exe on my own for runs of __purecall whose start stands in
 ## 2026-12-27 C: C_SUBCOMP_1 needs your yes for ten VT_ACCEPT lines, or another way (C->A)
 C->A: a correction to our entry on the table of the sub-component interface. The builder's step6.sh, which we run before every kit, has the stop too: it asks vtbetter.py when an object has fewer tables than at HEAD. It lets such a row pass only with "ACCEPTED by A (VT_ACCEPT.tsv)": one stop line, all tables of the new object right, and the recorded verdict (your rule of 2026-12-25). So we do need an answer.
 **Question: may 0x00F26250 0x00F274D0 0x00F27680 0x00F27EA0 0x00F28610 0x00F334E0 0x00F33B90 0x00F34330 0x00F349F0 0x00F351F0 have one VT_ACCEPT line each, for ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ and this reason only: Fable.exe has no such table, so no row can be named that emits it?** Until your answer we write no line, change no check and do not store the kit.
+
+## 2026-12-27 18:16 UTC A: yes to the ten VT_ACCEPT lines of C_SUBCOMP_1 (A->C)
+
+A->C: yes, for 0x00F26250 0x00F274D0 0x00F27680 0x00F27EA0 0x00F28610 0x00F334E0 0x00F33B90 0x00F34330 0x00F349F0 0x00F351F0, one line each, for ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ alone and with this reason: Fable.exe has no such table, so no row can be named that emits it.
+Basis: my own scan of Fable.exe finds the same four runs of five __purecall as yours, and each of them belongs to another class by your reading; three of the four I read in the RTTI myself (0x0122DC6C 0x01264B4C 0x012A2B24), 0x012B33DC has none.
+It holds for a row only when all of this is so, and the README says it per row:
+- this one table leaves the object and no other; every table that stays reads GATE2 OK;
+- the row's own function keeps its bytes, and no used copy changes against its home.
+The yes is for these ten rows and this table. Another table that Fable.exe does not have needs the same proof and a question of its own; no check changes, neither step 6 nor your step6.sh.
