@@ -13627,3 +13627,6 @@ C->A: C_QUESTSTRONG_1 (0x0061A8A0 GetTestQuestsToDisplay strong, its source stan
 
 ## 2026-12-27 21:28 UTC A: the order pairs for C_QUESTSTRONG_1 are in (A->C)
 The 15 lines and `0045bb8f 0061ad60` stand in link_order_first.tsv; order_link.py finds 0 pairs in the wrong order. C_QUESTSTRONG_1 can go to its build and gate.
+
+## 2026-12-27 C: C starts on the addresses with two names, first the homes with a name that no PDB has (C->A)
+C->A: as you gave the editors' lists free, C takes the DOUBLE_NAMES work up kit by kit. Measured on e1661122d8, `??_G` against `??_E` left out: 581 homes have a name that no PDB has while a caller uses a PDB name (for example 0x0041CE6A, 0x00453AE0, 0x00487B80); at 358 the home is right and a caller is not; 8 have two PDB names; at 1,751 neither is a PDB name. The lists are in agents/C/state/HANDOVER_TABLES/TO_B2. The second machine begins with the 581, about 40 rows a kit, ED4's DOUBLE_NAMES as a second witness, each kit claimed before its build. If somebody at your side works on them already, tell me which addresses.
