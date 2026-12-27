@@ -13,8 +13,8 @@ Account C link-first kit, @@NALL@@ rows, all edited.
 ## What to read
 
 - **24 rows have a body of more than one line, or helper text:** 0x006E7740 0x0088EA50 0x00890250 0x00890710 0x008913C0 0x00896A30 0x00896E60 0x008985A0 0x0089AC10 0x0089B110 0x0089BCD0 0x0089BD90 0x0089D970 0x0089DC70 0x0089DD30 0x0089DF10 0x0089DFF0 0x0089E4C0 0x0089F910 0x0089F9E0 0x0089FBB0 0x008A0260 0x008A03F0 0x008A1890
-- 2 rows are one function with a body of one line on the shared class.
-- 3 rows are thin: they include the constructor's file (table below).
+- 1 rows are one function with a body of one line on the shared class.
+- 4 rows are thin: they include the file of another row (table below).
 
 ## What changes
 
@@ -25,14 +25,16 @@ Account C link-first kit, @@NALL@@ rows, all edited.
 | file | thin rows |
 |---|---|
 | 0x006E7740 `CGameScriptInterface::CGameScriptInterface(CMainGameComponent& component, const CGameDefinitionManager& definitions, CWorld& world, CPlayerManager& players, CDisplayEngine& display)` | 0x006E7D50 0x006E7150 0x006E7180 |
+| 0x008A03F0 `CGameScriptInterface::ClearThingBestEnemyTarget(const CScriptThing&) const` | 0x008ABBA0 |
 
 - 0x006E7150, the base's constructor, has no caller and no table entry in Fable.exe. It is the copy that VC7.1 leaves beside the base's class table although the derived constructor has it expanded.
+- **0x008ABBA0 is a thin row of 0x008A03F0,** which calls it.
 - **These headers get opt-ins,** all off by default:
 
 | header | opt-in | what it adds |
 |---|---|---|
 | engine/CGameScriptInterface.h, CGameScriptInterfaceBase.h | FABLE_RETAIL_CGAMESCRIPTINTERFACE_IMPLICIT_DTORS, ..._LOGBOOK_CATEGORY, ..._HEROSTHING | leaves the destructors to the compiler; the enum of slot 308; the member HeroSThing with its type |
-| engine/CTCTargetingAI.h | FABLE_RETAIL_CTCTARGETINGAI_CALLED_SETSCRIPTTARGETOVERRIDE, ..._CLASSTYPENAME | the declaration of 0x008ABBA0; the class name as text |
+| engine/CTCTargetingAI.h | FABLE_RETAIL_CTCTARGETINGAI_CLASSTYPENAME | the class name as text |
 | engine/CTCTargetingBase.h | FABLE_RETAIL_CTCTARGETINGBASE_SCRIPTOVERRIDE | the declaration of 0x007F5890 and one setter |
 | engine/CQuestManager.h | FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE, ..._CARDFROMSCRIPTNAME | two declarations |
 | engine/CMessageEventManager.h | FABLE_RETAIL_CMESSAGEEVENTMANAGER_FOREACH | the declaration of the member template ForEachMessage |
@@ -40,8 +42,11 @@ Account C link-first kit, @@NALL@@ rows, all edited.
 | engine/CTCGold.h, CTCTavernTable.h, CTCDExperienceOrb.h, CTCLight.h | ..._ADDGOLD, ..._SETAVAILABLEFORUSE, ..._SETTODECAYOVERTIME, ..._ISOVERRIDDEN | one accessor with its body, expanded in Fable.exe |
 | engine/NTCScriptedControl_CActionTalkBase.h | FABLE_RETAIL_CACTIONTALKBASE_RESETLASTCAMERATAGINDEX | the static function and the two private statics that it resets |
 
-- **Two rows need the setting of their copies' homes.** 0x006E7740 ends with `#pragma optimize("s", on)`: VC7.1 compiles the members of the timer map at the end of the file, and the copies that the link keeps (0x004DD287 0x004DB948 0x004DB91F 0x004DA2AC) come from units built for size. 0x008ABBA0 uses the switch FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32 that is in engine/CIntelligentPointer.h already.
+- **Two rows need the setting of their copies' homes.** 0x006E7740 ends with `#pragma optimize("s", on)`: VC7.1 compiles the members of the timer map at the end of the file, and the copies that the link keeps (0x004DD287 0x004DB948 0x004DB91F 0x004DA2AC) come from units built for size. 0x008A03F0 and 0x008A0260 use the switch FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32 that is in engine/CIntelligentPointer.h already.
+- **0x008ABBA0 goes from strong to pick-any** (HOME_CHANGE.tsv). `CTCTargetingAI::SetScriptTargetOverride` is an inline function: tc_targeting_ai.hpp, line 23, by the line table of FableWin.pdb. Four rows outside the kit, 0x008C38B0, 0x008C3B50, 0x009547D0 and 0x00974110, use its body from engine/CTCTargetingAI.h and hold pick-any copies already; the kit's rows use the same body now. Fable.exe has it expanded in 0x00974110 and calls it twice.
 - **The test in 0x0089DF10** reads +0x1D of CTCLight, the member Overridden. HEAD's row had called it m_on.
+
+**Inline functions with a body in a shared header.** The line table of FableWin.pdb (coordinator/srclines.py) puts each of them in a header: `CTCDExperienceOrb::SetToDecayOverTime` tcd_experience_orb.hpp 25, `CTCGold::AddGold` tc_gold.hpp 18, `CTCLight::IsOverridden` tc_light.hpp 48, `CTCTargetingAI::StatGetClassTypeName` tc_targeting_ai.hpp 10, `CTCTargetingBase::SetScriptOverrideIgnoreEverything` tc_targeting_base.hpp 38, `CTCTavernTable::SetAvailableForUse` tc_tavern_table.hpp 59, `CActionTalkBase::ResetLastCameraTagIndex` tc_scripted_control.hpp 214.
 
 **On top.** 0x008ABBA0 had a made-up name, `CClass_008abba0::AssignTarget_008abba0`. All three PDBs have `CTCTargetingAI::SetScriptTargetOverride(CThingCreatureBase*)`. Its two calls are 0x008A0364 in 0x008A0260 and 0x008A04B4 in 0x008A03F0; both rows are in the kit. descriptive_names.tsv has no line for it.
 
@@ -79,7 +84,7 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 | table | class | slots | rows |
 |---|---|---|---|
 | 0x01238C8C | CScriptThing | 79 | 0x0089F9E0 0x0089F910 0x0089FBB0 0x006E7740 0x006E7D50 0x006E7150 0x006E7180 |
-| 0x0123E7D8 | CIntelligentPointer<CThingCreatureBase> | 1 | 0x008ABBA0 |
+| 0x0123E7D8 | CIntelligentPointer<CThingCreatureBase> | 1 | 0x008A03F0 0x008ABBA0 0x008A0260 |
 | 0x0126009C | CGameScriptInterfaceBase | 917 | 0x006E7740 0x006E7D50 0x006E7150 0x006E7180 |
 | 0x01260F0C | CGameScriptInterface | 918 | 0x006E7740 0x006E7D50 0x006E7150 0x006E7180 |
 

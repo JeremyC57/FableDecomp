@@ -1,0 +1,2444 @@
+diff --git a/rebuild/src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp b/rebuild/src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp
+index 1247ce8..baa2e8c 100644
+--- a/rebuild/src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp
++++ b/rebuild/src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp
+@@ -1,28 +1,45 @@
++// CConsoleCommandLine::Reset(), CConsole::ResetCommandLineBuffers() and CConsole::RevertToUserEntry() -- three functions of retail's console file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA4F0, length 26 bytes; then 0x009EA5A0 (53 bytes) and 0x009EA660 (94 bytes), whose rows include this file.
++// Names: ?Reset@CConsoleCommandLine@@AAEXXZ, ?ResetCommandLineBuffers@CConsole@@AAEXXZ, ?RevertToUserEntry@CConsole@@AAEXXZ; private in the PDBs.
++// Order: lib_console2.cpp 401-405, 1271-1276 and 1280-1295 in FableWin.pdb. Reset() is an ordinary function there; the two others stand behind it in the
++//   same file and have it expanded, so the three share one file here.
++// Callees: CCharString::operator=(const char*) 0x0099EFE0 with the empty text 0x0122D70E; CCharString::operator=(const CCharString&) 0x0099EFB0, inside the
++//   compiler-generated assignment of the command line in 0x009EA660.
++// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
+ // Leaf: ?Reset@CConsoleCommandLine@@AAEXXZ
+-// CConsoleCommandLine::Reset() -- clear the typed entry, the user-entry flag and the cursor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA4F0, length 26 bytes.
+-// Callees: CCharString::operator=(const char*) @ 0x0099EFE0 with the empty literal @ 0x0122D70E.
+-// Layout from the PDB (CConsoleCommandLine, 16 bytes): vptr, CCharString CurrentEntry +0x04,
+-// bool UserEntry +0x08, long CursorPosition +0x0c. The flag and the cursor are both cleared from
+-// the same zero register (xor eax ; mov [+8],al ; mov [+0xc],eax).
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const char* text);   // 0x0099EFE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCONSOLE_HISTORY
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_SETSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RESET_DECL
++#include "engine/CConsole.h"
+ 
+-class CConsoleCommandLine { public:
+-    virtual void v00();
+-    CCharString CurrentEntry;       // +0x04
+-    bool        UserEntry;          // +0x08
+-    long        CursorPosition;     // +0x0c
+-    private:
+-    void Reset();
+-    public:
+-};
+-
+-void CConsoleCommandLine::Reset()
++void CConsoleCommandLine::Reset()                                  // 0x009EA4F0
+ {
+     CurrentEntry = "";
+     UserEntry = false;
+     CursorPosition = 0;
+-}
+\ No newline at end of file
++}
++
++void CConsole::ResetCommandLineBuffers()                         // 0x009EA5A0
++{
++    FrontCommandLine.Reset();
++    BackCommandLine.Reset();
++    GuessMode = false;
++    HistoryMode = false;
++}
++
++void CConsole::RevertToUserEntry()                               // 0x009EA660
++{
++    if (GuessMode) {
++        FrontCommandLine = BackCommandLine;
++        GuessMode = false;
++    }
++    else if (HistoryMode) {
++        FrontCommandLine = BackCommandLine;
++        HistoryMode = false;
++    }
++    else {
++        FrontCommandLine.Reset();
++    }
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp b/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp
+index 793f763..ab4b281 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp
+@@ -1,83 +1,4 @@
+-// CConsole::ResetCommandLineBuffers() -- empty both the front and the back command lines and leave guess and history modes
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA5A0, length 53 bytes.
+-// Callees: CCharString::operator=(const char*) @ 0x0099EFE0 (x2, the shared "" literal at 0x0122D70E).
+-// Layout: Ego_r.pdb CConsole has FrontCommandLine at +0x24 and HistoryMode at +0x70, but every retail
+-// std::map is 12 bytes (PDB 16) and the retail std::list is the sentinel pointer only (PDB 12), so the
+-// shipped offsets are 0x14 lower from CommandLineHistory on: FrontCommandLine +0x1c (CurrentEntry +0x20,
+-// UserEntry +0x24, CursorPosition +0x28), BackCommandLine +0x2c, CommandLineHistory +0x4c, HistoryMode
+-// +0x5c, HistoryPos +0x60, GuessMode +0x65 -- hence the `_Retail` model. A CConsoleCommandLine is
+-// {vptr, CCharString CurrentEntry +4, bool UserEntry +8, long CursorPosition +0xc} (vtable 0x0129C400);
+-// its compiler-generated operator= copies the three members (the string through
+-// CCharString::operator= @ 0x0099EFB0).
+-// Each command line's Reset() assigns the empty literal, clears UserEntry and zeroes the cursor; the
+-// zero register is shared by all the byte/dword clears, and the second literal push is scheduled
+-// between the first line's stores.
++// CConsole::ResetCommandLineBuffers() -- empty both command lines and leave guess and history mode
+ // Leaf: ?ResetCommandLineBuffers@CConsole@@AAEXXZ
+-// Name (NF378): Ego_r.pdb / FableWin.pdb ?ResetCommandLineBuffers@CConsole@@AAEXXZ (private); BSim and Ego_r lib_console2.obj membership, the five console rows in
+-// object order 13 / 21 / 36 / 37 / 40 = retail 0x009EA5A0 / 0x009EA660 / 0x009EA980 / 0x009EA9E0 / 0x009EAB80 (was the stand-in
+-// CConsole_Retail; no engine/CConsole.h, so the local model takes the real class name).
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+-    const CCharString& operator=(const char* text);             // 0x0099EFE0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    void Reset()                                                // an empty, non-user entry with the cursor at the start
+-    {
+-        CurrentEntry = "";                                      // the shared empty literal 0x0122D70E
+-        UserEntry = false;
+-        CursorPosition = 0;
+-    }
+-};
+-
+-template<class T> struct CRetailList {                          // retail std::list: the sentinel pointer only, node = {next, prev, value}
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
+-};
+-
+-class CConsole { public:                                        // retail offsets (Ego_r.pdb minus the container shrink, see the header comment)
+-    virtual void v00();
+-    unsigned char       _maps[0x18];                            // +0x04 KeyBindingMap, +0x10 StringBindingMap (12 bytes each)
+-    CConsoleCommandLine FrontCommandLine;                       // +0x1c
+-    CConsoleCommandLine BackCommandLine;                        // +0x2c
+-    CCharString         HelpBarString;                          // +0x3c
+-    unsigned char       _registered[0x0c];                      // +0x40 RegisteredConsoleInputs
+-    CRetailList<CConsoleCommandLine>           CommandLineHistory;    // +0x4c
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryStart;   // +0x50
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryFinish;  // +0x54
+-    long                NumberOfHistoryLinesOnscreen;           // +0x58
+-    bool                HistoryMode;                            // +0x5c
+-    CRetailList<CConsoleCommandLine>::iterator HistoryPos;      // +0x60
+-    bool                MovingIntoHistory;                      // +0x64
+-    bool                GuessMode;                              // +0x65
+-
+-private:
+-    void ResetCommandLineBuffers();
+-};
+-
+-void CConsole::ResetCommandLineBuffers()
+-{
+-    FrontCommandLine.Reset();
+-    BackCommandLine.Reset();
+-    GuessMode = false;
+-    HistoryMode = false;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EA5A0, 53 bytes. The file of 0x009EA4F0 holds the code: retail has the three functions in one source file.
++#include "../src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp"
+diff --git a/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp b/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp
+index 4678c1b..5677380 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp
+@@ -1,92 +1,4 @@
+-// CConsole::RevertToUserEntry() -- leaving a guess or the history restores the saved user entry into the front command line, otherwise the front line is emptied
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA660, length 94 bytes (+ int3 padding).
+-// Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0 (the two memberwise command-line
+-// copies), CCharString::operator=(const char*) @ 0x0099EFE0 (the "" literal at 0x0122D70E).
+-// Layout: Ego_r.pdb CConsole has FrontCommandLine at +0x24 and HistoryMode at +0x70, but every retail
+-// std::map is 12 bytes (PDB 16) and the retail std::list is the sentinel pointer only (PDB 12), so the
+-// shipped offsets are 0x14 lower from CommandLineHistory on: FrontCommandLine +0x1c (CurrentEntry +0x20,
+-// UserEntry +0x24, CursorPosition +0x28), BackCommandLine +0x2c, CommandLineHistory +0x4c, HistoryMode
+-// +0x5c, HistoryPos +0x60, GuessMode +0x65 -- hence the `_Retail` model. A CConsoleCommandLine is
+-// {vptr, CCharString CurrentEntry +4, bool UserEntry +8, long CursorPosition +0xc} (vtable 0x0129C400);
+-// its compiler-generated operator= copies the three members (the string through
+-// CCharString::operator= @ 0x0099EFB0).
+-// Three exits: GuessMode (tested first) and HistoryMode each copy BackCommandLine into
+-// FrontCommandLine (compiler-generated operator=: string assignment, then the bool and the cursor)
+-// and clear their own flag; the fall-through resets the front line. The zero register and the front
+-// line's address are hoisted above the first test.
++// CConsole::RevertToUserEntry() -- leaving a guess or the history restores the saved user entry into the front command line; otherwise the front line is emptied
+ // Leaf: ?RevertToUserEntry@CConsole@@AAEXXZ
+-// Name (NF378): Ego_r.pdb / FableWin.pdb ?RevertToUserEntry@CConsole@@AAEXXZ (private); BSim and Ego_r lib_console2.obj membership, the five console rows in
+-// object order 13 / 21 / 36 / 37 / 40 = retail 0x009EA5A0 / 0x009EA660 / 0x009EA980 / 0x009EA9E0 / 0x009EAB80 (was the stand-in
+-// CConsole_Retail; no engine/CConsole.h, so the local model takes the real class name).
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+-    const CCharString& operator=(const char* text);             // 0x0099EFE0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    void Reset()                                                // an empty, non-user entry with the cursor at the start
+-    {
+-        CurrentEntry = "";                                      // the shared empty literal 0x0122D70E
+-        UserEntry = false;
+-        CursorPosition = 0;
+-    }
+-};
+-
+-template<class T> struct CRetailList {                          // retail std::list: the sentinel pointer only, node = {next, prev, value}
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
+-};
+-
+-class CConsole { public:                                        // retail offsets (Ego_r.pdb minus the container shrink, see the header comment)
+-    virtual void v00();
+-    unsigned char       _maps[0x18];                            // +0x04 KeyBindingMap, +0x10 StringBindingMap (12 bytes each)
+-    CConsoleCommandLine FrontCommandLine;                       // +0x1c
+-    CConsoleCommandLine BackCommandLine;                        // +0x2c
+-    CCharString         HelpBarString;                          // +0x3c
+-    unsigned char       _registered[0x0c];                      // +0x40 RegisteredConsoleInputs
+-    CRetailList<CConsoleCommandLine>           CommandLineHistory;    // +0x4c
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryStart;   // +0x50
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryFinish;  // +0x54
+-    long                NumberOfHistoryLinesOnscreen;           // +0x58
+-    bool                HistoryMode;                            // +0x5c
+-    CRetailList<CConsoleCommandLine>::iterator HistoryPos;      // +0x60
+-    bool                MovingIntoHistory;                      // +0x64
+-    bool                GuessMode;                              // +0x65
+-
+-private:
+-    void RevertToUserEntry();
+-};
+-
+-void CConsole::RevertToUserEntry()
+-{
+-    if (GuessMode) {
+-        FrontCommandLine = BackCommandLine;
+-        GuessMode = false;
+-    }
+-    else if (HistoryMode) {
+-        FrontCommandLine = BackCommandLine;
+-        HistoryMode = false;
+-    }
+-    else {
+-        FrontCommandLine.Reset();
+-    }
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EA660, 94 bytes. The file of 0x009EA4F0 holds the code: retail has the three functions in one source file.
++#include "../src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp"
+diff --git a/rebuild/src/compiled/00/9e/CConsole_PrevInHistory_009ea980.cpp b/rebuild/src/compiled/00/9e/CConsole_PrevInHistory_009ea980.cpp
+index 80a4371..686a8ff 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_PrevInHistory_009ea980.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_PrevInHistory_009ea980.cpp
+@@ -1,84 +1,19 @@
+-// CConsole::PrevInHistory() -- walk the history position towards older entries until a user entry is found and shown in the front command line; without one, the position is restored
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA980, length 92 bytes (+ int3 padding).
+-// Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0 (inside the memberwise
+-// CConsoleCommandLine copy).
+-// Layout: Ego_r.pdb CConsole has FrontCommandLine at +0x24 and HistoryMode at +0x70, but every retail
+-// std::map is 12 bytes (PDB 16) and the retail std::list is the sentinel pointer only (PDB 12), so the
+-// shipped offsets are 0x14 lower from CommandLineHistory on: FrontCommandLine +0x1c (CurrentEntry +0x20,
+-// UserEntry +0x24, CursorPosition +0x28), BackCommandLine +0x2c, CommandLineHistory +0x4c, HistoryMode
+-// +0x5c, HistoryPos +0x60, GuessMode +0x65 -- hence the `_Retail` model. A CConsoleCommandLine is
+-// {vptr, CCharString CurrentEntry +4, bool UserEntry +8, long CursorPosition +0xc} (vtable 0x0129C400);
+-// its compiler-generated operator= copies the three members (the string through
+-// CCharString::operator= @ 0x0099EFB0).
+-// The history list is newest-first, so "previous" steps forward through the nodes. The loop condition
+-// re-reads the list head (end()) through the retail list iterator on every pass; the peeled first test
+-// jumps straight to the restore (found is known false there), the found flag rides in cl, and the
+-// saved start position in ebx.
++// CConsole::PrevInHistory() -- walk the history position towards older entries until a user entry is found and shown in the front command line; without one the position is restored
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA980, length 92 bytes.
++// Name: ?PrevInHistory@CConsole@@AAEXXZ stands in all three PDBs; private; lib_console2.cpp 1113-1130 in FableWin.pdb.
++// Callees: CCharString::operator=(const CCharString&) 0x0099EFB0, inside the command line's compiler-generated assignment, which is expanded.
++// Shape: the list holds the newest line first, so "previous" steps forward through the nodes.
++// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
+ // Leaf: ?PrevInHistory@CConsole@@AAEXXZ
+-// Name (NF378): Ego_r.pdb / FableWin.pdb ?PrevInHistory@CConsole@@AAEXXZ (private); BSim and Ego_r lib_console2.obj membership, the five console rows in
+-// object order 13 / 21 / 36 / 37 / 40 = retail 0x009EA5A0 / 0x009EA660 / 0x009EA980 / 0x009EA9E0 / 0x009EAB80 (was the stand-in
+-// CConsole_Retail; no engine/CConsole.h, so the local model takes the real class name).
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+-    const CCharString& operator=(const char* text);             // 0x0099EFE0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    void Reset()                                                // an empty, non-user entry with the cursor at the start
+-    {
+-        CurrentEntry = "";                                      // the shared empty literal 0x0122D70E
+-        UserEntry = false;
+-        CursorPosition = 0;
+-    }
+-};
+-
+-template<class T> struct CRetailList {                          // retail std::list: the sentinel pointer only, node = {next, prev, value}
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
+-};
+-
+-class CConsole { public:                                        // retail offsets (Ego_r.pdb minus the container shrink, see the header comment)
+-    virtual void v00();
+-    unsigned char       _maps[0x18];                            // +0x04 KeyBindingMap, +0x10 StringBindingMap (12 bytes each)
+-    CConsoleCommandLine FrontCommandLine;                       // +0x1c
+-    CConsoleCommandLine BackCommandLine;                        // +0x2c
+-    CCharString         HelpBarString;                          // +0x3c
+-    unsigned char       _registered[0x0c];                      // +0x40 RegisteredConsoleInputs
+-    CRetailList<CConsoleCommandLine>           CommandLineHistory;    // +0x4c
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryStart;   // +0x50
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryFinish;  // +0x54
+-    long                NumberOfHistoryLinesOnscreen;           // +0x58
+-    bool                HistoryMode;                            // +0x5c
+-    CRetailList<CConsoleCommandLine>::iterator HistoryPos;      // +0x60
+-    bool                MovingIntoHistory;                      // +0x64
+-    bool                GuessMode;                              // +0x65
+-
+-private:
+-    void PrevInHistory();
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCONSOLE_HISTORY
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_SETSTRING
++#include "engine/CConsole.h"
+ 
+ void CConsole::PrevInHistory()
+ {
+-    CRetailList<CConsoleCommandLine>::iterator start = HistoryPos;
++    std::list<CConsoleCommandLine>::iterator start = HistoryPos;
+     bool found = false;
+     while (HistoryPos != CommandLineHistory.end() && !found) {
+         ++HistoryPos;
+@@ -89,4 +24,4 @@ void CConsole::PrevInHistory()
+     }
+     if (!found)
+         HistoryPos = start;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_NextInHistory_009ea9e0.cpp b/rebuild/src/compiled/00/9e/CConsole_NextInHistory_009ea9e0.cpp
+index b685739..b2e26de 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_NextInHistory_009ea9e0.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_NextInHistory_009ea9e0.cpp
+@@ -1,80 +1,16 @@
+-// CConsole::NextInHistory() -- walk the history position towards newer entries until a user entry is found and shown; past the newest entry the user's own line is restored
++// CConsole::NextInHistory() -- walk the history position towards newer entries until a user entry is found and shown; past the newest one the user's own line comes back
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA9E0, length 92 bytes.
+-// Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0 (inside the memberwise
+-// CConsoleCommandLine copy), CConsole::RevertToUserEntry @ 0x009EA660 (tail call).
+-// Layout: Ego_r.pdb CConsole has FrontCommandLine at +0x24 and HistoryMode at +0x70, but every retail
+-// std::map is 12 bytes (PDB 16) and the retail std::list is the sentinel pointer only (PDB 12), so the
+-// shipped offsets are 0x14 lower from CommandLineHistory on: FrontCommandLine +0x1c (CurrentEntry +0x20,
+-// UserEntry +0x24, CursorPosition +0x28), BackCommandLine +0x2c, CommandLineHistory +0x4c, HistoryMode
+-// +0x5c, HistoryPos +0x60, GuessMode +0x65 -- hence the `_Retail` model. A CConsoleCommandLine is
+-// {vptr, CCharString CurrentEntry +4, bool UserEntry +8, long CursorPosition +0xc} (vtable 0x0129C400);
+-// its compiler-generated operator= copies the three members (the string through
+-// CCharString::operator= @ 0x0099EFB0).
+-// The history list is newest-first, so "next" steps backward (prev links) and stops at begin(),
+-// which the retail list iterator re-reads from the head node on every pass; the found flag rides in
+-// al and the peeled first test jumps straight to the revert.
++// Name: ?NextInHistory@CConsole@@AAEXXZ stands in all three PDBs; private; lib_console2.cpp 1134-1151 in FableWin.pdb.
++// Callees: CCharString::operator=(const CCharString&) 0x0099EFB0, inside the command line's compiler-generated assignment, which is expanded.
++//   RevertToUserEntry 0x009EA660 (tail jump).
++// Shape: the list holds the newest line first, so "next" steps back through the nodes and stops at begin().
++// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
+ // Leaf: ?NextInHistory@CConsole@@AAEXXZ
+-// Name (NF378): Ego_r.pdb / FableWin.pdb ?NextInHistory@CConsole@@AAEXXZ (private); BSim and Ego_r lib_console2.obj membership, the five console rows in
+-// object order 13 / 21 / 36 / 37 / 40 = retail 0x009EA5A0 / 0x009EA660 / 0x009EA980 / 0x009EA9E0 / 0x009EAB80 (was the stand-in
+-// CConsole_Retail; no engine/CConsole.h, so the local model takes the real class name).
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+-    const CCharString& operator=(const char* text);             // 0x0099EFE0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    void Reset()                                                // an empty, non-user entry with the cursor at the start
+-    {
+-        CurrentEntry = "";                                      // the shared empty literal 0x0122D70E
+-        UserEntry = false;
+-        CursorPosition = 0;
+-    }
+-};
+-
+-template<class T> struct CRetailList {                          // retail std::list: the sentinel pointer only, node = {next, prev, value}
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
+-};
+-
+-class CConsole { public:                                        // retail offsets (Ego_r.pdb minus the container shrink, see the header comment)
+-    virtual void v00();
+-    unsigned char       _maps[0x18];                            // +0x04 KeyBindingMap, +0x10 StringBindingMap (12 bytes each)
+-    CConsoleCommandLine FrontCommandLine;                       // +0x1c
+-    CConsoleCommandLine BackCommandLine;                        // +0x2c
+-    CCharString         HelpBarString;                          // +0x3c
+-    unsigned char       _registered[0x0c];                      // +0x40 RegisteredConsoleInputs
+-    CRetailList<CConsoleCommandLine>           CommandLineHistory;    // +0x4c
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryStart;   // +0x50
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryFinish;  // +0x54
+-    long                NumberOfHistoryLinesOnscreen;           // +0x58
+-    bool                HistoryMode;                            // +0x5c
+-    CRetailList<CConsoleCommandLine>::iterator HistoryPos;      // +0x60
+-    bool                MovingIntoHistory;                      // +0x64
+-    bool                GuessMode;                              // +0x65
+-
+-private:
+-    void RevertToUserEntry();                                   // 0x009EA660
+-    void NextInHistory();
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCONSOLE_HISTORY
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_SETSTRING
++#include "engine/CConsole.h"
+ 
+ void CConsole::NextInHistory()
+ {
+@@ -88,4 +24,4 @@ void CConsole::NextInHistory()
+     }
+     if (!found)
+         RevertToUserEntry();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_SetHistoryMode_009eab80.cpp b/rebuild/src/compiled/00/9e/CConsole_SetHistoryMode_009eab80.cpp
+index c91ea64..2277a2d 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_SetHistoryMode_009eab80.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_SetHistoryMode_009eab80.cpp
+@@ -1,88 +1,32 @@
+-// CConsole::SetHistoryMode() -- start browsing the history: the position goes to the newest user entry, which is copied into the front command line
++// CConsole::SetHistoryMode() -- start to browse the history: the position goes to the newest user entry, which is copied into the front command line
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EAB80, length 82 bytes.
+-// Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0 (inside the memberwise
+-// CConsoleCommandLine copy).
+-// Layout: Ego_r.pdb CConsole has FrontCommandLine at +0x24 and HistoryMode at +0x70, but every retail
+-// std::map is 12 bytes (PDB 16) and the retail std::list is the sentinel pointer only (PDB 12), so the
+-// shipped offsets are 0x14 lower from CommandLineHistory on: FrontCommandLine +0x1c (CurrentEntry +0x20,
+-// UserEntry +0x24, CursorPosition +0x28), BackCommandLine +0x2c, CommandLineHistory +0x4c, HistoryMode
+-// +0x5c, HistoryPos +0x60, GuessMode +0x65 -- hence the `_Retail` model. A CConsoleCommandLine is
+-// {vptr, CCharString CurrentEntry +4, bool UserEntry +8, long CursorPosition +0xc} (vtable 0x0129C400);
+-// its compiler-generated operator= copies the three members (the string through
+-// CCharString::operator= @ 0x0099EFB0).
+-// A plain forward scan from begin() with the member iterator itself as the loop variable (every
+-// step re-reads and re-stores HistoryPos); the first user entry is dereferenced again through the
+-// member for the copy (`mov edi,[esi+60h] ; add edi,8`) and HistoryMode is set. Nothing happens when
+-// the history holds no user entry.
++// Name: ?SetHistoryMode@CConsole@@AAEXXZ stands in all three PDBs; private; lib_console2.cpp 1095-1109 in FableWin.pdb.
++// Callees: CCharString::operator=(const CCharString&) 0x0099EFB0, inside the command line's compiler-generated assignment, which is expanded.
++// Shape: the member HistoryPos is itself the loop variable, as in FableWin.pdb's copy (0x030AEF20), which begins with a call of ResetHistory
++//   (lib_console2.cpp 1155-1157). That one is an ordinary function behind this one. Fable.exe has it expanded here; its own copy there is 0x009EAA40,
++//   which has no row yet, so it is marked inline. Without a user entry the position ends at end() and the mode stays as it was.
++// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
+ // Leaf: ?SetHistoryMode@CConsole@@AAEXXZ
+-// Name (NF378): Ego_r.pdb / FableWin.pdb ?SetHistoryMode@CConsole@@AAEXXZ (private); BSim and Ego_r lib_console2.obj membership, the five console rows in
+-// object order 13 / 21 / 36 / 37 / 40 = retail 0x009EA5A0 / 0x009EA660 / 0x009EA980 / 0x009EA9E0 / 0x009EAB80 (was the stand-in
+-// CConsole_Retail; no engine/CConsole.h, so the local model takes the real class name).
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+-    const CCharString& operator=(const char* text);             // 0x0099EFE0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    void Reset()                                                // an empty, non-user entry with the cursor at the start
+-    {
+-        CurrentEntry = "";                                      // the shared empty literal 0x0122D70E
+-        UserEntry = false;
+-        CursorPosition = 0;
+-    }
+-};
+-
+-template<class T> struct CRetailList {                          // retail std::list: the sentinel pointer only, node = {next, prev, value}
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
+-};
+-
+-class CConsole { public:                                        // retail offsets (Ego_r.pdb minus the container shrink, see the header comment)
+-    virtual void v00();
+-    unsigned char       _maps[0x18];                            // +0x04 KeyBindingMap, +0x10 StringBindingMap (12 bytes each)
+-    CConsoleCommandLine FrontCommandLine;                       // +0x1c
+-    CConsoleCommandLine BackCommandLine;                        // +0x2c
+-    CCharString         HelpBarString;                          // +0x3c
+-    unsigned char       _registered[0x0c];                      // +0x40 RegisteredConsoleInputs
+-    CRetailList<CConsoleCommandLine>           CommandLineHistory;    // +0x4c
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryStart;   // +0x50
+-    CRetailList<CConsoleCommandLine>::iterator VisibleHistoryFinish;  // +0x54
+-    long                NumberOfHistoryLinesOnscreen;           // +0x58
+-    bool                HistoryMode;                            // +0x5c
+-    CRetailList<CConsoleCommandLine>::iterator HistoryPos;      // +0x60
+-    bool                MovingIntoHistory;                      // +0x64
+-    bool                GuessMode;                              // +0x65
+-
+-private:
+-    void SetHistoryMode();
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCONSOLE_HISTORY
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_SETSTRING
++#include "engine/CConsole.h"
+ 
+ void CConsole::SetHistoryMode()
+ {
+-    for (HistoryPos = CommandLineHistory.begin(); HistoryPos != CommandLineHistory.end(); ++HistoryPos) {
++    ResetHistory();
++    while (HistoryPos != CommandLineHistory.end()) {
+         if (HistoryPos->UserEntry) {
+             FrontCommandLine = *HistoryPos;
+             HistoryMode = true;
+-            return;
++            break;
+         }
++        ++HistoryPos;
+     }
+-}
+\ No newline at end of file
++}
++
++inline void CConsole::ResetHistory()
++{
++    HistoryPos = CommandLineHistory.begin();
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_ScrollToHistoryBeginning_009eac80.cpp b/rebuild/src/compiled/00/9e/CConsole_ScrollToHistoryBeginning_009eac80.cpp
+index b4da08b..62c0cdb 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_ScrollToHistoryBeginning_009eac80.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ScrollToHistoryBeginning_009eac80.cpp
+@@ -1,112 +1,22 @@
+-// CConsole::ScrollToHistoryBeginning() -- show the oldest history lines: the visible window starts at begin() and spans min(size, lines onscreen)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009EAC80, 143 bytes. PDB: ?ScrollToHistoryBeginning@CConsole@@AAEXXZ (the CConsole
+-//   method whose behaviour fits: both visible-window iterators reset to begin(); no xref proof). Catalog label
+-//   "LinkedList_RotateToIndex" is wrong.
+-// Shape: STLport list (sentinel pointer only); size() is distance(begin(), end()) and is evaluated twice (once per
+-//   branch); advance() is the bidirectional __advance (if n > 0 forward, else backward) with the member iterator as
+-//   the loop variable (re-read / re-stored each step). The long line count against the unsigned size compares unsigned
+-//   (jbe); the second advance takes the unsigned size, so its backward loop survives behind a je.
+-// Layout: retail CConsole offsets as in the landed CConsole::SetHistoryMode 0x009EAB80: CommandLineHistory +0x4c,
+-//   VisibleHistoryStart +0x50, VisibleHistoryFinish +0x54, NumberOfHistoryLinesOnscreen +0x58.
+-// Leaf: ?ScrollToHistoryBeginning@CConsole_Retail@@QAEXXZ
+-namespace std {
+-
+-struct input_iterator_tag { input_iterator_tag() {} };
+-struct bidirectional_iterator_tag : input_iterator_tag { bidirectional_iterator_tag() {} };
+-
+-struct _List_node_base
+-{
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : _List_node_base
+-{
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp> struct _List_iterator
+-{
+-    _List_node_base* _M_node;
+-    _List_iterator() {}
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) {}
+-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    _List_iterator& operator--() { _M_node = _M_node->_M_prev; return *this; }
+-    bool operator==(const _List_iterator& __y) const { return _M_node == __y._M_node; }
+-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _InputIterator, class _Distance>
+-inline void __distance(const _InputIterator& __first, const _InputIterator& __last, _Distance& __n, const input_iterator_tag&)
+-{
+-    _InputIterator __it(__first);
+-    while (__it != __last) { ++__it; ++__n; }
+-}
+-
+-template <class _BidirectionalIterator, class _Distance>
+-inline void __advance(_BidirectionalIterator& __i, _Distance __n, const bidirectional_iterator_tag&)
+-{
+-    if (__n > 0)
+-        while (__n--) ++__i;
+-    else
+-        while (__n++) --__i;
+-}
+-
+-template <class _InputIterator, class _Distance>
+-inline void advance(_InputIterator& __i, _Distance __n)
+-{
+-    __advance(__i, __n, bidirectional_iterator_tag());
+-}
+-
+-template <class _Tp> class list
+-{
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    _List_node_base* _M_node;
+-    iterator begin() const { return iterator(_M_node->_M_next); }
+-    iterator end() const { return iterator(_M_node); }
+-    unsigned int size() const
+-    {
+-        unsigned int __result = 0;
+-        __distance(begin(), end(), __result, input_iterator_tag());
+-        return __result;
+-    }
+-};
+-
+-} // namespace std
+-
+-class CCharString { public: void* PStringData; };
+-
+-class CConsoleCommandLine                                      // vtable 0x0129C400 (16 bytes)
+-{ public:
+-    virtual void v00();
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-};
+-
+-struct CConsole_Retail                                          // retail offsets (see the landed CConsole::SetHistoryMode 0x009EAB80)
+-{
+-    virtual void v00();
+-    unsigned char       _maps[0x18];                            // +0x04 KeyBindingMap, +0x10 StringBindingMap (12 bytes each)
+-    CConsoleCommandLine FrontCommandLine;                       // +0x1c
+-    CConsoleCommandLine BackCommandLine;                        // +0x2c
+-    CCharString         HelpBarString;                          // +0x3c
+-    unsigned char       _registered[0x0c];                      // +0x40 RegisteredConsoleInputs
+-    std::list<CConsoleCommandLine>           CommandLineHistory;    // +0x4c
+-    std::list<CConsoleCommandLine>::iterator VisibleHistoryStart;   // +0x50
+-    std::list<CConsoleCommandLine>::iterator VisibleHistoryFinish;  // +0x54
+-    long                NumberOfHistoryLinesOnscreen;           // +0x58
+-
+-    void ScrollToHistoryBeginning();
+-};
+-
+-void CConsole_Retail::ScrollToHistoryBeginning()
++// CConsole::ScrollToHistoryBeginning() -- show the newest history lines: the visible window starts at begin() and spans the smaller of the size and the lines on screen
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EAC80, length 143 bytes.
++// Name: ?ScrollToHistoryBeginning@CConsole@@AAEXXZ stands in all three PDBs; private; lib_console2.cpp 995-1005 in FableWin.pdb.
++// Shape: size() stands twice, once per branch. advance() is STLport's form for a list iterator, a loop for each sign; the unsigned size keeps the
++//   backward loop behind a test for zero. The long line count is compared with the unsigned size as unsigned.
++// Caller: AddCommandLineToHistory 0x009EAF80, through ResetHistory, which is expanded there.
++// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
++// Leaf: ?ScrollToHistoryBeginning@CConsole@@AAEXXZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_ADVANCE
++#define FABLE_RETAIL_CCONSOLE_HISTORY
++#include "engine/CConsole.h"
++
++void CConsole::ScrollToHistoryBeginning()
+ {
+     VisibleHistoryStart = VisibleHistoryFinish = CommandLineHistory.begin();
+     if (CommandLineHistory.size() > NumberOfHistoryLinesOnscreen)
+         std::advance(VisibleHistoryFinish, NumberOfHistoryLinesOnscreen);
+     else
+         std::advance(VisibleHistoryFinish, CommandLineHistory.size());
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_AddCommandLineToHistory_009eaf80.cpp b/rebuild/src/compiled/00/9e/CConsole_AddCommandLineToHistory_009eaf80.cpp
+index 215cb80..0632f0d 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_AddCommandLineToHistory_009eaf80.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_AddCommandLineToHistory_009eaf80.cpp
+@@ -1,70 +1,25 @@
+-// 009eaf80 CConsole::AddCommandLineToHistory
+-// Flags:
++// CConsole::AddCommandLineToHistory(const CConsoleCommandLine&) -- put a line at the front of the history, which keeps 256 lines, and show the beginning again
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EAF80, length 107 bytes.
++// Name: ?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z stands in all three PDBs; private; lib_console2.cpp 958-965 in FableWin.pdb.
++// Callees: free 0x00BFEA14 and the line's deleting destructor (slot 0) in the expanded pop_back(), list<CConsoleCommandLine>::insert 0x009EEB00,
++//   ScrollToHistoryBeginning 0x009EAC80.
++// Shape: FableWin.pdb's copy (0x030ADF80) calls size, pop_back, push_front and ScrollToHistoryBeginning, in this order; push_front is insert at begin().
++// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
+ // Leaf: ?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z
+-#include "fable_compiler.h"
+-#include <stddef.h>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-extern "C" void __cdecl free(void*);
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CCharStringData;
+-class CCharString{public:CCharStringData*PStringData;};
+-// Layout: original base4, CurrentEntry4, UserEntry8, CursorPosition12, size16.
+-class CConsoleCommandLine:public CBaseClass{public:CCharString CurrentEntry;bool UserEntry;long CursorPosition;virtual~CConsoleCommandLine();};
+-namespace std{
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};
+-struct _List_node_base{_List_node_base*_M_next,*_M_prev;};
+-template<class T>struct _List_node:public _List_node_base{T _M_data;};
+-struct _List_iterator_base{
+- _List_node_base*_M_node;
+- FABLE_FORCEINLINE _List_iterator_base(_List_node_base*p):_M_node(p){}
+- FABLE_FORCEINLINE void _M_incr(){_M_node=_M_node->_M_next;}
+- FABLE_FORCEINLINE void _M_decr(){_M_node=_M_node->_M_prev;}
+- FABLE_FORCEINLINE bool operator==(const _List_iterator_base&x)const{return _M_node==x._M_node;}
+- FABLE_FORCEINLINE bool operator!=(const _List_iterator_base&x)const{return _M_node!=x._M_node;}
+-};
+-template<class T>struct _Nonconst_traits{typedef T*pointer;typedef T&reference;};
+-template<class T>struct _Const_traits{typedef const T*pointer;typedef const T&reference;};
+-template<class T,class Traits>struct _List_iterator:public _List_iterator_base{
+- typedef _List_iterator<T,_Nonconst_traits<T> >iterator;
+- FABLE_FORCEINLINE _List_iterator(_List_node<T>*p):_List_iterator_base(p){}
+- FABLE_FORCEINLINE _List_iterator(const iterator&x):_List_iterator_base(x._M_node){}
+- FABLE_FORCEINLINE _List_iterator&operator++(){this->_M_incr();return *this;}
+- FABLE_FORCEINLINE _List_iterator&operator--(){this->_M_decr();return *this;}
+-};
+-template<class I>FABLE_FORCEINLINE ptrdiff_t __distance(const I&first,const I&last,const input_iterator_tag&){ptrdiff_t n=0;I current(first);while(current!=last){++current;++n;}return n;}
+-template<class I>FABLE_FORCEINLINE ptrdiff_t distance(const I&first,const I&last){return __distance(first,last,bidirectional_iterator_tag());}
+-template<class T,class A>class _List_base{public:_STLP_alloc_proxy<_List_node<T>*,_List_node<T>,allocator<_List_node<T> > >_M_node;};
+-template<class T,class A=allocator<T> >class list:public _List_base<T,A>{public:
+- typedef _List_iterator<T,_Nonconst_traits<T> >iterator;
+- typedef _List_iterator<T,_Const_traits<T> >const_iterator;
+- FABLE_FORCEINLINE iterator begin(){return iterator(static_cast<_List_node<T>*>(this->_M_node._M_data->_M_next));}
+- FABLE_FORCEINLINE iterator end(){return iterator(this->_M_node._M_data);}
+- FABLE_FORCEINLINE const_iterator begin()const{return const_iterator(static_cast<_List_node<T>*>(this->_M_node._M_data->_M_next));}
+- FABLE_FORCEINLINE const_iterator end()const{return const_iterator(this->_M_node._M_data);}
+- FABLE_FORCEINLINE unsigned int size()const{unsigned int n=std::distance(begin(),end());return n;}
+- FABLE_FORCEINLINE iterator erase(iterator position){
+-  _List_node_base*next=position._M_node->_M_next;
+-  _List_node_base*prev=position._M_node->_M_prev;
+-  _List_node<T>*node=static_cast<_List_node<T>*>(position._M_node);
+-  prev->_M_next=next;next->_M_prev=prev;node->_M_data.~T();free(node);
+-  return iterator(static_cast<_List_node<T>*>(next));
+- }
+- FABLE_FORCEINLINE void pop_back(){iterator tmp=end();erase(--tmp);}
+- iterator insert(iterator,const T&);
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_POPBACK
++#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
++#define FABLE_RETAIL_CCONSOLE_HISTORY
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++#include "engine/CConsole.h"
++
++void CConsole::AddCommandLineToHistory(const CConsoleCommandLine& line)
++{
++    if (CommandLineHistory.size() >= 256)
++        CommandLineHistory.pop_back();
++    CommandLineHistory.push_front(line);
++    ScrollToHistoryBeginning();
+ }
+-template<class T>class CTBaseSingleton{public:virtual~CTBaseSingleton();};
+-// Layout: RTTI singletonbase4, unread72, history76; donor history88 reflects
+-// three16byte donor maps becoming12bytes. Other state is not read here.
+-class CConsole:public CTBaseSingleton<CConsole>{unsigned char pass9_unread_prefix[72];public:std::list<CConsoleCommandLine>CommandLineHistory;private:
+- void ResetHistory();void AddCommandLineToHistory(const CConsoleCommandLine&);
+-};
+-void CConsole::AddCommandLineToHistory(const CConsoleCommandLine&line){
+- if(CommandLineHistory.size()>=256)CommandLineHistory.pop_back();
+- CommandLineHistory.insert(CommandLineHistory.begin(),line);
+- ResetHistory();
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp b/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
+index 8f5b20e..9341f28 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
+@@ -1,55 +1,23 @@
+-// CConsole::GetRegisteredConsoleInput(const CCharString&) -- look up a registered console input by its lower-cased name (null when absent)
+-// Naming (agentNF31, 2026-11-12): CCharString::ToLower (0x0099ED10) respelled GetAsLowerCase: Ego_r.pdb 0x00AFA690 + FableWin.pdb
+-//   0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ (fable_string.h declares it at 0x0099ED10).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x009EB220, 59 bytes (64 with padding). PDB: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z.
+-//   Catalog label "StringMap_FindLowerBoundAndToLower" is wrong.
+-// Callees: CCharString::ToLower 0x0099ED10 (its temporary lives in the dead argument slot), the input map's find
+-//   0x009EED20 (iterator in eax), ~CCharString 0x0099EAE0.
+-// Shape: the same inline FindInput wrapper as the landed CConsole::RunCommandLine 0x009EB430 (a direct
+-//   RegisteredConsoleInputs.find(...) hoists `lea esi,[ecx+40h]` above the ToLower call); end() is the header pointer.
+-// Layout: retail CConsole RegisteredConsoleInputs +0x40 (STLport map, 12 bytes); node value pair at +0x10.
+-// Leaf: ?GetRegisteredConsoleInput@CConsole_Retail@@QAEPAVCConsoleInputBase@@ABVCCharString@@@Z
+-#include "fable_compiler.h"
+-class CCharStringData;
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString GetAsLowerCase() const;            // 0x0099ED10
+-    ~CCharString();                         // 0x0099EAE0
+-};
++// CConsole::GetRegisteredConsoleInput(const CCharString&) -- look up a registered console input by its name in lower case; null when there is none
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EB220, length 59 bytes.
++// Name: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z stands in all three PDBs; private; lib_console2.cpp 1357-1364 in
++//   FableWin.pdb.
++// Callees: CCharString::GetAsLowerCase 0x0099ED10 (its result lies in the argument's place), the map's _M_find 0x009EED20, ~CCharString 0x0099EAE0.
++// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
++// Leaf: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
++#define FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#include "engine/CConsole.h"
+ 
+-class CConsoleInputBase { public:
+-    virtual void v00();
+-};
+-struct CInputPointer {                      // CCountedPointer<CConsoleInputBase>
+-    CConsoleInputBase* Object;
+-    void*              Info;
+-};
+-struct SInputNode {                         // STLport _Rb_tree_node<pair<const CCharString, CCountedPointer<..>>>
+-    unsigned char  _M_color;
+-    SInputNode*    _M_parent;
+-    SInputNode*    _M_left;
+-    SInputNode*    _M_right;
+-    CCharString    first;                   // +0x10
+-    CInputPointer  second;                  // +0x14
+-};
+-struct CInputMap {                          // map<CCharString, CCountedPointer<CConsoleInputBase>> (12 bytes)
+-    SInputNode*   _M_header;
+-    unsigned long _M_node_count;
+-    unsigned char _M_compare;
+-    SInputNode* find(const CCharString& key);       // 0x009EED20 (the iterator in eax)
+-};
+-struct CConsole_Retail {
+-    virtual void v00();
+-    unsigned char  _pad04[0x3c];            // +0x04 maps, command lines, HelpBarString
+-    CInputMap      RegisteredConsoleInputs; // +0x40
+-    CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name);
+-    FABLE_FORCEINLINE SInputNode* FindInput(const CCharString& key) { return RegisteredConsoleInputs.find(key); }
+-};
+-
+-CConsoleInputBase* CConsole_Retail::GetRegisteredConsoleInput(const CCharString& name)
++CConsoleInputBase* CConsole::GetRegisteredConsoleInput(const CCharString& name)
+ {
+-    SInputNode* it = FindInput(name.GetAsLowerCase());
+-    if (it != RegisteredConsoleInputs._M_header)
+-        return it->second.Object;
++    TInputsMap::iterator it = RegisteredConsoleInputs.find(name.GetAsLowerCase());
++    if (it != RegisteredConsoleInputs.end())
++        return it->second.Get();
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp b/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
+index 6acb3b0..8b2c1ba 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
+@@ -1,51 +1,20 @@
+-// CConsole::SendMessageToUser(const CCharString&) -- wrap the text in a non-user command line (cursor at its end) and add it to the console's history
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EB260, length 94 bytes (+ int3 padding).
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0 and CBaseClass::~CBaseClass @ 0x0099A2E0 (the command
+-// line's base, both out of line), CCharString::CCharString(const CCharString&) @ 0x0099EC30,
+-// CConsole::AddCommandLineToHistory(const CConsoleCommandLine&) @ 0x009EAF80 (the manifest labels it
+-// "CEngineManager::Cleanup", a propagated name), CCharString::~CCharString @ 0x0099EAE0.
+-// Vtable 0x0129C400 = CConsoleCommandLine (rtti-vtables.tsv); the line is a 16-byte stack object
+-// {vptr, CurrentEntry +4, UserEntry +8, CursorPosition +0xc}. Its constructor copies the text, clears
+-// UserEntry and takes the text's length (the inline GetLength: `p ? p->StringLength : 0`, where the
+-// null pointer itself serves as the zero); the inlined destructor destroys the string and calls the
+-// base destructor without re-storing the line's vtable.
+-class CCharStringData { public:
+-    const char*   PData;                                        // +0
+-    unsigned long StringLength;                                 // +4
+-};
++// CConsole::SendMessageToUser(const CCharString&) -- put the text into the history as a line that is not a user entry, with the cursor at its end
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EB260, length 94 bytes.
++// Name: ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z stands in all three PDBs; public; lib_console2.cpp 554-557 in FableWin.pdb.
++// Callees: CBaseClass::CBaseClass 0x0099A2D0, CCharString(const CCharString&) 0x0099EC30, AddCommandLineToHistory 0x009EAF80, ~CCharString 0x0099EAE0,
++//   CBaseClass::~CBaseClass 0x0099A2E0.
++// Shape: the line's constructor 0x009EEA10 and its destructor are expanded. The class table is 0x0129C400.
++// Leaf: ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETLENGTH_IFELSE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_TEXT_CTOR_BODY
++#define FABLE_RETAIL_CCONSOLE_HISTORY
++#include "engine/CConsole.h"
+ 
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);                      // 0x0099EC30
+-    ~CCharString();                                             // 0x0099EAE0
+-    long GetLength() const
+-    {
+-        if (PStringData == 0)
+-            return 0;                                           // the null block pointer itself is the zero
+-        return PStringData->StringLength;
+-    }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    CConsoleCommandLine(const CCharString& text)
+-        : CBaseClass(), CurrentEntry(text), UserEntry(false), CursorPosition(text.GetLength())
+-    {
+-    }
+-};
+-
+-struct CConsole_Retail {
+-    virtual void v00();
+-    void AddCommandLineToHistory(const CConsoleCommandLine& line);   // 0x009EAF80
+-    void SendMessageToUser(const CCharString& message);
+-};
+-
+-void CConsole_Retail::SendMessageToUser(const CCharString& message)
++void CConsole::SendMessageToUser(const CCharString& message)
+ {
+     CConsoleCommandLine line(message);
+     AddCommandLineToHistory(line);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
+index 779d0f2..f9f2da4 100644
+--- a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
++++ b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
+@@ -1,19 +1,16 @@
+-// CConsoleCommandLine::CConsoleCommandLine(const CCharString& entry) -- a command line seeded with
++// CConsoleCommandLine::CConsoleCommandLine(const CCharString&) -- a line with this text that is not a user entry, with the cursor at its end
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EEA10, length 61 bytes.
++// Name: ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z stands in all three PDBs. It is written in the header: lib_console2.hpp line 235 in FableWin.pdb
++//   (0x030AC600). Fable.exe has it expanded in CConsole::SendMessageToUser 0x009EB260 too.
++// Callees: CBaseClass::CBaseClass 0x0099A2D0, CCharString(const CCharString&) 0x0099EC30. The class table is 0x0129C400.
+ // Leaf: ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z
+-// a string: CBase(), own vtable, the entry copied, UserEntry cleared and the cursor at the end.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EEA10, length 61 bytes (+ int3 padding).
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Vtable 0x0129C400 = CConsoleCommandLine (rtti-vtables.tsv).
+-// Layout from the PDB (16 bytes): CCharString CurrentEntry +0x04, bool UserEntry +0x08,
+-// long CursorPosition +0x0c. The cursor is `entry.GetLength()` inlined: a null string block
+-// reads as length 0, otherwise the block's StringLength at +4 (CBasicString<char> layout as in
+-// the landed CCharString::operator= @ 0x0099EFE0), which is why the body forks on the block
+-// pointer with two copies of the epilogue.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_TEXT_CTOR_BODY
++#include <new>
+ #include "engine/CConsoleCommandLine.h"
+ 
+-CConsoleCommandLine::CConsoleCommandLine(const CCharString& entry)
+-    : CurrentEntry(entry), UserEntry(false), CursorPosition(entry.GetLength())
+-{
++// A helper that Fable.exe does not have: it makes the compiler write the inline constructor out, which is this row.
++namespace {
++void EmitTextConstructor(void* where, const CCharString& entry) { new (where) CConsoleCommandLine(entry); }
+ }
+diff --git a/rebuild/tests/00/9e/CConsoleCommandLine_Reset_009ea4f0_test.cpp b/rebuild/tests/00/9e/CConsoleCommandLine_Reset_009ea4f0_test.cpp
+index 3f33da4..a89ee18 100644
+--- a/rebuild/tests/00/9e/CConsoleCommandLine_Reset_009ea4f0_test.cpp
++++ b/rebuild/tests/00/9e/CConsoleCommandLine_Reset_009ea4f0_test.cpp
+@@ -1,31 +1,37 @@
++// Behaviour test for 0x009EA4F0, CConsoleCommandLine::Reset(). It links the row's object.
++// The text is assigned the empty literal once, the user-entry flag and the cursor are cleared, and nothing else changes.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-class CCharString { public:
+-    void* PStringData;
+-    const char* assigned;
+-    const CCharString& operator=(const char* text) { assigned = text; return *this; }
+-};
+-class CConsoleCommandLine { public:
+-    virtual void v00() { }
+-    CCharString CurrentEntry;
+-    bool        UserEntry;
+-    long        CursorPosition;
+-    void Reset();
+-};
+-void CConsoleCommandLine::Reset()
+-{
+-    CurrentEntry = "";
+-    UserEntry = false;
+-    CursorPosition = 0;
+-}
++
++#pragma comment(linker, "/alternatename:@Reset@4=?Reset@CConsoleCommandLine@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignText@12")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++extern "C" void __fastcall Reset(Line* line);
++
++static Data g_empty = { "", 0 };
++static Data** g_to;
++static int g_assigned;
++extern "C" Data** __fastcall AssignText(Data** to, int, const char* text) { if (!text || *text || to != g_to) std::exit(3); ++g_assigned; *to = &g_empty; return to; }
++
+ int main()
+ {
+-    CConsoleCommandLine line;
+-    line.CurrentEntry.assigned = "abc";
+-    line.UserEntry = true;
+-    line.CursorPosition = 7;
+-    line.Reset();
+-    if (std::strcmp(line.CurrentEntry.assigned, "") != 0 || line.UserEntry || line.CursorPosition != 0) { std::printf("009ea4f0_TEST FAIL\n"); return 1; }
++    Data typed = { "god", 3 };
++    static const long cursors[4] = { 0, 1, 7, -1 };
++    for (int i = 0; i < 8; ++i) {
++        Line line, want;
++        std::memset(&line, 0xCD, sizeof line);
++        line.Text = &typed; line.User = (i & 4) != 0; line.Cursor = cursors[i & 3];
++        want = line;
++        want.Text = &g_empty; want.User = false; want.Cursor = 0;
++        g_assigned = 0; g_to = &line.Text;
++        Reset(&line);
++        if (g_assigned != 1 || std::memcmp(&line, &want, sizeof line)) { std::printf("009ea4f0_TEST FAIL case %d\n", i); return 1; }
++    }
+     std::printf("009ea4f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp b/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp
+index 5d99a0b..e815241 100644
+--- a/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0_test.cpp
+@@ -1,91 +1,39 @@
++// Behaviour test for 0x009EA5A0, CConsole::ResetCommandLineBuffers(). It links the row's object.
++// Both command lines become empty (no text, no user entry, cursor 0), the guess and history modes end, and nothing else changes.
+ #include <cstdio>
+-#include <stddef.h>
+-#include <string.h>
+-static int g_stringAssigns = 0, g_literalAssigns = 0;
+-class CCharString { public:
+-    const char* PStringData;
+-    const CCharString& operator=(const CCharString& other) { PStringData = other.PStringData; ++g_stringAssigns; return *this; }
+-    const CCharString& operator=(const char* text) { PStringData = text; ++g_literalAssigns; return *this; }
+-};
+-class CBaseClass { public: virtual void v00() { } };
+-class CConsoleCommandLine : public CBaseClass { public:
+-    CCharString CurrentEntry; bool UserEntry; long CursorPosition;
+-    virtual void v00() { }
+-    void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+-};
+-template<class T> struct CRetailList {
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
+-};
+-typedef CRetailList<CConsoleCommandLine> CHistory;
+-struct CConsole_Retail {
+-    virtual void v00() { }
+-    unsigned char _maps[0x18]; CConsoleCommandLine FrontCommandLine; CConsoleCommandLine BackCommandLine; CCharString HelpBarString; unsigned char _registered[0x0c];
+-    CHistory CommandLineHistory; CHistory::iterator VisibleHistoryStart; CHistory::iterator VisibleHistoryFinish; long NumberOfHistoryLinesOnscreen; bool HistoryMode; CHistory::iterator HistoryPos; bool MovingIntoHistory; bool GuessMode;
+-    void ResetCommandLineBuffers() { FrontCommandLine.Reset(); BackCommandLine.Reset(); GuessMode = false; HistoryMode = false; }
+-    void RevertToUserEntry()
+-    {
+-        if (GuessMode) { FrontCommandLine = BackCommandLine; GuessMode = false; }
+-        else if (HistoryMode) { FrontCommandLine = BackCommandLine; HistoryMode = false; }
+-        else FrontCommandLine.Reset();
+-    }
+-    void PrevInHistory()
+-    {
+-        CHistory::iterator start = HistoryPos; bool found = false;
+-        while (HistoryPos != CommandLineHistory.end() && !found) {
+-            ++HistoryPos;
+-            if (HistoryPos != CommandLineHistory.end() && HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) HistoryPos = start;
+-    }
+-    void NextInHistory()
+-    {
+-        bool found = false;
+-        while (HistoryPos != CommandLineHistory.begin() && !found) {
+-            --HistoryPos;
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) RevertToUserEntry();
+-    }
+-    void SetHistoryMode()
+-    {
+-        for (HistoryPos = CommandLineHistory.begin(); HistoryPos != CommandLineHistory.end(); ++HistoryPos) {
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; HistoryMode = true; return; }
+-        }
+-    }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Reset@4=?ResetCommandLineBuffers@CConsole@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignText@12")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Node { Node *Next, *Prev; Line Value; };
++struct Console {
++    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
++    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
+ };
+-// a three-entry history (newest first): "new" (user), "msg" (not user), "old" (user)
+-static CHistory::node g_sentinel, g_n0, g_n1, g_n2;
+-static void BuildHistory(CConsole_Retail& c)
+-{
+-    g_sentinel.next = &g_n0; g_n0.prev = &g_sentinel; g_n0.next = &g_n1; g_n1.prev = &g_n0; g_n1.next = &g_n2; g_n2.prev = &g_n1; g_n2.next = &g_sentinel; g_sentinel.prev = &g_n2;
+-    g_n0.value.CurrentEntry.PStringData = "new"; g_n0.value.UserEntry = true;  g_n0.value.CursorPosition = 3;
+-    g_n1.value.CurrentEntry.PStringData = "msg"; g_n1.value.UserEntry = false; g_n1.value.CursorPosition = 0;
+-    g_n2.value.CurrentEntry.PStringData = "old"; g_n2.value.UserEntry = true;  g_n2.value.CursorPosition = 2;
+-    memset(&c, 0, sizeof(c)); c.CommandLineHistory.head = &g_sentinel; c.HistoryPos = c.CommandLineHistory.end();
+-    c.FrontCommandLine.CurrentEntry.PStringData = "front"; c.BackCommandLine.CurrentEntry.PStringData = "back"; c.BackCommandLine.UserEntry = true; c.BackCommandLine.CursorPosition = 4;
+-}
+-static bool LayoutOk() { return offsetof(CConsole_Retail, FrontCommandLine) == 0x1c && offsetof(CConsole_Retail, BackCommandLine) == 0x2c && offsetof(CConsole_Retail, CommandLineHistory) == 0x4c
+-    && offsetof(CConsole_Retail, HistoryMode) == 0x5c && offsetof(CConsole_Retail, HistoryPos) == 0x60 && offsetof(CConsole_Retail, GuessMode) == 0x65 && offsetof(CConsoleCommandLine, UserEntry) == 8 && sizeof(CHistory::node) == 0x18; }
++extern "C" void __fastcall Reset(Console* console);
++
++static int g_emptied;
++extern "C" Data** __fastcall AssignText(Data** to, int, const char* text) { if (!text || *text) std::exit(3); ++g_emptied; *to = 0; return to; }
+ 
+ int main()
+ {
+-    CConsole_Retail c; BuildHistory(c); c.GuessMode = true; c.HistoryMode = true; c.FrontCommandLine.UserEntry = true; c.FrontCommandLine.CursorPosition = 9;
+-    c.ResetCommandLineBuffers();
+-    if (!LayoutOk() || g_literalAssigns != 2 || c.FrontCommandLine.CurrentEntry.PStringData[0] != 0 || c.BackCommandLine.CurrentEntry.PStringData[0] != 0 || c.FrontCommandLine.UserEntry || c.BackCommandLine.UserEntry
+-        || c.FrontCommandLine.CursorPosition != 0 || c.BackCommandLine.CursorPosition != 0 || c.GuessMode || c.HistoryMode) { std::printf("009ea5a0_TEST FAIL\n"); return 1; }
+-    std::printf("009ea5a0_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    Data text = { "x", 1 };
++    for (int modes = 0; modes < 4; ++modes) {
++        Console c, want;
++        std::memset(&c, 0xCD, sizeof c);
++        c.Front.Text = c.Back.Text = &text; c.HistoryMode = (modes & 1) != 0; c.Guess = (modes & 2) != 0;
++        want = c;
++        want.Front.Text = want.Back.Text = 0; want.Front.User = want.Back.User = false; want.Front.Cursor = want.Back.Cursor = 0; want.HistoryMode = want.Guess = false;
++        g_emptied = 0;
++        Reset(&c);
++        if (g_emptied != 2 || std::memcmp(&c, &want, sizeof c)) { std::printf("009ea5a0_TEST FAIL modes %d\n", modes); return 1; }
++    }
++    std::printf("009ea5a0_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_RevertToUserEntry_009ea660_test.cpp b/rebuild/tests/00/9e/CConsole_RevertToUserEntry_009ea660_test.cpp
+index 154acb4..55e123b 100644
+--- a/rebuild/tests/00/9e/CConsole_RevertToUserEntry_009ea660_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_RevertToUserEntry_009ea660_test.cpp
+@@ -1,94 +1,45 @@
++// Behaviour test for 0x009EA660, CConsole::RevertToUserEntry(). It links the row's object.
++// Out of a guess or out of the history the saved line comes back into the front line, and only the mode that was looked at first ends (the guess before the
++// history). Without a mode the front line becomes empty.
+ #include <cstdio>
+-#include <stddef.h>
+-#include <string.h>
+-static int g_stringAssigns = 0, g_literalAssigns = 0;
+-class CCharString { public:
+-    const char* PStringData;
+-    const CCharString& operator=(const CCharString& other) { PStringData = other.PStringData; ++g_stringAssigns; return *this; }
+-    const CCharString& operator=(const char* text) { PStringData = text; ++g_literalAssigns; return *this; }
+-};
+-class CBaseClass { public: virtual void v00() { } };
+-class CConsoleCommandLine : public CBaseClass { public:
+-    CCharString CurrentEntry; bool UserEntry; long CursorPosition;
+-    virtual void v00() { }
+-    void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+-};
+-template<class T> struct CRetailList {
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
+-};
+-typedef CRetailList<CConsoleCommandLine> CHistory;
+-struct CConsole_Retail {
+-    virtual void v00() { }
+-    unsigned char _maps[0x18]; CConsoleCommandLine FrontCommandLine; CConsoleCommandLine BackCommandLine; CCharString HelpBarString; unsigned char _registered[0x0c];
+-    CHistory CommandLineHistory; CHistory::iterator VisibleHistoryStart; CHistory::iterator VisibleHistoryFinish; long NumberOfHistoryLinesOnscreen; bool HistoryMode; CHistory::iterator HistoryPos; bool MovingIntoHistory; bool GuessMode;
+-    void ResetCommandLineBuffers() { FrontCommandLine.Reset(); BackCommandLine.Reset(); GuessMode = false; HistoryMode = false; }
+-    void RevertToUserEntry()
+-    {
+-        if (GuessMode) { FrontCommandLine = BackCommandLine; GuessMode = false; }
+-        else if (HistoryMode) { FrontCommandLine = BackCommandLine; HistoryMode = false; }
+-        else FrontCommandLine.Reset();
+-    }
+-    void PrevInHistory()
+-    {
+-        CHistory::iterator start = HistoryPos; bool found = false;
+-        while (HistoryPos != CommandLineHistory.end() && !found) {
+-            ++HistoryPos;
+-            if (HistoryPos != CommandLineHistory.end() && HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) HistoryPos = start;
+-    }
+-    void NextInHistory()
+-    {
+-        bool found = false;
+-        while (HistoryPos != CommandLineHistory.begin() && !found) {
+-            --HistoryPos;
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) RevertToUserEntry();
+-    }
+-    void SetHistoryMode()
+-    {
+-        for (HistoryPos = CommandLineHistory.begin(); HistoryPos != CommandLineHistory.end(); ++HistoryPos) {
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; HistoryMode = true; return; }
+-        }
+-    }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Revert@4=?RevertToUserEntry@CConsole@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@AssignString@12")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignText@12")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Node { Node *Next, *Prev; Line Value; };
++struct Console {
++    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
++    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
+ };
+-// a three-entry history (newest first): "new" (user), "msg" (not user), "old" (user)
+-static CHistory::node g_sentinel, g_n0, g_n1, g_n2;
+-static void BuildHistory(CConsole_Retail& c)
+-{
+-    g_sentinel.next = &g_n0; g_n0.prev = &g_sentinel; g_n0.next = &g_n1; g_n1.prev = &g_n0; g_n1.next = &g_n2; g_n2.prev = &g_n1; g_n2.next = &g_sentinel; g_sentinel.prev = &g_n2;
+-    g_n0.value.CurrentEntry.PStringData = "new"; g_n0.value.UserEntry = true;  g_n0.value.CursorPosition = 3;
+-    g_n1.value.CurrentEntry.PStringData = "msg"; g_n1.value.UserEntry = false; g_n1.value.CursorPosition = 0;
+-    g_n2.value.CurrentEntry.PStringData = "old"; g_n2.value.UserEntry = true;  g_n2.value.CursorPosition = 2;
+-    memset(&c, 0, sizeof(c)); c.CommandLineHistory.head = &g_sentinel; c.HistoryPos = c.CommandLineHistory.end();
+-    c.FrontCommandLine.CurrentEntry.PStringData = "front"; c.BackCommandLine.CurrentEntry.PStringData = "back"; c.BackCommandLine.UserEntry = true; c.BackCommandLine.CursorPosition = 4;
+-}
+-static bool LayoutOk() { return offsetof(CConsole_Retail, FrontCommandLine) == 0x1c && offsetof(CConsole_Retail, BackCommandLine) == 0x2c && offsetof(CConsole_Retail, CommandLineHistory) == 0x4c
+-    && offsetof(CConsole_Retail, HistoryMode) == 0x5c && offsetof(CConsole_Retail, HistoryPos) == 0x60 && offsetof(CConsole_Retail, GuessMode) == 0x65 && offsetof(CConsoleCommandLine, UserEntry) == 8 && sizeof(CHistory::node) == 0x18; }
++extern "C" void __fastcall Revert(Console* console);
++
++static int g_assigned, g_emptied;
++extern "C" Data** __fastcall AssignString(Data** to, int, Data** from) { ++g_assigned; *to = *from; return to; }
++extern "C" Data** __fastcall AssignText(Data** to, int, const char* text) { if (!text || *text) std::exit(3); ++g_emptied; *to = 0; return to; }
+ 
+ int main()
+ {
+-    CConsole_Retail c; BuildHistory(c);
+-    c.GuessMode = true; c.HistoryMode = true; c.RevertToUserEntry();
+-    if (!LayoutOk() || g_stringAssigns != 1 || strcmp(c.FrontCommandLine.CurrentEntry.PStringData, "back") != 0 || !c.FrontCommandLine.UserEntry || c.FrontCommandLine.CursorPosition != 4 || c.GuessMode || !c.HistoryMode) { std::printf("009ea660_TEST FAIL\n"); return 1; }
+-    c.FrontCommandLine.CurrentEntry.PStringData = "x"; c.RevertToUserEntry();
+-    if (g_stringAssigns != 2 || strcmp(c.FrontCommandLine.CurrentEntry.PStringData, "back") != 0 || c.HistoryMode) { std::printf("009ea660_TEST FAIL\n"); return 1; }
+-    c.RevertToUserEntry();
+-    if (g_stringAssigns != 2 || g_literalAssigns != 1 || c.FrontCommandLine.CurrentEntry.PStringData[0] != 0 || c.FrontCommandLine.UserEntry || c.FrontCommandLine.CursorPosition != 0) { std::printf("009ea660_TEST FAIL\n"); return 1; }
+-    std::printf("009ea660_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    Data front = { "front", 5 }, back = { "back", 4 };
++    for (int modes = 0; modes < 4; ++modes) for (int user = 0; user < 2; ++user) {
++        Console c, want;
++        std::memset(&c, 0xCD, sizeof c);
++        c.Front.Text = &front; c.Front.User = !user; c.Front.Cursor = 5; c.Back.Text = &back; c.Back.User = user != 0; c.Back.Cursor = 4;
++        c.HistoryMode = (modes & 1) != 0; c.Guess = (modes & 2) != 0;
++        want = c;
++        if (modes) {
++            want.Front.Text = &back; want.Front.User = user != 0; want.Front.Cursor = 4;
++            if (modes & 2) want.Guess = false; else want.HistoryMode = false;
++        } else { want.Front.Text = 0; want.Front.User = false; want.Front.Cursor = 0; }
++        g_assigned = g_emptied = 0;
++        Revert(&c);
++        if (g_assigned != (modes ? 1 : 0) || g_emptied != (modes ? 0 : 1) || std::memcmp(&c, &want, sizeof c)) { std::printf("009ea660_TEST FAIL modes %d\n", modes); return 1; }
++    }
++    std::printf("009ea660_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_PrevInHistory_009ea980_test.cpp b/rebuild/tests/00/9e/CConsole_PrevInHistory_009ea980_test.cpp
+index ca9ca3f..1412a28 100644
+--- a/rebuild/tests/00/9e/CConsole_PrevInHistory_009ea980_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_PrevInHistory_009ea980_test.cpp
+@@ -1,95 +1,55 @@
++// Behaviour test for 0x009EA980, CConsole::PrevInHistory(). It links the row's object.
++// The position goes to the next older user entry, which is copied into the front line; messages are passed over. Without one the position stays.
+ #include <cstdio>
+-#include <stddef.h>
+-#include <string.h>
+-static int g_stringAssigns = 0, g_literalAssigns = 0;
+-class CCharString { public:
+-    const char* PStringData;
+-    const CCharString& operator=(const CCharString& other) { PStringData = other.PStringData; ++g_stringAssigns; return *this; }
+-    const CCharString& operator=(const char* text) { PStringData = text; ++g_literalAssigns; return *this; }
+-};
+-class CBaseClass { public: virtual void v00() { } };
+-class CConsoleCommandLine : public CBaseClass { public:
+-    CCharString CurrentEntry; bool UserEntry; long CursorPosition;
+-    virtual void v00() { }
+-    void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+-};
+-template<class T> struct CRetailList {
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Prev@4=?PrevInHistory@CConsole@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@AssignString@12")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Node { Node *Next, *Prev; Line Value; };
++struct Console {
++    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
++    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
+ };
+-typedef CRetailList<CConsoleCommandLine> CHistory;
+-struct CConsole_Retail {
+-    virtual void v00() { }
+-    unsigned char _maps[0x18]; CConsoleCommandLine FrontCommandLine; CConsoleCommandLine BackCommandLine; CCharString HelpBarString; unsigned char _registered[0x0c];
+-    CHistory CommandLineHistory; CHistory::iterator VisibleHistoryStart; CHistory::iterator VisibleHistoryFinish; long NumberOfHistoryLinesOnscreen; bool HistoryMode; CHistory::iterator HistoryPos; bool MovingIntoHistory; bool GuessMode;
+-    void ResetCommandLineBuffers() { FrontCommandLine.Reset(); BackCommandLine.Reset(); GuessMode = false; HistoryMode = false; }
+-    void RevertToUserEntry()
+-    {
+-        if (GuessMode) { FrontCommandLine = BackCommandLine; GuessMode = false; }
+-        else if (HistoryMode) { FrontCommandLine = BackCommandLine; HistoryMode = false; }
+-        else FrontCommandLine.Reset();
+-    }
+-    void PrevInHistory()
+-    {
+-        CHistory::iterator start = HistoryPos; bool found = false;
+-        while (HistoryPos != CommandLineHistory.end() && !found) {
+-            ++HistoryPos;
+-            if (HistoryPos != CommandLineHistory.end() && HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) HistoryPos = start;
+-    }
+-    void NextInHistory()
+-    {
+-        bool found = false;
+-        while (HistoryPos != CommandLineHistory.begin() && !found) {
+-            --HistoryPos;
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) RevertToUserEntry();
+-    }
+-    void SetHistoryMode()
+-    {
+-        for (HistoryPos = CommandLineHistory.begin(); HistoryPos != CommandLineHistory.end(); ++HistoryPos) {
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; HistoryMode = true; return; }
+-        }
++extern "C" void __fastcall Prev(Console* console);
++
++static int g_assigned, g_emptied;
++extern "C" Data** __fastcall AssignString(Data** to, int, Data** from) { ++g_assigned; *to = *from; return to; }
++static Data g_texts[8] = { { "0", 1 }, { "1", 1 }, { "2", 1 }, { "3", 1 }, { "4", 1 }, { "5", 1 }, { "6", 1 }, { "7", 1 } }, g_front = { "front", 5 }, g_back = { "back", 4 };
++static Node g_nodes[9];   // the last one used is the end of the list
++static int Build(Console& c, const char* kinds)
++{
++    int n = (int)std::strlen(kinds);
++    std::memset(g_nodes, 0xCD, sizeof g_nodes); std::memset(&c, 0xCD, sizeof c);
++    for (int i = 0; i <= n; ++i) {
++        g_nodes[i].Next = &g_nodes[i == n ? 0 : i + 1]; g_nodes[i].Prev = &g_nodes[i ? i - 1 : n];
++        if (i < n) { g_nodes[i].Value.Text = &g_texts[i]; g_nodes[i].Value.User = kinds[i] == 'u'; g_nodes[i].Value.Cursor = 100 + i; }
+     }
+-};
+-// a three-entry history (newest first): "new" (user), "msg" (not user), "old" (user)
+-static CHistory::node g_sentinel, g_n0, g_n1, g_n2;
+-static void BuildHistory(CConsole_Retail& c)
++    c.Front.Text = &g_front; c.Front.User = false; c.Front.Cursor = 5; c.Back.Text = &g_back; c.Back.User = false; c.Back.Cursor = 4;
++    c.History = &g_nodes[n]; c.HistoryMode = false; c.Guess = false;
++    return n;
++}
++static void Show(Console& c, int i) { c.Front.Text = &g_texts[i]; c.Front.User = true; c.Front.Cursor = 100 + i; }
++
++static bool Run(const char* kinds, int from, int to)   // to: the entry that must be shown, -1 = none
+ {
+-    g_sentinel.next = &g_n0; g_n0.prev = &g_sentinel; g_n0.next = &g_n1; g_n1.prev = &g_n0; g_n1.next = &g_n2; g_n2.prev = &g_n1; g_n2.next = &g_sentinel; g_sentinel.prev = &g_n2;
+-    g_n0.value.CurrentEntry.PStringData = "new"; g_n0.value.UserEntry = true;  g_n0.value.CursorPosition = 3;
+-    g_n1.value.CurrentEntry.PStringData = "msg"; g_n1.value.UserEntry = false; g_n1.value.CursorPosition = 0;
+-    g_n2.value.CurrentEntry.PStringData = "old"; g_n2.value.UserEntry = true;  g_n2.value.CursorPosition = 2;
+-    memset(&c, 0, sizeof(c)); c.CommandLineHistory.head = &g_sentinel; c.HistoryPos = c.CommandLineHistory.end();
+-    c.FrontCommandLine.CurrentEntry.PStringData = "front"; c.BackCommandLine.CurrentEntry.PStringData = "back"; c.BackCommandLine.UserEntry = true; c.BackCommandLine.CursorPosition = 4;
++    Console c; int n = Build(c, kinds);
++    c.Position = &g_nodes[from];
++    Console want = c; Node nodes[9]; std::memcpy(nodes, g_nodes, sizeof nodes);
++    if (to >= 0) { Show(want, to); want.Position = &g_nodes[to]; }
++    g_assigned = 0;
++    Prev(&c);
++    return n == (int)std::strlen(kinds) && g_assigned == (to >= 0) && !std::memcmp(&c, &want, sizeof c) && !std::memcmp(nodes, g_nodes, sizeof nodes);
+ }
+-static bool LayoutOk() { return offsetof(CConsole_Retail, FrontCommandLine) == 0x1c && offsetof(CConsole_Retail, BackCommandLine) == 0x2c && offsetof(CConsole_Retail, CommandLineHistory) == 0x4c
+-    && offsetof(CConsole_Retail, HistoryMode) == 0x5c && offsetof(CConsole_Retail, HistoryPos) == 0x60 && offsetof(CConsole_Retail, GuessMode) == 0x65 && offsetof(CConsoleCommandLine, UserEntry) == 8 && sizeof(CHistory::node) == 0x18; }
+ 
+ int main()
+ {
+-    CConsole_Retail c; BuildHistory(c);
+-    c.HistoryPos = CHistory::iterator(&g_n0);                      // at "new": previous user entry is "old" (skipping "msg")
+-    c.PrevInHistory();
+-    if (!LayoutOk() || c.HistoryPos.p != &g_n2 || g_stringAssigns != 1 || strcmp(c.FrontCommandLine.CurrentEntry.PStringData, "old") != 0 || !c.FrontCommandLine.UserEntry || c.FrontCommandLine.CursorPosition != 2) { std::printf("009ea980_TEST FAIL\n"); return 1; }
+-    c.PrevInHistory();                                              // nothing older: position restored
+-    if (c.HistoryPos.p != &g_n2 || g_stringAssigns != 1) { std::printf("009ea980_TEST FAIL\n"); return 1; }
+-    c.HistoryPos = c.CommandLineHistory.end(); c.PrevInHistory();  // at end(): untouched
+-    if (c.HistoryPos.p != &g_sentinel || g_stringAssigns != 1) { std::printf("009ea980_TEST FAIL\n"); return 1; }
+-    std::printf("009ea980_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    bool ok = Run("", 0, -1) && Run("u", 0, -1) && Run("u", 1, -1) && Run("uu", 0, 1) && Run("umu", 0, 2) && Run("umu", 1, 2) && Run("umm", 0, -1) && Run("mmmuuu", 0, 3)
++           && Run("mmmuuu", 3, 4) && Run("mmmuuu", 5, -1) && Run("mmmuuu", 6, -1);
++    std::printf(ok ? "009ea980_TEST PASS\n" : "009ea980_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_NextInHistory_009ea9e0_test.cpp b/rebuild/tests/00/9e/CConsole_NextInHistory_009ea9e0_test.cpp
+index 2d6a436..214a2bf 100644
+--- a/rebuild/tests/00/9e/CConsole_NextInHistory_009ea9e0_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_NextInHistory_009ea9e0_test.cpp
+@@ -1,93 +1,60 @@
++// Behaviour test for 0x009EA9E0, CConsole::NextInHistory(). It links the row's object.
++// The position goes to the next newer user entry, which is copied into the front line; messages are passed over. Without one the position ends at the newest
++// line, and RevertToUserEntry is called once.
+ #include <cstdio>
+-#include <stddef.h>
+-#include <string.h>
+-static int g_stringAssigns = 0, g_literalAssigns = 0;
+-class CCharString { public:
+-    const char* PStringData;
+-    const CCharString& operator=(const CCharString& other) { PStringData = other.PStringData; ++g_stringAssigns; return *this; }
+-    const CCharString& operator=(const char* text) { PStringData = text; ++g_literalAssigns; return *this; }
+-};
+-class CBaseClass { public: virtual void v00() { } };
+-class CConsoleCommandLine : public CBaseClass { public:
+-    CCharString CurrentEntry; bool UserEntry; long CursorPosition;
+-    virtual void v00() { }
+-    void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+-};
+-template<class T> struct CRetailList {
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Next@4=?NextInHistory@CConsole@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@AssignString@12")
++#pragma comment(linker, "/alternatename:?RevertToUserEntry@CConsole@@AAEXXZ=@Revert@4")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Node { Node *Next, *Prev; Line Value; };
++struct Console {
++    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
++    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
+ };
+-typedef CRetailList<CConsoleCommandLine> CHistory;
+-struct CConsole_Retail {
+-    virtual void v00() { }
+-    unsigned char _maps[0x18]; CConsoleCommandLine FrontCommandLine; CConsoleCommandLine BackCommandLine; CCharString HelpBarString; unsigned char _registered[0x0c];
+-    CHistory CommandLineHistory; CHistory::iterator VisibleHistoryStart; CHistory::iterator VisibleHistoryFinish; long NumberOfHistoryLinesOnscreen; bool HistoryMode; CHistory::iterator HistoryPos; bool MovingIntoHistory; bool GuessMode;
+-    void ResetCommandLineBuffers() { FrontCommandLine.Reset(); BackCommandLine.Reset(); GuessMode = false; HistoryMode = false; }
+-    void RevertToUserEntry()
+-    {
+-        if (GuessMode) { FrontCommandLine = BackCommandLine; GuessMode = false; }
+-        else if (HistoryMode) { FrontCommandLine = BackCommandLine; HistoryMode = false; }
+-        else FrontCommandLine.Reset();
+-    }
+-    void PrevInHistory()
+-    {
+-        CHistory::iterator start = HistoryPos; bool found = false;
+-        while (HistoryPos != CommandLineHistory.end() && !found) {
+-            ++HistoryPos;
+-            if (HistoryPos != CommandLineHistory.end() && HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) HistoryPos = start;
+-    }
+-    void NextInHistory()
+-    {
+-        bool found = false;
+-        while (HistoryPos != CommandLineHistory.begin() && !found) {
+-            --HistoryPos;
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) RevertToUserEntry();
+-    }
+-    void SetHistoryMode()
+-    {
+-        for (HistoryPos = CommandLineHistory.begin(); HistoryPos != CommandLineHistory.end(); ++HistoryPos) {
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; HistoryMode = true; return; }
+-        }
++extern "C" void __fastcall Next(Console* console);
++
++static int g_assigned, g_emptied;
++extern "C" Data** __fastcall AssignString(Data** to, int, Data** from) { ++g_assigned; *to = *from; return to; }
++static int g_reverted; static Console* g_console; static Node* g_position;
++extern "C" void __fastcall Revert(Console* console) { ++g_reverted; if (console != g_console) std::exit(3); g_position = console->Position; }
++static Data g_texts[8] = { { "0", 1 }, { "1", 1 }, { "2", 1 }, { "3", 1 }, { "4", 1 }, { "5", 1 }, { "6", 1 }, { "7", 1 } }, g_front = { "front", 5 }, g_back = { "back", 4 };
++static Node g_nodes[9];   // the last one used is the end of the list
++static int Build(Console& c, const char* kinds)
++{
++    int n = (int)std::strlen(kinds);
++    std::memset(g_nodes, 0xCD, sizeof g_nodes); std::memset(&c, 0xCD, sizeof c);
++    for (int i = 0; i <= n; ++i) {
++        g_nodes[i].Next = &g_nodes[i == n ? 0 : i + 1]; g_nodes[i].Prev = &g_nodes[i ? i - 1 : n];
++        if (i < n) { g_nodes[i].Value.Text = &g_texts[i]; g_nodes[i].Value.User = kinds[i] == 'u'; g_nodes[i].Value.Cursor = 100 + i; }
+     }
+-};
+-// a three-entry history (newest first): "new" (user), "msg" (not user), "old" (user)
+-static CHistory::node g_sentinel, g_n0, g_n1, g_n2;
+-static void BuildHistory(CConsole_Retail& c)
++    c.Front.Text = &g_front; c.Front.User = false; c.Front.Cursor = 5; c.Back.Text = &g_back; c.Back.User = false; c.Back.Cursor = 4;
++    c.History = &g_nodes[n]; c.HistoryMode = false; c.Guess = false;
++    return n;
++}
++static void Show(Console& c, int i) { c.Front.Text = &g_texts[i]; c.Front.User = true; c.Front.Cursor = 100 + i; }
++
++static bool Run(const char* kinds, int from, int to)   // to: the entry that must be shown, -1 = none
+ {
+-    g_sentinel.next = &g_n0; g_n0.prev = &g_sentinel; g_n0.next = &g_n1; g_n1.prev = &g_n0; g_n1.next = &g_n2; g_n2.prev = &g_n1; g_n2.next = &g_sentinel; g_sentinel.prev = &g_n2;
+-    g_n0.value.CurrentEntry.PStringData = "new"; g_n0.value.UserEntry = true;  g_n0.value.CursorPosition = 3;
+-    g_n1.value.CurrentEntry.PStringData = "msg"; g_n1.value.UserEntry = false; g_n1.value.CursorPosition = 0;
+-    g_n2.value.CurrentEntry.PStringData = "old"; g_n2.value.UserEntry = true;  g_n2.value.CursorPosition = 2;
+-    memset(&c, 0, sizeof(c)); c.CommandLineHistory.head = &g_sentinel; c.HistoryPos = c.CommandLineHistory.end();
+-    c.FrontCommandLine.CurrentEntry.PStringData = "front"; c.BackCommandLine.CurrentEntry.PStringData = "back"; c.BackCommandLine.UserEntry = true; c.BackCommandLine.CursorPosition = 4;
++    Console c; Build(c, kinds);
++    c.Position = &g_nodes[from];
++    Console want = c; Node nodes[9]; std::memcpy(nodes, g_nodes, sizeof nodes);
++    if (to >= 0) Show(want, to);
++    want.Position = &g_nodes[to >= 0 ? to : 0];
++    g_assigned = g_reverted = 0; g_console = &c; g_position = 0;
++    Next(&c);
++    return g_assigned == (to >= 0) && g_reverted == (to < 0) && (to >= 0 || g_position == &g_nodes[0]) && !std::memcmp(&c, &want, sizeof c) && !std::memcmp(nodes, g_nodes, sizeof nodes);
+ }
+-static bool LayoutOk() { return offsetof(CConsole_Retail, FrontCommandLine) == 0x1c && offsetof(CConsole_Retail, BackCommandLine) == 0x2c && offsetof(CConsole_Retail, CommandLineHistory) == 0x4c
+-    && offsetof(CConsole_Retail, HistoryMode) == 0x5c && offsetof(CConsole_Retail, HistoryPos) == 0x60 && offsetof(CConsole_Retail, GuessMode) == 0x65 && offsetof(CConsoleCommandLine, UserEntry) == 8 && sizeof(CHistory::node) == 0x18; }
+ 
+ int main()
+ {
+-    CConsole_Retail c; BuildHistory(c);
+-    c.HistoryPos = CHistory::iterator(&g_n2);                      // at "old": next user entry is "new" (skipping "msg")
+-    c.NextInHistory();
+-    if (!LayoutOk() || c.HistoryPos.p != &g_n0 || g_stringAssigns != 1 || strcmp(c.FrontCommandLine.CurrentEntry.PStringData, "new") != 0 || c.FrontCommandLine.CursorPosition != 3) { std::printf("009ea9e0_TEST FAIL\n"); return 1; }
+-    c.HistoryMode = true; c.NextInHistory();                        // at begin(): reverts to the user entry
+-    if (c.HistoryPos.p != &g_n0 || g_stringAssigns != 2 || strcmp(c.FrontCommandLine.CurrentEntry.PStringData, "back") != 0 || c.HistoryMode) { std::printf("009ea9e0_TEST FAIL\n"); return 1; }
+-    std::printf("009ea9e0_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    bool ok = Run("", 0, -1) && Run("u", 0, -1) && Run("u", 1, 0) && Run("uu", 1, 0) && Run("umu", 2, 0) && Run("umu", 3, 2) && Run("mmu", 2, -1) && Run("mmm", 3, -1)
++           && Run("uuummm", 6, 2) && Run("uuummm", 2, 1) && Run("uuummm", 0, -1);
++    std::printf(ok ? "009ea9e0_TEST PASS\n" : "009ea9e0_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_SetHistoryMode_009eab80_test.cpp b/rebuild/tests/00/9e/CConsole_SetHistoryMode_009eab80_test.cpp
+index d8b72fb..8936260 100644
+--- a/rebuild/tests/00/9e/CConsole_SetHistoryMode_009eab80_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_SetHistoryMode_009eab80_test.cpp
+@@ -1,92 +1,59 @@
++// Behaviour test for 0x009EAB80, CConsole::SetHistoryMode(). It links the row's object.
++// The position goes to the newest user entry, which is copied into the front line, and the history mode begins. Without a user entry the position is the end of
++// the list and the mode stays as it was.
+ #include <cstdio>
+-#include <stddef.h>
+-#include <string.h>
+-static int g_stringAssigns = 0, g_literalAssigns = 0;
+-class CCharString { public:
+-    const char* PStringData;
+-    const CCharString& operator=(const CCharString& other) { PStringData = other.PStringData; ++g_stringAssigns; return *this; }
+-    const CCharString& operator=(const char* text) { PStringData = text; ++g_literalAssigns; return *this; }
+-};
+-class CBaseClass { public: virtual void v00() { } };
+-class CConsoleCommandLine : public CBaseClass { public:
+-    CCharString CurrentEntry; bool UserEntry; long CursorPosition;
+-    virtual void v00() { }
+-    void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+-};
+-template<class T> struct CRetailList {
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    struct iterator {
+-        node* p;
+-        iterator() { }
+-        explicit iterator(node* q) : p(q) { }
+-        T& operator*() const { return p->value; }
+-        T* operator->() const { return &p->value; }
+-        iterator& operator++() { p = p->next; return *this; }
+-        iterator& operator--() { p = p->prev; return *this; }
+-        bool operator!=(const iterator& o) const { return p != o.p; }
+-        bool operator==(const iterator& o) const { return p == o.p; }
+-    };
+-    iterator begin() { return iterator(head->next); }
+-    iterator end() { return iterator(head); }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@SetMode@4=?SetHistoryMode@CConsole@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@AssignString@12")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Node { Node *Next, *Prev; Line Value; };
++struct Console {
++    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
++    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
+ };
+-typedef CRetailList<CConsoleCommandLine> CHistory;
+-struct CConsole_Retail {
+-    virtual void v00() { }
+-    unsigned char _maps[0x18]; CConsoleCommandLine FrontCommandLine; CConsoleCommandLine BackCommandLine; CCharString HelpBarString; unsigned char _registered[0x0c];
+-    CHistory CommandLineHistory; CHistory::iterator VisibleHistoryStart; CHistory::iterator VisibleHistoryFinish; long NumberOfHistoryLinesOnscreen; bool HistoryMode; CHistory::iterator HistoryPos; bool MovingIntoHistory; bool GuessMode;
+-    void ResetCommandLineBuffers() { FrontCommandLine.Reset(); BackCommandLine.Reset(); GuessMode = false; HistoryMode = false; }
+-    void RevertToUserEntry()
+-    {
+-        if (GuessMode) { FrontCommandLine = BackCommandLine; GuessMode = false; }
+-        else if (HistoryMode) { FrontCommandLine = BackCommandLine; HistoryMode = false; }
+-        else FrontCommandLine.Reset();
+-    }
+-    void PrevInHistory()
+-    {
+-        CHistory::iterator start = HistoryPos; bool found = false;
+-        while (HistoryPos != CommandLineHistory.end() && !found) {
+-            ++HistoryPos;
+-            if (HistoryPos != CommandLineHistory.end() && HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) HistoryPos = start;
+-    }
+-    void NextInHistory()
+-    {
+-        bool found = false;
+-        while (HistoryPos != CommandLineHistory.begin() && !found) {
+-            --HistoryPos;
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; found = true; }
+-        }
+-        if (!found) RevertToUserEntry();
+-    }
+-    void SetHistoryMode()
+-    {
+-        for (HistoryPos = CommandLineHistory.begin(); HistoryPos != CommandLineHistory.end(); ++HistoryPos) {
+-            if (HistoryPos->UserEntry) { FrontCommandLine = *HistoryPos; HistoryMode = true; return; }
+-        }
++extern "C" void __fastcall SetMode(Console* console);
++
++static int g_assigned, g_emptied;
++extern "C" Data** __fastcall AssignString(Data** to, int, Data** from) { ++g_assigned; *to = *from; return to; }
++static Data g_texts[8] = { { "0", 1 }, { "1", 1 }, { "2", 1 }, { "3", 1 }, { "4", 1 }, { "5", 1 }, { "6", 1 }, { "7", 1 } }, g_front = { "front", 5 }, g_back = { "back", 4 };
++static Node g_nodes[9];   // the last one used is the end of the list
++static int Build(Console& c, const char* kinds)
++{
++    int n = (int)std::strlen(kinds);
++    std::memset(g_nodes, 0xCD, sizeof g_nodes); std::memset(&c, 0xCD, sizeof c);
++    for (int i = 0; i <= n; ++i) {
++        g_nodes[i].Next = &g_nodes[i == n ? 0 : i + 1]; g_nodes[i].Prev = &g_nodes[i ? i - 1 : n];
++        if (i < n) { g_nodes[i].Value.Text = &g_texts[i]; g_nodes[i].Value.User = kinds[i] == 'u'; g_nodes[i].Value.Cursor = 100 + i; }
+     }
+-};
+-// a three-entry history (newest first): "new" (user), "msg" (not user), "old" (user)
+-static CHistory::node g_sentinel, g_n0, g_n1, g_n2;
+-static void BuildHistory(CConsole_Retail& c)
++    c.Front.Text = &g_front; c.Front.User = false; c.Front.Cursor = 5; c.Back.Text = &g_back; c.Back.User = false; c.Back.Cursor = 4;
++    c.History = &g_nodes[n]; c.HistoryMode = false; c.Guess = false;
++    return n;
++}
++static void Show(Console& c, int i) { c.Front.Text = &g_texts[i]; c.Front.User = true; c.Front.Cursor = 100 + i; }
++
++static bool Run(const char* kinds, int to)   // to: the entry that must be shown, -1 = none
+ {
+-    g_sentinel.next = &g_n0; g_n0.prev = &g_sentinel; g_n0.next = &g_n1; g_n1.prev = &g_n0; g_n1.next = &g_n2; g_n2.prev = &g_n1; g_n2.next = &g_sentinel; g_sentinel.prev = &g_n2;
+-    g_n0.value.CurrentEntry.PStringData = "new"; g_n0.value.UserEntry = true;  g_n0.value.CursorPosition = 3;
+-    g_n1.value.CurrentEntry.PStringData = "msg"; g_n1.value.UserEntry = false; g_n1.value.CursorPosition = 0;
+-    g_n2.value.CurrentEntry.PStringData = "old"; g_n2.value.UserEntry = true;  g_n2.value.CursorPosition = 2;
+-    memset(&c, 0, sizeof(c)); c.CommandLineHistory.head = &g_sentinel; c.HistoryPos = c.CommandLineHistory.end();
+-    c.FrontCommandLine.CurrentEntry.PStringData = "front"; c.BackCommandLine.CurrentEntry.PStringData = "back"; c.BackCommandLine.UserEntry = true; c.BackCommandLine.CursorPosition = 4;
++    for (int mode = 0; mode < 2; ++mode) {
++        Console c; int n = Build(c, kinds);
++        c.HistoryMode = mode != 0;
++        Console want = c; Node nodes[9]; std::memcpy(nodes, g_nodes, sizeof nodes);
++        if (to >= 0) { Show(want, to); want.HistoryMode = true; }
++        want.Position = &g_nodes[to >= 0 ? to : n];
++        g_assigned = 0;
++        SetMode(&c);
++        if (g_assigned != (to >= 0) || std::memcmp(&c, &want, sizeof c) || std::memcmp(nodes, g_nodes, sizeof nodes)) return false;
++    }
++    return true;
+ }
+-static bool LayoutOk() { return offsetof(CConsole_Retail, FrontCommandLine) == 0x1c && offsetof(CConsole_Retail, BackCommandLine) == 0x2c && offsetof(CConsole_Retail, CommandLineHistory) == 0x4c
+-    && offsetof(CConsole_Retail, HistoryMode) == 0x5c && offsetof(CConsole_Retail, HistoryPos) == 0x60 && offsetof(CConsole_Retail, GuessMode) == 0x65 && offsetof(CConsoleCommandLine, UserEntry) == 8 && sizeof(CHistory::node) == 0x18; }
+ 
+ int main()
+ {
+-    CConsole_Retail c; BuildHistory(c);
+-    c.SetHistoryMode();
+-    if (!LayoutOk() || c.HistoryPos.p != &g_n0 || g_stringAssigns != 1 || strcmp(c.FrontCommandLine.CurrentEntry.PStringData, "new") != 0 || !c.HistoryMode) { std::printf("009eab80_TEST FAIL\n"); return 1; }
+-    g_n0.value.UserEntry = false; g_n2.value.UserEntry = false; c.HistoryMode = false; c.SetHistoryMode();   // no user entry: walks to end()
+-    if (c.HistoryPos.p != &g_sentinel || g_stringAssigns != 1 || c.HistoryMode) { std::printf("009eab80_TEST FAIL\n"); return 1; }
+-    std::printf("009eab80_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    bool ok = Run("", -1) && Run("u", 0) && Run("m", -1) && Run("uu", 0) && Run("mu", 1) && Run("mmmmu", 4) && Run("mmmmm", -1) && Run("mumu", 1);
++    std::printf(ok ? "009eab80_TEST PASS\n" : "009eab80_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_ScrollToHistoryBeginning_009eac80_test.cpp b/rebuild/tests/00/9e/CConsole_ScrollToHistoryBeginning_009eac80_test.cpp
+index abc929b..ebff350 100644
+--- a/rebuild/tests/00/9e/CConsole_ScrollToHistoryBeginning_009eac80_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_ScrollToHistoryBeginning_009eac80_test.cpp
+@@ -1,85 +1,52 @@
+-// Behaviour test for 0x009EAC80 CConsole::ScrollToHistoryBeginning: Start = begin(), Finish = begin() advanced by
+-// min(size, lines onscreen).
++// Behaviour test for 0x009EAC80, CConsole::ScrollToHistoryBeginning(). It links the row's object.
++// The visible window begins at the newest line and spans as many lines as fit on the screen, or the whole list when it is shorter. The number of lines on the
++// screen is compared as an unsigned number, so a negative one shows the whole list.
+ #include <cstdio>
+-
+-struct Node { Node* next; Node* prev; int value; };
+-
+-struct Iter
+-{
+-    Node* p;
+-    Iter() : p(0) {}
+-    Iter(Node* q) : p(q) {}
+-    Iter& operator++() { p = p->next; return *this; }
+-    Iter& operator--() { p = p->prev; return *this; }
+-};
+-
+-template <class _Distance> void Advance(Iter& i, _Distance n)
+-{
+-    if (n > 0)
+-        while (n--) ++i;
+-    else
+-        while (n++) --i;
+-}
+-
+-struct List
+-{
+-    Node* head;
+-    Iter begin() const { return Iter(head->next); }
+-    unsigned int size() const { unsigned int n = 0; for (Node* p = head->next; p != head; p = p->next) ++n; return n; }
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Scroll@4=?ScrollToHistoryBeginning@CConsole@@AAEXXZ")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Node { Node *Next, *Prev; Line Value; };
++struct Console {
++    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
++    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
+ };
++extern "C" void __fastcall Scroll(Console* console);
+ 
+-struct Console
++static Data g_texts[8] = { { "0", 1 }, { "1", 1 }, { "2", 1 }, { "3", 1 }, { "4", 1 }, { "5", 1 }, { "6", 1 }, { "7", 1 } }, g_front = { "front", 5 }, g_back = { "back", 4 };
++static Node g_nodes[9];   // the last one used is the end of the list
++static int Build(Console& c, const char* kinds)
+ {
+-    List CommandLineHistory;
+-    Iter VisibleHistoryStart;
+-    Iter VisibleHistoryFinish;
+-    int NumberOfHistoryLinesOnscreen;                // retail long is 32-bit: compared unsigned against size()
+-
+-    void ScrollToHistoryBeginning()
+-    {
+-        VisibleHistoryStart = VisibleHistoryFinish = CommandLineHistory.begin();
+-        if (CommandLineHistory.size() > NumberOfHistoryLinesOnscreen)
+-            Advance(VisibleHistoryFinish, NumberOfHistoryLinesOnscreen);
+-        else
+-            Advance(VisibleHistoryFinish, CommandLineHistory.size());
++    int n = (int)std::strlen(kinds);
++    std::memset(g_nodes, 0xCD, sizeof g_nodes); std::memset(&c, 0xCD, sizeof c);
++    for (int i = 0; i <= n; ++i) {
++        g_nodes[i].Next = &g_nodes[i == n ? 0 : i + 1]; g_nodes[i].Prev = &g_nodes[i ? i - 1 : n];
++        if (i < n) { g_nodes[i].Value.Text = &g_texts[i]; g_nodes[i].Value.User = kinds[i] == 'u'; g_nodes[i].Value.Cursor = 100 + i; }
+     }
+-};
+-
+-static Node gNodes[13];
++    c.Front.Text = &g_front; c.Front.User = false; c.Front.Cursor = 5; c.Back.Text = &g_back; c.Back.User = false; c.Back.Cursor = 4;
++    c.History = &g_nodes[n]; c.HistoryMode = false; c.Guess = false;
++    return n;
++}
++static void Show(Console& c, int i) { c.Front.Text = &g_texts[i]; c.Front.User = true; c.Front.Cursor = 100 + i; }
+ 
+-static void Build(int count)
++static bool Run(const char* kinds, long lines, int finish)
+ {
+-    Node* head = &gNodes[0];
+-    Node* prev = head;
+-    for (int i = 1; i <= count; ++i) { gNodes[i].value = i; prev->next = &gNodes[i]; gNodes[i].prev = prev; prev = &gNodes[i]; }
+-    prev->next = head; head->prev = prev;
++    Console c; Build(c, kinds);
++    c.LinesOnScreen = lines;
++    Console want = c; Node nodes[9]; std::memcpy(nodes, g_nodes, sizeof nodes);
++    want.Start = &g_nodes[0]; want.Finish = &g_nodes[finish];
++    Scroll(&c);
++    return !std::memcmp(&c, &want, sizeof c) && !std::memcmp(nodes, g_nodes, sizeof nodes);
+ }
+ 
+ int main()
+ {
+-    Console c;
+-    c.CommandLineHistory.head = &gNodes[0];
+-    c.NumberOfHistoryLinesOnscreen = 9;
+-    bool ok = true;
+-
+-    Build(12);                                   // more lines than fit: Finish = 10th element (9 steps from begin)
+-    c.ScrollToHistoryBeginning();
+-    ok = ok && c.VisibleHistoryStart.p == &gNodes[1] && c.VisibleHistoryFinish.p == &gNodes[10];
+-
+-    Build(4);                                    // fewer lines: Finish = end()
+-    c.ScrollToHistoryBeginning();
+-    ok = ok && c.VisibleHistoryStart.p == &gNodes[1] && c.VisibleHistoryFinish.p == &gNodes[0];
+-
+-    Build(0);                                    // empty: both at the sentinel
+-    c.ScrollToHistoryBeginning();
+-    ok = ok && c.VisibleHistoryStart.p == &gNodes[0] && c.VisibleHistoryFinish.p == &gNodes[0];
+-
+-    Build(12);                                   // a negative count compares unsigned (huge): Finish advances by size() to end()
+-    c.NumberOfHistoryLinesOnscreen = -2;
+-    c.ScrollToHistoryBeginning();
+-    ok = ok && c.VisibleHistoryStart.p == &gNodes[1] && c.VisibleHistoryFinish.p == &gNodes[0];
+-
+-    if (!ok) { std::printf("009eac80_TEST FAIL\n"); return 1; }
+-    std::printf("009eac80_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    bool ok = Run("", 0, 0) && Run("", 9, 0) && Run("u", 0, 0) && Run("u", 1, 1) && Run("umumumu", 3, 3) && Run("umumumu", 6, 6) && Run("umumumu", 7, 7) && Run("umumumu", 8, 7)
++           && Run("umumumu", 0, 0) && Run("umumumu", -2, 7);
++    std::printf(ok ? "009eac80_TEST PASS\n" : "009eac80_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_AddCommandLineToHistory_009eaf80_test.cpp b/rebuild/tests/00/9e/CConsole_AddCommandLineToHistory_009eaf80_test.cpp
+index f339e79..231a0f8 100644
+--- a/rebuild/tests/00/9e/CConsole_AddCommandLineToHistory_009eaf80_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_AddCommandLineToHistory_009eaf80_test.cpp
+@@ -1,138 +1,69 @@
+-#include "fable_compiler.h"
+-#include <stdio.h>
+-#include <stdlib.h>
+-#include <string.h>
+-#include <new>
+-#ifndef _MSC_VER
+-#define __cdecl
+-#endif
+-#define private public
+-// 009eaf80 CConsole::AddCommandLineToHistory
+-// Flags:
+-// Leaf: ?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z
+-#include <stddef.h>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-extern "C" void __cdecl free(void*);
+-class CBaseClass{public:virtual~CBaseClass();};
+-class CCharStringData;
+-class CCharString{public:CCharStringData*PStringData;};
+-// Layout: original base4, CurrentEntry4, UserEntry8, CursorPosition12, size16.
+-class CConsoleCommandLine:public CBaseClass{public:CCharString CurrentEntry;bool UserEntry;long CursorPosition;virtual~CConsoleCommandLine();};
+-namespace std{
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};
+-struct _List_node_base{_List_node_base*_M_next,*_M_prev;};
+-template<class T>struct _List_node:public _List_node_base{T _M_data;};
+-struct _List_iterator_base{
+- _List_node_base*_M_node;
+- FABLE_FORCEINLINE _List_iterator_base(_List_node_base*p):_M_node(p){}
+- FABLE_FORCEINLINE void _M_incr(){_M_node=_M_node->_M_next;}
+- FABLE_FORCEINLINE void _M_decr(){_M_node=_M_node->_M_prev;}
+- FABLE_FORCEINLINE bool operator==(const _List_iterator_base&x)const{return _M_node==x._M_node;}
+- FABLE_FORCEINLINE bool operator!=(const _List_iterator_base&x)const{return _M_node!=x._M_node;}
+-};
+-template<class T>struct _Nonconst_traits{typedef T*pointer;typedef T&reference;};
+-template<class T>struct _Const_traits{typedef const T*pointer;typedef const T&reference;};
+-template<class T,class Traits>struct _List_iterator:public _List_iterator_base{
+- typedef _List_iterator<T,_Nonconst_traits<T> >iterator;
+- FABLE_FORCEINLINE _List_iterator(_List_node<T>*p):_List_iterator_base(p){}
+- FABLE_FORCEINLINE _List_iterator(const iterator&x):_List_iterator_base(x._M_node){}
+- FABLE_FORCEINLINE _List_iterator&operator++(){this->_M_incr();return *this;}
+- FABLE_FORCEINLINE _List_iterator&operator--(){this->_M_decr();return *this;}
+-};
+-template<class I>FABLE_FORCEINLINE ptrdiff_t __distance(const I&first,const I&last,const input_iterator_tag&){ptrdiff_t n=0;I current(first);while(current!=last){++current;++n;}return n;}
+-template<class I>FABLE_FORCEINLINE ptrdiff_t distance(const I&first,const I&last){return __distance(first,last,bidirectional_iterator_tag());}
+-template<class T,class A>class _List_base{public:_STLP_alloc_proxy<_List_node<T>*,_List_node<T>,allocator<_List_node<T> > >_M_node;};
+-template<class T,class A=allocator<T> >class list:public _List_base<T,A>{public:
+- typedef _List_iterator<T,_Nonconst_traits<T> >iterator;
+- typedef _List_iterator<T,_Const_traits<T> >const_iterator;
+- FABLE_FORCEINLINE iterator begin(){return iterator(static_cast<_List_node<T>*>(this->_M_node._M_data->_M_next));}
+- FABLE_FORCEINLINE iterator end(){return iterator(this->_M_node._M_data);}
+- FABLE_FORCEINLINE const_iterator begin()const{return const_iterator(static_cast<_List_node<T>*>(this->_M_node._M_data->_M_next));}
+- FABLE_FORCEINLINE const_iterator end()const{return const_iterator(this->_M_node._M_data);}
+- FABLE_FORCEINLINE unsigned int size()const{unsigned int n=std::distance(begin(),end());return n;}
+- FABLE_FORCEINLINE iterator erase(iterator position){
+-  _List_node_base*next=position._M_node->_M_next;
+-  _List_node_base*prev=position._M_node->_M_prev;
+-  _List_node<T>*node=static_cast<_List_node<T>*>(position._M_node);
+-  prev->_M_next=next;next->_M_prev=prev;node->_M_data.~T();free(node);
+-  return iterator(static_cast<_List_node<T>*>(next));
+- }
+- FABLE_FORCEINLINE void pop_back(){iterator tmp=end();erase(--tmp);}
+- iterator insert(iterator,const T&);
+-};
+-}
+-template<class T>class CTBaseSingleton{public:virtual~CTBaseSingleton();};
+-// Layout: RTTI singletonbase4, unread72, history76; donor history88 reflects
+-// three16byte donor maps becoming12bytes. Other state is not read here.
+-class CConsole:public CTBaseSingleton<CConsole>{unsigned char pass9_unread_prefix[72];public:std::list<CConsoleCommandLine>CommandLineHistory;private:
+- void ResetHistory();void AddCommandLineToHistory(const CConsoleCommandLine&);
++// Behaviour test for 0x009EAF80, CConsole::AddCommandLineToHistory(line). It links the row's object.
++// A copy of the line becomes the newest one of the list. A list that holds 256 lines or more loses its oldest line first: the line's deleting destructor is called
++// with 0 and its node is given back once. Then the window is scrolled to the beginning, once.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Add@12=?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z")
++#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseConstructor@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
++#pragma comment(linker, "/alternatename:?ScrollToHistoryBeginning@CConsole@@AAEXXZ=@Scroll@4")
++#pragma comment(linker, "/alternatename:??_GCConsoleCommandLine@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Node { Node *Next, *Prev; Line Value; };
++struct Console {
++    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
++    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
+ };
+-void CConsole::AddCommandLineToHistory(const CConsoleCommandLine&line){
+- if(CommandLineHistory.size()>=256)CommandLineHistory.pop_back();
+- CommandLineHistory.insert(CommandLineHistory.begin(),line);
+- ResetHistory();
+-}
++extern "C" void __fastcall Add(Console* console, int, const Line* line);
+ 
+-#undef private
+-// These tokens are fixture-owned string handles, not a CCharStringData layout.
+-struct FixtureToken{unsigned int id;int references;};
+-static unsigned int destroyed,inserted,resetCalls;
+-static CConsole*expectedConsole;
+-static const CConsoleCommandLine*expectedLine;
+-CBaseClass::~CBaseClass(){}
+-template<class T>CTBaseSingleton<T>::~CTBaseSingleton(){}
+-CConsoleCommandLine::~CConsoleCommandLine(){++destroyed;if(CurrentEntry.PStringData)--reinterpret_cast<FixtureToken*>(CurrentEntry.PStringData)->references;}
+-void CConsole::ResetHistory(){if(this!=expectedConsole||inserted!=1)abort();++resetCalls;}
+-namespace std{
+-template<class T,class A>typename list<T,A>::iterator list<T,A>::insert(iterator pos,const T&value){
+- if(&value!=expectedLine||pos._M_node!=this->_M_node._M_data->_M_next)abort();++inserted;
+- _List_node<T>*node=new(malloc(sizeof(_List_node<T>)))_List_node<T>;
+- node->_M_data.CurrentEntry=value.CurrentEntry;node->_M_data.UserEntry=value.UserEntry;node->_M_data.CursorPosition=value.CursorPosition;
+- if(value.CurrentEntry.PStringData)++reinterpret_cast<FixtureToken*>(value.CurrentEntry.PStringData)->references;
+- node->_M_next=pos._M_node;node->_M_prev=pos._M_node->_M_prev;
+- node->_M_prev->_M_next=node;pos._M_node->_M_prev=node;
+- return iterator(node);
++static void* g_freed[4];
++static int g_frees, g_bases, g_copies, g_scrolls, g_deleted, g_bad;
++static bool g_watch;
++static Console g_console;
++static Node* g_oldest; static Node* g_newest;
++extern "C" void __cdecl free(void* p) { if (p && g_watch) { if (g_deleted != 1) g_bad = 1; if (g_frees < 4) g_freed[g_frees] = p; ++g_frees; } }   // notes the block and gives nothing back
++extern "C" void* __fastcall BaseConstructor(void* base) { ++g_bases; return base; }
++extern "C" Data** __fastcall CopyString(Data** to, int, Data** from) { ++g_copies; *to = *from; return to; }
++extern "C" void __fastcall Scroll(Console* console) { if (console != &g_console || g_copies != 1) g_bad = 1; ++g_scrolls; g_newest = console->History->Next; }
++static void* __fastcall DeleteLine(Line* line, int, unsigned flags) { if (line != &g_oldest->Value || flags != 0 || g_frees || g_copies) g_bad = 1; ++g_deleted; return line; }
++static void* g_lineTable[] = { (void*)&DeleteLine };
++
++static bool Run(int n)
++{
++    Node* nodes = new Node[n + 1]; Data text = { "line", 4 };
++    Line line; std::memset(&line, 0xCD, sizeof line); line.Text = &text; line.User = (n & 1) != 0; line.Cursor = 7;
++    for (int i = 0; i <= n; ++i) {
++        nodes[i].Next = &nodes[i == n ? 0 : i + 1]; nodes[i].Prev = &nodes[i ? i - 1 : n];
++        nodes[i].Value.Table = i == n ? 0 : g_lineTable; nodes[i].Value.Text = 0; nodes[i].Value.User = false; nodes[i].Value.Cursor = i;
++    }
++    std::memset(&g_console, 0xCD, sizeof g_console); g_console.History = &nodes[n];
++    Console want = g_console; Line same = line;
++    g_oldest = n ? &nodes[n - 1] : 0; g_newest = 0; g_frees = g_bases = g_copies = g_scrolls = g_deleted = g_bad = 0;
++    g_watch = true; Add(&g_console, 0, &line); g_watch = false;
++    int gone = n >= 256 ? 1 : 0;
++    if (g_bad || g_deleted != gone || g_frees != gone || (gone && g_freed[0] != g_oldest) || g_bases != 1 || g_copies != 1 || g_scrolls != 1) return false;
++    if (std::memcmp(&g_console, &want, sizeof want) || std::memcmp(&line, &same, sizeof line)) return false;
++    Node* end = &nodes[n]; Node* first = end->Next;
++    if (first != g_newest || (first >= nodes && first <= end) || first->Prev != end) return false;
++    if (first->Value.Table == g_lineTable || !first->Value.Table || first->Value.Text != &text || first->Value.User != line.User || first->Value.Cursor != 7) return false;
++    Node* before = first; int count = 0;
++    for (Node* p = first->Next; p != end; before = p, p = p->Next, ++count)
++        if (p != &nodes[count] || p->Prev != before || p->Value.Table != g_lineTable || p->Value.Cursor != count) return false;
++    return end->Prev == before && count == n - gone;
+ }
++
++int main()
++{
++    static const int sizes[] = { 0, 1, 2, 7, 254, 255, 256, 257, 300 };
++    for (int i = 0; i < 9; ++i) if (!Run(sizes[i])) { std::printf("009eaf80_TEST FAIL size %d\n", sizes[i]); return 1; }
++    std::printf("009eaf80_TEST PASS\n");
++    return 0;
+ }
+-int main(){
+- typedef std::_List_node<CConsoleCommandLine>Node;
+- unsigned int cases=0;
+- for(int n=0;n<=271;++n)for(int pattern=0;pattern<3;++pattern){
+-  int count=n==271?1000:n;
+-  FixtureToken tokens[9];for(int k=0;k<9;++k){tokens[k].id=k;tokens[k].references=0;}
+-  CConsole console;expectedConsole=&console;
+-  Node*head=new(malloc(sizeof(Node)))Node;head->_M_data.CurrentEntry.PStringData=0;
+-  Node**nodes=static_cast<Node**>(malloc(sizeof(Node*)*(count+1)));
+-  for(int k=0;k<count;++k){nodes[k]=new(malloc(sizeof(Node)))Node;
+-   int id=pattern==0?k%8:pattern==1?0:(k%2?7:3);
+-   nodes[k]->_M_data.CurrentEntry.PStringData=reinterpret_cast<CCharStringData*>(&tokens[id]);++tokens[id].references;
+-   nodes[k]->_M_data.UserEntry=(k&1)!=0;nodes[k]->_M_data.CursorPosition=k;
+-  }
+-  head->_M_next=count?nodes[0]:head;head->_M_prev=count?nodes[count-1]:head;
+-  for(int k=0;k<count;++k){nodes[k]->_M_prev=k?nodes[k-1]:head;nodes[k]->_M_next=k+1<count?nodes[k+1]:head;}
+-  console.CommandLineHistory._M_node._M_data=head;
+-  CConsoleCommandLine line;line.CurrentEntry.PStringData=reinterpret_cast<CCharStringData*>(&tokens[pattern==2?0:8]);++reinterpret_cast<FixtureToken*>(line.CurrentEntry.PStringData)->references;
+-  line.UserEntry=true;line.CursorPosition=123456;expectedLine=&line;
+-  destroyed=inserted=resetCalls=0;
+-  console.AddCommandLineToHistory(line);
+-  if(destroyed!=(count>=256?1u:0u)||inserted!=1||resetCalls!=1)return 1;
+-  Node*added=static_cast<Node*>(head->_M_next);
+-  if(added->_M_data.CurrentEntry.PStringData!=line.CurrentEntry.PStringData||!added->_M_data.UserEntry||added->_M_data.CursorPosition!=123456||added->_M_prev!=head)return 2;
+-  std::_List_node_base*prev=added;Node*walk=static_cast<Node*>(added->_M_next);
+-  const int retained=count-(count>=256?1:0);
+-  for(int k=0;k<retained;++k){
+-   if(walk!=nodes[k]||walk->_M_prev!=prev||walk->_M_data.CursorPosition!=k||walk->_M_data.UserEntry!=((k&1)!=0))return 3;
+-   prev=walk;walk=static_cast<Node*>(walk->_M_next);
+-  }
+-  if(walk!=head||head->_M_prev!=prev||prev->_M_next!=head)return 4;
+-  walk=static_cast<Node*>(head->_M_next);while(walk!=head){Node*next=static_cast<Node*>(walk->_M_next);walk->~Node();free(walk);walk=next;}
+-  head->~Node();free(head);free(nodes);
+-  for(int k=0;k<9;++k)if(tokens[k].references!=(line.CurrentEntry.PStringData==reinterpret_cast<CCharStringData*>(&tokens[k])?1:0))return 5;
+-  ++cases;
+- }
+- if(cases!=816)return 6;puts("009eaf80_TEST PASS");return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp b/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp
+index 1d960a1..6944b3e 100644
+--- a/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_GetRegisteredConsoleInput_009eb220_test.cpp
+@@ -1,64 +1,77 @@
+-// Behaviour test for 0x009EB220 CConsole::GetRegisteredConsoleInput: the name is lower-cased before the lookup and a
+-// missing name gives null.
++// Behaviour test for 0x009EB220, CConsole::GetRegisteredConsoleInput(name). It links the row's object.
++// The name is looked up in small letters in the map of inputs; a name that is not there gives null. The small-letter string is destroyed once, after the search.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#include <cctype>
+ 
+-static int gLive = 0;
++#pragma comment(linker, "/alternatename:@GetInput@12=?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=@LowerCase@12")
+ 
+-class CCharString
+-{ public:
+-    char Text[32];
+-    CCharString(const char* s) { std::strcpy(Text, s); ++gLive; }
+-    CCharString(const CCharString& o) { std::strcpy(Text, o.Text); ++gLive; }
+-    ~CCharString() { --gLive; }
+-    CCharString ToLower() const
+-    {
+-        CCharString r(Text);
+-        for (char* p = r.Text; *p; ++p) *p = (char)std::tolower((unsigned char)*p);
+-        return r;
+-    }
+-};
+-
+-class CConsoleInputBase { public: int Id; };
+-
+-struct SInputNode { const char* first; CConsoleInputBase* second; };
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Node { long Colour; Node *Parent, *Left, *Right; Data* Key; void* Object; void* Count; };
++struct Console { unsigned char Before[0x40]; Node* Header; unsigned long Size; unsigned char Rest[0x54]; };
++extern "C" void* __fastcall GetInput(Console* console, int, Data** name);
+ 
+-static CConsoleInputBase gHelp = { 1 }, gQuit = { 2 };
+-static SInputNode gNodes[3] = { { "help", &gHelp }, { "quit", &gQuit }, { 0, 0 } };   // gNodes[2] is end()
++static Data** g_argument;
++static int g_live, g_lowered, g_bad;
++static char g_text[32];
++static Data g_lower = { g_text, 0 };
++extern "C" Data** __fastcall LowerCase(Data** string, int, Data** result)
++{
++    if (string != g_argument) g_bad = 1;
++    int i = 0;
++    for (const char* p = (*string)->Chars; *p; ++p) g_text[i++] = *p >= 'A' && *p <= 'Z' ? *p + 32 : *p;
++    g_text[i] = 0; g_lower.Length = i; *result = &g_lower; ++g_live; ++g_lowered;
++    return result;
++}
++extern "C" void __fastcall StringDestructor(Data** string) { if (*string != &g_lower) g_bad = 1; --g_live; }
+ 
+-struct CInputMap
++// The search of the map, 0x009EED20: a member template, so the stand-in is a specialisation. It gives the node of the name or the header, and notes the calls.
++static Console* g_console;
++static int g_searches;
++static Node* Search(const void* map, const void* key)
+ {
+-    SInputNode* _M_header;
+-    SInputNode* find(const CCharString& key)
+-    {
+-        for (int i = 0; i < 2; ++i) if (std::strcmp(gNodes[i].first, key.Text) == 0) return &gNodes[i];
+-        return _M_header;
++    if (map != &g_console->Header || *(Data* const*)key != &g_lower || g_live != 1) g_bad = 1;
++    ++g_searches;
++    for (Node* n = g_console->Header->Parent; n;) {
++        int order = std::strcmp(g_lower.Chars, n->Key->Chars);
++        if (order == 0) return n;
++        n = order < 0 ? n->Left : n->Right;
+     }
+-};
++    return g_console->Header;
++}
++class CCharString; class CConsoleInputBase; template<class T> class CCountedPointer;
++namespace std {
++template<class A, class B> struct pair; template<class T> struct less; template<class T> struct _Select1st; template<class T> class allocator; template<class V> struct _Rb_tree_node;
++template<class K, class V, class S, class C, class A> class _Rb_tree { template<class Key> _Rb_tree_node<V>* _M_find(const Key& key) const; };
++typedef pair<const CCharString, CCountedPointer<CConsoleInputBase> > Input;
++template<> template<> _Rb_tree_node<Input>* _Rb_tree<CCharString, Input, _Select1st<Input>, less<CCharString>, allocator<Input> >::_M_find(const CCharString& key) const { return (_Rb_tree_node<Input>*)Search(this, &key); }
++}
+ 
+-class CConsole
+-{ public:
+-    CInputMap RegisteredConsoleInputs;
+-    SInputNode* FindInput(const CCharString& key) { return RegisteredConsoleInputs.find(key); }
+-    CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name)
+-    {
+-        SInputNode* it = FindInput(name.ToLower());
+-        if (it != RegisteredConsoleInputs._M_header)
+-            return it->second;
+-        return 0;
+-    }
+-};
++static bool Run(int n, const char* text, int wanted)   // wanted: the number of the input, -1 = null
++{
++    // a balanced tree over the first n names
++    static const char* names[7] = { "addgold", "god", "herogold", "listall", "noclip", "quit", "zoom" };
++    static const int parent[7] = { 1, 3, 1, -1, 5, 3, 5 };
++    Data keys[7]; int inputs[7]; Node nodes[7], header; Data name = { text, 0 }; Data* argument = &name; Console c, same;
++    std::memset(&header, 0, sizeof header); std::memset(nodes, 0, sizeof nodes); std::memset(&c, 0xCD, sizeof c);
++    header.Left = header.Right = &header;
++    for (int i = 0; i < n; ++i) { keys[i].Chars = names[i]; keys[i].Length = 1; nodes[i].Key = &keys[i]; nodes[i].Object = &inputs[i]; }
++    if (n == 7) {
++        for (int i = 0; i < 7; ++i) { Node* p = parent[i] < 0 ? &header : &nodes[parent[i]]; nodes[i].Parent = p; if (p == &header) continue; if (i < parent[i]) p->Left = &nodes[i]; else p->Right = &nodes[i]; }
++        header.Parent = &nodes[3]; header.Left = &nodes[0]; header.Right = &nodes[6];
++    } else if (n == 1) { nodes[0].Parent = &header; header.Parent = header.Left = header.Right = &nodes[0]; }
++    c.Header = &header; c.Size = n; same = c; g_argument = &argument; g_console = &c; g_live = g_lowered = g_bad = g_searches = 0;
++    void* found = GetInput(&c, 0, &argument);
++    return !g_bad && g_live == 0 && g_lowered == 1 && g_searches == 1 && !std::memcmp(&c, &same, sizeof c) && found == (wanted < 0 ? 0 : &inputs[wanted]);
++}
+ 
+ int main()
+ {
+-    CConsole console;
+-    console.RegisteredConsoleInputs._M_header = &gNodes[2];
+-    bool ok = console.GetRegisteredConsoleInput(CCharString("HeLp")) == &gHelp
+-           && console.GetRegisteredConsoleInput(CCharString("quit")) == &gQuit
+-           && console.GetRegisteredConsoleInput(CCharString("dance")) == 0;
+-    ok = ok && gLive == 0;
+-    if (!ok) { std::printf("009eb220_TEST FAIL\n"); return 1; }
+-    std::printf("009eb220_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    bool ok = Run(0, "god", -1) && Run(1, "AddGold", 0) && Run(1, "god", -1) && Run(7, "god", 1) && Run(7, "GOD", 1) && Run(7, "HeroGold", 2) && Run(7, "listall", 3) && Run(7, "NoClip", 4)
++           && Run(7, "QUIT", 5) && Run(7, "Zoom", 6) && Run(7, "", -1) && Run(7, "gol", -1) && Run(7, "zz", -1);
++    std::printf(ok ? "009eb220_TEST PASS\n" : "009eb220_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_SendMessageToUser_009eb260_test.cpp b/rebuild/tests/00/9e/CConsole_SendMessageToUser_009eb260_test.cpp
+index e192404..7a148fb 100644
+--- a/rebuild/tests/00/9e/CConsole_SendMessageToUser_009eb260_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_SendMessageToUser_009eb260_test.cpp
+@@ -1,29 +1,52 @@
++// Behaviour test for 0x009EB260, CConsole::SendMessageToUser(message). It links the row's object.
++// The message goes into the history once, as a line that is no user entry with the cursor at its end; a string without text counts as length 0. The line is
++// destroyed afterwards, its string before its base.
+ #include <cstdio>
+-#include <stddef.h>
+-class CCharStringData { public: const char* PData; unsigned long StringLength; };
+-static int g_copies = 0, g_stringDtors = 0, g_baseCtors = 0, g_baseDtors = 0, g_adds = 0; static const char* g_addedText = 0; static bool g_addedUser = true; static long g_addedCursor = -1;
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(CCharStringData* d) : PStringData(d) { }
+-    CCharString(const CCharString& other) : PStringData(other.PStringData) { ++g_copies; }
+-    ~CCharString() { ++g_stringDtors; }
+-    long GetLength() const { if (PStringData == 0) return 0; return PStringData->StringLength; }
+-};
+-class CBaseClass { public: virtual void v00() { } CBaseClass() { ++g_baseCtors; } ~CBaseClass() { ++g_baseDtors; } };
+-class CConsoleCommandLine : public CBaseClass { public: CCharString CurrentEntry; bool UserEntry; long CursorPosition; virtual void v00() { }
+-    CConsoleCommandLine(const CCharString& text) : CBaseClass(), CurrentEntry(text), UserEntry(false), CursorPosition(text.GetLength()) { } };
+-struct CConsole_Retail {
+-    virtual void v00() { }
+-    void AddCommandLineToHistory(const CConsoleCommandLine& line) { ++g_adds; g_addedText = line.CurrentEntry.PStringData ? line.CurrentEntry.PStringData->PData : 0; g_addedUser = line.UserEntry; g_addedCursor = line.CursorPosition; }
+-    void SendMessageToUser(const CCharString& message) { CConsoleCommandLine line(message); AddCommandLineToHistory(line); }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@SendToUser@12=?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@BaseDestructor@4")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
++#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseConstructor@4")
++#pragma comment(linker, "/alternatename:?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z=@Add@12")
++#pragma comment(linker, "/alternatename:??_GCConsoleCommandLine@@UAEPAXI@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++struct Console { unsigned char Bytes[0x9C]; };
++extern "C" void __fastcall SendToUser(Console* console, int, Data** message);
++
++static Console g_console;
++static Data** g_message;
++static Line* g_line;
++static int g_step, g_bad;   // the calls in their order: 1 base, 2 string, 3 added, 4 string destroyed, 5 base destroyed
++static void* const BASE = (void*)0x11223344;
++extern "C" void* __fastcall BaseConstructor(Line* line) { if (++g_step != 1) g_bad = 1; g_line = line; line->Table = BASE; return line; }
++extern "C" Data** __fastcall CopyString(Data** to, int, Data** from) { if (++g_step != 2 || to != &g_line->Text || from != g_message) g_bad = 1; *to = *from; return to; }
++extern "C" void __fastcall Add(Console* console, int, Line* line)
++{
++    if (++g_step != 3 || console != &g_console || line != g_line || !line->Table || line->Table == BASE) g_bad = 1;
++    if (line->Text != *g_message || line->User || line->Cursor != (*g_message ? (*g_message)->Length : 0)) g_bad = 1;
++}
++extern "C" void __fastcall StringDestructor(Data** string) { if (++g_step != 4 || string != &g_line->Text || *string != *g_message) g_bad = 1; }
++extern "C" void __fastcall BaseDestructor(Line* line) { if (++g_step != 5 || line != g_line) g_bad = 1; }
++
++static bool Run(Data* text)
++{
++    Data* message = text; Console same;
++    std::memset(&g_console, 0xCD, sizeof g_console); same = g_console; g_message = &message; g_step = g_bad = 0; g_line = 0;
++    SendToUser(&g_console, 0, &message);
++    return !g_bad && g_step == 5 && message == text && !std::memcmp(&g_console, &same, sizeof same);
++}
++
+ int main()
+ {
+-    CCharStringData data = { "hello", 5 }; CCharString message(&data); CConsole_Retail console;
+-    console.SendMessageToUser(message);
+-    if (g_copies != 1 || g_baseCtors != 1 || g_adds != 1 || g_addedText != data.PData || g_addedUser || g_addedCursor != 5 || g_stringDtors != 1 || g_baseDtors != 1
+-        || offsetof(CConsoleCommandLine, CurrentEntry) != 4 || offsetof(CConsoleCommandLine, CursorPosition) != 0xc || sizeof(CConsoleCommandLine) != 0x10) { std::printf("009eb260_TEST FAIL\n"); return 1; }
+-    CCharString empty((CCharStringData*)0); console.SendMessageToUser(empty);
+-    if (g_adds != 2 || g_addedCursor != 0) { std::printf("009eb260_TEST FAIL\n"); return 1; }
+-    std::printf("009eb260_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    Data hello = { "hello", 5 }, empty = { "", 0 };
++    bool ok = Run(&hello) && Run(&empty) && Run(0);
++    std::printf(ok ? "009eb260_TEST PASS\n" : "009eb260_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp b/rebuild/tests/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp
+index e0a47bd..4edaa57 100644
+--- a/rebuild/tests/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp
++++ b/rebuild/tests/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10_test.cpp
+@@ -1,39 +1,43 @@
++// Behaviour test for 0x009EEA10, CConsoleCommandLine::CConsoleCommandLine(text). It links the row's object.
++// The line has the text, is no user entry, and its cursor stands at the end of the text; a string without text counts as length 0. The base comes first.
+ #include <cstdio>
+-class CCharStringData { public: char* PData; unsigned long StringLength; };
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString() : PStringData(0) { }
+-    CCharString(const CCharString& other) : PStringData(other.PStringData) { }
+-    long GetLength() const
+-    {
+-        if (PStringData == 0)
+-            return 0;
+-        return PStringData->StringLength;
+-    }
+-};
+-class CBaseClass {
+-public:  virtual void v00() { } CBaseClass() { } };
+-class CConsoleCommandLine : public CBaseClass { public:
+-    virtual void v00() { }
+-    CCharString CurrentEntry;
+-    bool        UserEntry;
+-    long        CursorPosition;
+-    CConsoleCommandLine(const CCharString& entry);
+-};
+-CConsoleCommandLine::CConsoleCommandLine(const CCharString& entry)
+-    : CBaseClass(), CurrentEntry(entry), UserEntry(false), CursorPosition(entry.GetLength())
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Construct@12=??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
++#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseConstructor@4")
++#pragma comment(linker, "/alternatename:??_GCConsoleCommandLine@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Data { const char* Chars; long Length; };
++struct Line { void* Table; Data* Text; bool User; long Cursor; };
++extern "C" Line* __fastcall Construct(Line* line, int, Data** text);
++
++static Data** g_text;
++static Line* g_line;
++static int g_step, g_bad;
++static void* const BASE = (void*)0x11223344;
++extern "C" void* __fastcall BaseConstructor(Line* line) { if (++g_step != 1 || line != g_line) g_bad = 1; line->Table = BASE; return line; }
++extern "C" Data** __fastcall CopyString(Data** to, int, Data** from) { if (++g_step != 2 || to != &g_line->Text || from != g_text) g_bad = 1; *to = *from; return to; }
++
++static bool Run(Data* text)
+ {
++    Line lines[3], want; Data* argument = text;
++    std::memset(lines, 0xCD, sizeof lines); want = lines[1]; g_line = &lines[1]; g_text = &argument; g_step = g_bad = 0;
++    Line* result = Construct(&lines[1], 0, &argument);
++    want.Table = lines[1].Table; want.Text = text; want.User = false; want.Cursor = text ? text->Length : 0;
++    if (g_bad || g_step != 2 || result != &lines[1] || argument != text || !lines[1].Table || lines[1].Table == BASE || std::memcmp(&lines[1], &want, sizeof want)) return false;
++    return !std::memcmp(&lines[0], &lines[2], sizeof want) && ((unsigned char*)lines)[0] == 0xCD;
+ }
++
+ int main()
+ {
+-    char text[] = "hello";
+-    CCharStringData data = { text, 5 };
+-    CCharString s; s.PStringData = &data;
+-    CConsoleCommandLine a(s);
+-    CCharString empty;
+-    CConsoleCommandLine b(empty);
+-    if (a.CursorPosition != 5 || a.UserEntry || a.CurrentEntry.PStringData != &data) { std::printf("009eea10_TEST FAIL\n"); return 1; }
+-    if (b.CursorPosition != 0 || b.CurrentEntry.PStringData != 0) { std::printf("009eea10_TEST FAIL\n"); return 1; }
+-    std::printf("009eea10_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Data hello = { "hello", 5 }, empty = { "", 0 };
++    bool ok = Run(&hello) && Run(&empty) && Run(0);
++    std::printf(ok ? "009eea10_TEST PASS\n" : "009eea10_TEST FAIL\n");
++    return ok ? 0 : 1;
++}

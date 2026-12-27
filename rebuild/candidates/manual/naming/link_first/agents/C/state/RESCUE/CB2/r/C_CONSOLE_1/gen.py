@@ -1,6 +1,9 @@
 # gen.py : b/ROW.cpp + linker lines (@T name symbol = the function under test, @S symbol name = a stand-in, @K = taken from the C library; every other outside symbol of e/ROW.obj -> Unexpected) -> et/ROW.cpp
 import re,subprocess,os
 N='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_CONSOLE_1/'
+import shutil
+for q in ('009ea5a0','009ea660'): shutil.copy(N+'e/009ea4f0.obj',N+'e/%s.obj'%q)   # thin rows of 009ea4f0
+shutil.copy(N+'e/009eb220.obj',N+'e/009eb430.obj')   # thin row of 009eb220
 for f in sorted(os.listdir(N+'b')):
     a=f[:-4]; t=open(N+'b/'+f).read()
     if '//@T' not in t: open(N+'et/'+f,'w').write(t); print(a,'as it is'); continue

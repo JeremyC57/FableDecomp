@@ -1,0 +1,14 @@
+diff --git a/rebuild/tests/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_Main_00e9e420_test.cpp b/rebuild/tests/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_Main_00e9e420_test.cpp
+index ea08db0..13c5c68 100644
+--- a/rebuild/tests/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_Main_00e9e420_test.cpp
++++ b/rebuild/tests/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_Main_00e9e420_test.cpp
+@@ -16,7 +16,8 @@ extern "C" __declspec(dllimport) void* __stdcall SetUnhandledExceptionFilter(voi
+ extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
+ static long __stdcall Crash(void*) { printf("FAIL crash\n"); ExitProcess(3); return 0; }
+ extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap call\n"); ExitProcess(3); }
+-#pragma comment(linker, "/alternatename:__purecall=_VirtualTrap")
++// The C library has _purecall too, and its own definition wins over an alternate name, so the test defines it
++extern "C" int __cdecl _purecall() { VirtualTrap(); return 0; }
+ #pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseClassCtor@8")
+ #pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@ABV0@@Z=@BOCopy@12")
+ #pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=@BOCtor@8")

@@ -38,6 +38,7 @@ TOP='''**On top: what needs reading**
 '''
 OPEN='''- The switches with `optimize("s")` in CAnimationEntry.h go when the files that write 0x00450BBA, 0x00451C83 and 0x00471A09 in Fable.exe stand as units: then the linker takes the copy of the right file by itself.
 - The twenty tests that do not link their row should be written anew.
+- 0x00451505 and 0x005E1AB0 are functions of Fable.exe without a row. The first adds four to the pointer and jumps to the destructor 0x00450BBA; by its form it is the destructor of a pair with a 4-byte key and a CAnimationEntry. It does not stand in UNCATALOGUED_STARTS.tsv. The second is a single jump to the swap 0x005E1020; it stands in that list.
 '''
 FROM=', from the shared addresses that had more than one name'
 SLOTLINE=''

@@ -1,6 +1,7 @@
 0089f9e0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
 0089f910.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
 0089fbb0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+008a03f0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
 006e7740.obj ??_7CGameScriptInterface@@6B@ retail 01260f0c slots 918 OK notes 0
 006e7740.obj ??_7CGameScriptInterfaceBase@@6B@ retail 0126009c slots 917 OK notes 0
 006e7740.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
@@ -14,3 +15,4 @@
 006e7180.obj ??_7CGameScriptInterfaceBase@@6B@ retail 0126009c slots 917 OK notes 0
 006e7180.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
 008abba0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+008a0260.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0

@@ -1,0 +1,54 @@
+## 00450828 obj_old
+GATE2 OK
+## 00450828 obj
+GATE2 OK
+## 00451135 obj_old
+00451135.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00451135 obj
+00451135.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00451957 obj_old
+00451957.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00451957 obj
+00451957.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00453447 obj_old
+00453447.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00453447 obj
+00453447.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00456ce1 obj_old
+00456ce1.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00456ce1 obj
+00456ce1.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00456cfb obj_old
+GATE2 OK
+## 00456cfb obj
+GATE2 OK
+## 00456cff obj_old
+00456cff.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00456cff obj
+00456cff.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 0045de51 obj_old
+GATE2 OK
+## 0045de51 obj
+0045de51.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

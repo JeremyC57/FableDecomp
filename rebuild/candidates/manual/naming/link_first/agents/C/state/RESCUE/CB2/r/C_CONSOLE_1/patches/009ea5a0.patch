@@ -1,11 +1,10 @@
 diff --git a/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp b/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp
-index 793f763..24f04da 100644
+index 793f763..ab4b281 100644
 --- a/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp
 +++ b/rebuild/src/compiled/00/9e/CConsole_ResetCommandLineBuffers_009ea5a0.cpp
-@@ -1,78 +1,14 @@
+@@ -1,83 +1,4 @@
 -// CConsole::ResetCommandLineBuffers() -- empty both the front and the back command lines and leave guess and history modes
-+// CConsole::ResetCommandLineBuffers() -- empty both command lines and leave guess and history mode
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA5A0, length 53 bytes.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA5A0, length 53 bytes.
 -// Callees: CCharString::operator=(const char*) @ 0x0099EFE0 (x2, the shared "" literal at 0x0122D70E).
 -// Layout: Ego_r.pdb CConsole has FrontCommandLine at +0x24 and HistoryMode at +0x70, but every retail
 -// std::map is 12 bytes (PDB 16) and the retail std::list is the sentinel pointer only (PDB 12), so the
@@ -18,9 +17,7 @@ index 793f763..24f04da 100644
 -// Each command line's Reset() assigns the empty literal, clears UserEntry and zeroes the cursor; the
 -// zero register is shared by all the byte/dword clears, and the second literal push is scheduled
 -// between the first line's stores.
-+// Name: ?ResetCommandLineBuffers@CConsole@@AAEXXZ stands in all three PDBs; private; lib_console2.cpp 1271-1276 in FableWin.pdb.
-+// Callees: CCharString::operator=(const char*) 0x0099EFE0, inside the two CConsoleCommandLine::Reset(), which are expanded.
-+// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
++// CConsole::ResetCommandLineBuffers() -- empty both command lines and leave guess and history mode
  // Leaf: ?ResetCommandLineBuffers@CConsole@@AAEXXZ
 -// Name (NF378): Ego_r.pdb / FableWin.pdb ?ResetCommandLineBuffers@CConsole@@AAEXXZ (private); BSim and Ego_r lib_console2.obj membership, the five console rows in
 -// object order 13 / 21 / 36 / 37 / 40 = retail 0x009EA5A0 / 0x009EA660 / 0x009EA980 / 0x009EA9E0 / 0x009EAB80 (was the stand-in
@@ -82,18 +79,14 @@ index 793f763..24f04da 100644
 -private:
 -    void ResetCommandLineBuffers();
 -};
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_CCONSOLE_HISTORY
-+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_SETSTRING
-+#include "engine/CConsole.h"
- 
- void CConsole::ResetCommandLineBuffers()
- {
-@@ -80,4 +16,4 @@ void CConsole::ResetCommandLineBuffers()
-     BackCommandLine.Reset();
-     GuessMode = false;
-     HistoryMode = false;
+-
+-void CConsole::ResetCommandLineBuffers()
+-{
+-    FrontCommandLine.Reset();
+-    BackCommandLine.Reset();
+-    GuessMode = false;
+-    HistoryMode = false;
 -}
 \ No newline at end of file
-+}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EA5A0, 53 bytes. The file of 0x009EA4F0 holds the code: retail has the three functions in one source file.
++#include "../src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp"

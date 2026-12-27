@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp b/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp
-index 4678c1b..d982706 100644
+index 4678c1b..5677380 100644
 --- a/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp
 +++ b/rebuild/src/compiled/00/9e/CConsole_RevertToUserEntry_009ea660.cpp
-@@ -1,80 +1,15 @@
+@@ -1,92 +1,4 @@
 -// CConsole::RevertToUserEntry() -- leaving a guess or the history restores the saved user entry into the front command line, otherwise the front line is emptied
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA660, length 94 bytes (+ int3 padding).
 -// Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0 (the two memberwise command-line
@@ -20,11 +20,6 @@ index 4678c1b..d982706 100644
 -// and clear their own flag; the fall-through resets the front line. The zero register and the front
 -// line's address are hoisted above the first test.
 +// CConsole::RevertToUserEntry() -- leaving a guess or the history restores the saved user entry into the front command line; otherwise the front line is emptied
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA660, length 94 bytes.
-+// Name: ?RevertToUserEntry@CConsole@@AAEXXZ stands in all three PDBs; private; lib_console2.cpp 1280-1295 in FableWin.pdb.
-+// Callees: CCharString::operator=(const CCharString&) 0x0099EFB0, inside the command line's compiler-generated assignment, which is expanded.
-+//   CCharString::operator=(const char*) 0x0099EFE0, inside CConsoleCommandLine::Reset(), which is expanded.
-+// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
  // Leaf: ?RevertToUserEntry@CConsole@@AAEXXZ
 -// Name (NF378): Ego_r.pdb / FableWin.pdb ?RevertToUserEntry@CConsole@@AAEXXZ (private); BSim and Ego_r lib_console2.obj membership, the five console rows in
 -// object order 13 / 21 / 36 / 37 / 40 = retail 0x009EA5A0 / 0x009EA660 / 0x009EA980 / 0x009EA9E0 / 0x009EAB80 (was the stand-in
@@ -86,18 +81,21 @@ index 4678c1b..d982706 100644
 -private:
 -    void RevertToUserEntry();
 -};
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_CCONSOLE_HISTORY
-+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_SETSTRING
-+#include "engine/CConsole.h"
- 
- void CConsole::RevertToUserEntry()
- {
-@@ -89,4 +24,4 @@ void CConsole::RevertToUserEntry()
-     else {
-         FrontCommandLine.Reset();
-     }
+-
+-void CConsole::RevertToUserEntry()
+-{
+-    if (GuessMode) {
+-        FrontCommandLine = BackCommandLine;
+-        GuessMode = false;
+-    }
+-    else if (HistoryMode) {
+-        FrontCommandLine = BackCommandLine;
+-        HistoryMode = false;
+-    }
+-    else {
+-        FrontCommandLine.Reset();
+-    }
 -}
 \ No newline at end of file
-+}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EA660, 94 bytes. The file of 0x009EA4F0 holds the code: retail has the three functions in one source file.
++#include "../src/compiled/00/9e/CConsoleCommandLine_Reset_009ea4f0.cpp"

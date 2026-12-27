@@ -1,0 +1,372 @@
+
+File: x/cp_t.obj
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Sections [
+  Section {
+    Number: 1
+    Name: .drectve (2E 64 72 65 63 74 76 65)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 42
+    PointerToRawData: 0x154
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x100A00)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_LNK_INFO (0x200)
+      IMAGE_SCN_LNK_REMOVE (0x800)
+    ]
+  }
+  Section {
+    Number: 2
+    Name: .debug$S (2E 64 65 62 75 67 24 53)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 140
+    PointerToRawData: 0x17E
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x42100040)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_MEM_DISCARDABLE (0x2000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 3
+    Name: .text (2E 74 65 78 74 00 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 19
+    PointerToRawData: 0x20A
+    PointerToRelocations: 0x21D
+    PointerToLineNumbers: 0x0
+    RelocationCount: 1
+    LineNumberCount: 0
+    Characteristics [ (0x60501020)
+      IMAGE_SCN_ALIGN_16BYTES (0x500000)
+      IMAGE_SCN_CNT_CODE (0x20)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_EXECUTE (0x20000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 4
+    Name: .debug$F (2E 64 65 62 75 67 24 46)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 16
+    PointerToRawData: 0x227
+    PointerToRelocations: 0x237
+    PointerToLineNumbers: 0x0
+    RelocationCount: 1
+    LineNumberCount: 0
+    Characteristics [ (0x42101040)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_DISCARDABLE (0x2000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 5
+    Name: .text (2E 74 65 78 74 00 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 39
+    PointerToRawData: 0x241
+    PointerToRelocations: 0x268
+    PointerToLineNumbers: 0x0
+    RelocationCount: 2
+    LineNumberCount: 0
+    Characteristics [ (0x60501020)
+      IMAGE_SCN_ALIGN_16BYTES (0x500000)
+      IMAGE_SCN_CNT_CODE (0x20)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_EXECUTE (0x20000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 6
+    Name: .debug$F (2E 64 65 62 75 67 24 46)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 16
+    PointerToRawData: 0x27C
+    PointerToRelocations: 0x28C
+    PointerToLineNumbers: 0x0
+    RelocationCount: 1
+    LineNumberCount: 0
+    Characteristics [ (0x42101040)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_DISCARDABLE (0x2000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 7
+    Name: .text (2E 74 65 78 74 00 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 37
+    PointerToRawData: 0x296
+    PointerToRelocations: 0x2BB
+    PointerToLineNumbers: 0x0
+    RelocationCount: 2
+    LineNumberCount: 0
+    Characteristics [ (0x60501020)
+      IMAGE_SCN_ALIGN_16BYTES (0x500000)
+      IMAGE_SCN_CNT_CODE (0x20)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_EXECUTE (0x20000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 8
+    Name: .debug$F (2E 64 65 62 75 67 24 46)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 16
+    PointerToRawData: 0x2CF
+    PointerToRelocations: 0x2DF
+    PointerToLineNumbers: 0x0
+    RelocationCount: 1
+    LineNumberCount: 0
+    Characteristics [ (0x42101040)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_DISCARDABLE (0x2000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+]
+Symbols [
+  Symbol {
+    Name: .file
+    Value: 0
+    Section: IMAGE_SYM_DEBUG (-2)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: File (0x67)
+    AuxSymbolCount: 4
+    AuxFileRecord {
+      FileName: Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB1\v12\om\x\cp_t.cpp
+    }
+  }
+  Symbol {
+    Name: @comp.id
+    Value: 6294533
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: @feat.00
+    Value: 1
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .drectve
+    Value: 0
+    Section: .drectve (1)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 42
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 0
+      Selection: 0x0
+    }
+  }
+  Symbol {
+    Name: .debug$S
+    Value: 0
+    Section: .debug$S (2)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 140
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 0
+      Selection: 0x0
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (3)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 19
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x49FB3A03
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??4?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEAAV01@ABV01@@Z
+    Value: 0
+    Section: .text (3)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??4?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEAAV01@ABV01@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (4)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 3
+      Selection: Associative (0x5)
+      AssocSection: .text (3)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (5)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 39
+      RelocationCount: 2
+      LineNumberCount: 0
+      Checksum: 0x8E02536A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??4COpinionReactionMaskDef@@QAEAAV0@ABV0@@Z
+    Value: 0
+    Section: .text (5)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (6)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 5
+      Selection: Associative (0x5)
+      AssocSection: .text (5)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (7)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 37
+      RelocationCount: 2
+      LineNumberCount: 0
+      Checksum: 0xF9AD7080
+      Number: 0
+      Selection: NoDuplicates (0x1)
+    }
+  }
+  Symbol {
+    Name: ?Copy@COpinionReactionMaskDef@@UAEXPBVCDefClassBase@@@Z
+    Value: 0
+    Section: .text (7)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (8)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 7
+      Selection: Associative (0x5)
+      AssocSection: .text (7)
+    }
+  }
+]

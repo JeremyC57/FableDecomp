@@ -14,7 +14,7 @@
 #include "engine/CParentDefClassBase.h"
 #include "engine/EOpinionReactionType.h"
 #include "stlport/fable_map.h"
-#pragma optimize("s", on)   // the compiler's own members of the class take the setting that holds here
+#pragma optimize("s", on)
 #include "engine/COpinionReactionMaskDef.h"
 
 CDefClassBase* FABLE_FASTCALL COpinionReactionMaskDef::Alloc()

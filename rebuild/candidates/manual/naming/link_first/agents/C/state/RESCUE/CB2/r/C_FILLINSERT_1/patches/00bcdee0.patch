@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp b/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
-index 6a71021..c2e85e4 100644
+index 6a71021..d3c6e58 100644
 --- a/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
 +++ b/rebuild/src/compiled/00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp
-@@ -1,73 +1,21 @@
+@@ -1,73 +1,23 @@
 -// std::vector<CArray<C3DVector>>::resize(size_type new_size) -- STLport one-argument resize: resize(new_size, CArray<C3DVector>()) through the out-of-line two-argument resize; the zero default value needs no destruction
 +// std::vector<CArray<C3DVector> >::resize(size_type n) -- STLport one-argument resize: resize(n, CArray<C3DVector>()) through the two-argument resize 0x00BCDE70
  // Leaf: ?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z
@@ -17,6 +17,8 @@ index 6a71021..c2e85e4 100644
 +// Name: stands in all three PDBs; the landed 0x00BCDE70 lists this one-argument resize among its callers.
 +// Shape: the default value is three zero words in the frame. Its destructor is gone, because the compiler sees the bodies below resize(n, x) and that none of
 +//   them writes to the value. The helpers this file writes beside it are the functions 0x00BCD850..0x00BCDE70.
++// Pick-any: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z (home 0x006F0810, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
++// Pick-any: ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z (home 0x0075B8D0, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
 +#define FABLE_RETAIL_STLP_VECTOR
 +#define FABLE_RETAIL_GROUP_REMAP_PASS29
 +#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE

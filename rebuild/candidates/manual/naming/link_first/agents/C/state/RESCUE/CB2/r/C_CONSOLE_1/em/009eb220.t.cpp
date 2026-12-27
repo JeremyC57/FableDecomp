@@ -5,9 +5,18 @@
 #include <cstring>
 
 #pragma comment(linker, "/alternatename:@GetInput@12=?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z")
-#pragma comment(linker, "/alternatename:??MCCharString@@QBE_NABV0@@Z=@Less@12")
 #pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
 #pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=@LowerCase@12")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetString@CParsedItem@@QBEABVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ReadNextItem@CStringParser@@QAE_NAAVCParsedItem@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 struct Data { const char* Chars; long Length; };
@@ -28,7 +37,28 @@ extern "C" Data** __fastcall LowerCase(Data** string, int, Data** result)
     return result;
 }
 extern "C" void __fastcall StringDestructor(Data** string) { if (*string != &g_lower) g_bad = 1; --g_live; }
-extern "C" bool __fastcall Less(Data** a, int, Data** b) { if (g_live != 1) g_bad = 1; return std::strcmp((*a)->Chars, (*b)->Chars) < 0; }
+
+// The search of the map, 0x009EED20: a member template, so the stand-in is a specialisation. It gives the node of the name or the header, and notes the calls.
+static Console* g_console;
+static int g_searches;
+static Node* Search(const void* map, const void* key)
+{
+    if (map != &g_console->Header || *(Data* const*)key != &g_lower || g_live != 1) g_bad = 1;
+    ++g_searches;
+    for (Node* n = g_console->Header->Parent; n;) {
+        int order = std::strcmp(g_lower.Chars, n->Key->Chars);
+        if (order == 0) return n;
+        n = order < 0 ? n->Left : n->Right;
+    }
+    return g_console->Header;
+}
+class CCharString; class CConsoleInputBase; template<class T> class CCountedPointer;
+namespace std {
+template<class A, class B> struct pair; template<class T> struct less; template<class T> struct _Select1st; template<class T> class allocator; template<class V> struct _Rb_tree_node;
+template<class K, class V, class S, class C, class A> class _Rb_tree { template<class Key> _Rb_tree_node<V>* _M_find(const Key& key) const; };
+typedef pair<const CCharString, CCountedPointer<CConsoleInputBase> > Input;
+template<> template<> _Rb_tree_node<Input>* _Rb_tree<CCharString, Input, _Select1st<Input>, less<CCharString>, allocator<Input> >::_M_find(const CCharString& key) const { return (_Rb_tree_node<Input>*)Search(this, &key); }
+}
 
 static bool Run(int n, const char* text, int wanted)   // wanted: the number of the input, -1 = null
 {
@@ -43,9 +73,9 @@ static bool Run(int n, const char* text, int wanted)   // wanted: the number of 
         for (int i = 0; i < 7; ++i) { Node* p = parent[i] < 0 ? &header : &nodes[parent[i]]; nodes[i].Parent = p; if (p == &header) continue; if (i < parent[i]) p->Left = &nodes[i]; else p->Right = &nodes[i]; }
         header.Parent = &nodes[3]; header.Left = &nodes[0]; header.Right = &nodes[6];
     } else if (n == 1) { nodes[0].Parent = &header; header.Parent = header.Left = header.Right = &nodes[0]; }
-    c.Header = &header; c.Size = n; same = c; g_argument = &argument; g_live = g_lowered = g_bad = 0;
+    c.Header = &header; c.Size = n; same = c; g_argument = &argument; g_console = &c; g_live = g_lowered = g_bad = g_searches = 0;
     void* found = GetInput(&c, 0, &argument);
-    return !g_bad && g_live == 0 && g_lowered == 1 && !std::memcmp(&c, &same, sizeof c) && found == (wanted < 0 ? 0 : &inputs[wanted]);
+    return !g_bad && g_live == 0 && g_lowered == 1 && g_searches == 1 && !std::memcmp(&c, &same, sizeof c) && found == (wanted < 0 ? 0 : &inputs[wanted]);
 }
 
 int main()

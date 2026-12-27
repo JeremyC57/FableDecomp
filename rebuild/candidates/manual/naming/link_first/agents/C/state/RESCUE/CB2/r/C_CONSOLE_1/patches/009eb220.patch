@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp b/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
-index 8f5b20e..3653a86 100644
+index 8f5b20e..4febcbd 100644
 --- a/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
 +++ b/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
-@@ -1,55 +1,24 @@
+@@ -1,55 +1,52 @@
 -// CConsole::GetRegisteredConsoleInput(const CCharString&) -- look up a registered console input by its lower-cased name (null when absent)
 -// Naming (agentNF31, 2026-11-12): CCharString::ToLower (0x0099ED10) respelled GetAsLowerCase: Ego_r.pdb 0x00AFA690 + FableWin.pdb
 -//   0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ (fable_string.h declares it at 0x0099ED10).
@@ -26,16 +26,24 @@ index 8f5b20e..3653a86 100644
 +// Name: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z stands in all three PDBs; private; lib_console2.cpp 1357-1364 in
 +//   FableWin.pdb.
 +// Callees: CCharString::GetAsLowerCase 0x0099ED10 (its result lies in the argument's place), the map's _M_find 0x009EED20, ~CCharString 0x0099EAE0.
++// CConsole::RunCommandLine 0x009EB430 stands behind it: retail has both in one source file and expands this function there.
 +// Layout: engine/CConsole.h; the offsets in Fable.exe are smaller than in Ego_r.pdb, because its maps take 12 bytes and its list is one pointer.
 +// Leaf: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z
-+// Pick-any: this object also gets a copy of ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z (17 bytes; the search has the compare expanded). Nothing refers to
-+//   it, and it is the copy that 0x00501450 has. Its home is 0x0042AAB3 with 41 bytes, from a size-optimised file.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
 +#define FABLE_RETAIL_CGENERICVAR_PASS27
 +#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
 +#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
++#define FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
 +#define FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++#define FABLE_RETAIL_CCONSOLE_RUNCOMMANDLINE
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_SYMBOLMAP_ENUM_PASS29
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30   // the destructor of the parser's list of comments, 0x004046B0, is only declared
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#include "engine/CStringParser.h"
 +#include "engine/CConsole.h"
  
 -class CConsoleInputBase { public:
@@ -79,4 +87,24 @@ index 8f5b20e..3653a86 100644
      return 0;
 -}
 \ No newline at end of file
++}
++
++// CConsole::RunCommandLine() -- the first item of the front command line must be the name of a registered input, which gets the whole line; otherwise a
++// message says what is wrong. An empty line does nothing.
++// Retail: 0x009EB430, 345 bytes (row file CConsole_RunCommandLine_009eb430.cpp).
++void CConsole::RunCommandLine()
++{
++    CStringParser parser(FrontCommandLine.GetString());
++    CParsedItem item;
++    if (parser.ReadNextItem(item)) {
++        if (item.GetType() == PARSED_ITEM_STRING) {
++            CCharString name = item.GetString();
++            CConsoleInputBase* input = GetRegisteredConsoleInput(name);
++            if (!input)
++                SendMessageToUser("unknown input - " + name);
++            else
++                input->ProcessCommandLine(FrontCommandLine.GetString(), *this);
++        } else
++            SendMessageToUser("command line was not a string");
++    }
 +}

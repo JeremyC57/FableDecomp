@@ -6,6 +6,7 @@
 
 #pragma comment(linker, "/alternatename:@Reset@4=?ResetCommandLineBuffers@CConsole@@AAEXXZ")
 #pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignText@12")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 struct Data { const char* Chars; long Length; };

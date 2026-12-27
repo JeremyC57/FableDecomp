@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00d7dd80   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d7dd80 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CSummonerToKill::?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d83dc0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d83dc0 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::CSummonerToKill::?Main@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d88540   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d88540 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::CSummonerToKill::?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ
