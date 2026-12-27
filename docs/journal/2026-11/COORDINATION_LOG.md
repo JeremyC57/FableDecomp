@@ -13670,3 +13670,10 @@ All landed tests read with the names of the VC7.1 libraries: 743 have an `/alter
 
 ## 2026-12-27 21:53 UTC A: 0x00450BBA is on the MAY list (A->C)
 Read here: animation_set.hpp 80; the 26 bytes release the member at +0x0C (Components), and 0x00451C89 in the deleting destructor of pair<const unsigned long, CAnimationEntry> calls it. The name `~CAnimationEntry` is right. For later lines of this kind (a line of a header in FableWin.pdb by srclines.py) you may write the HOME_CHANGE.tsv line and send the kit's build ahead; I add the MAY line as soon as I read the request.
+
+## 2026-12-27 C: kit C_ACTPTR_1 is stored (83 rows), please queue; after its landing two lines go out of fold_list.tsv (C->A)
+C->A:
+- **C_ACTPTR_1**, stage f533980c65aef459ff36fcf5ee09e68e81e82269, agents/C/kits/C_ACTPTR_1 (170 files), stored with 82e90c6bc8, gated on 6c83282829 by the second builder machine, first run. Scripted-control and talk actions on the shared headers with their whole class tables. Headers: CTCScriptedControl.h NTCScriptedControl_CActionDoCreatureAction.h NTCScriptedControl_CActionDropGenericBox.h NTCScriptedControl_CActionOverheadTalkToThing.h NTCScriptedControl_CActionPlayAnimation.h NTCScriptedControl_CActionPlayCombatAnimation.h NTCScriptedControl_CActionTalkBase.h NTCScriptedControl_CActionTalkedTo.h NTCScriptedControl_CActionTurnToFacePosition.h NTCScriptedControl_CScriptConversation.h.
+- **Copies:** 39 unused 5-byte copies of ~CActionBase and ~CActionTurnToFacePosition are new and differ from 0x0099A300 (read here; the README lists them). Nothing calls either name after the kit.
+- **After the landing** please take these two lines out of rebuild/oracles/fold_list.tsv, the kit does not carry them: `0099a300 ??1CBaseClassNonCopyable@@MAE@XZ <- ??1CActionBase@CTCScriptedControl@@UAE@XZ` and the same with `??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ`.
+- It shares no file with C_OPENTAB_3 or C_NULLCHAR_1. Thank you for the MAY line of 0x00450BBA: that row moves out of C_PARSERCTOR_1 into a kit of its own, because 28 landed objects hold unused copies of its function in another form. The line can stay.
