@@ -1,0 +1,91 @@
+addr       parity           behav  name
+004fdab0   RELOCATION_MATCH PASS   SetAsUsingWAD
+0050f070   WARN STANDIN_LEAF ??_GCWADBank@@UAEPAXI@Z (catalog CWADBank::`scalar_deleting_destructor'; names another function)
+0050f070   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009cb710   RELOCATION_MATCH PASS   GetLastModifiedTime
+009cc9f0   RELOCATION_MATCH PASS   PrepareDataForInclusion
+009d5260   RELOCATION_MATCH PASS   CBankFileAsyncEntry
+009d6490   RELOCATION_MATCH PASS   ~CBankFileAsync
+00a5f110   RELOCATION_MATCH PASS   CStreamingFontDataBankEntry
+00a5f430   RELOCATION_MATCH PASS   NotifyEntryAdded
+00a5fa30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a62860   WARN STANDIN_LEAF ??_GCShaderDataBank@@UAEPAXI@Z (catalog CShaderDataBank::`scalar_deleting_destructor'; names another function)
+00a62860   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a63680   RELOCATION_MATCH PASS   ~CFontDataBank
+00a63b30   WARN STANDIN_LEAF ??_GCFontDataBank@@UAEPAXI@Z (catalog CFontDataBank::`scalar_deleting_destructor'; names another function)
+00a63b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009d81a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 13
+  004fdab0 RELOCATION_MATCH CWorldMap::?SetAsUsingWAD@CWorldMap@@QAEXABVCWideString@@@Z
+  0050f070 RELOCATION_MATCH CWADBank::??_GCWADBank@@UAEPAXI@Z
+  009cb710 RELOCATION_MATCH NGameText::CDataBank::?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+  009cc9f0 RELOCATION_MATCH CBankFile::?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+  009d5260 RELOCATION_MATCH CBankFileAsyncEntry::??0CBankFileAsyncEntry@@AAE@AAVCBankFileAsync@@K@Z
+  009d6490 RELOCATION_MATCH CBankFileAsync::??1CBankFileAsync@@UAE@XZ
+  00a5f110 RELOCATION_MATCH CStreamingFontDataBankEntry::??0CStreamingFontDataBankEntry@@QAE@KKPAVCStreamingFontDataBank@@@Z
+  00a5f430 RELOCATION_MATCH CStreamingFontDataBank::?NotifyEntryAdded@CStreamingFontDataBank@@MAEXKKABV?$CArray@D@@@Z
+  00a5fa30 RELOCATION_MATCH CStreamingFontDataBank::??_GCStreamingFontDataBank@@UAEPAXI@Z
+  00a62860 RELOCATION_MATCH CShaderDataBank::??_GCShaderDataBank@@UAEPAXI@Z
+  00a63680 RELOCATION_MATCH CFontDataBank::??1CFontDataBank@@UAE@XZ
+  00a63b30 RELOCATION_MATCH CFontDataBank::??_GCFontDataBank@@UAEPAXI@Z
+  009d81a0 RELOCATION_MATCH CBankFileAsync::??_GCBankFileAsync@@UAEPAXI@Z
+addr       parity           behav  name
+00502170   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00502170   RELOCATION_MATCH PASS   CreateWorldLevelWad
+009c85a0   RELOCATION_MATCH PASS   CDataBank
+009cb730   WARN RELOC_NAME: ??_ECDataBank@NGameText@@UAEPAXI@Z -> 009cb840 labelled 'NGameText::CDataBank::`scalar_deleting_destructor''
+009cb730   RELOCATION_MATCH PASS   `vector deleting destructor'
+009cd480   RELOCATION_MATCH PASS   CBankFile
+009d58d0   RELOCATION_MATCH PASS   GetAsyncEntry
+009d6fa0   WARN STANDIN_LEAF ??_GCBankFileAsyncEntry@@UAEPAXI@Z (catalog CBankFileAsyncEntry::ScalarDeletingDestructor; names another function)
+009d6fa0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a5f290   RELOCATION_MATCH PASS   CStreamingFontDataBank
+00a5f800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a62020   RELOCATION_MATCH PASS   CShaderDataBank
+00a63440   RELOCATION_MATCH PASS   CFontDataBankEntry
+00a636c0   RELOCATION_MATCH PASS   NotifyEntryAdded
+009cb840   WARN STANDIN_LEAF ??_GCDataBank@NGameText@@UAEPAXI@Z (catalog NGameText::CDataBank::`scalar_deleting_destructor'; names another function)
+009cb840   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 12
+  00502170 RELOCATION_MATCH CWorldMap::?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+  009c85a0 RELOCATION_MATCH NGameText::CDataBank::??0CDataBank@NGameText@@QAE@XZ
+  009cb730 RELOCATION_MATCH NGameText::CDataBank::??_ECDataBank@NGameText@@WBGE@AEPAXI@Z
+  009cd480 RELOCATION_MATCH CBankFile::??0CBankFile@@QAE@XZ
+  009d58d0 RELOCATION_MATCH CBankFileAsync::?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z
+  009d6fa0 RELOCATION_MATCH CBankFileAsyncEntry::??_GCBankFileAsyncEntry@@UAEPAXI@Z
+  00a5f290 RELOCATION_MATCH CStreamingFontDataBank::??0CStreamingFontDataBank@@QAE@XZ
+  00a5f800 RELOCATION_MATCH CStreamingFontDataBankEntry::??_GCStreamingFontDataBankEntry@@UAEPAXI@Z
+  00a62020 RELOCATION_MATCH CShaderDataBank::??0CShaderDataBank@@QAE@XZ
+  00a63440 RELOCATION_MATCH CFontDataBankEntry::??0CFontDataBankEntry@@QAE@KKPAVCFontDataBank@@@Z
+  00a636c0 RELOCATION_MATCH CFontDataBank::?NotifyEntryAdded@CFontDataBank@@MAEXKKABV?$CArray@D@@@Z
+  009cb840 RELOCATION_MATCH NGameText::CDataBank::??_GCDataBank@NGameText@@UAEPAXI@Z
+addr       parity           behav  name
+0050b420   RELOCATION_MATCH PASS   CWADBank
+009c87c0   WARN RELOC_NAME: ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z -> 009cac00 labelled '_global::Destroy_009cac00'
+009c87c0   RELOCATION_MATCH PASS   ~CDataBank
+009cc300   MATCH            PASS   EntrySetUpdate
+009ce180   RELOCATION_MATCH PASS   ~CBankFile
+009d5f80   RELOCATION_MATCH PASS   CBankFileAsync
+009fcca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a5f3a0   RELOCATION_MATCH PASS   ~CStreamingFontDataBank
+00a5f9d0   RELOCATION_MATCH PASS   GetLastModifiedTime
+00a620d0   RELOCATION_MATCH PASS   ~CShaderDataBank
+00a63630   RELOCATION_MATCH PASS   CFontDataBank
+00a63970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009d47a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  0050b420 RELOCATION_MATCH CWADBank::??0CWADBank@@QAE@XZ
+  009c87c0 RELOCATION_MATCH NGameText::CDataBank::??1CDataBank@NGameText@@UAE@XZ
+  009cc300 MATCH CBankFile::?EntrySetUpdate@CBankFile@@QAE_NK_N@Z
+  009ce180 RELOCATION_MATCH CBankFile::??1CBankFile@@UAE@XZ
+  009d5f80 RELOCATION_MATCH CBankFileAsync::??0CBankFileAsync@@QAE@XZ
+  009fcca0 RELOCATION_MATCH CBankStateBlock::??_GCBankStateBlock@@UAEPAXI@Z
+  00a5f3a0 RELOCATION_MATCH CStreamingFontDataBank::??1CStreamingFontDataBank@@UAE@XZ
+  00a5f9d0 RELOCATION_MATCH CStreamingFontDataBank::?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+  00a620d0 RELOCATION_MATCH CShaderDataBank::??1CShaderDataBank@@UAE@XZ
+  00a63630 RELOCATION_MATCH CFontDataBank::??0CFontDataBank@@QAE@XZ
+  00a63970 RELOCATION_MATCH CFontDataBankEntry::??_GCFontDataBankEntry@@UAEPAXI@Z
+  009d47a0 RELOCATION_MATCH CBankFile::??_GCBankFile@@UAEPAXI@Z

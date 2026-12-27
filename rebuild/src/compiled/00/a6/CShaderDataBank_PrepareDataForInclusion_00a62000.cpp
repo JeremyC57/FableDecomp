@@ -1,43 +1,21 @@
-// Byte-exact reconstruction of
-// Leaf: ?CShaderDataBank_PrepareDataForInclusion@@YIXPAVCShaderDataBank@@PAXJ111PAURefBlock@@11@Z
-// ?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
-// this-call member with a by-value CCountedPointer arg; body only touches that arg's control block.
+// CShaderDataBank::PrepareDataForInclusion(..) -- does nothing; the state block that is passed by value is released
+// Leaf: ?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A62000, 42 bytes; slot 16 of the class table 0x0129D644.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: the delete function of the counted pointer, operator delete 0x00BFE9BC.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
+#define FABLE_RETAIL_CSHADERBANKSTATEBLOCK
+#define FABLE_RETAIL_CSHADERBANKSTATEBLOCK_IMPLICIT_DTOR
+#define FABLE_RETAIL_CSHADERDATABANK_CTOR
+#define FABLE_RETAIL_VT_CSHADERDATABANK
+#include "fable_string.h"
+#include "engine/CShaderDataBank.h"
 
-#include "engine/CShaderDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
-class CWorldMap;
-struct CArrayCS;
-class CDataOutputStream;
-
-// Reference-count control block held by a CCountedPointer<CBankStateBlock>.
-struct RefBlock {
-    long        refs;    // +0x00
-    void      (__fastcall *dtor)(void* bank); // +0x04  (called with ecx = target)
-    void*       target;  // +0x08
-};
-
-// cdecl deleter (operator delete style free)
-void operator delete(void*);
-
-
-// The by-value CCountedPointer arg lands as a stack dword = pointer to RefBlock.
-// __fastcall: self->ecx, edxDummy->edx (consumed from stack model), rest on stack.
-// Need 7 stack dwords total for ret 0x1c, esi = 5th stack dword ([esp+0x18] after push esi).
-void __fastcall CShaderDataBank_PrepareDataForInclusion(
-        CShaderDataBank* bank,     // ecx
-        void* edxDummy,            // edx
-        long s1,                   // stack [esp+8]
-        void* s2,                  // stack [esp+0xC]
-        void* s3,                  // stack [esp+0x10]
-        void* s4,                  // stack [esp+0x14]
-        RefBlock* ptr,             // stack [esp+0x18] <- esi (5th stack dword)
-        void* s6,                  // stack [esp+0x1c]
-        void* s7)                  // stack [esp+0x20]  -> 7 stack dwords -> ret 0x1c
+void CShaderDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&)
 {
-    (void)bank; (void)edxDummy; (void)s1; (void)s2; (void)s3; (void)s4; (void)s6; (void)s7;
-    if (ptr) {
-        if (--ptr->refs == 0) {
-            ptr->dtor(ptr->target);
-            operator delete(ptr);
-        }
-    }
 }

@@ -22,6 +22,32 @@
 #include "engine/CPackedUIntArray.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
+#ifdef FABLE_RETAIL_CBANKFILE_SYMBOL_TREE_SIZE_BODY
+// Opt-in (rows 0x009CD480 and 0x009CE180). Fidelity: scaffolding, not retail. Four functions of the symbol trees with the text of STLport, compiled for size
+// as their homes 0x0057932F, 0x00579599, 0x005795C3 and 0x0057988C are; the bank's constructor and destructor, compiled for speed, expand them.
+#pragma optimize("s", on)
+namespace std {
+typedef pair<const CCharString, unsigned long> CBankSymbol;
+typedef _Rb_tree_base<CBankSymbol, allocator<CBankSymbol> > CBankSymbolTreeBase;
+typedef _Rb_tree<CCharString, CBankSymbol, _Select1st<CBankSymbol>, less<CCharString>, allocator<CBankSymbol> > CBankSymbolTree;
+template<> inline CBankSymbolTreeBase::_Rb_tree_base(const allocator<CBankSymbol>& a)
+    : _M_header(allocator<_Rb_tree_node<CBankSymbol> >(), (_Rb_tree_node<CBankSymbol>*)0) { _M_header._M_data = _M_header.allocate(1); }
+template<> inline CBankSymbolTree::_Rb_tree(const less<CCharString>& c, const allocator<CBankSymbol>& a)
+    : CBankSymbolTreeBase(a), _M_node_count(0), _M_key_compare(c) { _M_empty_initialize(); }
+template<> inline void CBankSymbolTree::clear()
+{
+    if (_M_node_count != 0) {
+        _M_erase(_M_root());
+        _M_leftmost() = this->_M_header._M_data;
+        _M_root() = 0;
+        _M_rightmost() = this->_M_header._M_data;
+        _M_node_count = 0;
+    }
+}
+template<> inline CBankSymbolTree::~_Rb_tree() { clear(); }
+}
+#pragma optimize("", on)
+#endif
 #endif
 #ifdef FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
 // Retail opt-in (wf18, row 0x009CE5E0 CBankFile::AddEntryMultipleFiles; needs FABLE_RETAIL_CBANKFILE_FILENAMEINDICES): typed
@@ -138,6 +164,9 @@ protected:
     virtual CDateAndTime GetLastModifiedTime(const CCharString&);
     virtual CCharString GetEnumerationType(unsigned long) const;
 public:
+#ifdef FABLE_RETAIL_CBANKFILE_CTOR_DECL   // opt-in (row 0x009CD480): Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public. Declaration only.
+    CBankFile();                                                         // 0x009CD480
+#endif
 #ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
     bool IsReadOnly() const { return ReadOnly; }
 #endif
@@ -230,7 +259,7 @@ public:
     unsigned char               PackedValid[0x10];           // +0x68 CPackedUIntArray
 #endif
     unsigned long               OpenFlags;                   // +0x78
-#ifdef FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
+#if defined(FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION) || defined(FABLE_RETAIL_CBANKFILE_MEMBER_TYPES)
     CCountedPointer<CDiskFileWin32> BankFile;                // +0x7c (Ego_r.pdb member type)
     CWideString                 Filename;                    // +0x84 (Ego_r.pdb member type)
 #else
@@ -238,7 +267,11 @@ public:
     CCPPointerInfo*             BankFile_Info;               // +0x80 CCountedPointer<CDiskFileWin32>::Info
     CWideStringData*            Filename_PStringData;        // +0x84 CWideString::PStringData
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES   // opt-in (row 0x009CE180): the PDB types of the file pointer, the strings and BlockOrder, for the destructor; needs CArray.h and fable_string.h
+    CCharString                 BankHandle;                  // +0x88
+#else
     CCharStringData*            BankHandle_PStringData;      // +0x88 CCharString::PStringData
+#endif
     bool                        RetailMode;                  // +0x8c
     bool                        ReadOnly;                    // +0x8d
     bool                        WrittenToFile;               // +0x8e
@@ -273,9 +306,17 @@ public:
 #else
     unsigned char               SymbolCRCIndices[0x10];      // +0xd0 CVectorMap<unsigned_long,unsigned_long,CKeyPairCompareLess<unsigned_long,unsigned_long>_>
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
+    CArray<unsigned long>       BlockOrder;                  // +0xe0
+#else
     unsigned char               BlockOrder[0xc];             // +0xe0 CArray<unsigned_long>
+#endif
     CProgressCallback*          ProgressCallback;            // +0xec
+#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
+    CCharString                 HeaderEnumerationType;       // +0xf0
+#else
     CCharStringData*            HeaderEnumerationType_PStringData; // +0xf0 CCharString::PStringData
+#endif
     bool                        WarningFlag;                 // +0xf4
     unsigned char               _pad_0xf5[0x3];              // +0xf5
 #ifdef FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
@@ -419,6 +460,9 @@ private:
     void CloseEntries();                                                 // 0x009CD850
 public:
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_ENTRYSETUPDATE   // opt-in (rows 0x009CC300, 0x00A5EEA0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public. Declaration only.
+    bool EntrySetUpdate(unsigned long index, bool update);               // 0x009CC300
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
     // Retail opt-in (chunk 1021, row 0x00BEC680 CEngineInternalPrimitiveMeshBase::CollectStats): Ego_r.pdb
     // ?GetEntryDataSize@CBankFile@@QBEKK@Z (0x00B19F40 = retail 0x009CC240, next to GetEntryDataType 0x009CC210), out of line.
@@ -529,7 +573,7 @@ FABLE_STATIC_ASSERT_AT(256, offsetof(CBankFile, PackedDataSize) == 0x48);
 FABLE_STATIC_ASSERT_AT(257, offsetof(CBankFile, PackedDataType) == 0x58);
 FABLE_STATIC_ASSERT_AT(258, offsetof(CBankFile, PackedValid) == 0x68);
 FABLE_STATIC_ASSERT_AT(259, offsetof(CBankFile, OpenFlags) == 0x78);
-#ifdef FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
+#if defined(FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION) || defined(FABLE_RETAIL_CBANKFILE_MEMBER_TYPES)
 FABLE_STATIC_ASSERT_AT(260, offsetof(CBankFile, BankFile) == 0x7c);
 FABLE_STATIC_ASSERT_AT(262, offsetof(CBankFile, Filename) == 0x84);
 #else
@@ -537,7 +581,11 @@ FABLE_STATIC_ASSERT_AT(260, offsetof(CBankFile, BankFile_Data) == 0x7c);
 FABLE_STATIC_ASSERT_AT(261, offsetof(CBankFile, BankFile_Info) == 0x80);
 FABLE_STATIC_ASSERT_AT(262, offsetof(CBankFile, Filename_PStringData) == 0x84);
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
+FABLE_STATIC_ASSERT_AT(263, offsetof(CBankFile, BankHandle) == 0x88);
+#else
 FABLE_STATIC_ASSERT_AT(263, offsetof(CBankFile, BankHandle_PStringData) == 0x88);
+#endif
 FABLE_STATIC_ASSERT_AT(264, offsetof(CBankFile, RetailMode) == 0x8c);
 FABLE_STATIC_ASSERT_AT(265, offsetof(CBankFile, ReadOnly) == 0x8d);
 FABLE_STATIC_ASSERT_AT(266, offsetof(CBankFile, WrittenToFile) == 0x8e);
@@ -556,7 +604,11 @@ FABLE_STATIC_ASSERT_AT(278, offsetof(CBankFile, FilenameIndices) == 0xc4);
 FABLE_STATIC_ASSERT_AT(279, offsetof(CBankFile, SymbolCRCIndices) == 0xd0);
 FABLE_STATIC_ASSERT_AT(280, offsetof(CBankFile, BlockOrder) == 0xe0);
 FABLE_STATIC_ASSERT_AT(281, offsetof(CBankFile, ProgressCallback) == 0xec);
+#ifdef FABLE_RETAIL_CBANKFILE_MEMBER_TYPES
+FABLE_STATIC_ASSERT_AT(282, offsetof(CBankFile, HeaderEnumerationType) == 0xf0);
+#else
 FABLE_STATIC_ASSERT_AT(282, offsetof(CBankFile, HeaderEnumerationType_PStringData) == 0xf0);
+#endif
 FABLE_STATIC_ASSERT_AT(283, offsetof(CBankFile, WarningFlag) == 0xf4);
 FABLE_STATIC_ASSERT_AT(284, offsetof(CBankFile, ChecksumCache) == 0xf8);
 

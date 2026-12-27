@@ -1,8 +1,20 @@
-// Constant-return member: returns false. __fastcall this=ecx.
-// Leaf: ?IsDiskFile@CStreamingFontDataBank_Methods@@QAE_NHH@Z
-#include "engine/CStreamingFontDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
-struct CStreamingFontDataBank_Methods : CStreamingFontDataBank {
-    bool IsDiskFile(int a0, int a1);
-};
-bool CStreamingFontDataBank_Methods::IsDiskFile(int a0, int a1) { return false; }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z); evidence: RTTI vtable slot + PDB name set.
+// CStreamingFontDataBank::IsDiskFile(unsigned long, unsigned long) -- no entry of this kind of bank is a file on disk
+// Leaf: ?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5F9C0, 5 bytes; slot 17 of the class table 0x0129D5CC.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
+#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
+#define FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK_IMPLICIT_DTOR
+#define FABLE_RETAIL_VT_CSTREAMINGFONTDATABANK
+#include "fable_string.h"
+#include "engine/CStreamingFontDataBank.h"
+
+bool CStreamingFontDataBank::IsDiskFile(unsigned long, unsigned long)
+{
+    return false;
+}

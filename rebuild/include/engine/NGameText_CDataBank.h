@@ -59,7 +59,7 @@ class CDataBankTextEntry;
 namespace NGameText {
 #ifdef FABLE_RETAIL_NGAMETEXT_TEXTENTRY_READ_PASS26
 class CTextTag {public:long Pos;CCharString Name;};
-FABLE_STATIC_ASSERT(sizeof(CTextTag)==8);
+FABLE_STATIC_ASSERT_AT(62, sizeof(CTextTag)==8);
 #endif
 class CTextEntry : public CResource {
 public:
@@ -242,6 +242,20 @@ public:
 #include "engine/CResourceBank.h"
 namespace NGameText {
 class CDataBank : public CBankFileAsync, public CResourceBank {
+#ifdef FABLE_RETAIL_VT_NGAMETEXT_CDATABANK
+    // Opt-in (kit C_BANKFILE_1, rows 0x009C85A0, 0x009C87C0, 0x009CB730, 0x009CB840): constructor, destructor and the class's other functions of the class table
+    // 0x0129B4D4, as Ego_r.pdb, FableWin.pdb and Ego_d.pdb have them. Needs FABLE_RETAIL_NGAMETEXT_CDATABANK_NOTIFYENTRYADDED (slot 12 and the typed buffers).
+public:
+    CDataBank();                                                                   // 0x009C85A0
+    virtual ~CDataBank();                                                          // 0x009C87C0
+    virtual void Close();                                                          // slot 5   0x009C8BF0
+protected:
+    virtual unsigned long GetDataFormatVersion();                                  // slot 8   0x009C79D0
+    virtual void NotifyBankSize(unsigned long,const CArray<CBankFileDataTypeCount>&);   // slot 10  0x009C82C0
+    virtual CDateAndTime GetLastModifiedTime(const CCharString&);                  // slot 18  0x009CB710
+    virtual CCharString GetEnumerationType(unsigned long) const;                   // slot 19  0x009C79E0
+    void CloseTextAndGroups();                                                     // 0x009C8660
+#endif
 public:
     void BeginLoadingGroup(unsigned long id) const;                                // 0x009C8220
 #else

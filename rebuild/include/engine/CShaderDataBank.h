@@ -12,17 +12,36 @@
 // +0x2898). Ego_r.pdb / FableWin.pdb ??0CShaderDataBank@@QAE@XZ (retail 0x00A62020). The bank's own bytes stay opaque. Needs the
 // polymorphic CBankFile (FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS).
 #include "engine/CBankFile.h"
+#ifdef FABLE_RETAIL_VT_CSHADERDATABANK
+#include "engine/CArray.h"
+#include "engine/CShaderBankStateBlock.h"
+class CShaderBankEntry;
+#endif
 class CShaderDataBank : public CBankFile {
 public:
     CShaderDataBank();                                                   // 0x00A62020
     virtual ~CShaderDataBank();                                          // 0x00A620D0
 protected:
     virtual unsigned long GetDataFormatVersion();                        // Ego_r.pdb ?GetDataFormatVersion@..@@MAEKXZ (the CBankFile pure virtual)
+#ifdef FABLE_RETAIL_VT_CSHADERDATABANK
+    // Opt-in (kit C_BANKFILE_1, rows 0x00A62020, 0x00A620D0, 0x00A62860): the class's other functions of the class table 0x0129D644 (Ego_r.pdb, FableWin.pdb, Ego_d.pdb;
+    // AddEntryMultipleFiles and GetEnumerationType, which both PDBs have here, are CBankFile's in Fable.exe), its members (Ego_r.pdb types) and CloseShaders.
+    virtual void NotifyEntryAdded(unsigned long,unsigned long,const CArray<char>&);   // slot 12  0x00A623D0
+    virtual void NotifyEntryRemoved(unsigned long);                                   // slot 14  0x00A61FC0
+    virtual void PrepareDataForInclusion(unsigned long,const CArray<CCharString>&,unsigned long,const CCountedPointer<CBankStateBlock>,CDataOutputStream&,CDataOutputStream&);   // slot 16  0x00A62000
+public:
+    virtual void Close();                                                             // slot 5  0x00A62110
+private:
+    void CloseShaders();                                                              // 0x00A62050
+    CArray<CShaderBankEntry*> Shaders;                                                // +0x110
+    CShaderBankStateBlock     StateBlock;                                             // +0x11c
+#else
 public:
 private:
     unsigned char Unmodeled_0x110[0x128 - 0x110];
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CShaderDataBank) == 0x128);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CShaderDataBank) == 0x128);
 #else
 #include <stddef.h>
 #include "rebuild_abi.h"

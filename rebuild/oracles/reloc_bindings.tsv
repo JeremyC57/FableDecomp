@@ -677,7 +677,6 @@ __stricmp	00bfeba8	004fb880
 ?InitCachedVolumes@CMap@@IAEXXZ	00821850	004fd020
 ?Clear@CMapInfo@@QAEXXZ	004fdde0	004fde50
 ?UnloadLevel@CWorldMap@@IAEXJ@Z	004fede0	004ff8a0
-??0CBase_009d5f80@@QAE@XZ	009d5f80	0050b420
 ??_7CWADBank@@6B@	012442dc	0050b420
 ?FreeTree_CTreeOwner_00510da0@CTreeOwner_00510da0@@QAEXPAUSNode@@@Z	00510da0	00510da0
 ?Erase@CRetailTree_erase00510da0@@QAEXPAUnode@1@@Z	00510da0	00514620
@@ -2573,8 +2572,6 @@ __imp__GetWindowRect@8	01440308	009bed10
 ?Sizeof@CWideString@@QBEKXZ	0099b2a0	009c7d90
 ??_7CTextEntry@NGameText@@6B@	0129b4a4	009c8250
 ?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	009c8340	009c8630
-?Method_009c8660@CTwoStep_Retail@@QAEXXZ	009c8660	009c8bf0
-?Method_009ce360@CTwoStep_Retail@@QAEXXZ	009ce360	009c8bf0
 ?InsertN@CRetailVector_009caeb0@@QAEXPAJKABJ@Z	009caa30	009caeb0
 __imp__GetSystemTime@4	0143fe18	009cc0b0
 ??ACPackedUIntArray@@QBEKK@Z	00a629f0	009cc190
@@ -2815,7 +2812,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ?InsertN@CRetailVector_00a5e6a0@@QAEXPAJKABJ@Z	00a5e3b0	00a5e6a0
 ??_7CPixelShaderData@@6B@	0129d58c	00a5ec40
 ??_U@YAPAXI@Z	00bfeb22	00a5ec40
-?EntrySetUpdate@CStreamingFontDataBank_Methods@@QAE_NK_N@Z	009cc300	00a5eea0
 ??_7CStreamingFontDataBankEntry@@6B@	0129d5b4	00a5f110
 ??1CInputManager@@UAE@XZ	009f5c80	00a5ffd0
 ??_7CInputManagerDX@@6B@	0129d620	00a5ffd0
@@ -4495,8 +4491,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??9CCharStringCmp@@QBE_NPBD@Z	0099e960	00f08c30
 ?GetUpFromSeat@CAIStateGroup_UsesSeat@@IAE_NXZ	00938a10	0090fdb0
 ?Lock@CCriticalSectionLock@@QAEXXZ	00a62980	009d6490
-?RebalanceForErase@@YAPAUSRbTreeNode@@PAU1@AAPAU1@11@Z	0042a34e	009d6490
-?clear@CDisposalList@@QAEXXZ	009d7db0	009d6490
 ??1CRootPointer@@QAE@XZ	00a9a350	00aa79c0
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450	00cdfb00
 ??1CBaseObjectDtor@@UAE@XZ	0099a430	00ce15e0
@@ -5782,7 +5776,6 @@ __imp__RegSetValueExA@24	0143fbf4	0099dc50
 ??$__unguarded_linear_insert@PAVCWideString@@V1@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@V1@U?$less@VCWideString@@@0@@Z	009b1870	009b68d0
 ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z	009cac00	009c87c0
 ??$__destroy_aux@PAVCDataBankTextEntry@NGameText@@@std@@YIXPAVCDataBankTextEntry@NGameText@@0ABU__false_type@0@@Z	009cabc0	009c87c0
-??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@	0129b528	009c87c0
 ?CloseTextAndGroups@CDataBank@NGameText@@IAEXXZ	009c8660	009c87c0
 ?__insertion_sort@@YIXPAK0UCompareDataOffset@@@Z	009d3b90	009d3ed0
 ?s_allocationFlags@CBankFileAsync@@2KA	013ca868	009d5240
@@ -20158,7 +20151,7 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ??0C3DMeshFileXLoader@@QAE@XZ	00aa5c80	00a27030
 ??0C3DMeshStripifier@@QAE@XZ	00a8df70	00a27030
 ??0C3DQuadricBasedMeshOptimiser@@QAE@XZ	00aa41c0	00a27030
-??0CBankFile@N_009d5f80@@QAE@XZ	009d5f80	00a5f290
+??0CBankFile@N_009d5f80@@QAE@XZ	009d5f80	00af1670
 ??0CMeshBankStateBlock@@QAE@XZ	00a2d650	00a27030
 ??_7CMeshDataBank@@6B@	0129ce94	00a27030
 ?AddExclusiveObserver@C3DAnimationManager@@QAEXPAVCMeshDataBank@@@Z	00a9d730	00a27030
@@ -28152,7 +28145,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ??$sort@PAVCWideString@@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@@Z	004977d0	00495890
 ?AddFile@CWADBank@@QAEXABVCWideString@@@Z	00a3a410	00502170
 ?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z	00501d30	00502170
-?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	009d5200	00502170
 ?g_WADBuildLevels@@3_NA	0137545a	00502170
 ??0CVideoSys@@QAE@XZ	00a3bc70	00547c90
 ??8CDateAndTime@@QBE_NABV0@@Z	009e9ad0	0071d3b0
@@ -36385,7 +36377,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0C4DVector@@QAE@XZ	00987670	00a5cb90
 ??0CActiveFile@CFileInstaller@@QAE@ABV01@@Z	009c72b0	009c53a0
 ??0CArrayDefString@N_004ec4b0@@QAE@ABV01@@Z	004ec4b0	004ec46d
-??0CBase@@QAE@XZ	0099a2f0	009d58d0
+??0CBase@@QAE@XZ	0099a2f0	004abe90
 ??0CBaseIntelligentPointer@N_00c167b0@@QAE@XZ	00c167b0	00c48d90
 ??0CCharString@N_00673e10@@QAE@ABU01@@Z	00673e10	00674a80
 ??0CCharString@N_0099b720@@QAE@ABU01@@Z	0099b720	004b8330
@@ -36453,7 +36445,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CCreatureAction_UseSwitch@@QAE@ABV0@@Z	007ee160	007ee130
 ??0CCreatureAction_UseWallMount@@QAE@ABV0@@Z	0084c0f0	0084c0c0
 ??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z	006f8560	006f8530
-??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	00a62920	009d6490
 ??0CCriticalSectionLock@@QAE@PAUSCriticalSection@@_N@Z	00a62920	009c4120
 ??0CDefClassBase@@QAE@XZ	0042d9e0	00f342b0
 ??0CEngineTextureMorph@@QAE@ABV0@@Z	005bb9fa	005bbc93
@@ -37364,7 +37355,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CCombatAbilityBlockLightWeaponAttackDef@@QAEXXZ	00453e51	00454a32
 ?Dtor@CCombatAbilityBlockUnarmedAttackDef@@QAEXXZ	00453e51	00454a00
 ?Dtor@CComponent@@QAEXXZ	00532d90	00535c10
-?Dtor@CDataBank@@QAEXXZ	009c87c0	009cb840
 ?Dtor@CEngineDynamic3DResource@@QAEXXZ	00b564e0	00bf34b0
 ?Dtor@CEngineSceneGridCell@@QAEXXZ	00b93660	00b970f0
 ?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570	00f388d0
@@ -37724,7 +37714,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?clear@list_T_004dd5ad@std@@QAEXXZ	004dbc87	004dd5ad
 ?clear@list_T_004dd5ee@std@@QAEXXZ	004dbcd4	004dd5ee
 ?clear@list_T_00567800@std@@QAEXXZ	00566dc0	00567800
-?clear@list_T_0057988c@std@@QAEXXZ	005795c3	0057988c
 ?clear@list_T_00669df0@std@@QAEXXZ	00669b50	00669df0
 ?clear@list_T_006e4d10@std@@QAEXXZ	006e4b90	006e4d10
 ?clear@list_T_006e4e60@std@@QAEXXZ	006e4b90	006e4e60
@@ -45912,7 +45901,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z	00957340	00957340
 ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z	00957370	00957370
 ??_GCCreatureAction_SendMessage@@UAEPAXI@Z	00982550	00982550
-?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	009cc9f0	009cc9f0
 ?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ	00ae8680	00ae8680
 ?DumpInfo@CParticleEmitterManager@NParticleEngine@@QAEXABVCWideString@@@Z	00aeac90	00aeac90
 ?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ	00923cd0	00923cd0
@@ -48648,3 +48636,23 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	008ff271	008ff271
 ??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z	00900a51	00900a51
 ??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z	00902885	00902885
+?GetDataFormatVersion@CWADBank@@MAEKXZ	0050b450	0050b450
+??_GCWADBank@@UAEPAXI@Z	0050f070	0050f070
+?GetDataFormatVersion@CDataBank@NGameText@@MAEKXZ	009c79d0	009c79d0
+?Close@CDataBank@NGameText@@UAEXXZ	009c8bf0	009c8bf0
+?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cb710	009cb710
+??1CDataBank@NGameText@@UAE@XZ	009c87c0	009cb840
+??_GCDataBank@NGameText@@UAEPAXI@Z	009cb840	009cb840
+?EntrySetUpdate@CBankFile@@QAE_NK_N@Z	009cc300	009cc300
+?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	009cc9f0	009cc9f0
+?clear@?$_List_base@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAEXXZ	009d7db0	009d6490
+?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ	00a5ee90	00a5ee90
+?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ	00a5eea0	00a5eea0
+??0CStreamingFontDataBankEntry@@QAE@KKPAVCStreamingFontDataBank@@@Z	00a5f110	00a5f110
+?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z	00a5f9c0	00a5f9c0
+?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	00a5f9d0	00a5f9d0
+?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a62000	00a62000
+?GetDataFormatVersion@CFontDataBank@@MAEKXZ	00a63340	00a63340
+?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a63420	00a63420
+??0CFontDataBankEntry@@QAE@KKPAVCFontDataBank@@@Z	00a63440	00a63440
+?IsDiskFile@CFontDataBank@@MAE_NKK@Z	00a63ac0	00a63ac0

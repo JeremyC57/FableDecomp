@@ -1,69 +1,7 @@
-// CFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info) -- grow the
-// entry table to cover the new index (null entries), store a new CFontDataBankEntry for a type-0 entry (else null),
-// then let CBankFile record the entry
+// CFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info) -- makes room in the font table and puts a new entry there
 // Leaf: ?NotifyEntryAdded@CFontDataBank@@MAEXKKABV?$CArray@D@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A636C0, length 203 bytes, `ret 0Ch`.
-// Callees: the STLport vector<CFontDataBankEntry*>::_M_insert_overflow @ 0x00A639E0, operator new @ 0x00BFEA1A,
-// CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CBankFile::NotifyEntryAdded @ 0x009CBC20.
-// Vtable 0x0129DA70 = CFontDataBankEntry (graphics/font layer).
-// Layout: engine/CFontDataBank.h is opaque padding; retail Entries (STLport vector of entry pointers) +0x120;
-// CFontDataBankEntry (PDB, 0x18): CBaseClassNonCopyable vptr, Font +4 (CCountedPointer<CFontBank>), Bank +0xC,
-// Index +0x10, DataType +0x14.
-// Shape: `while (index >= size()) push_back(0);` with the inline STLport push_back (placement new null test, the
-// zero value temporary and the __true_type tag both in the dead `index` slot, which retail addresses twice); the new
-// entry's ctor inline; the table store, then the base-class call.
-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-
-struct CBankFileEntryInfo;
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
-#include "engine/CArray.h"
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-struct CBaseClassNonCopyable : CBaseClass {
-    protected: CBaseClassNonCopyable(); public:                        // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();
-};
-
-class CFontDataBank;
-class CFontBank;
-struct CCountedPointerWords {
-    void* Data;
-    void* Info;
-    CCountedPointerWords() : Data(0), Info(0) {}
-};
-class CFontDataBankEntry : public CBaseClassNonCopyable {  // vtable 0x0129DA70
-public:
-    CCountedPointerWords Font;                      // +0x04 CCountedPointer<CFontBank>
-    CFontDataBank* Bank;                            // +0x0C
-    unsigned long Index;                            // +0x10
-    unsigned long DataType;                         // +0x14
-    CFontDataBankEntry(CFontDataBank* bank, unsigned long index) : Bank(bank), Index(index), DataType(0) {}
-    virtual ~CFontDataBankEntry();
-};
-
-class CBankFile {
-public:
-    virtual ~CBankFile();
-protected:
-    virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info);   // 0x009CBC20
-};
-
-class CFontDataBank : public CBankFile {
-public:
-    unsigned char _pad004[0x11c];
-    CArray<CFontDataBankEntry*> Entries;  // +0x120
-protected:
-    virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info);
-};
-
-void CFontDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info)
-{
-    while (index >= Entries.size())
-        Entries.push_back((CFontDataBankEntry*)0);
-    CFontDataBankEntry* entry = 0;
-    if (type == 0)
-        entry = new CFontDataBankEntry(this, index);
-    Entries[index] = entry;
-    CBankFile::NotifyEntryAdded(type, index, info);
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A636C0, 203 bytes; slot 12 of the class table of CFontDataBank.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: vector<..>::_M_insert_overflow, operator new 0x00BFEA1A, CBaseClassNonCopyable's constructor 0x0099A2F0 (the entry's constructor is expanded), CBankFile::NotifyEntryAdded 0x009CBC20.
+// Unit: the text is in the row of the constructor 0x00A63440, which this function has expanded: both stood in one source file.
+#include "../src/compiled/00/a6/CFontDataBankEntry_CFontDataBankEntry_00a63440.cpp"

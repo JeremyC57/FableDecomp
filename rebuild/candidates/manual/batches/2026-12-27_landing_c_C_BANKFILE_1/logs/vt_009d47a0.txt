@@ -1,0 +1,3 @@
+009d47a0.obj ??_7CBankFile@@6B@ retail 0129b54c slots 20 OK notes 0
+  0 OK 009d47a0 ??_ECBankFile@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

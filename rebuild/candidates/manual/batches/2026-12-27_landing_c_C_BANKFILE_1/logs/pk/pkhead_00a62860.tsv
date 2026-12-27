@@ -1,0 +1,10 @@
+# leaf ??_GCShaderDataBank@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CShaderEntryVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CShaderEntryVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBankStateBlock@@UAE@XZ
+EQ	EQ	009fcca0	c	pickany	31	31	n	y	??_GCBankStateBlock@@UAEPAXI@Z
+NEQ	NEQ	009cd480	b,c	pickany	9	402	n	n	??0CBankFile@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBankStateBlock@@QAE@XZ
+EQ	EQ	009d47a0	c	pickany	30	30	n	n	??_GCBankFile@@UAEPAXI@Z
+NEQ	NEQ	00a62020	b,c	pickany	39	48	n	n	??0CShaderDataBank@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	57	-	n	n	?NewShaderDataBank@@YAPAVCShaderDataBank@@XZ

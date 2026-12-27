@@ -1,0 +1,7 @@
+00a63b30.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 4 OK notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00a63b30.obj ??_7CFontBankStateBlock@@6B@ retail 0129da5c slots 4 OK notes 0
+  0 OK 00a63320 ??_ECFontBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00a63b30.obj ??_7CFontDataBank@@6B@ retail 0129da84 slots 20 OK notes 0
+  0 OK 00a63b30 ??_ECFontDataBank@@UAEPAXI@Z ??_G bytes EQ (83)
+GATE2 OK

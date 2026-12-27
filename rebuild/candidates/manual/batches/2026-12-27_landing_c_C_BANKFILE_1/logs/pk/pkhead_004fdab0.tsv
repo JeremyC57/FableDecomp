@@ -1,0 +1,4 @@
+# leaf ?SetAsUsingWAD@CWorldMap@@QAEXABVCWideString@@@Z  source_a=yes  
+EQ	EQ	0050b420	c	pickany	18	18	n	n	??0CWADBank@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCWADBank@@@@QBEPAVCWADBank@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Clear@?$CCountedPointer@VCWADBank@@@@QAEXXZ

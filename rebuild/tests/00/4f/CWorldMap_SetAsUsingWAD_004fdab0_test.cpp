@@ -1,109 +1,113 @@
-// Behaviour test for 0x004FDAB0 CWorldMap::SetAsUsingWAD(const CWideString&) (NF415: linked): links the row object (the function is
-// declared here, not defined) and defines its callees under the row's spellings. Checks the bank switch (empty name: dropped; a name:
-// a new CWADBank opened with flags 0x102, dropped again when the open fails) and that both empty-name tests read retail's pooled
-// wide L"" (0x0122D70C): wcscmp gets that literal twice, char_traits compare gets it with length 0.
-#include <cstdio>
+// Behaviour test for 0x004FDAB0: CWorldMap::SetAsUsingWAD(const CWideString& wad_name) -- opens the bank file of the levels; an empty name, or a file that does not open, means single files
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_TEXT_EQ
+#define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
+#define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_DATA_TEXT_EQ
+#define FABLE_RETAIL_CWIDESTRING_TEXT_EQ_STLP_INLINE
+#define FABLE_RETAIL_STLP_CHAR_TRAITS_LENGTH
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_CTOR_DECL
+#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
+#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_WORLDLOAD
+#include "fable_string.h"
+#include "engine/CWADBank.h"
+#include "engine/CWorldMap.h"
+#include "engine/CDateAndTime.h"
 
-
-extern "C" int __cdecl wcscmp(const unsigned short* a, const unsigned short* b);   // the row's callee (0x00BFE94C), defined here
-namespace std {
-template <class _CharT, class _IntT> class __char_traits_base { public:
-    static int __cdecl compare(const _CharT* __s1, const _CharT* __s2, unsigned int __n);   // 0x00403C60, defined here
-};
-}
-
-class CWideStringData { public:
-    unsigned short* _M_start;
-    unsigned short* _M_finish;
-    unsigned short* _M_end_of_storage;
-    long            NoRefs;
-};
-class CWideString {
-public:
-    CWideStringData* PStringData;
-};
-class CCPPointerInfo { public:
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    void Reset(T* data);                                // 0x0050F2B0, defined here for T = CWADBank
-};
-class CBankFileAsync {
-public:
-    CBankFileAsync();                                   // 0x009D5F80, defined here
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual bool Open(const CWideString& name, unsigned long flags);
-    unsigned char _body[0x164 - 4];
-};
-class CWADBank : public CBankFileAsync {
-public:
-    virtual bool Open(const CWideString& name, unsigned long flags);
-};
-class CWorldMap {
-public:
-    unsigned char             _pad00[0xa0];
-    CCountedPointer<CWADBank> LevelWADBank;             // +0xa0
-    bool                      UseLevelWADBank;          // +0xa8
-    void SetAsUsingWAD(const CWideString& wadName);     // the row (linked)
-};
-
-static int g_banks, g_deleted, g_wcscmpCalls, g_compareCalls, g_badText;
-static bool g_openResult; static unsigned long g_openFlags; static const void* g_openName;
-static bool IsWideEmpty(const unsigned short* s) { return s != 0 && s[0] == 0; }
-
-extern "C" int __cdecl wcscmp(const unsigned short* a, const unsigned short* b)
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
 {
-    ++g_wcscmpCalls;
-    if (!IsWideEmpty(a) || !IsWideEmpty(b) || a != b) ++g_badText;   // retail passes the one pooled L"" for both
-    while (*a && *a == *b) { ++a; ++b; }
-    return (int)*a - (int)*b;
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
 }
-template <> int __cdecl std::__char_traits_base<unsigned short, unsigned short>::compare(const unsigned short* l, const unsigned short* r, unsigned int n)
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
 {
-    ++g_compareCalls;
-    if (!IsWideEmpty(r) || n != 0) ++g_badText;
-    for (unsigned int i = 0; i < n; ++i) if (l[i] != r[i]) return l[i] < r[i] ? -1 : 1;
-    return 0;
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
 }
-static void __fastcall DeleteData(void* data) { ++g_deleted; delete (CWADBank*)data; }
-template <> void CCountedPointer<CWADBank>::Reset(CWADBank* data)
-{
-    if (Info && --Info->RefCount == 0) { Info->DeleteFunc(Info->Data); ::operator delete(Info); }
-    Data = data; Info = (CCPPointerInfo*)::operator new(sizeof(CCPPointerInfo));
-    Info->RefCount = 1; Info->DeleteFunc = DeleteData; Info->Data = data;
-}
-CBankFileAsync::CBankFileAsync() { ++g_banks; }
-void CBankFileAsync::v00() {} void CBankFileAsync::v01() {} void CBankFileAsync::v02() {}
-bool CBankFileAsync::Open(const CWideString&, unsigned long) { return false; }
-bool CWADBank::Open(const CWideString& name, unsigned long flags) { g_openName = &name; g_openFlags = flags; return g_openResult; }
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+struct TextData { unsigned short* start; unsigned short* finish; unsigned short* end; long owners; }; struct Text { TextData* data; };
+static TextData* TextOf(const unsigned short* s) { size_t n = wcslen(s); TextData* d = new TextData; d->start = new unsigned short[n + 1]; memcpy(d->start, s, 2 * n + 2); d->finish = d->start + n; d->end = d->finish + 1; d->owners = 1; return d; }
+static bool g_opens; static const void* g_name;
+// Stand-ins.
+CBankFile::CBankFile() { }
+CBankFileAsync::CBankFileAsync() { Instead("CBankFileAsync::CBankFileAsync", this); }
+CBaseClass::CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CCharString::CCharString(const CCharString&) : PStringData(0) { }
+CBankFile::~CBankFile() { Whole("CBankFile::~CBankFile", this); }
+CBankFileAsync::~CBankFileAsync() { Whole("CBankFileAsync::~CBankFileAsync", this); }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { if (g_quiet) { if (this == g_whole) g_quiet = false; } else Log("CBaseClassNonCopyable::~CBaseClassNonCopyable", this); }
+void CBankFile::AddEntryMultipleFiles(CCharString const &, unsigned long, CArray<CCharString> const &, CCountedPointer<CBankStateBlock>) { Log("CBankFile::AddEntryMultipleFiles", this); }
+unsigned long CBankFile::AdjustUpdateEntries() { Log("CBankFile::AdjustUpdateEntries", this); return 0; }
+void CBankFile::Close() { Log("CBankFile::Close", this); }
+void CBankFileAsync::Close() { Log("CBankFileAsync::Close", this); }
+unsigned long CWADBank::GetDataFormatVersion() { Log("CWADBank::GetDataFormatVersion", this); return 0; }
+CCharString CBankFile::GetEnumerationType(unsigned long) const { Log("CBankFile::GetEnumerationType", this); return *(const CCharString*)g_blob; }
+CDateAndTime CBankFile::GetLastModifiedTime(CCharString const &) { Log("CBankFile::GetLastModifiedTime", this); return *(const CDateAndTime*)g_blob; }
+bool CBankFile::IsDiskFile(unsigned long, unsigned long) { Log("CBankFile::IsDiskFile", this); return false; }
+void CBankFile::NotifyBankOpened() { Log("CBankFile::NotifyBankOpened", this); }
+void CBankFile::NotifyBankSize(unsigned long, CArray<CBankFileDataTypeCount> const &) { Log("CBankFile::NotifyBankSize", this); }
+void CBankFile::NotifyEntryAdded(unsigned long, unsigned long, CArray<char> const &) { Log("CBankFile::NotifyEntryAdded", this); }
+void CBankFile::NotifyEntryRemoved(unsigned long) { Log("CBankFile::NotifyEntryRemoved", this); }
+void CBankFile::NotifyEntryUpdated(unsigned long, unsigned long, CArray<char> const &) { Log("CBankFile::NotifyEntryUpdated", this); }
+void CBankFile::NotifyPostEntriesLoaded() { Log("CBankFile::NotifyPostEntriesLoaded", this); }
+bool CBankFile::OpenFileReadOnly(CWideString const &, unsigned long) { Log("CBankFile::OpenFileReadOnly", this); return false; }
+bool CBankFileAsync::OpenFileReadOnly(const CWideString& name, unsigned long flags) { CHECK(flags == 0x102 && *(void***)this != 0); g_name = &name; Log("CBankFileAsync::OpenFileReadOnly", this); return g_opens; }
+void CBankFile::OpenFileReadWrite(CWideString const &, unsigned long, unsigned long) { Log("CBankFile::OpenFileReadWrite", this); }
+void CBankFileAsync::OpenFileReadWrite(CWideString const &, unsigned long, unsigned long) { Log("CBankFileAsync::OpenFileReadWrite", this); }
+bool CBankFile::OpenReadOnly(CCharString const &, unsigned long) { Log("CBankFile::OpenReadOnly", this); return false; }
+bool CBankFileAsync::OpenReadOnly(CCharString const &, unsigned long) { Log("CBankFileAsync::OpenReadOnly", this); return false; }
+void CBankFile::OpenReadWrite(CCharString const &, unsigned long, unsigned long) { Log("CBankFile::OpenReadWrite", this); }
+void CBankFileAsync::OpenReadWrite(CCharString const &, unsigned long, unsigned long) { Log("CBankFileAsync::OpenReadWrite", this); }
+void CBankFile::PrepareDataForInclusion(unsigned long, CArray<CCharString> const &, unsigned long, CCountedPointer<CBankStateBlock>, CDataOutputStream &, CDataOutputStream &) { Log("CBankFile::PrepareDataForInclusion", this); }
+void CBankFile::Update() { Log("CBankFile::Update", this); }
+template<> int std::__char_traits_base<unsigned short, unsigned short>::compare(const unsigned short* a, const unsigned short* b, unsigned int n) { return memcmp(a, b, 2 * n); }
 
-static int Fail(int n) { std::printf("004fdab0_TEST FAIL %d\n", n); return 1; }
+static CWADBank* Bank(char* memory) { return At<CWADBank*>(memory, 0xa0); }
+static void Test()
+{
+    char* memory = Memory(0); CWorldMap* map = (CWorldMap*)memory; Text none = { 0 }, empty = { TextOf(L"") }, name = { TextOf(L"levels.wad") };
+    g_opens = true; map->SetAsUsingWAD(*(CWideString*)&name);
+    EXPECT("CBankFileAsync::CBankFileAsync- CBankFileAsync::OpenFileReadOnly- ");
+    CHECK(Bank(memory) && memory[0xa8] == 1 && *At<long*>(memory, 0xa4) == 1 && g_name == &name);
+    map->SetAsUsingWAD(*(CWideString*)&empty);                                    // an empty text: the bank goes
+    EXPECT("CBankFileAsync::~CBankFileAsync- delete delete "); CHECK(Bank(memory) == 0 && At<void*>(memory, 0xa4) == 0 && memory[0xa8] == 0);
+    memory[0xa8] = 1; map->SetAsUsingWAD(*(CWideString*)&none); EXPECT(""); CHECK(memory[0xa8] == 0);     // no text at all
+    g_opens = false; map->SetAsUsingWAD(*(CWideString*)&name);                    // the file does not open: the new bank goes again
+    EXPECT("CBankFileAsync::CBankFileAsync- CBankFileAsync::OpenFileReadOnly- CBankFileAsync::~CBankFileAsync- delete delete "); CHECK(Bank(memory) == 0 && memory[0xa8] == 0);
+    At<void*>(memory, 0xa4) = Info(2); long* count = At<long*>(memory, 0xa4); map->SetAsUsingWAD(*(CWideString*)&empty); EXPECT(""); CHECK(*count == 1);   // another owner is left
+}
+
 int main()
 {
-    static CWorldMap map; map.LevelWADBank.Data = 0; map.LevelWADBank.Info = 0; map.UseLevelWADBank = true;
-    CWideString none; none.PStringData = 0;
-    map.SetAsUsingWAD(none);                               /* unassigned name: wcscmp(L"", L"") == 0 -> dropped */
-    if (map.UseLevelWADBank != false || g_banks != 0 || g_wcscmpCalls != 1 || g_compareCalls != 0) return Fail(1);
-    unsigned short text[] = { 'a', '.', 'w', 'a', 'd', 0 };
-    CWideStringData data; data._M_start = text; data._M_finish = text + 5; data._M_end_of_storage = text + 5; data.NoRefs = 1;
-    CWideString name; name.PStringData = &data;
-    g_openResult = true;
-    map.SetAsUsingWAD(name);
-    if (map.UseLevelWADBank != true || g_banks != 1 || map.LevelWADBank.Data == 0 || g_openName != &name || g_openFlags != 0x102) return Fail(2);
-    if (g_wcscmpCalls != 1 || g_compareCalls != 0) return Fail(3);   /* a non-empty name reaches neither test */
-    g_openResult = false;
-    map.SetAsUsingWAD(name);                               /* replaces the bank (old one released), open fails: dropped */
-    if (map.UseLevelWADBank != false || g_banks != 2 || g_deleted != 2 || map.LevelWADBank.Data != 0 || map.LevelWADBank.Info != 0) return Fail(4);
-    g_openResult = true; map.SetAsUsingWAD(name);
-    CWideStringData empty; empty._M_start = empty._M_finish = empty._M_end_of_storage = text; empty.NoRefs = 1;
-    CWideString blank; blank.PStringData = &empty;
-    map.SetAsUsingWAD(blank);                              /* assigned but empty: compare(start, L"", 0) == 0 -> dropped */
-    if (map.UseLevelWADBank != false || g_deleted != 3 || map.LevelWADBank.Data != 0 || g_compareCalls != 1) return Fail(5);
-    if (g_badText != 0) return Fail(6);                    /* every empty-name test read the wide L"" */
-    std::printf("004fdab0_TEST PASS\n");
-    return 0;
+    Test();
+    printf(g_fails ? "004fdab0_TEST FAIL\n" : "004fdab0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,32 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13723 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 30273 landed candidate objects
+orphan check: preprocessor cache 30225 hits, 2472 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30212 hits (2424 of them thin rows read from their unit), 61 compiled ($S/orphan_cache)
+  ??0CBase_009d5f80@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CFontDataBankEntry@@QAE@JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CStreamingFontDataBankEntry@@QAE@JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_0057988c@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustUpdateEntries@CStreamingFontDataBank_Methods@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CFontDataBank_GetDataFormatVersion@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CFontDataBank_PrepareDataForInclusion@@YIXPAVCFontDataBank@@HJJJJUCountedPtr@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CStreamingFontDataBank_GetDataFormatVersion@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CWADBank_scalar_deleting_destructor@@YIPAXPAVCWADBank@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CallTwo_009c8660@CTwoStep_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CDataBank@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EntrySetUpdate@CBankFile_Retail@@QAE_NK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EntrySetUpdate@CStreamingFontDataBank_Methods@@QAE_NK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CDataBank@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLastModifiedTime@CDataBank_Methods@@QAE?AVCDateAndTime@@PAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Lock@CCriticalSectionLock_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Method_009c8660@CTwoStep_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Method_009ce360@CTwoStep_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RebalanceForErase@@YAPAUSRbTreeNode@@PAU1@AAPAU1@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CDataBank@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CDisposalList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_0057988c@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

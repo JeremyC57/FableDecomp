@@ -1,0 +1,42 @@
+addr       parity           behav  name
+0050b450   MATCH            PASS   GetDataFormatVersion
+009c79d0   MATCH            PASS   GetDataFormatVersion
+009d47a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a5eea0   RELOCATION_MATCH PASS   AdjustUpdateEntries
+00a62980   RELOCATION_MATCH PASS   Lock
+00a63ac0   MATCH            PASS   IsDiskFile
+
+WINS: 6
+  0050b450 MATCH CWADBank::?GetDataFormatVersion@CWADBank@@MAEKXZ
+  009c79d0 MATCH NGameText::CDataBank::?GetDataFormatVersion@CDataBank@NGameText@@MAEKXZ
+  009d47a0 RELOCATION_MATCH CBankFile::??_GCBankFile@@UAEPAXI@Z
+  00a5eea0 RELOCATION_MATCH CStreamingFontDataBank::?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ
+  00a62980 RELOCATION_MATCH CCriticalSectionLock::?Lock@CCriticalSectionLock@@QAEXXZ
+  00a63ac0 MATCH CFontDataBank::?IsDiskFile@CFontDataBank@@MAE_NKK@Z
+addr       parity           behav  name
+0050f2b0   RELOCATION_MATCH PASS   Reset
+009c8bf0   RELOCATION_MATCH PASS   Close
+009d81a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a5f9c0   MATCH            PASS   IsDiskFile
+00a63340   MATCH            PASS   GetDataFormatVersion
+
+WINS: 5
+  0050f2b0 RELOCATION_MATCH CCountedPointer<CWADBank>::?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z
+  009c8bf0 RELOCATION_MATCH NGameText::CDataBank::?Close@CDataBank@NGameText@@UAEXXZ
+  009d81a0 RELOCATION_MATCH CBankFileAsync::??_GCBankFileAsync@@UAEPAXI@Z
+  00a5f9c0 MATCH CStreamingFontDataBank::?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z
+  00a63340 MATCH CFontDataBank::?GetDataFormatVersion@CFontDataBank@@MAEKXZ
+addr       parity           behav  name
+0057988c   RELOCATION_MATCH PASS   ~_Rb_tree
+009cb840   WARN STANDIN_LEAF ??_GCDataBank@NGameText@@UAEPAXI@Z (catalog NGameText::CDataBank::`scalar_deleting_destructor'; names another function)
+009cb840   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a5ee90   MATCH            PASS   GetDataFormatVersion
+00a62000   RELOCATION_MATCH PASS   PrepareDataForInclusion
+00a63420   RELOCATION_MATCH PASS   PrepareDataForInclusion
+
+WINS: 5
+  0057988c RELOCATION_MATCH std::_Rb_tree<CCharString,std::pair<const CCharString,unsigned long>,std::_Select1st<std::pair<const CCharString,unsigned long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,unsigned long> > >::??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+  009cb840 RELOCATION_MATCH NGameText::CDataBank::??_GCDataBank@NGameText@@UAEPAXI@Z
+  00a5ee90 MATCH CStreamingFontDataBank::?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ
+  00a62000 RELOCATION_MATCH CShaderDataBank::?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+  00a63420 RELOCATION_MATCH CFontDataBank::?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z

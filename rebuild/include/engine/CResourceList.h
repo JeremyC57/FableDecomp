@@ -15,6 +15,9 @@ public:
     void SetMaximumMemory(unsigned long size);
 #endif
 #endif
+#ifdef FABLE_RETAIL_CRESOURCELIST_SETRESOURCEUNLOADDELAY   // opt-in (row 0x009C85A0, which expands it): FableWin.pdb and Ego_d.pdb, public
+    void SetResourceUnloadDelay(unsigned long delay) { UnloadDelay = delay; }
+#endif
 #ifdef FABLE_RETAIL_CRESOURCE_UNLOAD_NEXT_PASS33
     bool UnloadNextResource(unsigned long min_size);
 #endif

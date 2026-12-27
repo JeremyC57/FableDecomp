@@ -1,17 +1,5 @@
-class CBankFileAsync {
-public:
-    virtual ~CBankFileAsync();   // 0x009D6490
-};
-class CWADBank { public:
-    void* vftable;
-};
-
-void operator delete(void*);
-
-void* __fastcall CWADBank_scalar_deleting_destructor(CWADBank* bank, int edx_unused, unsigned int flags)
-{
-    ((CBankFileAsync*)(bank))->CBankFileAsync::~CBankFileAsync();
-    if (flags & 1)
-        operator delete(bank);
-    return bank;
-}
+// CWADBank::`scalar deleting destructor'(unsigned int) -- the destructor of CBankFileAsync, then operator delete when bit 0 of the flags is set
+// Leaf: ??_GCWADBank@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0050F070, 30 bytes; slot 0 of the class table 0x012442DC.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Compiler-made beside the class table, which the constructor 0x0050B420 stores.
+#include "../src/compiled/00/50/CWADBank_CWADBank_0050b420.cpp"

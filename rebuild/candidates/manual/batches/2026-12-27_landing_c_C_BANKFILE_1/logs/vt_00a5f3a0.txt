@@ -1,0 +1,5 @@
+00a5f3a0.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 4 OK notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00a5f3a0.obj ??_7CStreamingFontDataBank@@6B@ retail 0129d5cc slots 20 OK notes 0
+  0 OK 00a5fa30 ??_ECStreamingFontDataBank@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

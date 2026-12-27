@@ -1,0 +1,7 @@
+# leaf ??_GCFontDataBank@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CFontArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CFontArray@@QAE@XZ
+NEQ	NEQ	00a63630	b	pickany	59	75	n	n	??0CFontDataBank@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	92	-	n	n	?Create_CFontDataBank@@YAPAVCFontDataBank@@XZ

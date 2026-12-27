@@ -9921,7 +9921,7 @@ address	name	length	bytes
 004eb98f	std::list<T_004eb98f>::~list	23	568bf1e87bc8ffff8b3685f6740756e871307100595ec3
 0053c965	std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::~_List_base	23	568bf1e83cffffff8b3685f6740756e89b206c00595ec3
 00579616	std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >::~_Rb_tree	23	568bf1e835fdffff8b3685f6740756e8ea536800595ec3
-0057988c	std::list<T_0057988c>::~list	23	568bf1e82ffdffff8b3685f6740756e874516800595ec3
+0057988c	std::_Rb_tree<CCharString,std::pair<const CCharString,unsigned long>,std::_Select1st<std::pair<const CCharString,unsigned long> >,std::less<CCharString>,std::allocator<std::pair<const CCharString,unsigned long> > >::~_Rb_tree	23	568bf1e82ffdffff8b3685f6740756e874516800595ec3
 00579faa	std::_Rb_tree<EHeroTrainableStatType,std::pair<const EHeroTrainableStatType,SExpSpendUndo>,std::_Select1st<std::pair<const EHeroTrainableStatType,SExpSpendUndo> >,std::less<EHeroTrainableStatType>,std::allocator<std::pair<const EHeroTrainableStatType,SExpSpendUndo> > >::~_Rb_tree	23	568bf1e8f1feffff8b3685f6740756e8564a6800595ec3
 00579fc1	std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo> >, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo> > >::~_Rb_tree	23	568bf1e803ffffff8b3685f6740756e83f4a6800595ec3
 00593b03	std::list<T_00593b03>::~list	23	568bf1e859fcffff8b3685f6740756e8fdae6600595ec3

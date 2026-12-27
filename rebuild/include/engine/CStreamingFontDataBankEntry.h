@@ -12,7 +12,25 @@ class CCPPointerInfo;
 class CFontBank;
 class CStreamingFontDataBank;
 
-#ifdef FABLE_RETAIL_CSTREAMINGFONTDATABANKENTRY_VIRTUAL_MODEL
+#ifdef FABLE_RETAIL_VT_CSTREAMINGFONTDATABANKENTRY
+// Opt-in (kit C_BANKFILE_1): the retail class with its constructor and destructor, class table 0x0129D5B4 with its 4 slots; functions and members from Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CBaseClassNonCopyable.h"
+#include "engine/CCountedPointer.h"
+class CStreamingFontDataBankEntry : public CBaseClassNonCopyable {
+public:
+    CStreamingFontDataBankEntry(unsigned long type, unsigned long index, CStreamingFontDataBank* bank);   // 0x00A5F110
+    virtual ~CStreamingFontDataBankEntry();                                       // slot 0; 0x00A5F150
+    virtual bool IsLoaded() const;                                        // slot 1  0x00A5F220
+    virtual bool CanUnload() const;                                       // slot 2  0x00A5F230
+    virtual void Unload();                                                // slot 3  0x00A5F250
+private:
+    CCountedPointer<CFontBank> Font;                                      // +0x04
+    CStreamingFontDataBank* Bank;                                             // +0x0c
+    unsigned long Index;                                                  // +0x10
+    unsigned long DataType;                                               // +0x14
+};
+FABLE_STATIC_ASSERT_AT(34, sizeof(CStreamingFontDataBankEntry) == 0x18);
+#elif defined(FABLE_RETAIL_CSTREAMINGFONTDATABANKENTRY_VIRTUAL_MODEL)
 // Opt-in (NF322, 2026-11-23): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
 // 0x0129D5B4 (RTTI .?AVCStreamingFontDataBankEntry@@ : CBaseClassNonCopyable), 4 slots; the declared slots are this class's overrides (RTTI-port labels name CStreamingFontDataBankEntry); every other slot stays the base's.
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
@@ -31,12 +49,12 @@ public:
     unsigned long           DataType;                        // +0x14
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CStreamingFontDataBankEntry) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBankEntry, Font_Data) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBankEntry, Font_Info) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBankEntry, Bank) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBankEntry, Index) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontDataBankEntry, DataType) == 0x14);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CStreamingFontDataBankEntry) == 0x18);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CStreamingFontDataBankEntry, Font_Data) == 0x4);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CStreamingFontDataBankEntry, Font_Info) == 0x8);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CStreamingFontDataBankEntry, Bank) == 0xc);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CStreamingFontDataBankEntry, Index) == 0x10);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CStreamingFontDataBankEntry, DataType) == 0x14);
 #else
 #pragma pack(push, 1)
 class CStreamingFontDataBankEntry {

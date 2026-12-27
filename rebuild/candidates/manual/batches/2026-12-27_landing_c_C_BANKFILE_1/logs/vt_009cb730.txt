@@ -1,0 +1,10 @@
+009cb730.obj ??_7CDataBank@NGameText@@6BCBankFileAsync@@@ retail 0129b4d4 slots 20 OK notes 0
+  BOUND 0129b4d4 from the landed bindings; stored by the instruction at 009c85be, 009c87cd
+  BASE CBankFileAsync@@ at offset 0 by the type descriptor
+  0 OK 009cb840 ??_ECDataBank@NGameText@@UAEPAXI@Z ??_G by name
+009cb730.obj ??_7CDataBank@NGameText@@6BCResourceBank@@@ retail 0129b528 slots 1 OK notes 0
+  BOUND 0129b528 from the landed bindings; stored by the instruction at 009c85b6, 009c87d3
+  BASE CResourceBank@@ at offset 356 by the type descriptor
+  0 OK 009cb730 ??_ECDataBank@NGameText@@WBGE@AEPAXI@Z ??_G by name
+  END next dword 0072002e is in .text but no manifest function start (A4.1)
+GATE2 OK

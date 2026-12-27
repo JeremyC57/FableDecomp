@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	0050b450	rtti_identified	->	agree_pdb	1	?GetDataFormatVersion@CWADBank@@MAEKXZ
+MOVE	0050f070	rtti_identified	->	agree_pdb	1	??_GCWADBank@@UAEPAXI@Z
+MOVE	005795c3	split_unknown	->	agree_std	1	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ
+MOVE	0057988c	split_unknown	->	agree_descriptive	1	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+MOVE	009c79d0	agree_unverified	->	agree_pdb	1	?GetDataFormatVersion@CDataBank@NGameText@@MAEKXZ
+MOVE	009c8660	split_fixable	->	agree_pdb	1	?CloseTextAndGroups@CDataBank@NGameText@@IAEXXZ
+MOVE	009c87c0	split_fixable	->	agree_pdb	1	??1CDataBank@NGameText@@UAE@XZ
+MOVE	009c8bf0	standin	->	agree_pdb	1	?Close@CDataBank@NGameText@@UAEXXZ
+MOVE	009cb710	standin	->	agree_pdb	1	?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+MOVE	009cb840	split_fixable	->	agree_pdb	1	??_GCDataBank@NGameText@@UAEPAXI@Z
+MOVE	009cc300	split_unknown	->	agree_pdb	1	?EntrySetUpdate@CBankFile@@QAE_NK_N@Z
+MOVE	009cc9f0	rtti_identified	->	agree_pdb	1	?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+MOVE	009d5200	split_fixable	->	agree_pdb	1	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z
+MOVE	00a5ee90	rtti_identified	->	agree_pdb	1	?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ
+MOVE	00a5eea0	rtti_identified	->	agree_pdb	1	?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ
+MOVE	00a5f110	agree_unverified	->	agree_pdb	1	??0CStreamingFontDataBankEntry@@QAE@KKPAVCStreamingFontDataBank@@@Z
+MOVE	00a5f9c0	rtti_identified	->	agree_pdb	1	?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z
+MOVE	00a5f9d0	rtti_identified	->	agree_pdb	1	?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+MOVE	00a62000	rtti_identified	->	agree_pdb	1	?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+MOVE	00a62980	split_fixable	->	agree_pdb	1	?Lock@CCriticalSectionLock@@QAEXXZ
+MOVE	00a63340	rtti_identified	->	agree_pdb	1	?GetDataFormatVersion@CFontDataBank@@MAEKXZ
+MOVE	00a63420	rtti_identified	->	agree_pdb	1	?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+MOVE	00a63440	agree_unverified	->	agree_pdb	1	??0CFontDataBankEntry@@QAE@KKPAVCFontDataBank@@@Z
+MOVE	00a63ac0	rtti_identified	->	agree_pdb	1	?IsDiskFile@CFontDataBank@@MAE_NKK@Z
+MOVE	0129b528	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

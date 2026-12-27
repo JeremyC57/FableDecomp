@@ -1,0 +1,9 @@
+# leaf ??0CDataBank@NGameText@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetResourceUnloadDelay@CResourceList@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetResourceList@CResourceBank@@QAEAAVCResourceList@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@PAVCDataBankEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCDataBankTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCDataBankGroupEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCCharString@@@@QAE@XZ
+EQ	EQ	009cb840	b,c	pickany	30	30	n	y	??_GCDataBank@NGameText@@UAEPAXI@Z
+EQ	EQ	009cb730	b	pickany	11	11	n	y	??_ECDataBank@NGameText@@WBGE@AEPAXI@Z
