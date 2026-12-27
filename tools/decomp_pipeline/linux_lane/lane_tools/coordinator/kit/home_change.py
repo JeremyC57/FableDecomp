@@ -282,6 +282,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00a2cfa0', '00a2cfe0',   # C_GRAPHBANK_1 (2026-12-27): constructor and destructor of CMeshBankStateBlock::CLODStateBlock, made by the compiler in both PDBs' class records (rule R1)
        '00a43580',   # C_GRAPHBANK_1 (2026-12-27): CLipSyncDataBankEntry::CData's constructor, in the class: FableWin.pdb lib_lipsync_data_bank.obj has it (47) behind its first user BeginLoading (45), among the header functions that one uses; no reference in Fable.exe, which expands it in 0x00A42980
        '00478132',   # CHeroStatsDef::operator= (C_HEROEXP_1): compiler-generated in both PDBs' class records; left undeclared, VC7.1 writes the 507 bytes of Fable.exe with every call right (tried by A 2026-12-27)
+       '00687310', '00405d30',   # both C_OPENTAB_1: CMessageEvent's copy constructor is compiler-generated in both PDBs' class records, and left undeclared VC7.1 writes the 189 bytes of Fable.exe (tried by A 2026-12-27); CMemoryFile::IsOpen stands in the class: in both PDBs in the object of its user, user_profile_manager.obj, while the class's own functions are in lib_memory_file.obj
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
