@@ -273,6 +273,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '004e2763', '004e3ee1', '0075fc40',   # C_CTCLIST_1: destructors of CTCDHeroSuit, CTCDExplosion and CTCCameraPointScriptedSpline, compiler-generated in both PDBs
        '008fd8d7', '008fe5dd',   # destructors of CAIStateGroup_MeleeCombatNearbyBase and CAIStateGroup_EatAtTable, compiler-generated in both PDBs (C_AISTATE_2)
        '004d7a76',   # NPlayerTargeting::CTargetPoint::CTargetPoint, in tc_register.obj and expanded in 0x00804020 of tc_targeting_player.obj (C_CTCLIST_1)
+       '009e1690',   # 2026-12-27, C_STATICS_2: constructor written inside its class: in FableWin.pdb's lib_render_manager_2d.obj it stands directly behind its first user, the initializer of GVertexShaderConstantLayoutEmpty (numbers 165, 166); VC7.1 /Od writes that order only for the in-class form (compiled here: both out-of-class forms stand before every initializer), and none of 184 free functions of FableWin.pdb's objects stands behind an initializer; Fable.exe expands it in 0x01224140
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
