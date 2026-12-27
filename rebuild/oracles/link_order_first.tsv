@@ -971,6 +971,13 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ef7ab0	00eec890	??1CIsThingConscious@NScript@@UAE@XZ	same	True
 00ef7ab0	00ef3f00	??1CIsThingConscious@NScript@@UAE@XZ	same	True
 00ef7ab0	00ef4b40	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00d68810	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00dc7100	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00dc72a0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00df4610	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00e0cff0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00e16a80	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00e16c40	??1CIsThingConscious@NScript@@UAE@XZ	same	True
 00cde330	00cddbc0	??_GCPersonalScriptMainScript@NScript@@UAEPAXI@Z	same	False
 00ce19e0	00cde350	??_GCPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z	same	False
 00cdeb40	00cdec30	??_GCArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z	differs	False
