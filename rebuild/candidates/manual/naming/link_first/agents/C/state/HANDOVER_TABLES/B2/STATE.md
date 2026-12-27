@@ -73,13 +73,14 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_FILEFONT_1 | D2 | LANDED 568427b6b8 |
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
-| C_NAVSOUND_1 | D2 | KIT_C_NAVSOUND_1_GATES_PASS at a7156b8ee1, sha e5fa05ef93, in `kits/C_NAVSOUND_1`; C stores it, A lands it |
+| C_NAVSOUND_1 | D2 | passed at a7156b8ee1 (second version, sha e5fa05ef93), stored by C (936d04b13b), A lands it |
+| C_ACTPTR_2 | D2 | list with C (27 Dec 18:05): 00715710 007158f0 00778d60 (new name CTCDNavigationSeed::Construct, proven) 00779d20 0080c250 0082d920 00833800; after C_ACTBASE_1 |
+| C_ACTPTR_3 | D2 | plan to be written: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820 |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | agreed by C: ten rows and the repair of eight landed tests (004e3c6e 004e48da 0074fde0 00750850 00750980 00757680 00759550 00778d20): 18 test files; to be built again; goes before every larger kit (A asks), no other draft holds one of the eight rows |
 | C_COMBATACT_1 | D2 | accepted by C: 26 rows, 8 headers, draft in `drafts_wait/`; A's four MAY lines are in (d4d682104b); built after C_CTCPLAIN_1 |
 | C_ACTPTR_1 | D2 | accepted by C: 59 rows (with 009054d0), 10 headers, MAY lines in (e358585ec7); built after C_COMBATACT_1 |
 | C_ACTBASE_1 | D2 | agreed by C: 25 rows (with 00712000 007e7280) on top of C_ACTPTR_1; the two binding lines go with the kit, the two lines of fold_list.tsv A takes out after the landing |
-| C_ACTPTR_2 | D2 | being drafted, with 00718630 00719150 00719cb0 007e7e40 and the files of their constructors |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
 | C_SPAWNEDHDR_4 | D1 | LANDED d7705c37a7 (gate at 78ba56a260, sha be98f1f3cd; 101 rows, 98 right) |
