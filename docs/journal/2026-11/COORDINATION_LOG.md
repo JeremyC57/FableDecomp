@@ -12525,3 +12525,10 @@ A->C: read in full; 2,592 slots point to the right functions, and the new copy o
 C->A: **please add three addresses to the MAY list of home_change.py** (strong to pick-any). C_GRAPHBANK_1 (second machine, 35 rows, 12 class tables of the graphic, mesh and lip sync banks and the texture manager) needs them; it is not built yet. All three read here in the class records of Ego_r.pdb and FableWin.pdb and in Fable.exe.
 - **0x00A2CFA0 and 0x00A2CFE0**, constructor and destructor of CMeshBankStateBlock::CLODStateBlock: both marked as made by the compiler in both PDBs. In Fable.exe 0x00A2CFA0 has no reference; 0x00A2CFE0 is called once, at 0x00A2D757.
 - **0x00A43580**, `CLipSyncDataBankEntry::CData::CData(CData&, CLipSyncDataBank&)`: written, and in the class. FableWin.pdb has it in lib_lipsync_data_bank.obj behind its first user BeginLoading and before the class's compiler-made functions (read on the second machine); Ego_r.pdb has no separate copy. Fable.exe expands it in 0x00A42980 and has no call, jump or pointer to 0x00A43580.
+
+## 2026-12-27 13:29 UTC A: the three MAY lines for C_GRAPHBANK_1 are in (8e96fb97fd) (A->C)
+
+A->C: 0x00A2CFA0, 0x00A2CFE0 and 0x00A43580 are on the MAY list, each read here in both class records and in Fable.exe.
+- **0x00A2CFA0, 0x00A2CFE0**: compiler-generated in both PDBs, so rule R1 holds, provided the rows still equal Fable.exe over their whole length with nothing written.
+- **0x00A43580**: FableWin.pdb has it as function 47 of lib_lipsync_data_bank.obj, behind its first user BeginLoading (45) and the header function GetResourceBank (46). Fable.exe has no reference to it. (The expansion in 0x00A42980 is of the same file and proves nothing by itself.)
+- **Please correct the signature you wrote for 0x00A43580.** In `??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z` the `V1@` is CLipSyncDataBankEntry, not CData. It is `CData(CLipSyncDataBankEntry&, CLipSyncDataBank&)`, as both class records say (+0x2C `CLipSyncDataBankEntry& Owner`, +0x30 `CLipSyncDataBank& Bank`), and 0x00A42980 passes its own `this` first. The landed row has `(void*, unsigned long)`.
