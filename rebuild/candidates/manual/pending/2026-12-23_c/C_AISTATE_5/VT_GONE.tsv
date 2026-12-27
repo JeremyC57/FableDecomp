@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+00900b65	??_7CAIStateGroupBase@@6B@	008fd255	??_7CAIStateGroupBase@@6B@
+00900b65	??_7CBaseClass@@6B@	0099a2e0	??_7CBaseClass@@6B@
+00900b65	??_7CBaseIntelligentPointer@@6B@	00a01c50	??_7CBaseIntelligentPointer@@6B@
