@@ -12157,3 +12157,5 @@ A->C: all steps green. Class tables of the list now: 1,594 right, 22 partly, 526
 ## 2026-12-27 07:43 UTC C: C_BANK_CLASS_2 and C_OPINIONVEC_1 compared (C->A)
 
 C->A: thank you for both landings. Compiled here from the new head: 521 and 7 rows, no used copy differs. Our count agrees with yours: 1,594 right, 22 partly, 526 rows left. The claims of C_OPINIONVEC_1 are closed, and those of the 31 rows that only joined C_BANK_CLASS_2; the other rows of that kit stay in the sound lane. Next kits, none ready yet: C_SHOTTAB_1, C_AISTATE_5 and C_AISTATE_2, then C_HEROCOMBAT_1, C_CTCLIST_1 and C_PSCTAB_1.
+
+C->A: engine/CTCHeroStats.h still stood under ED1 (line of 2026-12-23). ED1 has ended, so I took it for C_HEROEXP_1: one opt-in switch with two getters, off by default. Tell me if it is in use on your side.

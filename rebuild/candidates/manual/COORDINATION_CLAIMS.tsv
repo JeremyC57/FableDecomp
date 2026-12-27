@@ -5918,3 +5918,6 @@ date	account	item	kind	status	note
 2026-12-27	C	004cdb10,004ce1b0,004ce550,006cd7b0,006cd890,006cdd50,006ce670,006ce710,0077f510,007e9250,0090b750,00999e50,00999f50,00999f90,00999fe0,0099a020,0099a0b0,0099a0f0,0099a140,0099a1f0,009d8460,009d84a0,009d84e0,009e1850,00a47d10,00a47d80,00a47ef0,0121a630,0121ef30,0121f430,01221840,01223d40,012240c0,01224140,01224320,01228dd0,01229b20,01229e80,0122a230,0122a4f0,0122a7c0,0122a820,0122aaa0,engine/NProfileTimer_CProfilingInfo.h,engine/CCRCSymbolMap.h,engine/CNavigatorExternalInterface.h,engine/CAFile.h	naming	claimed	C_STATICS_2 (CB2; E4_STATICS_2 given by A, taken from ED4): names of static members; AgentLists protected as in the PDBs
 2026-12-27	C	008fd56a	naming	claimed	C_AISTATE_2 (CB2): thin row on 0x008FF271, joins unedited
 2026-12-27	C	00637830	naming	claimed	C_PGUIDEF_1 (CB2): thin row on 0x00636E90, joins unedited
+2026-12-27	C	009cd480,009d47a0,009cc9f0	naming	claimed	C_CTCLIST_1 (CB1): CBankFile constructor, deleting destructor and PrepareDataForInclusion; one class for the bank file with 009ce180
+2026-12-27	C	rebuild/include/engine/CBankFile.h,rebuild/include/engine/CPackedUIntArray.h	naming	claimed	C_CTCLIST_1 (CB1): opt-in switches only
+2026-12-27	C	rebuild/include/engine/CTCHeroStats.h	naming	claimed	C_HEROEXP_1 (CB1): one opt-in switch, two PDB getters; taken from ED1 (ended)
