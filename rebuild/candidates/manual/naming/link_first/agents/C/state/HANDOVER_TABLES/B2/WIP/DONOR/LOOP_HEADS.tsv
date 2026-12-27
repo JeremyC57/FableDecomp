@@ -1,0 +1,29 @@
+row	FableWin.exe	length there	loop heads with the constant test	their addresses	jumps back (loops)	calls of TRetVoid::Return	our text now: if (false)	our for	our while	our _Fail_Val.Return	our inline_depth	calls ~CIsThingAlive / ~CIsThingConscious in Fable.exe	calls ~Movie 006e7b80 in Fable.exe	calls of ~CScriptThing	calls of 006e7ab0	can become whole	name
+00ef3f00	03af3230	1120	1	03af32c7	2	6	0	0	2	0	0	no	no	3	0	yes	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+00da4e30	037fbf10	2432	0		1	5	0	0	1	0	11	no	no	7	0	yes	?Main@CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00d71b30	037916b0	4128	0		7	20	0	1	6	0	0	no	no	4	0	yes	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+00ef87d0	03af47c0	2048	1	03af4d06	2	5	0	1	1	0	8	00ef88c8 00ef88df 00ef88eb 00ef8912 00ef891e 00ef892b 00ef8934 00ef893d	no	3	0	natural only	?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+00ce15e0	035e93b0	1872	0		1	4	0	0	1	0	0	no	no	4	1	yes	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+00d22880	036c93e0	4128	0		4	13	0	0	4	0	0	no	no	3	1	yes	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ
+00d29db0	036e1580	1888	0		2	6	0	0	2	0	0	no	no	0	1	yes	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ
+00d2a180	036e1ed0	3344	1	036e242a	6	14	0	0	6	0	0	no	no	3	1	yes	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ
+00d32630	036f43b0	896	0		2	4	0	0	2	0	2	no	00d328a2 00d32ef4 00d33137	8	1	yes	?JackOfBladesPhaseWatcher@CQ_EndGameBossBattleScript@NScript@@QAEXXZ
+00d706e0	0378e730	11232	0		25	64	0	0	25	64	2	no	00d71755	6	4	yes	?Main@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+00d7b510	0379b380	9664	0		7	33	0	1	6	0	0	no	00d7baa5 00d7bd53 00d7bdc4	4	1	yes	?Main@CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@EAEXXZ
+00dc93f0	03840220	7264	2	03840793 03840b88	6	18	2	2	4	15	2	no	00dca584	3	4	yes	?Main@CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00dd4ad0	03867390	9184	1	03868b9b	11	33	0	1	10	33	2	no	00dd4f7b 00dd545c	8	1	yes	?Main@CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+00df4be0	038abe40	1104	0		2	5	0	1	1	0	0	no	no	1	1	yes	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ
+00df80b0	038b12e0	5008	0		4	15	0	0	4	0	0	no	00df8854	4	2	yes	?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+00e06440	038c7430	11120	1	038c7fc4	10	37	1	2	8	0	0	no	00e06d0c	9	1	yes	?WatchForMissionRules@CQ_TraderEscortScript@NScript@@QAEXXZ
+00eb5750	03a66cd0	4304	0		3	12	0	0	3	10	0	no	00eb5939 00eb5960 00eb5a81 00eb5aa0 00eb5f1a 00eb618b 00eb61aa	5	4	yes	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@
+00f0a960	0363e5f0	4256	1	0363e872	4	14	1	1	3	0	0	00f0a99a	00f0b004 00f0b0d4 00f0b0eb	3	1	natural only	?Main@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00deb000	03890d90	1232	0		1	4	0	0	1	0	0	no	00deb1f0 00deb20d	1	1	yes	?DealWithHeroHittingMe@CVictimsBrother@CQ_RansomVictimScript@NScript@@AAEXXZ
+00eb10c0	03a5ba40	3312	0		3	11	0	0	3	0	0	no	00eb1289 00eb12b0	3	2	yes	?DoBecomingSuspiciousOfHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb15c0	03a5c730	2160	0		2	6	0	0	2	0	0	no	00eb171c 00eb194e 00eb196c	2	2	yes	?DoGivingRewardToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb19c0	03a5cfa0	3312	0		3	11	0	0	3	0	0	no	00eb1b89 00eb1bb0	3	2	yes	?DoSayingWellDoneToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb23e0	03a5e6d0	3424	0		2	8	0	0	2	0	0	no	00eb25b8 00eb2885 00eb28ab	2	3	yes	?DoAskingHeroToSpeakToBoss@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAE
+00eb3740	03a61aa0	2784	0		2	7	0	0	2	0	0	no	00eb38f9 00eb3b4e	2	2	yes	?DoSayingThankYouToHero@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb4f80	03a65a40	2608	0		2	7	0	0	2	0	0	no	00eb5123 00eb5387	2	2	yes	?DoRemindingHeroToKillSheriff@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@AAEX
+00edf3a0	03ac1ce0	3152	0		5	13	0	1	4	0	0	00edf3ce	00edf8c7	6	2	natural only	?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ
+00edfa00	03ac2aa0	3120	0		5	13	0	1	4	0	0	00edfa2e	00edff27	6	2	natural only	?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ
+00efc500	03afdde0	1072	0		2	4	0	0	2	0	0	no	00efc74b	3	2	yes	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ
