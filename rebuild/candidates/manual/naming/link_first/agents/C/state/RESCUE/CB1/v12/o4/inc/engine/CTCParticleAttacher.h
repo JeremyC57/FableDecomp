@@ -10,7 +10,7 @@ class CTCParticleAttacher : public CTCBase {
 public:
     void DetachParticles();                                  // 0x007F8860
 #ifdef FABLE_RETAIL_CTCPARTICLEATTACHER_LIFETIME
-    // Opt-in (rows 0x004DE7FD 0x004E0BF6 0x004E0BDA 0x004E0BBD 0x004DE823 0x004DE829 0x004D4A43 0x007F8B50): the rest of the class by Ego_r.pdb and FableWin.pdb. Class table 0x0124176C.
+    // Opt-in (rows 0x004DE7FD 0x004E0BF6 0x004E0BDA 0x004E0BBD 0x004DE823 0x004DE829 0x004D4A43 0x007F8B50 0x007F8B60 0x007F8860): the rest of the class by Ego_r.pdb and FableWin.pdb. Class table 0x0124176C.
     // The destructor 0x004E0BF6 is the compiler's own (both PDBs), so it is not declared. No layout change.
     CTCParticleAttacher(CThing& thing);                      // 0x004DE7FD
     static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);     // 0x004E0BBD

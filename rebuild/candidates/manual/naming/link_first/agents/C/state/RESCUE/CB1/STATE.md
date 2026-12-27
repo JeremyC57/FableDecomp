@@ -974,3 +974,18 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 16:52 OPENTAB_1 GATES_PASS sent to main. HEROCOMBAT_1 landed. o2: 67 rows yes by main, claims written, README draft k/C_OPENTAB_2.README.md (gen pm/rd_o2.py+rd_o2.txt); pretrial 2 (b30vh7xxi) + hdrpre (ba14hc14i) run, then b3.sh
 16:55 o2 pretrial 2 clean (0 clash, hdrpre outside 0): build b3.sh C_OPENTAB_2 started
 16:56 o2 rebuilt inputs on 76ef07733f (mkkit), A's 2 points checked ok (no header change), build b3.sh C_OPENTAB_2 again
+17:04 o4 closed at 43 rows (all EQUAL, 0 selection changes): header texts pm/o4_headers.diff to main; 0071ab20 rests (C3DVector.h)
+17:07 main: o4 headers accepted, claims written. HOME_NAME check (vtgate2 on drafts, cb1tmp/vtree): o2 10, o3 10, o4 4, all homes in the kit. README o3 drafted (pm/rd_o3.txt/.py). ED1 plans for o4 README: 004d3c61 Alloc, 0071aa50 ConvertSecondsToWF
+17:13 test audit sent and accepted by main. RULE: every NONAME line of a pretrial is cured or named with its reason before the build. o2 build stopped at --headers (006b2a70 copy ??1CIDrawEnvironment): cure in scaffolding of 006b2a70, then ktree+mkkit on c515b57dec, pretrial, build again. README o2: 'On top' = the copy, call at 006b2ad0+3 to 0099a300. Next: NONAME lines of o3, o4 (drafts)
+17:14 o2 inputs remade on 5367c13e8a, pretrial 3 (pm/pretrial_C_OPENTAB_2.out)
+17:15 NONAME/used-copy check on drafts (t/draftnames.sh oN, new tool): o3 0 lines; o4 had 004d6915 copies in 3 Nymph rows (caused by the 004a9710 cure) and NONAME 0075c040 in 0080fd90, both cured (rows.py), now 0 lines. o3/o4 share no file with what landed since 76ef07733f
+17:16 README o4 drafted (pm/rd_o4.txt/.py)
+17:18 o5 folder: CTCInGameMenu 0047df8a 0047e07f 004861c3 004d559d 0048616c EQUAL (00486172 next: StatGet expanded), inc CTCInGameMenu.h opt-in _LIFETIME; copies still to settle (most size, handles+string vectors speed)
+17:19 o2 pretrial 3 clean (NONAME 0), build b3.sh C_OPENTAB_2 third start
+17:23 o5: CTCInGameMenu 6 rows + CTCQuestCompletionUI 7 rows + map<CWideString,bool> 3 rows EQUAL, NONAME 0; next 006a9140 0069e940 00693c70 006e7xxx
+17:25 o5: + 2 rows CInputProcessControlSpirit, 12 rows NDisplayView (3 new headers): 30 rows EQUAL, NONAME 0
+17:26 o5: + CTCWeapon 6 rows (header of ED1, nested opt-in _LIFETIME): 36 rows EQUAL
+17:27 sent main: o5 rows + headers for claims (004d3c91 in ED1's list: asked)
+17:27 main: o5 headers accepted, claims written (004d3c91 too). To do: #error in CTCWeapon.h; README notes (map ctors pick-any, CView3DBase body evidence, ED1 same name 004d3c91). After o2 sha: mkkit + strongdef of _3 _4 _5; look whether _3+_4 fit in one build (tell main first). CEnvironment kit: draft, text to main before claim
+17:28 asked main: merge _3+_4 into one kit (111 rows); wait for yes
+17:28 main: YES to merge: C_OPENTAB_3 = _3+_4 (111 rows, 17 headers; _4 dropped as a name) if mkkit+strongdef of each half alone are clean first; if a stop takes > 1/2 h, split. README: one part per family, one common On top, list rows with REAL source changes by address. _5 alone afterwards.

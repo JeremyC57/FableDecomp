@@ -24,7 +24,7 @@ public:
 #endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_NYMPH; }
 #ifdef FABLE_RETAIL_CTCNYMPH_LIFETIME
-    // Opt-in (rows 0x004E3325 0x004E33BB 0x004E339F 0x004E3FEF 0x004E3386 0x004E338C 0x004E339C 0x004D617B): the factory, the class name and the overrides of the class table 0x01242AD4, by
+    // Opt-in (rows 0x004E3325 0x004E33BB 0x004E339F 0x004E3FEF 0x004E3386 0x004E338C 0x004E339C 0x004D617B 0x0080FD90): the factory, the class name and the overrides of the class table 0x01242AD4, by
     // Ego_r.pdb and FableWin.pdb. The destructor 0x004E33BB is the compiler's own (both PDBs), so it is not declared. No layout change.
     static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004E3FEF
     static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCNymph", -1); }   // 0x004D617B

@@ -18,10 +18,26 @@
 #include "fable_string.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CTCBase.h"
+#include "engine/CDefPointer.h"
+class CNymphDef;
+// Fidelity: scaffolding, not retail. The bodies of engine/CDefPointer.h, compiled for size as their homes 0x004D6B90 and 0x004D9B27 are. Members of a class template
+// take the setting that stands at the end of the file, and there the deleting destructor of CIntelligentPointer<CThing> needs the command line's (home 0x004A9710).
 #pragma optimize("s", on)
+template<> FABLE_FORCEINLINE void CDefPointer<const CNymphDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0) object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_FORCEINLINE CDefPointer<const CNymphDef>::~CDefPointer() { Release(); }
+template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer() { }   // for size too: its deleting destructor (home 0x004D6915) is
 #include "engine/CTCNymph.h"
 
 CTCNymph::CTCNymph(CThing& thing)
     : CTCBase(thing)
 {
 }
+
+#pragma optimize("", on)   // back to the command line, for the members of the class templates

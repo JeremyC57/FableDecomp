@@ -1,0 +1,12 @@
+// NDisplayView::CView3DThirdPerson::CView3DThirdPerson() -- the base constructor stands expanded: no camera movement yet, the 3D engine of the display engine
+// Leaf: ??0CView3DThirdPerson@NDisplayView@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E940, 50 bytes. Class tables: 0x0125C7E0 (CView3DBase), then 0x0125C7F8 (CView3DThirdPerson).
+// Name: Ego_r.pdb and FableWin.pdb.
+// Callee: NDisplayView::CViewBase::GetDisplayEngine 0x00640030.
+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
+#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
+#include "engine/NDisplayView_CView3DThirdPerson.h"
+
+NDisplayView::CView3DThirdPerson::CView3DThirdPerson()
+{
+}

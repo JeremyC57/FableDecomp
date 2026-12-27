@@ -4,6 +4,7 @@
 // Callees: CTCBase::OnInitialActivate 0x00686870, CDefClassBase::GetSubDef<CNymphDef> 0x0080FE60, vector<C3DVector>::resize 0x0075C040.
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // vector::_M_fill_insert is protected, as in the name of its home 0x0075BB00
 #define FABLE_RETAIL_CTHINGBASEDEF
 #define FABLE_RETAIL_CCARDINALSPLINE_SETCONTROLPOINTSIZE
 #define FABLE_RETAIL_CTCBASE

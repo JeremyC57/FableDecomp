@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp b/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp
+index 0fd9e9a..d5136ba 100644
+--- a/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp
++++ b/rebuild/src/compiled/00/78/CTCBerserk_FrameUpdate_0078d250.cpp
+@@ -37,7 +37,7 @@
+ // Fidelity: the row object also carries GetAllThingsInRoughArea<CThingGameObject, std::list<CThingGameObject*>, CFilter_Bind2<
+ //   CThingFilter_In2DRange, CThingFilter_CanBeHitByEpicSpell>> (retail 0x0078DB20, 596 bytes, compiled next to this row; the define
+ //   set of the landed row of that address) and the std::list destructor (retail 0x006FE660, 62 bytes, a folded COMDAT): both grade
+-//   RELOCATION_MATCH from this file (tools/gother.py). Its copy of the nine-argument CHitParameters constructor is 242 bytes, not
++//   RELOCATION_MATCH from this file (tools/gother.py). Its copy of the nine-argument CHitParameters constructor equals
+ //   retail's 178-byte 0x00789238: that address is not 16-aligned, i.e. the copy the linker kept comes from a size-optimised TU.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+@@ -78,6 +78,8 @@
+ #define FABLE_RETAIL_C2DBOXI_GETWIDTH
+ #define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+ #define FABLE_RETAIL_CTCENEMY_QUERIES
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
+ #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR
+ #define FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY
+ #define FABLE_RETAIL_CHITPARAMETERS_CTOR
+@@ -119,7 +121,18 @@ class CTCMapwho;
+ #include "engine/CThingFilter_CanBeHitByEpicSpell.h"
+ #include "engine/CThingSearchTools.h"
+ #include "engine/CTCEnemy.h"
++#include "engine/CDefPointer.h"
++#include "engine/EDamageAttribute.h"
++#include "stlport/fable_map.h"
++// The nine-argument constructor 0x00789238 is size-optimised in retail with a frame pointer: its copy here equals it.
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++#endif
+ #include "engine/CHitParameters.h"
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CTCHeroMorph.h"
+ #include "engine/CRGBColour.h"
+@@ -236,4 +249,4 @@ void CTCBerserk::FrameUpdate()
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}

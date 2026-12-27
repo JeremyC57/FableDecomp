@@ -1,6 +1,6 @@
 // CTCEmoteIcon::SetActiveTimer(float) -- the time the emote stays, in seconds: -1 is for ever, 0 ends it
 // Leaf: ?SetActiveTimer@CTCEmoteIcon@@QAEXM@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0071AA50, 85 bytes, thiscall, `ret 4`.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0071AA50, 87 bytes, thiscall, `ret 4`.
 // Callees: CTCBase::PeekComponent 0x00686D60, whose result is not used, and CMainGameComponent::ConvertSecondsToWF 0x00415FC1
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_CCHARSTRING

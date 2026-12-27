@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007F8760, 58 bytes, `ret 8`: the result pointer in ecx, the range in edx and on the stack.
 // Calls at 0x007F8877 (DetachParticles 0x007F8860), 0x007F8B2A (AttachParticles 0x007F8890) and 0x007F8B84 (HandleMessage 0x007F8B60).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::Kill 0x004C9B80.
-// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The function object is in FableWin.pdb and Ego_d.pdb.
+// Name: no PDB lists this STLport 4.6 instance, because the PDB builds use another STL; FableWin.pdb and Ego_d.pdb list for_each with the same function object over the iterator of that STL.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING

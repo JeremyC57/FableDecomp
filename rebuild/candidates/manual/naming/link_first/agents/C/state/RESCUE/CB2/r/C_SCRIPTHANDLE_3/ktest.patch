@@ -2081,6 +2081,56 @@ index 88a5a07..3bc1539 100644
  
 +template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
  template void CPersistContext::TransferVectorOfSubComponents<CFireHeartPatternDef>(const char* name, std::vector<CFireHeartPatternDef>& value);
+diff --git a/rebuild/src/compiled/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70.cpp b/rebuild/src/compiled/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70.cpp
+index 7820b4e..ddc2d88 100644
+--- a/rebuild/src/compiled/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70.cpp
++++ b/rebuild/src/compiled/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70.cpp
+@@ -1,25 +1,21 @@
+-// std::_Rb_tree<T_node0x24_00cdbf70>::_Rb_tree -- STLport red-black tree constructor
+-// Leaf: ??0_Rb_tree_T_node0x24_00cdbf70@std@@
+-// Renamed (fistp2, 2026-10-24) from CRetailTree_node0x24::CRetailTree_node0x24 @ 00/cd/CRetailTreenode0x24_CRetailTreenode0x24_00cdbf70.cpp: STLport red-black tree constructor: 0x24-byte head node malloc'd (16 bytes of colour/parent/left/right + a 0x14-byte value), size zeroed, colour/parent cleared, left/right self-linked; the key/value types are not recoverable from the bytes, so the name carries the node size and the address
++// std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::map() -- the empty cast map: a head node of 0x24 bytes, coloured red, that points to itself.
++// Leaf: ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CDBF70, 54 bytes.
+-extern "C" void* __cdecl malloc(unsigned int size);
+-struct CRetailAllocator { };                      // empty by-value allocator argument
+-struct CRetailCompare { };                        // empty by-value comparator argument
+-namespace std {
+-struct _Rb_tree_T_node0x24_00cdbf70 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
+-    node*         head;
+-    unsigned long size;
+-    _Rb_tree_T_node0x24_00cdbf70();
+-};
+-}
+-std::_Rb_tree_T_node0x24_00cdbf70::_Rb_tree_T_node0x24_00cdbf70()
+-    : head(0)
+-{
+-    head = (node*)malloc(sizeof(node));
+-    size = 0;
+-    head->colour = 0;
+-    head->parent = 0;
+-    head->left   = head;
+-    head->right  = head;
+-}
++// Callees: malloc 0x00BFEA0E (STLport's allocator).
++// The destructor of the same map is 0x00CDBFB0. Until 2026-12-27 this row had a local tree class with a made-up name.
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/fable_script_cutscene.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> Cast;
++
++template Cast::map();
 diff --git a/rebuild/tests/00/f2/CScriptDef_Transfer_00f2d6e0_test.cpp b/rebuild/tests/00/f2/CScriptDef_Transfer_00f2d6e0_test.cpp
 index 124f982..ead59a2 100644
 --- a/rebuild/tests/00/f2/CScriptDef_Transfer_00f2d6e0_test.cpp
@@ -2093,6 +2143,40 @@ index 124f982..ead59a2 100644
  #pragma comment(linker,"/alternatename:?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z=@erase_for_fixture@16")
  #pragma comment(linker,"/alternatename:@run_transfer@12=?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z")
  #pragma comment(linker,"/alternatename:__purecall=_unused_dep")
+diff --git a/rebuild/tests/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70_test.cpp b/rebuild/tests/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70_test.cpp
+index e43efec..8e62e71 100644
+--- a/rebuild/tests/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70_test.cpp
++++ b/rebuild/tests/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70_test.cpp
+@@ -1,4 +1,27 @@
++// Behaviour test for 0x00CDBF70, the default constructor of std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>. It links the real row object.
++// The memory holds 0xAB before the call. Expected: the first word points to a new node of 0x24 bytes, the second (the number of elements) is 0;
++// the node's colour byte (+0x00) and parent (+0x04) are 0, its left (+0x08) and right (+0x0C) links point to the node itself; the words behind
++// the map stay as they were; the map's address comes back.
+ #include <cstdio>
+ #include <cstdlib>
+-namespace std { struct _Rb_tree_T_node0x24_00cdbf70 { void* head; unsigned long size; _Rb_tree_T_node0x24_00cdbf70() : head(0), size(0) { head = std::malloc(0x24); } ~_Rb_tree_T_node0x24_00cdbf70() { std::free(head); } }; }
+-int main() { std::_Rb_tree_T_node0x24_00cdbf70 c; bool ok = c.head != 0 && c.size == 0; std::printf(ok ? "00cdbf70_TEST PASS\n" : "00cdbf70_TEST FAIL\n"); return ok ? 0 : 1; }
++#include <cstring>
++#include <malloc.h>
++
++#pragma comment(linker, "/alternatename:@Construct@8=??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ")
++
++extern "C" void* __fastcall Construct(void* object, int edx);
++
++struct Node { unsigned char colour; unsigned char pad[3]; Node* parent; Node* left; Node* right; unsigned char value[0x14]; };
++
++int main()
++{
++    void* words[4];
++    std::memset(words, 0xAB, sizeof words);
++    void* behind = words[2];
++    void* result = Construct(words, 0);
++    Node* head = (Node*)words[0];
++    bool ok = result == words && head != 0 && head != behind && words[1] == 0 && words[2] == behind && words[3] == behind
++        && _msize(head) == sizeof(Node) && head->colour == 0 && head->parent == 0 && head->left == head && head->right == head;
++    std::printf(ok ? "00cdbf70_TEST PASS\n" : "00cdbf70_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
 diff --git a/rebuild/include/engine/CFireHeartPatternDef.h b/rebuild/include/engine/CFireHeartPatternDef.h
 index 643ac3a..398894e 100644
 --- a/rebuild/include/engine/CFireHeartPatternDef.h

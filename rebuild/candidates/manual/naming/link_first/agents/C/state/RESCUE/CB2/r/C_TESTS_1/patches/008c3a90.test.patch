@@ -1,0 +1,25 @@
+diff --git a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp
+index 10ce0c1..3bcfe74 100644
+--- a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp
++++ b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp
+@@ -1,11 +1,16 @@
+ #include <cstdio>
+-bool __fastcall CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToCauseRecoil()
++class CCombatAction_StrikeResponseJackOfBladesIntoRush { public:
++    virtual bool IsToCauseRecoil() const;
++};
++bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToCauseRecoil() const
+ {
+     return false;
+ }
+ int main()
+ {
+-    if (CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToCauseRecoil() == false) { std::printf("AUTO_TINY_008c3a90_TEST PASS\n"); return 0; }
++    CCombatAction_StrikeResponseJackOfBladesIntoRush action;
++    const CCombatAction_StrikeResponseJackOfBladesIntoRush* p = &action;
++    if (p->IsToCauseRecoil() == false) { std::printf("AUTO_TINY_008c3a90_TEST PASS\n"); return 0; }
+     std::printf("AUTO_TINY_008c3a90_TEST FAIL\n");
+     return 1;
+-}
+\ No newline at end of file
++}

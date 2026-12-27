@@ -73,7 +73,7 @@ fun('0071ab10','CTCEmoteIcon::OnCreate() -- no emote is shown yet','?OnCreate@CT
     EmoteType = EMOTE_TYPE_NULL;
 }
 ''')
-fun('0071aa50','CTCEmoteIcon::SetActiveTimer(float) -- the time the emote stays, in seconds: -1 is for ever, 0 ends it','?SetActiveTimer@CTCEmoteIcon@@QAEXM@Z','85 bytes, thiscall, `ret 4`.\n// Callees: CTCBase::PeekComponent 0x00686D60, whose result is not used, and CMainGameComponent::ConvertSecondsToWF 0x00415FC1',EM.replace(B,B+'#define FABLE_RETAIL_CTCBASE_COMPONENT\n#define FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTSECONDSTOWF_DECL\n',1),EI+'#include "engine/CMainGameComponent.h"\n','''void CTCEmoteIcon::SetActiveTimer(float seconds)
+fun('0071aa50','CTCEmoteIcon::SetActiveTimer(float) -- the time the emote stays, in seconds: -1 is for ever, 0 ends it','?SetActiveTimer@CTCEmoteIcon@@QAEXM@Z','87 bytes, thiscall, `ret 4`.\n// Callees: CTCBase::PeekComponent 0x00686D60, whose result is not used, and CMainGameComponent::ConvertSecondsToWF 0x00415FC1',EM.replace(B,B+'#define FABLE_RETAIL_CTCBASE_COMPONENT\n#define FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTSECONDSTOWF_DECL\n',1),EI+'#include "engine/CMainGameComponent.h"\n','''void CTCEmoteIcon::SetActiveTimer(float seconds)
 {
     if (seconds == -1.0f)
         ActiveTimer = -1;
@@ -89,7 +89,7 @@ fun('0071ac20','CTCEmoteIcon::SetAsDrawable(bool) -- lets the primitive go when 
         PrimitiveHandle.Clear();
 }
 ''')
-fun('0071ac70','CTCEmoteIcon::SetEmoteText(EEmotePriority, const CWideString&, float, float) -- shows a text unless a more important emote is up; an empty text ends the emote','?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z','162 bytes, thiscall, `ret 10h`. CEnginePrimitiveHandle::Clear is expanded.\n// Callees: CWideString::operator!= 0x0099B150, the two CWideString::operator= 0x0099B7D0 0x0099B800, SetActiveTimer 0x0071AA50.',ED,EI,'''void CTCEmoteIcon::SetEmoteText(EEmotePriority priority, const CWideString& text, float activeTime, float scale)
+fun('0071ac70','CTCEmoteIcon::SetEmoteText(EEmotePriority, const CWideString&, float, float) -- shows a text unless a more important emote is up; an empty text ends the emote','?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z','164 bytes, thiscall, `ret 10h`. CEnginePrimitiveHandle::Clear is expanded.\n// Callees: CWideString::operator!= 0x0099B150, the two CWideString::operator= 0x0099B7D0 0x0099B800, SetActiveTimer 0x0071AA50.',ED,EI,'''void CTCEmoteIcon::SetEmoteText(EEmotePriority priority, const CWideString& text, float activeTime, float scale)
 {
     if (priority <= EmotePriority) {
         if (text != L"") {
@@ -204,7 +204,7 @@ fun('007f8b50','CTCParticleAttacher::OnInitialActivate() -- attaches the particl
         AttachParticles();
 }
 ''')
-fun('007f8760','std::for_each over a range of CIntelligentPointer<CThing> with CKillParticle -- kills each thing that is still there (STLport 4.6 _algo.h)','??$for_each@PAV?$CIntelligentPointer@VCThing@@@@VCKillParticle@@@std@@YI?AVCKillParticle@@PAV?$CIntelligentPointer@VCThing@@@@0V1@@Z','58 bytes, `ret 8`: the result pointer in ecx, the range in edx and on the stack.\n// Calls at 0x007F8877 (DetachParticles 0x007F8860), 0x007F8B2A (AttachParticles 0x007F8890) and 0x007F8B84 (HandleMessage 0x007F8B60).\n// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::Kill 0x004C9B80.',B+'#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_CTHING\n#define FABLE_RETAIL_CINTELLIGENTPOINTER\n#define FABLE_RETAIL_STLP_FOR_EACH_BODY\n','#include "engine/CKillParticle.h"\n#include "stlport/fable_algorithm.h"\n','template CKillParticle FABLE_FASTCALL std::for_each(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CKillParticle);\n','no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The function object is in FableWin.pdb and Ego_d.pdb')
+fun('007f8760','std::for_each over a range of CIntelligentPointer<CThing> with CKillParticle -- kills each thing that is still there (STLport 4.6 _algo.h)','??$for_each@PAV?$CIntelligentPointer@VCThing@@@@VCKillParticle@@@std@@YI?AVCKillParticle@@PAV?$CIntelligentPointer@VCThing@@@@0V1@@Z','58 bytes, `ret 8`: the result pointer in ecx, the range in edx and on the stack.\n// Calls at 0x007F8877 (DetachParticles 0x007F8860), 0x007F8B2A (AttachParticles 0x007F8890) and 0x007F8B84 (HandleMessage 0x007F8B60).\n// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::Kill 0x004C9B80.',B+'#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_CTHING\n#define FABLE_RETAIL_CINTELLIGENTPOINTER\n#define FABLE_RETAIL_STLP_FOR_EACH_BODY\n','#include "engine/CKillParticle.h"\n#include "stlport/fable_algorithm.h"\n','template CKillParticle FABLE_FASTCALL std::for_each(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CKillParticle);\n','no PDB lists this STLport 4.6 instance, because the PDB builds use another STL; FableWin.pdb and Ego_d.pdb list for_each with the same function object over the iterator of that STL')
 fun('0080fd90','CTCNymph::OnInitialActivate() -- fetches the definition of the nymph and sets the flight back to its start','?OnInitialActivate@CTCNymph@@UAEXXZ','108 bytes, slot 6 of the class table 0x01242AD4.\n// Callees: CTCBase::OnInitialActivate 0x00686870, CDefClassBase::GetSubDef<CNymphDef> 0x0080FE60, vector<C3DVector>::resize 0x0075C040.',NY.replace(B,B+'#define FABLE_RETAIL_CTHINGBASEDEF\n#define FABLE_RETAIL_CCARDINALSPLINE_SETCONTROLPOINTSIZE\n',1),'#include "engine/CThingBaseDef.h"\n'+NI,'''void CTCNymph::OnInitialActivate()
 {
     CTCBase::OnInitialActivate();
@@ -237,19 +237,28 @@ fun('0071ae90','CTCEmoteIcon::DrawPreparePrimitivesForRendering(const CEnginePri
     PrimitiveHandle.Clear();
 }
 ''')
-fun('0071ab20','CTCEmoteIcon::DrawEmoteTypeText(const CEnginePrimitivePrepareInfo&) const -- the text over the head of a thing that is near the centre of detail','?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z','244 bytes, `ret 4`. It draws within 24 units (576 = 24 * 24).\n// Callees: CTCBase::PeekWorld 0x00686A80, CThing::GetPos 0x004C73D0, CWorld::GetGameLODCentre (slot 8), CTCGraphicAppearance::GetStaticFocalPosIfLoaded 0x004C11F0,\n// CTCBase::PeekComponent 0x00686D60, CEnginePrimitiveText 0x004C3120, CIEngine::AddPrimitive (slot 20), ~CWideString 0x0099B510.\n// Global: g_EmoteTextHeight 0x01381044 (descriptive name).',ED.replace(B,B+'#define FABLE_RETAIL_STEALTH_DRAW\n#define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_ZYX\n#define FABLE_RETAIL_CWORLD\n#define FABLE_RETAIL_CTCBASE_COMPONENT\n#define FABLE_RETAIL_CRGBCOLOUR\n#define FABLE_RETAIL_CIENGINE\n#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL\n',1),EI+'#include "engine/CWorld.h"\n#include "engine/CMainGameComponent.h"\n#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"\n#include "engine/EEngineInterpolationSet.h"\n#include "engine/CEnginePrimitiveText.h"\n#include "engine/CEnginePrimitivePrepareInfo.h"\n#include "engine/CIEngine.h"\n\nextern float g_EmoteTextHeight;                                          // 0x01381044\n','''void CTCEmoteIcon::DrawEmoteTypeText(const CEnginePrimitivePrepareInfo& info) const
+p='src/004e3325.cpp'; t=open(p).read()
+a='#include "engine/CTCBase.h"\n#pragma optimize("s", on)\n#include "engine/CTCNymph.h"\n'; assert t.count(a)==1
+t=t.replace(a,'''#include "engine/CTCBase.h"
+#include "engine/CDefPointer.h"
+class CNymphDef;
+// Fidelity: scaffolding, not retail. The bodies of engine/CDefPointer.h, compiled for size as their homes 0x004D6B90 and 0x004D9B27 are. Members of a class template
+// take the setting that stands at the end of the file, and there the deleting destructor of CIntelligentPointer<CThing> needs the command line's (home 0x004A9710).
+#pragma optimize("s", on)
+template<> FABLE_FORCEINLINE void CDefPointer<const CNymphDef>::Release()
 {
-    const CWorld& world = PeekWorld();
-    const C3DVector& pos = ParentThing->GetPos();
-    if ((world.GetGameLODCentre() - pos).GetSquaredMagnitude() < 576.0f) {
-        C3DVector focal;
-        if (ParentThing->GetTCGraphicAppearance()->GetStaticFocalPosIfLoaded(focal)) {
-            focal.Z += g_EmoteTextHeight;
-            const CFontBank& font = PeekComponent().PeekDebugFont();
-            CEnginePrimitiveText text(ParentThing->GetUniqueID(), focal, EmoteScale * 1.4f, EmoteText, font, CRGBColour(255, 255, 255, 255), true,
-                                      ENGINE_INTERPOLATION_SET_ALWAYSUPDATE);
-            info.Engine.AddPrimitive(text);
-        }
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0) object->Delete();
+        Object = 0;
     }
 }
+template<> FABLE_FORCEINLINE CDefPointer<const CNymphDef>::~CDefPointer() { Release(); }
+#include "engine/CTCNymph.h"
 ''')
+t+='\n#pragma optimize("", on)   // back to the command line, for the members of the class templates\n'
+open(p,'w').write(t)
+p='src/004e3325.cpp'; t=open(p).read(); a='#include "engine/CTCNymph.h"\n'; assert t.count(a)==1
+open(p,'w').write(t.replace(a,'template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer() { }   // for size too: its deleting destructor (home 0x004D6915) is\n'+a))
+p='src/0080fd90.cpp'; t=open(p).read(); a='#define FABLE_RETAIL_CCHARSTRING\n'; assert t.count(a)==1
+open(p,'w').write(t.replace(a,a+'#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // vector::_M_fill_insert is protected, as in the name of its home 0x0075BB00\n'))
