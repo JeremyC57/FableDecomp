@@ -684,7 +684,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 008ff027	008ff003	??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z	same	False
 008ff0be	008ff09a	??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z	same	False
 0090215c	008ff247	??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	same	False
-009021f9	008ff35a	??_GCAIStateGroup_MinionSitAtHome@@UAEPAXI@Z	same	False
 008ff4c6	008ff4a2	??_GCAIStateGroup_BanditSitRoundCampfire@@UAEPAXI@Z	same	False
 008ffbc8	008ffba4	??_GCAIStateGroup_KidWatchHopscotch@@UAEPAXI@Z	same	False
 008ffc9c	008ffc78	??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z	same	False
