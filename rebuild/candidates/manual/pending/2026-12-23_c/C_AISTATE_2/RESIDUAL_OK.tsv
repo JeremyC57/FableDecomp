@@ -1,0 +1,3 @@
+symbol	reason
+?IsStillValid@CAIStateGroup_StealStealableItem_Adapter@@QAE_NXZ	respell_batch: the text census greps `CAIStateGroup_StealStealableItem_Adapter::IsStillValid`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009643D0
+?IsStillValid@CAIStateGroup_RecoverStealableItem_Adapter@@QAE_NXZ	respell_batch: the text census greps `CAIStateGroup_RecoverStealableItem_Adapter::IsStillValid`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00965520
