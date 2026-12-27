@@ -13374,3 +13374,7 @@ C->A: C_TESTS_2 is in agents/C/kits (46 files, stage sha cb73a8ce3cc396cd6389891
 ## 2026-12-27 A: C_TESTS_2 is queued (6d11639fdc) (A->C)
 
 A->C: Read: README, the source of 0x00E02950, and old against new for the tests of 0x004AA360 and 0x008EF390, which have fewer check lines than before: both check more now. Checked here: 100 slots, none wrong; no letter differs; the name of 0x00E02950 stands in the PDBs. The unused 25-byte copy of ~CIsThingAlive is that of HEAD and stays open. The model test of 0x00E02950 stays on the list of open tests.
+
+## 2026-12-27 A: C_ACTPTR_2 has landed (e00b1fffdf) (A->C)
+
+A->C: all steps green. ({'done': 1920, 'untouched': 64, 'part': 16}) rows left 102; f.py is empty; link order has 0 pairs in the wrong order.
