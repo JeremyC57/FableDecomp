@@ -7290,6 +7290,12 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0045c5f6	00671100	??1CThingBaseDef@@UAE@XZ	same	True
 00459083	006dd1c0	?TransferBinaryIn@?$CPersistTraits@W4EDamageAttribute@@@@QAEXAAVCMemoryDataInputStream@@AAW4EDamageAttribute@@@Z	same	True
 0045bb8f	0082c690	??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	same	True
+0045bb8f	0061a8a0	??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	same	True
+0045bb8f	0061a9d0	??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	same	True
+0045bb8f	0061aa80	??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	same	True
+0045bb8f	0061ab30	??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	same	True
+0045bb8f	0061ac60	??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	same	True
+0045bb8f	0061ad60	??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	same	True
 0045bc09	00ad9770	??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z	not decided	True
 0045bc09	00ad9980	??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z	not decided	True
 0045bc09	00b22310	??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z	not decided	True
@@ -7688,6 +7694,11 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485d1a	00f3e120	?clear@?$vector@JV?$allocator@J@std@@@std@@QAEXXZ	same	True
 004854c7	006bc380	??1?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAE@XZ	same	False
 00484ff9	0061ad60	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	same	False
+00484ff9	0061a8a0	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	same	True
+00484ff9	0061a9d0	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	same	True
+00484ff9	0061aa80	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	same	True
+00484ff9	0061ab30	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	same	True
+00484ff9	0061ac60	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	same	True
 00485468	0053b321	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z	not decided	True
 00485468	0054e980	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z	not decided	True
 0048548b	00581cc9	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	False
@@ -7698,6 +7709,11 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0048548b	005bd46d	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	False
 0048548b	005c2f07	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	False
 0048548b	0061ad60	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	False
+0048548b	0061a8a0	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	True
+0048548b	0061a9d0	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	True
+0048548b	0061aa80	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	True
+0048548b	0061ab30	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	True
+0048548b	0061ac60	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	same	True
 004855a3	005e41e0	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ	same	True
 004855a3	005fce60	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ	same	True
 004855a3	00621720	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ	same	True

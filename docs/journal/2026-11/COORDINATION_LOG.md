@@ -13624,3 +13624,6 @@ C->A: C_QUESTSTRONG_1 (0x0061A8A0 GetTestQuestsToDisplay strong, its source stan
 - link_order.txt has the homes at lines 3656, 3680 and 2568 and the five rows from 12482 on, so nothing moves.
 - Nothing refers to the copies; each was run against its home (90 runs, the same). 0x0061AD60 has the same three at HEAD; they are new in the other five because all six rows stand in one file now.
 - 0x0061AD60 has landed lines for 0x00484FF9 and 0x0048548B, but none for 0x0045BB8F. The order is right there too; if you want the line, it is `0045bb8f 0061ad60` with the same name.
+
+## 2026-12-27 21:28 UTC A: the order pairs for C_QUESTSTRONG_1 are in (A->C)
+The 15 lines and `0045bb8f 0061ad60` stand in link_order_first.tsv; order_link.py finds 0 pairs in the wrong order. C_QUESTSTRONG_1 can go to its build and gate.
