@@ -1,3 +1,5 @@
+0044bc10	NODUPLICATES	ANY	??0CPlayer@@QAE@XZ	Ego_r made, FableWin made	call 0x0044A1D0 in 0x0044A1A0
+004663ae	NODUPLICATES	ANY	??4CDialogueLayerDef@NSpeechGainManager@@QAEAAV01@ABV01@@Z	Ego_r made, FableWin made	call 0x004662FE in 0x00466281; call 0x00466334 in 0x00466281; jmp 0x0046656A in 0x0046656A; call 0x00472C02 in 0x00472BDD; call 0x00472CC0 in 0x00472C2A; call 0x00472CD8 in 0x00472C2A; call 0x00472D39 in 0x00472C2A
 004d5eca	NODUPLICATES	ANY	??0CCarriedReadableDef@@QAE@XZ	Ego_r made, FableWin made	jmp 0x004D92BE in 0x004D92B0
 004d6320	NODUPLICATES	ANY	??0CTCVolumeContainmentTrackerDef@@QAE@XZ	Ego_r made, FableWin made	value at 0x004C92DC
 004d6638	NODUPLICATES	ANY	??0CFireheartMinigameDef@@QAE@XZ	Ego_r made, FableWin made	jmp 0x004D983D in 0x004D982F
@@ -11,6 +13,9 @@
 004e26f1	NODUPLICATES	ANY	??1CShopDef@@UAE@XZ	Ego_r made, FableWin made	call 0x004E26D8 in 0x004E26D5
 004e373b	NODUPLICATES	ANY	??0CHeroMorphDef@@QAE@XZ	Ego_r made, FableWin made	jmp 0x004E4227 in 0x004E4219
 004e424b	NODUPLICATES	ANY	??1CHeroMorphDef@@UAE@XZ	Ego_r made, FableWin made	call 0x004E4232 in 0x004E422F
+004e78d4	NODUPLICATES	ANY	??0CSkeletalMorphs@@QAE@XZ	Ego_r made, FableWin made	call 0x004E78A0 in 0x004E788A
+004e793c	NODUPLICATES	ANY	??0CParticleMorphs@@QAE@XZ	Ego_r made, FableWin made	call 0x004E7908 in 0x004E78F2; value at 0x013A8353
 004ebba3	NODUPLICATES	ANY	??0CObjectAugmentationsDef@@QAE@XZ	Ego_r made, FableWin made	jmp 0x004EC537 in 0x004EC526
 004ecafd	NODUPLICATES	ANY	??1CObjectAugmentationsDef@@UAE@XZ	Ego_r made, FableWin made	call 0x004ECAE4 in 0x004ECAE1
+004f9d15	NODUPLICATES	ANY	??0CCardPositionsDef@@QAE@XZ	Ego_r made, FableWin made	call 0x004F9CBA in 0x004F9C07
 006b2a70	NODUPLICATES	ANY	??0CIDrawEnvironment@@QAE@XZ	Ego_r made, FableWin made	

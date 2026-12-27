@@ -1,0 +1,196 @@
+==== ./engine/CTCActionUseReadable.h
+@@ -15,0 +16,14 @@
++#ifdef FABLE_RETAIL_CTCACTIONUSEREADABLE_LIFETIME
++#if defined(FABLE_RETAIL_TARGETING_PLAYER_TEST_PASS27) || defined(FABLE_RETAIL_TARGETING_PLAYER_SET_PASS27)
++#error FABLE_RETAIL_CTCACTIONUSEREADABLE_LIFETIME has its own constructor and StatGetClassTypeName: not together with the two PASS27 switches
++#endif
++    // Opt-in (rows 0x004DA9D7 0x004DC03D 0x004DC021 0x004DC004 0x004DA9FB 0x004DAA0B): the constructor, the factory and the other overrides of the class table 0x0123F234. The
++    // destructor 0x004DC03D is the compiler's own (Ego_r.pdb and FableWin.pdb), so it is not declared.
++    CTCActionUseReadable(CThing& thing);                                 // 0x004DA9D7
++    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004DC004
++    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCActionUseReadable", -1); }   // 0x004D2B8D
++    virtual CCharString GetClassTypeName() const;                        // slot 22 0x004DA9FB
++    virtual bool IsComponentSerialisable() const;                        // slot 23 0x004DAA0B
++    virtual void OnActionUse(CThing& user);                              // 0x007E80C0
++    virtual void OnSerialise(CPersistContext& context, bool loading);    // slot 1 0x007E8160
++#endif
+==== ./engine/CTCCreatureItemLevitationBase.h
+@@ -6,0 +7,8 @@
++#ifdef FABLE_RETAIL_CTCCREATUREITEMLEVITATIONBASE_MEMBERS
++    // Opt-in (rows 0x004DE6B6 0x004DE6E5 0x004DE6E9 0x004DE6EC 0x004DE742): the rest of the class by Ego_r.pdb and FableWin.pdb. Class table 0x0124156C. The destructor
++    // 0x004DE6ED is the compiler's own (both PDBs), so it is not declared. No layout change.
++    CTCCreatureItemLevitationBase(CThing& thing);                        // 0x004DE6B6
++    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21 0x004DE6E5
++    virtual void FrameUpdate();                                          // slot 9 0x007F8300
++    virtual bool HasFrameUpdate() const;                                 // slot 8 0x004DE6E9
++#endif
+==== NEW ./engine/CTCCreatureItemLevitationHero.h
+#ifndef FABLE_ENGINE_CTCCREATUREITEMLEVITATIONHERO_H
+#define FABLE_ENGINE_CTCCREATUREITEMLEVITATIONHERO_H
+// RTTI .?AVCTCCreatureItemLevitationHero@@ : CTCCreatureItemLevitationBase, class table 0x0124167C. Members and access: Ego_r.pdb and FableWin.pdb. The copy constructor,
+// the destructor and the assignment are the compiler's own (both PDBs), so none is declared.
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#ifndef FABLE_RETAIL_CTCCREATUREITEMLEVITATIONBASE_MEMBERS
+#define FABLE_RETAIL_CTCCREATUREITEMLEVITATIONBASE_MEMBERS
+#endif
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCCreatureItemLevitationBase.h"
+class CTCCreatureItemLevitationHero : public CTCCreatureItemLevitationBase {
+public:
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004E09C7
+#ifdef FABLE_RETAIL_CCHARSTRING
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCCreatureItemLevitationHero", -1); }   // 0x004D45A1
+#endif
+    virtual CCharString GetClassTypeName() const;                        // slot 22 0x004DE75A
+    virtual ELevitationLeaves GetLeafType() const;                       // slot 28 0x004DE76A
+protected:
+    virtual long GetMaxNumItems() const;                                 // slot 30 0x004DE76D
+public:
+    CTCCreatureItemLevitationHero(CThing& thing);                        // 0x004DE742
+protected:
+    virtual void LeafUpdate();                                           // slot 31 0x007F8540
+    virtual void DropItems();                                            // slot 29 0x004DE771
+};
+FABLE_STATIC_ASSERT(sizeof(CTCCreatureItemLevitationHero) == 0x18);
+#endif
+==== NEW ./engine/CTCDiceGame.h
+#ifndef FABLE_ENGINE_CTCDICEGAME_H
+#define FABLE_ENGINE_CTCDICEGAME_H
+// RTTI .?AVCTCDiceGame@@ : CTCBase, class table 0x0124093C. Members and access: Ego_r.pdb and FableWin.pdb. The copy constructor, the destructor 0x004D607C and the
+// assignment are the compiler's own (both PDBs), so none is declared.
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#endif
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+class CThing;
+class CTCDiceGame : public CTCBase {
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                          // slot 21 0x004DB401
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                        // 0x004DCE1D
+#ifdef FABLE_RETAIL_CCHARSTRING
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCDiceGame", -1); }   // 0x004D6069
+#endif
+    virtual CCharString GetClassTypeName() const;                               // slot 22 0x004DB407
+    CTCDiceGame(CThing& thing);                                                 // 0x004DB3DB
+    void SetCurrentPlayer(CThing* player);
+private:
+    long NumberOfPlayers;                                                       // +0x0c
+    CIntelligentPointer<CThing> CurrentPlayer;                                  // +0x10
+};
+FABLE_STATIC_ASSERT(sizeof(CTCDiceGame) == 0x18);
+#endif
+==== NEW ./engine/CTCGatherPointBuilding.h
+#ifndef FABLE_ENGINE_CTCGATHERPOINTBUILDING_H
+#define FABLE_ENGINE_CTCGATHERPOINTBUILDING_H
+// RTTI .?AVCTCGatherPointBuilding@@ : CTCGatherPointBase, class table 0x01242264. Members and access: Ego_r.pdb and FableWin.pdb. The copy constructor, the destructor and the assignment are
+// the compiler's own (both PDBs), so none is declared.
+#include "fable_string.h"
+#ifndef FABLE_RETAIL_CTCGATHERPOINTBASE_VSLOTS3
+#define FABLE_RETAIL_CTCGATHERPOINTBASE_VSLOTS3   // OnSerialise is public in both PDBs
+#endif
+#include "engine/CTCGatherPointBase.h"
+class CThingBuilding;
+class CTCGatherPointBuilding : public CTCGatherPointBase {
+public:
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                        // 0x004E28F1
+#ifdef FABLE_RETAIL_CCHARSTRING
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCGatherPointBuilding", -1); }   // 0x004D4901
+#endif
+    virtual CCharString GetClassTypeName() const;                               // slot 22 0x004E0B13
+    CTCGatherPointBuilding(CThing& thing);                                      // 0x004E0AFB
+protected:
+    virtual void Init();                                                        // slot 29 0x007FFD50
+    virtual bool IsPointInside(const C3DVector& point) const;                   // slot 28 0x007FFD40
+private:
+    const CThingBuilding* POwner;                                               // +0x1c
+};
+FABLE_STATIC_ASSERT(sizeof(CTCGatherPointBuilding) == 0x20);
+#endif
+==== NEW ./engine/CTCGatherPointRadialArea.h
+#ifndef FABLE_ENGINE_CTCGATHERPOINTRADIALAREA_H
+#define FABLE_ENGINE_CTCGATHERPOINTRADIALAREA_H
+// RTTI .?AVCTCGatherPointRadialArea@@ : CTCGatherPointBase, class table 0x012422E4. Members and access: Ego_r.pdb and FableWin.pdb. The copy constructor, the destructor and the assignment are
+// the compiler's own (both PDBs), so none is declared. Fable.exe has no table slots for the two editor functions SetLeafDataInWindow and GetLeafDataFromWindow.
+#include "fable_string.h"
+#ifndef FABLE_RETAIL_CTCGATHERPOINTBASE_VSLOTS3
+#define FABLE_RETAIL_CTCGATHERPOINTBASE_VSLOTS3   // OnSerialise is public in both PDBs
+#endif
+#include "engine/CTCGatherPointBase.h"
+class CTCGatherPointRadialArea : public CTCGatherPointBase {
+public:
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                        // 0x004E292A
+#ifdef FABLE_RETAIL_CCHARSTRING
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCGatherPointRadialArea", -1); }   // 0x004D4914
+#endif
+    virtual CCharString GetClassTypeName() const;                               // slot 22 0x004E0B3B
+    CTCGatherPointRadialArea(CThing& thing);                                    // 0x004E0B23
+protected:
+    virtual void OnSerialiseLeaf(CPersistContext& context);                     // slot 30 0x007FFE80
+    virtual bool IsPointInside(const C3DVector& point) const;                   // slot 28 0x007FFD60
+private:
+    float GatherRadius;                                                         // +0x1c
+};
+FABLE_STATIC_ASSERT(sizeof(CTCGatherPointRadialArea) == 0x20);
+#endif
+==== ./engine/CTCNamedUserActionPoints.h
+@@ -71,0 +72,5 @@
++#ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_FACTORY
++    // Opt-in (rows 0x004E23FF 0x004E03BF 0x004D34ED): the factory of the component and its class name, as in the PDBs.
++    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004E23FF
++    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCNamedUserActionPoints", -1); }   // 0x004D34ED
++#endif
+==== NEW ./engine/CTCPlot.h
+#ifndef FABLE_ENGINE_CTCPLOT_H
+#define FABLE_ENGINE_CTCPLOT_H
+// RTTI .?AVCTCPlot@@ : CTCDiceGame, class table 0x012409B4. Members and access: Ego_r.pdb and FableWin.pdb. The copy constructor, the destructor and the assignment are
+// the compiler's own (both PDBs), so none is declared.
+#include "engine/CTCDiceGame.h"
+class CTCPlot : public CTCDiceGame {
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                          // slot 21 0x004DB44B
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                        // 0x004DCE3A
+#ifdef FABLE_RETAIL_CCHARSTRING
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCPlot", -1); }   // 0x004D608F
+#endif
+    virtual CCharString GetClassTypeName() const;                               // slot 22 0x004DB451
+    CTCPlot(CThing& thing);                                                     // 0x004DB433
+};
+FABLE_STATIC_ASSERT(sizeof(CTCPlot) == 0x18);
+#endif
+==== ./engine/CTCUserActionPointBase.h
+@@ -65,0 +66,5 @@
++#ifdef FABLE_RETAIL_CTCSINGLEUSERACTIONPOINTS_FACTORY
++    // Opt-in (rows 0x004E23E2 0x004E036C 0x004D34DA): the factory of the component and its class name, as in the PDBs.
++    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004E23E2
++    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCSingleUserActionPoints", -1); }   // 0x004D34DA
++#endif
+==== ./engine/CTCVillageMember.h
+@@ -33,0 +34,6 @@
++#ifdef FABLE_RETAIL_CTCVILLAGEMEMBER_LIFETIME
++    // Opt-in (rows 0x004DAEE9 0x004DC659 0x004DC63D 0x004DC620 0x004DAF1B 0x004D31D8): the constructor and the class name, which is written in the class. The destructor 0x004DC659 is the
++    // compiler's own (Ego_r.pdb and FableWin.pdb), so it is not declared.
++    CTCVillageMember(CThing& thing);                                     // 0x004DAEE9
++    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCVillageMember", -1); }   // 0x004D31D8
++#else
+@@ -34,0 +41 @@
++#endif
+==== ./stlport/fable_containers.h
+@@ -1091,0 +1092,5 @@
++#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR_OUTOFLINE
++    // Opt-in (row 0x00459AF3 CPlayerInventoryDef::CPlayerInventoryDef): the same range constructor as below, called out of line. `vector<long> v(6, 0)` takes it with two
++    // ints and calls ??$?0H@?$vector@JV?$allocator@J@std@@@std@@QAE@HHABV?$allocator@J@1@@Z 0x00453659. Declaration only.
++    template <class _InputIter> vector(_InputIter first,_InputIter last,const _Alloc& a=_Alloc());
++#endif
+@@ -2203,0 +2209,3 @@
++#elif defined(FABLE_RETAIL_STLP_LIST_ALLOC_CTOR_FORCEINLINE)
++    // Opt-in, inline budget (rows 0x004DE6B6 0x004DE6ED 0x004E0968): list(alloc) is expanded and _List_base(alloc) called, and the unit keeps no copy of list(alloc) for its size.
++    FABLE_FORCEINLINE

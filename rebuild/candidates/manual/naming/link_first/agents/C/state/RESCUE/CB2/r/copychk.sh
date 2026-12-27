@@ -45,14 +45,15 @@ import struct,os,functools
 def obj(p):   # symbol -> (bytes, relocations by name) of every defined function
     b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}
     while i<ny:
-        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); N[i]=(q.decode('latin-1'),struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
+        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); q=q.decode('latin-1'); q='$L+%x'%struct.unpack_from('<I',b,o+8)[0] if q.startswith('$L') and q[2:].isdigit() else q; N[i]=(q,struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
     F={}
     for q,s in N.values():
         if q.startswith('?') and s>0:
             h=20+40*(s-1); sz,ptr,rp=struct.unpack_from('<III',b,h+16); nr=struct.unpack_from('<H',b,h+32)[0]
             F[q]=(b[ptr:ptr+sz],tuple((struct.unpack_from('<I',b,rp+10*j)[0],N[struct.unpack_from('<I',b,rp+10*j+4)[0]][0]) for j in range(nr)))
     return F
-def moved(l):   # step 5 "NEQ changed": the copy differed at HEAD already, but its bytes are not HEAD's bytes any more (C_PGUIDEF_1 0064ae80 HasTC, 2026-12-27)
+def moved(l):   # a compiler label $L<number> is read as its place in the section: its number counts through the file and changes with a line elsewhere (00f2d6e0, 2026-12-27)
+    # step 5 "NEQ changed": the copy differed at HEAD already, but its bytes are not HEAD's bytes any more (C_PGUIDEF_1 0064ae80 HasTC, 2026-12-27)
     r=l.split('\t')[0].split()[-1]; s=l.split('\t')[-1]; x,y=(D+'/%s/%s.obj'%(w,r) for w in ('head','new'))
     return os.path.exists(x) and os.path.exists(y) and s in obj(x) and s in obj(y) and obj(x)[s]!=obj(y)[s]
 old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) not in old or moved(l)]; t=open(D+'/new.out').read()

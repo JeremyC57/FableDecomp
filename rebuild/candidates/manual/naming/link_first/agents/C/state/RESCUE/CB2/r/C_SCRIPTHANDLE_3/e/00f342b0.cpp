@@ -12,8 +12,7 @@
 //   (landed 0x0042D9E0 model: CResource <- CDefPointeeBase <- CDefClassBase) and PadActive, the retail 12-byte
 //   vector<bool> (byte storage, landed CPlayerInventoryDef::operator= 0x00462E2D), at +0x28; the allocator temporary is
 //   the byte at the top of the frame's first word (`lea eax,[esp+0Bh]`).
-// Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`, `__forceinline` (plain inline, VC7.1 keeps it out of line and
-//   Resize becomes a `jmp`); the temporary's implicit default constructor calls the
+// Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`, written in place; the temporary's default constructor calls the
 //   out-of-line CDefClassBase(), stores its vtable and zeroes _M_start/_M_finish around the proxy call; its implicit
 //   destructor frees the vector storage and runs the inline user ~CDefPointeeBase() { } (vtable 0x01230BA0 store, then
 //   ~CResource) -- the implicit destructors of CDefClassBase/CFireHeartPatternDef store no vtable.

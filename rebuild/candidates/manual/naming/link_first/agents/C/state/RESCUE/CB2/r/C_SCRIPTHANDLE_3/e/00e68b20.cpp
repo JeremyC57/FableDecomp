@@ -13,19 +13,13 @@
 //   "ORGANISER" 0x012E7E88.
 // Layout (retail = Ego_r.pdb - 0x14): csargs +0x64 (12-byte STLport map), seh_Chicken +0x70, seh_ChickenMaster +0x80.
 // Shape: as 0x00DA2CA0 without the movie / pause, passing &csargs and clearing it afterwards.
-#include "fable_compiler.h"
 #define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
-#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP
-#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -33,8 +27,6 @@
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/NScript_CV_ChickenKickingScript.h"
 #include "engine/CGameScriptInterfaceBase.h"
-#include "engine/CScriptGameResourceObjectMovieBase.h"
-#include "engine/CWideScreenMagicPauseEntities.h"
 #include "engine/fable_script_cutscene.h"
 template<> void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
 

@@ -26,9 +26,11 @@ class __declspec(novtable) CCardPositionsDef : public CParentDefClassBase {
 class CCardPositionsDef : public CParentDefClassBase {
 #endif
 public:
+#ifndef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_CTOR   // opt-in (row 0x004F9D15): the compiler makes the constructor too (both PDBs)
     CCardPositionsDef();                             // 0x004F9D15 (??0CCardPositionsDef@@QAE@XZ)
+#endif
 #ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_COPY_FORCEINLINE
-    // Opt-in, inline budget (rows 0x004EBDF1 0x004EBE96): the bodies of the compiler's own copy constructor and assignment (both PDBs), forced. In a unit compiled for size
+    // Opt-in, inline budget (rows 0x004EBDF1 0x004EBE96): scaffolding, not retail: the bodies of the copy constructor and the assignment, which are the compiler's own (both PDBs), written out and forced. In a unit compiled for size
     // VC7.1 calls them, where Fable.exe expands them.
     FABLE_FORCEINLINE CCardPositionsDef(const CCardPositionsDef& other) : CParentDefClassBase(other), Offset(other.Offset) { }
     FABLE_FORCEINLINE CCardPositionsDef& operator=(const CCardPositionsDef& other)

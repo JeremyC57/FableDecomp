@@ -38,5 +38,6 @@ open(X+'/kit/SELF_SYMBOLS.tsv','w').write('\n'.join(ss)+'\n'); open(X+'/kit/OPTI
 open(X+'/kit/FILES.tsv','w').write('staged_path\tsha1\n'+''.join('rebuild/src/compiled/%s\t-\n'%ent[a]['Source'].replace('\\','/') for a in R))
 for f in glob.glob(L+f'k/{K}/kitfiles/*'): shutil.copy(f,X+'/kit/')
 e=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',GATE_JOBS='1')
+e['GIT_DIR']=subprocess.run(['git','-C',os.environ['W'],'rev-parse','--absolute-git-dir'],capture_output=True,text=True).stdout.strip()   # the head tree is a plain folder: strongdef_check.py reads HEAD's self lines with git show, and without them every name counted as new (27 Dec, 0046644c)
 r=subprocess.run(['nice','-n','19','python3',LT+'/coordinator/kit/strongdef_check.py',X+'/kit',X]+R,capture_output=True,text=True,env=e); T=r.stdout+r.stderr; open(L+f'{K}.t6b.txt','w').write(T)
 print('==',K,len(R),'objects, rc',r.returncode); print('\n'.join(l[:300] for l in T.splitlines() if re.search(r'CLASH|clash|OUTSIDE|Traceback|Error|selection-change',l))[-5000:]); print('T6BDONE')

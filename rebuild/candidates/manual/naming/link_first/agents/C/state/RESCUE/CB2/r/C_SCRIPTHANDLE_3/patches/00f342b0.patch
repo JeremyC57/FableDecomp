@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
-index 8d598fd..af05d18 100644
+index 8d598fd..11bb24a 100644
 --- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
 +++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
 @@ -1,5 +1,5 @@
@@ -9,7 +9,13 @@ index 8d598fd..af05d18 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F342B0, 114 bytes (+ int3 padding), __fastcall `ret 4`; slot 1 of the no-RTTI
  //   vtable 0x01301C40 (slots Size 0x00F33D00, Resize, AreDefaultValsApplied 0x00F33D20, SetDefaultValsApplied 0x00F33D40,
  //   Transfer 0x00F33D70 -- all landed). Catalog "CRandomAppearanceMorph_TextureMorphs_Init" and the manifest's
-@@ -17,97 +17,35 @@
+@@ -12,102 +12,39 @@
+ //   (landed 0x0042D9E0 model: CResource <- CDefPointeeBase <- CDefClassBase) and PadActive, the retail 12-byte
+ //   vector<bool> (byte storage, landed CPlayerInventoryDef::operator= 0x00462E2D), at +0x28; the allocator temporary is
+ //   the byte at the top of the frame's first word (`lea eax,[esp+0Bh]`).
+-// Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`, `__forceinline` (plain inline, VC7.1 keeps it out of line and
+-//   Resize becomes a `jmp`); the temporary's implicit default constructor calls the
++// Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }`, written in place; the temporary's default constructor calls the
  //   out-of-line CDefClassBase(), stores its vtable and zeroes _M_start/_M_finish around the proxy call; its implicit
  //   destructor frees the vector storage and runs the inline user ~CDefPointeeBase() { } (vtable 0x01230BA0 store, then
  //   ~CResource) -- the implicit destructors of CDefClassBase/CFireHeartPatternDef store no vtable.
