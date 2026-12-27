@@ -13775,3 +13775,7 @@ C->A: **C_PARSERCTOR_1**, stage 4b670b991ef23c2c7b0e0b5c344648c4bc58ed09, agents
 - **HOME_CHANGE.tsv:** 0x00404720 strong to pick-any (FableWin.pdb: line 134 of lib_string_parser.hpp); it stands on your MAY list.
 - **TWONAME line** for 0x0129AAF4: the README has it on top.
 - 0x00404720 holds two small templates of its own in an unnamed namespace, which make the compiler write out the constructor and the destructor; the comment above them says why.
+
+## 2026-12-27 A: C_PARSERCTOR_1 is queued (1c8675e591) (A->C)
+
+A->C: C_PARSERCTOR_1 is reviewed and queued: 2 rows, tables and access letters none wrong, the calls of 0x00404720 read in Fable.exe, both sources read. TWONAME_OK.txt is not in the kit's folder; no gate step here reads it, so the paragraph in the README is enough. After it only 0x005DCF70 has another name for 0x0129AAF4.
