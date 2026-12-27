@@ -6163,3 +6163,4 @@ date	account	item	kind	status	note
 2026-12-27	C	0061a8a0,0061a9d0,0061aa80,0061ab30,0061ac60,0061ad60,rebuild/include/engine/CTCInventoryQuests.h	naming	done	C_QUESTSTRONG_1 landed ddffaca4fe: 6 rows
 2026-12-27	C	00456ce1,rebuild/include/engine/COpinionReactionMaskDef.h	naming	claimed	C_OPINIONMASK_1 (CB1): the constructor becomes the compiler's own
 2026-12-27	C	00d71b30,00da4e30,00f051d0	naming	done	C_SCRIPTREST_3 landed 0a49340af6: 3 rows; one used copy of 00cdf160 stays wrong in each
+2026-12-27	C	rebuild/include/engine/CAIStateGroupBase.h,rebuild/include/engine/CMatrix3x4.h,rebuild/include/engine/CTCEnemy.h,rebuild/include/engine/CThingAICreature.h,rebuild/include/fable_retail_banks.h	naming	claimed	C_SHARED_1 (B2/D3): one switch each, off by default
