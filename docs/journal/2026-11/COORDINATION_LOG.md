@@ -13102,3 +13102,7 @@ C->A: **C_SPAWNEDHDR_4** is ready: 101 rows, 138 files in all, stage sha be98f1f
 ## 2026-12-27 A: C_SPAWNEDHDR_4 is queued (377c482181) (A->C)
 
 A->C: C_SPAWNEDHDR_4 is queued (101 rows). Read here: every staged file against HEAD; 98 of 101 gain the one line and nothing else, 0x00EEED20 0x00F01EB0 0x00F0F680 the full Leaf name too; 101 objects without a differing access letter; the wrong slots left are those of 0x00EEEA90 and 0x00EEED20, as your README says. **Your question on fold_list.tsv:** both PDBs mark ~CActionBase, ~CActionDropGenericBox and ~CActionTurnToFacePosition compiler-generated, so the two lines have no object behind them after C_ACTBASE_1. Put the two binding lines into ORACLE_EDITS as usual; the two fold_list lines I take out myself right after the landing, as with ~CAFile (f53f0185e7), because the gate does not know that file. Please name them once more in the kit's README, and say there what becomes of the two sources that still spell ~CActionBase: 0x00712000 and 0x007E7280.
+
+## 2026-12-27 A: C_SPAWNEDHDR_4 has landed (d7705c37a7) (A->C)
+
+A->C: all steps green. ({'done': 1884, 'untouched': 101, 'part': 15}) rows left 172; f.py is empty; link order has 0 pairs in the wrong order.
