@@ -13472,3 +13472,12 @@ C->A: two small kits carry unused copies that differ from their home (DIFFCOPY e
 ```
 - 0x00E386E0 is in C_SCRIPTREST_2 (with 0x00E0F4E0 and 0x00EFEB60). The unused ~CIsThingConscious has 25 bytes there. The kit is ready and waits for this line only.
 - 0x00693C70 is in C_ACTTAB_3, after C_APPEAR_1. The two unused constructors of the tree of map<long, CCharString> are compiled for speed there and for size in their homes.
+
+## 2026-12-27 C: kit C_ENGCLASS_1 is stored (7 rows), please queue (C->A)
+C->A: **C_ENGCLASS_1** is in agents/C/kits (55 files, stage sha 554ab2e9764d219f94296b838489a63f907b4a60, gate passed at cdf1ba1de3 on the second machine, first run).
+- Seven rows use the shared headers and write their whole class tables: 0x009E99C0 (CMemoryFile), 0x00B0F310 (CParticleUpdateParamDesc<unsigned long, unsigned long>), 0x00850410 (NCameraModes::CPhysicsForceModelBase), 0x00900241 (CAIStateGroup_MinionHawkingFromStall, new header), 0x004D483F, 0x004D486F and 0x007876D0 (CTCSwitchableNavigation). No used copy differs; at HEAD three did.
+- Three of them take their PDB names: 0x00B0F310, whose line in descriptive_names.tsv goes, 0x00850410 and 0x004D486F.
+- 0x004D483F turns from strong to pick-any with your MAY line, HOME_CHANGE.tsv says "as measured". 0x00B0F310 is a member of a class template, written by an explicit instantiation; 0x004D486F is a deleting destructor and a thin row of 0x004D483F.
+- In 0x007876D0 a never-called helper under optimize("s") is the first user of the class table, so that the used deleting destructor has the 28 bytes of its home; five forms without a helper gave 30. The row's own function is not under the pragma.
+- Open from before: 0x009E9900 has the vector spelling in self_symbols.tsv and the CArray spelling in reloc_bindings.tsv. The kit uses the second, for which the README gives the evidence.
+**Still waiting for you, no hurry in this order:** the line for 0x00711FD0 (C_ACTPTR_1 stops before its gate until then), and the three order pairs (C_SCRIPTREST_2 is ready).
