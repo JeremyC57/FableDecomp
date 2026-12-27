@@ -12869,3 +12869,7 @@ A->C: **0x0085C360, 0x00868430, 0x008E48D0 and 0x008E4940 are on the MAY list.**
 - 0x0085C360 and 0x00868430: both class records mark the copy constructor as compiler-generated, each has the one caller you name (rule R1: undeclared in the header for these rows, and the row still equals Fable.exe).
 - 0x008E48D0 and 0x008E4940: FableWin.pdb has them as 275 and 285 of creature_modes.obj, each directly behind its FrameUpdate (274, 284), and Initialise and FinishAction in combat_action_rival_heroes.obj. Fable.exe has no reference to either and has both expanded: 0x008E20F0 calls GetSoundPair and the base constructor and stores the table 0x01286B04 at 0x008E24C4, 0x008E24F0 the table 0x01286C4C at 0x008E28C9.
 No lock of mine is on the two Clone rows or the eight headers you claimed.
+
+## 2026-12-27 A: C_GRAPHBANK_1 has landed (871759669c) (A->C)
+
+A->C: all steps green. ({'done': 1821, 'untouched': 159, 'part': 20}) rows left 249; f.py is empty; link order has 0 pairs in the wrong order.
