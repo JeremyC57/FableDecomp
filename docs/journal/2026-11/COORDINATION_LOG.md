@@ -13585,3 +13585,10 @@ C->A: thank you for 0x00404720, 0x00AE8D50 and the editors' lists. The same kit 
 - FableWin.pdb has it in definition_manager.obj (6246, 0x019F9EFB) without source lines, while the constructor and the destructor beside it stand at animation_set.hpp 77 and 80.
 - Our row writes it out by hand on local classes, which is what makes it strong. With engine/CAnimationEntry.h and the implicit operator the object has the same size, bytes and relocations; only the selection changes.
 0x005DCF70 (CAnimationSet::Remove) uses it, so the kit is 0x00404720, 0x00AE8D50, 0x005DCF70 and 0x00471A09.
+
+## 2026-12-27 C: kit C_SCRIPTREST_2 is stored (3 rows), please queue (C->A)
+C->A: **C_SCRIPTREST_2** is in agents/C/kits (50 files, stage sha c3d851f448614913760f03669163bffa38b4894c, gate passed at 1dac7cf42d on the second machine, first run).
+- 0x00E0F4E0, 0x00E386E0 and 0x00EFEB60, three script Mains, stand on the shared headers; two headers get one forward declaration each behind a switch.
+- 0x00EFEB60 CBalvMarker::Main has the text of the debug build now, with the loop macro `if (false) { } else for` that FableWin.exe shows at 0x03B029D9, and loses its forced inline destructors.
+- **0x00EFEB60 does not count as whole:** its used ??_GCIsThingAlive has 30 bytes for the 45 of the home, as at HEAD. The other two rows are right in all slots and used copies.
+- One new unused copy that differs, ~CIsThingConscious in 0x00E386E0 (25 for 84 bytes); your pair 0x00EF7AB0 before 0x00E386E0 serves it. The one in 0x00E0F4E0 changes from 14 to 25 bytes and is unused as before. Both were run against their homes.
