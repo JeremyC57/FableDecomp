@@ -1,11 +1,12 @@
 # C_CTCPLAIN_1: plain thing components with their whole class tables (chests, wounds, spells, timers and others)
 
-Account C kit (second builder machine): the first kit from the list of open class tables between 0x00727000 and 0x00B10000. 54 rows, 15 changed headers of `engine/`, three new ones. Built with `respell_batch.py prep / build` at 7b035f0cb7, gated at GATEDSHA.
+Account C kit (second builder machine): the first kit from the list of open class tables between 0x00727000 and 0x00B10000. 54 rows, 15 changed headers of `engine/`, three new ones. Built with `respell_batch.py prep / build` at 7b035f0cb7, gated at 8cd7885f04.
 
 **On top: what needs reading**
 
 - **0x004E3C6E is `CTCContainer::~CTCContainer`, and its home goes from strong to pick-any (`HOME_CHANGE.tsv`).** Its row had an invented class and name. Ego_r.pdb and FableWin.pdb mark this destructor as the compiler's; FableWin.pdb and Ego_d.pdb have the name. Fable.exe calls it at 0x004E48DD and 0x0074FE33, jumps to it at 0x004E3CD2, and expands it in 0x0074FDE0 and 0x00750850. It is a thin row of 0x004E48A7 now, the constructor of `CTCSearchableContainer`, a file compiled for size that writes these 19 bytes by itself.
 - **Two files have a scaffolding function for it, 0x0074E6B0 and 0x00750850.** VC7.1 writes the compiler's destructor where it is used first, in the mode that holds there. Compiled for speed the copy has 57 bytes. A small function in an unnamed namespace, marked in the source, uses it first in a region compiled for size, so the copy is that of the home. For whoever tries this cure next: that function alone did not help, because the constructor of `CTCContainer` stood in the class, and a constructor uses the destructor of its class too, so the first use was in the header. Now the class only declares the constructor, and the file of 0x0074E6B0 writes it `inline` behind the function; Fable.exe has no copy of it.
+- **0x00750850 has a second scaffolding, marked in the source.** The destructor and the constructor of `CIntelligentPointer<CThing>` stand in the row once more, with the bodies of `engine/CIntelligentPointer.h`. The file ends with a region compiled for size for its template copies; without these two lines that region would also reach the copy of the pointer's deleting destructor 0x004A9710.
 - **Three new headers: `CTCForcePushPower.h`, `CTCLifeTimer.h` and `CTCSearchableContainer.h`.** Members and functions of the class records of both PDBs, slots read from Fable.exe. The sizes are those that Fable.exe allocates: 0x28 at 0x004D4D1C, 0x14 at 0x004D652D and 0x20 at 0x004E746E. The member of `CTCSearchableContainer` stands 4 bytes lower than in Ego_r.pdb, because Fable.exe's vector is that much smaller. Two virtual functions of the PDBs, for the editor, are not in Fable.exe's table; the header names them.
 - **Nine more homes go from strong to pick-any without a line in `HOME_CHANGE.tsv`:** the compiler makes them now, and a function written by hand stood there before.
   - 0x004E48DA, deleting destructor of `CTCSearchableContainer`: pick-any.
@@ -84,8 +85,9 @@ Account C kit (second builder machine): the first kit from the list of open clas
 
 - What the build wrote into the sources: one `// Flags:` line in each of the nine rows that are compiled with `/Gr` (0x004E48A7, 0x004E48DA, 0x004E3C6E, 0x0074E6B0, 0x0074FE30, 0x0074FDE0, 0x00750850, 0x007508D0, 0x00750980). Nothing else differs from the drafts; no `// Leaf:` line was touched.
 
-## 3. Not checked
+## 3. Not checked, and open
 
+- Open: in 0x0074E240, 0x00750010 and 0x00812370 the title comment calls the second argument of `OnSerialise` "loading", the code calls it `full`. The next kit that edits them corrects the comment.
 - The order of functions in a linked image.
 - 0x007876D0 (`CTCSwitchableNavigation`'s destructor) is left out: the row and the names of its table come out right, but its copy of the deleting destructor 0x004D486F has 30 bytes, the home 28. Only a constructor compiled for size in the same file cures it, and that is the home 0x004D483F of another file.
 

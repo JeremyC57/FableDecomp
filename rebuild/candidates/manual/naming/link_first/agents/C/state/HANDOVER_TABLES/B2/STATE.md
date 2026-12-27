@@ -74,7 +74,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | 15 rows now (with 00aacb10 00aacb50 00aacda0 00aacef0, found by 6b); to be built again |
-| C_CTCPLAIN_1 | D2 | built, 54 rows, 18 headers, sha b7692643b0, base 7b035f0cb7, in `in/`; with C for reading, then full gate |
+| C_CTCPLAIN_1 | D2 | KIT_C_CTCPLAIN_1_GATES_PASS at 8cd7885f04, sha b7692643b0, in `kits/C_CTCPLAIN_1`; C stores it, A lands it |
 | C_COMBATACT_1 | D2 | accepted by C: 26 rows, 8 headers, draft in `drafts_wait/`; A's four MAY lines are in (d4d682104b); built after C_CTCPLAIN_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
