@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z	008fb170	00850410	respell_batch C_ENGCLASS_1: every binder of this spelling is respelt (00850410)
+rewitness	??_7CParticleUpdateParamDesc@@6B@	0125fee4	00b0f670	respell_batch C_ENGCLASS_1: the witness is respelt; 1 binders remain
+delete	??_7CPhysicsForceModelBase@@6B@	0127592c	00850410	respell_batch C_ENGCLASS_1: every binder of this spelling is respelt (00850410)
+delete	?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z	009e9900	009e99c0	respell_batch C_ENGCLASS_1: every binder of this spelling is respelt (009e99c0)
+add	??_GCTCSwitchableNavigation@@UAEPAXI@Z	004d486f	004d486f	respell_batch C_ENGCLASS_1: the PDB spelling, bound by 004d486f
+add	??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z	008fb170	00850410	respell_batch C_ENGCLASS_1: the PDB spelling, bound by 00850410
+add	??_7CPhysicsForceModelBase@NCameraModes@@6B@	0127592c	00850410	respell_batch C_ENGCLASS_1: the PDB spelling, bound by 00850410
+add	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z	00b0f310	00b0f310	respell_batch C_ENGCLASS_1: the PDB spelling, bound by 00b0f310

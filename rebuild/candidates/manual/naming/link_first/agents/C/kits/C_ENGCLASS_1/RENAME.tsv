@@ -1,0 +1,8 @@
+old	new	address	note
+?CTCSwitchableNavigation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCSwitchableNavigation@@UAEPAXI@Z	004d486f	the self (respell_batch)
+??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z	??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z	00850410	the self (respell_batch)
+??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z	??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z	00850410	the call / reference to 0x008FB170 (respell_batch)
+??_7CPhysicsForceModelBase@@6B@	??_7CPhysicsForceModelBase@NCameraModes@@6B@	00850410	the call / reference to 0x0127592C (respell_batch)
+?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z	??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	009e99c0	the call / reference to 0x009E9900 (respell_batch)
+??0CParticleUpdateParamDesc@@QAE@PAX0@Z	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z	00b0f310	the self (respell_batch)
+??_7CParticleUpdateParamDesc@@6B@	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@	00b0f310	the call / reference to 0x0125FEE4 (respell_batch)

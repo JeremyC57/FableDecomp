@@ -1,0 +1,245 @@
+# C_ENGCLASS_1: every changed line against 10fda43a34: 7 source files, 293 lines. X is the class the row declares.
+# lines	files	pattern
+19	4	- (empty line)
+15	6	- };
+6	4	- }
+5	3	- virtual void v00();
+5	4	- {
+4	4	+ (empty line)
+4	3	- public:
+2	2	+ #define FABLE_RETAIL_VT_CTCSWITCHABLENAVIGATION
+2	2	+ #include "engine/CTCSwitchableNavigation.h"
+2	2	+ #include "engine/ETCInterfaceType.h"
+2	2	+ }
+1	1	+ #define FABLE_RETAIL_CAFILE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+1	1	+ #define FABLE_RETAIL_CARRAY
+1	1	+ #define FABLE_RETAIL_CMEMORYFILE
+1	1	+ #define FABLE_RETAIL_CNAVIGATORMANAGER
+1	1	+ #define FABLE_RETAIL_CNAVIGATORMANAGER_SWITCHABLENODES
+1	1	+ #define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30
+1	1	+ #define FABLE_RETAIL_CTCBASE
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_CWORLD_NAVIGATORMANAGER
+1	1	+ #define FABLE_RETAIL_MEMFILE_CONSTRUCTORS_PASS33
+1	1	+ #define FABLE_RETAIL_MEMFILE_COPY_PASS33
+1	1	+ #define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30
+1	1	+ #define FABLE_RETAIL_STLP_BACK_INSERTER
+1	1	+ #define FABLE_RETAIL_STLP_COPY_GENERIC_INLINE
+1	1	+ #define FABLE_RETAIL_STLP_COPY_NOINLINE
+1	1	+ #define FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+1	1	+ #include "../src/compiled/00/4d/CTCSwitchableNavigation_CTCSwitchableNavigation_004d483f.cpp"
+1	1	+ #include "engine/CAIStateGroup_MinionHawkingFromStall.h"
+1	1	+ #include "engine/CMemoryFile.h"
+1	1	+ #include "engine/CNavigatorManager.h"
+1	1	+ #include "engine/CPSCBase.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "engine/NCameraModes_CPhysicsForceModelBase.h"
+1	1	+ #include "fable_compiler.h"
+1	1	+ #include "fable_string.h"
+1	1	- #include "engine/CAIStateGroupBase.h" // ...
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- #include "engine/CIntelligentPointer.h"
+1	1	- #include "engine/CThing.h"
+1	1	- class CBaseObject;
+1	1	- class CBaseObjectPointer;
+1	1	- class CGameCameraManager;
+1	1	- class CThing;
+1	1	- class CThingCreatureBase;
+1	1	- class CWideStringData;
+1	1	- class CWorld;
+1	1	- protected:
+1	1	- struct CBase;
+1	1	- struct CPhysicsState;
+1	1	- virtual CCharString GetClassTypeName() const;
+1	1	- virtual ETCInterfaceType GetInterfaceType() const;
+1	1	- virtual void InitialActivate();
+1	1	- virtual void OnCreate();
+1	1	- virtual void OnSetInLimbo(bool);
+1	1	- virtual void Slot00();
+1	1	- virtual ~X();
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 178
+004d483f	- // Layout: Ego_r.pdb CTCSwitchableNavigation::MapIndex (long) at retail +0x0c; CTCBase modelled locally as the landed G056 rows do (engine/CTCBase.h
+004d483f	- //   has no constructor), Review at landing.
+004d483f	+ // Layout: Ego_r.pdb CTCSwitchableNavigation::MapIndex (long) at retail +0x0c.
+004d483f	+ // Model: engine/CTCSwitchableNavigation.h, FABLE_RETAIL_VT_CTCSWITCHABLENAVIGATION: the constructor is written in the class. In FableWin.pdb tc_register.obj has it
+004d483f	+ //   (function 1346) between Alloc, StatGetClassTypeName and GetInterfaceType, GetClassTypeName, the deleting destructor (1347 to 1350); tc_switchable_navigation.obj
+004d483f	+ //   has the destructor and no constructor. Fable.exe has the same order: 0x004D483F, 0x004D485B, 0x004D485F, 0x004D486F, and 0x007876D0 far away.
+004d483f	- class CCharString; enum ETCInterfaceType;
+004d483f	- class CTCSwitchableNavigation : public CTCBase {
+004d483f	- // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d483f	+ namespace {
+004d483f	+ // Fidelity: scaffolding, not retail (never called): makes the unit write the constructor, the class table and its deleting destructor, compiled for size.
+004d483f	+ CTCSwitchableNavigation* MakeNavigation(CThing& thing) { return new CTCSwitchableNavigation(thing); }
+004d483f	-     CTCSwitchableNavigation(CThing& thing);
+004d483f	-     long MapIndex;                    // +0x0c
+004d483f	- CTCSwitchableNavigation::CTCSwitchableNavigation(CThing& thing)
+004d483f	-     : CTCBase(thing), MapIndex(0)
+004d486f	- #pragma optimize("s", on)
+004d486f	- // Naming (NF423 gen, 2026-11-25): the callee 0x007876D0 now binds its PDB spelling ??1CTCSwitchableNavigation@@UAE@XZ (the T1 tracker target; the self row's
+004d486f	- //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCSwitchableNavigation_Destruct@@YIXPAX@Z.
+004d486f	- class CTCSwitchableNavigation { public: virtual ~CTCSwitchableNavigation(); };
+004d486f	- void* __fastcall CTCSwitchableNavigation_ScalarDeletingDestructor(void* navigation, int, unsigned int flags)
+004d486f	-     reinterpret_cast<CTCSwitchableNavigation*>(navigation)->CTCSwitchableNavigation::~CTCSwitchableNavigation();
+004d486f	-     if (flags & 1)
+004d486f	-         operator delete(navigation);
+004d486f	-     return navigation;
+004d486f	+ // CTCSwitchableNavigation::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+004d486f	+ // Leaf: ??_GCTCSwitchableNavigation@@UAEPAXI@Z
+004d486f	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D486F, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0123C02C. Name: FableWin.pdb.
+004d486f	+ // Callees: CTCSwitchableNavigation::~CTCSwitchableNavigation 0x007876D0, operator delete 0x00BFE9BC.
+004d486f	+ // Shape: the compiler writes the deleting destructor beside the class table, in the file with the constructor: the landed row 0x004D483F, included below with no code
+004d486f	+ //   of its own (Option S: one retail compiland). Was the free function CTCSwitchableNavigation_ScalarDeletingDestructor.
+007876d0	- // Leaf: ??1CTCSwitchableNavigation
+007876d0	+ // Leaf: ??1CTCSwitchableNavigation@@UAE@XZ
+007876d0	+ // Model: engine/CTCSwitchableNavigation.h, FABLE_RETAIL_VT_CTCSWITCHABLENAVIGATION. VC7.1 gives the copy of the deleting destructor the mode of the first function of
+007876d0	+ //   the file that uses the class table; its home 0x004D486F is compiled for size (28 bytes). Without the helper below the copy has 30.
+007876d0	+ #pragma optimize("s", on)
+007876d0	- class CNavigatorManager { public:
+007876d0	-     void SetSwitchableNodesAsBlocked(long mapIndex, unsigned __int64 id, bool blocked);   // 0x00A15470
+007876d0	-     bool IsNavigationMapActivated(long) const;   // 0x00A14EB0
+007876d0	- class CWorld { public:
+007876d0	-     unsigned char      _pad_0x00[0x48];
+007876d0	-     CNavigatorManager* PNavigatorManager;    // +0x48
+007876d0	- class CTCBase { public:
+007876d0	-     CThing* ParentThing;                     // +0x04
+007876d0	-     bool    ToBeRemoved;                     // +0x08
+007876d0	-     bool    IsInGlobalUpdateTCs;             // +0x09
+007876d0	-     CWorld& GetWorld() const;   // 0x00686A70
+007876d0	- class CTCSwitchableNavigation : public CTCBase { public:   // vtable 0x0123C02C
+007876d0	-     long MapIndex;                           // +0x0c
+007876d0	-     ~CTCSwitchableNavigation();
+007876d0	+ namespace {
+007876d0	+ // Fidelity: scaffolding, not retail (never called): the first user of the class table, compiled for size, so that the copy of the deleting destructor equals its home.
+007876d0	+ CTCSwitchableNavigation* MakeNavigation(CThing& thing) { return new CTCSwitchableNavigation(thing); }
+007876d0	+ #pragma optimize("", on)
+007876d0	-     CNavigatorManager* navigator = GetWorld().PNavigatorManager;
+007876d0	+     CNavigatorManager* navigator = &GetWorld().GetNavigatorManager();
+00850410	- // CPhysicsForceModelBase::CPhysicsForceModelBase(CBase*, CGameCameraManager*, CPhysicsState*) -- initialize linked state and three 0x24-byte force submodels; retail @ 0x00850410, 199 bytes.
+00850410	- // Leaf: ??0CPhysicsForceModelBase@
+00850410	- // The landed GetVelocity model confirms the vptr +0 and LinkedState +4 base layout. Each submodel constructor call is the external helper at 0x008FB170, with six scalar parameters stored at subobject offsets +0xc..+0x20. The trailing state, float, flags, owner and camera-manager fields follow the retail stores at +0x74..+0xa8.
+00850410	- struct CPhysicsForceSubmodel {
+00850410	-     unsigned char _storage[0x24];
+00850410	-     CPhysicsForceSubmodel(long kind, float a, float b, long c, long d, long e); // 0x008FB170
+00850410	- struct CPhysicsForceModelBase {
+00850410	-     CPhysicsState* LinkedState;
+00850410	-     CPhysicsForceSubmodel first;
+00850410	-     CPhysicsForceSubmodel second;
+00850410	-     CPhysicsForceSubmodel third;
+00850410	-     long value74, value78, value7c, value80, value84, value88, value8c, value90, value94;
+00850410	-     float scale98;
+00850410	-     unsigned long flags9c;
+00850410	-     unsigned char enabledA0;
+00850410	-     unsigned char padA1[3];
+00850410	-     CBase* owner;
+00850410	-     CGameCameraManager* cameraManager;
+00850410	-     CPhysicsForceModelBase(CBase* owner, CGameCameraManager* camera, CPhysicsState* state);
+00850410	- CPhysicsForceModelBase::CPhysicsForceModelBase(CBase* owner, CGameCameraManager* camera, CPhysicsState* state)
+00850410	+ // NCameraModes::CPhysicsForceModelBase::CPhysicsForceModelBase(CBase& owner, const CGameCameraManager& camera, CPhysicsState& state) -- the linked state and the three collision point objects
+00850410	+ // Leaf: ??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+00850410	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00850410, 199 bytes, `ret 0Ch`. Name: Ego_r.pdb and FableWin.pdb.
+00850410	+ // Callees: CPhysicsCollisionPointsObject::CPhysicsCollisionPointsObject(long, float, float, long, long, long) 0x008FB170, three times (Things +0x08, Themes +0x2c,
+00850410	+ //   Ground +0x50). Class table 0x0127592C, 8 slots: FrameUpdate, Reset and six pure ones.
+00850410	+ // Model: engine/NCameraModes_CPhysicsForceModelBase.h.
+00850410	+ NCameraModes::CPhysicsForceModelBase::CPhysicsForceModelBase(CBase& owner, const CGameCameraManager& camera, CPhysicsState& state)
+00850410	-       first(10, 0.0f, 0.05f, 255, 0, 0),
+00850410	-       second(20, 0.25f, 0.26f, 255, 180, 60),
+00850410	-       third(10, 0.25f, 0.05f, 0, 0, 255),
+00850410	-       value74(0), value78(0), value7c(0), value80(0), value84(0), value88(0), value8c(0), value90(0), value94(0),
+00850410	-       scale98(1.0f), flags9c(0xffffffff), enabledA0(0), owner(owner), cameraManager(camera)
+00850410	+       Things(10, 0.0f, 0.05f, 255, 0, 0),
+00850410	+       Themes(20, 0.25f, 0.26f, 255, 180, 60),
+00850410	+       Ground(10, 0.25f, 0.05f, 0, 0, 255),
+00850410	+       LastAcceleration(0.0f, 0.0f, 0.0f), ScanCenter(0.0f, 0.0f, 0.0f), AverageCamPos(0.0f, 0.0f, 0.0f),
+00850410	+       ScanRadSquared(1.0f), TriggerFrame(-1), AllowedToCullPhysics(false), Owner(owner), CameraManager(camera)
+00850410	- void CPhysicsForceModelBase::Slot00() {}
+00900241	+ // Model: engine/CAIStateGroup_MinionHawkingFromStall.h.
+00900241	- template <class T> class CAIStateGroup_WorkBase : public T { };     // RTTI CAIStateGroup_WorkBase<CAIStateGroupBase> (no ctor of its own)
+00900241	- class CAIStateGroup_MinionHawkingFromStall : public CAIStateGroup_WorkBase<CAIStateGroupBase> {   // own vtable 0x0128BF48
+00900241	-     long                NextHawkFrame;                      // +0x14
+00900241	-     CIntelligentPointer<CThingCreatureBase> Customer;                           // +0x18
+00900241	-     CAIStateGroup_MinionHawkingFromStall();
+00900241	-     , Customer()
+009e99c0	+ // Leaf: ??0CMemoryFile@@QAE@ABV0@@Z
+009e99c0	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+009e99c0	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+009e99c0	- struct CBaseClassNonCopyable {
+009e99c0	-     protected: CBaseClassNonCopyable(); public:                        // 0x0099A2F0
+009e99c0	- class CWideString { public:
+009e99c0	-     CWideStringData* PStringData;
+009e99c0	-     CWideString();                                  // 0x0099AED0
+009e99c0	-     const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+009e99c0	- struct CArrayUChar {                                // CArray<unsigned char> (STLport vector)
+009e99c0	-     unsigned char* m_start;
+009e99c0	-     unsigned char* m_finish;
+009e99c0	-     struct CAllocProxy {                             // STLport _STLP_alloc_proxy<unsigned char*, ...>: end of storage
+009e99c0	-         unsigned char* m_data;
+009e99c0	-         CAllocProxy(unsigned char* data) : m_data(data) { }
+009e99c0	-     } m_endOfStorage;
+009e99c0	-     CArrayUChar() : m_start(0), m_finish(0), m_endOfStorage(0) { }
+009e99c0	-     const unsigned char* begin() const { return m_start; }
+009e99c0	-     const unsigned char* end() const { return m_finish; }
+009e99c0	- struct random_access_iterator_tag { random_access_iterator_tag() { } };   // user empty ctor: no zero byte store for the temporary
+009e99c0	- struct back_insert_iterator {
+009e99c0	-     CArrayUChar* container;
+009e99c0	-     explicit back_insert_iterator(CArrayUChar& c) : container(&c) { }
+009e99c0	- inline back_insert_iterator back_inserter(CArrayUChar& c) { return back_insert_iterator(c); }
+009e99c0	- back_insert_iterator __fastcall __copy(const unsigned char* first, const unsigned char* last, back_insert_iterator result,
+009e99c0	-                                        const random_access_iterator_tag&, long*);   // 0x009E9900
+009e99c0	- void GrowByteVector_s7(CArrayUChar* buffer, unsigned char value);   // stand-in: push_back's reallocating path
+009e99c0	- #pragma auto_inline(off)
+009e99c0	- // Same-TU body of the STLport random-access __copy instantiation 0x009E9900 into a back_insert_iterator: push_back of
+009e99c0	- // every byte (in place while there is room, else the reallocating path); the empty tag is never touched.
+009e99c0	- __declspec(noinline) back_insert_iterator __fastcall __copy(const unsigned char* first, const unsigned char* last, back_insert_iterator result, const random_access_iterator_tag& p3, long* p4)
+009e99c0	-     CArrayUChar* buffer = result.container;
+009e99c0	-     for (; first != last; ++first) {
+009e99c0	-         if (buffer->m_finish != buffer->m_endOfStorage.m_data) {
+009e99c0	-             *buffer->m_finish = *first;
+009e99c0	-             ++buffer->m_finish;
+009e99c0	-         } else
+009e99c0	-             GrowByteVector_s7(buffer, *first);
+009e99c0	-     return result;
+009e99c0	- #pragma auto_inline(on)
+009e99c0	- inline back_insert_iterator copy(const unsigned char* first, const unsigned char* last, back_insert_iterator result)
+009e99c0	-     return __copy(first, last, result, random_access_iterator_tag(), (long*)0);
+009e99c0	- class CMemoryFile : public CBaseClassNonCopyable { public:        // vtable 0x0122E0FC
+009e99c0	-     long          AccessType;                       // +0x04
+009e99c0	-     long          Position;                         // +0x08
+009e99c0	-     long          Length;                           // +0x0c
+009e99c0	-     CArrayUChar   DataBuffer;                       // +0x10
+009e99c0	-     bool          Opened;                           // +0x1c
+009e99c0	-     CWideString   Pathname;                         // +0x20
+009e99c0	-     CMemoryFile(const CMemoryFile& other);
+009e99c0	+ // Model: engine/CMemoryFile.h on engine/CAFile.h; std::copy, back_inserter and the vector from stlport/fable_containers.h.
+009e99c0	-     copy(other.DataBuffer.begin(), other.DataBuffer.end(), back_inserter(DataBuffer));
+009e99c0	+     std::copy(other.DataBuffer.begin(), other.DataBuffer.end(), std::back_inserter(DataBuffer));
+00b0f310	- // CParticleUpdateParamDesc::CParticleUpdateParamDesc(void* name, void* param) -- CBase, the name at +4, own vtable, the parameter at +8
+00b0f310	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F310, length 34 bytes.
+00b0f310	- // Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125FEE4 = CParticleUpdateParamDesc (rtti-vtables.tsv); the
+00b0f310	- // chunk label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical shell.
+00b0f310	- // Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), the
+00b0f310	- // second at +8 after it; `ret 8`.
+00b0f310	+ // NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::CParticleUpdateParamDesc(CParticleUpdateParamCallback<unsigned long, unsigned long>* callback, unsigned long index) -- a parameter description with its callback and index
+00b0f310	+ // Leaf: ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z
+00b0f310	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F310, length 34 bytes, `ret 8`.
+00b0f310	+ // Callees: CBaseClass::CBaseClass() 0x0099A2D0. Class table 0x0125FEE4 (RTTI .?AV?$CParticleUpdateParamDesc@KK@NParticleEngine@@; one slot, the deleting destructor 0x006E1AD0).
+00b0f310	+ // Model: engine/CPSCBase.h, FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30 (the constructor in the class). Name: FableWin.pdb and Ego_d.pdb.
+00b0f310	+ // The explicit instantiation of the one member makes the unit write it (pick-any).
+00b0f310	+ template NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::CParticleUpdateParamDesc(NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>* callback, unsigned long index);
+00b0f310	- struct __declspec(novtable) CParticleUpdateParamDescBase : CBaseClass {
+00b0f310	-     void* m_pName;                            // +0x04
+00b0f310	-     CParticleUpdateParamDescBase(void* name) : CBaseClass(), m_pName(name) { }
+00b0f310	- struct CParticleUpdateParamDesc : CParticleUpdateParamDescBase {   // vtable 0x0125FEE4
+00b0f310	-     void* m_pParam;                           // +0x08
+00b0f310	-     CParticleUpdateParamDesc(void* name, void* param);
+00b0f310	- CParticleUpdateParamDesc::CParticleUpdateParamDesc(void* name, void* param)
+00b0f310	-     : CParticleUpdateParamDescBase(name), m_pParam(param)
+CNavigatorManager.h	(header) see README
+CTCSwitchableNavigation.h	(header) see README
+CAIStateGroup_MinionHawkingFromStall.h	(header) see README
