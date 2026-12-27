@@ -1,0 +1,5 @@
+00713140.obj ??_7CActionBase@CTCScriptedControl@@6B@ retail 01265504 slots 6 OK notes 0
+  0 OK 007185b0 ??_ECActionBase@CTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (30)
+00713140.obj ??_7CActionDoCreatureAction@NTCScriptedControl@@6B@ retail 01265838 slots 6 OK notes 0
+  0 OK 007190f0 ??_ECActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

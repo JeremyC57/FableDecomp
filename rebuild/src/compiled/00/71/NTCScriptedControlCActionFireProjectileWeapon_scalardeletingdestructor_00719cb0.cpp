@@ -1,23 +1,6 @@
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Leaf: ?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-// B_SH_SORT_SKELMORPH (2026-12-22): the member is std::_List_base<CCountedPointer<CCreatureActionBase> >, so the call binds 0x0066A1C0 by its name. Bytes unchanged.
-#pragma optimize("t", on)
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-class CCreatureActionBase;
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
-#include "stlport/fable_containers.h"
-typedef std::_List_base<CCountedPointer<CCreatureActionBase>, std::allocator<CCountedPointer<CCreatureActionBase> > > CActionListBase;   // ~_List_base 0x0066A1C0
-extern void __fastcall CActionFireProjectileWeapon_Destruct(void* action);
-void* __fastcall CActionFireProjectileWeapon_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
-{
-    ((CActionListBase*)(static_cast<unsigned char*>(action) + 24))->~CActionListBase();
-    ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
-    CActionFireProjectileWeapon_Destruct(action);
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// NTCScriptedControl::CActionFireProjectileWeapon's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+// Leaf: ??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00719CB0, 48 bytes.
+// Name: Ego_r.pdb and Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x00716790, whose file writes the class table; the compiler makes this function with it.
+#include "../src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp"

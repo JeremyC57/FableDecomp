@@ -26,7 +26,7 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
@@ -37,6 +37,7 @@
 #define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
 #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE
 #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
@@ -97,9 +98,9 @@ CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(C
 CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(CGameScriptInterface& scriptInterface, CThing& thing, long scriptID, EScriptAIPriority priority)
     : ScriptInterface(&scriptInterface), PThing(&thing), ScriptID(scriptID), NullResource(false), ActionPriority(0)
 {
-    CTCScriptedControl* ptc_script_control; PThing->GetTC(&ptc_script_control); ptc_script_control->SetLocked(*this, priority);
+    CTCScriptedControl* ptc_script_control; PThing->GetTC(TCI_SCRIPTED_CONTROL, &ptc_script_control); ptc_script_control->SetLocked(*this, priority);
     CTCCreatureModeManager* modes;
-    if (PThing->GetTC(&modes)) {
+    if (PThing->GetTC(TCI_ENTITY_MODE_MANAGER, &modes)) {
         if (modes->GetCurrentMode().GetType() == 7)
             modes->RemoveMode(7);
     }
@@ -109,7 +110,7 @@ CScriptGameResourceObjectScriptedThing::~CScriptGameResourceObjectScriptedThing(
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         if (control->IsLocked()) {
             control->AddAction(new NTCScriptedControl::CActionStopScripting());
             control->ClearLocked();
@@ -124,7 +125,7 @@ void CScriptGameResourceObjectScriptedThing::SummonerLightningOrbAttackTarget(co
         if (target.IsAlive()) {
             CThing* targetThing = target.GetPThing();
             CTCScriptedControl* control;
-            PThing->GetTC(&control);
+            PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
             control->AddAction(new NTCScriptedControl::CActionSummonerLightningAttackTarget(*targetThing));
         }
     }
@@ -137,7 +138,7 @@ void CScriptGameResourceObjectScriptedThing::FireProjectileWeaponAtTarget(const 
             CThing* targetThing = target.GetPThing();
             if (targetThing->GetTypeFlags() & 4) {
                 CTCScriptedControl* control;
-                PThing->GetTC(&control);
+                PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
                 control->AddAction(new NTCScriptedControl::CActionFireProjectileWeapon(*targetThing));
             }
         }
@@ -149,7 +150,7 @@ bool CScriptGameResourceObjectScriptedThing::IsFollowActionRunning(const CScript
     if (IS_THING_ALIVE(PThing)) {
         if (target.IsAlive()) {
             CTCScriptedControl* control;
-            PThing->GetTC(&control);
+            PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
             bool running;
             {
                 CCharString name("CActionFollowCreature", -1);
@@ -166,7 +167,7 @@ void CScriptGameResourceObjectScriptedThing::ClearCommands()
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         control->CleanupAllActions();
     }
 }
@@ -175,7 +176,7 @@ void CScriptGameResourceObjectScriptedThing::WaitWhilePerformingTasks()
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         while (IS_THING_ALIVE(PThing) && !control->IsActionListEmpty()) {
             if (CASuspendableProcess::GetPActiveProcess()) {
                 if (CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
@@ -190,7 +191,7 @@ void CScriptGameResourceObjectScriptedThing::PerformExpression(const CScriptThin
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         CThing* targetThing = target.GetPThing();
         control->AddAction(new NTCScriptedControl::CActionPerformExpression(targetThing, expression, -1, -1));
     }
@@ -201,7 +202,7 @@ void CScriptGameResourceObjectScriptedThing::PlayAnimation(const CCharString& an
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         if (clearActions) {
             control->CleanupAllActions();
             if (PThing.Get()->GetTypeFlags() & 8)
@@ -217,7 +218,7 @@ void CScriptGameResourceObjectScriptedThing::PlayCombatAnimation(const CCharStri
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         if (clearActions) {
             control->CleanupAllActions();
             if (PThing.Get()->GetTypeFlags() & 8)
@@ -232,7 +233,7 @@ void CScriptGameResourceObjectScriptedThing::PlayLoopingAnimation(const CCharStr
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         if (clearActions) {
             control->CleanupAllActions();
             if (PThing.Get()->GetTypeFlags() & 8)
@@ -249,7 +250,7 @@ void CScriptGameResourceObjectScriptedThing::DropGenericBox()
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         control->AddAction(new NTCScriptedControl::CActionDropGenericBox());
     }
 }
@@ -268,7 +269,7 @@ void CScriptGameResourceObjectScriptedThing::Wait(float seconds)
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         if (seconds == 0.0f)
             control->AddAction(new NTCScriptedControl::CActionWait(0));
         else
@@ -295,7 +296,7 @@ void CScriptGameResourceObjectScriptedThing::WaitForEntityToFinishPerformingTask
 {
     if (PThing.Get() && !PThing->IsDead() && entity.GetScriptThing().IsAlive()) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         control->AddAction(new NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks(*entity.GetScriptThing().GetPThing()));
     }
 }
@@ -304,7 +305,7 @@ void CScriptGameResourceObjectScriptedThing::UnsheatheWeapons()
 {
     if (IS_THING_ALIVE(PThing)) {
         CTCScriptedControl* control;
-        PThing->GetTC(&control);
+        PThing->GetTC(TCI_SCRIPTED_CONTROL, &control);
         CThingCreatureBase* creature = (CThingCreatureBase*)PThing.Get();
         control->AddAction(new NTCScriptedControl::CActionDoCreatureAction(CCreatureAction_UnsheatheWeapons(*creature)));
     }
@@ -317,7 +318,7 @@ void CScriptGameResourceObjectScriptedThing::Speak(const CScriptThing& listener,
             CThing* me = PThing.Get();
             CThing* listenerThing = listener.GetPThing();
             CTCScriptedControl* control;
-            me->GetTC(&control);
+            me->GetTC(TCI_SCRIPTED_CONTROL, &control);
             control->AddAction(new NTCScriptedControl::CActionTalkToThing(*listenerThing, textGroup, 0, method, b1, b2, b3));
         }
     }
@@ -330,7 +331,7 @@ void CScriptGameResourceObjectScriptedThing::Speak(const CScriptThing& listener,
             CThing* me = PThing.Get();
             CThing* listenerThing = listener.GetPThing();
             CTCScriptedControl* control;
-            me->GetTC(&control);
+            me->GetTC(TCI_SCRIPTED_CONTROL, &control);
             control->AddAction(new NTCScriptedControl::CActionTalkToThing(*listenerThing, textID, 0, method, b1, b2, b3));
         }
     }
@@ -343,7 +344,7 @@ void CScriptGameResourceObjectScriptedThing::AskHeroQuestion(const CScriptThing&
             CThing* me = PThing.Get();
             CThing* listenerThing = hero.GetPThing();
             CTCScriptedControl* control;
-            me->GetTC(&control);
+            me->GetTC(TCI_SCRIPTED_CONTROL, &control);
             control->AddAction(new NTCScriptedControl::CActionTalkToThing(*listenerThing, textGroup, 0, answer1, answer2, answer3, b1, b2));
         }
     }

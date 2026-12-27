@@ -1,0 +1,7 @@
+00712df0.obj ??_7?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@6B@ retail 01265804 slots 1 OK notes 0
+  0 OK 007189e0 ??_E?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00712df0.obj ??_7CActionBase@CTCScriptedControl@@6B@ retail 01265504 slots 6 OK notes 0
+  0 OK 007185b0 ??_ECActionBase@CTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (30)
+00712df0.obj ??_7CActionTalkedTo@NTCScriptedControl@@6B@ retail 0126580c slots 6 OK notes 0
+  0 OK 007190c0 ??_ECActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

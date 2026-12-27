@@ -1,14 +1,6 @@
-struct CActionWait {
-    void* vftable;
-};
-
-void __fastcall CActionWait_dtor(CActionWait* action);
-void operator delete(void*);
-
-void* __fastcall CActionWait_scalar_deleting_destructor(CActionWait* action, int edx_unused, unsigned int flags)
-{
-    CActionWait_dtor(action);
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// NTCScriptedControl::CActionWait's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+// Leaf: ??_GCActionWait@NTCScriptedControl@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009050D0, 30 bytes.
+// Name: FableWin.pdb and Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x00903710, whose file writes the class table; the compiler makes this function with it.
+#include "../src/compiled/00/90/CScriptGameResourceObjectScriptedThing_CScriptGameResourceObjectScriptedThing_00903710.cpp"

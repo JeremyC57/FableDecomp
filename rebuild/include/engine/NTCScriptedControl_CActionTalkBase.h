@@ -25,6 +25,11 @@ private:
     static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;
 protected:
 #endif
+#ifdef FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE
+private:
+    static void FABLE_FASTCALL InitialiseDefaultCameraTags();                           // 0x007167E0
+protected:
+#endif
     CScriptThing PTargetThing;
     long UpdateCounter;
     double TimeCurrentLineStarted;
@@ -57,5 +62,5 @@ protected:
     bool SkippedCurrentLine;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionTalkBase) == 0x90);
+FABLE_STATIC_ASSERT_AT(60, sizeof(NTCScriptedControl::CActionTalkBase) == 0x90);
 #endif

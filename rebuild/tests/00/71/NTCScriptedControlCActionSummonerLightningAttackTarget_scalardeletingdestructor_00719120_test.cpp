@@ -32,11 +32,10 @@ extern "C" void* __fastcall CallSelected(NTCScriptedControl::CActionSummonerLigh
 
 typedef NTCScriptedControl::CActionSummonerLightningAttackTarget Action;
 static Action* active;static int cursor, releases;
-extern "C" void __fastcall TurnFinished(NTCScriptedControl::CActionTurnToFacePosition* self,void*) {if((char*)self!=(char*)active+28 || cursor!=0)abort();++cursor;}
-#pragma comment(linker,"/alternatename:??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ=@TurnFinished@8")
 CBaseClass::~CBaseClass(){if((char*)this!=(char*)active+12 || cursor!=1)abort();++cursor;}
-extern "C" void __fastcall BaseFinished(CTCScriptedControl::CActionBase* self,void*) {if((void*)self!=(void*)active || cursor!=2)abort();++cursor;}
-#pragma comment(linker,"/alternatename:??1CActionBase@CTCScriptedControl@@UAE@XZ=@BaseFinished@8")
+// the compiler's destructors of both actions call this one: first for the turn action at +28, at the end for the action itself
+extern "C" void __fastcall BaseFinished(CTCScriptedControl::CActionBase* self,void*) {if(cursor==0 && (char*)self==(char*)active+28){++cursor;return;}if((void*)self!=(void*)active || cursor!=2)abort();++cursor;}
+#pragma comment(linker,"/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseFinished@8")
 void __cdecl operator delete(void* p){if(p==active){if(cursor!=3)abort();++releases;}free(p);}
 int main(){for(unsigned flag=0;flag<4;++flag){cursor=0;releases=0;active=(Action*)malloc(sizeof(Action));memset(active,0,sizeof(*active));void* original=active;if(CallSelected(active,0,flag)!=original || cursor!=3 || releases!=int(flag&1))return 1;if(!(flag&1))free(active);active=0;}puts("AUTO_TINY_00719120_TEST PASS");return 0;}
 

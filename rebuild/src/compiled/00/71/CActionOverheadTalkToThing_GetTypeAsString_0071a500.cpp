@@ -1,21 +1,34 @@
-// CActionOverheadTalkToThing::GetTypeAsString() -- returns "CActionOverheadTalkToThing" as a CCharString
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071A500, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
-//
-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "CActionOverheadTalkToThing" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is a class name, so this is that class's override of the virtual that returns the type as a string
-// (the same shape as the PDB-named CConsoleVariable::GetTypeAsString @ 0x00413700); the manifest's
-// `CActionDoCreatureAction::GetActionName` is the propagated family label and is NOT trusted.
+// NTCScriptedControl::CActionOverheadTalkToThing::GetActionName() const -- "CActionOverheadTalkToThing"
+// Leaf: ?GetActionName@CActionOverheadTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0071A500, 25 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CCharString::CCharString 0x0099EBF0.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE
 #include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/NTCScriptedControl_CScriptConversation.h"
+#include "engine/NTCScriptedControl_CActionOverheadTalkToThing.h"
 
-struct CActionOverheadTalkToThing_Methods {
-    CCharString GetTypeAsString();
-};
-
-CCharString CActionOverheadTalkToThing_Methods::GetTypeAsString()
+namespace NTCScriptedControl {
+CCharString CActionOverheadTalkToThing::GetActionName() const
 {
     return CCharString("CActionOverheadTalkToThing", -1);
+}
 }

@@ -14,7 +14,9 @@ namespace NTCScriptedControl {
 class CActionDropGenericBox : public CTCScriptedControl::CActionBase {
 public:
     CActionDropGenericBox();                                             // 0x009036A0
+#ifndef FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE   // both PDBs mark the destructor as the compiler's
     virtual ~CActionDropGenericBox();
+#endif
     virtual void Update();                                               //  1 0x00715560
     virtual CCharString GetActionName() const;                           //  4 0x009036D0
 private:
@@ -22,5 +24,5 @@ private:
     bool ActionPluggedIn;                                                // +0x10
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionDropGenericBox) == 0x14);
+FABLE_STATIC_ASSERT_AT(25, sizeof(NTCScriptedControl::CActionDropGenericBox) == 0x14);
 #endif

@@ -1,0 +1,6 @@
+# leaf ??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00711fa0	c	pickany	29	29	n	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
+EQ	EQ	00711fd0	b,c	pickany	5	5	n	n	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+EQ	EQ	009034f0	b,c	strong	117	117	n	n	??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z
+EQ	EQ	007185b0	b,c	pickany	30	30	n	n	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+# leaf ??0CActionTalkedTo@@QAE@PAVCThing@@PAVCBaseObject@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CAction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAction@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@PAVCBaseObject@@@Z
+EQ	EQ	007189e0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	y	??_GCActionTalkedTo@@UAEPAXI@Z

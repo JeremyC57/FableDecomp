@@ -1,100 +1,83 @@
-#include <cstdio>
+// Behaviour test for 0x00713240: NTCScriptedControl::CActionTalkedTo::Update() -- ends the action when the talker is dead or the conversation is gone; the talker looks its thing up again first, unless it is null
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/NTCScriptedControl_CActionTalkedTo.h"
+#include "engine/CDateAndTime.h"
+#ifndef FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR
+#endif
+#include "engine/C3DVector.h"
 
-class CBaseObject { public: int x; };
-static int g_resolved = 0; static bool g_isResolved = true, g_finishedTalking = false;
-class CScriptThing { public:
-    virtual void v000() { }
-    virtual void v001() { }
-    virtual void v002() { }
-    virtual void v003() { }
-    virtual void v004() { }
-    virtual void v005() { }
-    virtual void v006() { }
-    virtual void v007() { }
-    virtual void v008() { }
-    virtual void v009() { }
-    virtual void v010() { }
-    virtual void v011() { }
-    virtual void v012() { }
-    virtual void v013() { }
-    virtual void v014() { }
-    virtual void v015() { }
-    virtual void v016() { }
-    virtual void v017() { }
-    virtual void v018() { }
-    virtual void v019() { }
-    virtual void v020() { }
-    virtual void v021() { }
-    virtual void v022() { }
-    virtual void v023() { }
-    virtual void v024() { }
-    virtual void v025() { }
-    virtual void v026() { }
-    virtual void v027() { }
-    virtual void v028() { }
-    virtual void v029() { }
-    virtual void v030() { }
-    virtual void v031() { }
-    virtual void v032() { }
-    virtual void v033() { }
-    virtual void v034() { }
-    virtual void v035() { }
-    virtual void v036() { }
-    virtual void v037() { }
-    virtual void v038() { }
-    virtual void v039() { }
-    virtual void v040() { }
-    virtual void v041() { }
-    virtual void v042() { }
-    virtual void v043() { }
-    virtual void v044() { }
-    virtual void v045() { }
-    virtual void v046() { }
-    virtual void v047() { }
-    virtual void v048() { }
-    virtual void v049() { }
-    virtual void v050() { }
-    virtual void v051() { }
-    virtual void v052() { }
-    virtual void v053() { }
-    virtual void v054() { }
-    virtual void v055() { }
-    virtual void v056() { }
-    virtual void v057() { }
-    virtual void v058() { }
-    virtual void v059() { }
-    virtual void v060() { }
-    virtual void v061() { }
-    virtual void v062() { }
-    virtual void v063() { }
-    virtual void v064() { }
-    virtual void v065() { }
-    virtual void v066() { }
-    virtual void v067() { }
-    virtual void v068() { }
-    virtual void v069() { }
-    virtual void v070() { }
-    virtual void Resolve() { ++g_resolved; }
-    virtual void v072() { }
-    virtual void v073() { }
-    virtual void v074() { }
-    virtual void v075() { }
-    virtual unsigned char HasFinishedTalking() { return g_finishedTalking; }
-    virtual unsigned char IsResolved() { return g_isResolved; }
-    void* PImp_Data; void* PImp_Info; };
-struct CIntelligentPointer { virtual void v00() { } CBaseObject* PItem; CBaseObject* GetPItem() { return PItem; } };
-struct CActionTalkedTo { virtual void v00() { } void* m_pThing; bool m_active; bool m_finished; unsigned char _pad[2]; CIntelligentPointer m_target; CScriptThing m_talker;
-    void Update()
-    {
-        if (!m_talker.IsResolved()) m_talker.Resolve();
-        if (m_talker.HasFinishedTalking() || m_target.GetPItem() == 0) m_finished = true;
-    } };
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
+{
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
+}
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
+{
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+// The script thing of an action: a class table of the test, whose functions answer what the test sets.
+static bool g_null, g_dead; static void* g_pthing;
+static bool __fastcall IsNull(void* self) { Log("null?", self); return g_null; }
+static bool __fastcall IsDead(void* self) { Log("dead?", self); return g_dead; }
+static void __fastcall Attach(void* self) { Log("attach", self); }
+static void* __fastcall GetPThing(void* self) { Log("thing?", self); return g_pthing; }
+static void** ThingTable() { static void* t[79]; t[11] = (void*)GetPThing; t[71] = (void*)Attach; t[76] = (void*)IsDead; t[77] = (void*)IsNull; return t; }
+// Stand-ins.
+CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) { Log("pointer+", this); }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Log("pointer-", this); }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { Log("item", this); return (CBaseObject*)PData; }          // the object itself stands in for its counted pointer
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { PData = (CBaseObjectPointer*)item; Log("set", this); }
+
+static void Test()
+{
+    for (int i = 0; i < 8; ++i) {
+        char* memory = Memory(0); At<void*>(memory, 0x14) = ThingTable(); g_null = (i & 1) != 0; g_dead = (i & 2) != 0; At<void*>(memory, 0x10) = (i & 4) ? g_blob : 0;
+        ((NTCScriptedControl::CActionTalkedTo*)memory)->NTCScriptedControl::CActionTalkedTo::Update();
+        char want[128]; sprintf(want, "null?14 %sdead?14 %s", g_null ? "" : "attach14 ", g_dead ? "" : "itemc "); EXPECT(want);       // the conversation is not asked for when the talker is dead
+        CHECK(At<unsigned char>(memory, 9) == (g_dead || !(i & 4) ? 1 : 0) && At<unsigned char>(memory, 8) == 0);
+    }
+}
+
 int main()
 {
-    CBaseObject o; CActionTalkedTo a; a.m_finished = false; a.m_target.PItem = &o;
-    a.Update(); if (a.m_finished || g_resolved != 0) { std::printf("00713240_TEST FAIL\n"); return 1; }
-    g_isResolved = false; a.Update(); if (a.m_finished || g_resolved != 1) { std::printf("00713240_TEST FAIL\n"); return 1; }
-    g_finishedTalking = true; a.Update(); if (!a.m_finished) { std::printf("00713240_TEST FAIL\n"); return 1; }
-    a.m_finished = false; g_finishedTalking = false; a.m_target.PItem = 0; a.Update(); if (!a.m_finished) { std::printf("00713240_TEST FAIL\n"); return 1; }
-    std::printf("00713240_TEST PASS\n"); return 0;
+    Test();
+    printf(g_fails ? "00713240_TEST FAIL\n" : "00713240_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

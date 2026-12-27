@@ -1,0 +1,420 @@
+# C_QUESTSTRONG_1: every changed line against cb7d2c4003: 6 source files, 608 lines. X is the class the row declares.
+# lines	files	pattern
+20	1	+ }
+19	5	- }
+14	1	+ (empty line)
+12	6	- (empty line)
+6	1	+ {
+6	6	- #define FABLE_RETAIL_CTCINVENTORYQUESTS_GETTESTQUESTSTODISPLAY_BODY
+5	5	+ #include "../src/compiled/00/61/CTCInventoryQuests_GetTestQuestsToDisplay_0061a8a0.cpp"
+5	5	- #define FABLE_RETAIL_CCHARSTRING
+5	5	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+5	5	- #define FABLE_RETAIL_CQUESTMANAGER
+5	5	- #define FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE
+5	5	- #define FABLE_RETAIL_CTCBASE
+5	5	- #define FABLE_RETAIL_CTCINVENTORYBASE
+5	5	- #define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
+5	5	- #define FABLE_RETAIL_CTCINVENTORYQUESTS_OPENPC
+5	5	- #define FABLE_RETAIL_CTCINVENTORYQUESTS_TESTQUESTS
+5	5	- #define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+5	5	- #define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE_BINARY_FUNCTION
+5	5	- #define FABLE_RETAIL_CTHING
+5	5	- #define FABLE_RETAIL_CWORLD
+5	5	- #define FABLE_RETAIL_CWORLD_ACTIVETESTQUESTS
+5	5	- #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+5	5	- #define FABLE_RETAIL_STLP_SORT_FASTCALL
+5	5	- #define FABLE_RETAIL_STLP_VECTOR_C
+5	5	- #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+5	5	- #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+5	5	- #include "engine/CQuestManager.h"
+5	5	- #include "engine/CTCInventoryQuests.h"
+5	5	- #include "engine/CTestQuest.h"
+5	5	- #include "engine/CThing.h"
+5	5	- #include "engine/CWorld.h"
+5	5	- #include "fable_string.h"
+5	5	- #include "stlport/fable_containers.h"
+5	5	- {
+4	4	- #define FABLE_RETAIL_CTCINVENTORYQUESTS_TESTQUEST_ACTIONS
+3	3	- #define FABLE_RETAIL_CWIDESTRING
+2	1	+ #include "fable_compiler.h"
+2	2	- #define FABLE_RETAIL_CAFILE
+2	2	- #define FABLE_RETAIL_CQUESTMANAGER_FAILQUEST
+2	2	- #include "engine/CAFile.h"
+2	2	- #include "engine/CConsole.h"
+1	1	+ #define FABLE_RETAIL_C2DBOXF
+1	1	+ #define FABLE_RETAIL_CAFILE
+1	1	+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	+ #define FABLE_RETAIL_CFONTBANK
+1	1	+ #define FABLE_RETAIL_CFONTBANK_HEIGHT
+1	1	+ #define FABLE_RETAIL_CINVENTORYDEF_FULL
+1	1	+ #define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUEST
+1	1	+ #define FABLE_RETAIL_CQUESTMANAGER_ACTIVATETESTQUESTCARD
+1	1	+ #define FABLE_RETAIL_CQUESTMANAGER_COMPLETE_PASS26
+1	1	+ #define FABLE_RETAIL_CQUESTMANAGER_FAILQUEST
+1	1	+ #define FABLE_RETAIL_CQUESTMANAGER_FINISHSCREEN
+1	1	+ #define FABLE_RETAIL_CRENDERMANAGER2D
+1	1	+ #define FABLE_RETAIL_CRENDERMANAGER2D_BOXCOLOURS
+1	1	+ #define FABLE_RETAIL_CRENDERMANAGERCORE
+1	1	+ #define FABLE_RETAIL_CRGBCOLOUR
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE_DRAWTEXT
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE_PDEF
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYQUESTS_TESTQUEST_ACTIONS
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_CWORLD_TELEPORTHEROTOHSP
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_STLP_PASS22_FLARE_ABI // ...
+1	1	+ #include "engine/C2DBoxF.h"
+1	1	+ #include "engine/C2DVector.h"
+1	1	+ #include "engine/CAFile.h"
+1	1	+ #include "engine/CConsole.h"
+1	1	+ #include "engine/CDefString.h"
+1	1	+ #include "engine/CFontBank.h"
+1	1	+ #include "engine/CFontManager.h"
+1	1	+ #include "engine/CInventoryDef.h"
+1	1	+ #include "engine/CRGBColour.h"
+1	1	+ #include "engine/CRenderManager.h"
+1	1	+ namespace NInventory {
+1	1	- #define FABLE_RETAIL_C2DBOXF
+1	1	- #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+1	1	- #define FABLE_RETAIL_CCLASS
+1	1	- #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	- #define FABLE_RETAIL_CFONTBANK
+1	1	- #define FABLE_RETAIL_CFONTBANK_HEIGHT
+1	1	- #define FABLE_RETAIL_CINVENTORYDEF_FULL
+1	1	- #define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUEST
+1	1	- #define FABLE_RETAIL_CQUESTMANAGER_ACTIVATETESTQUESTCARD
+1	1	- #define FABLE_RETAIL_CQUESTMANAGER_COMPLETE_PASS26
+1	1	- #define FABLE_RETAIL_CQUESTMANAGER_FINISHSCREEN
+1	1	- #define FABLE_RETAIL_CRENDERMANAGER2D
+1	1	- #define FABLE_RETAIL_CRENDERMANAGER2D_BOXCOLOURS
+1	1	- #define FABLE_RETAIL_CRENDERMANAGERCORE
+1	1	- #define FABLE_RETAIL_CRGBCOLOUR
+1	1	- #define FABLE_RETAIL_CTCINVENTORYBASE_DRAWTEXT
+1	1	- #define FABLE_RETAIL_CTCINVENTORYBASE_PDEF
+1	1	- #define FABLE_RETAIL_CWORLD_TELEPORTHEROTOHSP
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #define FABLE_RETAIL_STLP_PASS22_FLARE_ABI // ...
+1	1	- #include "engine/C2DBoxF.h"
+1	1	- #include "engine/C2DVector.h"
+1	1	- #include "engine/CDefString.h"
+1	1	- #include "engine/CFontBank.h"
+1	1	- #include "engine/CFontManager.h"
+1	1	- #include "engine/CInventoryDef.h"
+1	1	- #include "engine/CRGBColour.h"
+1	1	- #include "engine/CRenderManager.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #include "rebuild_abi.h"
+1	1	- namespace NInventory {
+
+# lines that fit no pattern, in full: 309
+0061a8a0	- // Form: the shared headers instead of row-local models.
+0061a8a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0061A8A0, 290 bytes.
+0061a8a0	+ // Unit: the five callers stand in this file with it, as in the original (FableWin.pdb: tc_inventory_quests.cpp, lines 776 to 1017; this function 1042 to 1061), in
+0061a8a0	+ //   the order of the lines. Fable.exe calls it at 0x0061A9FA, 0x0061AAB0, 0x0061AB63, 0x0061AC92 and 0x0061AF99 and expands it nowhere. VC7.1 has to see the body
+0061a8a0	+ //   to know that the caller's vector is not kept: with a declaration only the callers have 174 182 295 256 1,633 bytes for 168 176 293 252 1,631.
+0061a8a0	+ //   Their rows are thin (Option S): 0x0061A9D0 0x0061AA80 0x0061AB30 0x0061AC60 0x0061AD60.
+0061a8a0	+ // Pick-any: this unit also writes an unused copy of ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z (0x0045BB8F, there in size mode), as 0x0061AD60 did alone.
+0061a8a0	- // Scaffolding, not retail: references the header body so that this row emits it.
+0061a8a0	- namespace { typedef void (CTCInventoryQuests::*GetTestQuestsToDisplayFn)(std::vector<CTestQuest>&); }
+0061a8a0	- GetTestQuestsToDisplayFn FABLE_FASTCALL ScaffoldGetTestQuestsToDisplay() { return &CTCInventoryQuests::GetTestQuestsToDisplay; }
+0061a8a0	+ // 0x0061A9D0
+0061a8a0	+ void CTCInventoryQuests::MoveToNextTestQuest()
+0061a8a0	+     if (ActiveTestQuestMode) {
+0061a8a0	+         std::vector<CTestQuest> quests;
+0061a8a0	+         GetTestQuestsToDisplay(quests);
+0061a8a0	+         if (TestQuestSelectedIndex >= quests.size() - 1) {
+0061a8a0	+             TestQuestSelectedIndex = 0;
+0061a8a0	+             TestQuestTopIndex = 0;
+0061a8a0	+         } else {
+0061a8a0	+             ++TestQuestSelectedIndex;
+0061a8a0	+             if (TestQuestSelectedIndex - TestQuestTopIndex >= 12)
+0061a8a0	+                 ++TestQuestTopIndex;
+0061a8a0	+ // 0x0061AA80
+0061a8a0	+ void CTCInventoryQuests::MoveToPreviousTestQuest()
+0061a8a0	+     if (ActiveTestQuestMode) {
+0061a8a0	+         if (TestQuestSelectedIndex <= 0) {
+0061a8a0	+             std::vector<CTestQuest> quests;
+0061a8a0	+             GetTestQuestsToDisplay(quests);
+0061a8a0	+             TestQuestSelectedIndex = quests.size() - 1;
+0061a8a0	+             TestQuestTopIndex = TestQuestSelectedIndex - 11;
+0061a8a0	+             if (TestQuestTopIndex < 0)
+0061a8a0	+                 TestQuestTopIndex = 0;
+0061a8a0	+         } else {
+0061a8a0	+             --TestQuestSelectedIndex;
+0061a8a0	+             if (TestQuestSelectedIndex < TestQuestTopIndex)
+0061a8a0	+                 --TestQuestTopIndex;
+0061a8a0	+ // 0x0061AB30
+0061a8a0	+ void CTCInventoryQuests::ActivateSelectedTestQuest()
+0061a8a0	+     if (!ActiveTestQuestMode)
+0061a8a0	+         return;
+0061a8a0	+     std::vector<CTestQuest> quests;
+0061a8a0	+     GetTestQuestsToDisplay(quests);
+0061a8a0	+     CTestQuest& quest = quests[TestQuestSelectedIndex];
+0061a8a0	+     if (quest.IniFile != "") {
+0061a8a0	+         CWideString path = ("Data\\Levels\\Ini\\" + quest.IniFile).ToWideString();
+0061a8a0	+         if (CAFile::PathExists(path))
+0061a8a0	+             CConsole::Get().RunScript(path);
+0061a8a0	+     CQuestManager::Get().DeactivateQuest(quest.QuestName, 0);
+0061a8a0	+     CQuestManager::Get().ClearQuestPersistScript(quest.QuestName);
+0061a8a0	+     GetWorld().TeleportHeroToHSP(quest.HSPName);
+0061a8a0	+     if (quest.QuestCardDefName != "")
+0061a8a0	+         CQuestManager::Get().ActivateTestQuestCard(quest.QuestName, quest.QuestCardDefName);
+0061a8a0	+     else
+0061a8a0	+         CQuestManager::Get().ActivateQuest(quest.QuestName, true, true);
+0061a8a0	+ namespace NGlobalConsole { extern bool GEnableRegionLockingSaveSystem; }   // 0x01375741 (Ego_r / FableWin / Ego_d publics)
+0061a8a0	+ // 0x0061AC60
+0061a8a0	+ void CTCInventoryQuests::DeactivateSelectedTestQuest()
+0061a8a0	+     if (!ActiveTestQuestMode)
+0061a8a0	+         return;
+0061a8a0	+     std::vector<CTestQuest> quests;
+0061a8a0	+     GetTestQuestsToDisplay(quests);
+0061a8a0	+     CTestQuest& quest = quests[TestQuestSelectedIndex];
+0061a8a0	+     CQuestManager::Get().SetQuestAsCompleted(quest.QuestName, false, false, false);
+0061a8a0	+     if (NGlobalConsole::GEnableRegionLockingSaveSystem)
+0061a8a0	+         CQuestManager::Get().OnQuestFinishScreenDisplayed(quest.QuestName);
+0061a8a0	+     CQuestManager::Get().DeactivateQuest(quest.QuestName, 0);
+0061a8a0	+     if (quest.OutiFile != "") {
+0061a8a0	+         CWideString path = ("Data\\Levels\\Ini\\" + quest.OutiFile).ToWideString();
+0061a8a0	+         if (CAFile::PathExists(path))
+0061a8a0	+             CConsole::Get().RunScript(path);
+0061a8a0	+ // The NInventory header constants (FableWin.pdb: NInventory::`dynamic initializer for 'WHITE' / 'GREY' / 'BLACK' in each of 148 TUs;
+0061a8a0	+ // retail initialises them statically: no initializer code, read from .data) and this TU's three test-quest colours (no symbol survives
+0061a8a0	+ // in either PDB name set: descriptive names after the values). Internal linkage, as namespace-scope consts.
+0061a8a0	+ const CRGBColour WHITE(255, 255, 255, 255);             // 0x0137D700
+0061a8a0	+ const CRGBColour GREY(125, 125, 175, 255);              // 0x0137D704
+0061a8a0	+ const CRGBColour BLACK(0, 0, 0, 255);                   // 0x0137D708
+0061a8a0	+ namespace {
+0061a8a0	+ const CRGBColour TEST_QUEST_GREEN(25, 100, 25, 255);    // 0x0137D70C
+0061a8a0	+ const CRGBColour TEST_QUEST_YELLOW(100, 100, 25, 255);  // 0x0137D710
+0061a8a0	+ const CRGBColour TEST_QUEST_RED(100, 25, 25, 255);      // 0x0137D714
+0061a8a0	+ // Established spellings (no PDB data symbols): VIRTUAL_SCREEN_WIDTH / HEIGHT, PRenderManager (the landed CPlayer::DrawFreeCamDebug
+0061a8a0	+ // 0x00487570). GFACoordToVCoord: Ego_r.pdb / FableWin.pdb ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z (no shared header declares it).
+0061a8a0	+ extern double VIRTUAL_SCREEN_WIDTH;                     // 0x013961E8
+0061a8a0	+ extern double VIRTUAL_SCREEN_HEIGHT;                    // 0x013961F0
+0061a8a0	+ extern CRenderManager* GPRenderManager;                  // 0x013B8384 (Ego_r / FableWin / Ego_d publics; NF236: was PRenderManager)
+0061a8a0	+ void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
+0061a8a0	+ // 0x0061AD60
+0061a8a0	+ void CTCInventoryQuests::DrawActiveTestQuests(const CEnginePrimitivePrepareInfo& info)
+0061a8a0	+     C2DBoxF screen(0.0f, 0.0f, (float)VIRTUAL_SCREEN_WIDTH, (float)VIRTUAL_SCREEN_HEIGHT);
+0061a8a0	+     std::vector<CRGBColour> colours(4, CRGBColour(0, 0, 0));
+0061a8a0	+     colours[1].Initialise(100, 0, 100, 255);
+0061a8a0	+     colours[2].Initialise(0, 100, 100, 255);
+0061a8a0	+     colours[3].Initialise(0, 0, 128, 255);
+0061a8a0	+     GPRenderManager->Draw2DBoxColours(screen, &colours[0], 0);
+0061a8a0	+     const CFontBank* font = PFontManager->GetFont(GetPDef()->GenericFont).Get();
+0061a8a0	+     C2DVector title_pos(GetPDef()->QuestCardInfo2TLPos.X, GetPDef()->QuestCardInfo2TLPos.Y);
+0061a8a0	+     DrawInventoryText(title_pos, *font, CWideString(L"Test Quest Mode"), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+0061a8a0	+     C2DVector pos = GetPDef()->QuestCardInfoTLPos;
+0061a8a0	+     pos.X += GetPDef()->QuestCardInfoTextOffset.X;
+0061a8a0	+     pos.Y -= 60.0f;
+0061a8a0	+     GFACoordToVCoord(pos, pos);
+0061a8a0	+     long count = 0;
+0061a8a0	+     CCharString selected_hsp;
+0061a8a0	+     std::vector<CTestQuest> quests;
+0061a8a0	+     GetTestQuestsToDisplay(quests);
+0061a8a0	+     if (TestQuestTopIndex > 0) {
+0061a8a0	+         C2DVector dots_pos(pos.X, pos.Y - GFAYToVY((float)font->GetFontHeight()));
+0061a8a0	+         CWideString dots(L"...");
+0061a8a0	+         Draw2DText(dots_pos, dots, *font, NInventory::WHITE, 0.8f, false);
+0061a8a0	+     for (std::vector<CTestQuest>::iterator it = quests.begin() + TestQuestTopIndex; it != quests.end(); ++it, ++count) {
+0061a8a0	+         bool selected = false;
+0061a8a0	+         if (count == 12) {
+0061a8a0	+             CWideString dots(L"...");
+0061a8a0	+             Draw2DText(pos, dots, *font, NInventory::WHITE, 0.8f, false);
+0061a8a0	+             break;
+0061a8a0	+         CRGBColour colour = NInventory::WHITE;
+0061a8a0	+         if (count == TestQuestSelectedIndex - TestQuestTopIndex) {
+0061a8a0	+             selected = true;
+0061a8a0	+             selected_hsp = it->HSPName;
+0061a8a0	+         switch (it->ColourIndex) {
+0061a8a0	+         case 0: colour = TEST_QUEST_RED; break;
+0061a8a0	+         case 1: colour = TEST_QUEST_YELLOW; break;
+0061a8a0	+         case 2: colour = TEST_QUEST_GREEN; break;
+0061a8a0	+         if (selected) {
+0061a8a0	+             static bool flash = false;                  // 0x013B8C84
+0061a8a0	+             if (flash)
+0061a8a0	+                 colour = NInventory::WHITE;
+0061a8a0	+             flash = !flash;
+0061a8a0	+         CCharString name = it->DisplayName;
+0061a8a0	+         if (name == "")
+0061a8a0	+             name = it->QuestName;
+0061a8a0	+         if (CQuestManager::Get().IsQuestActive(it->QuestName))
+0061a8a0	+             name += " [Active]";
+0061a8a0	+         Draw2DText(pos, name.ToWideString(), *font, colour, 0.8f, false);
+0061a8a0	+         pos.Y += GFAYToVY((float)(font->GetFontHeight() + 4));
+0061a8a0	+     title_pos.Y += (float)font->GetFontHeight() * 2.0f;
+0061a8a0	+     DrawInventoryText(title_pos, *font, CWideString(L"Selected HSP:"), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+0061a8a0	+     if (selected_hsp.IsEmpty())
+0061a8a0	+         selected_hsp = "<unspecified>";
+0061a8a0	+     DrawInventoryText(C2DVector(380.0f, 370.0f), *font, CWideString(L"[X] - Activate"), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+0061a8a0	+     DrawInventoryText(C2DVector(380.0f, 390.0f), *font, CWideString(L"[B] - Deactivate & Complete"), NInventory::TEXT_LAYOUT_LEFT,
+0061a8a0	+                       CRGBColour(0, 0, 0), false);
+0061a8a0	+     DrawInventoryText(C2DVector(380.0f, 410.0f), *font, CWideString(L"[Y] - Toggle Active Quests"), NInventory::TEXT_LAYOUT_LEFT,
+0061a8a0	+                       CRGBColour(0, 0, 0), false);
+0061a8a0	+     title_pos.Y += (float)font->GetFontHeight();
+0061a8a0	+     DrawInventoryText(title_pos, *font, selected_hsp.ToWideString(), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+0061a8a0	+ // 0x0061A8A0
+0061a8a0	+ void CTCInventoryQuests::GetTestQuestsToDisplay(std::vector<CTestQuest>& quests)
+0061a8a0	+     quests = PeekWorld().GetActiveTestQuests();
+0061a8a0	+     std::sort(quests.begin(), quests.end(), CTestQuestNameCompare());
+0061a8a0	+     if (TestQuestShowAll)
+0061a8a0	+         return;
+0061a8a0	+     std::vector<CTestQuest> active;
+0061a8a0	+     for (unsigned long i = 0; i < quests.size(); ++i)
+0061a8a0	+         if (CQuestManager::Get().IsQuestActive(quests[i].QuestName))
+0061a8a0	+             active.push_back(quests[i]);
+0061a8a0	+     quests = active;
+0061a9d0	+ // CTCInventoryQuests::MoveToNextTestQuest() -- the next quest of the test quest list, and the first one behind the last
+0061a9d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0061A9D0, 168 bytes.
+0061a9d0	+ // Pick-any: the unit also writes an unused copy of ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z (0x0045BB8F, there in size mode), as 0x0061AD60 did alone.
+0061a9d0	+ // Option S thin row: the body is in the unit owner 0x0061A8A0.
+0061a9d0	- void CTCInventoryQuests::MoveToNextTestQuest()
+0061a9d0	-     if (ActiveTestQuestMode) {
+0061a9d0	-         std::vector<CTestQuest> quests;
+0061a9d0	-         GetTestQuestsToDisplay(quests);
+0061a9d0	-         if (TestQuestSelectedIndex >= quests.size() - 1) {
+0061a9d0	-             TestQuestSelectedIndex = 0;
+0061a9d0	-             TestQuestTopIndex = 0;
+0061a9d0	-         } else {
+0061a9d0	-             ++TestQuestSelectedIndex;
+0061a9d0	-             if (TestQuestSelectedIndex - TestQuestTopIndex >= 12)
+0061a9d0	-                 ++TestQuestTopIndex;
+0061aa80	+ // CTCInventoryQuests::MoveToPreviousTestQuest() -- the previous quest of the test quest list, and the last one in front of the first
+0061aa80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0061AA80, 176 bytes.
+0061aa80	+ // Pick-any: the unit also writes an unused copy of ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z (0x0045BB8F, there in size mode), as 0x0061AD60 did alone.
+0061aa80	+ // Option S thin row: the body is in the unit owner 0x0061A8A0.
+0061aa80	- void CTCInventoryQuests::MoveToPreviousTestQuest()
+0061aa80	-     if (ActiveTestQuestMode) {
+0061aa80	-         if (TestQuestSelectedIndex <= 0) {
+0061aa80	-             std::vector<CTestQuest> quests;
+0061aa80	-             GetTestQuestsToDisplay(quests);
+0061aa80	-             TestQuestSelectedIndex = quests.size() - 1;
+0061aa80	-             TestQuestTopIndex = TestQuestSelectedIndex - 11;
+0061aa80	-             if (TestQuestTopIndex < 0)
+0061aa80	-                 TestQuestTopIndex = 0;
+0061aa80	-         } else {
+0061aa80	-             --TestQuestSelectedIndex;
+0061aa80	-             if (TestQuestSelectedIndex < TestQuestTopIndex)
+0061aa80	-                 --TestQuestTopIndex;
+0061ab30	+ // CTCInventoryQuests::ActivateSelectedTestQuest() -- run the ini script of the selected test quest, bring the hero to its start and activate the quest
+0061ab30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0061AB30, 293 bytes.
+0061ab30	+ // Pick-any: the unit also writes an unused copy of ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z (0x0045BB8F, there in size mode), as 0x0061AD60 did alone.
+0061ab30	+ // Option S thin row: the body is in the unit owner 0x0061A8A0.
+0061ab30	- void CTCInventoryQuests::ActivateSelectedTestQuest()
+0061ab30	-     if (!ActiveTestQuestMode)
+0061ab30	-         return;
+0061ab30	-     std::vector<CTestQuest> quests;
+0061ab30	-     GetTestQuestsToDisplay(quests);
+0061ab30	-     CTestQuest& quest = quests[TestQuestSelectedIndex];
+0061ab30	-     if (quest.IniFile != "") {
+0061ab30	-         CWideString path = ("Data\\Levels\\Ini\\" + quest.IniFile).ToWideString();
+0061ab30	-         if (CAFile::PathExists(path))
+0061ab30	-             CConsole::Get().RunScript(path);
+0061ab30	-     CQuestManager::Get().DeactivateQuest(quest.QuestName, 0);
+0061ab30	-     CQuestManager::Get().ClearQuestPersistScript(quest.QuestName);
+0061ab30	-     GetWorld().TeleportHeroToHSP(quest.HSPName);
+0061ab30	-     if (quest.QuestCardDefName != "")
+0061ab30	-         CQuestManager::Get().ActivateTestQuestCard(quest.QuestName, quest.QuestCardDefName);
+0061ab30	-     else
+0061ab30	-         CQuestManager::Get().ActivateQuest(quest.QuestName, true, true);
+0061ac60	+ // CTCInventoryQuests::DeactivateSelectedTestQuest() -- complete and end the selected test quest and run its closing script
+0061ac60	- namespace NGlobalConsole { extern bool GEnableRegionLockingSaveSystem; }   // 0x01375741 (Ego_r / FableWin / Ego_d publics)
+0061ac60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0061AC60, 252 bytes.
+0061ac60	+ // Pick-any: the unit also writes an unused copy of ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z (0x0045BB8F, there in size mode), as 0x0061AD60 did alone.
+0061ac60	+ // Option S thin row: the body is in the unit owner 0x0061A8A0.
+0061ac60	- void CTCInventoryQuests::DeactivateSelectedTestQuest()
+0061ac60	-     if (!ActiveTestQuestMode)
+0061ac60	-         return;
+0061ac60	-     std::vector<CTestQuest> quests;
+0061ac60	-     GetTestQuestsToDisplay(quests);
+0061ac60	-     CTestQuest& quest = quests[TestQuestSelectedIndex];
+0061ac60	-     CQuestManager::Get().SetQuestAsCompleted(quest.QuestName, false, false, false);
+0061ac60	-     if (NGlobalConsole::GEnableRegionLockingSaveSystem)
+0061ac60	-         CQuestManager::Get().OnQuestFinishScreenDisplayed(quest.QuestName);
+0061ac60	-     CQuestManager::Get().DeactivateQuest(quest.QuestName, 0);
+0061ac60	-     if (quest.OutiFile != "") {
+0061ac60	-         CWideString path = ("Data\\Levels\\Ini\\" + quest.OutiFile).ToWideString();
+0061ac60	-         if (CAFile::PathExists(path))
+0061ac60	-             CConsole::Get().RunScript(path);
+0061ad60	- // Pick-any: this TU also carries an unused copy of ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z
+0061ad60	- // Pick-any: (retail 0x0045BB8F, size mode; here /O2), byte for byte that of the landed row 0x0082C690.
+0061ad60	- // The overlay STLport header comes first so that its FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL branch is the one included.
+0061ad60	+ // Option S thin row: the body is in the unit owner 0x0061A8A0.
+0061ad60	- // The NInventory header constants (FableWin.pdb: NInventory::`dynamic initializer for 'WHITE' / 'GREY' / 'BLACK' in each of 148 TUs;
+0061ad60	- // retail initialises them statically: no initializer code, read from .data) and this TU's three test-quest colours (no symbol survives
+0061ad60	- // in either PDB name set: descriptive names after the values). Internal linkage, as namespace-scope consts.
+0061ad60	- const CRGBColour WHITE(255, 255, 255, 255);             // 0x0137D700
+0061ad60	- const CRGBColour GREY(125, 125, 175, 255);              // 0x0137D704
+0061ad60	- const CRGBColour BLACK(0, 0, 0, 255);                   // 0x0137D708
+0061ad60	- namespace {
+0061ad60	- const CRGBColour TEST_QUEST_GREEN(25, 100, 25, 255);    // 0x0137D70C
+0061ad60	- const CRGBColour TEST_QUEST_YELLOW(100, 100, 25, 255);  // 0x0137D710
+0061ad60	- const CRGBColour TEST_QUEST_RED(100, 25, 25, 255);      // 0x0137D714
+0061ad60	- // Established spellings (no PDB data symbols): VIRTUAL_SCREEN_WIDTH / HEIGHT, PRenderManager (the landed CPlayer::DrawFreeCamDebug
+0061ad60	- // 0x00487570). GFACoordToVCoord: Ego_r.pdb / FableWin.pdb ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z (no shared header declares it).
+0061ad60	- extern double VIRTUAL_SCREEN_WIDTH;                     // 0x013961E8
+0061ad60	- extern double VIRTUAL_SCREEN_HEIGHT;                    // 0x013961F0
+0061ad60	- extern CRenderManager* GPRenderManager;                  // 0x013B8384 (Ego_r / FableWin / Ego_d publics; NF236: was PRenderManager)
+0061ad60	- void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
+0061ad60	- void CTCInventoryQuests::DrawActiveTestQuests(const CEnginePrimitivePrepareInfo& info)
+0061ad60	-     C2DBoxF screen(0.0f, 0.0f, (float)VIRTUAL_SCREEN_WIDTH, (float)VIRTUAL_SCREEN_HEIGHT);
+0061ad60	-     std::vector<CRGBColour> colours(4, CRGBColour(0, 0, 0));
+0061ad60	-     colours[1].Initialise(100, 0, 100, 255);
+0061ad60	-     colours[2].Initialise(0, 100, 100, 255);
+0061ad60	-     colours[3].Initialise(0, 0, 128, 255);
+0061ad60	-     GPRenderManager->Draw2DBoxColours(screen, &colours[0], 0);
+0061ad60	-     const CFontBank* font = PFontManager->GetFont(GetPDef()->GenericFont).Get();
+0061ad60	-     C2DVector title_pos(GetPDef()->QuestCardInfo2TLPos.X, GetPDef()->QuestCardInfo2TLPos.Y);
+0061ad60	-     DrawInventoryText(title_pos, *font, CWideString(L"Test Quest Mode"), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+0061ad60	-     C2DVector pos = GetPDef()->QuestCardInfoTLPos;
+0061ad60	-     pos.X += GetPDef()->QuestCardInfoTextOffset.X;
+0061ad60	-     pos.Y -= 60.0f;
+0061ad60	-     GFACoordToVCoord(pos, pos);
+0061ad60	-     long count = 0;
+0061ad60	-     CCharString selected_hsp;
+0061ad60	-     std::vector<CTestQuest> quests;
+0061ad60	-     GetTestQuestsToDisplay(quests);
+0061ad60	-     if (TestQuestTopIndex > 0) {
+0061ad60	-         C2DVector dots_pos(pos.X, pos.Y - GFAYToVY((float)font->GetFontHeight()));
+0061ad60	-         CWideString dots(L"...");
+0061ad60	-         Draw2DText(dots_pos, dots, *font, NInventory::WHITE, 0.8f, false);
+0061ad60	-     for (std::vector<CTestQuest>::iterator it = quests.begin() + TestQuestTopIndex; it != quests.end(); ++it, ++count) {
+0061ad60	-         bool selected = false;
+0061ad60	-         if (count == 12) {
+0061ad60	-             CWideString dots(L"...");
+0061ad60	-             Draw2DText(pos, dots, *font, NInventory::WHITE, 0.8f, false);
+0061ad60	-             break;
+0061ad60	-         CRGBColour colour = NInventory::WHITE;
+0061ad60	-         if (count == TestQuestSelectedIndex - TestQuestTopIndex) {
+0061ad60	-             selected = true;
+0061ad60	-             selected_hsp = it->HSPName;
+0061ad60	-         switch (it->ColourIndex) {
+0061ad60	-         case 0: colour = TEST_QUEST_RED; break;
+0061ad60	-         case 1: colour = TEST_QUEST_YELLOW; break;
+0061ad60	-         case 2: colour = TEST_QUEST_GREEN; break;
+0061ad60	-         if (selected) {
+0061ad60	-             static bool flash = false;                  // 0x013B8C84
+0061ad60	-             if (flash)
+0061ad60	-                 colour = NInventory::WHITE;
+0061ad60	-             flash = !flash;
+0061ad60	-         CCharString name = it->DisplayName;
+0061ad60	-         if (name == "")
+0061ad60	-             name = it->QuestName;
+0061ad60	-         if (CQuestManager::Get().IsQuestActive(it->QuestName))
+0061ad60	-             name += " [Active]";
+0061ad60	-         Draw2DText(pos, name.ToWideString(), *font, colour, 0.8f, false);
+0061ad60	-         pos.Y += GFAYToVY((float)(font->GetFontHeight() + 4));
+0061ad60	-     title_pos.Y += (float)font->GetFontHeight() * 2.0f;
+0061ad60	-     DrawInventoryText(title_pos, *font, CWideString(L"Selected HSP:"), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+0061ad60	-     if (selected_hsp.IsEmpty())
+0061ad60	-         selected_hsp = "<unspecified>";
+0061ad60	-     DrawInventoryText(C2DVector(380.0f, 370.0f), *font, CWideString(L"[X] - Activate"), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+0061ad60	-     DrawInventoryText(C2DVector(380.0f, 390.0f), *font, CWideString(L"[B] - Deactivate & Complete"), NInventory::TEXT_LAYOUT_LEFT,
+0061ad60	-                       CRGBColour(0, 0, 0), false);
+0061ad60	-     DrawInventoryText(C2DVector(380.0f, 410.0f), *font, CWideString(L"[Y] - Toggle Active Quests"), NInventory::TEXT_LAYOUT_LEFT,
+0061ad60	-                       CRGBColour(0, 0, 0), false);
+0061ad60	-     title_pos.Y += (float)font->GetFontHeight();
+0061ad60	-     DrawInventoryText(title_pos, *font, selected_hsp.ToWideString(), NInventory::TEXT_LAYOUT_LEFT, CRGBColour(0, 0, 0), false);
+CTCInventoryQuests.h	(header) see README

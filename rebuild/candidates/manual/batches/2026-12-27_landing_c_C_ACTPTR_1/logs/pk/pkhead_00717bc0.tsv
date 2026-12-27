@@ -1,0 +1,5 @@
+# leaf ??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@PAVCThing@@PBDJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CSubtitledMessageArray@@QAE@XZ
+EQ	EQ	004d1fc0	b,c	pickany	30	30	n	n	??_GCSubtitledMessage@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CSubtitledMessageArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1CActionTalkBase@NTCScriptedControl@@QAE@XZ

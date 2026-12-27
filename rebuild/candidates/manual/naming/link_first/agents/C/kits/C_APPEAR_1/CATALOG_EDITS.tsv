@@ -1,0 +1,4 @@
+address	field	old	new
+007a6650	Module	CMessageOnMeshReplaced	NTCMessages::CMessageOnMeshReplaced
+00727c20	CompilerFlags	-	/O2 /Oy /W3 /Gr
+007e1990	CompilerFlags	-	/O2 /Oy /W3 /Gr

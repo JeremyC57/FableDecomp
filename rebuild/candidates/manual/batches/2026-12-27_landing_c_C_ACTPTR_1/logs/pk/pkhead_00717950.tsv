@@ -1,0 +1,8 @@
+# leaf ??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CActionBase@NTCScriptedControl@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@NTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCSubtitledMessage@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@XZ
+NEQ	NEQ	00718900	b,c	pickany	46	53	n	n	??1?$CCountedPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@XZ
+EQ	EQ	0071a530	b,c	pickany	30	30	n	y	??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z

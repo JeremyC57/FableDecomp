@@ -1,0 +1,5 @@
+009054a0.obj ??_7CActionBase@CTCScriptedControl@@6B@ retail 01265504 slots 6 OK notes 0
+  0 OK 007185b0 ??_ECActionBase@CTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (30)
+009054a0.obj ??_7CActionFollowCreature@NTCScriptedControl@@6B@ retail 0128d838 slots 6 OK notes 0
+  0 OK 009054a0 ??_ECActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

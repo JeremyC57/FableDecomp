@@ -45,6 +45,8 @@ int main(){union{double align;unsigned char bytes[sizeof(Move)];} slot;
  }puts("009051f0_TEST PASS");return 0;}
 
 // Uncalled sibling service and virtual-table boundaries in this production object.
+extern "C" void __cdecl UnusedActionTableSlot(){ printf("Unexpected ?OnCleanup@CActionBase@CTCScriptedControl@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?OnCleanup@CActionBase@CTCScriptedControl@@UAEXXZ=_UnusedActionTableSlot")
 extern "C" void __cdecl UnusedActionBoundary0(){ printf("Unexpected ??0CBaseClass@@QAE@XZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??0CBaseClass@@QAE@XZ=_UnusedActionBoundary0")
 extern "C" void __cdecl UnusedActionBoundary1(){ printf("Unexpected ??0CBaseClassNonCopyable@@IAE@XZ\n"); fflush(stdout); exit(16); }

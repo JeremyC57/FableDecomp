@@ -1,0 +1,1501 @@
+# C_APPEAR_1: every changed line against dadc03fe30: 26 source files, 2161 lines. X is the class the row declares.
+# lines	files	pattern
+122	19	- };
+87	15	- (empty line)
+53	21	- }
+29	7	- public:
+28	15	- {
+27	21	+ (empty line)
+18	8	- virtual void v00();
+15	15	+ #define FABLE_RETAIL_CTCBASE
+15	11	- namespace NGraphicAppearance {
+13	13	+ #define FABLE_RETAIL_CTHING
+13	13	+ #include "engine/CThing.h"
+12	12	+ #define FABLE_RETAIL_CCHARSTRING
+12	12	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+11	11	+ #define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+11	11	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
+11	11	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_REGISTERCOMPONENT
+11	11	+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+11	11	- class CThing;
+11	7	- virtual ~X();
+9	9	+ #include "fable_string.h"
+8	8	- class CPrimitive;
+5	5	+ #define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+5	5	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+5	5	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
+5	5	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+5	5	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+5	5	+ #define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
+5	5	+ #include "engine/ETCInterfaceType.h"
+5	5	+ #include "stlport/fable_map.h"
+5	5	- #include "engine/CBaseClass.h" // ...
+5	5	- #include "engine/CCountedPointer.h"
+5	4	- virtual ~X(); // ...
+4	4	+ #define FABLE_RETAIL_C3DVECTOR
+4	4	+ #include "engine/CArray.h"
+4	4	+ {
+4	4	+ }
+4	4	- #include "engine/C3DVector.h"
+4	4	- class CGraphicAppearanceDrawInfo;
+4	4	- class CMeshInfo;
+4	4	- class CTCGraphicAppearance;
+4	4	- virtual bool OnAppearanceDraw(CTCGraphicAppearance& appearance, const CGraphicAppearanceDrawInfo& info) = 0; // ...
+4	4	- virtual void OnAppearanceClear() = 0; // ...
+4	4	- virtual void OnAppearanceClear();
+3	3	+ #define FABLE_RETAIL_CENGINEGRAPHIC
+3	3	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+3	3	+ #define FABLE_RETAIL_CREPLACEABLEMESHDEF_PASS22
+3	3	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+3	3	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL
+3	3	+ #define FABLE_RETAIL_CTCREPLACEABLEMESH_PASS22
+3	3	+ #define FABLE_RETAIL_VT_CTCRANDOMAPPEARANCEMORPH
+3	3	+ #define FABLE_RETAIL_VT_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCEREPLACEABLEMESH
+3	3	+ #include "engine/CMainGameComponent.h"
+3	3	+ #include "engine/CTCRandomAppearanceMorph.h"
+3	3	+ #include "engine/GFRandom.h"
+3	3	+ #include "engine/NGraphicAppearance_CTCGraphicAppearanceMultipleStaticMeshes.h"
+3	3	+ #include "engine/NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h"
+3	3	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+3	3	- #include "engine/CIntelligentPointer.h"
+3	3	- class CAGraphicAppearanceComponent;
+3	3	- class CBaseObject;
+3	3	- class CBaseObjectPointer;
+3	3	- namespace std {
+3	3	- } // ...
+2	2	+ #define FABLE_RETAIL_C3DVECTOR_CLEAR
+2	2	+ #define FABLE_RETAIL_C3DVECTOR_NOT_EQUAL
+2	2	+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	+ #define FABLE_RETAIL_CLOOKDEF
+2	2	+ #define FABLE_RETAIL_CMESHINFO_CONSTRUCT
+2	2	+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+2	2	+ #define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSRIGIDBODY
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSRIGIDBODY_BODY
+2	2	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+2	2	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+2	2	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+2	2	+ #define FABLE_RETAIL_CTHINGPHYSICSMESHINFO
+2	2	+ #define FABLE_RETAIL_LOOK_HEAD_ANIM
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+2	2	+ #define FABLE_RETAIL_VT_CTCPHYSICSRIGIDBODY
+2	2	+ #include "../src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_ReplaceMeshByIndex_007a69f0.cpp"
+2	2	+ #include "engine/C2DBoxI.h"
+2	2	+ #include "engine/CTCLook.h"
+2	2	+ #include "engine/CTCPhysicsRigidBody.h"
+2	2	+ #include "engine/CThingPhysicsMeshInfo.h"
+2	2	+ #include "engine/NGraphicAppearance_CMeshInfo.h"
+2	2	+ #include "stlport/fable_containers.h"
+2	2	- #include "engine/CDefPointer.h" // ...
+2	2	- #include "engine/CTCBase.h" // ...
+2	2	- #include "fable_compiler.h"
+2	2	- class CAnimationEntry;
+2	2	- class CAppearanceDef;
+2	2	- class CLookDef;
+2	2	- class CMultiStaticMeshDef;
+2	2	- class CReplaceableMeshDef;
+2	2	- class CTCSkeletalMorph;
+2	2	- class CThingCreatureBase;
+2	2	- class CThingPhysicsMeshInfo;
+2	2	- protected:
+2	2	- virtual CCharString GetClassTypeName() const;
+2	2	- virtual ETCInterfaceType GetInterfaceType() const;
+2	2	- virtual bool IsAppearanceSentEveryRenderFrame(); // ...
+2	2	- virtual bool OnAppearanceDraw(CTCGraphicAppearance& appearance, const CGraphicAppearanceDrawInfo& info);
+2	2	- virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance& appearance, const NGraphicAppearance::CGraphicAppearanceDrawInfo& info);
+2	1	- virtual void GetMeshesUsed(CRetailVector<CMeshInfo>& meshes) const;
+2	2	- virtual void GetMeshesUsed(std::vector<CMeshInfo, std::allocator<CMeshInfo> >& meshes) const;
+2	2	- virtual void GetMeshesUsed(std::vector<CMeshInfo, std::allocator<CMeshInfo> >& meshes) const; // ...
+2	2	- virtual void GetMeshesUsed(std::vector<CMeshInfo>& meshes) const; // ...
+2	2	- virtual void GetTexturesUsed(std::vector<long, std::allocator<long> >& textures) const; // ...
+2	1	- virtual void OnAppearanceDraw();
+2	2	- virtual void OnCreate();
+1	1	+ #define FABLE_RETAIL_BED_USE_PASS28
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_CMULTISTATICMESHENTRYDEF
+1	1	+ #define FABLE_RETAIL_CTCACTIONUSEBASE
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_LIGHTINGCHANNEL
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_SETMAINGRAPHIC
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE_ORIGINAL_CTOR_PASS23
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE_SETPHYSICSMESHINFOFROMGRAPHIC
+1	1	+ #define FABLE_RETAIL_CTCREPLACEABLEMESH_REPLACEMESHBYINDEX
+1	1	+ #define FABLE_RETAIL_CTCTRAPBASE
+1	1	+ #define FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_CTHING_SENDMESSAGEW
+1	1	+ #define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+1	1	+ #define FABLE_RETAIL_VT_CTCACTIONUSEBED
+1	1	+ #include "../src/compiled/00/72/CTCRandomAppearanceMorph_CTCRandomAppearanceMorph_00728000.cpp"
+1	1	+ #include "../src/compiled/00/72/CTCSimpleAppearanceMorph_CTCSimpleAppearanceMorph_00727580.cpp"
+1	1	+ #include "../src/compiled/00/75/CTCLook_CTCLook_00753170.cpp"
+1	1	+ #include "../src/compiled/00/75/CTCPhysicsRigidBody_CTCPhysicsRigidBody_0075aa80.cpp"
+1	1	+ #include "../src/compiled/00/78/CTCProjectileTrap_CTCProjectileTrap_00787ddc.cpp"
+1	1	+ #include "../src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_CTCGraphicAppearanceReplaceableMesh_007a66a0.cpp"
+1	1	+ #include "../src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_CTCGraphicAppearanceMultipleStaticMeshes_007e14c0.cpp"
+1	1	+ #include "engine/CMultiStaticMeshDef.h"
+1	1	+ #include "engine/CMultiStaticMeshEntryDef.h"
+1	1	+ #include "engine/CTCActionUseBed.h"
+1	1	+ #include "engine/CTCAppearanceMorphBase.h"
+1	1	+ #include "engine/CTCPhysicsBase.h"
+1	1	+ #include "engine/CTCProjectileTrap.h"
+1	1	+ #include "engine/CTCSimpleAppearanceMorph.h"
+1	1	+ #include "engine/NTCMessages_CMessageOnMeshReplaced.h"
+1	1	- #define FABLE_RETAIL_CTHING
+1	1	- #define __cdecl
+1	1	- #define __fastcall
+1	1	- #include "engine/CBaseClass.h"
+1	1	- #include "engine/CBaseClassNonCopyable.h"
+1	1	- #include "engine/CBaseObject.h"
+1	1	- #include "engine/CClass.h"
+1	1	- #include "engine/CDefPointer.h"
+1	1	- #include "engine/CIVCountedPointeeBase.h"
+1	1	- #include "engine/CTCBase.h"
+1	1	- #include "engine/CThing.h"
+1	1	- #include "engine/CVectorMap.h"
+1	1	- #undef CBaseObject
+1	1	- #undef CClass
+1	1	- #undef CIVCountedPointeeBase
+1	1	- #undef CTCBase
+1	1	- class CMeshMorphSet;
+1	1	- class CPhysicsDef;
+1	1	- class CTCBase;
+1	1	- class CUnprovenPointee_0071ee70;
+1	1	- namespace NTCMessages {
+1	1	- namespace std { // ...
+1	1	- struct CAnimEntryLite;
+1	1	- struct CPrimitive;
+1	1	- virtual void Delete() const; // ...
+1	1	- virtual void GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo>& meshes) const;
+1	1	- virtual void GetMeshesUsed(vector<CMeshInfo>& meshes) const; // ...
+1	1	- virtual void GetMeshesUsed(vector<NGraphicAppearance::CMeshInfo>& meshes) const;
+1	1	- virtual void v00(); // ...
+1	1	- virtual void v01();
+
+# lines that fit no pattern, in full: 1322
+004dabbc	- // CTCActionUseBed::CTCActionUseBed(CThing&) -- CTCActionUseBase(owner), own vtable, idle bed state, usable by the hero, two empty thing pointers
+004dabbc	+ // CTCActionUseBed::CTCActionUseBed(CThing& thing) -- a bed that nobody uses, which the hero may use
+004dabbc	- // Respelled 2026-11-16: CTCActionUseBase(CThing&) (0x004DA939, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (Ego_r.pdb and FableWin.pdb).
+004dabbc	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DABBC, length 75 bytes (a /Os module: unaligned entry,
+004dabbc	- // `push dword ptr [esp+0Ch]` pass-through, `or dword ptr [..],-1`).
+004dabbc	- // Callees: CTCActionUseBase::CTCActionUseBase(CThing&) @ 0x004DA939, CIntelligentPointer<CThing>::
+004dabbc	- // CIntelligentPointer(CThing*) @ 0x004A96F0 (x2, with a null thing). Own vtable 0x0123F784 =
+004dabbc	- // CTCActionUseBed (rtti-vtables.tsv); the destructor is 0x007EBDD0.
+004dabbc	- //
+004dabbc	- // Layout = Ego_r.pdb CTCActionUseBed (0x34 bytes, byte-packed): the 0x14-byte base, WaitingForFadeOut
+004dabbc	- // +0x14, WaitingForFadeIn +0x15, InAtomicAction +0x16, WaitingForConfirmation +0x17,
+004dabbc	- // PlayerNumberOfThingUsingBed +0x18, Cost +0x1c, UseableByHero +0x20, OwnedByHero +0x21,
+004dabbc	- // ForceTrespassOnceFadedOut +0x22, and the two CIntelligentPointer<CThing> members PBuilding +0x23 and
+004dabbc	- // PThingUser +0x2b at UNALIGNED offsets (pack(1)).
+004dabbc	- // Shape: base constructor; the -1 player number is scheduled before the vtable store, the zero bytes
+004dabbc	- // and words share ebx (also the null argument pushed for both pointer constructors).
+004dabbc	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DABBC, 75 bytes.
+004dabbc	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+004dabbc	+ // Callees: CTCActionUseBase::CTCActionUseBase 0x004DA939, CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) 0x004A96F0.
+004dabbc	+ // Class table: 0x0123F784.
+004dabbc	+ // Compiled for size.
+004dabbc	- class CTCActionUseBase { public:                                   // 0x14 bytes, vtable 0x0123F09C
+004dabbc	-     unsigned char _body[0x10];                              // CTCBase + PActionUseDef + Usable
+004dabbc	-     CTCActionUseBase(CThing& owner);                        // 0x004DA939
+004dabbc	- #pragma pack(push, 1)
+004dabbc	- struct CIntelligentPointer {                                // CIntelligentPointer<CThing>: vtable + item
+004dabbc	-     void* m_pItem;
+004dabbc	-     CIntelligentPointer(CThing* thing);                     // 0x004A96F0
+004dabbc	- class CTCActionUseBed : public CTCActionUseBase { public:                 // vtable 0x0123F784
+004dabbc	-     bool                WaitingForFadeOut;                  // +0x14
+004dabbc	-     bool                WaitingForFadeIn;                   // +0x15
+004dabbc	-     bool                InAtomicAction;                     // +0x16
+004dabbc	-     bool                WaitingForConfirmation;             // +0x17
+004dabbc	-     long                PlayerNumberOfThingUsingBed;        // +0x18
+004dabbc	-     long                Cost;                               // +0x1c
+004dabbc	-     bool                UseableByHero;                      // +0x20
+004dabbc	-     bool                OwnedByHero;                        // +0x21
+004dabbc	-     bool                ForceTrespassOnceFadedOut;          // +0x22
+004dabbc	-     CIntelligentPointer PBuilding;                          // +0x23
+004dabbc	-     CIntelligentPointer PThingUser;                         // +0x2b
+004dabbc	-     CTCActionUseBed(CThing& owner);
+004dabbc	- #pragma pack(pop)
+004dabbc	- CTCActionUseBed::CTCActionUseBed(CThing& owner)
+004dabbc	-     : CTCActionUseBase(owner)
+004dabbc	-     , WaitingForFadeOut(false)
+004dabbc	-     , WaitingForFadeIn(false)
+004dabbc	-     , InAtomicAction(false)
+004dabbc	-     , WaitingForConfirmation(false)
+004dabbc	-     , PlayerNumberOfThingUsingBed(-1)
+004dabbc	-     , Cost(0)
+004dabbc	-     , UseableByHero(true)
+004dabbc	-     , OwnedByHero(false)
+004dabbc	-     , ForceTrespassOnceFadedOut(false)
+004dabbc	-     , PBuilding(0)
+004dabbc	-     , PThingUser(0)
+004dabbc	+ CTCActionUseBed::CTCActionUseBed(CThing& thing)
+004dabbc	+     : CTCActionUseBase(thing), WaitingForFadeOut(false), WaitingForFadeIn(false), InAtomicAction(false), WaitingForConfirmation(false), PlayerNumberOfThingUsingBed(-1), Cost(0),
+004dabbc	+       UseableByHero(true), OwnedByHero(false), ForceTrespassOnceFadedOut(false), PBuilding(0), PThingUser(0)
+0071ee70	- // CCountedPointer<CUnprovenPointee_0071ee70>::~CCountedPointer() -- release one counted pointer
+0071ee70	- // Leaf: ??1?$CCountedPointer@VCUnprovenPointee_0071ee70@@@@QAE@XZ
+0071ee70	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0071EE70, 53 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
+0071ee70	- //
+0071ee70	- // The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
+0071ee70	- // freed. Data and then Info are cleared (the destructor's Data-first order, engine/CCountedPointer.h: retail emits one
+0071ee70	- // ~CCountedPointer COMDAT per T). The catalog's "Release" placeholder and the earlier _Dest_val label name this body; the
+0071ee70	- // order of the two stores is the destructor's, not ReleaseData's (Info first).
+0071ee70	- // T unresolved: no typed caller with PDB evidence names the pointee, so a stand-in pointee class carries it (CUnproven<Kind>_<addr>, EXTRA_RULES 2026-10-28).
+0071ee70	- // Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
+0071ee70	+ // CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::~CCountedPointer() -- the count goes down by one; at zero the data and the count block are deleted
+0071ee70	+ // Leaf: ??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+0071ee70	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0071EE70, 53 bytes.
+0071ee70	+ // Name: FableWin.pdb and Ego_d.pdb.
+0071ee70	+ // Callees: the DeleteFunc of the count block (indirect), operator delete 0x00BFE9BC.
+0071ee70	+ // Pointee: the member PMeshMorphSet of CTCSimpleAppearanceMorph (class records of Ego_r.pdb and FableWin.pdb); its deleting destructor 0x007276D0 is the only caller
+0071ee70	+ //   in Fable.exe.
+0071ee70	- template CCountedPointer<CUnprovenPointee_0071ee70>::~CCountedPointer();
+0071ee70	+ template CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::~CCountedPointer();
+00727580	- // CTCSimpleAppearanceMorph::CTCSimpleAppearanceMorph(CThing& thing) -- initialize the component and its empty state.
+00727580	+ // CTCSimpleAppearanceMorph::CTCSimpleAppearanceMorph(CThing& thing) -- no morph set yet
+00727580	- // Identity: proven; own vtable RTTI CTCSimpleAppearanceMorph; PDB PMeshMorphSet+12 is8-byte counted pointer; own CThing& ctor factory0x4D2A14; base CTCBase(CThing&)0x686800 and own vtable0x012664a4.
+00727580	- // Storage audit: original CIVCountedPointer<T>::Object storage is CIVCountedPointeeBase*, preserving original template/API identity. Prior selected snapshot/history unchanged.
+00727580	- // Layout: no target-class engine header; generated CTCBase header uses a data-member vptr, so the real polymorphic base chain is required to retain the own vtable and member+12.
+00727580	- // Complete-model audit: original field/base/signature revision; unused common declarations pruned. IVRefCount is unsigned long, Release()const returns long, definition pointers store CDefPointeeBase* and default through ENullDef. All helper uncertainty and omitted unused APIs are documented in COMPLETE_INTRUSIVE_MODEL_AUDIT.md. No original full layout is claimed for forward-only pointees.
+00727580	- #define CIVCountedPointeeBase CIVCountedPointeeBase_HeaderEvidence
+00727580	- #define CTCBase CTCBase_HeaderEvidence
+00727580	- #define CBaseObject CBaseObject_HeaderEvidence
+00727580	- #define CClass CClass_HeaderEvidence
+00727580	- #ifndef _MSC_VER
+00727580	- #define __forceinline inline
+00727580	- #define NOINLINE __attribute__((noinline))
+00727580	- typedef __SIZE_TYPE__ PlacementSize;
+00727580	- #else
+00727580	- #define NOINLINE __declspec(noinline)
+00727580	- typedef unsigned int PlacementSize;
+00727580	- #endif
+00727580	- inline void* operator new(PlacementSize,void* p){return p;}
+00727580	- class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
+00727580	- template<class T>class CIVCountedPointer{public:CIVCountedPointeeBase* Object;CIVCountedPointer():Object(0){}CIVCountedPointer(const CIVCountedPointer& other):Object(other.Object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CIVCountedPointer(){if(Object){Object->Release();Object=0;}}CIVCountedPointer& operator=(const CIVCountedPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+00727580	- class CBaseClassNonCopyable:public CBaseClass{};
+00727580	- class CThing;class CGameDefinitionManager;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);virtual ~CTCBase();virtual void UnknownCTCSlot1(){}virtual void UnknownCTCSlot2(){}virtual void UnknownCTCSlot3(){}virtual void OnCreate();protected:const CGameDefinitionManager& GetDefinitionManager()const;};
+00727580	- class CCPPointerInfo;template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;CCountedPointer():Data(0),Info(0){}~CCountedPointer();};
+00727580	- class CTCAppearanceMorphBase:public CTCBase{public:class CMeshMorphSet;CTCAppearanceMorphBase(CThing& thing):CTCBase(thing){}};class CTCSimpleAppearanceMorph:public CTCAppearanceMorphBase{public:CCountedPointer<CMeshMorphSet> PMeshMorphSet;CTCSimpleAppearanceMorph(CThing&);virtual void OnCreate();};CTCSimpleAppearanceMorph::CTCSimpleAppearanceMorph(CThing& thing):CTCAppearanceMorphBase(thing){}
+00727580	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00727580, 33 bytes.
+00727580	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00727580	+ // Callees: CTCBase::CTCBase 0x00686800.
+00727580	+ // Class tables: 0x012664A4; CTCAppearanceMorphBase 0x01265B34.
+00727580	- #ifdef _MSC_VER
+00727580	- typedef char AuditSize_0[(sizeof(CIVCountedPointeeBase)==8)?1:-1];
+00727580	- typedef char AuditSize_1[(sizeof(CTCBase)==12)?1:-1];
+00727580	- typedef char AuditSize_2[(sizeof(CTCAppearanceMorphBase)==12)?1:-1];
+00727580	- typedef char AuditSize_3[(sizeof(CTCSimpleAppearanceMorph)==20)?1:-1];
+00727580	- #endif
+00727580	+ CTCSimpleAppearanceMorph::CTCSimpleAppearanceMorph(CThing& thing)
+00727580	+     : CTCAppearanceMorphBase(thing)
+007276d0	- #pragma optimize("t", on)
+007276d0	- class CTCBase {
+007276d0	- extern void __fastcall DestructMember_0071ee70(void* member);
+007276d0	- void* __fastcall CTCSimpleAppearanceMorph_CompositeScalarDeletingDestructor(void* morph, int, unsigned int flags)
+007276d0	-     DestructMember_0071ee70(static_cast<unsigned char*>(morph) + 12);
+007276d0	-     ((CTCBase*)(morph))->CTCBase::~CTCBase();
+007276d0	-     if (flags & 1)
+007276d0	-         operator delete(morph);
+007276d0	-     return morph;
+007276d0	+ // CTCSimpleAppearanceMorph's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007276d0	+ // Leaf: ??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z
+007276d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007276D0, 40 bytes.
+007276d0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007276d0	+ // Unit: include-only row (Option S) of 0x00727580, whose file writes the class table; the compiler makes this function with it.
+00727b40	- // CTCRandomAppearanceMorph::~CTCRandomAppearanceMorph() -- random appearance morph TC dtor: unless the parent thing is dead, unregister this appearance component from the parent's graphic appearance TC; then the member dtors (primitive handle vector, mesh morph set counted pointer), the CAGraphicAppearanceComponent base and ~CTCBase
+00727b40	+ // CTCRandomAppearanceMorph::~CTCRandomAppearanceMorph() -- leaves the graphic appearance of the thing, unless the thing is dead
+00727b40	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00727b40	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00727B40, 120 bytes, tail jump to the base destructor.
+00727b40	- // Identity: the vtable stores 0x0126653C / 0x01266520 both carry RTTI `.?AVCTCRandomAppearanceMorph@@`; rtti_bases:
+00727b40	- //   CTCRandomAppearanceMorph : CTCAppearanceMorphBase (+0) : CTCBase, NGraphicAppearance::CAGraphicAppearanceComponent (+0xC);
+00727b40	- //   FableWin.pdb has `??1CTCRandomAppearanceMorph@@UAE@XZ`, and the scalar deleting dtor 0x00728590 (primary slot 0) calls
+00727b40	- //   this body. The catalog label is right.
+00727b40	- // Callees: NGraphicAppearance::CTCGraphicAppearance::UnregisterComponent 0x004C0000 (FableWin.pdb
+00727b40	- //   `?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z`: by reference; the
+00727b40	- //   two bound spellings take a pointer), free 0x00BFEA14 (PrimHandles block), operator delete 0x00BFE9BC (the counted pointer's
+00727b40	- //   info block), CTCBase::~CTCBase 0x00686830 (tail jump; CTCAppearanceMorphBase's dtor is implicit, no vptr store). The
+00727b40	- //   CAGraphicAppearanceComponent dtor is inline: only its vptr store 0x0125A170 remains (RTTI
+00727b40	- //   `.?AVCAGraphicAppearanceComponent@NGraphicAppearance@@`; slots 0/1 are _purecall).
+00727b40	- // Layout: Ego_r.pdb CTCRandomAppearanceMorph (0x30) with the retail STLport vector (0xC): the component base +0x0C,
+00727b40	- //   PMeshMorphSet +0x10 (CCountedPointer: Data, Info), Seed +0x18, PrimHandles +0x1C, PTCSkeletalMorph +0x28. CThing:
+00727b40	- //   PTCGraphicAppearance +0x64 and the Dead bit (bit 0 of +0x91) are the Ego_r offsets minus 0x10 (STLport CVectorMap/list).
+00727b40	- //   No engine header exists for these classes; engine/CTCBase.h flattens the vptr (header debt).
+00727b40	- // Shape: user body `if (!ParentThing->Dead) ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);`, then the implicit
+00727b40	- //   member dtors in reverse order and the bases in reverse order (component base vptr store, then the CTCBase chain).
+00727b40	- void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+00727b40	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+00727b40	- extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
+00727b40	- template <class _Tp> class allocator { public:
+00727b40	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00727b40	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public:
+00727b40	-     _Tp _M_data;
+00727b40	- struct __true_type { __true_type() { } };
+00727b40	- inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+00727b40	-     return (__last == __first) ? __result :
+00727b40	-         ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+00727b40	-         ((const char*)__last - (const char*)__first);
+00727b40	- template <class _Tp> inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, const __true_type&)
+00727b40	-     return (_Tp*)__copy_trivial(__first, __last, __result);
+00727b40	- template <class _Tp, class _Alloc> class _Vector_base { public:
+00727b40	-     _Tp* _M_start;                                          // +0x0
+00727b40	-     _Tp* _M_finish;                                         // +0x4
+00727b40	-     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x8
+00727b40	-     ~_Vector_base()
+00727b40	-         if (_M_start != 0)
+00727b40	-             _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+00727b40	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> { public:
+00727b40	-     typedef _Tp* iterator;
+00727b40	-     typedef unsigned int size_type;
+00727b40	-     iterator begin() { return this->_M_start; }
+00727b40	-     iterator end() { return this->_M_finish; }
+00727b40	-     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+00727b40	-     _Tp& operator[](size_type __n) { return *(begin() + __n); }
+00727b40	-     iterator erase(iterator __first, iterator __last)
+00727b40	-         _Tp* __i = __copy_ptrs(__last, this->_M_finish, __first, __true_type());
+00727b40	-         this->_M_finish = __i;
+00727b40	-         return __first;
+00727b40	-     void clear() { erase(begin(), end()); }
+00727b40	- class CBaseClassNonCopyable : public CBaseClass { public:
+00727b40	- class CTCBase : public CBaseClassNonCopyable { public:
+00727b40	-     CThing* ParentThing;                                    // +0x04
+00727b40	-     bool    ToBeRemoved;                                    // +0x08
+00727b40	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00727b40	-     void RemoveFromGlobalTCs();                             // 0x00686DF0
+00727b40	- class CAGraphicAppearanceComponent { public:                // vtable 0x0125A170
+00727b40	-     ~CAGraphicAppearanceComponent() { }
+00727b40	- class CTCGraphicAppearance { public:
+00727b40	-     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
+00727b40	- class CThing { public:                                      // retail offsets (Ego_r minus 0x10 past Components)
+00727b40	-     unsigned char                               _pad00[0x64];
+00727b40	-     NGraphicAppearance::CTCGraphicAppearance*   PTCGraphicAppearance;   // +0x64
+00727b40	-     unsigned char                               _pad68[0x29];
+00727b40	-     unsigned char                               Dead : 1;               // +0x91 bit 0
+00727b40	- class CTCAppearanceMorphBase : public CTCBase { public:
+00727b40	- class CTCRandomAppearanceMorph : public CTCAppearanceMorphBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:
+00727b40	-     CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>  PMeshMorphSet;      // +0x10
+00727b40	-     unsigned long                                           Seed;               // +0x18
+00727b40	-     std::vector<NGraphicAppearance::CPrimitive*>            PrimHandles;        // +0x1C
+00727b40	-     CTCSkeletalMorph*                                       PTCSkeletalMorph;   // +0x28
+00727b40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00727B40, 120 bytes.
+00727b40	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00727b40	+ // Callees: CTCGraphicAppearance::UnregisterComponent 0x004C0000, CTCBase::~CTCBase 0x00686830.
+00727b40	+ // Class tables: 0x0126653C and 0x01266520; CAGraphicAppearanceComponent 0x0125A170.
+00727b40	-     if (!ParentThing->Dead)
+00727b40	-         ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);
+00727b40	+     if (!ParentThing->IsDead())
+00727b40	+         ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+00727c20	- // CTCRandomAppearanceMorph::GetMeshesUsed(vector<NGraphicAppearance::CMeshInfo>& meshes) const -- report the meshes this appearance uses: the main graphic's mesh (primary) and the mesh of every part of the current morph set, all at the main graphic's render size
+00727c20	- // Leaf: GetMeshesUsed
+00727c20	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets).
+00727c20	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00727C20, 214 bytes (`ret 4`). CTCRandomAppearanceMorph's CAGraphicAppearanceComponent vtable
+00727c20	- //   0x01266520 slot 2 (catalog "CTCRandomAppearanceMorph::GetMeshesUsed"; PDB ?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@...@Z):
+00727c20	- //   `this` is the component subobject at +0x0c (ParentThing is [ecx-8], PMeshMorphSet [ecx+4]).
+00727c20	- // Callees: STLport vector<CMeshInfo>::_M_insert_overflow(pos, const T&, const __true_type&, 1, true) @ 0x007091A0.
+00727c20	- // Layout: Ego_r.pdb NGraphicAppearance::CMeshInfo {Index, SizeX, PrimaryMesh:1} (12); CTCGraphicAppearance MainGraphic +0x44 (as
+00727c20	- //   landed, CEngineGraphic BankIndex +0, RenderSizeX +8; pack(2), 14 bytes); CMeshMorphSet MeshParts {first, last, end} with
+00727c20	- //   16-byte retail parts (MeshIndex +0).
+00727c20	- // Tried: one named CMeshInfo reused (loads in the wrong order), the same with SizeX/flag/Index store order, constructor
+00727c20	- //   temporaries (this source: everything but the copy schedule). Next: lane gap: copy scheduling of a 12-byte POD in placement new.
+00727c20	- inline void* operator new(unsigned int, void* where) { return where; }
+00727c20	- struct __true_type { __true_type() { } };
+00727c20	-     class CMeshInfo { public:                                  // 12 bytes
+00727c20	-         long          Index;                            // +0x00
+00727c20	-         float         SizeX;                            // +0x04
+00727c20	-         unsigned char PrimaryMesh : 1;                  // +0x08
+00727c20	-         CMeshInfo(long index, float sizeX, bool primaryMesh) : Index(index), SizeX(sizeX) { PrimaryMesh = primaryMesh; }
+00727c20	- template <class T> struct vector {                      // STLport vector, 12 bytes
+00727c20	-     T* _M_start; T* _M_finish; T* _M_end_of_storage;
+00727c20	-     void _M_insert_overflow(T* position, const T& x, const __true_type& tag, unsigned long fillLength, bool atEnd);   // 0x007091A0
+00727c20	-     void push_back(const T& x)
+00727c20	-         if (_M_finish != _M_end_of_storage) {
+00727c20	-             new (_M_finish) T(x);
+00727c20	-             ++_M_finish;
+00727c20	-         } else
+00727c20	-             _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
+00727c20	- void* GrowVectorStorage_s7(void* vector, unsigned long count);
+00727c20	+ // CTCRandomAppearanceMorph::GetMeshesUsed(std::vector<CMeshInfo>& meshes) const -- adds the main graphic and every part of the morph set, with the size of the main
+00727c20	+ //   graphic, as primary meshes
+00727c20	+ // Leaf: ?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+00727c20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00727C20, 214 bytes.
+00727c20	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00727c20	+ // Callees: std::vector<CMeshInfo>::_M_insert_overflow 0x007091A0.
+00727c20	+ // Compiled with /Gr: Fable.exe calls STLport's __uninitialized_copy 0x004C2AD0 in 0x007091A0 with arguments in ecx and edx; STLport gives this function no calling
+00727c20	+ //   convention.
+00727c20	+ // Flags: /Gr
+00727c20	- #pragma auto_inline(off)
+00727c20	- // Same-TU body of the vector growth member (_M_insert_overflow, instantiated in retail's TU): the new storage receives the value
+00727c20	- // read through its const reference; the empty tag is never touched.
+00727c20	- template <class T>
+00727c20	- __declspec(noinline) void vector<T>::_M_insert_overflow(T* position, const T& x, const __true_type& tag, unsigned long fillLength, bool atEnd)
+00727c20	+ void CTCRandomAppearanceMorph::GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo>& meshes) const
+00727c20	-     T* p = (T*)GrowVectorStorage_s7(this, fillLength);
+00727c20	-     if (p)
+00727c20	-         new (p) T(x);
+00727c20	- #pragma auto_inline(on)
+00727c20	- #pragma pack(push, 2)
+00727c20	- class CEngineGraphic { public:                                 // 14 bytes (PDB)
+00727c20	-     unsigned long BankIndex;                            // +0x00
+00727c20	-     float         AnimStep;                             // +0x04
+00727c20	-     float         RenderSizeX;                          // +0x08
+00727c20	-     bool          AdditiveAlpha;                        // +0x0c
+00727c20	-     unsigned char Type;                                 // +0x0d
+00727c20	- #pragma pack(pop)
+00727c20	- struct CTCGraphicAppearance {
+00727c20	-     unsigned char  _pad00[0x44];
+00727c20	-     CEngineGraphic MainGraphic;                         // +0x44
+00727c20	- class CThing {
+00727c20	-     unsigned char         _pad00[0x64];
+00727c20	-     CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64 (retail)
+00727c20	- class CEngineTextureMorphSet { public: void* _M_start; void* _M_finish; void* _M_end_of_storage; };
+00727c20	- class CTCAppearanceMorphBase { public:
+00727c20	-     class CMeshMorphSet { public:
+00727c20	-         class CMeshMorphSetParts { public:                     // 16 bytes in retail
+00727c20	-             unsigned long          MeshIndex;           // +0x00
+00727c20	-             CEngineTextureMorphSet TextureMorphs;       // +0x04
+00727c20	-         struct CPartArray {                             // CArray<CMeshMorphSetParts> {first, last, end}
+00727c20	-             CMeshMorphSetParts* m_pFirst;
+00727c20	-             CMeshMorphSetParts* m_pLast;
+00727c20	-             CMeshMorphSetParts* m_pEnd;
+00727c20	-         CPartArray MeshParts;                           // +0x00
+00727c20	- class CTCBase { public:
+00727c20	-     CThing* ParentThing;                                // +0x04
+00727c20	-     bool    ToBeRemoved;                                // +0x08
+00727c20	-     bool    IsInGlobalUpdateTCs;                        // +0x09
+00727c20	-     class CAGraphicAppearanceComponent { public:               // vtable 0x0125A170
+00727c20	- class CTCRandomAppearanceMorph : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:
+00727c20	-     CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet> PMeshMorphSet;   // +0x10
+00727c20	-     unsigned long     Seed;                             // +0x18
+00727c20	- void CTCRandomAppearanceMorph::GetMeshesUsed(vector<NGraphicAppearance::CMeshInfo>& meshes) const
+00727c20	-     const CEngineGraphic& graphic = ParentThing->PTCGraphicAppearance->MainGraphic;
+00727c20	+     const CEngineGraphic& graphic = ParentThing->GetTCGraphicAppearance()->GetMainGraphic();
+00727c20	-     for (const CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts* part = PMeshMorphSet->MeshParts.m_pFirst;
+00727c20	-          part != PMeshMorphSet->MeshParts.m_pLast; ++part)
+00727c20	+     for (const CMeshMorphSet::CMeshMorphSetParts* part = PMeshMorphSet->MeshParts.begin(); part != PMeshMorphSet->MeshParts.end(); ++part)
+00728000	- // CTCRandomAppearanceMorph::CTCRandomAppearanceMorph(CThing& thing) -- thing-component and appearance-component bases, an empty mesh-morph set, the appearance seed taken from (and advancing) the world seed, then registration with the owner's graphic appearance
+00728000	- // Leaf: ??0CTCRandomAppearanceMorph
+00728000	- // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+00728000	- //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+00728000	- //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+00728000	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets).
+00728000	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00728000, 188 bytes (`ret 4`; PDB ??0CTCRandomAppearanceMorph@@QAE@AAVCThing@@@Z).
+00728000	- // Callees: CTCBase::CTCBase(CThing*) @ 0x00686800, operator new @ 0x00BFEA1A (0x18), CCountedPointer<CMeshMorphSet>::Reset(T*)
+00728000	- //   @ 0x007222F0 (manifest type argument propagated), CThing::PeekComponent() const @ 0x004C7A70 (PDB
+00728000	- //   ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ; landed callers name it "GetDisplayEngine"), GFROR13 @ 0x00497890,
+00728000	- //   CTCGraphicAppearance::RegisterComponent @ 0x004BD390.
+00728000	- // Vtables: CAGraphicAppearanceComponent 0x0125A170, CTCRandomAppearanceMorph 0x0126653C (primary) / 0x01266520 (component base).
+00728000	- // Layout: Ego_r.pdb CTCRandomAppearanceMorph: PMeshMorphSet +0x10 (CCountedPointer), Seed +0x18, PrimHandles +0x1c (12-byte
+00728000	- //   retail STLport vector, PDB 16), PTCSkeletalMorph +0x28 (PDB +0x2c); CMainGameComponent WorldSeed +0x1613c; CThing
+00728000	- //   PTCGraphicAppearance +0x64 (as the landed ReplaceableMesh ctor 0x007A66A0, whose two-base model this follows).
+00728000	- // Shape: the counted pointer, the vector and the init-list pointer all zero after the vtable stores (one `xor ebp,ebp`); the
+00728000	- //   morph set's two vectors zero inside the null-checked new; GetPWorldSeed() is the inline `&PeekComponent().WorldSeed`
+00728000	- //   (called twice: read, then the inline seed step `*s = *s * 0x24A1 + 0x24DF ; *s = GFROR13(*s)`).
+00728000	- void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
+00728000	- long __fastcall GFROR13(unsigned long);  // 0x00497890
+00728000	- template <class T> struct vector {                      // retail STLport vector, 12 bytes
+00728000	-     T* _M_start; T* _M_finish; T* _M_end_of_storage;
+00728000	-     vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+00728000	- class CMainGameComponent { public:
+00728000	-     unsigned char _pad00[0x1613c];
+00728000	-     unsigned long WorldSeed;                            // +0x1613c (PDB = retail)
+00728000	-     class CAGraphicAppearanceComponent { public:               // vtable 0x0125A170
+00728000	-         CAGraphicAppearanceComponent() { }
+00728000	- struct CTCGraphicAppearance {
+00728000	-     void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent* component);   // 0x004BD390
+00728000	- class CThing { public:
+00728000	-     unsigned char         _pad_0x00[0x64];
+00728000	-     CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64 (retail)
+00728000	-     const CMainGameComponent& PeekComponent() const;    // 0x004C7A70
+00728000	-     unsigned long* GetPWorldSeed() const { return const_cast<unsigned long*>(&PeekComponent().WorldSeed); }
+00728000	- inline unsigned long GFNextRandomSeed(unsigned long* seed)
+00728000	+ // CTCRandomAppearanceMorph::CTCRandomAppearanceMorph(CThing& thing) -- an empty morph set, a seed taken from the seed of the world, which moves on; registers with
+00728000	+ //   the graphic appearance of the thing
+00728000	+ // Leaf: ??0CTCRandomAppearanceMorph@@QAE@AAVCThing@@@Z
+00728000	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00728000, 188 bytes.
+00728000	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00728000	+ // Callees: CTCBase::CTCBase 0x00686800, CCountedPointer<CMeshMorphSet>::Reset 0x007222F0, CThing::PeekComponent 0x004C7A70, GFROR13 0x00497890,
+00728000	+ //   CTCGraphicAppearance::RegisterComponent 0x004BD390.
+00728000	+ // Class tables: 0x0126653C and 0x01266520; CTCAppearanceMorphBase 0x01265B34, CAGraphicAppearanceComponent 0x0125A170.
+00728000	+ CTCRandomAppearanceMorph::CTCRandomAppearanceMorph(CThing& thing)
+00728000	+     : CTCAppearanceMorphBase(thing), PTCSkeletalMorph(0)
+00728000	+     PMeshMorphSet.Reset(new CMeshMorphSet);
+00728000	+     Seed = *thing.PeekComponent().GetWorldSeed();
+00728000	+     unsigned long* seed = thing.PeekComponent().GetWorldSeed();
+00728000	-     return *seed;
+00728000	+     ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
+00728000	- class CTCBase { public:                                        // 0x0c bytes: vptr, ParentThing, ToBeRemoved, IsInGlobalUpdateTCs
+00728000	-     CThing* ParentThing;                                // +0x04
+00728000	-     bool    ToBeRemoved;                                // +0x08
+00728000	-     bool    IsInGlobalUpdateTCs;                        // +0x09
+00728000	-     CTCBase(CThing& owner);                             // 0x00686800
+00728000	- class CTCAppearanceMorphBase { public:
+00728000	-     class CMeshMorphSet { public:                              // 0x18 bytes
+00728000	-         vector<long> MeshMorphs;
+00728000	-         vector<long> TextureMorphs;
+00728000	- class CTCRandomAppearanceMorph : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:
+00728000	-     CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet> PMeshMorphSet;   // +0x10
+00728000	-     unsigned long     Seed;                             // +0x18
+00728000	-     vector<NGraphicAppearance::CPrimitive*> PrimHandles; // +0x1c
+00728000	-     CTCSkeletalMorph* PTCSkeletalMorph;                 // +0x28 (PDB +0x2c)
+00728000	-     CTCRandomAppearanceMorph(CThing& thing);
+00728000	- CTCRandomAppearanceMorph::CTCRandomAppearanceMorph(CThing& thing)
+00728000	-     : CTCBase(thing), CAGraphicAppearanceComponent(), PTCSkeletalMorph(0)
+00728000	-     PMeshMorphSet.Reset(new CTCAppearanceMorphBase::CMeshMorphSet);
+00728000	-     Seed = *thing.GetPWorldSeed();
+00728000	-     GFNextRandomSeed(thing.GetPWorldSeed());
+00728000	-     ParentThing->PTCGraphicAppearance->RegisterComponent(this);
+00728590	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00728590	- class CTCRandomAppearanceMorph { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00728590	- void __cdecl operator delete(void* p);
+00728590	- void* CTCRandomAppearanceMorph::ScalarDeletingDestructor(unsigned flags) {
+00728590	-     this->Dtor();
+00728590	-     if (flags & 1) ::operator delete(this);
+00728590	-     return this;
+00728590	+ // CTCRandomAppearanceMorph's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00728590	+ // Leaf: ??_GCTCRandomAppearanceMorph@@UAEPAXI@Z
+00728590	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00728590, 30 bytes.
+00728590	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00728590	+ // Unit: include-only row (Option S) of 0x00728000, whose file writes the class table; the compiler makes this function with it.
+00753170	- // CTCLook::CTCLook(CThing& thing) -- CTCBase(thing) + the graphic-appearance component base, look state cleared (state 1, flags 0x17, eye angles marked changed), register with the owner's graphic appearance and remember the owner as the parent creature when it is one
+00753170	- // Leaf: ??0CTCLook
+00753170	- // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCLook@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCLook@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
+00753170	- // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+00753170	- //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+00753170	- //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+00753170	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00753170	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00753170	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00753170, length 284 bytes (+ int3 padding), `ret 4`. Vtables: CTCLook primary
+00753170	- // 0x01269744, the NGraphicAppearance::CAGraphicAppearanceComponent base 0x0125A170 (stored first by its inline ctor) and
+00753170	- // CTCLook's side 0x012697B8 at +0xC (rtti-vtables.tsv).
+00753170	- // Callees: CTCBase::CTCBase(CThing*) @ 0x00686800 (catalog "CEngineSubPrimitive2DClockSprite" is propagated),
+00753170	- // NGraphicAppearance::CTCGraphicAppearance::RegisterComponent @ 0x004BD390 (owner +0x64, the +0xC subobject; catalog
+00753170	- // "DoubleLinkedListInsertNode" is propagated). Global: a once-only flag byte 0x013BAD59 set after the first construction.
+00753170	- // Shape: the landed CTCLight ctor 0x00640F00 model: an init-list in declaration order (VC7.1 shares ebx for the zeroes and
+00753170	- // ecx = 1 for HeadTurnState / BodyTurnState / CanTurnBody / EyeAnglesChanged / FirstTimeThrough, sinking the three
+00753170	- // first ones below the LookFlags store), the STLport vector as _Vector_base + _STLP_alloc_proxy, the two counted
+00753170	- // pointers' own zeroing ctors; PosToLookAt is built from three zeroes, DirectionToLookIn, TurningViaAnimMinAngle and
+00753170	- // TimeToStopLooking are left unset. The parent-creature test reads ThingTypeFlags (+0x6c, bit 3) of the re-read owner.
+00753170	- // Layout: Ego_r.pdb CTCLook (0xd4) with the 12-byte retail STLport vector (TargetAcquired onward 4 below the PDB):
+00753170	- // PParentCreature +0x10, PDef +0x14, PAppearanceDef +0x18, ..., LookFlags +0x64, PosToLookAt +0x68, EyeAnglesChanged +0x80,
+00753170	- // eye primitives +0x84/+0x88, TurningAnims +0x8c, PCurrentTurningAnim +0x9c, TargetAcquired +0xa0, CachedHeadPos +0xa1
+00753170	- // (unaligned in the PDB as well: the 3 floats are modelled with pack(1)), HeadCacheTimer +0xb0, OneFrameDelay +0xb8,
+00753170	- // PHeadTurnAnimH/V +0xbc/+0xc4, FirstTimeThrough +0xcc. No engine header for CTCLook.
+00753170	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00753170	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00753170	- //   0x004BD390 ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z (was ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z)
+00753170	- class CTCGraphicAppearance { public:
+00753170	-     void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent&);   // 0x004BD390
+00753170	- class CAGraphicAppearanceComponent { public:               // vtable 0x0125A170
+00753170	-     CAGraphicAppearanceComponent() { }
+00753170	- class CThing { public:
+00753170	-     unsigned char _pad00[0x64];
+00753170	-     NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;   // +0x64
+00753170	-     unsigned char _pad68[0x6c - 0x68];
+00753170	-     unsigned long ThingTypeFlags;                   // +0x6c (PDB +0x7c)
+00753170	+ // CTCLook::CTCLook(CThing& thing) -- looks straight ahead, not turning; registers with the graphic appearance of the thing
+00753170	+ // Leaf: ??0CTCLook@@QAE@AAVCThing@@@Z
+00753170	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00753170, 286 bytes.
+00753170	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00753170	+ // Callees: CTCBase::CTCBase 0x00686800, CTCGraphicAppearance::RegisterComponent 0x004BD390.
+00753170	+ // Class tables: 0x01269744 and 0x012697B8; CAGraphicAppearanceComponent 0x0125A170.
+00753170	+ // Global: 0x013BAD59, set after the first construction; its name is descriptive.
+00753170	- #pragma pack(push, 1)
+00753170	- struct CPackedVector { float X, Y, Z; CPackedVector(float x, float y, float z) : X(x), Y(y), Z(z) { } };
+00753170	- #pragma pack(pop)
+00753170	- template<class T> class CDefPointer { public:
+00753170	-     T* Object;
+00753170	-     CDefPointer() : Object(0) { }
+00753170	- template <class T> struct CAllocator {              // STLport allocator<T>: empty
+00753170	-     CAllocator() { }
+00753170	- template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+00753170	-     T* m_data;
+00753170	-     CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+00753170	- template <class T> struct CVectorBase {             // STLport _Vector_base<T, allocator<T> >
+00753170	-     T*             _M_start;
+00753170	-     T*             _M_finish;
+00753170	-     CAllocProxy<T> _M_end_of_storage;
+00753170	-     CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
+00753170	- struct STurningAnim { float Angle; const CAnimationEntry* Entry; };   // std::pair<float, const CAnimationEntry*>
+00753170	- template<class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
+00753170	-     CVector() : CVectorBase<T>(CAllocator<T>()) { }
+00753170	- class CTCBase { public:
+00753170	-     CThing* ParentThing;                            // +0x04
+00753170	-     bool ToBeRemoved;                               // +0x08
+00753170	-     bool IsInGlobalUpdateTCs;                       // +0x09
+00753170	-     CTCBase(CThing& thing);                         // 0x00686800
+00753170	- class CTCLook : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x01269744 / 0x012697B8
+00753170	-     CThingCreatureBase*          PParentCreature;               // +0x10
+00753170	-     CDefPointer<const CLookDef>  PDef;                          // +0x14
+00753170	-     CDefPointer<const CAppearanceDef> PAppearanceDef;           // +0x18
+00753170	-     float RecoveryAngleToLookAtXY;                              // +0x1c
+00753170	-     float RecoveryAngleToLookAtYZ;                              // +0x20
+00753170	-     float BodyAngleXY;                                          // +0x24
+00753170	-     float BodyAngleYZ;                                          // +0x28
+00753170	-     float HeadAngleRelToBodyXY;                                 // +0x2c
+00753170	-     float HeadAngleRelToBodyYZ;                                 // +0x30
+00753170	-     float EyeAnglesRelToHeadXY;                                 // +0x34
+00753170	-     float EyeAnglesRelToHeadYZ;                                 // +0x38
+00753170	-     long  LookTimer;                                            // +0x3c
+00753170	-     bool  UsingOldStyleTurning;                                 // +0x40
+00753170	-     bool  TurningViaAnimationDisable;                           // +0x41
+00753170	-     float FractionOfTurningToAcceptEachFrame;                   // +0x44
+00753170	-     long  HeadTurnState;                                        // +0x48
+00753170	-     long  BodyTurnState;                                        // +0x4c
+00753170	-     bool  CanTurnBody;                                          // +0x50
+00753170	-     float BodyVelocityXY;                                       // +0x54
+00753170	-     float BodyVelocityYZ;                                       // +0x58
+00753170	-     float HeadVelocityXY;                                       // +0x5c
+00753170	-     float HeadVelocityYZ;                                       // +0x60
+00753170	-     long  LookFlags;                                            // +0x64
+00753170	-     C3DVector PosToLookAt;                                      // +0x68
+00753170	-     C3DVector DirectionToLookIn;                                // +0x74
+00753170	-     bool  EyeAnglesChanged;                                     // +0x80
+00753170	-     CPrimitive* LeftEyePrimitive;                               // +0x84
+00753170	-     CPrimitive* RightEyePrimitive;                              // +0x88
+00753170	-     CVector<STurningAnim> TurningAnims;                         // +0x8c
+00753170	-     float TurningViaAnimMinAngle;                               // +0x98
+00753170	-     CAnimationEntry* PCurrentTurningAnim;                       // +0x9c
+00753170	-     bool  TargetAcquired;                                       // +0xa0
+00753170	-     CPackedVector CachedHeadPos;                                // +0xa1
+00753170	-     long  HeadCacheTimer;                                       // +0xb0
+00753170	-     long  TimeToStopLooking;                                    // +0xb4
+00753170	-     bool  OneFrameDelay;                                        // +0xb8
+00753170	-     CCountedPointer<CAnimEntryLite> PHeadTurnAnimH;             // +0xbc
+00753170	-     CCountedPointer<CAnimEntryLite> PHeadTurnAnimV;             // +0xc4
+00753170	-     bool  FirstTimeThrough;                                     // +0xcc
+00753170	-     CTCLook(CThing& thing);
+00753170	-     : CTCBase(thing)
+00753170	-     , PParentCreature(0)
+00753170	-     , RecoveryAngleToLookAtXY(0.0f)
+00753170	-     , RecoveryAngleToLookAtYZ(0.0f)
+00753170	-     , BodyAngleXY(0.0f)
+00753170	-     , BodyAngleYZ(0.0f)
+00753170	-     , HeadAngleRelToBodyXY(0.0f)
+00753170	-     , HeadAngleRelToBodyYZ(0.0f)
+00753170	-     , EyeAnglesRelToHeadXY(0.0f)
+00753170	-     , EyeAnglesRelToHeadYZ(0.0f)
+00753170	-     , LookTimer(0)
+00753170	-     , UsingOldStyleTurning(false)
+00753170	-     , TurningViaAnimationDisable(false)
+00753170	-     , FractionOfTurningToAcceptEachFrame(1.0f)
+00753170	-     , HeadTurnState(1)
+00753170	-     , BodyTurnState(1)
+00753170	-     , CanTurnBody(true)
+00753170	-     , BodyVelocityXY(0.0f)
+00753170	-     , BodyVelocityYZ(0.0f)
+00753170	-     , HeadVelocityXY(0.0f)
+00753170	-     , HeadVelocityYZ(0.0f)
+00753170	-     , LookFlags(0x17)
+00753170	-     , PosToLookAt(0.0f, 0.0f, 0.0f)
+00753170	-     , EyeAnglesChanged(true)
+00753170	-     , LeftEyePrimitive(0)
+00753170	-     , RightEyePrimitive(0)
+00753170	-     , PCurrentTurningAnim(0)
+00753170	-     , TargetAcquired(false)
+00753170	-     , CachedHeadPos(0.0f, 0.0f, 0.0f)
+00753170	-     , HeadCacheTimer(0)
+00753170	-     , OneFrameDelay(false)
+00753170	-     , FirstTimeThrough(true)
+00753170	+     : CTCBase(thing), PParentCreature(0), RecoveryAngleToLookAtXY(0.0f), RecoveryAngleToLookAtYZ(0.0f), BodyAngleXY(0.0f), BodyAngleYZ(0.0f), HeadAngleRelToBodyXY(0.0f),
+00753170	+       HeadAngleRelToBodyYZ(0.0f), EyeAnglesRelToHeadXY(0.0f), EyeAnglesRelToHeadYZ(0.0f), LookTimer(0), UsingOldStyleTurning(false), TurningViaAnimationDisable(false),
+00753170	+       FractionOfTurningToAcceptEachFrame(1.0f), HeadTurnState(1), BodyTurnState(1), CanTurnBody(true), BodyVelocityXY(0.0f), BodyVelocityYZ(0.0f), HeadVelocityXY(0.0f),
+00753170	+       HeadVelocityYZ(0.0f), LookFlags(0x17), PosToLookAt(0.0f, 0.0f, 0.0f), EyeAnglesChanged(true), LeftEyePrimitive(0), RightEyePrimitive(0), PCurrentTurningAnim(0),
+00753170	+       TargetAcquired(false), CachedHeadPos(0.0f, 0.0f, 0.0f), HeadCacheTimer(0), OneFrameDelay(false), FirstTimeThrough(true)
+00753170	-     ParentThing->PTCGraphicAppearance->RegisterComponent(*(this));
+00753170	-     if (ParentThing->ThingTypeFlags & 8)
+00753170	+     ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
+00753170	+     if (ParentThing->GetTypeFlags() & 8)
+00753290	- // CTCLook::~CTCLook() -- creature look (head/eye turning) component dtor: unless the parent thing is dead, unregister this appearance component from the parent's graphic appearance TC; then the member dtors in reverse order (the two head-turn anim counted pointers, the turning-anim vector, the appearance and look def pointers), the CAGraphicAppearanceComponent base and ~CTCBase
+00753290	+ // CTCLook::~CTCLook() -- leaves the graphic appearance of the thing, unless the thing is dead
+00753290	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00753290	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00753290	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00753290	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00753290, 228 bytes, tail jump to the base destructor.
+00753290	- // Identity: the vtable stores 0x01269744 / 0x012697B8 both carry RTTI `.?AVCTCLook@@` (rtti_bases: CTCLook : CTCBase (+0),
+00753290	- //   NGraphicAppearance::CAGraphicAppearanceComponent (+0xC)); slot 0 of 0x01269744 is the scalar deleting dtor 0x00755460,
+00753290	- //   the only caller (call at 0x00755463). Ego_r.pdb has `??1CTCLook@@UAE@XZ`; the catalog label is right.
+00753290	- // Callees: NGraphicAppearance::CTCGraphicAppearance::UnregisterComponent(CAGraphicAppearanceComponent&) 0x004C0000 (FableWin.pdb
+00753290	- //   reference spelling, as in chunk 563's 0x00727B40), operator delete 0x00BFE9BC (the counted pointers' info blocks), free
+00753290	- //   0x00BFEA14 (the TurningAnims block), CTCBase::~CTCBase 0x00686830 (tail jump); virtual calls: each count block's
+00753290	- //   DeleteFunc, each def's slot 1 on its last release. The CAGraphicAppearanceComponent dtor is inline: only its vptr store
+00753290	- //   0x0125A170 remains.
+00753290	- // Layout: Ego_r.pdb CTCLook (0xD4) with the retail 12-byte vector: the component base +0x0C, PParentCreature +0x10, PDef +0x14,
+00753290	- //   PAppearanceDef +0x18, TurningAnims +0x8C, CachedHeadPos +0xA1 (packed C3DVector), PHeadTurnAnimH +0xBC, PHeadTurnAnimV
+00753290	- //   +0xC4, FirstTimeThrough +0xCC. CThing: PTCGraphicAppearance +0x64, Dead bit 0 of +0x91. No engine header.
+00753290	- // Shape: user body `if (!ParentThing->IsDead()) ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);`;
+00753290	- //   CCountedPointer's inline release (`ReleaseData(); Data = 0; Info = 0;`) re-reads Info after each step.
+00753290	- void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+00753290	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+00753290	- template <class _Tp> class allocator { public:
+00753290	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00753290	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public:
+00753290	-     _Tp _M_data;
+00753290	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00753290	- template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+00753290	-     for (; __first != __last; ++__first)
+00753290	-         _Destroy(&*__first);
+00753290	- template <class _Tp, class _Alloc> class _Vector_base { public:
+00753290	-     _Tp* _M_start;                                          // +0x0
+00753290	-     _Tp* _M_finish;                                         // +0x4
+00753290	-     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x8
+00753290	-     ~_Vector_base()
+00753290	-         if (_M_start != 0)
+00753290	-             _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+00753290	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> { public:
+00753290	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+00753290	- template <class _T1, class _T2> struct pair {
+00753290	-     _T1 first;
+00753290	-     _T2 second;
+00753290	- class CBaseClassNonCopyable : public CBaseClass { public:
+00753290	- class CAGraphicAppearanceComponent { public:                // vtable 0x0125A170
+00753290	-     ~CAGraphicAppearanceComponent() { }
+00753290	- class CTCGraphicAppearance { public:
+00753290	-     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
+00753290	- class CThing { public:                                      // retail offsets (Ego_r minus 0x10 past Components)
+00753290	-     unsigned char                               _pad_0x00[0x64];
+00753290	-     NGraphicAppearance::CTCGraphicAppearance*   PTCGraphicAppearance;   // +0x64
+00753290	-     unsigned char                               _pad_0x68[0x29];
+00753290	-     bool                                        Dead : 1;               // +0x91 bit 0
+00753290	-     bool IsDead() const { return Dead; }
+00753290	-     void Kill(bool immediately);                            // 0x004C9B80
+00753290	- #pragma pack(push, 1)
+00753290	- #pragma pack(pop)
+00753290	- template <class T> inline bool IS_THING_ALIVE(const CIntelligentPointer<T>& p)
+00753290	-     if (p.Get() != 0) {
+00753290	-         if (!p->IsDead())
+00753290	-             return true;
+00753290	-     return false;
+00753290	- class CIVCountedPointeeBase { public:
+00753290	-     mutable unsigned long IVRefCount;                       // +0x04
+00753290	- class CResource : public CIVCountedPointeeBase { public:
+00753290	- class CDefPointeeBase : public CResource { public:
+00753290	- template <class T> class CDefPointer { public:
+00753290	-     CDefPointeeBase* Object;                                // +0x00
+00753290	-     void Release()
+00753290	-         CDefPointeeBase* object = Object;
+00753290	-         if (object) {
+00753290	-             if (--object->IVRefCount == 0)
+00753290	-                 object->Delete();
+00753290	-             Object = 0;
+00753290	-     ~CDefPointer() { Release(); }
+00753290	- #pragma pack(push, 1)
+00753290	- #pragma pack(pop)
+00753290	- class CTCBase : public CBaseClassNonCopyable { public:
+00753290	-     CThing* ParentThing;                                    // +0x04
+00753290	-     bool    ToBeRemoved;                                    // +0x08
+00753290	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00753290	- namespace NAnimationEntryBodge { class CAnimEntryLite; }
+00753290	- class CTCLook : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x01269744 / 0x012697B8
+00753290	-     CThingCreatureBase*                                     PParentCreature;                        // +0x10
+00753290	-     CDefPointer<const CLookDef>                             PDef;                                   // +0x14
+00753290	-     CDefPointer<const CAppearanceDef>                       PAppearanceDef;                         // +0x18
+00753290	-     float                                                   RecoveryAngleToLookAtXY;                // +0x1C
+00753290	-     float                                                   RecoveryAngleToLookAtYZ;                // +0x20
+00753290	-     float                                                   BodyAngleXY;                            // +0x24
+00753290	-     float                                                   BodyAngleYZ;                            // +0x28
+00753290	-     float                                                   HeadAngleRelToBodyXY;                   // +0x2C
+00753290	-     float                                                   HeadAngleRelToBodyYZ;                   // +0x30
+00753290	-     float                                                   EyeAnglesRelToHeadXY;                   // +0x34
+00753290	-     float                                                   EyeAnglesRelToHeadYZ;                   // +0x38
+00753290	-     long                                                    LookTimer;                              // +0x3C
+00753290	-     bool                                                    UsingOldStyleTurning;                   // +0x40
+00753290	-     bool                                                    TurningViaAnimationDisable;             // +0x41
+00753290	-     float                                                   FractionOfTurningToAcceptEachFrame;     // +0x44
+00753290	-     long                                                    HeadTurnState;                          // +0x48
+00753290	-     long                                                    BodyTurnState;                          // +0x4C
+00753290	-     bool                                                    CanTurnBody;                            // +0x50
+00753290	-     float                                                   BodyVelocityXY;                         // +0x54
+00753290	-     float                                                   BodyVelocityYZ;                         // +0x58
+00753290	-     float                                                   HeadVelocityXY;                         // +0x5C
+00753290	-     float                                                   HeadVelocityYZ;                         // +0x60
+00753290	-     long                                                    LookFlags;                              // +0x64
+00753290	-     C3DVector                                               PosToLookAt;                            // +0x68
+00753290	-     C3DVector                                               DirectionToLookIn;                      // +0x74
+00753290	-     bool                                                    EyeAnglesChanged;                       // +0x80
+00753290	-     CPrimitive*                                             LeftEyePrimitive;                       // +0x84
+00753290	-     CPrimitive*                                             RightEyePrimitive;                      // +0x88
+00753290	-     std::vector<std::pair<float, const CAnimationEntry*> >  TurningAnims;                           // +0x8C
+00753290	-     float                                                   TurningViaAnimMinAngle;                 // +0x98
+00753290	-     CAnimationEntry*                                        PCurrentTurningAnim;                    // +0x9C
+00753290	-     bool                                                    TargetAcquired;                         // +0xA0
+00753290	-     C3DVector                                               CachedHeadPos;                          // +0xA1
+00753290	-     long                                                    HeadCacheTimer;                         // +0xB0
+00753290	-     long                                                    TimeToStopLooking;                      // +0xB4
+00753290	-     bool                                                    OneFrameDelay;                          // +0xB8
+00753290	-     CCountedPointer<NAnimationEntryBodge::CAnimEntryLite>   PHeadTurnAnimH;                         // +0xBC
+00753290	-     CCountedPointer<NAnimationEntryBodge::CAnimEntryLite>   PHeadTurnAnimV;                         // +0xC4
+00753290	-     bool                                                    FirstTimeThrough;                       // +0xCC
+00753290	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00753290, 228 bytes.
+00753290	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00753290	+ // Callees: CTCGraphicAppearance::UnregisterComponent 0x004C0000, CTCBase::~CTCBase 0x00686830.
+00753290	+ // Class tables: 0x01269744 and 0x012697B8; CAGraphicAppearanceComponent 0x0125A170.
+00753290	-         ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);
+00753290	+         ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+00755460	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00755460	- class CTCLook { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00755460	- void __cdecl operator delete(void* p);
+00755460	- void* CTCLook::ScalarDeletingDestructor(unsigned flags) {
+00755460	-     this->Dtor();
+00755460	-     if (flags & 1) ::operator delete(this);
+00755460	-     return this;
+00755460	+ // CTCLook's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00755460	+ // Leaf: ??_GCTCLook@@UAEPAXI@Z
+00755460	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00755460, 30 bytes.
+00755460	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00755460	+ // Unit: include-only row (Option S) of 0x00753170, whose file writes the class table; the compiler makes this function with it.
+0075a480	- // CTCPhysicsRigidBody::~CTCPhysicsRigidBody() -- free the physics mesh info, then the member vectors (the rigid body's two configuration vertex lists and its bounding vertices, Collidors, CollidingVertexIndex, CollisionNormal), the CTCPhysicsBase PhysicsDef release, and ~CTCBase
+0075a480	- // Leaf: ??1CTCPhysicsRigidBody
+0075a480	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+0075a480	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0075A480, 162 bytes. Sole caller: the ??_G 0x0075C020 (slot 0 of
+0075a480	- //   the CTCPhysicsRigidBody vtable 0x0126996C).
+0075a480	- // Identity: the first store is vtable 0x0126996C (RTTI .?AVCTCPhysicsRigidBody@@ : CTCPhysicsBase : CTCBase :
+0075a480	- //   CBaseClassNonCopyable : CBaseClass); its slot 0 ??_G is the only caller. A user-declared virtual dtor (the vtable store
+0075a480	- //   stays); CTCPhysicsBase's is implicit (no CTCPhysicsBase vtable store: VC7.1 drops it in a compiler-generated dtor), so
+0075a480	- //   its PhysicsDef release (+0x38) is expanded here before the tail jump to ~CTCBase 0x00686830 (??1CTCBase@@UAE@XZ).
+0075a480	- // Callees: operator delete 0x00BFE9BC; free 0x00BFEA14 (STLport allocator<T>::deallocate, six vectors); ~CTCBase 0x00686830;
+0075a480	- //   the PhysicsDef pointee's virtual Delete (slot 1, `call [eax+4]`).
+0075a480	- // Layout (Ego_r.pdb, retail STLport 12-byte vectors; engine/CTCPhysicsRigidBody.h agrees): CollisionNormal +0x40,
+0075a480	- //   CollidingVertexIndex +0x4C, Collidors +0x58, PPhysicsMeshInfo +0x64, RHSet +0x68, OldRHSet +0x80, OffsetVector +0x98,
+0075a480	- //   Body (CRigidBody, 0x1B8) +0xA0 = BodyBoundingVertices +0x44, CurrentConfig +0x50, LastConfig +0x104 (CRigidBodyConfig
+0075a480	- //   0xB4, BoundingVertices +0xA8) -> free order +0x24C, +0x198, +0xE4. CTCPhysicsBase (0x40): PhysicsDef +0x38.
+0075a480	- // Shape: the body is `if (PPhysicsMeshInfo) delete PPhysicsMeshInfo;` (a bare `delete` drops retail's null test: 158 v 162);
+0075a480	- //   then the member vectors in reverse order (trivial element dtors, _Vector_base frees _M_start when non-null).
+0075a480	- // Header debt: engine/CTCBase.h, engine/CTCPhysicsBase.h and engine/CTCPhysicsRigidBody.h are flattened PODs (vptr word,
+0075a480	- //   opaque vectors), so the polymorphic chain is modelled locally with the PDB member names; C3DVector / C2DVector /
+0075a480	- //   CMatrix3x4 / CRightHandedSet / CRigidBody / CRigidBodyConfig have no headers (Ego_r layouts).
+0075a480	+ // CTCPhysicsRigidBody::~CTCPhysicsRigidBody() -- deletes the physics mesh info
+0075a480	+ // Leaf: ??1CTCPhysicsRigidBody@@UAE@XZ
+0075a480	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0075A480, 162 bytes.
+0075a480	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0075a480	+ // Callees: CTCBase::~CTCBase 0x00686830.
+0075a480	+ // Class table: 0x0126996C.
+0075a480	- extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+0075a480	- template <class _Tp> class allocator {
+0075a480	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+0075a480	- template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+0075a480	-     _Value _M_data;
+0075a480	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+0075a480	- template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+0075a480	-     for (; __first != __last; ++__first) _Destroy(&*__first);
+0075a480	- template <class _Tp, class _Alloc> class _Vector_base {
+0075a480	-     _Tp* _M_start;
+0075a480	-     _Tp* _M_finish;
+0075a480	-     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+0075a480	-     ~_Vector_base()
+0075a480	-         if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+0075a480	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+0075a480	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+0075a480	- class C2DVector { public: float X, Y; };
+0075a480	- class CMatrix3x4 { public: float Elements[12]; };                     // 0x30 bytes (Ego_r.pdb; members not touched)
+0075a480	- class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+0075a480	- class CRigidBodyConfig {
+0075a480	-     C3DVector CMPosition; CMatrix3x4 Orientation; C3DVector CMVelocity; C3DVector AngularMomentum; C3DVector CMForce;
+0075a480	-     C3DVector Torque; CMatrix3x4 InverseWorldInertiaTensor; C3DVector AngularVelocity;
+0075a480	-     std::vector<C3DVector> BoundingVertices;                             // +0xa8
+0075a480	- class CRigidBody {
+0075a480	-     float OneOverMass; float CoefficientOfRestitution; CMatrix3x4 InverseBodyInertiaTensor; C3DVector CMPosition;
+0075a480	-     std::vector<C3DVector> BodyBoundingVertices;                         // +0x44
+0075a480	-     CRigidBodyConfig CurrentConfig;                                      // +0x50
+0075a480	-     CRigidBodyConfig LastConfig;                                         // +0x104
+0075a480	- class CTCBase : public CBaseClassNonCopyable {
+0075a480	-     CTCBase(CThing& owner);
+0075a480	-     CThing* ParentThing;                                                 // +0x04
+0075a480	-     bool    ToBeRemoved;                                                 // +0x08
+0075a480	-     bool    IsInGlobalUpdateTCs;                                         // +0x09
+0075a480	- class CTCPhysicsBase : public CTCBase {
+0075a480	-     CTCPhysicsBase(CThing& owner);
+0075a480	-     C3DVector Position;                                                  // +0x0c
+0075a480	-     C3DVector OldPosition;                                               // +0x18
+0075a480	-     long      OldPositionLastFrameSet;                                   // +0x24
+0075a480	-     C3DVector Velocity;                                                  // +0x28
+0075a480	-     float     Radius;                                                    // +0x34
+0075a480	-     CDefPointer<const CPhysicsDef> PhysicsDef;                           // +0x38
+0075a480	-     bool      Moving : 1;                                                // +0x3c
+0075a480	-     bool      OldMoving : 1;
+0075a480	- class CTCPhysicsRigidBody : public CTCPhysicsBase {
+0075a480	-     CTCPhysicsRigidBody(CThing& owner);
+0075a480	-     std::vector<C3DVector> CollisionNormal;                              // +0x40
+0075a480	-     std::vector<long>      CollidingVertexIndex;                         // +0x4c
+0075a480	-     std::vector<CThing*>   Collidors;                                    // +0x58
+0075a480	-     CThingPhysicsMeshInfo* PPhysicsMeshInfo;                             // +0x64
+0075a480	-     CRightHandedSet        RHSet;                                        // +0x68
+0075a480	-     CRightHandedSet        OldRHSet;                                     // +0x80
+0075a480	-     C2DVector              OffsetVector;                                 // +0x98
+0075a480	-     CRigidBody             Body;                                         // +0xa0
+0075aa80	- // CTCPhysicsRigidBody::CTCPhysicsRigidBody(CThing* parent) -- CTCPhysicsBase(parent), own vtable, the three collision vectors and the rigid body's three vertex vectors empty, no physics mesh info yet
+0075aa80	+ // CTCPhysicsRigidBody::CTCPhysicsRigidBody(CThing& thing) -- no physics mesh, no collisions, no vertices
+0075aa80	- // Respelled 2026-11-16: CTCPhysicsBase(CThing&) (0x006B0730, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (Ego_r.pdb and FableWin.pdb).
+0075aa80	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+0075aa80	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0075AA80, 111 bytes. Vtable 0x0126996C (CTCPhysicsRigidBody: slot 3 ConstructFromParams
+0075aa80	- //   0x00759900, slot 4 OnCreate 0x0075B2D0, slot 97 GetPossibleCollidedWithArea 0x00759870).
+0075aa80	- // Callees: CTCPhysicsBase::CTCPhysicsBase(CThing&) @ 0x006B0730.
+0075aa80	- // Layout: PDB CTCPhysicsRigidBody (engine/CTCPhysicsRigidBody.h) with retail 12-byte STLport vectors: CollisionNormal +0x40,
+0075aa80	- //   CollidingVertexIndex +0x4c, Collidors +0x58, PPhysicsMeshInfo +0x64, RHSet +0x68, OldRHSet +0x80, OffsetVector +0x98,
+0075aa80	- //   Body +0xa0 (CRigidBody: BodyBoundingVertices +0x44, CurrentConfig +0x50 and LastConfig +0x104, each CRigidBodyConfig 0xb4
+0075aa80	- //   with BoundingVertices at +0xa8 -> +0xe4, +0x198, +0x24c). Matrices / vectors of floats are left uninitialised.
+0075aa80	- // Shape: member vectors zeroed by their inline ctors in declaration order with one shared zero register; PPhysicsMeshInfo is a
+0075aa80	- //   body assignment (stored last).
+0075aa80	- template <class T> struct CRetailVector {       // STLport vector (12 bytes)
+0075aa80	-     T* _M_start;
+0075aa80	-     T* _M_finish;
+0075aa80	-     T* _M_end_of_storage;
+0075aa80	-     CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+0075aa80	- class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+0075aa80	- class C2DVector { public: float X, Y; };
+0075aa80	- struct CRigidBodyConfig {                       // retail 0xb4
+0075aa80	-     unsigned char _pad00[0xa8];                 // CMPosition, Orientation, CMVelocity, AngularMomentum, CMForce, Torque,
+0075aa80	-                                                 // InverseWorldInertiaTensor, AngularVelocity
+0075aa80	-     CRetailVector<C3DVector> BoundingVertices;  // +0xa8
+0075aa80	- struct CRigidBody {
+0075aa80	-     unsigned char _pad00[0x44];                 // OneOverMass, CoefficientOfRestitution, InverseBodyInertiaTensor, CMPosition
+0075aa80	-     CRetailVector<C3DVector> BodyBoundingVertices;   // +0x44
+0075aa80	-     CRigidBodyConfig CurrentConfig;             // +0x50
+0075aa80	-     CRigidBodyConfig LastConfig;                // +0x104
+0075aa80	- class CTCPhysicsBase { public:
+0075aa80	-     unsigned char _pad04[0x3c];
+0075aa80	-     CTCPhysicsBase(CThing& parent);             // 0x006B0730
+0075aa80	- struct CTCPhysicsRigidBody : CTCPhysicsBase {
+0075aa80	-     CRetailVector<C3DVector> CollisionNormal;   // +0x40
+0075aa80	-     CRetailVector<long>      CollidingVertexIndex;   // +0x4c
+0075aa80	-     CRetailVector<CThing*>   Collidors;         // +0x58
+0075aa80	-     CThingPhysicsMeshInfo*   PPhysicsMeshInfo;  // +0x64
+0075aa80	-     CRightHandedSet RHSet;                      // +0x68
+0075aa80	-     CRightHandedSet OldRHSet;                   // +0x80
+0075aa80	-     C2DVector       OffsetVector;               // +0x98
+0075aa80	-     CRigidBody      Body;                       // +0xa0
+0075aa80	-     CTCPhysicsRigidBody(CThing& parent);
+0075aa80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0075AA80, 111 bytes.
+0075aa80	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0075aa80	+ // Callees: CTCPhysicsBase::CTCPhysicsBase 0x006B0730.
+0075aa80	+ // Class table: 0x0126996C.
+0075aa80	- CTCPhysicsRigidBody::CTCPhysicsRigidBody(CThing& parent) : CTCPhysicsBase(parent)
+0075aa80	+ CTCPhysicsRigidBody::CTCPhysicsRigidBody(CThing& thing)
+0075aa80	+     : CTCPhysicsBase(thing)
+0075c020	- struct CTCPhysicsRigidBody {
+0075c020	-     void* vftable;
+0075c020	+ // CTCPhysicsRigidBody's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+0075c020	+ // Leaf: ??_GCTCPhysicsRigidBody@@UAEPAXI@Z
+0075c020	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0075C020, 30 bytes.
+0075c020	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0075c020	+ // Unit: include-only row (Option S) of 0x0075AA80, whose file writes the class table; the compiler makes this function with it.
+0075c020	- void __fastcall CTCPhysicsRigidBody_dtor(CTCPhysicsRigidBody* body);
+0075c020	- void operator delete(void*);
+0075c020	- void* __fastcall CTCPhysicsRigidBody_scalar_deleting_destructor(CTCPhysicsRigidBody* body, int edx_unused, unsigned int flags)
+0075c020	-     CTCPhysicsRigidBody_dtor(body);
+0075c020	-     if (flags & 1)
+0075c020	-         operator delete(body);
+0075c020	-     return body;
+00787ddc	- // CTCProjectileTrap::CTCProjectileTrap(CThing* thing) -- CTCTrapBase(thing), shot / idle timers -1, no shots this round, own vtable, an empty target intelligent pointer
+00787ddc	+ // CTCProjectileTrap::CTCProjectileTrap(CThing& thing) -- both timers off, no shots this round, no target
+00787ddc	- // Respelled 2026-11-16: CTCTrapBase(CThing&) (0x0078918D, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (Ego_r.pdb and FableWin.pdb).
+00787ddc	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00787ddc	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00787DDC, length 54 bytes; size TU (unaligned entry, pass-through
+00787ddc	- // `push dword ptr [esp+0Ch]`, `or dword ptr [..],-1` / `and dword ptr [..],0` immediates): `#pragma optimize("s", on)`.
+00787ddc	- // Callees: CTCTrapBase::CTCTrapBase(CThing&) @ 0x0078918D, CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10.
+00787ddc	- // Vtables 0x0126B90C = CTCProjectileTrap, 0x01238C6C = CIntelligentPointer (rtti-vtables.tsv).
+00787ddc	- // Layout = Ego_r.pdb CTCProjectileTrap (0x80) less 0xc bytes: CTCTrapBase holds three std::vectors (HitThings, ImmuneThings,
+00787ddc	- // TriggerThings) that are 12 bytes in retail, so CTCTrapBase is 0x60 and ShotTimer +0x60, IdleTimer +0x64,
+00787ddc	- // NumShotsThisRound +0x68, PTarget (CIntelligentPointer<CThing>) +0x6c. engine/CTCTrapBase.h follows the PDB offsets, so the
+00787ddc	- // base is modelled locally as an opaque 0x60-byte polymorphic base.
+00787ddc	- // Shape: the three scalar initialisers are scheduled BEFORE the derived vtable store (plain init-list members in this
+00787ddc	- // module), the intelligent pointer after it (out-of-line base constructor + inline vtable store through `edi`).
+00787ddc	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00787DDC, 54 bytes.
+00787ddc	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00787ddc	+ // Callees: CTCTrapBase::CTCTrapBase 0x0078918D, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10.
+00787ddc	+ // Class tables: 0x0126B90C; CIntelligentPointer<CThing> 0x01238C6C.
+00787ddc	+ // Compiled for size. The end of the file is not: the deleting destructor of CIntelligentPointer<CThing> beside its class table is a speed copy, as 0x004A9710 is.
+00787ddc	- struct CTCTrapBase {                                  // retail 0x60 bytes
+00787ddc	-     unsigned char _body[0x5c];                              // +0x04 CTCBase, HitThings .. TrapType
+00787ddc	-     CTCTrapBase(CThing& thing);                       // 0x0078918D
+00787ddc	- #pragma pack(push, 1)
+00787ddc	- #pragma pack(pop)
+00787ddc	- struct CTCProjectileTrap : CTCTrapBase {              // vtable 0x0126B90C
+00787ddc	-     long                ShotTimer;                          // +0x60
+00787ddc	-     long                IdleTimer;                          // +0x64
+00787ddc	-     long                NumShotsThisRound;                  // +0x68
+00787ddc	-     CIntelligentPointer<CThing> PTarget;                            // +0x6c
+00787ddc	-     CTCProjectileTrap(CThing& thing);
+00787ddc	-     : CTCTrapBase(thing)
+00787ddc	-     , ShotTimer(-1)
+00787ddc	-     , IdleTimer(-1)
+00787ddc	-     , NumShotsThisRound(0)
+00787ddc	-     , PTarget()
+00787ddc	+     : CTCTrapBase(thing), ShotTimer(-1), IdleTimer(-1), NumShotsThisRound(0)
+00787ddc	+ #pragma optimize("", on)
+007894ef	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007894ef	- #pragma optimize("s", on)
+007894ef	- // Naming (NF423 gen, 2026-11-25): the callee 0x007891F8 now binds its PDB spelling ??1CTCTrapBase@@UAE@XZ (the T1 tracker target; the self row's
+007894ef	- //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCProjectileTrap_Destruct@@YIXPAX@Z.
+007894ef	- class CTCTrapBase { public: virtual ~CTCTrapBase(); };
+007894ef	- void* __fastcall CTCProjectileTrap_CompositeScalarDeletingDestructor(void* trap, int, unsigned int flags)
+007894ef	-     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(trap) + 108))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+007894ef	-     reinterpret_cast<CTCTrapBase*>(trap)->CTCTrapBase::~CTCTrapBase();
+007894ef	-     if (flags & 1)
+007894ef	-         operator delete(trap);
+007894ef	-     return trap;
+007894ef	+ // CTCProjectileTrap's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007894ef	+ // Leaf: ??_GCTCProjectileTrap@@UAEPAXI@Z
+007894ef	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007894EF, 38 bytes.
+007894ef	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007894ef	+ // Unit: include-only row (Option S) of 0x00787DDC, whose file writes the class table; the compiler makes this function with it.
+007a6650	- // CMessageOnMeshReplaced::CMessageOnMeshReplaced() -- base CBase() then this class's vtable
+007a6650	- // Leaf: ??0CMessageOnMeshReplaced@@QAE@XZ
+007a6650	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A6650, oracle length 18 bytes.
+007a6650	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+007a6650	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+007a6650	- //
+007a6650	- // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CMessageOnMeshReplaced::`vftable' ; mov eax,esi ; pop esi ; ret
+007a6650	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+007a6650	- // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x0126CB54
+007a6650	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+007a6650	- // bodies of this shape.
+007a6650	+ // NTCMessages::CMessageOnMeshReplaced::CMessageOnMeshReplaced() -- a message without members
+007a6650	+ // Leaf: ??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ
+007a6650	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007A6650, 18 bytes.
+007a6650	+ // Name: FableWin.pdb and Ego_d.pdb.
+007a6650	+ // Unit: include-only row (Option S) of 0x007A69F0, whose file expands this constructor, which stands in the class.
+007a6650	- struct CMessageOnMeshReplaced : CBaseClass {
+007a6650	-     CMessageOnMeshReplaced();
+007a6650	- CMessageOnMeshReplaced::CMessageOnMeshReplaced()
+007a6650	-     : CBaseClass()
+007a66a0	- // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::CTCGraphicAppearanceReplaceableMesh(CThing* owner) -- thing-component and appearance-component bases, not replaced, mesh index/primitive/def cleared, then registered with the owner's graphic appearance
+007a66a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A66A0, length 80 bytes. Callees: CTCBase::CTCBase(CThing*) @ 0x00686800
+007a66a0	- // (manifest label "CEngineSubPrimitive2DClockSprite", propagated), CTCGraphicAppearance::RegisterComponent @ 0x004BD390
+007a66a0	- // (manifest "DoubleLinkedListInsertNode").
+007a66a0	- // Vtables: CAGraphicAppearanceComponent 0x0125A170, CTCGraphicAppearanceReplaceableMesh 0x0126CB7C (primary) and
+007a66a0	- // 0x0126CB60 (in the component base). Only caller: the factory @ 0x004D4D71 (operator new(0x20)).
+007a66a0	- // Layout from Ego_r.pdb (32 bytes): CTCBase +0x00..+0x0b, CAGraphicAppearanceComponent (vptr only) +0x0c,
+007a66a0	- // Replaced (bool) +0x10, MeshIndex (ulong) +0x14, PrimHandle (CPrimitive*) +0x18,
+007a66a0	- // PDef (CDefPointer<CReplaceableMeshDef const>) +0x1c. Owner side (retail CThing): PTCGraphicAppearance +0x64.
+007a66a0	- // Shape: the three plain initialisers are scheduled BEFORE the derived vtable stores, the def pointer (a member
+007a66a0	- // object with an inline constructor) after them; the zeroes share one register (`xor ecx,ecx`).
+007a66a0	- // The engine header CTCBase.h is a flattened POD (`void* __vftable`), unusable as a polymorphic base: local model.
+007a66a0	+ // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::CTCGraphicAppearanceReplaceableMesh(CThing& thing) -- nothing replaced yet; registers with the graphic
+007a66a0	+ //   appearance of the thing
+007a66a0	- // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+007a66a0	- //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+007a66a0	- //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+007a66a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007A66A0, 67 bytes.
+007a66a0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007a66a0	+ // Callees: CTCBase::CTCBase 0x00686800, CTCGraphicAppearance::RegisterComponent 0x004BD390.
+007a66a0	+ // Class tables: 0x0126CB7C and 0x0126CB60; CAGraphicAppearanceComponent 0x0125A170.
+007a66a0	+ CTCGraphicAppearanceReplaceableMesh::CTCGraphicAppearanceReplaceableMesh(CThing& thing)
+007a66a0	+     : CTCBase(thing), Replaced(false), MeshIndex(0), PrimHandle(0)
+007a66a0	+     ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
+007a66a0	- struct CTCGraphicAppearance {
+007a66a0	-     void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent* component);   // 0x004BD390
+007a66a0	- class CThing { public:
+007a66a0	-     unsigned char         _pad_0x00[0x64];
+007a66a0	-     CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64 (retail)
+007a66a0	- class CTCBase { public:                                        // 0x0c bytes: vptr, ParentThing, ToBeRemoved, IsInGlobalUpdateTCs
+007a66a0	-     CThing* ParentThing;                                // +0x04
+007a66a0	-     bool    ToBeRemoved;                                // +0x08
+007a66a0	-     bool    IsInGlobalUpdateTCs;                        // +0x09
+007a66a0	-     CTCBase(CThing& owner);                             // 0x00686800
+007a66a0	- class CAGraphicAppearanceComponent { public:                   // vtable 0x0125A170
+007a66a0	-     CAGraphicAppearanceComponent() { }
+007a66a0	- struct CDefPointer_CReplaceableMeshDef {                // one word: the def
+007a66a0	-     const CReplaceableMeshDef* m_pDef;
+007a66a0	-     CDefPointer_CReplaceableMeshDef() : m_pDef(0) { }
+007a66a0	- class CTCGraphicAppearanceReplaceableMesh : public CTCBase, public CAGraphicAppearanceComponent { public:
+007a66a0	-     bool                            Replaced;           // +0x10
+007a66a0	-     unsigned long                   MeshIndex;          // +0x14
+007a66a0	-     CPrimitive*                     PrimHandle;         // +0x18
+007a66a0	-     CDefPointer_CReplaceableMeshDef PDef;               // +0x1c
+007a66a0	-     CTCGraphicAppearanceReplaceableMesh(CThing& owner);
+007a66a0	- CTCGraphicAppearanceReplaceableMesh::CTCGraphicAppearanceReplaceableMesh(CThing& owner)
+007a66a0	-     : CTCBase(owner), CAGraphicAppearanceComponent(), Replaced(false), MeshIndex(0), PrimHandle(0), PDef()
+007a66a0	-     ParentThing->PTCGraphicAppearance->RegisterComponent(this);
+007a66f0	- // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::~CTCGraphicAppearanceReplaceableMesh() -- the replaceable-mesh appearance component's destructor: its two vtables, unless the parent thing is dead unregister the component from the parent's graphic appearance TC, release the mesh def pointer, then the CAGraphicAppearanceComponent part and ~CTCBase
+007a66f0	+ // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::~CTCGraphicAppearanceReplaceableMesh() -- leaves the graphic appearance of the thing, unless the thing is
+007a66f0	+ //   dead
+007a66f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A66F0, 79 bytes, thiscall, tail `jmp ~CTCBase` 0x00686830.
+007a66f0	- // Identity (proven, two sources): it stores vtable 0x0126CB7C first and 0x0126CB60 at +0xC, both RTTI
+007a66f0	- //   .?AVCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@ (rtti-vtables.tsv; rtti_bases: CTCBase +0,
+007a66f0	- //   NGraphicAppearance::CAGraphicAppearanceComponent +0xC); its only caller is the scalar deleting dtor 0x007A6DF0, slot 0 of
+007a66f0	- //   0x0126CB7C. Ego_r.pdb ??1CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE@XZ (0x007AB4A0, right after ??0 0x007AB450)
+007a66f0	- //   and FableWin.pdb (0x026C4140). It stores its own vtables, so the destructor is user-declared.
+007a66f0	- // Callees: ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z 0x004C0000 (the
+007a66f0	- //   CAGraphicAppearanceComponent subobject: `push edi` = this+0xC), the def's virtual slot 1 Delete on its last release (CDefPointer<T>
+007a66f0	- //   inline Release), ??1CTCBase@@UAE@XZ 0x00686830 (tail). The CAGraphicAppearanceComponent dtor is inline and empty (FableWin
+007a66f0	- //   ??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ, non-virtual): only its vtable store 0x0125A170 remains.
+007a66f0	- // Layout: Ego_r.pdb CTCGraphicAppearanceReplaceableMesh (0x20, no STL member, so retail's): the component base +0xC, Replaced +0x10,
+007a66f0	- //   MeshIndex +0x14, PrimHandle +0x18, PDef (CDefPointer<const CReplaceableMeshDef>) +0x1C. CThing (retail 0x98 = Ego_r less 0x10 past
+007a66f0	- //   Components): PTCGraphicAppearance +0x64, Dead bit 0 of +0x91, the rest opaque. engine/CTCBase.h (FABLE_RETAIL_CTCBASE) and
+007a66f0	- //   engine/CDefPointer.h (FABLE_RETAIL_DEF_CLASS_BASE); no header exists for the appearance classes (local models).
+007a66f0	- // Shape: the landed CTCLook / CTCGraphicAppearanceStaticMesh destructor body `if (!ParentThing->IsDead())
+007a66f0	- //   ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);`, then the def pointer's inline release.
+007a66f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007A66F0, 79 bytes.
+007a66f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007a66f0	+ // Callees: CTCGraphicAppearance::UnregisterComponent 0x004C0000, CTCBase::~CTCBase 0x00686830.
+007a66f0	+ // Class tables: 0x0126CB7C and 0x0126CB60; CAGraphicAppearanceComponent 0x0125A170.
+007a66f0	- namespace std { template <class _Tp> class allocator; template <class _Tp, class _Alloc> class vector; }
+007a66f0	- class CAGraphicAppearanceComponent { public:                // vtable 0x0125A170 (5 slots)
+007a66f0	-     ~CAGraphicAppearanceComponent() { }                     // FableWin ??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+007a66f0	- class CTCGraphicAppearance { public:
+007a66f0	-     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
+007a66f0	- class CThing { public:                                      // retail offsets (Ego_r minus 0x10 past Components), sizeof 0x98
+007a66f0	-     unsigned long                               Members00_[0x64 / 4];   // +0x00 vptr .. PhysicsTC (not modelled)
+007a66f0	-     NGraphicAppearance::CTCGraphicAppearance*   PTCGraphicAppearance;   // +0x64
+007a66f0	-     unsigned long                               Members68_[(0x90 - 0x68) / 4];   // +0x68 WorldFrameCreatedAt .. PlayerNumber
+007a66f0	-     unsigned char                               Members90_;             // +0x90 PlayerNumber
+007a66f0	-     unsigned char                               Dead : 1;               // +0x91 bit 0
+007a66f0	-     unsigned char                               Flags91_ : 7;           // +0x91 CreatedByOwnerThingCreation .. CreatedBySerialisation
+007a66f0	-     unsigned char                               Members92_[6];          // +0x92 the other flag bytes
+007a66f0	-     bool IsDead() const { return Dead; }                    // FableWin ?IsDead@CThing@@QBE_NXZ (inline)
+007a66f0	- FABLE_STATIC_ASSERT(sizeof(CThing) == 0x98);
+007a66f0	- class CTCGraphicAppearanceReplaceableMesh : public CTCBase, public CAGraphicAppearanceComponent {   // vtables 0x0126CB7C / 0x0126CB60
+007a66f0	-     CTCGraphicAppearanceReplaceableMesh(CThing& thing);     // ??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
+007a66f0	-     bool                                Replaced;           // +0x10
+007a66f0	-     unsigned long                       MeshIndex;          // +0x14
+007a66f0	-     CPrimitive*                         PrimHandle;         // +0x18
+007a66f0	-     CDefPointer<const CReplaceableMeshDef> PDef;            // +0x1C
+007a66f0	- FABLE_STATIC_ASSERT(sizeof(CTCGraphicAppearanceReplaceableMesh) == 0x20);
+007a66f0	-         ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);
+007a66f0	+         ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+007a69f0	- // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::ReplaceMeshByIndex(unsigned long index) -- switch the owner's main graphic to the def's replacement mesh `index`, rebuild its physics mesh and broadcast CMessageOnMeshReplaced
+007a69f0	- // Leaf: ReplaceMeshByIndex
+007a69f0	- // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
+007a69f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A69F0, length 180 bytes (+ int3 padding). __fastcall, `ret 4`.
+007a69f0	- // Callees: NGraphicAppearance::CTCGraphicAppearance::SetAsChanged(unsigned long) @ 0x004BF9E0, CVectorMap<ETCInterfaceType,
+007a69f0	- //          CTCBase*>::LowerBound @ 0x0040F020 (interface 2 = the physics component, word 0 bit 2),
+007a69f0	- //          CTCPhysicsBase::SetPhysicsMeshInfoFromGraphic(const CEngineGraphic&) @ 0x006B08E0, CBaseClass ctor/dtor @
+007a69f0	- //          0x0099A2D0/0x0099A2E0 (NTCMessages::CMessageOnMeshReplaced, vtable 0x0126CB54),
+007a69f0	- //          CThing::SendMessageW(const NTCMessages::CMessageBase&) @ 0x004C7820.
+007a69f0	- // Shape: the chosen mesh is a pointer into the def's 14-byte CEngineGraphic array (`imul 0Eh`, kept in ebx), copied into
+007a69f0	- //        MainGraphic as three dwords and a word (pack(2)); the physics component comes from the inline accessor that
+007a69f0	- //        leaves its result unset when absent, and its key, that unset value and the 4-byte message all live in the dead
+007a69f0	- //        `index` argument slot (this body opens no frame).
+007a69f0	- // Layout: Ego_r.pdb CTCGraphicAppearanceReplaceableMesh (matches retail): Replaced +0x10, MeshIndex +0x14, PDef +0x1C;
+007a69f0	- //         CReplaceableMeshDef::Meshes +0x28 (first word: the CEngineGraphic array); retail CThing PTCGraphicAppearance
+007a69f0	- //         +0x64 and CTCGraphicAppearance::MainGraphic +0x44 (PDB +0x5C: two 12-byte maps and two 4-byte lists).
+007a69f0	- class CMessageBase : public CBaseClass {
+007a69f0	- class CMessageOnMeshReplaced : public CMessageBase {   // vtable 0x0126CB54
+007a69f0	- #pragma pack(push, 2)
+007a69f0	- class CEngineGraphic {                              // 14 bytes
+007a69f0	-     unsigned long BankIndex;                        // +0x00
+007a69f0	-     float AnimStep;                                 // +0x04
+007a69f0	-     float RenderSizeX;                              // +0x08
+007a69f0	-     bool AdditiveAlpha;                             // +0x0C
+007a69f0	-     unsigned char Type;                             // +0x0D
+007a69f0	- #pragma pack(pop)
+007a69f0	- class CReplaceableMeshDef {
+007a69f0	-     unsigned char _pad00[0x28];
+007a69f0	-     CEngineGraphic* Meshes;                         // +0x28 CReplaceableMeshes (first word: the graphic array)
+007a69f0	- class CTCPhysicsBase {                              // interface 2
+007a69f0	-     void SetPhysicsMeshInfoFromGraphic(const CEngineGraphic& graphic);   // 0x006B08E0 ?SetPhysicsMeshInfoFromGraphic@CTCPhysicsBase@@QAEXABVCEngineGraphic@@@Z (Ego_r.pdb / FableWin.pdb; NF28)
+007a69f0	+ // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::ReplaceMeshByIndex(unsigned long index) -- the mesh of that index becomes the main graphic and the physics
+007a69f0	+ //   mesh, and the thing is told
+007a69f0	+ // Leaf: ?ReplaceMeshByIndex@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXK@Z
+007a69f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007A69F0, 183 bytes.
+007a69f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007a69f0	+ // Callees: CTCGraphicAppearance::SetAsChanged 0x004BF9E0, CVectorMap::LowerBound 0x0040F020, CTCPhysicsBase::SetPhysicsMeshInfoFromGraphic 0x006B08E0,
+007a69f0	+ //   CThing::SendMessageW 0x004C7820.
+007a69f0	+ // Class tables: CMessageOnMeshReplaced 0x0126CB54, CMessageBase 0x012398F8.
+007a69f0	+ // Unit: the file also has the constructor of the message, 0x007A6650, which is written in the class and which nothing in Fable.exe calls, and its deleting destructor
+007a69f0	+ //   0x007A6BE0.
+007a69f0	- class CTCGraphicAppearance {
+007a69f0	-     unsigned char _pad00[0x44];
+007a69f0	-     CEngineGraphic MainGraphic;                     // +0x44
+007a69f0	-     void SetAsChanged(unsigned long reasons);       // 0x004BF9E0
+007a69f0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+007a69f0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+007a69f0	- class CThing {
+007a69f0	-     unsigned char _pad00[0x20];
+007a69f0	-     unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
+007a69f0	-     CInterfaceMap m_interfaces;                     // +0x44
+007a69f0	-     unsigned char _pad54[0x10];
+007a69f0	-     NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;   // +0x64
+007a69f0	-     void SendMessageW(const NTCMessages::CMessageBase& message);       // 0x004C7820
+007a69f0	-     FABLE_FORCEINLINE bool HasTC(long type) const
+007a69f0	-         if (m_presentBits[type >> 5] & (1UL << (type & 31)))
+007a69f0	-             return true;
+007a69f0	-         return false;
+007a69f0	-     FABLE_FORCEINLINE CTCBase* GetTC(long type)
+007a69f0	-         ETCInterfaceType key = (ETCInterfaceType)(type);
+007a69f0	-         CInterfaceMap* map = &m_interfaces;
+007a69f0	-         CInterfaceMap::value_type* it = map->LowerBound(key);
+007a69f0	-         CInterfaceMap::value_type* end = map->end();
+007a69f0	-         return (it == end || type < it->first ? end : it)->second;
+007a69f0	-     FABLE_FORCEINLINE CTCPhysicsBase* GetPhysicsTC()
+007a69f0	-         CTCPhysicsBase* physics;
+007a69f0	-         if (HasTC(2))
+007a69f0	-             physics = (CTCPhysicsBase*)GetTC(2);
+007a69f0	-         return physics;
+007a69f0	- class CTCGraphicAppearanceReplaceableMesh {
+007a69f0	-     CThing* ParentThing;                            // +0x04 (CTCBase)
+007a69f0	-     unsigned char _pad08[0x10 - 0x08];
+007a69f0	-     bool Replaced;                                  // +0x10
+007a69f0	-     unsigned long MeshIndex;                        // +0x14
+007a69f0	-     void* PrimHandle;                               // +0x18 CPrimitive*
+007a69f0	-     const CReplaceableMeshDef* PDef;                // +0x1C CDefPointer<const CReplaceableMeshDef>::Object
+007a69f0	-     void ReplaceMeshByIndex(unsigned long index);
+007a69f0	-     const CEngineGraphic& mesh = PDef->Meshes[index];
+007a69f0	-     ParentThing->PTCGraphicAppearance->MainGraphic = mesh;
+007a69f0	-     ParentThing->PTCGraphicAppearance->SetAsChanged(4);
+007a69f0	-     ParentThing->GetPhysicsTC()->SetPhysicsMeshInfoFromGraphic(mesh);
+007a69f0	+     const CEngineGraphic& mesh = PDef->Meshes.Vector[index];
+007a69f0	+     ParentThing->GetTCGraphicAppearance()->SetMainGraphic(mesh);
+007a69f0	+     ParentThing->GetTCGraphicAppearance()->SetAsChanged(4);
+007a69f0	+     CTCPhysicsBase* physics;
+007a69f0	+     ParentThing->GetTC(TCI_PHYSICS, &physics);
+007a69f0	+     physics->SetPhysicsMeshInfoFromGraphic(mesh);
+007a6be0	- // Leaf: ?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z
+007a6be0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+007a6be0	- struct CMessageOnMeshReplaced : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+007a6be0	- void __cdecl operator delete(void* p);
+007a6be0	- void* CMessageOnMeshReplaced::ScalarDeletingDestructor(unsigned flags) {
+007a6be0	-     CBaseClass::~CBaseClass();             // 0x0099A2E0
+007a6be0	-     if (flags & 1) ::operator delete(this);
+007a6be0	-     return this;
+007a6be0	+ // NTCMessages::CMessageOnMeshReplaced's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007a6be0	+ // Leaf: ??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z
+007a6be0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007A6BE0, 30 bytes.
+007a6be0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007a6be0	+ // Unit: include-only row (Option S) of 0x007A69F0, whose file writes the class table; the compiler makes this function with it.
+007a6df0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+007a6df0	- struct CTCGraphicAppearanceReplaceableMesh { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+007a6df0	- void __cdecl operator delete(void* p);
+007a6df0	- void* CTCGraphicAppearanceReplaceableMesh::ScalarDeletingDestructor(unsigned flags) {
+007a6df0	-     this->Dtor();
+007a6df0	-     if (flags & 1) ::operator delete(this);
+007a6df0	-     return this;
+007a6df0	+ // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007a6df0	+ // Leaf: ??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z
+007a6df0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007A6DF0, 30 bytes.
+007a6df0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007a6df0	+ // Unit: include-only row (Option S) of 0x007A66A0, whose file writes the class table; the compiler makes this function with it.
+007e14c0	- // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing* owner) -- thing-component and appearance-component bases, empty primitive vector and def pointer, then registered with the owner's graphic appearance
+007e14c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E14C0, length 80 bytes. Callees: CTCBase::CTCBase(CThing*) @ 0x00686800
+007e14c0	- // (manifest label "CEngineSubPrimitive2DClockSprite", propagated), CTCGraphicAppearance::RegisterComponent @ 0x004BD390
+007e14c0	- // (manifest "DoubleLinkedListInsertNode"; it is the Components-list insert of the appearance).
+007e14c0	- // Vtables: CAGraphicAppearanceComponent 0x0125A170 (the inlined secondary-base constructor's store survives),
+007e14c0	- // CTCGraphicAppearanceMultipleStaticMeshes 0x0126FFCC (primary) and 0x0126FFB4 (in the component base).
+007e14c0	- // Only caller: the factory @ 0x004D5E44 (operator new(0x20)).
+007e14c0	- // Layout from Ego_r.pdb (36 bytes; retail 0x20 with the 12-byte retail vector): CTCBase +0x00..+0x0b,
+007e14c0	- // CAGraphicAppearanceComponent (vptr only) +0x0c, PrimHandles (vector<CPrimitive*>) +0x10..+0x1b,
+007e14c0	- // PDef (CDefPointer<CMultiStaticMeshDef const>) +0x1c. Owner side (retail CThing, PDB offsets - 0x10):
+007e14c0	- // PTCGraphicAppearance +0x64.
+007e14c0	- // Shape: speed TU (the argument is loaded then pushed); the zero stores sit after both derived vtable stores
+007e14c0	- // because they belong to member objects with inline constructors (the vector and the def pointer); the
+007e14c0	- // register call passes the component base pointer kept from the vtable store (`lea eax,[esi+0Ch]`).
+007e14c0	- // The engine header CTCBase.h is a flattened POD (`void* __vftable`), unusable as a polymorphic base: local model.
+007e14c0	+ // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& thing) -- no meshes yet; registers with the graphic
+007e14c0	+ //   appearance of the thing
+007e14c0	- // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+007e14c0	- //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+007e14c0	- //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+007e14c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E14C0, 67 bytes.
+007e14c0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007e14c0	+ // Callees: CTCBase::CTCBase 0x00686800, CTCGraphicAppearance::RegisterComponent 0x004BD390.
+007e14c0	+ // Class tables: 0x0126FFCC and 0x0126FFB4; CAGraphicAppearanceComponent 0x0125A170.
+007e14c0	+ CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& thing)
+007e14c0	+     : CTCBase(thing)
+007e14c0	+     ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
+007e14c0	- struct CTCGraphicAppearance {
+007e14c0	-     void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent* component);   // 0x004BD390
+007e14c0	- class CThing { public:
+007e14c0	-     unsigned char         _pad_0x00[0x64];
+007e14c0	-     CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64 (retail)
+007e14c0	- class CTCBase { public:                                        // 0x0c bytes: vptr, ParentThing, ToBeRemoved, IsInGlobalUpdateTCs
+007e14c0	-     CThing* ParentThing;                                // +0x04
+007e14c0	-     bool    ToBeRemoved;                                // +0x08
+007e14c0	-     bool    IsInGlobalUpdateTCs;                        // +0x09
+007e14c0	-     CTCBase(CThing& owner);                             // 0x00686800
+007e14c0	- class CAGraphicAppearanceComponent { public:                   // vtable 0x0125A170
+007e14c0	-     CAGraphicAppearanceComponent() { }
+007e14c0	- struct CRetailVector_CPrimitivePtr {                    // retail std::vector: first, last, end (12 bytes)
+007e14c0	-     NGraphicAppearance::CPrimitive** m_pFirst;
+007e14c0	-     NGraphicAppearance::CPrimitive** m_pLast;
+007e14c0	-     NGraphicAppearance::CPrimitive** m_pEnd;
+007e14c0	-     CRetailVector_CPrimitivePtr() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+007e14c0	- struct CDefPointer_CMultiStaticMeshDef {                // one word: the def
+007e14c0	-     const CMultiStaticMeshDef* m_pDef;
+007e14c0	-     CDefPointer_CMultiStaticMeshDef() : m_pDef(0) { }
+007e14c0	- struct CTCGraphicAppearanceMultipleStaticMeshes : CTCBase, CAGraphicAppearanceComponent {
+007e14c0	-     CRetailVector_CPrimitivePtr     PrimHandles;        // +0x10
+007e14c0	-     CDefPointer_CMultiStaticMeshDef PDef;               // +0x1c
+007e14c0	-     CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner);
+007e14c0	- CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner)
+007e14c0	-     : CTCBase(owner), CAGraphicAppearanceComponent(), PrimHandles(), PDef()
+007e14c0	-     ParentThing->PTCGraphicAppearance->RegisterComponent(this);
+007e1510	- // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::~CTCGraphicAppearanceMultipleStaticMeshes() -- the multiple-static-mesh appearance component's destructor: its two vtables, unless the parent thing is dead unregister the component from the parent's graphic appearance TC, release the def pointer, free the PrimHandles vector, then the CAGraphicAppearanceComponent part and ~CTCBase
+007e1510	+ // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::~CTCGraphicAppearanceMultipleStaticMeshes() -- leaves the graphic appearance of the thing, unless the
+007e1510	+ //   thing is dead
+007e1510	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E1510, 95 bytes, thiscall, tail `jmp ~CTCBase` 0x00686830.
+007e1510	- // Identity (proven, two sources): it stores vtable 0x0126FFCC first and 0x0126FFB4 at +0xC, both RTTI
+007e1510	- //   .?AVCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@ (rtti-vtables.tsv; rtti_bases: CTCBase +0,
+007e1510	- //   NGraphicAppearance::CAGraphicAppearanceComponent +0xC); its only caller is the scalar deleting dtor 0x007E1AA0, slot 0 of
+007e1510	- //   0x0126FFCC. Ego_r.pdb ??1CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE@XZ (0x007DCE90, right after ??0
+007e1510	- //   0x007DCE40) and FableWin.pdb (0x02781F70). The catalog label (CTCGraphicAppearanceReplaceableMesh) is propagated from the masked
+007e1510	- //   twin 0x007A66F0 and wrong for this copy.
+007e1510	- // Callees: ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z 0x004C0000 (the
+007e1510	- //   CAGraphicAppearanceComponent subobject: `push edi` = this+0xC), the def's virtual slot 1 Delete on its last release (CDefPointer<T>
+007e1510	- //   inline Release), _free 0x00BFEA14 (the STLport vector block: allocator<T>::deallocate over the malloc allocator),
+007e1510	- //   ??1CTCBase@@UAE@XZ 0x00686830 (tail). The CAGraphicAppearanceComponent dtor is inline and empty (FableWin
+007e1510	- //   ??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ, non-virtual): only its vtable store 0x0125A170 remains.
+007e1510	- // Layout: Ego_r.pdb CTCGraphicAppearanceMultipleStaticMeshes (0x24 with a 16-byte Dinkumware vector; retail 0x20 with the 12-byte
+007e1510	- //   STLport one): the component base +0xC, PrimHandles (vector<NGraphicAppearance::CPrimitive*>) +0x10, PDef
+007e1510	- //   (CDefPointer<const CMultiStaticMeshDef>) +0x1C (retail `mov ecx,[esi+1Ch]` release, `mov eax,[esi+10h]` free). CThing (retail
+007e1510	- //   0x98 = Ego_r less 0x10 past Components): PTCGraphicAppearance +0x64, Dead bit 0 of +0x91, the rest opaque. engine/CTCBase.h
+007e1510	- //   (FABLE_RETAIL_CTCBASE) and engine/CDefPointer.h (FABLE_RETAIL_DEF_CLASS_BASE); no header exists for the appearance classes.
+007e1510	- // Shape: the landed CTCLook destructor body (`if (!ParentThing->IsDead()) ...UnregisterComponent(*this);`), then the members in
+007e1510	- //   reverse order: the def pointer's inline release, the STLport vector (trivial elements: only `_Vector_base`'s null-tested free).
+007e1510	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E1510, 95 bytes.
+007e1510	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007e1510	+ // Callees: CTCGraphicAppearance::UnregisterComponent 0x004C0000, CTCBase::~CTCBase 0x00686830.
+007e1510	+ // Class tables: 0x0126FFCC and 0x0126FFB4; CAGraphicAppearanceComponent 0x0125A170.
+007e1510	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14 _free (MSVCR71 import thunk)
+007e1510	- template <class _Tp> class allocator { public:
+007e1510	-     typedef unsigned int size_type;
+007e1510	-     void deallocate(_Tp* __p, size_type) { if (__p != 0) free((void*)__p); }   // __sgi_alloc = the malloc allocator
+007e1510	- template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+007e1510	-     _Value _M_data;
+007e1510	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+007e1510	- template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+007e1510	-     for (; __first != __last; ++__first)
+007e1510	-         _Destroy(&*__first);
+007e1510	- template <class _Tp, class _Alloc> class _Vector_base { public:
+007e1510	-     _Tp* _M_start;                                          // +0x0
+007e1510	-     _Tp* _M_finish;                                         // +0x4
+007e1510	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+007e1510	-     ~_Vector_base()
+007e1510	-         if (_M_start != 0)
+007e1510	-             _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+007e1510	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> { public:
+007e1510	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+007e1510	- class CAGraphicAppearanceComponent { public:                // vtable 0x0125A170 (5 slots)
+007e1510	-     ~CAGraphicAppearanceComponent() { }                     // FableWin ??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+007e1510	- class CTCGraphicAppearance { public:
+007e1510	-     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
+007e1510	- class CThing { public:                                      // retail offsets (Ego_r minus 0x10 past Components), sizeof 0x98
+007e1510	-     unsigned long                               Members00_[0x64 / 4];   // +0x00 vptr .. PhysicsTC (not modelled)
+007e1510	-     NGraphicAppearance::CTCGraphicAppearance*   PTCGraphicAppearance;   // +0x64
+007e1510	-     unsigned long                               Members68_[(0x90 - 0x68) / 4];   // +0x68 WorldFrameCreatedAt .. PlayerNumber
+007e1510	-     unsigned char                               Members90_;             // +0x90 PlayerNumber
+007e1510	-     unsigned char                               Dead : 1;               // +0x91 bit 0
+007e1510	-     unsigned char                               Flags91_ : 7;           // +0x91 CreatedByOwnerThingCreation .. CreatedBySerialisation
+007e1510	-     unsigned char                               Members92_[6];          // +0x92 the other flag bytes
+007e1510	-     bool IsDead() const { return Dead; }                    // FableWin ?IsDead@CThing@@QBE_NXZ (inline)
+007e1510	- FABLE_STATIC_ASSERT(sizeof(CThing) == 0x98);
+007e1510	- class CTCGraphicAppearanceMultipleStaticMeshes : public CTCBase, public CAGraphicAppearanceComponent {   // vtables 0x0126FFCC / 0x0126FFB4
+007e1510	-     CTCGraphicAppearanceMultipleStaticMeshes(CThing& thing);   // ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AAVCThing@@@Z
+007e1510	-     std::vector<CPrimitive*>                PrimHandles;    // +0x10
+007e1510	-     CDefPointer<const CMultiStaticMeshDef>  PDef;           // +0x1C
+007e1510	- FABLE_STATIC_ASSERT(sizeof(CTCGraphicAppearanceMultipleStaticMeshes) == 0x20);
+007e1510	-         ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);
+007e1510	+         ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+007e1990	- // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::GetMeshesUsed(vector<CMeshInfo>& meshes) const -- add every mesh of the multi-static-mesh def, each sized like the main graphic and flagged primary
+007e1990	- // Leaf: GetMeshesUsed
+007e1990	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E1990, length 212 bytes (+ int3 padding). __fastcall, `ret 4`; `this` is the
+007e1990	- //         CAGraphicAppearanceComponent subobject at +0x0C (ParentThing read as [ecx-8], PDef as [ecx+10h]).
+007e1990	- //         Ego_r.pdb: `?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@...`.
+007e1990	- // Callees: vector<CMeshInfo>::_M_insert_overflow(pos, const T&, const __true_type&, size_type, bool) @ 0x007091A0.
+007e1990	- // Shape: an unsigned index loop over PDef->Meshes (56-byte CMultiStaticMeshEntryDef, `size()` = the signed difference
+007e1990	- //        divided by 56 through the 0x92492493 multiply, re-evaluated each pass; the byte offset kept in ebx); the main
+007e1990	- //        graphic is a reference kept in the frame; each CMeshInfo is filled member by member and pushed through the
+007e1990	- //        inline STLport push_back (placement copy, else _M_insert_overflow with the tag in the dead argument slot).
+007e1990	- // Layout: Ego_r.pdb CTCGraphicAppearanceMultipleStaticMeshes: PrimHandles +0x10 (12-byte STLport vector in retail), PDef
+007e1990	- //         +0x1C; CMultiStaticMeshDef::Meshes +0x28, CMultiStaticMeshEntryDef::Mesh +0x28 (PDB); retail CThing
+007e1990	- //         PTCGraphicAppearance +0x64, CTCGraphicAppearance::MainGraphic +0x44 (RenderSizeX +0x4C).
+007e1990	+ // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::GetMeshesUsed(std::vector<CMeshInfo>& meshes) const -- adds every mesh of the definition, with the
+007e1990	+ //   size of the main graphic, as a primary mesh
+007e1990	+ // Leaf: ?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+007e1990	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E1990, 214 bytes.
+007e1990	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007e1990	+ // Callees: std::vector<CMeshInfo>::_M_insert_overflow 0x007091A0.
+007e1990	+ // Compiled with /Gr: Fable.exe calls STLport's __uninitialized_copy 0x004C2AD0 in 0x007091A0 with arguments in ecx and edx; STLport gives this function no calling
+007e1990	+ //   convention.
+007e1990	+ // Flags: /Gr
+007e1990	- class CMeshInfo {
+007e1990	-     long Index;                                     // +0x00
+007e1990	-     float SizeX;                                    // +0x04
+007e1990	-     unsigned char PrimaryMesh : 1;                  // +0x08
+007e1990	+ void CTCGraphicAppearanceMultipleStaticMeshes::GetMeshesUsed(std::vector<CMeshInfo>& meshes) const
+007e1990	+     const CEngineGraphic& graphic = ParentThing->GetTCGraphicAppearance()->GetMainGraphic();
+007e1990	+     for (unsigned long i = 0; i < PDef->Meshes.size(); ++i)
+007e1990	+         meshes.push_back(CMeshInfo(PDef->Meshes[i].Mesh, graphic.RenderSizeX, true));
+007e1990	- #pragma pack(push, 2)
+007e1990	- class CEngineGraphic {                              // 14 bytes
+007e1990	-     unsigned long BankIndex;                        // +0x00
+007e1990	-     float AnimStep;                                 // +0x04
+007e1990	-     float RenderSizeX;                              // +0x08
+007e1990	-     bool AdditiveAlpha;                             // +0x0C
+007e1990	-     unsigned char Type;                             // +0x0D
+007e1990	- #pragma pack(pop)
+007e1990	- struct __true_type { __true_type() {} };           // empty tag with a user constructor (no byte store)
+007e1990	- template <class T> struct CRetailVector {           // STLport vector (12 bytes)
+007e1990	-     T* _M_start;
+007e1990	-     T* _M_finish;
+007e1990	-     T* _M_end_of_storage;
+007e1990	-     T* begin() const { return _M_start; }
+007e1990	-     unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+007e1990	-     const T& operator[](unsigned long n) const { return *(begin() + n); }
+007e1990	-     void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fill_len, bool atend);   // 0x007091A0
+007e1990	-     void push_back(const T& x)
+007e1990	-         if (_M_finish != _M_end_of_storage) {
+007e1990	-             new (_M_finish) T(x);
+007e1990	-             ++_M_finish;
+007e1990	-         else
+007e1990	-             _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
+007e1990	- void* GrowVectorStorage_s7(void* vector, unsigned long count);
+007e1990	- #pragma auto_inline(off)
+007e1990	- // Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
+007e1990	- // reference into the new storage and never touches the empty tag (the landed push_back idiom).
+007e1990	- template <class T>
+007e1990	- __declspec(noinline) void CRetailVector<T>::_M_insert_overflow(T* position, const T& x, const __true_type& p2, unsigned long fill_len, bool atend)
+007e1990	-     T* p = (T*)GrowVectorStorage_s7(this, fill_len);
+007e1990	-     if (p)
+007e1990	-         *p = x;
+007e1990	- #pragma auto_inline(on)
+007e1990	- class CMultiStaticMeshEntryDef {                    // 56 bytes
+007e1990	-     unsigned char _pad00[0x28];
+007e1990	-     long Mesh;                                      // +0x28
+007e1990	-     unsigned char _pad2c[0x38 - 0x2c];
+007e1990	- class CMultiStaticMeshDef {
+007e1990	-     unsigned char _pad00[0x28];
+007e1990	-     CRetailVector<CMultiStaticMeshEntryDef> Meshes; // +0x28
+007e1990	- class CTCGraphicAppearance {
+007e1990	-     unsigned char _pad00[0x44];
+007e1990	-     CEngineGraphic MainGraphic;                     // +0x44
+007e1990	- class CTCBase {
+007e1990	-     CThing* ParentThing;                            // +0x04
+007e1990	-     bool ToBeRemoved;                               // +0x08
+007e1990	-     bool IsInGlobalUpdateTCs;                       // +0x09
+007e1990	- class CAGraphicAppearanceComponent {
+007e1990	- class CTCGraphicAppearanceMultipleStaticMeshes : public CTCBase, public CAGraphicAppearanceComponent {
+007e1990	-     CRetailVector<void*> PrimHandles;               // +0x10 vector<CPrimitive*>
+007e1990	-     const CMultiStaticMeshDef* PDef;                // +0x1C CDefPointer<const CMultiStaticMeshDef>::Object
+007e1990	- void CTCGraphicAppearanceMultipleStaticMeshes::GetMeshesUsed(CRetailVector<CMeshInfo>& meshes) const
+007e1990	-     const CEngineGraphic& graphic = ParentThing->GetTCGraphicAppearance()->MainGraphic;
+007e1990	-     for (unsigned long i = 0; i < PDef->Meshes.size(); ++i) {
+007e1990	-         CMeshInfo info;
+007e1990	-         info.Index = PDef->Meshes[i].Mesh;
+007e1990	-         info.SizeX = graphic.RenderSizeX;
+007e1990	-         info.PrimaryMesh = true;
+007e1990	-         meshes.push_back(info);
+007e1aa0	- struct CTCGraphicAppearanceMultipleStaticMeshes {
+007e1aa0	-     void* vftable;
+007e1aa0	+ // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+007e1aa0	+ // Leaf: ??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z
+007e1aa0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E1AA0, 30 bytes.
+007e1aa0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007e1aa0	+ // Unit: include-only row (Option S) of 0x007E14C0, whose file writes the class table; the compiler makes this function with it.
+007e1aa0	- void __fastcall CTCGraphicAppearanceMultipleStaticMeshes_dtor(CTCGraphicAppearanceMultipleStaticMeshes* meshes);
+007e1aa0	- void operator delete(void*);
+007e1aa0	- void* __fastcall CTCGraphicAppearanceMultipleStaticMeshes_scalar_deleting_destructor(CTCGraphicAppearanceMultipleStaticMeshes* meshes, int edx_unused, unsigned int flags)
+007e1aa0	-     CTCGraphicAppearanceMultipleStaticMeshes_dtor(meshes);
+007e1aa0	-     if (flags & 1)
+007e1aa0	-         operator delete(meshes);
+007e1aa0	-     return meshes;
+CTCActionUseBed.h	(header) see README
+CTCPhysicsRigidBody.h	(header) see README
+CTCRandomAppearanceMorph.h	(header) see README
+NGraphicAppearance_CMeshInfo.h	(header) see README
+NGraphicAppearance_CTCGraphicAppearanceReplaceableMesh.h	(header) see README
+CTCProjectileTrap.h	(header) see README
+CTCSimpleAppearanceMorph.h	(header) see README
+NGraphicAppearance_CTCGraphicAppearanceMultipleStaticMeshes.h	(header) see README
+NTCMessages_CMessageOnMeshReplaced.h	(header) see README

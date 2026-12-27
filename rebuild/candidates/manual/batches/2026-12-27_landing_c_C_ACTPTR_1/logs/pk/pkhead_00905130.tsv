@@ -1,0 +1,5 @@
+# leaf ??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@ABVCScriptThing@@@Z  source_a=yes  
+EQ	EQ	00711fa0	c	pickany	29	29	n	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+EQ	EQ	007185b0	b,c	pickany	30	30	n	n	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+NEQ	NEQ	00905470	b,c	pickany	30	40	n	y	??_GCActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z

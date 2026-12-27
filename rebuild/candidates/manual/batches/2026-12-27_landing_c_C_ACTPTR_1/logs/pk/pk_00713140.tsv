@@ -1,0 +1,12 @@
+# leaf ??0CActionDoCreatureAction@NTCScriptedControl@@QAE@ABVCCreatureActionBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	00711fa0	c	pickany	29	29	n	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
+EQ	EQ	00711fd0	b,c	pickany	5	5	n	n	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionBase@CTCScriptedControl@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048afb0	b	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
+EQ	EQ	00668610	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+EQ	EQ	007185b0	b,c	pickany	30	30	n	n	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
+EQ	EQ	0048c5c0	a2,b	pickany	53	53	n	y	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	00668d90	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+EQ	EQ	007190f0	b,c	pickany	40	40	n	y	??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z

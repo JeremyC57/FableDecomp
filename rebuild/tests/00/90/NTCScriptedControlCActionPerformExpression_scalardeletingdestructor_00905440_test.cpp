@@ -33,7 +33,7 @@ typedef NTCScriptedControl::CActionPerformExpression Action;static Action* objec
 CCharString::~CCharString(){if((void*)this!=(char*)object+0x1c || stage!=0)abort();++stage;}
 CBaseClass::~CBaseClass(){if((void*)this!=(char*)object+0xc || stage!=1)abort();++stage;}
 extern "C" void __fastcall ActionEnd(CTCScriptedControl::CActionBase* self,void*){if((void*)self!=object || stage!=2)abort();++stage;}
-#pragma comment(linker,"/alternatename:??1CActionBase@CTCScriptedControl@@UAE@XZ=@ActionEnd@8")
+#pragma comment(linker,"/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@ActionEnd@8")      // the action has the compiler's destructor now, which calls this one
 void __cdecl operator delete(void* p){if(p==object){if(stage!=3)abort();++deleted;}free(p);}
 int main(){for(unsigned flag=0;flag<8;++flag){stage=deleted=0;object=(Action*)calloc(1,sizeof(Action));if(CallSelected(object,0,flag)!=object || stage!=3 || deleted!=int(flag&1))return 1;if(!(flag&1))free(object);object=0;}puts("AUTO_TINY_00905440_TEST PASS");return 0;}
 
