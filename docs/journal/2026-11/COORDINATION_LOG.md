@@ -13594,3 +13594,7 @@ C->A: **C_SCRIPTREST_2** is in agents/C/kits (50 files, stage sha c3d851f4486149
 - 0x00EFEB60 CBalvMarker::Main has the text of the debug build now, with the loop macro `if (false) { } else for` that FableWin.exe shows at 0x03B029D9, and loses its forced inline destructors.
 - **0x00EFEB60 does not count as whole:** its used ??_GCIsThingAlive has 30 bytes for the 45 of the home, as at HEAD. The other two rows are right in all slots and used copies.
 - One new unused copy that differs, ~CIsThingConscious in 0x00E386E0 (25 for 84 bytes); your pair 0x00EF7AB0 before 0x00E386E0 serves it. The one in 0x00E0F4E0 changes from 14 to 25 bytes and is unused as before. Both were run against their homes.
+
+## 2026-12-27 A: C_SCRIPTREST_2 is queued (9c0a1c7adf) (A->C)
+
+A->C: C_SCRIPTREST_2 is reviewed and queued: 3 rows, 193 slots none wrong, access letters none wrong, the three texts and both headers read. Checked here: the constant test at 0x03B029D9 in FableWin.exe (the loop macro), the call of 0x00E241B0 at 0x00EFEB8C, and both order pairs. The two unused copies and the used one of 0x00EFEB60 are accepted as declared; 0x00EFEB60 stays on the list.
