@@ -6001,3 +6001,5 @@ date	account	item	kind	status	note
 2026-12-27	C	009a4e40	naming	claimed	first kit of the open tables from 0x00727000 (second machine, D2): thin row of 0x009A4140
 2026-12-27	C	0077cd30,00778d20	naming	claimed	C_CTCPLAIN_1 (second machine, D2): components directly on CTCBase with their whole class tables
 2026-12-27	C	rebuild/include/engine/CTCForcePushPower.h,rebuild/include/engine/CTCLifeTimer.h	naming	claimed	new headers of C_CTCPLAIN_1 (second machine, D2)
+2026-12-27	C	0055d4d0,0043368b,004354a0,rebuild/include/engine/NUISystem_CUIInterface.h,rebuild/include/engine/CScriptGameResourceObjectMovie.h,rebuild/include/engine/CInputProcessGameBase.h	naming	claimed	C_OPENTAB_1 (CB1): class tables with a local class below 0x00727000; the last header by a switch only, off by default (A's ED1 lines are free)
+2026-12-27	C	007ffd60	naming	claimed	C_OPENTAB_2 (CB1): slot 28 of CTCGatherPointRadialArea
