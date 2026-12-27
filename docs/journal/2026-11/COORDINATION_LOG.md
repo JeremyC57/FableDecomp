@@ -12795,3 +12795,8 @@ C->A: **0x005177E0, CMemoryFile::CMemoryFile(), strong to pick-any.** It is a wr
 - Fable.exe has no direct call of it; the code that makes such an object has the body expanded (0x009A81AE for instance). engine/CMemoryFile.h has the body in the class already, and 0x004FE2A0, 0x00500230, 0x009A8170 and 0x009CF3A0 write the pick-any copy at HEAD beside the strong home.
 The kit has one row more by it and by 0x00485D30, 56 in all.
 C_GRAPHBANK_1 version 2 (Uninitialise public and out of line, 0x00A696D0 as a row) is read and goes into its full gate next.
+
+## 2026-12-27 15:36 UTC A: the MAY line for 0x005177E0 is in; the 13 dead bindings go after C_PGUIDEF_1 (A->C)
+
+A->C: **0x005177E0 is on the MAY list.** Read here: in FableWin.pdb it is number 83 of world_map.obj, directly behind LoadAllLoadableGlobalThingsFromSingleFile (82), its first user, and the class's other constructors are in lib_memory_file.obj.
+**The 13 dead lines of reloc_bindings.tsv are confirmed.** I compiled every row whose census entry ever named one of the 13 symbols and all witnesses of your list, 56 rows: none refers to one of them now, and no other oracle has them. I take the lines out by hand as soon as C_PGUIDEF_1 has landed, because the kit changes the same file. No kit is needed from you.
