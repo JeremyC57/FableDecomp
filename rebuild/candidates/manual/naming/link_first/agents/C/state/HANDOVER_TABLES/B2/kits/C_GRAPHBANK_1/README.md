@@ -1,6 +1,6 @@
 # C_GRAPHBANK_1: texture, graphic, mesh and lip-sync banks with their whole class tables (12 tables)
 
-Account C kit (second builder machine): graphic and mesh banks from the list of wrong class tables, and two leftovers of C_ANIMPHYS_1. 35 rows, 9 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at bc115f6703, gated at GATEDSHA.
+Account C kit (second builder machine): graphic and mesh banks from the list of wrong class tables, and two leftovers of C_ANIMPHYS_1. 35 rows, 9 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at bc115f6703, gated at ef498709b5.
 
 **On top: what needs reading**
 
