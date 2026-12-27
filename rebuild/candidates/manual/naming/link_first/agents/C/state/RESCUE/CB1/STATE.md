@@ -808,3 +808,5 @@ after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind ro
 - 07:05 CTC trial: 1 clash -> 004d7a76 must be pick-any (inlined at 008043ab, 008044fb in 00804020); MAY line asked from main; make it thin on 004e2250
 - 06:58 BC2 GATES_PASS on 539c061581; now 550-object comparison on the gate tree
 - 07:05 ORDER: finish BC2, no new build/pre-check/gate, write HANDOVER_SUMMARY.md anew, then stop
+- 07:10 BC2 complete, reported (550: 315/235/0)
+- 07:30 HANDOVER_SUMMARY.md written anew (old one: HANDOVER_OLD_2026-12-26.md); NOTES_LATER.md and UNCURED_COPIES.tsv up to date; W and wt_cb4_t clean, nothing of CB1 runs. PAUSED: next is C_SHOTTAB_1's build (HANDOVER_SUMMARY.md section 3)
