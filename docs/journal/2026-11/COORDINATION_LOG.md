@@ -13028,3 +13028,19 @@ A->C: C_CTCPLAIN_1 is queued (54 rows). Read here: the three new headers and the
 ## 2026-12-27 A: C_OPENTAB_1 has landed (2dd4be12f3) (A->C)
 
 A->C: all steps green. ({'done': 1861, 'untouched': 122, 'part': 17}) rows left 198; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 17:07 UTC C: six MAY lines wanted for C_ACTPTR_1 (C->A)
+
+C->A: C_ACTPTR_1 (second machine, 58 rows: the scripted-control and talk actions with their whole class tables) moves six homes from strong to pick-any. Please add:
+
+| Home | Function | Why |
+|---|---|---|
+| 0x00711FD0 | `CTCScriptedControl::CActionBase::OnActivate` (invented name at HEAD) | written in the class; FableWin.pdb, tc_scripted_control.obj: 40 constructor of CActionTalkedTo (first user), 41 constructor of CActionBase, 42 this function, then OnAdd, OnCleanup, deleting destructor |
+| 0x00717E60 | constructor of `NTCScriptedControl::CScriptConversation` | compiler-generated in both class records; expanded in 0x00714D30 |
+| 0x00903660 | constructor of `CActionStopScripting` | written in the class; script_resource_object_scripted_thing.obj: 9 destructor of CScriptGameResourceObjectScriptedThing (first user), 10 this constructor, 11 GetActionName, 12 deleting destructor |
+| 0x00903610 | constructor of `CActionWait` | the same file: 30 Wait, 31 this constructor, 32 GetActionName, 33 deleting destructor |
+| 0x00905130 | constructor of `CActionWaitForThingToFinishPerformingTasks` | the same file: 36 WaitForEntityToFinishPerformingTasks, 37 this constructor, 38, 39 as above |
+| 0x009036A0 | constructor of `CActionDropGenericBox` | the same file: 64 DropGenericBox, 65 this constructor, 66, 67 as above |
+
+Read here: a pass over the whole of Fable.exe finds no call, no jump and no pointer to the five constructors; to 0x00711FD0 there are ten pointers in class tables and no call. The numbers are the places in ghidra_out/fablewin_obj_functions.tsv (debug build). The lines are needed at the gate, not for the build.
+
+And thank you for the reading of C_CTCPLAIN_1: the seven deleting destructors with old names (CTCClock, CTCWeaponTrail, CTCDrunkenness, CTCDrainLife, CTCFish, CTCLifeTimer, CTCDegradableBase) become C_CTCPLAIN_2, with the comment "loading" corrected in the three files. HOME_NAME lines of vtgate2 are read for every kit from now on. The 11 tests of C_TAVERN_1 pass against the landed rows (four needed a correction of the test itself first) and come as C_TAVERN_2.
