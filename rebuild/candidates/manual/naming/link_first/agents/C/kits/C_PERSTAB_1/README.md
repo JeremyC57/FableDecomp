@@ -237,6 +237,8 @@ Five of these 27 tables belong to the quest scripts. They have two slots now, bo
 
 **The two groups of call sites that `callkit.py` asks to look at.** 0x004B85D0: 0x00569B30 calls it by the made-up name with `CQuestActivityRecord`, as at HEAD (see the open work). 0x004B8D70: the call at 0x004B9E17 lies behind the end of the row 0x004B9DA0, in a function that has no row, so no landed text binds a name there. All other call sites bind the names of this kit.
 
+**CORRECTION, 2026-12-27, after the landing (1bf449ffb4): two test files change, not three.** Those of 0x00686240 and 0x0074DDB0 are in the kit; that of 0x004AA360 is not, and the row still has its old test. It comes in C_TESTS_1.
+
 **Tests.** Three test files change. The test of 0x004AA360 takes the stream and the value by reference, as the function does now, and checks the same as before: the plain read, the read past the chunk and the refused position. The test of 0x00686240 names the real type and its members and checks the same as before: six fields and the error text. The test of 0x0074DDB0 compared a copy of the made-up function with itself; it links the row's object now and checks that the length and a zero `CDefIndex` reach the vector. The tests of the other rows stay as they are. Every row's test was run with the new text and passes.
 
 ## 2. Evidence
