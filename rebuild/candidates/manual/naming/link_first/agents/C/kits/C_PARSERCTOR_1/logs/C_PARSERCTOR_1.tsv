@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00404720	CB2	self	self	hand_port	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720	
+00ae8d50	CB2	self	self	hand_port	?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00ae8d50	
