@@ -1,0 +1,7 @@
+old	new	address	note
+??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z	00414f30	the self (respell_batch)
+??_7CConsoleCommandBase_Retail@@6B@	??_7CConsoleCommandBase@@6B@	00414f30	the call / reference to 0x0122E638 (respell_batch)
+?Move_CountedPointer_00a5fda0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a5fda0	the self (respell_batch)
+?Destroy_009f6750@@YIXPAUCJoystickPointer@@0ABUSAllocatorTag@@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCJoystick@@@@@std@@YIXPAV?$CCountedPointer@VCJoystick@@@@0ABU__false_type@0@@Z	00a5ffd0	the call / reference to 0x009F6750 (respell_batch)
+?Move_00a5fda0@@YIPAUCJoystickPointer@@PAU1@00ABUSMoveTag@@_N@Z	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a5ffd0	the call / reference to 0x00A5FDA0 (respell_batch)
+?CMouse_SetHasInputFocus@@YGXH@Z	?SetHasInputFocus@CMouse@@UAEX_N@Z	00a673a0	the self (respell_batch)

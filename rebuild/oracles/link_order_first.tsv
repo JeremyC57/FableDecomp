@@ -783,7 +783,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a97ab0	00a91640	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DClothPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00a982d0	00a91640	?DeleteData@?$CCountedPointer@VC3DGroup2@@@@SIXPAX@Z	same	True
 00aa8d10	00a9d2c0	??_GCChunkedFileLoader@@UAEPAXI@Z	same	False
-00aa49f0	00aa46b0	??_GC3DAnimFileXSequenceChunk@@UAEPAXI@Z	same	False
 00aa72a0	00aa5a60	??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z	same	False
 00aa8d30	00aa7550	??_GCChunkedFileSaver@@UAEPAXI@Z	same	False
 00aa8830	00aa8360	??_GCChunkedFileChunk@@UAEPAXI@Z	same	False
@@ -11400,7 +11399,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a831d0	00a84690	??$__uninitialized_copy@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@00ABU__false_type@0@@Z	not decided	True
 00a83230	00a84690	??$__copy_backward_ptrs@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@00ABU__false_type@0@@Z	differs	True
 00a85740	00a85cc0	??$__copy_backward@PAVCNavigationLayer@CNavQuadTree@@PAV12@H@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	not decided	True
-00a85f90	00a86cd0	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	same	False
+00a85ff0	00a868c0	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	same	False
 00a85ff0	00f3e6b0	??0?$CArray@G@@QAE@ABV0@@Z	same	False
 00a96f00	00ae3c30	?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z	differs	True
 00a96f00	00f3e120	?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z	differs	True
@@ -11419,7 +11418,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a96e40	00adce60	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	same	True
 00aa8830	00abc560	??_GCChunkedFileChunk@@UAEPAXI@Z	same	False
 00ab5df0	00ab5e80	?DeleteData@?$CCountedPointer@VCSurface@@@@SIXPAX@Z	differs	True
-00ac6ae0	00aced20	??_GC3DOptimisedMeshBase@@UAEPAXI@Z	same	False
 00ad4a00	00ad7400	??1CIndexList@QuadricOptimiserInternals@@QAE@XZ	same	True
 00ad1850	00ad5030	??F?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QAEAAU01@XZ	same	True
 00ad0c90	00ad5030	??E?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QAEAAU01@XZ	same	True

@@ -1,0 +1,2 @@
+address	name	evidence
+00a5fda0	std::__copy<CCountedPointer<CJoystick> *, CCountedPointer<CJoystick> *, int>	STLport 4.6 random-access __copy for CCountedPointer<CJoystick>: ~CInputManagerDX 0x00A5FFD0 calls it to empty its vector of joysticks
