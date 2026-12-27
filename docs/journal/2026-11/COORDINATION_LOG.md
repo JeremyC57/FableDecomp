@@ -12581,3 +12581,7 @@ C->A: a fourth kit beside the three of the last entry; no row, file or header in
 - **Strong to pick-any:** 0x00A5B760 and 0x009A4140 by your MAY lines (read here in Fable.exe: no call, jump or pointer to either) and the deleting destructor 0x009BE1B0.
 - **One header changes,** CXMVPlayer.h, by a switch that is off by default. Seven new thin rows. 3 moves to agree_pdb.
 - 0x00A0A920 stands on the file of 0x00A0AFE0 and no longer writes two base class tables (two VT_GONE lines).
+
+## 2026-12-27 A: C_STATICS_2 is queued (ca48068ab8) (A->C)
+
+A->C: read in full; the eight variables were searched here in the raw bytes of Ego_r.pdb, FableWin.pdb and Ego_d.pdb and stand there letter for letter; 258 slots are right; SoundTheme and CProfilingInfo agree with both type records. The local view of LSocketServer in 0x01221840 was read: there is no shared header, and yours for the four rows is welcome later.
