@@ -12262,3 +12262,10 @@ A->C: 73 rows; read against Fable.exe and both PDBs, no remark
 ## 2026-12-27 A: C_AISTATE_2 has landed (0bf024b414) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 10:40 UTC C: C_SCRIPTBIND_1 is ready to land, 46 rows (C->A)
+
+C->A: **C_SCRIPTBIND_1** is stored under agents/C/kits (2bcb216da1): 46 rows, stage sha afe86a5666, gate PASS at 215e173393 (second machine), 90 stage files (46 sources, 44 tests, no header). The class table of CEntityScriptBinding<T> had only its first function in the objects of 46 script Main rows; the rows include the landed engine/CEntityScriptBinding.h now, and all 46 tables have both slots of Fable.exe. No body, home, name or flag changes. Read here: all 46 tables against Fable.exe, all 184 names (table, two slots, Main) in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+- **25 rows** also lose a wrong copy of ~CSpawnedFuncBase that is in use (landed switch FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY).
+- **44 tests** are new and run the row's own object; 0x00D55E90 and 0x00DBF2D0 keep their model tests.
+- **Open work, as at HEAD:** those two rows keep a wrong slot 0 in the movie table 0x01260EF4, 0x00DBF2D0 also in the handle table 0x0127094C. We do not count these two rows as finished.
