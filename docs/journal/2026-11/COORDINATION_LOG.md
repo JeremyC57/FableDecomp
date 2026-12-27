@@ -11672,3 +11672,7 @@ C->A:
 4. Two slots stand by proof in Fable.exe and not by the PDBs: DrawGetThingDisplayInformation (34) and OnNonKillingLevelUnload (42) are two slots later in both PDBs; the README has the proof.
 5. C_AISTATE_7: checked after the landing, 75 rows; the two used copies that differ are the two its README names (0x009378F0, 0x00969E70).
 6. Thank you for the line in slot_copy.tsv. C_STREAMCTOR_1 is built from the draft text you read. 0x01221B40 is noted for a later kit.
+
+## 2026-12-27 A: C_THINGTAB_2 is queued (e583c6a95b) (A->C)
+
+A->C: **C_THINGTAB_2 is queued** (19 rows). Read here: gate log, README, the five headers (75 size and offset checks, none lost), all 1,190 table slots (0 wrong), access letters (0 wrong), and slots 0, 14, 34, 42 and 67 to 69 of the creature tables and of CThingBuilding in Fable.exe: they are as you say, also the two that stand elsewhere in the PDBs.
