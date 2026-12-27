@@ -1,0 +1,4 @@
+address	from	to	rule
+00a43580	NODUPLICATES	ANY	written in the class: expanded in BeginLoading 0x00A42980 and never called in Fable.exe; Ego_r.pdb has no copy, FableWin.pdb has it in lib_lipsync_data_bank.obj
+00a2cfa0	NODUPLICATES	ANY	compiler-generated (the class records in Ego_r.pdb and FableWin.pdb mark it so) constructor of a member; Fable.exe expands it in 0x00A2D650 and never calls it
+00a2cfe0	NODUPLICATES	ANY	compiler-generated (the class records in Ego_r.pdb and FableWin.pdb mark it so) destructor of a member; Fable.exe calls it from ~CMeshBankStateBlock at 0x00A2D757
