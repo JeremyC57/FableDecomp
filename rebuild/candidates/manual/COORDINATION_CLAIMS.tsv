@@ -5897,3 +5897,4 @@ date	account	item	kind	status	note
 2026-12-27	C	004e7578	naming	claimed	C_CTCLIST_1: only the wrong call name of 0x004E34EC; taken from ED4 (ended, its drafts are hints only)
 2026-12-27	C	004e1023,004e37a3,00802420,004d7a76,rebuild/include/engine/CTCTargetingSpirit.h,rebuild/include/engine/CTCTargetingPlayer.h	naming	claimed	C_CTCLIST_1: class tables 012419A4 and 0124280C whole; headers add-only opt-ins, off by default
 2026-12-27	C	005bc754,005bc9c8,rebuild/include/engine/CCategory.h,rebuild/include/engine/NInventory_CTCInventoryBase.h	naming	claimed	C_INVSCREEN_1: slot 14 of class table 01253DBC (OnKill) and its callee; headers one opt-in each, off by default
+2026-12-27	C	005bd597	naming	claimed	C_INVSCREEN_1: slot 31 of class table 01253DBC (CloseInventory)
