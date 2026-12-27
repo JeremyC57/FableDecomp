@@ -1,0 +1,6 @@
+address	name	evidence
+007bbc47	NThingShot::CTCShotDefinitionProjectile::UpdateMovement	Ego_r.pdb and FableWin.pdb: the class stands in the namespace NThingShot; the compiled name of the row is ?UpdateMovement@CTCShotDefinitionProjectile@NThingShot@@MAEXXZ
+007bed10	NThingShot::CTCShotDefinitionBase::IsToDie	Ego_r.pdb and FableWin.pdb: the class stands in the namespace NThingShot; the compiled name of the row is ?IsToDie@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+007bf3d0	NThingShot::CTCShotDefinitionBase::HasPassedTarget	Ego_r.pdb and FableWin.pdb: the class stands in the namespace NThingShot; the compiled name of the row is ?HasPassedTarget@CTCShotDefinitionBase@NThingShot@@IBE_NXZ
+007c2480	NThingShot::CTCShotDefinitionBase::UpdateEffects	Ego_r.pdb and FableWin.pdb: the class stands in the namespace NThingShot; the compiled name of the row is ?UpdateEffects@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+007c25a0	NThingShot::CTCShotDefinitionBase::InitAttachedEffects	Ego_r.pdb and FableWin.pdb: the class stands in the namespace NThingShot; the compiled name of the row is ?InitAttachedEffects@CTCShotDefinitionBase@NThingShot@@MAEXXZ

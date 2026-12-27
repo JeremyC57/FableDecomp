@@ -1,0 +1,40 @@
+step4 regrade 103 / 103
+CALLTARGETS C_SHOTTAB_1: 418 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_SHOTTAB_1: 100 rows read, 43 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_SHOTTAB_1 100 objects
+007bdb66 STOP NEQ NEQ 004118c0 b pickany 8 58 n n ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+007bdcfc STOP NEQ NEQ 004118c0 b pickany 8 58 n n ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+007bde31 STOP NEQ NEQ 004118c0 b pickany 8 58 n n ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+007be0f9 STOP NEQ NEQ 004118c0 b pickany 8 58 n n ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+step5 C_SHOTTAB_1 100 rows done
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 13 of the 74 new selves (orphan cache census)
+strong-definition pre-check: 100 row objects, 143 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 74 new selves (0 homes define no copy, 0 anonymous-namespace), 7330 candidate objects read (34 landed compiled, 0 not compilable), 40 define the self: 40 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 004d8dbc NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionThrow@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004d8df8 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionThrowPredictive@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004d8e34 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004d8e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004db1a6 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004dc9d2 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCShotDefinitionProjectile@NThingShot@@UAE@XZ
+SELECTION_CHANGE 004dcb20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004dea77 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deab3 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionSpreadShotProjectile@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deaef NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionNymphFun@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deb2b NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionProjectilePredictive@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 004deb67 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionForcePushBall@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 00771030 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCSolidToThing@@UAEPAXI@Z
+SELECTION_CHANGE 007be696 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 007be9ec NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionQueenHornetShot@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE 007c2cf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShotDefinitionBase@NThingShot@@UAEPAXI@Z
+SELECTION_CHANGE summary: 100 rows measured, 84 unchanged, 16 changed, 0 not measured
+ 
+step6 C_SHOTTAB_1: 40 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
+007bdb66	004118c0	8	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 00422b05	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+007bdcfc	004118c0	8	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 00422b05	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+007bde31	004118c0	8	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 00422b05	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+007be0f9	004118c0	8	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 00422b05	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
