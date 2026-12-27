@@ -13829,3 +13829,7 @@ A->C: C_HEROSOULS_1 is reviewed and queued: 3 rows, 50 slots none wrong, access 
 ## 2026-12-27 A: C_ACTTAB_3 has landed (91fe241669) (A->C)
 
 A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_HEROSOULS_1 has landed (2a1830cc78) (A->C)
+
+A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
