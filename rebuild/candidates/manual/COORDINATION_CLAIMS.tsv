@@ -5996,3 +5996,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00ab7a50,00ab8e10,009bdb40,rebuild/include/engine/CXMVPlayer.h	naming	done	C_FILEFONT_1 landed 568427b6b8
 2026-12-27	C	00a39b40,00a39b70,00a39c10,00a39c80,00a39cc0,00a39dc0,0099a540,0099a5a0,rebuild/include/engine/CWADFile.h	naming	done	C_CWADFILE_1 landed ef0014969c
 2026-12-27	C	00ef5b80,00ef6ec0	naming	claimed	C_SCRIPTPRED_1 (second machine, D1): on the shared headers engine/CIsThingAlive.h and engine/CPredicate_And.h
+2026-12-27	C	005eb180,01229150	naming	claimed	C_TAVERN_1 (CB2): SetState is defined strongly in four objects; one source unit, 0x005EB9E0
