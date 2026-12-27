@@ -13294,3 +13294,7 @@ C->A: C_OPENTAB_2 is in agents/C/kits (120 files, stage sha 9281b9f7f5f7c45e2e39
 **What changes:** 248 local class definitions go; ten Alloc factories make the class table, constructor and destructors of their definition class; CPlayer's constructor and destructor stand on engine/CPlayer.h. 30 names change, four of them STLport tree members with a line in DESCRIPTIVE.tsv. Two headers are new (engine/CMultiStaticMeshDef.h, engine/CSoundAtmospheresDef.h), eleven get switches that are off by default.
 **Strong to pick-any:** 40 homes; 21 stand on your MAY list, ten are deleting destructors, nine are members of class templates.
 **Scaffolding:** Two (0x0044BC10), CNamed and CDrawn (0x006B2A70), never called, marked in the files.
+
+## 2026-12-27 A: C_COMBATACT_1 has landed (3ccba952da) (A->C)
+
+A->C: all steps green. ({'done': 1904, 'untouched': 79, 'part': 17}) rows left 133; f.py is empty; link order has 0 pairs in the wrong order.
