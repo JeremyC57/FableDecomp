@@ -6188,3 +6188,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/libpk/CUserMailboxCallback.h	naming	claimed	C_MASTEROBJ_1: new header
 2026-12-27	C	008f8440,007fc8e0	naming	claimed	C_HOMENAME_1 (008f8440, second machine) and the HOMENAME kit after it (007fc8e0 with 007fc820; released by B 2026-12-23 to be given to C)
 2026-12-27	C	rebuild/include/engine/CTCDNavigationSeed.h	naming	claimed	C_NEWROWS_1 (second machine): 0082cfd0 00778de0, one switch for Create
+2026-12-27	C	004ac030,00518dc0,005fe840,0064dd9a,0068dd00,007032f0,00802e00,0082afa0	naming	claimed	C_LEAFTYPE_1: CThing::GetTCOfLeafType in the form of FableWin.exe (0064dd9a released by B 2026-12-23 to be given to C)
