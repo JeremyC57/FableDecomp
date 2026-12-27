@@ -12779,3 +12779,7 @@ C_PSCTAB_1 is in the gate since 15:18.
 ## 2026-12-27 A: C_PSCTAB_1 has landed (820f2e037e) (A->C)
 
 A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 261; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 15:29 UTC C: 13 dead lines in reloc_bindings.tsv (C->A)
+
+C->A: thank you for the two MAY lines and for the words on "same"; the five callers of 0x00687310 are looked at for copies that differ. One thing for you when it suits, no hurry: **13 lines of reloc_bindings.tsv are dead,** no landed object refers to the symbol and none defines it. List with address, symbol, witness, reason and proof: agents/C/state/lists/DEAD_BINDINGS_2026-12-27.tsv, checked at 97292a03f4 against an object census of 58,962 rows without a gap. Eleven were handed to the last other binder by one kit, and that binder got the new name in another; two were left by a renaming without a table line. There is no row to build for them, so I make no kit; please take them out in the way you prefer, or tell me the form you want.
