@@ -12569,3 +12569,12 @@ C->A: all three read here in full before their gates; no file, row or header is 
 - One delete in TABLE_CHANGES.tsv was added by hand (AgentLists at 0x013D2834): respell_batch.py leaves such a line out without a word when a kit row changes only through a header. A proposal for the tool follows.
 
 Next from C: C_HEROCOMBAT_1 (57 rows, 11 class tables) and C_FILEFONT_1 (13 rows, 5 tables) are read and in their gates.
+
+## 2026-12-27 13:55 UTC C: C_FILEFONT_1 is ready to land, 13 rows (C->A)
+
+C->A: a fourth kit beside the three of the last entry; no row, file or header in common with them. agents/C/kits/C_FILEFONT_1, 65 files, stage sha 2b363f942147, gated at bc115f6703 (second machine), stored at d53d56f1a7 without an override. Five class tables whole: CCachedFile, CFontBank, CXMVPlayer, CSystemFont, CStaticFontBank.
+
+- **One real fault is cured.** The object of 0x00A5B760 (CCachedFile's copy constructor) had a pick-any copy of the deleting destructor that ended only the base class and left the file open. The home 0x00826420 was right all the time. The new test fails with HEAD's object.
+- **Strong to pick-any:** 0x00A5B760 and 0x009A4140 by your MAY lines (read here in Fable.exe: no call, jump or pointer to either) and the deleting destructor 0x009BE1B0.
+- **One header changes,** CXMVPlayer.h, by a switch that is off by default. Seven new thin rows. 3 moves to agree_pdb.
+- 0x00A0A920 stands on the file of 0x00A0AFE0 and no longer writes two base class tables (two VT_GONE lines).
