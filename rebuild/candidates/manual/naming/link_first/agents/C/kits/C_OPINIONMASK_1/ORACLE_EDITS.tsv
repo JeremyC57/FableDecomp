@@ -1,0 +1,2 @@
+address	field	old	new
+00450828	name	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	std::_Rb_tree<EOpinionDeedType>::_M_erase
