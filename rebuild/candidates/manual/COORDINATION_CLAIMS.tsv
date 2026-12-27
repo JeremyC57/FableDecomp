@@ -6168,3 +6168,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00b98da0,00b991d0,00b9ab30,00b9c710,00bf9bc0,00bf9cc0,00bfaba0,00bfb750,rebuild/include/engine/CEngineInternalPrimitiveRepeatedStaticMesh.h,rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h,rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h,rebuild/include/engine/GFRelocateData.h,rebuild/include/engine/NEnginePrimitiveManagerRepeatedStaticMeshes_CAddMeshDesc.h	naming	done	C_LOCALDETAIL_1 landed 4d350a96f6: 8 rows, 5 headers
 2026-12-27	C	rebuild/include/engine/CTCActionUseBed.h	naming	claimed	C_ACTTAB_3: one more switch
 2026-12-27	C	0045de51,00453447,0045dd00,0045dd05,00456cfb,00450828,rebuild/include/engine/COpinionReactionMaskDef.h	naming	claimed	C_OPINIONMASK_1; 00453447 given by A 2026-12-27 21:07 UTC
+2026-12-27	C	009ea4f0,rebuild/include/engine/CConsoleCommandLine.h	naming	claimed	C_CONSOLE_1: Reset joins the ten rows
