@@ -7,12 +7,11 @@
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CMEMORYFILE
-#define FABLE_RETAIL_MEMFILE_DEFAULT_PASS33
 #define FABLE_RETAIL_MEMFILE_CONSTRUCTORS_PASS33          // the deleting destructor 0x004120C0 has the destructor expanded
 #include "fable_string.h"
 #include "engine/CMemoryFile.h"
 
-CMemoryFile::CMemoryFile()
-    : Opened(false)
-{
+namespace {   // Fidelity: scaffolding, not retail (never called): makes VC7.1 write the constructor, which is inline in the class
+struct TwoFiles { CMemoryFile First[2]; };
+void MakeTwo() { new TwoFiles; }
 }

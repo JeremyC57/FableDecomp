@@ -1,0 +1,1 @@
+. /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/e.sh; cd /tmp/claude-0/s/912842151751/scratchpad/wt_cb2_h; nice -n 10 python3 /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_SCRIPTHANDLE_3/gen/grid.py "$@"

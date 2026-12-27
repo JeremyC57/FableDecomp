@@ -1,4 +1,5 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
+00405d30	C_OPENTAB_1	self	self	hand_port	?IsOpen@CMemoryFile@@UBE_NXZ	00405d30	
 0040a740	C_OPENTAB_1	self	self	hand_port	?Save@CUserProfileManager@@QAEXXZ	0040a740	
 00415e50	C_OPENTAB_1	self	self	hand_port	??0CNetworkServer@@QAE@XZ	00415e50	
 0043368b	C_OPENTAB_1	self	self	hand_port	?InitAndCompile@CStartupDefinitionManager@@UAEXXZ	0043368b	
@@ -10,8 +11,10 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 004400c0	C_OPENTAB_1	self	self	hand_port	??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	004400c0	
 00440180	C_OPENTAB_1	self	self	hand_port	??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z	00440180	
 004413c0	C_OPENTAB_1	self	self	hand_port	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	004413c0	
+00442350	C_OPENTAB_1	self	self	hand_port	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	00442350	
 004455d0	C_OPENTAB_1	self	self	hand_port	??_GCInputTypeBase@@UAEPAXI@Z	004455d0	
 00447ab0	C_OPENTAB_1	self	self	hand_port	??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z	00447ab0	
+00485d30	C_OPENTAB_1	self	self	hand_port	??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z	00485d30	
 0048d390	C_OPENTAB_1	self	self	hand_port	??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z	0048d390	
 004fa550	C_OPENTAB_1	self	self	hand_port	??_GCIDrawWorldMap@@UAEPAXI@Z	004fa550	
 005177e0	C_OPENTAB_1	self	self	hand_port	??0CMemoryFile@@QAE@XZ	005177e0	
@@ -28,6 +31,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00677520	C_OPENTAB_1	self	self	hand_port	??_GCReactionMatch@@UAEPAXI@Z	00677520	
 00677540	C_OPENTAB_1	self	self	hand_port	??0CReactionMatch_SecondaryAxisMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	00677540	
 006775b0	C_OPENTAB_1	self	self	hand_port	??0CReactionMatch_SecondaryAxisCentredMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	006775b0	
+00687310	C_OPENTAB_1	self	self	hand_port	??0CMessageEvent@@QAE@ABV0@@Z	00687310	
 00687730	C_OPENTAB_1	self	self	hand_port	?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventDef@@ABVC3DVector@@PAVCThing@@2J@Z	00687730	
 00687a30	C_OPENTAB_1	self	self	hand_port	??0CInputProcessGameBase@@QAE@ABVCInputProcessGameBaseInit@@@Z	00687a30	
 00687df0	C_OPENTAB_1	self	self	hand_port	??_GCInputProcessGameBase@@UAEPAXI@Z	00687df0	
@@ -49,6 +53,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 006fed30	C_OPENTAB_1	self	self	hand_port	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	006fed30	
 006ff930	C_OPENTAB_1	self	self	hand_port	?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z	006ff930	
 00436fb0	C_OPENTAB_1	binder	binder	hand_port	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	004354c0	
+004413c0	C_OPENTAB_1	binder	binder	hand_port	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	00442350	
 00482b08	C_OPENTAB_1	binder	binder	hand_port	??0CBaseClassNonCopyable@@IAE@XZ	005177e0	
 006404b0	C_OPENTAB_1	binder	binder	hand_port	?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z	004354c0	
 006f1770	C_OPENTAB_1	binder	binder	hand_port	??1CCombatSequenceGeneric@@UAE@XZ	006f1750	

@@ -1,0 +1,5 @@
+// CSoundAtmospheresDef::CSoundAtmospheresDef() -- the constructor that the compiler makes
+// Leaf: ??0CSoundAtmospheresDef@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E1748. Class table: 0x012427A4 (RTTI .?AVCSoundAtmospheresDef@@).
+// Thin row of 0x004E32E3 CSoundAtmospheresDef::Alloc: the class declares no such member (both PDBs mark it as the compiler's), and that file makes VC7.1 write it.
+#include "../src/compiled/00/4e/CSoundAtmospheresDef_Alloc_004e32e3.cpp"
