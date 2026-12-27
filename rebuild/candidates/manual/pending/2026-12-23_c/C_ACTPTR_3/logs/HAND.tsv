@@ -1,0 +1,7 @@
+owner	old	new	target
+00845350	??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c
+008455c0	??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c
+008c4cb0	??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c
+0094d020	??_7CBuildingPointer@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	01244344
+00977820	??_7CThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c
+00977820	?GetBetterTeleportPos@CAIStateGroupGuildmasterMethods@@QAE_NAAVC3DVector@@@Z	?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z	00977820

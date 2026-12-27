@@ -1,0 +1,7 @@
+address	leaf
+00845350	?Initialise@CCreatureAction_ShowTrophy@@UAEXXZ
+008455c0	?PerformAction@CCreatureAction_ShowTrophy@@UAEXXZ
+008c4cb0	?Initialise@CCreatureAction_WaspQueenDeath@@UAEXXZ
+0094d020	?Update@CAIStateGroup_GameMaster@@MAEXXZ
+00956ce0	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ
+00977820	?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z

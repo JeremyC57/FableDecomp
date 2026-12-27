@@ -100,6 +100,13 @@
 #pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z=_unused_dep")
 #pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ@Z=_unused_dep")
 #pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEXJ@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXI@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?resize@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEXIABVCConversation@@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?resize@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@QAEXIABVCFeatDef@@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?resize@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEXI@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXI@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?erase@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEPAVCDefString@@PAV3@0@Z=@erase_def_for_fixture@16")
 #pragma comment(linker,"/alternatename:?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z=@erase_for_fixture@16")
 #pragma comment(linker,"/alternatename:@run_transfer@12=?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z")
 #pragma comment(linker,"/alternatename:__purecall=_unused_dep")
@@ -164,4 +171,9 @@ int main(){for(mode=0;mode<2;++mode){
 extern "C" void* __fastcall erase_for_fixture(unsigned** v,void*,unsigned* first,unsigned* last){
     if(first!=v[0] || last!=v[1])exit(10);
     empty_destroy(first,last);v[1]=first;return first;
+}
+// vector<CDefString>::erase(first, last) 0x0046591D has its own row; the reset arm of TransferVector<CDefString> calls it through clear().
+extern "C" void* __fastcall erase_def_for_fixture(unsigned** v,void*,unsigned* first,unsigned* last){
+    if(first!=v[0] || last!=v[1])exit(11);
+    v[1]=first;return first;
 }

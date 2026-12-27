@@ -113,6 +113,9 @@ enum EPlayerMode;                                               // MS forward en
 class CThing;                                                   // chunk 718: GetPPlayerCharacterThing's return type
 class C2DBoxF; class CFontBank;                               // chunk 718: DrawFreeCamDebug's parameter types
 #include "engine/CPlayerModeInfo.h"                             // Codex pass 13: PlayerModeInfo's element type (16-byte member pointers)
+#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
+#include "engine/CCountedPointer.h"
+#endif
 #ifdef FABLE_RETAIL_PLAYER_INPUTPROCESSES
 #include "boost/scoped_ptr.h"                                   // chunk 873: the input-process members' real type (needs FABLE_RETAIL_SCOPED_PTR)
 #endif
@@ -130,6 +133,18 @@ class CPlayer : public CInitBaseClass {
 class CPlayer {
 #endif
 public:
+#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
+    // Opt-in (rows 0x0044BC10 and 0x00488020): the destructor, and the types of RespawnInfo and PHeroLogBook by Ego_r.pdb. Needs FABLE_RETAIL_PLAYER.
+    // The default constructor 0x0044BC10 is the compiler's own (Ego_r.pdb and FableWin.pdb), so it is not declared.
+    // FableWin.pdb has CPlayer::CThingRespawnInfo with an inline constructor. No layout change.
+    class CThingRespawnInfo {
+    public:
+        CThingRespawnInfo() : DeadInfoSet(false) { }
+        C3DVector DiedPosition;                                  // +0x00
+        bool      DeadInfoSet;                                   // +0x0c
+    };
+    virtual ~CPlayer();                                          // 0x00488020
+#endif
 #ifdef FABLE_RETAIL_CPLAYER_GLOBALEVENTCREATUREDIED
     // NF62 opt-in (2026-11-17, row 0x006A9590 CThingPlayerCreature::OnDie): Ego_r.pdb ?GlobalEventCreatureDied@CPlayer@@QAEXPAVCThingCreatureBase@@@Z
     // (public, out of line at 0x0087C580). Declaration only: no layout change.
@@ -219,7 +234,11 @@ public:
     CThingPlayerCreature* GetPControlledCreature() const;        // 0x00487DC0
     // Retail opt-in (Codex pass 11 consolidation 2): FableWin-only ?GetPlayerHeroLogBook@CPlayer@@QBEAAVCHeroLogBook@@XZ
     // (0x0187F0C0; inline in Ego_r and retail: CTCInventoryMap::OnSerialise 0x00606300 reads PHeroLogBook_Data +0xF8).
+#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
+    CHeroLogBook& GetPlayerHeroLogBook() const { return *PHeroLogBook; }
+#else
     CHeroLogBook& GetPlayerHeroLogBook() const { return *PHeroLogBook_Data; }
+#endif
     // Retail opt-in (2026-11-03, row 0x005EB9E0 CTCTavernGame::FrameUpdate): ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ (Ego_r
     // 0x00554600; retail 0x00633BE0 `mov eax,[ecx+210h]; mov ecx,[eax+4]; mov eax,[ecx+8]; ret`: PlayerModes.back(), the list node's _M_prev then its data) and
     // ?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z (Ego_r 0x00554BE0; retail 0x006345C0, `ret 8`). Both in both PDBs; the bound
@@ -471,9 +490,15 @@ public:
     unsigned char                                                FreeCamera[0x38]; // +0x78 CCamera
     unsigned char                                                OldFreeCamera[0x38]; // +0xb0 CCamera
 #endif
+#ifdef FABLE_RETAIL_CPLAYER_LIFETIME
+    CThingRespawnInfo                                            RespawnInfo; // +0xe8
+    unsigned char                                                _pad_0xf5[0x3]; // +0xf5
+    CCountedPointer<CHeroLogBook>                                PHeroLogBook; // +0xf8
+#else
     unsigned char                                                RespawnInfo[0x10]; // +0xe8 CThingRespawnInfo
     CHeroLogBook*                                                PHeroLogBook_Data; // +0xf8 CCountedPointer<CHeroLogBook>::Data
     CCPPointerInfo*                                              PHeroLogBook_Info; // +0xfc CCountedPointer<CHeroLogBook>::Info
+#endif
 #ifdef FABLE_RETAIL_PLAYER_INPUTPROCESSES
     // Retail opt-in (chunk 873, row 0x00488D10 CPlayer::InitInterfaces): the 66 input processes are Boost 1.30 scoped_ptr members
     // (Ego_r.pdb scoped_ptr<T> with the names below; boost/scoped_ptr.h FABLE_RETAIL_SCOPED_PTR + _RESET). Same offsets as the flattened
@@ -687,8 +712,10 @@ FABLE_STATIC_ASSERT_AT(597, offsetof(CPlayer, CurrentFreeCamera) == 0x40);
 FABLE_STATIC_ASSERT_AT(598, offsetof(CPlayer, FreeCamera) == 0x78);
 FABLE_STATIC_ASSERT_AT(599, offsetof(CPlayer, OldFreeCamera) == 0xb0);
 FABLE_STATIC_ASSERT_AT(600, offsetof(CPlayer, RespawnInfo) == 0xe8);
+#ifndef FABLE_RETAIL_CPLAYER_LIFETIME
 FABLE_STATIC_ASSERT_AT(601, offsetof(CPlayer, PHeroLogBook_Data) == 0xf8);
 FABLE_STATIC_ASSERT_AT(602, offsetof(CPlayer, PHeroLogBook_Info) == 0xfc);
+#endif
 #ifdef FABLE_RETAIL_PLAYER_INPUTPROCESSES
 FABLE_STATIC_ASSERT_AT(604, offsetof(CPlayer, InputProcessMain) == 0x100);
 FABLE_STATIC_ASSERT_AT(605, offsetof(CPlayer, InputProcessControlCreature) == 0x104);

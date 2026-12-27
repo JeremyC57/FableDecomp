@@ -1,0 +1,10 @@
+# leaf ??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CMemoryDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?resize@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@QAE@AAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEPAVCArenaCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAVCArenaCreatureDef@@I@Z

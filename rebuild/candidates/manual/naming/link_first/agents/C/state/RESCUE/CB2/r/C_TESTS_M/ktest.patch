@@ -1,0 +1,1760 @@
+diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp
+index ffe8a27..63e768b 100644
+--- a/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp
++++ b/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp
+@@ -12,4 +12,301 @@
+ // Globals: CTCAIScratchpad::QuitTavernGame 0x013BAE1C, CMainGameComponent::PMainGameComponent 0x013B86A0, CPlayerGui's PClass 0x013B8790.
+ // TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order as retail's does: SetState(ETGS_GREETING) is
+ //   the ordinary function 0x005E9B20, expanded by the compiler. Included below with no code of its own.
+-#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"
++// CTCTavernGame::FrameUpdate() -- per-frame tavern game driver: while played, quit when the game master dies, keep the hero in the tavern-game player mode, quit when the owner's village is hostile or the hero was hit; then run the state machine (greeting, options, instructions, betting, new game / round, reaction, payout, farewell, timed wait), count the state timer down and mark the thing rendered
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005EB9E0, 1472 bytes: 1414 bytes of code, 2 pad bytes, the 14-entry jump table 0x005EBF68..0x005EBFA0.
++//   Vtable 0x012560BC slot 9. Ego_r.pdb / FableWin.pdb ?FrameUpdate@CTCTavernGame@@UAEXXZ.
++// Callees (all 58 retail call targets paired one-to-one with this object's relocations; data: PClass<CPlayerGui> 0x013B8790,
++//   0x013BAE1C, ConstantFPS 0x01375550, "\n\n\n" 0x012560B0, "TAVERN_GAME_NEW_GAME" 0x01256098, 0.0f 0x0122DEDC, 1.0f 0x0122DED8):
++//   CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::GetTC<T> via CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020,
++//   CTCVillageMember::GetPVillage 0x007EE540, CTCBase::GetPlayerManager 0x00686D40, CPlayerManager::GetMainPlayer 0x00449970,
++//   CPlayer::GetCurrentMode 0x00633BE0 / AddMode 0x006345C0, CTCTavernGame::PlayerHasBeenHit 0x005EB510, SetState 0x005E9B20,
++//   GetSubDef<CTavernGameDef> 0x005ED4A0, GetText 0x005E9E70, GetTextWithNarrator 0x005EB3A0, SetStateAfterOK 0x005EB080,
++//   SetStateAfterYesNoAlt 0x005EADC0, SetStateAfterInstructions 0x005EB180, SetStateAfterYesNo 0x005EAF30,
++//   CCharString ctor 0x0099EBF0 / dtor 0x0099EAE0 / ToWideString 0x0099E480, operator+(CWideString,CWideString) 0x0099BE70,
++//   ~CWideString 0x0099B510, PlaySoundW 0x005EA950, CThing::SetAsRenderedThisFrame 0x004C7590; virtuals LeaveGame [+0x78] (inlined
++//   SetState(47)), NewGame [+0x7C], NewRound [+0x80], EndRound [+0x84], QuitMidGame [+0x88], UpdateValues [+0xA0].
++// Layout (shared retail models): CTCTavernGame (FABLE_RETAIL_CTCTAVERNGAME, sizeof 0xF0, Ego_r offsets: PGameMaster +0xD0),
++//   CTavernGameDef (sizeof 0x1A4, Ego_r members), CTCOwnedEntity (POwner at the packed +0x0D: FABLE_RETAIL_CINTELLIGENTPOINTER),
++//   CTCVillageMember, CTCVillage (LaggyLimbo +0xB3, IsEnemyBecauseOfCrime +0x7C), CPlayerGui (SubtitleRenderer +0x18,
++//   DisplayingText at gui +0xFD), CMainGameComponent::ConstantFPS.
++// Shape: SetState (0x005E9B20, not landed) is defined here as in retail's TU; /O2 inlines it at the constant-state sites, and
++//   its quit-request branch maps the state to 47 (`state = 47`), which gives the retail `if (g) g = 0; LeaveGame()` tails.
++//   The game-master check is an if/else (retail lays the dead-master quit after the hostile-village / hit quit). GetSubDef
++//   <CTavernGameDef> is the landed 0x005ED4A0 body defined in this TU, so VC7.1 sees the def slot is not captured and reuses
++//   it; the case 5 sound name is a named block local (GOTCHAS 313).
++// Names: IS_THING_ALIVE<T> is the Ego_r template (`thing && !thing->IsDead()`, landed 0x008C6DB0 / 0x00836AD0). The state
++//   numbers (1..14, 47) are the jump table's and the call sites' constants; their ETavernGameStates enumerator names are not
++//   in the PDBs we have, so they stay numeric. EPlayerMode 26 likewise (no enumerator name proven). The quit flag
++//   0x013BAE1C is CTCAIScratchpad::QuitTavernGame (Ego_d.pdb data symbol, see the naming line below).
++// Coordinator fix (C32X, ruling R-LNK2005-HEADER, C32W form, 2026-12-11): the row defined GetSubDef<CTavernGameDef> as a strong
++//   explicit specialization (COMDAT selection 1), so the includers that emit the shared header body as a pick-any COMDAT (landed
++//   0x007D2FF0 CoinGolf FrameUpdate, Codex pass 32 row 0x007D00F0 ShoveHaPenny FrameUpdate, the owner 0x005ED4A0) gave LNK2005 in the
++//   full-definer link. The same body now comes from engine/CDefClassBase_GetSubDef.h at the same point of the TU (still visible, still
++//   out of line), and the object emits the one pick-any COMDAT like every includer (GOTCHAS nf86 / nf88). Was: a same-TU strong
++//   `template <>` definition.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTCTAVERNGAME
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CSUBTITLERENDERER
++#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_BRIBE
++#define FABLE_RETAIL_CTCHEROSTATS_GETMONEY
++#define FABLE_RETAIL_CTCQUICKACCESSMENU_DEACTIVATE
++#define FABLE_RETAIL_CDRAWBETTINGHUD_PASS30
++#define FABLE_RETAIL_CTCGAMEPLAYER_SETGAME
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CPLAYERGUI_SETFORCEALLOWSUBTITLE
++#define FABLE_RETAIL_CPLAYERGUI_CLOSE
++#define FABLE_RETAIL_CPLAYERGUI_LF5_FORWARDS
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_CUTSCENEFONT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
++#define FABLE_RETAIL_NGAMETEXT_GROUPENTRY
++#include "engine/CTavernGameDef.h"
++#include "engine/CDefinitionManager.h"
++// GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body): engine/CDefClassBase_GetSubDef.h defines the member template at this point, so
++// its instantiation is visible here; VC7.1 keeps it out of line (its own retail row) and sees it does not capture the def slot.
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CTCTavernGame.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCOwnedEntity.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CTCGamePlayer.h"
++#include "engine/CTCQuickAccessMenu.h"
++#include "engine/CTCHeroStats.h"
++#include "engine/CThingPlayerCreature.h"
++#include "fable_game.h"
++
++// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
++//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
++//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCAIScratchpad.h"
++#include "engine/NGameText_CDataBank.h"
++#define FABLE_RETAIL_IS_THING_ALIVE
++#include "engine/ThingAlive.h"
++
++void CTCTavernGame::SetState(ETavernGameStates state)
++{
++    if (CTCAIScratchpad::QuitTavernGame) {
++        CTCAIScratchpad::QuitTavernGame = false;
++        state = (ETavernGameStates)47;
++    }
++    if (state == 5)
++        GamePlayed = true;
++    else if (state == 47) {
++        LeaveGame();
++        return;
++    }
++    PreviousTavernGameState = TavernGameState;
++    TavernGameState = state;
++}
++
++void CTCTavernGame::SetStateAfterOK(CWideString text, CWideString ok_text, ETavernGameStates state)
++{
++    if (CTCAIScratchpad::QuitTavernGame) {
++        CTCAIScratchpad::QuitTavernGame = false;
++        LeaveGame();
++        return;
++    }
++    {
++        CCharString sound("TAVERN_GAME_OBJECT_SELECTION_CHANGE", -1);
++        PlaySoundW(sound);
++    }
++    CPlayerGui::Get().GetSubtitleRenderer().SetText(CMainGameComponent::Get()->PeekCutSceneMainFont(), text, L"", ok_text, L"", 0xa2, 0.0f, false, true);
++    YesState = state;
++    NoState = ETGS_NONE;
++    AltState = ETGS_NONE;
++    SetState(ETGS_WAIT_FOR_OK);
++}
++
++void CTCTavernGame::SetStateAfterInstructions(unsigned long instructions, CWideString okText, ETavernGameStates state)
++{
++    if (CTCAIScratchpad::QuitTavernGame) {
++        CTCAIScratchpad::QuitTavernGame = false;
++        LeaveGame();
++        return;
++    }
++    {
++        CCharString sound("TAVERN_GAME_OBJECT_SELECTION_CHANGE");
++        PlaySoundW(sound);
++    }
++    static CWideString no_text_entry(L"Missing text entry");
++    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
++    CIVCountedPointer<const NGameText::CGroupEntry> group = bank.GetPGroupEntry(instructions, true);
++    if (!group.IsNull()) {
++        const CArray<long>& entries = group->Entries;
++        for (const long* it = entries.begin(); it != entries.end(); ++it) {
++            CIVCountedPointer<const NGameText::CTextEntry> entry = bank.GetPTextEntry(*it, true);
++            CPlayerGui::Get().GetSubtitleRenderer().SetText(CMainGameComponent::Get()->PeekCutSceneMainFont(), entry->GetText(), L"",
++                                                            okText, L"", 10, 0.0f, false, true);
++        }
++    }
++    SetState(state);
++}
++
++void CTCTavernGame::FrameUpdate()
++{
++    if (IsBeingPlayed) {
++        if (IS_THING_ALIVE(PGameMaster)) {
++            CTCVillageMember* game_master_member;
++            if (PGameMaster->GetTC(&game_master_member) && game_master_member)
++                game_master_member->GetPVillage();
++            CPlayer& player = GetPlayerManager().GetMainPlayer();
++            if (!CPlayerGui::Get().GetSubtitleRenderer().IsDisplayingText() && player.GetCurrentMode() != (EPlayerMode)26)
++                player.AddMode((EPlayerMode)26, false);
++            CTCOwnedEntity* owned_entity;
++            CTCVillageMember* village_member;
++            if ((ParentThing->GetTC(&owned_entity) && owned_entity->GetPOwner() &&
++                 owned_entity->GetPOwner()->GetTC(&village_member) && village_member->GetPVillage() &&
++                 (village_member->GetPVillage()->LaggyLimbo || village_member->GetPVillage()->IsEnemyBecauseOfCrime)) ||
++                PlayerHasBeenHit()) {
++                SetState((ETavernGameStates)47);
++                return;
++            }
++        } else {
++            SetState((ETavernGameStates)47);
++            return;
++        }
++    }
++    CDefPointer<const CTavernGameDef> def;
++    GetDef(&def);
++    switch (TavernGameState) {
++    case 1:
++        SetStateAfterOK(GetTextWithNarrator(def->Greeting), GetText(def->GreetingForward), (ETavernGameStates)2);
++        break;
++    case 2:
++        if (BaseBet > CurrentMoney)
++            BaseBet = CurrentMoney == 0 ? def->MinBet : CurrentMoney;
++        if (CurrentMoney > 0)
++            SetStateAfterYesNoAlt(GetTextWithNarrator(GamePlayed ? def->OptionsSubsequent : def->OptionsInitial),
++                                  GetText(def->OptionsForward), (ETavernGameStates)4, GetText(def->OptionsBack), (ETavernGameStates)10,
++                                  GetText(def->OptionsAlternative), (ETavernGameStates)3);
++        else
++            SetStateAfterOK(GetTextWithNarrator(def->NoMoney), GetText(def->OptionsBack), (ETavernGameStates)10);
++        break;
++    case 3:
++        SetStateAfterInstructions(def->InstructionsPC, GetText(def->Continue), (ETavernGameStates)2);
++        break;
++    case 4:
++        SetStateAfterYesNo(GetTextWithNarrator(def->Betting) + CCharString("\n\n\n").ToWideString(), GetText(def->BettingForward),
++                           (ETavernGameStates)5, GetText(def->BettingBack), (ETavernGameStates)2);
++        break;
++    case 5:
++        {
++            CCharString sound("TAVERN_GAME_NEW_GAME");
++            PlaySoundW(sound);
++        }
++        NewGame();
++        break;
++    case 7:
++        NewRound();
++        break;
++    case 6:
++        EndRound();
++        break;
++    case 8: {
++        unsigned long reaction = Draw ? def->ReactionDraw
++                               : GameWon ? (NewBestScore ? def->ReactionWinNewBestScore : def->ReactionWin)
++                               : def->ReactionLose;
++        SetStateAfterOK(GetTextWithNarrator(reaction), GetText(def->ReactionForward), (ETavernGameStates)9);
++        break;
++    }
++    case 9: {
++        bool prize_given = HasPrizeBeenGiven;
++        if (UpdateValues()) {
++            if (prize_given != HasPrizeBeenGiven)
++                SetStateAfterOK(GetText(def->PrizeGiven), GetText(def->ReactionForward), (ETavernGameStates)12);
++            else
++                SetStateAfterOK(GetText(def->ClickToContinue), GetText(def->ReactionForward), (ETavernGameStates)2);
++        } else
++            SetState((ETavernGameStates)2);
++        break;
++    }
++    case 10:
++        SetStateAfterOK(GetTextWithNarrator(GamePlayed ? def->FarewellSubsequent : def->FarewellInitial), GetText(def->FarewellForward),
++                        (ETavernGameStates)47);
++        break;
++    case 14:
++        if (StateTimer <= 0.0f)
++            SetState(NextTavernGameState);
++        break;
++    case 11:
++        QuitMidGame();
++        break;
++    case 12:
++        SetState((ETavernGameStates)2);
++        break;
++    }
++    if (StateTimer > 0.0f)
++        StateTimer -= 1.0f / CMainGameComponent::GetConstantFPS();
++    ParentThing->SetAsRenderedThisFrame(4);
++}
++
++void CTCTavernGame::EnterGame()
++{
++    IsBeingPlayed = true;
++    SetState(ETGS_GREETING);
++    GamePlayed = false;
++    GameFinished = false;
++    GameWon = false;
++    CThing* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
++    hero->SetAsDrawable(false);
++    hero->SetInLimbo(true);
++    CDefPointer<const CTavernGameDef> def;
++    GetDef(&def);
++    {
++        CTCGamePlayer* gamePlayer;
++        hero->GetTC(&gamePlayer);
++        gamePlayer->SetGame(this);
++    }
++    {
++        CTCQuickAccessMenu* menu;
++        hero->GetTC(&menu);
++        menu->Deactivate();
++    }
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Close(false);
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SetForceAllowSubtitleToRender(true);
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ClearTargetingHighlight();
++    TotalWinnings = 0;
++    {
++        CTCHeroStats* stats;
++        GetHeroStats(&stats);
++        if (BaseBet < stats->GetMoney())
++            BaseBet = stats->GetMoney();
++        LastBet = def->MinBet;
++        CurrentMoney = stats->GetMoney();
++        NumConsecutiveRoundsWon = 0;
++    }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
+index aaa2dee..74562b6 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
+@@ -56,6 +56,5 @@ CTCTavernGameCardPairs::CTCTavernGameCardPairs(CThing& owner)
+     GetDef(&def);
+     TargetTime = def->PrizeScores.back().Score;
+     GameType = ECGT_ROUND_LIMIT;
+-    LastFramePointerMoved = 0;
+     PreviousDirection = 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
+index 9e27a1f..d38d7d1 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0.cpp
+@@ -72,7 +72,6 @@ void CTCTavernGameSpotTheAddition::EnterGame()
+     }
+     CDefPointer<const CTavernGameSpotTheAdditionDef> def;
+     ParentThing->PeekBaseDef().GetSubDef(&def);
+-    CurrentTime = 0;
+     Pointer = CreateGamePiece(def->PointerModel);
+     PositionMesh(Pointer, GamePositionPos, GamePositionRHSet, C3DVector(0.0f, 0.0f, def->PointerHeightOffset), 0.0f, 0.0f);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
+index 925e80a..489b254 100644
+--- a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
++++ b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
+@@ -56,5 +56,5 @@ void CTCTavernGameCoinBase::EnterGame()
+     ParentThing->PeekBaseDef().GetSubDef(&def);
+     Arrow = CreateGamePiece(def->ArrowDefIndex);
+     Arrow1 = CreateGamePiece(def->ArrowDefIndex);
+-    Arrow2 = CreateGamePiece(def->ArrowDefIndex);
++    Arrow1 = CreateGamePiece(def->ArrowDefIndex);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp
+index fa3658e..5ba54b5 100644
+--- a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp
++++ b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp
+@@ -63,6 +63,5 @@ void CTCTavernGameCardBase::EndRound()
+                                      NGraphicAppearance::MESH_EFFECT_PRIORITY_TARGETING, this);
+     }
+     Cards.clear();
+-    SelectedCard = 0;
+     HighlightedCard = 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp
+index 80097fb..5af823b 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70.cpp
+@@ -29,5 +29,5 @@
+ 
+ bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToEvadeAllHits() const
+ {
+-    return true;
++    return false;
+ }
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp
+index fc4d384..d05a218 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp
+@@ -29,5 +29,5 @@
+ 
+ bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToUseRotationInAnimation() const
+ {
+-    return false;
++    return true;
+ }
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp
+index b5795f2..745957e 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90.cpp
+@@ -29,5 +29,5 @@
+ 
+ bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToCauseRecoil() const
+ {
+-    return false;
++    return true;
+ }
+diff --git a/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp b/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp
+index df0760c..d5727a2 100644
+--- a/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp
++++ b/rebuild/src/compiled/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360.cpp
+@@ -19,7 +19,7 @@
+ 
+ template <> void CPersistTraits<double>::TransferBinaryIn(CMemoryDataInputStream& stream, double& value)
+ {
+-    long number;
++    unsigned long number;
+     stream.Read(&number, sizeof(number));
+     value = number;
+ }
+diff --git a/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp b/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp
+index 2c6474f..ca6b61c 100644
+--- a/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp
++++ b/rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp
+@@ -1,134 +1,159 @@
++// Behaviour test for 0x005EC0F0, CTCTavernGame::EnterGame. It links the row's object (the unit of 0x005EB9E0), GetSubDef<CTavernGameDef> and the component search included.
++// Expected: the game is being played in state 1 (greeting) and remembers the last state; the hero is not drawn and in limbo; the hero's game player gets this game, the quick access menu and
++// the player's interface close, subtitles are allowed, the target highlight goes; the bet is at most the hero's money, the last bet is the def's smallest one; the counters are 0.
++// With a pending quit the flag is taken back and LeaveGame (slot 30) runs instead of the change of state.
+ #include <cstdio>
+-// Behaviour test for CTCTavernGame::EnterGame (0x005EC0F0): the body of src/ over stand-ins -- the game starts in state 1,
+-// the hero is hidden in limbo and bound to the game, the hero menu and the player GUI close, subtitles are allowed by force, the targeting highlight is cleared, the bet is clamped to the
+-// hero's money and the round counters reset.
+-typedef long ETavernGameStates;
+-static bool g_bTavernGameQuitRequested = false;
+-static int g_visible = -1, g_limbo = -1, g_menuClose = 0, g_guiClose = 0, g_clearHighlight = 0, g_releases = 0, g_leave = 0;
+-static void* g_boundGame = 0;
+-class CTavernGameDef { public: long m_count; long MinBet; void Release() { --m_count; ++g_releases; } };
+-static CTavernGameDef g_def = { 1, 10 };
+-struct CDefPointer {
+-    CTavernGameDef* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer() { if (Object) Object->Release(); }
+-    CTavernGameDef* operator->() const { return Object; }
+-};
+-class CDefClassBase { public:
+-    bool GetSubDef_005ed4a0(CDefPointer& out) { out.Object = &g_def; ++g_def.m_count; return true; }
+-};
+-class CTCTavernGame;
+-class CTCGamePlayer { public: void SetGame(CTCTavernGame* game) { g_boundGame = game; } };
+-struct CTCQuickAccessMenu { void Deactivate() { ++g_menuClose; } };
+-static CTCGamePlayer g_gamePlayer;
+-static CTCQuickAccessMenu g_menu;
+-class CThing { public:
+-    CDefClassBase* PDef;
+-    void SetAsDrawable(bool v) { g_visible = v; }
+-    template<class T> bool GetInterface(T** ppOut, long type) { if (type != 0xd0) return false; *ppOut = (T*)(void*)&g_gamePlayer; return true; }
+-    template<class T> bool GetInterfaceDirect(T** ppOut, long type) { if (type != 0xf6) return false; *ppOut = (T*)(void*)&g_menu; return true; }
+-    void SetInLimbo(bool v) { g_limbo = v; }
+-};
+-static CDefClassBase g_defClass;
+-static CThing g_hero = { &g_defClass };
+-class CTCHeroStats { public: long Money; };
+-static CTCHeroStats g_stats = { 75 };
+-class CPlayer { public: CThing* GetHeroThing() { return &g_hero; } };
+-static CPlayer g_player;
+-class CPlayerManager { public: CPlayer* GetMainPlayer() { return &g_player; } };
+-static CPlayerManager g_pm;
+-class CMainGameComponent { public: CPlayerManager* PlayerManager; };
+-static CMainGameComponent g_mgc = { &g_pm };
+-static CMainGameComponent* g_pMainGameComponent = &g_mgc;
+-class CPlayerGui { public: bool ForceAllowSubtitleToRender; void Close(bool) { ++g_guiClose; } void SetForceAllowSubtitleToRender(bool allow) { ForceAllowSubtitleToRender = allow; } void ClearTargetingHighlight() { ++g_clearHighlight; } };
+-static CPlayerGui g_gui;
+-static CPlayerGui* g_pPlayerGui = &g_gui;
+-class CTCTavernGame { public:
+-    CThing*           ParentThing;
+-    bool              IsBeingPlayed;
+-    bool              GameWon;
+-    bool              GameFinished;
+-    long              BaseBet;
+-    long              LastBet;
+-    long              TotalWinnings;
+-    long              CurrentMoney;
+-    long              NumConsecutiveRoundsWon;
+-    ETavernGameStates TavernGameState;
+-    ETavernGameStates PreviousTavernGameState;
+-    bool              GamePlayed;
+-    void LeaveGame() { ++g_leave; }
+-    void GetDef(CDefPointer* out) { ParentThing->PDef->GetSubDef_005ed4a0(*out); }
+-    void GetHeroStats(CTCHeroStats** stats) { *stats = &g_stats; }
+-    void EnterGame();
+-};
++#include <cstdlib>
++#include <cstring>
+ 
+-void CTCTavernGame::EnterGame()
++#pragma comment(linker, "/alternatename:@EnterGame@8=?EnterGame@CTCTavernGame@@UAEXXZ")
++#pragma comment(linker, "/alternatename:?QuitTavernGame@CTCAIScratchpad@@2_NA=_g_quit")
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_component")
++#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_gui_pointer")
++#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@GetMainPlayer@4")
++#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=@GetPControlledCreature@4")
++#pragma comment(linker, "/alternatename:?SetInLimbo@CThing@@QAEX_N@Z=@SetInLimbo@12")
++#pragma comment(linker, "/alternatename:?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z=@SetGame@12")
++#pragma comment(linker, "/alternatename:?Deactivate@CTCQuickAccessMenu@@QAEXXZ=@Deactivate@4")
++#pragma comment(linker, "/alternatename:?Close@CPlayerGui@@QAEX_N@Z=@Close@12")
++#pragma comment(linker, "/alternatename:?ClearTargetingHighlight@CPlayerGui@@QAEXXZ=@ClearTargetingHighlight@4")
++#pragma comment(linker, "/alternatename:?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z=@GetHeroStats@12")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetPDefFromGlobalIndex@16")
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCWideString@@111KM_N2@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@PBG@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PlaySoundW@CTCTavernGame@@IAEKABVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPGroupEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@K_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetAsRenderedThisFrame@CThing@@QAEXK@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetStateAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@01@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??H@YI?AVCWideString@@ABV0@0@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?ToWideString@CCharString@@QBE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetTextWithNarrator@CTCTavernGame@@QAE?AVCWideString@@K@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?PlayerHasBeenHit@CTCTavernGame@@QAE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void __fastcall EnterGame(void* game, int);
++extern "C" bool g_quit; bool g_quit = false;
++
++static void* g_game[0x100 / 4];
++static unsigned char* const g_byte = (unsigned char*)g_game;
++static void* g_owner[0x80 / 4];
++static int g_bad, g_destroyed;
++static int g_player, g_gamePlayer, g_menu, g_other;
++static unsigned long g_hero[0x60 / 4];
++static unsigned char g_gui[0x300];
++static long g_stats[0x40 / 4];
++static void* g_playerManager[1];
++static void* g_componentData[0x40 / 4];
++extern "C" void* g_component; void* g_component = g_componentData;
++extern "C" void* g_gui_pointer[2]; void* g_gui_pointer[2] = { g_gui, 0 };
++static char g_log[24]; static int g_n;
++static void Log(char c) { if (g_n < 23) g_log[g_n++] = c; g_log[g_n] = 0; }
++struct Entry { long Type; void* Component; };
++static Entry g_entries[4] = { { 0x10, &g_other }, { 0xd0, &g_gamePlayer }, { 0xf6, &g_menu }, { 0xf8, &g_other } };
++#define SUB_DEF_NAME "CTavernGameDef"
++// the def class of the owner: slot 14 (+0x38) gives the entry of a sub def by its name, +0x1C is the definition manager
++static long g_info[2] = { 4, 0 };                      // DefIndex
++static int g_manager, g_lookups, g_strings;
++static void* g_subDef[0x200 / 4];
++static void* g_classTable[16];
++static void* g_ownerDef[8];
++static bool g_known = true;
++
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long) { ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++static long* __fastcall GetPSubDefInfo(void* def, int, void** name)
+ {
+-    IsBeingPlayed = true;
+-    if (g_bTavernGameQuitRequested) {
+-        g_bTavernGameQuitRequested = false;
+-        LeaveGame();
+-    } else {
+-        PreviousTavernGameState = TavernGameState;
+-        TavernGameState = 1;
+-    }
+-    GamePlayed = false;
+-    GameFinished = false;
+-    GameWon = false;
+-    CThing* hero = g_pMainGameComponent->PlayerManager->GetMainPlayer()->GetHeroThing();
+-    hero->SetAsDrawable(false);
+-    hero->SetInLimbo(true);
+-    CDefPointer def;
+-    GetDef(&def);
+-    {
+-        CTCGamePlayer* gamePlayer;
+-        hero->GetInterface(&gamePlayer, 0xd0);
+-        gamePlayer->SetGame(this);
+-    }
+-    {
+-        CTCQuickAccessMenu* menu;
+-        hero->GetInterfaceDirect(&menu, 0xf6);
+-        menu->Deactivate();
+-    }
+-    g_pPlayerGui->Close(false);
+-    g_pPlayerGui->SetForceAllowSubtitleToRender(true);
+-    g_pPlayerGui->ClearTargetingHighlight();
+-    TotalWinnings = 0;
+-    {
+-        CTCHeroStats* stats;
+-        GetHeroStats(&stats);
+-        if (BaseBet > stats->Money)
+-            BaseBet = stats->Money;
+-        LastBet = def->MinBet;
+-        CurrentMoney = stats->Money;
+-        NumConsecutiveRoundsWon = 0;
+-    }
++    if (def != g_ownerDef || std::strcmp((const char*)*name, SUB_DEF_NAME) != 0) g_bad = 1;
++    return g_known ? g_info : 0;
++}
++extern "C" void** __fastcall GetPDefFromGlobalIndex(void* manager, int, void** result, long index)
++{
++    ++g_lookups;
++    if (manager != &g_manager || index != 4) g_bad = 1;
++    *result = g_subDef; g_subDef[1] = (void*)((long)g_subDef[1] + 1);
++    return result;
+ }
++static void SetOwner()
++{
++    for (int i = 0; i < 16; ++i) g_classTable[i] = (void*)&Unexpected;
++    g_classTable[14] = (void*)&GetPSubDefInfo;
++    g_ownerDef[0] = g_classTable; g_ownerDef[7] = &g_manager;
++}
++
++static void __fastcall Destroy(void* def) { ++g_destroyed; if (def != g_subDef) g_bad = 1; }
++static void* g_defTable[2] = { (void*)&Unexpected, (void*)&Destroy };
++static void __fastcall SetAsDrawable(void* hero, int, bool drawable) { Log('d'); if (hero != g_hero || drawable) g_bad = 1; }
++static void* g_heroTable[32];
++static void __fastcall LeaveGame(void* game) { Log('L'); if (game != g_game || g_quit) g_bad = 1; }
++static void* g_gameTable[40];
++
++extern "C" void* __fastcall GetMainPlayer(void* manager) { if (manager != g_playerManager) g_bad = 1; return &g_player; }
++extern "C" void* __fastcall GetPControlledCreature(void* player) { if (player != &g_player) g_bad = 1; return g_hero; }
++extern "C" void __fastcall SetInLimbo(void* thing, int, bool limbo) { Log('l'); if (thing != g_hero || !limbo) g_bad = 1; }
++extern "C" void __fastcall SetGame(void* gamePlayer, int, void* game) { Log('g'); if (gamePlayer != &g_gamePlayer || game != g_game) g_bad = 1; }
++extern "C" void __fastcall Deactivate(void* menu) { Log('m'); if (menu != &g_menu) g_bad = 1; }
++extern "C" void __fastcall Close(void* gui, int, bool flag) { Log('c'); if (gui != g_gui || flag) g_bad = 1; }
++extern "C" void __fastcall ClearTargetingHighlight(void* gui) { Log('h'); if (gui != g_gui || g_gui[0x2bd] != 1) g_bad = 1; }
++extern "C" void __fastcall GetHeroStats(void* game, int, void** stats) { Log('s'); if (game != g_game) g_bad = 1; *stats = g_stats; }
+ 
+-static int fail(int line) { printf("005ec0f0_TEST FAIL (line %d)\n", line); return 1; }
+-#define CHECK(c) do { if (!(c)) return fail(__LINE__); } while (0)
++static bool Run(bool quit, long bet, long money, long references, int destroyed)
++{
++    std::memset(g_game, 0xAB, sizeof g_game); std::memset(g_gui, 0xAB, sizeof g_gui);
++    g_game[0] = g_gameTable; g_game[1] = g_owner; g_game[0x34 / 4] = (void*)bet; g_game[0xc0 / 4] = (void*)3; g_game[0xc4 / 4] = (void*)2;
++    g_owner[0x70 / 4] = g_ownerDef; g_stats[0x3c / 4] = money;
++    g_subDef[0] = g_defTable; g_subDef[1] = (void*)references; g_subDef[0x110 / 4] = (void*)10;
++    g_n = g_lookups = g_destroyed = 0; g_quit = quit;
++    SetOwner();
++    EnterGame(g_game, 0);
++    if (g_bad || g_quit || g_lookups != 1 || g_strings != 0 || g_destroyed != destroyed || g_subDef[1] != (void*)references) return false;
++    if (std::strcmp(g_log, quit ? "Ldlgmchs" : "dlgmchs") != 0) return false;
++    for (int i = 0; i < (int)sizeof g_gui; ++i) if (g_gui[i] != (i == 0x2bd ? 1 : 0xAB)) return false;
++    // the bytes: played +0x20, won +0x21, finished +0x28, a game played +0xD8
++    if (g_byte[0x20] != 1 || g_byte[0x21] != 0 || g_byte[0x28] != 0 || g_byte[0xd8] != 0) return false;
++    g_byte[0x20] = g_byte[0x21] = g_byte[0x28] = g_byte[0xd8] = 0xAB;
++    for (int i = 0; i < 0x100 / 4; ++i) {
++        void* want = (void*)0xABABABAB;
++        switch (i * 4) {
++        case 0x00: want = g_gameTable; break;
++        case 0x04: want = g_owner; break;
++        case 0x34: want = (void*)(bet > money ? money : bet); break;           // the bet
++        case 0x38: want = (void*)10; break;                                    // the last bet
++        case 0x3c: want = 0; break;                                            // the winnings
++        case 0x40: want = (void*)money; break;
++        case 0xa4: want = 0; break;                                            // rounds won in a row
++        case 0xc0: want = (void*)(quit ? 3 : 1); break;                        // the state
++        case 0xc4: want = (void*)(quit ? 2 : 3); break;                        // the state before
++        }
++        if (g_game[i] != want) { std::printf("word 0x%x\n", i * 4); return false; }
++    }
++    return true;
++}
+ 
+ int main()
+ {
+-    CThing table = { &g_defClass };
+-    CTCTavernGame game;
+-    game.ParentThing = &table;
+-    game.IsBeingPlayed = false; game.GameWon = true; game.GameFinished = true; game.GamePlayed = true;
+-    game.BaseBet = 100; game.LastBet = 0; game.TotalWinnings = 9; game.CurrentMoney = 0; game.NumConsecutiveRoundsWon = 4;
+-    game.TavernGameState = 0; game.PreviousTavernGameState = 0;
+-    game.EnterGame();
+-    CHECK(game.IsBeingPlayed && game.TavernGameState == 1 && !game.GamePlayed && !game.GameFinished && !game.GameWon);
+-    CHECK(g_visible == 0 && g_limbo == 1 && g_boundGame == &game && g_menuClose == 1);
+-    CHECK(g_guiClose == 1 && g_gui.ForceAllowSubtitleToRender && g_clearHighlight == 1);
+-    CHECK(game.TotalWinnings == 0 && game.BaseBet == 75 && game.LastBet == 10 && game.CurrentMoney == 75);
+-    CHECK(game.NumConsecutiveRoundsWon == 0 && g_releases == 1 && g_def.m_count == 1);
+-    game.BaseBet = 20;                                   // a bet within the money is kept
+-    game.EnterGame();
+-    CHECK(game.BaseBet == 20 && g_leave == 0);
+-    g_bTavernGameQuitRequested = true;                   // a pending quit leaves the game instead of changing the state
+-    game.TavernGameState = 3; game.PreviousTavernGameState = 2;
+-    game.EnterGame();
+-    CHECK(g_leave == 1 && !g_bTavernGameQuitRequested && game.TavernGameState == 3 && game.PreviousTavernGameState == 2 && game.IsBeingPlayed);
+-    printf("005ec0f0_TEST PASS\n");
++    for (int i = 0; i < 32; ++i) g_heroTable[i] = (void*)&Unexpected;
++    for (int i = 0; i < 40; ++i) g_gameTable[i] = (void*)&Unexpected;
++    g_heroTable[0x70 / 4] = (void*)&SetAsDrawable; g_gameTable[0x78 / 4] = (void*)&LeaveGame;
++    g_componentData[0x1c / 4] = g_playerManager;
++    g_hero[0] = (unsigned long)g_heroTable;
++    g_hero[0x20 / 4 + (0xd0 >> 5)] |= 1UL << (0xd0 & 31); g_hero[0x20 / 4 + (0xf6 >> 5)] |= 1UL << (0xf6 & 31);      // the hero has both components
++    g_hero[0x44 / 4] = (unsigned long)g_entries; g_hero[0x48 / 4] = (unsigned long)(g_entries + 4);
++    if (!Run(false, 100, 75, 1, 0)) { std::printf("005ec0f0_TEST FAIL bet above the money (%s)\n", g_log); return 1; }
++    if (!Run(false, 20, 75, 0, 1)) { std::printf("005ec0f0_TEST FAIL bet within the money (%s)\n", g_log); return 1; }
++    if (!Run(true, 20, 75, 1, 0)) { std::printf("005ec0f0_TEST FAIL pending quit (%s)\n", g_log); return 1; }
++    std::printf("005ec0f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520_test.cpp b/rebuild/tests/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520_test.cpp
+index 9c7ed65..ddfbe8e 100644
+--- a/rebuild/tests/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520_test.cpp
++++ b/rebuild/tests/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520_test.cpp
+@@ -1,30 +1,129 @@
+-// Behaviour test for CTCTavernGameCardPairs::CTCTavernGameCardPairs (0x007D7520): target score = last prize score,
+-// GameType 1, pointer state zeroed, temporary def reference released (destroyed when it was the last one).
++// Behaviour test for 0x007D7520, the constructor of CTCTavernGameCardPairs. It links the row's object.
++// The memory holds 0xAB before the call. Expected: the base constructor runs once, first, with the same object and owner; the first word is the class table, whose
++// slot 0 is the deleting destructor; the target time (+0x98) is the score of the last prize of the game's def; the game type (+0x300) is 1; +0x31C and +0x328 are 0;
++// every other byte keeps 0xAB; the def gives back its one reference and is destroyed only when that was the last.
+ #include <cstdio>
+-struct Prize { float Score; long Mult; };
+-struct Def { long count; int destroyed; Prize prizes[3]; Prize* end; };
+-static Def g_def;
+-struct Game {
+-    float target; long GameType; long LastMoved; long PrevDir;
+-    void GetDef(Def** out) { *out = &g_def; ++g_def.count; }
+-    Game() : target(-1), GameType(9), LastMoved(9), PrevDir(9)
+-    {
+-        Def* d = 0;
+-        GetDef(&d);
+-        target = (d->end - 1)->Score;
+-        GameType = 1; LastMoved = 0; PrevDir = 0;
+-        if (--d->count == 0) d->destroyed = 1;
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Construct@12=??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z")
++#pragma comment(linker, "/alternatename:@ClassTable@0=??_GCTCTavernGameCardPairs@@UAEPAXI@Z")
++#pragma comment(linker, "/alternatename:??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z=@BaseConstructor@12")
++#pragma comment(linker, "/alternatename:?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z=@GetDef@12")
++#pragma comment(linker, "/alternatename:??1CTCTavernGame@@UAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ShuffleCards@CTCTavernGameCardPairs@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?SelectCard@CTCTavernGameCardPairs@@UAE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetCardOrder@CTCTavernGameCardPairs@@UAEJXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?CardsMainGame@CTCTavernGameCardPairs@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?TurnCardsBack@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?CardsTurning@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?CardsFinishedMoving@CTCTavernGameCardPairs@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?CardsMoving@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?DealCards@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetTotalWinnings@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetAdditionalInfo@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetRequiredScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetCurrentScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetBestScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetWinPhrase@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Farewell@CTCTavernGame@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ReactionAndPayout@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Betting@CTCTavernGame@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Instructions@CTCTavernGame@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Options@CTCTavernGame@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Greeting@CTCTavernGame@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?QuitMidGame@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?EndRound@CTCTavernGameCardPairs@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?NewRound@CTCTavernGameCardPairs@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?NewGame@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?LeaveGame@CTCTavernGameCardPairs@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?EnterGame@CTCTavernGameCardPairs@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ProcessInput@CTCTavernGameCardPairs@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCBase@@UAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCBase@@UBE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetClassTypeName@CTCTavernGameCardPairs@@UBE?AVCCharString@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCTavernGame@@UBE?AW4ETCInterfaceType@@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnKill@CTCBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnDie@CTCBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?FrameUpdate@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCTavernGame@@UBE_NXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnCreate@CTCBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?OnSerialise@CTCTavernGameCardPairs@@UAEXAAVCPersistContext@@_N@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCTCTavernGameCardPairs@@UAEPAXI@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void* __fastcall Construct(void* object, int, void* owner);
++extern "C" void* __fastcall ClassTable();
++
++static unsigned char g_object[0x380];
++static int g_owner, g_bases, g_gets, g_destroyed, g_bad;
++struct Prize { float Score; long Multiplier; };
++static Prize g_prizes[3] = { { 10.0f, 1 }, { 20.0f, 2 }, { 35.5f, 3 } };
++// the def: +0x00 class table (slot 1 destroys), +0x04 references, +0x174 / +0x178 first and end of the prizes
++static void* g_def[0x200 / 4];
++static void __fastcall Destroy(void* def) { ++g_destroyed; if (def != g_def) g_bad = 1; }
++static void* g_table[2] = { (void*)&Unexpected, (void*)&Destroy };
++
++extern "C" void* __fastcall BaseConstructor(void* object, int, void* owner)
++{
++    ++g_bases;
++    if (object != g_object || owner != &g_owner || g_gets) g_bad = 1;
++    for (int i = 0; i < (int)sizeof g_object; ++i) if (g_object[i] != 0xAB) g_bad = 1;     // nothing is written before the base class
++    return object;
++}
++
++extern "C" void __fastcall GetDef(void* game, int, void** out)
++{
++    ++g_gets;
++    if (game != g_object || *out != 0) g_bad = 1;
++    *out = g_def; g_def[1] = (void*)((long)g_def[1] + 1);
++}
++
++static bool Run(long references, int destroyed, int prizes)
++{
++    std::memset(g_object, 0xAB, sizeof g_object);
++    g_bases = g_gets = g_destroyed = 0;
++    g_def[0] = g_table; g_def[1] = (void*)references; g_def[0x174 / 4] = g_prizes; g_def[0x178 / 4] = g_prizes + prizes;
++    if (Construct(g_object, 0, &g_owner) != g_object || g_bases != 1 || g_gets != 1 || g_bad) return false;
++    if (g_def[1] != (void*)references || g_destroyed != destroyed) return false;
++    void** table; std::memcpy(&table, g_object, 4);
++    float target; std::memcpy(&target, g_object + 0x98, 4);
++    long type, moved, direction; std::memcpy(&type, g_object + 0x300, 4); std::memcpy(&moved, g_object + 0x31c, 4); std::memcpy(&direction, g_object + 0x328, 4);
++    if (table[0] != (void*)&ClassTable || target != g_prizes[prizes - 1].Score || type != 1 || moved != 0 || direction != 0) return false;
++    for (int i = 4; i < (int)sizeof g_object; ++i) {
++        int word = i & ~3;
++        if (word != 0x98 && word != 0x300 && word != 0x31c && word != 0x328 && g_object[i] != 0xAB) { std::printf("byte 0x%x\n", i); return false; }
+     }
+-};
++    return true;
++}
++
+ int main()
+ {
+-    g_def.count = 0; g_def.destroyed = 0;
+-    g_def.prizes[0].Score = 10; g_def.prizes[1].Score = 20; g_def.prizes[2].Score = 35.5f;
+-    g_def.end = g_def.prizes + 3;
+-    Game g;
+-    if (g.target != 35.5f || g.GameType != 1 || g.LastMoved != 0 || g.PrevDir != 0 || !g_def.destroyed) {
+-        std::printf("007d7520_TEST FAIL\n"); return 1;
+-    }
++    if (!Run(1, 0, 3)) { std::printf("007d7520_TEST FAIL def in use\n"); return 1; }
++    if (!Run(0, 1, 2)) { std::printf("007d7520_TEST FAIL last reference\n"); return 1; }
+     std::printf("007d7520_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp b/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp
+index bee7142..3e57129 100644
+--- a/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp
++++ b/rebuild/tests/00/7d/CTCTavernGameSpotTheAddition_EnterGame_007d7fd0_test.cpp
+@@ -1,204 +1,112 @@
+-// Behaviour test for 007d7fd0: a self-contained copy of the candidate's model and body, run over stub callees.
+-// CTCTavernGameSpotTheAddition::EnterGame() -- tavern-game EnterGame, camera onto the def's camera point, timer reset, then the pointer piece is created from the game def and placed at the game position raised by the pointer height
++// Behaviour test for 0x007D7FD0, CTCTavernGameSpotTheAddition::EnterGame. It links the row's object, GetSubDef<CTavernGameSpotTheAdditionDef> included.
++// Expected order: the base EnterGame, the game's def, the camera point of that def (+0x90), the class's own def, the piece of its pointer model (+0x64), the position of the
++// piece. The time (+0xF4) is 0, the piece goes to +0x104, nothing else in the game is written; both defs give back every reference.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __stdcall
+-#define __cdecl
+-#define __declspec(x)
+-#endif
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() {}
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+-};
+-class CRightHandedSet { public: float Up[3], Forward[3]; };
+ 
+-class CThing;
+-class CThingObject;
++#pragma comment(linker, "/alternatename:@EnterGame@8=?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ")
++#pragma comment(linker, "/alternatename:?EnterGame@CTCTavernGame@@UAEXXZ=@BaseEnterGame@8")
++#pragma comment(linker, "/alternatename:?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z=@GetDef@12")
++#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_g_strings_table")
++#pragma comment(linker, "/alternatename:?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z=@GetString@16")
++#pragma comment(linker, "/alternatename:?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z=@CameraUseCameraPoint@12")
++#pragma comment(linker, "/alternatename:?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z=@CreateGamePiece@12")
++#pragma comment(linker, "/alternatename:?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z=@PositionMesh@24")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetPDefFromGlobalIndex@16")
+ 
+-class CCharString { public:
+-    void* m_data;
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-struct CDefStringTable {
+-    CCharString GetString(long id);             // 0x009D49B0
+-};
+-extern CDefStringTable g_DefStringTable;        // 0x013CA828
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void __fastcall EnterGame(void* game, int);
++extern "C" int g_strings_table; int g_strings_table = 0;
+ 
+-struct CRefCounted {
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-};
+-class CTavernGameDef : public CDefVirtual, public CRefCounted { public:
+-    unsigned char _pad_0x08[0x88];
+-    long CameraName;                            // +0x90 CDefString
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-struct CDefPointer {                            // CDefPointer<const CTavernGameDef>
+-    CTavernGameDef* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer() { if (Object) Object->ReleaseTemporary(); }
+-    CTavernGameDef* operator->() const { return Object; }
+-};
+-
+-class CTavernGameSpotTheAdditionDef : public CDefVirtual { public:
+-    long m_count;                               // +0x04
+-    unsigned char _pad_0x08[0x28];
+-    float CoverWidth;                           // +0x30
+-    float CoverLength;                          // +0x34
+-    unsigned char _pad_0x38[0x2c];
+-    long  PointerModel;                         // +0x64
+-    float PointerHeightOffset;                  // +0x68
+-    unsigned char _pad_0x6c[0x10];
+-    float LengthMovementScale;                  // +0x7c
+-    float HeightMovementScale;                  // +0x80
+-    void Release() { if (--m_count == 0) Destroy(); }
+-};
+-struct CSpotTheAdditionDefPointer {             // CDefPointer<const CTavernGameSpotTheAdditionDef>
+-    CTavernGameSpotTheAdditionDef* Object;
+-    CSpotTheAdditionDefPointer() : Object(0) {}
+-    ~CSpotTheAdditionDefPointer() { if (Object) Object->Release(); }
+-    CTavernGameSpotTheAdditionDef* operator->() const { return Object; }
+-};
+-class CDefinitionManager { public:
+-    CTavernGameSpotTheAdditionDef* PeekDefFromGlobalIndex(long index);   // stand-in only
+-};
+-class CDefClassBase { public:
+-    virtual long* GetSubDefIndex(const char* name);       // stand-in only (retail: slot 14, CCharString name)
+-    unsigned char       _pad_0x04[0x18];
+-    CDefinitionManager* m_pManager;             // +0x1c
+-    bool GetSubDef_007d9a80(CSpotTheAdditionDefPointer& out);   // 0x007D9A80 (GetSubDef<CTavernGameSpotTheAdditionDef>)
+-};
++static void* g_game[0x190 / 4];
++static void* g_owner[0x80 / 4];
++static void* g_gameDef[0x200 / 4];
++static int g_bad, g_destroyed, g_gameDestroyed, g_piece;
++static char g_log[16]; static int g_n;
++static void Log(char c) { if (g_n < 15) g_log[g_n++] = c; g_log[g_n] = 0; }
++#define SUB_DEF_NAME "CTavernGameSpotTheAdditionDef"
++// the def class of the owner: slot 14 (+0x38) gives the entry of a sub def by its name, +0x1C is the definition manager
++static long g_info[2] = { 4, 0 };                      // DefIndex
++static int g_manager, g_lookups, g_strings;
++static void* g_subDef[0x200 / 4];
++static void* g_classTable[16];
++static void* g_ownerDef[8];
++static bool g_known = true;
+ 
+-// Stand-in for the same-module GetSubDef<CTavernGameSpotTheAdditionDef> body (0x007D9A80; not graded here): compiled
+-// above the caller without inlining so VC7.1 sees, as retail's whole-program build did, that the def pointer it fills
+-// does not escape.
+-bool CDefClassBase::GetSubDef_007d9a80(CSpotTheAdditionDefPointer& out)
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long) { ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++static long* __fastcall GetPSubDefInfo(void* def, int, void** name)
+ {
+-    long* index = GetSubDefIndex("CTavernGameSpotTheAdditionDef");
+-    if (index == 0)
+-        return false;
+-    CTavernGameSpotTheAdditionDef* def = m_pManager->PeekDefFromGlobalIndex(*index);
+-    if (out.Object != def) {
+-        if (out.Object)
+-            out.Object->Release();
+-        out.Object = def;
+-        if (def)
+-            ++def->m_count;
+-    }
+-    return true;
++    if (def != g_ownerDef || std::strcmp((const char*)*name, SUB_DEF_NAME) != 0) g_bad = 1;
++    return g_known ? g_info : 0;
++}
++extern "C" void** __fastcall GetPDefFromGlobalIndex(void* manager, int, void** result, long index)
++{
++    ++g_lookups;
++    if (manager != &g_manager || index != 4) g_bad = 1;
++    *result = g_subDef; g_subDef[1] = (void*)((long)g_subDef[1] + 1);
++    return result;
++}
++static void SetOwner()
++{
++    for (int i = 0; i < 16; ++i) g_classTable[i] = (void*)&Unexpected;
++    g_classTable[14] = (void*)&GetPSubDefInfo;
++    g_ownerDef[0] = g_classTable; g_ownerDef[7] = &g_manager;
+ }
+ 
+-class CThing { public:
+-    unsigned char  _pad_0x00[0x70];
+-    CDefClassBase* PDef;                        // +0x70
+-};
+-
+-class CTCTavernGame { public:
+-    virtual void v00();
+-    CThing*       ParentThing;                  // +0x04 (CTCBase)
+-    unsigned char _pad_0x08[0xe8];
+-    virtual void EnterGame();                   // 0x005EC0F0
+-    void GetDef(CDefPointer* out);              // 0x005EA000
+-    void CameraUseCameraPoint(const CCharString& name);   // 0x005EBFA0
+-    CThingObject* CreateGamePiece(long model);  // 0x005EA9B0
+-    static void __fastcall PositionMesh(CThing* thing, const C3DVector& position, const CRightHandedSet& orientation,
+-                                        const C3DVector& offset, float a, float b);   // 0x005EABC0
+-};
+-class CThingObject : public CThing { public: };
++static void __fastcall Destroy(void* def) { ++g_destroyed; if (def != g_subDef) g_bad = 1; }
++static void __fastcall DestroyGameDef(void* def) { ++g_gameDestroyed; if (def != g_gameDef) g_bad = 1; }
++static void* g_defTable[2] = { (void*)&Unexpected, (void*)&Destroy };
++static void* g_gameDefTable[2] = { (void*)&Unexpected, (void*)&DestroyGameDef };
+ 
+-struct CTCTavernGameSpotTheAddition : CTCTavernGame {
+-    long          CurrentRound;                 // +0xf0
+-    float         CurrentTime;                  // +0xf4
+-    CThing*       Cover;                        // +0xf8
+-    float         CoverTimer;                   // +0xfc
+-    bool          UpdatedKnickKnacks;           // +0x100
+-    CThingObject* Pointer;                      // +0x104
+-    float         PointerScale;                 // +0x108
+-    float         DistFromObject;               // +0x10c
+-    unsigned char KnickKnacks[0xc];             // +0x110 vector<KnickKnack>
+-    C3DVector     BoardPos;                     // +0x11c
+-    CRightHandedSet BoardRHSet;                 // +0x128
+-    long          HeldTime;                     // +0x140
+-    long          Selected;                     // +0x144
+-    CThingObject* NewKnickKnack;                // +0x148
+-    bool          FirstRound;                   // +0x14c
+-    CRightHandedSet GamePositionRHSet;          // +0x14d
+-    C3DVector     GamePositionPos;              // +0x165
+-    virtual void EnterGame();
+-};
++extern "C" void __fastcall BaseEnterGame(void* game, int) { Log('E'); if (game != g_game) g_bad = 1; }
++extern "C" void __fastcall GetDef(void* game, int, void** out)
++{
++    Log('G');
++    if (game != g_game || *out != 0) g_bad = 1;
++    *out = g_gameDef; g_gameDef[1] = (void*)((long)g_gameDef[1] + 1);
++}
++extern "C" void** __fastcall GetString(void* table, int, void** result, long id)
++{
++    Log('S'); ++g_strings;
++    if (table != &g_strings_table || id != 12) g_bad = 1;
++    *result = (void*)"CAMERA"; return result;
++}
++extern "C" void __fastcall CameraUseCameraPoint(void* game, int, void** name) { Log('C'); if (game != g_game || std::strcmp((const char*)*name, "CAMERA") != 0) g_bad = 1; }
++extern "C" void* __fastcall CreateGamePiece(void* game, int, long model) { Log('P'); if (game != g_game || model != 77 || g_lookups != 1) g_bad = 1; return &g_piece; }
++extern "C" void __fastcall PositionMesh(void* thing, const void* position, const void* orientation, const float* offset, float scale, float angle)
++{
++    Log('M');
++    if (thing != &g_piece || position != (char*)g_game + 0x165 || orientation != (char*)g_game + 0x14d) g_bad = 1;
++    if (offset[0] != 0.0f || offset[1] != 0.0f || offset[2] != 0.25f || scale != 0.0f || angle != 0.0f) g_bad = 1;
++}
+ 
+-void CTCTavernGameSpotTheAddition::EnterGame()
++static bool Run(long references, int destroyed, long gameReferences, int gameDestroyed)
+ {
+-    CTCTavernGame::EnterGame();
+-    CDefPointer gameDef;
+-    GetDef(&gameDef);
+-    {
+-        CCharString camera = g_DefStringTable.GetString(gameDef->CameraName);
+-        CameraUseCameraPoint(camera);
++    std::memset(g_game, 0xAB, sizeof g_game); g_game[1] = g_owner; g_owner[0x70 / 4] = g_ownerDef;
++    float height = 0.25f;
++    g_subDef[0] = g_defTable; g_subDef[1] = (void*)references; g_subDef[0x64 / 4] = (void*)77; std::memcpy(&g_subDef[0x68 / 4], &height, 4);
++    g_gameDef[0] = g_gameDefTable; g_gameDef[1] = (void*)gameReferences; g_gameDef[0x90 / 4] = (void*)12;
++    g_n = g_lookups = g_destroyed = g_gameDestroyed = 0;
++    SetOwner();
++    EnterGame(g_game, 0);
++    if (g_bad || std::strcmp(g_log, "EGSCPM") != 0 || g_lookups != 1 || g_strings != 0) return false;
++    if (g_destroyed != destroyed || g_subDef[1] != (void*)references || g_gameDestroyed != gameDestroyed || g_gameDef[1] != (void*)gameReferences) return false;
++    for (int i = 0; i < 0x190 / 4; ++i) {
++        void* want = i == 1 ? (void*)g_owner : i == 0xf4 / 4 ? 0 : i == 0x104 / 4 ? (void*)&g_piece : (void*)0xABABABAB;
++        if (g_game[i] != want) { std::printf("word 0x%x\n", i * 4); return false; }
+     }
+-    CSpotTheAdditionDefPointer def;
+-    ParentThing->PDef->GetSubDef_007d9a80(def);
+-    CurrentTime = 0;
+-    Pointer = CreateGamePiece(def->PointerModel);
+-    PositionMesh(Pointer, GamePositionPos, GamePositionRHSet, C3DVector(0.0f, 0.0f, def->PointerHeightOffset), 0.0f, 0.0f);
++    return true;
+ }
+ 
+-// ---- stubs and driver ----
+-void CDefVirtual::v00() {}
+-static int g_destroyed;
+-void CDefVirtual::Destroy() { ++g_destroyed; }
+-static CTavernGameSpotTheAdditionDef g_def;
+-static CTavernGameDef g_gameDef;
+-static long g_index = 4;
+-long* CDefClassBase::GetSubDefIndex(const char* name) { return std::strcmp(name, "CTavernGameSpotTheAdditionDef") == 0 ? &g_index : 0; }
+-CTavernGameSpotTheAdditionDef* CDefinitionManager::PeekDefFromGlobalIndex(long index) { return index == 4 ? &g_def : 0; }
+-void CTCTavernGame::v00() {}
+-static char g_log[16]; static int g_n;
+-static void Log(char c) { if (g_n < 15) g_log[g_n++] = c; g_log[g_n] = 0; }
+-void CTCTavernGame::EnterGame() { Log('E'); }
+-void CTCTavernGame::GetDef(CDefPointer* out) { Log('G'); out->Object = &g_gameDef; ++g_gameDef.m_count; }
+-CCharString::~CCharString() {}
+-CDefStringTable g_DefStringTable;
+-static long g_nameId = -1;
+-CCharString CDefStringTable::GetString(long id) { g_nameId = id; CCharString s; s.m_data = (void*)"CAM"; return s; }
+-static const char* g_camera;
+-void CTCTavernGame::CameraUseCameraPoint(const CCharString& name) { Log('C'); g_camera = (const char*)name.m_data; }
+-static CThingObject g_piece; static long g_model = -1;
+-CThingObject* CTCTavernGame::CreateGamePiece(long model) { Log('P'); g_model = model; return &g_piece; }
+-static CThing* g_thing; static const C3DVector* g_pos; static const CRightHandedSet* g_rh; static float g_off[3], g_a = 1, g_b = 1;
+-void __fastcall CTCTavernGame::PositionMesh(CThing* thing, const C3DVector& position, const CRightHandedSet& orientation, const C3DVector& offset, float a, float b)
+-{ Log('M'); g_thing = thing; g_pos = &position; g_rh = &orientation; g_off[0] = offset.X; g_off[1] = offset.Y; g_off[2] = offset.Z; g_a = a; g_b = b; }
+-
+ int main()
+ {
+-    static CDefinitionManager manager;
+-    static CDefClassBase thingDef;
+-    static CThing parent;
+-    thingDef.m_pManager = &manager; parent.PDef = &thingDef;
+-    static CTCTavernGameSpotTheAddition game;
+-    game.ParentThing = &parent; game.CurrentTime = 9.0f;
+-    g_def.m_count = 1; g_def.PointerModel = 77; g_def.PointerHeightOffset = 0.25f;
+-    g_gameDef.m_count = 0; g_gameDef.CameraName = 12;
+-    game.EnterGame();
+-    if (std::strcmp(g_log, "EGCPM") != 0 || g_nameId != 12 || std::strcmp(g_camera, "CAM") != 0 || g_model != 77
+-        || game.Pointer != &g_piece || game.CurrentTime != 0.0f) { std::printf("007d7fd0_TEST FAIL (%s)\n", g_log); return 1; }
+-    if (g_thing != &g_piece || g_pos != &game.GamePositionPos || g_rh != &game.GamePositionRHSet || g_off[0] != 0.0f || g_off[1] != 0.0f
+-        || g_off[2] != 0.25f || g_a != 0.0f || g_b != 0.0f) { std::printf("007d7fd0_TEST FAIL (mesh)\n"); return 1; }
+-    if (g_def.m_count != 1 || g_gameDef.m_count != 0 || g_destroyed != 1) { std::printf("007d7fd0_TEST FAIL (release)\n"); return 1; }
++    if (!Run(1, 0, 1, 0)) { std::printf("007d7fd0_TEST FAIL defs in use (%s)\n", g_log); return 1; }
++    if (!Run(0, 1, 1, 0)) { std::printf("007d7fd0_TEST FAIL last reference of the own def (%s)\n", g_log); return 1; }
++    if (!Run(1, 0, 0, 1)) { std::printf("007d7fd0_TEST FAIL last reference of the game's def (%s)\n", g_log); return 1; }
+     std::printf("007d7fd0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390_test.cpp b/rebuild/tests/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390_test.cpp
+index 1a01ece..5ca90eb 100644
+--- a/rebuild/tests/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390_test.cpp
++++ b/rebuild/tests/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390_test.cpp
+@@ -1,80 +1,83 @@
+-// Behaviour test for 008ef390: body copied from src/008ef390.cpp (CTCTavernGameCoinBase::EnterGame), callees stubbed.
++// Behaviour test for 0x008EF390, CTCTavernGameCoinBase::EnterGame. It links the row's object, GetSubDef<CTavernGameCoinBaseDef> included.
++// Expected: the base EnterGame first; three pieces of the def's arrow model (+0x40) go to +0xF0, +0xF4 and +0xF8; the def gives back every reference and is destroyed
++// only when the last one goes; nothing else in the game is written.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-class CThingObject { public: int id; };
+-static int g_destroyed = 0;
+-struct CDefPointee {
+-    virtual void v00() {}
+-    virtual void Destroy() { ++g_destroyed; }
+-    long m_count;
+-};
+-class CTavernGameCoinBaseDef : public CDefPointee { public:
+-    unsigned char _pad_0x08[0x38];
+-    long ArrowDefIndex;
+-};
+-struct CDefPointer {
+-    CTavernGameCoinBaseDef* Object;
+-    CDefPointer() : Object(0) {}
+-};
+-struct CDefReference {
+-    CTavernGameCoinBaseDef* Object;
+-    CDefReference(CTavernGameCoinBaseDef* object) : Object(object) {}
+-    ~CDefReference()
+-    {
+-        if (--Object->m_count == 0)
+-            Object->Destroy();
+-    }
+-    CTavernGameCoinBaseDef* operator->() const { return Object; }
+-};
+-static CTavernGameCoinBaseDef* g_def = 0; static int g_getDef = 0;
+-struct CThingDefHolder {
+-    void GetDef(CDefPointer* out);
+-};
+-void CThingDefHolder::GetDef(CDefPointer* out)
++
++#pragma comment(linker, "/alternatename:@EnterGame@8=?EnterGame@CTCTavernGameCoinBase@@UAEXXZ")
++#pragma comment(linker, "/alternatename:?EnterGame@CTCTavernGame@@UAEXXZ=@BaseEnterGame@8")
++#pragma comment(linker, "/alternatename:?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z=@CreateGamePiece@12")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetPDefFromGlobalIndex@16")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" void __fastcall EnterGame(void* game, int);
++
++static void* g_game[0x140 / 4];
++static void* g_owner[0x80 / 4];
++static int g_bad, g_enters, g_pieces, g_destroyed;
++static int g_piece[3];
++#define SUB_DEF_NAME "CTavernGameCoinBaseDef"
++// the def class of the owner: slot 14 (+0x38) gives the entry of a sub def by its name, +0x1C is the definition manager
++static long g_info[2] = { 4, 0 };                      // DefIndex
++static int g_manager, g_lookups, g_strings;
++static void* g_subDef[0x200 / 4];
++static void* g_classTable[16];
++static void* g_ownerDef[8];
++static bool g_known = true;
++
++extern "C" void* __fastcall StringConstructor(void** string, int, const char* text, long) { ++g_strings; *string = (void*)text; return string; }
++extern "C" void __fastcall StringDestructor(void**) { --g_strings; }
++static long* __fastcall GetPSubDefInfo(void* def, int, void** name)
++{
++    if (def != g_ownerDef || std::strcmp((const char*)*name, SUB_DEF_NAME) != 0) g_bad = 1;
++    return g_known ? g_info : 0;
++}
++extern "C" void** __fastcall GetPDefFromGlobalIndex(void* manager, int, void** result, long index)
++{
++    ++g_lookups;
++    if (manager != &g_manager || index != 4) g_bad = 1;
++    *result = g_subDef; g_subDef[1] = (void*)((long)g_subDef[1] + 1);
++    return result;
++}
++static void SetOwner()
+ {
+-    ++g_getDef;
+-    if (!g_def) return;
+-    ++g_def->m_count; out->Object = g_def;
++    for (int i = 0; i < 16; ++i) g_classTable[i] = (void*)&Unexpected;
++    g_classTable[14] = (void*)&GetPSubDefInfo;
++    g_ownerDef[0] = g_classTable; g_ownerDef[7] = &g_manager;
+ }
+-class CThing { public:
+-    unsigned char _pad_0x00[0x70];
+-    CThingDefHolder* DefHolder;
+-};
+-static int g_enterBase = 0; static CThingObject g_pieces[3]; static int g_created = 0; static long g_models[3];
+-class CTCTavernGame { public:
+-    virtual void v00() {}
+-    CThing* ParentThing;
+-    virtual void EnterGame() { ++g_enterBase; }
+-    CThingObject* CreateGamePiece(long model) { g_models[g_created] = model; return &g_pieces[g_created++]; }
+-};
+-struct CTCTavernGameCoinBase : CTCTavernGame {
+-    unsigned char _pad_0x08[0xe8];
+-    CThingObject* Arrow;
+-    CThingObject* Arrow1;
+-    CThingObject* Arrow2;
+-    virtual void EnterGame();
+-};
+-void CTCTavernGameCoinBase::EnterGame()
++
++static void __fastcall Destroy(void* def) { ++g_destroyed; if (def != g_subDef) g_bad = 1; }
++static void* g_defTable[2] = { (void*)&Unexpected, (void*)&Destroy };
++
++extern "C" void __fastcall BaseEnterGame(void* game, int) { if (game != g_game || g_lookups || g_pieces) g_bad = 1; ++g_enters; }
++extern "C" void* __fastcall CreateGamePiece(void* game, int, long model)
+ {
+-    CTCTavernGame::EnterGame();
+-    CDefPointer out;
+-    ParentThing->DefHolder->GetDef(&out);
+-    CDefReference def(out.Object);
+-    Arrow = CreateGamePiece(def.Object->ArrowDefIndex);
+-    Arrow1 = CreateGamePiece(def.Object->ArrowDefIndex);
+-    Arrow2 = CreateGamePiece(def.Object->ArrowDefIndex);
++    if (game != g_game || model != 66 || g_pieces > 2 || g_enters != 1) { g_bad = 1; return 0; }
++    return &g_piece[g_pieces++];
+ }
++
++static bool Run(long references, int destroyed)
++{
++    std::memset(g_game, 0xAB, sizeof g_game); g_game[1] = g_owner; g_owner[0x70 / 4] = g_ownerDef;
++    g_subDef[0] = g_defTable; g_subDef[1] = (void*)references; g_subDef[0x40 / 4] = (void*)66;
++    g_enters = g_pieces = g_lookups = g_destroyed = 0;
++    SetOwner();
++    EnterGame(g_game, 0);
++    if (g_bad || g_enters != 1 || g_pieces != 3 || g_lookups != 1 || g_strings != 0 || g_destroyed != destroyed || g_subDef[1] != (void*)references) return false;
++    for (int i = 0; i < 0x140 / 4; ++i) {
++        void* want = i == 1 ? (void*)g_owner : i >= 0xf0 / 4 && i <= 0xf8 / 4 ? (void*)&g_piece[i - 0xf0 / 4] : (void*)0xABABABAB;
++        if (g_game[i] != want) { std::printf("word 0x%x\n", i * 4); return false; }
++    }
++    return true;
++}
++
+ int main()
+ {
+-    static CThing thing; static CThingDefHolder holder; static CTavernGameCoinBaseDef def;
+-    thing.DefHolder = &holder; def.m_count = 1; def.ArrowDefIndex = 66; g_def = &def;
+-    CTCTavernGameCoinBase game; memset(&game, 0, sizeof(game)); game.ParentThing = &thing;
+-    game.EnterGame();
+-    CHECK(g_enterBase == 1 && g_getDef == 1); CHECK(g_created == 3 && g_models[0] == 66 && g_models[1] == 66 && g_models[2] == 66);
+-    CHECK(game.Arrow == &g_pieces[0] && game.Arrow1 == &g_pieces[1] && game.Arrow2 == &g_pieces[2]); CHECK(def.m_count == 1 && g_destroyed == 0);
+-    def.m_count = 0; g_created = 0; game.EnterGame(); CHECK(g_destroyed == 1);
+-    if (fails == 0) printf("008ef390_TEST PASS\n"); else printf("008ef390_TEST FAIL\n");
+-    return fails;
+-}
+\ No newline at end of file
++    if (!Run(1, 0)) { std::printf("008ef390_TEST FAIL def in use\n"); return 1; }
++    if (!Run(0, 1)) { std::printf("008ef390_TEST FAIL last reference\n"); return 1; }
++    std::printf("008ef390_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp b/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp
+index 91c5274..56d8b9f 100644
+--- a/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp
++++ b/rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp
+@@ -1,146 +1,54 @@
+-// Behaviour test for 008f1720: a self-contained copy of the candidate's model and body, run over stub callees.
+-// CTCTavernGameCardBase::EndRound() -- base EndRound, clears the highlight off the highlighted card's graphic appearance, empties the card list and forgets the selected and highlighted cards
+-#include "fable_compiler.h"
++// Behaviour test for 0x008F1720, CTCTavernGameCardBase::EndRound. It links the row's object, the search in the thing's component map included.
++// Expected: the base EndRound first; the highlighted card's graphic appearance (component 0x5B of its thing) loses the highlight of this game; the list of cards (+0x128) is empty
++// and keeps its memory; the selected (+0x308) and highlighted (+0x30C) card are 0; nothing else is written.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __stdcall
+-#define __cdecl
+-#define __declspec(x)
+-#endif
+-// (memmove from <cstring>)
+ 
+-inline void* CopyTrivial(const void* first, const void* last, void* result)
+-{
+-    return (last == first) ? result
+-        : (char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first);
+-}
++#pragma comment(linker, "/alternatename:@EndRound@8=?EndRound@CTCTavernGameCardBase@@UAEXXZ")
++#pragma comment(linker, "/alternatename:?EndRound@CTCTavernGame@@UAEXXZ=@BaseEndRound@8")
++#pragma comment(linker, "/alternatename:?SetAsHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXMMABVCRGBColour@@_N1W4EAppearanceMeshEffectPriority@2@PAX@Z=@SetAsHighlighted@36")
+ 
+-class CTCBase;
+-class CCard;
+-class CThingObject;
+-
+-struct CCardVector {                            // STLport vector<CCard*> (12 bytes)
+-    CCard** _M_start;
+-    CCard** _M_finish;
+-    CCard** _M_end_of_storage;
+-    void clear()
+-    {
+-        CCard** i = (CCard**)CopyTrivial(_M_finish, _M_finish, _M_start);
+-        _M_finish = i;
+-    }
+-};
++extern "C" void __fastcall EndRound(void* game, int);
+ 
+-class CRGBColour { public:
+-    unsigned char B, G, R, A;
+-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-};
++static void* g_game[0x320 / 4];
++static unsigned long g_thing[0x60 / 4];
++static void* g_card[2] = { g_thing, 0 };
++static void* g_cards[4];
++static int g_ends, g_highlights, g_bad;
++static int g_appearance, g_other;
++struct Entry { long Type; void* Component; };
++static Entry g_entries[3] = { { 0x10, &g_other }, { 0x5b, &g_appearance }, { 0x70, &g_other } };
+ 
+-namespace NGraphicAppearance {
+-enum EAppearanceMeshEffectPriority { APPEARANCE_MESH_EFFECT_PRIORITY_3 = 3 };
+-class CTCGraphicAppearance { public:
+-    void SetAsHighlighted(float a, float b, const CRGBColour& colour, bool c, bool d, EAppearanceMeshEffectPriority priority,
+-                          void* owner);       // 0x004C04C0
+-};
+-}
+-
+-struct CInterfaceMap {                          // CVectorMap<ETCInterfaceType, CTCBase*>
+-    struct SEntry { long type; CTCBase* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);       // 0x0040F020
+-};
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 interface-present bitset
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
+-    {
+-        long type = interfaceType;
+-        CInterfaceMap* map = &m_interfaces;
+-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-        return (it == map->last || interfaceType < it->type ? map->last : it)->component;
+-    }
+-};
+-class CCard { public:
+-    CThing* Thing;                              // +0x00 CThingObject*
+-};
+-
+-class CTCTavernGame { public:
+-    virtual void v00();
+-    unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
+-    virtual void EndRound();                            // 0x005E9AA0
+-};
+-
+-struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
+-    unsigned char _pad_0xf0[0x38];
+-    CCardVector   Cards;                        // +0x128
+-    unsigned char _pad_0x134[0x1d4];
+-    CCard*        SelectedCard;                 // +0x308
+-    CCard*        HighlightedCard;              // +0x30c
+-    void EndRound();
+-};
+-
+-void CTCTavernGameCardBase::EndRound()
++extern "C" void __fastcall BaseEndRound(void* game, int) { if (game != g_game || g_highlights) g_bad = 1; ++g_ends; }
++extern "C" void __fastcall SetAsHighlighted(void* appearance, int, float a, float b, const unsigned long* colour, bool c, bool d, long priority, void* owner)
+ {
+-    CTCTavernGame::EndRound();
+-    if (HighlightedCard) {
+-        CThing* thing = HighlightedCard->Thing;
+-        NGraphicAppearance::CTCGraphicAppearance* appearance = 0;
+-        if (thing->HasTC(0x5b))
+-            appearance = (NGraphicAppearance::CTCGraphicAppearance*)thing->GetTC(0x5b);
+-        appearance->SetAsHighlighted(0.0f, 0.0f, CRGBColour(0, 0, 0, 0), false, false,
+-                                     NGraphicAppearance::APPEARANCE_MESH_EFFECT_PRIORITY_3, this);
+-    }
+-    Cards.clear();
+-    SelectedCard = 0;
+-    HighlightedCard = 0;
++    ++g_highlights;
++    if (appearance != &g_appearance || a != 0.0f || b != 0.0f || *colour != 0 || c || d || priority != 3 || owner != g_game) g_bad = 1;
+ }
+ 
+-// ---- stubs and driver ----
+-void CTCTavernGame::v00() {}
+-static int g_baseEndRounds;
+-void CTCTavernGame::EndRound() { ++g_baseEndRounds; }
+-static CInterfaceMap::SEntry g_entries[2];
+-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+-{ SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
+-static int g_highlights; static const void* g_owner; static float g_a = 1, g_b = 1; static bool g_c = true, g_d = true; static long g_prio;
+-static unsigned char g_col[4];
+-static NGraphicAppearance::CTCGraphicAppearance g_appearance;
+-void NGraphicAppearance::CTCGraphicAppearance::SetAsHighlighted(float a, float b, const CRGBColour& colour, bool c, bool d,
+-    EAppearanceMeshEffectPriority priority, void* owner)
++static bool Run(int cards, bool highlighted)
+ {
+-    if (this == &g_appearance) ++g_highlights;
+-    g_a = a; g_b = b; g_c = c; g_d = d; g_prio = priority; g_owner = owner;
+-    g_col[0] = colour.B; g_col[1] = colour.G; g_col[2] = colour.R; g_col[3] = colour.A;
++    std::memset(g_game, 0xAB, sizeof g_game);
++    g_game[0x128 / 4] = g_cards; g_game[0x12c / 4] = g_cards + cards; g_game[0x130 / 4] = g_cards + 4;
++    g_game[0x308 / 4] = g_card; g_game[0x30c / 4] = highlighted ? g_card : 0;
++    g_highlights = 0;
++    EndRound(g_game, 0);
++    if (g_bad || g_highlights != (highlighted ? 1 : 0)) return false;
++    for (int i = 0; i < 0x320 / 4; ++i) {
++        void* want = i == 0x128 / 4 || i == 0x12c / 4 ? (void*)g_cards : i == 0x130 / 4 ? (void*)(g_cards + 4) : i == 0x308 / 4 || i == 0x30c / 4 ? 0 : (void*)0xABABABAB;
++        if (g_game[i] != want) { std::printf("word 0x%x\n", i * 4); return false; }
++    }
++    return true;
+ }
+ 
+ int main()
+ {
+-    static CTCTavernGameCardBase game;
+-    static CThing thing;
+-    static CCard card;
+-    static CCard* cards[3];
+-    card.Thing = &thing;
+-    thing.m_presentBits[0x5b >> 5] = 1UL << (0x5b & 31);
+-    g_entries[0].type = 0x5b; g_entries[0].component = (CTCBase*)&g_appearance;
+-    g_entries[1].type = 0x70; g_entries[1].component = 0;
+-    thing.m_interfaces.first = g_entries; thing.m_interfaces.last = g_entries + 2;
+-    game.Cards._M_start = cards; game.Cards._M_finish = cards + 3; game.Cards._M_end_of_storage = cards + 3;
+-    game.HighlightedCard = &card; game.SelectedCard = &card;
+-    game.EndRound();
+-    if (g_baseEndRounds != 1 || g_highlights != 1 || g_a != 0.0f || g_b != 0.0f || g_c || g_d || g_prio != 3 || g_owner != &game
+-        || g_col[0] || g_col[1] || g_col[2] || g_col[3]) { std::printf("008f1720_TEST FAIL (highlight)\n"); return 1; }
+-    if (game.Cards._M_finish != cards || game.Cards._M_start != cards || game.SelectedCard || game.HighlightedCard)
+-        { std::printf("008f1720_TEST FAIL (clear)\n"); return 1; }
+-    // no highlighted card: no appearance call
+-    game.Cards._M_finish = cards + 2; game.SelectedCard = &card;
+-    game.EndRound();
+-    if (g_baseEndRounds != 2 || g_highlights != 1 || game.Cards._M_finish != cards || game.SelectedCard)
+-        { std::printf("008f1720_TEST FAIL (no highlight)\n"); return 1; }
++    g_thing[0x20 / 4 + (0x5b >> 5)] = 1UL << (0x5b & 31);                      // the thing has the component
++    g_thing[0x44 / 4] = (unsigned long)g_entries; g_thing[0x48 / 4] = (unsigned long)(g_entries + 3);
++    if (!Run(3, true) || g_ends != 1) { std::printf("008f1720_TEST FAIL highlighted card\n"); return 1; }
++    if (!Run(2, false) || g_ends != 2) { std::printf("008f1720_TEST FAIL no highlighted card\n"); return 1; }
++    if (!Run(0, true) || g_ends != 3) { std::printf("008f1720_TEST FAIL no cards\n"); return 1; }
+     std::printf("008f1720_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp
+index f1a5110..27431a4 100644
+--- a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp
++++ b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits_008c3a70_test.cpp
+@@ -1,16 +1,21 @@
++// Behaviour test for 0x008C3A70, CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToEvadeAllHits: the answer is true for every object, and the object is not touched. It links the row's object.
+ #include <cstdio>
+-class CCombatAction_StrikeResponseJackOfBladesIntoRush { public:
+-    virtual bool IsToEvadeAllHits() const;
+-};
+-bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToEvadeAllHits() const
+-{
+-    return true;
+-}
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@IsToEvadeAllHits@4=?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ")
++
++extern "C" bool __fastcall IsToEvadeAllHits(const void* action);
++
+ int main()
+ {
+-    CCombatAction_StrikeResponseJackOfBladesIntoRush action;
+-    const CCombatAction_StrikeResponseJackOfBladesIntoRush* p = &action;
+-    if (p->IsToEvadeAllHits() == true) { std::printf("AUTO_TINY_008c3a70_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_008c3a70_TEST FAIL\n");
+-    return 1;
++    static unsigned char memory[0x200];
++    static const unsigned char fills[] = { 0x00, 0xAB, 0xFF };
++    for (int f = 0; f < 3; ++f) {
++        std::memset(memory, fills[f], sizeof memory);
++        if (IsToEvadeAllHits(memory) != true) { std::printf("AUTO_TINY_008c3a70_TEST FAIL answer\n"); return 1; }
++        for (int i = 0; i < (int)sizeof memory; ++i) if (memory[i] != fills[f]) { std::printf("AUTO_TINY_008c3a70_TEST FAIL byte 0x%x\n", i); return 1; }
++    }
++    std::printf("AUTO_TINY_008c3a70_TEST PASS\n");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80_test.cpp b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80_test.cpp
+index e392be8..343872e 100644
+--- a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80_test.cpp
++++ b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80_test.cpp
+@@ -1,16 +1,21 @@
++// Behaviour test for 0x008C3A80, CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToUseRotationInAnimation: the answer is false for every object, and the object is not touched. It links the row's object.
+ #include <cstdio>
+-class CCombatAction_StrikeResponseJackOfBladesIntoRush { public:
+-    virtual bool IsToUseRotationInAnimation() const;
+-};
+-bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToUseRotationInAnimation() const
+-{
+-    return false;
+-}
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@IsToUseRotationInAnimation@4=?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ")
++
++extern "C" bool __fastcall IsToUseRotationInAnimation(const void* action);
++
+ int main()
+ {
+-    CCombatAction_StrikeResponseJackOfBladesIntoRush action;
+-    const CCombatAction_StrikeResponseJackOfBladesIntoRush* p = &action;
+-    if (p->IsToUseRotationInAnimation() == false) { std::printf("AUTO_TINY_008c3a80_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_008c3a80_TEST FAIL\n");
+-    return 1;
++    static unsigned char memory[0x200];
++    static const unsigned char fills[] = { 0x00, 0xAB, 0xFF };
++    for (int f = 0; f < 3; ++f) {
++        std::memset(memory, fills[f], sizeof memory);
++        if (IsToUseRotationInAnimation(memory) != false) { std::printf("AUTO_TINY_008c3a80_TEST FAIL answer\n"); return 1; }
++        for (int i = 0; i < (int)sizeof memory; ++i) if (memory[i] != fills[f]) { std::printf("AUTO_TINY_008c3a80_TEST FAIL byte 0x%x\n", i); return 1; }
++    }
++    std::printf("AUTO_TINY_008c3a80_TEST PASS\n");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp
+index 3bcfe74..7b8917f 100644
+--- a/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp
++++ b/rebuild/tests/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToCauseRecoil_008c3a90_test.cpp
+@@ -1,16 +1,21 @@
++// Behaviour test for 0x008C3A90, CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToCauseRecoil: the answer is false for every object, and the object is not touched. It links the row's object.
+ #include <cstdio>
+-class CCombatAction_StrikeResponseJackOfBladesIntoRush { public:
+-    virtual bool IsToCauseRecoil() const;
+-};
+-bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToCauseRecoil() const
+-{
+-    return false;
+-}
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@IsToCauseRecoil@4=?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ")
++
++extern "C" bool __fastcall IsToCauseRecoil(const void* action);
++
+ int main()
+ {
+-    CCombatAction_StrikeResponseJackOfBladesIntoRush action;
+-    const CCombatAction_StrikeResponseJackOfBladesIntoRush* p = &action;
+-    if (p->IsToCauseRecoil() == false) { std::printf("AUTO_TINY_008c3a90_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_008c3a90_TEST FAIL\n");
+-    return 1;
++    static unsigned char memory[0x200];
++    static const unsigned char fills[] = { 0x00, 0xAB, 0xFF };
++    for (int f = 0; f < 3; ++f) {
++        std::memset(memory, fills[f], sizeof memory);
++        if (IsToCauseRecoil(memory) != false) { std::printf("AUTO_TINY_008c3a90_TEST FAIL answer\n"); return 1; }
++        for (int i = 0; i < (int)sizeof memory; ++i) if (memory[i] != fills[f]) { std::printf("AUTO_TINY_008c3a90_TEST FAIL byte 0x%x\n", i); return 1; }
++    }
++    std::printf("AUTO_TINY_008c3a90_TEST PASS\n");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp b/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp
+index 9dbf140..ab7fdb9 100644
+--- a/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp
++++ b/rebuild/tests/00/4a/CPersistTraitsdouble_TransferBinaryIn_004aa360_test.cpp
+@@ -1,86 +1,59 @@
+-#include "fable_compiler.h"
++// Behaviour test for 0x004AA360, CPersistTraits<double>::TransferBinaryIn: the stream holds a 4-byte integer, the caller gets it as a double. It links the row's object.
++// Checked: the value, the chunk pointer, the position and the bytes left; the call for the overflow when the chunk has less than 4 bytes; nothing is read when the position leaves 0 to 0x7FFFFFFF.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __stdcall
+-#define __fastcall
+-#define __forceinline inline
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-typedef int LONG32;   // the retail 4-byte long (the g++ host is LP64)
+-#define TEST_ADDR "004aa360"
+-// Copy of the candidate's inline CMemoryDataInputStream::Read model (member access only).
+-class CMemoryDataInputStream { public:
+-    void* m_pVtable;
+-    unsigned long position;
+-    long sourceLength;
+-    const unsigned char* chunkBase;
+-    long chunkPosition;
+-    long chunkLength;
+-    int overflowCalls;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size)
+-    {
+-        ++overflowCalls;
+-        for (long i = 0; i < size; ++i) buffer[i] = (unsigned char)(0xA0 + i);
+-        position += size;
+-    }
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(unsigned long)(position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (chunkLength >= size) {
+-            memcpy(buffer, chunkBase, size);
+-            chunkBase += size;
+-            chunkLength -= size;
+-            position += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-};
+-static void InitStream(CMemoryDataInputStream& s, const unsigned char* data, long available, unsigned long pos)
++
++#pragma comment(linker, "/alternatename:@TransferBinaryIn@16=?TransferBinaryIn@?$CPersistTraits@N@@QAEXAAVCMemoryDataInputStream@@AAN@Z")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@Overflow@16")
++
++extern "C" void __fastcall TransferBinaryIn(void* traits, int, void* stream, double* value);
++
++// +0x04 position, +0x0C chunk pointer, +0x14 bytes left in the chunk
++static unsigned long g_stream[8];
++static unsigned char g_data[8];
++static int g_overflows, g_bad;
++
++extern "C" void __fastcall Overflow(void* stream, int, unsigned char* buffer, long size)
+ {
+-    s.m_pVtable = 0; s.position = pos; s.sourceLength = 0; s.chunkBase = data; s.chunkPosition = 0;
+-    s.chunkLength = available; s.overflowCalls = 0;
++    ++g_overflows;
++    if (stream != g_stream || size != 4) { g_bad = 1; return; }
++    long value = -7;
++    std::memcpy(buffer, &value, 4);
+ }
+-#define CHECK(c) do { if (!(c)) { std::printf("%s_TEST FAIL (line %d)\n", TEST_ADDR, __LINE__); return 1; } } while (0)
+ 
+-template <class T> struct CPersistTraits {
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& out);
+-};
+-template <> void CPersistTraits<double>::TransferBinaryIn(CMemoryDataInputStream& stream, double& out)
++static void Set(long value, unsigned long position, long left)
+ {
+-    LONG32 value;
+-    stream.Read(&value, sizeof(value));
+-    out = (double)value;
++    for (int i = 0; i < 8; ++i) g_stream[i] = 0xABABABAB;
++    std::memcpy(g_data, &value, 4);
++    g_stream[1] = position; g_stream[3] = (unsigned long)g_data; g_stream[5] = left;
+ }
++
++static bool Others()
++{
++    return g_stream[0] == 0xABABABAB && g_stream[2] == 0xABABABAB && g_stream[4] == 0xABABABAB && g_stream[6] == 0xABABABAB && g_stream[7] == 0xABABABAB;
++}
++
+ int main()
+ {
+-    CPersistTraits<double> traits;
+-    unsigned char data[16];
+-    for (int i = 0; i < 16; ++i) data[i] = 0;
+-    LONG32 src = (LONG32)-123456;
+-    memcpy(data, &src, sizeof(src));
+-    CMemoryDataInputStream s;
+-    // fast path: enough bytes in the chunk
+-    InitStream(s, data, 16, 100);
+-    double out = 0;
+-    traits.TransferBinaryIn(s, out);
+-    CHECK(out == -123456.0);
+-    CHECK(s.position == 100 + sizeof(LONG32) && s.chunkLength == (long)(16 - sizeof(LONG32)) && s.chunkBase == data + sizeof(LONG32) && s.overflowCalls == 0);
+-    // overflow path: chunk too short, the overflow reader fills 0xA0, 0xA1, ...
+-    InitStream(s, data, 2, 100);
+-    traits.TransferBinaryIn(s, out);
+-    CHECK(s.overflowCalls == 1 && s.chunkBase == data && s.chunkLength == 2);
+-    CHECK(out == (double)(LONG32)0xA3A2A1A0);
+-    // range failure: position + size beyond 0x7FFFFFFF reads nothing
+-    InitStream(s, data, 16, 0x7ffffffeUL);
+-    traits.TransferBinaryIn(s, out);
+-    CHECK(s.position == 0x7ffffffeUL && s.chunkBase == data && s.overflowCalls == 0);
++    static const long values[] = { 0, 1, -1, 123456789, 0x7fffffff, (long)0x80000000 };
++    double value;
++    for (int i = 0; i < 6; ++i) {
++        Set(values[i], 100, 8); value = 0.5;
++        TransferBinaryIn(0, 0, g_stream, &value);
++        if (value != (double)values[i] || g_stream[1] != 104 || g_stream[3] != (unsigned long)(g_data + 4) || g_stream[5] != 4 || !Others()) { std::printf("004aa360_TEST FAIL value %d\n", i); return 1; }
++    }
++    // exactly 4 bytes left: still from the chunk
++    Set(42, 0, 4); TransferBinaryIn(0, 0, g_stream, &value);
++    if (value != 42.0 || g_stream[5] != 0 || g_overflows != 0) { std::printf("004aa360_TEST FAIL last bytes\n"); return 1; }
++    // 3 bytes left: the overflow function reads
++    Set(42, 0, 3); TransferBinaryIn(0, 0, g_stream, &value);
++    if (value != -7.0 || g_overflows != 1 || g_bad || g_stream[1] != 0 || g_stream[3] != (unsigned long)g_data || g_stream[5] != 3) { std::printf("004aa360_TEST FAIL overflow\n"); return 1; }
++    // the last allowed position, and the first one behind it, where the stream stays as it is
++    Set(42, 0x7ffffffb, 8); TransferBinaryIn(0, 0, g_stream, &value);
++    if (value != 42.0 || g_stream[1] != 0x7fffffff || g_stream[5] != 4) { std::printf("004aa360_TEST FAIL last position\n"); return 1; }
++    Set(42, 0x7ffffffc, 8); TransferBinaryIn(0, 0, g_stream, &value);
++    if (g_stream[1] != 0x7ffffffc || g_stream[3] != (unsigned long)g_data || g_stream[5] != 8 || g_overflows != 1 || !Others()) { std::printf("004aa360_TEST FAIL position outside\n"); return 1; }
+     std::printf("004aa360_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

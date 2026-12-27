@@ -1,0 +1,9 @@
+selection	2	2	same
+size	38	31	DIFF
+value	0	0	same
+bytes	e42022297fd84eff75c50cab5ca98f322bf126e2	192b10b276142fd9ebd677b540ae3d650e1c2799	DIFF
+relocs	3	2	DIFF
+  reloc	+7	type 20	??1?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+  reloc	+e	type 20	??1CParentDefClassBase@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+DIFFERENT

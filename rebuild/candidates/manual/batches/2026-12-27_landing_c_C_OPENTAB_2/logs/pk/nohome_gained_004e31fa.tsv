@@ -1,0 +1,12 @@
+??0?$_STLP_alloc_proxy@PAVCMultiStaticMeshEntryDef@@V1@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@ABV?$allocator@VCMultiStaticMeshEntryDef@@@1@PAVCMultiStaticMeshEntryDef@@@Z
+??0?$_Vector_base@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@ABV?$allocator@VCMultiStaticMeshEntryDef@@@1@@Z
+??0?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAE@XZ
+??0?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@ABV?$allocator@VCMultiStaticMeshEntryDef@@@1@@Z
+??1?$_STLP_alloc_proxy@PAVCMultiStaticMeshEntryDef@@V1@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+??1CSubDefClassBase@@UAE@XZ
+?deallocate@?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@I@Z

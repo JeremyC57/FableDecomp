@@ -1,0 +1,5 @@
+# leaf ??1CObjectAugmentationsDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	34	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CLongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@W4EObjectAugmentationType@@VCDefString@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@4@@std@@QAE@XZ

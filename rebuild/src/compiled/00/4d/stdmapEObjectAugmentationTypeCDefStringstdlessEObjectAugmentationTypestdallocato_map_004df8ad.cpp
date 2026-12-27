@@ -1,31 +1,6 @@
-// std::map<T_004df8ad>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004DD301); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_004df8ad@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/4d/CDisplayManager_CopyBackBufferToTexture_004df8ad.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004DD301 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_004df8ad {
-    void _Rb_tree_004dd301(char* a, char* b);
-    map_T_004df8ad* map();
-};
-}
-
-std::map_T_004df8ad* std::map_T_004df8ad::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_004dd301(p, q);
-    return (map_T_004df8ad*)this;
-}
+// std::map<EObjectAugmentationType, CDefString>::map() -- the constructor of an empty map (STLport 4.6 _map.h)
+// Leaf: ??0?$map@W4EObjectAugmentationType@@VCDefString@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@4@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DF8AD, compiled for size.
+// Name: FableWin.pdb and Ego_d.pdb.
+// Thin row of 0x004EC526 CObjectAugmentationsDef::Alloc: the constructor of CObjectAugmentationsDef calls it, and the file holds the copy.
+#include "../src/compiled/00/4e/CObjectAugmentationsDef_Alloc_004ec526.cpp"

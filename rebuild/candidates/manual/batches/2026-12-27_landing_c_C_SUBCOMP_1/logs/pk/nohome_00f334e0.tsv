@@ -1,0 +1,9 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@QAE@AAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z
+??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+??A?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEAAVCConversation@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEPAVCConversation@@XZ
+?resize@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QBEIXZ

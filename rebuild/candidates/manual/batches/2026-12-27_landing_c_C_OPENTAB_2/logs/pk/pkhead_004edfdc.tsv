@@ -1,0 +1,11 @@
+# leaf ?_M_fill_insert@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@IABV3@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	37	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$fill@PAVCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy_backward@PAVCMultiStaticMeshEntryDef@@PAV1@H@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CMultiStaticMeshEntryDef@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PAVCMultiStaticMeshEntryDef@@PAV1@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$__copy_backward_ptrs@PAVCMultiStaticMeshEntryDef@@PAV1@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z

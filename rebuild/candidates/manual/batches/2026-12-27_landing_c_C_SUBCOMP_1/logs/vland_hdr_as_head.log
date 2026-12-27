@@ -1,0 +1,26 @@
+addr       parity           behav  name
+007e3930   RELOCATION_MATCH PASS   TransferOut
+00f33470   MATCH            PASS   Size
+00f34330   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CFeatDef>
+
+WINS: 3
+  007e3930 RELOCATION_MATCH CPersistTraits<CDefString>::?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z
+  00f33470 MATCH CPersistContext_TransferableVector<CDefString>::?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+  00f34330 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z
+addr       parity           behav  name
+00f26250   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CArenaCreatureDef>
+00f334a0   RELOCATION_MATCH PASS   TransferOut
+00f344f0   MATCH            PASS   Size
+
+WINS: 3
+  00f26250 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z
+  00f334a0 RELOCATION_MATCH CPersistContext_TransferableVector<CDefString>::?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  00f344f0 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
+addr       parity           behav  name
+00f26400   MATCH            PASS   Size
+00f334c0   WARN STANDIN_LEAF ?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z (catalog std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>; names another function)
+00f334c0   RELOCATION_MATCH PASS   _Umove<EWeaponClass*>
+
+WINS: 2
+  00f26400 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+  00f334c0 RELOCATION_MATCH vector<EWeaponClass::?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z

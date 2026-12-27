@@ -26,13 +26,28 @@ class __declspec(novtable) CCardPositionsDef : public CParentDefClassBase {
 class CCardPositionsDef : public CParentDefClassBase {
 #endif
 public:
+#ifndef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_CTOR   // opt-in (row 0x004F9D15): the compiler makes the constructor too (both PDBs)
     CCardPositionsDef();                             // 0x004F9D15 (??0CCardPositionsDef@@QAE@XZ)
+#endif
+#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_COPY_FORCEINLINE
+    // Opt-in, inline budget (rows 0x004EBDF1 0x004EBE96): scaffolding, not retail: the bodies of the copy constructor and the assignment, which are the compiler's own (both PDBs), written out and forced. In a unit compiled for size
+    // VC7.1 calls them, where Fable.exe expands them.
+    FABLE_FORCEINLINE CCardPositionsDef(const CCardPositionsDef& other) : CParentDefClassBase(other), Offset(other.Offset) { }
+    FABLE_FORCEINLINE CCardPositionsDef& operator=(const CCardPositionsDef& other)
+    {
+        CParentDefClassBase::operator=(other);
+        Offset = other.Offset;
+        return *this;
+    }
+#endif
+#ifndef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR   // opt-in: the compiler makes the destructor (both PDBs), so it stores no class table, as 0x004F9CFC and 0x004EBE96
     virtual ~CCardPositionsDef();                       // slot 0 0x004ebe96 (scalar deleting); ~ 0x004F9CFC (??1CCardPositionsDef@@UAE@XZ)
+#endif
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20
     std::vector<C2DVector> Offset;                                   // +0x3C
 };
-FABLE_STATIC_ASSERT(sizeof(CCardPositionsDef) == 0x48);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CCardPositionsDef) == 0x48);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_CCARDPOSITIONSDEF_H

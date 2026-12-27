@@ -1,0 +1,4 @@
+owner	old	new	target
+00715710	??_7CPhysicsSnapshot@@6B@	??_7CTCParamsPhysicsBase@@6B@	0125c818
+00715710	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	004c9d60
+00778d60	?Construct@CTCDCameraPoint@@QAEXABVC3DVector@@@Z	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z	00778d60

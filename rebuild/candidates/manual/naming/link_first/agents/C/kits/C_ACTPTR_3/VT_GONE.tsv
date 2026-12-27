@@ -1,0 +1,6 @@
+address	head_table	emitter	emitter_table
+00845350	??_7CIntelligentThingPointer@@6B@	00845350	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008455c0	??_7CIntelligentThingPointer@@6B@	008455c0	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008c4cb0	??_7CIntelligentThingPointer@@6B@	008c4cb0	??_7?$CIntelligentPointer@VCThing@@@@6B@
+0094d020	??_7CBuildingPointer@@6B@	0094d020	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@
+00977820	??_7CThingPointer@@6B@	00977820	??_7?$CIntelligentPointer@VCThing@@@@6B@

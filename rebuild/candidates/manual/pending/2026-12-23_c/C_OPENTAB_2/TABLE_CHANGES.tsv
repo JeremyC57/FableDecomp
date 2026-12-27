@@ -1,0 +1,51 @@
+action	symbol	target	witness	note
+delete	??0?$_Vector_base@VC2DVector@@@std@@QAE@IABU?$allocator@VC2DVector@@@1@@Z	004ebe62	004ebe1a	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004ebe1a)
+delete	??0C2DVectorVector@N004ebdf1@@QAE@ABU01@@Z	004ebe1a	004ebdf1	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004ebdf1)
+delete	??0CAttitudeMultiplierMap@@QAE@XZ	004df92a	004e06c3	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004e06c3)
+delete	??0CParentDefClassBase@N004ebdf1@@QAE@ABU01@@Z	0046ee98	004ebdf1	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004ebdf1)
+delete	??1CAugmentationParticleMap@@QAE@XZ	004eb98f	004ecafd	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004ecafd)
+delete	??1CMember16_004dd3ee@@QAE@XZ	004dd3ee	004e26f1	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004e26f1)
+delete	??_7CCardPositionsDef@N004ebdf1@@6B@	012439dc	004ebdf1	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004ebdf1)
+delete	?CBossDef_Destruct@@YIXPAX@Z	004e0d7e	004e0d62	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004e0d62)
+delete	?CHeroMorphDef_Destruct@@YIXPAX@Z	004e424b	004e422f	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004e422f)
+delete	?CMember_dtor_00414ea0@@YIXPAUCMember@@@Z	00414ea0	004e32f9	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004e32f9)
+delete	?CShopDef_Destruct@@YIXPAX@Z	004e26f1	004e26d5	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004e26d5)
+delete	?DestructMember_00440d60@@YIXPAX@Z	00440d60	004ebe96	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004ebe96)
+delete	?ListNode_AllocateNode_004dd2d7@@YGXK@Z	004db97b	004dd2d7	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004dd2d7)
+delete	?ListNode_AllocateNode_004dd301@@YGXK@Z	004db9c8	004dd301	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004dd301)
+delete	?ListNode_AllocateNode_004dd3c4@@YGXK@Z	004dbaaf	004dd3c4	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004dd3c4)
+delete	?_Rb_tree_004dd2d7@map_T_004ebab0@std@@QAEXPAD0@Z	004dd2d7	004ebab0	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004ebab0)
+delete	?_Rb_tree_004dd301@map_T_004df8ad@std@@QAEXPAD0@Z	004dd301	004df8ad	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004df8ad)
+delete	?_Rb_tree_004dd3c4@map_T_004df92a@std@@QAEXPAD0@Z	004dd3c4	004df92a	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004df92a)
+delete	?g_CCarriedReadableDef_vftable@@3QAXA	01230ba0	004d92c6	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004d92c6)
+delete	?g_CInterestingToVillagersDef_vftable@@3QAXA	01230ba0	004d89ca	respell_batch C_OPENTAB_2: every binder of this spelling is respelt (004d89ca)
+add	??1?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	00440d60	00440d60	respell_batch C_OPENTAB_2: the PDB spelling, bound by 00440d60
+add	?GetSizeofClass@CInterestingToVillagersDef@@UAEKXZ	004d4fe6	004d4fe6	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004d4fe6
+add	??0CTCVolumeContainmentTrackerDef@@QAE@XZ	004d6320	004d6320	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004d6320
+add	??_GCInterestingToVillagersDef@@UAEPAXI@Z	004d89ca	004d89ca	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004d89ca
+add	??_GCCarriedReadableDef@@UAEPAXI@Z	004d92c6	004d92c6	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004d92c6
+add	??_GCFireheartMinigameDef@@UAEPAXI@Z	004d9845	004d9845	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004d9845
+add	??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@1@@Z	004dd2d7	004dd2d7	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004dd2d7
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@1@@Z	004db97b	004dd2d7	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004dd2d7
+add	??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@1@@Z	004dd301	004dd301	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004dd301
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@1@@Z	004db9c8	004dd301	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004dd301
+add	??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@ABU?$less@W4EOpinionAttitudeType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z	004dd3c4	004dd3c4	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004dd3c4
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z	004dbaaf	004dd3c4	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004dd3c4
+add	?Transfer@CInterestingToVillagersDef@@UAEXAAVCPersistContext@@@Z	004de916	004de916	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004de916
+add	??0?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@XZ	004df92a	004df92a	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004df92a
+add	?GetSizeofClass@CShopDef@@UAEKXZ	004e0701	004e0701	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e0701
+add	??_GCBossDef@@UAEPAXI@Z	004e0d62	004e0d62	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e0d62
+add	??1CBossDef@@UAE@XZ	004e0d7e	004e0d62	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e0d62
+add	?Copy@CCarriedReadableDef@@UAEXPBVCDefClassBase@@@Z	004e157c	004e157c	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e157c
+add	??_GCShopDef@@UAEPAXI@Z	004e26d5	004e26d5	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e26d5
+add	??1CShopDef@@UAE@XZ	004e26f1	004e26d5	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e26d5
+add	??_GCMultiStaticMeshDef@@UAEPAXI@Z	004e3210	004e3210	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e3210
+add	??_GCSoundAtmospheresDef@@UAEPAXI@Z	004e32f9	004e32f9	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e32f9
+add	??_GCHeroMorphDef@@UAEPAXI@Z	004e422f	004e422f	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e422f
+add	??1CHeroMorphDef@@UAE@XZ	004e424b	004e422f	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004e422f
+add	??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@QAE@XZ	004eb98f	004eb98f	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004eb98f
+add	?GetSizeofClass@CObjectAugmentationsDef@@UAEKXZ	004ebbec	004ebbec	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004ebbec
+add	??0?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@IABV?$allocator@VC2DVector@@@1@@Z	004ebe62	004ebe1a	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004ebe1a
+add	??_GCCardPositionsDef@@UAEPAXI@Z	004ebe96	004ebe96	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004ebe96
+add	??_GCObjectAugmentationsDef@@UAEPAXI@Z	004ecae1	004ecae1	respell_batch C_OPENTAB_2: the PDB spelling, bound by 004ecae1
+add	??0CIDrawEnvironment@@QAE@XZ	006b2a70	006b2a70	respell_batch C_OPENTAB_2: the PDB spelling, bound by 006b2a70

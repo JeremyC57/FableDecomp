@@ -1,0 +1,7 @@
+??$TransferVectorOfSubComponents@VCConversation@@@CPersistContext@@QAEXPBDAAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z
+?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z
+?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
+?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z

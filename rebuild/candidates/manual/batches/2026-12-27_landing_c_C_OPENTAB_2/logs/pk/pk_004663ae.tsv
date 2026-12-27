@@ -1,0 +1,23 @@
+# leaf ??4CDialogueLayerDef@NSpeechGainManager@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubDefClassBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	25	-	n	n	?FirstUse@?A0xbff10b15@@YAXPAVCSubDefClassBase@@ABV2@@Z
+EQ	EQ	004663e7	a2,b,c	pickany	63	63	n	n	??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??4CSubDefClassBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDialogueLayerDef@NSpeechGainManager@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCDialogueLayerDef@NSpeechGainManager@@V12@@std@@YAXPAVCDialogueLayerDef@NSpeechGainManager@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	0044f620	c	pickany	36	36	n	n	??_GCSubDefClassBase@@UAEPAXI@Z
+EQ	EQ	0046642a	b,c	pickany	34	34	n	n	??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PAVCDialogueLayerDef@NSpeechGainManager@@PAV12@@std@@YAPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$fill@PAVCDialogueLayerDef@NSpeechGainManager@@V12@@std@@YAXPAVCDialogueLayerDef@NSpeechGainManager@@0ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$__copy_backward@PAVCDialogueLayerDef@NSpeechGainManager@@PAV12@H@std@@YAPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ElementUse@?A0xbff10b15@@YAXPAVCDialogueLayerDef@NSpeechGainManager@@ABV23@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_backward_ptrs@PAVCDialogueLayerDef@NSpeechGainManager@@PAV12@@std@@YAPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@00ABU__false_type@0@@Z
+EQ	EQ	00472c2a	b,c	pickany	335	335	n	n	?_M_fill_insert@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXPAVCDialogueLayerDef@NSpeechGainManager@@IABV34@@Z

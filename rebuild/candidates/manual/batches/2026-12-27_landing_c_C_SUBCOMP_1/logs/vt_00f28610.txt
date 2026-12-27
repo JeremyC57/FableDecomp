@@ -1,0 +1,3 @@
+00f28610.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@6B@ retail 012fb5ac slots 5 OK notes 0
+  BOUND 012fb5ac from the landed bindings; stored by the instruction at 00f2874a
+GATE2 OK

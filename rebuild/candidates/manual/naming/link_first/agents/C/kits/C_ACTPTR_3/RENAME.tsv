@@ -1,0 +1,7 @@
+old	new	address	note
+??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	00845350	the call / reference to 0x01238C6C (respell_batch)
+??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	008455c0	the call / reference to 0x01238C6C (respell_batch)
+??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	008c4cb0	the call / reference to 0x01238C6C (respell_batch)
+??_7CBuildingPointer@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	0094d020	the call / reference to 0x01244344 (respell_batch)
+??_7CThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	00977820	the call / reference to 0x01238C6C (respell_batch)
+?GetBetterTeleportPos@CAIStateGroupGuildmasterMethods@@QAE_NAAVC3DVector@@@Z	?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z	00977820	the self (respell_batch)

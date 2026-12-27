@@ -59,10 +59,12 @@ public:
  float SpecialItemPriceMult;
  virtual void Transfer(CPersistContext&);
  void Test()const;
+#ifndef FABLE_RETAIL_CSHOPDEF_IMPLICIT_MEMBERS   // opt-in (rows 0x004E26BC 0x004E06C3 0x004E26F1 0x004E26D5): these are the compiler's own (Ego_r.pdb and FableWin.pdb)
  CShopDef(const CShopDef&);
  CShopDef();
  virtual ~CShopDef();
  CShopDef& operator=(const CShopDef&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(59, sizeof(CShopDef)==0xd0);
 FABLE_STATIC_ASSERT_AT(60, offsetof(CShopDef,IsStockDisplayPermanent)==0x98);

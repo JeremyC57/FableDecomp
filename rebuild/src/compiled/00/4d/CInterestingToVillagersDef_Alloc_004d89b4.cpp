@@ -1,20 +1,19 @@
-#pragma optimize("s",on)
-// CInterestingToVillagersDef::Alloc() -- factory: new CInterestingToVillagersDef with the default constructor @ 0x004D4FCF out of line
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D89B4, oracle length 22 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x2c ; call operator new ; test eax,eax ; pop ecx ; je N ; mov ecx,eax ; jmp CInterestingToVillagersDef::CInterestingToVillagersDef ; N: xor eax,eax ; ret
-// A no-argument factory: allocates sizeof(CInterestingToVillagersDef) = 0x2c bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
-// (which returns `this`). The class is named from the constructor's manifest label when that label
-// is unique. One of 12 bodies of this shape.
-class CInterestingToVillagersDef { public:
-    unsigned char _body[0x2c];       // sizeof(CInterestingToVillagersDef) = 0x2c
-    CInterestingToVillagersDef();                               // 0x004D4FCF
-};
+// CInterestingToVillagersDef::Alloc() -- the factory of the definition class
+// Leaf: ?Alloc@CInterestingToVillagersDef@@SIPAVCDefClassBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D89B4, 22 bytes, compiled for size: operator new 0x00BFEA1A, then a jump to the constructor 0x004D4FCF.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Class table: 0x0123C6D4 (RTTI .?AVCInterestingToVillagersDef@@).
+// The deleting destructor 0x004D89CA (with the destructor expanded) is the compiler's own; its row is this source.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_FIND_INTERESTING
+#define FABLE_RETAIL_CINTERESTINGTOVILLAGERSDEF_IMPLICIT_MEMBERS
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)
+#include "engine/CInterestingToVillagersDef.h"
 
-CInterestingToVillagersDef* CInterestingToVillagersDef_Alloc()
+CDefClassBase* FABLE_FASTCALL CInterestingToVillagersDef::Alloc()
 {
     return new CInterestingToVillagersDef;
 }

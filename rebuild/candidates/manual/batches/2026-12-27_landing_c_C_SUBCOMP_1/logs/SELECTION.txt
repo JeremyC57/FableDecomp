@@ -1,0 +1,3 @@
+SELECTION_CHANGE 007e3930 NODUPLICATES -> ANY NOT STATED (template) ?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCDefString@@@Z
+SELECTION_CHANGE 00f334c0 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z
+SELECTION_CHANGE summary: 17 rows measured, 15 unchanged, 2 changed, 0 not measured

@@ -22,6 +22,12 @@ TOP='''**On top: what needs reading**
   - 0x00765210 (split_unknown to agree_std): `_M_insert_overflow` of the vector of CTCShapeManager pointers. 0x00762090 called it by a name without the allocator.
   - 0x0125FEDC (standin to agree_std): the constant 0.9. 0x006E11F0 had a variable `Scale` of its own for it.
   - 0x01380104 (split_unknown to agree_unverified): all three rows that use the variable call it DEFAULT_RHSET now. "Unverified" is the word of the tracker: it takes a variable of an unnamed namespace as proven only through the row of its initializer in Fable.exe (naming_status.py, `P` lines of einit_anchors.tsv), and Fable.exe has no initializer for this one. The proof is the one in section 1 (DEFAULT_RHSET): the variable in all three PDBs, in the object of the three rows.
+- **One class table leaves a row (`VT_GONE.tsv`).** At HEAD 0x006E11F0 wrote `??_7?$CParticleUpdateParameters@II@X_006e11f0@@6B@`, a table of its own model of CParticleCreationParameters with a visible constructor. The line names the row that writes the real table 0x0125FFDC, `??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@`: 0x006E2640, which is landed and no row of this kit. In Fable.exe:
+  - none of the 19 places that hold 0x0125FFDC is in 0x006E11F0;
+  - 0x006E11F0 calls the constructor 0x006E2640 at 0x006E1389 and is its only caller;
+  - 0x006E2640 stores the table at 0x006E269B;
+  - slot 0 of the table is 0x006E2550.
+
 '''
 OPEN='''- The test of 0x006E26F0, which is no row of this kit, has a variable of its own with the old name `g_IdentityRHSet`. It links only the object of 0x006E26F0.
 - The check of the call sites names 0x007645C0, 0x007647A0, 0x00764D10 and 0x00765650 as callers of 0x007640F0 and 0x00764BC0 without a name. The four sites stand behind the end of these rows, in functions that are not landed (0x00764610, 0x00764880, 0x00764E30, 0x00765690).

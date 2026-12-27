@@ -1,36 +1,20 @@
-// std::_Construct(CCardPositionsDef*, const CCardPositionsDef&) -- placement copy of a card-positions def: the CParentDefClassBase copy, CCardPositionsDef's vtable, then the Offset vector copy
-// Leaf: _Construct
-// Retail: Fable.exe @ 0x004EBDF1, 37 bytes (an unaligned, densely packed TU: CCardPositionsDef::GetSizeofClass follows at 0x004EBE16);
-//   __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
-// Callees: CParentDefClassBase copy ctor 0x0046EE98, vector<C2DVector> copy ctor 0x004EBE1A; CCardPositionsDef vtable 0x012439DC
-//   (rtti-vtables.tsv: slot 20 GetSizeofClass 0x004EBE16, slot 19 Copy 0x004EBEBC). The catalog label pair<CCharString const,
-//   CArray<unsigned long>> is propagated.
-// Layout: CParentDefClassBase is 0x3C bytes in retail (the landed CCardPositionsDef ctor 0x004F9D15 puts the first own member at
-//   +0x3C); Ego_r.pdb CCardPositionsDef: vector<C2DVector> Offset after the base. engine/CParentDefClassBase.h flattens the vptr
-//   into a packed 0x3D-byte body, so the polymorphic base is modelled locally.
-// Shape: the implicit copy constructor -- base copy (ecx = slot, push source), vtable store, member copy at +0x3C.
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
-namespace N004ebdf1 {
-struct CParentDefClassBase {
-    virtual void v00();
-    unsigned char _body[0x38];                   // +0x04 def-class base body
-    CParentDefClassBase(const CParentDefClassBase& other);   // 0x0046EE98
-};
-struct C2DVector { float X, Y; };
-struct C2DVectorVector {                         // STLport vector<C2DVector>, 12 bytes
-    C2DVector* _M_start;
-    C2DVector* _M_finish;
-    C2DVector* _M_end_of_storage;
-    C2DVectorVector(const C2DVectorVector& other);   // 0x004EBE1A
-};
-struct CCardPositionsDef : CParentDefClassBase { // vtable 0x012439DC
-    C2DVectorVector Offset;                      // +0x3C
-    virtual void v00();
-};
-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
-void __fastcall _Construct(CCardPositionsDef* p, const CCardPositionsDef& value)
-{
-    if (p != 0)
-        new (p) CCardPositionsDef(value);
-}
-}
+// std::_Construct(CCardPositionsDef*, const CCardPositionsDef&) -- STLport 4.6 _construct.h: copies a card position definition to the place
+// Leaf: ??$_Construct@VCCardPositionsDef@@V1@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004EBDF1, 37 bytes, arguments in ecx and edx, compiled for size; ten calls, among them 0x004F9E75 and 0x004F9EF6 in _M_fill_insert 0x004F9DF8.
+// Name: Ego_d.pdb.
+// The copy constructor of CCardPositionsDef is the compiler's own (both PDBs), expanded here; class table 0x012439DC.
+// Callees: CParentDefClassBase copy constructor 0x0046EE98, vector<C2DVector> copy constructor 0x004EBE1A.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCARDPOSITIONSDEF_COPY_FORCEINLINE
+#define FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
+#include "engine/CCardPositionsDef.h"
+
+template void FABLE_FASTCALL std::_Construct<CCardPositionsDef, CCardPositionsDef>(CCardPositionsDef*, const CCardPositionsDef&);

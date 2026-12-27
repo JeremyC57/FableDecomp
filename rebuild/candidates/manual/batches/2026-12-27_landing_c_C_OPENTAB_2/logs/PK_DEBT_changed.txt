@@ -1,0 +1,3 @@
+004ebe1a no-home debt copy changed: ??$_Construct@VC2DVector@@V1@@std@@YAXPAVC2DVector@@ABV1@@Z
+004ebe1a no-home debt copy changed: ??$__uninitialized_copy@PBVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PBV1@0PAV1@ABU__false_type@0@@Z
+004f9d15 no-home debt copy changed: ?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z

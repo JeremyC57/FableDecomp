@@ -1,0 +1,4 @@
+# leaf ??0CShopDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAX@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CShopItemVector@@QAE@XZ
+NEQ	NEQ	004e26d5	b,c	pickany	30	28	n	y	??_GCShopDef@@UAEPAXI@Z

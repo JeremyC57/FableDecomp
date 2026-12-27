@@ -1,0 +1,19 @@
+selection	2	2	same
+size	380	380	same
+value	0	0	same
+bytes	0ef774c09794bdaa83fc11ba7b2027124dffa6d2	0ef774c09794bdaa83fc11ba7b2027124dffa6d2	same
+relocs	13	13	same
+  reloc	+f	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+19	type 6	$L@+168
+  reloc	+7e	type 20	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+  reloc	+f4	type 20	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+  reloc	+101	type 20	??0CConversation@@QAE@XZ
+  reloc	+10e	type 20	?resize@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEXIABVCConversation@@@Z
+  reloc	+117	type 20	??1CConversation@@UAE@XZ
+  reloc	+151	type 6	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@6B@
+  reloc	+15a	type 20	?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z
+  reloc	+168	type 6	$L@+141
+  reloc	+170	type 6	$L@+ad
+  reloc	+174	type 6	$L@+5c
+  reloc	+178	type 6	$L@+1d
+IDENTICAL

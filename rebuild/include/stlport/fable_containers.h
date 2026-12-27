@@ -237,6 +237,9 @@ template<class I,class T> __declspec(noinline) void __fastcall fill(I first,I la
 // Opt-in (egod e07, row 0x00681E60): STLport 4.6 _algobase.h generic fill as retail's __fastcall instance ??$fill@PA_N_N@std@@YIXPA_N0AB_N@Z
 // (0x00685430, first / last in ecx / edx, the value by reference on the stack; reloc_bindings). Same body.
 template<class I,class T> inline void FABLE_FASTCALL fill(I first,I last,const T& x) { for(;first!=last;++first) *first=x; }
+#elif defined(FABLE_RETAIL_STLP_FILL_FORCEINLINE)
+// Opt-in, inline budget (rows 0x00472C2A, 0x004EDFDC, 0x00632FF0): the same body, expanded in _M_fill_insert as in Fable.exe.
+template<class I,class T> FABLE_FORCEINLINE void fill(I first,I last,const T& x) { for(;first!=last;++first) *first=x; }
 #else
 template<class I,class T> inline void fill(I first,I last,const T& x) { for(;first!=last;++first) *first=x; }
 #endif
@@ -433,6 +436,9 @@ template<class R,class B,class D> inline B FABLE_FASTCALL __copy_backward(R firs
 // edx, `ret 0Ch`), as that retail TU calls it. (auto_inline is restored after the body below.)
 #pragma auto_inline(off)
 template<class R,class B,class D> __declspec(noinline) B __fastcall __copy_backward(R first,R last,B result,const random_access_iterator_tag&,D*) {
+#elif defined(FABLE_RETAIL_STLP_COPY_BACKWARD_FORCEINLINE)
+// Opt-in, inline budget (rows 0x00472C2A, 0x004EDFDC, 0x00632FF0): the same loop, expanded with its wrapper in _M_fill_insert as in Fable.exe.
+template<class R,class B,class D> FABLE_FORCEINLINE B __copy_backward(R first,R last,B result,const random_access_iterator_tag&,D*) {
 #else
 template<class R,class B,class D> inline B __copy_backward(R first,R last,B result,const random_access_iterator_tag&,D*) {
 #endif
@@ -445,6 +451,8 @@ template<class R,class B,class D> inline B __copy_backward(R first,R last,B resu
 #if defined(FABLE_RETAIL_THEME_FILL_HELPERS_PASS30) && defined(_MSC_VER)
 // The pair<long,float> fill-insert owner 00786020 calls the original fastcall instantiation 006B5540.
 template<class I,class O> __declspec(noinline) O FABLE_FASTCALL __copy_backward_ptrs(I first,I last,O result,const __false_type&) {
+#elif defined(FABLE_RETAIL_STLP_COPY_BACKWARD_FORCEINLINE)
+template<class I,class O> FABLE_FORCEINLINE O __copy_backward_ptrs(I first,I last,O result,const __false_type&) {
 #else
 template<class I,class O> inline O __copy_backward_ptrs(I first,I last,O result,const __false_type&) {
 #endif

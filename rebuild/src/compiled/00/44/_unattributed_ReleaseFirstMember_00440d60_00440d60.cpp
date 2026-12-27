@@ -1,15 +1,13 @@
-// _unattributed::ReleaseFirstMember_00440d60() -- call 0x00BFEA14 on the first member when it is set (a release/free helper; owner unknown)
-// Leaf: ?ReleaseFirstMember_00440d60@CFirstMemberOwner_00440d60@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/44/CActiveFile_OnReadFinished_00440d60.cpp: 14-byte `if (first member) call 0x00BFEA14(member)` (size-optimised: pop ecx); neither the owner nor the callee's class is recoverable from the bytes; the propagated OnReadFinished label is wrong (no vtable, no CFileInstaller caller); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00440D60, 14 bytes.
+// std::vector<C2DVector>::~vector -- STLport 4.6 _vector.h: frees the storage of the vector when there is one
+// Leaf: ??1?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00440D60, 14 bytes, compiled for size; one call, at 0x004EBE9C in 0x004EBE96, on the member CCardPositionsDef::Offset +0x3C.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callee: free 0x00BFEA14. A C2DVector needs no destructor, so no loop over the elements is left.
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-struct CFirstMemberOwner_00440d60 {
-    void* m_pFirst;                                  // +0x00
-    void ReleaseFirstMember_00440d60();
-};
-void CFirstMemberOwner_00440d60::ReleaseFirstMember_00440d60()
-{
-    if (m_pFirst)
-        free(m_pFirst);
-}
+
+template std::vector<C2DVector>::~vector();

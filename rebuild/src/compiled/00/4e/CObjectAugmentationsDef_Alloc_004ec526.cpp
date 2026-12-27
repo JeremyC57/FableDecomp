@@ -1,20 +1,21 @@
-#pragma optimize("s",on)
-// CObjectAugmentationsDef::Alloc() -- factory: new CObjectAugmentationsDef with the default constructor @ 0x004EBBA3 out of line
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004EC526, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x8c ; call operator new ; test eax,eax ; pop ecx ; je N ; mov ecx,eax ; jmp CObjectAugmentationsDef::CObjectAugmentationsDef ; N: xor eax,eax ; ret
-// A no-argument factory: allocates sizeof(CObjectAugmentationsDef) = 0x8c bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
-// (which returns `this`). The class is named from the constructor's manifest label when that label
-// is unique. One of 12 bodies of this shape.
-class CObjectAugmentationsDef { public:
-    unsigned char _body[0x8c];       // sizeof(CObjectAugmentationsDef) = 0x8c
-    CObjectAugmentationsDef();                               // 0x004EBBA3
-};
+// CObjectAugmentationsDef::Alloc() -- the factory of the definition class
+// Leaf: ?Alloc@CObjectAugmentationsDef@@SIPAVCDefClassBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004EC526, 22 bytes, compiled for size: operator new 0x00BFEA1A, then a jump to the constructor 0x004EBBA3.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Class table: 0x01243974 (RTTI .?AVCObjectAugmentationsDef@@).
+// Constructor, destructor 0x004ECAFD and deleting destructor 0x004ECAE1 are the compiler's own; their rows are this source.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_AUGMENTATION_PARTICLES
+#define FABLE_RETAIL_COBJECTAUGMENTATIONSDEF_IMPLICIT_MEMBERS
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#include "stlport/fable_map.h"
+#pragma optimize("s", on)
+#include "engine/CObjectAugmentationsDef.h"
 
-CObjectAugmentationsDef* CObjectAugmentationsDef_Alloc()
+CDefClassBase* FABLE_FASTCALL CObjectAugmentationsDef::Alloc()
 {
     return new CObjectAugmentationsDef;
 }

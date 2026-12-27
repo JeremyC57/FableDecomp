@@ -62,10 +62,12 @@ public:
  long FramesBeforeGuardSnoop;
  long FramesBeforeGuardSnoopNightShops;
  virtual void Transfer(CPersistContext & p0);
+#ifndef FABLE_RETAIL_CVILLAGEDEF_IMPLICIT_MEMBERS   // opt-in (rows 0x004E213B 0x004DFF04 0x004E2170 0x004E2154): these are the compiler's own (Ego_r.pdb and FableWin.pdb)
  CVillageDef(const CVillageDef & p0);
  CVillageDef();
  virtual ~CVillageDef();
  CVillageDef & operator=(const CVillageDef & p0);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CVillageDef)==268);
+FABLE_STATIC_ASSERT_AT(70, sizeof(CVillageDef)==268);
 #endif

@@ -1,0 +1,8 @@
+address	leaf
+00715710	?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ
+007158f0	?OnCleanup@CActionFollowCreature@NTCScriptedControl@@UAEXXZ
+00778d60	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z
+00779d20	?Construct@CTCDExperienceOrb@@AAEXABVC3DVector@@@Z
+0080c250	?Construct@CTCDExplosion@@AAEXABVC3DVector@@@Z
+0082d920	?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+00833800	?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z

@@ -1,0 +1,3 @@
+00f351f0.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@6B@ retail 01301c7c slots 5 OK notes 0
+  BOUND 01301c7c from the landed bindings; stored by the instruction at 00f3532a
+GATE2 OK

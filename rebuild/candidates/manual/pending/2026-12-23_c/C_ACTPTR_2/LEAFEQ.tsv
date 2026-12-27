@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00715710	?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ	?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ	??_7CPhysicsSnapshot@@6B@	??_7CTCParamsPhysicsBase@@6B@
+00715710	?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ	?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z
+007158f0	?OnCleanup@CActionFollowCreature@NTCScriptedControl@@UAEXXZ	?OnCleanup@CActionFollowCreature@NTCScriptedControl@@UAEXXZ
+00778d60	?Construct@CTCDCameraPoint@@QAEXABVC3DVector@@@Z	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z
+00779d20	?Construct@CTCDExperienceOrb@@AAEXABVC3DVector@@@Z	?Construct@CTCDExperienceOrb@@AAEXABVC3DVector@@@Z
+0080c250	?Construct@CTCDExplosion@@AAEXABVC3DVector@@@Z	?Construct@CTCDExplosion@@AAEXABVC3DVector@@@Z
+0082d920	?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z	?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+00833800	?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z	?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z

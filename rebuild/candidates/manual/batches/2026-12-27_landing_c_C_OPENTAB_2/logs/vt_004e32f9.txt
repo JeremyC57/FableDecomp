@@ -1,0 +1,5 @@
+004e32f9.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e32f9.obj ??_7CSoundAtmospheresDef@@6B@ retail 012427a4 slots 25 OK notes 0
+  0 OK 004e32f9 ??_ECSoundAtmospheresDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK

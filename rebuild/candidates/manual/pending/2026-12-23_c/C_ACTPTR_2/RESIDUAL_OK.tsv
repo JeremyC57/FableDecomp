@@ -1,0 +1,3 @@
+symbol	reason
+?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	respell_batch: the text census greps `CThing::AddTC`, which also matches 119 other landed rows and 45 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C9D60
+?Construct@CTCDCameraPoint@@QAEXABVC3DVector@@@Z	respell_batch: the text census greps `CTCDCameraPoint::Construct`, which also matches 7 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00778D60

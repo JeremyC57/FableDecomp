@@ -40,6 +40,8 @@
 #define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
 #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY
 #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR
 #define FABLE_RETAIL_CPERSISTTRAITS_FLOAT_CLASS_CONST_DEFAULTVAL
@@ -53,10 +55,18 @@
 #include "engine/CVectorMap.h"
 #include "fable_persist_context.h"
 #include "engine/CScriptDef.h"
-// Scaffolding, not retail. Slot 1 of the two wrapper tables are the homes 0x00F35170 and 0x00F35970: declared only, so this object holds no copy of them.
+// Scaffolding, not retail. Declared only, so that this object holds no copy of functions that have a home of their own: slot 1 of the wrapper tables of
+// CArenaRoundDef, CHeroSoulsRoundDef, CFireHeartPatternDef and CFeatDef (0x00F35170, 0x00F35970, 0x00F342B0, 0x00F349B0). resize(size) of the vectors of the first
+// three is called out of line in retail (as in 0x00F349F0, 0x00F351F0, 0x00F33B90); for CFeatDef and CConversation retail expands it (0x00F34330, 0x00F334E0).
+// erase(first, last) of the CDefString vector has its home at 0x0046591D.
 template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size);
 template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size);
 template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
+template <> void CPersistContext_TransferableVectorOfSubComponents<CFeatDef>::Resize(long size);
+template <> void std::vector<CFireHeartPatternDef>::resize(std::vector<CFireHeartPatternDef>::size_type newSize);
+template <> void std::vector<CArenaRoundDef>::resize(std::vector<CArenaRoundDef>::size_type newSize);
+template <> void std::vector<CHeroSoulsRoundDef>::resize(std::vector<CHeroSoulsRoundDef>::size_type newSize);
+template <> std::vector<CDefString>::iterator std::vector<CDefString>::erase(std::vector<CDefString>::iterator first, std::vector<CDefString>::iterator last);
 
 // Compiled ahead of the row (retail 0x0049B8D0, landed): see the header comment.
 template void CPersistContext::TransferVector<CCharString>(const char*, std::vector<CCharString,std::allocator<CCharString> >&);

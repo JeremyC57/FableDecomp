@@ -29,12 +29,14 @@ public:
  long FireAndLightningProjectileOnHitEffect;
  CCharString WeaponTrailAttachmentPoint;
  virtual void Transfer(CPersistContext & p0);
+#ifndef FABLE_RETAIL_COBJECTAUGMENTATIONSDEF_IMPLICIT_MEMBERS   // opt-in (rows 0x004EC526 0x004EBBA3 0x004ECAFD 0x004ECAE1): these are the compiler's own (Ego_r.pdb and FableWin.pdb)
  CObjectAugmentationsDef(const CObjectAugmentationsDef & p0);
  CObjectAugmentationsDef();
  virtual ~CObjectAugmentationsDef();
  CObjectAugmentationsDef & operator=(const CObjectAugmentationsDef & p0);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CObjectAugmentationsDef)==140);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CObjectAugmentationsDef)==140);
 #endif
 #else
 #ifndef FABLE_ENGINE_COBJECTAUGMENTATIONSDEF_H
@@ -63,8 +65,8 @@ public:
     unsigned long EmptySlotName;                                     // +0x3c
     std::vector<long> InitialAugmentations;                          // +0x40
 };
-FABLE_STATIC_ASSERT(offsetof(CObjectAugmentationsDef, NumberOfSlots) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CObjectAugmentationsDef, InitialAugmentations) == 0x40);
+FABLE_STATIC_ASSERT_AT(66, offsetof(CObjectAugmentationsDef, NumberOfSlots) == 0x28);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CObjectAugmentationsDef, InitialAugmentations) == 0x40);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_COBJECTAUGMENTATIONSDEF_H
 

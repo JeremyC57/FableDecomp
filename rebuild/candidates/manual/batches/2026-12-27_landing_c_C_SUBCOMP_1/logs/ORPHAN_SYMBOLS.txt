@@ -1,0 +1,6 @@
+?Size@?$CPersistContext_TransferableVector@VCDefString@@@@UAEJXZ	00f33470
+?Size@?$CPersistContext_TransferableVector@VCFeatDef@@@@EAEJXZ	00f344f0
+?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@UAEXAAVCPersistContext@@AAVCCharString@@J@Z	00f334a0
+?TransferOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCCharString@@PAVCDefString@@@Z	007e3930
+?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUVecBase@@PAXPAU1@@Z	00f334c0
+?mv@Alloc@@QAEPAUEWeaponClass@@PAU2@PAI@Z	004658df
