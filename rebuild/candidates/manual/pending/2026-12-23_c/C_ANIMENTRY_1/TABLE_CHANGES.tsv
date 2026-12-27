@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	??$__copy@Urandom_access_iterator_tag@NErase005dcf70@@@NErase005dcf70@@YIPAUEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@H@Z	005e18b0	005dcf70	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dcf70)
+delete	??0CCharString@NErase005dcf70@@QAE@ABU01@@Z	0099ec30	005dcf70	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dcf70)
+delete	??1CCharString@NErase005dcf70@@QAE@XZ	0099eae0	005dcf70	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dcf70)
+delete	??4?$pair@KVCAnimationEntry@@@@QAEAAU0@ABU0@@Z	005e0e20	005e1020	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005e1020)
+delete	??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z	004b7980	005dcf70	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dcf70)
+delete	?Empty@NErase005dcf70@@3QBDB	0129aaf4	005dcf70	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dcf70)
+delete	?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z	009d49b0	005dcf70	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dcf70)
+delete	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A	013ca828	005dcf70	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dcf70)
+delete	?resize@CAnimVector@@QAEXIABUCAnimPair@@@Z	005e39e0	005dd440	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005dd440)
+delete	?resize@CAnimationPairVector@@QAEXKABUSAnimationPair@@@Z	005e39e0	005e3c60	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005e3c60)
+delete	?swap@@YIXAAU?$pair@KVCAnimationEntry@@@@0@Z	005e1020	005e2100	respell_batch C_ANIMENTRY_1: every binder of this spelling is respelt (005e1020,005e2100)
+add	?Remove@CAnimationSet@@QAEXABVCCharString@@@Z	005dcf70	005dcf70	respell_batch C_ANIMENTRY_1: the PDB spelling, bound by 005dcf70
+add	?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXIABU?$pair@KVCAnimationEntry@@@2@@Z	005e39e0	005dd440	respell_batch C_ANIMENTRY_1: the PDB spelling, bound by 005dd440
+add	??$swap@U?$pair@KVCAnimationEntry@@@std@@@std@@YIXAAU?$pair@KVCAnimationEntry@@@0@0@Z	005e1020	005e1020	respell_batch C_ANIMENTRY_1: the PDB spelling, bound by 005e1020
+add	?Insert@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXABKABVCAnimationEntry@@@Z	005e38c0	005e38c0	respell_batch C_ANIMENTRY_1: the PDB spelling, bound by 005e38c0
+add	?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z	005e3c60	005e3c60	respell_batch C_ANIMENTRY_1: the PDB spelling, bound by 005e3c60
+add	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	006a08f0	006a08f0	respell_batch C_ANIMENTRY_1: the PDB spelling, bound by 006a08f0
