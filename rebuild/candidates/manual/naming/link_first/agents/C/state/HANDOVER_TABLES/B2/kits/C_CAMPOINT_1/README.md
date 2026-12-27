@@ -1,6 +1,6 @@
 # C_CAMPOINT_1: the camera point's Construct on the shared headers, and the construction of a building in the file of its Create
 
-Account C kit (second builder machine). 2 rows, two changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at ca1a37e081, gated at GATEDSHA.
+Account C kit (second builder machine). 2 rows, two changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at ca1a37e081, gated at 929e2b3ab5.
 
 **On top: what needs reading**
 
