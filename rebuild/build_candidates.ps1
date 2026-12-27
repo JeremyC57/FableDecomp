@@ -94583,7 +94583,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0059b32a'
-        Module = 'std::map<T_0059b32a>'
+        Module = 'std::map<FRONTEND_SCREEN, NUISystem::CComponent*>'
         Source = '00/59/std_map_T_0059b32a_map_0059b32a.cpp'
         TestSource = '00/59/std_map_T_0059b32a_map_0059b32a_test.cpp'
         PassPattern = '0059b32a_TEST PASS'
@@ -123831,14 +123831,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451182'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<const EOpinionDeedType, bool>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantK_00451182.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantK_00451182_test.cpp'
         PassPattern = 'LISTNODE_K_PASS'
     }
     [pscustomobject]@{
         Address = '00451135'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<const EOpinionReactionType, bool>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantJ_00451135.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantJ_00451135_test.cpp'
         PassPattern = 'LISTNODE_J_PASS'
@@ -124259,14 +124259,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451957'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinionReactionType>'
         Source = '00/45/global_ListNodeInitJ_00451957.cpp'
         TestSource = '00/45/global_ListNodeInitJ_00451957_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
     }
     [pscustomobject]@{
         Address = '00451998'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinionDeedType>'
         Source = '00/45/global_ListNodeInitK_00451998.cpp'
         TestSource = '00/45/global_ListNodeInitK_00451998_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -125089,7 +125089,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dba62'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<const EObjectAugmentationType, long>>'
         Source = '00/4d/global_Alloc24ByteStruct7_004dba62.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct7_004dba62_test.cpp'
         PassPattern = 'ALLOC22_004dba62_PASS'
@@ -125124,7 +125124,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbbba'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<void* const, float>>'
         Source = '00/4d/global_Alloc24ByteStruct11_004dbbba.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct11_004dbbba_test.cpp'
         PassPattern = 'ALLOC22_004dbbba_PASS'
@@ -125208,14 +125208,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593351'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<const CDateAndTime, CWideString>>'
         Source = '00/59/global_Alloc48ByteStruct2_00593351.cpp'
         TestSource = '00/59/global_Alloc48ByteStruct2_00593351_test.cpp'
         PassPattern = 'ALLOC22_00593351_PASS'
     }
     [pscustomobject]@{
         Address = '0059af5f'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<const FRONTEND_SCREEN, NUISystem::CComponent*>>'
         Source = '00/59/global_Allocate24Byte_0059af5f.cpp'
         TestSource = '00/59/global_Allocate24Byte_0059af5f_test.cpp'
         PassPattern = 'ALLOC22_0059af5f_PASS'
@@ -125257,7 +125257,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bac2e'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<const EClothingSuitPart, bool>>'
         Source = '00/5b/global_Allocate24Bytes_005bac2e.cpp'
         TestSource = '00/5b/global_Allocate24Bytes_005bac2e_test.cpp'
         PassPattern = 'ALLOC22_005bac2e_PASS'
@@ -125586,7 +125586,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd383'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EObjectAugmentationType>'
         Source = '00/4d/global_TextureFormatHandler10_004dd383.cpp'
         TestSource = '00/4d/global_TextureFormatHandler10_004dd383_test.cpp'
         PassPattern = 'LISTINIT_004dd383_PASS'
@@ -125621,7 +125621,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd4b1'
-        Module = '_global'
+        Module = 'std::_Rb_tree<void*>'
         Source = '00/4d/global_TextureFormatHandler15_004dd4b1.cpp'
         TestSource = '00/4d/global_TextureFormatHandler15_004dd4b1_test.cpp'
         PassPattern = 'LISTINIT_004dd4b1_PASS'
@@ -125705,14 +125705,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593b3f'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CDateAndTime>'
         Source = '00/59/global_HashBucketInit_00593b3f.cpp'
         TestSource = '00/59/global_HashBucketInit_00593b3f_test.cpp'
         PassPattern = 'LISTINIT_00593b3f_PASS'
     }
     [pscustomobject]@{
         Address = '0059b06e'
-        Module = '_global'
+        Module = 'std::_Rb_tree<FRONTEND_SCREEN>'
         Source = '00/59/global_RenderInitializeNode24Byte_0059b06e.cpp'
         TestSource = '00/59/global_RenderInitializeNode24Byte_0059b06e_test.cpp'
         PassPattern = 'LISTINIT_0059b06e_PASS'
@@ -125754,7 +125754,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bb066'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EClothingSuitPart>'
         Source = '00/5b/global_ListInitializeEmpty24Bytes_005bb066.cpp'
         TestSource = '00/5b/global_ListInitializeEmpty24Bytes_005bb066_test.cpp'
         PassPattern = 'LISTINIT_005bb066_PASS'
