@@ -12671,7 +12671,7 @@ address	symbol	status	leaf_given
 00868310	?IsToAlignWithGroundNormal@CCombatAction_GenericStrikeResponseKnockdown@@UBE_NXZ	MATCH	IsToAlignWithGroundNormal
 00868320	?IsToUseRotationInAnimation@CCombatAction_GenericStrikeResponseKnockdown@@UBE_NXZ	MATCH	IsToUseRotationInAnimation
 00868330	??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z
-00868350	??_GCBase_0062e900_Derived_00868350@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00868350	??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z
 00868390	?Clone@CCreatureAction_BeStunned@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008683d0	?Clone@CCreatureAction_BeDazed@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_BeDazed@@UBEPAVCCreatureActionBase@@XZ
 00868400	?Clone@CCombatAction_GenericStrikeResponseKnockdown@@EBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone

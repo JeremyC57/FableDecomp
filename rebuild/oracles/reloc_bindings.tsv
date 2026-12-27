@@ -36336,7 +36336,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1C3DMeshFileXAnimatedPrimitiveBlockChunk@@UAE@XZ	00aa7480	00aa7460
 ??1C3DPrimitive2@@UAE@XZ	00a90790	00a98430
 ??1CAIStateGroup_HoverHornetQueen@@UAE@XZ	00903383	00903367
-??1CBase_0062e900@@QAE@XZ	0062e900	00868350
 ??1CChunkedFile@@UAE@XZ	00aa7df0	00a9a730
 ??1CCreatureAction_PlayAnimation@@QAE@XZ	00693ef0	00948d40
 ??1CCutsceneCastMap@@QAE@XZ	00cdbfb0	00e12f20
@@ -48678,3 +48677,4 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCTCFish@@UAEPAXI@Z	007dfc80	007dfc80
 ??_GCTCLifeTimer@@UAEPAXI@Z	007e5b10	007e5b10
 ??_GCTCDegradableBase@@UAEPAXI@Z	008ece80	008ece80
+??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z	00868350	00868350

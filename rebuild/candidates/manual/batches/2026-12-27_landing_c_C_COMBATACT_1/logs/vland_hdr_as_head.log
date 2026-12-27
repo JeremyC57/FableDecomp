@@ -1,0 +1,50 @@
+addr       parity           behav  name
+0085c330   RELOCATION_MATCH PASS   Clone
+00868400   RELOCATION_MATCH PASS   Clone
+008c3cb0   RELOCATION_MATCH PASS   Clone
+008e48d0   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_ShieldFollowersRelease
+00956760   RELOCATION_MATCH PASS   CCombatAction_WillShieldInto
+00978510   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_ShieldFollowersInto
+008c3b70   WARN STANDIN_LEAF ??_GCCombatAction_WillHealRelease@@UAEPAXI@Z (catalog CCombatAction_WillHealRelease::`scalar_deleting_destructor'; names another function)
+008c3b70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  0085c330 RELOCATION_MATCH CCombatAction_ControlledStrafeJump::?Clone@CCombatAction_ControlledStrafeJump@@UBEPAVCCreatureActionBase@@XZ
+  00868400 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdown::?Clone@CCombatAction_GenericStrikeResponseKnockdown@@EBEPAVCCreatureActionBase@@XZ
+  008c3cb0 RELOCATION_MATCH CCombatAction_WillHealRelease::?Clone@CCombatAction_WillHealRelease@@EBEPAVCCreatureActionBase@@XZ
+  008e48d0 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersRelease::??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+  00956760 RELOCATION_MATCH CCombatAction_WillShieldInto::??0CCombatAction_WillShieldInto@@QAE@AAVCThingCreatureBase@@MM@Z
+  00978510 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersInto::??0CCombatAction_Guildmaster_ShieldFollowersInto@@QAE@AAVCThingCreatureBase@@@Z
+  008c3b70 RELOCATION_MATCH CCombatAction_WillHealRelease::??_GCCombatAction_WillHealRelease@@UAEPAXI@Z
+addr       parity           behav  name
+0085c360   RELOCATION_MATCH PASS   CCombatAction_ControlledStrafeJump
+00868430   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseKnockdown
+008e43a0   RELOCATION_MATCH PASS   CCombatAction_RecoverFromDazed
+008e4940   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_SpeedUpFollowersRelease
+009567f0   RELOCATION_MATCH PASS   CCombatAction_WillEnflameInto
+00978580   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_SpeedUpFollowersInto
+008e4be0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  0085c360 RELOCATION_MATCH CCombatAction_ControlledStrafeJump::??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z
+  00868430 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdown::??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@ABV0@@Z
+  008e43a0 RELOCATION_MATCH CCombatAction_RecoverFromDazed::??0CCombatAction_RecoverFromDazed@@QAE@AAVCThingCreatureBase@@@Z
+  008e4940 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersRelease::??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+  009567f0 RELOCATION_MATCH CCombatAction_WillEnflameInto::??0CCombatAction_WillEnflameInto@@QAE@AAVCThingCreatureBase@@J@Z
+  00978580 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersInto::??0CCombatAction_Guildmaster_SpeedUpFollowersInto@@QAE@AAVCThingCreatureBase@@@Z
+  008e4be0 RELOCATION_MATCH CCombatAction_RecoverFromDazed::??_GCCombatAction_RecoverFromDazed@@UAEPAXI@Z
+addr       parity           behav  name
+008679c0   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseKnockdown
+008c3930   RELOCATION_MATCH PASS   CCombatAction_WillHealRelease
+008e4860   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_HealFollowersRelease
+008e4e00   RELOCATION_MATCH PASS   Clone
+009784a0   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_HealFollowersInto
+00868350   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  008679c0 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdown::??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z
+  008c3930 RELOCATION_MATCH CCombatAction_WillHealRelease::??0CCombatAction_WillHealRelease@@QAE@AAVCThingCreatureBase@@@Z
+  008e4860 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersRelease::??0CCombatAction_Guildmaster_HealFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+  008e4e00 RELOCATION_MATCH CCombatAction_RecoverFromDazed::?Clone@CCombatAction_RecoverFromDazed@@UBEPAVCCreatureActionBase@@XZ
+  009784a0 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersInto::??0CCombatAction_Guildmaster_HealFollowersInto@@QAE@AAVCThingCreatureBase@@@Z
+  00868350 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdown::??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z

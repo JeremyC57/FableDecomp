@@ -1,12 +1,10 @@
-// Behaviour test for 0x008E5070 CCombatAction_Guildmaster_HealFollowersRelease::Clone (NF425; NF427 round 2: on the shared headers): links the row object.
-// Classes: the row's prelude below (its #defines and #includes) gives CCombatActionBase from engine/CCombatActionBase.h; CCombatAction_Guildmaster_HealFollowersRelease is the row's own
-//   class (no engine/CCombatAction_Guildmaster_HealFollowersRelease.h; ruling q1), so the test names it only through its Clone symbol and the retail allocation size 0x114; no class body is defined here.
-// Reached without a class body: the base copy constructor ??0CCombatActionBase@@QAE@ABV0@@Z and the row's virtual Clone are mapped by
-//   /alternatename onto extern "C" __fastcall stand-ins (ecx = this, edx unused, stack arguments popped by the callee: the
-//   __thiscall frame); operator new is defined here.
-// Checks: one allocation of 0x114 bytes; the base copy constructor runs once into the block from the source; the block gets the
-//   class's vftable pointer; the bytes after the vptr equal the source's (by the constructor: CCombatAction_Guildmaster_HealFollowersRelease has no own members); 0 with
-//   no construction when new fails.
+// Behaviour test for 0x008E5070: CCombatAction_Guildmaster_HealFollowersRelease::Clone() const -- a copy of the action on the heap
+// It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
+// the expected values were read from the code of Fable.exe.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -30,6 +28,7 @@
 #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
 #define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
 #define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_VT_CCOMBATACTION_GUILDMASTER_FOLLOWERSRELEASE
 #include "fable_string.h"
 #include "engine/fable_ai_action_enums.h"
 #include "engine/C3DVector.h"
@@ -38,128 +37,285 @@
 #include "engine/CCountedPointer.h"
 #include "stlport/fable_containers.h"
 #include "engine/CCreatureActionBase.h"
-#include "engine/CCombatActionBase.h"
-#include "engine/CSoundPair.h"
-#include "engine/CTCPhysicsBase.h"
-#include <stdio.h>
-#include <string.h>
-#include <stddef.h>
+#include "engine/CCombatAction_Guildmaster_FollowersRelease.h"
+#include "engine/CDateAndTime.h"
 
-static int g_ctors = 0; static const void* g_this = 0; static const void* g_other = 0;
-extern "C" void* __fastcall nf427_base_copy(void* self, int edx_unused, const void* other)
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_blob[0x400];
+static char* g_obj; static char g_log[4096]; static const char* g_last; static bool g_quiet; static const void* g_whole;
+static void Log(const char* what, const void* where)            // who ran, and for which offset of the object
 {
-    g_this = self; g_other = other; ++g_ctors;
-    memcpy((unsigned char*)self + 4, (const unsigned char*)other + 4, sizeof(CCombatActionBase) - 4);
-    return self;
+    g_last = what; if (g_quiet) return;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%s- ", what);
 }
-#pragma comment(linker, "/alternatename:??0CCombatActionBase@@QAE@ABV0@@Z=@nf427_base_copy@12")
-extern "C" CCreatureActionBase* __fastcall nf427_clone(const void* self);   // the row's Clone
-#pragma comment(linker, "/alternatename:@nf427_clone@4=?Clone@CCombatAction_Guildmaster_HealFollowersRelease@@EBEPAVCCreatureActionBase@@XZ")
-// The row object emits the class's vftable (its inlined copy constructor stores it); the test never calls through it, so
-// every slot target the object leaves unresolved is mapped onto one unused stub for the link.
-extern "C" void nf425_unused_slot(void) { }
-#pragma comment(linker, "/alternatename:??1CCombatActionBase@@UAE@XZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?EditUpdate@CCreatureActionBase@@UAEXM@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?FinishAction@CCombatAction_Guildmaster_HealFollowersRelease@@UAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?FrameUpdate@CCombatActionBase@@UAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetAnimDelayTime@CCombatActionBase@@UBEJXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetAnimationIndex@CCombatActionBase@@UBEJXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetDamageMultiplier@CCombatActionBase@@UBEMXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?Initialise@CCombatAction_Guildmaster_HealFollowersRelease@@UAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?InitialiseActionMovement@CCombatActionBase@@MAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsBlockCounter@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsBlockable@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsQueuable@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsStrikeAction@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToFaceTarget@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToHitProneThings@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?IsVitalStrike@CCombatActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?OnAnimationLoaded@CCombatActionBase@@MAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?PerformAction@CCombatActionBase@@UAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?PreventSneaking@CCreatureActionBase@@UBE_NXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?UpdateActionMoveToPos@CCombatActionBase@@MAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_nf425_unused_slot")
-#pragma comment(linker, "/alternatename:?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ=_nf425_unused_slot")
-static unsigned int g_size = 0; static int g_news = 0, g_fail = 0;
-static long g_block[0x114 / 4 + 4];
-void* operator new(size_t n) { g_size = (unsigned int)n; ++g_news; return g_fail ? 0 : (void*)g_block; }
-
-int main(void)
+// The stand-in of a constructor whose base classes noted themselves for the same place: their notes are taken out again.
+static void Instead(const char* what, const void* where)
 {
-    static long src_store[0x114 / 4 + 4];
-    unsigned char* s = (unsigned char*)src_store;
-    for (int i = 4; i < (int)0x114; ++i) s[i] = (unsigned char)(i * 7 + 3);
-    CCreatureActionBase* r = nf427_clone(src_store);
-    unsigned char* d = (unsigned char*)g_block;
-    int ok = r == (CCreatureActionBase*)(void*)g_block && g_news == 1 && g_size == 0x114 && g_ctors == 1 && g_this == (void*)g_block
-        && g_other == (const void*)src_store && memcmp(d + 4, s + 4, 0x114 - 4) == 0 && *(void**)d != 0;
-    g_fail = 1;
-    r = nf427_clone(src_store);
-    ok = ok && r == 0 && g_news == 2 && g_ctors == 1;
-    if (!ok) {
-        printf("008e5070_TEST FAIL news=%d ctors=%d size=%u\n", g_news, g_ctors, g_size);
-        return 1;
+    static const char* const base[] = { "CBankFile::CBankFile", "CBaseClassNonCopyable::CBaseClassNonCopyable" }; char s[128];
+    for (int i = 0; i < 2; ++i) { sprintf(s, "%s%x ", base[i], (unsigned)((const char*)where - g_obj)); size_t n = strlen(s), m = strlen(g_log); if (m >= n && strcmp(g_log + m - n, s) == 0) g_log[m - n] = 0; }
+    Log(what, where);
+}
+static void Whole(const char* what, const void* where) { Log(what, where); if (!g_quiet) { g_quiet = true; g_whole = where; } }   // a destructor with base classes: they stay quiet up to the last one
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+void __cdecl operator delete(void* p) { if (!g_quiet) strcat(g_log, "delete "); if (p != g_obj) free(p); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char* Memory(int fill) { static double block[0x400 / 8]; memset(block, fill, sizeof block); g_obj = (char*)block; g_log[0] = 0; g_quiet = false; return g_obj; }
+class Any { };
+static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
+static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
+// Calls one function of a class table with zeros for its arguments (the first one a place for a result).
+static void CallSlot(void* object, int slot, int words)
+{
+    union { void* at; void (Any::*f0)(); void (Any::*f1)(void*); void (Any::*f2)(void*, int); void (Any::*f3)(void*, int, int); void (Any::*f4)(void*, int, int, int); void (Any::*f5)(void*, int, int, int, int); void (Any::*f6)(void*, int, int, int, int, int); void (Any::*f7)(void*, int, int, int, int, int, int); } u;
+    u.at = (*(void***)object)[slot]; Any* any = (Any*)object; g_last = "";
+    switch (words) {
+    case 0: (any->*u.f0)(); break;
+    case 1: (any->*u.f1)(g_blob); break;
+    case 2: (any->*u.f2)(g_blob, 0); break;
+    case 3: (any->*u.f3)(g_blob, 0, 0); break;
+    case 4: (any->*u.f4)(g_blob, 0, 0, 0); break;
+    case 5: (any->*u.f5)(g_blob, 0, 0, 0, 0); break;
+    case 6: (any->*u.f6)(g_blob, 0, 0, 0, 0, 0); break;
+    case 7: (any->*u.f7)(g_blob, 0, 0, 0, 0, 0, 0); break;
     }
-    printf("008e5070_TEST PASS\n");
-    return 0;
+}
+struct Slot { int index; int words; const char* function; };
+static void CheckTable(void* object, const Slot* slots)
+{
+    for (; slots->function; ++slots) { CallSlot(object, slots->index, slots->words); if (strcmp(g_last, slots->function)) { ++g_fails; printf("slot %d: %s, expected %s\n", slots->index, g_last, slots->function); } }
+    g_log[0] = 0;
+}
+static size_t g_base;                                                              // where the notes of the bases of an action begin: they are taken out again
+static CThingCreatureBase& Creature() { return *(CThingCreatureBase*)g_blob; }
+static bool g_none; void* __cdecl operator new(size_t size) { sprintf(g_log + strlen(g_log), "new%x ", (unsigned)size); return g_none ? 0 : g_obj; }      // the test's memory, or none
+static char g_source[0x140];                                                      // the action that is copied: every byte another value
+// Stand-ins.
+CBaseClass::CBaseClass() { }
+CBaseIntelligentPointer::CBaseIntelligentPointer() { Log("CBaseIntelligentPointer::CBaseIntelligentPointer", this); }
+CBaseObject::CBaseObject(CBaseObject const &) { Log("CBaseObject::CBaseObject", this); }
+CCharString::CCharString(const CCharString&) { *(void**)this = 0; }
+CCharString::CCharString(const char* text, long length) { CHECK(length == -1); PStringData = 0; sprintf(g_log + strlen(g_log), "%s ", text); }
+CCombatActionBase::CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound) : CCreatureActionBase(*(const CCreatureActionBase*)g_blob) { CHECK(&creature == &Creature()); g_log[g_base] = 0; sprintf(g_log + strlen(g_log), "action%ld,%ld,%ld ", priority, ((const long*)&sound)[0], ((const long*)&sound)[1]); memset((char*)this + 4, 0xAB, 0x110); }
+CCombatActionBase::CCombatActionBase(const CCombatActionBase& other) : CCreatureActionBase(*(const CCreatureActionBase*)g_blob) { CHECK((char*)&other == g_source); g_log[g_base] = 0; strcat(g_log, "copy "); memset((char*)this + 4, 0xAB, 0x110); }
+CCombatAction_Guildmaster_HealFollowersRelease::CCombatAction_Guildmaster_HealFollowersRelease(CThingCreatureBase& creature) : CCombatActionBase(creature, 1, CSoundPair()) { }                             // only to have a source object with the class table
+CBaseClass::~CBaseClass() { }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Log("CBaseIntelligentPointer::~CBaseIntelligentPointer", this); }
+CBaseObject::~CBaseObject() { Log("CBaseObject::~CBaseObject", this); }
+CCharString::~CCharString() { strcat(g_log, "text- "); }
+CCombatActionBase::~CCombatActionBase() { Log("CCombatActionBase::~CCombatActionBase", this); }
+CCreatureActionBase::~CCreatureActionBase() { Log("CCreatureActionBase::~CCreatureActionBase", this); }
+bool CCombatActionBase::AllowsCombinationAnims() const { Log("CCombatActionBase::AllowsCombinationAnims", this); return false; }
+bool CCreatureActionBase::AllowsCombinationAnims() const { Log("CCreatureActionBase::AllowsCombinationAnims", this); return false; }
+bool CCreatureActionBase::CanAnimationTransitionOut() const { Log("CCreatureActionBase::CanAnimationTransitionOut", this); return false; }
+CCreatureActionBase * CCombatActionBase::Clone() const { Log("CCombatActionBase::Clone", this); return 0; }
+void CCreatureActionBase::EditUpdate(float) { Log("CCreatureActionBase::EditUpdate", this); }
+void CCombatActionBase::FinishAction() { Log("CCombatActionBase::FinishAction", this); }
+void CCombatAction_Guildmaster_HealFollowersRelease::FinishAction() { Log("CCombatAction_Guildmaster_HealFollowersRelease::FinishAction", this); }
+void CCreatureActionBase::FinishAction() { Log("CCreatureActionBase::FinishAction", this); }
+void CCombatActionBase::FrameUpdate() { Log("CCombatActionBase::FrameUpdate", this); }
+void CCreatureActionBase::FrameUpdate() { Log("CCreatureActionBase::FrameUpdate", this); }
+C3DVector CCombatActionBase::GetActionMovementVector() const { Log("CCombatActionBase::GetActionMovementVector", this); return *(const C3DVector*)g_blob; }
+float CCreatureActionBase::GetActionSpeedParameter() const { Log("CCreatureActionBase::GetActionSpeedParameter", this); return 0.0f; }
+float CCreatureActionBase::GetActionStartRunningTimeSeconds() const { Log("CCreatureActionBase::GetActionStartRunningTimeSeconds", this); return 0.0f; }
+long CCombatActionBase::GetAnimDelayTime() const { Log("CCombatActionBase::GetAnimDelayTime", this); return 0; }
+long CCreatureActionBase::GetAnimDelayTime() const { Log("CCreatureActionBase::GetAnimDelayTime", this); return 0; }
+unsigned long CCombatActionBase::GetAnimExtraFlags() const { Log("CCombatActionBase::GetAnimExtraFlags", this); return 0; }
+unsigned long CCreatureActionBase::GetAnimExtraFlags() const { Log("CCreatureActionBase::GetAnimExtraFlags", this); return 0; }
+long CCombatActionBase::GetAnimationIndex() const { Log("CCombatActionBase::GetAnimationIndex", this); return 0; }
+long CCreatureActionBase::GetAnimationIndex() const { Log("CCreatureActionBase::GetAnimationIndex", this); return 0; }
+long CCombatActionBase::GetAnimationTransitionInTime() const { Log("CCombatActionBase::GetAnimationTransitionInTime", this); return 0; }
+long CCreatureActionBase::GetAnimationTransitionInTime() const { Log("CCreatureActionBase::GetAnimationTransitionInTime", this); return 0; }
+long CCreatureActionBase::GetAnimationTransitionOutTime() const { Log("CCreatureActionBase::GetAnimationTransitionOutTime", this); return 0; }
+float CCombatActionBase::GetDamageMultiplier() const { Log("CCombatActionBase::GetDamageMultiplier", this); return 0.0f; }
+float CCombatActionBase::GetFrameUpdateTime() const { Log("CCombatActionBase::GetFrameUpdateTime", this); return 0.0f; }
+float CCreatureActionBase::GetFrameUpdateTime() const { Log("CCreatureActionBase::GetFrameUpdateTime", this); return 0.0f; }
+float CCombatActionBase::GetIsToFaceTargetCone() const { Log("CCombatActionBase::GetIsToFaceTargetCone", this); return 0.0f; }
+float CCombatActionBase::GetIsToFaceTargetMinDist() const { Log("CCombatActionBase::GetIsToFaceTargetMinDist", this); return 0.0f; }
+C3DVector CCombatActionBase::GetNextPos() const { Log("CCombatActionBase::GetNextPos", this); return *(const C3DVector*)g_blob; }
+CSoundPair __fastcall CCombatActionBase::GetSoundPair(const CThingCreatureBase& creature, const CCharString&) { CHECK(&creature == &Creature()); strcat(g_log, "sound "); g_base = strlen(g_log); CSoundPair pair; ((long*)&pair)[0] = 11; ((long*)&pair)[1] = 22; return pair; }
+CCharString CCombatActionBase::GetStrikeEventHelperName() const { Log("CCombatActionBase::GetStrikeEventHelperName", this); return *(const CCharString*)g_blob; }
+CCharString CCreatureActionBase::GetStrikeEventHelperName() const { Log("CCreatureActionBase::GetStrikeEventHelperName", this); return *(const CCharString*)g_blob; }
+float CCombatActionBase::GetTotalTimeSeconds() const { Log("CCombatActionBase::GetTotalTimeSeconds", this); return 0.0f; }
+float CCreatureActionBase::GetTotalTimeSeconds() const { Log("CCreatureActionBase::GetTotalTimeSeconds", this); return 0.0f; }
+CTCWeaponTrail * CCombatActionBase::GetWeaponTrailUsedInStrikeAction(long &) const { Log("CCombatActionBase::GetWeaponTrailUsedInStrikeAction", this); return 0; }
+CTCWeaponTrail * CCreatureActionBase::GetWeaponTrailUsedInStrikeAction(long &) const { Log("CCreatureActionBase::GetWeaponTrailUsedInStrikeAction", this); return 0; }
+void CCombatActionBase::Initialise() { Log("CCombatActionBase::Initialise", this); }
+void CCombatAction_Guildmaster_HealFollowersRelease::Initialise() { Log("CCombatAction_Guildmaster_HealFollowersRelease::Initialise", this); }
+void CCreatureActionBase::Initialise() { Log("CCreatureActionBase::Initialise", this); }
+void CCombatActionBase::InitialiseActionMovement() { Log("CCombatActionBase::InitialiseActionMovement", this); }
+void CCreatureActionBase::InitialiseActionMovement() { Log("CCreatureActionBase::InitialiseActionMovement", this); }
+bool CCreatureActionBase::IsAbleToBeAttacked() const { Log("CCreatureActionBase::IsAbleToBeAttacked", this); return false; }
+bool CCombatActionBase::IsActionReadyForInterruption() const { Log("CCombatActionBase::IsActionReadyForInterruption", this); return false; }
+bool CCreatureActionBase::IsActionReadyForInterruption() const { Log("CCreatureActionBase::IsActionReadyForInterruption", this); return false; }
+bool CCombatActionBase::IsActionReadyForInterruptionByMovement(C3DVector const &) const { Log("CCombatActionBase::IsActionReadyForInterruptionByMovement", this); return false; }
+bool CCreatureActionBase::IsActionReadyForInterruptionByMovement(C3DVector const &) const { Log("CCreatureActionBase::IsActionReadyForInterruptionByMovement", this); return false; }
+bool CCombatActionBase::IsActionWithStrikeEventHelperName() const { Log("CCombatActionBase::IsActionWithStrikeEventHelperName", this); return false; }
+bool CCreatureActionBase::IsActionWithStrikeEventHelperName() const { Log("CCreatureActionBase::IsActionWithStrikeEventHelperName", this); return false; }
+bool CCreatureActionBase::IsAffectedByHaste() const { Log("CCreatureActionBase::IsAffectedByHaste", this); return false; }
+bool CCreatureActionBase::IsAffectedByHeroStats() const { Log("CCreatureActionBase::IsAffectedByHeroStats", this); return false; }
+bool CCreatureActionBase::IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const { Log("CCreatureActionBase::IsAllowingAnimationMovementToMoveSpeakAndWaitCameras", this); return false; }
+bool CCreatureActionBase::IsAlwaysPhysicsPushableBySelfAvoidance() const { Log("CCreatureActionBase::IsAlwaysPhysicsPushableBySelfAvoidance", this); return false; }
+bool CCreatureActionBase::IsAlwaysUseAnimationMovement() const { Log("CCreatureActionBase::IsAlwaysUseAnimationMovement", this); return false; }
+bool CCombatActionBase::IsBlockCounter() const { Log("CCombatActionBase::IsBlockCounter", this); return false; }
+bool CCreatureActionBase::IsBlockCounter() const { Log("CCreatureActionBase::IsBlockCounter", this); return false; }
+bool CCombatActionBase::IsBlockable() const { Log("CCombatActionBase::IsBlockable", this); return false; }
+bool CCreatureActionBase::IsBlockable() const { Log("CCreatureActionBase::IsBlockable", this); return false; }
+bool CCreatureActionBase::IsClearingMovementVector() const { Log("CCreatureActionBase::IsClearingMovementVector", this); return false; }
+bool CCombatActionBase::IsDecapitatingAttack() const { Log("CCombatActionBase::IsDecapitatingAttack", this); return false; }
+bool CCreatureActionBase::IsDecapitatingAttack() const { Log("CCreatureActionBase::IsDecapitatingAttack", this); return false; }
+bool CCombatActionBase::IsKnockdownStrike() const { Log("CCombatActionBase::IsKnockdownStrike", this); return false; }
+bool CCreatureActionBase::IsKnockdownStrike() const { Log("CCreatureActionBase::IsKnockdownStrike", this); return false; }
+bool CCombatActionBase::IsMeleeFlourish() const { Log("CCombatActionBase::IsMeleeFlourish", this); return false; }
+bool CCreatureActionBase::IsMeleeFlourish() const { Log("CCreatureActionBase::IsMeleeFlourish", this); return false; }
+bool CCombatActionBase::IsMovementUsingPhysics() const { Log("CCombatActionBase::IsMovementUsingPhysics", this); return false; }
+bool CCreatureActionBase::IsMovementUsingPhysics() const { Log("CCreatureActionBase::IsMovementUsingPhysics", this); return false; }
+bool CCreatureActionBase::IsOverrideableByActionOfSamePriority() const { Log("CCreatureActionBase::IsOverrideableByActionOfSamePriority", this); return false; }
+bool CCreatureActionBase::IsPartOfComboChain() const { Log("CCreatureActionBase::IsPartOfComboChain", this); return false; }
+bool CCreatureActionBase::IsPhysicsPushableByHero() const { Log("CCreatureActionBase::IsPhysicsPushableByHero", this); return false; }
+bool CCreatureActionBase::IsPlayHitResponse() const { Log("CCreatureActionBase::IsPlayHitResponse", this); return false; }
+bool CCreatureActionBase::IsPlayingAnimation() const { Log("CCreatureActionBase::IsPlayingAnimation", this); return false; }
+bool CCreatureActionBase::IsPreventingLookTurning() const { Log("CCreatureActionBase::IsPreventingLookTurning", this); return false; }
+bool CCreatureActionBase::IsPreventingNormalMovement() const { Log("CCreatureActionBase::IsPreventingNormalMovement", this); return false; }
+bool CCreatureActionBase::IsPreventingQuickAccessItemUsage() const { Log("CCreatureActionBase::IsPreventingQuickAccessItemUsage", this); return false; }
+bool CCreatureActionBase::IsQueuable() const { Log("CCreatureActionBase::IsQueuable", this); return false; }
+bool CCombatActionBase::IsStrikeAction() const { Log("CCombatActionBase::IsStrikeAction", this); return false; }
+bool CCreatureActionBase::IsStrikeAction() const { Log("CCreatureActionBase::IsStrikeAction", this); return false; }
+bool CCombatActionBase::IsStrikeEvent(long) const { Log("CCombatActionBase::IsStrikeEvent", this); return false; }
+bool CCreatureActionBase::IsStrikeEvent(long) const { Log("CCreatureActionBase::IsStrikeEvent", this); return false; }
+bool CCombatActionBase::IsStrikeEventActive() const { Log("CCombatActionBase::IsStrikeEventActive", this); return false; }
+bool CCreatureActionBase::IsStrikeEventActive() const { Log("CCreatureActionBase::IsStrikeEventActive", this); return false; }
+bool CCombatActionBase::IsStrikeEventFinishedBeingActive() const { Log("CCombatActionBase::IsStrikeEventFinishedBeingActive", this); return false; }
+bool CCreatureActionBase::IsStrikeEventFinishedBeingActive() const { Log("CCreatureActionBase::IsStrikeEventFinishedBeingActive", this); return false; }
+bool CCombatActionBase::IsToAlignWithGroundNormal() const { Log("CCombatActionBase::IsToAlignWithGroundNormal", this); return false; }
+bool CCreatureActionBase::IsToCauseRecoil() const { Log("CCreatureActionBase::IsToCauseRecoil", this); return false; }
+bool CCreatureActionBase::IsToEvadeAllHits() const { Log("CCreatureActionBase::IsToEvadeAllHits", this); return false; }
+bool CCombatActionBase::IsToFaceTarget() const { Log("CCombatActionBase::IsToFaceTarget", this); return false; }
+bool CCombatActionBase::IsToFaceTargetAtStart() const { Log("CCombatActionBase::IsToFaceTargetAtStart", this); return false; }
+bool CCreatureActionBase::IsToHaveEmptyHands() const { Log("CCreatureActionBase::IsToHaveEmptyHands", this); return false; }
+bool CCombatActionBase::IsToHitProneThings() const { Log("CCombatActionBase::IsToHitProneThings", this); return false; }
+bool CCombatActionBase::IsToPerformActionOnStrike() const { Log("CCombatActionBase::IsToPerformActionOnStrike", this); return false; }
+bool CCreatureActionBase::IsToReplaceItemIfRemoved() const { Log("CCreatureActionBase::IsToReplaceItemIfRemoved", this); return false; }
+bool CCombatActionBase::IsToUseRotationInAnimation() const { Log("CCombatActionBase::IsToUseRotationInAnimation", this); return false; }
+bool CCombatActionBase::IsUsingAnimationMovement() const { Log("CCombatActionBase::IsUsingAnimationMovement", this); return false; }
+bool CCreatureActionBase::IsUsingAnimationMovement() const { Log("CCreatureActionBase::IsUsingAnimationMovement", this); return false; }
+bool CCreatureActionBase::IsUsingForcedMovement() const { Log("CCreatureActionBase::IsUsingForcedMovement", this); return false; }
+bool CCombatActionBase::IsVitalStrike() const { Log("CCombatActionBase::IsVitalStrike", this); return false; }
+bool CCreatureActionBase::IsVitalStrike() const { Log("CCreatureActionBase::IsVitalStrike", this); return false; }
+void CCombatActionBase::OnAnimationLoaded() { Log("CCombatActionBase::OnAnimationLoaded", this); }
+void CCreatureActionBase::OnAnimationLoaded() { Log("CCreatureActionBase::OnAnimationLoaded", this); }
+void CCombatActionBase::OnBlowBlocked(bool) { Log("CCombatActionBase::OnBlowBlocked", this); }
+void CCreatureActionBase::OnBlowBlocked(bool) { Log("CCreatureActionBase::OnBlowBlocked", this); }
+void CCreatureActionBase::OnFollowUpActionFailedToAdd() { Log("CCreatureActionBase::OnFollowUpActionFailedToAdd", this); }
+void CCreatureActionBase::OnFrameUpdate(float) { Log("CCreatureActionBase::OnFrameUpdate", this); }
+bool CCreatureActionBase::OverrideFaceWithDefault() const { Log("CCreatureActionBase::OverrideFaceWithDefault", this); return false; }
+void CCombatActionBase::PerformAction() { Log("CCombatActionBase::PerformAction", this); }
+bool CCreatureActionBase::PreventSneaking() const { Log("CCreatureActionBase::PreventSneaking", this); return false; }
+void CCreatureActionBase::SetHitDirection(C3DVector) { Log("CCreatureActionBase::SetHitDirection", this); }
+void CCreatureActionBase::SetHitPosition(C3DVector) { Log("CCreatureActionBase::SetHitPosition", this); }
+void CCreatureActionBase::SetHitter(CThing const &) { Log("CCreatureActionBase::SetHitter", this); }
+void CCombatActionBase::UpdateActionMoveToPos() { Log("CCombatActionBase::UpdateActionMoveToPos", this); }
+void CCreatureActionBase::UpdateActionMoveToPos() { Log("CCreatureActionBase::UpdateActionMoveToPos", this); }
+void CCombatActionBase::UpdateActionRunningTime() { Log("CCombatActionBase::UpdateActionRunningTime", this); }
+void CCreatureActionBase::UpdateActionRunningTime() { Log("CCreatureActionBase::UpdateActionRunningTime", this); }
+void CBaseObject::Validate() const { Log("CBaseObject::Validate", this); }
+bool CCreatureActionBase::WaitForMeshToLoad() const { Log("CCreatureActionBase::WaitForMeshToLoad", this); return false; }
+
+static const Slot g_slots[] = {                       // class table 0x012869BC of Fable.exe
+    { 1, 0, "CBaseObject::Validate" },
+    { 2, 1, "CCreatureActionBase::EditUpdate" },
+    { 3, 0, "CCombatActionBase::PerformAction" },
+    { 4, 0, "CCombatAction_Guildmaster_HealFollowersRelease::FinishAction" },
+    { 5, 0, "CCreatureActionBase::IsPlayingAnimation" },
+    { 6, 0, "CCombatActionBase::GetAnimDelayTime" },
+    { 7, 0, "CCombatActionBase::GetAnimationIndex" },
+    { 8, 0, "CCombatActionBase::GetAnimationTransitionInTime" },
+    { 9, 0, "CCreatureActionBase::GetAnimationTransitionOutTime" },
+    { 10, 0, "CCombatActionBase::GetAnimExtraFlags" },
+    { 12, 0, "CCombatAction_Guildmaster_HealFollowersRelease::Initialise" },
+    { 13, 1, "CCombatActionBase::IsStrikeEvent" },
+    { 14, 0, "CCombatActionBase::IsStrikeEventActive" },
+    { 15, 0, "CCombatActionBase::IsStrikeAction" },
+    { 16, 0, "CCreatureActionBase::IsPartOfComboChain" },
+    { 17, 0, "CCombatActionBase::IsStrikeEventFinishedBeingActive" },
+    { 18, 0, "CCombatActionBase::IsVitalStrike" },
+    { 19, 0, "CCombatActionBase::IsKnockdownStrike" },
+    { 20, 0, "CCombatActionBase::IsBlockCounter" },
+    { 21, 0, "CCombatActionBase::IsMeleeFlourish" },
+    { 22, 0, "CCombatActionBase::IsActionWithStrikeEventHelperName" },
+    { 23, 1, "CCombatActionBase::GetStrikeEventHelperName" },
+    { 24, 0, "CCreatureActionBase::IsOverrideableByActionOfSamePriority" },
+    { 25, 1, "CCreatureActionBase::OnFrameUpdate" },
+    { 26, 0, "CCreatureActionBase::IsQueuable" },
+    { 27, 0, "CCombatActionBase::IsActionReadyForInterruption" },
+    { 28, 1, "CCombatActionBase::IsActionReadyForInterruptionByMovement" },
+    { 29, 0, "CCombatActionBase::IsBlockable" },
+    { 30, 0, "CCreatureActionBase::IsAffectedByHaste" },
+    { 31, 0, "CCreatureActionBase::IsAffectedByHeroStats" },
+    { 32, 0, "CCreatureActionBase::IsPhysicsPushableByHero" },
+    { 33, 0, "CCreatureActionBase::IsAlwaysPhysicsPushableBySelfAvoidance" },
+    { 34, 0, "CCreatureActionBase::IsAlwaysUseAnimationMovement" },
+    { 35, 0, "CCreatureActionBase::IsClearingMovementVector" },
+    { 36, 0, "CCreatureActionBase::IsToHaveEmptyHands" },
+    { 37, 0, "CCreatureActionBase::IsToReplaceItemIfRemoved" },
+    { 38, 0, "CCreatureActionBase::IsAllowingAnimationMovementToMoveSpeakAndWaitCameras" },
+    { 39, 0, "CCreatureActionBase::IsPreventingQuickAccessItemUsage" },
+    { 40, 1, "CCreatureActionBase::SetHitter" },
+    { 41, 1, "CCreatureActionBase::SetHitDirection" },
+    { 42, 1, "CCreatureActionBase::SetHitPosition" },
+    { 43, 1, "CCombatActionBase::GetWeaponTrailUsedInStrikeAction" },
+    { 44, 0, "CCombatActionBase::GetTotalTimeSeconds" },
+    { 45, 0, "CCreatureActionBase::IsToEvadeAllHits" },
+    { 46, 0, "CCreatureActionBase::IsToCauseRecoil" },
+    { 47, 0, "CCreatureActionBase::IsAbleToBeAttacked" },
+    { 48, 0, "CCreatureActionBase::IsPlayHitResponse" },
+    { 49, 0, "CCreatureActionBase::IsPreventingNormalMovement" },
+    { 50, 0, "CCreatureActionBase::IsPreventingLookTurning" },
+    { 51, 1, "CCombatActionBase::OnBlowBlocked" },
+    { 52, 0, "CCreatureActionBase::OnFollowUpActionFailedToAdd" },
+    { 53, 0, "CCombatActionBase::UpdateActionRunningTime" },
+    { 54, 0, "CCombatActionBase::IsDecapitatingAttack" },
+    { 55, 0, "CCreatureActionBase::PreventSneaking" },
+    { 56, 0, "CCombatActionBase::FrameUpdate" },
+    { 57, 0, "CCombatActionBase::IsUsingAnimationMovement" },
+    { 58, 0, "CCreatureActionBase::IsUsingForcedMovement" },
+    { 59, 0, "CCombatActionBase::IsMovementUsingPhysics" },
+    { 60, 0, "CCombatActionBase::UpdateActionMoveToPos" },
+    { 61, 0, "CCombatActionBase::InitialiseActionMovement" },
+    { 62, 0, "CCombatActionBase::GetFrameUpdateTime" },
+    { 63, 0, "CCreatureActionBase::GetActionSpeedParameter" },
+    { 64, 0, "CCreatureActionBase::GetActionStartRunningTimeSeconds" },
+    { 65, 0, "CCreatureActionBase::OverrideFaceWithDefault" },
+    { 66, 0, "CCombatActionBase::AllowsCombinationAnims" },
+    { 67, 0, "CCreatureActionBase::CanAnimationTransitionOut" },
+    { 68, 0, "CCombatActionBase::OnAnimationLoaded" },
+    { 69, 0, "CCreatureActionBase::WaitForMeshToLoad" },
+    { 70, 1, "CCombatActionBase::GetNextPos" },
+    { 71, 0, "CCombatActionBase::IsToUseRotationInAnimation" },
+    { 72, 0, "CCombatActionBase::IsToAlignWithGroundNormal" },
+    { 73, 0, "CCombatActionBase::IsToFaceTarget" },
+    { 74, 0, "CCombatActionBase::IsToFaceTargetAtStart" },
+    { 75, 1, "CCombatActionBase::GetActionMovementVector" },
+    { 76, 0, "CCombatActionBase::IsToPerformActionOnStrike" },
+    { 77, 0, "CCombatActionBase::IsToHitProneThings" },
+    { 78, 0, "CCombatActionBase::GetIsToFaceTargetCone" },
+    { 79, 0, "CCombatActionBase::GetIsToFaceTargetMinDist" },
+    { 80, 0, "CCombatActionBase::GetDamageMultiplier" },
+    { 0, 0, 0 } };
+typedef CCreatureActionBase* (Any::*CloneOf)() const;
+static void Test()
+{
+    g_base = 0; new (g_source) CCombatAction_Guildmaster_HealFollowersRelease(Creature()); for (int i = 4; i < 0x114; ++i) g_source[i] = (char)(i + 1);
+    char* memory = Memory(0xAB); union { void* at; CloneOf call; } u; u.at = (*(void***)g_source)[11];       // Clone stands in slot 11 of the class table
+    g_base = strlen("new114 "); CHECK((char*)(((Any*)g_source)->*u.call)() == memory); EXPECT("new114 copy "); CHECK(*(void***)memory == *(void***)g_source && At<unsigned>(memory, 0x114) == 0xABABABABu);
+    g_none = true; CHECK((((Any*)g_source)->*u.call)() == 0); EXPECT("new114 ");       // no memory: null
+    CheckTable(memory, g_slots);
+}
+
+int main()
+{
+    Test();
+    printf(g_fails ? "008e5070_TEST FAIL\n" : "008e5070_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,14 +1,8 @@
-// CCombatAction_ControlledStrafeJump::Clone() const -- `return new CCombatAction_ControlledStrafeJump(*this);` through the out-of-line copy constructor
+// CCombatAction_ControlledStrafeJump::Clone() const -- a copy of the action on the heap
 // Leaf: ?Clone@CCombatAction_ControlledStrafeJump@@UBEPAVCCreatureActionBase@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0085C330, 34 bytes: operator new(0x130) 0x00BFEA1A, null test, then the copy constructor 0x0085C360 on `*this`;
-//   a public const virtual __thiscall returning CCreatureActionBase* (0 when the allocation fails).
-// Identity (NF425, 2026-11-25): self ?Clone@CCombatAction_ControlledStrafeJump@@UBEPAVCCreatureActionBase@@XZ: RTTI placement +
-//   Ego_r/FableWin; callee ??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z: Ego_r/FableWin name set; retail 0x0085C360 stores
-//   CCombatAction_ControlledStrafeJump's vftable 0x01276974 first; the landed row at 0x0085C360 defines it.
-// Respell (NF425): was the stand-in self ?Clone@CCombatAction_ControlledStrafeJump@@QAEPAVCCreatureActionBase@@XZ (non-virtual,
-//   non-const); now the real virtual member, so the RTTI-placed name is defined.
-// Header: engine header engine/CCombatAction_ControlledStrafeJump.h does not give the class at sizeof 0x130 with Clone declared in the
-//   prelude tried (header debt); a local class over its RTTI direct base CCombatActionBase engine/CCombatActionBase.h.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0085C330, 34 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Unit: the file also has 0x0085C360, as in Fable.exe.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -32,6 +26,7 @@
 #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
 #define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
 #define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_VT_CCOMBATACTION_CONTROLLEDSTRAFEJUMP
 #include "fable_string.h"
 #include "engine/fable_ai_action_enums.h"
 #include "engine/C3DVector.h"
@@ -40,18 +35,7 @@
 #include "engine/CCountedPointer.h"
 #include "stlport/fable_containers.h"
 #include "engine/CCreatureActionBase.h"
-#include "engine/CCombatActionBase.h"
-#include "engine/CSoundPair.h"
-#include "engine/CTCPhysicsBase.h"
-
-class CCombatAction_ControlledStrafeJump : public CCombatActionBase
-{
-public:
-    CCombatAction_ControlledStrafeJump(const CCombatAction_ControlledStrafeJump& other);   // 0x0085C360
-public:
-    virtual CCreatureActionBase* Clone() const;
-    unsigned char _body[0x130 - sizeof(CCombatActionBase)];   // CCombatAction_ControlledStrafeJump's own members (not modelled: the copy constructor is out of line); sizeof 0x130
-};
+#include "engine/CCombatAction_ControlledStrafeJump.h"
 
 CCreatureActionBase* CCombatAction_ControlledStrafeJump::Clone() const
 {

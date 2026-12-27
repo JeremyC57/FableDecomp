@@ -324910,6 +324910,7 @@ $catalog = @(
         Module = 'CCombatAction_Guildmaster_ShieldFollowersRelease'
         Source = '00/8e/CCombatActionGuildmasterShieldFollowersRelease_CCombatActionGuildmasterShieldFollowersRelease_008e48d0.cpp'
         TestSource = '00/8e/CCombatActionGuildmasterShieldFollowersRelease_CCombatActionGuildmasterShieldFollowersRelease_008e48d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008e48d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -324917,6 +324918,7 @@ $catalog = @(
         Module = 'CCombatAction_Guildmaster_SpeedUpFollowersRelease'
         Source = '00/8e/CCombatActionGuildmasterSpeedUpFollowersRelease_CCombatActionGuildmasterSpeedUpFollowersRelease_008e4940.cpp'
         TestSource = '00/8e/CCombatActionGuildmasterSpeedUpFollowersRelease_CCombatActionGuildmasterSpeedUpFollowersRelease_008e4940_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008e4940_TEST PASS'
     }
     [pscustomobject]@{
@@ -394490,6 +394492,7 @@ $catalog = @(
         Module = 'NCreatureMode::CModeGuildmasterPowerUpShield'
         Source = '00/8e/NCreatureModeCModeGuildmasterPowerUpShield_FrameUpdate_008e20f0.cpp'
         TestSource = '00/8e/NCreatureModeCModeGuildmasterPowerUpShield_FrameUpdate_008e20f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008e20f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -394497,6 +394500,7 @@ $catalog = @(
         Module = 'NCreatureMode::CModeGuildmasterPowerUpSpeed'
         Source = '00/8e/NCreatureModeCModeGuildmasterPowerUpSpeed_FrameUpdate_008e24f0.cpp'
         TestSource = '00/8e/NCreatureModeCModeGuildmasterPowerUpSpeed_FrameUpdate_008e24f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008e24f0_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0062e900	split_fixable	->	agree_pdb	1	??1CCombatActionBase@@UAE@XZ
+MOVE	00868350	rtti_identified	->	agree_pdb	1	??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

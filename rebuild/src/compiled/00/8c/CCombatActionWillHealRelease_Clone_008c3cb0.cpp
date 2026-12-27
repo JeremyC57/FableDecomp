@@ -1,17 +1,9 @@
-// CCombatAction_WillHealRelease::Clone() const -- `return new CCombatAction_WillHealRelease(*this);` with the implicit copy constructor inlined (CCombatActionBase copy constructor, vftable store)
+// CCombatAction_WillHealRelease::Clone() const -- a copy of the action on the heap
 // Leaf: ?Clone@CCombatAction_WillHealRelease@@EBEPAVCCreatureActionBase@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008C3CB0, 47 bytes: operator new(0x114) 0x00BFEA1A, null test, CCombatActionBase(const CCombatActionBase&) 0x0062F3B0, C's vftable store;
-//   a private const virtual __thiscall returning CCreatureActionBase* (0 when the allocation fails).
-// Identity (NF425, 2026-11-25): self ?Clone@CCombatAction_WillHealRelease@@EBEPAVCCreatureActionBase@@XZ: RTTI placement +
-//   Ego_r/FableWin; base copy constructor ??0CCombatActionBase@@QAE@ABV0@@Z 0x0062F3B0 (Ego_r/FableWin; MELEE_COPYCTOR / COPYCTOR
-//   opt-in).
-// Respell (NF425; NF427 retail override set): was the stand-in self ?Clone@CCombatAction_WillHealRelease@@QAEPAVCCombatActionBase@@XZ (non-virtual, non-const);
-//   now the real virtual member, so the RTTI-placed name is defined.
-// Overrides (NF427): no engine/CCombatAction_WillHealRelease.h exists, so the local class declares the class's retail override set:
-//   every slot of retail vftable 0x01280644 that differs from CCombatActionBase's (evidence/slotdiff.tsv), each RTTI-placed and in a
-//   PDB name set; the emitted ??_7CCombatAction_WillHealRelease@@6B@ names all 81 of retail's slots (0 DIFF, 0 WRONG).
-// Header: no engine header defines CCombatAction_WillHealRelease (header debt); a local class over its RTTI direct base
-//   CCombatActionBase (engine/CCombatActionBase.h).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008C3CB0, 47 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CCombatActionBase::CCombatActionBase 0x0062F3B0.
+// Class table: 0x01280644.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -43,18 +35,7 @@
 #include "engine/CCountedPointer.h"
 #include "stlport/fable_containers.h"
 #include "engine/CCreatureActionBase.h"
-#include "engine/CCombatActionBase.h"
-#include "engine/CSoundPair.h"
-#include "engine/CTCPhysicsBase.h"
-
-class CCreatureActionBase;
-class CCombatAction_WillHealRelease : public CCombatActionBase
-{
-private:
-    virtual CCreatureActionBase* Clone() const;                       // slot 11 ?Clone@CCombatAction_WillHealRelease@@EBEPAVCCreatureActionBase@@XZ (egor+fablewin)
-public:
-    virtual void Initialise();                                        // slot 12 ?Initialise@CCombatAction_WillHealRelease@@UAEXXZ (egor+fablewin)
-};
+#include "engine/CCombatAction_WillHealRelease.h"
 
 CCreatureActionBase* CCombatAction_WillHealRelease::Clone() const
 {
