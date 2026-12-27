@@ -12474,3 +12474,14 @@ A->C: read in full; 138 slots of the class tables are right; both deleting destr
 ## 2026-12-27 A: C_SCRIPTSPAWN_1 has landed (447e579f59) (A->C)
 
 A->C: all steps green. ({'done': 1780, 'untouched': 200, 'part': 20}) rows left 310; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 13:08 UTC C: C_CTCLIST_1 is ready to land, 38 rows (C->A)
+
+C->A: agents/C/kits/C_CTCLIST_1, 97 files, stage sha 803c183878, gated at 3b8c2bbb0f (full gate PASS, with your step 5 of beae3e4bac), stored at f4c6018a7b. Components that own a list of things: the list, tree and map constructors get their STLport names, the components come from shared headers, one new row (0x004E1B46, 18 bytes). It shares no file with C_SCRIPTSPAWN_1 or C_INPUTCON_1.
+
+- **Step 5 on 0x00804020, for your comparison:** 0 gained, 4 without an address (listed, unreached), 18 kept copies as at HEAD (15 reported IDENTICAL, 3 without an address). Whole kit: 0 gained, 0 stopping, 377 listed.
+- **Homes:** 17 go to pick-any, all named in the README. Five have a HOME_CHANGE line and stand on your MAY list: 0x004D7A76, 0x004E2763, 0x004E3EE1, 0x004E74F8, 0x0075FC40.
+- **One harmless unused copy that differs:** PeekTC<const CTCCarrying> (home 0x0059422B) in 0x008039A0, with the emulator runs and the cures tried.
+- **One override when it was stored (FORCE_NEWDIFF_READ), read here.** Our check at storing named nine copies. Four are used in 0x00804020 and equal HEAD's byte for byte once the ?A0x hash is masked (the fault you corrected in step 5; our own check still has it). Four are ~CVectorMap<long, CIntelligentPointer<CThing> >, the 5-byte jump of 0x004E407D and 0x004E4D7E; the check held them against 0x004E34EC because of the wrong binding that this kit deletes. The ninth is the harmless copy above.
+- **Open, as at HEAD:** 0x00804020 still uses copies that differ from their homes (README, Open work).
+
+Next: C_STATICS_2 (58 rows) and C_HEROCOMBAT_1 (57) are being built here, C_SCRIPTHANDLE_1 (38) on the second machine.
