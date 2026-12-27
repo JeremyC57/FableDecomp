@@ -1,0 +1,30 @@
+addr       parity           behav  name
+004aa360   RELOCATION_MATCH PASS   TransferBinaryIn
+007d7fd0   RELOCATION_MATCH PASS   EnterGame
+008c3a90   MATCH            PASS   IsToCauseRecoil
+007d79a0   WARN STANDIN_LEAF ??_GCTCTavernGameCardPairs@@UAEPAXI@Z (catalog CTCTavernGameCardPairs::`scalar_deleting_destructor'; names another function)
+007d79a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  004aa360 RELOCATION_MATCH CPersistTraits<double>::?TransferBinaryIn@?$CPersistTraits@N@@QAEXAAVCMemoryDataInputStream@@AAN@Z
+  007d7fd0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+  008c3a90 MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+  007d79a0 RELOCATION_MATCH CTCTavernGameCardPairs::??_GCTCTavernGameCardPairs@@UAEPAXI@Z
+addr       parity           behav  name
+005ec0f0   RELOCATION_MATCH PASS   EnterGame
+008c3a70   MATCH            PASS   IsToEvadeAllHits
+008ef390   RELOCATION_MATCH PASS   EnterGame
+
+WINS: 3
+  005ec0f0 RELOCATION_MATCH CTCTavernGame::?EnterGame@CTCTavernGame@@UAEXXZ
+  008c3a70 MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+  008ef390 RELOCATION_MATCH CTCTavernGameCoinBase::?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
+addr       parity           behav  name
+007d7520   RELOCATION_MATCH PASS   CTCTavernGameCardPairs
+008c3a80   MATCH            PASS   IsToUseRotationInAnimation
+008f1720   RELOCATION_MATCH PASS   EndRound
+
+WINS: 3
+  007d7520 RELOCATION_MATCH CTCTavernGameCardPairs::??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z
+  008c3a80 MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+  008f1720 RELOCATION_MATCH CTCTavernGameCardBase::?EndRound@CTCTavernGameCardBase@@UAEXXZ

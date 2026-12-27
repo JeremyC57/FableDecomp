@@ -24963,7 +24963,7 @@ address	symbol	status	leaf_given
 00dfc920	?WatchForRegionTransitions@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForRegionTransitions
 00dfde30	??0CRetailVector_CScriptThing_Retail_00dfde30@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CRetailVector_CScriptThing_Retail_00dfde30@
 00e01760	?OnPredicateFail@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
-00e02950	?Main@CInfectedBalverine@@QAEXXZ	RELOCATION_MATCH	?Main@CInfectedBalverine@@
+00e02950	?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ
 00e03b00	?OnPredicateFail@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@EAEXXZ
 00e04f10	?WatchForPickpocketing@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	WatchForPickpocketing
 00e05360	?Main@CTraderComment@CQ_TraderEscortScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CTraderComment@CQ_TraderEscortScript@NScript@@EAEXXZ

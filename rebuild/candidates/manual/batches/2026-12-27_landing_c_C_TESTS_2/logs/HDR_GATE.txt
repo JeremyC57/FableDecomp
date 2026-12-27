@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/5e/CTCTavernGame_EnterGame_005ec0f0_test.cpp: new local class Entry (no shared header)
+NOTE	rebuild/tests/00/8f/CTCTavernGameCardBase_EndRound_008f1720_test.cpp: new local class Entry (no shared header)
