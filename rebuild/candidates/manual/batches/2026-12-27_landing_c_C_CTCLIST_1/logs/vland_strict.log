@@ -1,0 +1,66 @@
+addr       parity           behav  name
+004e1b46   RELOCATION_MATCH PASS   list
+004db72d   RELOCATION_MATCH PASS   _List_base
+004e0064   WARN STANDIN_LEAF ??_GCTCTargetingAI@@UAEPAXI@Z (catalog CTCTargetingAI::`scalar_deleting_destructor'; names another function)
+004e0064   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e1023   WARN STANDIN_LEAF ??_GCTCTargetingSpirit@@UAEPAXI@Z (catalog CTCTargetingSpirit::`scalar_deleting_destructor'; names another function)
+004e1023   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e1856   RELOCATION_MATCH PASS   ~CTCAISummon
+004e4082   RELOCATION_MATCH PASS   map
+00804020   WARN RELOC_NAME: ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x366c216b@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x366c216b@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0x366c216b@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0x366c216b@@@std@@@@ABUrandom_access_iterator_tag@0@@Z -> 00807c30 labelled 'std::__find_if<NPlayerTargeting::CTargetPoint *, CFilter_Bind3<CThingFilter_IsInFOV, `anonymous namespace'::CTargetPointFilter_FurtherFromPosThan, std::unary_negate<`anonymous namespace'::CTargetPointFilter_IsLockedTarget>>>'
+00804020   WARN RELOC_NAME: ?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z -> 00808520 labelled '_global::NPlayerTargeting_CTargetPoint_Vector_Assign'
+00804020   WARN RELOC_NAME: ??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z -> 00807980 labelled 'std::__uninitialized_copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>'
+00804020   WARN RELOC_NAME: ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0x366c216b@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0x366c216b@@ABUrandom_access_iterator_tag@0@@Z -> 00807f20 labelled 'std::__find_if<NPlayerTargeting::CTargetPoint *, `anonymous namespace'::CTargetPointIsNotEnemyOfThing>'
+00804020   RELOCATION_MATCH PASS   UpdateTargetList
+004e4029   WARN STANDIN_LEAF ??_GCTCDExplosiveTrail@@UAEPAXI@Z (catalog CTCDExplosiveTrail::`scalar_deleting_destructor'; names another function)
+004e4029   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 8
+  004e1b46 RELOCATION_MATCH std::list<std::pair<CIntelligentPointer<CThing>,long> >::??0?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z
+  004db72d RELOCATION_MATCH std::_List_base<std::pair<CIntelligentPointer<CThing>, long>>::??0?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z
+  004e0064 RELOCATION_MATCH CTCTargetingAI::??_GCTCTargetingAI@@UAEPAXI@Z
+  004e1023 RELOCATION_MATCH CTCTargetingSpirit::??_GCTCTargetingSpirit@@UAEPAXI@Z
+  004e1856 RELOCATION_MATCH CTCAISummon::??1CTCAISummon@@UAE@XZ
+  004e4082 RELOCATION_MATCH std::map<unsigned __int64, CGroupMemberData>::??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ
+  00804020 RELOCATION_MATCH CTCTargetingPlayer::?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ
+  004e4029 RELOCATION_MATCH CTCDExplosiveTrail::??_GCTCDExplosiveTrail@@UAEPAXI@Z
+addr       parity           behav  name
+004b8920   RELOCATION_MATCH PASS   _List_base
+004dbb6d   RELOCATION_MATCH PASS   _Rb_tree_base
+004e0080   RELOCATION_MATCH PASS   ~CTCTargetingAI
+004e1261   WARN STANDIN_LEAF ??_GCTCParticleAttachmentTracker@@UAEPAXI@Z (catalog CTCParticleAttachmentTracker::`scalar_deleting_destructor'; names another function)
+004e1261   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e3401   RELOCATION_MATCH PASS   CTCDExplosiveTrail
+004e74dc   WARN STANDIN_LEAF ??_GCTCCarrying@@UAEPAXI@Z (catalog CTCCarrying::`scalar_deleting_destructor'; names another function)
+004e74dc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e141b   WARN STANDIN_LEAF ??_GCTCKraken@@UAEPAXI@Z (catalog CTCKraken::`scalar_deleting_destructor'; names another function)
+004e141b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  004b8920 RELOCATION_MATCH std::_List_base<CIntelligentPointer<CThing>>::??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+  004dbb6d RELOCATION_MATCH std::_Rb_tree_base<std::pair<unsigned __int64 const, CGroupMemberData>>::??0?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+  004e0080 RELOCATION_MATCH CTCTargetingAI::??1CTCTargetingAI@@UAE@XZ
+  004e1261 RELOCATION_MATCH CTCParticleAttachmentTracker::??_GCTCParticleAttachmentTracker@@UAEPAXI@Z
+  004e3401 RELOCATION_MATCH CTCDExplosiveTrail::??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z
+  004e74dc RELOCATION_MATCH CTCCarrying::??_GCTCCarrying@@UAEPAXI@Z
+  004e141b RELOCATION_MATCH CTCKraken::??_GCTCKraken@@UAEPAXI@Z
+addr       parity           behav  name
+004d7a76   RELOCATION_MATCH PASS   CTargetPoint
+004dd487   RELOCATION_MATCH PASS   _Rb_tree
+004e0122   WARN STANDIN_LEAF ??_GCTCThingOwner@@UAEPAXI@Z (catalog CTCThingOwner::`scalar_deleting_destructor'; names another function)
+004e0122   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e1437   RELOCATION_MATCH PASS   ~CTCKraken
+004e37a3   WARN STANDIN_LEAF ??_GCTCTargetingPlayer@@UAEPAXI@Z (catalog CTCTargetingPlayer::`scalar_deleting_destructor'; names another function)
+004e37a3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00512870   RELOCATION_MATCH PASS   _List_base
+004e183a   WARN STANDIN_LEAF ??_GCTCAISummon@@UAEPAXI@Z (catalog CTCAISummon::`scalar_deleting_destructor'; names another function)
+004e183a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  004d7a76 RELOCATION_MATCH CTargetPoint::??0CTargetPoint@NPlayerTargeting@@QAE@XZ
+  004dd487 RELOCATION_MATCH std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>>::??0?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABU?$less@_K@1@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+  004e0122 RELOCATION_MATCH CTCThingOwner::??_GCTCThingOwner@@UAEPAXI@Z
+  004e1437 RELOCATION_MATCH CTCKraken::??1CTCKraken@@UAE@XZ
+  004e37a3 RELOCATION_MATCH CTCTargetingPlayer::??_GCTCTargetingPlayer@@UAEPAXI@Z
+  00512870 RELOCATION_MATCH std::_List_base<CIntelligentPointer<CThingAICreature>>::??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+  004e183a RELOCATION_MATCH CTCAISummon::??_GCTCAISummon@@UAEPAXI@Z

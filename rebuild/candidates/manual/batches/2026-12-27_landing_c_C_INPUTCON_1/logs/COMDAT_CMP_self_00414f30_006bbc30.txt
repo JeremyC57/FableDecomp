@@ -1,0 +1,10 @@
+selection	2	2	same
+size	49	49	same
+value	0	0	same
+bytes	dddea575dda02ddd8ebdf823e16c9756d66a5a20	dddea575dda02ddd8ebdf823e16c9756d66a5a20	same
+relocs	4	4	same
+  reloc	+d	type 6	??_7CConsoleInputBase@@6B@
+  reloc	+12	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+1c	type 6	??_7CConsoleCommandBase@@6B@
+  reloc	+27	type 20	??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z
+IDENTICAL

@@ -1,0 +1,18 @@
+addr       parity           behav  name
+009a3c20   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+009a3c20   RELOCATION_MATCH PASS   CStreamingFontBank
+009a4140   RELOCATION_MATCH PASS   CFontBank
+
+WINS: 2
+  009a3c20 RELOCATION_MATCH CStreamingFontBank::??0CStreamingFontBank@@QAE@PAVCStreamingFontDataBank@@K@Z
+  009a4140 RELOCATION_MATCH CFontBank::??0CFontBank@@QAE@XZ
+addr       parity           behav  name
+00a0a920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00a0a920 RELOCATION_MATCH CSystemFont::??_GCSystemFont@@UAEPAXI@Z
+addr       parity           behav  name
+00ab7a50   RELOCATION_MATCH PASS   GetFontMaxHeight
+
+WINS: 1
+  00ab7a50 RELOCATION_MATCH CStaticFontBank::?GetFontMaxHeight@CStaticFontBank@@UBEMXZ

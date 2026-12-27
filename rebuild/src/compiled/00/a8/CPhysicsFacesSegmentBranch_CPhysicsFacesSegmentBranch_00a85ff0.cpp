@@ -8,7 +8,8 @@
 // TU (Option S unit, pass 34 r01): retail 0x00A85F90..0x00A87140 is one object: the CIPhysicsFacesSegmentBase / CPhysicsFacesSegmentBranch /
 //   CPhysicsFacesSegmentLeaf members in one contiguous run, in the order Ego_r.pdb lists them (0x00C093B0..0x00C0A1A0), with only the TU's own
 //   pick-any COMDATs between them. This file holds the out-of-line bodies of that unit that have landed rows, in retail address order; the thin rows
-//   0x00A86B10 (Leaf ctor), 0x00A86B30 (Branch ctor), 0x00A86F60 (Branch `??_G`) and 0x00A870F0 (CArray<unsigned short> copy) include it. Measured:
+//   0x00A85F90 (base `??_G`), 0x00A86B10 (Leaf ctor), 0x00A86B30 (Branch ctor), 0x00A86F60 (Branch `??_G`), 0x00A870F0 (CArray<unsigned short> copy), 0x00A87120 (Leaf `??_G`)
+//   and 0x00A87140 (Leaf destructor) include it. The static functions 0x00A86110, 0x00A868C0 and 0x00A86CD0 stand in the row of 0x00A868C0, which has a flag. Measured:
 //   with the destructor defined out of line in this TU, VC7.1 expands it into the `??_G` beside the vftable (79 bytes, retail 0x00A86F60); declared
 //   only, or as an inline body, the `??_G` is a 30-byte call to `??1` (probes in pending/2026-12-15_advisor_work/r01/README.md).
 #define FABLE_RETAIL_STLP_VECTOR_C
@@ -20,6 +21,7 @@
 #define FABLE_RETAIL_CPHYSICSFACESSEGMENTBRANCH_VIRTUAL_MODEL
 #define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
 #define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CALCULATE_PASS32
+#define FABLE_RETAIL_FACE_LEAF_MEMBERS_PASS33           // the leaf's destructor 0x00A87140, called by the deleting destructor 0x00A87120
 #include "engine/CArray.h"
 #include "engine/C3DVector.h"
 #include "engine/CPlane.h"

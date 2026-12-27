@@ -1,0 +1,63 @@
+addr       parity           behav  name
+004cdb10   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+004cdb10   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004cdb10   RELOCATION_MATCH PASS   Initialise
+00512aa0   RELOCATION_MATCH PASS   clear
+007e9250   RELOCATION_MATCH PASS   UpdateBestDist
+00999f50   RELOCATION_MATCH PASS   clear
+01224140   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+01224140   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+01224140   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayoutEmpty (engine/CVertexShaderConstantLayoutEmpty.h)
+01224140   WARN RELOC_NAME: _$E2 -> 0122a820 labelled '_global::`dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty'''
+01224140   RELOCATION_MATCH PASS   `dynamic initializer for 'GVertexShaderConstantLayoutEmpty''
+009e1850   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  004cdb10 RELOCATION_MATCH CSubtitledMessage::?Initialise@CSubtitledMessage@@SIXXZ
+  00512aa0 RELOCATION_MATCH std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::?clear@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAEXXZ
+  007e9250 RELOCATION_MATCH CTCAvoidRegionExit::?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ
+  00999f50 RELOCATION_MATCH std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ
+  01224140 RELOCATION_MATCH _global::_$E1
+  009e1850 RELOCATION_MATCH CVertexShaderConstantLayoutEmpty::??_GCVertexShaderConstantLayoutEmpty@@UAEPAXI@Z
+addr       parity           behav  name
+004ce1b0   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+004ce1b0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004ce1b0   RELOCATION_MATCH PASS   AddMasterShotCameraTagFromText
+0077f510   RELOCATION_MATCH PASS   GetDoorTypeSymbolMap
+0090aa40   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+0090aa40   RELOCATION_MATCH PASS   ~LSocketServer
+009d84a0   RELOCATION_MATCH PASS   clear
+01224320   WARN RELOC_NAME: _$E2 -> 0122aaa0 labelled 'CNavigatorExternalInterface::`dynamic atexit destructor for 'AgentLists'''
+01224320   RELOCATION_MATCH PASS   `dynamic initializer for 'AgentLists''
+0122a820   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty''
+
+WINS: 6
+  004ce1b0 RELOCATION_MATCH CSubtitledMessage::?AddMasterShotCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z
+  0077f510 RELOCATION_MATCH _global::?GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ
+  0090aa40 RELOCATION_MATCH LHNetworkLib::LSocketServer::??1LSocketServer@LHNetworkLib@@QAE@XZ
+  009d84a0 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ
+  01224320 RELOCATION_MATCH CNavigatorExternalInterface::_$E1
+  0122a820 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+004fe7f0   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CGameMap (engine/CGameMap.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004fe7f0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fe7f0   RELOCATION_MATCH PASS   GetSoundThemesUsedInCurrentRegion
+0077f650   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0077f650   WARN SHARED_HEADER_AVAILABLE CTCHeroCentreDoorMarker (engine/CTCHeroCentreDoorMarker.h)
+0077f650   RELOCATION_MATCH PASS   OnSerialise
+0090b160   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+0090b160   RELOCATION_MATCH PASS   Think
+00a47d80   RELOCATION_MATCH PASS   RemoveAgentListFromLists
+009e1690   RELOCATION_MATCH PASS   CVertexShaderConstantLayoutEmpty
+0122aaa0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'AgentLists''
+
+WINS: 6
+  004fe7f0 RELOCATION_MATCH CWorldMap::?GetSoundThemesUsedInCurrentRegion@CWorldMap@@QBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z
+  0077f650 RELOCATION_MATCH CTCHeroCentreDoorMarker::?OnSerialise@CTCHeroCentreDoorMarker@@UAEXAAVCPersistContext@@_N@Z
+  0090b160 RELOCATION_MATCH LHNetworkLib::LSocketServer::?Think@LSocketServer@LHNetworkLib@@SIX_N@Z
+  00a47d80 RELOCATION_MATCH CNavigatorExternalInterface::?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@Z
+  009e1690 RELOCATION_MATCH CVertexShaderConstantLayoutEmpty::??0CVertexShaderConstantLayoutEmpty@@QAE@XZ
+  0122aaa0 RELOCATION_MATCH CNavigatorExternalInterface::_$E2

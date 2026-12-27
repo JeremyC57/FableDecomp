@@ -1,0 +1,2 @@
+SAME	0x00414F30 new self (pickany) v 0x006BBC30 (pickany): ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z [comdat_cmp IDENTICAL]
+HEAD	009ed190 (pickany) v 0x009EBB30 (strong): ??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z

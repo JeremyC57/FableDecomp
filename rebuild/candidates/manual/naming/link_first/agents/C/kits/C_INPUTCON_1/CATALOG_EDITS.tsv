@@ -1,0 +1,4 @@
+address	field	old	new
+00a5fda0	Module	_global	std
+00a5fda0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a5ffd0	CompilerFlags	-	/O2 /Oy /W3 /Gr

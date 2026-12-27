@@ -1,0 +1,18 @@
+SELECTION_CHANGE 004b8920 NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z
+SELECTION_CHANGE 004d7a76 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CTargetPoint@NPlayerTargeting@@QAE@XZ
+SELECTION_CHANGE 004db72d NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z
+SELECTION_CHANGE 004dbb6d NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+SELECTION_CHANGE 004dd487 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABU?$less@_K@1@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z
+SELECTION_CHANGE 004e0064 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTargetingAI@@UAEPAXI@Z
+SELECTION_CHANGE 004e0122 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCThingOwner@@UAEPAXI@Z
+SELECTION_CHANGE 004e1023 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTargetingSpirit@@UAEPAXI@Z
+SELECTION_CHANGE 004e1261 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCParticleAttachmentTracker@@UAEPAXI@Z
+SELECTION_CHANGE 004e2763 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCDHeroSuit@@UAE@XZ
+SELECTION_CHANGE 004e37a3 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTargetingPlayer@@UAEPAXI@Z
+SELECTION_CHANGE 004e3ee1 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCDExplosion@@UAE@XZ
+SELECTION_CHANGE 004e4082 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 004e74dc NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCarrying@@UAEPAXI@Z
+SELECTION_CHANGE 004e74f8 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCCarrying@@UAE@XZ
+SELECTION_CHANGE 00512870 NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+SELECTION_CHANGE 0075fc40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCCameraPointScriptedSpline@@UAE@XZ
+SELECTION_CHANGE summary: 37 rows measured, 20 unchanged, 17 changed, 0 not measured

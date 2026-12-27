@@ -1,0 +1,1 @@
+HOME_CHANGE 00414f30 NODUPLICATES -> ANY, as measured (written in the class; expanded in 0x006BBC30 (0x006BBCED to 0x006BBD03, 0x006BBDA5 to 0x006BBDBB); FableWin.pdb takes it from global_console.obj, the own functions of the class stand in lib_console2.obj; Ego_r.pdb has no copy of it)

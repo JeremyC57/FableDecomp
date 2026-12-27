@@ -1,17 +1,9 @@
-// std::_Rb_tree_base<node0x14_00999f90>::_Rb_tree_base -- STLport _Rb_tree_base(const allocator&)
-// Leaf: ??0_Rb_tree_base_node0x14_00999f90@std@@
-// Renamed (fistp2, 2026-10-24) from CRetailBlock0x14::CRetailBlock0x14 @ 00/99/CRetailBlock0x14_CRetailBlock0x14_00999f90.cpp: STLport _Rb_tree_base(const allocator&): nulls the head and malloc's one 0x14-byte head node (the same node size as the _Rb_tree constructors of that family); called from the two-argument _Rb_tree(comp, alloc) constructors that the map() default constructors use; value type not recoverable, so the name carries the node size and the address
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00999F90, 27 bytes.
-extern "C" void* __cdecl malloc(unsigned int size);
-struct CRetailAllocator { };                      // empty by-value allocator argument (ret 4)
-namespace std {
-struct _Rb_tree_base_node0x14_00999f90 {
-    unsigned char* head;
-    _Rb_tree_base_node0x14_00999f90(CRetailAllocator allocator);
-};
-}
-std::_Rb_tree_base_node0x14_00999f90::_Rb_tree_base_node0x14_00999f90(CRetailAllocator allocator)
-    : head(0)
-{
-    head = (unsigned char*)malloc(0x14);
-}
+// std::set<char>: _Rb_tree_base(const allocator<char>&) -- allocates the header node
+// Leaf: ??0?$_Rb_tree_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999F90, 27 bytes.
+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
+// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+
+template class std::_Rb_tree_base<char, std::allocator<char> >;

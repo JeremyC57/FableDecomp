@@ -10,7 +10,14 @@
 // the FILETIMEs and ReadOnly takes the attribute bit (`and dl,1`); on failure each is assigned a default-constructed
 // temporary (implicit `operator=` = `rep movsd` of 7 dwords) and ReadOnly cleared; the result is copied out as one
 // 0x16-dword block (implicit copy constructor, no NRVO).
-struct _FILETIME { unsigned long dwLowDateTime, dwHighDateTime; };
+#define FABLE_RETAIL_CDATEANDTIME_CTOR
+#define FABLE_RETAIL_CDATEANDTIME_INITIALISE_FILETIME
+#define FABLE_RETAIL_WIN32_FILETIME
+#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "engine/Win32Types.h"
+#include "engine/CFileInformation.h"
+#include "engine/CDiskFileWin32.h"
 struct BY_HANDLE_FILE_INFORMATION {
     unsigned long dwFileAttributes;                // +0x00
     _FILETIME ftCreationTime;                      // +0x04
@@ -24,29 +31,6 @@ struct BY_HANDLE_FILE_INFORMATION {
     unsigned long nFileIndexLow;
 };
 extern "C" __declspec(dllimport) int __stdcall GetFileInformationByHandle(void* file, BY_HANDLE_FILE_INFORMATION* info);
-
-class CDateAndTime { public:
-    long Year;
-    unsigned long Month, Day, Hour, Minute, Second, Millisecond;
-    CDateAndTime();                                // 0x009E9AB0
-    void Initialise(const _FILETIME& time);        // 0x009E9CB0
-};
-class CFileInformation { public:
-    CDateAndTime CreationTime;                     // +0x00
-    CDateAndTime LastAccessTime;                   // +0x1c
-    CDateAndTime LastWriteTime;                    // +0x38
-    bool ReadOnly;                                 // +0x54
-};
-
-class CDiskFileWin32 { public:                            // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    void*       Pathname;                          // +0x18 CWideString
-    virtual CFileInformation GetFileInformation();
-};
 
 CFileInformation CDiskFileWin32::GetFileInformation()
 {

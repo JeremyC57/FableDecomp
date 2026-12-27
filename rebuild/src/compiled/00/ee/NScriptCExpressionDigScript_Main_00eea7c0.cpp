@@ -16,12 +16,11 @@
 //   Was `?Main@CExpression_DigScript@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes. Also: global 0x01375748 respelled NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations.
 // Re-port (agent DEF65, run mainsb; PRIORITY beh71): the row-local class on a local CScriptBase / CQuestScriptBase replaced by the shared
 //   engine/CExpression_DigScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb); the local CCharString,
-//   CRGBColour, CIsThingConscious, CScriptGameResourceObject* models replaced by the shared headers (the scripted-thing destructor 0x007E74D0 and
-//   the movie constructor 0x006E7B60 / destructor 0x006E7B80 out of line: the three _OUTOFLINE_ opt-ins). Same bytes.
+//   CRGBColour, CIsThingConscious, CScriptGameResourceObject* models replaced by the shared headers (the scripted-thing destructor 0x007E74D0 is called here;
+//   the movie constructor 0x006E7B60 / destructor 0x006E7B80 are declared out of line: the two _OUTOFLINE_ opt-ins). Same bytes.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE

@@ -1,41 +1,9 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: ?clear_00999f50@@YIXPAVCTCCarryable@@@Z
-// Name: clear_00999f50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::set<char>: clear() -- frees all nodes and resets the header
+// Leaf: ?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999F50, 51 bytes.
+// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
+// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00999e50(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall clear_00999f50(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_00999e50(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::clear();

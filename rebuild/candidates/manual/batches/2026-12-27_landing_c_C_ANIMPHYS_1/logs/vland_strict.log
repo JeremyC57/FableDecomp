@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00a55400   WARN RELOC_NAME: ??_EC3DAnimation2@@UAEPAXI@Z -> 00a555c0 labelled 'C3DAnimation2::`scalar deleting destructor''
+00a55400   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{44}'
+00a868c0   RELOCATION_MATCH PASS   Calculate
+00a86f60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ac5190   RELOCATION_MATCH PASS   CMapFilenames
+00a85f90   WARN STANDIN_LEAF ??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z (catalog CIPhysicsFacesSegmentBase::ScalarDeletingDestructor; names another function)
+00a85f90   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a87140   RELOCATION_MATCH PASS   ~CPhysicsFacesSegmentLeaf
+
+WINS: 6
+  00a55400 RELOCATION_MATCH C3DAnimation2::??_EC3DAnimation2@@WCM@AEPAXI@Z
+  00a868c0 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+  00a86f60 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??_GCPhysicsFacesSegmentBranch@@MAEPAXI@Z
+  00ac5190 RELOCATION_MATCH C3DMeshFileEngineMaterialChunk::CMapFilenames::??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ
+  00a85f90 RELOCATION_MATCH CIPhysicsFacesSegmentBase::??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z
+  00a87140 RELOCATION_MATCH CPhysicsFacesSegmentLeaf::??1CPhysicsFacesSegmentLeaf@@MAE@XZ
+addr       parity           behav  name
+00a85ff0   RELOCATION_MATCH PASS   ~CPhysicsFacesSegmentBranch
+00a86b10   RELOCATION_MATCH PASS   CPhysicsFacesSegmentLeaf
+00a870f0   RELOCATION_MATCH PASS   CArray
+00ac53f0   RELOCATION_MATCH PASS   C3DMeshFileEngineMaterialChunk
+00a86cd0   RELOCATION_MATCH PASS   Create
+00ac5260   MATCH            PASS   CalculateMapFlags
+
+WINS: 6
+  00a85ff0 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??1CPhysicsFacesSegmentBranch@@MAE@XZ
+  00a86b10 RELOCATION_MATCH CPhysicsFacesSegmentLeaf::??0CPhysicsFacesSegmentLeaf@@QAE@ABV?$CArray@G@@@Z
+  00a870f0 RELOCATION_MATCH CArray<unsigned short>::??0?$CArray@G@@QAE@ABV0@@Z
+  00ac53f0 RELOCATION_MATCH C3DMeshFileEngineMaterialChunk::??0C3DMeshFileEngineMaterialChunk@@QAE@ABVC3DMeshFileMaterialChunk@@@Z
+  00a86cd0 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z
+  00ac5260 MATCH C3DMeshFileEngineMaterialChunk::?CalculateMapFlags@C3DMeshFileEngineMaterialChunk@@AAEXXZ
+addr       parity           behav  name
+00a86110   RELOCATION_MATCH PASS   CalculateDividingPlane
+00a86b30   RELOCATION_MATCH PASS   CPhysicsFacesSegmentBranch
+00aa4990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ac61f0   WARN STANDIN_LEAF ??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z (catalog C3DMeshFileEngineMaterialChunk::CMapFilenames::`scalar_deleting_destructor'; names another function)
+00ac61f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a87120   WARN STANDIN_LEAF ??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z (catalog CPhysicsFacesSegmentLeaf::`scalar_deleting_destructor'; names another function)
+00a87120   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  00a86110 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z
+  00a86b30 RELOCATION_MATCH CPhysicsFacesSegmentBranch::??0CPhysicsFacesSegmentBranch@@QAE@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABVCPlane@@ABV?$CArray@G@@3J@Z
+  00aa4990 RELOCATION_MATCH C3DAnimFileXAllocationSizeChunk::??_GC3DAnimFileXAllocationSizeChunk@@UAEPAXI@Z
+  00ac61f0 RELOCATION_MATCH C3DMeshFileEngineMaterialChunk::CMapFilenames::??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+  00a87120 RELOCATION_MATCH CPhysicsFacesSegmentLeaf::??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z

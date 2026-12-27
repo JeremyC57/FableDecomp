@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00cb7e50	split_fixable	->	agree_pdb	1	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z
+MOVE	00d16920	split_fixable	->	agree_pdb	1	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	00d16d00	split_fixable	->	agree_pdb	1	?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	00f344c0	split_fixable	->	agree_pdb	1	??0CFeatDef@@QAE@XZ
+MOVE	012ca5e0	split_fixable	->	agree_pdb	1	
+MOVE	012e15d0	split_fixable	->	agree_pdb	1	
+MOVE	012e37bc	agree_unverified	->	agree_pdb	1	
+MOVE	012f7ebc	split_fixable	->	agree_pdb	1	
+MOVE	012fb778	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

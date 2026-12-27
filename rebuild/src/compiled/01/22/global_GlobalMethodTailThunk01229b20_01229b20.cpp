@@ -1,10 +1,6 @@
-#include "engine/CSymbolMap.h"
-struct AutoTinyThunkTarget
-// Leaf: ?GlobalMethodTailThunk_01229b20@@YIXXZ
-{
-};
-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013badb4;
-void __fastcall GlobalMethodTailThunk_01229b20()
-{
-    ((CSymbolMap*)&g_AutoTinyThunkObject_013badb4)->CSymbolMap::~CSymbolMap();
-}
+// `dynamic atexit destructor for 'DoorTypeSymbolMap'' (0x013BADB4) -- destroys the static at exit
+// Leaf: _$E2
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229B20, 10 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb have `dynamic atexit destructor for 'DoorTypeSymbolMap'' (tc_hero_centre_door_marker.obj); second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h.
+// Shape: the variable is defined in the row of its initializer 0x0121EF30; the compiler writes both functions from that definition.
+#include "../src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp"

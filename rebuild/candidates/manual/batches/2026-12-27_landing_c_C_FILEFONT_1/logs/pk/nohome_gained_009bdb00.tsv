@@ -1,0 +1,14 @@
+??0?$_List_base@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE@ABV?$allocator@UCSubTitle@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@UCSubTitle@@@std@@U12@V?$allocator@U?$_List_node@UCSubTitle@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@UCSubTitle@@@std@@@1@PAU?$_List_node@UCSubTitle@@@1@@Z
+??0?$allocator@U?$_List_node@UCSubTitle@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@UCSubTitle@@@std@@@std@@QAE@XZ
+??0?$allocator@UCSubTitle@@@std@@QAE@XZ
+??0?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE@ABV?$allocator@UCSubTitle@@@1@@Z
+??1?$_List_base@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@UCSubTitle@@@std@@U12@V?$allocator@U?$_List_node@UCSubTitle@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@UCSubTitle@@@std@@@std@@QAE@XZ
+??1?$allocator@UCSubTitle@@@std@@QAE@XZ
+??1?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE@XZ
+??1CThreadedFileCallback@@UAE@XZ
+?allocate@?$allocator@U?$_List_node@UCSubTitle@@@std@@@std@@QAEPAU?$_List_node@UCSubTitle@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@UCSubTitle@@@std@@@std@@QAEXPAU?$_List_node@UCSubTitle@@@2@I@Z

@@ -1,0 +1,1 @@
+HEAD	00e621f0 (pickany) v 0x00E5FC70 (strong): ?GetGoldCost@CBodyGuard@CV_BodyGuardScript@NScript@@AAEJXZ

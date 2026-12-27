@@ -24,6 +24,240 @@ index 5031745..649e74a 100644
 +// Class (account C, 2026-12-27): the object of the constructor 0x00AF0380 writes this function together with the class table, so this row
 +//   includes that file and has no code of its own.
 +#include "../src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp"
+diff --git a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp
+index cfa1b26..6ad0701 100644
+--- a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp
+@@ -1,74 +1,39 @@
+-// CParticleEmitterDatabase::GetEmitterTemplate(long, long) -- with an emitter bank: ask the bank's emitter info for the template at `index` (null for handle 0); without one: look the handle up in the emitter map
++// CParticleEmitterDatabase::GetEmitterTemplate(long, bool) -- with an emitter bank: ask the bank's emitter info for the template at `index` (null for handle 0); without one: look the handle up in the emitter map
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE89E0, length 145 bytes (padded to 160).
+ // Leaf: ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+-// Callees: the data bank's emitter-info getter @ 0x00AF1280 (manifest label "CTCInventoryBase::GetCategoryWithIndex" is
+-// propagated), CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer&, long) @ 0x00AF1480, the counted pointer's out-of-line
+-// destructor @ 0x00AE94A0, CVectorMap<long, CCountedPointer<CParticleEmitter>>::LowerBound(const long*) @ 0x00AE9520.
++// Callees: CParticleDataBank::GetParticleEmitterInfo @ 0x00AF1280, CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer&, bool) @ 0x00AF1480, the counted pointer's out-of-line
++// destructor @ 0x00AE94A0, CVectorMap<long, CCountedPointer<CParticleEmitter>>::LowerBound(const long&) @ 0x00AE9520.
+ // Layout (as the landed ctor 0x00AE8BF0): Emitters +0x28 (16-byte CVectorMap, 12-byte records), EmitterBank +0x38.
+ // Shape: the info pointer is a NAMED local taken before the counted-pointer local is constructed (so the call precedes the
+ // zero stores and the index push; esi carries the zero across it); the template pointer is read before the local's
+ // destructor; the map path is the inline Find ternary over LowerBound(&handle) (the handle compared from its own argument
+ // slot, `end` re-read for the caller's test) returning the entry's object pointer.
++// Account C (2026-12-27): the local models of the database, the map, the emitter info and the bank are gone; all come from shared headers. The call of 0x00AF1280 is
++//   ?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z (Ego_r.pdb, FableWin.pdb, Ego_d.pdb); it was GetEmitterInfo here.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CPARTICLEEMITTERINFO_GETEMITTERTEMPLATE
+ #include "engine/CCountedPointer.h"
+-struct CParticleEmitterInfo;
+-namespace NParticleEngine { class CParticleEmitter; }
+-typedef NParticleEngine::CParticleEmitter CEmitter;
+-typedef CCountedPointer<CEmitter> CEmitterPointer;                       // destructor 0x00AE94A0
+-namespace NParticleEngine {
+-class CParticleEmitterInfo { public:
+-    bool GetEmitterTemplate(CEmitterPointer& out, bool index);   // 0x00AF1480
+-};
+-class CParticleDataBank { public:
+-    struct ::CParticleEmitterInfo* GetEmitterInfo(long handle);           // 0x00AF1280 (return type as its other caller 0x00AE8A80 binds it)
+-};
+-}
+-struct CBankPointer {                                // CCountedPointer<CParticleDataBank>
+-    NParticleEngine::CParticleDataBank* Object;
+-    void* Block;
+-    NParticleEngine::CParticleDataBank* operator->() const { return Object; }
+-};
+-struct SEmitterEntry {                               // pair<long, CCountedPointer<CParticleEmitter>>
+-    long            first;
+-    CEmitterPointer second;
+-};
+-struct CEmitterVectorMap {                           // CVectorMap<long, CCountedPointer<CParticleEmitter>>
+-    SEmitterEntry* m_first;
+-    SEmitterEntry* m_last;
+-    SEmitterEntry* m_end;
+-    unsigned char  Compare;
+-    bool           Dirty;
+-    SEmitterEntry* LowerBound(const long* key);      // 0x00AE9520
+-    SEmitterEntry* end() { return m_last; }
+-    SEmitterEntry* Find(const long* key)
+-    {
+-        SEmitterEntry* it = LowerBound(key);
+-        return (it == m_last || *key < it->first) ? m_last : it;
+-    }
+-};
+-class CSymbolMap { public: unsigned char m_data[0x24]; };
+-namespace NParticleEngine {
+-class CParticleEmitterDatabase { public:
+-    CSymbolMap        SymbolMap;                     // +0x00
+-    bool              UsingSymbolMap;                // +0x24
+-    CEmitterVectorMap Emitters;                      // +0x28
+-    CBankPointer      EmitterBank;                   // +0x38
+-    CEmitter* GetEmitterTemplate(long handle, bool index);
+-};
+-}
+-CEmitter* NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate(long handle, bool index)
++#include "engine/NParticleEngine_CParticleDataBank.h"
++#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE
++#include "engine/CParticleEmitterDatabase.h"
++NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate(long handle, bool index)
+ {
+-    if (EmitterBank.Object) {
++    if (EmitterBank.Data) {
+         if (handle) {
+-            NParticleEngine::CParticleEmitterInfo* info = (NParticleEngine::CParticleEmitterInfo*)EmitterBank->GetEmitterInfo(handle);
+-            CEmitterPointer emitter;
++            CParticleEmitterInfo* info = EmitterBank.Data->GetParticleEmitterInfo(handle);
++            CCountedPointer<CParticleEmitter> emitter;
+             if (info->GetEmitterTemplate(emitter, index))
+                 return emitter.Data;
+         }
+         return 0;
+     }
+-    SEmitterEntry* it = Emitters.Find(&handle);
++    CVectorMap<long, CCountedPointer<CParticleEmitter> >::iterator it = Emitters.Find(handle);
+     if (it == Emitters.end())
+         return 0;
+     return it->second.Data;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
+index e10b006..1ddc3a6 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GetEmitterTemplate00ae8a80_00ae8a80.cpp
+@@ -1,99 +1,34 @@
+-// NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate_00ae8a80(long, long) -- with a particle data bank, fetch the handle's emitter info and return its template (loaded on demand, forced when asked) or null; without one, look the handle up in the emitter map and return its emitter or null
+-// Leaf: GetEmitterTemplate_00ae8a80
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE8A80, length 208 bytes. Named apart: the manifest's
+-// "GetEmitterTemplate(long, bool)" is also the label of 0x00AE89E0 (the landed callers' target, which additionally
+-// rejects a null handle and destroys its local out of line); this twin has no direct callers or pointer refs.
+-// Callees: CParticleDataBank::GetEmitterInfo @ 0x00AF1280 (manifest label "CTCInventoryBase::GetCategoryWithIndex" is
+-//          a byte-twin), CParticleEmitterInfo::GetEmitterTemplate @ 0x00AF1480, CVectorMap<long,
+-//          CCountedPointer<CParticleEmitter>>::LowerBound @ 0x00AE9580, operator delete @ 0x00BFE9BC (count block),
+-//          the count block's destroy member-function pointer.
+-// Layout (PDB less the 16-byte CSymbolMap shrink): the emitter map (a sorted 12-byte vector of
+-// pair<long, CCountedPointer<CParticleEmitter>>, then its comparator) at +0x28, the bank counted pointer at +0x38.
+-// Shape: the template comes back in a counted-pointer local whose inline destructor (the count block's
+-// release) runs on both returns; find() is lower_bound plus the "key < found" test, compared against end().
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-
+-struct CCountedItem { };
+-struct SCountBlock {                               // the shared count block
+-    long m_count;                                  // +0x00
+-    void (CCountedItem::*m_pfnDestroy)();          // +0x04 (called with the item as `this`)
+-    CCountedItem* m_pItem;                         // +0x08
+-};
+-
+-namespace NParticleEngine { class CParticleEmitter; }
+-typedef NParticleEngine::CParticleEmitter CEmitter;
+-
+-struct CEmitterPointer {                           // CCountedPointer<CParticleEmitter> (names as the landed twin 0x00AE89E0)
+-    CEmitter*    Object;
+-    SCountBlock* Block;
+-    CEmitterPointer() : Object(0), Block(0) { }
+-    ~CEmitterPointer()                             // inline here (the twin calls it out of line @ 0x00AE94A0)
+-    {
+-        if (Block) {
+-            if (--Block->m_count == 0) {
+-                (Block->m_pItem->*Block->m_pfnDestroy)();
+-                operator delete(Block);
+-            }
+-        }
+-    }
+-};
+-
+-struct CParticleEmitterInfo {
+-    bool GetEmitterTemplate(CEmitterPointer& out, long forceLoad);   // 0x00AF1480 (bool in the PDB; the twin's spelling)
+-};
+-
+-namespace NParticleEngine {
+-class CParticleDataBank { public:
+-    CParticleEmitterInfo* GetEmitterInfo(long handle);           // 0x00AF1280
+-};
+-}
+-
+-struct CBankPointer {                              // CCountedPointer<CParticleDataBank>
+-    NParticleEngine::CParticleDataBank* Object;
+-    SCountBlock*                        Block;
+-    NParticleEngine::CParticleDataBank* operator->() const { return Object; }
+-};
+-
+-struct SEmitterEntry {                             // pair<long, CCountedPointer<CParticleEmitter>>
+-    long            first;
+-    CEmitterPointer second;
+-};
+-
+-struct CEmitterMap {                               // CVectorMap<long, CCountedPointer<CParticleEmitter>, ...>
+-    SEmitterEntry* m_first;                        // +0x00
+-    SEmitterEntry* m_last;                         // +0x04
+-    SEmitterEntry* m_end;                          // +0x08
+-    unsigned long  m_comp;                         // +0x0c
+-    SEmitterEntry* LowerBound(const long& key);    // 0x00AE9580 (the twin's map uses the sibling 0x00AE9520)
+-    SEmitterEntry* end() { return m_last; }
+-    SEmitterEntry* find(const long& key)
+-    {
+-        SEmitterEntry* it = LowerBound(key);
+-        SEmitterEntry* last = end();
+-        if (it == last || key < it->first)
+-            it = last;
+-        return it;
+-    }
+-};
+-
+-struct CParticleEmitterDatabase {
+-    unsigned char SymbolMap[0x28];                 // +0x00 CSymbolMap + UsingSymbolMap
+-    CEmitterMap   Emitters;                        // +0x28
+-    CBankPointer  EmitterBank;                     // +0x38
+-    CEmitter* GetEmitterTemplate_00ae8a80(long handle, long forceLoad);
+-};
+-
+-CEmitter* CParticleEmitterDatabase::GetEmitterTemplate_00ae8a80(long handle, long forceLoad)
++// NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate(long handle, bool start) const -- with a particle data bank, fetch the handle's emitter info and return its template (loaded on
++//   demand, the local counted pointer gives its reference back); without one, look the handle up in the emitter map. Null when there is none.
++// Leaf: ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QBEPBVCParticleEmitter@2@J_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE8A80, length 208 bytes. No direct callers or pointer refs. Name and signature: Ego_r.pdb, FableWin.pdb, Ego_d.pdb. The const overload: it calls the
++//   const CVectorMap::LowerBound 0x00AE9580 (at 0x00AE8B23) where the other overload, 0x00AE89E0, calls the one that is not const, 0x00AE9520 (at 0x00AE8A4B).
++// Callees: CParticleDataBank::GetParticleEmitterInfo 0x00AF1280, CParticleEmitterInfo::GetEmitterTemplate 0x00AF1480, CVectorMap<long, CCountedPointer<CParticleEmitter> >::LowerBound const 0x00AE9580,
++//   operator delete 0x00BFE9BC (the count block), the count block's delete function.
++// Shape: the template comes back in a counted-pointer local whose inline destructor runs on both returns (0x00AE89E0 rejects handle 0 and calls the destructor out of line).
++// Account C (2026-12-27): the row had a made-up name with its address and local models of the database, the map, the counted pointer, the emitter info and the bank; all come from shared headers now.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CPARTICLEEMITTERINFO_GETEMITTERTEMPLATE
++#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE_CONST
++#include "engine/CCountedPointer.h"
++#include "engine/NParticleEngine_CParticleDataBank.h"
++#include "engine/CParticleEmitterDatabase.h"
++
++const NParticleEngine::CParticleEmitter* NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate(long handle, bool start) const
+ {
+-    if (EmitterBank.Object) {
+-        CParticleEmitterInfo* info = EmitterBank->GetEmitterInfo(handle);
+-        CEmitterPointer emitter;
+-        if (info->GetEmitterTemplate(emitter, forceLoad))
+-            return emitter.Object;
++    if (EmitterBank.Data) {
++        CParticleEmitterInfo* info = EmitterBank.Data->GetParticleEmitterInfo(handle);
++        CCountedPointer<CParticleEmitter> emitter;
++        if (info->GetEmitterTemplate(emitter, start))
++            return emitter.Data;
+         return 0;
+     }
+-    SEmitterEntry* it = Emitters.find(handle);
++    CVectorMap<long, CCountedPointer<CParticleEmitter> >::const_iterator it = Emitters.Find(handle);
+     if (it == Emitters.end())
+         return 0;
+-    return it->second.Object;
+-}
+\ No newline at end of file
++    return it->second.Data;
++}
 diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp
 index 93271ca..92fa8fa 100644
 --- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp
@@ -866,6 +1100,74 @@ index 8bceaf2..551620e 100644
 +// Class (account C, 2026-12-27): the object of the function 0x00AF1480 writes this function, so this row
 +//   includes that file and has no code of its own.
 +#include "../src/compiled/00/af/NParticleEngineCParticleEmitterInfo_GetEmitterTemplate_00af1480.cpp"
+diff --git a/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp b/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp
+index 01ba5b2..21020a2 100644
+--- a/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp
++++ b/rebuild/src/compiled/00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp
+@@ -1,56 +1,6 @@
+-// _global::CopyBackward_ParticleEmitterInfo_00af1b30(NParticleEngine::CParticleEmitterInfo*, NParticleEngine::CParticleEmitterInfo*, NParticleEngine::CParticleEmitterInfo*, const random_access_iterator_tag&, int*) -- SGI __copy_backward over the particle bank's 12-byte emitter infos
+-// Leaf: CopyBackward_ParticleEmitterInfo_00af1b30
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF1B30, length 111 bytes (+ int3 padding).
+-// SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in
+-// ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); count = (last - first)
+-// / 12 (`imul 2AAAAAABh ; sar 1`), both pointers step back one element, the moved-back result is returned.
+-// Element (Ego_r.pdb): NParticleEngine::CParticleEmitterInfo, 12 bytes = CIVCountedPointer<CEmitterData> Data +0,
+-// CParticleDataBank* Bank +4, unsigned long Index +8 (CParticleDataBank::ParticleEmitters is a CArray of them; the TU
+-// is the particle data bank's, 0x00AF1670 CParticleDataBank). The manifest's `CDataBankTextEntry` label is propagated.
+-// The implicit operator= runs the inlined intrusive CIVCountedPointer::operator= (same-object skip, release through
+-// virtual slot 1 at refcount 0 and clear, adopt + add a reference), then copies Bank and Index.
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);         // slot 0
+-    virtual void Delete();                   // slot 1 (+0x04)
+-    unsigned long IVRefCount;                // +0x04
+-    void Release()
+-    {
+-        if (--IVRefCount == 0)
+-            Delete();
+-    }
+-};
+-
+-struct CIVCountedPointer {                   // CIVCountedPointer<T>, 4 bytes
+-    CIVCountedPointeeBase* Object;           // +0x00
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        CIVCountedPointeeBase* old = Object;
+-        if (old != other.Object) {
+-            if (old) {
+-                old->Release();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->IVRefCount;
+-        }
+-        return *this;
+-    }
+-};
+-
+-struct CParticleDataBank;
+-
+-struct CParticleEmitterInfo {                // NParticleEngine::CParticleEmitterInfo, 12 bytes
+-    CIVCountedPointer  Data;                 // +0x00 CIVCountedPointer<CParticleEmitterInfo::CEmitterData>
+-    CParticleDataBank* Bank;                 // +0x04
+-    unsigned long      Index;                // +0x08
+-};
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-CParticleEmitterInfo* __fastcall CopyBackward_ParticleEmitterInfo_00af1b30(CParticleEmitterInfo* first, CParticleEmitterInfo* last, CParticleEmitterInfo* result, const random_access_iterator_tag& tag, int* distance)
+-{
+-    for (int n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// std::__copy_backward for NParticleEngine::CParticleEmitterInfo -- copy the records [first, last) to the range that ends at result, from the last one down (each Data is a counted pointer)
++// Leaf: ??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF1B30, 111 bytes. Called at 0x00AF1C5C and, in the fill insert 0x00AF2010, at 0x00AF20B5.
++// Class (account C, 2026-12-27): the object of the function 0x00AF16E0 writes this function, so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp"
 diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
 index 9e9e63e..f527166 100644
 --- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
@@ -959,6 +1261,207 @@ index e79dc35..1d7ec71 100644
 +// Class (account C, 2026-12-27): the object of the function 0x00AF15B0 writes this function, so this row
 +//   includes that file and has no code of its own.
 +#include "../src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp"
+diff --git a/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af2010.cpp b/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af2010.cpp
+index 554802e..662d411 100644
+--- a/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af2010.cpp
++++ b/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af2010.cpp
+@@ -1,187 +1,9 @@
+-// std::vector::_M_fill_insert(NParticleEngine::CParticleEmitterInfo* position, unsigned int n, const NParticleEngine::CParticleEmitterInfo& x) -- (vector<NParticleEngine::CParticleEmitterInfo>) STLport insert of n copies of a 12-byte particle emitter info: slide the tail inside the spare capacity and fill the hole from a copy of x, or grow through _M_insert_overflow
++// std::vector<NParticleEngine::CParticleEmitterInfo>::_M_fill_insert(position, n, x) -- STLport 4.6 vector.c: insert n copies of x before position
+ // Leaf: ?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2010, 318 bytes, thiscall `ret 0Ch`, no EH frame (STLport built without exceptions).
+-// Identity: the landed vector<NParticleEngine::CParticleEmitterInfo>::resize(n, x) 0x00AF2170 (CParticleDataBank::
+-//   ParticleEmitters, Ego_r.pdb CArray<NParticleEngine::CParticleEmitterInfo>; FableWin.pdb names that vector's resize) calls
+-//   this row through the inline `insert(end(), n, x)` and binds this exact `_M_fill_insert` spelling; the landed
+-//   _M_insert_overflow 0x00AF1E90, __uninitialized_copy 0x00AF1C10 and __uninitialized_fill_n 0x00AF1AA0 (both bound over
+-//   CParticleEmitterInfo) are this row's callees. The 0x2AAAAAAB / sar 1 reciprocal is the 12-byte element
+-//   (Data CIVCountedPointer<CEmitterData> +0, Bank +4, Index +8). STLport 4.6 vector.c verbatim.
+-// Callees (free helpers __fastcall): __uninitialized_copy 0x00AF1C10 (twice), __copy_backward<..., int> 0x00AF1B30 (five
+-//   arguments: behind the inline __copy_backward_ptrs), __uninitialized_fill_n 0x00AF1AA0 (behind the inline
+-//   uninitialized_fill_n), fill 0x00AF1C70 (both fills tail-merged), _M_insert_overflow 0x00AF1E90; the pointee's virtual
+-//   Delete (CIVCountedPointeeBase slot 1) from x_copy's inline ~CIVCountedPointer.
+-// Shape: x_copy (12 bytes) is the whole frame; retail homes the `__false_type()` / iterator tags on the dead x slot (finish - n
+-//   and n - elems_after are stored there and re-read), so the out-of-line helpers get same-TU noinline bodies that never touch
+-//   the tag (the live-slot rule of 0x00BCDCA0). x_copy is built by the implicit element copy with the intrusive pointer's
+-//   user copy ctor (`inc [obj+4]`) and released at the shared exit (`dec [obj+4] ; jne ; call [vt+4]`).
+-//   fill (which gets &x_copy) needs its same-TU noinline body too: declared only, VC7.1 treats x_copy as clobbered and
+-//   splits the release into `mov/dec/mov` (330v318). The fill and copy helpers' bodies here are not graded (landed rows).
+-// Shared header: engine/CIVCountedPointeeBase.h retail opt-in (slot 1 Delete, AddRef / Release accessors, IVRefCount +4).
+-#include "rebuild_abi.h"
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CIVCountedPointeeBase.h"
+-
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-template <class T> class CIVCountedPointer {               // Ego_r.pdb, 4 bytes
+-public:
+-    CIVCountedPointeeBase* Object;                         // +0x0
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            if (Object->Release() == 0)
+-                Object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            if (Object) {
+-                if (Object->Release() == 0)
+-                    Object->Delete();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-};
+-
+-namespace NParticleEngine {
+-class CParticleDataBank;
+-class CParticleEmitterInfo {                               // Ego_r.pdb, 12 bytes
+-public:
+-    class CEmitterData;
+-    CIVCountedPointer<CEmitterData> Data;                  // +0x0
+-    CParticleDataBank*              Bank;                  // +0x4
+-    unsigned long                   Index;                 // +0x8
+-};
+-}
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator&) { }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+-                                                                  _ForwardIter __result, const __false_type&)
+-{                                                                                              // 0x00AF1C10
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+-                                                                    const __false_type&)
+-{                                                                                              // 0x00AF1AA0
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                                   _BidirectionalIter __result,
+-                                                                   const random_access_iterator_tag&, _Distance*)
+-{                                                                                              // 0x00AF1B30
+-    for (_Distance __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-template <class _BidirectionalIter1, class _BidirectionalIter2>
+-inline _BidirectionalIter2 __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+-                                                _BidirectionalIter2 __result, const __false_type&)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{                                                                                              // 0x00AF1C70
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef unsigned int size_type;
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef _Alloc allocator_type;
+-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);                       // 0x00AF1E90
+-public:
+-    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);
+-};
+-
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_fill_insert(iterator __position, size_type __n, const _Tp& __x)
+-{
+-    if (__n != 0) {
+-        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+-            _Tp __x_copy = __x;
+-            const size_type __elems_after = this->_M_finish - __position;
+-            pointer __old_finish = this->_M_finish;
+-            if (__elems_after > __n) {
+-                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __n;
+-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+-                fill(__position, __position + __n, __x_copy);
+-            }
+-            else {
+-                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
+-                this->_M_finish += __n - __elems_after;
+-                __uninitialized_copy(__position, __old_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __elems_after;
+-                fill(__position, __old_finish, __x_copy);
+-            }
+-        }
+-        else
+-            _M_insert_overflow(__position, __x, __false_type(), __n);
+-    }
+-}
+-}
+-
+-template void std::vector<NParticleEngine::CParticleEmitterInfo>::_M_fill_insert(NParticleEngine::CParticleEmitterInfo*,
+-                                                                                 unsigned int,
+-                                                                                 const NParticleEngine::CParticleEmitterInfo&);
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2010, 318 bytes, thiscall `ret 0Ch`, no EH frame.
++// Identity: the vector is CParticleDataBank::ParticleEmitters; resize(n, x) 0x00AF2170 calls this row through the inline insert(end(), n, x). 12-byte element.
++// Callees: __uninitialized_copy 0x00AF1C10 (twice), __copy_backward 0x00AF1B30, __uninitialized_fill_n 0x00AF1AA0, fill 0x00AF1C70, _M_insert_overflow 0x00AF1E90;
++//   the pointee's virtual Delete (slot 1) from the inline ~CIVCountedPointer of the element copy.
++// Class (account C, 2026-12-27): the object of the function 0x00AF16E0 writes this function from the shared STLport vector (stlport/fable_containers.h), so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp"
 diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp
 index f40bb06..c6649e5 100644
 --- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp
@@ -1881,6 +2384,22 @@ index 1808dbd..0bb6ba2 100644
  #ifdef FABLE_RETAIL_CPARTICLE_UPDATE_ADD
   // Original both-PDB members and donor02F42CD0..02F42E86.
   void SetClosestAttractorDistance(float distance){ClosestAttractorDistance=distance;}
+diff --git a/rebuild/include/engine/CParticleEmitterDatabase.h b/rebuild/include/engine/CParticleEmitterDatabase.h
+index 171e9dd..7005d4a 100644
+--- a/rebuild/include/engine/CParticleEmitterDatabase.h
++++ b/rebuild/include/engine/CParticleEmitterDatabase.h
+@@ -15,6 +15,11 @@ public:long GetEmitterTemplateHandleFromName(const CCharString&)const;
+  // QAEPAVCParticleEmitter@2@J_N@Z (retail 0x00AE89E0; the const overload QBEPBV..@J_N@Z also exists). Declaration only.
+  CParticleEmitter* GetEmitterTemplate(long handle,bool start);   // 0x00AE89E0
+ #endif
++#ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE_CONST
++ // Opt-in (account C, 2026-12-27, row 0x00AE8A80): the const overload, Ego_r.pdb / FableWin.pdb ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@
++ // QBEPBVCParticleEmitter@2@J_N@Z; in FableWin.pdb it follows the other overload and precedes CreateEmitterTemplate, as in Fable.exe. Declaration only.
++ const CParticleEmitter* GetEmitterTemplate(long handle,bool start) const;   // 0x00AE8A80
++#endif
+ #ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_DTOR_DECL
+  // NFB7 opt-in (row 0x00AECB80): Ego_r.pdb 0x00AB08C0 / FableWin.pdb 0x02EF8EB0 ??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ, out of line
+  // in retail (callers: ??_G 0x00AECC10 and CCountedPointer<CParticleEmitterDatabase>::DeleteData 0x00AECCA0). Declaration only.
 diff --git a/rebuild/include/engine/CRightHandedSet.h b/rebuild/include/engine/CRightHandedSet.h
 index 353d81c..04677bd 100644
 --- a/rebuild/include/engine/CRightHandedSet.h

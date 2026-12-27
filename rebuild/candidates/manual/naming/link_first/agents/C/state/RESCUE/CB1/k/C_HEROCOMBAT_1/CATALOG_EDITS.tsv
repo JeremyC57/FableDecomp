@@ -1,8 +1,8 @@
 address	field	old	new
-00450ebb	Module	_global	std
-00450f08	Module	_global	std
-00451739	Module	_global	std
-0045177a	Module	_global	std
+00450ebb	Module	_global	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, long>>
+00450f08	Module	_global	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, float>>
+00451739	Module	_global	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long>>, std::less<EHeroTrainableStatType>>
+0045177a	Module	_global	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float>>, std::less<EHeroTrainableStatType>>
 0045324f	Module	std::map<T_0045324f>	std::map<EHeroTrainableStatType, long>
 0045326d	Module	std::map<T_0045326d>	std::map<EHeroTrainableStatType, float>
 0045368c	Module	_unattributed	CHeroAbilityStatWeight

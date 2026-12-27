@@ -1,0 +1,6 @@
+??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z	00414f30
+??_7CConsoleCommandBase_Retail@@6B@	0122e638
+?CMouse_SetHasInputFocus@@YGXH@Z	00a673a0
+?Destroy_009f6750@@YIXPAUCJoystickPointer@@0ABUSAllocatorTag@@@Z	009f6750
+?Move_00a5fda0@@YIPAUCJoystickPointer@@PAU1@00ABUSMoveTag@@_N@Z	00a5fda0
+?Move_CountedPointer_00a5fda0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	00a5fda0

@@ -1,0 +1,6 @@
+# leaf ??0CAInputProcess@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CInputProcessOwner@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CInputProcessOwner@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLinkedListPosition@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCInputProcessOwner@@UAEPAXI@Z
+NEQ	NEQ	00a0d410	c	pickany	30	67	n	y	??_GCAInputProcess@@UAEPAXI@Z

@@ -11,8 +11,24 @@
 #include "engine/CCountedPointer.h"
 class CFontBank;
 #endif
+#ifdef FABLE_RETAIL_CXMVPLAYER_CLASS
+// Opt-in (rows 0x009BDB00, 0x009BDB40, 0x009BE1B0): the whole class, 0x78 bytes. Class table 0x0129B3BC: its own destructor, then the two functions of the base class.
+// Bases, members and the two special members: Ego_r.pdb and FableWin.pdb; the list has STLport's 4 bytes. Needs FABLE_RETAIL_CSUBTITLE_STRUCT and
+// FABLE_RETAIL_MOVIE_PARSE_PASS29 (CSubTitle with its members).
+#include "engine/Win32Types.h"
+#include "engine/CThreadedFileCallback.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CMovieSubtitles.h"
+class CThreadedFile;
+class CTexture;
+class CXMVPlayer : public CThreadedFileCallback {
+public:
+    CXMVPlayer(bool allow_skipping, unsigned long flags);                    // 0x009BDB00
+    virtual ~CXMVPlayer();                                                   // 0x009BDB40
+#else
 class CXMVPlayer {
 public:
+#endif
     static void __fastcall SetClearColour(CRGBColour colour) { ClearColour = colour; }
     static void __fastcall SetSkipOnAnyButton(bool skip) { SkipOnAnyButton = skip; }
 #ifdef FABLE_RETAIL_CXMVPLAYER_TEXTLAYOUT_SETTERS
@@ -33,5 +49,32 @@ public:
 private:
     static CCountedPointer<CFontBank> PlayerFont;                            // 0x013CA7F0
 #endif
+#ifdef FABLE_RETAIL_CXMVPLAYER_CLASS
+    _RTL_CRITICAL_SECTION          CriticalSection;                          // +0x04
+    void*                          ReadCompletionEvent;                      // +0x1c
+    char*                          InputBuffer;                              // +0x20
+    char*                          PlaybackBuffer;                           // +0x24
+    bool                           NewInputReady;                            // +0x28
+    bool                           ReadyToRead;                              // +0x29
+    long                           BufferSize;                               // +0x2c
+    long                           MaxPacketSize;                            // +0x30
+    long                           CurrentPacketSize;                        // +0x34
+    long                           NextPacketPosition;                       // +0x38
+    long                           InputBufferLength;                        // +0x3c
+    long                           PlaybackBufferLength;                     // +0x40
+    CCountedPointer<CThreadedFile> PThreadedFile;                            // +0x44
+    long                           FilePosition;                             // +0x4c
+    bool                           AllowSkipping;                            // +0x50
+    long                           LocalXMVPlayerRefCount;                   // +0x54
+    std::list<CSubTitle>           SubTitles;                                // +0x58
+    CTexture*                      ExternalWorkingTextureDraw;               // +0x5c
+    CTexture*                      ExternalWorkingTextureShow;               // +0x60
+    unsigned long                  MyFps;                                    // +0x64
+    const NGameText::CDataBank*    pTextBank;                                // +0x68
+    double                         TimeSinceMovieStarted;                    // +0x70
+#endif
 };
+#ifdef FABLE_RETAIL_CXMVPLAYER_CLASS
+FABLE_STATIC_ASSERT(sizeof(CXMVPlayer) == 0x78);
+#endif
 #endif

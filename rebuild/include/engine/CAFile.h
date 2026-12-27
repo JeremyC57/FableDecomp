@@ -25,6 +25,12 @@ class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
 #else
 class CAFile : public CBaseClassNonCopyable {
 #endif
+#ifdef FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
+    // Opt-in (kit C_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
+    // private static set<char> that ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z copies to.
+private:
+    static std::set<char> DebugReadOnlyDrives;                             // 0x013BCA04
+#endif
 public:
 #ifdef FABLE_RETAIL_CAFILE_INLINE_CTOR
     CAFile() { }        // 0x00415C10; opt-in: both PDBs of the game flag it as written, not compiler-generated

@@ -1,0 +1,13 @@
+# C_SCRIPTHANDLE_1: every changed line against d95f2532d1: 38 source files, 48 lines. X is the class the row declares.
+# lines	files	pattern
+38	38	- #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+2	2	+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h" // ...
+2	2	- #include "engine/CScriptGameResourceObjectScriptedThingBase.h" // ...
+
+# lines that fit no pattern, in full: 6
+00eea020	- //   (its destructor 0x007E74D0 out of line: FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR) and
+00eea020	+ //   (its destructor 0x007E74D0 is called here, and expanded in the deleting destructor 0x007E7520) and
+00eea7c0	- //   CRGBColour, CIsThingConscious, CScriptGameResourceObject* models replaced by the shared headers (the scripted-thing destructor 0x007E74D0 and
+00eea7c0	- //   the movie constructor 0x006E7B60 / destructor 0x006E7B80 out of line: the three _OUTOFLINE_ opt-ins). Same bytes.
+00eea7c0	+ //   CRGBColour, CIsThingConscious, CScriptGameResourceObject* models replaced by the shared headers (the scripted-thing destructor 0x007E74D0 is called here;
+00eea7c0	+ //   the movie constructor 0x006E7B60 / destructor 0x006E7B80 are declared out of line: the two _OUTOFLINE_ opt-ins). Same bytes.

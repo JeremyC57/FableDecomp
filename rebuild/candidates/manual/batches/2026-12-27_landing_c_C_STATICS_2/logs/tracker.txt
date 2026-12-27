@@ -1,0 +1,41 @@
+moves 38 expected 38
+
+MOVE	00510da0	split_unknown	->	agree_std	1	?_M_erase@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAEXPAU?$_Rb_tree_node@C@2@@Z
+MOVE	00512aa0	generated_linkonly	->	agree_std	1	?clear@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAEXXZ
+MOVE	00514620	standin	->	agree_std	1	??1?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE@XZ
+MOVE	005159e0	standin	->	agree_pdb	1	??1?$set@CU?$less@C@std@@V?$allocator@C@2@@std@@QAE@XZ
+MOVE	0077f510	agree_unverified	->	agree_pdb	1	?GetDoorTypeSymbolMap@?A0xe24fd242@@YIABVCSymbolMap@@XZ
+MOVE	007e8fe0	split_unknown	->	agree_std	1	?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@M@std@@U?$_Select1st@U?$pair@QAVCThing@@M@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@M@std@@@2@@Z
+MOVE	0090b750	split_unknown	->	agree_std	1	??1?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ
+MOVE	0098d710	split_fixable	->	agree_pdb	1	??1CVertexShaderConstantLayout@@UAE@XZ
+MOVE	00999e50	split_unknown	->	agree_std	1	?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z
+MOVE	00999f50	generated_linkonly	->	agree_std	1	?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ
+MOVE	00999f90	standin	->	agree_std	1	??0?$_Rb_tree_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
+MOVE	00999fe0	standin	->	agree_std	1	??0?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@D@1@@Z
+MOVE	0099a020	standin	->	agree_std	1	??1?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@XZ
+MOVE	0099a0b0	standin	->	agree_pdb	1	??0?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+MOVE	0099a0f0	standin	->	agree_pdb	1	??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+MOVE	0099a140	standin	->	agree_std	1	?_M_copy@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEPAU?$_Rb_tree_node@D@2@PAU32@0@Z
+MOVE	0099a1f0	standin	->	agree_std	1	??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+MOVE	009d8460	split_unknown	->	agree_std	1	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@Z
+MOVE	009d84a0	generated_linkonly	->	agree_std	1	?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ
+MOVE	009d84e0	standin	->	agree_std	1	??1?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAE@XZ
+MOVE	009d8530	standin	->	agree_pdb	1	??0?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ
+MOVE	009d8570	standin	->	agree_pdb	1	??1?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ
+MOVE	009e5200	split_fixable	->	agree_pdb	1	??0CSymbolMap@@QAE@XZ
+MOVE	00a38500	split_fixable	->	agree_pdb	1	??0CCRCSymbolMap@@QAE@XZ
+MOVE	00a47ef0	split_unknown	->	agree_std	1	??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ
+MOVE	01228dd0	split_unknown	->	standin	1	_$E2
+MOVE	01229b20	split_unknown	->	standin	1	_$E2
+MOVE	0122a230	split_unknown	->	standin	1	_$E2
+MOVE	0122a820	split_unknown	->	standin	1	_$E2
+MOVE	0122aaa0	split_unknown	->	standin	1	_$E2
+MOVE	013b8a54	split_fixable	->	agree_pdb	1	
+MOVE	013badb4	split_unknown	->	agree_pdb	1	
+MOVE	013baf00	split_unknown	->	agree_std	1	
+MOVE	013bb664	split_unknown	->	agree_std	1	
+MOVE	013bca04	split_unknown	->	agree_std	1	
+MOVE	013ca86c	split_unknown	->	agree_std	1	
+MOVE	013ca8a8	split_unknown	->	agree_unverified	1	
+MOVE	013d2834	split_unknown	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

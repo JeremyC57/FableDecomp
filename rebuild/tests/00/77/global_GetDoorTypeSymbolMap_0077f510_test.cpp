@@ -51,18 +51,22 @@ public:
         return true;
     }
 };
-CSymbolMap g_DoorTypeSymbolMap;
+namespace {
+CSymbolMap DoorTypeSymbolMap;
+}
 
 static const unsigned short kThingDefH[] = { 't','h','i','n','g','_','d','e','f','.','h', 0 };
 
-CSymbolMap* __fastcall GetDoorTypeSymbolMap()
+namespace {
+const CSymbolMap& __fastcall GetDoorTypeSymbolMap()
 {
     static bool s_loaded = false;
     if (!s_loaded) {
-        g_DoorTypeSymbolMap.LoadFromFile(GetDefsDirectory() + kThingDefH);
+        DoorTypeSymbolMap.LoadFromFile(GetDefsDirectory() + kThingDefH);
         s_loaded = true;
     }
-    return &g_DoorTypeSymbolMap;
+    return DoorTypeSymbolMap;
+}
 }
 
 static bool Same(const char* a, const char* b)
@@ -74,9 +78,9 @@ static bool Same(const char* a, const char* b)
 
 int main()
 {
-    CSymbolMap* a = GetDoorTypeSymbolMap();
-    CSymbolMap* b = GetDoorTypeSymbolMap();
-    if (a != &g_DoorTypeSymbolMap || b != a || a->Loads != 1 || !Same(a->LastFile, "Data\\Defs\\thing_def.h")
+    const CSymbolMap* a = &GetDoorTypeSymbolMap();
+    const CSymbolMap* b = &GetDoorTypeSymbolMap();
+    if (a != &DoorTypeSymbolMap || b != a || a->Loads != 1 || !Same(a->LastFile, "Data\\Defs\\thing_def.h")
         || g_liveStrings != 0) {
         std::printf("0077f510_TEST FAIL\n");
         return 1;

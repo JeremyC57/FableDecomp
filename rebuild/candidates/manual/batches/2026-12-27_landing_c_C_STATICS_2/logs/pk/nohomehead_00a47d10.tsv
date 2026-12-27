@@ -1,0 +1,12 @@
+??$_Destroy@PBVCSteeringAgent@@@std@@YAXPAPBVCSteeringAgent@@@Z
+??$__copy_ptrs@PAPBVCSteeringAgent@@PAPBV1@@std@@YAPAPBVCSteeringAgent@@PAPBV1@00ABU__true_type@0@@Z
+??0?$_List_iterator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@U?$_Nonconst_traits@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z
+??0__true_type@std@@QAE@XZ
+??D?$_List_iterator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@U?$_Nonconst_traits@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QBEAAPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@1@XZ
+??E?$_List_iterator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@U?$_Nonconst_traits@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAEAAU01@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE?AU?$_List_iterator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@U?$_Nonconst_traits@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@2@XZ
+?begin@?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAEPAPBVCSteeringAgent@@XZ
+?end@?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE?AU?$_List_iterator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@U?$_Nonconst_traits@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@2@XZ
+?end@?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAEPAPBVCSteeringAgent@@XZ
+?erase@?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAEPAPBVCSteeringAgent@@PAPBV3@@Z

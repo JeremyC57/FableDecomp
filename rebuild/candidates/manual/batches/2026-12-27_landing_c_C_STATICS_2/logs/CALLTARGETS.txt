@@ -1,0 +1,8 @@
+stand-in 004ce1b0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004ce550 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004ce550 -> 004d2470 ??$sort@PAU?$pair@MW4EConversationAttitude@@@std@@V?$CKeyPairCompareLe | home self ?Sort_SElement8_004d2470@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 004ce550 -> 004d24f0 ??$sort@PAU?$pair@MVCCharString@@@std@@V?$CKeyPairCompareLess@MVCCharS | home self ?Sort_SElement8_004d24f0@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 0090aa40 -> 008f9f50 ??1?$_List_base@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNet | home self ??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLi
+stand-in 0090aa40 -> 008f9f50 ??1?$_List_base@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNet | home self ??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLi
+stand-in 0090b160 -> 008f8ea0 ?Accept@LSocket@LHNetworkLib@@QAE_NAAV12@@Z | home self ?Accept@LSocket@@QAE_NAAV1@@Z
+CALLTARGETS C_STATICS_2: 313 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 16 funclet rows left out

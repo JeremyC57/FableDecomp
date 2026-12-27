@@ -1,0 +1,5 @@
+00ac5190.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00ac5190.obj ??_7CMapFilenames@C3DMeshFileEngineMaterialChunk@@6B@ retail 0129efbc slots 2 OK notes 0
+  0 OK 00ac61f0 ??_ECMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

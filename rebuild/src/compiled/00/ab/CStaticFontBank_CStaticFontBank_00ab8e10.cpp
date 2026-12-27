@@ -18,6 +18,7 @@
 // Shape: every scalar is an inline bounds-checked 4-byte (Italics: 1-byte, ReadEBOOL) read; the bank loop counts down; the image
 //   pointer is taken before the `size - 18 > 0` test and again for the copy; the destination box is a temporary built in the
 //   call (its stores sink to just before GetSurfaceLevel), the source box a named local stored early.
+// Class table: ~CFontBank stands in the class, so the deleting destructor 0x009A0B30 that comes with the class table 0x0129AB38 expands it, as in Fable.exe.
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_CSYSTEMMANAGER
 #define FABLE_RETAIL_CDISPLAYMANAGER
@@ -35,8 +36,15 @@
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CFONTBANK
 #define FABLE_RETAIL_CFONTBANK_BASE
+#define FABLE_RETAIL_CFONTBANK_DTOR_INLINE
 #define FABLE_RETAIL_CSTATICFONTBANK
 #define FABLE_RETAIL_CSTATICFONTBANK_CTOR
+#define FABLE_RETAIL_CBANKFILE_READENTRYDATA
+#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_CTOR_DECL
+#define FABLE_RETAIL_CFONTBANKSTATEBLOCK
+#define FABLE_RETAIL_VT_CFONTDATABANK
 #include "engine/CSystemManager.h"
 #include "engine/CDisplayManager.h"
 #include "engine/CPixelFormat.h"
@@ -46,18 +54,10 @@
 #include "engine/CArray.h"
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CStaticFontBank.h"
+#include "engine/CFontDataBank.h"
 void* __cdecl operator new[](unsigned int bytes);             // 0x00BFEB22 (MSVCR71 import thunk): the CGlyph arrays
 extern "C" void* __cdecl memset(void* dest, int value, unsigned int bytes);
 #pragma intrinsic(memset)
-
-// engine/CBankFile.h is on HOLD and declares neither entry accessor: Ego_r.pdb ?GetEntryDataSize@CBankFile@@QBEKK@Z (0x009CC240)
-// and ?ReadEntryData@CBankFile@@QAEXKKPAXK@Z (0x009CC2A0), the landed rows' spellings.
-class CBankFile {
-public:
-    unsigned long GetEntryDataSize(unsigned long index) const;                                   // 0x009CC240
-    void ReadEntryData(unsigned long index, unsigned long offset, void* buffer, unsigned long size);   // 0x009CC2A0
-};
-class CFontDataBank : public CBankFile { };
 
 // Ego_r.pdb TargaHeader (18 bytes).
 #pragma pack(push, 1)

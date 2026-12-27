@@ -1,0 +1,75 @@
+# C_SCRIPTHANDLE_2: every changed line against 3d00c2471a: 33 source files, 140 lines. X is the class the row declares.
+# lines	files	pattern
+33	33	+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+33	33	- #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+6	6	+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+
+# lines that fit no pattern, in full: 68
+00d13580	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d13580	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h). _MAP_INDEX_DECL_ONLY does the same for operator[] (0x00CD3D2E).
+00d19bd0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d19bd0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h). _MAP_INDEX_DECL_ONLY does the same for operator[] (0x00CD3D2E).
+00d1a740	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d1a740	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h). _MAP_INDEX_DECL_ONLY does the same for operator[] (0x00CD3D2E).
+00d1b200	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d1b200	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h). _MAP_INDEX_DECL_ONLY does the same for operator[] (0x00CD3D2E).
+00d22f30	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d22f30	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h). _MAP_INDEX_DECL_ONLY does the same for operator[] (0x00CD3D2E).
+00d647f0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d647f0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00d973d0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d973d0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00d9a190	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00d9a190	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00da91a0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00da91a0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00db86b0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00db86b0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00dbcd60	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00dbcd60	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00dc27c0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00dc27c0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00dca6d0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00dca6d0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00dcfa60	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00dcfa60	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00dd9520	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00dd9520	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00dd9a50	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00dd9a50	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e07640	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e07640	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e0b160	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e0b160	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e13f10	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e13f10	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e18630	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e18630	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e19d80	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e19d80	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e26e30	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e26e30	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e46d30	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e46d30	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e55ce0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e55ce0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h). _MAP_INDEX_DECL_ONLY does the same for operator[] (0x00CD3D2E).
+00e57e60	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e57e60	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e7c8e0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e7c8e0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e8dfa0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e8dfa0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00e90be0	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00e90be0	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00ea2720	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00ea2720	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00eb9980	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00eb9980	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00ed5830	- // Shape: WaspBoss cutscene model plus the ScriptedThingBase OUTOFLINE_DTOR opt-in; ends with SwordRemovalAttemptCount++.
+00ed5830	+ // Shape: WaspBoss cutscene model plus the ScriptedThingBase handle; ends with SwordRemovalAttemptCount++.
+00ed5830	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00ed5830	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00f0d630	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00f0d630	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+00f0fb70	+ // Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+00f0fb70	+ //   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).

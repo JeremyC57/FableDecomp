@@ -23,6 +23,11 @@ public:
 #ifdef FABLE_RETAIL_CCONSOLECOMMAND_CTORS
     CConsoleCommandParameters(EGenericVarType type);                      // 0x009EBB30
 #endif
+#ifdef FABLE_RETAIL_CCONSOLECOMMAND_PARAMETER_CTORS
+    // Opt-in (row 0x009ED190 CConsole::Initialise; with FABLE_RETAIL_CCONSOLECOMMAND_CTORS): the constructors that take a whole list, or none, in this class and in
+    // the two command classes below. Ego_r.pdb and FableWin.pdb have them all. The copy constructor is written by hand and stands at 0x00419F50. Declaration only.
+    CConsoleCommandParameters(const CConsoleCommandParameters& other);    // 0x00419F50
+#endif
 #ifdef FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE
     // Add-only opt-in (rows 0x009EBB30, 0x009EBB80, 0x009EBC00, 0x009EBCB0, 0x009EBD90, 0x00B31700): the constructors and
     // AddParameterType, in the order of Ego_r.pdb and FableWin.pdb. The source of 0x009EBB30 defines all five; its four sibling rows include it.
@@ -80,7 +85,15 @@ protected:
     virtual void CallCommandFunction(const std::vector<CGenericVar>&) const = 0;
 #ifdef FABLE_RETAIL_CCONSOLECOMMAND_CTORS
 public:
+#ifdef FABLE_RETAIL_CCONSOLECOMMANDBASE_TYPE_CTOR_OUTOFLINE
+    CConsoleCommandBase(const CCharString& name, const EGenericVarType& type);   // opt-in (row 0x009ED190): its file calls 0x00414F30. Declaration only.
+#else
     CConsoleCommandBase(const CCharString& name, const EGenericVarType& type) : CConsoleInputBase(name), ParamTypes(type) { }
+#endif
+#ifdef FABLE_RETAIL_CCONSOLECOMMAND_PARAMETER_CTORS
+    CConsoleCommandBase(const CCharString& name) : CConsoleInputBase(name) { }
+    CConsoleCommandBase(const CCharString& name, const CConsoleCommandParameters& params) : CConsoleInputBase(name), ParamTypes(params) { }
+#endif
 protected:
 #endif
     CConsoleCommandParameters ParamTypes;
@@ -94,6 +107,11 @@ public:
 #ifdef FABLE_RETAIL_CCONSOLECOMMAND_CTORS
     CConsoleCommand(const CCharString& name, T& object, TFunction function, const EGenericVarType& type)
         : CConsoleCommandBase(name, type), PObject(&object), PFunction(function) { }
+#ifdef FABLE_RETAIL_CCONSOLECOMMAND_PARAMETER_CTORS
+    CConsoleCommand(const CCharString& name, T& object, TFunction function) : CConsoleCommandBase(name), PObject(&object), PFunction(function) { }
+    CConsoleCommand(const CCharString& name, T& object, TFunction function, const CConsoleCommandParameters& params)
+        : CConsoleCommandBase(name, params), PObject(&object), PFunction(function) { }
+#endif
 #endif
     virtual void CallCommandFunction(const std::vector<CGenericVar>& args) const;   // slot 5
 private:

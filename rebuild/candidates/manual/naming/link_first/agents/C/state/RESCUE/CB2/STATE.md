@@ -601,3 +601,63 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 12:00:08 pairbind needed trial objects of all rows (addend rule); trial done; GO again (trial build with the half cache, not final)
 12:00:28 main: word will cover census AND orphan cache; then _STATICS_2 build, sha; then _PGUIDEF_1
 12:04:38 _PGUIDEF_1: tests 85/85, copies NEW 6 = PKD, calltgt NEW 0, access 0
+12:16:00 PSCTAB: 29 rows trial/tests/copies OK; hdreqd read a stale stage (fixed), again
+12:22:34 PSCTAB extras (relabel, labels, Module) written; 00af1b30 draft in add_1b30, waits for claim
+12:22:49 00af1b30 claimed; in.txt 30 rows
+12:23:46 _STATICS_2 trial build: 56 proven, tests ok, stop only at tracker: 7 moves not predicted -> extra/EXPECTED_ADD.tsv (tell main)
+12:24:03 trial pre6 of _STATICS_2 with the 7 moves (half cache)
+12:24:30 selch.py had no input (try.out missing) and crashed unseen: fixed, go.sh stops on a traceback in prekit. _PGUIDEF_1 changes of home kind 0; _STATICS_2 as known (STL + _$E2)
+12:32:29 main: census/cache FULL at c872c59974; afterfill.sh run; builds wait for orphan_cache (~12:42)
+12:33:04 tools/cenfull.sh (CB1 censusfull) in go.sh, wgate_g.sh, wgate_w.sh; 0 missing now
+12:35:18 asked claims: 00af2010 (PSCTAB, thin of 00af16e0, draft add_2010); 009d8570+009d8530 optional for _STATICS_2. go.sh PGUIDEF without build started
+12:35:51 claims written: 009d8570+009d8530 for _STATICS_2 (ONE trial; else out), 00af2010 for PSCTAB (README: copy of 1b30 with 113 bytes was in use at HEAD; look at 00af2170)
+12:36:45 main: GO, both caches full at 2dd7ffee32; one trial of 009d8530/8570 EQUAL; build _STATICS_2 (58 rows) -> sha + list of new things vs trial; then _PGUIDEF_1, then PSCTAB
+12:38:07 _STATICS_2 58 rows: GO queued; trial kit tables in tmp/trial_ST2
+12:38:18 PSCTAB 31 rows: 00af2010 in, README item, 00af2170 looked at (declares only; fits)
+12:55:57 PSCTAB 31 rows all checks 0; _STATICS_2 build 58 proven, against the trial only the two map rows new (+ move 009d8460); pre6 running
+13:09:46 _STATICS_2 stage 382a87d021 (57 files), post checks fine; README has SOURCE? marks -> fill
+13:10:43 _PGUIDEF_1: local class -> shared header NPlayerGui_CDrawMeleeActionButtonEffects.h with switch _DRAW; all checks again (all.sh); header claim to ask
+13:11:58 _STATICS_2 sha 382a87d021bd to main; waits for accepted (two gates: wt_cb2_g gate.sh, wt_cb2 wgate_w.sh)
+13:14:02 main: 382a87d021 ACCEPTED + add delete line ?AgentLists...@@2V?$list 013d2834 witness 00a47d80 to TABLE_CHANGES (find why skipped; check resting kits); then 2 gates; PGUIDEF header claimed
+13:16:56 _STATICS_2: delete line + RESIDUAL_OK line + move 013d2834 ->agree_pdb in kit and extra/; cause: residual_ok counts unstaged kit rows as outside; new tools/oldline.py KIT; pre6only running, then gate.sh, then wgate_w.sh
+13:18:02 tools/oldpre.py in go.sh; PGUIDEF 85/85 again, header comparison 712 rows 0 outside; build queued
+13:22:23 pre6 stop: my move line was wrong (agree_pdb); tracker agree_std, since the PDB lists hold the name cut off, as 013bb664; corrected, pre6only again
+13:29:06 _STATICS_2 PRE6 OK 13:28:29 with the delete line; gate 1 (wt_cb2_g) started
+13:29:25 gate 1 STATICS_2 runs; PGUIDEF go.sh stop: 005ec0f0 (outside) calls 00437ff0 as OpenGameUI, as at HEAD -> asked main (claim or README+prekit.ok 1); PSCTAB go.sh without build started
+13:32:50 main: two extra lines of _STATICS_2 fine, run BOTH gates. PGUIDEF: take 0x005EC0F0 in (86 rows, claimed): lines 144/211 -> ClearTargetingHighlight, delete binding ?OpenGameUI..00437ff0 (witness 005ec0f0), read the call in Fable.exe, shared CPlayerGui.h if bytes stay, else keep the local class and say so; correct text/test
+ then after PGUIDEF's build: diff + test for respell_batch.py residual_ok in my folder (agents/C/tools style; do not change the tool); oldpre-like list over my landed kits (old names bound that no object uses)
+13:34:44 main (later message wins): 005ec0f0 SMALL form: only lines 144/211 + binding line; local CPlayerGui + singleton stay, README open work; no prekit.ok. PSCTAB may be built FIRST if no file/header/table line in common with PGUIDEF (comm). max two builds, two gates
+13:36:43 PGUIDEF: 005ec0f0 in (86 rows), EQUAL on shared CPlayerGui.h with switch _SETFORCEALLOWSUBTITLE; test in et/; rd.py item; next: DBTRY/all.sh with 86, then queue GO
+13:39:13 (the _SETFORCEALLOWSUBTITLE line above is void) 005ec0f0 small form EQUAL; full form kept as draft r/EG5E; PSCTAB shares no file/header/table line with PGUIDEF -> build first when go.sh without build is done; then DBTRY/all.sh for 86
+13:39:32 stopped my waiting go.sh (5174) of PSCTAB; queued GO C_PSCTAB_1 with build (starts after gate 1, G.lock)
+13:40:20 _STATICS_2 gate 1 PASSED at abbbc578d1 (wt_cb2_g, 623 s); gate 2 (wt_cb2, wgate_w.sh) started; then gated.sh, selreadme, hashes, verdict to main
+13:40:47 tools/oldland.py list: tmp/oldland.txt: 19 dead lines in 219 kits, 6 from my kits (C_ACTION_1/3/5/9/11)
+13:49:29 _STATICS_2 both gates PASS (abbbc578d1, bb2be8f0f3); verdict to main
+13:50:01 README names 23 selection changes; verdict sent; PSCTAB build running, PGUIDEF all.sh (86) running
+13:53:05 STOPS, asked main: (1) PSCTAB selchange.py calls ??$__copy(_backward) of 00af1b30/00af1ce0 OTHER, gate kind() says template -> may I follow kind()? (2) PGUIDEF access: own name of 005ec0f0 EnterGame QAE, PDB UAE, as at HEAD; callers 007d7fd0 008ef390 -> access.ok+README or take in. No build before the answer; meanwhile respell_batch diff in r/RESIDUAL
+13:54:25 main: _STATICS_2 STORED (8b285d0357). 1) selchange.py: take gate kind() WHOLE; README names 00af1b30/00af1ce0 pick-any (template functions); BUILD PSCTAB. 2) PGUIDEF: 005ec0f0 OUT, 85 rows, prekit.ok=1 for exactly 00437ff0 OpenGameUI<-005ec0f0, README open work + follow-up kit; no access.ok; build after PSCTAB. 3) C_TAVERN_1 (claimed): 005ec0f0 007d7fd0 008ef390: EnterGame virtual UAEXXZ slot 29, bindings EnterGame QAE + EnterGameBase go, OpenGameUI goes with r/EG5E; shared CTCTavernGame.h, ..SpotTheAddition.h, ..CoinBase.h if bytes stay; list of neighbour-slot wrong names to main before the build if it grows. 4) after the 3 kits: tmp/oldland.txt reason per line (one word), then the diff (r/RESIDUAL, nearly done: patch+test written)
+13:55:04 selchange.py imports gate kind(); PSCTAB build queued; PGUIDEF back to 85 rows, prekit.ok 1, README open item, all.sh runs again; TAVERN drafts in r/C_TAVERN_1/draft
+13:55:45 r/RESIDUAL done (patch, test, README); existing tests same before/after; 3 tests with git OK
+13:57:12 C_TAVERN_1: 007d7fd0 and 008ef390 EQUAL on the shared headers (r/C_TAVERN_1/e); 005ec0f0 next on CTCTavernGame.h; other_names.txt = neighbours
+13:59:23 C_TAVERN_1: 005ec0f0 EQUAL on shared headers too (inc: CPlayerGui.h switch, CTCGamePlayer.h SETGAME switch); open: inline SetState copy vs home 005e9b20, tests, README, list to main
+14:01:10 C_TAVERN_1: 3 EQUAL, clash 0 (SetState body written in place); tests next
+14:02:40 C_TAVERN_1: tests 3/3 PASS (r/C_TAVERN_1/et), headers in inc; open: list to main, rd.py, checks, build
+14:04:37 sent main: C_TAVERN_1 list + SetState answer (waits for the decision on neighbours); respell_batch repair is in origin (5a51dbb667): C_PGUIDEF_1 = first build with it, check DELETE LEFT OUT / RESIDUAL_OK.tsv / tracker moves; keep oldpre.py until then
+14:05:27 main decided: C_TAVERN_1 = up to 10 rows (5ec0f0 7d7fd0 8ef390 5e9b20 5eb9e0 7d7ba0 8f1720 7d5ad0 7d7520 5eb080); one unit in 5eb9e0's file: SetState, FrameUpdate, EnterGame in address order, 5e9b20+5ec0f0 thin; 2nd choice 5e9b20 thin of 5ec0f0; 5e9a60 + 3 stand-ins to NOTES_LATER; build after C_PGUIDEF_1; row outside the ten = list to main first
+14:06:39 C_TAVERN_1: one unit works: 5e9b20 74 EQ, 5eb9e0 1472 EQ, 5ec0f0 373 EQ in 5eb9e0's object; copychk NEW 4 to look at; five neighbours next
+14:06:53 C_PGUIDEF_1 queued (85 rows: 80 EQUAL + 5 thin, tests 85/85, sd7 0, access 0, headers outside 0); w_C_STATICS_2 removed
+14:10:54 C_TAVERN_1: 7d7ba0 8f1720 7d5ad0 7d7520 EQUAL on shared headers; 5eb080 being tried inside the unit 5eb9e0; ctor vtables to check
+14:11:21 C_PSCTAB_1: PRE6 STOP tracker 14:11:09 (kit tests 32/32), reading
+14:12:33 sent main: PSCTAB tracker line 00af1280 (a: EXPECTED_ADD + pre6only, b: 00ae89e0 joins, draft EQUAL); waits. TAVERN unit 5eb9e0 with 5eb080: compile error PeekCutSceneMainFont
+14:13:01 C_TAVERN_1 unit: SetState 74, SetStateAfterOK 256, FrameUpdate 1472, EnterGame 373 all EQ in 5eb9e0's object (r/C_TAVERN_1/unit.sh); next: ctor tables, tests, comments, rd.py
+14:14:21 C_PGUIDEF_1 GO STOP census gap (33 rows, tmp/censusmiss.txt); main asked to fill, then requeue. TAVERN 10 rows equal; ctor tables: 7d5ad0 -> card_sorting_types.h, 7d7520 -> switches in CTCTavernGameCardBase.h/CardPairs.h (claims asked)
+14:14:39 C_TAVERN_1: ctor tables 7d5ad0, 7d7520 OK now (HEAD BAD); inc has 4 headers
+14:15:00 main: PSCTAB way (b): 00ae89e0 joins (draft/ EQUAL), 00ae8a80 too if equal after a short trial without a header beyond the kit's (both claimed); predict moves for all targets again (split_fixable when an outside caller keeps another name, print before build); build after C_PGUIDEF_1 at present FullDecomp-C. TAVERN: 5eb080 fine in the unit (no local class); double definition into README
+14:15:20 census full again (main); C_PGUIDEF_1 requeued. PSCTAB: 00ae8a80 EQUAL too, is the const GetEmitterTemplate (QBE, both PDBs). Claims given: CTCTavernGameCardBase.h, CardPairs.h; card_sorting_types.h only as is, prefer engine header if it has a second view
+14:15:51 TAVERN ktest 10/10 PASS
+14:16:29 PSCTAB 00ae89e0 EQUAL on engine/CParticleEmitterDatabase.h as it is (draft/00ae89e0_shared.cpp = e/); 00ae8a80 trial with a const overload line in that header (needs main's yes)
+14:16:58 asked main: claim CParticleEmitterDatabase.h for 00ae8a80 (const overload, EQUAL). 00ae89e0 joins anyway
+14:17:45 PSCTAB in.txt 33 rows (89e0, 8a80 + tests PASS); all.sh running (hdreqd.txt ends ALL_DONE)
+14:18:13 main YES 00ae8a80 + CParticleEmitterDatabase.h claimed. README: reason for const = 0x00AE8A80 calls 0x00AE9580 at 0x00AE8B23, 0x00AE89E0 calls 0x00AE9520 at 0x00AE8A4B; name in all three PDBs incl. Ego_d; new self name everywhere, 'named apart' comment out; checks: tests, copies, nine readers of the header, moves; build after PGUIDEF
+14:18:58 go.sh: new step twoname (TWO address without EXPECTED_ADD line stops); NOTES_LATER has the four tavern stand-ins
+14:21:44 TAVERN: 007d5ad0 on new engine/CTCTavernGameCardSorting.h (engine CardBase): EQUAL, table OK (tell main: new header). PSCTAB: tools/chain.sh running (chain.out ends CHAIN_DONE); I stopped two all.sh of mine that ran at once

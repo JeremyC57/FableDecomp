@@ -34,6 +34,7 @@ class CThingAICreature;
 #pragma pack(pop)
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // the _List_base constructors are called out of line
+#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY     // ~CTCVillage is another file (0x0065B598): no copy of ~list here
 #include "stlport/fable_containers.h"
 class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThingBuilding;
@@ -46,12 +47,9 @@ class CVillageTaskPickCrops;
 class CVillageTaskSecuritySweep;
 class CVillageTaskCarryCrate;
 class CThingMarker;
-struct CEmptyAllocator {                        // std::allocator<T> (empty)
-    CEmptyAllocator() {}
-};
 typedef std::list<CIntelligentPointer<CThingBuilding> > CBuildingList; // _List_base ctor 0x0065F1AD
-struct CCreatureList {      void* _M_node; CCreatureList(const CEmptyAllocator& a = CEmptyAllocator());      };  // 0x00512870
-struct CThingList {         void* _M_node; CThingList(const CEmptyAllocator& a = CEmptyAllocator());         };  // 0x004B8920
+typedef std::list<CIntelligentPointer<CThingAICreature> > CCreatureList; // _List_base ctor 0x00512870
+typedef std::list<CIntelligentPointer<CThing> > CThingList; // _List_base ctor 0x004B8920
 typedef std::list<CIntelligentPointer<CThingObject> > CObjectList; // _List_base ctor 0x0065F1DF
 typedef std::list<CIntelligentPointer<CThingTrackNode> > CTrackNodeList; // _List_base ctor 0x0065F211
 typedef std::list<CCountedPointer<CVillageTaskTorch> > CTorchTaskList; // _List_base ctor 0x0065F243
@@ -73,7 +71,7 @@ struct CVillageDefPointer {
 #include "engine/C3DVector.h"
 
 class CTCVillage : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+// Virtual functions as retail declares them (class records of Ego_r.pdb and FableWin.pdb).
 public:
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;

@@ -113,3 +113,9 @@ missing rows kit: 0x00A5C6B0 (40 bytes, CMemoryBlock(unsigned char*, unsigned lo
 - engine/CAIStateGroup_MinionReactToCriminal.h: the #endif of the _OVERRIDES block stands inside FABLE_RETAIL_MINION_CRIMINAL_NATIVE_CTOR_PASS31; move it with the next kit that opens the header (neither C_AISTATE_2 nor _5 does).
 - DIFFCOPY_REF.tsv is for differing copies that code USES. ship.sh refuses SHIP_UNUSED_OK=1 for a kit that has this file; unused copies go into DIFFCOPY_OK.txt only.
 - A member or line changed in a shared header outside a switch changes the text of every landed row that includes it (gate step 4b): run tools/hdreqd.sh after each header edit.
+
+## Tavern stand-ins left out of C_TAVERN_1 (2026-12-27)
+- 0x005E9A60: self `_Dest_5e9a60@4`, body `((CThing*)p)->Kill(1)`. Callers: 0x007D4DE0 and 0x007D5F60 as KillThing@CTCTavernGameCardBase, 0x008F20F0 as KillThing@CTCTavernGame, 0x007D8E20 as KillThing@CTCTavernGameSpotTheAddition. No KillThing@CTCTavern* in a PDB list; HideMesh@CTCTavernGame (.. PAVCThing) is the PDB name of its neighbour 0x005E9B10.
+- 0x005ED440: self AssignTarget_005ed440@CClass..; callers 0x0072DDB0 0x0072DF50 as SetPCreator@CTCCreatedEntity.
+- 0x005ED940: AppendDefault@CEnginePrimitiveHandleVector; callers 0x005EC7C0 as AddDefaultHandle.., 0x005ECA50 0x007E7C90 as push_back@CArray<CEnginePrimitiveHandle>.
+- 0x005EDA50: self ??1CTCTavernGame@@UAE@XZ; caller 0x005EDA30 as CTCTavernGame_dtor.

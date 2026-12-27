@@ -895,3 +895,21 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 11:54 census/cache is from 02:14: 6313 rows without entry; 4 kit rows filled (run_cen.sh); asked main who fills; CTC to be built again after the fill, no gate before
 11:57 main fills the census (wt_census c04f0b1815, 4 workers, about 30 min); t/censusfull.py added, build_check.sh and gatet.sh stop on a gap. After main's word: rebuild CTC at newest head, compare sha + tables with KEEP copy, then full gate if sha equal
 12:06 stopped my own check run of the first CTC build (build_check.sh was edited while it ran; the kit is built again anyway). RULE: replace scripts by mv, never in place while they may run. Tables of this build kept in pm/keep_ctc_b1
+12:30 census complete at 4f868dd7; 64 rows open at c872c599, asked main who fills. then: b3.sh CTC
+12:32 main GO: census full at c872c599. CTC build STARTED (2nd after restart). I may fill up to 200 rows with run_cen.sh, 2 workers
+12:38 CTC 2nd build: sha 803c183878 EQUAL, LEFT 0; chain runs
+12:51 CTC READY, emulator 60 runs same again, nrtest 38 PASS; full gate STARTED in wt_cb4_t at 3b8c2bbb0f; HERO build STARTED at the same head. final.sh needs v12/kt/head_* (ktree.sh)
+13:02 CTC FULL GATE PASSED (GATED_AT 3b8c2bbb0f), sha to main
+13:05 CTC STORED by main (f4c6018a7b). next: HERO sha + README, then HEROEXP
+13:11 correction 0x004E1B46 (no caller) noted in NOTES_LATER.md
+13:13 HERO built, 57 rows, sha 5de3ea3b48 = the lost build; chain runs
+13:44 HERO READY, sha 5de3ea3b48 + README to main, waits for yes; next HEROEXP build (72 rows)
+13:45 HEROEXP build STARTED at bc115f6703
+13:46 main: YES for HERO gate (sha 5de3ea3b48); gate STARTED. Before each build from now on: CB2's oldpre.py check (dropped deletes)
+13:47 CTC LANDED (b4aab4d6d4). New check t/olddel.py KIT (after each build: stale table lines that nothing deletes): HERO 23 stale = 23 deletes, open 0; CTC open 0
+13:55 HEROEXP first build: 71 of 72, 0x00789D90 left out (anonymous-namespace name; KIT.tsv had the hash of self_symbols.tsv, the census has another). Cure: KIT.tsv hash as in the census + model.tsv (documented --model case). Built AGAIN. olddel: 2 stale, 2 deletes, open 0
+14:06 HEROEXP built, 72 rows, LEFT 0, sha 1bc41f1046; chain runs. HERO gate in step 4b (29264 includers)
+14:16 HERO FULL GATE PASSED, sha to main
+14:18 HEROEXP READY, 72 rows; open: MAY line for 0x00478132 (HOME_CHANGE.tsv lies in k/C_HEROEXP_1/kitfiles, not in the kit yet)
+14:19 HEROEXP sha 1bc41f1046 + README + MAY ask (0x00478132) sent to main; waits
+14:19 MISTAKE: ran git fetch --dry-run in W (fetching is main's); no ref changed; told main. Census: 22 rows of d9cc484aa8 filled

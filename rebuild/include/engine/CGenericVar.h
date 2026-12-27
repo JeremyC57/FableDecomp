@@ -9,6 +9,11 @@ enum EGenericVarType {
 class CGenericVar {
 public:
 #ifdef FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+#ifdef FABLE_RETAIL_CGENERICVAR_DEFAULT_CTOR
+    // Opt-in (rows 0x009EA150, 0x009EA6C0): two members of Ego_r.pdb's and FableWin.pdb's class. InitAsType is inline in 0x009EA6C0 and has no address of its own.
+    CGenericVar();                                                       // 0x009EA150 ??0CGenericVar@@QAE@XZ
+    void InitAsType(EGenericVarType type) { Type = type; }
+#endif
     virtual ~CGenericVar() {}
     virtual void Init(const float&);
     virtual void Init(const long&);

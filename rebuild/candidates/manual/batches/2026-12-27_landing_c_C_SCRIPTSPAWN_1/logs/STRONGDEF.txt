@@ -1,0 +1,3 @@
+HEAD	00f28f90 (strong) v 0x00F29FA0 (strong): ?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ [the landed parent unit 0x00F2A250 carries it]
+HEAD	00f28f90 (pickany) v 0x00F29F60 (strong): ?Copy@CRegionScriptDef@@UAEXPBVCDefClassBase@@@Z [the landed parent unit 0x00F2A250 carries it]
+HEAD	00f28f90 (pickany) v 0x00F2A240 (strong): ?Copy@CScriptDef@@UAEXPBVCDefClassBase@@@Z [the landed parent unit 0x00F2A250 carries it]

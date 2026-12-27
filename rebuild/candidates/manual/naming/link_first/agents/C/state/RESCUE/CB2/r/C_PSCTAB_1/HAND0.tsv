@@ -15,3 +15,4 @@
 00af1600	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@	??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@	0129f38c
 00af1670	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@	??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@	0129f38c
 00af1600	??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	0129f380
+00af1b30	?CopyBackward_ParticleEmitterInfo_00af1b30@@YIPAUCParticleEmitterInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00af1b30

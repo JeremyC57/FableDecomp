@@ -1,0 +1,11 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	670560f59f3766ac13be9a81073bea7870feb156	670560f59f3766ac13be9a81073bea7870feb156	same
+relocs	5	5	same
+  reloc	+f	type 6	??_7CMapFilenames@C3DMeshFileEngineMaterialChunk@@6B@
+  reloc	+14	type 20	??0CCharString@@QAE@XZ
+  reloc	+1c	type 20	??0CCharString@@QAE@XZ
+  reloc	+24	type 20	??0CCharString@@QAE@XZ
+  reloc	+2c	type 20	??0CCharString@@QAE@XZ
+IDENTICAL

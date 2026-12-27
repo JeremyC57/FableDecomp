@@ -1,0 +1,14 @@
+address	leaf
+009a0b30	??_GCFontBank@@UAEPAXI@Z
+009a3c20	??0CStreamingFontBank@@QAE@PAVCStreamingFontDataBank@@K@Z
+009a4140	??0CFontBank@@QAE@XZ
+009bdb00	??0CXMVPlayer@@QAE@_NK@Z
+009bdb40	??1CXMVPlayer@@UAE@XZ
+009be1b0	??_GCXMVPlayer@@UAEPAXI@Z
+00a0a920	??_GCSystemFont@@UAEPAXI@Z
+00a5b590	??0CCachedFile@@QAE@J@Z
+00a5b760	??0CCachedFile@@QAE@ABV0@@Z
+00ab7a50	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ
+00ab7a70	??1CStaticFontBank@@UAE@XZ
+00ab8e10	??0CStaticFontBank@@QAE@PAVCFontDataBank@@K@Z
+00ab9990	??_GCStaticFontBank@@UAEPAXI@Z

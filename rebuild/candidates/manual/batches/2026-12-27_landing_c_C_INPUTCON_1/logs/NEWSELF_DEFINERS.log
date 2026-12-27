@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 33787 landed candidate objects
+orphan check: preprocessor cache 35982 hits, 341 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33778 hits (2536 of them thin rows read from their unit), 9 compiled ($S/orphan_cache)
+  ??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetHasInputFocus@CMouse@@UAEX_N@Z: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,7 @@
+??0CFileInformation@@QAE@XZ
+??0CWADFile@@QAE@AAVCWADBank@@@Z
+??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z
+?Clone@CWADFile@@UBEPAVCAFile@@XZ
+?GetPosition@CWADFile@@UBEJXZ
+?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
+?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z

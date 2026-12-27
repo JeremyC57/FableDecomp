@@ -1,0 +1,91 @@
+addr       parity           behav  name
+004dda37   RELOCATION_MATCH PASS   CTCTargetingAI
+004ded6f   RELOCATION_MATCH PASS   CTCParticleAttachmentTracker
+004e2250   RELOCATION_MATCH PASS   CTCTargetingPlayer
+004e748a   RELOCATION_MATCH PASS   CTCCarrying
+0065b400   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@1@@Z -> 0065f1ad labelled '_global::StdList_Ctor_0065f1ad'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@1@@Z -> 0065f1df labelled '_global::StdList_Ctor_0065f1df'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@1@@Z -> 0065f211 labelled '_global::StdList_Ctor_0065f211'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@1@@Z -> 0065f243 labelled '_global::StdList_Ctor_0065f243'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@1@@Z -> 0065f25e labelled '_global::StdList_Ctor_0065f25e'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@1@@Z -> 0065f279 labelled '_global::StdList_Ctor_0065f279'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@1@@Z -> 0065f294 labelled '_global::StdList_Ctor_0065f294'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@1@@Z -> 0065f2af labelled '_global::StdList_Ctor_0065f2af'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@1@@Z -> 0065f2ca labelled '_global::StdList_Ctor_0065f2ca'
+0065b400   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@1@@Z -> 0065f2e5 labelled '_global::StdList_Ctor_0065f2e5'
+0065b400   RELOCATION_MATCH PASS   CTCVillage
+008039a0   RELOCATION_MATCH PASS   IsTargetedThingInRange
+004e0080   RELOCATION_MATCH PASS   ~CTCTargetingAI
+004e1261   WARN STANDIN_LEAF ??_GCTCParticleAttachmentTracker@@UAEPAXI@Z (catalog CTCParticleAttachmentTracker::`scalar_deleting_destructor'; names another function)
+004e1261   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e183a   WARN STANDIN_LEAF ??_GCTCAISummon@@UAEPAXI@Z (catalog CTCAISummon::`scalar_deleting_destructor'; names another function)
+004e183a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e74dc   WARN STANDIN_LEAF ??_GCTCCarrying@@UAEPAXI@Z (catalog CTCCarrying::`scalar_deleting_destructor'; names another function)
+004e74dc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 10
+  004dda37 RELOCATION_MATCH CTCTargetingAI::??0CTCTargetingAI@@QAE@AAVCThing@@@Z
+  004ded6f RELOCATION_MATCH CTCParticleAttachmentTracker::??0CTCParticleAttachmentTracker@@QAE@AAVCThing@@@Z
+  004e2250 RELOCATION_MATCH CTCTargetingPlayer::??0CTCTargetingPlayer@@QAE@AAVCThing@@@Z
+  004e748a RELOCATION_MATCH CTCCarrying::??0CTCCarrying@@QAE@AAVCThing@@@Z
+  0065b400 RELOCATION_MATCH CTCVillage::??0CTCVillage@@QAE@AAVCThing@@@Z
+  008039a0 RELOCATION_MATCH CTCTargetingPlayer::?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z
+  004e0080 RELOCATION_MATCH CTCTargetingAI::??1CTCTargetingAI@@UAE@XZ
+  004e1261 RELOCATION_MATCH CTCParticleAttachmentTracker::??_GCTCParticleAttachmentTracker@@UAEPAXI@Z
+  004e183a RELOCATION_MATCH CTCAISummon::??_GCTCAISummon@@UAEPAXI@Z
+  004e74dc RELOCATION_MATCH CTCCarrying::??_GCTCCarrying@@UAEPAXI@Z
+addr       parity           behav  name
+004ddaed   RELOCATION_MATCH PASS   CTCThingOwner
+004defa7   RELOCATION_MATCH PASS   CTCKraken
+004e2763   RELOCATION_MATCH PASS   ~CTCDHeroSuit
+004e74f8   RELOCATION_MATCH PASS   ~CTCCarrying
+0075fc40   RELOCATION_MATCH PASS   ~CTCCameraPointScriptedSpline
+004d7a76   RELOCATION_MATCH PASS   CTargetPoint
+004e0122   WARN STANDIN_LEAF ??_GCTCThingOwner@@UAEPAXI@Z (catalog CTCThingOwner::`scalar_deleting_destructor'; names another function)
+004e0122   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e141b   WARN STANDIN_LEAF ??_GCTCKraken@@UAEPAXI@Z (catalog CTCKraken::`scalar_deleting_destructor'; names another function)
+004e141b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e1856   RELOCATION_MATCH PASS   ~CTCAISummon
+
+WINS: 9
+  004ddaed RELOCATION_MATCH CTCThingOwner::??0CTCThingOwner@@QAE@AAVCThing@@@Z
+  004defa7 RELOCATION_MATCH CTCKraken::??0CTCKraken@@QAE@AAVCThing@@@Z
+  004e2763 RELOCATION_MATCH CTCDHeroSuit::??1CTCDHeroSuit@@UAE@XZ
+  004e74f8 RELOCATION_MATCH CTCCarrying::??1CTCCarrying@@UAE@XZ
+  0075fc40 RELOCATION_MATCH CTCCameraPointScriptedSpline::??1CTCCameraPointScriptedSpline@@UAE@XZ
+  004d7a76 RELOCATION_MATCH CTargetPoint::??0CTargetPoint@NPlayerTargeting@@QAE@XZ
+  004e0122 RELOCATION_MATCH CTCThingOwner::??_GCTCThingOwner@@UAEPAXI@Z
+  004e141b RELOCATION_MATCH CTCKraken::??_GCTCKraken@@UAEPAXI@Z
+  004e1856 RELOCATION_MATCH CTCAISummon::??1CTCAISummon@@UAE@XZ
+addr       parity           behav  name
+004debd4   RELOCATION_MATCH PASS   CTCTargetingSpirit
+004df2d4   RELOCATION_MATCH PASS   CTCAISummon
+004e3ee1   RELOCATION_MATCH PASS   ~CTCDExplosion
+004e7578   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+004e7578   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e7578   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e7578   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004e7578   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e7578   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004e7578   WARN SHARED_HEADER_AVAILABLE CTCBoastingPodium (engine/CTCBoastingPodium.h)
+004e7578   RELOCATION_MATCH PASS   ~CTCBoastingPodium
+00802420   RELOCATION_MATCH PASS   GetTargetedPos
+004e0064   WARN STANDIN_LEAF ??_GCTCTargetingAI@@UAEPAXI@Z (catalog CTCTargetingAI::`scalar_deleting_destructor'; names another function)
+004e0064   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e1023   WARN STANDIN_LEAF ??_GCTCTargetingSpirit@@UAEPAXI@Z (catalog CTCTargetingSpirit::`scalar_deleting_destructor'; names another function)
+004e1023   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e1437   RELOCATION_MATCH PASS   ~CTCKraken
+004e37a3   WARN STANDIN_LEAF ??_GCTCTargetingPlayer@@UAEPAXI@Z (catalog CTCTargetingPlayer::`scalar_deleting_destructor'; names another function)
+004e37a3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  004debd4 RELOCATION_MATCH CTCTargetingSpirit::??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z
+  004df2d4 RELOCATION_MATCH CTCAISummon::??0CTCAISummon@@QAE@AAVCThing@@@Z
+  004e3ee1 RELOCATION_MATCH CTCDExplosion::??1CTCDExplosion@@UAE@XZ
+  004e7578 RELOCATION_MATCH CTCBoastingPodium::??1CTCBoastingPodium@@UAE@XZ
+  00802420 RELOCATION_MATCH CTCTargetingPlayer::?GetTargetedPos@CTCTargetingPlayer@@UBE_NAAVC3DVector@@M@Z
+  004e0064 RELOCATION_MATCH CTCTargetingAI::??_GCTCTargetingAI@@UAEPAXI@Z
+  004e1023 RELOCATION_MATCH CTCTargetingSpirit::??_GCTCTargetingSpirit@@UAEPAXI@Z
+  004e1437 RELOCATION_MATCH CTCKraken::??1CTCKraken@@UAE@XZ
+  004e37a3 RELOCATION_MATCH CTCTargetingPlayer::??_GCTCTargetingPlayer@@UAEPAXI@Z

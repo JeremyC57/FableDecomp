@@ -1,3 +1,19 @@
-#include <stdlib.h>
+// Behaviour test for 0x004DB72D: the base of an empty list allocates one node that is its own neighbour
+#include "../src/compiled/00/4d/global_ListNodeInitSelfLinked14_004db72d.cpp"
 #include <stdio.h>
-struct Node{Node* next;Node* previous;};static void** Run(void** out){*(unsigned long*)out&=0;Node* node=(Node*)malloc(0x14);if(!node)return 0;node->next=node;node->previous=node;*out=node;return out;}int main(){void* head=(void*)1;if(Run(&head)!=&head||!head)return 1;Node* node=(Node*)head;if(node->next!=node||node->previous!=node)return 2;((unsigned char*)node)[0x13]=0x5a;free(node);puts("CIRCULARINIT_004db72d_PASS");return 0;}
+#include <string.h>
+static double g_storage[4];
+
+int main()
+{
+    typedef std::allocator<std::pair<CIntelligentPointer<CThing>, long> > TAllocator;
+    typedef std::_List_base<std::pair<CIntelligentPointer<CThing>, long>, TAllocator> TBase;
+    memset(g_storage, 0xAB, sizeof g_storage);
+    TAllocator allocator;
+    TBase* base = new (g_storage) TBase(allocator);
+    std::_List_node_base* node = *(std::_List_node_base**)base;
+    // An empty list is one node that points to itself in both directions; the base is that one pointer.
+    bool ok = sizeof(TBase) == 4 && node != 0 && node->_M_next == node && node->_M_prev == node && *((unsigned long*)g_storage + 1) == 0xABABABABUL;
+    printf(ok ? "CIRCULARINIT_004db72d_PASS\n" : "004db72d_TEST FAIL\n");
+    return ok ? 0 : 1;
+}

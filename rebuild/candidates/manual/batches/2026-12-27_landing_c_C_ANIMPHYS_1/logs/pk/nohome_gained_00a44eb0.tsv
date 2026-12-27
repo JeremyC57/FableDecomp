@@ -1,0 +1,10 @@
+??$_Destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V1@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@00@Z
+??1?$CArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V1@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@QAE@XZ
+??1?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAE@XZ
+??A?$CArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QAEAAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@I@Z
+?deallocate@?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@QAEXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@I@Z
+?size@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QBEIXZ

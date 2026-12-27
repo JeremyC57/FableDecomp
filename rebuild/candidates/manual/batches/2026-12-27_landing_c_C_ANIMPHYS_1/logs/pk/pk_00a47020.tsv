@@ -1,0 +1,15 @@
+# leaf ??_GC3DSkeletalMorph@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QAEAAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QBEPAVC3DSkeletalMorphParameter@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@QAEXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V1@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V1@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QAE@XZ
+EQ	EQ	00a44eb0	a,b,c	strong	138	138	y	y	??1C3DSkeletalMorph@@UAE@XZ

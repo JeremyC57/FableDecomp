@@ -1,0 +1,7 @@
+# leaf ?CTCTargetingPlayer_ScalarDeletingDestructor@@YIPAXPAXHI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTargetPoint@NPlayerTargeting@@QAE@XZ
+EQ	EQ	004d6954	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ
+EQ	EQ	004d9947	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ
+EQ	EQ	004da8b7	a2,b	pickany	64	64	n	y	??1CTCTargetingBase@@UAE@XZ
+EQ	EQ	004e37bf	a,b	pickany	79	79	y	y	??1CTCTargetingPlayer@@UAE@XZ

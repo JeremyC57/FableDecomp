@@ -1,0 +1,3 @@
+address	name	evidence
+00a55400	C3DAnimation2::`vector deleting destructor'`adjustor{44}'	slot 0 of the class table 0x0129D534 (type record C3DAnimation2, part at +0x2C); takes 0x2C from `this` and jumps to 0x00A555C0
+00ad88c0	QuadricOptimiserInternals::COptimisedMesh::`scalar deleting destructor'	slot 0 of the class table 0x0129F05C (type record QuadricOptimiserInternals::COptimisedMesh); Ego_r.pdb, FableWin.pdb and Ego_d.pdb have the name

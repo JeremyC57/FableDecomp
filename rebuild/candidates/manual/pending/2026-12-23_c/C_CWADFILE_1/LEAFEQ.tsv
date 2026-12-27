@@ -1,0 +1,22 @@
+address	head_leaf	new_leaf	map_old	map_new
+0099a540	??0CFileInformation@@QAE@XZ	??0CFileInformation@@QAE@XZ
+00a39b40	??0CWADFile@@QAE@PAVCBankFileAsync@@@Z	??0CWADFile@@QAE@AAVCWADBank@@@Z
+00a39b70	??0CWADFile@@QAE@ABV0@@Z	??0CWADFile@@QAE@ABV0@@Z
+00a39ba0	?Close@CWADFile@@UAEXXZ	?Close@CWADFile@@UAEXXZ
+00a39bb0	?Read@CWADFile@@UAEXPAXJPAVCASuspendableProcess@@@Z	?Read@CWADFile@@UAEXPAXJPAVCASuspendableProcess@@@Z
+00a39be0	?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z	?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
+00a39bf0	?SetPosition@CWADFile@@UAEXJ@Z	?SetPosition@CWADFile@@UAEXJ@Z
+00a39c00	?MovePosition@CWADFile@@UAEXJ@Z	?MovePosition@CWADFile@@UAEXJ@Z
+00a39c10	?CWADFile_GetPosition@@YIHPBE@Z	?GetPosition@CWADFile@@UBEJXZ
+00a39c20	?GetLength@CWADFile@@UBEJXZ	?GetLength@CWADFile@@UBEJXZ
+00a39c30	?IsIOFinished@CWADFile@@UBE_NXZ	?IsIOFinished@CWADFile@@UBE_NXZ
+00a39c40	?GetPathname@CWADFile@@UBE?AVCWideString@@XZ	?GetPathname@CWADFile@@UBE?AVCWideString@@XZ
+00a39c70	?GetAlignment@CWADFile@@UBEJXZ	?GetAlignment@CWADFile@@UBEJXZ
+00a39c80	?Clone@CWADFile@@UAEPAV1@XZ	?Clone@CWADFile@@UBEPAVCAFile@@XZ
+00a39cc0	?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
+00a39d20	?GetFileInformation@CWADFile@@UAE?AVCFileInformation@@XZ	?GetFileInformation@CWADFile@@UAE?AVCFileInformation@@XZ
+00a39d80	??0CWADFile@@QAE@PAVCBankFileAsync@@ABVCWideString@@W4FileAccessType@@K@Z	??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z	?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
+00a39dc0	_CWADFile_Open	?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	_ForwardTarget_00a39cc0	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
+00a39dd0	?SetLength@CWADFile@@UAEXJ@Z	?SetLength@CWADFile@@UAEXJ@Z
+00a39de0	?IsOpen@CWADFile@@UBE_NXZ	?IsOpen@CWADFile@@UBE_NXZ
+00a39df0	??_GCWADFile@@UAEPAXI@Z	??_GCWADFile@@UAEPAXI@Z

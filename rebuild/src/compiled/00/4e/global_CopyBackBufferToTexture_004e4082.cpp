@@ -1,26 +1,20 @@
-// CopyBackBufferToTexture @ 0x004e4082  CDisplayManager  __fastcall -> CTexture*
-// Leaf: ?CDisplayManager_CopyBackBufferToTexture@@YIPAVCTexture@@PAVCDisplayManager@@PAX@Z
-//
-// Forwarder: builds two transient bool flags (default state), hands their
-// addresses to the texture-format worker at 0x4dd487, then returns `this`
-// (the CDisplayManager, reinterpreted as the produced CTexture*). The two
-// flags have non-overlapping scopes, so VC7.1 packs them into the single
-// [ebp-1] stack byte and emits an independent `lea` per argument.
-#pragma optimize("y",off)   // retail kept the ebp frame (leave epilog)
-#pragma optimize("s",on)    // retail favored size here (leave, no CSE fold)
-
-class CTexture;
-class CDisplayManager;
-
-// worker @ 0x4dd487 (TextureFormat_Handler_14): __stdcall(bool*, bool*)
-void __stdcall CopyBackBuffer_FormatStep(bool* a, bool* b);
-
-CTexture* __fastcall CDisplayManager_CopyBackBufferToTexture(CDisplayManager* self, void* /*edx*/)
-{
-    bool* a;
-    bool* b;
-    { bool flagA; a = &flagA; }
-    { bool flagB; b = &flagB; }
-    CopyBackBuffer_FormatStep(a, b);
-    return (CTexture*)self;
-}
+// std::map<unsigned __int64, CGroupMemberData>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+// Leaf: ??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E4082, 25 bytes, thiscall, plain `ret`, compiled for size (both empty temporaries share the byte [ebp-1]; returns this).
+// Type: CTCCreatureGroup::Members (Ego_r.pdb); the only caller is that class's constructor 0x004E5C2F.
+// Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`.
+// Callee: the tree constructor 0x004DD487.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#include "stlport/fable_map.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CGroupMemberData.h"
+template std::map<unsigned __int64, CGroupMemberData, std::less<unsigned __int64>, std::allocator<std::pair<const unsigned __int64, CGroupMemberData> > >::map();

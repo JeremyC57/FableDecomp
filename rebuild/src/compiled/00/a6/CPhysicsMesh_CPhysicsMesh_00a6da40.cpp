@@ -62,14 +62,11 @@ public:
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 
-class CIVCountedBase {                                  // intrusive counted base: vptr + the +4 word
-public:
-    virtual ~CIVCountedBase();
-    long BaseCount;                                     // +0x04
-    CIVCountedBase() : BaseCount(1) {}
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#include "engine/CIVCountedPointeeBase.h"               // vptr, IVRefCount +0x04; two virtual functions
 
-class CPhysicsMesh : public CIVCountedBase {            // vtable 0x0129DC68
+class CPhysicsMesh : public CIVCountedPointeeBase {            // vtable 0x0129DC68
 public:
     unsigned long                                ReferenceCount;               // +0x08
     bool                                         NavigationLineListInfo;       // +0x0c

@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00414f30   RELOCATION_MATCH PASS   CConsoleCommandBase
+00a0d410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a0d290   RELOCATION_MATCH PASS   CAInputProcess
+
+WINS: 3
+  00414f30 RELOCATION_MATCH CConsoleCommandBase::??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z
+  00a0d410 RELOCATION_MATCH CAInputProcess::??_GCAInputProcess@@UAEPAXI@Z
+  00a0d290 RELOCATION_MATCH CAInputProcess::??0CAInputProcess@@QAE@XZ
+addr       parity           behav  name
+00a0d2d0   RELOCATION_MATCH PASS   RemoveFromInterface
+00a673a0   MATCH            PASS   SetHasInputFocus
+
+WINS: 2
+  00a0d2d0 RELOCATION_MATCH CAInputProcess::?RemoveFromInterface@CAInputProcess@@QAEXXZ
+  00a673a0 MATCH CMouse::?SetHasInputFocus@CMouse@@UAEX_N@Z
+addr       parity           behav  name
+00a0d3d0   RELOCATION_MATCH PASS   ~CAInputProcess
+00a673b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00a0d3d0 RELOCATION_MATCH CAInputProcess::??1CAInputProcess@@UAE@XZ
+  00a673b0 RELOCATION_MATCH CMouse::??_GCMouse@@UAEPAXI@Z

@@ -1,0 +1,1 @@
+HOME_CHANGE 00f344c0 NODUPLICATES -> ANY, as measured (compiler-generated default constructor (the class records in Ego_r.pdb, FableWin.pdb and Ego_d.pdb mark it so); FableWin.pdb has it once, in register_defs.obj directly behind its first user _Uninit_def_fill_n<CFeatDef>; called at 0x00F34436 and 0x00F349BB)

@@ -1,8 +1,4 @@
+// CWADFile::IsIOFinished() const -- always true
 // Leaf: ?IsIOFinished@CWADFile@@UBE_NXZ
-#define FABLE_RETAIL_CWADFILE
-#include "engine/CWADFile.h"
-bool CWADFile::IsIOFinished() const
-{
-    return true;
-}
-// Flatten route (flatten_pilot v4, NF324): CWADFile_IsIOFinished -> CWADFile::IsIOFinished, the RTTI-placed PDB member; class model: engine/CWADFile.h under FABLE_RETAIL_CWADFILE.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C30. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
+#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"

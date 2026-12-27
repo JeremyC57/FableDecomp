@@ -1,0 +1,5 @@
+# leaf ??0CAInputProcess@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLinkedListPosition@@QAE@XZ
+EQ	EQ	00a0d2d0	b,c	strong	33	33	n	n	?RemoveFromInterface@CAInputProcess@@QAEXXZ
+EQ	EQ	00a0d3d0	b,c	strong	46	46	n	n	??1CAInputProcess@@UAE@XZ
+EQ	EQ	00a0d410	c	pickany	67	67	n	y	??_GCAInputProcess@@UAEPAXI@Z

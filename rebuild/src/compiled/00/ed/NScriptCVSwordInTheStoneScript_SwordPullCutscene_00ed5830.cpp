@@ -8,7 +8,7 @@
 //   movie PImp dtor 0x006E7AB0, cast map operator[] 0x00CD3D2E / dtor 0x00CDBFB0, RunCutsceneMacro 0x00CBFB7D, IsActiveThreadTerminating
 //   0x00CB7940, pGlobalScriptDef 0x0143E90C (SwordInTheStone* fields).
 // Layout: engine/CV_SwordInTheStoneScript.h (new, 0x80): SwordRemovalAttemptCount +0x48 .. CrowdSwordTimer +0x7C.
-// Shape: WaspBoss cutscene model plus the ScriptedThingBase OUTOFLINE_DTOR opt-in; ends with SwordRemovalAttemptCount++.
+// Shape: WaspBoss cutscene model plus the ScriptedThingBase handle; ends with SwordRemovalAttemptCount++.
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
@@ -18,8 +18,10 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_STLP_MAP
+// Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves the cast map's _M_erase declared but not defined, so this file refers to
+//   the owner row 0x00CD344A instead of writing its own pick-any copy; retail calls it out of line there (NF178b, stlport/fable_map.h).
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST,SCRIPT_AI_PRIORITY_LOW,SCRIPT_AI_PRIORITY_MEDIUM,SCRIPT_AI_PRIORITY_HIGH,SCRIPT_AI_PRIORITY_HIGHEST };
 // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
 //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy

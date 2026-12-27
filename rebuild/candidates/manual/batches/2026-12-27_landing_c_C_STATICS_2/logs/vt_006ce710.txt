@@ -1,0 +1,5 @@
+006ce710.obj ??_7CGroundNavigatorExternalInterface@@6B@ retail 0125ec9c slots 25 OK notes 0
+  23 OK 006ce710 ??_ECGroundNavigatorExternalInterface@@UAEPAXI@Z ??_G bytes EQ (30)
+006ce710.obj ??_7CNavigatorExternalInterface@@6B@ retail 01241d74 slots 25 BAD notes 1
+  23 BAD 004df532 ??_ECNavigatorExternalInterface@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

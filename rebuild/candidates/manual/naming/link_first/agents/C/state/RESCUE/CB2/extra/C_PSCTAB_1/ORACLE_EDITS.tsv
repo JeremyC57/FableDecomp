@@ -3,3 +3,5 @@ address	field	old	new
 00af1200	name	NParticleEngine::CParticleDataBank::vfunc_20	NParticleEngine::CParticleDataBank::PrepareDataForInclusion
 00af1280	name	NParticleEngine::CParticleDataBank::GetEmitterInfo	NParticleEngine::CParticleDataBank::GetParticleEmitterInfo
 00af1ce0	name	_global::Copy_ParticleEmitterInfo_00af1ce0	std::__copy<NParticleEngine::CParticleEmitterInfo *,NParticleEngine::CParticleEmitterInfo *,int>
+00af1b30	name	_global::CopyBackward_ParticleEmitterInfo_00af1b30	std::__copy_backward<NParticleEngine::CParticleEmitterInfo *,NParticleEngine::CParticleEmitterInfo *,int>
+00ae8a80	name	NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate_00ae8a80	NParticleEngine::CParticleEmitterDatabase::GetEmitterTemplate

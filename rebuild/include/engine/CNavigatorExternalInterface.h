@@ -50,7 +50,9 @@ public:
  // static __fastcall maintenance functions (Ego_r.pdb: `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'`
  // 0x013D2834; ?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z,
  // ?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@Z).
- static std::list<std::vector<const CSteeringAgent*>*> AgentLists;
+protected:
+ static std::list<std::vector<const CSteeringAgent*>*> AgentLists;   // protected in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (@@1V)
+public:
  static void FABLE_FASTCALL RemoveAgentFromLists(const CSteeringAgent* agent);
  static void FABLE_FASTCALL RemoveAgentListFromLists(std::vector<const CSteeringAgent*>* agentList);
 #endif

@@ -1,0 +1,7 @@
+# leaf ??1CInputProcessManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CLinkedList@VCAInputProcess@@@@QAE@XZ
+EQ	EQ	004159a0	a2,b,c	pickany	11	11	n	n	??0CGameEvent@@QAE@XZ
+EQ	EQ	004038c0	a2,b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CProcessedInput@@QAE@XZ
+EQ	EQ	00a0d4a0	b,c	strong	76	76	n	n	??0CInputProcessManager@@QAE@XZ
+EQ	EQ	00a0d950	c	pickany	43	43	n	y	??_GCInputProcessManager@@UAEPAXI@Z

@@ -28,6 +28,10 @@ public:
     // Native00a86ea0: thiscall, five stack parameters,ret20; both PDB symbols QBEX.
     void GetCollidedWithTriangles(const CPhysicsMesh*,float,const C3DVector&,
         const C3DVector&,std::vector<long>&) const;
+#ifdef FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CREATE
+    // Opt-in (kit C_ANIMPHYS_1, row 0x00A86CD0): public static in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declaration only. Needs FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CALCULATE_PASS32.
+    static const CIPhysicsFacesSegmentBase* FABLE_FASTCALL Create(const CArray<C3DTriangle2>& face_list, const CArray<C3DVector>& point_list);   // 0x00A86CD0
+#endif
 protected:
 #ifdef FABLE_RETAIL_CIPHYSICSFACESSEGMENTBASE_LASTSEARCH
     // Opt-in (static initializer pair 0x01224420 / 0x0122AAF0): Ego_d exact, protected statics. Declaration only: no layout change.

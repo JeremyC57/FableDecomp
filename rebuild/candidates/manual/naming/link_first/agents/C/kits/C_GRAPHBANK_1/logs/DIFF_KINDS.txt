@@ -1,0 +1,1935 @@
+# C_GRAPHBANK_1: every changed line against bc115f6703: 34 source files, 2675 lines. X is the class the row declares.
+# lines	files	pattern
+151	25	- };
+103	22	- (empty line)
+69	14	- public:
+62	24	- }
+49	23	- {
+25	14	+ (empty line)
+17	8	- virtual void v00();
+15	6	+ }
+14	7	+ {
+14	8	- private:
+13	9	- virtual ~X();
+8	8	+ #include "../src/compiled/00/a6/CTextureManager_CTextureManager_00a6a360.cpp"
+8	8	- #include "engine/CCountedPointer.h"
+7	7	+ #define FABLE_RETAIL_CARRAY
+7	7	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+7	7	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+7	7	+ #define FABLE_RETAIL_STLP_VECTOR
+7	3	- virtual void Close(); // ...
+7	5	- virtual ~X(); // ...
+6	6	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+6	6	- namespace std {
+5	5	+ #define FABLE_RETAIL_CBANKSTATEBLOCK_INLINE_DTOR
+5	5	+ #define FABLE_RETAIL_CCHARSTRING
+5	5	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+5	5	+ #define FABLE_RETAIL_CPIXELFORMAT
+5	5	+ #define FABLE_RETAIL_CTEXTURE
+5	5	+ #define FABLE_RETAIL_STLP_VECTOR_C
+5	5	+ #include "../src/compiled/00/9f/CGraphicDataBank_CGraphicDataBank_009fea20.cpp"
+5	5	- #include "rebuild_abi.h"
+4	4	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
+4	4	+ #define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK
+4	4	+ #define FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK_IMPLICIT_DTOR
+4	4	+ #define FABLE_RETAIL_CGRAPHICDATABANK_DELAYS_PASS23
+4	4	+ #define FABLE_RETAIL_CGRAPHICDATABANK_ORIGINAL_METHODS_PASS22
+4	4	+ #define FABLE_RETAIL_CTEXTUREMANAGER_CLASS
+4	4	+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+4	4	+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+4	4	+ #include "../src/compiled/00/a4/CLipSyncDataBankEntry_BeginLoading_00a42980.cpp"
+4	4	+ #include "engine/CTextureManager.h"
+4	4	+ #include "fable_compiler.h"
+4	4	+ #include "fable_string.h"
+4	4	- #include "engine/CBaseClass.h" // ...
+4	4	- #include "fable_compiler.h"
+4	2	- virtual void PrepareDataForInclusion(unsigned long,const BankArrayView<CCharString>&,unsigned long,StatePointer,OutputStream&,OutputStream&);
+3	3	+ #define FABLE_RETAIL_CBANKFILE_CTOR_DECL
+3	3	+ #define FABLE_RETAIL_CGRAPHICDATABANK_STATEBLOCK
+3	3	+ #define FABLE_RETAIL_CGRAPHICINFO_DTOR
+3	3	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+3	3	+ #define FABLE_RETAIL_CRESOURCELIST
+3	3	+ #define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
+3	3	+ #include "engine/CGraphicDataBank.h"
+3	3	+ #include "engine/CGraphicInfo.h"
+3	3	- #define FABLE_RETAIL_DEF_CLASS_BASE
+3	3	- #include "engine/CPixelFormat.h"
+3	3	- class CBankFileAsyncData;
+3	3	- class CGraphicDataBank;
+3	3	- class CGraphicInfoFrame;
+3	3	- virtual void Destroy(); // ...
+3	3	- } // ...
+2	2	+ #define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+2	2	+ #define FABLE_RETAIL_CMESHBANKSTATEBLOCK
+2	2	+ #define FABLE_RETAIL_SCOPED_PTR
+2	2	+ #define FABLE_RETAIL_SCOPED_PTR_RESET
+2	2	+ #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+2	2	+ #include "../src/compiled/00/a0/STLvector_resize_00a016f0.cpp"
+2	2	+ #include "../src/compiled/00/a2/CMeshBankStateBlock_CMeshBankStateBlock_00a2d650.cpp"
+2	2	- #define FABLE_RETAIL_CCHARSTRING
+2	2	- #include "engine/C3DVector.h"
+2	2	- #include "engine/CArray.h"
+2	2	- #include "engine/CBankFile.h"
+2	2	- #include "engine/CBaseClassNonCopyable.h"
+2	2	- #include "engine/CGraphicBankStateBlock.h"
+2	2	- #include "engine/CResourceList.h"
+2	2	- #include "engine/CTexture.h"
+2	2	- #include "engine/_quarantine/CGraphicDataBank.h"
+2	2	- #include "fable_string.h"
+2	2	- #undef CGraphicDataBank
+2	2	- #undef CTexture
+2	2	- class C3DBoundingBox;
+2	2	- class CCharString;
+2	2	- class CGraphicInfo;
+2	2	- class CLipSyncSampleData;
+2	2	- class CManagedTextureData;
+2	2	- class CManagedTextureOwner;
+2	2	- class CMovableResourceMemoryPool;
+2	2	- class CVolumeTexture;
+2	2	- class CWideString;
+2	2	- struct CharArray;
+2	2	- struct GraphicInfo;
+2	2	- struct IDirect3DTexture9;
+2	2	- virtual CCharString GetEnumerationType(unsigned long)const;
+2	2	- virtual CDateAndTime GetLastModifiedTime(const CCharString&);
+2	2	- virtual bool IsDiskFile(unsigned long,unsigned long);
+2	2	- virtual bool IsUsingSurfaces()const;
+2	2	- virtual bool OpenFileReadOnly(const CWideString& name, unsigned long flags); // ...
+2	2	- virtual bool OpenFileReadOnly(const CWideString&,unsigned long);
+2	2	- virtual bool OpenReadOnly(const CCharString& name, unsigned long flags); // ...
+2	2	- virtual bool OpenReadOnly(const CCharString&,unsigned long);
+2	2	- virtual unsigned long AdjustUpdateEntries();
+2	2	- virtual unsigned long GetDataFormatVersion()=0;
+2	2	- virtual unsigned long GetGraphicFrameHeight(unsigned long,unsigned long)const;
+2	2	- virtual unsigned long GetGraphicFrameWidth(unsigned long,unsigned long)const;
+2	2	- virtual unsigned long GetGraphicMaxHeight(unsigned long)const;
+2	2	- virtual unsigned long GetGraphicMaxWidth(unsigned long)const;
+2	2	- virtual unsigned long GetNoFramesInGraphic(unsigned long)const;
+2	2	- virtual void AddEntryMultipleFiles(const CCharString&,unsigned long,const BankArrayView<CCharString>&,StatePointer);
+2	2	- virtual void Close();
+2	2	- virtual void Close();virtual unsigned long GetDataFormatVersion();virtual void NotifyBankSize(unsigned long,const BankArrayView<BankTypeCount>&);virtual void NotifyBankOpened();
+2	2	- virtual void DeleteThis(); // ...
+2	2	- virtual void GetDefault(CBankStateBlock& block) = 0;
+2	2	- virtual void GetDefault(CBankStateBlock& block);
+2	2	- virtual void NotifyBankOpened();
+2	2	- virtual void NotifyBankSize(unsigned long,const BankArrayView<BankTypeCount>&);
+2	2	- virtual void NotifyEntryAdded(unsigned long,unsigned long,const CharArray&);
+2	2	- virtual void NotifyEntryAdded(unsigned long,unsigned long,const CharArray&);virtual void NotifyEntryUpdated(unsigned long,unsigned long,const CharArray&);virtual void NotifyEntryRemoved(unsigned long);
+2	2	- virtual void NotifyEntryRemoved(unsigned long);
+2	2	- virtual void NotifyEntryUpdated(unsigned long,unsigned long,const CharArray&);
+2	2	- virtual void NotifyPostEntriesLoaded();
+2	2	- virtual void OpenFileReadWrite(const CWideString& name, unsigned long flags, unsigned long alignment); // ...
+2	2	- virtual void OpenFileReadWrite(const CWideString&,unsigned long,unsigned long);
+2	2	- virtual void OpenReadWrite(const CCharString& name, unsigned long flags, unsigned long alignment); // ...
+2	2	- virtual void OpenReadWrite(const CCharString&,unsigned long,unsigned long);
+2	2	- virtual void Update();
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONINFO
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONMANAGER_HP7_DECLS
+1	1	+ #define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_RESET
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_C3DVECTOR
+1	1	+ #define FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
+1	1	+ #define FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER
+1	1	+ #define FABLE_RETAIL_CBANKFILE_EDITOR_ENTRY_UPDATE
+1	1	+ #define FABLE_RETAIL_CBANKFILE_ENTRIES
+1	1	+ #define FABLE_RETAIL_CCONTAINMENTVOLUME
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CENGINECOMPONENT
+1	1	+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+1	1	+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_ADDCUSTOMMORPHTEXTURE
+1	1	+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
+1	1	+ #define FABLE_RETAIL_CGRAPHICDATABANK_GETPTEXTUREMANAGER_INLINE
+1	1	+ #define FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CGRAPHICINFO_CONSTRUCT
+1	1	+ #define FABLE_RETAIL_CGRAPHICINFO_DEFAULT_CTOR
+1	1	+ #define FABLE_RETAIL_CIPHYSICSFACESSEGMENTBASE_LASTSEARCH
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+1	1	+ #define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
+1	1	+ #define FABLE_RETAIL_CMANAGEDTEXTUREDATA_COMPGEN_DTOR
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK
+1	1	+ #define FABLE_RETAIL_CMESHDATABANKENTRY
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_BASES
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_CLOSE
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_CTOR
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_MEMBERS
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+1	1	+ #define FABLE_RETAIL_CPHYSICSMESH_BOUNDS
+1	1	+ #define FABLE_RETAIL_CPHYSICSMESH_CALCULATEBOUNDINGINFO
+1	1	+ #define FABLE_RETAIL_CPHYSICSMESH_CTOR
+1	1	+ #define FABLE_RETAIL_CPHYSICSMESH_INTERSECTION_PASS23
+1	1	+ #define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+1	1	+ #define FABLE_RETAIL_CPHYSICSMESH_NAVIGATIONLINELEVELS
+1	1	+ #define FABLE_RETAIL_CPREALLOCTEXTUREPOOL_COMPGEN_DTOR
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST_CTOR
+1	1	+ #define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+1	1	+ #define FABLE_RETAIL_CSURFACE
+1	1	+ #define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY
+1	1	+ #define FABLE_RETAIL_CSURFACE_COPYFROMSURFACE
+1	1	+ #define FABLE_RETAIL_CSYMBOLMAP
+1	1	+ #define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+1	1	+ #define FABLE_RETAIL_CTEXTUREMANAGER_ALLOCATETEXTURE
+1	1	+ #define FABLE_RETAIL_CTEXTUREMANAGER_POOLS
+1	1	+ #define FABLE_RETAIL_CTEXTURE_EXTENTS_INLINE
+1	1	+ #define FABLE_RETAIL_CTEXTURE_GENERATEMIPMAPS
+1	1	+ #define FABLE_RETAIL_CTEXTURE_SIZED
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_GFGETNEXTPOWEROFTWO_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_GFPISNULL_CCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_LIPSYNC_CDATA_COMPGEN_DTOR
+1	1	+ #define FABLE_RETAIL_LIPSYNC_ENTRY_SIZEOF
+1	1	+ #define FABLE_RETAIL_LIPSYNC_GETDATA_PASS33
+1	1	+ #define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
+1	1	+ #define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
+1	1	+ #define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+1	1	+ #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+1	1	+ #define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CREATE
+1	1	+ #define FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
+1	1	+ #define FABLE_RETAIL_PHYSICS_MESH_READER_PASS30
+1	1	+ #define FABLE_RETAIL_STLP_CHAR_LONG_ERASE_OWNER_PASS26
+1	1	+ #define FABLE_RETAIL_STLP_COPY_NOINLINE
+1	1	+ #define FABLE_RETAIL_STLP_FILL_NOINLINE
+1	1	+ #define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+1	1	+ #define FABLE_RETAIL_TEXTUREPOOL_RESIZE_PASS30
+1	1	+ #define FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
+1	1	+ #define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+1	1	+ #define FABLE_RETAIL_VT_CMESHDATABANK
+1	1	+ #include "../src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6da40.cpp"
+1	1	+ #include "../src/compiled/00/aa/C3DAnimFileXLoader_C3DAnimFileXLoader_00aa4710.cpp"
+1	1	+ #include "engine/C2DExtentsI.h"
+1	1	+ #include "engine/C2DLineF.h"
+1	1	+ #include "engine/C3DAnimFileXLoader.h"
+1	1	+ #include "engine/C3DAnimationInfo.h"
+1	1	+ #include "engine/C3DAnimationManager.h"
+1	1	+ #include "engine/C3DMeshFileXLoader.h"
+1	1	+ #include "engine/C3DMeshInfo.h"
+1	1	+ #include "engine/CBankFileAsyncEntry.h"
+1	1	+ #include "engine/CEngineSurfaceCompositionManager.h"
+1	1	+ #include "engine/CGraphicBankStateBlock.h"
+1	1	+ #include "engine/CGraphicInfoFrame.h"
+1	1	+ #include "engine/CMeshBankStateBlock.h"
+1	1	+ #include "engine/CMeshDataBank.h"
+1	1	+ #include "engine/CPhysicsMesh.h"
+1	1	+ #include "engine/CPhysicsMeshInfo.h"
+1	1	+ #include "engine/CSurface.h"
+1	1	+ #include "engine/CTexture.h"
+1	1	+ #include "engine/GFGetNextPowerOfTwo.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+1	1	- #define FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL
+1	1	- #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+1	1	- #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+1	1	- #define FABLE_RETAIL_CMESHBANKSTATEBLOCK
+1	1	- #define FABLE_RETAIL_CPIXELFORMAT
+1	1	- #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+1	1	- #define FABLE_RETAIL_STLP_MAP
+1	1	- #define FABLE_RETAIL_STLP_NAMES_DTOR
+1	1	- #define FABLE_RETAIL_STLP_SET
+1	1	- #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY // ...
+1	1	- #include "../src/compiled/00/a6/CManagedTextureData_CManagedTextureData_00a6b5b0.cpp"
+1	1	- #include "../src/compiled/00/a6/CTextureManager_CTextureManager_00a6a440.cpp"
+1	1	- #include "engine/CBaseClassNonCopyable.h" // ...
+1	1	- #include "engine/CGraphicInfoFrame.h"
+1	1	- #include "engine/CIVCountedPointeeBase.h"
+1	1	- #include "engine/CIVCountedPointeeBase.h" // ...
+1	1	- #include "engine/CIVCountedPointer.h"
+1	1	- #include "engine/CMeshBankStateBlock.h"
+1	1	- #include "engine/ESurfacePool.h"
+1	1	- class C2DBoxI;
+1	1	- class C2DLineF;
+1	1	- class C3DMeshFile;
+1	1	- class C3DMeshStripifier;
+1	1	- class C3DQuadricBasedMeshOptimiser;
+1	1	- class CCharString; // ...
+1	1	- class CLipSyncDataBank;
+1	1	- class CLipSyncEntry;
+1	1	- class CMeshDataBank;
+1	1	- class CMeshDataBankEntry;
+1	1	- class CPushBufferBuildInfo;
+1	1	- class CTexture;
+1	1	- class CTextureManager;
+1	1	- class CXboxBufferMemoryPool;
+1	1	- namespace boost {
+1	1	- protected:
+1	1	- struct IDirect3DSurface9;
+1	1	- struct IDirect3DVolumeTexture9;
+1	1	- virtual bool IsResourceLoaded() const;
+1	1	- virtual bool OpenFileReadOnly(const CWideString& fileName, unsigned long flags); // ...
+1	1	- virtual bool UnloadResource();
+1	1	- virtual long __stdcall QueryInterface(const void* riid, void** object) = 0;
+1	1	- virtual unsigned long __stdcall AddRef() = 0;
+1	1	- virtual unsigned long __stdcall Release() = 0;
+1	1	- virtual void Delete(); // ...
+1	1	- virtual void Destroy(int flags); // ...
+1	1	- virtual void OnResourceLoaded();
+1	1	- virtual void OpenFileReadWrite(const CWideString& fileName, unsigned long create, unsigned long flags); // ...
+1	1	- virtual void v000();
+1	1	- virtual void v001();
+1	1	- virtual void v01();
+1	1	- virtual void v02();
+1	1	- virtual ~X() {}
+
+# lines that fit no pattern, in full: 1644
+009fd990	- // CGraphicDataBank::PrepareDataForInclusion (0x009fd990)
+009fd990	- // Leaf: ?CGraphicDataBank_PrepareDataForInclusion@@YIXPAVCGraphicDataBank@@PAXPAVCWorldMap@@JPBUCArrayStr@@JPAUCCountedPtr@@PAVCDataOutputStream@@5@Z
+009fd990	- void __cdecl operator delete(void* block);   // MSVCR71 import thunk 0x00BFE9BC
+009fd990	- struct CCountedPtr { long count; void (__fastcall *release)(void*); void* obj; };
+009fd990	- class CGraphicDataBank; class CWorldMap; struct CArrayStr; class CDataOutputStream;
+009fd990	- void __fastcall CGraphicDataBank_PrepareDataForInclusion(CGraphicDataBank* bank, void*, CWorldMap* a1, long a2, const CArrayStr* a3, long a4, CCountedPtr* p, CDataOutputStream* out1, CDataOutputStream* out2){ if (p){ if (--p->count == 0){ p->release(p->obj); operator delete(p); } } }
+009fd990	+ // CGraphicDataBank::PrepareDataForInclusion(..) -- nothing in Fable.exe but the release of the state block, which comes by value
+009fd990	+ // Leaf: ?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+009fd990	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FD990, 32 bytes.
+009fd990	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Slot 16 of the class table 0x0129C8CC.
+009fd990	+ void CGraphicDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&)
+009fdb80	- // CGraphicInfoFrame::CGraphicInfoFrame() -- default constructor: CBaseClass(), the CGraphicInfoFrame vftable, Data's null CIVCountedPointer (FrameNum / SmallMipmapLevel / GraphicInfo left as they are)
+009fdb80	+ // CGraphicInfoFrame::CGraphicInfoFrame() -- the CBaseClass base, no frame data
+009fdb80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FDB80, 25 bytes: push esi ; mov esi,ecx ; call CBaseClass::CBaseClass 0x0099A2D0 ;
+009fdb80	- //   mov [esi],offset ??_7CGraphicInfoFrame@@6B@ (0x0129C878) ; mov [esi+8],0 ; mov eax,esi ; pop esi ; ret. RELOCATION_MATCH.
+009fdb80	- // Name: Ego_r.pdb / FableWin.pdb ??0CGraphicInfoFrame@@QAE@XZ. Class: engine/CGraphicInfoFrame.h (Ego_r.pdb layout, STATICBLOCKS_TEXTURE_HELPERS
+009fdb80	- //   branch) through the new declaration-only opt-in FABLE_RETAIL_CGRAPHICINFOFRAME_CTOR_DECL; replaces the HEAD placeholder model (pad +
+009fdb80	- //   SZeroed), whose generated ??_GCGraphicInfoFrame@@UAEPAXI@Z had no member release (a differing copy of the same spelling). The
+009fdb80	- //   destructor stays compiler-generated (Ego_r / FableWin compgen=1). B_GIFRAME_1 copy row (spelling unchanged).
+009fdb80	+ // Flags: /O2 /Oy /W3 /Gr
+009fdb80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FDB80, 25 bytes.
+009fdb80	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009fdb80	+ // Unit: include-only row (Option S) of 0x00A016F0, whose file defines this constructor; resize expands it. Ego_r.pdb and FableWin.pdb have it among the functions of lib_graphic_data_bank.obj.
+009fdb80	- // Fidelity: scaffolding, not retail. Inline-order harness (R-B2-4, under the owner's 2026-12-19 DEFDTOR emission-harness form): a
+009fdb80	- // non-inline function that copies and destroys a frame ahead of the constructor, so VC7.1 expands the compiler-generated
+009fdb80	- // ~CGraphicInfoFrame with its CIVCountedPointer release inside the generated ??_GCGraphicInfoFrame@@UAEPAXI@Z, as retail 0x00A009A0 does.
+009fdb80	- void DestroyGraphicInfoFrameCopy_009FDB80(const CGraphicInfoFrame& frame)
+009fdb80	-     CGraphicInfoFrame copy(frame);
+009fdb80	- CGraphicInfoFrame::CGraphicInfoFrame()
+009fea20	- // CGraphicDataBank::CGraphicDataBank() -- construct the async bank-file and resource-bank bases, empty graphic lists, the default-format state block, unset pixel formats, null blank textures, and create the bank's texture manager
+009fea20	+ // CGraphicDataBank::CGraphicDataBank() -- empty lists, the default state block, no pixel formats and no blank textures; makes the texture manager of the bank
+009fea20	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FEA20, length 337 bytes (`ret`).
+009fea20	- // Callees: CBankFileAsync::CBankFileAsync @ 0x009D5F80, CResourceBank::CResourceBank @ 0x009FC5F0, operator new @ 0x00BFEA1A,
+009fea20	- //   CTextureManager::CTextureManager @ 0x00A6A360, CCountedPointer<CTextureManager>::Reset(CTextureManager*) @ 0x00A002E0.
+009fea20	- // Vtables: CGraphicDataBank 0x0129C8CC (primary) / 0x0129C938 (CResourceBank part, +0x164), CGraphicBankStateBlock 0x0129C888.
+009fea20	- // Layout: Ego_r.pdb members at the retail offsets (the landed ~CGraphicDataBank 0x009FEBC0 model: CBankFileAsync 0x164 bytes,
+009fea20	- //   CResourceBank 0x7C, 12-byte vectors): GraphicList +0x1E0, GraphicFrameBuffer +0x1EC, Initialised +0x1F8, StateBlock +0x1FC
+009fea20	- //   (vptr + 14 pixel formats + ...), TextureSizeWarningMaxWidth +0x260, TextureManager +0x280, PixelFormats +0x288,
+009fea20	- //   BlankTextures +0x2B4.
+009fea20	- // Shape: CPixelFormat's default constructor stores -1 (the state block's 14 named formats and the 11-entry array are
+009fea20	- //   written out one by one), CTexture's zeroes both words (a counted loop over the 11 textures); the state block's base
+009fea20	- //   is __declspec(novtable) (no base vptr store).
+009fea20	- class CTextureManager { public:
+009fea20	-     CTextureManager();                          // 0x00A6A360
+009fea20	-     unsigned char _body[0x5d4];
+009fea20	- class CPixelFormat { public:
+009fea20	-     long FormatIndex;
+009fea20	-     CPixelFormat() : FormatIndex(-1) {}
+009fea20	- class CTexture { public:
+009fea20	-     void*         PD3DTexture;                  // +0x00
+009fea20	-     unsigned long Bits;                         // +0x04 ByteLength:28, AllocationSource:4
+009fea20	-     CTexture() : PD3DTexture(0), Bits(0) {}
+009fea20	- template<class T> struct CRetailVector {
+009fea20	-     T* _M_start; T* _M_finish; T* _M_end_of_storage;
+009fea20	-     CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+009fea20	- // Name fix (agentNF27, 2026-11-12, FAM10 NAME_FIXES): the member is the shared CCountedPointer<CTextureManager> (Ego_r.pdb
+009fea20	- //   CGraphicDataBank::TextureManager) and the call at the end is its out-of-line Reset 0x00A002E0, FableWin.pdb
+009fea20	- //   ?Reset@?$CCountedPointer@VCTextureManager@@@@QAEXPAVCTextureManager@@@Z (void, `ret 4` with no return value; it stores
+009fea20	- //   DeleteData<CTextureManager> 0x009FFD20), was the stand-in ??4CTextureManagerPointer@@QAEAAU0@PAVCTextureManager@@@Z (no operator=
+009fea20	- //   taking a T* exists in either PDB; the ctor ignored its result). Declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL).
+009fea20	- struct CPixelFormatSet {                        // the seven per-use formats of a bank state
+009fea20	-     CPixelFormat NonAlpha, Alpha, BooleanAlpha, InterpolatedAlpha, BumpMap, BumpMapAlpha, Signed;
+009fea20	- struct __declspec(novtable) CBankStateBlock {
+009fea20	- class CGraphicBankStateBlock : public CBankStateBlock { public:   // vtable 0x0129C888, 0x64 bytes
+009fea20	-     CPixelFormatSet BankFormats;                // +0x04
+009fea20	-     CPixelFormatSet CompressedBankFormats;      // +0x20
+009fea20	-     long         Settings[8];                   // +0x3C CompressionType .. BumpmapFactor
+009fea20	-     bool         Flags[8];                      // +0x5C ResourceIsSprite .. EnableSignedFormats
+009fea20	-     CGraphicBankStateBlock() {}
+009fea20	- class CBankFileAsync { public:
+009fea20	-     CBankFileAsync();                           // 0x009D5F80
+009fea20	-     unsigned char _body[0x160];
+009fea20	- class CResourceBank { public:
+009fea20	-     CResourceBank();                            // 0x009FC5F0
+009fea20	-     unsigned char _body[0x78];
+009fea20	- class CGraphicDataBank : public CBankFileAsync, public CResourceBank { public:
+009fea20	-     CRetailVector<CGraphicInfo>      GraphicList;            // +0x1E0
+009fea20	-     CRetailVector<CGraphicInfoFrame> GraphicFrameBuffer;     // +0x1EC
+009fea20	-     bool                   Initialised;                      // +0x1F8
+009fea20	-     CGraphicBankStateBlock StateBlock;                       // +0x1FC
+009fea20	-     long                   TextureSizeWarningMaxWidth;       // +0x260
+009fea20	-     long                   TextureSizeWarningMaxHeight;      // +0x264
+009fea20	-     unsigned long          UnloadFrameDelay;                 // +0x268
+009fea20	-     unsigned long          ReduceSizeFrameDelay;             // +0x26C
+009fea20	-     unsigned long          TexturePointersValidForFrames;    // +0x270
+009fea20	-     long                   MinAvailablePreloadMemory;        // +0x274
+009fea20	-     long                   AvailableMemory;                  // +0x278
+009fea20	-     bool                   FreezeGraphics;                   // +0x27C
+009fea20	-     CCountedPointer<CTextureManager> TextureManager;         // +0x280
+009fea20	-     CPixelFormat           PixelFormats[11];                 // +0x288
+009fea20	-     CTexture               BlankTextures[11];                // +0x2B4
+009fea20	-     CGraphicDataBank();
+009fea20	+ // Flags: /O2 /Oy /W3 /Gr
+009fea20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FEA20, 337 bytes.
+009fea20	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009fea20	+ // Callees: CBankFileAsync::CBankFileAsync 0x009D5F80, CResourceBank::CResourceBank 0x009FC5F0, operator new 0x00BFEA1A, CTextureManager::CTextureManager 0x00A6A360,
+009fea20	+ //   CCountedPointer<CTextureManager>::Reset 0x00A002E0.
+009fea20	+ // Unit: with CloseGraphics 0x009FEB80, Close 0x009FECE0 and the destructor 0x009FEBC0. The compiler adds the deleting destructor 0x00A01800. The class tables are 0x0129C8CC and 0x0129C938 (CGraphicDataBank), 0x0129C888
+009fea20	+ //   (CGraphicBankStateBlock) and 0x0129C82C (CBankStateBlock).
+009fea20	+ // Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx (__destroy_aux); STLport gives these functions no calling convention.
+009fea20	+ // 0x009FEB80
+009fea20	+ void CGraphicDataBank::CloseGraphics()
+009fea20	+     GraphicList.clear();
+009fea20	+     GraphicFrameBuffer.clear();
+009fea20	+     CBankFile::Close();
+009fea20	+ // 0x009FECE0
+009fea20	+ void CGraphicDataBank::Close()
+009fea20	+     CloseGraphics();
+009fea20	+     CBankFileAsync::Close();
+009fea20	+ // 0x009FEA20
+009fea20	+ // 0x009FEBC0
+009fea20	+ CGraphicDataBank::~CGraphicDataBank()
+009fea20	+     CloseGraphics();
+009feb80	- // CGraphicDataBank::CloseGraphics() -- free the graphic list and the graphic frame buffer, then close the bank file
+009feb80	+ // CGraphicDataBank::CloseGraphics() -- empties the two lists and closes the bank file
+009feb80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FEB80, 61 bytes, thiscall, tail `jmp CBankFile::Close` (no direct callers: VC7.1
+009feb80	- //   inlined every call; this is the TU's out-of-line copy).
+009feb80	- // Identity (proven): Ego_r and FableWin both define the private ?CloseGraphics@CGraphicDataBank@@AAEXXZ (Ego_r 0x00B5CE10, 0x50
+009feb80	- //   bytes, between ??0CGraphicDataBank 0x00B5CCB0 and ??1 0x00B5D260; FableWin 0x03117BB0 right after Close); retail keeps the same
+009feb80	- //   order ??0 0x009FEA20 < 0x009FEB80 < ??1 0x009FEBC0 < Close 0x009FECE0, and both the landed ~CGraphicDataBank 0x009FEBC0 and
+009feb80	- //   Close 0x009FECE0 (the byte twin) contain this exact body inline. The catalog label "CGraphicDataBank::Close" is the twin's name.
+009feb80	- // Callees: std::vector<CGraphicInfo>::erase(iterator, iterator) 0x00A00E60 and std::vector<CGraphicInfoFrame>::erase 0x00A00ED0 (the
+009feb80	- //   STLport spellings bound by the landed resize rows 0x00A01790 / 0x00A016F0; result dropped), CBankFile::Close 0x009CE360
+009feb80	- //   (slot 5 of CBankFile's vtable 0x0129B54C, ?Close@CBankFile@@UAEXXZ), CBankFileAsync::Close 0x009D58A0 (landed, UAE).
+009feb80	- // Layout (retail, the landed ctor 0x009FEA20 / dtor 0x009FEBC0): CGraphicDataBank : CBankFileAsync (0x164) , CResourceBank (+0x164,
+009feb80	- //   0x7C); GraphicList +0x1E0 and GraphicFrameBuffer +0x1EC are Lionhead CArray<T> (= STLport vector<T>, 12 bytes), Initialised +0x1F8.
+009feb80	- //   engine/CBankFile.h is on the engine-header hold (flattened vptr) and engine/CGraphicDataBank.h exists only under _quarantine, so
+009feb80	- //   the bank hierarchy is declared here (RTTI bases CBankFileAsync : CBankFile : CBaseClassNonCopyable, CResourceBank :
+009feb80	- //   CBaseClassNonCopyable; vtable slots 1-5 with the Ego_r spellings, as the landed CBankFileAsync::Close 0x009D58A0).
+009feb80	- // Shape: CloseGraphics is a plain private member defined above Close in the same TU; VC7.1 keeps its out-of-line copy (0x009FEB80)
+009feb80	- //   and expands it inside Close (0x009FECE0) and ~CGraphicDataBank (0x009FEBC0): two erase(begin, end) clears, the qualified
+009feb80	- //   CBankFile::Close() call (a tail jump in the out-of-line copy), then Close's own qualified CBankFileAsync::Close() tail.
+009feb80	+ // Flags: /O2 /Oy /W3 /Gr
+009feb80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FEB80, 61 bytes.
+009feb80	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009feb80	+ // Unit: include-only row (Option S) of 0x009FEA20, whose file defines this function; the destructor expands it.
+009feb80	- template <class _Tp> class allocator {
+009feb80	-     allocator() { }
+009feb80	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+009feb80	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+009feb80	-     _Value _M_data;
+009feb80	- template <class _Tp, class _Alloc> class _Vector_base {
+009feb80	-     _Tp* _M_start;                                              // +0x0
+009feb80	-     _Tp* _M_finish;                                             // +0x4
+009feb80	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x8
+009feb80	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+009feb80	-     typedef _Tp* iterator;
+009feb80	-     iterator begin() { return this->_M_start; }
+009feb80	-     iterator end() { return this->_M_finish; }
+009feb80	-     iterator erase(iterator __first, iterator __last);         // out of line (0x00A00E60 / 0x00A00ED0)
+009feb80	-     void clear() { erase(begin(), end()); }
+009feb80	- template <class T> class CArray : public std::vector<T, std::allocator<T> > { };   // Lionhead CArray over the STLport vector
+009feb80	- class CGraphicInfo {                                            // 44 bytes in retail (Ego_r 44; the landed resize 0x00A01790)
+009feb80	-     unsigned char      Header[0x1c];                            // +0x00 CGraphicHeader
+009feb80	-     long               TextureType;                             // +0x1c ETextureType
+009feb80	-     CGraphicDataBank*  Bank;                                    // +0x20
+009feb80	-     long               Index;                                   // +0x24
+009feb80	-     CGraphicInfoFrame* Frames;                                  // +0x28
+009feb80	- class CGraphicInfoFrame : public CBaseClass {                   // RTTI CGraphicInfoFrame : CBaseClass, vtable 0x0129C878, 16 bytes
+009feb80	-     unsigned short FrameNum;                                    // +0x04
+009feb80	-     signed char    SmallMipmapLevel;                            // +0x06
+009feb80	-     void*          Data;                                        // +0x08 CIVCountedPointer<CGraphicInfoFrame::CFrameData>
+009feb80	-     CGraphicInfo*  GraphicInfo;                                 // +0x0c
+009feb80	- class CBankFile : public CBaseClassNonCopyable {                // vtable 0x0129B54C, retail 0x110 bytes
+009feb80	-     unsigned char _body04[0x110 - 0x04];                        // Size .. ChecksumCache (engine/CBankFile.h member list)
+009feb80	- class CBankFileAsync : public CBankFile {                       // vtable 0x0129B8D4, retail 0x164 bytes
+009feb80	-     unsigned char _body110[0x164 - 0x110];                      // ThreadedFile +0x110 ..
+009feb80	- class CResourceBank : public CBaseClassNonCopyable {            // retail 0x7C bytes (secondary vtable 0x0129C938 in CGraphicDataBank)
+009feb80	-     unsigned char _body04[0x7c - 0x04];
+009feb80	- class CGraphicDataBank : public CBankFileAsync, public CResourceBank {   // vtable 0x0129C8CC
+009feb80	-     void CloseGraphics();
+009feb80	-     CArray<CGraphicInfo>      GraphicList;                      // +0x1e0
+009feb80	-     CArray<CGraphicInfoFrame> GraphicFrameBuffer;               // +0x1ec
+009feb80	-     bool                      Initialised;                      // +0x1f8
+009feb80	- void CGraphicDataBank::CloseGraphics()
+009feb80	-     GraphicList.clear();
+009feb80	-     GraphicFrameBuffer.clear();
+009feb80	-     CBankFile::Close();
+009feb80	- void CGraphicDataBank::Close()
+009feb80	-     CloseGraphics();
+009feb80	-     CBankFileAsync::Close();
+009febc0	- // CGraphicDataBank::~CGraphicDataBank() native009FEBC0 / PDB00B5D2A0, FW03117820.
+009febc0	+ // CGraphicDataBank::~CGraphicDataBank() -- closes the graphics, then the members and the bases are destroyed
+009febc0	- #define CGraphicDataBank CGraphicDataBankDonor
+009febc0	- #define CTexture CTexturePdb
+009febc0	- #include <stdlib.h>
+009febc0	- // RTTI129C8CC/129C938: primary Async->BankFile->NonCopy->Base; secondary ResourceBank->NonCopy->Base.
+009febc0	- // Native BankFile110 (ctor9CD480 final ChecksumCacheF8..110), Async164 (ctor9D5F80); donor174/1D8.
+009febc0	- struct CBaseClassNonCopyable:CBaseClass {CBaseClassNonCopyable();virtual ~CBaseClassNonCopyable();};
+009febc0	- struct BankState;struct OutputStream;struct BankTypeCount;struct PointerInfo;
+009febc0	- template<class T>struct BankArrayView {T*First,*Last,*End;};
+009febc0	- struct StatePointer {BankState*Data;PointerInfo*Info;StatePointer(const StatePointer&);~StatePointer();}; // genuine non-POD counted pointer passed by value
+009febc0	- class CDateAndTime { public:fable_i32 Year;fable_u32 Month,Day,Hour,Minute,Second,Millisecond;CDateAndTime();}; // genuine defaultFW0308B860; hidden-result class
+009febc0	- struct CBankFileNative:CBaseClassNonCopyable {
+009febc0	-  CBankFileNative();virtual ~CBankFileNative();
+009febc0	-  unsigned char UntouchedBankState[0x10c];
+009febc0	- class CBankFileAsync:public CBankFileNative { public:CBankFileAsync();virtual ~CBankFileAsync();virtual bool OpenReadOnly(const CCharString&,unsigned long);virtual void OpenReadWrite(const CCharString&,unsigned long,unsigned long);virtual bool OpenFileReadOnly(const CWideString&,unsigned long);virtual void OpenFileReadWrite(const CWideString&,unsigned long,unsigned long);virtual void Close();unsigned char UntouchedAsyncState[0x54];}; // defaultFW02FF5CA0; dtor9D6490
+009febc0	- class CResourceBank:public CBaseClassNonCopyable { public:CResourceBank();virtual ~CResourceBank();unsigned char UntouchedResourceLists[0x78];}; // defaultFW03178950/9FC5F0, dtor9FC690; native124
+009febc0	+ // Flags: /O2 /Oy /W3 /Gr
+009febc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FEBC0, 278 bytes.
+009febc0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009febc0	+ // Unit: include-only row (Option S) of 0x009FEA20, whose file defines this destructor.
+009febc0	- struct GraphicInfoFrame:CBaseClass {GraphicInfoFrame();virtual ~GraphicInfoFrame();unsigned short FrameNum;signed char SmallMipmapLevel;void*Data;GraphicInfo*GraphicInfoPtr;}; // VT129C878->A009A0; true BaseClass hierarchy; FW03126720/031267D0
+009febc0	- struct GraphicHeader {unsigned short Width,Height,Depth,FrameWidth,FrameHeight,FrameCount;fable_i32 PixelFormat;unsigned char TransparencyType,MipmapLevels,Flags,Padding;fable_u32 FrameDataSize,CompressedMipmapSizes;};
+009febc0	- struct GraphicInfo {GraphicInfo();~GraphicInfo(){Bank=0;Frames=0;}GraphicHeader Header;fable_i32 TextureType;void*Bank;fable_i32 Index;GraphicInfoFrame*Frames;}; // actual defaultFW03125A40,dtor03125C20;44 native
+009febc0	- struct GraphicArray {GraphicInfo*First,*Last,*End;GraphicArray():First(0),Last(0),End(0){}GraphicInfo*erase(GraphicInfo*,GraphicInfo*);void clear(){erase(First,Last);}~GraphicArray(){for(GraphicInfo*end=Last,*p=First;p!=end;++p)p->~GraphicInfo();if(First)free(First);}};
+009febc0	- struct FrameArray {GraphicInfoFrame*First,*Last,*End;FrameArray():First(0),Last(0),End(0){}GraphicInfoFrame*erase(GraphicInfoFrame*,GraphicInfoFrame*);void clear(){erase(First,Last);}~FrameArray(){for(GraphicInfoFrame*end=Last,*p=First;p!=end;++p)p->~GraphicInfoFrame();if(First)free(First);}};
+009febc0	- // Retail VC7 vector iterators are raw pointers, returned in EAX, RET8; A00E60/A00ED0.
+009febc0	- // Newer PDB FW0312A980/0312AE40 confirms vector erase(range), but has newer checked iterator classes.
+009febc0	- struct BankState {BankState();virtual ~BankState(){}virtual void GetDefault(BankState&)=0;virtual void Set(const BankState*)=0;virtual unsigned long CreateCRC()=0;}; // genuine defaultFW02D6BDA0; native VT129C82C four slots
+009febc0	- struct GraphicBankState:BankState {GraphicBankState();virtual ~GraphicBankState(){}virtual void GetDefault(BankState&);virtual void Set(const BankState*);virtual unsigned long CreateCRC();unsigned char State[96];}; // ctorFW02D8ACE0; VT129C888[A00920,9FCEF0,A00940,9FD020]
+009febc0	- struct CTexture:CTexturePdb {CTexture();void Uninitialise();~CTexture(){Uninitialise();}}; // CTexture actual defaultFW018BB0B0, Uninitialise 9F9F70 (?Uninitialise@CTexture@@QAEXXZ);8
+009febc0	- struct PointerInfo {fable_u32 ReferenceCount;void(__fastcall*DeleteFunction)(void*);void*Data;};
+009febc0	- struct TextureManagerPointer {void*Data;PointerInfo*Info;TextureManagerPointer():Data(0),Info(0){}~TextureManagerPointer(){if(Info){--Info->ReferenceCount;if(Info->ReferenceCount==0){Info->DeleteFunction(Info->Data);delete Info;}}Data=0;Info=0;}};
+009febc0	- class CGraphicDataBank:public CBankFileAsync,public CResourceBank { public:CGraphicDataBank();void CloseGraphics(){GraphicList.clear();GraphicFrameBuffer.clear();CBankFileNative::Close();}
+009febc0	-  GraphicArray GraphicList;FrameArray GraphicFrameBuffer;bool Initialised;GraphicBankState StateBlock;
+009febc0	-  fable_i32 TextureSizeWarningMaxWidth,TextureSizeWarningMaxHeight;fable_u32 UnloadFrameDelay,ReduceSizeFrameDelay,TexturePointersValidForFrames;fable_i32 MinAvailablePreloadMemory,AvailableMemory;bool FreezeGraphics;
+009febc0	-  TextureManagerPointer TextureManager;fable_i32 PixelFormats[11];CTexture BlankTextures[11];
+009febc0	- CGraphicDataBank::~CGraphicDataBank(){CloseGraphics();}
+009fece0	- // CGraphicDataBank::Close() -- free the graphic list and frame buffer and close the bank file (the inlined CloseGraphics), then the async bank Close
+009fece0	+ // CGraphicDataBank::Close() -- closes the graphics, then the asynchronous part of the bank
+009fece0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FECE0, 68 bytes, thiscall, tail `jmp CBankFileAsync::Close`.
+009fece0	- // Identity (proven): the only reference is slot 5 of vtable 0x0129C8CC (RTTI .?AVCGraphicDataBank@@ : CBankFileAsync, CResourceBank
+009fece0	- //   @ +0x164); slot 5 is Close in CBankFile (0x009CE360) and CBankFileAsync (0x009D58A0). Ego_r (0x00B5D3A0) and FableWin (0x03117B80)
+009fece0	- //   spell ?Close@CGraphicDataBank@@UAEXXZ. Byte twin 0x009FEB80 = the private CloseGraphics this body inlines (one more call).
+009fece0	- // Callees: std::vector<CGraphicInfo>::erase(iterator, iterator) 0x00A00E60 and std::vector<CGraphicInfoFrame>::erase 0x00A00ED0 (the
+009fece0	- //   STLport spellings bound by the landed resize rows 0x00A01790 / 0x00A016F0; result dropped), CBankFile::Close 0x009CE360
+009fece0	- //   (slot 5 of CBankFile's vtable 0x0129B54C, ?Close@CBankFile@@UAEXXZ), CBankFileAsync::Close 0x009D58A0 (landed, UAE).
+009fece0	- // Layout (retail, the landed ctor 0x009FEA20 / dtor 0x009FEBC0): CGraphicDataBank : CBankFileAsync (0x164) , CResourceBank (+0x164,
+009fece0	- //   0x7C); GraphicList +0x1E0 and GraphicFrameBuffer +0x1EC are Lionhead CArray<T> (= STLport vector<T>, 12 bytes), Initialised +0x1F8.
+009fece0	- //   engine/CBankFile.h is on the engine-header hold (flattened vptr) and engine/CGraphicDataBank.h exists only under _quarantine, so
+009fece0	- //   the bank hierarchy is declared here (RTTI bases CBankFileAsync : CBankFile : CBaseClassNonCopyable, CResourceBank :
+009fece0	- //   CBaseClassNonCopyable; vtable slots 1-5 with the Ego_r spellings, as the landed CBankFileAsync::Close 0x009D58A0).
+009fece0	- // Shape: CloseGraphics is a plain private member defined above Close in the same TU; VC7.1 keeps its out-of-line copy (0x009FEB80)
+009fece0	- //   and expands it inside Close (0x009FECE0) and ~CGraphicDataBank (0x009FEBC0): two erase(begin, end) clears, the qualified
+009fece0	- //   CBankFile::Close() call (a tail jump in the out-of-line copy), then Close's own qualified CBankFileAsync::Close() tail.
+009fece0	+ // Flags: /O2 /Oy /W3 /Gr
+009fece0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FECE0, 68 bytes.
+009fece0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+009fece0	+ // Unit: include-only row (Option S) of 0x009FEA20, whose file defines this function; it expands CloseGraphics.
+009fece0	- template <class _Tp> class allocator {
+009fece0	-     allocator() { }
+009fece0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+009fece0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+009fece0	-     _Value _M_data;
+009fece0	- template <class _Tp, class _Alloc> class _Vector_base {
+009fece0	-     _Tp* _M_start;                                              // +0x0
+009fece0	-     _Tp* _M_finish;                                             // +0x4
+009fece0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x8
+009fece0	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+009fece0	-     typedef _Tp* iterator;
+009fece0	-     iterator begin() { return this->_M_start; }
+009fece0	-     iterator end() { return this->_M_finish; }
+009fece0	-     iterator erase(iterator __first, iterator __last);         // out of line (0x00A00E60 / 0x00A00ED0)
+009fece0	-     void clear() { erase(begin(), end()); }
+009fece0	- template <class T> class CArray : public std::vector<T, std::allocator<T> > { };   // Lionhead CArray over the STLport vector
+009fece0	- class CGraphicInfo {                                            // 44 bytes in retail (Ego_r 44; the landed resize 0x00A01790)
+009fece0	-     unsigned char      Header[0x1c];                            // +0x00 CGraphicHeader
+009fece0	-     long               TextureType;                             // +0x1c ETextureType
+009fece0	-     CGraphicDataBank*  Bank;                                    // +0x20
+009fece0	-     long               Index;                                   // +0x24
+009fece0	-     CGraphicInfoFrame* Frames;                                  // +0x28
+009fece0	- class CGraphicInfoFrame : public CBaseClass {                   // RTTI CGraphicInfoFrame : CBaseClass, vtable 0x0129C878, 16 bytes
+009fece0	-     unsigned short FrameNum;                                    // +0x04
+009fece0	-     signed char    SmallMipmapLevel;                            // +0x06
+009fece0	-     void*          Data;                                        // +0x08 CIVCountedPointer<CGraphicInfoFrame::CFrameData>
+009fece0	-     CGraphicInfo*  GraphicInfo;                                 // +0x0c
+009fece0	- class CBankFile : public CBaseClassNonCopyable {                // vtable 0x0129B54C, retail 0x110 bytes
+009fece0	-     unsigned char _body04[0x110 - 0x04];                        // Size .. ChecksumCache (engine/CBankFile.h member list)
+009fece0	- class CBankFileAsync : public CBankFile {                       // vtable 0x0129B8D4, retail 0x164 bytes
+009fece0	-     unsigned char _body110[0x164 - 0x110];                      // ThreadedFile +0x110 ..
+009fece0	- class CResourceBank : public CBaseClassNonCopyable {            // retail 0x7C bytes (secondary vtable 0x0129C938 in CGraphicDataBank)
+009fece0	-     unsigned char _body04[0x7c - 0x04];
+009fece0	- class CGraphicDataBank : public CBankFileAsync, public CResourceBank {   // vtable 0x0129C8CC
+009fece0	-     void CloseGraphics();
+009fece0	-     CArray<CGraphicInfo>      GraphicList;                      // +0x1e0
+009fece0	-     CArray<CGraphicInfoFrame> GraphicFrameBuffer;               // +0x1ec
+009fece0	-     bool                      Initialised;                      // +0x1f8
+009fece0	- void CGraphicDataBank::CloseGraphics()
+009fece0	-     GraphicList.clear();
+009fece0	-     GraphicFrameBuffer.clear();
+009fece0	-     CBankFile::Close();
+009fece0	- void CGraphicDataBank::Close()
+009fece0	-     CloseGraphics();
+009fece0	-     CBankFileAsync::Close();
+009ff8b0	- struct Sub { void Notify(void* a); };
+009ff8b0	- struct C { char p[0x1e0]; Sub s1e0; void Notify(void* a, void* array); };
+009ff8b0	- void C::Notify(void* a, void* array){ this->s1e0.Notify(a); }
+009ff8b0	+ // CGraphicDataBank::NotifyBankSize(unsigned long count, const CArray<CBankFileDataTypeCount>&) -- makes room for count graphics
+009ff8b0	+ // Leaf: ?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+009ff8b0	+ // Flags: /O2 /Oy /W3 /Gr
+009ff8b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009FF8B0, 19 bytes.
+009ff8b0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Slot 10 of the class table 0x0129C8CC.
+009ff8b0	+ // Callee: std::vector<CGraphicInfo>::resize 0x00A01820 on GraphicList (+0x1E0).
+009ff8b0	+ // Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx; STLport gives these functions no calling convention.
+009ff8b0	+ void CGraphicDataBank::NotifyBankSize(unsigned long count, const CArray<CBankFileDataTypeCount>&)
+009ff8b0	+     GraphicList.resize(count);
+00a009a0	- // CGraphicInfoFrame::`scalar deleting destructor'(unsigned int) -- releases the shared block at +8 (count at +4, virtual slot 1 at zero, member nulled), runs CBaseClass::~CBaseClass on +0 and frees on bit 0
+00a009a0	- // Leaf: ??_GCGraphicInfoFrame
+00a009a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A009A0, length 54 bytes (vtable 0x0129C878 slot 0).
+00a009a0	- // Callees: CBaseClass::~CBaseClass @ 0x0099A2E0 (stores the CBaseClass vtable 0x01231710), operator delete @ 0x00BFE9BC.
+00a009a0	- // The catalog label "CThingHolySite::vector_deleting_destructor" is propagated: the only reference is
+00a009a0	- // slot 0 of the CGraphicInfoFrame vtable. Shape: no vtable store of its own, so the frame is
+00a009a0	- // modelled (wave 24g/24m rule) as a NON-polymorphic record whose FIRST MEMBER is the polymorphic
+00a009a0	- // CBaseClass object -- VC7.1 then emits the non-virtual `??_G` for the `delete` helper with the
+00a009a0	- // implicit destructor fully inlined (a derived class with a generated destructor calls `??1`
+00a009a0	- // out of line). The shared block's release must live on the block (`Release()` keeps the block
+00a009a0	- // in ecx for the slot-1 call; a `--m_pBlock->m_references` test in the pointer re-reads the member).
+00a009a0	- struct SSharedBlock {
+00a009a0	-     long m_references;                     // +4
+00a009a0	-     void Release() { if (--m_references == 0) Destroy(); }
+00a009a0	- struct CSharedPointer {
+00a009a0	-     SSharedBlock* m_pBlock;
+00a009a0	-     ~CSharedPointer()
+00a009a0	-         if (m_pBlock) {
+00a009a0	-             m_pBlock->Release();
+00a009a0	-             m_pBlock = 0;
+00a009a0	- class CGraphicInfoFrame { public:
+00a009a0	-     CBaseClass     m_base;                 // +0x00 (vptr)
+00a009a0	-     long           m_frame;                // +0x04
+00a009a0	-     CSharedPointer m_pInfo;                // +0x08
+00a009a0	+ // CGraphicInfoFrame's deleting destructor -- the frame data released, then CBaseClass, then the memory when bit 0 of the flags is set
+00a009a0	+ // Leaf: ??_GCGraphicInfoFrame@@UAEPAXI@Z
+00a009a0	+ // Flags: /O2 /Oy /W3 /Gr
+00a009a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A009A0, 56 bytes.
+00a009a0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a009a0	+ // Unit: include-only row (Option S) of 0x00A016F0, whose file writes the class table 0x0129C878; the compiler makes this function with it.
+00a009a0	- void DestroyGraphicInfoFrame(CGraphicInfoFrame* frame)
+00a009a0	-     delete frame;
+00a013d0	- // CGraphicDataBank::`vector deleting destructor'(unsigned int) `adjustor{356}' -- CResourceBank-subobject vtable entry: this -= 0x164, jump to the deleting destructor 0x00A01800
+00a013d0	+ // CGraphicDataBank's deleting destructor, entered through the CResourceBank base -- takes 0x164 from the pointer and jumps to 0x00A01800
+00a013d0	- // Flags: none
+00a013d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A013D0, 6+5 bytes: `sub ecx,0x164 ; jmp 0x00A01800`. Compiler-generated adjustor thunk.
+00a013d0	- // Identity (two sources): (1) slot 0 of the CResourceBank (+0x164) vtable 0x0129C938 (RTTI complete-object locator offset 0x164, class
+00a013d0	- //   .?AVCGraphicDataBank@@; the catalog's "vfunc_0"); (2) its jump target 0x00A01800 is slot 0 of the primary vtable 0x0129C944, the class's
+00a013d0	- //   ??_G. VC7.1 names the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the adjustor in the
+00a013d0	- //   thunk name (??_ECGraphicDataBank@@WBGE@AEPAXI@Z); objdump -t of this object shows the leaf.
+00a013d0	- // TU: the thunk is emitted with the vtable in any TU that defines the class's constructor or destructor (chunk 765 shape). This
+00a013d0	- //   source reuses the landed definer CGraphicDataBank::~CGraphicDataBank 0x009FEBC0 (landed destructor, verbatim) as that TU;
+00a013d0	- //   only the thunk is graded here. Landed definer: rebuild/src/compiled/00/9f/CGraphicDataBank_CGraphicDataBank_009febc0.cpp
+00a013d0	- // Callees: ??_GCGraphicDataBank@@UAEPAXI@Z 0x00A01800 (bound as its ??_E alias).
+00a013d0	- // ---- definer TU (verbatim from the landed row, minus its Leaf/Flags lines) ----
+00a013d0	- // CGraphicDataBank::~CGraphicDataBank() native009FEBC0 / PDB00B5D2A0, FW03117820.
+00a013d0	- #define CGraphicDataBank CGraphicDataBankDonor
+00a013d0	- #define CTexture CTexturePdb
+00a013d0	- #include <stdlib.h>
+00a013d0	- // RTTI129C8CC/129C938: primary Async->BankFile->NonCopy->Base; secondary ResourceBank->NonCopy->Base.
+00a013d0	- // Native BankFile110 (ctor9CD480 final ChecksumCacheF8..110), Async164 (ctor9D5F80); donor174/1D8.
+00a013d0	- struct CBaseClassNonCopyable:CBaseClass {CBaseClassNonCopyable();virtual ~CBaseClassNonCopyable();};
+00a013d0	- struct BankState;struct OutputStream;struct BankTypeCount;struct PointerInfo;
+00a013d0	- template<class T>struct BankArrayView {T*First,*Last,*End;};
+00a013d0	- struct StatePointer {BankState*Data;PointerInfo*Info;StatePointer(const StatePointer&);~StatePointer();}; // genuine non-POD counted pointer passed by value
+00a013d0	- class CDateAndTime { public:fable_i32 Year;fable_u32 Month,Day,Hour,Minute,Second,Millisecond;CDateAndTime();}; // genuine defaultFW0308B860; hidden-result class
+00a013d0	- struct CBankFileNative:CBaseClassNonCopyable {
+00a013d0	-  CBankFileNative();virtual ~CBankFileNative();
+00a013d0	-  unsigned char UntouchedBankState[0x10c];
+00a013d0	- class CBankFileAsync:public CBankFileNative { public:CBankFileAsync();virtual ~CBankFileAsync();virtual bool OpenReadOnly(const CCharString&,unsigned long);virtual void OpenReadWrite(const CCharString&,unsigned long,unsigned long);virtual bool OpenFileReadOnly(const CWideString&,unsigned long);virtual void OpenFileReadWrite(const CWideString&,unsigned long,unsigned long);virtual void Close();unsigned char UntouchedAsyncState[0x54];}; // defaultFW02FF5CA0; dtor9D6490
+00a013d0	- class CResourceBank:public CBaseClassNonCopyable { public:CResourceBank();virtual ~CResourceBank();unsigned char UntouchedResourceLists[0x78];}; // defaultFW03178950/9FC5F0, dtor9FC690; native124
+00a013d0	+ // Flags: /O2 /Oy /W3 /Gr
+00a013d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A013D0, 11 bytes.
+00a013d0	+ // Name: the form of the compiler for a second base class; slot 0 of 0x0129C938.
+00a013d0	+ // Unit: include-only row (Option S) of 0x009FEA20, whose file writes the class table 0x0129C938; the compiler makes this function with it.
+00a013d0	- struct GraphicInfoFrame:CBaseClass {GraphicInfoFrame();virtual ~GraphicInfoFrame();unsigned short FrameNum;signed char SmallMipmapLevel;void*Data;GraphicInfo*GraphicInfoPtr;}; // VT129C878->A009A0; true BaseClass hierarchy; FW03126720/031267D0
+00a013d0	- struct GraphicHeader {unsigned short Width,Height,Depth,FrameWidth,FrameHeight,FrameCount;fable_i32 PixelFormat;unsigned char TransparencyType,MipmapLevels,Flags,Padding;fable_u32 FrameDataSize,CompressedMipmapSizes;};
+00a013d0	- struct GraphicInfo {GraphicInfo();~GraphicInfo(){Bank=0;Frames=0;}GraphicHeader Header;fable_i32 TextureType;void*Bank;fable_i32 Index;GraphicInfoFrame*Frames;}; // actual defaultFW03125A40,dtor03125C20;44 native
+00a013d0	- struct GraphicArray {GraphicInfo*First,*Last,*End;GraphicArray():First(0),Last(0),End(0){}GraphicInfo*erase(GraphicInfo*,GraphicInfo*);void clear(){erase(First,Last);}~GraphicArray(){for(GraphicInfo*end=Last,*p=First;p!=end;++p)p->~GraphicInfo();if(First)free(First);}};
+00a013d0	- struct FrameArray {GraphicInfoFrame*First,*Last,*End;FrameArray():First(0),Last(0),End(0){}GraphicInfoFrame*erase(GraphicInfoFrame*,GraphicInfoFrame*);void clear(){erase(First,Last);}~FrameArray(){for(GraphicInfoFrame*end=Last,*p=First;p!=end;++p)p->~GraphicInfoFrame();if(First)free(First);}};
+00a013d0	- // Retail VC7 vector iterators are raw pointers, returned in EAX, RET8; A00E60/A00ED0.
+00a013d0	- // Newer PDB FW0312A980/0312AE40 confirms vector erase(range), but has newer checked iterator classes.
+00a013d0	- struct BankState {BankState();virtual ~BankState(){}virtual void GetDefault(BankState&)=0;virtual void Set(const BankState*)=0;virtual unsigned long CreateCRC()=0;}; // genuine defaultFW02D6BDA0; native VT129C82C four slots
+00a013d0	- struct GraphicBankState:BankState {GraphicBankState();virtual ~GraphicBankState(){}virtual void GetDefault(BankState&);virtual void Set(const BankState*);virtual unsigned long CreateCRC();unsigned char State[96];}; // ctorFW02D8ACE0; VT129C888[A00920,9FCEF0,A00940,9FD020]
+00a013d0	- struct CTexture:CTexturePdb {CTexture();void Uninitialise();~CTexture(){Uninitialise();}}; // CTexture actual defaultFW018BB0B0, Uninitialise 9F9F70 (?Uninitialise@CTexture@@QAEXXZ);8
+00a013d0	- struct PointerInfo {fable_u32 ReferenceCount;void(__fastcall*DeleteFunction)(void*);void*Data;};
+00a013d0	- struct TextureManagerPointer {void*Data;PointerInfo*Info;TextureManagerPointer():Data(0),Info(0){}~TextureManagerPointer(){if(Info){--Info->ReferenceCount;if(Info->ReferenceCount==0){Info->DeleteFunction(Info->Data);delete Info;}}Data=0;Info=0;}};
+00a013d0	- class CGraphicDataBank:public CBankFileAsync,public CResourceBank { public:CGraphicDataBank();void CloseGraphics(){GraphicList.clear();GraphicFrameBuffer.clear();CBankFileNative::Close();}
+00a013d0	-  GraphicArray GraphicList;FrameArray GraphicFrameBuffer;bool Initialised;GraphicBankState StateBlock;
+00a013d0	-  fable_i32 TextureSizeWarningMaxWidth,TextureSizeWarningMaxHeight;fable_u32 UnloadFrameDelay,ReduceSizeFrameDelay,TexturePointersValidForFrames;fable_i32 MinAvailablePreloadMemory,AvailableMemory;bool FreezeGraphics;
+00a013d0	-  TextureManagerPointer TextureManager;fable_i32 PixelFormats[11];CTexture BlankTextures[11];
+00a013d0	- CGraphicDataBank::~CGraphicDataBank(){CloseGraphics();}
+00a016f0	- // std::vector::resize(unsigned int) -- STLport `resize(n) { resize(n, _Tp()); }` for a vector<CGraphicInfoFrame>: erase the tail past n, or fill-insert copies of a default CGraphicInfoFrame up to n, then destroy the temporary
+00a016f0	- // Leaf: ?resize@?$vector@
+00a016f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A016F0, 160 bytes, thiscall on the vector, `ret 4`.
+00a016f0	- // Identity: sole caller CGraphicInfo::InitFrames @ 0x009FF440 (landed; the frame vector at 0x009FF497). The chunk label
+00a016f0	- //   "Vector_Resize" is right in kind.
+00a016f0	- // Callees: CBaseClass::CBaseClass() @ 0x0099A2D0, vector<CGraphicInfoFrame>::erase(first, last) @ 0x00A00ED0,
+00a016f0	- //   vector<CGraphicInfoFrame>::_M_fill_insert(pos, n, x) @ 0x00A00F50, CBaseClass::~CBaseClass() @ 0x0099A2E0; the frame
+00a016f0	- //   data's virtual slot 1 when the temporary's (null) Data reference count would reach zero.
+00a016f0	- // Element: CGraphicInfoFrame (Ego_r.pdb, 0x10 bytes; vtable 0x0129C878): FrameNum +4, SmallMipmapLevel +6,
+00a016f0	- //   Data CIVCountedPointer<CFrameData> +8 (nulled by the default constructor), GraphicInfo +0xC.
+00a016f0	- // Shape: STLport 4.x `resize(__new_size, __x)` inlined: `if (__new_size < size()) erase(begin() + __new_size, end());
+00a016f0	- //   else insert(end(), __new_size - size(), __x);` (size() and end() re-read in the insert arm).
+00a016f0	+ // std::vector<CGraphicInfoFrame>::resize(unsigned int) -- cuts the list, or fills it up with default frames
+00a016f0	+ // Leaf: ?resize@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXI@Z
+00a016f0	+ // Flags: /O2 /Oy /W3 /Gr
+00a016f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A016F0, 149 bytes.
+00a016f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a016f0	+ // Caller: CGraphicInfo::InitFrames 0x009FF440.
+00a016f0	+ // Callees: erase 0x00A00ED0, _M_fill_insert 0x00A00F50, CBaseClass::CBaseClass 0x0099A2D0, CBaseClass::~CBaseClass 0x0099A2E0.
+00a016f0	+ // Unit: the class table 0x0129C878 of CGraphicInfoFrame comes with the default frame, whose constructor 0x009FDB80 is defined here; the compiler adds the deleting destructor 0x00A009A0.
+00a016f0	+ // Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx; STLport gives these functions no calling convention.
+00a016f0	- template <class T>
+00a016f0	- class CIVCountedPointer {
+00a016f0	-     T* Object;
+00a016f0	-     CIVCountedPointer() : Object(0) {}
+00a016f0	-     ~CIVCountedPointer()
+00a016f0	-         if (Object) {
+00a016f0	-             Object->Release();
+00a016f0	-             Object = 0;
+00a016f0	- class CGraphicInfoFrame : public CBaseClass {       // vtable 0x0129C878, 0x10 bytes
+00a016f0	-     class CFrameData {
+00a016f0	-         long RefCount;                              // +0x04
+00a016f0	-         void Release()
+00a016f0	-             if (--RefCount == 0)
+00a016f0	-                 DeleteThis();
+00a016f0	-     unsigned short FrameNum;                        // +0x04
+00a016f0	-     signed char SmallMipmapLevel;                   // +0x06
+00a016f0	-     CIVCountedPointer<CFrameData> Data;             // +0x08
+00a016f0	-     CGraphicInfo* GraphicInfo;                      // +0x0C
+00a016f0	-     CGraphicInfoFrame() {}
+00a016f0	- template <class _Tp> class allocator {
+00a016f0	-     allocator() {}
+00a016f0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00a016f0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00a016f0	-     _Value _M_data;
+00a016f0	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00a016f0	- class vector {
+00a016f0	-     typedef _Tp* iterator;
+00a016f0	-     _Tp* _M_start;                                                  // +0x00
+00a016f0	-     _Tp* _M_finish;                                                 // +0x04
+00a016f0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;         // +0x08
+00a016f0	-     iterator begin() { return this->_M_start; }
+00a016f0	-     iterator end() { return this->_M_finish; }
+00a016f0	-     unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
+00a016f0	-     iterator erase(iterator __first, iterator __last);              // 0x00A00ED0
+00a016f0	-     void _M_fill_insert(iterator __pos, unsigned int __n, const _Tp& __x);   // 0x00A00F50
+00a016f0	-     void insert(iterator __pos, unsigned int __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
+00a016f0	-     void resize(unsigned int __new_size, const _Tp& __x)
+00a016f0	-         if (__new_size < size())
+00a016f0	-             erase(begin() + __new_size, end());
+00a016f0	-         else
+00a016f0	-             insert(end(), __new_size - size(), __x);
+00a016f0	-     void resize(unsigned int __new_size) { resize(__new_size, _Tp()); }
+00a016f0	+ // 0x009FDB80
+00a016f0	+ CGraphicInfoFrame::CGraphicInfoFrame()
+00a016f0	+ // 0x00A016F0
+00a01800	- class CGraphicDataBank { public:
+00a01800	-     void* vftable;
+00a01800	+ // CGraphicDataBank's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00a01800	+ // Leaf: ??_GCGraphicDataBank@@UAEPAXI@Z
+00a01800	+ // Flags: /O2 /Oy /W3 /Gr
+00a01800	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A01800, 30 bytes.
+00a01800	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a01800	+ // Unit: include-only row (Option S) of 0x009FEA20, whose file writes the class table 0x0129C8CC; the compiler makes this function with it.
+00a01800	- void __fastcall CGraphicDataBank_dtor(CGraphicDataBank* bank);
+00a01800	- void operator delete(void*);
+00a01800	- void* __fastcall CGraphicDataBank_scalar_deleting_destructor(CGraphicDataBank* bank, int edx_unused, unsigned int flags)
+00a01800	-     CGraphicDataBank_dtor(bank);
+00a01800	-     if (flags & 1)
+00a01800	-         operator delete(bank);
+00a01800	-     return bank;
+00a27350	- // CMeshDataBank::~CMeshDataBank() -- close the meshes and detach the animation manager, then the members die in reverse (state block, counted pointers released, arrays destroyed and freed, the lip-sync map cleared and its header freed, the four resource banks, the loaders deleted) and the CBankFileAsync base runs
+00a27350	+ // CMeshDataBank::~CMeshDataBank() -- closes the meshes and uninitialises the animation manager, then the members are destroyed from the last to the first
+00a27350	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00a27350	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A27350, 886 bytes, plain `ret`. Stores vtable 0x0129CE94 = CMeshDataBank (rtti-vtables).
+00a27350	- // Identity: Ego_r.pdb `??1CMeshDataBank@@UAE@XZ` (virtual: the PDB carries ??_G/??_E for the class). Catalog label
+00a27350	- //   "CGameWorld_Destructor" is wrong (the vtable store and every member offset are CMeshDataBank's, landed ctor 0x00A27030).
+00a27350	- // Callees: CMeshDataBank::CloseMeshes 0x00A26900 (landed), C3DAnimationManager::Uninitialise 0x00A9D740 (MeshBank = 0),
+00a27350	- //   ~CMeshBankStateBlock 0x00A2D710, operator delete 0x00BFE9BC, free 0x00BFEA14, the STLport map's _Rb_tree::_M_erase
+00a27350	- //   0x00A2DC20, ~CCharString 0x0099EAE0, __destroy_aux<CCountedPointer<CMeshDataBankEntry>*> 0x00A2BD20 (__fastcall,
+00a27350	- //   out of line by VC7.1's own inline choice), ~CResourceBank 0x009FC690, ~CBankFileAsync 0x009D6490 (stores vtable
+00a27350	- //   0x0129B8D4 = CBankFileAsync; RTTI CMeshDataBank : CBankFileAsync : CBankFile).
+00a27350	- // Layout: retail offsets from the landed ctor (CBankFile 0x164, 12-byte STLport vectors and map); member names and order
+00a27350	- //   from struct_layouts_egor (Ego_r.pdb CMeshDataBank).
+00a27350	- extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+00a27350	- extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+00a27350	- void __cdecl operator delete(void* __p);                 // 0x00BFE9BC
+00a27350	- template <class T> class scoped_ptr { public:
+00a27350	-     T* ptr;
+00a27350	-     ~scoped_ptr() { delete ptr; }
+00a27350	- class CCharString { public:
+00a27350	-     class CCharStringData* PStringData;
+00a27350	-     ~CCharString();                                      // 0x0099EAE0
+00a27350	- struct __true_type { __true_type() { } };
+00a27350	- struct __false_type { __false_type() { } };
+00a27350	- template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+00a27350	- template <class _Tp> struct __type_traits<_Tp*> { typedef __true_type has_trivial_destructor; };
+00a27350	- template <> struct __type_traits<unsigned long> { typedef __true_type has_trivial_destructor; };
+00a27350	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00a27350	- template <class _ForwardIterator>
+00a27350	- inline void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+00a27350	-     for (; __first != __last; ++__first)
+00a27350	-         _Destroy(&*__first);
+00a27350	- template <class _ForwardIterator>
+00a27350	- inline void __fastcall __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
+00a27350	- template <class _ForwardIterator, class _Tp>
+00a27350	- inline void __destroy(_ForwardIterator __first, _ForwardIterator __last, _Tp*)
+00a27350	-     typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+00a27350	-     __destroy_aux(__first, __last, _Trivial_destructor());
+00a27350	- template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy(__first, __last, (_Tp*)0); }
+00a27350	- template <class _Tp> class allocator { public:
+00a27350	-     allocator() { }
+00a27350	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00a27350	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00a27350	- class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+00a27350	-     _Value _M_data;
+00a27350	- template <class _Tp, class _Alloc> class _Vector_base { public:
+00a27350	-     ~_Vector_base()
+00a27350	-         if (_M_start != 0)
+00a27350	-             _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+00a27350	-     _Tp* _M_start;
+00a27350	-     _Tp* _M_finish;
+00a27350	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00a27350	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> { public:
+00a27350	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+00a27350	- template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+00a27350	- template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const; };
+00a27350	- template <class _Pair> struct _Select1st { };
+00a27350	- struct _Rb_tree_node_base {
+00a27350	-     bool                _M_color;
+00a27350	-     _Rb_tree_node_base* _M_parent;
+00a27350	-     _Rb_tree_node_base* _M_left;
+00a27350	-     _Rb_tree_node_base* _M_right;
+00a27350	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base { _Value _M_value_field; };
+00a27350	- template <class _Tp, class _Alloc> struct _Rb_tree_base {
+00a27350	-     ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+00a27350	-     _STLP_alloc_proxy<_Rb_tree_node<_Tp>*, _Rb_tree_node<_Tp>, allocator<_Rb_tree_node<_Tp> > > _M_header;
+00a27350	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+00a27350	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+00a27350	-     typedef _Rb_tree_node<_Value>* _Link_type;
+00a27350	-     ~_Rb_tree() { clear(); }
+00a27350	-     void clear()
+00a27350	-         if (_M_node_count != 0) {
+00a27350	-             _M_erase((_Link_type)this->_M_header._M_data->_M_parent);
+00a27350	-             this->_M_header._M_data->_M_left = this->_M_header._M_data;
+00a27350	-             this->_M_header._M_data->_M_parent = 0;
+00a27350	-             this->_M_header._M_data->_M_right = this->_M_header._M_data;
+00a27350	-             _M_node_count = 0;
+00a27350	-     unsigned int _M_node_count;
+00a27350	-     _Compare     _M_key_compare;
+00a27350	-     void _M_erase(_Link_type __x);                       // 0x00A2DC20
+00a27350	- template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+00a27350	- class map { public:
+00a27350	-     typedef pair<const _Key, _Tp> value_type;
+00a27350	-     _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
+00a27350	- template <class T> class CArray : public std::vector<T, std::allocator<T> > { };
+00a27350	- class CBankFile { public:
+00a27350	-     unsigned char _bankFile[0x160];                      // +0x004
+00a27350	- class CBankFileAsync : public CBankFile { public:
+00a27350	- class CResourceBank { public:
+00a27350	-     unsigned char _body[0x78];
+00a27350	- class CMeshBankStateBlock { public:
+00a27350	-     unsigned char _body[0x38];
+00a27350	- class C3DMeshFileXLoader { public: virtual ~C3DMeshFileXLoader(); };
+00a27350	- class C3DAnimFileXLoader { public: virtual ~C3DAnimFileXLoader(); };
+00a27350	- class C3DAnimationManager { public:
+00a27350	-     void Uninitialise();                                 // 0x00A9D740
+00a27350	- class C3DMeshInfo { public: virtual ~C3DMeshInfo(); unsigned char _body[0x5c]; };
+00a27350	- class CPhysicsMeshInfo { public: virtual ~CPhysicsMeshInfo(); unsigned char _body[0xc]; };
+00a27350	- class C3DAnimationInfo { public: virtual ~C3DAnimationInfo(); unsigned char _body[0x24]; };
+00a27350	- class CMeshDataBank : public CBankFileAsync { public:
+00a27350	-     void CloseMeshes();                                  // 0x00A26900
+00a27350	-     scoped_ptr<C3DMeshFileXLoader>               MeshLoader;              // +0x164
+00a27350	-     scoped_ptr<C3DAnimFileXLoader>               AnimLoader;              // +0x168
+00a27350	-     CCharString                                  Filename;                // +0x16c
+00a27350	-     CResourceBank                                MeshResourceBank;        // +0x170
+00a27350	-     CResourceBank                                MeshStatsResourceBank;   // +0x1ec
+00a27350	-     CResourceBank                                AnimationResourceBank;   // +0x268
+00a27350	-     CResourceBank                                PhysicsMeshResourceBank; // +0x2e4
+00a27350	-     CCountedPointer<CMovableResourceMemoryPool>  AnimationMemoryPool;     // +0x360
+00a27350	-     CCountedPointer<CMovableResourceMemoryPool>  ClothMemoryPool;         // +0x368
+00a27350	-     CCountedPointer<CMovableResourceMemoryPool>  MeshDataMemoryPool;      // +0x370
+00a27350	-     CCountedPointer<CXboxBufferMemoryPool>       XboxMemoryPool;          // +0x378
+00a27350	-     CArray<CMeshDataBankEntry*>                  MeshesAndAnimations;     // +0x380
+00a27350	-     CArray<C3DMeshInfo>                          MeshInfoBuffer;          // +0x38c
+00a27350	-     CArray<CPhysicsMeshInfo>                     PhysicsMeshInfoBuffer;   // +0x398
+00a27350	-     CArray<C3DAnimationInfo>                     AnimationInfoBuffer;     // +0x3a4
+00a27350	-     CArray<CCountedPointer<CMeshDataBankEntry> > DynamicInfoBuffer;       // +0x3b0
+00a27350	-     CCharString                                  AnimationEnumType;       // +0x3bc
+00a27350	-     CCountedPointer<C3DAnimationManager>         AnimationManager;        // +0x3c0
+00a27350	-     std::map<CCharString, CArray<CLipSyncEntry> > LipSyncAnimations;      // +0x3c8
+00a27350	-     CGraphicDataBank*                            TextureBank;             // +0x3d4
+00a27350	-     bool                                         DP3BumpEnable;           // +0x3d8
+00a27350	-     CArray<unsigned long>                        GroupBlockSizes;         // +0x3dc
+00a27350	-     unsigned long                                MaxBonesPerVertex;       // +0x3e8
+00a27350	-     unsigned long                                MaxParticleMeshFacesToRepeat; // +0x3ec
+00a27350	-     CCountedPointer<C3DQuadricBasedMeshOptimiser> MeshOptimiser;          // +0x3f0
+00a27350	-     CCountedPointer<C3DMeshStripifier>           MeshStripifier;          // +0x3f8
+00a27350	-     float                                        MaximumLODErrors[4];     // +0x400
+00a27350	-     float                                        MiminumLODReductionPercent; // +0x410
+00a27350	-     unsigned long                                MiminumLODReductionFaces;   // +0x414
+00a27350	-     float                                        MinimumAnimationMatch;   // +0x418
+00a27350	-     CCountedPointer<CPushBufferBuildInfo>        PushBufferBuildInfo;     // +0x41c
+00a27350	-     long                                         UnloadableMeshMemory;    // +0x424
+00a27350	-     long                                         UnloadMeshFrameDelay;    // +0x428
+00a27350	-     CMeshBankStateBlock                          StateBlock;              // +0x42c
+00a27350	+ // Flags: /O2 /Oy /W3 /Gr
+00a27350	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A27350, 886 bytes.
+00a27350	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a27350	+ // Callees: CloseMeshes 0x00A26900, C3DAnimationManager::Uninitialise 0x00A9D740, ~CMeshBankStateBlock 0x00A2D710, the lip-sync map's _M_erase 0x00A2DC20, ~CCharString 0x0099EAE0,
+00a27350	+ //   __destroy_aux of the entries 0x00A2BD20, ~CResourceBank 0x009FC690, ~CBankFileAsync 0x009D6490, operator delete 0x00BFE9BC, free 0x00BFEA14.
+00a27350	+ // Class table: 0x0129CE94.
+00a27350	+ // Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx (__destroy_aux 0x00A2BD20); STLport gives these functions no calling convention.
+00a2cfa0	- // CMeshBankStateBlock::CLODStateBlock::CLODStateBlock() -- empty bone-LOD map and null bounding-box range pointer
+00a2cfa0	+ // CMeshBankStateBlock::CLODStateBlock::CLODStateBlock() -- an empty map of bones and no box
+00a2cfa0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00a2cfa0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2CFA0, 51 bytes, plain `ret`.
+00a2cfa0	- // Identity: FableWin.pdb `??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ`. Ego_r.pdb CLODStateBlock = map<CCharString,
+00a2cfa0	- //   long> BoneLODs + CCountedPointer<C3DBoundingBox> MinXYZRange; retail is 0x14 bytes (12-byte STLport map, node 0x18 =
+00a2cfa0	- //   0x10 link + 8-byte pair), the same block inlined at +0x14 of CMeshBankStateBlock::CMeshBankStateBlock (0x00A2D650);
+00a2cfa0	- //   its destructor is 0x00A2CFE0. The catalog label "StdTree_DefaultCtor_ExtraFields_a2cfa0" is descriptive.
+00a2cfa0	- // Shape: the inlined STLport _Rb_tree constructor (alloc proxy nulls the header, malloc 0x00BFEA0E of one node, count 0,
+00a2cfa0	- //   colour red, root 0, leftmost/rightmost = header with the header re-read per store) then the counted pointer's
+00a2cfa0	- //   Data/Info zeroed from the shared zero register.
+00a2cfa0	- extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+00a2cfa0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2CFA0, 51 bytes.
+00a2cfa0	+ // Name: FableWin.pdb and Ego_d.pdb.
+00a2cfa0	+ // Unit: include-only row (Option S) of 0x00A2D650, which expands this constructor; Ego_r.pdb and FableWin.pdb mark it as the compiler's.
+00a2cfa0	- class CCharString { public: void* PStringData; };
+00a2cfa0	- template <class _Value> class CRetailRbTree {           // STLport _Rb_tree: header, node count, empty compare (12 bytes)
+00a2cfa0	-     struct node {
+00a2cfa0	-         char   colour;
+00a2cfa0	-         node*  parent;
+00a2cfa0	-         node*  left;
+00a2cfa0	-         node*  right;
+00a2cfa0	-         _Value value;
+00a2cfa0	-     struct less { };
+00a2cfa0	-     node*         m_header;
+00a2cfa0	-     unsigned long m_nodeCount;
+00a2cfa0	-     less          m_compare;
+00a2cfa0	-     CRetailRbTree() : m_header(0)
+00a2cfa0	-         m_header = (node*)malloc(sizeof(node));
+00a2cfa0	-         m_nodeCount = 0;
+00a2cfa0	-         m_header->colour = 0;
+00a2cfa0	-         m_header->parent = 0;
+00a2cfa0	-         m_header->left = m_header;
+00a2cfa0	-         m_header->right = m_header;
+00a2cfa0	- struct SBoneLOD { CCharString first; long second; };   // pair<const CCharString, long>
+00a2cfa0	- class CMeshBankStateBlock {
+00a2cfa0	-     class CLODStateBlock {                              // retail 0x14 bytes
+00a2cfa0	-         CRetailRbTree<SBoneLOD>         BoneLODs;       // +0x00 map<CCharString, long>
+00a2cfa0	-         CCountedPointer<C3DBoundingBox> MinXYZRange;    // +0x0C
+00a2cfa0	-         CLODStateBlock();
+00a2cfa0	- CMeshBankStateBlock::CLODStateBlock::CLODStateBlock()
+00a2cfe0	- // CLODStateBlock::~CLODStateBlock() -- release the counted bounding-box range, then destroy the bone-LOD map (clear the tree, free its header)
+00a2cfe0	+ // CMeshBankStateBlock::CLODStateBlock::~CLODStateBlock() -- the box released, then the map of bones destroyed
+00a2cfe0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2CFE0, length 100 bytes (padded to 112).
+00a2cfe0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00a2cfe0	- // Label correction: the catalog "_Dest_val<..., std::pair<unsigned long, CCountedPointer<CFaction>>>" is propagated.
+00a2cfe0	- // The only caller is ~CMeshBankStateBlock @ 0x00A2D710 (slot 0 of vtable 0x0129CE7C is its deleting destructor
+00a2cfe0	- // 0x00A2D770), which runs this on its member at +0x14 between the set<CCharString> at +0x28 and the CBankStateBlock base.
+00a2cfe0	- // Ego_r.pdb CMeshBankStateBlock: State +4, LODState (CLODStateBlock) +0x14, AnimationState +0x2c (PDB offsets of the
+00a2cfe0	- // 12-byte retail trees: set at +0x28); CLODStateBlock = BoneLODs (map<CCharString, long>) +0, MinXYZRange
+00a2cfe0	- // (CCountedPointer<C3DBoundingBox>) +0x10 in the PDB, +0x0c with the 12-byte retail map.
+00a2cfe0	- // Callees: map<CCharString, long>::_M_erase(node) @ 0x0043020A, the count block's destroy (+4, object at +8 in ecx),
+00a2cfe0	- //          operator delete @ 0x00BFE9BC (count block), free @ 0x00BFEA14 (tree header).
+00a2cfe0	- // Shape: an empty user destructor out of line (the owner calls it); members die in reverse order: the counted pointer
+00a2cfe0	- // (inline release, both words nulled), then the STLport tree (inline clear(): erase from the root, leftmost / root /
+00a2cfe0	- // rightmost reset, count zeroed; then the header freed). One zero register (edi) serves every test and store.
+00a2cfe0	- // Pick-any: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x004304E0's copy; a shared header emits it.
+00a2cfe0	- // Pick-any: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x004304E0's copy; a shared header emits it.
+00a2cfe0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2CFE0, 100 bytes.
+00a2cfe0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a2cfe0	+ // Unit: include-only row (Option S) of 0x00A2D650, whose object has a copy of this destructor; Ego_r.pdb and FableWin.pdb mark it as the compiler's.
+00a2cfe0	- CMeshBankStateBlock::CLODStateBlock::~CLODStateBlock()
+00a2d650	- // CMeshBankStateBlock::CMeshBankStateBlock() -- empty bone-LOD map, null bounding-box range and empty excluded-bone set
+00a2d650	+ // CMeshBankStateBlock::CMeshBankStateBlock() -- an empty map of bones, no box and an empty set of excluded bones
+00a2d650	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00a2d650	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2D650, 98 bytes, plain `ret`.
+00a2d650	- // Identity: Ego_r.pdb `??0CMeshBankStateBlock@@QAE@XZ`; the vtable stored is CMeshBankStateBlock's 0x0129CE7C
+00a2d650	- //   (rtti-vtables.tsv; slot 0 is its scalar deleting destructor 0x00A2D770). Callers 0x00A271AB (CMeshDataBank) and
+00a2d650	- //   0x00B3BD64. The catalog label "CMeshDataBank_Initialize" is a descriptive guess.
+00a2d650	- // Layout (retail 0x34): CBankStateBlock vptr +0x00, State (16 bytes of plain data, left uninitialised) +0x04, LODState
+00a2d650	- //   (CLODStateBlock: BoneLODs map node 0x18 +0x14, MinXYZRange CCountedPointer +0x20) +0x14, AnimationState
+00a2d650	- //   (CAnimationStateBlock: set<CCharString> ExcludedBones, node 0x14) +0x28 -- as in the landed destructor 0x00A2D710.
+00a2d650	- // Shape: the derived vtable store first (the inline CBankStateBlock constructor's own store is dead and VC7.1 drops it,
+00a2d650	- //   so no __declspec(novtable) is needed), then both STLport tree constructors and the counted pointer inline.
+00a2d650	- extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+00a2d650	- class CCharString { public: void* PStringData; };
+00a2d650	- template <class _Value> class CRetailRbTree {           // STLport _Rb_tree: header, node count, empty compare (12 bytes)
+00a2d650	-     struct node {
+00a2d650	-         char   colour;
+00a2d650	-         node*  parent;
+00a2d650	-         node*  left;
+00a2d650	-         node*  right;
+00a2d650	-         _Value value;
+00a2d650	-     struct less { };
+00a2d650	-     node*         m_header;
+00a2d650	-     unsigned long m_nodeCount;
+00a2d650	-     less          m_compare;
+00a2d650	-     CRetailRbTree() : m_header(0)
+00a2d650	-         m_header = (node*)malloc(sizeof(node));
+00a2d650	-         m_nodeCount = 0;
+00a2d650	-         m_header->colour = 0;
+00a2d650	-         m_header->parent = 0;
+00a2d650	-         m_header->left = m_header;
+00a2d650	-         m_header->right = m_header;
+00a2d650	- struct SBoneLOD { CCharString first; long second; };   // pair<const CCharString, long>
+00a2d650	- class CMeshStateBlock {                                 // CMeshBankStateBlock::CStateBlock, 16 bytes of plain data
+00a2d650	-     bool EnableLOD;
+00a2d650	-     bool PreserveMaterials;
+00a2d650	-     bool GenericAnimation;
+00a2d650	-     bool UnpackedPositions;
+00a2d650	-     long MaxLODs;
+00a2d650	-     long ResourcePhysicsMeshIndex;
+00a2d650	-     long AnimationVersion;
+00a2d650	- class CBankStateBlock {                                 // vtable 0x0129C82C
+00a2d650	- class CMeshBankStateBlock : public CBankStateBlock {    // vtable 0x0129CE7C, 0x34 bytes
+00a2d650	-     class CLODStateBlock {
+00a2d650	-         CRetailRbTree<SBoneLOD>         BoneLODs;       // +0x00
+00a2d650	-         CCountedPointer<C3DBoundingBox> MinXYZRange;    // +0x0C
+00a2d650	-         ~CLODStateBlock();                              // 0x00A2CFE0
+00a2d650	-         CLODStateBlock() {}
+00a2d650	-     class CAnimationStateBlock {
+00a2d650	-         CRetailRbTree<CCharString> ExcludedBones;       // +0x00 set<CCharString>
+00a2d650	-     CMeshStateBlock      State;                         // +0x04
+00a2d650	-     CLODStateBlock       LODState;                      // +0x14
+00a2d650	-     CAnimationStateBlock AnimationState;                // +0x28
+00a2d650	-     CMeshBankStateBlock();
+00a2d650	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2D650, 98 bytes.
+00a2d650	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a2d650	+ // Callers: CMeshDataBank::CMeshDataBank 0x00A27030 and 0x00B3BC90.
+00a2d650	+ // Class tables: 0x0129CE7C (CMeshBankStateBlock) and 0x0129C82C (CBankStateBlock).
+00a2e370	+ // Flags: /O2 /Oy /W3 /Gr
+00a42980	- // CLipSyncDataBankEntry::BeginLoading(unsigned long index, CLipSyncDataBank& bank) -- when the entry has no data resource yet, create one
+00a42980	- // for this entry and bank, start the asynchronous read of the whole bank entry at the lip-sync loading priority and queue the resource
+00a42980	- // on the bank's resource bank
+00a42980	+ // CLipSyncDataBankEntry::BeginLoading(unsigned long index, CLipSyncDataBank& bank) -- makes the data of the entry when there is none, starts the read of the whole bank entry and puts the data in the loading queue
+00a42980	- // Identity: Ego_r.pdb 0x00B544B0 / FableWin.pdb 0x0310FE80 ?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z (private;
+00a42980	- //   the landed caller CLipSyncDataBank::BeginLoadingEntry 0x00A42AC0 already binds this spelling).
+00a42980	- // Callees: operator new 0x00BFEA1A, CResource::CResource 0x009FBEC0 (the inline CData constructor, FableWin.pdb
+00a42980	- //   ??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z; vtable 0x0129D3A4), CBankFileAsync::GetAsyncEntry 0x009D58D0,
+00a42980	- //   CBankFile::GetEntryDataSize 0x009CC240, CBankFileAsyncEntry::BeginReadDataAutoAlloc 0x009D6100, CCountedPointer<CBankFileAsyncData>
+00a42980	- //   operator= 0x009A4440, CResourceBank::AddToLoadingQueue 0x009FC3D0 (nf44:83), operator delete 0x00BFE9BC (count blocks).
+00a42980	- // Port (NF68): the local ResourceNative / IVNative / BankNative / ResourceBankNative / Counted models are gone: engine/CResource.h and
+00a42980	- //   engine/CIVCountedPointeeBase.h (FABLE_RETAIL_DEF_CLASS_BASE), engine/CIVCountedPointer.h (Reset / Release), engine/CCountedPointer.h,
+00a42980	- //   engine/CBankFile.h + engine/CBankFileAsync.h (GetAsyncEntry, GetEntryDataSize), engine/CResourceBank.h (AddToLoadingQueue) and the
+00a42980	- //   overlay opt-in FABLE_RETAIL_CLIPSYNCDATABANK_CLASS (the retail CLipSyncDataBank : CBankFileAsync). Local models remain only for the
+00a42980	- //   classes with no shared header: CLipSyncDataBankEntry (Ego_r.pdb: Data, Duration) with its CData (Ego_r.pdb: LipSyncData, FileData,
+00a42980	- //   Owner, Bank) and CBankFileAsyncEntry (declaration of BeginReadDataAutoAlloc only).
+00a42980	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a42980	+ // Callees: operator new 0x00BFEA1A, CResource::CResource 0x009FBEC0, CBankFileAsync::GetAsyncEntry 0x009D58D0, CBankFile::GetEntryDataSize 0x009CC240,
+00a42980	+ //   CBankFileAsyncEntry::BeginReadDataAutoAlloc 0x009D6100, CCountedPointer's assignment 0x009A4440, CResourceBank::AddToLoadingQueue 0x009FC3D0.
+00a42980	+ // Unit: the functions that the class table 0x0129D3A4 of CLipSyncDataBankEntry::CData needs from this file: 0x00A42A80 and 0x00A42FB0. The constructor of CData stands in the
+00a42980	+ //   class: this function expands it, and 0x00A43580 is its copy. The compiler adds the deleting destructor 0x00A437B0.
+00a42980	- class CBankFileAsyncEntry {
+00a42980	-     CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long offset, unsigned long size, EThreadedFilePriority priority);   // 0x009D6100
+00a42980	- // The read priority global of the lip-sync bank (0x01397700); no PDB name is known for it (descriptive, as landed).
+00a42980	+ // The read priority of the lip-sync bank, 0x01397700; no PDB has a name for it (descriptive, as landed).
+00a42980	- class CLipSyncDataBankEntry {
+00a42980	-     class CData : public CResource {
+00a42980	-         CData(CLipSyncDataBankEntry& owner, CLipSyncDataBank& bank) : Owner(&owner), Bank(&bank) {}
+00a42980	-         CCountedPointer<CLipSyncSampleData> LipSyncData;   // +0x1c
+00a42980	-         CCountedPointer<CBankFileAsyncData> FileData;      // +0x24
+00a42980	-         CLipSyncDataBankEntry*              Owner;         // +0x2c
+00a42980	-         CLipSyncDataBank*                   Bank;          // +0x30
+00a42980	-     friend class CLipSyncDataBank;
+00a42980	-     void BeginLoading(unsigned long index, CLipSyncDataBank& bank);
+00a42980	-     CIVCountedPointer<CData> Data;                           // +0x00
+00a42980	-     float                    Duration;                       // +0x04
+00a42980	- FABLE_STATIC_ASSERT(sizeof(CLipSyncDataBankEntry::CData) == 0x34);
+00a42980	- FABLE_STATIC_ASSERT(sizeof(CLipSyncDataBankEntry) == 0x8);
+00a42980	+ // 0x00A42980
+00a42980	+ // 0x00A42A80
+00a42980	+ bool CLipSyncDataBankEntry::CData::UnloadResource()
+00a42980	+     if (!LipSyncData.IsNull() && LipSyncData.GetReferenceCount() == 1) {
+00a42980	+         Owner->Data.Reset(0);
+00a42980	+         return true;
+00a42980	+     return false;
+00a42980	+ // 0x00A42FB0
+00a42980	+ void CLipSyncDataBankEntry::CData::OnResourceLoaded()
+00a42980	+     BuildLipSync();
+00a42a80	- // CLipSyncDataBankEntry::CData::UnloadResource() -- when the lip-sync sample data is held only by this entry, drop the owner's counted pointer to this data (which deletes it) and report success
+00a42a80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A42A80, length 60 bytes (64 with int3 padding).
+00a42a80	- // Leaf: UnloadResource
+00a42a80	- // Callees: CIVCountedPointeeBase virtual slot 1 (Delete, `call [eax+4]`) when the owner's count reaches zero.
+00a42a80	- // Name: vtable 0x0129D3A4 slot 2 (slots 4/5 are IsResourceLoaded 0x00A42810 and OnResourceLoaded 0x00A42FB0);
+00a42a80	- // FableWin.pdb lists the CData overrides UnloadResource (UAE_NXZ, bool), IsResourceLoaded (const) and
+00a42a80	- // OnResourceLoaded, and this is the bool-returning, argument-less one.
+00a42a80	- // Layout: Ego_r.pdb CLipSyncDataBankEntry::CData (0x34): LipSyncData (CCountedPointer<CLipSyncSampleData>: data
+00a42a80	- // +0x1c, pointer info +0x20 whose first word is the reference count), FileData +0x24, Owner (CLipSyncDataBankEntry*)
+00a42a80	- // +0x2c; the entry's first member is its CIVCountedPointer<CData>.
+00a42a80	- // Shape: three tests to a shared `xor al,al` tail through inline accessors -- `IsValid()` and a value-returning
+00a42a80	- // `GetRefCount()` (`Info ? Info->RefCount : 0`) give retail's `mov eax,[eax] ; cmp eax,1` (a direct
+00a42a80	- // `Info->RefCount == 1` folds into `cmp dword ptr [eax],1`); the inlined
+00a42a80	- // CIVCountedPointer::operator=(0) as in the landed CFrameData::OnResourceLoaded (0x009FF860): the release through
+00a42a80	- // a local pointee copy with its zero store inside the null test, then the assignment's unconditional zero store.
+00a42a80	- class CIVCountedPointeeBase { public:
+00a42a80	-     unsigned long IVRefCount;                      // +4
+00a42a80	+ // CLipSyncDataBankEntry::CData::UnloadResource() -- drops the data from its owner when nobody else holds the samples
+00a42a80	+ // Leaf: ?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ
+00a42a80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A42A80, 60 bytes.
+00a42a80	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a42a80	+ // Unit: include-only row (Option S) of 0x00A42980, whose file defines this function.
+00a42a80	- struct CIVCountedPointer {
+00a42a80	-     CIVCountedPointeeBase* Object;
+00a42a80	-     void Release()
+00a42a80	-         CIVCountedPointeeBase* old = Object;
+00a42a80	-         if (old) {
+00a42a80	-             if (--old->IVRefCount == 0)
+00a42a80	-                 old->Delete();
+00a42a80	-             Object = 0;
+00a42a80	-     CIVCountedPointer& operator=(CIVCountedPointeeBase* object)
+00a42a80	-         Release();
+00a42a80	-         Object = object;
+00a42a80	-         if (object)
+00a42a80	-             ++object->IVRefCount;
+00a42a80	-         return *this;
+00a42a80	- class CCPPointerInfo { public:
+00a42a80	-     long  RefCount;                                // +0
+00a42a80	-     void (__fastcall* DeleteFunc)(void*);          // +4
+00a42a80	-     void* Data;                                    // +8
+00a42a80	- template <class T> class CCountedPointer { public:
+00a42a80	-     T*              Data;                          // +0
+00a42a80	-     CCPPointerInfo* Info;                          // +4
+00a42a80	-     bool IsValid() const { return Data != 0; }
+00a42a80	-     long GetRefCount() const { return Info ? Info->RefCount : 0; }
+00a42a80	- class CLipSyncDataBankEntry { public:
+00a42a80	-     CIVCountedPointer Data;                        // +0x00 CIVCountedPointer<CData>
+00a42a80	- struct CLipSyncDataBankEntry_CData {
+00a42a80	-     unsigned char                       _resource[0x1c];   // CResource base (vptr .. LastUsedFrame)
+00a42a80	-     CCountedPointer<CLipSyncSampleData> LipSyncData;       // +0x1c
+00a42a80	-     CCountedPointer<CBankFileAsyncData> FileData;          // +0x24
+00a42a80	-     CLipSyncDataBankEntry*              Owner;             // +0x2c
+00a42a80	-     CLipSyncDataBank*                   Bank;              // +0x30
+00a42a80	-     bool UnloadResource();
+00a42a80	- bool CLipSyncDataBankEntry_CData::UnloadResource()
+00a42a80	-     if (LipSyncData.IsValid() && LipSyncData.GetRefCount() == 1) {
+00a42a80	-         Owner->Data = 0;
+00a42a80	-         return true;
+00a42a80	-     return false;
+00a42fb0	- // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+00a42fb0	- extern "C" void ForwardTarget_00a42ea0();
+00a42fb0	- extern "C" void CData_OnResourceLoaded() { ForwardTarget_00a42ea0(); }
+00a42fb0	+ // CLipSyncDataBankEntry::CData::OnResourceLoaded() -- builds the lip sync from the loaded file
+00a42fb0	+ // Leaf: ?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ
+00a42fb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A42FB0, 5 bytes.
+00a42fb0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a42fb0	+ // Unit: include-only row (Option S) of 0x00A42980, whose file defines this function; the callee BuildLipSync is 0x00A42EA0.
+00a43580	- // CLipSyncDataBankEntry::CData::CData(void* data, unsigned long size) -- base CResource(), own vtable, four null members, data pointer and size
+00a43580	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A43580, length 48 bytes.
+00a43580	- // Callees: CResource::CResource @ 0x009FBEC0. This class's vtable is 0x0129D3A4
+00a43580	- // (rtti-vtables.tsv: CLipSyncDataBankEntry::CData). CResource spans +0..+0x1c (engine/CResource.h).
+00a43580	- // The vtable store precedes the four register-zeroed stores at +0x1c..+0x28, so those pointers
+00a43580	- // are an embedded member object with an inline constructor; the two arguments are assigned in
+00a43580	- // the body (second argument loaded into ecx up front, stored last).
+00a43580	- class CResource { public:
+00a43580	-     unsigned char _body[0x18];              // +0x04..+0x1c
+00a43580	-     CResource();                            // 0x009FBEC0
+00a43580	+ // CLipSyncDataBankEntry::CData::CData(CLipSyncDataBankEntry& owner, CLipSyncDataBank& bank) -- the CResource base, two empty counted pointers, then owner and bank
+00a43580	+ // Leaf: ??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
+00a43580	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A43580, 48 bytes.
+00a43580	+ // Name: FableWin.pdb and Ego_d.pdb; Ego_r.pdb has no copy, its BeginLoading expands it.
+00a43580	+ // Unit: include-only row (Option S) of 0x00A42980, which expands this constructor; it stands in the class, and the compiler writes this copy.
+00a43580	- struct SLipSyncBuffers {                    // four raw pointers, nulled by the inline constructor
+00a43580	-     void* m_pPhonemes;                      // +0x00
+00a43580	-     void* m_pTimes;                         // +0x04
+00a43580	-     void* m_pWeights;                       // +0x08
+00a43580	-     void* m_pOwner;                         // +0x0c
+00a43580	-     SLipSyncBuffers() : m_pPhonemes(0), m_pTimes(0), m_pWeights(0), m_pOwner(0) { }
+00a43580	- class CLipSyncDataBankEntry { public:
+00a43580	-     class CData : public CResource { public:              // vtable 0x0129D3A4
+00a43580	-         SLipSyncBuffers m_buffers;          // +0x1c
+00a43580	-         void*           m_pData;            // +0x2c
+00a43580	-         unsigned long   m_size;             // +0x30
+00a43580	-         CData(void* data, unsigned long size);
+00a43580	- CLipSyncDataBankEntry::CData::CData(void* data, unsigned long size)
+00a43580	-     : CResource()
+00a43580	-     , m_buffers()
+00a43580	-     m_pData = data;
+00a43580	-     m_size = size;
+00a437b0	- #pragma optimize("t", on)
+00a437b0	- class CResource {
+00a437b0	- // Naming (NF423, 2026-11-25): the member release 0x009A4400 now binds its PDB spelling ??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ (FableWin.pdb name set; the self row's
+00a437b0	- //   Leaf), called on the member through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?DestructFirstMember_009a4400@@YIXPAX@Z. Object otherwise unchanged.
+00a437b0	- // Naming (NF423, 2026-11-25): the member release 0x006E46F0 now binds its PDB spelling ??1?$CCountedPointer@VCLipSyncSampleData@@@@QAE@XZ (FableWin.pdb name set; the self row's
+00a437b0	- //   Leaf), the same way; was the free stand-in ?DestructSecondMember_006e46f0@@YIXPAX@Z. Object otherwise unchanged.
+00a437b0	- void* __fastcall CData_CompositeScalarDeletingDestructor(void* data, int, unsigned int flags)
+00a437b0	-     reinterpret_cast<CCountedPointer<CBankFileAsyncData>*>(static_cast<unsigned char*>(data) + 36)->CCountedPointer<CBankFileAsyncData>::~CCountedPointer();
+00a437b0	-     reinterpret_cast<CCountedPointer<CLipSyncSampleData>*>(static_cast<unsigned char*>(data) + 28)->CCountedPointer<CLipSyncSampleData>::~CCountedPointer();
+00a437b0	-     ((CResource*)(data))->CResource::~CResource();
+00a437b0	-     if (flags & 1)
+00a437b0	-         operator delete(data);
+00a437b0	-     return data;
+00a437b0	+ // CLipSyncDataBankEntry::CData's deleting destructor -- the two counted pointers released, then CResource, then the memory when bit 0 of the flags is set
+00a437b0	+ // Leaf: ??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
+00a437b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A437B0, 48 bytes.
+00a437b0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a437b0	+ // Unit: include-only row (Option S) of 0x00A42980, whose file writes the class table 0x0129D3A4; the compiler makes this function with it.
+00a69980	- // CManagedTextureData::CManagedTextureData() -- the CResource base constructor, two zero shorts at +0x1c/+0x1e, this class's vtable, then a zeroed 10-word record at +0x20 and three cleared flag bytes at +0x48
+00a69980	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A69980, length 80 bytes.
+00a69980	- // Callees: CResource::CResource @ 0x009FBEC0. Vtable 0x0129DC24 = CManagedTextureData (rtti-vtables.tsv; the chunk label "CGPUScratchBufferTextureManager" is
+00a69980	- // propagated). Shape: the shorts stored BEFORE the vtable (plain initialisers), the words and bytes after it (member objects with inline constructors), one
+00a69980	- // zero register; `this` is returned.
+00a69980	- class CResource { public:
+00a69980	-     unsigned char _body[0x1c - 4];                 // sizeof = 0x1c
+00a69980	-     CResource();                                   // 0x009FBEC0
+00a69980	+ // CManagedTextureData::CManagedTextureData() -- the CResource base, then every member zero
+00a69980	+ // Leaf: ??0CManagedTextureData@@QAE@XZ
+00a69980	+ // Flags: /O2 /Oy /W3 /Gr
+00a69980	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A69980, 67 bytes.
+00a69980	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a69980	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file defines this constructor; Initialise 0x00A6A540 expands it.
+00a69980	- struct STextureDims_00a69980 {                     // ten words, all cleared
+00a69980	-     long m_0, m_4, m_8, m_c, m_10, m_14, m_18, m_1c, m_20, m_24;
+00a69980	-     STextureDims_00a69980() : m_0(0), m_4(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_24(0) { }
+00a69980	- struct STextureFlags_00a69980 {                    // three flag bytes, all cleared
+00a69980	-     bool m_a, m_b, m_c;
+00a69980	-     STextureFlags_00a69980() : m_a(false), m_b(false), m_c(false) { }
+00a69980	- class CManagedTextureData : public CResource { public:           // vtable 0x0129DC24
+00a69980	-     short                  m_width;                // +0x1c
+00a69980	-     short                  m_height;               // +0x1e
+00a69980	-     STextureDims_00a69980  m_dims;                 // +0x20
+00a69980	-     STextureFlags_00a69980 m_flags;                // +0x48
+00a69980	-     CManagedTextureData();
+00a69980	- CManagedTextureData::CManagedTextureData()
+00a69980	-     : CResource()
+00a69980	-     , m_width(0), m_height(0)
+00a6a330	- // CPreallocTexturePool::CPreallocTexturePool() -- CResourceList base, this vtable, Count and MaxSize zero, PoolIndex -1, an empty Textures array
+00a6a330	+ // CPreallocTexturePool::CPreallocTexturePool() -- an empty pool with index -1
+00a6a330	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A330, 45 bytes. Name: Ego_r.pdb ??0CPreallocTexturePool@@QAE@XZ -- the vtable it
+00a6a330	- //   stores, 0x0129DC50, is CPreallocTexturePool's (rebuild/manifest/rtti-vtables.tsv), and the landed CTextureManager
+00a6a330	- //   constructor 0x00A6A360 inlines this same body sixteen times. The catalog label
+00a6a330	- //   "CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream" is wrong (that class is 0x24 bytes in the PDB).
+00a6a330	- // Layout: Ego_r.pdb CPreallocTexturePool (retail 0x54: CResourceList 0x3C, Count +0x3C, MaxSize +0x40, PoolIndex +0x44,
+00a6a330	- //   CArray<CIVCountedPointer<CManagedTextureData> > Textures +0x48 = STLport vector start/finish/eos).
+00a6a330	- // Callee: CResourceList::CResourceList() 0x009FC570 (landed).
+00a6a330	- // Shape: the landed CTextureManager pool model: an initialiser list after the base, the array built by STLport's
+00a6a330	- //   `_Vector_base(n, a)` with n = 0 (the end-of-storage proxy word is written, then rewritten as start + n, which is the
+00a6a330	- //   +0x50, +0x48, +0x50, +0x4C store order), all through one zero register.
+00a6a330	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E (folded away: the count is the constant 0)
+00a6a330	- class CResourceList {                                   // vtable 0x0129C808, 0x3C bytes
+00a6a330	-     unsigned char _body[0x3c - 4];
+00a6a330	-     CResourceList();                                    // 0x009FC570
+00a6a330	- template <class _Tp> class allocator {
+00a6a330	-     allocator() { }
+00a6a330	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00a6a330	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00a6a330	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00a6a330	-     _Value _M_data;
+00a6a330	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00a6a330	- template <class _Tp, class _Alloc> class _Vector_base {
+00a6a330	-     _Vector_base(unsigned int __n, const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+00a6a330	-         _M_start = _M_end_of_storage.allocate(__n);
+00a6a330	-         _M_finish = _M_start;
+00a6a330	-         _M_end_of_storage._M_data = _M_start + __n;
+00a6a330	-     _Tp* _M_start;                                      // +0x00
+00a6a330	-     _Tp* _M_finish;                                     // +0x04
+00a6a330	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+00a6a330	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> {
+00a6a330	-     explicit vector(unsigned int __n) : _Vector_base<_Tp, _Alloc>(__n, _Alloc()) { this->_M_finish = this->_M_start; }
+00a6a330	- template <class T> class CArray : public std::vector<T> {
+00a6a330	-     explicit CArray(unsigned int count = 0) : std::vector<T>(count) { }
+00a6a330	- template <class T> class CIVCountedPointer {
+00a6a330	-     T* Object;                                          // +0x00
+00a6a330	+ // Flags: /O2 /Oy /W3 /Gr
+00a6a330	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A330, 45 bytes.
+00a6a330	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6a330	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file defines this constructor; the constructor of CTextureManager expands it sixteen times.
+00a6a330	- class CPreallocTexturePool : public CResourceList {    // vtable 0x0129DC50
+00a6a330	-     unsigned long                                  Count;       // +0x3C
+00a6a330	-     unsigned long                                  MaxSize;     // +0x40
+00a6a330	-     long                                           PoolIndex;   // +0x44
+00a6a330	-     CArray<CIVCountedPointer<CManagedTextureData> > Textures;    // +0x48
+00a6a330	-     CPreallocTexturePool();
+00a6a330	- CPreallocTexturePool::CPreallocTexturePool()
+00a6a330	-     : Count(0), MaxSize(0), PoolIndex(-1)
+00a6a360	- // CTextureManager::CTextureManager() -- the texture manager starts uninitialised with no pools: the sixteen prealloc pools are built in place (resource list base, empty texture arrays, pool index -1), the failure counters, buffer size and buffer pointer cleared
+00a6a360	- // Leaf: ??0CTextureManager
+00a6a360	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00a6a360	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A360, 219 bytes (+5 int3). __fastcall, `ret`. CTextureManager vtable 0x0129DC5C,
+00a6a360	- //         CPreallocTexturePool vtable 0x0129DC50.
+00a6a360	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() 0x0099A2F0, CResourceList::CResourceList() 0x009FC570 (the pool's base).
+00a6a360	- // Shape: Initialised and PoolCount stored through the shared zero register (ebx) right after the vtable; the member array
+00a6a360	- //        is built by the inline counted loop (a frame word holds the count of 16, the element pointers step by 0x54): each
+00a6a360	- //        pool runs the out-of-line base constructor, stores its vtable, then Count, MaxSize, PoolIndex = -1 and the STLport
+00a6a360	- //        vector (start, finish, end-of-storage through its allocator proxy -- the proxy word is written first and again, which
+00a6a360	- //        is why the compiler bases the stores on +0x50); BufferSize and TextureBuffer take the zero register, the sixteen
+00a6a360	- //        FailedAllocations are a body loop the compiler unrolled through a fresh zero (eax).
+00a6a360	- // Layout: engine/CTextureManager.h with the retail 0x54-byte pool (PDB 0x58: the CArray member is 12 bytes in retail):
+00a6a360	- //         Initialised +0x04, PoolCount +0x08, PreallocSizes +0x0c, PreallocPools +0x4c, FailedAllocations +0x58c, BufferSize
+00a6a360	- //         +0x5cc, TextureBuffer +0x5d0. CPreallocTexturePool: CResourceList 0x3c, Count +0x3c, MaxSize +0x40, PoolIndex +0x44,
+00a6a360	- //         Textures +0x48.
+00a6a360	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00a6a360	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00a6a360	- struct CBaseClassNonCopyable {
+00a6a360	-     protected: CBaseClassNonCopyable(); public:                   // 0x0099A2F0
+00a6a360	- class CResourceList { public:                         // vtable 0x0129C808, 0x3c bytes
+00a6a360	-     unsigned char _body[0x3c - 4];
+00a6a360	-     CResourceList();                           // 0x009FC570
+00a6a360	- extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (folded away: the count is the constant 0)
+00a6a360	- template <class T> struct CAllocator {         // STLport allocator<T>: empty
+00a6a360	-     CAllocator() { }
+00a6a360	-     T* allocate(unsigned long count) { return count != 0 ? static_cast<T*>(malloc(count * sizeof(T))) : 0; }
+00a6a360	- template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+00a6a360	-     T* m_data;
+00a6a360	-     CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+00a6a360	- template <class T> struct CVectorBase {        // STLport _Vector_base<T, allocator<T> >
+00a6a360	-     T*             _M_start;
+00a6a360	-     T*             _M_finish;
+00a6a360	-     CAllocProxy<T> _M_end_of_storage;
+00a6a360	-     CVectorBase(unsigned long count, const CAllocator<T>& alloc)
+00a6a360	-         : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0)
+00a6a360	-         _M_start = _M_end_of_storage.allocate(count);
+00a6a360	-         _M_finish = _M_start;
+00a6a360	-         _M_end_of_storage.m_data = _M_start + count;
+00a6a360	- struct CIVCountedPointer { CManagedTextureData* Object; };
+00a6a360	- struct CPreallocTexturePool : CResourceList {  // vtable 0x0129DC50, retail 0x54 bytes
+00a6a360	-     unsigned long                 Count;        // +0x3c
+00a6a360	-     unsigned long                 MaxSize;      // +0x40
+00a6a360	-     long                          PoolIndex;    // +0x44
+00a6a360	-     CArray<CIVCountedPointer>     Textures;     // +0x48
+00a6a360	-     CPreallocTexturePool() : CResourceList(), Count(0), MaxSize(0), PoolIndex(-1), Textures(0) { }
+00a6a360	- class CTextureManager : public CBaseClassNonCopyable { public:   // vtable 0x0129DC5C
+00a6a360	-     bool                 Initialised;           // +0x04
+00a6a360	-     unsigned long        PoolCount;             // +0x08
+00a6a360	-     unsigned long        PreallocSizes[16];     // +0x0c
+00a6a360	-     CPreallocTexturePool PreallocPools[16];     // +0x4c
+00a6a360	-     unsigned long        FailedAllocations[16]; // +0x58c
+00a6a360	-     long                 BufferSize;            // +0x5cc
+00a6a360	-     void*                TextureBuffer;         // +0x5d0
+00a6a360	-     CTextureManager();
+00a6a360	+ // CTextureManager::CTextureManager() -- not initialised, no pools; the sixteen pools are built in place and the sixteen failure counters cleared
+00a6a360	+ // Leaf: ??0CTextureManager@@QAE@XZ
+00a6a360	+ // Flags: /O2 /Oy /W3 /Gr
+00a6a360	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A360, 219 bytes.
+00a6a360	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6a360	+ // Callees: the constructor of CBaseClassNonCopyable 0x0099A2F0, CResourceList::CResourceList 0x009FC570.
+00a6a360	+ // Unit: the functions of the texture manager's file that the class tables need: 0x00A69980, 0x00A6A330, 0x00A6A440, 0x00A6A540. The compiler adds the deleting destructors
+00a6a360	+ //   0x00A6B590, 0x00A6BFC0, 0x00A6C000 and the destructor 0x00A6B5B0 of CManagedTextureData, as in Fable.exe. The class tables are 0x0129DC24, 0x0129DC50 and 0x0129DC5C.
+00a6a360	+ // Class tables: Ego_r.pdb and FableWin.pdb mark the destructors of CManagedTextureData and CPreallocTexturePool as the compiler's, so the classes declare none.
+00a6a360	+ // Compiled with /Gr: Fable.exe calls STLport's helpers in this file with arguments in ecx and edx (__destroy_aux 0x00A6B700); STLport gives these functions no calling convention.
+00a6a360	+ inline void CTextureManager::Uninitialise()
+00a6a360	+     if (TextureBuffer)
+00a6a360	+         TextureBuffer = 0;
+00a6a360	+     Initialised = false;
+00a6a360	+ // 0x00A69980
+00a6a360	+ CManagedTextureData::CManagedTextureData()
+00a6a360	+     : Width(0), Height(0), Owner(0), D3DHeader(0), Data(0), AllocSize(0), PoolIndex(0), Allocated(false), Locked(false), BusyFlag(false)
+00a6a360	+ // 0x00A6A330
+00a6a360	+ CPreallocTexturePool::CPreallocTexturePool()
+00a6a360	+     : Count(0), MaxSize(0), PoolIndex(-1), Textures(0)
+00a6a360	+ // 0x00A6A360
+00a6a360	-     : CBaseClassNonCopyable(), Initialised(false), PoolCount(0), BufferSize(0), TextureBuffer(0)
+00a6a360	+     : Initialised(false), PoolCount(0), BufferSize(0), TextureBuffer(0)
+00a6a360	+ // 0x00A6A440
+00a6a360	+ CTextureManager::~CTextureManager()
+00a6a360	+     Uninitialise();
+00a6a360	+ // 0x00A6A540
+00a6a360	+ void CPreallocTexturePool::Initialise(unsigned long pool_index, unsigned long max_size, unsigned long count)
+00a6a360	+     PoolIndex = pool_index;
+00a6a360	+     MaxSize = max_size;
+00a6a360	+     Count = count;
+00a6a360	+     Textures.resize(count);
+00a6a360	+     for (unsigned long i = 0; i < count; ++i) {
+00a6a360	+         Textures[i].Reset(new CManagedTextureData());
+00a6a360	+         Textures[i]->Initialise(max_size, pool_index);
+00a6a360	+         AddResource(*Textures[i]);
+00a6a440	- // CTextureManager::~CTextureManager() -- uninitialise, then destroy the 16 preallocated texture pools and the CBaseClassNonCopyable base
+00a6a440	+ // CTextureManager::~CTextureManager() -- uninitialises the manager, then the pools are destroyed from the last to the first
+00a6a440	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A440, 136 bytes. __fastcall; called by the deleting dtor 0x00A6C000 (vtable
+00a6a440	- //         0x0129DC5C slot 0). RENDER LAYER (texture pools).
+00a6a440	- // Callees: free 0x00BFEA14 (vector storage); CResourceList::~CResourceList() 0x009FC5C0 (vtable 0x0129C808, the pool base;
+00a6a440	- //          catalog "Stack<unsigned long,64>::~Stack" is wrong); CBaseClassNonCopyable::~CBaseClassNonCopyable() 0x0099A300 (tail jump); each
+00a6a440	- //          CManagedTextureData release through its vtable slot 1.
+00a6a440	- // Shape: vtable store, the inlined Uninitialise() (`if (TextureBuffer) TextureBuffer = 0; Initialised = false;`), then the
+00a6a440	- //        member array destroyed last-to-first (counter 16 in the frame, `sub edi,54h`): each pool's STLport vector of
+00a6a440	- //        CIVCountedPointer<CManagedTextureData> releases every element (null-tested release, pointer zeroed), frees its
+00a6a440	- //        storage, then the pool's CResourceList base dtor runs. The element release goes through an inline
+00a6a440	- //        `CManagedTextureData::DecRef()` on the POINTEE (`if (--RefCount == 0) Destroy();`): it keeps the object in ecx,
+00a6a440	- //        reuses the `dec [ecx+4]` flags (`jne`) and leaves `this` in ebx; the release spelled on the holder re-reads [esi].
+00a6a440	- // Layout: retail CTextureManager (PDB - 0x40, see landed Uninitialise 0x00A696D0): Initialised +0x04, PreallocPools +0x4C
+00a6a440	- //         (16 x 0x54), FailedAllocations +0x58C, BufferSize +0x5CC, TextureBuffer +0x5D0; CPreallocTexturePool: CResourceList
+00a6a440	- //         base 0x3C, Count +0x3C, MaxSize +0x40, PoolIndex +0x44, Textures +0x48 (12-byte STLport vector; PDB 16).
+00a6a440	- extern "C" void __cdecl free(void* p);           // 0x00BFEA14
+00a6a440	- class CManagedTextureData { public:
+00a6a440	-     long RefCount;                               // +0x04
+00a6a440	-     FABLE_FORCEINLINE void DecRef() { if (--RefCount == 0) Destroy(); }
+00a6a440	- template <class T> class CIVCountedPointer { public:
+00a6a440	-     T* Object;
+00a6a440	-     FABLE_FORCEINLINE ~CIVCountedPointer()
+00a6a440	-         if (Object) {
+00a6a440	-             Object->DecRef();
+00a6a440	-             Object = 0;
+00a6a440	- template <class T> struct CRetailVector {        // STLport vector over a free()-based allocator
+00a6a440	-     T* _M_start;
+00a6a440	-     T* _M_finish;
+00a6a440	-     T* _M_end_of_storage;
+00a6a440	-     FABLE_FORCEINLINE ~CRetailVector()
+00a6a440	-         T* last = _M_finish;
+00a6a440	-         for (T* p = _M_start; p != last; ++p)
+00a6a440	-             p->~T();
+00a6a440	-         if (_M_start)
+00a6a440	-             free(_M_start);
+00a6a440	- class CResourceList { public:                           // vtable 0x0129C808, 0x3C bytes
+00a6a440	-     unsigned char _pad04[0x38];
+00a6a440	- struct __declspec(novtable) CPreallocTexturePool : CResourceList {
+00a6a440	-     unsigned long Count;                         // +0x3c
+00a6a440	-     unsigned long MaxSize;                       // +0x40
+00a6a440	-     long PoolIndex;                              // +0x44
+00a6a440	-     CRetailVector<CIVCountedPointer<CManagedTextureData> > Textures;   // +0x48
+00a6a440	-     FABLE_FORCEINLINE ~CPreallocTexturePool() {}
+00a6a440	- class CTextureManager : public CBaseClassNonCopyable {      // vtable 0x0129DC5C
+00a6a440	-     bool                 Initialised;            // +0x04
+00a6a440	-     unsigned long        PoolCount;              // +0x08
+00a6a440	-     unsigned long        PreallocSizes[16];      // +0x0c
+00a6a440	-     CPreallocTexturePool PreallocPools[16];      // +0x4c
+00a6a440	-     unsigned long        FailedAllocations[16];  // +0x58c
+00a6a440	-     long                 BufferSize;             // +0x5cc
+00a6a440	-     void*                TextureBuffer;          // +0x5d0
+00a6a440	-     void Uninitialise()
+00a6a440	-         if (TextureBuffer)
+00a6a440	-             TextureBuffer = 0;
+00a6a440	-         Initialised = false;
+00a6a440	- CTextureManager::~CTextureManager()
+00a6a440	-     Uninitialise();
+00a6a440	+ // Flags: /O2 /Oy /W3 /Gr
+00a6a440	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A440, 136 bytes.
+00a6a440	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6a440	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file defines this destructor.
+00a6a540	- // CPreallocTexturePool::Initialise(unsigned long poolIndex, unsigned long maxSize, unsigned long count) -- size the pool: remember the pool index / max size / count, make room for count texture slots, and fill each with a new managed texture (fresh texture holder, the pool's size and index) registered in the pool's resource list
+00a6a540	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6A540, length 290 bytes, `ret 0xc`.
+00a6a540	- // Callees: vector<CIVCountedPointer<CManagedTextureData>>::resize(n, const value&) 0x00A6C020 (propagated label
+00a6a540	- // "vector<unsigned int>::resize", a byte twin), operator new 0x00BFEA1A (0x4c-byte texture data, 8-byte texture),
+00a6a540	- // CResource::CResource 0x009FBEC0 (CManagedTextureData vtable 0x0129DC24 stored after it), the old texture data's
+00a6a540	- // virtual slot 1 (the intrusive release), CCountedPointer<CTexture>::Reset(CTexture*) 0x005669C0 (propagated label),
+00a6a540	- // CResourceList::AddResource(CResource&) 0x009FBFE0.
+00a6a540	- // Layout: Ego_r.pdb CPreallocTexturePool (Count +0x3c, MaxSize +0x40, PoolIndex +0x44, Textures +0x48) and
+00a6a540	- // CManagedTextureData (76 bytes: Width +0x1c, Height +0x1e, Texture +0x20, VolumeTexture +0x28, Owner +0x30, D3DHeader
+00a6a540	- // +0x34, D3DVolumeHeader +0x38, Data +0x3c, AllocSize +0x40, PoolIndex +0x44, Allocated/Locked/BusyFlag +0x48..+0x4a).
+00a6a540	- // Shape: the managed-texture and texture constructors are __forceinline inside their new-expressions (every zero
+00a6a540	- // through ebx); the slot's intrusive operator=(T*) releases the old object through the pointee's inline Release()
+00a6a540	- // (`dec [ecx+4] ; jne`; an open-coded decrement re-reads the count) and stores a zero
+00a6a540	- // before the new pointer; the loop index and `this` live in frame words (the resize's default value shares the index's).
+00a6a540	+ // CPreallocTexturePool::Initialise(unsigned long pool_index, unsigned long max_size, unsigned long count) -- makes count managed textures and adds each to the list of resources
+00a6a540	- // NF537 (2026-11-30; item 4, NF533-1 screen): the first parameter takes its Ego_r.pdb / FableWin.pdb type unsigned long (was long);
+00a6a540	- //   engine/CPreallocTexturePool.h does not declare Initialise (row-local respell). The callee 0x009FBFE0 respelled in the row-local
+00a6a540	- //   CResourceList from the untabled pointer stand-in ?AddResource@CResourceList@@QAEXPAVCResource@@@Z to its self, Ego_r / FableWin
+00a6a540	- //   ?AddResource@CResourceList@@QAEXAAVCResource@@@Z (engine/CResourceList.h; witness 0x00A6A670): the same pushed address.
+00a6a540	- void* operator new(unsigned int size);                 // 0x00BFEA1A
+00a6a540	+ // Flags: /O2 /Oy /W3 /Gr
+00a6a540	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6A540, 292 bytes.
+00a6a540	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6a540	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file defines this function.
+00a6a540	- class CResourceList { public:
+00a6a540	-     void AddResource(class CResource& resource);      // 0x009FBFE0
+00a6a540	- class CResource { public:                                     // 0x1c bytes
+00a6a540	-     long RefCount;                                     // +0x04
+00a6a540	-     unsigned char _pad08[0x14];
+00a6a540	-     CResource();                                       // 0x009FBEC0
+00a6a540	-     void Release()
+00a6a540	-         if (--RefCount == 0)
+00a6a540	-             DeleteThis();
+00a6a540	- class CTexture { public:                                      // 8 bytes
+00a6a540	-     void* m_pFirst;
+00a6a540	-     void* m_pSecond;
+00a6a540	-     FABLE_FORCEINLINE CTexture() : m_pFirst(0), m_pSecond(0) { }
+00a6a540	- template <class T> class CCountedPointer { public:
+00a6a540	-     T*    Data;
+00a6a540	-     void* Info;
+00a6a540	-     CCountedPointer() : Data(0), Info(0) { }
+00a6a540	-     void Reset(T* object);                             // CCountedPointer<CTexture>: 0x005669C0
+00a6a540	- template <class T> struct scoped_ptr {
+00a6a540	-     T* ptr;
+00a6a540	-     scoped_ptr() : ptr(0) { }
+00a6a540	- class CManagedTextureData : public CResource { public:               // vtable 0x0129DC24
+00a6a540	-     unsigned short                  Width;             // +0x1c
+00a6a540	-     unsigned short                  Height;            // +0x1e
+00a6a540	-     CCountedPointer<CTexture>       Texture;           // +0x20
+00a6a540	-     CCountedPointer<CVolumeTexture> VolumeTexture;     // +0x28
+00a6a540	-     CManagedTextureOwner*           Owner;             // +0x30
+00a6a540	-     IDirect3DTexture9*              D3DHeader;         // +0x34
+00a6a540	-     scoped_ptr<IDirect3DVolumeTexture9> D3DVolumeHeader;   // +0x38
+00a6a540	-     void*                           Data;              // +0x3c
+00a6a540	-     unsigned long                   AllocSize;         // +0x40
+00a6a540	-     unsigned long                   PoolIndex;         // +0x44
+00a6a540	-     bool                            Allocated;         // +0x48
+00a6a540	-     bool                            Locked;            // +0x49
+00a6a540	-     bool                            BusyFlag;          // +0x4a
+00a6a540	-     FABLE_FORCEINLINE CManagedTextureData()
+00a6a540	-         : Width(0), Height(0), Owner(0), D3DHeader(0), Data(0), AllocSize(0), PoolIndex(0),
+00a6a540	-           Allocated(false), Locked(false), BusyFlag(false) { }
+00a6a540	- template <class T> class CIVCountedPointer { public:          // intrusive: the object carries the count
+00a6a540	-     T* Object;
+00a6a540	-     CIVCountedPointer() : Object(0) { }
+00a6a540	-     CIVCountedPointer& operator=(T* object)
+00a6a540	-         if (Object) {
+00a6a540	-             Object->Release();
+00a6a540	-             Object = 0;
+00a6a540	-         Object = object;
+00a6a540	-         return *this;
+00a6a540	- template <class T> class CArray { public:                     // STLport vector (12 bytes)
+00a6a540	-     T* _M_start;
+00a6a540	-     T* _M_finish;
+00a6a540	-     T* _M_end_of_storage;
+00a6a540	-     void resize(unsigned int n, const T& x);           // 0x00A6C020
+00a6a540	-     T& operator[](unsigned long n) { return *(_M_start + n); }
+00a6a540	- struct CPreallocTexturePool : CResourceList {
+00a6a540	-     void*         vfptr;                               // +0x00
+00a6a540	-     unsigned char _pad04[0x38];                        // the resource-list base
+00a6a540	-     unsigned long Count;                               // +0x3c
+00a6a540	-     unsigned long MaxSize;                             // +0x40
+00a6a540	-     long          PoolIndex;                           // +0x44
+00a6a540	-     CArray<CIVCountedPointer<CManagedTextureData> > Textures;   // +0x48
+00a6a540	-     void Initialise(unsigned long poolIndex, unsigned long maxSize, unsigned long count);
+00a6a540	- void CPreallocTexturePool::Initialise(unsigned long poolIndex, unsigned long maxSize, unsigned long count)
+00a6a540	-     PoolIndex = poolIndex;
+00a6a540	-     MaxSize = maxSize;
+00a6a540	-     Count = count;
+00a6a540	-     Textures.resize(count, CIVCountedPointer<CManagedTextureData>());
+00a6a540	-     for (unsigned long i = 0; i < count; ++i) {
+00a6a540	-         Textures[i] = new CManagedTextureData();
+00a6a540	-         CManagedTextureData* texture = Textures[i].Object;
+00a6a540	-         texture->Texture.Reset(new CTexture());
+00a6a540	-         texture->AllocSize = maxSize;
+00a6a540	-         texture->PoolIndex = poolIndex;
+00a6a540	-         AddResource(*Textures[i].Object);
+00a6b590	- // CManagedTextureData::`scalar deleting destructor'(unsigned int): the deleting destructor in slot 0 of CManagedTextureData's vftable 0x0129DC24
+00a6b590	+ // CManagedTextureData's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00a6b590	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B590, 30 bytes.
+00a6b590	- // Identity: retail RTTI places 0x00A6B590 in slot 0 of CManagedTextureData's vftable 0x0129DC24 (rebuild/manifest/rtti-vtables.tsv). The body is scalar
+00a6b590	- //   (`test byte ptr [esp+4],1`), so the kind is ??_G (GOTCHAS NF424). PDB spellings: `??_GCManagedTextureData@@UAEPAXI@Z` in Ego_d (egod_carved_names.tsv); `??_ECManagedTextureData@@UAEPAXI@Z` (the vftable-slot alias) in Ego_r and FableWin.
+00a6b590	- // Unit: Ego_r and FableWin both list CManagedTextureData::`scalar deleting destructor' in one object, lib_texture_manager_2.obj, the object that also holds 0x00A6B5B0's own
+00a6b590	- //   function ??1CManagedTextureData@@UAE@XZ.
+00a6b590	- // Option S thin row (owner ruling 2026-11-24; the rtti_conflict / RTTI deleting-destructor route, EXTRA_RULES 2026-12-15, K02): the landed
+00a6b590	- //   unit 0x00A6B5B0 stores CManagedTextureData's vftable and emits this destructor as a pick-any COMDAT whose bytes and relocations equal retail's here;
+00a6b590	- //   it is included below with no code of its own, and compiled with that unit's catalog flags.
+00a6b590	- // Naming kit P4A_E1R2 (PLAN3 E1): was ?CManagedTextureData_scalar_deleting_destructor@@YIPAXPAVCManagedTextureData@@HI@Z, a stand-in model of the deleting destructor
+00a6b590	- //   (its Leaf line read `(none)`); the row-local model is gone with it.
+00a6b590	+ // Flags: /O2 /Oy /W3 /Gr
+00a6b590	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6B590, 30 bytes.
+00a6b590	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6b590	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file writes the class table 0x0129DC24; the compiler makes this function with it.
+00a6b5b0	- // CManagedTextureData::~CManagedTextureData() -- compiler-generated destructor: delete the D3D volume-texture header (boost::scoped_ptr), release the VolumeTexture and Texture counted pointers, then ~CResource
+00a6b5b0	+ // CManagedTextureData::~CManagedTextureData() -- made by the compiler: the volume header, the two counted textures, then CResource
+00a6b5b0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B5B0, length 107 bytes, tail jump to ~CResource.
+00a6b5b0	- // Identity (proven): the only caller is the scalar deleting destructor 0x00A6B590 = slot 0 of vtable 0x0129DC24
+00a6b5b0	- //   (RTTI .?AVCManagedTextureData@@); Ego_r.pdb / FableWin.pdb ??1CManagedTextureData@@UAE@XZ. Label correction: the catalog's
+00a6b5b0	- //   "C3DMeshStripifier::~C3DMeshStripifier" is propagated (the class has no destructor at this address).
+00a6b5b0	- // Callees: operator delete @ 0x00BFE9BC (the scoped D3D header, then each count block), CResource::~CResource @ 0x009FC550
+00a6b5b0	- //   (Ego_r ??1CResource@@UAE@XZ; tail jump); the count block's __fastcall DeleteFunc (+0x04, with its Data +0x08).
+00a6b5b0	- // Layout (Ego_r.pdb CManagedTextureData, 0x4C, no STL members so the offsets hold in retail): CResource base 0x1C, Width +0x1C,
+00a6b5b0	- //   Height +0x1E, Texture CCountedPointer<CTexture> +0x20, VolumeTexture CCountedPointer<CVolumeTexture> +0x28, Owner +0x30,
+00a6b5b0	- //   D3DHeader +0x34, D3DVolumeHeader boost::scoped_ptr<IDirect3DVolumeTexture9> +0x38, Data +0x3C, AllocSize +0x40,
+00a6b5b0	- //   PoolIndex +0x44, Allocated / Locked / BusyFlag +0x48..+0x4A.
+00a6b5b0	- // Shape: no vtable store = a compiler-generated destructor; the members in reverse order: scoped_ptr's checked_delete of a
+00a6b5b0	- //   trivially-destroyed COM interface is a bare `operator delete` (no null test), then the two engine/CCountedPointer.h
+00a6b5b0	- //   destructors (Data then Info zeroed; one shared zero register). The implicit ??1 is emitted the way the retail TU emits it:
+00a6b5b0	- //   the real out-of-line constructor (retail 0x00A69980) is defined here, which emits the vtable, ??_G and the implicit ??1.
+00a6b5b0	- //   engine/CManagedTextureData.h is a flattened layout (vptr as a data member, no CResource base): local model (header debt).
+00a6b5b0	+ // Flags: /O2 /Oy /W3 /Gr
+00a6b5b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6B5B0, 107 bytes.
+00a6b5b0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6b5b0	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file writes the class table 0x0129DC24; Ego_r.pdb and FableWin.pdb mark this destructor as the compiler's.
+00a6b5b0	- void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+00a6b5b0	- template <class T> inline void checked_delete(T* x)
+00a6b5b0	-     typedef char type_must_be_complete[sizeof(T) ? 1 : -1];
+00a6b5b0	-     (void) sizeof(type_must_be_complete);
+00a6b5b0	-     delete x;
+00a6b5b0	- class noncopyable {
+00a6b5b0	-     noncopyable() { }
+00a6b5b0	-     ~noncopyable() { }
+00a6b5b0	-     noncopyable(const noncopyable&);
+00a6b5b0	-     const noncopyable& operator=(const noncopyable&);
+00a6b5b0	- template <class T> class scoped_ptr : noncopyable { public:
+00a6b5b0	-     explicit scoped_ptr(T* p = 0) : ptr(p) { }
+00a6b5b0	-     ~scoped_ptr() { boost::checked_delete(ptr); }
+00a6b5b0	-     T* ptr;
+00a6b5b0	- struct IDirect3DVolumeTexture9 {                            // COM interface (d3d9.h): no virtual destructor
+00a6b5b0	- class CResource : public CIVCountedPointeeBase { public:   // 0x1C bytes
+00a6b5b0	-     CResource();                                            // 0x009FBEC0
+00a6b5b0	-     unsigned char _pad08[0x1C - 0x08];
+00a6b5b0	- class CManagedTextureData : public CResource { public:      // vtable 0x0129DC24
+00a6b5b0	-     CManagedTextureData();
+00a6b5b0	-     unsigned short                             Width;               // +0x1C
+00a6b5b0	-     unsigned short                             Height;              // +0x1E
+00a6b5b0	-     CCountedPointer<CTexture>                  Texture;             // +0x20
+00a6b5b0	-     CCountedPointer<CVolumeTexture>            VolumeTexture;       // +0x28
+00a6b5b0	-     CManagedTextureOwner*                      Owner;               // +0x30
+00a6b5b0	-     IDirect3DTexture9*                         D3DHeader;           // +0x34
+00a6b5b0	-     boost::scoped_ptr<IDirect3DVolumeTexture9> D3DVolumeHeader;     // +0x38
+00a6b5b0	-     void*                                      Data;                // +0x3C
+00a6b5b0	-     unsigned long                              AllocSize;           // +0x40
+00a6b5b0	-     unsigned long                              PoolIndex;           // +0x44
+00a6b5b0	-     bool                                       Allocated;           // +0x48
+00a6b5b0	-     bool                                       Locked;              // +0x49
+00a6b5b0	-     bool                                       BusyFlag;            // +0x4A
+00a6b5b0	- CManagedTextureData::CManagedTextureData()
+00a6b5b0	-     : Width(0), Height(0), Owner(0), D3DHeader(0), Data(0), AllocSize(0), PoolIndex(0), Allocated(false), Locked(false), BusyFlag(false)
+00a6bfc0	- // CPreallocTexturePool::`scalar deleting destructor'(unsigned int flags) -- destroy the pool's texture-pointer vector (release every CIVCountedPointer<CManagedTextureData>, free the storage), run the CResourceList base destructor, free the object when bit 0 of flags is set
+00a6bfc0	+ // CPreallocTexturePool's deleting destructor -- the textures and the CResourceList base destroyed in place, then the memory when bit 0 of the flags is set
+00a6bfc0	- // Grade: RELOCATION_MATCH -- implicit destructor kept (no vtable reset) and inlined into the ??_G because the TU also
+00a6bfc0	- //   destroys a local CPreallocTexturePool
+00a6bfc0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6BFC0, 64 bytes, `ret 4`. CPreallocTexturePool vtable 0x0129DC50 slot 0.
+00a6bfc0	- // Callees: 0x00A6B700 std::__destroy_aux(first, last, const __false_type&) (out of line, __fastcall, `ret 4`; the
+00a6bfc0	- //   landed "Destroy_00a6b700"), 0x00BFEA14 free (the vector storage), 0x009FC5C0 CResourceList::~CResourceList (catalog
+00a6bfc0	- //   "Stack<unsigned long,64>::~Stack" is propagated; the landed CTextureManager dtor 0x00A6A440 names it), 0x00BFE9BC
+00a6bfc0	- //   operator delete.
+00a6bfc0	- // Label: the manifest's "CDataBankGroupEntry_Destructor" is descriptive and wrong: the only reference is the slot-0 entry
+00a6bfc0	- //   of the CPreallocTexturePool vtable 0x0129DC50 (rtti-vtables.tsv).
+00a6bfc0	- // Layout (retail 0x54 bytes, as the landed CTextureManager ctor/dtor 0x00A6A360/0x00A6A440 model it): CResourceList
+00a6bfc0	- //   base 0x3C (vptr +0), Count +0x3C, MaxSize +0x40, PoolIndex +0x44, Textures +0x48 (12-byte STLport vector; the
+00a6bfc0	- //   Ego_r.pdb CArray is 16, so the PDB size is 0x58).
+00a6bfc0	- // Shape: the class declares no destructor (VC7.1's generated destructor drops the vtable reset); the TU also destroys a
+00a6bfc0	- //   local pool (DestroyLocalPool), and with that the generated destructor is inlined into the deleting destructor: the member
+00a6bfc0	- //   vector's STLport destructor -- `_Destroy(_M_start, _M_finish)` down to an out-of-line `__destroy_aux(first, last,
+00a6bfc0	- //   __false_type())` whose tag temporary is homed in the LIVE flags slot (`lea eax,[esp+8]`) -- then _Vector_base's
+00a6bfc0	- //   `if (_M_start) free(_M_start)` (start re-read after the call), and the base destructor out of line.
+00a6bfc0	- extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+00a6bfc0	- void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+00a6bfc0	- void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A (only for the emitting helper below)
+00a6bfc0	+ // Flags: /O2 /Oy /W3 /Gr
+00a6bfc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6BFC0, 64 bytes.
+00a6bfc0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6bfc0	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file writes the class table 0x0129DC50; the compiler makes this function with it.
+00a6bfc0	- class CManagedTextureData {                             // CIVCountedPointeeBase-derived: vptr +0, count +4
+00a6bfc0	-     long RefCount;                                      // +0x04
+00a6bfc0	-     void DecRef()
+00a6bfc0	-         if (--RefCount == 0)
+00a6bfc0	-             Destroy();
+00a6bfc0	- template <class T> class CIVCountedPointer {
+00a6bfc0	-     T* Object;
+00a6bfc0	-     ~CIVCountedPointer()
+00a6bfc0	-         if (Object) {
+00a6bfc0	-             Object->DecRef();
+00a6bfc0	-             Object = 0;
+00a6bfc0	- struct __false_type { __false_type() { } };
+00a6bfc0	- template <class _Tp> class allocator {
+00a6bfc0	-     allocator() { }
+00a6bfc0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00a6bfc0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00a6bfc0	-     _Value _M_data;
+00a6bfc0	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00a6bfc0	- template <class _Tp>
+00a6bfc0	- inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00a6bfc0	- #pragma auto_inline(off)
+00a6bfc0	- template <class _ForwardIterator>
+00a6bfc0	- __declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)   // 0x00A6B700
+00a6bfc0	-     for (; __first != __last; ++__first)
+00a6bfc0	-         _Destroy(&*__first);
+00a6bfc0	- #pragma auto_inline(on)
+00a6bfc0	- template <class _Tp>
+00a6bfc0	- FABLE_FORCEINLINE void _Destroy(_Tp* __first, _Tp* __last)
+00a6bfc0	-     __destroy_aux(__first, __last, __false_type());
+00a6bfc0	- template <class _Tp, class _Alloc> class _Vector_base {
+00a6bfc0	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00a6bfc0	-     FABLE_FORCEINLINE ~_Vector_base()
+00a6bfc0	-         if (_M_start != 0)
+00a6bfc0	-             free(_M_start);
+00a6bfc0	-     _Tp* _M_start;
+00a6bfc0	-     _Tp* _M_finish;
+00a6bfc0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00a6bfc0	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00a6bfc0	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00a6bfc0	-     FABLE_FORCEINLINE ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+00a6bfc0	- class CResourceList {                                   // vtable 0x0129C808, 0x3C bytes
+00a6bfc0	-     CResourceList();                                    // 0x009FC570
+00a6bfc0	-     unsigned char _body[0x3C - 4];
+00a6bfc0	- class CPreallocTexturePool : public CResourceList {     // vtable 0x0129DC50, retail 0x54 bytes
+00a6bfc0	-     unsigned long Count;                                // +0x3C
+00a6bfc0	-     unsigned long MaxSize;                              // +0x40
+00a6bfc0	-     long PoolIndex;                                     // +0x44
+00a6bfc0	-     std::vector<CIVCountedPointer<CManagedTextureData> > Textures;   // +0x48
+00a6bfc0	-     CPreallocTexturePool() : Count(0), MaxSize(0), PoolIndex(-1) { }
+00a6bfc0	- void DestroyLocalPool() { CPreallocTexturePool pool; }
+00a6bfc0	- CPreallocTexturePool* NewPreallocTexturePool()          // emits the vtable and with it the deleting destructor
+00a6bfc0	-     return new CPreallocTexturePool;
+00a6c000	- // CTextureManager::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CTextureManager, then operator
+00a6c000	- //   delete when bit 0 of flags is set; returns this
+00a6c000	+ // CTextureManager's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00a6c000	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6C000, 30 bytes, thiscall, `ret 4`; vftable 0x0129DC5C slot 0.
+00a6c000	- // Identity (NF424, S2 G2): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+00a6c000	- //   Was ?CTextureManager_scalar_deleting_destructor@@YIPAXPAVCTextureManager@@HI@Z.
+00a6c000	- // TU: VC7.1 emits ??_GCTextureManager@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00A6A440
+00a6c000	- //   ??1CTextureManager@@UAE@XZ stores vftable 0x0129DC5C, so this function is produced by that translation unit, included below with no code of its own
+00a6c000	- //   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+00a6c000	+ // Flags: /O2 /Oy /W3 /Gr
+00a6c000	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6C000, 30 bytes.
+00a6c000	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6c000	+ // Unit: include-only row (Option S) of 0x00A6A360, whose file writes the class table 0x0129DC5C; the compiler makes this function with it.
+00a6c850	+ // CPhysicsMesh::CalculateSegmentation() -- with more than 60 triangles, builds the tree of segments and keeps it in RootSegment
+00a6c850	- // CPhysicsMesh::CalculateSegmentation() -- with more than 60 triangles, build the face segmentation tree (0x00A86CD0) and store it in the counted pointer at +0xB4
+00a6c850	- // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00a6c850	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00a6c850	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6C850, length 55 bytes.
+00a6c850	- // Callees: the static segment factory `CIPhysicsFacesSegmentBase::Create(const CArray<C3DTriangle2>&,
+00a6c850	- // const CArray<C3DVector>&)` @ 0x00A86CD0 (`__fastcall`: triangles in ecx, vertices in edx),
+00a6c850	- // CCountedPointer<const CIPhysicsFacesSegmentBase>::Reset(CIPhysicsFacesSegmentBase*) @ 0x00A6E9A0.
+00a6c850	- // Shape: the triangle array (+0x30) holds 6-byte C3DTriangle2 records (three 16-bit indices): the
+00a6c850	- // element count is the byte difference times 0x2AAAAAAB with no extra shift; `jbe` = an unsigned
+00a6c850	- // size(); vertices follow at +0x3C (a retail CArray is first/last/end, 12 bytes). Member names from
+00a6c850	- // Ego_r.pdb (TotalFaceIndices, TotalPoints, RootSegment): retail keeps the PDB order with 12-byte
+00a6c850	- // containers, so the PDB +0x38/+0x48/+0xD0 sit at +0x30/+0x3C/+0xB4 here.
+00a6c850	- class C3DTriangle2 { public: unsigned short m_index[3]; };
+00a6c850	- class CIPhysicsFacesSegmentBase { public:
+00a6c850	-     static const CIPhysicsFacesSegmentBase* __fastcall Create(const CArray<C3DTriangle2>& triangles, const CArray<C3DVector>& vertices);   // 0x00A86CD0
+00a6c850	- template <class T> class CCountedPointer { public:
+00a6c850	-     T* m_pObject;
+00a6c850	-     void* m_pBlock;
+00a6c850	-     void Reset(T* object);                         // 0x00A6E9A0
+00a6c850	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6C850, 55 bytes.
+00a6c850	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6c850	+ // Unit: include-only row (Option S) of 0x00A6DA40, whose file defines this private function; the constructor expands it.
+00a6c850	- class CPhysicsMesh { public:
+00a6c850	-     unsigned char                     _pad00[0x30];
+00a6c850	-     CArray<C3DTriangle2>              TotalFaceIndices;   // +0x30
+00a6c850	-     CArray<C3DVector>                 TotalPoints;        // +0x3c
+00a6c850	-     unsigned char                     _pad48[0xb4 - 0x48];
+00a6c850	-     CCountedPointer<const CIPhysicsFacesSegmentBase> RootSegment;   // +0xb4
+00a6c850	-     void CalculateSegmentation();
+00a6c850	- void CPhysicsMesh::CalculateSegmentation()
+00a6c850	-     if (TotalFaceIndices.size() > 60)
+00a6c850	-         RootSegment.Reset(CIPhysicsFacesSegmentBase::Create(TotalFaceIndices, TotalPoints));
+00a6da40	- // CPhysicsMesh::CPhysicsMesh(const C3DMeshFile& file, CMovableResourceMemoryPool* pool) -- build a physics mesh from a mesh file: empty helper/dummy maps, face/point/navigation arrays and containment maps, cleared bounding sphere and segment tree, one reference; then read the mesh, helper and containment data and derive the navigation, bounding, segmentation and centre-of-gravity information
+00a6da40	+ // CPhysicsMesh::CPhysicsMesh(const C3DMeshFile& file, CMovableResourceMemoryPool* pool) -- builds the mesh from a file: points and faces, helpers, navigation lines, bounds, segments, centre of gravity and containment volumes
+00a6da40	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00a6da40	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00a6da40	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6DA40, 255 bytes, `ret 8`. PDB: ??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z.
+00a6da40	- //   Called from 0x00A25D90. Vtable 0x0129DC68 (CPhysicsMesh).
+00a6da40	- // Callees (PDB names, catalogue labels agree): GetMeshDataFromFileData 0x00A6CC10, GetHelperDataFromFileData 0x00A6D0E0,
+00a6da40	- //   CalculateNavigationLineInfo 0x00A74360, CalculateBoundingInfo 0x00A6C640, CIPhysicsFacesSegmentBase::Create(const
+00a6da40	- //   CArray<C3DTriangle2>&, const CArray<C3DVector>&) 0x00A86CD0 (`__fastcall`), CCountedPointer<const
+00a6da40	- //   CIPhysicsFacesSegmentBase>::Reset 0x00A6E9A0, CalculateCentreOfGravity 0x00A6C890, GetContainmentDataFromFileData 0x00A6D670.
+00a6da40	- // Layout: Ego_r.pdb CPhysicsMesh (0xDC) with retail 12-byte CArrays and 0x10-byte CVectorMaps (retail 0xC0): base word +4,
+00a6da40	- //   ReferenceCount +8, NavigationLineListInfo +0x0C, HelperPoints +0x10, DummyObjects +0x20, TotalFaceIndices +0x30,
+00a6da40	- //   TotalPoints +0x3C, NavigationLines +0x48, NavigationContainmentVolumes +0x54, ContainmentVolumes +0x64,
+00a6da40	- //   BoundingSphere +0x74, BoundingBox +0x84, BoundingCircle +0x9C, CentreOfGravity +0xA8, RootSegment +0xB4, MemoryPool +0xBC.
+00a6da40	- // Shape: CArrays are STLport vectors (`_Vector_base` + `_STLP_alloc_proxy` from an `allocator()` temporary: that places
+00a6da40	- //   `push edi` and the two `lea` before the 0x61/0x64 stores like retail); C3DTriangle2 is 6 bytes (`imul` with no `sar`);
+00a6da40	- //   the private PDB CalculateSegmentation is inline (`if (TotalFaceIndices.size() > 60) RootSegment.Reset(Create(...))`).
+00a6da40	- class C3DTriangle2 { public: unsigned short Index[3]; };   // 6 bytes (the size() divide is by 6)
+00a6da40	- class C3DHelperPoint; class C3DDummyObject; class C3DMeshVolume;
+00a6da40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A6DA40, 255 bytes.
+00a6da40	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a6da40	+ // Caller: 0x00A25D90.
+00a6da40	+ // Callees: GetMeshDataFromFileData 0x00A6CC10, GetHelperDataFromFileData 0x00A6D0E0, CalculateNavigationLineInfo 0x00A74360, CalculateBoundingInfo 0x00A6C640, CalculateCentreOfGravity
+00a6da40	+ //   0x00A6C890, GetContainmentDataFromFileData 0x00A6D670, CIPhysicsFacesSegmentBase::Create 0x00A86CD0, CCountedPointer<const CIPhysicsFacesSegmentBase>::Reset 0x00A6E9A0.
+00a6da40	+ // Unit: with the private CalculateSegmentation 0x00A6C850, which this constructor expands. Class table: 0x0129DC68.
+00a6da40	- template <class T> struct CAllocator {                 // STLport allocator<T>: empty
+00a6da40	-     CAllocator() {}
+00a6da40	- template <class T> struct CAllocProxy : CAllocator<T> {  // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+00a6da40	-     T* _M_data;
+00a6da40	-     CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), _M_data(p) {}
+00a6da40	- template <class T> struct CVectorBase {                // STLport _Vector_base<T, allocator<T> >
+00a6da40	-     T*             _M_start;
+00a6da40	-     T*             _M_finish;
+00a6da40	-     CAllocProxy<T> _M_end_of_storage;
+00a6da40	-     CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) {}
+00a6da40	- template <class T> class CArray : public CVectorBase<T> { public:    // CArray<T>: an STLport vector, retail 12 bytes
+00a6da40	-     CArray() : CVectorBase<T>(CAllocator<T>()) {}
+00a6da40	-     unsigned long size() const { return this->_M_finish - this->_M_start; }
+00a6da40	- template <class K, class V> class CVectorMap { public:         // retail 0x10 bytes
+00a6da40	-     CArray<void*>  Vector;
+00a6da40	-     unsigned char  Compare;
+00a6da40	-     bool           Dirty;
+00a6da40	-     CVectorMap() : Dirty(false) {}
+00a6da40	- class C3DBoundingSphere { public:
+00a6da40	-     long Centre[3];
+00a6da40	-     long Radius;
+00a6da40	-     C3DBoundingSphere() { Centre[0] = 0; Centre[1] = 0; Centre[2] = 0; Radius = 0; }
+00a6da40	- class C3DBoundingBox { public: C3DVector Min, Max; };
+00a6da40	- class CCircle { public: float X, Y, Radius; };
+00a6da40	+ // 0x00A6C850
+00a6da40	+ void CPhysicsMesh::CalculateSegmentation()
+00a6da40	+     if (TotalFaceIndices.size() > 60)
+00a6da40	+         RootSegment.Reset(CIPhysicsFacesSegmentBase::Create(TotalFaceIndices, TotalPoints));
+00a6da40	- class CIPhysicsFacesSegmentBase {
+00a6da40	-     static const CIPhysicsFacesSegmentBase* __fastcall Create(const CArray<C3DTriangle2>& faces, const CArray<C3DVector>& points);   // 0x00A86CD0
+00a6da40	- // Ruling R4b, one hop (link-first group 2, LF6): retail stores the deleter home 0x00A6DD80 (Ego_r ?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z)
+00a6da40	- // from Reset 0x00A6E9A0, which this row calls; this TU only declares the deleter, so it emits no differing copy of it.
+00a6da40	- class CPhysicsMesh : public CIVCountedPointeeBase {            // vtable 0x0129DC68
+00a6da40	-     unsigned long                                ReferenceCount;               // +0x08
+00a6da40	-     bool                                         NavigationLineListInfo;       // +0x0c
+00a6da40	-     CVectorMap<long, C3DHelperPoint>             HelperPoints;                 // +0x10
+00a6da40	-     CVectorMap<long, C3DDummyObject>             DummyObjects;                 // +0x20
+00a6da40	-     CArray<C3DTriangle2>                         TotalFaceIndices;             // +0x30
+00a6da40	-     CArray<C3DVector>                            TotalPoints;                  // +0x3c
+00a6da40	-     CArray<CArray<C2DLineF> >                    NavigationLines;              // +0x48
+00a6da40	-     CVectorMap<long, C3DMeshVolume>              NavigationContainmentVolumes; // +0x54
+00a6da40	-     CVectorMap<long, C3DMeshVolume>              ContainmentVolumes;           // +0x64
+00a6da40	-     C3DBoundingSphere                            BoundingSphere;               // +0x74
+00a6da40	-     C3DBoundingBox                               BoundingBox;                  // +0x84
+00a6da40	-     CCircle                                      BoundingCircle;               // +0x9c
+00a6da40	-     C3DVector                                    CentreOfGravity;              // +0xa8
+00a6da40	-     CCountedPointer<const CIPhysicsFacesSegmentBase> RootSegment;              // +0xb4
+00a6da40	-     CMovableResourceMemoryPool*                  MemoryPool;                   // +0xbc
+00a6da40	-     CPhysicsMesh(const C3DMeshFile& file, CMovableResourceMemoryPool* pool);
+00a6da40	-     void GetMeshDataFromFileData(const C3DMeshFile& file);
+00a6da40	-           // 0x00A6CC10
+00a6da40	-     void GetHelperDataFromFileData(const C3DMeshFile& file);
+00a6da40	-         // 0x00A6D0E0
+00a6da40	-     void CalculateNavigationLineInfo();
+00a6da40	-                              // 0x00A74360
+00a6da40	-     void CalculateBoundingInfo();                                   // 0x00A6C640 ?CalculateBoundingInfo@CPhysicsMesh@@AAEXXZ (Ego_r + FableWin, private; NF93 q11326)
+00a6da40	-     void CalculateCentreOfGravity();
+00a6da40	-                                 // 0x00A6C890
+00a6da40	-     private: void GetContainmentDataFromFileData(const C3DMeshFile& file); public:   // 0x00A6D670   // naming step 3: ?GetContainmentDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z (PDB access/const)
+00a6da40	-     void CalculateSegmentation()
+00a6da40	-         if (TotalFaceIndices.size() > 60)
+00a6da40	-             RootSegment.Reset(CIPhysicsFacesSegmentBase::Create(TotalFaceIndices, TotalPoints));
+00a6da40	+ // 0x00A6DA40
+00aa4a20	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00aa4a20	- class C3DAnimFileXLoader { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00aa4a20	- void __cdecl operator delete(void* p);
+00aa4a20	- void* C3DAnimFileXLoader::ScalarDeletingDestructor(unsigned flags) {
+00aa4a20	-     this->Dtor();
+00aa4a20	-     if (flags & 1) ::operator delete(this);
+00aa4a20	-     return this;
+00aa4a20	+ // C3DAnimFileXLoader's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+00aa4a20	+ // Leaf: ??_GC3DAnimFileXLoader@@UAEPAXI@Z
+00aa4a20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AA4A20, 30 bytes.
+00aa4a20	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00aa4a20	+ // Unit: include-only row (Option S) of 0x00AA4710, whose file writes the class table 0x0129E1E4; the compiler makes this function with it.
+00b2c4e0	- // CEngineSurfaceCompositionManager::AddCustomMorphTexture(CTexture& texture, const CCharString& name) -- reopen the custom texture bank for update, add an entry for `name` (with a default graphic state block) if it has none, copy the texture into a power-of-two compressed texture clamped to the composite size limits, generate its mips, write it to the bank entry, reopen the bank read-only with the engine's texture manager and return the entry index tagged as a composed handle (top bit)
+00b2c4e0	+ // CEngineSurfaceCompositionManager::AddCustomMorphTexture(CTexture& texture, const CCharString& name) -- opens the bank of custom textures for update, adds an entry for the name when there is none, and writes the texture into it with sides that are powers of two within the limits
+00b2c4e0	- // Grade: RELOCATION_MATCH -- moved onto the shared engine/CCountedPointer.h (was DIFFER 1009v1042 with the local
+00b2c4e0	- //   counted-pointer model)
+00b2c4e0	- // Layout: local model; retail offsets: CustomTextureBankFile +0x6a4 (CGraphicDataBank: CBankFile vptr +0, Size +4), CustomTextureBankFileName +0x9b8,
+00b2c4e0	- //         CompressedOpaquePixelFormat +0xfb0 / CompressedAlphaPixelFormat +0xfb4, MaxCompositeTextureSize +0x10c8, MinRenderTargetSize +0x10cc
+00b2c4e0	- //         (Ego_r.pdb names, retail offsets = PDB - 0x1c0 here); CGraphicBankStateBlock 0x64 bytes (vtable 0x0129C888, landed 0x009FEA20 model);
+00b2c4e0	- //         pixel-format info table 0x0129BA4C (0x24-byte rows, alpha bit count first).
+00b2c4e0	- // NF46 (round 7): the 0x01436E98 stand-in CEngineData_01436e98 / g_pEngine_01436e98 is NEngineInternal::GPResourceManager
+00b2c4e0	- //   (?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) on engine/CEngineResourceManager.h; +0x954 is GetGraphicBank (_GETGRAPHICBANK,
+00b2c4e0	- //   as same-TU 0x00B2D9F0). The local CCharString / CWideString moved to fable_string.h (FABLE_RETAIL_CCHARSTRING; the ctor length is the PDB long).
+00b2c4e0	- // Name fix (NF98, round 8, q11274): 0x009F9E00 is CTexture::GetSurfaceLevel(long) const (Ego_r.pdb / FableWin.pdb
+00b2c4e0	- //   ?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z; engine/CTexture.h), was a made-up non-const GetSurface: in-place respell of the
+00b2c4e0	- //   local CTexture declaration and its call sites, as the landed self row 0x009F9E00 (NF93).
+00b2c4e0	- #include <stddef.h>
+00b2c4e0	- void* __cdecl operator new(size_t size);
+00b2c4e0	- void __cdecl operator_delete_00bfe9bc(void* p);         // 0x00BFE9BC
+00b2c4e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B2C4E0, 1009 bytes.
+00b2c4e0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00b2c4e0	+ // Callees: CBankFile::BeginUpdateEntries 0x009CE8D0, FindIndexBySymbol 0x009CCDC0, AddEntry 0x009CD620, EndUpdateEntries 0x009CEA70; CTexture::GetDimensions 0x009F9DB0,
+00b2c4e0	+ //   GetPixelFormat 0x009F9D80, Initialise 0x009FA280, GetSurfaceLevel 0x009F9E00, GenerateMipmaps 0x009F9E60, Uninitialise 0x009F9F70; CSurface::CopyFromSurface 0x009F37E0,
+00b2c4e0	+ //   Uninitialise 0x009F2E20; WriteTextureToBank 0x00B2BD80, CGraphicDataBank::SetTextureManager 0x009FD870.
+00b2c4e0	+ // Class tables: 0x0129C888 (CGraphicBankStateBlock), 0x0129C82C (CBankStateBlock) and 0x0122F84C (CSurface).
+00b2c4e0	+ // Inline: GFGetTopBit and GFGetNextPowerOfTwo are forced inline by switches of their header, as in 0x00B2D330 and 0x00A68370; Fable.exe expands both calls here.
+00b2c4e0	- // Naming (NF160, 2026-11-20, q4297): CTexture::Initialise 0x009FA280 respelled in place on the row's existing CTexture declaration to
+00b2c4e0	- //   Ego_r.pdb 0x00B6A590 + FableWin.pdb 0x030DA090 ?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z
+00b2c4e0	- //   (references, the pool an ESurfacePool from engine/ESurfacePool.h), the spelling engine/CTexture.h declares and 16 landed callers bind.
+00b2c4e0	- class C2DExtentsI { public:
+00b2c4e0	-     long X, Y;
+00b2c4e0	- // Naming (NF183, 2026-11-20, q4200): the local CPixelFormat / CPixelFormatInfo / g_PixelFormatInfo (0x0129BA4C) model moved onto the
+00b2c4e0	- //   shared engine/CPixelFormat.h: 0x0129BA4C is GD3DFormats[0].AlphaBits (Ego_d.pdb public ?GD3DFormats@@3QBVCD3DFormatInfo@@B at
+00b2c4e0	- //   0x0129BA40, AlphaBits +0x0C in engine/CD3DFormatInfo.h); the made-up HasAlpha() is the PDB inline GetNoABits() tested > 0.
+00b2c4e0	- struct CPixelFormatSet {
+00b2c4e0	-     CPixelFormat NonAlpha, Alpha, BooleanAlpha, InterpolatedAlpha, BumpMap, BumpMapAlpha, Signed;
+00b2c4e0	- struct __declspec(novtable) CBankStateBlock {
+00b2c4e0	- class CGraphicBankStateBlock : public CBankStateBlock { public:      // vtable 0x0129C888, 0x64 bytes
+00b2c4e0	-     CPixelFormatSet BankFormats;                        // +0x04
+00b2c4e0	-     CPixelFormatSet CompressedBankFormats;              // +0x20
+00b2c4e0	-     long            Settings[8];                        // +0x3c
+00b2c4e0	-     bool            Flags[8];                           // +0x5c
+00b2c4e0	-     CGraphicBankStateBlock() {}
+00b2c4e0	- class CSurface { public:                                       // vtable 0x0122F84C
+00b2c4e0	-     IDirect3DSurface9* PD3DSurface;
+00b2c4e0	-     unsigned long      AllocationSource;
+00b2c4e0	-     void*              PAllocatedMemory;
+00b2c4e0	-     ~CSurface() { Uninitialise(); }
+00b2c4e0	-     void Uninitialise();                                // 0x009F2E20
+00b2c4e0	-     void CopyFromSurface(const C2DBoxI* destBox, const CSurface& source, const C2DBoxI* sourceBox, unsigned long flags);   // 0x009F37E0
+00b2c4e0	- class CTexture { public:
+00b2c4e0	-     void*         PD3DTexture;                          // +0x00
+00b2c4e0	-     unsigned long Bits;                                 // +0x04
+00b2c4e0	-     CTexture() : PD3DTexture(0), Bits(0) {}
+00b2c4e0	-     ~CTexture() { Uninitialise(); }
+00b2c4e0	-     void Uninitialise();                                // 0x009F9F70
+00b2c4e0	-     bool Initialise(const C2DExtentsI& size, long levels, const CPixelFormat& format, unsigned long usage, ESurfacePool pool, bool a, bool b);   // 0x009FA280
+00b2c4e0	-     CSurface GetSurfaceLevel(long level) const;         // 0x009F9E00
+00b2c4e0	-     C2DExtentsI GetDimensions(unsigned long level) const;   // 0x009F9DB0
+00b2c4e0	-     CPixelFormat GetPixelFormat() const;                // 0x009F9D80
+00b2c4e0	-     void GenerateMipmaps(unsigned long filter, unsigned long flags);   // 0x009F9E60
+00b2c4e0	- // Naming (NF481 gen): 0x009CE8D0 ?BeginUpdateEntries@CBankFile@@QAEXXZ (was ?BeginUpdateEntries@CGraphicDataBank@@QAEXXZ, MEMBER); 0x009CCDC0 ?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z (was ?FindEntry@CGraphicDataBank@@QAEKABVCCharString@@@Z, MEMBER)
+00b2c4e0	- class CBankFile { public: void BeginUpdateEntries(void); void EndUpdateEntries(void); public: unsigned long FindIndexBySymbol(CCharString const &) const; };  // NF481: PDB declaration (bodiless, r3); P2_BF_1: 0x009CEA70 ?EndUpdateEntries@CBankFile@@QAEXXZ (was ?EndUpdateEntries@CGraphicDataBank@@QAEXXZ)
+00b2c4e0	- // NF481: CBankFile member declared in the declaration above
+00b2c4e0	- class CGraphicDataBank { public:
+00b2c4e0	-     unsigned long Size;                                 // +0x04
+00b2c4e0	-     unsigned char _pad[0x278];
+00b2c4e0	-     CCountedPointer<CTextureManager> TextureManager;    // +0x280
+00b2c4e0	-     void BeginUpdateEntries();                          // 0x009CE8D0
+00b2c4e0	-     unsigned long FindEntry(const CCharString& symbol); // 0x009CCDC0
+00b2c4e0	-     void AddEntry(const CCharString& symbol, unsigned long type, const CCharString& filename, CCountedPointer<CBankStateBlock> state);   // 0x009CD620
+00b2c4e0	-     void SetTextureManager(const CCountedPointer<CTextureManager>& manager);   // 0x009FD870
+00b2c4e0	-     CCountedPointer<CTextureManager> GetPTextureManager() { return TextureManager; }
+00b2c4e0	- FABLE_FORCEINLINE long HighestSetBit(unsigned long value)
+00b2c4e0	-     if (value == 0)
+00b2c4e0	-         return -1;
+00b2c4e0	-     if (value >= 0x80000000)
+00b2c4e0	-         return 31;
+00b2c4e0	-     ++value;
+00b2c4e0	-     long r = ((long)((1 << 16) - value) >> 31) & 16;
+00b2c4e0	-     r += ((long)((1 << (r + 8)) - value) >> 31) & 8;
+00b2c4e0	-     r += ((long)((1 << (r + 4)) - value) >> 31) & 4;
+00b2c4e0	-     r += ((long)((1 << (r + 2)) - value) >> 31) & 2;
+00b2c4e0	-     r += ((long)((1 << (r + 1)) - value) >> 31) & 1;
+00b2c4e0	-     return r;
+00b2c4e0	- FABLE_FORCEINLINE unsigned long NextPowerOfTwo(unsigned long value)
+00b2c4e0	-     if (value == 0)
+00b2c4e0	-         return 0;
+00b2c4e0	-     return 1 << HighestSetBit(value * 2 - 1);
+00b2c4e0	- class CEngineSurfaceCompositionManager { public:
+00b2c4e0	-     unsigned char    _pad[0x6a4];
+00b2c4e0	-     CGraphicDataBank CustomTextureBankFile;             // +0x6a4
+00b2c4e0	-     unsigned char    _pad6a4[0x9b8 - 0x6a4 - sizeof(CGraphicDataBank)];
+00b2c4e0	-     CWideString      CustomTextureBankFileName;         // +0x9b8
+00b2c4e0	-     unsigned char    _pad9bc[0xfb0 - 0x9bc];
+00b2c4e0	-     CPixelFormat     CompressedOpaquePixelFormat;       // +0xfb0
+00b2c4e0	-     CPixelFormat     CompressedAlphaPixelFormat;        // +0xfb4
+00b2c4e0	-     unsigned char    _padfb8[0x10c8 - 0xfb8];
+00b2c4e0	-     unsigned long    MaxCompositeTextureSize;           // +0x10c8
+00b2c4e0	-     unsigned long    MinRenderTargetSize;               // +0x10cc
+00b2c4e0	-     void WriteTextureToBank(CTexture& texture, CGraphicDataBank& bank, unsigned long index, bool transparent);   // 0x00B2BD80  // NF37: Ego_r + FableWin private (AAE)
+00b2c4e0	-     unsigned long AddCustomMorphTexture(CTexture& texture, const CCharString& name);
+00b2c4e0	-     reinterpret_cast<CBankFile*>(&(CustomTextureBankFile))->BeginUpdateEntries();
+00b2c4e0	-     unsigned long index = reinterpret_cast<const CBankFile*>(&(CustomTextureBankFile))->FindIndexBySymbol(name);
+00b2c4e0	+     CustomTextureBankFile.BeginUpdateEntries();
+00b2c4e0	+     unsigned long index = CustomTextureBankFile.FindIndexBySymbol(name);
+00b2c4e0	-         CCountedPointer<CBankStateBlock> state(new CGraphicBankStateBlock);
+00b2c4e0	+         CCountedPointer<CGraphicBankStateBlock> state(new CGraphicBankStateBlock);
+00b2c4e0	-             CCharString filename("");
+00b2c4e0	-             CustomTextureBankFile.AddEntry(name, 0, filename, state);
+00b2c4e0	-         index = reinterpret_cast<const CBankFile*>(&(CustomTextureBankFile))->FindIndexBySymbol(name);
+00b2c4e0	+         CustomTextureBankFile.AddEntry(name, 0, "", state);
+00b2c4e0	+         index = CustomTextureBankFile.FindIndexBySymbol(name);
+00b2c4e0	-     unsigned long width = NextPowerOfTwo(texture.GetDimensions(0).X);
+00b2c4e0	-     unsigned long height = NextPowerOfTwo(texture.GetDimensions(0).Y);
+00b2c4e0	+     unsigned long width = GFGetNextPowerOfTwo(texture.GetDimensions(0).X);
+00b2c4e0	+     unsigned long height = GFGetNextPowerOfTwo(texture.GetDimensions(0).Y);
+00b2c4e0	-     bool hasAlpha = texture.GetPixelFormat().GetNoABits() > 0;
+00b2c4e0	+     bool alpha = texture.GetPixelFormat().GetNoABits() > 0;
+00b2c4e0	-     if (hasAlpha)
+00b2c4e0	+     if (alpha)
+00b2c4e0	-     WriteTextureToBank(composite, CustomTextureBankFile, index, hasAlpha);
+00b2c4e0	-     reinterpret_cast<CBankFile*>(&(CustomTextureBankFile))->EndUpdateEntries();
+00b2c4e0	+     WriteTextureToBank(composite, CustomTextureBankFile, index, alpha);
+00b2c4e0	+     CustomTextureBankFile.EndUpdateEntries();
+CEngineSurfaceCompositionManager.h	(header) see README
+CGraphicDataBank.h	(header) see README
+CGraphicInfo.h	(header) see README
+CLipSyncDataBankEntry.h	(header) see README
+CManagedTextureData.h	(header) see README
+CMeshDataBank.h	(header) see README
+CPhysicsMesh.h	(header) see README
+CPreallocTexturePool.h	(header) see README
+CTextureManager.h	(header) see README

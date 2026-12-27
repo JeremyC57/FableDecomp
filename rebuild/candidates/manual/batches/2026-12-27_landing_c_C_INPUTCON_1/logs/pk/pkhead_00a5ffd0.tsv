@@ -1,0 +1,7 @@
+# leaf ??1CInputManagerDX@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SMoveTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocatorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@CJoystickVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?reset@?$scoped_ptr@VCMouse@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?reset@?$scoped_ptr@VCKeyboard@@@@QAEXXZ
+EQ	EQ	00a601e0	c	pickany	30	30	n	y	??_GCInputManagerDX@@UAEPAXI@Z

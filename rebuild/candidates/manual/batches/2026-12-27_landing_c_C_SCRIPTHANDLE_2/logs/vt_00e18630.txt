@@ -1,0 +1,12 @@
+00e18630.obj ??_7?$CEntityScriptBinding@VCQ_WhiteBalverineWWScript@NScript@@@@6B@ retail 012e0dcc slots 2 OK notes 0
+  BOUND 012e0dcc from the landed bindings; stored by the instruction at 00e18670, 00e186e3, 00e1874f
+00e18630.obj ??_7?$CSpawnedFunc@VCQ_WhiteBalverineWWScript@NScript@@@@6B@ retail 012e0cf8 slots 7 OK notes 0
+  BOUND 012e0cf8 from the landed bindings; stored by the instruction at 00e185b1, 00e189c1, 00e18a3e
+  0 OK 00e18610 ??_E?$CSpawnedFunc@VCQ_WhiteBalverineWWScript@NScript@@@@UAEPAXI@Z ??_G by name
+00e18630.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e18630.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00e18630.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

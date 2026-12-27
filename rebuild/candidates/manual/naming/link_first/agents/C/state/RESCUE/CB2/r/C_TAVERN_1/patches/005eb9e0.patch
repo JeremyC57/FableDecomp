@@ -1,0 +1,112 @@
+diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
+index b99c18b..64d3f12 100644
+--- a/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
++++ b/rebuild/src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
+@@ -47,11 +47,28 @@
+ #define FABLE_RETAIL_CTCTAVERNGAME
+ #define FABLE_RETAIL_CPLAYERGUI
+ #define FABLE_RETAIL_CSUBTITLERENDERER
++#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
+ #define FABLE_RETAIL_CPLAYERMANAGER
+ #define FABLE_RETAIL_PLAYER
+ #define FABLE_RETAIL_CGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_BRIBE
++#define FABLE_RETAIL_CTCHEROSTATS_GETMONEY
++#define FABLE_RETAIL_CTCQUICKACCESSMENU_DEACTIVATE
++#define FABLE_RETAIL_CDRAWBETTINGHUD_PASS30
++#define FABLE_RETAIL_CTCGAMEPLAYER_SETGAME
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CPLAYERGUI_SETFORCEALLOWSUBTITLE
++#define FABLE_RETAIL_CPLAYERGUI_CLOSE
++#define FABLE_RETAIL_CPLAYERGUI_LF5_FORWARDS
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_CUTSCENEFONT
+ #include "engine/CTavernGameDef.h"
+ #include "engine/CDefinitionManager.h"
+ // GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body): engine/CDefClassBase_GetSubDef.h defines the member template at this point, so
+@@ -65,6 +82,10 @@
+ #include "engine/CPlayerManager.h"
+ #include "engine/CPlayer.h"
+ #include "engine/CPlayerGui.h"
++#include "engine/CTCGamePlayer.h"
++#include "engine/CTCQuickAccessMenu.h"
++#include "engine/CTCHeroStats.h"
++#include "engine/CThingPlayerCreature.h"
+ #include "fable_game.h"
+ 
+ // Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
+@@ -96,6 +117,24 @@ void CTCTavernGame::SetState(ETavernGameStates state)
+     TavernGameState = state;
+ }
+ 
++void CTCTavernGame::SetStateAfterOK(CWideString text, CWideString ok_text, ETavernGameStates state)
++{
++    if (CTCAIScratchpad::QuitTavernGame) {
++        CTCAIScratchpad::QuitTavernGame = false;
++        LeaveGame();
++        return;
++    }
++    {
++        CCharString sound("TAVERN_GAME_OBJECT_SELECTION_CHANGE", -1);
++        PlaySoundW(sound);
++    }
++    CPlayerGui::Get().GetSubtitleRenderer().SetText(CMainGameComponent::Get()->PeekCutSceneMainFont(), text, L"", ok_text, L"", 0xa2, 0.0f, false, true);
++    YesState = state;
++    NoState = ETGS_NONE;
++    AltState = ETGS_NONE;
++    SetState(ETGS_WAIT_FOR_OK);
++}
++
+ void CTCTavernGame::FrameUpdate()
+ {
+     if (IsBeingPlayed) {
+@@ -192,4 +231,41 @@ void CTCTavernGame::FrameUpdate()
+     if (StateTimer > 0.0f)
+         StateTimer -= 1.0f / CMainGameComponent::GetConstantFPS();
+     ParentThing->SetAsRenderedThisFrame(4);
++}
++
++void CTCTavernGame::EnterGame()
++{
++    IsBeingPlayed = true;
++    SetState(ETGS_GREETING);
++    GamePlayed = false;
++    GameFinished = false;
++    GameWon = false;
++    CThing* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
++    hero->SetAsDrawable(false);
++    hero->SetInLimbo(true);
++    CDefPointer<const CTavernGameDef> def;
++    GetDef(&def);
++    {
++        CTCGamePlayer* gamePlayer;
++        hero->GetTC(&gamePlayer);
++        gamePlayer->SetGame(this);
++    }
++    {
++        CTCQuickAccessMenu* menu;
++        hero->GetTC(&menu);
++        menu->Deactivate();
++    }
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Close(false);
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SetForceAllowSubtitleToRender(true);
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ClearTargetingHighlight();
++    TotalWinnings = 0;
++    {
++        CTCHeroStats* stats;
++        GetHeroStats(&stats);
++        if (BaseBet > stats->GetMoney())
++            BaseBet = stats->GetMoney();
++        LastBet = def->MinBet;
++        CurrentMoney = stats->GetMoney();
++        NumConsecutiveRoundsWon = 0;
++    }
+ }
+\ No newline at end of file

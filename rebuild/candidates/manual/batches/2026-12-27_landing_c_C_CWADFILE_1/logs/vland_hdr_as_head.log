@@ -1,0 +1,53 @@
+addr       parity           behav  name
+0099a540   RELOCATION_MATCH PASS   CFileInformation
+00a39b70   RELOCATION_MATCH PASS   CWADFile
+00a39c40   RELOCATION_MATCH PASS   GetPathname
+00a39d20   RELOCATION_MATCH PASS   GetFileInformation
+00a39be0   MATCH            PASS   Write
+00a39c10   MATCH            PASS   GetPosition
+00a39dc0   RELOCATION_MATCH PASS   Open
+00a39df0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  0099a540 RELOCATION_MATCH CFileInformation::??0CFileInformation@@QAE@XZ
+  00a39b70 RELOCATION_MATCH CWADFile::??0CWADFile@@QAE@ABV0@@Z
+  00a39c40 RELOCATION_MATCH CWADFile::?GetPathname@CWADFile@@UBE?AVCWideString@@XZ
+  00a39d20 RELOCATION_MATCH CWADFile::?GetFileInformation@CWADFile@@UAE?AVCFileInformation@@XZ
+  00a39be0 MATCH CWADFile::?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
+  00a39c10 MATCH CWADFile::?GetPosition@CWADFile@@UBEJXZ
+  00a39dc0 RELOCATION_MATCH CWADFile::?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  00a39df0 RELOCATION_MATCH CWADFile::??_GCWADFile@@UAEPAXI@Z
+addr       parity           behav  name
+0099a5a0   RELOCATION_MATCH PASS   GetFileInformation
+00a39bb0   RELOCATION_MATCH PASS   Read
+00a39c80   RELOCATION_MATCH PASS   Clone
+00a39d80   RELOCATION_MATCH PASS   CWADFile
+00a39bf0   MATCH            PASS   SetPosition
+00a39c30   MATCH            PASS   IsIOFinished
+00a39dd0   MATCH            PASS   SetLength
+
+WINS: 7
+  0099a5a0 RELOCATION_MATCH CDiskFileWin32::?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ
+  00a39bb0 RELOCATION_MATCH CWADFile::?Read@CWADFile@@UAEXPAXJPAVCASuspendableProcess@@@Z
+  00a39c80 RELOCATION_MATCH CWADFile::?Clone@CWADFile@@UBEPAVCAFile@@XZ
+  00a39d80 RELOCATION_MATCH CWADFile::??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z
+  00a39bf0 MATCH CWADFile::?SetPosition@CWADFile@@UAEXJ@Z
+  00a39c30 MATCH CWADFile::?IsIOFinished@CWADFile@@UBE_NXZ
+  00a39dd0 MATCH CWADFile::?SetLength@CWADFile@@UAEXJ@Z
+addr       parity           behav  name
+00a39b40   RELOCATION_MATCH PASS   CWADFile
+00a39c20   RELOCATION_MATCH PASS   GetLength
+00a39cc0   RELOCATION_MATCH PASS   InternalOpen
+00a39ba0   MATCH            PASS   Close
+00a39c00   MATCH            PASS   MovePosition
+00a39c70   RELOCATION_MATCH PASS   GetAlignment
+00a39de0   MATCH            PASS   IsOpen
+
+WINS: 7
+  00a39b40 RELOCATION_MATCH CWADFile::??0CWADFile@@QAE@AAVCWADBank@@@Z
+  00a39c20 RELOCATION_MATCH CWADFile::?GetLength@CWADFile@@UBEJXZ
+  00a39cc0 RELOCATION_MATCH CWADFile::?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
+  00a39ba0 MATCH CWADFile::?Close@CWADFile@@UAEXXZ
+  00a39c00 MATCH CWADFile::?MovePosition@CWADFile@@UAEXJ@Z
+  00a39c70 RELOCATION_MATCH CWADFile::?GetAlignment@CWADFile@@UBEJXZ
+  00a39de0 MATCH CWADFile::?IsOpen@CWADFile@@UBE_NXZ

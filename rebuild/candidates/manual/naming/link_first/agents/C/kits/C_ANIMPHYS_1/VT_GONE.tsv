@@ -1,0 +1,7 @@
+address	head_table	emitter	emitter_table
+00a55400	??_7CFirstBase@@6B@	00a55400	??_7C3DAnimation2@@6BC3DAnimationStats@@@
+00a55400	??_7CMulti_00a555c0@@6BCFirstBase@@@	00a55400	??_7C3DAnimation2@@6BC3DAnimationStats@@@
+00a55400	??_7CMulti_00a555c0@@6BCSecondBase@@@	00a55400	??_7C3DAnimation2@@6BCMovableResource@@@
+00a55400	??_7CSecondBase@@6B@	00a55400	??_7CMovableResource@@6B@
+00a6da40	??_7CIVCountedBase@@6B@	00a6da40	??_7CIVCountedPointeeBase@@6B@
+00a87140	??_7CPhysicsFacesSegmentLeaf_Retail@@6B@	00a87140	??_7CPhysicsFacesSegmentLeaf@@6B@

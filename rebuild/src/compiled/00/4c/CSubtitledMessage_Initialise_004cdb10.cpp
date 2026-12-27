@@ -10,7 +10,7 @@
 // LoadFromFile(const CWideString&, const CCharString&) @ 0x00A39010 (Ego_r.pdb `?LoadFromFile@CCRCSymbolMap@@QAE_N...`),
 // ~CWideString @ 0x0099B510, ~CCharString @ 0x0099EAE0 (landed names).
 // Data: L"misc_def_types.h" 0x01239E74, "" 0x0122D70E; the CCRCSymbolMap at 0x013B8A54 (default-constructed by the static
-// initialiser 0x0121A630; its declared name is not in the PDB, so it is named by use).
+// initialiser 0x0121A630), `AttitudeSymbols` in an unnamed namespace in all three PDBs.
 // Shape: right-to-left argument evaluation -- the CCharString("") temporary first, then the directory and the sum; the
 // temporaries die in reverse order (sum, directory, prefix). NResourceDirectoryNames::GetDefDir leaves its stack untouched, so the two
 // pushes ahead of it are operator+'s literal and LoadFromFile's second argument.
@@ -36,7 +36,7 @@ class CCRCSymbolMap {
 public:
     bool LoadFromFile(const CWideString& filename, const CCharString& prefix);   // 0x00A39010
 };
-extern CCRCSymbolMap g_MiscDefTypesSymbolMap;           // 0x013B8A54
+namespace { extern CCRCSymbolMap AttitudeSymbols; }     // 0x013B8A54
 
 class CSubtitledMessage {
 public:
@@ -45,5 +45,5 @@ public:
 
 void __fastcall CSubtitledMessage::Initialise()
 {
-    g_MiscDefTypesSymbolMap.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"misc_def_types.h", "");
+    AttitudeSymbols.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"misc_def_types.h", "");
 }

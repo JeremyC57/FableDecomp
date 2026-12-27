@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00414f30	split_fixable	->	agree_pdb	1	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z
+MOVE	009f6750	split_unknown	->	agree_std	1	??$__destroy_aux@PAV?$CCountedPointer@VCJoystick@@@@@std@@YIXPAV?$CCountedPointer@VCJoystick@@@@0ABU__false_type@0@@Z
+MOVE	00a5fda0	split_unknown	->	agree_descriptive	1	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00a673a0	rtti_identified	->	agree_pdb	1	?SetHasInputFocus@CMouse@@UAEX_N@Z
+MOVE	0122e638	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

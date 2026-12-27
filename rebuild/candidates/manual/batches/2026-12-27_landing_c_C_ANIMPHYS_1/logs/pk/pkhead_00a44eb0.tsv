@@ -1,0 +1,8 @@
+# leaf ??1C3DSkeletalMorph@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$CRetailArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QAEAAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CRetailArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QBEPAVC3DSkeletalMorphParameter@@XZ
+EQ	EQ	00a47020	b,c	pickany	30	30	n	y	??_GC3DSkeletalMorph@@UAEPAXI@Z

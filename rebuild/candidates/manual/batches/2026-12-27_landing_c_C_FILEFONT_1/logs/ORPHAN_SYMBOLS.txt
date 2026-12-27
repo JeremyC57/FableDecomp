@@ -1,0 +1,3 @@
+?Dtor@CXMVPlayer@@QAEXXZ	009bdb40
+?GetFontMaxHeight@@YIMPAUCStaticFontBank@@@Z	00ab7a50
+?ScalarDeletingDestructor@CXMVPlayer@@QAEPAXI@Z	009be1b0

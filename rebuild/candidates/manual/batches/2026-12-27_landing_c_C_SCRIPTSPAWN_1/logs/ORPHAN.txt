@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13723 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 33306 landed candidate objects
+orphan check: preprocessor cache 35412 hits, 430 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33295 hits (2536 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ??0CPSCBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012fb778@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CScriptThingRuntime@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??9CCharStringCmp@@QBE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CScriptThingRuntime@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSpawnedFuncAmbush@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSpawnedFuncBounty@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSpawnedFuncPhase3@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012fb778@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared

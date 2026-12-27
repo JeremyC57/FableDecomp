@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	009bdb40	split_fixable	->	agree_pdb	1	??1CXMVPlayer@@UAE@XZ
+MOVE	009be1b0	rtti_identified	->	agree_pdb	1	??_GCXMVPlayer@@UAEPAXI@Z
+MOVE	00ab7a50	rtti_identified	->	agree_pdb	1	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

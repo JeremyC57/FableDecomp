@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/4e/CEngineInternalPrimitiveMeshBase004e2763_CEngineInternalPrimitiveMeshBase004e2763_004e2763_test.cpp: new local class CBaseModel (no shared header)
+NOTE	rebuild/tests/00/4e/CEngineInternalPrimitiveMeshBase004e2763_CEngineInternalPrimitiveMeshBase004e2763_004e2763_test.cpp: new local class CDefPointerModel (no shared header)
+NOTE	rebuild/tests/00/4e/CEngineInternalPrimitiveMeshBase004e2763_CEngineInternalPrimitiveMeshBase004e2763_004e2763_test.cpp: new local class CHeroSuitDefModel (no shared header)
+NOTE	rebuild/tests/00/4e/CEngineInternalPrimitiveMeshBase004e2763_CEngineInternalPrimitiveMeshBase004e2763_004e2763_test.cpp: new local class CHeroSuitModel (no shared header)
+NOTE	rebuild/tests/00/4e/CEngineInternalPrimitiveMeshBase004e2763_CEngineInternalPrimitiveMeshBase004e2763_004e2763_test.cpp: new local class CSuitPartsModel (no shared header)

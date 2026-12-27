@@ -1,0 +1,4 @@
+address	from	to	rule
+00a87140	NODUPLICATES	ANY	written in the class: lib_physics_mesh_segment.obj of Ego_r.pdb keeps the unused destructor of the sister class CPhysicsFacesSegmentBranch as function 3 and has no destructor of the leaf
+00ac5190	NODUPLICATES	ANY	compiler-generated constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so)
+00aced20	NODUPLICATES	ANY	compiler-generated constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so)

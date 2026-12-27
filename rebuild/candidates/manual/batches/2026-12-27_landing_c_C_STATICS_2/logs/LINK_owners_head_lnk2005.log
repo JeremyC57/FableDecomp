@@ -1,0 +1,8 @@
+005159e0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00510da0::~CRetailTree_erase00510da0(void)" (??1CRetailTree_erase00510da0@@QAE@XZ) already defined in 00514620.obj
+006cd890.obj : error LNK2005: "public: __thiscall CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(class CThingCreatureBase &)" (??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z) already defined in 006cd7b0.obj
+006ce710.obj : error LNK2005: "public: __thiscall CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(class CThingCreatureBase &)" (??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z) already defined in 006cd7b0.obj
+0099a0f0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00999e50::~CRetailTree_erase00999e50(void)" (??1CRetailTree_erase00999e50@@QAE@XZ) already defined in 0099a020.obj
+009d8570.obj : error LNK2005: "public: __thiscall CRetailTree_erase009d8460::~CRetailTree_erase009d8460(void)" (??1CRetailTree_erase009d8460@@QAE@XZ) already defined in 009d84e0.obj
+01224140.obj : error LNK2005: "public: __thiscall CVertexShaderConstantLayoutEmpty::CVertexShaderConstantLayoutEmpty(void)" (??0CVertexShaderConstantLayoutEmpty@@QAE@XZ) already defined in 009e1690.obj
+009e1850.obj : error LNK2005: "public: __thiscall CVertexShaderConstantLayoutEmpty::CVertexShaderConstantLayoutEmpty(void)" (??0CVertexShaderConstantLayoutEmpty@@QAE@XZ) already defined in 009e1690.obj
+009e1850.obj : error LNK2005: "class CVertexShaderConstantLayoutEmpty CUnprovenGlobal_013CA8A8" (?CUnprovenGlobal_013CA8A8@@3VCVertexShaderConstantLayoutEmpty@@A) already defined in 01224140.obj

@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCKillBird_Main_00d43190_test.cpp: gains SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+NOTE	rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCKillBird_Main_00d43190_test.cpp: new local class Access (no shared header)
+NOTE	rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCKillBird_Main_00d43190_test.cpp: new local class SCell (no shared header)
+NOTE	rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCKillBird_Main_00d43190_test.cpp: new local class SImpl (no shared header)

@@ -1,0 +1,3 @@
+# leaf ??0CTCParticleAttachmentTracker@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator@@QAE@XZ
+NEQ	NEQ	004e1261	b,c	pickany	31	38	n	y	??_GCTCParticleAttachmentTracker@@UAEPAXI@Z

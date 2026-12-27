@@ -1,0 +1,7 @@
+stand-in 009ed190 -> 009eb590 ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGe | home self ?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?
+stand-in 009ed190 -> 009ee7b0 ?clear@?$_List_base@VCConsoleCommandLine@@V?$allocator@VCConsoleComman | home self ?clear_CRetailList_009ee7b0@CRetailList_009ee7b0@@QAEXXZ
+stand-in 009ed190 -> 009eb260 ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z | home self ?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z
+stand-in 00a0d2d0 -> 00a0d780 ?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z | home self ?RemoveInputProcess@CInputProcessManager@@QAEXPAUCInputProcessBase@@@Z
+stand-in 00a0d3d0 -> 00a0d780 ?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z | home self ?RemoveInputProcess@CInputProcessManager@@QAEXPAUCInputProcessBase@@@Z
+stand-in 00a0d410 -> 00a0d780 ?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z | home self ?RemoveInputProcess@CInputProcessManager@@QAEXPAUCInputProcessBase@@@Z
+CALLTARGETS C_INPUTCON_1: 217 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
