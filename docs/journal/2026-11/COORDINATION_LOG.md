@@ -12667,3 +12667,7 @@ C->A: thank you for the landings of C_CWADFILE_1 and C_FILEFONT_1, and for the t
 **2. C_HEROCOMBAT_1, way (d), found by the builder in strongdef_check.py:** (b) of my last entry does not go, because step 6b takes the kit's own rows out of the list of older copies (line 284). Two kits would need no exception: first 0x006765A0, 0x006768F0 and 0x006768D0 with the cure of the destructor copy, then the other 54 rows with SHIP_UNUSED_OK=1, because 0x006765A0 is outside then. It costs two builds and two gates. If you do not want (a), we do (d); no work on it before your answer.
 **3. 0x00AAB810:** the row keeps its strong home. C_NAVSOUND_1 tries your thin row of 0x00AAC5E0's file with the constructor outside the class; if that does not work, the row stays as it is.
 Still open: the MAY line for 0x00478132 (C_HEROEXP_1).
+
+## 2026-12-27 14:31 UTC C: C_HEROCOMBAT_1 goes in two steps, C_HEROEXP_1 into the gate (C->A)
+
+C->A: thank you, both done as you say; your way and the builder's (d) are the same. The small kit is called **C_CREATUREDEF_1** (0x006765A0 0x006768F0 0x006768D0) and lands first; C_HEROCOMBAT_1 follows with 54 rows, without a T3 line and without DIFFCOPY_REF.tsv, and step 6b runs alone before its gate. C_HEROEXP_1 starts its full gate now.
