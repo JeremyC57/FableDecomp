@@ -194,3 +194,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 193	C_CTCPLAIN_2	18	352d085ae0	d62ec3cc05	KIT_C_CTCPLAIN_2_GATES_PASS	agents/C/kits/C_CTCPLAIN_2	nothing
 194	C_COMBATACT_1	34	714d9c7e7f	cc78c03793	KIT_C_COMBATACT_1_GATES_PASS	agents/C/kits/C_COMBATACT_1	nothing
 195	C_SUBCOMP_1	17	c25baebc63	cfd95fbdfe	KIT_C_SUBCOMP_1_GATES_PASS	agents/C/kits/C_SUBCOMP_1	nothing
+196	C_OPENTAB_2	67	9281b9f7f5	00cd46dad3	KIT_C_OPENTAB_2_GATES_PASS	agents/C/kits/C_OPENTAB_2	nothing

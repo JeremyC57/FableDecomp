@@ -1,0 +1,11 @@
+address	field	old	new
+00440d60	name	_unattributed::ReleaseFirstMember_00440d60	std::vector<C2DVector>::~vector
+004dd2d7	name	TextureFormat_Handler_07	std::_Rb_tree::_Rb_tree
+004dd301	name	TextureFormat_Handler_08	std::_Rb_tree::_Rb_tree
+004dd3c4	name	TextureFormat_Handler_11	std::_Rb_tree::_Rb_tree
+004df8ad	name	std::map<EObjectAugmentationType,CDefString,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CDefString>>>::map	std::map<EObjectAugmentationType, CDefString>::map
+004df92a	name	std::map<T_004df92a>::map	std::map<EOpinionAttitudeType, float>::map
+004e26f1	name	CDefPointeeBase_Derived_004e26f1::~CDefPointeeBase_Derived_004e26f1	CShopDef::~CShopDef
+004eb98f	name	std::list<T_004eb98f>::~list	std::_Rb_tree::~_Rb_tree
+004ebab0	name	std::map<EObjectAugmentationType,CObjectAugmentationParticleSet,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CObjectAugmentationParticleSet>>>::map	std::map<EObjectAugmentationType, CObjectAugmentationParticleSet>::map
+004ebdf1	name	CCardPositionsDef::CCardPositionsDef	std::_Construct
