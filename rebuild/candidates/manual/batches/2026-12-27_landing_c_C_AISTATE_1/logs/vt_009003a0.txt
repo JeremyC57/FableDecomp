@@ -1,0 +1,7 @@
+009003a0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009003a0.obj ??_7CAIStateGroup_EarthTroll@@6B@ retail 0128c044 slots 14 OK notes 0
+  0 OK 009003b6 ??_ECAIStateGroup_EarthTroll@@UAEPAXI@Z ??_G bytes EQ (28)
+009003a0.obj ??_7CAIStateGroup_TrollBase@@6B@ retail 0128c008 slots 14 OK notes 0
+  0 OK 00900384 ??_ECAIStateGroup_TrollBase@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

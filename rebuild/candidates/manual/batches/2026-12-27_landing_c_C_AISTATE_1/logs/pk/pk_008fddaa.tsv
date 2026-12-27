@@ -1,0 +1,10 @@
+# leaf ??1CAIStateGroup_TrollBase@@UAE@XZ  source_a=yes  
+EQ	EQ	008fd288	a,b,c	pickany	19	19	y	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+EQ	EQ	004d6915	c	pickany	28	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	0090035d	a2,b,c	pickany	36	36	n	n	??0CAIStateGroup_TrollBase@@QAE@XZ
+EQ	EQ	00900384	b,c	pickany	28	28	n	n	??_GCAIStateGroup_TrollBase@@UAEPAXI@Z
+EQ	EQ	009003a0	b,c	pickany	18	18	n	n	??0CAIStateGroup_EarthTroll@@QAE@XZ
+EQ	EQ	009003b6	b,c	pickany	28	28	n	n	??_GCAIStateGroup_EarthTroll@@UAEPAXI@Z
+EQ	EQ	00902620	b	strong	36	36	n	n	?Alloc@CAIStateGroup_EarthTroll@@SIPAVCAIStateGroupBase@@XZ

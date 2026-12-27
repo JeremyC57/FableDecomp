@@ -1,0 +1,5 @@
+# leaf ??0CAIStateGroup_CleanHouse@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroup_Clean@@UAE@XZ
+EQ	EQ	008fff18	c	pickany	28	28	n	y	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z
+EQ	EQ	008ffef4	b	strong	36	36	n	n	?Alloc@CAIStateGroup_CleanHouse@@SIPAVCAIStateGroupBase@@XZ

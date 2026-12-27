@@ -11,17 +11,6 @@
 // bodies of this shape.
 // Naming kit n08: the base is CAIStateGroup_MazeBase (retail RTTI: this class's direct base; 0x00900720 stores the MazeBase
 // vftable 0x0128C1AC and is the landed ??0CAIStateGroup_MazeBase@@QAE@XZ). The row named it CAIStateGroupBehaviourBase (0x009009A7).
-struct CAIStateGroup_MazeBase {
-    virtual void v00();
-    CAIStateGroup_MazeBase();                           // 0x00900720
-};
-
-struct CAIStateGroup_MazeTeleport : CAIStateGroup_MazeBase {
-    virtual void v00();                    // this class has its own vtable
-    CAIStateGroup_MazeTeleport();
-};
-
-CAIStateGroup_MazeTeleport::CAIStateGroup_MazeTeleport()
-    : CAIStateGroup_MazeBase()
-{
-}
+// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_MazeTeleport::Alloc 0x00902E01 writes it, together with
+//   the class table, so this row includes that file and has no code of its own.
+#include "../src/compiled/00/90/CAIStateGroupMazeTeleport_Alloc_00902e01.cpp"

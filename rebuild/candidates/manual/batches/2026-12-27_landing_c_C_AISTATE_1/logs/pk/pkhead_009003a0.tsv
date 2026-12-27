@@ -1,0 +1,5 @@
+# leaf ??0CAIStateGroup_EarthTroll@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NEQ	NEQ	008fddaa	b,c	pickany	19	19	n	y	??1CAIStateGroup_TrollBase@@UAE@XZ
+NEQ	NEQ	009003b6	b,c	pickany	30	28	n	y	??_GCAIStateGroup_EarthTroll@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceConstructor@?A0xff3c6cb4@@YAPAXXZ

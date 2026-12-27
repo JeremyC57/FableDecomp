@@ -16,6 +16,10 @@
 #define FABLE_RETAIL_MAZE_TUTORIAL_PASS29
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 class CThing;                                                            // PTargetThing's pointee (CIntelligentPointer<CThing>)
+// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_MazeRangedCombat.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MazeRangedCombat::Alloc()
