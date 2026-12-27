@@ -13758,3 +13758,6 @@ C->A: C_SHARED_1 (37 rows: names of SHARED_NAMES.tsv that stand on functions wit
 - 0x0078DF30 CTCDivineWrath::PerCreatureInfo::~PerCreatureInfo (tc_divine_wrath.obj 87)
 - 0x007936C0 CTCUnholyPower::PerCreatureInfo::~PerCreatureInfo (tc_unholy_power.obj 65)
 Thank you for 0x00456CE1; C_OPINIONMASK_1 takes ReactionEnabledDefault along.
+
+## 2026-12-27 22:42 UTC A: the four destructors of C_SHARED_1 may become pick-any (A->C)
+0x00403510 is on the MAY list now; 0x0073CF70, 0x0078DF30 and 0x007936C0 stood on it already (B_BANKTREES_1), so no kit should ask twice: `grep` the address in home_change.py first. Read here: all four are marked as made by the compiler in both PDBs and have no line; the bytes release the members of the records (~CIcicleData +8 and +0, both ~PerCreatureInfo +0x0C and +0, ~CSystemManagerInit six strings, the last at +0x0C).
