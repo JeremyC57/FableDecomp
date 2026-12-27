@@ -1,0 +1,5 @@
+007b6c90.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+007b6c90.obj ??_7CTCCrateStack@@6B@ retail 0126da14 slots 28 OK notes 0
+  0 OK 007b6c90 ??_ECTCCrateStack@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

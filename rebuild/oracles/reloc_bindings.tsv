@@ -388,7 +388,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ??0CTCShapeManager@@QAE@AAVCThing@@@Z	00762090	004d3c31
 ??_7CTCCarryable@@6B@	0123b35c	004d3d0e
 ??_7CEnemyDef@@6B@	0123b3f4	004d3dc9
-??0CTCWeaponTrail@@QAE@J@Z	0076e620	004d3e13
 ??0CTCSolidToThing@@QAE@AAVCThing@@@Z	00770e50	004d3e43
 ??0CTCThingUIDDummyForSerialisation@@QAE@AAVCThing@@@Z	00771140	004d3ec9
 ??_7CTCDNone@@6B@	0123b504	004d3f10
@@ -1431,7 +1430,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	0126ae78	0077c3e0
 ??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCTCBase@@@	0126ae94	0077c3e0
 ??_7CTCHighlightItem@@6B@	0126af14	0077c920
-?DoHighlightAction@CTCHighlightItem_Methods@@QAEXXZ	0077cca0	0077cde0
 ?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameTime@@@Z	0070e8b0	0077d190
 ??$GetSubDef@VCHeroCentreDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroCentreDef@@@@@Z	0077e430	0077d3d0
 ??_7CTCHeroCentre@@6B@	0126af94	0077d470
@@ -3533,7 +3531,6 @@ _rand	00bfeb16	00d2c530
 ?Transfer_004522f4@CPersistContext@@QAEXPAX@Z	004522f4	004de36b
 ??$Transfer@W4EGiftType@@@CPersistContext@@QAEXAAW4EGiftType@@@Z	004de566	004de545
 ??$Transfer@W4EWallMountEffects@@@CPersistContext@@QAEXAAW4EWallMountEffects@@@Z	004dedda	004dedac
-??1CMap_004e34b2@@QAE@XZ	004e34b2	004e3c6e
 ??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@QAEXAAVCFireEffectCreationSet@@@Z	004e59e1	004e599d
 ?Copy@CSmallVector_CEvent_32@@QAEXABU1@@Z	006fb5c0	006fb960
 ??1CSubtitledMessage@@QAE@XZ	004d1db0	00717aa0
@@ -3883,7 +3880,6 @@ _wcscmp	00bfe94c	004fdab0
 ?g_CoopSpiritAttractionDelay@@3MA	0137ea20	006701a0
 ?TransitionToDefaultThemeAllChannels@CEnvironment@@QAEXJM@Z	006b3950	0078f6e0
 ??_7CTCPhysicalShieldSpell@@6B@	0126c53c	0079e990
-?Erase@CThingPointerSet@@QAEXPAUnode@1@@Z	0079eec0	0079e990
 ?CreateStaticExplosion@CTCDExplosion@@AAEXXZ	0080d0b0	0080d750
 ?IsDynamicExplosionFinished@CTCDExplosion@@ABE_NXZ	0080c350	0080d750
 ?UpdateDynamicExplosion@CTCDExplosion@@AAEXXZ	0080d300	0080d750
@@ -4112,7 +4108,6 @@ _wcsncmp	00bfeb0a	004071c0
 ?GetAtmosBlend@CGameMapCell@@QBEEJ@Z	006b74e0	0049f2d0
 ?GetGlobalEnvironmentThemeIndexFromLocal@CEnvironment@@QAEJJ@Z	006b2c60	0049f2d0
 ??$GetSubDef@VCExplodingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z	007510d0	00750be0
-??$GetSubDef@VCExplosionDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z	00751190	00750be0
 ?Transfer@CPersistContext@@QAEXAAUCTargetingRangeMap@@@Z	0045da65	0045d923
 ?Copy@CSmallVectorComponentEntries@@QAEXABU1@@Z	00463ae0	00463950
 ?SetAsDrawable@CTCCarrying@@QAEX_N@Z	006a1370	004c8e50
@@ -4128,7 +4123,6 @@ _wcsncmp	00bfeb0a	004071c0
 ??_7CTCWillLightning@@6B@	0126c724	007a07f0
 ?clear@CBeamList@@QAEXXZ	007a3910	007a07f0
 ?UpdateEmitterThingAttachment@CTCDParticleEmitter@@QAEX_NM@Z	006dffb0	0071a9c0
-??1CWoundList@@QAE@XZ	00758b00	00757680
 ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ	00958c00	00958e20
 ?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ	0096d2d0	0096d380
 ?IsPlayerCarryingWeapon@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@ABE_NXZ	00939e70	00939ed0
@@ -9312,7 +9306,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@VCExplosionDef@@@@@Z	00751190	0080c3c0
 ?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z	0080cd40	0080d750
 ??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z	00810c80	008100a0
-?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z	0074e240	00812370
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	00812ca0
 ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	008158d0	00815aa0
 ?GetPBestHitLocationFromList@@YIPAVCHitLocation@NHitLocations@@PAUTHitLocationIntersectionElement@@KPBVC3DVector@@PAV4@2@Z	00815f00	008168b0
@@ -10104,7 +10097,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DestructMember_00414ea0@@YIXPAX@Z	00414ea0	004e241c
 ?CShopDef_Destruct@@YIXPAX@Z	004e26f1	004e26d5
 ?CHeroMorphDef_Destruct@@YIXPAX@Z	004e424b	004e422f
-?CTCSearchableContainer_Destruct@@YIXPAX@Z	004e3c6e	004e48da
 ?AutoTinyScalarDestructor_00591f62@@YIXPAX@Z	00591f62	00592701
 ??1CVirtualKeyboard@@QAE@XZ	00851720	00594f78
 ?CActionDoCreatureAction_Destruct@@YIXPAX@Z	0099a300	007190f0
@@ -19158,7 +19150,6 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?GetMorphStrength@CTCHeroMorph@@QBEMW4EHeroMorphType@@@Z	0071ba60	0071c9f0
 ?KillIdleParticles@CTCHeroMorph@@QAEXXZ	0071c1f0	0071c9f0
 ?g_HeroIdleParticleDelay@@3JA	013bad24	0071c9f0
-??0CTCContainerRewardHero_Calls@@QAE@PAVCThing@@@Z	0074e6b0	007508d0
 ??_7CTCChest@@6B@	0126957c	007508d0
 ?ST_HEAD_TURN_H@@3VCCharString@@B	013bace4	0121eba0
 ?ST_HEAD_TURN_V@@3VCCharString@@B	013bace8	0121ebc0
@@ -36309,7 +36300,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CTCAbsorbHits@@QAE@AAVCThing@@@Z	004d6760	004d990e
 ??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z	004de623	004e0827
 ??0CTCActivationTrigger@@QAE@AAVCThing@@@Z	004d43b9	004d8638
-??0CTCContainerRewardHero@@QAE@PAVCThing@@@Z	0074e6b0	004d37c6
 ??0CTCCreatureHitNotification@@QAE@AAVCThing@@@Z	004e7f9f	004ea695
 ??0CTCCreatureHive@@QAE@AAVCThing@@@Z	004d45c7	004d86b7
 ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z	004de700	004e0984
@@ -37111,15 +37101,10 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCBoss_dtor@@YIXPAVCTCBoss@@@Z	007aff70	007aff50
 ?CTCBuyableHouse_dtor@@YIXPAVCTCBuyableHouse@@@Z	006c1be0	006c1bc0
 ?CTCCameraCollision_dtor@@YIXPAVCTCCameraCollision@@@Z	007e3370	007e3350
-?CTCChest_dtor@@YIXPAVCTCChest@@@Z	00750850	00750980
 ?CTCClock_dtor@@YIXPAVCTCClock@@@Z	00732cb0	00732c90
-?CTCContainerRewardHero_dtor@@YIXPAVCTCContainerRewardHero@@@Z	004e3c6e	0074fe30
-?CTCDivineWrath_dtor@@YIXPAVCTCDivineWrath@@@Z	0078f5a0	007934d0
 ?CTCDrainLife_dtor@@YIXPAVCTCDrainLife@@@Z	007c31c0	007c3e70
 ?CTCDummyVillager_dtor@@YIXPAVCTCDummyVillager@@@Z	00730440	00730420
 ?CTCEmoteIcon_dtor@@YIXPAVCTCEmoteIcon@@@Z	0071b120	0071b100
-?CTCExplodingObject_dtor@@YIXPAVCTCExplodingObject@@@Z	00750cd0	007512a0
-?CTCFamilyMember_dtor@@YIXPAVCTCFamilyMember@@@Z	00778d20	00778d00
 ?CTCFish_dtor@@YIXPAVCTCFish@@@Z	007dfca0	007dfc80
 ?CTCFishingRod_dtor@@YIXPAVCTCFishingRod@@@Z	007e24d0	007e24b0
 ?CTCGraphicAppearanceMultipleStaticMeshes_dtor@@YIXPAUCTCGraphicAppearanceMultipleStaticMeshes@@@Z	007e1510	007e1aa0
@@ -37144,7 +37129,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCWeaponTrail_dtor@@YIXPAVCTCWeaponTrail@@@Z	00770ac0	00770aa0
 ?CTCWeapon_dtor@@YIXPAVCTCWeapon@@@Z	005dae40	005dae20
 ?CTCWife_dtor@@YIXPAVCTCWife@@@Z	006cf1d0	006d4730
-?CTCWound_dtor@@YIXPAVCTCWound@@@Z	00757680	00759550
 ?CThingMapManager_dtor@@YIXPAUCThingMapManager@@@Z	0051a0a0	0051a080
 ?CThreadedFileManager_dtor@@YIXPAVCThreadedFileManager@@@Z	0098e690	00991330
 ?CVideoSys_dtor@@YIXPAUCVideoSys@@@Z	00a3bc20	00547b70
@@ -37215,7 +37199,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCLook@@QAEXXZ	00753290	00755460
 ?Dtor@CTCNoiseDef@@QAEXXZ	009fc550	0044f71b
 ?Dtor@CTCObjectAugmentations@@QAEXXZ	007676a0	0076c790
-?Dtor@CTCPhysicalShieldSpell@@QAEXXZ	0079e990	0079f510
 ?Dtor@CTCQuickAccessMenu@@QAEXXZ	00625a20	00628610
 ?Dtor@CTCRandomAppearanceMorph@@QAEXXZ	00727b40	00728590
 ?Dtor@CTCShapeManager@@QAEXXZ	00762110	00765810
@@ -37668,7 +37651,6 @@ _ForwardTarget_0051d0a0	0051d0a0	0051d2d0
 _ForwardTarget_00615420	00615420	00616870
 _ForwardTarget_007280c0	007280c0	007283f0
 _ForwardTarget_0073ac50	0073ac50	008d6770
-_ForwardTarget_00750dd0	00750dd0	00750e20
 _ForwardTarget_00a01c10	00a01c10	0043e0a0
 _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
@@ -40511,7 +40493,6 @@ _OffsetPointer_0071f0c0	0071f0c0	0071f0c0
 ?create_node_0057f525@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	0057f525	0057f525
 ?create_node_00592ad3@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	00592ad3	00592ad3
 ?clear_0062e2b0@CRetailList_CountedPointer@@QAEXXZ	0062e2b0	0062e2b0
-?dtor_00758b00@@YIXPAUTreeList@@@Z	00758b00	00758b00
 ?dtor_007b7e70@@YIXPAUTreeList@@@Z	007b7e70	007b7e70
 ?DestroyElements_007b9830@Vec@@QAEXXZ	007b9830	007b9830
 @DeleteIfSet_00a0bb40@4	00a0bb40	00a0bb40
@@ -42719,7 +42700,6 @@ _g_pFilterLibHeadphones	0143bc20	00c33770
 ?GetProgressDisplay@NProgressDisplay@@YI?AV?$CCountedPointer@VCAProgressDisplay@@@@XZ	009ea060	0049e7c0
 ?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013b89e0	0049e7c0
 ??0CMovie@NUISystem@@QAE@ABV01@@Z	00548350	00548350
-??0CTCWeaponTrail@@QAE@PAVCThing@@@Z	0076e620	0076e620
 ??1CTCBulletTime@@UAE@XZ	0079d110	0079d110
 ?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	00b38780	00b38780
 ??0CEngineInternalAttachedPrimitive@@QAE@XZ	00b3a910	00b3a180
@@ -48669,3 +48649,26 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??1CCombatSequenceGeneric@@UAE@XZ	006f1770	006f1750
 ??1CGameCameraBase@@UAE@XZ	006fd9f0	006fd9f0
 ??_GCGameCameraBase@@UAEPAXI@Z	006fe780	006fe780
+??0CTCWeaponTrail@@AAE@AAVCThing@@@Z	0076e620	004d3e13
+??1CTCContainer@@UAE@XZ	004e3c6e	004e3c6e
+?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ	004e48c3	004e48c3
+??_GCTCSearchableContainer@@UAEPAXI@Z	004e48da	004e48da
+?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z	0074e240	0074e240
+??_GCTCContainer@@UAEPAXI@Z	0074fde0	0074fde0
+??_GCTCContainerRewardHero@@UAEPAXI@Z	0074fe30	0074fe30
+?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z	00750010	00750010
+??1CTCChest@@UAE@XZ	00750850	00750980
+??_GCTCChest@@UAEPAXI@Z	00750980	00750980
+?OnDie@CTCExplodingObject@@UAEXXZ	00750e20	00750e20
+??1CTCExplodingObject@@UAE@XZ	00750cd0	007512a0
+??_GCTCExplodingObject@@UAEPAXI@Z	007512a0	007512a0
+??1?$_List_base@VCWound@CTCWound@@V?$allocator@VCWound@CTCWound@@@std@@@std@@QAE@XZ	00758b00	00757680
+??1CTCWound@@UAE@XZ	00757680	00759550
+??_GCTCWound@@UAEPAXI@Z	00759550	00759550
+??1CTCFamilyMember@@UAE@XZ	00778d20	00778d00
+??_GCTCFamilyMember@@UAEPAXI@Z	00778d00	00778d00
+?HandleMessage@CTCHighlightItem@@UAEXABVCMessageBase@NTCMessages@@@Z	0077cde0	0077cde0
+??1CTCDivineWrath@@UAE@XZ	0078f5a0	007934d0
+??_GCTCDivineWrath@@UAEPAXI@Z	007934d0	007934d0
+??1CTCPhysicalShieldSpell@@UAE@XZ	0079e990	0079f510
+??_GCTCPhysicalShieldSpell@@UAEPAXI@Z	0079f510	0079f510

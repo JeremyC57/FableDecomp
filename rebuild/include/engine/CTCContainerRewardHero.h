@@ -8,6 +8,17 @@ class CThingObject;
 // Layout: native RTTI confirms the base at0; donor Enabled+28 maps to native+24
 // after the vector shrinks by4. Adjacent OnSerialise reads Enabled at+24.
 class CTCContainerRewardHero : public CTCContainer {
+#ifdef FABLE_RETAIL_VT_CTCCONTAINERREWARDHERO
+    // Opt-in (kit C_CTCPLAIN_1): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x01269424. Declarations only.
+public:
+    CTCContainerRewardHero(CThing&);                                     // 0x0074E6B0
+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);                       // 0x004D37C6
+    virtual CCharString GetClassTypeName() const;                        // 22 0x0074FCB0
+    virtual void OnDie();                                                // 13 0x0074F080
+protected:
+    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x0074E240
+    // Both PDBs mark the destructor as the compiler's; 0x0074FE30 is slot 0.
+#endif
 #ifdef FABLE_RETAIL_CTCCONTAINERREWARDHERO_HASREWARD
 public:
     // wf18 (row 0x007EB6A0): Ego_r.pdb ?HasReward@CTCContainerRewardHero@@QBE_NXZ, out of line at 0x0074E500 (landed). Declaration only.

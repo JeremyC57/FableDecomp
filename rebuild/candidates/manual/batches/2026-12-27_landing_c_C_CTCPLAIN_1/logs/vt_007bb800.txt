@@ -1,0 +1,3 @@
+007bb800.obj ??_7CTCDrunkenness@@6B@ retail 0126deb4 slots 28 OK notes 0
+  0 OK 007bba30 ??_ECTCDrunkenness@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CTCDrunkenness_scalar_deleting_destructor@@YIPAXPAVCTCDrunkenness@@HI@Z
+GATE2 OK

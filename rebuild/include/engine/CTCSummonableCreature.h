@@ -11,16 +11,33 @@
 #include "engine/CTCBase.h"
 #include "engine/CDefPointer.h"
 #include "engine/ETCInterfaceType.h"
+#ifdef FABLE_RETAIL_VT_CTCSUMMONABLECREATURE
+#include "engine/CIntelligentPointer.h"
+class CThingCreatureBase;
+#endif
 class CSummonableCreatureDef;
 class CTCSummonableCreature : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCSUMMONABLECREATURE
+    // Opt-in (rows 0x0079C240 and 0x0079C200): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x0126C41C. Declarations only.
+    CTCSummonableCreature(CThing&);                                      // 0x0079C240
+    virtual ~CTCSummonableCreature();                                    //  0 0x0079C570; 0x0079C200
+    virtual bool HasFrameUpdate() const;                                 //  8 0x0079C4A0
+    virtual void OnDie();                                                // 13 0x0079C290
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x0079C470
+    virtual CCharString GetClassTypeName() const;                        // 22 0x0079C480
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_SUMMONABLE_CREATURE; }
     bool GetHasBeenSummoned() const { return HasBeenSummoned; }
 private:
     CDefPointer<const CSummonableCreatureDef> PDef;                      // +0x0c
     bool                                      HasBeenSummoned;           // +0x10
+#ifdef FABLE_RETAIL_VT_CTCSUMMONABLECREATURE
+    CIntelligentPointer<CThingCreatureBase>   Summoner;                  // +0x11 (byte-packed)
+#else
     unsigned char                             Summoner[8];               // +0x11 CIntelligentPointer<CThingCreatureBase> (byte-packed)
     unsigned char                             _pad_0x19[3];
+#endif
 #ifdef FABLE_RETAIL_CTCSUMMONABLECREATURE_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
@@ -29,5 +46,5 @@ public:
 public:
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CTCSummonableCreature) == 0x1c);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CTCSummonableCreature) == 0x1c);
 #endif

@@ -12,11 +12,22 @@
 class CClockDef;
 class CTCClock : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCCLOCK
+    // Opt-in (row 0x00732780): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x01267044. Declarations only.
+    CTCClock(CThing&);                                                   // 0x00732780
+    virtual void OnCreate();                                             //  4 0x007327F0
+    virtual void Copy(const CTCBase&);                                   // 12 0x007327B0
+    virtual void FrameUpdate();                                          //  9 0x00732950
+    virtual bool HasFrameUpdate() const;                                 //  8 0x00732BC0
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x00732B90
+    virtual CCharString GetClassTypeName() const;                        // 22 0x00732BA0
+    // Both PDBs mark the destructor as the compiler's.
+#endif
     virtual void OnInitialActivate();                                    // slot 6 0x00732850
 private:
     CDefPointer<const CClockDef> PDef;                                   // +0x0c
     float                        LastTimeUpdated;                        // +0x10
-#ifdef FABLE_RETAIL_CTCCLOCK_VSLOTS
+#if defined(FABLE_RETAIL_CTCCLOCK_VSLOTS) && !defined(FABLE_RETAIL_VT_CTCCLOCK)
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
@@ -24,5 +35,5 @@ public:
 public:
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CTCClock) == 0x14);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CTCClock) == 0x14);
 #endif

@@ -1,0 +1,4 @@
+004e48a7 no-home debt copy changed: ??1CTCContainerRewardHero@@UAE@XZ
+00750850 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ
+00750850 no-home debt copy changed: ?deallocate@?$allocator@U?$pair@JVCCharString@@@std@@@std@@QAEXPAU?$pair@JVCCharString@@@2@I@Z
+0078f5a0 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ

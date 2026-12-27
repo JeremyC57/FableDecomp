@@ -1,12 +1,23 @@
 #ifndef FABLE_ENGINE_CTCDRUNKENNESS_H
 #define FABLE_ENGINE_CTCDRUNKENNESS_H
-#ifdef FABLE_RETAIL_GREETING_PASS23
+#if defined(FABLE_RETAIL_GREETING_PASS23) || defined(FABLE_RETAIL_VT_CTCDRUNKENNESS)
 #include "engine/CTCBase.h"
 #include "engine/ETCInterfaceType.h"
 // Layout: both original PDBs size20; native00683cf2 tests Drunk +0c.
 // Original public accessor and interface C3 are also in FableWin donor01f47f51.
 class CTCDrunkenness : public CTCBase {
-#ifdef FABLE_RETAIL_GREETING_PASS23
+#ifdef FABLE_RETAIL_VT_CTCDRUNKENNESS
+    // Opt-in (row 0x007BB800): the constructor and every virtual function of the class records of Ego_r.pdb and FableWin.pdb; class table 0x0126DEB4. Declarations only.
+public:
+    CTCDrunkenness(CThing&);                                             // 0x007BB800
+    virtual void OnInitialActivate();                                    //  6 0x007BBA20
+    virtual bool HasFrameUpdate() const;                                 //  8 0x007BBA10
+    virtual void FrameUpdate();                                          //  9 0x007BB770
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x007BB9E0
+    virtual CCharString GetClassTypeName() const;                        // 22 0x007BB9F0
+    // Both PDBs mark the destructor as the compiler's.
+#endif
+#if defined(FABLE_RETAIL_GREETING_PASS23) && !defined(FABLE_RETAIL_VT_CTCDRUNKENNESS)
 public:
     // Both original PDB constructors: public CThing&; normal fixture lifetimes.
     CTCDrunkenness(CThing&);
