@@ -1,0 +1,10 @@
+SELECTION_CHANGE 006e2550 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00af10c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00af1b30 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00af1ce0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00af21e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00af7b40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCParticle@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00afe5a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00b05ad0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00b0a140 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPSCSingleSprite@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE summary: 33 rows measured, 24 unchanged, 9 changed, 0 not measured

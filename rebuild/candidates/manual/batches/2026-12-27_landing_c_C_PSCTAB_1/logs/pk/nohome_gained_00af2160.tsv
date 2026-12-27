@@ -1,0 +1,9 @@
+??$_Destroy@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@0@Z
+??$__destroy@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCParticleEmitterInfo@NParticleEngine@@V12@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAE@XZ
+??1?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAE@XZ
+??1?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@I@Z
+??1?$CArray@VCParticleEmitterInfo@NParticleEngine@@@@QAE@XZ

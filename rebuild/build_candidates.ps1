@@ -106093,7 +106093,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af1200'
-        Module = '_gapscan'
+        Module = 'NParticleEngine::CParticleDataBank'
         Source = '00/af/gapscan_sub00af1200_00af1200.cpp'
         TestSource = '00/af/gapscan_sub00af1200_00af1200_test.cpp'
         PassPattern = 'PASS_00af1200'
@@ -283836,7 +283836,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af1b30'
-        Module = '_global'
+        Module = 'std'
         Source = '00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp'
         TestSource = '00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30_test.cpp'
         PassPattern = '00af1b30_TEST PASS'
@@ -285841,7 +285841,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af1ce0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/af/global_CopyParticleEmitterInfo00af1ce0_00af1ce0.cpp'
         TestSource = '00/af/global_CopyParticleEmitterInfo00af1ce0_00af1ce0_test.cpp'
         PassPattern = '00af1ce0_TEST PASS'
@@ -417739,6 +417739,13 @@ $catalog = @(
         Source = '00/4e/stdlistpairCIntelligentPointerCThinglong_list_004e1b46.cpp'
         TestSource = '00/4e/stdlistpairCIntelligentPointerCThinglong_list_004e1b46_test.cpp'
         PassPattern = '004e1b46_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00af1550'
+        Module = 'NParticleEngine::CParticleEmitterInfo'
+        Source = '00/af/NParticleEngineCParticleEmitterInfo_BeginLoading_00af1550.cpp'
+        TestSource = '00/af/NParticleEngineCParticleEmitterInfo_BeginLoading_00af1550_test.cpp'
+        PassPattern = '00af1550_TEST PASS'
     }
 )
 

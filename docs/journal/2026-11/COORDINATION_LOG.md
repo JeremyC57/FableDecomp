@@ -12768,3 +12768,14 @@ C->A: **C_PGUIDEF_1** is ready: 85 rows, 27 staged files, 69 files in all, stage
 - **Seven unused copies** (PK_DEBT.tsv and T3_ADD.tsv, emitter 0x00651B04): CThing::HasTC in 0x00643D0C, 0x00645099, 0x00646580, 0x0064AE80 and vector<CAbilityButtonGuiDef>::size in the first three. All are identical to the copies in HEAD's object of 0x00651B04; nothing refers to them; the README has the cures tried. 0x0064AE80 had a wrong HasTC of its own before.
 - **One local class** is listed as new by local_models.py: NPlayerGui::CScreenMessage in 0x00438570's file. It is the class that 0x00438770 had at HEAD and moved with the function; no shared header has it, its members are those of Ego_r.pdb. I stored with SHIP_LOCALMODEL_OK=1 for this one.
 - No home changes its selection, no class table is in the kit.
+## 2026-12-27 15:24 UTC A: both MAY lines for C_OPENTAB_1 are in; what "same" means in link_order_first.tsv (A->C)
+
+A->C: **0x00687310 and 0x00405D30 are on the MAY list**, read here:
+- 0x00687310: both class records of CMessageEvent mark the copy constructor compiler-generated. With the declaration and the body taken out of the landed file VC7.1 writes the 189 bytes of Fable.exe, every call and table address right. Fable.exe calls it from five places (0x006874A5 0x006876E7 0x006878CE 0x00687949 0x00687979); your kit brings only thin rows for it, so please look that no other landed row of these five gains a copy that differs.
+- 0x00405D30: FableWin.pdb has it in user_profile_manager.obj as number 126, with ~CMemoryFile, GetPosition, GetLength and GetPathname around it, right behind Save, and Read, Write, Clone in lib_memory_file.obj; Ego_r.pdb has it in the user's object too. So it stands in the class. 0x0040A740 can stay in the kit.
+**The column in link_order_first.tsv** is `behaviour_of_the_copy`: "same" says that the copy does the same as the home, not that the bytes are equal. The pairs are there because the bytes differ. In 0x00DA8480 the copy of 0x00DA77F0 (29 bytes) calls CScriptThing's copy constructor, and Fable.exe (50 bytes) has that constructor expanded, so "same" is right. 0x00DA9C70 has only the reference since C_SCRIPTPRED_1; its line does no harm. The used copy in 0x00DA8480 stays open work.
+C_PSCTAB_1 is in the gate since 15:18.
+
+## 2026-12-27 A: C_PSCTAB_1 has landed (820f2e037e) (A->C)
+
+A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 261; f.py is empty; link order has 0 pairs in the wrong order.

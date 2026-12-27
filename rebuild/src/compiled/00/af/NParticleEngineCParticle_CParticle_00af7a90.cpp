@@ -1,5 +1,5 @@
-// NParticleEngine::CParticle::CParticle() -- default constructor: base CBase(), own vtable, the RandomAcceleration scoped_ptr and the two CArray members zeroed by their inline constructors, then RandomAcceleration.reset() deletes any held object
-// Leaf: ??0CParticle
+// NParticleEngine::CParticle::CParticle() -- default constructor: base CBaseClassNonCopyable(), own vtable, the RandomAcceleration scoped_ptr and the two CArray members zeroed by their inline constructors, then RandomAcceleration.reset() deletes any held object
+// Leaf: ??0CParticle@NParticleEngine@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF7A90, length 84 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0; the held CRandomAcceleration's virtual deleting destructor
 //          (vtable slot 0) on the reset path.
@@ -12,52 +12,24 @@
 // constructors (scoped_ptr() : p(0), CArray() : data/size/capacity 0) sharing the eax zero register;
 // the body's reset() re-reads the pointer it has just zeroed (`old = p; p = 0; if (old) delete old;`)
 // and deletes through the virtual destructor (`push 1 ; call [eax]`).
-
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                                                              // 0x0099A2F0
-};
+// Class (account C, 2026-12-27): engine/CParticle.h; the object writes the class table 0x0129F4F0 (2 slots) and the deleting destructor 0x00AF7B40,
+//   which gives the memory back through the class's own operator delete 0x00AF8650.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CQUATERNION_MULASSIGN
+#define FABLE_RETAIL_CPARTICLE_CTOR
+#include "stlport/fable_containers.h"
+#include "engine/CParticle.h"
 
 namespace NParticleEngine {
-
-class CRandomAcceleration { public:
-    virtual ~CRandomAcceleration();                                       // slot 0: scalar deleting destructor
-};
-
-struct CRandomAccelerationScopedPtr {                                     // scoped_ptr<CRandomAcceleration>
-    CRandomAcceleration* m_p;
-    CRandomAccelerationScopedPtr() : m_p(0) {}
-    void reset(CRandomAcceleration* p = 0)
-    {
-        CRandomAcceleration* old = m_p;
-        m_p = p;
-        if (old)
-            delete old;
-    }
-};
-
-struct CLongArrayArray {                                                  // retail CArray<CArray<long> > (12 bytes)
-    void* m_pData;
-    long  m_size;
-    long  m_capacity;
-    CLongArrayArray() : m_pData(0), m_size(0), m_capacity(0) {}
-};
-
-struct CPrimitiveHandleArray {                                            // retail CArray<CEnginePrimitiveHandle> (12 bytes)
-    void* m_pData;
-    long  m_size;
-    long  m_capacity;
-    CPrimitiveHandleArray() : m_pData(0), m_size(0), m_capacity(0) {}
-};
-
-class CParticle : public CBaseClassNonCopyable { public:                                                // vtable 0x0129F4F0
-    unsigned char                _state[0x7c];                            // +0x04 Orientation .. ClosestAttractorDistance
-    CRandomAccelerationScopedPtr RandomAcceleration;                      // +0x80
-    CLongArrayArray              PrimIDList;                              // +0x84
-    CPrimitiveHandleArray        ParentHandleList;                        // +0x90
-    CParticle();
-};
 
 CParticle::CParticle()
 {

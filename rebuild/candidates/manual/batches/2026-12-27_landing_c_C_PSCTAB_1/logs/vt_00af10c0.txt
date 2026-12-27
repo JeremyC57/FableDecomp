@@ -1,0 +1,11 @@
+00af10c0.obj ??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@ retail 0125ffdc slots 1 OK notes 0
+  0 OK 006e2550 ??_E?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+00af10c0.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+  0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00af10c0.obj ??_7C3DPositionInterpolator@@6B@ retail 0123981c slots 1 OK notes 0
+  0 OK 004c20f0 ??_EC3DPositionInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00af10c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00af10c0.obj ??_7CParticleEmitter@NParticleEngine@@6B@ retail 0129f348 slots 2 OK notes 0
+  0 OK 00af10c0 ??_ECParticleEmitter@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

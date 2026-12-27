@@ -48,6 +48,9 @@ class CRightHandedSet { protected: C3DVector Up,Forward; public: const C3DVector
 #endif
     // Chunk 739 (row 0x00B0CAD0): FableWin.pdb ?SetForward@CRightHandedSet@@QAEXABVC3DVector@@@Z / ?SetUp@...@QAEXABVC3DVector@@@Z
     // (inline) and ?MakePerpendicular@CRightHandedSet@@QAEXXZ (out of line at 0x00A22E10, landed users 0x00B9DFC0 / 0x00BD2BC0).
+#ifdef FABLE_RETAIL_CRIGHTHANDEDSET_SETIDENTITY   // opt-in (account C, 2026-12-27, rows 0x00AF07A0 and 0x00AF0380): declaration only; FableWin.pdb, particle_emitter.obj
+    void SetIdentity();                                                  // 0x00AF07A0
+#endif
 #ifdef FABLE_RETAIL_CRIGHTHANDEDSET_SET
     CRightHandedSet(){}
     void Set(const C3DVector& up,const C3DVector& forward){Up=up;Forward=forward;}

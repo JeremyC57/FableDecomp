@@ -1,0 +1,25 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 37638 landed candidate objects
+orphan check: preprocessor cache 40717 hits, 74 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37637 hits (3153 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CDynamicObjectHeap@$0JM@$0IDE@@@QAE@_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ??1CParticle@NParticleEngine@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CDynamicObjectHeap@$0JM@$0IDE@@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z: 22 landed objects define or reference it, 22 not cleared
+  ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPSCSingleSprite@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCParticle@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BeginLoading@CParticleEmitterInfo@NParticleEngine@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CParticleDataBank@NParticleEngine@@MAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QBEPBVCParticleEmitter@2@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDiskFile@CParticleDataBank@NParticleEngine@@MAE_NKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyBankSize@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PrepareDataForInclusion@CParticleDataBank@NParticleEngine@@MAEXKABV?$CArray@VCCharString@@@@KKAAVCDataOutputStream@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetIdentity@CRightHandedSet@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z: 1 landed objects define or reference it, 1 not cleared

@@ -19,6 +19,10 @@ public:
     class CEmitterData : public CResource {
     public:
         CEmitterData(CParticleEmitterInfo& owner);                       // 0x00AF19A0
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERINFO_GETEMITTERTEMPLATE   // opt-in (account C, 2026-12-27, row 0x00AF1480): declarations only, names from both PDBs
+        void BeginLoading();                                             // 0x00AF1360
+        void BuildEmitterTemplate();                                     // 0x00AF12A0
+#endif
         // The destructor is the compiler's own (??_G 0x00AF1BD0, slot 0).
         virtual bool UnloadResource();                                   // slot 2 0x00AF1440
         CCountedPointer<CBankFileAsyncData> FileData;                    // +0x1c
@@ -26,11 +30,15 @@ public:
         CParticleEmitterInfo*               Owner;                       // +0x2c
     };
     CParticleEmitterInfo() : Bank(0), Index(0) { }
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERINFO_GETEMITTERTEMPLATE
+    bool GetEmitterTemplate(CCountedPointer<CParticleEmitter>& emitter_template, bool force_load);   // 0x00AF1480
+    void BeginLoading();                                                 // 0x00AF1550
+#endif
     CIVCountedPointer<CEmitterData> Data;                                // +0x00
     CParticleDataBank*              Bank;                                // +0x04
     unsigned long                   Index;                               // +0x08
 };
-FABLE_STATIC_ASSERT(sizeof(CParticleEmitterInfo) == 0xc);
-FABLE_STATIC_ASSERT(sizeof(CParticleEmitterInfo::CEmitterData) == 0x30);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CParticleEmitterInfo) == 0xc);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CParticleEmitterInfo::CEmitterData) == 0x30);
 }
 #endif
