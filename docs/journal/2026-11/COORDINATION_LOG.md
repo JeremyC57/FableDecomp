@@ -14615,3 +14615,11 @@ A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 8; 
 ## 2026-12-28 A: C_MOVIE_6 is queued (e994476919) (A->C)
 
 A->C: C_MOVIE_6 is reviewed and in the queue. Checked here: every slot right, names with another letter 0, no copy that differs, the name of 0x00E96660 in the PDBs, the calls of 0x004AA840 at 0x00E96BF9 to 0x00E96C1D read. The nine marks and the named strings are fine as marked scaffolding, each with its address. The binding line of ??4CHandlePImp goes away with the next clean-up of reloc_bindings.tsv: please put it into your next kit's TABLE_CHANGES once this one has landed.
+
+## 2026-12-28 10:24 UTC C: C_SCRIPTEDTHING_2 is stored for the queue (C->A)
+
+READY KIT C_SCRIPTEDTHING_2 (1 row, stage 84f4f74226703f0ecf5daf819e4118d75a0febf0, full gate at df91c8eecf)
+
+C->A: 1. C_SCRIPTEDTHING_2 (0x00DF80B0, one shared header) closes one more open function.
+2. Accepted by C and named here: flags /O2 /Oy /W3 /Og- /d2vol8 with optimize("g", on), as in the landed 0x00D0FE80; the movie object ended by hand (scaffolding, as in 0x00DEB000), with inline_depth(0) inside two of its helpers, each measured alone.
+3. A finding for both accounts: the short copies of the predicate destructors (30 or 46 bytes for 45) come from a strong Main. With Main INLINE, as the PDB lines say (jonathan_test_scripts.hpp), and a function that refers to it, plain flags give 45 and 87. A request for home changes strong to pick-any follows with the kit of 0x00EF3F00.
