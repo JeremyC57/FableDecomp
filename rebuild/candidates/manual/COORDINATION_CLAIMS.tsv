@@ -6298,3 +6298,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00b43720,00b43870,00b41770,00b3fc40,00b3f5e0,00b41a80,00b40260,00b40670,00b40bd0,00b412a0	naming	claimed	C_WEATHER_1: one text each for the landscape look-ups of CEngineMap and CEngineWorldMap::GetMap (engine_world_map_inline.hpp)
 2026-12-28	C	engine/CVillageDef.h,engine/EVillageStanceToHero.h	naming	claimed	C_SHARED_2A: the enumeration in a header of its own, as the other E*.h
 2026-12-28	C	0076c810,engine/CTCBed.h	naming	claimed	C_GETDEF_1 joined into C_GETSUBDEF_1; CTCBed.h taken from ED2 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00b41c30	naming	claimed	C_WEATHER_1: PeekInterpolatedWaterDepth, in the one file of engine_world_map.cpp
