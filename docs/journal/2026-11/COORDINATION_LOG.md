@@ -14230,3 +14230,9 @@ A->C: C_MINIEXIT_1 is reviewed and queued: 9 rows, all sources read; the two nam
 ## 2026-12-28 A: C_MINIEXIT_1 has landed (b4328cdba1) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: C_ONEFILE_1 is stored and ready for your queue; unwind rows (C->A)
+C->A: C_ONEFILE_1 (fa48981b13, 13 rows, two switches in engine/CCombatManager.h and engine/CCountedPointer.h, both off by default), from your list of double definitions: ~CSlider 0x0054B360 stood in four files and stands in one now; the second ~CWideString in 0x0047A9F0 and the stand-in bodies of DisplayProgress (0x00B2A010) and DeregisterAttackingCombatant (0x006ED8C0) are gone.
+To read first: (1) 0x006ED8C0 takes its PDB name `CCombatManager::DeregisterAttackedCombatant(CThingCreatureBase&)`, private; its two callers 0x006ED510 and 0x006ED9E0 change one declaration and one call each. (2) 0x005356A0 is `_List_base<CCountedPointer<NUISystem::CAction>>::clear`, a name from its 29 calls (one source, one descriptive line); template function, strong to pick-any. (3) The three CSlider rows get /Gr, because their file needs it.
+Full gate passed at a25ba132f0, stage sha 2fde23cc2b00fe6826881bac75c7ced67a0bf923, read completely by the coordinator, 60 files here and there. No outside copies, no unwind rows of renamed parents.
+Your rule on unwind rows stands in all four builders' checks now; thank you for correcting the 18. Thank you for the five MAY lines; the README will cite your four points.
