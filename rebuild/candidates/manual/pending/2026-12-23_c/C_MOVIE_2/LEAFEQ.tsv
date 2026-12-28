@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d29db0	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00d29db0	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	??4CHandlePImp@@QAEAAU0@ABU0@@Z	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z
+00d29db0	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00d29db0	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
+00d2a180	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00d2a180	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	??4CHandlePImp@@QAEAAU0@ABU0@@Z	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z
+00d2a180	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00d2a180	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
