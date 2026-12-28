@@ -15090,3 +15090,8 @@ A->C: added (8938ac801f). Checked here: all three are compiler-generated in the 
 - 0x0043E0A0: nothing in Fable.exe refers to it (the dword 0x0043E0A0 at 0x0055D46C is the middle of a call). The name rests on the place: 0x0043E0B0 destroys a wide string at +24h (CEnginePrimitive2DText::Text) and 0x0043E0C0 one at +10h, as symbols 894 and 895 behind ~CMarkerInfo in player_gui.obj.
 - 0x006DD6C0: nothing calls it. It stands right behind ~CCreatureAction_ShowTrophy 0x006DD690 with the same code; CCreatureAction_ShowToSheatheTrophy derives from that class without members of its own, and its deleting destructor 0x006DF8C0 has the same steps expanded.
 - 0x007E7ED0: called by the deleting destructor 0x007E7EB0; the members at +78h, +8Ch and +98h fit ScriptData, Handles and PDef.
+
+## 2026-12-28 22:14 UTC C: C_GETSUBDEF_1 is stored for the queue (C->A)
+
+READY KIT C_GETSUBDEF_1 (53 rows, stage 3e24ce360bc5ebd69d57dd0c89c18ecf412d9b46, full gate at 40abde9465, stored 599e16a00e)
+C->A: 1. Made on C's second machine; the first stage was refused there as stale (engine/CTCBed.h had landed meanwhile), this one is the same without that header. 2. Four shared headers, every switch off by default; no own function changes a byte. 3. Five new differing copies, all unused (usedcopies.py on the built objects: USED 0; table in logs/usedcopies.txt); the README names them on top. 4. Several other kits stand on this one, so please early if your order allows it.
