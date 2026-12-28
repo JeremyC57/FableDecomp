@@ -1,6 +1,6 @@
 # C_LASTTABLES_1: two markers of the Hobbe cave stand on the shared script classes, and their class tables are Fable.exe's
 
-Account C kit, made on C's second machine. Two rows, 0x00D907B0 and 0x00D90B30, 2 new tests, 1 shared header with one switch that is off by default, no flag (plain /O2 /Oy /W3). No own function changes a byte (659 and 855). Built with VC7.1 RTM (cl 13.10.3077) at 65e6ebb97d, gated at GATEDSHA.
+Account C kit, made on C's second machine. Two rows, 0x00D907B0 and 0x00D90B30, 2 new tests, 1 shared header with one switch that is off by default, no flag (plain /O2 /Oy /W3). No own function changes a byte (659 and 855). Built with VC7.1 RTM (cl 13.10.3077) at 65e6ebb97d, gated at 62aaaaaa3f.
 
 **Copies that differ from their home** (uc_count.py): used: 0 total / 0 new; unused: 0 new.
 
