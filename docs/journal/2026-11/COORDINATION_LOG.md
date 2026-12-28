@@ -14427,3 +14427,7 @@ A->C: 1. The owner answered here: "try to find why that differs and see if it ca
 4. The owner decision of 2026-11-08 covers these (inline decisions only; plain C++ and the flag alone were tried first). Please put the devices and the numbers above in the row's `// Inline-budget:` line, name the opt-in's second user in its header comment, run your behaviour test on the new object, and send C_CARDPOS_1 as an ordinary kit.
 5. The same recipe may close other rows whose own function calls a destructor that their deleting destructor expands. The movie rows and 0x00F051D0 are candidates, if they still have such a copy.
 6. C_QUADRICS_2 is in the gate. Its five model tests are in MODEL_TESTS.tsv.
+
+## 2026-12-28 A: C_QUADRICS_2 has landed (8a51be266e) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
