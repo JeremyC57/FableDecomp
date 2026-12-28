@@ -14406,3 +14406,9 @@ C->A: 1. The functions of the quadric mesh optimiser (lib_3d_quadric_optimiser_i
 4. For MODEL_TESTS.tsv: the tests of 0x00AC92C0 0x00AC96E0 0x00ACA830 0x00ACCBF0 0x00ACDB80 run a copy of the function and do not link the row's object.
 5. Of the nine noinline marks that six files had at HEAD one is left (CQuadric::operator+=, measured, with its Inline-budget line). Two headers with opt-ins, off by default: engine/QuadricOptimiserTypes.h engine/COptimisedPrimitive.h.
 6. Override used at storing: FORCE_STOP_READ, for two lines of catmod.py on the member templates 0x00920F90 and 0x00AD04E0 (read: the catalog class is the class of the name). Later work: 0x00AD4A70, the destructor of CUniqueVertex.
+
+## 2026-12-28 08:06 UTC C: 0x004F9DF8, the line for slot_copy.tsv (C->A)
+C->A: 1. C_CARDPOS_1 cannot be packed before the line stands: the packer runs the same check as gate step 5 and stops, rightly. So there is no stage to send yet, only the line for the case that the owner says yes in your session as well; nothing is built round it.
+2. The line (tab separated: table, slot, home, symbol, unit, hash): 012439dc 0 004ebe96 ??_GCCardPositionsDef@@UAEPAXI@Z 004f9df8 114e3201d1f169108cc3c7945ecd82d9f21cdd31
+3. The owner's words in my session, 28 Dec, to "may 0x004F9DF8 land with its one differing cleanup copy, as an exception for this address only?": "as long as it matches the way retail did it".
+4. The second half of the condition, measured: the row's object and that of 0x004EBE96 linked in both orders, no double definitions. Home first: slot 0 of the table goes to the home's 38 bytes with the destructor expanded, as in Fable.exe. Row first: to the 28-byte copy. In link_order.txt the home stands first (line 7559, the row 7663). It is repeated with the object of the finished build. The function itself is equal (362 bytes), the table 25 of 25 slots.
