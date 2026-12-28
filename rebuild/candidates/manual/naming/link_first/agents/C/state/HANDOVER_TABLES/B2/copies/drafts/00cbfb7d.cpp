@@ -24,17 +24,19 @@
 #define FABLE_RETAIL_CCHARSTRING_STARTSWITH_ASSERT
 #define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
 #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
-#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
 #define FABLE_RETAIL_CCHARSTRING_WHITESPACE
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_CHAR_PASS30   // 0x0099F7A0, called by CSExtractParameterList
 #define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
 #define FABLE_RETAIL_CCHARSTRING_APPEND_COUNT
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+// Inline-budget: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS -- less<CCharString>::operator() 0x0042AAB3 expands CCharString::operator< (pair of
+//   _STLP_LESS_CCHARSTRING_SIZE_BODY below); map<CCharString, ..>::operator[] 0x00CD3D2E calls it. This row's own bytes do not depend on it.
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
 #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
-#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
 #define FABLE_RETAIL_MENU_BASICSTRING_SPEED_OWNER_PASS29   // 0x00429950 is speed code
 #pragma optimize("", on)   // CCharString::operator< 0x0042A990 is speed code
 #include "fable_string.h"
@@ -48,7 +50,14 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_SET
-#define FABLE_RETAIL_STLP_SET_FIND
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL   // _M_find is only called: 0x00CD2B86 (actor map), 0x004B9370 (set<CCharString>)
+#define FABLE_RETAIL_STLP_CUTSCENE_SET_FIND_PASS30         // 0x004BAA30, speed code
+#define FABLE_RETAIL_STLP_STRING_ITERATOR_PREVIOUS_SPEED_OWNER   // 0x004AA220, speed code
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY   // 0x0042AAB3
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE   // 0x00CD3D2E and 0x00CD3A16 call _M_lower_bound 0x00CD28BC / 0x00CD28F4
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // the same two: insert(i, value_type(k, __default_constructed((V*)0)))
 #define FABLE_RETAIL_CUTSCENE_STRING_CONTAINER_OWNERS
 #define FABLE_RETAIL_CUTSCENE_SPEED_SET_ERASE_PASS30
 #define FABLE_RETAIL_CUTSCENE_SPEED_SET_CLEAR_PASS30
@@ -58,13 +67,34 @@
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // the tree erase functions are called out of line (0x00CD29F0, 0x007ACC50, 0x00CD344A)
 #pragma optimize("t", on)
 #include "stlport/fable_map.h"
+#pragma optimize("", on)
+// CBasicString<char>::operator==(const char*) 0x004115A0 is speed code with Compare expanded in it: the comparison is written out here (Compare itself
+// 0x00411570 is kept out of line in this unit). Its body stays in sight and it is called, as before.
+template<> inline bool CBasicString<char>::operator==(const char* text) const
+{
+    const char* b = text;
+    const char* a = PData;
+    long result;
+    for (;;) {
+        if (*a == 0 && *b == 0) { result = 0; break; }
+        if (*a < *b) { result = -1; break; }
+        if (*a > *b) { result = 1; break; }
+        ++a;
+        ++b;
+    }
+    return result == 0;
+}
 #pragma optimize("s", on)
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE
 #include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CUTSCENE_SCRIPT_SHARE_OWNER_PASS30    // 0x007044D0
+#define FABLE_RETAIL_CUTSCENE_SCRIPT_ASSIGN_OWNER_PASS30   // 0x00704580
+#pragma optimize("", on)   // both are speed code
 #include "engine/CScriptThing.h"
+#pragma optimize("s", on)
 #define FABLE_RETAIL_BASE_OBJECT
 #pragma optimize("", on)   // ??_GCScriptGameResourceObjectBase 0x006E70A0 is speed code: the class is defined in that mode
 #include "engine/CScriptGameResourceObjectBase.h"
@@ -78,10 +108,12 @@
 #include "engine/CGameScriptInterface.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #include "engine/CDefPointer.h"
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
 #include "engine/CDefinitionManager.h"
 #include "engine/fable_script_cutscene.h"
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
@@ -182,7 +214,8 @@ template<> inline void vector<CCharString>::_M_insert_overflow(CCharString* posi
         new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
     if (!at_end)
         new_finish = __uninitialized_copy(position, this->_M_finish, new_finish, __false_type());
-    _M_clear();
+    _Destroy(this->_M_start, this->_M_finish);   // _M_clear(), expanded in 0x00433530 (0x0043361D .. 0x0043364B)
+    this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
     _M_set(new_start, new_finish, new_start + len);
 }
 template<> inline void vector<CCharString>::push_back(const CCharString& x)   // 0x0044BFF0
@@ -194,6 +227,26 @@ template<> inline void vector<CCharString>::push_back(const CCharString& x)   //
         _M_insert_overflow(this->_M_finish, x, _IsPODType(), 1, true);
 }
 }
+#pragma optimize("s", on)
+// 0x008AC2A0, called by vector<CScriptThing>::erase(position): STLport's __copy in speed code, with CScriptThing::operator= (its one member assignment)
+// expanded; this unit only declares that operator (0x008AB980, called), so the member assignment is written here.
+#pragma optimize("", on)
+namespace std {
+template<> inline CScriptThing* __fastcall __copy<CScriptThing*, CScriptThing*, int>(CScriptThing* first, CScriptThing* last, CScriptThing* result, const random_access_iterator_tag&, int*)
+{
+    for (int n = last - first; n > 0; --n) {
+        result->PImp = first->PImp;
+        ++first;
+        ++result;
+    }
+    return result;
+}
+}
+#pragma optimize("s", on)
+// Fidelity: scaffolding, not retail. VC7.1 writes its array helpers ??_H 0x004038C0 and ??_I 0x00401400 in the mode of the first function that needs them;
+// Fable.exe holds speed copies, this unit is size code. The function is not emitted, only the two helpers.
+#pragma optimize("", on)
+namespace { inline void ArrayHelpersInSpeedMode() { CCharString text[12]; } }
 #pragma optimize("s", on)
 extern template long& std::map<CCharString, long>::operator[](const CCharString&);   // 0x00519230, called out of line
 CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0
@@ -234,20 +287,7 @@ static inline bool IsScriptingActor(const CScriptGameResourceObjectScriptedThing
 }
 // A cutscene actor name as a script thing: "HERO" is the hero, a valid actor in the cast map gives its thing, anything else
 // is looked up by script name (landed 0x00CBF9DE).
-CScriptThing __fastcall CSFindThing(const CCharString& name, CCutsceneActorMap& actors)   // 0x00CBF9DE
-{
-    CScriptThing thing;
-    if (name == "HERO") {
-        thing = pDSTGame->GetHero();
-    } else {
-        CCutsceneActorMap::iterator it = actors.find(name);
-        if (it != actors.end() && (*it).second.IsValid() && IsScriptingActor(&(*it).second))
-            thing = (*it).second.GetScriptThing();
-        else
-            thing = pDSTGame->GetThingWithScriptName(name);
-    }
-    return thing;
-}
+CScriptThing __fastcall CSFindThing(const CCharString& name, CCutsceneActorMap& actors);   // 0x00CBF9DE, only called: the text stands in its own row
 CScriptThing __fastcall GetBestThingFromMarkerList(const std::vector<CScriptThing>&, const CScriptThing&, const CScriptThing&, bool);   // 0x00CBF13C (Ego_r.pdb + FableWin.pdb ?GetBestThingFromMarkerList@@YI?AVCScriptThing@@...)
 void __fastcall InitializeMusicTypes();                                           // 0x00CBEB1A
 void __fastcall PlayCutsceneSound(std::map<int, CCharString>&, int);               // 0x00CBF7FE
