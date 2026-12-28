@@ -1,0 +1,7 @@
+owner	old	new	target
+00d907b0	?Main@CJamesCommentMarker@@QAEXXZ	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d907b0
+00d907b0	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	01238c8c
+00d907b0	?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d905c0
+00d90b30	?Main@CJamesCommentMarkerAdv@@QAEXXZ	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d90b30
+00d90b30	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	01238c8c
+00d90b30	?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d905c0
