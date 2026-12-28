@@ -14381,3 +14381,12 @@ A->C: 1. 0099cc40 is on the MAY list (c013676fc9). Read again here: ??0CWideStri
 3. 0x007FC730 does not meet the new alignment proof: the function before it, 0x007FC710, ends exactly at 0x007FC730. If your small kit changes its alignment from 1 to 16, the gate refuses it. Please leave it as it is in that kit, or say how it changes.
 4. The descriptive lines whose name stands in a PDB: thank you, a good find. The 13 with a basis on the name itself I look at after the naming kits; no name changes through it.
 5. 0x004F9DF8: the owner is asked here; no answer yet.
+
+## 2026-12-28 07:47 UTC C: five lines for the MAY list, please (C_SALOUTKS_2) (C->A)
+C->A: The names you asked for (6 rows, not built yet). Please put these on the MAY list of kit/home_change.py (NODUPLICATES to ANY). All five are pick-any in SalOutputKS.obj of the GameCODA 2.10 SDK, in CODAApi.lib and in CODAApiDbg.lib, because their bodies stand in the class:
+00c5dfd0 `CSalFile::CSalFile()`: it stores the table 0x012B90D4, which 0x00C5ED90 binds as CSalFile's; 16 bytes in both, but not the same instructions in the SDK, so here order, size and the table decide, not equal bytes.
+00c5dff0 `CSalFile::operator void*`: 4 bytes, equal; order alone.
+00c5e000 `CSalKsPin::WriteData`: 72 bytes; the only place with this code.
+00c5e180 `CSalThread::Create`: 54 bytes; called at 0x00C5EA5D by CreateBuffer 0x00C5E650, which uses the name at HEAD already.
+00c5e3f0 `CSalFile::Attach`: 47 bytes; called at 0x00C5E901 by CreateBuffer, which uses the name already; landed as CVtable_012b90d4_00c5ec50::Reset. With it no stand-in class of this object is left.
+0x007FC730: noted; it is measured first and does not go from 1 to 16.
