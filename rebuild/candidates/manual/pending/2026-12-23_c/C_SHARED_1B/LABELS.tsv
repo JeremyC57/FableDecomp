@@ -1,0 +1,32 @@
+address	name	evidence
+004b7630	CQuestManager::CObjective::`scalar deleting destructor'	descriptive by its place among the functions of CQuestManager; destroys the string at +0
+004b8330	std::_Construct<CQuestManager::CObjective>	descriptive by its place among the functions of CQuestManager; copies a wide string and two words
+0052dec0	std::__find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>	STLport 4.6; called by CObserver::IsObservingEvent and IgnoreEvent and by CHoverable::IgnoreEvent on EventsToObserve; the iterator of an STLport set is the const one
+0052e0a0	std::find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>	STLport 4.6; its one callee is __find 0052dec0
+00535320	std::find<std::set<NUISystem::CComponent*>::iterator,NUISystem::CComponent*>	STLport 4.6; its one callee is __find 00534f20, landed for this iterator
+005790fc	std::uninitialized_fill_n<CTCInventoryExperience::ExperienceSpendInfo*,unsigned_int,CTCInventoryExperience::ExperienceSpendInfo>	STLport 4.6; its one callee is __uninitialized_fill_n 00578c8d, landed for this element
+0057f906	std::__distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>	STLport 4.6; called by _Rb_tree::erase(key) 0058119b of map<void*,float>, which binds the name
+00580133	std::distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>	STLport 4.6; its one callee is __distance 0057f906, whose other caller is erase(key) 0058119b of map<void*,float>
+005b155a	std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>	STLport 4.6; called by _Rb_tree::erase(key) 005b27d6 of map<NUISystem::CComponent*,NUISystem::CList*>, which binds the name
+005b157d	std::pair<NUISystem::CComponent*const,std::pair<CWideString,long>>::`scalar deleting destructor'	FableWin.pdb and Ego_d.pdb; destroys the string at +4
+005b1975	std::distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>	STLport 4.6; its one callee is __distance 005b155a, whose other caller is erase(key) 005b27d6 of map<NUISystem::CComponent*,NUISystem::CList*>
+005ba7f9	std::find<EClothingSuitPart*,EClothingSuitPart>	STLport 4.6; called by CTCInventoryClothing::AddClothingToThing 005b43a2, calls __find 005ba30d
+005ba9f9	std::__distance<std::_Rb_tree_iterator<EClothingSuitPart>>	STLport 4.6; called by _Rb_tree::erase(key) 005bbb34 of set<EClothingSuitPart>, which binds the name
+005baeac	std::distance<std::_Rb_tree_iterator<EClothingSuitPart>>	STLport 4.6; its one callee is __distance 005ba9f9, whose other caller is erase(key) 005bbb34 of set<EClothingSuitPart>
+005cbe5d	std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>	STLport 4.6; called by _Rb_tree::erase(key) 005cc31b of map<NUISystem::CComponent*,long>, which binds the name
+005cbfc1	std::distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>	STLport 4.6; its one callee is __distance 005cbe5d, whose other caller is erase(key) 005cc31b of map<NUISystem::CComponent*,long>
+005d8218	std::__distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>	STLport 4.6; called by _Rb_tree::erase(key) 005d8730 of map<unsigned long,long>, which binds the name
+005d847a	std::distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>	STLport 4.6; its one callee is __distance 005d8218, whose other caller is erase(key) 005d8730 of map<unsigned long,long>
+00755c60	std::_Construct<std::pair<CCharString_const,std::pair<long,long>>>	descriptive by its place among the functions of map<CCharString,pair<long,long>>; copies a string and two words
+007ca500	std::pair<CIntelligentPointer<CThingObject>,bool>::`scalar deleting destructor'	descriptive by its place among the functions of CTCHeroReceiveItems::Items; destroys the pointer at +0
+00c2d9b0	CSegment::~CSegment	descriptive (libpk stands in no PDB); the element that ~CSegmentFile 00c2dbe0 deletes, libpk/CSegmentFile.h; the name at +8
+00c2dca0	CSegment::`scalar deleting destructor'	descriptive (libpk stands in no PDB); the element that ~CSegmentFile 00c2dbe0 deletes; calls ~CSegment 00c2d9b0
+00c309e0	CLoadMessage::~CLoadMessage	descriptive (libpk stands in no PDB); the element that ~CLoadLog 00c30940 deletes, libpk/CLoadMessageList.h; the text at +4
+00c30a90	CLoadMessage::`scalar deleting destructor'	descriptive (libpk stands in no PDB); the element that ~CLoadLog 00c30940 deletes; calls ~CLoadMessage 00c309e0
+00c55660	CSalSw3DVoice::`scalar deleting destructor'	GameCODA SDK class; calls ~CSalSw3DVoice 00c55130; slot 0 of the table holds the vector form 00c3f0b0
+00c6e1d0	CSalRenderPan::`scalar deleting destructor'	GameCODA SDK class; slot 0 of the table that the constructor 00c6d9d0 stores
+00c6ecb0	CSalRenderDisable::`scalar deleting destructor'	GameCODA SDK class; slot 0 of the table that the constructor 00c6e760 stores
+00cd2ccc	CScreenFilterSThingByPass::`scalar deleting destructor'	FableWin.pdb and Ego_d.pdb; calls ~CScriptThing 004aa840
+00cdbd00	NScript::CQ_AmbushTradersScript::TeleportData::`scalar deleting destructor'	FableWin.pdb and Ego_d.pdb; calls ~TeleportData 00cdbc50
+00ea5130	NScript::CV_LostTraderScript::CLostTraderBrother::`scalar deleting destructor'	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; slot 0 of the class table that Alloc 00ea4ff0 stores
+00ecca10	NScript::CV_SickChildScript::CTalkingTrader2::`scalar deleting destructor'	Ego_r.pdb, FableWin.pdb and Ego_d.pdb; slot 0 of the class table that Alloc 00ecc960 stores

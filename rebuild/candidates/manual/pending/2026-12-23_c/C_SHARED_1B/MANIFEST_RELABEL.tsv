@@ -1,0 +1,32 @@
+address	module	name	manifest_name_now	manifest_module_now
+004b7630	CQuestManager::CObjective	`scalar deleting destructor'	ScalarDeletingDtor_004b7630	_global
+004b8330	std	_Construct<CQuestManager::CObjective>	_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	std
+0052dec0	std	__find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>	__find	std
+0052e0a0	std	find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>	GetLookDirection	CTCCameraPointScripted
+00535320	std	find<std::set<NUISystem::CComponent*>::iterator,NUISystem::CComponent*>	GetLookDirection	CTCCameraPointScripted
+005790fc	std	uninitialized_fill_n<CTCInventoryExperience::ExperienceSpendInfo*,unsigned_int,CTCInventoryExperience::ExperienceSpendInfo>	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+0057f906	std	__distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>	Distance_0057f906	_global
+00580133	std	distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>	GetCellBoundingBox	CEngineSceneGrid
+005b155a	std	__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>	Distance_005b155a	_global
+005b157d	std::pair<NUISystem::CComponent*const,std::pair<CWideString,long>>	`scalar deleting destructor'	ScalarDeletingDtor_005b157d	_global
+005b1975	std	distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>	GetCellBoundingBox	CEngineSceneGrid
+005ba7f9	std	find<EClothingSuitPart*,EClothingSuitPart>	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+005ba9f9	std	__distance<std::_Rb_tree_iterator<EClothingSuitPart>>	Distance_005ba9f9	_global
+005baeac	std	distance<std::_Rb_tree_iterator<EClothingSuitPart>>	GetCellBoundingBox	CEngineSceneGrid
+005cbe5d	std	__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>	Distance_005cbe5d	_global
+005cbfc1	std	distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>	GetCellBoundingBox	CEngineSceneGrid
+005d8218	std	__distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>	Distance_005d8218	_global
+005d847a	std	distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>	GetCellBoundingBox	CEngineSceneGrid
+00755c60	std	_Construct<std::pair<CCharString_const,std::pair<long,long>>>	_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	std
+007ca500	std::pair<CIntelligentPointer<CThingObject>,bool>	`scalar deleting destructor'	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_007ca500	_global
+00c2d9b0	CSegment	~CSegment	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs
+00c2dca0	CSegment	`scalar deleting destructor'	ScalarDeletingDtor_00c2dca0	_global
+00c309e0	CLoadMessage	~CLoadMessage	~CClass_00c309e0	CClass_00c309e0
+00c30a90	CLoadMessage	`scalar deleting destructor'	ScalarDeletingDtor_00c30a90	_global
+00c55660	CSalSw3DVoice	`scalar deleting destructor'	`vector_deleting_destructor'	CLandscapeBackgroundPatch
+00c6e1d0	CSalRenderPan	`scalar deleting destructor'	vfunc_0	CVtable_012bed90
+00c6ecb0	CSalRenderDisable	`scalar deleting destructor'	vfunc_0	CVtable_012bedb8
+00cd2ccc	CScreenFilterSThingByPass	`scalar deleting destructor'	ScalarDeletingDtor_00cd2ccc	_global
+00cdbd00	NScript::CQ_AmbushTradersScript::TeleportData	`scalar deleting destructor'	ScalarDeletingDtor_00cdbd00	_global
+00ea5130	NScript::CV_LostTraderScript::CLostTraderBrother	`scalar deleting destructor'	`scalar deleting destructor'	NScript::CV_LostTraderScript::CLostTraderBrother
+00ecca10	NScript::CV_SickChildScript::CTalkingTrader2	`scalar deleting destructor'	`scalar deleting destructor'	NScript::CV_SickChildScript::CTalkingTrader2
