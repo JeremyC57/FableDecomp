@@ -6233,3 +6233,7 @@ date	account	item	kind	status	note
 2026-12-28	C	00761b90	naming	claimed	C_CPPFORM_1: becomes an ordinary function (line again after C_MISSROWS_1 landed)
 2026-12-28	C	00414ef0	naming	claimed	moves from C_ALIVESLOT_1 to C_COPYHOME_1 (one address, one name)
 2026-12-28	C	00969760,00922600	naming	claimed	C_ALIVESLOT_1: 00969760 is AIAction_WaitForMessageCallback for IsOfType and IsTargettedAtThing (Ego_r, FableWin); 00922600 calls the search 008d46d0 under a stand-in signature
+2026-12-28	C	00453815,00453c20,004dffc3,004e05ad,004e066c,004e0f52,004e1a26,005b4771,00693030,00693b30,00693dc0,00696560,006d6810,00787c1b,00789e60,00798d90,007c3070,008f82e0,008f8440,0098ebc0,009baa10,009bae10,009c7d90,00a0ab50,00a0b0a0,00a0d4f0,00a14e80,00a24a70,00a3ab90,00a3add0,00a66b10,00b2fc50,00e50650,00ea4de0	naming	done	C_HOMENAME_1 landed (7427904d05)
+2026-12-28	C	00919a70,0092a3f0,00930480,00947e20,00968460,00968510,0096df50,0122a2f0	naming	claimed	C_ALIVESLOT_1: they write a copy of 006af290, which becomes an ordinary function (0122a2f0: unwind row on the text of 0092a3f0)
+2026-12-28	C	009bf7e0,009bfb30,009be340,009be380,009c0e50,009c1050,007fc800,00789ab0,0042e3ce,00aecf90,004fa860,004fa7f0,0040f390	naming	claimed	C_HOMENAME_3 (second machine): one file of lib_display_manager.cpp, return types from the PDBs, vector<char>::erase
+2026-12-28	C	00c5edf0,00c5e630,00c5ead0,00c5e2a0,00c5ed80,00c5ed90	naming	claimed	C_SALOUTKS_1: class table of CSalOutputKS and the four functions in it with made-up names (00c5edf0 moves from C_SHARED_1B)
