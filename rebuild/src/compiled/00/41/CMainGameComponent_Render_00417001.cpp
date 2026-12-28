@@ -22,6 +22,8 @@
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 #pragma optimize("y", off)
+#define FABLE_RETAIL_CTHING_SETCURRENTTHINGMANAGER
+#include "engine/CThing.h"
 class CASoundBank;
 class CPlayerManager;
 class CGamePlayerInterface;
@@ -40,18 +42,9 @@ struct CInterpolationInfoSet {
     float GTPredictedTimeSinceLastRenderFrame;
     float WFInterpolate;
 };
-class CInterpolationInfo { public:                        // 0x34 bytes
-    CInterpolationInfoSet Current;                 // +0x00
-    CInterpolationInfoSet Last;                    // +0x08
-    CInterpolationInfoSet PausedCurrent;           // +0x10
-    CInterpolationInfoSet PausedLast;              // +0x18
-    CInterpolationInfoSet BulletTimeCurrent;       // +0x20
-    CInterpolationInfoSet BulletTimeLast;          // +0x28
-    long                  WFServerCurrentTime;     // +0x30
-    CInterpolationInfo();                          // 0x00415A60
-};
+#include "engine/CInterpolationInfo.h"
 class CThingManager;
-void __fastcall SetCurrentThingManager(CThingManager* manager);   // 0x004C74F0
+
 class CSystemManager { public: bool IsApplicationActive(); };            // 0x009A57B0
 CSystemManager* __fastcall GFGetSystemManager();                    // 0x009A4EC0
 class CBulletTimeManager { public:
@@ -73,29 +66,18 @@ template <class T> const T& __fastcall GFLimitReturn(const T& value, const T& lo
 extern long GForceRenderFramesPerSec;                   // 0x013B8630
 extern bool g_b13B8688;                            // 0x013B8688
 extern unsigned long GRenderFrame;                            // 0x013B7D6C
-class CDisplayEngine { public:
-    unsigned char _pad00[0x68];
-    long          f68;                             // +0x68
-    void Render(const CInterpolationInfo* info, bool worldUpdateTurn, bool b);   // 0x00435F70 (NF166 q10180: Ego_r.pdb / FableWin.pdb public Render; was DoRender)
-};
-class CGameEventPackageSet { public: long _body[0x13a14 / 4]; CGameEventPackageSet(); };   // 0x009F1A80
+#define FABLE_RETAIL_CDISPLAYENGINE_DORENDER
+#include "engine/CDisplayEngine.h"
+#include "engine/CGameEventPackageSet.h"   // 0x009F1A80
 struct CNetworkClient { long _body[0x2680 / 4]; CNetworkClient(); bool IsFreeToRender() const; };   // 0x00419323 / 0x004AEA70
-class CDiskFileWin32 { public: long _body[0x1c / 4]; CDiskFileWin32(); };                  // 0x00415C30
+#include "engine/CDiskFileWin32.h"                  // 0x00415C30
 struct CEventPackageFileHeader { long Version; };
-struct CFrameRateSmoother { long _body[0x30 / 4]; CFrameRateSmoother(); };          // 0x00419747
-struct CRoughFrameCounter { long _body[0x8 / 4]; CRoughFrameCounter(); };           // 0x009F8B10
-class CMainGameComponentInit { public:
-    long _body[0x10 / 4];
-    CMainGameComponentInit(const CMainGameComponentInit& other);                          // 0x00415E17
-};
+#include "engine/CFrameRateSmoother.h"          // 0x00419747
+#include "engine/CRoughFrameCounter.h"           // 0x009F8B10
+#include "engine/CMainGameComponentInit.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 struct CComponentListEntry { virtual void v00(); };                                      // the +4 interface
-class CGameComponent : public CBaseClass, public CComponentListEntry { public:
-    bool  m_b08;                                   // +0x08
-    bool  m_b09;                                   // +0x09
-    CMainGameComponentParent* m_pParent;           // +0x0c
-    CGameComponent(CMainGameComponentParent* parent);   // 0x0051D8E0
-};
+#include "engine/CGameComponent.h"
 struct CComponentList {
     void AddComponent(CComponentListEntry* component);  // 0x009C0190
 };
@@ -168,7 +150,7 @@ public:
 void CMainGameComponent::Render()
 {
     CInterpolationInfo info;
-    SetCurrentThingManager(PWorld->GetThingManager());
+    CThing::SetCurrentThingManager(*PWorld->GetThingManager());
     if (GFGetSystemManager()->IsApplicationActive() && AllowRender && CWorld::GetFrame() > 1) {
         if (GForceRenderFramesPerSec > 0) {
             if (GForceRenderFramesPerSec < CMainGameComponent::GetConstantFPS())
@@ -220,5 +202,5 @@ void CMainGameComponent::Render()
             }
         }
     }
-    GRenderFrame = PDisplayEngine->f68;
+    GRenderFrame = PDisplayEngine->Frame;
 }

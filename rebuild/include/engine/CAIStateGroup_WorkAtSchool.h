@@ -55,6 +55,12 @@ protected:
 protected:
     bool StandAndTeach(float time);   // 0x009428A0
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_GETRANDOMOCCUPIEDSEAT_DECL
+    // Opt-in (row 0x009431E0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?GetRandomOccupiedSeatInBuilding@CAIStateGroup_WorkAtSchool@@IBEPAVCThingObject@@AAVCThingBuilding@@@Z.
+    // Declaration only; off by default, no layout change.
+protected:
+    class CThingObject* GetRandomOccupiedSeatInBuilding(class CThingBuilding& building) const;   // 0x009431E0
+#endif
 };
 #else
 #pragma pack(push, 1)

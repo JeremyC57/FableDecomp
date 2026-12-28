@@ -1,0 +1,9 @@
+??0CIsFirstElementEqualTo@?A0x4485af59@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CIsFirstElementEqualTo@?A0x4485af59@@QAE@XZ
+?IsDynamic@CExplosionDef@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?begin@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@XZ
+?empty@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QBE_NXZ
+?empty@CRingVector@@QBE_NXZ
+?end@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@XZ

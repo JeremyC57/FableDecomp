@@ -1,0 +1,2 @@
+??_7CIntelligentPointerThing@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 01231c4c,01237f1c,01238c6c,01244344,0128b098,0128b0a0,0128b0a8
+GATE2 BAD

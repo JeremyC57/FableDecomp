@@ -1,129 +1,43 @@
-// Behaviour test for 00946380: body copied from src/00946380.cpp (CAIStateGroup_SitForMeal::GetPCookingPot), callees stubbed.
-#include "fable_compiler.h"
+// Behaviour test for 0x00946380, CAIStateGroup_PrepareMeal::GetFreeCookingPot. It links the row's object.
+// std::find_if with CIsFreeCookingPot (0x009465E0, here the test's own) gets the list of the component 0x21 of the creature's home; the thing of the node that it finds is returned, null when it finds none, when there is no home, or when the home has no such component.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-class CTCBase { public: };
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);
-};
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
-{
-    SEntry* it = first;
-    int len = int(last - first);
-    while (len > 0) {
-        int half = len / 2;
-        SEntry* middle = it + half;
-        if (middle->type < *type) {
-            it = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return it;
-}
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char _pad1[0x45];
-    unsigned char m_flags91;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-static int g_getPItem = 0;
-struct CBaseIntelligentPointer {
-    void*   __vftable;
-    CThing* m_pItem;
-    CThing* GetPItem() const { ++g_getPItem; return m_pItem; }
-};
-class CAIBrain { public: unsigned char _pad[0x18]; CThing* PCreature; };
-struct SThingListNode { SThingListNode* next; SThingListNode* prev; CBaseIntelligentPointer value; };
-struct SThingListIterator {
-    SThingListNode* node;
-    SThingListIterator() {}
-    SThingListIterator(SThingListNode* n) : node(n) {}
-};
-struct CThingList {
-    unsigned char allocator;
-    SThingListNode* head;
-    long size;
-    SThingListIterator begin() const { return SThingListIterator(head->next); }
-    SThingListIterator end() const { return SThingListIterator(head); }
-};
-struct CTCBuildingContents : CTCBase { unsigned char _pad[0x8]; CThingList Things; };
-class CThingAICreature : public CThing { public:
-    unsigned char _pad2[0x168 - sizeof(CThing)];
-    CBaseIntelligentPointer PHome;
-    CThing* GetPHome() const { return PHome.GetPItem(); }
-};
-struct CAIBrainSitForMeal { unsigned char _pad[0x18]; CThingAICreature* PCreature; };
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase() {}
-    CAIBrainSitForMeal* PBrain;
-    long ScriptAIPriority;
-    void* Name_PStringData;
-    bool Terminated;
-    unsigned char Priority;
-    bool Enabled;
-};
-static SThingListNode* g_findFirst = 0; static SThingListNode* g_findLast = 0; static SThingListNode* g_findResult = 0; static int g_findCalls = 0;
-struct CIsCookingPotForMeal { CIsCookingPotForMeal() {} };
-SThingListIterator __fastcall FindIfCookingPotForMeal(SThingListIterator first, SThingListIterator last, CIsCookingPotForMeal pred)
-{
-    ++g_findCalls; g_findFirst = first.node; g_findLast = last.node;
-    return SThingListIterator(g_findResult ? g_findResult : last.node);
-}
-struct CAIStateGroup_SitForMeal : CAIStateGroupBase {
-    unsigned char _base2[0x20];
-    CBaseIntelligentPointer PPot;
-    long ActionPointIndex;
-    bool HoldingBowl;
-    long DayLastAte;
-    CThing* GetPCookingPot();
-};
-CThing* CAIStateGroup_SitForMeal::GetPCookingPot()
-{
-    CThing* home = PBrain->PCreature->GetPHome();
-    CTCBuildingContents* contents;
-    if (home != 0 && home->GetInterface(&contents, 0x21)) {
-        SThingListIterator it = FindIfCookingPotForMeal(contents->Things.begin(), contents->Things.end(),
-                                                        CIsCookingPotForMeal());
-        if (it.node != contents->Things.end().node)
-            return it.node->value.GetPItem();
-    }
-    return 0;
-}
+
+#define CHECK(x) if (!(x)) { std::printf("00946380_TEST FAIL line %d\n", __LINE__); return 1; }
+int main();
+class CTCBase; class CThing; class CThingObject; class CThingBuilding;
+template <class T> class CIntelligentPointer;
+struct Node { Node *Next, *Prev; long Pointer[2]; };
+namespace std { template <class T> struct _Const_traits; template <class T, class C> struct _List_iterator { Node* At; _List_iterator(Node* at) : At(at) { } }; }
+typedef std::_List_iterator<CIntelligentPointer<CThing>, std::_Const_traits<CIntelligentPointer<CThing> > > Iterator;
+struct Component { long Type; void* Object; };
+struct Building { char Before[0x20]; unsigned long Has[9]; Component *First, *Last, *End; char After[0x40]; };   // the table of a thing's components
+struct Seats { char Before[0xc]; Node* Head; long After[4]; };
+static Building g_building; static Component g_part[5]; static Seats g_seats; static Node g_head, g_one;
+static void Build(bool has) { std::memset(&g_building, 0, sizeof g_building); g_part[0].Type = 5; g_part[1].Type = 0x21; g_part[1].Object = &g_seats; g_part[2].Type = 0x40; g_building.First = g_part; g_building.Last = g_part + 3; g_building.End = g_part + 4; g_building.Has[0] = 1ul << 5; g_building.Has[1] = has ? 2 : ~2ul; g_part[3].Type = g_part[4].Type = 0x99; g_part[3].Object = g_part[4].Object = 0; g_seats.Head = &g_head; g_head.Next = &g_one; g_head.Prev = &g_one; g_one.Next = &g_head; g_one.Prev = &g_head; }
+static void Lose() { g_part[1].Type = 0x22; g_part[1].Object = 0; g_part[3].Object = &g_seats; }      // the bit is set but the type is missing in the table: the record behind the last one is taken
+
+class CBaseObject;
+class CBaseIntelligentPointer { public: void* Table; void* Item; CBaseObject* GetPItem() const; };
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)Item; }
+class CIsFreeCookingPot { public: CIsFreeCookingPot(); };
+static Node* g_found; static int g_calls; static Node *g_from, *g_to;
+namespace std { template <class I, class P> I __fastcall find_if(I first, I last, P p); }
+template <> Iterator __fastcall std::find_if<Iterator, CIsFreeCookingPot>(Iterator first, Iterator last, CIsFreeCookingPot) { ++g_calls; g_from = first.At; g_to = last.At; return Iterator(g_found ? g_found : last.At); }
+class CAIStateGroup_PrepareMeal { friend int main(); private: CThing* GetFreeCookingPot() const; };
 int main()
 {
-    static CThingAICreature creature; static CThing home, pot; static CTCBuildingContents contents; static CInterfaceMap::SEntry entries[2];
-    static CAIBrainSitForMeal brain; static SThingListNode head, n1;
-    memset(&home, 0, sizeof(home)); memset(&creature, 0, sizeof(creature));
-    entries[0].type = 0x05; entries[1].type = 0x21; entries[1].component = &contents;
-    home.m_interfaces.first = entries; home.m_interfaces.last = entries + 2; home.m_presentBits[1] |= 1UL << (0x21 & 31);
-    contents.Things.head = &head; head.next = &n1; n1.next = &head; n1.value.m_pItem = &pot;
-    brain.PCreature = &creature; creature.PHome.m_pItem = &home;
-    CAIStateGroup_SitForMeal sg; sg.PBrain = &brain;
-    g_findCalls = 0; g_findResult = &n1;
-    CHECK(sg.GetPCookingPot() == &pot); CHECK(g_findCalls == 1); CHECK(g_findFirst == &n1 && g_findLast == &head);
-    g_findResult = 0; g_findCalls = 0; CHECK(sg.GetPCookingPot() == 0); CHECK(g_findCalls == 1);
-    home.m_presentBits[1] = 0; g_findCalls = 0; CHECK(sg.GetPCookingPot() == 0); CHECK(g_findCalls == 0);
-    creature.PHome.m_pItem = 0; CHECK(sg.GetPCookingPot() == 0); CHECK(g_findCalls == 0);
-    if (fails == 0) printf("00946380_TEST PASS\n"); else printf("00946380_TEST FAIL\n");
-    return fails;
+    static struct { char Before[0x168]; CBaseIntelligentPointer Home; char After[16]; } creature; static struct { char Before[0x18]; void* Creature; } brain; static void* group[16];
+    brain.Creature = &creature; group[1] = &brain; g_one.Pointer[1] = 0x7000; g_head.Pointer[1] = 0x7777;
+    const CAIStateGroup_PrepareMeal* meal = (const CAIStateGroup_PrepareMeal*)group;
+    Build(true); creature.Home.Item = &g_building;
+    g_found = &g_one; g_calls = 0; CHECK(meal->GetFreeCookingPot() == (CThing*)0x7000 && g_calls == 1 && g_from == &g_one && g_to == &g_head)
+    g_found = 0; g_calls = 0; CHECK(meal->GetFreeCookingPot() == 0 && g_calls == 1)
+    g_one.Pointer[1] = 0; g_found = &g_one; CHECK(meal->GetFreeCookingPot() == 0)
+    g_one.Pointer[1] = 0x7000; Lose(); CHECK(meal->GetFreeCookingPot() == (CThing*)0x7000)
+    g_calls = 0; Build(false); CHECK(meal->GetFreeCookingPot() == 0 && g_calls == 0)
+    creature.Home.Item = 0; CHECK(meal->GetFreeCookingPot() == 0 && g_calls == 0)
+    std::printf("00946380_TEST PASS\n");
+    return 0;
 }

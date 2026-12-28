@@ -1,0 +1,11 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??C?$scoped_ptr@VCWorldMap@@@@QBEPAVCWorldMap@@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+??D?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QBEAAVCSkeletalMorphResourceManager@@XZ
+?Get@?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@SIAAVCSkeletalMorphResourceManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?IsNull@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QAEXXZ
+?get@?$scoped_ptr@VCThingManager@@@@QBEPAVCThingManager@@XZ
+?reset@?$scoped_ptr@VCAIGameCameraBase@@@@QAEXPAVCAIGameCameraBase@@@Z
+?reset@?$scoped_ptr@VCThingManager@@@@QAEXPAVCThingManager@@@Z

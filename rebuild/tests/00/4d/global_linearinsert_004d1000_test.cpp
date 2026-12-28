@@ -1,32 +1,42 @@
-// Behaviour test for 0x004d1000 (__linear_insert (28-byte float-keyed records)): the reconstructed logic run over a host model of its callees.
+// Behaviour test for 0x004D1000, std::__linear_insert for the camera tags of a subtitled message (records of a float key and six words). It links the row's object.
+// A value smaller than the first record moves the whole run up one place and becomes the first; any other goes to __unguarded_linear_insert (0x004CFD40, here the test's own).
 #include <cstdio>
 #include <cstring>
-#include <cmath>
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %d\n", __LINE__); } } while (0)
-struct SRec { float key; long payload[6]; };
-struct SLess { bool operator()(const SRec& a, const SRec& b) const { return a.key < b.key; } };
-static SRec* CopyBackward(SRec* first, SRec* last, SRec* result) { while (last != first) *--result = *--last; return result; }
-static void UnguardedLinearInsert(SRec* last, SRec value, SLess comp) { SRec* next = last - 1; while (comp(value, *next)) { *last = *next; last = next; --next; } *last = value; }
-static void LinearInsert(SRec* first, SRec* last, SRec value, SLess comp)
-{
-    if (comp(value, *first)) { CopyBackward(first, last, last + 1); *first = value; }
-    else UnguardedLinearInsert(last, value, comp);
-}
-static void Run()
-{
-    SRec r[5]; float keys[5] = { 3, 1, 4, 0.5f, 2 };
-    for (int i = 0; i < 5; ++i) { r[i].key = keys[i]; for (int j = 0; j < 6; ++j) r[i].payload[j] = i * 10 + j; }
-    SLess less;
-    for (int i = 1; i < 5; ++i) LinearInsert(r, r + i, r[i], less);
-    for (int i = 1; i < 5; ++i) CHECK(r[i - 1].key <= r[i].key);
-    CHECK(r[0].key == 0.5f && r[0].payload[0] == 30 && r[4].key == 4.0f && r[4].payload[5] == 25);
-}
 
+class CSubtitledMessage { public: class CCameraTag { public: long Part[6]; }; };
+template <class K, class V> class CKeyPairCompareLess { };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class I, class T, class C> void __fastcall __linear_insert(I first, I last, T value, C less);
+template <class I, class T, class C> void __fastcall __unguarded_linear_insert(I last, T value, C less);
+}
+typedef CSubtitledMessage::CCameraTag Tag;
+typedef std::pair<float, Tag> Entry;
+typedef CKeyPairCompareLess<float, Tag> Less;
+
+static Entry Make(float key, long mark) { Entry e; e.first = key; for (int i = 0; i < 6; ++i) e.second.Part[i] = mark * 16 + i; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return std::memcmp(a, b, n * sizeof(Entry)) == 0; }
+
+#define CHECK(x) if (!(x)) { std::printf("004d1000_TEST FAIL line %d\n", __LINE__); return 1; }
+// the next of all arrangements of n keys out of 0 .. 3
+static bool Next(int* key, int n) { for (int i = 0; i < n; ++i) { if (++key[i] < 4) return true; key[i] = 0; } return false; }
+
+static int g_calls; static Entry* g_last; static Entry g_value;
+template <> void __fastcall std::__unguarded_linear_insert<Entry*, Entry, Less>(Entry* last, Entry value, Less) { ++g_calls; g_last = last; g_value = value; }
 int main()
 {
-    Run();
-    if (g_fail) { std::printf("004d1000_TEST FAIL\n"); return 1; }
+    int key[2] = { 0 };
+    do for (int n = 0; n <= 4; ++n) {
+        Entry e[7], want[7];
+        for (int i = 0; i < 7; ++i) want[i] = e[i] = Make(i == 0 ? -5.0f : key[0] + 0.5f * i, i + 1);
+        Entry value = Make(key[1] + 0.5f, 77);
+        bool front = value.first < e[1].first;
+        if (front) { for (int i = n; i > 0; --i) want[1 + i] = want[i]; want[1] = value; }
+        g_calls = 0;
+        std::__linear_insert<Entry*, Entry, Less>(e + 1, e + 1 + n, value, Less());
+        CHECK(Same(e, want, 7))
+        CHECK(front ? g_calls == 0 : g_calls == 1 && g_last == e + 1 + n && Same(&g_value, &value, 1))
+    } while (Next(key, 2));
     std::printf("004d1000_TEST PASS\n");
     return 0;
 }

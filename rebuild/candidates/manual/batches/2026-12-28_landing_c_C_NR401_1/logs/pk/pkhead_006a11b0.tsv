@@ -1,0 +1,3 @@
+# leaf ?HasCarrySlot@CTCCarrying@@QAE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?End@CCarrySlotMap@@QAEPAUSCarrySlotEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@CCarrySlotMap@@QAEPAUSCarrySlotEntry@@ABJ@Z

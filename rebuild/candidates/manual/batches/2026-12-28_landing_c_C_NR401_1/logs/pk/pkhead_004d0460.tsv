@@ -1,0 +1,4 @@
+# leaf ?__unguarded_insertion_sort_aux@std@@YIXPAUSCameraTagEntry@1@00UCKeyPairCompareLess@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0SCameraTagEntry@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??RCKeyPairCompareLess@std@@QBE_NABUSCameraTagEntry@1@0@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?__unguarded_linear_insert@std@@YAXPAUSCameraTagEntry@1@U21@UCKeyPairCompareLess@1@@Z

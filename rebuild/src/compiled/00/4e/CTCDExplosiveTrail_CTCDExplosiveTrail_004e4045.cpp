@@ -53,14 +53,10 @@ class CBaseObjectPointer;
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
 #include "stlport/fable_containers.h"
+template <> std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::~vector();  // 0x004406D0
 typedef std::list<std::pair<CIntelligentPointer<CThing>, long> > CComponentTrapList;   // ~_List_base 0x004DFB47; ~list expands
 
-struct CThingPointerVector {                 // retail vector<CIntelligentPointer<CThing> >: first, last, end
-    void* first;
-    void* last;
-    void* end;
-    ~CThingPointerVector();                  // 0x004406D0
-};
+typedef std::vector<CIntelligentPointer<CThing> > CThingPointerVector;
 
 struct __declspec(novtable) CTCDExplosiveTrail : CTCBase {
     CIntelligentPointer<const CThing> PTarget;             // +0x0c

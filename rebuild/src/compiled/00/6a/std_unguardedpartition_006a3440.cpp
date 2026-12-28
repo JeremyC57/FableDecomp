@@ -1,51 +1,18 @@
-// std::__unguarded_partition(SThingEntry* first, SThingEntry* last, SThingEntry pivot, CKeyPairCompareLess comp) -- STLport quicksort partition of (long, CIntelligentPointer<CThing>) pairs around a by-value pivot
-// Leaf: __unguarded_partition
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+// std::pair<long, CIntelligentPointer<CThing>> * std::__unguarded_partition<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligent
+// Leaf: ??$__unguarded_partition@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3440, length 80 bytes, `ret 10h`.
-// Callees: std::iter_swap(SThingEntry*, SThingEntry*) @ 0x006A2D40 (this chunk), CBaseIntelligentPointer::
-//   ~CBaseIntelligentPointer @ 0x00A01C10 (the by-value pivot).
-// Identity: the catalog's "Heap_SiftDownRecursive" is a descriptive auto label; the body is STLport's
-//   `__unguarded_partition(__first, __last, __pivot, __comp)`: advance first past smaller keys, retreat last past
-//   greater keys, stop when they cross, else iter_swap and step. Element and comparator as the landed
-//   _Adjust_heap 0x006A3300 (signed key compare).
-// Shape: /Gr TU (__fastcall: first in ecx, last in edx; the 12-byte pivot and the empty comparator on the stack);
-//   the pivot key is re-read from its argument slot at the top of every outer pass; the pivot dies at the one exit.
-class CThing;
-class CBaseObject;
-
-class CBaseObjectPointer;
+// Callees: std::swap of the pair 0x006A2D40 (iter_swap is expanded and calls it), the destructor of CBaseIntelligentPointer 0x00A01C10 (the pivot passed by value).
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
+//   it.
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "stlport/fable_containers.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CVectorMap.h"
 
-
-template <class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-typedef pair<long, CIntelligentPointer<CThing> > SThingEntry;   // 12 bytes: key +0, pointer +4 (vptr) / +8 (item)
-
-struct CKeyPairCompareLess {                            // empty comparator, passed by value
-    bool operator()(const SThingEntry& a, const SThingEntry& b) const { return a.first < b.first; }
-};
-
-namespace std {
-
-void __fastcall iter_swap(SThingEntry* __a, SThingEntry* __b);   // 0x006A2D40
-
-SThingEntry* __fastcall __unguarded_partition(SThingEntry* __first, SThingEntry* __last, SThingEntry __pivot, CKeyPairCompareLess __comp)
-{
-    for (;;) {
-        while (__comp(*__first, __pivot))
-            ++__first;
-        --__last;
-        while (__comp(__pivot, *__last))
-            --__last;
-        if (!(__first < __last))
-            return __first;
-        iter_swap(__first, __last);
-        ++__first;
-    }
-}
-
-}
+class CThing;
+typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
+template std::pair<long, CIntelligentPointer<CThing> >* __fastcall std::__unguarded_partition(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);

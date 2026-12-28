@@ -1,61 +1,44 @@
-// Behaviour test for 0x006BE870 std::iter_swap(pair<long, CRegisteredMusicEntry>*, pair<long, CRegisteredMusicEntry>*).
+// Behaviour test for 0x006BE870, std::swap of two registered pieces of music (a number and a CMusicManager::CRegisteredMusicEntry). It links the row's object.
+// Every field changes places, the strings through the functions of CWideString; no string is left over.
 #include <cstdio>
 #include <cstring>
 
-static int g_live = 0;
-
-class CWideString { public:
-    char text[16];
-    CWideString(const char* t) { std::strcpy(text, t); ++g_live; }
-    CWideString(const CWideString& o) { std::strcpy(text, o.text); ++g_live; }
-    const CWideString& operator=(const CWideString& o) { std::strcpy(text, o.text); return *this; }
-    ~CWideString() { --g_live; }
+static int g_users[16], g_live;
+class CWideString { public:                                  // the engine's three functions; here a string is a number with a count
+    int Text;
+    CWideString(int text) : Text(text) { ++g_users[Text]; ++g_live; }
+    CWideString(const CWideString& other);
+    ~CWideString();
+    const CWideString& operator=(const CWideString& other);
+};
+CWideString::CWideString(const CWideString& other) : Text(other.Text) { ++g_users[Text]; ++g_live; }
+CWideString::~CWideString() { --g_users[Text]; --g_live; }
+const CWideString& CWideString::operator=(const CWideString& other) { ++g_users[other.Text]; --g_users[Text]; Text = other.Text; return *this; }
+struct Entry {                                               // key, source file, destination file, gain, offset, cached
+    long Key; CWideString Source, Destination; float Gain, Offset; bool Cached;
+    Entry(int i) : Key(0), Source(2 * i), Destination(2 * i + 1), Gain(0), Offset(0), Cached(false) { }
+    Entry(const Entry& o) : Key(o.Key), Source(o.Source), Destination(o.Destination), Gain(o.Gain), Offset(o.Offset), Cached(o.Cached) { }
+    void Set(long key, int i) { Key = key; Source = CWideString(2 * i); Destination = CWideString(2 * i + 1); Gain = i * 0.5f; Offset = -1.0f - i; Cached = i % 2 == 1; }
+    bool Is(long key, int i) const { return Key == key && Source.Text == 2 * i && Destination.Text == 2 * i + 1 && Gain == i * 0.5f && Offset == -1.0f - i && Cached == (i % 2 == 1); }
+private: Entry& operator=(const Entry&);
 };
 
-struct CRegisteredMusicEntry {
-    CWideString SrcFileName;
-    CWideString DstFileName;
-    float Gain;
-    float Offset;
-    bool CacheToHD;
-    CRegisteredMusicEntry(const char* s, const char* d, float g, float o, bool c) : SrcFileName(s), DstFileName(d), Gain(g), Offset(o), CacheToHD(c) { }
-    CRegisteredMusicEntry(const CRegisteredMusicEntry& o)
-        : SrcFileName(o.SrcFileName), DstFileName(o.DstFileName), Gain(o.Gain), Offset(o.Offset), CacheToHD(o.CacheToHD) { }
-};
-
-struct Pair {
-    int first;
-    CRegisteredMusicEntry second;
-    Pair(int k, const CRegisteredMusicEntry& e) : first(k), second(e) { }
-    Pair(const Pair& o) : first(o.first), second(o.second) { }
-};
-
-template <class ForwardIter1, class ForwardIter2, class T>
-inline void IterSwapAux(ForwardIter1 a, ForwardIter2 b, T*)
-{
-    T tmp = *a;
-    *a = *b;
-    *b = tmp;
-}
-template <class ForwardIter1, class ForwardIter2>
-void IterSwap(ForwardIter1 a, ForwardIter2 b) { IterSwapAux(a, b, (Pair*)0); }
-
+#pragma comment(linker, "/alternatename:@Swap@8=??$swap@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YIXAAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z")
+extern "C" void __fastcall Swap(Entry& a, Entry& b);
+#define CHECK(x) if (!(x)) { std::printf("006be870_TEST FAIL line %d\n", __LINE__); return 1; }
 int main()
 {
-    int ok = 1;
-    {
-        Pair a(3, CRegisteredMusicEntry("a.wma", "a.ogg", 0.5f, 1.0f, true));
-        Pair b(9, CRegisteredMusicEntry("b.wma", "b.ogg", 0.75f, 2.0f, false));
-        int live = g_live;
-        IterSwap(&a, &b);
-        if (g_live != live) ok = 0;                     // the temporary's strings were destroyed
-        if (a.first != 9 || std::strcmp(a.second.SrcFileName.text, "b.wma") || std::strcmp(a.second.DstFileName.text, "b.ogg") ||
-            a.second.Gain != 0.75f || a.second.Offset != 2.0f || a.second.CacheToHD != false) ok = 0;
-        if (b.first != 3 || std::strcmp(b.second.SrcFileName.text, "a.wma") || std::strcmp(b.second.DstFileName.text, "a.ogg") ||
-            b.second.Gain != 0.5f || b.second.Offset != 1.0f || b.second.CacheToHD != true) ok = 0;
-    }
-    if (g_live != 0) ok = 0;
-    if (!ok) { std::printf("006be870_TEST FAIL\n"); return 1; }
+    if (sizeof(Entry) != 24) return 3;
+    { Entry a(0), b(1);
+    for (int i = 0; i < 8; ++i) for (int j = 0; j < 8; ++j) {
+        a.Set(10 + i, i); b.Set(-20 - j, j);
+        Swap(a, b);
+        CHECK(a.Is(-20 - j, j) && b.Is(10 + i, i) && g_live == 4)
+        for (int k = 0; k < 16; ++k) CHECK(g_users[k] == (k / 2 == i) + (k / 2 == j))
+        Swap(b, b);
+        CHECK(b.Is(10 + i, i) && g_live == 4)
+    } }
+    CHECK(g_live == 0)
     std::printf("006be870_TEST PASS\n");
     return 0;
 }

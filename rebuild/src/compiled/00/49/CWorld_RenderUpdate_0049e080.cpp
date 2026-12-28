@@ -16,12 +16,12 @@
 //   declared before up) are taken before the tests, which read the camera itself (testing the copies loads them back
 //   from the copies' slots); GetLengthSquared = X*X + Y*Y + Z*Z (VC7.1 sums z, y, x); the shared Update call is
 //   duplicated into both arms.
+#define FABLE_RETAIL_C3DVECTOR
 #include "engine/C3DVector.h"
-class CRightHandedSet {
-public:
-    C3DVector Up;                                    // +0x00
-    C3DVector Forward;                               // +0x0c
-};
+#define FABLE_RETAIL_CTHING_SETCURRENTTHINGMANAGER
+#include "engine/CThing.h"
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#include "engine/CRightHandedSet.h"
 class CCamera {                                      // 0x38 bytes (Ego_r.pdb)
 public:
     C3DVector       WorldPosition;                   // +0x00
@@ -38,19 +38,13 @@ public:
     float GTPredictedTimeSinceLastRenderFrame;       // +0x00
     float WFInterpolate;                             // +0x04
 };
-class CInterpolationInfo {
-public:
-    CInterpolationInfoSet Current;                   // +0x00
-    CInterpolationInfoSet Last;                      // +0x08
-};
+#include "engine/CInterpolationInfo.h"
 class CThingManager {
 public:
     void RenderUpdateThings(const CInterpolationInfo* info);   // 0x0051EBD0
 };
-class CEnvironment {
-public:
-    void RenderUpdate(float interpolate);            // 0x006B42F0
-};
+#define FABLE_RETAIL_CENVIRONMENT_RENDERUPDATE
+#include "engine/CEnvironment.h"
 #include "engine/CASoundManager.h"
 class CASoundReceiver {                               // RTTI CASoundReceiver : CBaseClass (vtable 0x0129E76C is CSoundReceiverLH); no header
 public:                                               // yet: slot names descriptive (the Anniversary CSoundReceiverUN publics name only MovePos)
@@ -60,7 +54,7 @@ public:                                               // yet: slot names descrip
     virtual void SetOrientation(const C3DVector& forward, const C3DVector& up);   // slot 3 (+0x0C) LH 0x00AAD090
 };
 extern const float DELTA_NOTIONAL_ZERO;  // 0x0129BA3C (0.0001f)
-void __fastcall SetCurrentThingManager(CThingManager* manager);   // 0x004C74F0
+
 
 class CWorld {
 public:
@@ -74,15 +68,15 @@ public:
 
 void CWorld::RenderUpdate(const CInterpolationInfo* info)
 {
-    SetCurrentThingManager(PThingManager_ptr);
+    CThing::SetCurrentThingManager(*PThingManager_ptr);
     PThingManager_ptr->RenderUpdateThings(info);
     PEnvironment_ptr->RenderUpdate(info->Current.WFInterpolate);
     if (PSoundManager) {
         CCamera camera = GetCurrentSoundCamera(*info);
-        C3DVector forward = camera.RHSet.Forward;
-        C3DVector up = camera.RHSet.Up;
-        if (camera.RHSet.Forward.GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO &&
-            camera.RHSet.Up.GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO) {
+        C3DVector forward = camera.RHSet.GetForward();
+        C3DVector up = camera.RHSet.GetUp();
+        if (camera.RHSet.GetForward().GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO &&
+            camera.RHSet.GetUp().GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO) {
             CASoundReceiver& receiver = PSoundManager->GetReceiver();
             receiver.SetPosition(camera.WorldPosition);
             receiver.SetOrientation(forward, up);

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	25	99	DIFF
+value	0	0	same
+bytes	fd7dec0f22673d1df5109f83c099aedc6215d4d5	83a394c8af1fdd55d05fe76edfa535cd5a71bc9d	DIFF
+relocs	1	2	DIFF
+  reloc	+f	type 20	??$sort@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z
+DIFFERENT

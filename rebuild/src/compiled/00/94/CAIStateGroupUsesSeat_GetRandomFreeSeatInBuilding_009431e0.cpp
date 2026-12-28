@@ -1,18 +1,14 @@
-// CAIStateGroup_UsesSeat::GetRandomFreeSeatInBuilding(CThing* building) -- collect the free seats of the
-// NF127 (2026-11-20, q5141): the stand-in GetPWorldSeed declaration moved onto the row-local CAIStateGroupBase model as the PDB protected const member ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ (0x008FCFD0).
-// Leaf: ?GetRandomFreeSeatInBuilding@CAIStateGroup_UsesSeat@@QAEPAVCThing@@PAV2@@Z
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Grade: RELOCATION_MATCH -- landing retry: out-parameter GetInterface in the if (component lands in eax); byte twin of 0x00938BF0
-// building's interface-0x21 component into a vector and return one picked with the world's random seed (or null).
+// CAIStateGroup_WorkAtSchool::GetRandomOccupiedSeatInBuilding(CThingBuilding& building) const -- one of the building's occupied seats, picked with the world's random seed, or null
+// Leaf: ?GetRandomOccupiedSeatInBuilding@CAIStateGroup_WorkAtSchool@@IBEPAVCThingObject@@AAVCThingBuilding@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009431E0, length 220 bytes (+ int3 padding), `ret 4`.
-// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined HasTC + entry-returning FindEntry, 0x21 = bit 1 of +0x24),
-// std::for_each<list iterator, CAddFreeSeat> @ 0x00938E90 (__fastcall, functor returned by hidden pointer; the
-// manifest's "_Find_if<...CMiniMapDisplay...>" label is propagated), CAIStateGroupBase::GetPWorldSeed @ 0x008FCFD0,
-// GFROR13 @ 0x00497890 (__fastcall), operator delete @ 0x00BFEA14 (the vector's storage, two paths).
-// Shape: the lookup key and the returned functor both live in the dead `building` argument slot; the inline
-// random step `seed = ROR13(seed * 0x24a1 + 0x24df)` and `count ? r % count : 0`.
-// No engine header for this class; the seat std::list is embedded at +0x8 of the building component (head +0xc).
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+// Name: Ego_r.pdb 0x00967130 and FableWin.pdb 0x02BA1220, protected const. The row had the name of its byte twin 0x00938BF0,
+//   CAIStateGroup_UsesSeat::GetRandomFreeSeatInBuilding, which collects with CAddFreeSeatToList. This one calls the for_each of
+//   CAddOccupiedSeatToList 0x00943990, whose operator() 0x009438F0 takes the seats that are in use.
+// Caller: CAIStateGroup_WorkAtSchool::Update 0x009432C0 (three calls).
+// Callees: CVectorMap::LowerBound 0x0040F020, std::for_each 0x00943990 (__fastcall, the functor returned by hidden pointer),
+//   CAIStateGroupBase::GetPWorldSeed 0x008FCFD0, GFROR13 0x00497890 (__fastcall), free 0x00BFEA14 (the vector's storage, two paths).
+// Shape: as in 0x00938BF0. The lookup key and the returned functor both live in the dead `building` argument slot; the inline random step
+//   is `seed = ROR13(seed * 0x24a1 + 0x24df)` and `range ? seed % range : 0`.
 #include "fable_compiler.h"
 class CTCBase;
 class CThing;
@@ -21,112 +17,64 @@ class CWorld;
 // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
 // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x004365B0.
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
+#include "engine/CThingBuilding.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+class CThingObject;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
+#include "engine/CAIBrain.h"
 
-class CAIStateGroupBase { public:
-protected:
-    unsigned long* GetPWorldSeed() const;   // 0x008FCFD0 Ego_r.pdb 0x00847E20 / FableWin.pdb 0x0288DA10 ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ (protected const; NF127 q5141)
-public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual bool IsStillValid();                // slot 5  (+0x14)
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void InitStateGroup();              // slot 13 (+0x34)
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-};
-
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
-
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#include "engine/CAIStateGroupBase.h"
+#define FABLE_RETAIL_WORKATSCHOOL_MOVE
+#define FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_GETRANDOMOCCUPIEDSEAT_DECL
+#include "engine/CAIStateGroup_WorkAtSchool.h"
 
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
 long __fastcall GFROR13(unsigned long);   // 0x00497890
 
-struct CThingVector {                           // std::vector<CThing*> (first, last, end of storage)
-    CThing** m_first;
-    CThing** m_last;
-    CThing** m_end;
-    CThingVector() : m_first(0), m_last(0), m_end(0) { }
-    ~CThingVector() { if (m_first) free(m_first); }
-    long size() const { return m_last - m_first; }
+// The seat list is a std::list at +0x0C of the component of interface 0x21; the collector is FableWin.pdb's CAddOccupiedSeatToList
+//   (??0CAddOccupiedSeatToList@@QAE@AAV?$vector@PAVCThingObject@@..@Z; no engine header), applied over the list's const iterators.
+class CAddOccupiedSeatToList {
+public:
+    CAddOccupiedSeatToList(std::vector<CThingObject*>& seats) : SeatList(&seats) { }
+    void operator()(const CIntelligentPointer<CThing>& thing) const;   // 0x009438F0
+private:
+    std::vector<CThingObject*>* SeatList;
 };
-
-struct CSeatListNode { CSeatListNode* next; CSeatListNode* prev; };
-struct CSeatListIterator {
-    CSeatListNode* node;
-    CSeatListIterator(CSeatListNode* n) : node(n) { }
-};
-struct CSeatList {                              // std::list of seats (VC7.1: allocator word, head node, size)
-    unsigned char _alloc[4];
-    CSeatListNode* head;
-    unsigned long size;
-    CSeatListIterator begin() const { return CSeatListIterator(head->next); }
-    CSeatListIterator end() const { return CSeatListIterator(head); }
-};
-
-struct CAddFreeSeat {                           // functor: appends free seats to the vector
-    CThingVector* m_pSeats;
-    CAddFreeSeat(CThingVector* seats) : m_pSeats(seats) { }
-};
-CAddFreeSeat __fastcall ForEachSeat_00943990(CSeatListIterator first, CSeatListIterator last, CAddFreeSeat f);   // 0x00938E90
 
 struct CTCBuildingSeats {                       // interface 0x21
-    unsigned char _pad[0x8];
-    CSeatList m_seats;                          // +0x08 (head node at +0x0c)
+    unsigned char _pad[0xC];
+    std::list<CIntelligentPointer<CThing> > m_seats;   // +0x0C (STLport: the node pointer)
 };
 
-struct CAIStateGroupBaseR : CAIStateGroupBase {
-    unsigned long GetRandom(unsigned long range)
-    {
-        unsigned long* seed = GetPWorldSeed();
-        *seed = *seed * 0x24a1 + 0x24df;
-        *seed = GFROR13(*seed);
-        return range ? *seed % range : 0;
-    }
-};
+// CAIStateGroupBase::GetRandom's text on the shared seed, for the class of the shared header
+static inline unsigned long GetRandomBelow(unsigned long* seed, unsigned long range)
+{
+    *seed = *seed * 0x24a1 + 0x24df;
+    *seed = GFROR13(*seed);
+    return range ? *seed % range : 0;
+}
 
-struct CAIStateGroup_UsesSeat : CAIStateGroupBaseR {
-    CThing* GetRandomFreeSeatInBuilding(CThing* building);
-};
-
-CThing* CAIStateGroup_UsesSeat::GetRandomFreeSeatInBuilding(CThing* building)
+CThingObject* CAIStateGroup_WorkAtSchool::GetRandomOccupiedSeatInBuilding(CThingBuilding& building) const
 {
     CTCBuildingSeats* comp;
-    if (building->GetTC(TCI_THING_OWNER, &comp)) {
-        CSeatListNode* head = comp->m_seats.head;
-        CThingVector seats;
-        ForEachSeat_00943990(CSeatListIterator(head->next), CSeatListIterator(head), CAddFreeSeat(&seats));
-        if (seats.m_first != seats.m_last) {
+    if (building.GetTC(TCI_THING_OWNER, &comp)) {
+        const std::list<CIntelligentPointer<CThing> >& seatList = comp->m_seats;
+        std::vector<CThingObject*> seats;
+        std::for_each(seatList.begin(), seatList.end(), CAddOccupiedSeatToList(seats));
+        if (!seats.empty()) {
             long count = seats.size();
-            CThing* seat = seats.m_first[GetRandom(count)];
+            CThingObject* seat = seats[GetRandomBelow(GetPWorldSeed(), count)];
             return seat;
         }
     }
