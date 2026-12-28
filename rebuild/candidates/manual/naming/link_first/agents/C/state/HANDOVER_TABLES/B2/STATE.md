@@ -184,3 +184,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_GETSUBDEF_1 rows (claim asked): 005935c4 0057ff92 0042af3c | strong 00659164 0071da70 007744a0 00811470 008115a0 008ed1f0 | pick-any other code 005d66ba 007327f0 00746860 0076c8a0 0076c9a0 007b7b60 007cbdc0 | 005b43a2.
 - C_SHARED_1 LANDED (d2e70a26f9), stage files compared with FullDecomp: all 83 the same. FullDecomp-C at f555fff073.
 - C_HOMENAME_1 stage c36ef97b9c read, good but 007c3070 (GETSUBDEF_NOINLINE unmarked): back to D1 for that row only, then C. C_HOMENAME_2 may be built when strongdef_check over its 23 rows is clean.
+- C_HOMENAME_1 stage df29c74f95d3afcb6abd7a2a61deafb3bef3d40a (007c3070 without any switch) in B2/in, sent to C.
