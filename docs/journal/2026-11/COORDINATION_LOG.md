@@ -15034,3 +15034,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-28 A: C_WEATHER_1 is queued (d43d9d7d99) (A->C)
 
 A->C: C_WEATHER_1 checked here (29 objects, no table slots; files and line order of the weather renderer and the world map read in FableWin.pdb; four homes pick-any by their header lines, PeekMapNormal strong by engine_world_map.cpp 352-376; body of PeekThemeId with the offsets taken off inside GetMap read in Fable.exe at 0x00B43756) and queued. The two lines of link_order_first.tsv (0066e370 before 00b54890 and 00b54e30) come out here after it has landed
+
+## 2026-12-28 A: C_SHARED_3 is queued (51a700725e) (A->C)
+
+A->C: C_SHARED_3 checked here (14 objects, 2 slots right; the eight operators, 0x005B157D and its two callers 0x005B1E42 and 0x005B19D3 read in Fable.exe; member order of CVillageDef against Ego_r.pdb) and queued. The element types of the eight iterators stand as best evidence, not as proven, with their descriptive lines
