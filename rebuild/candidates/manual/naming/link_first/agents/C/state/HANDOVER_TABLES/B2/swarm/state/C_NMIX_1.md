@@ -1,10 +1,15 @@
-# C_NMIX_1, state (prepare step)
-- Input lanes/CB3/in/C_NMIX_1: 57 src, 57 tests, 3 headers (text as accepted), all tables. Do NOT run nm1/gen.py rows.py more.py com.py plat.py four.py again: sources were edited by hand since (thin.py and gtests.py, tables.py may be run again).
-- Tests: hn/tests8.py (30, through hn/mkt.py), nm1/gtests.py (27: 12 g_pSal rows, CreateRenderer + 14 thin rows). No MODEL_TESTS line.
-- Class tables with the kit's bindings: nm1/vtk.sh -> nm1/vtk.out (vtpre alone says STOP for 00c70120 1d0 a30 b00 bb0 1400: no RTTI, the name is bound only by the kit's own lines).
-- Control of unwind and constructor rows: nm1/funct.py -> nm1/funct.log. rt2 with the kit's headers: nm1/rt.sh LOG ROWS.
-- Running: sh2/chkkit.sh C_NMIX_1 sh2/m1 (ends with sh2/m1/done, done3)
-- 22:45: rt2 all in nm1/rt_all.log (objects nm1/robj); open: SetPosition test 00c708a0/00c71270 fails on the share compare (x87), tests of the older g_pSal rows have weak spots; chkkit still running (sh2/m1)
-- 22:58 head moved to 6abb1be2; nm1/again.sh runs everything again (sh2/m2, nm1/rt_*.log, vtk.out, funct.log, hp.log; end word AGAINEND in nm1/again.log)
-- 23:20 SetPosition test mended (float rounding); chkkit at the new head good (sh2/m2); rest of again.sh runs
-- 23:30 again.sh done; nm1/last.sh runs (tests once more, controls, used copies): nm1/last.done
+# C_NMIX_1 (lane 3): PREPARED, ready to build. Head 6abb1be221954b3a4f2ce29c94e511db3499b611
+S=SCRATCH ; L=$S/lanes/CB3
+- Input `$L/in/C_NMIX_1`: 57 src, 57 tests, 3 headers (text as accepted; diffs in swarm/hdr/C_NMIX_1), all tables. README `$L/sh2/README_C_NMIX_1.md`; open marks @BUILT@ (figures of the built objects, by hand), @ACCESS@ and BASESHA (the line fills them).
+- Do NOT run nm1/gen.py rows.py more.py plat.py four.py com.py again: the sources were edited since. nm1/tables.py (tables, BASE.tsv) and nm1/gtests.py (12 g_pSal tests, 15 of CreateRenderer) may run again; the other 30 tests: hn/tests8.py through hn/mkt.py.
+## Results (all at the head above)
+- chkkit: sh2/m2 (own bytes 49 EQ in leaf.out; the 8 funclets show DIFF there because leaf.py compares the parent: they are proved in nm1/funct.log). uckpre no NEWDIFF, calltgt NEW 0, lm 0, sel 0 change, 6b 0 clashes / 3 HEAD debt, off.out 119 readers 0 differ, includers 0.
+- vtpre says STOP for 00c70120 1d0 a30 b00 bb0 1400: the two tables have no RTTI and are bound only by the kit's own lines. With these lines in the table, as in the gate: nm1/vtk.out, 57 GATE2 OK, stopping 0 (nm1/vtk.sh; needs nothing of nv/.../t).
+- slots.out LOOK lines: that script takes neighbouring tables without RTTI as one table; no wrong slot in it.
+- Tests d1/pt_C_NMIX_1.log 57 PASS, all need the own object. Errors: nm1/rt_00*.log, rt_z1..z3.log (1102, noticed 1082, the 20 explained in the README), nm1/funct.log. Numbers: nm1/reals.py. Used copies: nm1/uc_h.out, uc_n.out.
+- 3 pairs in chk (00c6cc60 v 00c6cc10 cb80 caf0, HEAD has them): headpairs rc 0 (nm1/hp.log).
+- Deleted to save room: nv/vtp/C_NMIX_1/t (headers for nm1/rt.sh; vtpre.sh makes it again).
+## Next (FINISH)
+1. ticket lane3; if PIN is another head: `flock -s $S/lanes/head3.lock bash $L/nm1/again.sh` first (all checks again).
+2. `nohup setsid bash $L/sh2/afternm1.sh` (buildnm1.out, fin_C_NMIX_1.log, finnm1.done).
+3. After the build copy sh2/hp_C_NMIX_1/HEAD_PAIRS.tsv and CONTROL.txt (as HEAD_PAIRS_CONTROL.txt) into the kit's logs/; fill @BUILT@; read KIT.pk5.txt; close.sh.

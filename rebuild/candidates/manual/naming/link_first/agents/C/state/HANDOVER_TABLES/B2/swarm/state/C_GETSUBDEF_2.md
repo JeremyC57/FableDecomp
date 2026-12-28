@@ -1,3 +1,8 @@
+# C_GETSUBDEF_2: BUILT at 6abb1be221, stage sha 4ac6fd0b75aeb41beb81a40aeb332ddb79edb54f, 16 files, 8 rows (28 December, 23:54 UTC)
+Next: main reads, then the gate. Kit folder codex_review/kits/C_GETSUBDEF_2; do not touch it, lanes/CB3/b/C_GETSUBDEF_2 or runb_C_GETSUBDEF_2 until it has landed. Logs: lanes/CB3/sh2/buildgs2.out, fin_C_GETSUBDEF_2.log, close_C_GETSUBDEF_2.out, C_GETSUBDEF_2.pb.log.
+After the build: five dead stand-in lines taken out of three tests (altstage: 00417a58 _wcscmp; 00859ef0 _atan2 _fmod; 00cbfb7d __chkstk _strncmp; the C library has them), swaptests.py, then the pre-check with all 8 tests again. If mkt.py writes the tests again, these lines come back. Texts before: C_GETSUBDEF_2.work/tests_built.
+stagecheck's NEW 1 (GetAllThings of 00859ef0) is not new: HEAD's object in the same folder has the same difference; only the folder's hash in the name differs.
+Below: the state before the build.
 # C_GETSUBDEF_2: state (lane 3, base 6abb1be221 = PIN and wt_cb3_t; cured 28 December 23:25)
 READY TO BUILD, no question holds it. No shared header, no flag, no HOME_CHANGE, no table edit.
 Input: lanes/CB3/in/C_GETSUBDEF_2 (8 src, 8 tests, BASE.tsv = sha1 of HEAD's files, equal to 6abb1be221; hand_fix.py drops the HAND.tsv line of the unnamed namespace of 00859ef0, whose hash is the folder's: chkkit.sh runs it after hand.py). README: lanes/CB3/sh2/README_C_GETSUBDEF_2.md, only BASESHA, GATEDSHA, @ACCESS@ open (filled by the line).

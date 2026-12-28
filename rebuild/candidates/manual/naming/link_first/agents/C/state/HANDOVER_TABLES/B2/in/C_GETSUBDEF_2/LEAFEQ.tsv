@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+004085f0	?ResetAssignedInputs@CUserProfileManager@@QAEXXZ	?ResetAssignedInputs@CUserProfileManager@@QAEXXZ
+00408820	?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ	?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ
+00417a58	?InitSound@CMainGameComponent@@IAEXXZ	?InitSound@CMainGameComponent@@IAEXXZ
+0051fd80	?LoadSingleThing@CThingManager@@AAEPAVCThing@@AAVCPersistContext@@J@Z	?LoadSingleThing@CThingManager@@AAEPAVCThing@@AAVCPersistContext@@J@Z
+0064bfba	?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00859ef0	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+00b26360	?Initialise@CEngine@@UAE_NABVCEngineInit@@@Z	?Initialise@CEngine@@UAE_NABVCEngineInit@@@Z
+00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
