@@ -18,7 +18,12 @@
 //   CRegion::GetMiniMapRegionExitTextOffset 0x006BC350, pair ctor 0x0065470C, ~CCharString 0x0099EAE0, bitset test 0x00410DE0,
 //   const CVectorMap::LowerBound 0x004365B0, CBaseIntelligentPointer::GetPItem 0x00A01B50,
 //   CTCActionUseScriptedHook::GetRegionEntranceName 0x00729C50 / GetRegionEntranceDisplayName 0x00729CA0.
-// Shape: the TU-mates' size optimisation (`#pragma optimize("s", on)`, as the landed SetRegion / Update); Ego_d's locals in Ego_d's
+// Settings: the function is compiled for size (as the landed SetRegion / Update). VC7.1 compiles every template instance with the settings
+//   at the end of the file. The filter's operator 0x00518DC0, both GetAllThings, the list's base, PeekTCDriver, LowerBound and the bitset
+//   test have the default ones in Fable.exe, so the file ends with them. push_back and erase are compiled for size there and are only
+//   declared here. The pair's constructor 0x0065470C is compiled for size too, but the function must see its body, so it stands here with
+//   the template's own text as an explicit specialization.
+// Shape: Ego_d's locals in Ego_d's
 //   scopes; both lists live to the end of the function (destroyed objects_list first, 0x0064DFC7); the region exit's name is asked
 //   before the thing's position (call order 0x0064DE3A / 0x0064DE45); the scripted hook through the expanded PeekTC
 //   (FABLE_RETAIL_CTHING_GETTC_EXPANDED: key 0xC2 in edi for HasTC and the LowerBound key) and its pointer read even when absent,
@@ -26,7 +31,6 @@
 // Ego_d line table (C13 lines, carved): every statement in the text's order and scopes (world_map 1184 before region_number 1185;
 //   exit_name 1202 before exit_pos 1204). Unreproduced: lines 1198 (474 B) and 1229 (481 B), each around the PeekTCDriver / PeekTC call,
 //   are far larger than the call (retail keeps only the call and ignores its result); not written.
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
 #define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
@@ -49,6 +53,9 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
 #define FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_ISUSABLE
 #define FABLE_RETAIL_CTCDREGIONEXIT_MINIMAPLABEL
@@ -56,6 +63,8 @@
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_REGIONEXITS
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // vector<..>::_M_insert_overflow 0x00656D5E is called out of line
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
@@ -72,6 +81,10 @@
 #include "engine/CTCDRegionExit.h"
 #include "engine/CTCActionUseScriptedHook.h"
 #include "engine/CDrawMiniMap.h"
+
+#pragma optimize("s", on)
+// STLport 4.6 _pair.h, for size: see "Settings"
+template<> inline std::pair<C3DVector, CCharString>::pair(const C3DVector& a, const CCharString& b) : first(a), second(b) {}
 
 void NPlayerGui::CDrawMiniMap::UpdateRegionExitNames(const CRegion& region)
 {
@@ -131,6 +144,4 @@ void NPlayerGui::CDrawMiniMap::UpdateRegionExitNames(const CRegion& region)
         }
     }
 }
-template std::pair<C3DVector, CCharString>::pair(const C3DVector&, const CCharString&);
-template void std::vector<std::pair<C3DVector, CCharString> >::push_back(const std::pair<C3DVector, CCharString>&);
 #pragma optimize("", on)

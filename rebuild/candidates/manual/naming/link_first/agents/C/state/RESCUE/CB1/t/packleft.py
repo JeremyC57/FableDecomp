@@ -63,4 +63,7 @@ for a in rows:
         if r.returncode==0: continue   # the line stands at HEAD
         asked=os.path.exists(F+'/align_asked.lst') and a in open(F+'/align_asked.lst').read().split()   # main has asked A for the line
         bad+=not asked; print('LINE ASKED' if asked else 'LEFT OUT',a,'section alignment',x,'->',y,'|',' '.join((r.stdout or r.stderr).split())[:300])
+for a in rows:   # respell_batch.py _flagstrip: the // Flags: line must hold flags or `none`
+    m=re.search(r'^// Flags:[ \t]*(.*?)[ \t]*$',open(F+'/src/%s.cpp'%a,encoding='latin-1').read(),re.M)
+    if m and [x for x in m[1].split() if not x.startswith('/') and x not in ('none','(none)')]: bad+=1; print('LEFT OUT',a,'the // Flags: line is no flag line:',m[1][:80])
 print('packleft %d rows, %d would be left out'%(len(rows),bad)); sys.exit(1 if bad else 0)
