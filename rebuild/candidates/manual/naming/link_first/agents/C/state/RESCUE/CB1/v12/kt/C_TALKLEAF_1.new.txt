@@ -1,0 +1,4 @@
+004dbaaf.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+004dbaaf.obj ??_7CShopDef@@6B@ retail 01241f9c slots 25 OK notes 0
+00802e00.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+0082afa0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0

@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
+index dc987b8..d588a08 100644
+--- a/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
++++ b/rebuild/src/compiled/00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
+@@ -64,19 +64,6 @@ __declspec(noinline) CScriptedMapBrush* CMap::GetScriptedMapBrush(const CCharStr
+     return 0;
+ }
+ #pragma auto_inline(on)
+-void* FindRef_CMap_ApplyScriptedMapBrushUpdate_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-__declspec(noinline) void CMap::ApplyScriptedMapBrushUpdate(float amount, CScriptedMapBrush* brush)
+-{
+-    void* p = FindRef_CMap_ApplyScriptedMapBrushUpdate_0();
+-    if (!p)
+-        return;
+-    *(void**)brush = p;
+-    
+-}
+-#pragma auto_inline(on)
+ 
+ void CMap::ApplyScriptedMapBrush(const CCharString& name, bool overTime)
+ {
