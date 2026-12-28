@@ -2612,7 +2612,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00403a10	009959f0	?GetAsCharArray@CCharString@@QBEPBDXZ	differs	True
 00403a10	00995a20	?GetAsCharArray@CCharString@@QBEPBDXZ	differs	True
 00403a10	00995a80	?GetAsCharArray@CCharString@@QBEPBDXZ	differs	True
-00403a10	009bc120	?GetAsCharArray@CCharString@@QBEPBDXZ	same	True
+00403a10	009badd0	?GetAsCharArray@CCharString@@QBEPBDXZ	same	True
 00403a10	009eb760	?GetAsCharArray@CCharString@@QBEPBDXZ	differs	True
 00403a10	009eb9b0	?GetAsCharArray@CCharString@@QBEPBDXZ	differs	True
 00403a10	009ecc70	?GetAsCharArray@CCharString@@QBEPBDXZ	differs	True
