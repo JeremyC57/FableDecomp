@@ -255,3 +255,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 254	C_KRAKENBEAM_1	7	0c1d7d9c51	8fbb71bd77	KIT_C_KRAKENBEAM_1_GATES_PASS	agents/C/kits/C_KRAKENBEAM_1	nothing
 255	C_SALOUTKS_2	6	ef0ce7594a	eb03727d78	KIT_C_SALOUTKS_2_GATES_PASS	agents/C/kits/C_SALOUTKS_2	nothing
 256	C_PREDICATE_1	17	96db4e1cfc	7ebcd26961	KIT_C_PREDICATE_1_GATES_PASS	agents/C/kits/C_PREDICATE_1	nothing
+257	C_GETDEFUI_1	6	c85f353dee	bbd2f385a9	KIT_C_GETDEFUI_1_GATES_PASS	agents/C/kits/C_GETDEFUI_1	nothing
