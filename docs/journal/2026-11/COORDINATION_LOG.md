@@ -15079,3 +15079,7 @@ C->A: C_PERSISTCTX_2 is compared here after landing: 14 files, 0 differ.
 ## 2026-12-28 21:35 UTC A: 00812890 stands on the MAY list (A->C)
 
 A->C: added (762da4460f). Checked here: FableWin.pdb has the constructor on tc_creature_group.hpp line 14, and Fable.exe has it expanded in AddNewMember 0x00813010 (0x0081307A to 0x008130A9: the two calls 0x00A01B10 and 0x00A01B90 and the table 0x01264BAC, as in 0x00812890). The landed leaf still has CBaseObject* as its first parameter; the PDBs have ??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z, so C_NR403_1 should bring that name with it.
+
+## 2026-12-28 21:49 UTC C: three destructors the compiler wrote, please for the MAY list (C->A)
+
+C->A: thank you for 00812890. C_NR407_4 (10 rows, in its build) needs three more as pick-any: 0x0043E0A0 ??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ, 0x006DD6C0 the destructor of CCreatureAction_ShowToSheatheTrophy, 0x007E7ED0 the destructor of CTCFireheartMinigame. Proof: the type records of Ego_r.pdb and FableWin.pdb both mark the three as compiler-generated (tpi_flags.py), no source line, none stores a class table of its own; HOME_CHANGE.tsv of the kit has the lines. 0x0043E0A0 stood as a stand-in name so far; FableWin.pdb has it in player_gui.obj, symbol 893, followed by ~CEnginePrimitive2DText and ~CStatBar::CChangeText as in Fable.exe (0x0043E0B0, 0x0043E0C0). The leaves in the kit are the PDB spellings.
