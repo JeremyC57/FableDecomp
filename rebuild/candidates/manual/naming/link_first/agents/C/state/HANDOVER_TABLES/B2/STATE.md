@@ -219,3 +219,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_HOMENAME_3: KIT_C_HOMENAME_3_GATES_PASS at 3c2119c09e, sha 08d1f5a3a5, in kits/C_HOMENAME_3; C stores it. After its landing: C_DISPLAYPRIV_1 (009be980 009bf160 009bf220 009c0e50, private in all three PDBs).
 - C_GETSUBDEF_1 (D1): 23 of 23 rows and copies equal in trial; header texts in drafts_wait/GETSUBDEF_1_HDR and DISPLAYPRIV_1_HDR, asked C.
 - C_GETSUBDEF_1 and C_DISPLAYPRIV_1: header texts accepted (28 Dec 04:17); trial of 00963640 GetPFirstThing with CThingSearchTools.h first; 006aeb10 candidate for the MAY list; no copy of EqualsCaseInsensitive may stay in 006aeea0.
+- C_GETSUBDEF_1: 006aeb10 joins as pick-any with its own file (24 rows) once A has put it on the MAY list, else 22 rows without 006aeea0. C_DISPLAYPRIV_1: fourth caller of 009be980 is 009bea10 (SetVirtualCoordsAsResolutionIndependant, no row, owner decides on new rows).
