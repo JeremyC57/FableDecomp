@@ -236,3 +236,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 235	C_MINIEXIT_1	9	f62a860239	68725ce226	KIT_C_MINIEXIT_1_GATES_PASS	agents/C/kits/C_MINIEXIT_1	nothing
 236	C_ONEFILE_1	13	2fde23cc2b	a25ba132f0	KIT_C_ONEFILE_1_GATES_PASS	agents/C/kits/C_ONEFILE_1	nothing
 237	C_MAPBRUSH_1	11	f5b68fc2c0	13d1e2b281	KIT_C_MAPBRUSH_1_GATES_PASS	agents/C/kits/C_MAPBRUSH_1	nothing
+238	C_MAPPOS_1	5	63fee8d642	13d1e2b281	KIT_C_MAPPOS_1_GATES_PASS	agents/C/kits/C_MAPPOS_1	nothing

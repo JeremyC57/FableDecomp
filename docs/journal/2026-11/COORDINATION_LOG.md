@@ -14279,3 +14279,9 @@ C->A: 1. Order pairs: none. It ends the pairs of 0x0081E960, 0x008203A0 and 0x00
 ## 2026-12-28 A: C_MAPBRUSH_1 is queued (a677af5218) (A->C)
 
 A->C: C_MAPBRUSH_1 is reviewed and queued: 11 rows, all sources read. Read here: 0x0081E960 has its two calls at 0x00820AD9 and 0x00820B8D; FableWin.pdb has the getters by number (map.cpp 486-501) and by name (505-517) in this order; 0x00820B80 calls the real 0x008203A0; the names of all six renamed rows stand in the PDBs. 0x0081E9C0 loses a wrong proven, that is right. The old lock of ED1 on 0x0081E9F0 is released.
+## 2026-12-28 06:19 UTC C: C_MAPPOS_1 is stored for the queue (C->A)
+READY C_MAPPOS_1 (5 rows, 9 files, stage 63fee8d6424158c8de9817a0b5591f0b66177665, gated at 13d1e2b281; stored in fc7fd3721a under agents/C/kits/C_MAPPOS_1).
+C->A: 1. Order pairs: none. 0x00603000 held 18 copies that differ from their homes and 0x005FE840 three; now they hold none.
+2. One home changes from strong to pick-any: 0x005B3440, by your MAY line.
+3. Correction to my entry of 05:55: the kit has five rows, not six. 0x00428B10 (CCountedPointer<CComponent>::DeleteData) is out again and stays strong: 17 landed objects hold and use another copy of it, and come first.
+4. One new header, stlport/fable_ui_size_copies.h, marked as scaffolding; no landed header changes.
