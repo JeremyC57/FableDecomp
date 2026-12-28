@@ -1,0 +1,9 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13639 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Copy_SElement12_00819440@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C_0082e280@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_00b967c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CCountedPointer_00b95fa0@@YIPAUCCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared

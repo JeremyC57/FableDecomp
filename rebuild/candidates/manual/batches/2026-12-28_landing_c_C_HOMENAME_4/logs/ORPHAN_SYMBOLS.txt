@@ -1,0 +1,4 @@
+?Copy_SElement12_00819440@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00819440
+?M@C_0082e280@@QAEPAXXZ	0082e280
+?Move_CountedPointer_00b967c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	00b967c0
+?UninitFillN_CCountedPointer_00b95fa0@@YIPAUCCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z	00b95fa0

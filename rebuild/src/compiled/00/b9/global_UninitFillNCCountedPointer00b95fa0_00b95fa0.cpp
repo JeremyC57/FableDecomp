@@ -1,36 +1,22 @@
-// _Uninit_fill_n<CCountedPointer*> -- placement-copy `count` counted pointers (object + count block, count incremented when present), return the advanced pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B95FA0, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[value] ; L: test eax,eax ; je S ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je S ; inc dword ptr [ecx] ; S: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// value reference and the by-value allocator on the stack) for 8-byte counted-pointer
-// elements: the copy constructor is inlined under the placement-new null test (object and
-// count-block pointers copied, the block's count incremented when present); the advanced
-// destination is returned. The manifest label names a {__int64, CCountedPointer} pair
-// instantiation and is propagated; the bytes copy one 8-byte counted pointer. One of 14 bodies.
-#include <new>
+// std::__uninitialized_fill_n(first, n, x, tag) -- copy-construct n counted pointers from x in raw memory, return the end
+// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B95FA0, 46 bytes, fastcall, `ret 8`. STLport 4.6 stl/_uninitialized.h.
+//   The element is that of CEngineSceneMap::GridLevels, a CArray<CCountedPointer<CEngineSceneGrid> > at +0x18 (Ego_r.pdb); the callers name it.
+// Caller: _M_insert_overflow 0x00B97CB0.
+// Callees: none.
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_FILL_FASTCALL
+#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+class CEngineSceneGrid;
 
-struct SCountBlock {
-    long m_references;                     // +0
-};
-
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
-    {
-        if (m_pCount)
-            ++m_pCount->m_references;
-    }
-};
-
-struct CRetailAllocator { };
-
-CCountedPointer* __fastcall UninitFillN_CCountedPointer_00b95fa0(CCountedPointer* first, unsigned long count, const CCountedPointer& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) CCountedPointer(value);
-    return first;
-}
+template CCountedPointer<CEngineSceneGrid>* __fastcall std::__uninitialized_fill_n(CCountedPointer<CEngineSceneGrid>*, unsigned int, const CCountedPointer<CEngineSceneGrid>&, const std::__false_type&);
