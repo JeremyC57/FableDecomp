@@ -6422,3 +6422,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00c70750,00c71120	naming	claimed	C_NMIX_1: UpdateVoices of the two HRTF render classes, with the names of the whole class
 2026-12-28	C	008158d0	naming	claimed	C_NR3P3_1: includes the file of 00816410, its own text stays
 2026-12-28	C	engine/CThingDeadCreature.h	naming	claimed	C_NR403_1: declaration of SetKiller behind a switch that is off by default
+2026-12-28	C	00c55270,012161a1,0121618b,012161b7,012161cd,012161ac,01216180,012161c2,01216196,engine/CSalPlatform.h,engine/CSalRenderHrtfMMX.h,engine/CSalRenderHrtfSSE2.h	naming	claimed	C_NMIX_1: CreateRenderer uses the two HRTF classes of the new headers
