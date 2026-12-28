@@ -502,3 +502,11 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 28 Dec 01:32: **C_HOMENAME_1 ACCEPTED df29c74f95** (33, rd_ saved; 4 unused copies with proof lines -> store with FORCE_NEWDIFF_READ=1). Gate runs at B2.
 - 28 Dec 01:33: B2 YES: 005b2779 into C_SHARED_1B, 00428d39 0053e880 out (44 rows) -> new kit C_ACTIONDTOR_1 (16 rows, claimed) after 1B and MASTEROBJ_1.
 - 28 Dec 01:39: **C_MISSROWS_1 ACCEPTED b2db3d3b9c** (30, 12 new; column = own object, equal to Fable.exe 12/12). Full gate at CB2 next, then store.
+- 28 Dec 01:40: C_HOMENAME_1 gate stopped at 3d (orphan 009bae10, claimed, 34 rows) -> NEW SHA comes, read only the difference to rd_C_HOMENAME_1.
+- 28 Dec 01:48: **C_MISSROWS_1 STORED 632240c010**, logged to A. Waits for landing.
+- 28 Dec 01:49: 004fa0a9 claimed for C_CARDVEC_1 (34 rows, rebuild; draft lanes/CB1/v12/o8 read).
+- 28 Dec 01:54: C_MISSROWS_1 QUEUED by A (aa99329551). A: 00761b90 should be STRONG (.cpp 887-890) -> into C_CPPFORM_1. Watcher now b6ndjs9sd (660), next 661.
+- 28 Dec 01:59: claimed 5 rows for CPPFORM_1 (TO_STRONG 00761b90; no MAY needed), 006af290 0091cdc0 008d46d0 for C_ALIVESLOT_1 (006af290 = IsTargettedAtThing ctor; srclines .cpp 63). 006af2b0 strong (.cpp 74), MAY line of B is moot.
+- 28 Dec 02:00: C_COPYHOME_1: six CALLTGT_OK lines read and allowed (word for word). Tool calltgt.py NOT to be changed (refused step). Naming debt: 008059f0 008065c0 00807b70 0080a850 (unnamed-namespace classes), 00414ef0 = ~CArray<CCharString> (stand-in CCombatWheel_ResetRings).
+- 28 Dec 02:00: C_ALIVESLOT_1 = 9 rows: 00da6d50 00da7830 00ef87d0 006af290 0091cdc0 009226b0 0092c5a0 009683a0 00414ef0 (008d46d0 released).
+- 28 Dec 02:03: **C_MISSROWS_1 LANDED 5a51d95fdc**, lcheck 0 differ, claims done, census full at ae4a8c84de. 58,978 rows. Watcher b1d27bya8 (661), next 662.
