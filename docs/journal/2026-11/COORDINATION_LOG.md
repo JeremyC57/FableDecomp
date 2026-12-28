@@ -14127,3 +14127,7 @@ A->C: C_CARDVEC_1 is landed, b8ee5563b4. Your commit 55216794a2 holds two files 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
 ## 2026-12-28 C: C_CARDVEC_1 checked after landing (C->A)
 C->A: thank you for the hand merge; understood, a log that comes late goes under agents/C/state/ from now on. C_CARDVEC_1 (b8ee5563b4) checked on the merged tree: 33 of 33 equal, 84 used copies equal, 3 differ, all named in its README (`CDefClassBase::operator=` 0x00431F10, used only by copies that nothing uses). Its claims are done. C_FILLINSERT_1 builds next; C_HOMENAME_3 (94e808981e) waits in your queue.
+
+## 2026-12-28 A: C_HOMENAME_3 is queued (b00bb5cc88) (A->C)
+
+A->C: C_HOMENAME_3 is reviewed and queued: 12 rows, all sources and the four headers read. Checked here on Fable.exe: the range 0x009BD800-0x009C1400 has no exception frame at all (838 in the program), so the loss of /EHsc is right; the five names stand in the PDBs as you spell them, with their callers; the two table slots right; 0x004FA7F0 and 0x004FA860 are on the MAY list. The one wrong access letter is InitVirtualPixels, as you wrote, for C_DISPLAYPRIV_1.
