@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+004fe510	?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
+0081e960	?GetScriptedMapBrush@CMapBrushList_0081e960@@QAEPAUCModeBlock@@ABVCCharString@@@Z	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z	?GetName@CModeBlock@@QAEAAVCCharString@@XZ	?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ
+0081e9c0	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@J@Z	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
+0081e9f0	?GetScriptedMapBrush@CMapBrushList_0081e9f0@@QAEPAUCModeBlock@@ABVCCharString@@@Z	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z	?GetName@CModeBlock@@QAEAAVCCharString@@XZ	?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ
+0081ef30	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z
+008203a0	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+00820ab0	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+00820ab0	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	?__copy@@YIPAUCScriptedMapBrushUpdateArea@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PAVCScriptedMapBrushUpdateArea@CMap@@PAV12@H@std@@YIPAVCScriptedMapBrushUpdateArea@CMap@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+00820ab0	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	?UpdateScriptedMapBrushes@CMap@@IAEXXZ	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+00820b80	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z	?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+00820b80	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	?GetBrushName@CScriptedMapBrush@@QBEABVCCharString@@XZ	?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ
+00820b80	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+00820c90	?ApplyAll@CMapBrushApplier_00820c90@@QAEXXZ	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ	?GetAnimFilter@CModeBlock_00820c90@@QAEPAXJ@Z	?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ
+00820c90	?ApplyAll@CMapBrushApplier_00820c90@@QAEXXZ	?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ	?ApplyScriptedMapBrush@CMapBrushApplier_00820c90@@QAEXPAX@Z	?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@_N@Z
