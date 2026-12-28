@@ -1,0 +1,56 @@
+[step 0] 23:22:03 +1s
+[step 0b] 23:22:18 +16s
+[step 0e] 23:22:19 +17s
+header snapshot: 56 staged sources / tests (0 new); HDR_AS_HEAD 13 rows
+[step 1] 23:22:21 +19s
+include_gate: 56 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 11 src/compiled include(s) checked in 56 file(s)
+placeholder_gate: 56 staged files, 0 new placeholder identifiers
+[step 1e] 23:22:32 +30s
+header policy: 56 staged sources / tests, 0 gained warnings, 42 notes (HDR_GATE.txt)
+[step 1b] 23:22:32 +30s
+oracle edits 1
+rows: 0; owners: 28
+[step 2] 23:22:33 +31s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 23:22:35 +33s
+strict headers: 28 rows, 13 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 28 owners, 0 the regrade refuses
+[step 3] 23:22:37 +35s
+table lines 43 to apply; 0 adds already in the table
+{'delete': 23, 'rewitness': 2, 'add': 18} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 4 replaced (in-place rows) 24
+descriptive lines added/replaced 9 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 763, now 763; widened or new 0
+respelt selves 26; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3b] 23:22:39 +37s
+# residual binders: 0
+[step 8] 23:23:13 +71s
+moves 29 expected 29
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 23:23:31 +89s
+KIT_C_NR407_2_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_NR407_2_PRECHECK_PASS
+3d:   ?insert_unique@CThingSet@@QAE?AU?$pair@Uiterator@CThingSet@@_N@@ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  debt 004dcd0f ?Release@?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAEXXZ
+  debt 004dcd0f ??1?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAE@XZ
+  debt 004dcd2b ?Release@?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAEXXZ
+  debt 004dcd2b ??1?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAE@XZ
+step 5 ahead: rows 28, stops 0
+4c: CALLTARGETS C_NR407_2: 100 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_NR407_2: 28 rows read, 1 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+sdfill C_NR407_2 46857b3328 215
+new-self definers (N4_TOOLS3): 13 landed objects outside the kit define 12 of the 26 new selves (orphan cache census)
+strong-definition pre-check: 28 row objects, 33 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 26 new selves (0 homes define no copy, 0 anonymous-namespace), 881 candidate objects read (181 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies list
+6: 28 rows pass, 0 stop
+owner link: 28 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+7b:  OK
+PRE6 OK C_NR407_2 23:32:53

@@ -1,0 +1,2 @@
+address	field	old	new
+0079dd80	name	CTreeOwner_0079dd80::Contains	CTCPhysicalShieldSpell::GetAllowReactionsOnHit
