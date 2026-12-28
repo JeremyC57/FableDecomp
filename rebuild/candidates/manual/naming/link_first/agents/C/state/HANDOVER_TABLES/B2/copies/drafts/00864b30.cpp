@@ -1,0 +1,145 @@
+// NCreatureAI::IsOverridingFactionEnemyOnTarget(const CThingAICreature* creature, const CThing* target) -- whether a village member may treat the target as an enemy despite faction: never for creature group 4 or while scripted control holds it; yes when the target's opinion source overrides faction for this witness or the target keeps a hero deed log and the creature's opinion of the hero overrides the faction enmity
+// Leaf: ?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00864B30, 384 bytes incl. int3 padding, /Gr `__fastcall` (creature in
+//   ecx, target in edx), plain `ret`.
+// Identity: Ego_r/FableWin PDB name set `?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z`;
+//   callers: the landed NCreatureAI::IsToAttackTarget 0x00864D00 and 0x0076CFBE.
+// Callees: CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>*) const 0x00485815 (the shared
+//   body in sight, as in AddWound 0x00757B30: VC7.1 then keeps the def in ebx across the later calls and
+//   spills the target; external, the def is re-read from its slot), CVectorMap::LowerBound const
+//   0x004365B0, CTCScriptedControl::IsActionListEmpty() const 0x007122C0, CThingCreatureBase::GetProperty()
+//   const 0x00662010 (`[this+0E0h]+0F0h`), CTCOpinionSource::PeekWitnessWillOverrideFactionEnemy(const
+//   CThingAICreature*) const 0x008640F0 (landed), CTCCreatureOpinionOfHero::IsFactionEnemyToHeroOverriddenOnOpinion()
+//   const 0x00681850 (PDB name set; the catalog's "IsWillingToAttackHeroOnOpinion" belongs to its twin 0x006817F0, which
+//   defaults to true where this one defaults to false); the def's virtual slot 1 on the last release.
+// Layout: CThing PBaseDef +0x70 (CDefPointer<const CThingBaseDef>, Ego_r +0x80 less the retail 0x10 shift),
+//   UsingComponents +0x20, Components +0x44; CCreatureDef CreatureGroup +0xAC (Ego_r +0xBC: four 16-byte Dinkumware
+//   containers ahead of it are 12 bytes in retail); CTCScriptedControl Locked +0x18. TC interface types: 0x1F
+//   CTCScriptedControl, 0x23 CTCVillageMember, 0x4F CTCCreatureOpinionOfHero, 0x50 CTCOpinionSource, 0x51
+//   CTCHeroOpinionDeedLog.
+// Shape: the creature-def CDefPointer local (released at every exit by its destructor); HasTC(0x23) guards the
+//   rest; the scripted-control test sets a `scripted` flag tested with the opinion conditions (an early `return false`
+//   inside it duplicates the release epilogue); the scripted-control and opinion-of-hero components through the
+//   direct-return PeekTC; the target's opinion
+//   source through an out-pointer lookup (`mov eax,[eax+4] ; mov ecx,eax`); the opinion-of-hero pointer assigned under a
+//   second HasTC(0x4F) into an otherwise unset local (absent: the dead target slot is read). Lookups are __forceinline.
+#include "fable_compiler.h"
+// GetSubDef<CCreatureDef> is the shared template of engine/CDefinitionManager.h in its size body (0x00485815), not a stand-in.
+// Inline-budget: the noinline in those shared GetSubDef bodies -- retail calls 0x00485815 out of line; the body in sight tells VC7.1 that the out pointer does not escape.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY      // homes 0x00485033 / 0x0048550C
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY   // 0x00485815
+#include "fable_string.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CThingBaseDef.h"
+class CThingAICreature;
+
+
+
+
+class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CThing {
+public:
+    unsigned char _pad0[0x20];
+    unsigned long m_presentBits[9];                         // +0x20 UsingComponents bitset
+    CInterfaceMap m_interfaces;                             // +0x44 Components
+    unsigned char _pad54[0x1c];
+    CDefPointer<const CThingBaseDef> PBaseDef;              // +0x70
+
+    FABLE_FORCEINLINE bool HasTC(long type) const
+    {
+        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
+            return true;
+        return false;
+    }
+    FABLE_FORCEINLINE const CTCBase* PeekTC(long type) const
+    {
+        ETCInterfaceType key = (ETCInterfaceType)(type);
+        const CInterfaceMap* map = &m_interfaces;
+        const CInterfaceMap::value_type* it = map->LowerBound(key);
+        const CInterfaceMap::value_type* end = map->end();
+        return (it == end || type < it->first ? end : it)->second;
+    }
+    template <class T> FABLE_FORCEINLINE bool PeekTC(long type, const T** out) const    // out-pointer form
+    {
+        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
+            ETCInterfaceType key = (ETCInterfaceType)(type);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(key);
+            if (it == map->end() || type < it->first)
+                it = map->end();
+            *out = (const T*)it->second;
+            return true;
+        }
+        return false;
+    }
+};
+
+class CThingCreatureBase : public CThing {
+public:
+    // 0x00662010 (NF115, PRIORITY q4488; was CThingAICreature::GetCurrentStateGroupType, a guess): FableWin.pdb / Ego_r.pdb
+    // ?GetProperty@CThingCreatureBase@@QBEKXZ, the creature def's Property (`[this+0E0h]+0F0h`); 3 is the guard property.
+    unsigned long GetProperty() const;                       // 0x00662010
+};
+class CThingAICreature : public CThingCreatureBase { };
+
+class CTCScriptedControl {                                  // interface type 0x1F
+public:
+    unsigned char _pad0[0x18];
+    bool Locked;                                            // +0x18
+    bool IsActionListEmpty() const;                         // 0x007122C0
+};
+
+class CTCOpinionSource {                                    // interface type 0x50
+public:
+    bool PeekWitnessWillOverrideFactionEnemy(const CThingAICreature* witness) const;   // 0x008640F0
+};
+
+class CTCCreatureOpinionOfHero {                            // interface type 0x4F
+public:
+    bool IsFactionEnemyToHeroOverriddenOnOpinion() const;   // 0x00681850 (catalog "IsWillingToAttackHeroOnOpinion" is its twin 0x006817F0)
+};
+
+namespace NCreatureAI {
+
+bool __fastcall IsOverridingFactionEnemyOnTarget(const CThingAICreature* creature, const CThing* target)
+{
+    CDefPointer<const CCreatureDef> creature_def;
+    if (creature->PBaseDef->GetSubDef(&creature_def) && !creature_def.IsNull() && creature_def->CreatureGroup == 4)
+        return false;
+    if (creature->HasTC(0x23)) {
+        bool scripted = false;
+        if (creature->HasTC(0x1f)) {
+            const CTCScriptedControl* scripted_control = (const CTCScriptedControl*)creature->PeekTC(0x1f);
+            scripted = scripted_control->Locked || !scripted_control->IsActionListEmpty();
+        }
+        if (!scripted && creature->HasTC(0x4f) && creature->GetProperty() != 3) {
+            const CTCOpinionSource* opinion_source;
+            if (target->PeekTC(0x50, &opinion_source) && opinion_source->PeekWitnessWillOverrideFactionEnemy(creature))
+                return true;
+            const CTCCreatureOpinionOfHero* opinion_of_hero;
+            if (creature->HasTC(0x4f))
+                opinion_of_hero = (const CTCCreatureOpinionOfHero*)creature->PeekTC(0x4f);
+            if (target->HasTC(0x51) && opinion_of_hero->IsFactionEnemyToHeroOverriddenOnOpinion())
+                return true;
+        }
+    }
+    return false;
+}
+
+}

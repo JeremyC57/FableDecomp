@@ -34,6 +34,8 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+// Inline-budget: FABLE_FORCEINLINE on the speed specialization CCountedPointer<CTexture>::~CCountedPointer: Fable.exe expands it at the end of
+//   UI_ACTION_TYPE_LOAD_PHOTO (0x00426788 calls ReleaseData 0x0041BB30); as a plain inline VC7.1 calls the destructor 0x0041BC90 there.
 // Inline-budget: FABLE_FORCEINLINE on CCharString::operator< (the switch below) -- std::less<CCharString> 0x0042AAB3 expands it before its call to
 //   0x00429950; without it the copy of 0x0042AAB3 calls operator< and _M_find 0x0042B467 (76 bytes) expands less (75 bytes, other code).
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
@@ -211,7 +213,7 @@ template<> inline void CCountedPointer<CTexture>::ReleaseData()
     Data = 0;
     Info = 0;
 }
-template<> inline CCountedPointer<CTexture>::~CCountedPointer() { ReleaseData(); }
+template<> FABLE_FORCEINLINE CCountedPointer<CTexture>::~CCountedPointer() { ReleaseData(); }
 template<> inline void FABLE_FASTCALL CCountedPointer<CTexture>::DeleteData(void* data) { delete static_cast<CTexture*>(data); }
 template<> inline CCountedPointer<CTexture>::CCountedPointer(CTexture* data) : Data(data)
 {
