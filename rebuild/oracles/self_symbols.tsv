@@ -17883,7 +17883,7 @@ address	symbol	status	leaf_given
 009ea9e0	?NextInHistory@CConsole@@AAEXXZ	RELOCATION_MATCH	?NextInHistory@CConsole@@AAEXXZ
 009eab80	?SetHistoryMode@CConsole@@AAEXXZ	RELOCATION_MATCH	?SetHistoryMode@CConsole@@AAEXXZ
 009ead60	?DrawHistoryScrollBar@CConsole@@AAEXABVC2DBoxF@@@Z	RELOCATION_MATCH	?DrawHistoryScrollBar@CConsole@@AAEXABVC2DBoxF@@@Z
-009eb260	?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SendMessageToUser
+009eb260	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z
 009eb2c0	?SetHelpBarString@CConsole@@AAEXXZ	RELOCATION_MATCH	?SetHelpBarString@CConsole@@AAEXXZ
 009eb430	?RunCommandLine@CConsole@@AAEXXZ	RELOCATION_MATCH	?RunCommandLine@CConsole@@AAEXXZ
 009eb590	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
@@ -17894,7 +17894,7 @@ address	symbol	status	leaf_given
 009ee390	??_GCConsoleCommandLine@@UAEPAXI@Z	RELOCATION_MATCH	??_GCConsoleCommandLine@@UAEPAXI@Z
 009ee7b0	?clear_CRetailList_009ee7b0@CRetailList_009ee7b0@@QAEXXZ	RELOCATION_MATCH	clear
 009ee8a0	??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@2@@std@@QAEAAU01@XZ	MATCH	??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@2@@std@@QAEAAU01@XZ
-009eea10	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z	RELOCATION_MATCH	??0CConsoleCommandLine@
+009eea10	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z	RELOCATION_MATCH	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z
 009eea90	??1CBase_0099eae0_Derived_009eea90@@QAE@XZ	RELOCATION_MATCH	??1pair@
 009eeb90	??0list_T_0x10_009eeb90@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_009eeb90@std@@
 009eebb0	??1list_T_009eebb0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009eebb0@std@@
@@ -35965,3 +35965,7 @@ address	symbol	status	leaf_given
 00e97070	?Main@CBS_Teacher@CV_HeroDollsScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBS_Teacher@CV_HeroDollsScript@NScript@@EAEXXZ
 00e9e420	?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
 00ece7f0	?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+009eac80	?ScrollToHistoryBeginning@CConsole@@AAEXXZ	RELOCATION_MATCH	?ScrollToHistoryBeginning@CConsole@@AAEXXZ
+009eaf80	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	RELOCATION_MATCH	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z
+009eb220	?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z
+009eed20	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@1@ABVCCharString@@@Z	RELOCATION_MATCH	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@1@ABVCCharString@@@Z

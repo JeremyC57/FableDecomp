@@ -1,0 +1,5 @@
+# leaf ?Reset@CConsoleCommandLine@@AAEXXZ  source_a=yes  
+EQ	EQ	009ea5a0	b,c	strong	53	53	n	n	?ResetCommandLineBuffers@CConsole@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??4CConsoleCommandLine@@QAEAAV0@ABV0@@Z
+EQ	EQ	009ea660	b,c	strong	94	94	n	n	?RevertToUserEntry@CConsole@@AAEXXZ

@@ -1,0 +1,14 @@
+??$__advance@U?$_List_iterator@VCConsoleCommandLine@@@std@@I@std@@YAXAAU?$_List_iterator@VCConsoleCommandLine@@@0@IABUbidirectional_iterator_tag@0@@Z
+??$__advance@U?$_List_iterator@VCConsoleCommandLine@@@std@@J@std@@YAXAAU?$_List_iterator@VCConsoleCommandLine@@@0@JABUbidirectional_iterator_tag@0@@Z
+??$__distance@U?$_List_iterator@VCConsoleCommandLine@@@std@@I@std@@YAXABU?$_List_iterator@VCConsoleCommandLine@@@0@0AAIABUinput_iterator_tag@0@@Z
+??$advance@U?$_List_iterator@VCConsoleCommandLine@@@std@@I@std@@YAXAAU?$_List_iterator@VCConsoleCommandLine@@@0@I@Z
+??$advance@U?$_List_iterator@VCConsoleCommandLine@@@std@@J@std@@YAXAAU?$_List_iterator@VCConsoleCommandLine@@@0@J@Z
+??0?$_List_iterator@VCConsoleCommandLine@@@std@@QAE@PAU_List_node_base@1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0input_iterator_tag@std@@QAE@XZ
+??9?$_List_iterator@VCConsoleCommandLine@@@std@@QBE_NABU01@@Z
+??E?$_List_iterator@VCConsoleCommandLine@@@std@@QAEAAU01@XZ
+??F?$_List_iterator@VCConsoleCommandLine@@@std@@QAEAAU01@XZ
+?begin@?$list@VCConsoleCommandLine@@@std@@QBE?AU?$_List_iterator@VCConsoleCommandLine@@@2@XZ
+?end@?$list@VCConsoleCommandLine@@@std@@QBE?AU?$_List_iterator@VCConsoleCommandLine@@@2@XZ
+?size@?$list@VCConsoleCommandLine@@@std@@QBEIXZ

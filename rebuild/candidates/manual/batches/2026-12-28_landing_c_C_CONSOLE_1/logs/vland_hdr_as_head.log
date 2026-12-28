@@ -1,0 +1,29 @@
+addr       parity           behav  name
+009ea4f0   RELOCATION_MATCH PASS   Reset
+009ea980   RELOCATION_MATCH PASS   PrevInHistory
+009eac80   MATCH            PASS   ScrollToHistoryBeginning
+009eb430   RELOCATION_MATCH PASS   RunCommandLine
+
+WINS: 4
+  009ea4f0 RELOCATION_MATCH CConsoleCommandLine::?Reset@CConsoleCommandLine@@AAEXXZ
+  009ea980 RELOCATION_MATCH CConsole::?PrevInHistory@CConsole@@AAEXXZ
+  009eac80 MATCH CConsole::?ScrollToHistoryBeginning@CConsole@@AAEXXZ
+  009eb430 RELOCATION_MATCH CConsole::?RunCommandLine@CConsole@@AAEXXZ
+addr       parity           behav  name
+009ea5a0   RELOCATION_MATCH PASS   ResetCommandLineBuffers
+009ea9e0   RELOCATION_MATCH PASS   NextInHistory
+009eaf80   RELOCATION_MATCH PASS   AddCommandLineToHistory
+
+WINS: 3
+  009ea5a0 RELOCATION_MATCH CConsole::?ResetCommandLineBuffers@CConsole@@AAEXXZ
+  009ea9e0 RELOCATION_MATCH CConsole::?NextInHistory@CConsole@@AAEXXZ
+  009eaf80 RELOCATION_MATCH CConsole::?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z
+addr       parity           behav  name
+009ea660   RELOCATION_MATCH PASS   RevertToUserEntry
+009eab80   RELOCATION_MATCH PASS   SetHistoryMode
+009eb260   RELOCATION_MATCH PASS   SendMessageToUser
+
+WINS: 3
+  009ea660 RELOCATION_MATCH CConsole::?RevertToUserEntry@CConsole@@AAEXXZ
+  009eab80 RELOCATION_MATCH CConsole::?SetHistoryMode@CConsole@@AAEXXZ
+  009eb260 RELOCATION_MATCH CConsole::?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z

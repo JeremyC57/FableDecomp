@@ -1,138 +1,69 @@
-#include "fable_compiler.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <new>
-#ifndef _MSC_VER
-#define __cdecl
-#endif
-#define private public
-// 009eaf80 CConsole::AddCommandLineToHistory
-// Flags:
-// Leaf: ?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z
-#include <stddef.h>
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
-extern "C" void __cdecl free(void*);
-class CBaseClass{public:virtual~CBaseClass();};
-class CCharStringData;
-class CCharString{public:CCharStringData*PStringData;};
-// Layout: original base4, CurrentEntry4, UserEntry8, CursorPosition12, size16.
-class CConsoleCommandLine:public CBaseClass{public:CCharString CurrentEntry;bool UserEntry;long CursorPosition;virtual~CConsoleCommandLine();};
-namespace std{
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};
-struct _List_node_base{_List_node_base*_M_next,*_M_prev;};
-template<class T>struct _List_node:public _List_node_base{T _M_data;};
-struct _List_iterator_base{
- _List_node_base*_M_node;
- FABLE_FORCEINLINE _List_iterator_base(_List_node_base*p):_M_node(p){}
- FABLE_FORCEINLINE void _M_incr(){_M_node=_M_node->_M_next;}
- FABLE_FORCEINLINE void _M_decr(){_M_node=_M_node->_M_prev;}
- FABLE_FORCEINLINE bool operator==(const _List_iterator_base&x)const{return _M_node==x._M_node;}
- FABLE_FORCEINLINE bool operator!=(const _List_iterator_base&x)const{return _M_node!=x._M_node;}
+// Behaviour test for 0x009EAF80, CConsole::AddCommandLineToHistory(line). It links the row's object.
+// A copy of the line becomes the newest one of the list. A list that holds 256 lines or more loses its oldest line first: the line's deleting destructor is called
+// with 0 and its node is given back once. Then the window is scrolled to the beginning, once.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@Add@12=?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z")
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseConstructor@4")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
+#pragma comment(linker, "/alternatename:?ScrollToHistoryBeginning@CConsole@@AAEXXZ=@Scroll@4")
+#pragma comment(linker, "/alternatename:??_GCConsoleCommandLine@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+void operator delete(void*) { Unexpected(); }
+struct Data { const char* Chars; long Length; };
+struct Line { void* Table; Data* Text; bool User; long Cursor; };
+struct Node { Node *Next, *Prev; Line Value; };
+struct Console {
+    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
+    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
 };
-template<class T>struct _Nonconst_traits{typedef T*pointer;typedef T&reference;};
-template<class T>struct _Const_traits{typedef const T*pointer;typedef const T&reference;};
-template<class T,class Traits>struct _List_iterator:public _List_iterator_base{
- typedef _List_iterator<T,_Nonconst_traits<T> >iterator;
- FABLE_FORCEINLINE _List_iterator(_List_node<T>*p):_List_iterator_base(p){}
- FABLE_FORCEINLINE _List_iterator(const iterator&x):_List_iterator_base(x._M_node){}
- FABLE_FORCEINLINE _List_iterator&operator++(){this->_M_incr();return *this;}
- FABLE_FORCEINLINE _List_iterator&operator--(){this->_M_decr();return *this;}
-};
-template<class I>FABLE_FORCEINLINE ptrdiff_t __distance(const I&first,const I&last,const input_iterator_tag&){ptrdiff_t n=0;I current(first);while(current!=last){++current;++n;}return n;}
-template<class I>FABLE_FORCEINLINE ptrdiff_t distance(const I&first,const I&last){return __distance(first,last,bidirectional_iterator_tag());}
-template<class T,class A>class _List_base{public:_STLP_alloc_proxy<_List_node<T>*,_List_node<T>,allocator<_List_node<T> > >_M_node;};
-template<class T,class A=allocator<T> >class list:public _List_base<T,A>{public:
- typedef _List_iterator<T,_Nonconst_traits<T> >iterator;
- typedef _List_iterator<T,_Const_traits<T> >const_iterator;
- FABLE_FORCEINLINE iterator begin(){return iterator(static_cast<_List_node<T>*>(this->_M_node._M_data->_M_next));}
- FABLE_FORCEINLINE iterator end(){return iterator(this->_M_node._M_data);}
- FABLE_FORCEINLINE const_iterator begin()const{return const_iterator(static_cast<_List_node<T>*>(this->_M_node._M_data->_M_next));}
- FABLE_FORCEINLINE const_iterator end()const{return const_iterator(this->_M_node._M_data);}
- FABLE_FORCEINLINE unsigned int size()const{unsigned int n=std::distance(begin(),end());return n;}
- FABLE_FORCEINLINE iterator erase(iterator position){
-  _List_node_base*next=position._M_node->_M_next;
-  _List_node_base*prev=position._M_node->_M_prev;
-  _List_node<T>*node=static_cast<_List_node<T>*>(position._M_node);
-  prev->_M_next=next;next->_M_prev=prev;node->_M_data.~T();free(node);
-  return iterator(static_cast<_List_node<T>*>(next));
- }
- FABLE_FORCEINLINE void pop_back(){iterator tmp=end();erase(--tmp);}
- iterator insert(iterator,const T&);
-};
-}
-template<class T>class CTBaseSingleton{public:virtual~CTBaseSingleton();};
-// Layout: RTTI singletonbase4, unread72, history76; donor history88 reflects
-// three16byte donor maps becoming12bytes. Other state is not read here.
-class CConsole:public CTBaseSingleton<CConsole>{unsigned char pass9_unread_prefix[72];public:std::list<CConsoleCommandLine>CommandLineHistory;private:
- void ResetHistory();void AddCommandLineToHistory(const CConsoleCommandLine&);
-};
-void CConsole::AddCommandLineToHistory(const CConsoleCommandLine&line){
- if(CommandLineHistory.size()>=256)CommandLineHistory.pop_back();
- CommandLineHistory.insert(CommandLineHistory.begin(),line);
- ResetHistory();
+extern "C" void __fastcall Add(Console* console, int, const Line* line);
+
+static void* g_freed[4];
+static int g_frees, g_bases, g_copies, g_scrolls, g_deleted, g_bad;
+static bool g_watch;
+static Console g_console;
+static Node* g_oldest; static Node* g_newest;
+extern "C" void __cdecl free(void* p) { if (p && g_watch) { if (g_deleted != 1) g_bad = 1; if (g_frees < 4) g_freed[g_frees] = p; ++g_frees; } }   // notes the block and gives nothing back
+extern "C" void* __fastcall BaseConstructor(void* base) { ++g_bases; return base; }
+extern "C" Data** __fastcall CopyString(Data** to, int, Data** from) { ++g_copies; *to = *from; return to; }
+extern "C" void __fastcall Scroll(Console* console) { if (console != &g_console || g_copies != 1) g_bad = 1; ++g_scrolls; g_newest = console->History->Next; }
+static void* __fastcall DeleteLine(Line* line, int, unsigned flags) { if (line != &g_oldest->Value || flags != 0 || g_frees || g_copies) g_bad = 1; ++g_deleted; return line; }
+static void* g_lineTable[] = { (void*)&DeleteLine };
+
+static bool Run(int n)
+{
+    Node* nodes = new Node[n + 1]; Data text = { "line", 4 };
+    Line line; std::memset(&line, 0xCD, sizeof line); line.Text = &text; line.User = (n & 1) != 0; line.Cursor = 7;
+    for (int i = 0; i <= n; ++i) {
+        nodes[i].Next = &nodes[i == n ? 0 : i + 1]; nodes[i].Prev = &nodes[i ? i - 1 : n];
+        nodes[i].Value.Table = i == n ? 0 : g_lineTable; nodes[i].Value.Text = 0; nodes[i].Value.User = false; nodes[i].Value.Cursor = i;
+    }
+    std::memset(&g_console, 0xCD, sizeof g_console); g_console.History = &nodes[n];
+    Console want = g_console; Line same = line;
+    g_oldest = n ? &nodes[n - 1] : 0; g_newest = 0; g_frees = g_bases = g_copies = g_scrolls = g_deleted = g_bad = 0;
+    g_watch = true; Add(&g_console, 0, &line); g_watch = false;
+    int gone = n >= 256 ? 1 : 0;
+    if (g_bad || g_deleted != gone || g_frees != gone || (gone && g_freed[0] != g_oldest) || g_bases != 1 || g_copies != 1 || g_scrolls != 1) return false;
+    if (std::memcmp(&g_console, &want, sizeof want) || std::memcmp(&line, &same, sizeof line)) return false;
+    Node* end = &nodes[n]; Node* first = end->Next;
+    if (first != g_newest || (first >= nodes && first <= end) || first->Prev != end) return false;
+    if (first->Value.Table == g_lineTable || !first->Value.Table || first->Value.Text != &text || first->Value.User != line.User || first->Value.Cursor != 7) return false;
+    Node* before = first; int count = 0;
+    for (Node* p = first->Next; p != end; before = p, p = p->Next, ++count)
+        if (p != &nodes[count] || p->Prev != before || p->Value.Table != g_lineTable || p->Value.Cursor != count) return false;
+    return end->Prev == before && count == n - gone;
 }
 
-#undef private
-// These tokens are fixture-owned string handles, not a CCharStringData layout.
-struct FixtureToken{unsigned int id;int references;};
-static unsigned int destroyed,inserted,resetCalls;
-static CConsole*expectedConsole;
-static const CConsoleCommandLine*expectedLine;
-CBaseClass::~CBaseClass(){}
-template<class T>CTBaseSingleton<T>::~CTBaseSingleton(){}
-CConsoleCommandLine::~CConsoleCommandLine(){++destroyed;if(CurrentEntry.PStringData)--reinterpret_cast<FixtureToken*>(CurrentEntry.PStringData)->references;}
-void CConsole::ResetHistory(){if(this!=expectedConsole||inserted!=1)abort();++resetCalls;}
-namespace std{
-template<class T,class A>typename list<T,A>::iterator list<T,A>::insert(iterator pos,const T&value){
- if(&value!=expectedLine||pos._M_node!=this->_M_node._M_data->_M_next)abort();++inserted;
- _List_node<T>*node=new(malloc(sizeof(_List_node<T>)))_List_node<T>;
- node->_M_data.CurrentEntry=value.CurrentEntry;node->_M_data.UserEntry=value.UserEntry;node->_M_data.CursorPosition=value.CursorPosition;
- if(value.CurrentEntry.PStringData)++reinterpret_cast<FixtureToken*>(value.CurrentEntry.PStringData)->references;
- node->_M_next=pos._M_node;node->_M_prev=pos._M_node->_M_prev;
- node->_M_prev->_M_next=node;pos._M_node->_M_prev=node;
- return iterator(node);
-}
-}
-int main(){
- typedef std::_List_node<CConsoleCommandLine>Node;
- unsigned int cases=0;
- for(int n=0;n<=271;++n)for(int pattern=0;pattern<3;++pattern){
-  int count=n==271?1000:n;
-  FixtureToken tokens[9];for(int k=0;k<9;++k){tokens[k].id=k;tokens[k].references=0;}
-  CConsole console;expectedConsole=&console;
-  Node*head=new(malloc(sizeof(Node)))Node;head->_M_data.CurrentEntry.PStringData=0;
-  Node**nodes=static_cast<Node**>(malloc(sizeof(Node*)*(count+1)));
-  for(int k=0;k<count;++k){nodes[k]=new(malloc(sizeof(Node)))Node;
-   int id=pattern==0?k%8:pattern==1?0:(k%2?7:3);
-   nodes[k]->_M_data.CurrentEntry.PStringData=reinterpret_cast<CCharStringData*>(&tokens[id]);++tokens[id].references;
-   nodes[k]->_M_data.UserEntry=(k&1)!=0;nodes[k]->_M_data.CursorPosition=k;
-  }
-  head->_M_next=count?nodes[0]:head;head->_M_prev=count?nodes[count-1]:head;
-  for(int k=0;k<count;++k){nodes[k]->_M_prev=k?nodes[k-1]:head;nodes[k]->_M_next=k+1<count?nodes[k+1]:head;}
-  console.CommandLineHistory._M_node._M_data=head;
-  CConsoleCommandLine line;line.CurrentEntry.PStringData=reinterpret_cast<CCharStringData*>(&tokens[pattern==2?0:8]);++reinterpret_cast<FixtureToken*>(line.CurrentEntry.PStringData)->references;
-  line.UserEntry=true;line.CursorPosition=123456;expectedLine=&line;
-  destroyed=inserted=resetCalls=0;
-  console.AddCommandLineToHistory(line);
-  if(destroyed!=(count>=256?1u:0u)||inserted!=1||resetCalls!=1)return 1;
-  Node*added=static_cast<Node*>(head->_M_next);
-  if(added->_M_data.CurrentEntry.PStringData!=line.CurrentEntry.PStringData||!added->_M_data.UserEntry||added->_M_data.CursorPosition!=123456||added->_M_prev!=head)return 2;
-  std::_List_node_base*prev=added;Node*walk=static_cast<Node*>(added->_M_next);
-  const int retained=count-(count>=256?1:0);
-  for(int k=0;k<retained;++k){
-   if(walk!=nodes[k]||walk->_M_prev!=prev||walk->_M_data.CursorPosition!=k||walk->_M_data.UserEntry!=((k&1)!=0))return 3;
-   prev=walk;walk=static_cast<Node*>(walk->_M_next);
-  }
-  if(walk!=head||head->_M_prev!=prev||prev->_M_next!=head)return 4;
-  walk=static_cast<Node*>(head->_M_next);while(walk!=head){Node*next=static_cast<Node*>(walk->_M_next);walk->~Node();free(walk);walk=next;}
-  head->~Node();free(head);free(nodes);
-  for(int k=0;k<9;++k)if(tokens[k].references!=(line.CurrentEntry.PStringData==reinterpret_cast<CCharStringData*>(&tokens[k])?1:0))return 5;
-  ++cases;
- }
- if(cases!=816)return 6;puts("009eaf80_TEST PASS");return 0;
+int main()
+{
+    static const int sizes[] = { 0, 1, 2, 7, 254, 255, 256, 257, 300 };
+    for (int i = 0; i < 9; ++i) if (!Run(sizes[i])) { std::printf("009eaf80_TEST FAIL size %d\n", sizes[i]); return 1; }
+    std::printf("009eaf80_TEST PASS\n");
+    return 0;
 }

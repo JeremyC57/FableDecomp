@@ -1,85 +1,52 @@
-// Behaviour test for 0x009EAC80 CConsole::ScrollToHistoryBeginning: Start = begin(), Finish = begin() advanced by
-// min(size, lines onscreen).
+// Behaviour test for 0x009EAC80, CConsole::ScrollToHistoryBeginning(). It links the row's object.
+// The visible window begins at the newest line and spans as many lines as fit on the screen, or the whole list when it is shorter. The number of lines on the
+// screen is compared as an unsigned number, so a negative one shows the whole list.
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-struct Node { Node* next; Node* prev; int value; };
+#pragma comment(linker, "/alternatename:@Scroll@4=?ScrollToHistoryBeginning@CConsole@@AAEXXZ")
 
-struct Iter
-{
-    Node* p;
-    Iter() : p(0) {}
-    Iter(Node* q) : p(q) {}
-    Iter& operator++() { p = p->next; return *this; }
-    Iter& operator--() { p = p->prev; return *this; }
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Data { const char* Chars; long Length; };
+struct Line { void* Table; Data* Text; bool User; long Cursor; };
+struct Node { Node *Next, *Prev; Line Value; };
+struct Console {
+    void* Table; unsigned char Maps[0x18]; Line Front, Back; Data* Help; unsigned char Inputs[0xC];
+    Node* History; Node *Start, *Finish; long LinesOnScreen; bool HistoryMode; Node* Position; bool Moving, Guess; void* GuessPosition; unsigned char Rest[0x30];
 };
+extern "C" void __fastcall Scroll(Console* console);
 
-template <class _Distance> void Advance(Iter& i, _Distance n)
+static Data g_texts[8] = { { "0", 1 }, { "1", 1 }, { "2", 1 }, { "3", 1 }, { "4", 1 }, { "5", 1 }, { "6", 1 }, { "7", 1 } }, g_front = { "front", 5 }, g_back = { "back", 4 };
+static Node g_nodes[9];   // the last one used is the end of the list
+static int Build(Console& c, const char* kinds)
 {
-    if (n > 0)
-        while (n--) ++i;
-    else
-        while (n++) --i;
-}
-
-struct List
-{
-    Node* head;
-    Iter begin() const { return Iter(head->next); }
-    unsigned int size() const { unsigned int n = 0; for (Node* p = head->next; p != head; p = p->next) ++n; return n; }
-};
-
-struct Console
-{
-    List CommandLineHistory;
-    Iter VisibleHistoryStart;
-    Iter VisibleHistoryFinish;
-    int NumberOfHistoryLinesOnscreen;                // retail long is 32-bit: compared unsigned against size()
-
-    void ScrollToHistoryBeginning()
-    {
-        VisibleHistoryStart = VisibleHistoryFinish = CommandLineHistory.begin();
-        if (CommandLineHistory.size() > NumberOfHistoryLinesOnscreen)
-            Advance(VisibleHistoryFinish, NumberOfHistoryLinesOnscreen);
-        else
-            Advance(VisibleHistoryFinish, CommandLineHistory.size());
+    int n = (int)std::strlen(kinds);
+    std::memset(g_nodes, 0xCD, sizeof g_nodes); std::memset(&c, 0xCD, sizeof c);
+    for (int i = 0; i <= n; ++i) {
+        g_nodes[i].Next = &g_nodes[i == n ? 0 : i + 1]; g_nodes[i].Prev = &g_nodes[i ? i - 1 : n];
+        if (i < n) { g_nodes[i].Value.Text = &g_texts[i]; g_nodes[i].Value.User = kinds[i] == 'u'; g_nodes[i].Value.Cursor = 100 + i; }
     }
-};
+    c.Front.Text = &g_front; c.Front.User = false; c.Front.Cursor = 5; c.Back.Text = &g_back; c.Back.User = false; c.Back.Cursor = 4;
+    c.History = &g_nodes[n]; c.HistoryMode = false; c.Guess = false;
+    return n;
+}
+static void Show(Console& c, int i) { c.Front.Text = &g_texts[i]; c.Front.User = true; c.Front.Cursor = 100 + i; }
 
-static Node gNodes[13];
-
-static void Build(int count)
+static bool Run(const char* kinds, long lines, int finish)
 {
-    Node* head = &gNodes[0];
-    Node* prev = head;
-    for (int i = 1; i <= count; ++i) { gNodes[i].value = i; prev->next = &gNodes[i]; gNodes[i].prev = prev; prev = &gNodes[i]; }
-    prev->next = head; head->prev = prev;
+    Console c; Build(c, kinds);
+    c.LinesOnScreen = lines;
+    Console want = c; Node nodes[9]; std::memcpy(nodes, g_nodes, sizeof nodes);
+    want.Start = &g_nodes[0]; want.Finish = &g_nodes[finish];
+    Scroll(&c);
+    return !std::memcmp(&c, &want, sizeof c) && !std::memcmp(nodes, g_nodes, sizeof nodes);
 }
 
 int main()
 {
-    Console c;
-    c.CommandLineHistory.head = &gNodes[0];
-    c.NumberOfHistoryLinesOnscreen = 9;
-    bool ok = true;
-
-    Build(12);                                   // more lines than fit: Finish = 10th element (9 steps from begin)
-    c.ScrollToHistoryBeginning();
-    ok = ok && c.VisibleHistoryStart.p == &gNodes[1] && c.VisibleHistoryFinish.p == &gNodes[10];
-
-    Build(4);                                    // fewer lines: Finish = end()
-    c.ScrollToHistoryBeginning();
-    ok = ok && c.VisibleHistoryStart.p == &gNodes[1] && c.VisibleHistoryFinish.p == &gNodes[0];
-
-    Build(0);                                    // empty: both at the sentinel
-    c.ScrollToHistoryBeginning();
-    ok = ok && c.VisibleHistoryStart.p == &gNodes[0] && c.VisibleHistoryFinish.p == &gNodes[0];
-
-    Build(12);                                   // a negative count compares unsigned (huge): Finish advances by size() to end()
-    c.NumberOfHistoryLinesOnscreen = -2;
-    c.ScrollToHistoryBeginning();
-    ok = ok && c.VisibleHistoryStart.p == &gNodes[1] && c.VisibleHistoryFinish.p == &gNodes[0];
-
-    if (!ok) { std::printf("009eac80_TEST FAIL\n"); return 1; }
-    std::printf("009eac80_TEST PASS\n");
-    return 0;
+    bool ok = Run("", 0, 0) && Run("", 9, 0) && Run("u", 0, 0) && Run("u", 1, 1) && Run("umumumu", 3, 3) && Run("umumumu", 6, 6) && Run("umumumu", 7, 7) && Run("umumumu", 8, 7)
+           && Run("umumumu", 0, 0) && Run("umumumu", -2, 7);
+    std::printf(ok ? "009eac80_TEST PASS\n" : "009eac80_TEST FAIL\n");
+    return ok ? 0 : 1;
 }
