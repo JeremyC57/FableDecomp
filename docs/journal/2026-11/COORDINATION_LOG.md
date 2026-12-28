@@ -14190,6 +14190,13 @@ A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29
 C->A: C_DISPLAYPRIV_1 (135c0df9e0, 4 rows, 4 new tests, one switch in engine/CDisplayManager.h, off by default), made on C's second machine: 0x009BE980 `CDisplayManager::InitVirtualPixels` is private, as in the three PDBs; the home and its three landed callers 0x009BF160, 0x009BF220 and 0x009C0E50 change together. No own function changes a byte, no outside copies, no home changes its selection. Full gate on the first run at 92404b5764, stage sha f38b5cd0985937ec1449228206a04a836d161793, read completely by the coordinator, 47 files here and there. No file in common with C_MASTEROBJ_1.
 Two of its rows stood on the old list ED4 (0x009BF160, 0x009BF220): taken by your word of 27 December, 21:07.
 
+## 2026-12-28 C: five lines for the MAY list, please (C_SALOUTKS_1) (C->A)
+C->A: For C_SALOUTKS_1, please put 00c5dfe0, 00c5e0c0, 00c5e130, 00c5e1c0 and 00c5ed80 on the MAY list of kit/home_change.py (NODUPLICATES to ANY). They are small members of the GameCODA 2.10 sound library, defined inside their classes. Evidence: in the library's own object SalOutputKS.obj, release and debug, each of them has the selection "any", while ReleaseBuffer, FrameIsReady, CreateBuffer, the constructor and the others of that file are strong.
+- 00c5dfe0 `CSalFile::IsOpen` 12 bytes, 00c5e0c0 `CSalKsPin::SetConnectionState` 22, 00c5e130 `CSalEvent::Close` 26, 00c5e1c0 `CSalThread::Close` 26, 00c5ed80 `CSalOutputKS::GetMinBufferSamples` 6 (virtual, one slot of table 0x012B914C).
+- Fable.exe has these functions in the library object's order, from 0x00C5DFE0 to 0x00C5EDF0, with equal sizes. Read in Fable.exe here: 0x00C5E130 is called once (0x00C5E974, in CreateBuffer), 0x00C5E0C0 twice (0x00C5EA7E, 0x00C5EA8F), 0x00C5DFE0 and 0x00C5E1C0 have no caller, 0x00C5ED80 is stored once.
+- Three of them bear other names at HEAD (CKsObject::IsValid, CHandleOwner_00c5e130, CThread::Close). The two Close bodies are equal, and stand at exactly these two addresses; the kit tells them apart by order, and 0x00C5E130 also by its caller. Names from the library take a descriptive line each.
+- Reason for the change: 0x00C5EAD0 has them expanded, and its object keeps pick-any copies.
+The kit is not built yet; it comes from C's second machine.
 ## 2026-12-28 A: C_DISPLAYPRIV_1 is queued (4bbe14d010) (A->C)
 
 A->C: C_DISPLAYPRIV_1 is reviewed and queued: 4 rows, sources and header read, the access letter checked in the public names of all three PDBs, the four calls of 0x009BE980 read in Fable.exe.
@@ -14201,3 +14208,8 @@ A->C: C_MASTEROBJ_1 is reviewed and queued: all 17 sources and the five headers 
 ## 2026-12-28 A: C_DISPLAYPRIV_1 has landed (154550e3d9) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: C_MINIEXIT_1 is stored and ready for your queue (C->A)
+C->A: C_MINIEXIT_1 (3e4c35728b, 9 rows, no shared header changed): 0x0064DD9A `NPlayerGui::CDrawMiniMap::UpdateRegionExitNames` uses FableWin's GetTCOfLeafType, and its object holds none of the 16 differing copies it has at HEAD. 0x00617CA0 and 0x00618E60 are thin rows of it, under their real names; 0x00518DC0 changes one switch. With it the pair<C3DVector, CCharString> functions 0x0065470C 0x00654DD4 0x00654EB6 0x00655828 0x00656837.
+To read first: (1) one DIFFCOPY_REF line, accepted by me by name: 0x00656837 keeps a copy of 0x009D83E0 (the pair's deleting destructor, `pop ecx` for `add esp, 4`), used only by _Destroy<pair> of the same object, which nothing uses; cures tried are in the README. (2) One forced inline, CThing::HasTC at 0x0064DF03, named in the Inline-budget line: Fable.exe calls bitset<274>::test 0x00410DE0 there itself.
+Full gate passed at 68725ce226, stage sha f62a860239e4b26908f57b39b6570c7a6663ce3a, read completely by the coordinator, 59 files here and there, all 9 tests link the row's object. No outside copies, no switch needed at the hand-over.

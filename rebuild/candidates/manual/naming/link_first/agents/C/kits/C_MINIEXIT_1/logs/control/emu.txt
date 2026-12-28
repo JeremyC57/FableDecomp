@@ -1,0 +1,3 @@
+== 00656837.obj
+009d83e0  31/33  same  89 runs  blocks home 3/3 copy 3/3    ??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z
+   mistakes found 4 of 4
