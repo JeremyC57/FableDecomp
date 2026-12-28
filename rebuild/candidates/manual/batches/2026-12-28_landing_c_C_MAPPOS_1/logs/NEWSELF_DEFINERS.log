@@ -1,0 +1,8 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: operator ??8CDefString@@QBE_NPBD@Z: 13332 class-token rows, 1410 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 27172 landed candidate objects
+orphan check: preprocessor cache 40561 hits, 2546 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27161 hits (2768 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ??8CDefString@@QBE_NPBD@Z: 35 landed objects define or reference it, 35 not cleared
+  ?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp: new local class SCase (no shared header)

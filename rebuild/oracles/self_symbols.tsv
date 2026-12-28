@@ -5573,7 +5573,7 @@ address	symbol	status	leaf_given
 005b320f	??_GCTCInventoryTrade@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCInventoryTrade@@UAEPAXI@Z
 005b3275	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z
 005b3325	?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	RELOCATION_MATCH	?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@
-005b3440	??8CDefString@@QBE_NPBD@Z	RELOCATION_MATCH	??8CDefString@
+005b3440	??8CDefString@@QBE_NPBD@Z	RELOCATION_MATCH	??8CDefString@@QBE_NPBD@Z
 005b34bb	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ	MATCH	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
 005b34c1	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ	MATCH	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
 005b34c7	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ	MATCH	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
@@ -36030,3 +36030,5 @@ address	symbol	status	leaf_given
 0054c1b0	??_GCSlider@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSlider@NUISystem@@UAEPAXI@Z
 0081e9c0	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z	RELOCATION_MATCH	?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
 0081ef30	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z	RELOCATION_MATCH	?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z
+005faba0	?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z	RELOCATION_MATCH	?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z
+005fbaa0	?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z	RELOCATION_MATCH	?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z

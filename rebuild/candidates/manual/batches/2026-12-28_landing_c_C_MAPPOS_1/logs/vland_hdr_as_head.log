@@ -1,0 +1,22 @@
+addr       parity           behav  name
+005b3440   RELOCATION_MATCH PASS   operator==
+005fe840   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z -> 00617ca0 labelled 'CThingSearchTools::GetAllThings<CThing, std::list<const CThing*>, CThingFilter_HasTC>'
+005fe840   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z -> 00618e60 labelled 'CThingSearchTools::GetAllThings<CThing, std::list<const CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>>'
+005fe840   RELOCATION_MATCH PASS   ConstructRegionExitMarkers
+
+WINS: 2
+  005b3440 RELOCATION_MATCH CDefString::??8CDefString@@QBE_NPBD@Z
+  005fe840 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+addr       parity           behav  name
+005faba0   RELOCATION_MATCH PASS   IsThingAsPosBeingDrawn
+00603000   WARN RELOC_NAME: ??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$const_mem_fun_ref_t@_NVCThingCreatureBase@@@3@@CThingSearchTools@@QBEXABV?$const_mem_fun_ref_t@_NVCThingCreatureBase@@@std@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@2@@Z -> 00617b20 labelled 'CThingSearchTools::GetAllThings<CThingCreatureBase, std::list<CThingCreatureBase const*>, std::const_mem_fun_ref_t<bool, CThingCreatureBase>>'
+00603000   RELOCATION_MATCH PASS   CreateMiniMapMarkers
+
+WINS: 2
+  005faba0 RELOCATION_MATCH CTCInventoryMap::?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z
+  00603000 RELOCATION_MATCH CTCInventoryMap::?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+addr       parity           behav  name
+005fbaa0   RELOCATION_MATCH PASS   GetRelativePosOnMiniMap
+
+WINS: 1
+  005fbaa0 RELOCATION_MATCH CTCInventoryMap::?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z

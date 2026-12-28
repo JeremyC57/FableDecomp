@@ -23215,8 +23215,7 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ	005ac10e	005ae972
 ?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ	005a8c66	005ae972
 ?DeleteComponents@CTCInventoryTrade@@QAEXXZ	0059c8ae	005ae972
-?g_mapEdgeY@@3MB	01257088	005faba0
-?g_mapEdgeZ@@3MB	01253d40	005faba0
+?g_mapEdgeZ@@3MB	01253d40	005beb57
 ??RCThingFilter_HasInformation@@QBE_NABVCThingAICreature@@@Z	006a7140	00617a00
 ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	00686d20	006aebf0
 ??_7?$CIntelligentPointer@VCThingMarker@@@@6B@	0125a860	006b1960
@@ -48742,3 +48741,5 @@ __ehhandler$?Finalise@PKRACMasterObject@@QAE_NXZ	0121604a	00c4cd80
 ?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z	008203a0	008203a0
 ?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ	00820c90	00820c90
 ?ApplyScriptBrush@CGameScriptInterface@@UBEXABVCCharString@@@Z	0088f480	0088f480
+__real@424c0000	01253d40	005faba0
+__real@45942000	01257088	005faba0

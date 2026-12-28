@@ -1,22 +1,15 @@
-// CDefString::operator==(const char*) const -- compare the table string with a C string (the strcmp intrinsic)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B3440, length 90 bytes.
-// Callees: CDefStringTable::GetStringAsCharArray(long) @ 0x009D49F0 on the global table @ 0x013CA828.
-// Shape: the two-bytes-per-iteration inline `strcmp` expansion (dl/bl, `sbb eax,eax ; sbb eax,-1` for the sign),
-// then `== 0` as a bool through a full register (`xor ecx,ecx ; sete cl ; mov al,cl`). PDB CDefString: long TablePos at +0.
+// CDefString::operator==(const char* text) const -- compares the string that TablePos names in the global table with a C string
+// Leaf: ??8CDefString@@QBE_NPBD@Z
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005B3440, 90 bytes, thiscall, `ret 4`.
+// Callee: CDefStringTable::GetStringAsCharArray(long) const 0x009D49F0 on GDefStringTable 0x013CA828.
+// Shape: the inline member of engine/CDefString.h; the line in FableWin.pdb is in lib_definition_string.hpp, so it is pick-any. VC7.1 expands strcmp as a loop over two bytes.
+// Fidelity: g_keepCDefStringEqual is scaffolding: it takes the member's address, so that VC7.1 emits the inline copy. It is no part of Fable.exe.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
+#define FABLE_RETAIL_CDEFSTRING_INLINE_EQ
 #include <string.h>
+#include "engine/CDefString.h"
 
-class CDefStringTable { public:
-    const char* GetStringAsCharArray(long id) const;     // 0x009D49F0
-};
-
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)           // 0x013CA828
-
-class CDefString { public:
-    long TablePos;                                 // +0
-    bool operator==(const char* text) const;
-};
-
-bool CDefString::operator==(const char* text) const
-{
-    return strcmp(GDefStringTable.GetStringAsCharArray(TablePos), text) == 0;
-}
+bool (CDefString::*g_keepCDefStringEqual)(const char*) const = &CDefString::operator==;

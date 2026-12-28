@@ -1,0 +1,1 @@
+$S/land_c_C_MAPPOS_1/own_head/005b3440.obj $S/land_c_C_MAPPOS_1/own_head/005faba0.obj $S/land_c_C_MAPPOS_1/own_head/005fbaa0.obj $S/land_c_C_MAPPOS_1/own_head/005fe840.obj $S/land_c_C_MAPPOS_1/own_head/00603000.obj

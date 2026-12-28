@@ -1,0 +1,8 @@
+selection	2	2	same
+size	90	90	same
+value	0	0	same
+bytes	631916f606c1678aef957798d69df25792ac8c5a	631916f606c1678aef957798d69df25792ac8c5a	same
+relocs	2	2	same
+  reloc	+a	type 6	?GDefStringTable@@3VCDefStringTable@@A
+  reloc	+f	type 20	?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z
+IDENTICAL
