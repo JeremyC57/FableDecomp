@@ -1,492 +1,279 @@
-// Behaviour test for 0x00EDF3A0 NScript::CV_TravellingHeroesScript::CTH_ThunderBoy::Main: the source model is copied
-// verbatim (filler virtual slots given empty bodies) and every callee is a recording stub driven by a frame counter.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <new>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __cdecl
-#endif
-// NScript::CV_TravellingHeroesScript::CTH_ThunderBoy::Main() -- Thunder's boy in the travelling-heroes village visit: alive filter on Me, keep Me persistent (removed once the gameflow is past 900), take scripted control through the quest's boy handle, stand at TH_ThunderBoyMarker2 looking at Thunder; until Thunder's scene starts, chat to the hero inside a paused movie sequence whenever he talks to Me; after the scene walk to MK_TH_EXIT and vanish once the hero is 10 units away and Me is off screen
-// Leaf: Main
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00EDF3A0, 1387 bytes (+ int3 padding); entity-script vtable 0x012F41A8 slot 1 (Main);
-//   PDB ?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ (factory 0x00EDF2B0, 0x1c bytes).
-// Callees: CScriptThing copy 0x004ABE90 / dtor 0x004AA840, ~CBaseClass 0x0099A2E0, ~CIsThingAlive 0x00E241B0 (predicate
-//   vtable 0x012C32F0), SetPredicate 0x00F35B10, IsActiveThreadTerminating 0x00F35B30, CBaseIntelligentPointer 0x0099A380 /
-//   0x0099A430, handle IsScripting 0x00CD23B9 / Release 0x00CD2770, movie handle dtor 0x006E7B80 (its counted-pointer member
-//   dtor 0x006E7AB0), CCharString 0x0099EBF0 / 0x0099EAE0, operator delete 0x00BFE9BC, IsDistanceBetweenThingsOver 0x00CBE3EA
-//   (__fastcall), the inline GetMasterData accessor; CScriptThing slots 6 GetPos, 27 MsgIsTalkedToBy; scripted-thing handle slots 5 MoveToThing, 12 GetScriptThing,
-//   13 Speak, 26 IsPerformingScriptTask; GameCalls slots 7, 8, 70, 72, 108, 264, 370, 379, 421, 472, 475, 477, 498, 529, 844, 847.
-// Strings: "TH_Thunder" 0x012F416C, "TH_ThunderBoyMarker2" 0x012F41F0, "SCRIPT_NAME_HERO" 0x0125D1C8, "" 0x0122D70E,
-//   "TEXT_QST_B14_THUNDER_BOYCHAT" 0x012F41D0, "MK_TH_EXIT" 0x012F41C4.
-// Layout: Ego_r.pdb CTH_ThunderBoy (0x1c): CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14, PMasterData +0x18
-//   (CQ_SunnyvaleMasterData: PostSavePosition +4). CV_TravellingHeroesScript sits 0x14 below the Ego_r.pdb offsets: seh_Boy
-//   +0x68, ThunderKidsTalking +0x78, ThunderSceneStarted +0x79, ThunderSceneDone +0x7a.
-// Shape: the landed CScytheNearOracle::Main 0x00E2A320 / CDF_ThunderHelmet::Main 0x00E6F1C0 handle and movie models; the
-//   boy handle is reached through ParentClass (virtual calls), its scripted-control reset is an inline helper taking it by
-//   reference. Twin: CTH_ThunderGirl::Main 0x00EDFA00 (seh_Girl +0x58).
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
-class C3DVector;
-class CCPPointerInfo { public:
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-struct CScriptThingImpl;
-class CBaseClass { public:                                    // vtable 0x01231710
-    CBaseClass() { }
-    virtual ~CBaseClass();                             // 0x0099A2E0
-};
-template <class T> class CCountedPointer { public:             // {Data, Info}
-    T*              Data;
-    CCPPointerInfo* Info;
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info)
-            ++Info->RefCount;
-    }
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
-    virtual void s001() {} virtual void s002() {} virtual void s003() {} virtual void s004() {} virtual void s005() {}
-    virtual const C3DVector& GetPos() const;   // slot 6 (+0x18)
-    virtual void s007() {} virtual void s008() {} virtual void s009() {} virtual void s010() {} virtual void s011() {} virtual void s012() {} virtual void s013() {} virtual void s014() {}
-    virtual void s015() {} virtual void s016() {} virtual void s017() {} virtual void s018() {} virtual void s019() {} virtual void s020() {} virtual void s021() {} virtual void s022() {}
-    virtual void s023() {} virtual void s024() {} virtual void s025() {} virtual void s026() {}
-    virtual bool MsgIsTalkedToBy(const CCharString& name) const;   // slot 27 (+0x6c)
-    CCountedPointer<CScriptThingImpl> PImp;            // +0x04 Data, +0x08 Info
-    struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
-    CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
-    CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
-    ~CScriptThing() { }                                // out-of-line copy 0x004AA840
-};
-struct CIsThingAlive {                                 // vtable 0x012C32F0
-    virtual void v00();
-    CScriptThing m_thing;                              // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    ~CIsThingAlive();                                  // 0x00E241B0
-};
-typedef long EScriptAIPriority;
-typedef long EScriptEntityMoveType;
-typedef long ETextGroupSelectionMethod;
-typedef long EGameflowPosition;
-struct CBaseIntelligentPointer {                       // vtable 0x0129A7D8
-    void* m_pIntelligentPointer;                       // +0x04
-    CBaseIntelligentPointer();                         // 0x0099A380
-    virtual ~CBaseIntelligentPointer();                // 0x0099A430
-};
-class CScriptGameResourceObjectBase : public CBaseIntelligentPointer { public:   // vtable 0x0126008C
-    CScriptGameResourceObjectBase() { }
-    FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
-};
-struct CResourcePImp {                                 // the handles' counted implementation pointer
-    void* Data;
-    void* Info;
-    CResourcePImp() : Data(0), Info(0) { }
-    ~CResourcePImp();                                  // 0x006E7AB0
-};
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
-    virtual void h001() {} virtual void h002() {} virtual void h003() {} virtual void h004() {}
-    virtual void MoveToThing(const CScriptThing& thing, float speed, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d);   // slot 5 (+0x14)
-    virtual void h006() {} virtual void h007() {} virtual void h008() {} virtual void h009() {} virtual void h010() {} virtual void h011() {}
-    virtual CScriptThing GetScriptThing() const;   // slot 12 (+0x30)
-    virtual void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c);   // slot 13 (+0x34)
-    virtual void h014() {} virtual void h015() {} virtual void h016() {} virtual void h017() {} virtual void h018() {} virtual void h019() {} virtual void h020() {} virtual void h021() {}
-    virtual void h022() {} virtual void h023() {} virtual void h024() {} virtual void h025() {}
-    virtual bool IsPerformingScriptTask() const;   // slot 26 (+0x68)
-    CResourcePImp PImp;                                // +0x08
-    bool IsScripting();                                // 0x00CD23B9
-    void Release();                                    // 0x00CD2770
-};
-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
-    CResourcePImp PImp;                                // +0x08
-    CScriptGameResourceObjectMovieBase() { }
-    // implicit destructor; out-of-line copy 0x006E7B80
-};
-struct GameCalls {                                     // CGameScriptInterface vtable 0x01260F0C (ghidra_out/fable_cgsi_slots.h)
-    virtual void g000() {} virtual void g001() {} virtual void g002() {} virtual void g003() {} virtual void g004() {} virtual void g005() {} virtual void g006() {}
-    virtual void NewScriptFrame() const;   // slot 7 (+0x1c)
-    virtual bool StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& handle, EScriptAIPriority priority);   // slot 8 (+0x20)
-    virtual void g009() {} virtual void g010() {} virtual void g011() {} virtual void g012() {} virtual void g013() {} virtual void g014() {} virtual void g015() {} virtual void g016() {}
-    virtual void g017() {} virtual void g018() {} virtual void g019() {} virtual void g020() {} virtual void g021() {} virtual void g022() {} virtual void g023() {} virtual void g024() {}
-    virtual void g025() {} virtual void g026() {} virtual void g027() {} virtual void g028() {} virtual void g029() {} virtual void g030() {} virtual void g031() {} virtual void g032() {}
-    virtual void g033() {} virtual void g034() {} virtual void g035() {} virtual void g036() {} virtual void g037() {} virtual void g038() {} virtual void g039() {} virtual void g040() {}
-    virtual void g041() {} virtual void g042() {} virtual void g043() {} virtual void g044() {} virtual void g045() {} virtual void g046() {} virtual void g047() {} virtual void g048() {}
-    virtual void g049() {} virtual void g050() {} virtual void g051() {} virtual void g052() {} virtual void g053() {} virtual void g054() {} virtual void g055() {} virtual void g056() {}
-    virtual void g057() {} virtual void g058() {} virtual void g059() {} virtual void g060() {} virtual void g061() {} virtual void g062() {} virtual void g063() {} virtual void g064() {}
-    virtual void g065() {} virtual void g066() {} virtual void g067() {} virtual void g068() {} virtual void g069() {}
-    virtual CScriptThing& GetHero();   // slot 70 (+0x118)
-    virtual void g071() {}
-    virtual CScriptThing GetThingWithScriptName(const CCharString& name) const;   // slot 72 (+0x120)
-    virtual void g073() {} virtual void g074() {} virtual void g075() {} virtual void g076() {} virtual void g077() {} virtual void g078() {} virtual void g079() {} virtual void g080() {}
-    virtual void g081() {} virtual void g082() {} virtual void g083() {} virtual void g084() {} virtual void g085() {} virtual void g086() {} virtual void g087() {} virtual void g088() {}
-    virtual void g089() {} virtual void g090() {} virtual void g091() {} virtual void g092() {} virtual void g093() {} virtual void g094() {} virtual void g095() {} virtual void g096() {}
-    virtual void g097() {} virtual void g098() {} virtual void g099() {} virtual void g100() {} virtual void g101() {} virtual void g102() {} virtual void g103() {} virtual void g104() {}
-    virtual void g105() {} virtual void g106() {} virtual void g107() {}
-    virtual void RemoveThing(const CScriptThing& thing, bool a, bool b) const;   // slot 108 (+0x1b0)
-    virtual void g109() {} virtual void g110() {} virtual void g111() {} virtual void g112() {} virtual void g113() {} virtual void g114() {} virtual void g115() {} virtual void g116() {}
-    virtual void g117() {} virtual void g118() {} virtual void g119() {} virtual void g120() {} virtual void g121() {} virtual void g122() {} virtual void g123() {} virtual void g124() {}
-    virtual void g125() {} virtual void g126() {} virtual void g127() {} virtual void g128() {} virtual void g129() {} virtual void g130() {} virtual void g131() {} virtual void g132() {}
-    virtual void g133() {} virtual void g134() {} virtual void g135() {} virtual void g136() {} virtual void g137() {} virtual void g138() {} virtual void g139() {} virtual void g140() {}
-    virtual void g141() {} virtual void g142() {} virtual void g143() {} virtual void g144() {} virtual void g145() {} virtual void g146() {} virtual void g147() {} virtual void g148() {}
-    virtual void g149() {} virtual void g150() {} virtual void g151() {} virtual void g152() {} virtual void g153() {} virtual void g154() {} virtual void g155() {} virtual void g156() {}
-    virtual void g157() {} virtual void g158() {} virtual void g159() {} virtual void g160() {} virtual void g161() {} virtual void g162() {} virtual void g163() {} virtual void g164() {}
-    virtual void g165() {} virtual void g166() {} virtual void g167() {} virtual void g168() {} virtual void g169() {} virtual void g170() {} virtual void g171() {} virtual void g172() {}
-    virtual void g173() {} virtual void g174() {} virtual void g175() {} virtual void g176() {} virtual void g177() {} virtual void g178() {} virtual void g179() {} virtual void g180() {}
-    virtual void g181() {} virtual void g182() {} virtual void g183() {} virtual void g184() {} virtual void g185() {} virtual void g186() {} virtual void g187() {} virtual void g188() {}
-    virtual void g189() {} virtual void g190() {} virtual void g191() {} virtual void g192() {} virtual void g193() {} virtual void g194() {} virtual void g195() {} virtual void g196() {}
-    virtual void g197() {} virtual void g198() {} virtual void g199() {} virtual void g200() {} virtual void g201() {} virtual void g202() {} virtual void g203() {} virtual void g204() {}
-    virtual void g205() {} virtual void g206() {} virtual void g207() {} virtual void g208() {} virtual void g209() {} virtual void g210() {} virtual void g211() {} virtual void g212() {}
-    virtual void g213() {} virtual void g214() {} virtual void g215() {} virtual void g216() {} virtual void g217() {} virtual void g218() {} virtual void g219() {} virtual void g220() {}
-    virtual void g221() {} virtual void g222() {} virtual void g223() {} virtual void g224() {} virtual void g225() {} virtual void g226() {} virtual void g227() {} virtual void g228() {}
-    virtual void g229() {} virtual void g230() {} virtual void g231() {} virtual void g232() {} virtual void g233() {} virtual void g234() {} virtual void g235() {} virtual void g236() {}
-    virtual void g237() {} virtual void g238() {} virtual void g239() {} virtual void g240() {} virtual void g241() {} virtual void g242() {} virtual void g243() {} virtual void g244() {}
-    virtual void g245() {} virtual void g246() {} virtual void g247() {} virtual void g248() {} virtual void g249() {} virtual void g250() {} virtual void g251() {} virtual void g252() {}
-    virtual void g253() {} virtual void g254() {} virtual void g255() {} virtual void g256() {} virtual void g257() {} virtual void g258() {} virtual void g259() {} virtual void g260() {}
-    virtual void g261() {} virtual void g262() {} virtual void g263() {}
-    virtual float GetHealth(const CScriptThing& thing) const;   // slot 264 (+0x420)
-    virtual void g265() {} virtual void g266() {} virtual void g267() {} virtual void g268() {} virtual void g269() {} virtual void g270() {} virtual void g271() {} virtual void g272() {}
-    virtual void g273() {} virtual void g274() {} virtual void g275() {} virtual void g276() {} virtual void g277() {} virtual void g278() {} virtual void g279() {} virtual void g280() {}
-    virtual void g281() {} virtual void g282() {} virtual void g283() {} virtual void g284() {} virtual void g285() {} virtual void g286() {} virtual void g287() {} virtual void g288() {}
-    virtual void g289() {} virtual void g290() {} virtual void g291() {} virtual void g292() {} virtual void g293() {} virtual void g294() {} virtual void g295() {} virtual void g296() {}
-    virtual void g297() {} virtual void g298() {} virtual void g299() {} virtual void g300() {} virtual void g301() {} virtual void g302() {} virtual void g303() {} virtual void g304() {}
-    virtual void g305() {} virtual void g306() {} virtual void g307() {} virtual void g308() {} virtual void g309() {} virtual void g310() {} virtual void g311() {} virtual void g312() {}
-    virtual void g313() {} virtual void g314() {} virtual void g315() {} virtual void g316() {} virtual void g317() {} virtual void g318() {} virtual void g319() {} virtual void g320() {}
-    virtual void g321() {} virtual void g322() {} virtual void g323() {} virtual void g324() {} virtual void g325() {} virtual void g326() {} virtual void g327() {} virtual void g328() {}
-    virtual void g329() {} virtual void g330() {} virtual void g331() {} virtual void g332() {} virtual void g333() {} virtual void g334() {} virtual void g335() {} virtual void g336() {}
-    virtual void g337() {} virtual void g338() {} virtual void g339() {} virtual void g340() {} virtual void g341() {} virtual void g342() {} virtual void g343() {} virtual void g344() {}
-    virtual void g345() {} virtual void g346() {} virtual void g347() {} virtual void g348() {} virtual void g349() {} virtual void g350() {} virtual void g351() {} virtual void g352() {}
-    virtual void g353() {} virtual void g354() {} virtual void g355() {} virtual void g356() {} virtual void g357() {} virtual void g358() {} virtual void g359() {} virtual void g360() {}
-    virtual void g361() {} virtual void g362() {} virtual void g363() {} virtual void g364() {} virtual void g365() {} virtual void g366() {} virtual void g367() {} virtual void g368() {}
-    virtual void g369() {}
-    virtual void StartMovieSequence(const CCharString& name, CScriptGameResourceObjectMovieBase& movie);   // slot 370 (+0x5c8)
-    virtual void g371() {} virtual void g372() {} virtual void g373() {} virtual void g374() {} virtual void g375() {} virtual void g376() {} virtual void g377() {} virtual void g378() {}
-    virtual void PauseAllNonScriptedEntities(bool pause);   // slot 379 (+0x5ec)
-    virtual void g380() {} virtual void g381() {} virtual void g382() {} virtual void g383() {} virtual void g384() {} virtual void g385() {} virtual void g386() {} virtual void g387() {}
-    virtual void g388() {} virtual void g389() {} virtual void g390() {} virtual void g391() {} virtual void g392() {} virtual void g393() {} virtual void g394() {} virtual void g395() {}
-    virtual void g396() {} virtual void g397() {} virtual void g398() {} virtual void g399() {} virtual void g400() {} virtual void g401() {} virtual void g402() {} virtual void g403() {}
-    virtual void g404() {} virtual void g405() {} virtual void g406() {} virtual void g407() {} virtual void g408() {} virtual void g409() {} virtual void g410() {} virtual void g411() {}
-    virtual void g412() {} virtual void g413() {} virtual void g414() {} virtual void g415() {} virtual void g416() {} virtual void g417() {} virtual void g418() {} virtual void g419() {}
-    virtual void g420() {}
-    virtual bool IsCameraPosOnScreen(const C3DVector& position) const;   // slot 421 (+0x694)
-    virtual void g422() {} virtual void g423() {} virtual void g424() {} virtual void g425() {} virtual void g426() {} virtual void g427() {} virtual void g428() {} virtual void g429() {}
-    virtual void g430() {} virtual void g431() {} virtual void g432() {} virtual void g433() {} virtual void g434() {} virtual void g435() {} virtual void g436() {} virtual void g437() {}
-    virtual void g438() {} virtual void g439() {} virtual void g440() {} virtual void g441() {} virtual void g442() {} virtual void g443() {} virtual void g444() {} virtual void g445() {}
-    virtual void g446() {} virtual void g447() {} virtual void g448() {} virtual void g449() {} virtual void g450() {} virtual void g451() {} virtual void g452() {} virtual void g453() {}
-    virtual void g454() {} virtual void g455() {} virtual void g456() {} virtual void g457() {} virtual void g458() {} virtual void g459() {} virtual void g460() {} virtual void g461() {}
-    virtual void g462() {} virtual void g463() {} virtual void g464() {} virtual void g465() {} virtual void g466() {} virtual void g467() {} virtual void g468() {} virtual void g469() {}
-    virtual void g470() {} virtual void g471() {}
-    virtual void EntityTeleportToThing(const CScriptThing& thing, const CScriptThing& target, bool a) const;   // slot 472 (+0x760)
-    virtual void g473() {} virtual void g474() {}
-    virtual void EntitySetFacingAngleTowardsThing(const CScriptThing& thing, const CScriptThing& target, bool a) const;   // slot 475 (+0x76c)
-    virtual void g476() {}
-    virtual void SetThingPersistent(const CScriptThing& thing, bool persistent) const;   // slot 477 (+0x774)
-    virtual void g478() {} virtual void g479() {} virtual void g480() {} virtual void g481() {} virtual void g482() {} virtual void g483() {} virtual void g484() {} virtual void g485() {}
-    virtual void g486() {} virtual void g487() {} virtual void g488() {} virtual void g489() {} virtual void g490() {} virtual void g491() {} virtual void g492() {} virtual void g493() {}
-    virtual void g494() {} virtual void g495() {} virtual void g496() {} virtual void g497() {}
-    virtual void EntityForceToLookAtThing(const CScriptThing& thing, const CScriptThing& target) const;   // slot 498 (+0x7c8)
-    virtual void g499() {} virtual void g500() {} virtual void g501() {} virtual void g502() {} virtual void g503() {} virtual void g504() {} virtual void g505() {} virtual void g506() {}
-    virtual void g507() {} virtual void g508() {} virtual void g509() {} virtual void g510() {} virtual void g511() {} virtual void g512() {} virtual void g513() {} virtual void g514() {}
-    virtual void g515() {} virtual void g516() {} virtual void g517() {} virtual void g518() {} virtual void g519() {} virtual void g520() {} virtual void g521() {} virtual void g522() {}
-    virtual void g523() {} virtual void g524() {} virtual void g525() {} virtual void g526() {} virtual void g527() {} virtual void g528() {}
-    virtual void EntitySetAsUseMovementInActions(const CScriptThing& thing, bool use) const;   // slot 529 (+0x844)
-    virtual void g530() {} virtual void g531() {} virtual void g532() {} virtual void g533() {} virtual void g534() {} virtual void g535() {} virtual void g536() {} virtual void g537() {}
-    virtual void g538() {} virtual void g539() {} virtual void g540() {} virtual void g541() {} virtual void g542() {} virtual void g543() {} virtual void g544() {} virtual void g545() {}
-    virtual void g546() {} virtual void g547() {} virtual void g548() {} virtual void g549() {} virtual void g550() {} virtual void g551() {} virtual void g552() {} virtual void g553() {}
-    virtual void g554() {} virtual void g555() {} virtual void g556() {} virtual void g557() {} virtual void g558() {} virtual void g559() {} virtual void g560() {} virtual void g561() {}
-    virtual void g562() {} virtual void g563() {} virtual void g564() {} virtual void g565() {} virtual void g566() {} virtual void g567() {} virtual void g568() {} virtual void g569() {}
-    virtual void g570() {} virtual void g571() {} virtual void g572() {} virtual void g573() {} virtual void g574() {} virtual void g575() {} virtual void g576() {} virtual void g577() {}
-    virtual void g578() {} virtual void g579() {} virtual void g580() {} virtual void g581() {} virtual void g582() {} virtual void g583() {} virtual void g584() {} virtual void g585() {}
-    virtual void g586() {} virtual void g587() {} virtual void g588() {} virtual void g589() {} virtual void g590() {} virtual void g591() {} virtual void g592() {} virtual void g593() {}
-    virtual void g594() {} virtual void g595() {} virtual void g596() {} virtual void g597() {} virtual void g598() {} virtual void g599() {} virtual void g600() {} virtual void g601() {}
-    virtual void g602() {} virtual void g603() {} virtual void g604() {} virtual void g605() {} virtual void g606() {} virtual void g607() {} virtual void g608() {} virtual void g609() {}
-    virtual void g610() {} virtual void g611() {} virtual void g612() {} virtual void g613() {} virtual void g614() {} virtual void g615() {} virtual void g616() {} virtual void g617() {}
-    virtual void g618() {} virtual void g619() {} virtual void g620() {} virtual void g621() {} virtual void g622() {} virtual void g623() {} virtual void g624() {} virtual void g625() {}
-    virtual void g626() {} virtual void g627() {} virtual void g628() {} virtual void g629() {} virtual void g630() {} virtual void g631() {} virtual void g632() {} virtual void g633() {}
-    virtual void g634() {} virtual void g635() {} virtual void g636() {} virtual void g637() {} virtual void g638() {} virtual void g639() {} virtual void g640() {} virtual void g641() {}
-    virtual void g642() {} virtual void g643() {} virtual void g644() {} virtual void g645() {} virtual void g646() {} virtual void g647() {} virtual void g648() {} virtual void g649() {}
-    virtual void g650() {} virtual void g651() {} virtual void g652() {} virtual void g653() {} virtual void g654() {} virtual void g655() {} virtual void g656() {} virtual void g657() {}
-    virtual void g658() {} virtual void g659() {} virtual void g660() {} virtual void g661() {} virtual void g662() {} virtual void g663() {} virtual void g664() {} virtual void g665() {}
-    virtual void g666() {} virtual void g667() {} virtual void g668() {} virtual void g669() {} virtual void g670() {} virtual void g671() {} virtual void g672() {} virtual void g673() {}
-    virtual void g674() {} virtual void g675() {} virtual void g676() {} virtual void g677() {} virtual void g678() {} virtual void g679() {} virtual void g680() {} virtual void g681() {}
-    virtual void g682() {} virtual void g683() {} virtual void g684() {} virtual void g685() {} virtual void g686() {} virtual void g687() {} virtual void g688() {} virtual void g689() {}
-    virtual void g690() {} virtual void g691() {} virtual void g692() {} virtual void g693() {} virtual void g694() {} virtual void g695() {} virtual void g696() {} virtual void g697() {}
-    virtual void g698() {} virtual void g699() {} virtual void g700() {} virtual void g701() {} virtual void g702() {} virtual void g703() {} virtual void g704() {} virtual void g705() {}
-    virtual void g706() {} virtual void g707() {} virtual void g708() {} virtual void g709() {} virtual void g710() {} virtual void g711() {} virtual void g712() {} virtual void g713() {}
-    virtual void g714() {} virtual void g715() {} virtual void g716() {} virtual void g717() {} virtual void g718() {} virtual void g719() {} virtual void g720() {} virtual void g721() {}
-    virtual void g722() {} virtual void g723() {} virtual void g724() {} virtual void g725() {} virtual void g726() {} virtual void g727() {} virtual void g728() {} virtual void g729() {}
-    virtual void g730() {} virtual void g731() {} virtual void g732() {} virtual void g733() {} virtual void g734() {} virtual void g735() {} virtual void g736() {} virtual void g737() {}
-    virtual void g738() {} virtual void g739() {} virtual void g740() {} virtual void g741() {} virtual void g742() {} virtual void g743() {} virtual void g744() {} virtual void g745() {}
-    virtual void g746() {} virtual void g747() {} virtual void g748() {} virtual void g749() {} virtual void g750() {} virtual void g751() {} virtual void g752() {} virtual void g753() {}
-    virtual void g754() {} virtual void g755() {} virtual void g756() {} virtual void g757() {} virtual void g758() {} virtual void g759() {} virtual void g760() {} virtual void g761() {}
-    virtual void g762() {} virtual void g763() {} virtual void g764() {} virtual void g765() {} virtual void g766() {} virtual void g767() {} virtual void g768() {} virtual void g769() {}
-    virtual void g770() {} virtual void g771() {} virtual void g772() {} virtual void g773() {} virtual void g774() {} virtual void g775() {} virtual void g776() {} virtual void g777() {}
-    virtual void g778() {} virtual void g779() {} virtual void g780() {} virtual void g781() {} virtual void g782() {} virtual void g783() {} virtual void g784() {} virtual void g785() {}
-    virtual void g786() {} virtual void g787() {} virtual void g788() {} virtual void g789() {} virtual void g790() {} virtual void g791() {} virtual void g792() {} virtual void g793() {}
-    virtual void g794() {} virtual void g795() {} virtual void g796() {} virtual void g797() {} virtual void g798() {} virtual void g799() {} virtual void g800() {} virtual void g801() {}
-    virtual void g802() {} virtual void g803() {} virtual void g804() {} virtual void g805() {} virtual void g806() {} virtual void g807() {} virtual void g808() {} virtual void g809() {}
-    virtual void g810() {} virtual void g811() {} virtual void g812() {} virtual void g813() {} virtual void g814() {} virtual void g815() {} virtual void g816() {} virtual void g817() {}
-    virtual void g818() {} virtual void g819() {} virtual void g820() {} virtual void g821() {} virtual void g822() {} virtual void g823() {} virtual void g824() {} virtual void g825() {}
-    virtual void g826() {} virtual void g827() {} virtual void g828() {} virtual void g829() {} virtual void g830() {} virtual void g831() {} virtual void g832() {} virtual void g833() {}
-    virtual void g834() {} virtual void g835() {} virtual void g836() {} virtual void g837() {} virtual void g838() {} virtual void g839() {} virtual void g840() {} virtual void g841() {}
-    virtual void g842() {} virtual void g843() {}
-    virtual void SetIsPushableByHero(CScriptThing thing, bool pushable);   // slot 844 (+0xd30)
-    virtual void g845() {} virtual void g846() {}
-    virtual void SetLookForFiniteTime(CScriptThing thing, bool finite);   // slot 847 (+0xd3c)
-};
-bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE3EA
+// Behaviour test for 0x00EDF3A0: CTH_ThunderBoy::Main() -- waits under control for the scene with Thunder, answers the hero, then walks off and is removed out of sight
+// Runs the function from the row's object, with the thread ending at each point where it asks: the wait for control, the talk (alive or not, a line of 0 to 2 frames),
+// the two waits for the scene, and the way out. Every movie object is constructed and ended once, the pause is taken back before it, and every text, thing and counted block is given back.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails, g_runs;
+static void Fail(int line, const char* what) { if (++g_fails < 20) printf("line %d, run %d: %s\n", line, g_runs, what); }
+#define CHECK(c) do { if (!(c)) Fail(__LINE__, #c); } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static char g_log[4096], g_want[4096];
+static void Add(char* log, const char* what) { strcat(log, what); strcat(log, " "); }
+static void Log(const char* what) { Add(g_log, what); }
+static void Want(const char* what) { Add(g_want, what); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what no path of the function uses
+static void __fastcall Wrong(void*) { printf("unexpected virtual call\n"); exit(1); }
 
-namespace NScript {
-struct CEntityScriptBase {                             // retail 0x14 bytes
-    virtual void e00();
-    GameCalls*   Game;                                 // +0x04
-    CScriptThing Me;                                   // +0x08
-    void SetPredicate(CIsThingAlive& predicate);       // 0x00F35B10
-    bool IsActiveThreadTerminating() const;            // 0x00F35B30
-};
-class CQ_SunnyvaleMasterData { public:
-    void*             _vptr;                           // +0x00
-    EGameflowPosition PostSavePosition;                // +0x04
-};
-class CV_TravellingHeroesScript { public:
-    unsigned char _pad[0x48];
-    CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
-    CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
-    CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68
-    bool ThunderKidsTalking;                           // +0x78
-    bool ThunderSceneStarted;                          // +0x79
-    bool ThunderSceneDone;                             // +0x7a
-    class CTH_ThunderBoy;
-};
-class CV_TravellingHeroesScript::CTH_ThunderBoy : public CEntityScriptBase {
-public:
-    CV_TravellingHeroesScript* ParentClass;            // +0x14
-    CQ_SunnyvaleMasterData*    PMasterData;            // +0x18
-    CQ_SunnyvaleMasterData* GetMasterData() { return PMasterData; }
-    void Main();
-};
+// the world: how far the script around the function has come. The function's run and the model's run each have one.
+struct World { int frames, asked, starts, left; };
+static World g_run, g_model;
+static int g_terminate, g_busy, g_startsNeeded; static float g_health; static bool g_talked;
+static void* g_table[1024]; static void* g_things_table[79]; static void* g_handle_table[64]; static void* g_game[2]; static void* g_hero[3]; static char g_self[0x60], g_parent[0x140];
+static int g_strings, g_things, g_blocks, g_bases, g_movies, g_paused; static void* g_live[4]; static void* g_movie;
+extern "C" bool __fastcall Terminating(const void* self) { CHECK(self == g_self); return g_run.asked++ == g_terminate; }
+static void Tick(World& w) { if (w.left > 0) --w.left; else ++w.frames; }                                    // a frame either belongs to the line or moves the world on
+
+// strings: a text on the heap; every constructor needs its destructor
+struct Text { char* p; };
+extern "C" Text* __fastcall TextNew(Text* t, void*, const char* s, long length) { CHECK(length == -1); ++g_strings; t->p = (char*)malloc(strlen(s) + 1); strcpy(t->p, s); return t; }
+extern "C" void __fastcall TextEnd(Text* t) { --g_strings; free(t->p); t->p = 0; }
+
+// counted blocks: a thing or a handle that somebody holds; the last holder runs Delete on its data and frees the block
+struct Count { long Refs; void (__fastcall* Delete)(void*); void* Data; };
+struct Thing { void* table; void* data; Count* info; };
+static void __fastcall Deleted(void* data) { CHECK(data == (void*)g_parent); --g_blocks; }
+static Count* NewCount() { Count* c = (Count*)operator new(sizeof(Count)); c->Refs = 1; c->Delete = Deleted; c->Data = g_parent; ++g_blocks; return c; }
+static Thing* Give(Thing* result, const char* name) { ++g_things; result->table = g_things_table; result->data = (void*)name; result->info = NewCount(); return result; }
+static bool IsThing(const void* t, const char* name) { return ((const Thing*)t)->data == (void*)name; }
+extern "C" void __fastcall ClassEnd(void* thing) { CHECK(!At<void*>(thing, 4) && !At<void*>(thing, 8)); --g_things; }   // ~CBaseClass: the last step of a thing's destructor
+
+// objects with a base of their own (movie, handle): each is constructed and ended exactly once
+extern "C" void* __fastcall BaseNew(void* object)
+{
+    int free = -1; for (int i = 0; i < 4; ++i) { CHECK(g_live[i] != object); if (!g_live[i]) free = i; }
+    CHECK(free >= 0); if (free >= 0) g_live[free] = object; ++g_bases; return object;
+}
+extern "C" void __fastcall BaseEnd(void* object)
+{
+    int i = 0; while (i < 4 && g_live[i] != object) ++i; CHECK(i < 4 && !At<void*>(object, 8) && !At<void*>(object, 0xC)); if (i < 4) g_live[i] = 0; --g_bases;
+    if (object == g_movie) { g_movie = 0; ++g_movies; Log("end-movie"); }
 }
 
-static inline void ReleaseScriptedControl(CScriptGameResourceObjectScriptedThingBase& handle)
+// the game and the handle
+static bool IsHandle(void* h); static bool IsSubject(const void* t); static void Flags();
+static const char* const TALKER = "talker"; static long g_method;
+static bool IsHero(const void* t) { return t == g_hero; }
+static void* __fastcall Hero(void* game) { CHECK(game == g_game); return g_hero; }
+static void __fastcall NewFrame(void* game) { CHECK(game == g_game); Tick(g_run); Flags(); Log("frame"); }
+static void __fastcall Start(void* game, void*, const Text* name, void* movie)
 {
-    if (handle.IsScripting())
-        handle.Release();
+    CHECK(game == g_game && !name->p[0] && !g_movie && g_paused == 0 && !At<void*>(movie, 8) && !At<void*>(movie, 0xC));
+    g_movie = movie; At<Count*>(movie, 0xC) = NewCount(); At<void*>(movie, 8) = g_parent; Log("movie");
+}
+static void __fastcall Pause(void* game, void*, bool on) { CHECK(game == g_game && g_movie); g_paused += on ? 1 : -1; Log(on ? "pause" : "go-on"); }
+static float __fastcall Health(void* game, void*, const void* thing) { CHECK(game == g_game && IsThing(thing, TALKER)); return g_health; }
+extern "C" void* __fastcall ScriptThing(void* handle, void*, Thing* result) { CHECK(IsHandle(handle)); return Give(result, TALKER); }
+extern "C" void __fastcall Speak(void* handle, void*, const void* listener, const char* text, long method, bool a, bool b, bool c)
+{
+    CHECK(IsHandle(handle) && IsHero(listener) && method == g_method && !a && b && !c && g_paused == 1); Log("speak"); Log(text); g_run.left = g_busy;
+}
+extern "C" bool __fastcall Performing(void* handle) { CHECK(IsHandle(handle)); return g_run.left > 0; }
+static void Hold(void* handle) { At<void*>(handle, 8) = g_parent; At<Count*>(handle, 0xC) = NewCount(); }
+static void LetGo(void* handle) { Count* c = At<Count*>(handle, 0xC); if (c && --c->Refs == 0) { c->Delete(c->Data); operator delete(c); } At<void*>(handle, 8) = 0; At<void*>(handle, 0xC) = 0; }
+extern "C" void __fastcall HandleRelease(void* handle) { CHECK(IsHandle(handle)); LetGo(handle); Log("release"); }
+static bool __fastcall TakeControl(void* game, void*, const void* thing, void* handle, long priority)
+{
+    CHECK(game == g_game && IsSubject(thing) && IsHandle(handle) && priority == 4); if (!At<void*>(handle, 0xC)) Hold(handle); Log("start"); return ++g_run.starts > g_startsNeeded;
 }
 
-void NScript::CV_TravellingHeroesScript::CTH_ThunderBoy::Main()
+// the same steps, told by the test
+static bool Stop() { return g_model.asked++ == g_terminate; }
+static void Frame() { Tick(g_model); Want("frame"); }
+static bool WantControl() { Want("start"); return ++g_model.starts > g_startsNeeded; }
+static bool WantStop() { if (!Stop()) return false; Want("go-on"); Want("end-movie"); return true; }          // a thread that is ending takes the pause back and ends the movie
+static bool WantLine(const char* text)                                                                       // false: the thread ends during or after the line
 {
-    {
-        CIsThingAlive filter(Me);
-        SetPredicate(filter);
-    }
-    Game->NewScriptFrame();
-    if (IsActiveThreadTerminating()) return;
-    Game->SetThingPersistent(Me, true);
-    if (GetMasterData()->PostSavePosition > 900) {
-        if (IsActiveThreadTerminating()) return;
-        Game->RemoveThing(Me, false, true);
-    }
-    Game->EntitySetAsUseMovementInActions(Me, false);
-    Game->SetIsPushableByHero(CScriptThing(Me, CScriptThing::InlineCopy()), false);
-    ReleaseScriptedControl(ParentClass->seh_Boy);
-    while (!Game->StartScriptingEntity(Me, ParentClass->seh_Boy, 4)) {
-        Game->NewScriptFrame();
-        if (IsActiveThreadTerminating()) return;
-    }
-    if (IsActiveThreadTerminating()) return;
-    CScriptThing thunder = Game->GetThingWithScriptName("TH_Thunder");
-    Game->EntityTeleportToThing(Me, Game->GetThingWithScriptName("TH_ThunderBoyMarker2"), false);
-    Game->EntityForceToLookAtThing(Me, thunder);
-    Game->SetLookForFiniteTime(CScriptThing(Me, CScriptThing::InlineCopy()), false);
-    while (!ParentClass->ThunderSceneStarted) {
-        Game->NewScriptFrame();
-        if (IsActiveThreadTerminating()) return;
-        if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
-            if (IsActiveThreadTerminating()) return;
-            ParentClass->ThunderKidsTalking = true;
-            CScriptGameResourceObjectMovieBase movie;
-            Game->StartMovieSequence("", movie);
-            GameCalls* game = Game;
-            game->PauseAllNonScriptedEntities(true);
-            if (Game->GetHealth(ParentClass->seh_Boy.GetScriptThing()) > 0.0f) {
-                ParentClass->seh_Boy.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_BOYCHAT", 2, false, true, false);
-                while (ParentClass->seh_Boy.IsPerformingScriptTask()) {
-                    Game->NewScriptFrame();
-                    if (IsActiveThreadTerminating()) {
-                        game->PauseAllNonScriptedEntities(false);
-                        return;
-                    }
-                }
-                if (IsActiveThreadTerminating()) {
-                    game->PauseAllNonScriptedEntities(false);
-                    return;
-                }
-            }
-            Game->EntitySetFacingAngleTowardsThing(Me, thunder, false);
-            ParentClass->ThunderKidsTalking = false;
-            game->PauseAllNonScriptedEntities(false);
+    if (!(g_health > 0.0f)) return true;
+    Want("speak"); Want(text); g_model.left = g_busy;
+    while (g_model.left > 0) { Frame(); if (WantStop()) return false; }
+    return !WantStop();
+}
+static int Movies() { int n = 0; for (const char* p = g_want; (p = strstr(p, "end-movie")) != 0; ++p) ++n; return n; }
+static void Reset(int busy, int terminate, float health, int starts)
+{
+    ++g_runs; g_log[0] = g_want[0] = 0; memset(&g_run, 0, sizeof g_run); g_model = g_run; g_busy = busy; g_terminate = terminate; g_health = health; g_startsNeeded = starts;
+    g_strings = g_things = g_blocks = g_bases = g_movies = g_paused = 0; g_movie = 0; memset(g_live, 0, sizeof g_live);
+}
+static void Compare(int blocks)
+{
+    if (strcmp(g_log, g_want)) { Fail(__LINE__, "other steps"); if (g_fails < 20) printf("   ran      %s\n   expected %s\n", g_log, g_want); }
+    CHECK(!memcmp(&g_run, &g_model, sizeof g_run) && !g_movie && !g_paused && !g_strings && !g_things && !g_bases); CHECK(g_blocks == blocks); CHECK(g_movies == Movies());
+}
+static void Tables()
+{
+    int i; for (i = 0; i < 1024; ++i) g_table[i] = (void*)Wrong; for (i = 0; i < 79; ++i) g_things_table[i] = (void*)Wrong; for (i = 0; i < 64; ++i) g_handle_table[i] = (void*)Wrong;
+    g_game[0] = g_table; g_hero[0] = g_things_table; g_handle_table[12] = (void*)ScriptThing; g_handle_table[13] = (void*)Speak; g_handle_table[26] = (void*)Performing;
+    g_table[7] = (void*)NewFrame; g_table[8] = (void*)TakeControl; g_table[70] = (void*)Hero; g_table[264] = (void*)Health; g_table[370] = (void*)Start; g_table[379] = (void*)Pause;
+}
+#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectBase@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@BaseEnd@4")
+#pragma comment(linker, "/alternatename:??_GCBaseClass@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@ClassEnd@4")
+#pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=@BaseNew@4")
+#pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsAlive@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateThingAttachment@CScriptThing@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKicked@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedFlourish@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgOpenedChest@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsAwareOfHero@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSneaking@CScriptThing@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPThingUniqueID@CScriptThing@@UBE_KXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPThing@CScriptThing@@UBEPAVCThing@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetAngleXY@CScriptThing@@UBEMXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPos@CScriptThing@@UBEABVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??_GCScriptThing@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCIsThingAlive@NScript@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CIsThingAlive@NScript@@UAE@XZ=@PredicateEnd@4")
+#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z=@Over@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@TextEnd@4")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@TextNew@16")
+#pragma comment(linker, "/alternatename:?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ=@HandleRelease@4")
+#pragma comment(linker, "/alternatename:?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ=@HandleValid@4")
+#pragma comment(linker, "/alternatename:?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ=@Terminating@4")
+#pragma comment(linker, "/alternatename:?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z=@SetPredicate@12")
+#pragma comment(linker, "/alternatename:@Function@4=?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ")
+extern "C" void __fastcall Function(void* self);
+static bool g_valid, g_onScreen, g_late; static int g_startAt, g_doneAt, g_goneAt; static Count* g_mine; static const char g_position[4] = "";
+static bool IsHandle(void* h) { return h == g_parent + 0x68; }
+static bool IsMe(const void* t) { return t == g_self + 8; }
+static bool IsSubject(const void* t) { return IsMe(t); }
+static void Flags() { At<bool>(g_parent, 0x79) = g_run.frames >= g_startAt; At<bool>(g_parent, 0x7A) = g_run.frames >= g_doneAt; }
+extern "C" void __fastcall SetPredicate(void* self, void*, void* predicate) { CHECK(self == g_self && At<Count*>(predicate, 0xC) == g_mine && g_mine->Refs == 2); Log("predicate"); }
+extern "C" void __fastcall PredicateEnd(void* predicate) { CHECK(At<Count*>(predicate, 0xC) == g_mine); --g_mine->Refs; Log("predicate-end"); }
+extern "C" bool __fastcall HandleValid(const void* handle) { CHECK(IsHandle((void*)handle)); return g_valid; }
+extern "C" bool __fastcall Over(const void* a, const void* b, float distance) { CHECK(IsMe(a) && IsHero(b) && distance == 10.0f); Log("distance"); return g_run.frames >= g_goneAt; }
+static bool __fastcall Talked(void* me, void*, const Text* by) { CHECK(IsMe(me) && !strcmp(by->p, "SCRIPT_NAME_HERO")); return g_talked && g_run.frames == 2; }
+static const void* __fastcall Position(void* me) { CHECK(IsMe(me)); return g_position; }
+static bool __fastcall OnScreen(void* game, void*, const void* position) { CHECK(game == g_game && position == g_position); Log("camera"); return g_onScreen && g_run.frames == g_goneAt; }
+static void __fastcall Persistent(void* game, void*, const void* t, bool on) { CHECK(game == g_game && IsMe(t) && on); Log("persistent"); }
+static void __fastcall Remove(void* game, void*, const void* t, bool a, bool b) { CHECK(game == g_game && IsMe(t) && !a && b); Log("remove"); }
+static void __fastcall Movement(void* game, void*, const void* t, bool on) { CHECK(game == g_game && IsMe(t) && !on); Log("movement"); }
+static void ByValue(const Thing& t, const char* what) { CHECK(t.data == (void*)g_parent && t.info == g_mine && g_mine->Refs == 2); --g_mine->Refs; Log(what); }     // the callee ends the copy it was given
+static void __fastcall Pushable(void* game, void*, Thing t, bool on) { CHECK(game == g_game && !on); ByValue(t, "pushable"); }
+static void __fastcall FiniteTime(void* game, void*, Thing t, bool on) { CHECK(game == g_game && !on); ByValue(t, "finite-time"); }
+static const char* const THUNDER = "TH_Thunder"; static const char* const MARKER = "TH_ThunderBoyMarker2"; static const char* const EXIT = "MK_TH_EXIT";
+static void* __fastcall Named(void* game, void*, Thing* result, const Text* name)
+{
+    const char* n = !strcmp(name->p, THUNDER) ? THUNDER : !strcmp(name->p, MARKER) ? MARKER : !strcmp(name->p, EXIT) ? EXIT : 0; CHECK(game == g_game && n); return Give(result, n);
+}
+static void __fastcall Teleport(void* game, void*, const void* t, const void* to, bool a) { CHECK(game == g_game && IsMe(t) && IsThing(to, MARKER) && !a); Log("teleport"); }
+static void __fastcall LookAt(void* game, void*, const void* t, const void* at) { CHECK(game == g_game && IsMe(t) && IsThing(at, THUNDER)); Log("look"); }
+static void __fastcall Facing(void* game, void*, const void* t, const void* at, bool a) { CHECK(game == g_game && IsMe(t) && IsThing(at, THUNDER) && !a && g_paused == 1 && At<char>(g_parent, 0x78) == 1); Log("face"); }
+static void __fastcall MoveTo(void* handle, void*, const void* to, float speed, long type, bool a, bool b, bool c, bool d) { CHECK(IsHandle(handle) && IsThing(to, EXIT) && speed == 1.0f && type == 1 && !a && b && !c && d); Log("walk"); }
+static int g_talking;                                                                                        // ThunderKidsTalking at the end
+static void Model()
+{
+    Want("predicate"); Want("predicate-end"); Frame(); if (Stop()) return;
+    Want("persistent"); if (g_late) { if (Stop()) return; Want("remove"); }
+    Want("movement"); Want("pushable"); if (g_valid) Want("release");
+    while (!WantControl()) { Frame(); if (Stop()) return; }
+    if (Stop()) return;
+    Want("teleport"); Want("look"); Want("finite-time");
+    while (g_model.frames < g_startAt) {
+        Frame(); if (Stop()) return;
+        if (g_talked && g_model.frames == 2) {
+            if (Stop()) return;
+            g_talking = 1; Want("movie"); Want("pause"); if (!WantLine("TEXT_QST_B14_THUNDER_BOYCHAT")) return;
+            Want("face"); g_talking = 0; Want("go-on"); Want("end-movie");
         }
     }
-    if (IsActiveThreadTerminating()) return;
-    while (!ParentClass->ThunderSceneDone) {
-        Game->NewScriptFrame();
-        if (IsActiveThreadTerminating()) return;
-    }
-    if (IsActiveThreadTerminating()) return;
-    ParentClass->seh_Boy.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, 1, false, true, false, true);
+    if (Stop()) return;
+    while (g_model.frames < g_doneAt) { Frame(); if (Stop()) return; }
+    if (Stop()) return;
+    Want("walk");
     for (;;) {
-        if (IsDistanceBetweenThingsOver(Me, Game->GetHero(), 10.0f) && !Game->IsCameraPosOnScreen(Me.GetPos())) {
-            if (IsActiveThreadTerminating()) return;
-            Game->RemoveThing(Me, false, true);
-            return;
-        }
-        Game->NewScriptFrame();
-        if (IsActiveThreadTerminating()) return;
+        Want("distance");
+        if (g_model.frames >= g_goneAt) { Want("camera"); if (!(g_onScreen && g_model.frames == g_goneAt)) { if (Stop()) return; Want("remove"); return; } }
+        Frame(); if (Stop()) return;
     }
 }
-
-
-typedef NScript::CV_TravellingHeroesScript::CTH_ThunderBoy CKid;
-static int g_frame = 0, g_limit = 40;
-static int g_persistent = 0, g_removedEarly = 0, g_removedLate = 0, g_noMovement = 0, g_notPushable = 0, g_startTries = 0;
-static int g_teleport = 0, g_lookAt = 0, g_finiteLook = 0, g_movies = 0, g_pauseOn = 0, g_pauseOff = 0, g_speak = 0;
-static int g_performing = 0, g_facing = 0, g_moveExit = 0, g_released = 0;
-static bool g_scripting = true;
-static long g_thingMarks[4];                      // TH_Thunder, the kid's marker, MK_TH_EXIT, the kid's own thing
-static CScriptThing* g_me = 0;
-static CScriptThing* g_hero = 0;
-static CScriptThing* g_proto = 0;
-static NScript::CV_TravellingHeroesScript* g_parent = 0;
-static long g_position;
-
-CCharString::CCharString(const char* text, long length) { PStringData = (void*)text; (void)length; }
-CCharString::~CCharString() { }
-static bool Is(const CCharString& s, const char* text) { return std::strcmp((const char*)s.PStringData, text) == 0; }
-void operator delete(void* p) { std::free(p); }
-CBaseClass::~CBaseClass() { }
-CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(), PImp(other.PImp) { }
-const C3DVector& CScriptThing::GetPos() const { return *reinterpret_cast<const C3DVector*>(&g_position); }
-bool CScriptThing::MsgIsTalkedToBy(const CCharString& name) const { return this == g_me && Is(name, "SCRIPT_NAME_HERO") && g_frame == 3; }
-void CIsThingAlive::v00() { }
-CIsThingAlive::~CIsThingAlive() { }
-CBaseIntelligentPointer::CBaseIntelligentPointer() { m_pIntelligentPointer = 0; }
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
-CResourcePImp::~CResourcePImp() { }
-bool CScriptGameResourceObjectScriptedThingBase::IsScripting() { return g_scripting; }
-void CScriptGameResourceObjectScriptedThingBase::Release() { g_scripting = false; ++g_released; }
-static bool IsKidHandle(const CScriptGameResourceObjectScriptedThingBase* h) { return h == &g_parent->seh_Boy; }
-void CScriptGameResourceObjectScriptedThingBase::MoveToThing(const CScriptThing& thing, float speed, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d)
-{
-    if (IsKidHandle(this) && thing.PImp.Data == (CScriptThingImpl*)&g_thingMarks[2] && speed == 1.0f && moveType == 1 && !a && b && !c && d) ++g_moveExit;
-}
-CScriptThing CScriptGameResourceObjectScriptedThingBase::GetScriptThing() const
-{
-    CScriptThing thing(*g_proto);
-    thing.PImp.Data = (CScriptThingImpl*)&g_thingMarks[3];
-    return thing;
-}
-void CScriptGameResourceObjectScriptedThingBase::Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c)
-{
-    if (IsKidHandle(this) && &listener == g_hero && std::strcmp(text, "TEXT_QST_B14_THUNDER_BOYCHAT") == 0 && method == 2 && !a && b && !c) ++g_speak;
-}
-bool CScriptGameResourceObjectScriptedThingBase::IsPerformingScriptTask() const { return IsKidHandle(this) && ++g_performing <= 2; }
-void NScript::CEntityScriptBase::e00() { }
-void NScript::CEntityScriptBase::SetPredicate(CIsThingAlive& predicate) { (void)predicate; }
-bool NScript::CEntityScriptBase::IsActiveThreadTerminating() const { return g_frame >= g_limit; }
-void GameCalls::NewScriptFrame() const
-{
-    ++g_frame;
-    if (g_frame == 6) g_parent->ThunderSceneStarted = true;
-    if (g_frame == 8) g_parent->ThunderSceneDone = true;
-}
-bool GameCalls::StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& handle, EScriptAIPriority priority)
-{
-    return &thing == g_me && IsKidHandle(&handle) && priority == 4 && ++g_startTries >= 2;
-}
-CScriptThing& GameCalls::GetHero() { return *g_hero; }
-CScriptThing GameCalls::GetThingWithScriptName(const CCharString& name) const
-{
-    CScriptThing thing(*g_proto);
-    thing.PImp.Data = (CScriptThingImpl*)(Is(name, "TH_Thunder") ? &g_thingMarks[0] : Is(name, "TH_ThunderBoyMarker2") ? &g_thingMarks[1]
-                                        : Is(name, "MK_TH_EXIT") ? &g_thingMarks[2] : 0);
-    return thing;
-}
-void GameCalls::RemoveThing(const CScriptThing& thing, bool a, bool b) const { if (&thing == g_me && !a && b) { if (g_frame < 3) ++g_removedEarly; else ++g_removedLate; } }
-float GameCalls::GetHealth(const CScriptThing& thing) const { return thing.PImp.Data == (CScriptThingImpl*)&g_thingMarks[3] ? 10.0f : 0.0f; }
-void GameCalls::StartMovieSequence(const CCharString& name, CScriptGameResourceObjectMovieBase& movie) { (void)movie; if (Is(name, "")) ++g_movies; }
-void GameCalls::PauseAllNonScriptedEntities(bool pause) { if (pause) ++g_pauseOn; else ++g_pauseOff; }
-bool GameCalls::IsCameraPosOnScreen(const C3DVector& position) const { return (const void*)&position == &g_position && g_frame < 11; }
-void GameCalls::EntityTeleportToThing(const CScriptThing& thing, const CScriptThing& target, bool a) const { if (&thing == g_me && target.PImp.Data == (CScriptThingImpl*)&g_thingMarks[1] && !a) ++g_teleport; }
-void GameCalls::EntitySetFacingAngleTowardsThing(const CScriptThing& thing, const CScriptThing& target, bool a) const
-{
-    if (&thing == g_me && target.PImp.Data == (CScriptThingImpl*)&g_thingMarks[0] && !a && g_parent->ThunderKidsTalking) ++g_facing;
-}
-void GameCalls::SetThingPersistent(const CScriptThing& thing, bool persistent) const { if (&thing == g_me && persistent) ++g_persistent; }
-void GameCalls::EntityForceToLookAtThing(const CScriptThing& thing, const CScriptThing& target) const { if (&thing == g_me && target.PImp.Data == (CScriptThingImpl*)&g_thingMarks[0]) ++g_lookAt; }
-void GameCalls::EntitySetAsUseMovementInActions(const CScriptThing& thing, bool use) const { if (&thing == g_me && !use) ++g_noMovement; }
-void GameCalls::SetIsPushableByHero(CScriptThing thing, bool pushable) { if (thing.PImp.Data == g_me->PImp.Data && !pushable) ++g_notPushable; }
-void GameCalls::SetLookForFiniteTime(CScriptThing thing, bool finite) { if (thing.PImp.Data == g_me->PImp.Data && !finite) ++g_finiteLook; }
-bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance) { return &a == g_me && &b == g_hero && distance == 10.0f && g_frame >= 10; }
-
-static void Reset()
-{
-    g_frame = 0; g_persistent = g_removedEarly = g_removedLate = g_noMovement = g_notPushable = g_startTries = 0;
-    g_teleport = g_lookAt = g_finiteLook = g_movies = g_pauseOn = g_pauseOff = g_speak = g_performing = g_facing = g_moveExit = 0;
-    g_released = 0; g_scripting = true;
-    g_parent->ThunderSceneStarted = false; g_parent->ThunderSceneDone = false; g_parent->ThunderKidsTalking = false;
-}
-
 int main()
 {
-    static double storage[(sizeof(CKid) + sizeof(double) - 1) / sizeof(double)];
-    CKid& kid = *new (storage) CKid(*reinterpret_cast<CKid*>(storage));
-    static double heroStorage[2];
-    CScriptThing& hero = *new (heroStorage) CScriptThing(*reinterpret_cast<CScriptThing*>(heroStorage));
-    static NScript::CV_TravellingHeroesScript parent;
-    static NScript::CQ_SunnyvaleMasterData master;
-    kid.Game = new GameCalls;
-    kid.ParentClass = &parent;
-    kid.PMasterData = &master;
-    kid.Me.PImp.Data = (CScriptThingImpl*)&kid;
-    g_me = &kid.Me; g_hero = &hero; g_proto = &kid.Me; g_parent = &parent;
-    master.PostSavePosition = 10;
-    Reset();
-    kid.Main();
-    bool ok = g_persistent == 1 && g_removedEarly == 0 && g_noMovement == 1 && g_notPushable == 1 && g_released == 1 && g_startTries == 2;
-    ok = ok && g_teleport == 1 && g_lookAt == 1 && g_finiteLook == 1;
-    ok = ok && g_movies == 1 && g_pauseOn == 1 && g_pauseOff == 1 && g_speak == 1 && g_performing == 3 && g_facing == 1;
-    ok = ok && !parent.ThunderKidsTalking && g_moveExit == 1 && g_removedLate == 1 && g_frame == 11;
-    // past gameflow position 900 the kid is removed straight away (and the script carries on)
-    master.PostSavePosition = 901;
-    Reset();
-    kid.Main();
-    ok = ok && g_removedEarly == 1 && g_removedLate == 1;
-    // a thread that terminates while the kid is still chatting un-pauses the world before leaving
-    master.PostSavePosition = 0;
-    Reset();
-    g_limit = 4;
-    kid.Main();
-    ok = ok && g_pauseOn == 1 && g_pauseOff == 1 && g_speak == 1 && g_moveExit == 0;
-    if (!ok) { std::printf("00edf3a0_TEST FAIL\n"); return 1; }
-    std::printf("00edf3a0_TEST PASS\n");
-    return 0;
+    Tables(); g_things_table[6] = (void*)Position; g_things_table[27] = (void*)Talked; g_handle_table[5] = (void*)MoveTo; g_table[72] = (void*)Named; g_table[108] = (void*)Remove;
+    g_table[421] = (void*)OnScreen; g_table[472] = (void*)Teleport; g_table[475] = (void*)Facing; g_table[477] = (void*)Persistent; g_table[498] = (void*)LookAt;
+    g_table[529] = (void*)Movement; g_table[844] = (void*)Pushable; g_table[847] = (void*)FiniteTime; g_method = 2;
+    static const float healths[] = { -1.0f, 0.0f, 0.5f }; static char master[0x10]; At<void*>(g_self, 4) = g_game; At<void*>(g_self, 0x14) = g_parent; At<void*>(g_self, 0x18) = master;
+    for (int kind = 0; kind < 16; ++kind) for (int health = 0; health < 3; ++health) for (int busy = 0; busy < 3; ++busy) for (int phase = 0; phase < 24; ++phase) for (int terminate = -1; terminate < 14; ++terminate) {
+        g_valid = kind & 1; g_talked = (kind & 2) != 0; g_onScreen = (kind & 4) != 0; g_late = (kind & 8) != 0; if (!g_talked && (health || busy)) continue;
+        Reset(busy, terminate, healths[health], phase & 1); g_startAt = 1 + phase / 2 % 3; g_doneAt = g_startAt + phase / 6 % 2; g_goneAt = g_doneAt + phase / 12 + (phase & 1);
+        memset(g_parent, 0x5A, sizeof g_parent); memset(master, 0x5A, sizeof master); At<long>(master, 4) = g_late ? 901 : 900; g_talking = 0x5A;
+        void* handle = g_parent + 0x68; At<void*>(handle, 0) = g_handle_table; At<void*>(handle, 8) = 0; At<void*>(handle, 0xC) = 0; if (g_valid) Hold(handle);
+        g_mine = NewCount(); At<void*>(g_self, 8) = g_things_table; At<void*>(g_self, 0xC) = g_parent; At<Count*>(g_self, 0x10) = g_mine; Flags();
+        Model(); Function(g_self); Compare(At<void*>(handle, 0xC) ? 2 : 1);                                    // left: the count of the thing itself, and the handle that the quest holds
+        CHECK(g_mine->Refs == 1 && At<char>(g_parent, 0x78) == (char)g_talking); operator delete(g_mine); LetGo(handle);
+    }
+    printf(g_fails ? "00edf3a0_TEST FAIL\n" : "00edf3a0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00edf3a0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00edf3a0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_ThunderBoy::?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00edfa00   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00edfa00 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_ThunderGirl::?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00efc500   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00efc500 RELOCATION_MATCH NScript::CPersonalScript_AardvarkScript::?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ

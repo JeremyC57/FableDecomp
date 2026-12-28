@@ -1,0 +1,9 @@
+00edf3a0,00edfa00,00efc500	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00edf3a0,00edfa00	??0CBaseClass@@QAE@ABV0@@Z	listed: unbooked, unreached
+00edf3a0,00edfa00,00efc500	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00edf3a0,00edfa00	??0CPredicateBase@NScript@@QAE@XZ	listed: unbooked, unreached
+00edf3a0	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)
+00edfa00	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0,00d04ae0 IDENTICAL (unreached)
+00efc500	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00efc500	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00efc500	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached

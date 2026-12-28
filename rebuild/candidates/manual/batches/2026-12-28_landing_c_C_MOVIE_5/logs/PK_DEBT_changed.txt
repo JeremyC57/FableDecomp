@@ -1,0 +1,4 @@
+00edf3a0 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00edf3a0 no-home debt copy changed: ??1CPredicateBase@NScript@@UAE@XZ
+00edfa00 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00edfa00 no-home debt copy changed: ??1CPredicateBase@NScript@@UAE@XZ
