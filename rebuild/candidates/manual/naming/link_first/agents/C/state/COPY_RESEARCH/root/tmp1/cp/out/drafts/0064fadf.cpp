@@ -18,7 +18,7 @@ void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
 //   44-byte body is jumped to by the 5-byte destructor COMDAT 0x0065537B (`jmp 0x00654C1E`), the CComponent / CAction / CList pattern of
 //   engine/CCountedPointer.h (~CCountedPointer() { ReleaseData(); }; FableWin: ~CCountedPointer 17 bytes calls ReleaseData). The opt-in
 //   below makes the destructor that inline wrapper, so the call binds ?ReleaseData@ for CCountedPointer<CQuestInfoElementTick>.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x0043E1C0 is speed code and only called here
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x00657176 as in Fable.exe
 #include "engine/CCountedPointer.h"
 namespace NPlayerGui {

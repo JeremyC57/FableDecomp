@@ -37,7 +37,7 @@
 #define FABLE_RETAIL_CSALSW2D_INITPARAMS
 #define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
 #define FABLE_RETAIL_CSALSWVOICE_INLINE_CTOR
-#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE   // CCodaObjectBase::operator new[] / delete[]
+#define FABLE_RETAIL_CCODAOBJECTBASE_ARRAY_NEW   // CCodaObjectBase::operator new[] / delete[]
 #include "engine/CSalSw2DVoice.h"
 
 CSalSw2DVoice::CSalSw2DVoice()

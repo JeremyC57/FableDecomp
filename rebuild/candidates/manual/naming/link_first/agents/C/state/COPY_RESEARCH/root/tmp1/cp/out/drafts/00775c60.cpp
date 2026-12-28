@@ -33,6 +33,7 @@
  */
 
 
+#define FABLE_RETAIL_CSHOPITEM_INLINE_CTOR   // map<long,CShopItem>::operator[] 0x00778280 expands it
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -42,6 +43,14 @@
 #define FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE   // 0x00433530 as in Fable.exe
 // Inline-budget: FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE (shared header) -- the copy of 0x00433530 has the bytes of its home with it
 #include "fable_string.h"
+// The out-of-line copy of CShopItem() is size code (0x004D4033): the class is defined in that mode.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#include "engine/CShopItem.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #include "engine/CTCShop.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CDefString.h"

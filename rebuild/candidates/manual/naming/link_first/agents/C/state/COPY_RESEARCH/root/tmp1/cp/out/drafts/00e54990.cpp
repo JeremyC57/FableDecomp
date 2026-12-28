@@ -5,7 +5,7 @@
 // vectors are STLport 4.6.2 std::vector<T> from the shared stlport/fable_containers.h, CConversation / CScriptDef / pGlobalScriptDef
 // (0x0143E90C, Ego_r.pdb CDefPointer<const CScriptDef>) come from engine/CConversation.h and engine/fable_script_def_global.h.
 // BookReactions = ... is the out-of-line vector<CConversation>::operator= 0x00E54AA0 (FABLE_RETAIL_STLP_VECTOR_ASSIGN); the one-argument
-// resize is STLport's inline resize(n, T()) over the out-of-line resize(n, const T&) (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE):
+// resize is STLport's inline resize(n, T()) over the out-of-line resize(n, const T&) (FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY):
 // vector<CCharString> 0x0043332C, vector<bool> 0x00467686 (Ego_r.pdb types BookDonated / BookOwned vector<bool>; the landed
 // 0x00467686 row is std::vector<bool>::resize and 0x00CDD0A0 binds that spelling; retail's vector<bool> is a plain byte vector).
 // Name (C_SCRIPTNAMES_1): slot 3 of the script class table, a public virtual in both PDBs (UAE); the class is the shared engine/CV_BookCollectingScript.h.
@@ -17,7 +17,7 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, x) 0x0043332C is size code and only called here
 #include "stlport/fable_containers.h"
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS

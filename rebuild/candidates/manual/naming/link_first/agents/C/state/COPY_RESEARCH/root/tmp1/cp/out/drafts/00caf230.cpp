@@ -181,7 +181,7 @@ class CBaseDispatch {                             // ctlutil.h
     ITypeInfo* m_pti;                             // +0x00
 public:
     CBaseDispatch() : m_pti(0) {}
-    ~CBaseDispatch() { if (m_pti) { m_pti->Release(); } }   // the text of ctlutil.cpp; retail's ~CDeferredCommand 0x00CAF480 has it expanded
+    ~CBaseDispatch() { if (m_pti) { m_pti->Release(); } }   // 0x00CACD60, the body of ctlutil.cpp; visible here because retail's ~CDeferredCommand 0x00CAF480 has it expanded
     HRESULT __stdcall GetTypeInfoCount(UINT* pctinfo);
     HRESULT __stdcall GetTypeInfo(const IID& riid, UINT itinfo, LCID lcid, ITypeInfo** pptinfo);
     HRESULT __stdcall GetIDsOfNames(const IID& riid, LPOLESTR* rgszNames, UINT cNames, LCID lcid, DISPID* rgdispid);

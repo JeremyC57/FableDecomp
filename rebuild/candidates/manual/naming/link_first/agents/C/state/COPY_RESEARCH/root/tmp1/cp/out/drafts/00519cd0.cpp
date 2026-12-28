@@ -6,8 +6,8 @@
 // Callees: __uninitialized_copy @ 0x00513830 (CMapInfo copy constructor 0x005110B0 inside), __copy_backward @ 0x00513D40,
 //   __copy @ 0x005150E0 (copy() reduced through __copy_aux / __copy_ptrs), malloc @ 0x00BFEA0E, __destroy_aux
 //   @ 0x00515250, free @ 0x00BFEA14.
-// Layout: CMapInfo (Ego_r.pdb, 72 bytes = `0x38E38E39 ; sar 4`, `lea [n+n*8] ; shl 3`); its copy constructor, assignment
-//   and destructor are out of line, so only the size matters here.
+// Layout: CMapInfo (Ego_r.pdb, 72 bytes = `0x38E38E39 ; sar 4`, `lea [n+n*8] ; shl 3`), engine/CMapInfo.h; its copy constructor 0x005110B0 is
+//   out of line, its assignment and destructor are the implicit ones.
 // Shape: STLport 4.6 member-template `_M_range_insert(pos, first, last, const forward_iterator_tag&)` verbatim
 //   (distance, the in-place branch with `advance(mid, elems_after)`, the reallocation with three uninitialized copies).
 //   Every helper retail calls is a same-TU noinline body under `auto_inline(off)` that never touches its tag, so VC7.1

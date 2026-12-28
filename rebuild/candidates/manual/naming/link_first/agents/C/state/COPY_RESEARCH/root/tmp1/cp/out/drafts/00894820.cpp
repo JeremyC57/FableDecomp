@@ -1,0 +1,76 @@
+// CGameScriptInterface::CreateObject(const CCharString& defName, const C3DVector& position, const CCharString& scriptName) const -- create a thing object from the named def at the position (player 4, default orientation) and return its script thing, the null script thing when creation failed
+// Leaf: ?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0@Z
+// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00894820, length 290 bytes (+ int3 padding), `ret 10h` (hidden result + 3).
+// Signature from Ego_r.pdb: ?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0@Z
+//   (the overload without the float).
+// Callees: CDefinitionManager::GetDefGlobalIndexFromName @ 0x009AD410, CDefinitionManager::GetDef<CThingObjectDef>
+//   @ 0x0042B040, CThingObject::Create(long, const C3DVector&, long, const CRightHandedSet*, unsigned long, const
+//   CCharString&) @ 0x00703210 (static __fastcall), CThing::GetScriptThing() @ 0x004C7E50 (by value), CScriptThing::
+//   operator= @ 0x008AB980, CBaseClass ctor/dtor @ 0x0099A2D0 / 0x0099A2E0, operator delete @ 0x00BFE9BC, the def's slot 1.
+//   CScriptThing vtable 0x01238C8C.
+// Layout: CGameScriptInterface DefinitionManager +0x10 (Ego_r.pdb); CScriptThing = CBaseClass vptr + PImp {Data, Info}
+//   (the landed GetHero 0x00891CA0 model, with PImp an embedded counted pointer with its own copy ctor).
+// Shape: the def pointer is homed in the dead `defName` slot and released at the end (its destructor); the result
+//   is a named local default-constructed after the Create call, assigned from the by-value GetScriptThing temporary
+//   (both destructors inline), copied into the hidden result and destroyed (no NRVO in VC7.1).
+#include "fable_compiler.h"
+void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // 0x00485033, 0x0048550C
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY   // the copy of GetDef<CThingObjectDef> is its home 0x0042B040
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#include "engine/CThing.h"
+#include "engine/C3DVector.h"
+class CRightHandedSet;
+
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/CCountedPointer.h"
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+inline CScriptThing::CScriptThing() {}
+inline CScriptThing::~CScriptThing() {}
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingObjectDef.h"
+#include "engine/CGameDefinitionManager.h"
+
+
+class CThingObject : public CThing { public:
+    static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player,
+                                           const CRightHandedSet* orientation, unsigned long uid,
+                                           const CCharString& scriptName);   // 0x00703210
+};
+
+// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterface.h"
+
+CScriptThing CGameScriptInterface::CreateObject(const CCharString& defName, const C3DVector& position,
+                                                const CCharString& scriptName) const
+{
+    long index = DefinitionManager->GetDefGlobalIndexFromName(defName);
+    CDefPointer<const CThingObjectDef> def;
+    DefinitionManager->GetDef(index, &def);
+    CThingObject* object = CThingObject::Create(index, position, 4, 0, 0, scriptName);
+    CScriptThing result;
+    if (object)
+        result = object->GetScriptThing();
+    return result;
+}

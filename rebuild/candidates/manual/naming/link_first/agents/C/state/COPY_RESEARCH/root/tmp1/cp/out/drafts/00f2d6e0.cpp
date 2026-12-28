@@ -68,6 +68,47 @@ template <> void std::vector<CArenaRoundDef>::resize(std::vector<CArenaRoundDef>
 template <> void std::vector<CHeroSoulsRoundDef>::resize(std::vector<CHeroSoulsRoundDef>::size_type newSize);
 template <> std::vector<CDefString>::iterator std::vector<CDefString>::erase(std::vector<CDefString>::iterator first, std::vector<CDefString>::iterator last);
 
+template <> std::vector<CCharString>::iterator std::vector<CCharString>::erase(std::vector<CCharString>::iterator first, std::vector<CCharString>::iterator last);   // 0x0043336A
+// CPersistContext::TransferVector<long> is size code with a frame at its home 0x005815D6: the header text in that mode (an own instance takes the
+// mode of its definition, a template instance the mode of the end of the file).
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#endif
+template<> inline void CPersistContext::TransferVector<long>(const char* name, std::vector<long, std::allocator<long> >& value)
+{
+    CheckCRC(name);
+    switch (Mode) {
+    case MODE_CLEAR:
+        value.clear();
+        break;
+    case MODE_SAVE_BINARY:
+        GFSerialiseVectorBinaryOut(*PSaveStream, value);
+        break;
+    case MODE_LOAD_BINARY:
+        GFSerialiseVectorBinaryIn(*PLoadStream, value);
+        break;
+    case MODE_SAVE_TEXT: {
+        CPersistContext_TransferableVector<long> item(value);
+        TransferVectorSaveText(name, item);
+        break;
+    }
+    case MODE_LOAD_TEXT: {
+        CPersistContext_TransferableVector<long> item(value);
+        TransferVectorLoadText(name, item);
+        break;
+    }
+    default:
+#ifdef _MSC_VER
+        __assume(0);
+#endif
+        break;
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+
 // Compiled ahead of the row (retail 0x0049B8D0, landed): see the header comment.
 template void CPersistContext::TransferVector<CCharString>(const char*, std::vector<CCharString,std::allocator<CCharString> >&);
 

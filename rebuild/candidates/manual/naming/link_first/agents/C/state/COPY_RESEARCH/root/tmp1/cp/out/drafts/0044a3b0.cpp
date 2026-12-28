@@ -13,60 +13,11 @@
 // Shape: STLport push_back inline (placement copy with its null test, `_M_finish += 1` through the CSE'd element size in ebp);
 //   each name is a named local in its own scope; the overflow call gets a same-TU stand-in that never touches the
 //   __false_type tag, so VC homes the tag on the name's own slot as retail does.
-#include <stddef.h>
-
-class CCharString {
-public:
-    void* PData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);               // 0x0099EC30
-    ~CCharString();                                      // 0x0099EAE0
-};
-inline void* operator new(size_t, void* p) { return p; }
-
-namespace std {
-struct __false_type { __false_type() { } };
-template <class T> class allocator { public: allocator() { } };
-template <class T, class Alloc> class _STLP_alloc_proxy {
-public:
-    T _M_data;
-    _STLP_alloc_proxy(const Alloc&, T p) : _M_data(p) { }
-};
-template <class T, class Alloc> class _Vector_base {
-public:
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, Alloc> _M_end_of_storage;
-    _Vector_base(const Alloc& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
-};
-template <class T, class Alloc = allocator<T> > class vector : public _Vector_base<T, Alloc> {
-public:
-    vector() : _Vector_base<T, Alloc>(Alloc()) { }
-    protected:
-    void _M_insert_overflow(T* pos, const T& x, const __false_type&, unsigned int fillLen, bool atEnd);   // 0x00433530
-    public:
-    void push_back(const T& x)
-    {
-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
-            new (this->_M_finish) T(x);
-            ++this->_M_finish;
-        }
-        else
-            _M_insert_overflow(this->_M_finish, x, __false_type(), 1, true);
-    }
-};
-// Same-TU stand-in for the out-of-line overflow (the real body is 0x00433530 in another TU): it never reads the tag.
-#pragma auto_inline(off)
-template <> __declspec(noinline) void vector<CCharString, allocator<CCharString> >::_M_insert_overflow(CCharString* pos,
-    const CCharString& x, const __false_type&, unsigned int fillLen, bool atEnd)
-{
-    for (; fillLen != 0; --fillLen)
-        new (pos++) CCharString(x);
-    if (atEnd)
-        this->_M_finish = pos;
-}
-#pragma auto_inline(on)
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // vector<CCharString>::_M_insert_overflow 0x00433530 has it expanded
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 
 class CBaseClassNonCopyable {
 protected:                                         // ctor and virtual dtor are protected (IAE / MAE)

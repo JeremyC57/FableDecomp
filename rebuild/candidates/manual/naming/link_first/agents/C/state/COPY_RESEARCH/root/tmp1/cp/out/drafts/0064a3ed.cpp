@@ -4,6 +4,7 @@
 // Leaf: ?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z
 // Flags: none
 #pragma optimize("s",on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the call at the end is ReleaseData 0x0043E1C0, expanded from the inline destructor
 #define FABLE_RETAIL_CQUESTMANAGER
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
@@ -12,6 +13,26 @@
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
 #include "engine/NPlayerGui_CDrawQuestInfo.h"
 #include "engine/CQuestManager.h"
+// ReleaseData 0x0043E1C0 is speed code: the FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA text of engine/CCountedPointer.h in that mode. It stays
+// visible (declared only, the parameter's address escapes and the row changes to 104 bytes). The rest of the unit is size code.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+template<> inline void CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 namespace NPlayerGui {
 void CDrawQuestInfo::AddElement(CCountedPointer<CQuestInfoElement> pelement)
 {

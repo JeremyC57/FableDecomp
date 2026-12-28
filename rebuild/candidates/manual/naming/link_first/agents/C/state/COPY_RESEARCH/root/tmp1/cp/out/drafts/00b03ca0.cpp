@@ -1,10 +1,11 @@
 // NParticleEngine::CPSCRenderMesh::PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&) -- per-frame mesh / trail primitives of a mesh particle system
 // Grade: RELOCATION_MATCH (wfE8 10th agent).
 // Inline-budget: scoped `#pragma inline_depth(0)` round `C3DVector right = rhs.GetRight();` -- retail calls CRightHandedSet::GetRight 0x0049CE00
-//   out of line at this one site (0x00B049BB) and expands it elsewhere in the TU (sibling 0x00B01900); /d2inlT / /d2inlS sweeps cannot split it
-//   (T>=1250 expand it, T<=1200 change resize / SetPrimitiveInfo decisions). The same scoped pragma round both `CRGBColour colours[3]` /
-//   `trailColours[3]` declarations gives retail's `vector constructor iterator` 0x004038C0 over the out-of-line CRGBColour() 0x004048E0
-//   (0x00B040EF / 0x00B042AC) with no header change.
+//   out of line at this one site (0x00B049BB) and expands it elsewhere in the TU (sibling 0x00B01900); the default budget expands it here too.
+//   (The two CRGBColour[3] declarations need no pragma at the default budget: `vector constructor iterator` 0x004038C0 over CRGBColour() 0x004048E0.)
+// Inline-budget: the unit is /Gr (cdecl helpers of the vector instances take ecx / edx; GFGetInterpolatedColour is __cdecl in the PDB) with the default
+//   budget; FORCEINLINE on the few helpers retail expands here (measured one by one) replaces the total budget /d2inlT1537, which also expanded the
+//   vector instances of the object (0x00440F00, 0x00AFE6F0, 0x00AFE7C0, 0x00AFE910) further than their homes in Fable.exe.
 // Same-TU callees (lesson wfB5): retail calls the header-inline ctors / accessors below out of line; their bodies (the landed rows' texts, as
 //   the landed twin 0x00AFCC30 defines its ctors) must be visible so VC7.1 knows they do not capture the locals passed by reference:
 //   CEnginePrimitiveParticleMesh ctor 0x00B058E0, CEnginePrimitiveParticleLine ctor 0x00AFE220, CEnginePrimitiveParticleMeshGroup ctor
@@ -18,13 +19,23 @@
 //   noise_lookup) -- two ordinary named locals; with `timeSeconds` (Anniversary local time_seconds: retail calls GetInterpolatedLifetimerInSeconds
 //   0x00AF85E0 and pops the result, 0x00B0456B) they set the x87 order of the first trail GetRecordedPos interpolation (0x00B050A8).
 // Leaf: ?PreparePrimitives@CPSCRenderMesh@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
-// Flags: /d2inlT1537
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B03CA0, 6468 bytes, thiscall, ebp frame (`lea ebp,[esp-64h]`), `ret 14h`.
 // Identity: slot 13 of vtable 0x0129F96C (FableWin.pdb ?PreparePrimitives@CPSCRenderMesh@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z).
 // Same TU as the matched CPSCRenderMesh::AddToBoundingSphere 0x00B01900 (wfD6): its class model, helpers, opt-ins and flags; idioms of the
 //   landed twin CPSCRenderSprite::PreparePrimitives 0x00AFCC30.
 // Retail-asm: 0x00B03D26 `fistp dword ptr [ebp+4Ch]` (GFFloatToLongNear) and 0x00B05042 `fistp dword ptr [ebp+4Ch]` (GFFloatToLongCeil):
 //   VC7.1 emits no bare dword fistp from C++ (proven-impossible list).
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD   // vector<CArray<long> >::_M_fill_insert 0x00AFE7C0
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22   // vector<long>::_M_fill_insert 0x00440F00
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // __copy / fill / __copy_backward of CArray<long>
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CPARTICLE_PRIMITIVEINFO_FORCEINLINE
+#define FABLE_RETAIL_CPARTICLE_BOUNDING_POS_PASS32
+#define FABLE_RETAIL_CPARTICLE_BOUNDING_RECORDED_PASS24
+#define FABLE_RETAIL_CPARTICLESYSTEM_BOUNDING_TRANSFORM_PASS24
+#define FABLE_RETAIL_CQUATERNION_RHS_EARLY_PASS25
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
@@ -227,7 +238,7 @@ inline __declspec(noinline) CEnginePrimitiveParticleMesh::CEnginePrimitivePartic
 #include "engine/CIEngine.h"
 #include "engine/GFFastCos.h"
 #include "engine/CEngineRenderEnums.h"
-CRGBColour GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);   // 0x00A44250
+CRGBColour FABLE_CDECL GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);   // 0x00A44250
 // No shared header: CEnginePrimitiveParticleMeshGroup (ctor 0x00AFEAD0, out of line) and CEnginePrimitiveParticleLineGroup (type 0x1A,
 // ctor inline: FableWin ??0CEnginePrimitiveParticleLineGroup@@QAE@KGW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@@Z).
 class CEnginePrimitiveParticleMeshGroup : public CEnginePrimitive { public:
@@ -257,7 +268,7 @@ const CMeshDataBank& FABLE_FASTCALL GetMeshBank();      // 0x00AEAAB0
 long FABLE_FASTCALL GetTickRate();                      // 0x00AEA9F0
 float FABLE_FASTCALL GetOneOverTickRate();              // 0x00AEAA00
 CParticleEmitterManager& FABLE_FASTCALL GetParticleEmitterManager();   // 0x00AEAAF0
-inline float FABLE_FASTCALL GFSmoothFadeValue(float value){return 0.5f-GFFastCos(value*0.5f)*0.5f;}
+FABLE_FORCEINLINE float FABLE_FASTCALL GFSmoothFadeValue(float value){return 0.5f-GFFastCos(value*0.5f)*0.5f;}
 class CPSCRenderMesh : public CPSCBase {
 public:
     long BankIndex;                                     // +0x0c
@@ -330,9 +341,7 @@ void CPSCRenderMesh::PreparePrimitives(const float interpolate, const CEnginePri
         EEnginePrimitiveBlendMode blendMode = (EEnginePrimitiveBlendMode)BlendMode;
         EEnginePrimitiveBlendOp blendOp = (EEnginePrimitiveBlendOp)BlendOp;
         CRGBColour colour;
-#pragma inline_depth(0)
         CRGBColour colours[3];
-#pragma inline_depth()
         long trailPrimIndex = 0;
         if (BankIndex) {
             CMatrix3x4 worldTransform;
@@ -349,9 +358,7 @@ void CPSCRenderMesh::PreparePrimitives(const float interpolate, const CEnginePri
         }
         EEnginePrimitiveBlendMode trailBlendMode = (EEnginePrimitiveBlendMode)TrailBlendMode;
         EEnginePrimitiveBlendOp trailBlendOp = (EEnginePrimitiveBlendOp)TrailBlendOp;
-#pragma inline_depth(0)
         CRGBColour trailColours[3];
-#pragma inline_depth()
         if (TrailBankIndex) {
             trailColours[0] = TrailUseStartColour ? TrailStartColour : TrailUseMidColour ? TrailMidColour : TrailUseEndColour ? TrailEndColour : CRGBColour(255, 255, 255, 255);
             trailColours[2] = TrailUseEndColour ? TrailEndColour : TrailUseMidColour ? TrailMidColour : TrailUseStartColour ? TrailStartColour : CRGBColour(255, 255, 255, 255);

@@ -4,7 +4,7 @@
 // Leaf: ?_M_copy@?$_Rb_tree@W4EHeroExperienceStatCategory@@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@U?$less@W4EHeroExperienceStatCategory@@@3@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@2@PAU32@0@Z
 // Flags: /d2inlS20
 // Inline-budget: /d2inlS20 -- STLport's inline _Construct inside _M_create_node: retail expands it (the flag of the _M_create_node home rows); without the
-//   flag the copy of _M_create_node in this unit calls _Construct (32 bytes, home 34). The leaf's bytes are the same with and without it.
+//   flag the copy of _M_create_node in this unit calls _Construct. The leaf's bytes are the same with and without it.
 // Inline-budget: FABLE_FORCEINLINE _M_clone_node (opt-in FABLE_RETAIL_STLP_TREE_MCOPY_BODY) -- retail expands it at both clone sites, as in
 //   the byte twin 0x00461533 (NF61 hand-proof on 0x00432AA8: VC7.1 /Os calls it out of line, also under /d2inlS20).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004F99DE, 144 bytes, frame-pointer size TU (`optimize("s",on)`),

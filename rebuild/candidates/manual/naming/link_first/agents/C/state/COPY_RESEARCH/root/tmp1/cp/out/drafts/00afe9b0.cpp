@@ -1,6 +1,7 @@
 // NParticleEngine::CParticle::SetPrimitiveInfo(long list, long index, const CEnginePrimitiveHandle& parent, long id) -- grow the per-list
 //   primitive-ID table and the parent-handle list as needed, store the ID, then assign the parent handle.
 // Leaf: ?SetPrimitiveInfo@CParticle@NParticleEngine@@QAEXJJABVCEnginePrimitiveHandle@@J@Z
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AFE9B0, 282 bytes (`ret 10h`): the out-of-line copy of the inline member.
 // Identity (NF56, round 7, seen while porting this row's q10427 binding): FableWin.pdb 0x02F2A9A0
 //   ?SetPrimitiveInfo@CParticle@NParticleEngine@@QAEXJJABVCEnginePrimitiveHandle@@J@Z; engine/CParticle.h (FABLE_RETAIL_CPARTICLE_SPRITE)
@@ -31,11 +32,13 @@
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_CPARTICLE_SPRITE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD   // vector<CArray<long> >::_M_fill_insert 0x00AFE7C0
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22   // vector<long>::_M_fill_insert 0x00440F00
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // 0x00AF72D0 as in Fable.exe
 #include "engine/CParticle.h"
 
 typedef void (NParticleEngine::CParticle::*SetPrimitiveInfoMember)(long, long, const CEnginePrimitiveHandle&, long);
-SetPrimitiveInfoMember Kill_00afe9b0()
+SetPrimitiveInfoMember FABLE_CDECL Kill_00afe9b0()
 {
     return &NParticleEngine::CParticle::SetPrimitiveInfo;
 }

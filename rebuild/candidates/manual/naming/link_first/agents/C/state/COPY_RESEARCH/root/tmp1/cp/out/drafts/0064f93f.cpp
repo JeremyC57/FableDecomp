@@ -29,7 +29,7 @@ namespace NPlayerGui {
 //   44-byte body is jumped to by the 5-byte destructor COMDAT 0x0065536C (`jmp 0x00654B4F`), the CComponent / CAction / CList pattern of
 //   engine/CCountedPointer.h (~CCountedPointer() { ReleaseData(); }; FableWin: ~CCountedPointer 17 bytes calls ReleaseData). The opt-in
 //   below makes the destructor that inline wrapper, so the call binds ?ReleaseData@ for CCountedPointer<CQuestInfoElementTimer>.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x0043E1C0 is speed code and only called here
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x006570BC as in Fable.exe
 #include "engine/CCountedPointer.h"
 class CTimer;

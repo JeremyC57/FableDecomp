@@ -10,7 +10,7 @@
 //   DESCRIPTIVE-by-library: no PDB, string or caller names this address (both PDBs are Dinkumware builds); the map spelling follows
 //   STLport 4.6 _map.h (4-argument map). Was the stand-in _global::RbTree_Clear_006dc970 (leaf ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z,
 //   also defined by 0x00869900) over a local node model calling ?Detach_004e6e0c@CTCCarryable@@QAEXI@Z.
-// Port (NF83): one explicit instantiation of map::clear on stlport/fable_map.h + engine/CComboMultiplierData.h with TREE_MERASE_NOINLINE
+// Port (NF83): one explicit instantiation of map::clear on stlport/fable_map.h + engine/CComboMultiplierData.h with TREE_MERASE_DECL_ONLY (_M_erase is size code of another unit, only called here)
 //   (the 0x00869900 form).
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #include "stlport/fable_map.h"

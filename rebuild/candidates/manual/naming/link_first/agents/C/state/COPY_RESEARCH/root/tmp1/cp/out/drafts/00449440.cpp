@@ -29,6 +29,7 @@ template <class _T1, class _T2> struct pair {
     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }   // STLport 4.6 _pair.h
 };
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 template <class _Tp> inline void _Destroy(_Tp* __p) { __p->~_Tp(); }
 template <class _InputIter, class _ForwardIter>
@@ -98,9 +99,10 @@ void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, co
                                             bool __atend)   // STLport 4.6 _vector.c
 {
     const size_t __old_size = size();
-    const size_t __len = __old_size + (__old_size < __fill_len ? __fill_len : __old_size);
+    const size_t __len = __old_size + (max)(__old_size, __fill_len);
     _Tp* __new_start = _M_allocate(__len);
-    _Tp* __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+    _Tp* __new_finish = __new_start;
+    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
     if (__fill_len == 1) {
         _Construct(__new_finish, __x);
         ++__new_finish;

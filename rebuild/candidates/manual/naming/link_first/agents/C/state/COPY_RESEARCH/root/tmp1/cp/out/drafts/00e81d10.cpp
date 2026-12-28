@@ -12,9 +12,9 @@
 
 // NF48 (round 7, follower of the 0x0043332C respelling): the def-name lists are STLport 4.6.2 std::vector<CCharString> from the shared
 // stlport/fable_containers.h (a local vector<T> stand-in before): the one-argument resize is STLport's inline resize(n, T()) over the
-// out-of-line vector<CCharString>::resize(size_type, const CCharString&) 0x0043332C (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE).
+// out-of-line vector<CCharString>::resize(size_type, const CCharString&) 0x0043332C (FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY).
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, x) 0x0043332C is size code and only called here
 #include "stlport/fable_containers.h"
 namespace NScript { class CPredicateBase; }
 #define FABLE_RETAIL_CCHARSTRING

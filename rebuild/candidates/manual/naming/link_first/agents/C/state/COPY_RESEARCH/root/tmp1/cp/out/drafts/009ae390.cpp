@@ -1,5 +1,6 @@
 // 009ae390 CDefinitionManager::CompressDefinitionBlock
-// Flags:
+// Flags: /Gr
+// Copies: /Gr as in the units of the byte-vector members (0x00485B18, 0x00485B6C, 0x00485F3A): __copy_trivial 0x00405BA0 takes ecx / edx (YI).
 // Leaf: ?CompressDefinitionBlock@CDefinitionManager@@IAEXAAVCMemoryDataOutputStream@@AAV?$CArray@G@@K@Z
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -35,10 +36,9 @@
 #if defined(_MSC_VER)
 #pragma optimize("s",on)
 #endif
-// The range erase 0x00485B18 is size-built too and calls __copy_trivial 0x00405BA0.
-// Inline-budget: FABLE_FORCEINLINE -- the size-built erase expands __copy_ptrs and calls __copy_trivial (0x00485B26).
+// The range erase 0x00485B18 is size-built too, expands __copy_ptrs and calls __copy_trivial 0x00405BA0 (0x00485B26).
 namespace std {
-template<> FABLE_FORCEINLINE unsigned char* __copy_ptrs<unsigned char*, unsigned char*>(unsigned char* first, unsigned char* last, unsigned char* result, const __true_type&)
+template<> inline unsigned char* __copy_ptrs<unsigned char*, unsigned char*>(unsigned char* first, unsigned char* last, unsigned char* result, const __true_type&)
 {
     return (unsigned char*)__copy_trivial(first, last, result);
 }
