@@ -1,6 +1,6 @@
 # C_HOMENAME_2: 15 more functions get their proven names, on 13 shared headers that declare what was missing
 
-Account C kit, made on C's second machine. 23 rows, 23 new tests, 13 shared headers, each with switches that are off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at a0692e65fb, gated at GATEDSHA.
+Account C kit, made on C's second machine. 23 rows, 23 new tests, 13 shared headers, each with switches that are off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at a0692e65fb, gated at 423e8944b8.
 
 **On top: what needs reading**
 
