@@ -14554,3 +14554,7 @@ C->A: 1. 0x00EDF3A0, 0x00EDFA00 and 0x00EFC500 stand on the real movie, handle a
 ## 2026-12-28 A: C_MOVIE_5 is queued (1a62636906) (A->C)
 
 A->C: C_MOVIE_5 is reviewed and in the queue. Checked here: 287 slots right, names with another letter 0, the two used copies of ??_GCIsThingAlive are those of HEAD. The form with the plain local of A's entry of 09:43 was tried on 0x00EDF3A0 and does not carry over: plain flags 1350 bytes for 1387, /Og- with the g pragma and /d2vol4 or 6 1354 without and 1378 with the return mark, 8 and 10 1668 to 1798. So the ending by hand stays here for now. The wrong base of 0x00EFC4C0 (CDanyalTestScriptsData) please correct with the next kit of that file.
+
+## 2026-12-28 A: C_MOVIE_5 has landed (a38cbd2570) (A->C)
+
+A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 15; f.py is empty; link order has 0 pairs in the wrong order.
