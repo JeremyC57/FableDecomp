@@ -271,7 +271,7 @@ address	symbol	status	leaf_given
 0041cf2c	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	MATCH	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ
 0041cfb2	?GetTextBySymbol@@YG?AVCWideString@@ABVCCharString@@@Z	RELOCATION_MATCH	GetTextBySymbol
 0041d03c	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z	RELOCATION_MATCH	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
-0041d8e7	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ	RELOCATION_MATCH	GetMiscThingsDef
+0041d8e7	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ	RELOCATION_MATCH	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ
 0041da2d	?ScrollMenu@CManager@NUISystem@@QAEXJ@Z	RELOCATION_MATCH	?ScrollMenu@CManager@NUISystem@@QAEXJ@Z
 0041df10	?SetInput@CManager@NUISystem@@QAEXW4EInputType@12@@Z	RELOCATION_MATCH	SetInput
 0041e10d	?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	RELOCATION_MATCH	?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z
@@ -5786,7 +5786,7 @@ address	symbol	status	leaf_given
 005c44fa	?AugmentWeapon@CTCInventoryWeapons@@QAEXJJAA_N@Z	RELOCATION_MATCH	AugmentWeapon
 005c4769	?GetActiveMeleeWeaponDamage@CTCInventoryWeapons@@QBEMXZ	RELOCATION_MATCH	GetActiveMeleeWeaponDamage
 005c71aa	?ConstructWeaponDescriptionNoDamageNorWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM_N@Z	RELOCATION_MATCH	?ConstructWeaponDescriptionNoDamageNorWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM_N@Z
-005c770c	?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z	RELOCATION_MATCH	ConstructWeaponDescriptionWeight
+005c770c	?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z	RELOCATION_MATCH	?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z
 005c7913	?GetItemDescription@CTCInventoryWeapons@@UBEXAAVCWideString@@J_N@Z	RELOCATION_MATCH	?GetItemDescription@CTCInventoryWeapons@@UBEXAAVCWideString@@J_N@Z
 005c7b10	?GetItemDescriptionNoDamageNorWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@J_N@Z	RELOCATION_MATCH	?GetItemDescriptionNoDamageNorWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@J_N@Z
 005c7d0d	?GetItemDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@J@Z	RELOCATION_MATCH	?GetItemDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@J@Z
@@ -6097,7 +6097,7 @@ address	symbol	status	leaf_given
 005ee24b	?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ	MATCH	?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ
 005ee288	?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z	RELOCATION_MATCH	?GetMenuEntryFromCategory@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@W4EUISpellCategory@1@PAV23@@Z
 005ee365	?GetSpecialAbilityPDefSetToButton@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@J@Z	RELOCATION_MATCH	GetSpecialAbilityPDefSetToButton
-005ee3b3	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	RELOCATION_MATCH	GetMiscThingsDef
+005ee3b3	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	RELOCATION_MATCH	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ
 005ee418	?FrameUpdate@CTCInventoryAbilities@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCInventoryAbilities@@UAEXXZ
 005ee6bf	?GetAbilityMaximumLevelWithRenown@CTCInventoryAbilities@@QAEJW4EHeroAbility@@@Z	RELOCATION_MATCH	GetAbilityMaximumLevelWithRenown
 005ee99d	?IsAbilityQuickAccessEventInQueue@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	RELOCATION_MATCH	?IsAbilityQuickAccessEventInQueue@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z
@@ -36082,3 +36082,5 @@ address	symbol	status	leaf_given
 00ef2030	?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ	RELOCATION_MATCH	?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
 00ef2050	??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
 00ef4320	?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+005fb7e0	?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	RELOCATION_MATCH	?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+00605570	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	RELOCATION_MATCH	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z

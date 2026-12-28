@@ -37278,7 +37278,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?reserve@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z	009b4d80	009aed70
 ?reserve@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAEXI@Z	00800ca0	008008b0
 ?resize@?$CArray@E@@QAEXKABE@Z	00486189	00aa48d0
-?resize@?$vector@K@@QAEXKABK@Z	004428f0	005c770c
 ?resize@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXIABQBVCTexture@@@Z	00bee5d0	00bec950
 ?resize@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@QAEXIABVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@Z	00728f20	007280c0
 ?resize@CLongVector@@QAEXIABJ@Z	004428f0	00b094b0
@@ -48773,3 +48772,4 @@ __real@45942000	01257088	005faba0
 ?Main@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5840	00ef5840
 ?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5cb0	00ef5cb0
 ?Main@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5ff0	00ef5ff0
+?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z	005fb630	005fb630

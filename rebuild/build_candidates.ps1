@@ -253939,6 +253939,7 @@ $catalog = @(
         Module = 'CTCInventoryMap'
         Source = '00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp'
         TestSource = '00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT39'
         PassPattern = '005fb7e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -397192,7 +397193,7 @@ $catalog = @(
         Module = 'CTCInventoryMap'
         Source = '00/60/CTCInventoryMap_ConstructRegionDescription_00605570.cpp'
         TestSource = '00/60/CTCInventoryMap_ConstructRegionDescription_00605570_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT107'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT76'
         PassPattern = '00605570_TEST PASS'
     }
     [pscustomobject]@{

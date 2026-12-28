@@ -1,16 +1,12 @@
 // CTCInventoryMap::ConstructRegionDescription(NUISystem::CComponent* parent, CRegion& region, bool pc) -- build the map screen's region description panel: find (or create) the region's cached CUIRegionInfo, add the description text, the hero's crime report, the region's quests, the shop / buyable-building counts (visited regions only) and the map-keys line
 // Leaf: ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
-// Flags: /d2inlT107
-// Inline-budget: /d2inlT107 -- retail expands GetDef<NUISystem::CUIMiscThingsDef> at its one site (0x00605819) but calls
-//   CCountedPointer<CComponent>::Reset 0x00429C6F at all eight sites. c2 inline trace (tools/inl, c2.dll 0x1078D1AA, regime 0, pen 0,
-//   g <= 2036): GetDef c1 106, Reset c1 95, score = c1*(1/f + 2)/3 (f >= 1), expanded iff score < T (default 74). Every Reset site is
-//   one arm of an `if (pc)` (f = F/2) and GetDef sits at the join (F), so at T 74 GetDef needs F > 10.6 while Reset needs F/2 <= 2.97:
-//   no control-flow spelling satisfies both (the `for` search loops give F 7.5: GetDef 75 called, Reset 71 expanded; the `while` loops
-//   F 1.0: GetDef 106, Reset 108). With the `while` loops the smallest threshold that separates them is T 107 (GetDef 106 < 107 <= 108
-//   Reset); every other decision is unchanged and equals retail (push_back / CUIRegionInfo() / LowerBound / find / dtors expanded,
-//   _M_insert_overflow and __find called). Per-row flag only, source untouched (owner decision 2026-11-08, EXTRA_RULES).
+// Flags: /d2inlT76
+// Inline-budget: /d2inlT76 (smallest; T76 to T120 are right) -- vector<CUIRegionInfo>::_M_insert_overflow 0x00618420, which push_back calls: Fable.exe expands all three __uninitialized_copy there (303 bytes).
+//   Up to T75 the last one is called (295 bytes); this function has its 1890 bytes either way. From T121 on this function is wrong (2103 bytes).
+// Inline-budget: __declspec(noinline) through the header opt-in FABLE_RETAIL_STLP_FIND_NOINLINE_BODY -- Fable.exe calls std::__find<long*, long> 0x0050E540 (at 0x00605ACE). Without the opt-in the
+//   function is only declared, and this one has 1891 bytes for 1890 (first difference at 0x00605ABA, the place of the unused tag; see Lever).
 // Retail: Fable.exe 0x00605570, 1890 bytes (`ret 0Ch` at 0x00605CCF, int3 after; next function 0x00605CE0 UpdateVisitedRegions),
-//   esp frame (sub esp,5Ch). Name: Ego_r.pdb + FableWin.pdb ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+//   esp frame (sub esp,5Ch). Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
 //   (protected; Ego_r donor 0x00655290 between ConstructRegionDescriptionQuests / ...Shops / ...BuyableBuildings and ConstructQuestsScreenPC;
 //   it calls those three and ConstructRegionDescriptionMapKeys, all with its own parent / region / pc).
 // Callees (each checked with rel.py against retail's target): CTCBase::PeekWorld 0x00686A80, CWorld slot 13 PeekWorldMap,
@@ -25,7 +21,7 @@
 //   0x006001E0 / BuyableBuildings 0x00600B60 / MapKeys 0x005FB7E0, CMainGameComponent::PMainGameComponent 0x013B86A0, operator delete
 //   0x00BFE9BC.
 // Shape: the region-info search is written twice (retail has two complete copies of the loop: 0x006055F7 for another region,
-//   0x00605660 after `recompute = true` for the hero's current region), each a `while` loop over UIRegionsInfo that re-reads the
+//   0x00605660 after `recompute = true` for the hero's current region), each a `for` loop over UIRegionsInfo that re-reads the
 //   region number every pass; the `!=` arm first gives retail's layout. A miss appends a zeroed CUIRegionInfo (push_back of the
 //   CUIRegionInfo() temporary) and tags it with the region number. The unused `text` / `misc_def` pair and the UI_MISC_THINGS_DEF lookup
 //   are the region builders' common preamble (Shops / BuyableBuildings / MapKeys have it too). Each PC/UI template choice is an if/else
@@ -33,7 +29,7 @@
 //   loads it before the call and keeps it across, 0x006058B4 / 0x00605A66 / 0x00605BC4). The description uses the region def's
 //   RegionDescription text id when the def exists and has one (two GetPRegionDef() temporaries, conditionally destroyed), else the
 //   display name. The visited test is std::find over VisitedRegions; Shops / BuyableBuildings run only for a visited region.
-// Levers: the two `while` loops (static frequency after them drops back to the entry's, see Inline-budget); a same-TU noinline body of
+// Lever: a same-TU noinline body of
 //   STLport's __find that never touches its tag, so c2 homes the random_access_iterator_tag temporary in the live `region` argument slot
 //   as retail does (0x00605ABE `lea eax,[esp+74h]`; declaration-only it took a frame byte, EXTRA_RULES "STLport tag on a LIVE argument").
 // B_SH_FIND_LONG (2026-12-22): the row-local copy of std::__find is gone; the shared stlport/fable_algorithm.h body is used. Bytes unchanged.
@@ -63,6 +59,7 @@
 #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
 #define FABLE_RETAIL_CTEXT
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CRESOURCELIST
@@ -95,38 +92,46 @@
 #include "engine/CTCInventoryMap.h"
 
 
-// CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) (Ego_r.pdb ??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@...;
-// out-of-line instance 0x0042B312, which the landed siblings Shops 0x006001E0 / BuyableBuildings 0x00600B60 call): the template body,
-// visible and inlinable here; retail expands it at this row's one site (0x00605819..0x00605858).
-template<class T> bool CDefinitionManager::GetDef(long index,CDefPointer<const T>* result)const {
-    if(index<=0)return false;
-    CDefPointer<const CDefClassBase> definition=GetPDefFromGlobalIndex(index);
-    if(!definition.IsNull()) { result->SetDynamicCast(definition);return true; }
+// CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef> 0x0042B312 (Ego_r.pdb): expanded at this row's one site (0x00605819..0x00605858).
+// Fidelity: scaffolding, not retail. Fable.exe kept the size-compiled copy of this member; an explicit specialisation takes the optimize state at its place.
+// The shared header's own body of it is __declspec(noinline), for rows that call it.
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
+template<> inline bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long index, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
+{
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (def.Get()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
     return false;
 }
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
 
 void CTCInventoryMap::ConstructRegionDescription(NUISystem::CComponent* parent, CRegion& region, bool pc)
 {
     bool recompute = false;
     CUIRegionInfo* info = NULL;
     if (PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName()) != PeekWorld().PeekWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())) {
-        unsigned long i = 0;
-        while (i < UIRegionsInfo.size()) {
+        for (unsigned long i = 0; i < UIRegionsInfo.size(); ++i) {
             if (UIRegionsInfo[i].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
                 info = &UIRegionsInfo[i];
                 break;
             }
-            ++i;
         }
     } else {
         recompute = true;
-        unsigned long i = 0;
-        while (i < UIRegionsInfo.size()) {
+        for (unsigned long i = 0; i < UIRegionsInfo.size(); ++i) {
             if (UIRegionsInfo[i].Region == PeekWorld().PeekWorldMap().GetRegionNumberFromName(region.GetName())) {
                 info = &UIRegionsInfo[i];
                 break;
             }
-            ++i;
         }
     }
     if (!info) {

@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 26869 landed candidate objects
+orphan check: preprocessor cache 28817 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26869 hits (1953 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z: 41 landed objects define or reference it, 41 not cleared
+  ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z: 3 landed objects define or reference it, 3 not cleared
+  ?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z: 0 landed objects define or reference it, 0 not cleared

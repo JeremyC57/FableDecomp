@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00605570   RELOCATION_MATCH PASS   ConstructRegionDescription
+
+WINS: 1
+  00605570 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
