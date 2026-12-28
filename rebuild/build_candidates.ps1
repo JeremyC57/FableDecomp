@@ -259829,6 +259829,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferObjectLoadText_009bba40.cpp'
         TestSource = '00/9b/CPersistContext_TransferObjectLoadText_009bba40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bba40_TEST PASS'
     }
     [pscustomobject]@{
@@ -283966,7 +283967,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_Init_009ba9d0.cpp'
         TestSource = '00/9b/CPersistContext_Init_009ba9d0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /W3'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009ba9d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -283974,7 +283975,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_CPersistContext_009badd0.cpp'
         TestSource = '00/9b/CPersistContext_CPersistContext_009badd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /W3'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009badd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -371529,6 +371530,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_CleanOutLine_009bb0d0.cpp'
         TestSource = '00/9b/CPersistContext_CleanOutLine_009bb0d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bb0d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -381589,6 +381591,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferVectorLoadText_009bb110.cpp'
         TestSource = '00/9b/CPersistContext_TransferVectorLoadText_009bb110_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bb110_TEST PASS'
     }
     [pscustomobject]@{
@@ -386816,6 +386819,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120.cpp'
         TestSource = '00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bc120_TEST PASS'
     }
     [pscustomobject]@{
@@ -413709,6 +413713,7 @@ $catalog = @(
         Module = 'CPersistContext'
         Source = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0.cpp'
         TestSource = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009bbcc0_TEST PASS'
     }
     [pscustomobject]@{

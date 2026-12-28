@@ -1,206 +1,153 @@
-// Behaviour test for 009bba40 (CPersistContext::TransferObjectLoadText): every "name ... ;" occurrence is transferred and blanked
-// in the clean string (newlines kept); a missing ';' reports an error; SingleTransfer stops after the first.
+// Behaviour test for 0x009BBA40, CPersistContext::TransferObjectLoadText(const char*, CPersistContext_TransferableComponentGenericType&). It links the row's object.
+// Behind every place of the name the object reads itself; then a semicolon has to come, and the text from the name to it is blanked out.
+// With SingleTransfer the first place is the last.
+// String, parser and context as fable_string.h, engine/CStringParser.h and engine/CPersistContext.h lay them out.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-#include <string>
-#ifndef _MSC_VER
-#define __cdecl
-#endif
-// CPersistContext::TransferObjectLoadText(const char* name, CPersistContext_TransferableObjectBase& item) -- text load of a named object: on a copy of the context's parser, for every occurrence of the name (until the context is finished) let the object read itself, then require the closing ";" (cleaning the consumed text out of the source string with spaces, newlines kept) or report the error
-// Leaf: ?TransferObjectLoadText@CPersistContext@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x009BBA40, 417 bytes + padding (`ret 8`). Callees: CStringParser(const CStringParser&) @ 0x0046381B,
-// CCharString(const char*, long) @ 0x0099EBF0 / dtor @ 0x0099EAE0, CStringParser 0x009B9C00 (descriptive SkipToItem), ReadAsSymbol
-// @ 0x009BA790, CBasicString<char>::operator== @ 0x004115A0, CPersistContext::Error @ 0x009BAA90, the comment list dtor 0x004046B0,
-// ~CBaseClass 0x0099A2E0; the item's TransferIn is its vtable slot 1. Literals: "" 0x0122D70E, ";" 0x0123542C, the error message
-// @ 0x01235404 (text not recovered; the literal here is a placeholder, relocation-masked).
-// Layout: CPersistContext per Ego_r.pdb (as the landed TransferMap 0x00757160); CStringParser retail 0x28 bytes (landed copy ctor
-// 0x0046381B); CCharString as the landed CCombatAction_FallStunned ctor 0x008EDA90.
-// Shape: the loop condition converts the name IMPLICITLY (CCharString(const char*, long = -1)): an explicit CCharString(name, -1)
-// pushes the constructor's returned eax and swaps the temporary's frame slot with the error message's; the message is a named
-// local of the else block; the cleaning loop's end is a local read before the PStringToClean test.
-#pragma pack(push, 1)
-struct CBasicStringChar {
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-    bool operator==(const char* text) const;    // 0x004115A0
-};
-class CCharStringData { public:
-    CBasicStringChar Data;
-    long             NoRefs;
-};
-#pragma pack(pop)
-extern char g_emptyLiteral_0129aaf4[];          // 0x0129AAF4: ""
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                             // 0x0099EAE0
-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
-class CBaseClass {
-public:  virtual ~CBaseClass(); };             // dtor 0x0099A2E0
-struct CStringParserCommentList { void* head; ~CStringParserCommentList(); };   // 0x004046B0
-struct CCursorPos {
-    bool InQuotes;                              // +0x00
-    long StringPos;                             // +0x04
-    long Line;                                  // +0x08
-};
-class CStringParser : public CBaseClass { public:                  // retail 0x28 bytes
-    char*                    String;            // +0x04
-    unsigned long            BaseLineOffset;    // +0x08
-    CCharString              Filename;          // +0x0c
-    CCharString              TempCharString;    // +0x10
-    CStringParserCommentList Comments;          // +0x14
-    void (*ErrorCallback)(CCharString*);        // +0x18
-    CCursorPos               CursorPos;         // +0x1c
-    CStringParser(const CStringParser& other);  // 0x0046381B
-    CStringParser(char* s) : String(s), BaseLineOffset(0), Filename("", -1), TempCharString("", -1), ErrorCallback(0)   // test only
-    { Comments.head = 0; CursorPos.InQuotes = false; CursorPos.StringPos = 0; CursorPos.Line = 0; }
-    bool SkipToItem(const CCharString& name);   // 0x009B9C00 (descriptive)
-    CCharString ReadAsSymbol();                 // 0x009BA790
-};
-class CPersistContext;
-struct CPersistContext_TransferableObjectBase {
-    virtual void v00();
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser);   // slot 1 (+4)
-};
-class CDefinitionManager;
-class CSymbolMap;
-class CMemoryDataInputStream;
-class CDataOutputStream;
-class CPersistContext { public:
-    CDefinitionManager*     PDefinitionManager;           // +0x00
-    CSymbolMap*             PSymbolMap;                   // +0x04
-    CStringParser*          PParser;                      // +0x08
-    void (__cdecl*          ErrorCallback)(CCharString*); // +0x0c
-    CCharString*            PStringToClean;               // +0x10
-    bool                    UseDefaults;                  // +0x14
-    bool                    UseCRCCheck;                  // +0x15
-    bool                    SingleTransfer;               // +0x16
-    bool                    Finished;                     // +0x17
-    long                    Mode;                         // +0x18
-    bool                    Binary;                       // +0x1c
-    CCharString*            PStringToSaveTo;              // +0x20
-    CMemoryDataInputStream* PLoadStream;                  // +0x24
-    CDataOutputStream*      PSaveStream;                  // +0x28
-    void Error(const CStringParser& parser, const CCharString& message);   // 0x009BAA90
-    void TransferObjectLoadText(const char* name, CPersistContext_TransferableObjectBase& item);
-};
 
-void CPersistContext::TransferObjectLoadText(const char* name, CPersistContext_TransferableObjectBase& item)
-{
-    CStringParser parser(*PParser);
-    long nameLength = strlen(name);
-    while (!Finished && parser.SkipToItem(name)) {
-        long start = parser.CursorPos.StringPos - nameLength;
-        item.TransferIn(this, &parser);
-        if (SingleTransfer)
-            Finished = true;
-        if (parser.ReadAsSymbol() == ";") {
-            long end = parser.CursorPos.StringPos;
-            if (PStringToClean) {
-                char* text = PStringToClean->GetString();
-                for (long i = start; i < end; ++i)
-                    if (text[i] != '\n')
-                        text[i] = ' ';
-            }
-        } else {
-            CCharString message("Unable to find terminating semicolon.", -1);
-            Error(parser, message);
-        }
-    }
-}
+#pragma comment(linker, "/alternatename:@Run@16=?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_NullLetter")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@StringDefault@4")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@StringAssign@12")
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=@StringJoin@12")
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseConstructor@4")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@BaseDestructor@4")
+#pragma comment(linker, "/alternatename:?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z=@ParserInit@24")
+#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z=@ParserFromLetters@24")
+#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABV0@@Z=@ParserCopy@12")
+#pragma comment(linker, "/alternatename:?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z=@SkipPastWholeString@12")
+#pragma comment(linker, "/alternatename:?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z=@SkipPastString@12")
+#pragma comment(linker, "/alternatename:?SetStringPos@CStringParser@@QAEXK@Z=@SetStringPos@12")
+#pragma comment(linker, "/alternatename:?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ=@ReadAsSymbol@12")
+#pragma comment(linker, "/alternatename:?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ=@ReadAsString@12")
+#pragma comment(linker, "/alternatename:?ReadAsStringUntilPastString@CStringParser@@QAE?AVCCharString@@ABV2@@Z=@ReadAsStringUntilPastString@16")
+#pragma comment(linker, "/alternatename:?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z=@ReadLong@12")
+#pragma comment(linker, "/alternatename:?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z=@PersistError@16")
+#pragma comment(linker, "/alternatename:??_GCStringParser@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?CheckUnknownSymbols@CPersistContext@@QAEXXZ=_Unexpected")
 
-char g_emptyLiteral_0129aaf4[] = "";
-bool CBasicStringChar::operator==(const char* text) const { return std::strcmp(PData, text) == 0; }
-CCharString::CCharString(const char* text, long)
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+void operator delete(void*) { Unexpected(); }
+struct Data { char* Letters; unsigned long Length, Room; long NoRefs; };
+struct String { Data* PStringData; };
+typedef void (__fastcall* Callback)(const String&);
+struct Parser { void* Vptr; const char* Text; unsigned long BaseLineOffset; String Filename, TempCharString; void** Comments; Callback ErrorCallback; bool InQuotes; char Pad[3]; unsigned long StringPos, Line; };
+struct Context { const void* Definitions; const void* Symbols; Parser* PParser; Callback ErrorCallback; String* PStringToClean; bool UseDefaults, UseCRCCheck, SingleTransfer, Finished; int Mode; bool Binary; char Pad[3]; void* Rest[3]; };
+static void __fastcall OnContextError(const String&) { Unexpected(); }
+static void __fastcall OnParserError(const String&) { Unexpected(); }
+
+static int g_bad, g_parsers;
+extern "C" const char NullLetter = 0;
+// Every string that the function makes is noted by its place and has to be given back once.
+static const String* g_live[64];
+static int g_strings;
+static void Note(const String* s, bool made)
 {
-    PStringData = new CCharStringData;
-    size_t n = std::strlen(text);
-    PStringData->Data.PData = new char[n + 1];
-    std::memcpy(PStringData->Data.PData, text, n + 1);
-    PStringData->Data.StringLength = (unsigned long)n;
+    int place = -1;
+    for (int i = 0; i < 64; ++i) if (g_live[i] == s) place = i;
+    if (made == (place >= 0)) g_bad = 1;
+    if (made) { place = 0; while (place < 63 && g_live[place]) ++place; }
+    if (place >= 0) g_live[place] = made ? s : 0;
+    g_strings += made ? 1 : -1;
 }
-CCharString::~CCharString() { if (PStringData) { delete[] PStringData->Data.PData; delete PStringData; } }
-CBaseClass::~CBaseClass() {}
-CStringParserCommentList::~CStringParserCommentList() {}
-CStringParser::CStringParser(const CStringParser& o)
-    : CBaseClass(), String(o.String), BaseLineOffset(o.BaseLineOffset), Filename("", -1), TempCharString("", -1), ErrorCallback(o.ErrorCallback)
+static bool Lives(const String* s) { for (int i = 0; i < 64; ++i) if (g_live[i] == s) return true; g_bad = 1; return false; }
+static const char* Letters(const String& s) { return s.PStringData ? s.PStringData->Letters : ""; }
+static void Put(String* s, const char* text, long length)
 {
-    Comments.head = 0; CursorPos = o.CursorPos;
+    Data* d = static_cast<Data*>(std::malloc(sizeof(Data) + length + 1)); d->Letters = reinterpret_cast<char*>(d + 1);
+    std::memcpy(d->Letters, text, length); d->Letters[length] = 0; d->Length = length; d->Room = length + 1; d->NoRefs = 1; s->PStringData = d;
 }
-static void SkipSpaces(const char* s, long& p) { while (s[p] == ' ' || s[p] == '\n') ++p; }
-bool CStringParser::SkipToItem(const CCharString& name)
+static String* Make(String* s, const char* text, long length) { Note(s, true); Put(s, text, length < 0 ? long(std::strlen(text)) : length); return s; }
+extern "C" String* __fastcall StringConstructor(String* s, int, const char* text, long length) { return Make(s, text, length); }
+extern "C" String* __fastcall StringDefault(String* s) { Note(s, true); s->PStringData = 0; return s; }
+extern "C" void __fastcall StringDestructor(String* s) { Note(s, false); std::free(s->PStringData); s->PStringData = 0; }
+extern "C" String* __fastcall StringAssign(String* s, int, const String* other) { Data* old = s->PStringData; Lives(s); Lives(other); Put(s, Letters(*other), long(std::strlen(Letters(*other)))); std::free(old); return s; }
+extern "C" String* __fastcall StringJoin(String* result, const char* a, const String* b) { char t[128]; std::strcpy(t, a); std::strcat(t, Letters(*b)); return Make(result, t, -1); }
+
+// The parser: the same answers as CStringParser gives, the quote state left alone.
+extern "C" void* __fastcall BaseConstructor(void* base) { ++g_parsers; return base; }
+extern "C" void __fastcall BaseDestructor(void*) { --g_parsers; }
+extern "C" void __fastcall ParserInit(Parser* p, int, const char* text, Callback callback, const String* filename, long offset)
 {
-    const char* found = std::strstr(String + CursorPos.StringPos, name.GetString());
-    if (!found) return false;
-    CursorPos.StringPos = (long)(found - String) + (long)std::strlen(name.GetString());
+    p->Text = text; p->ErrorCallback = callback; p->BaseLineOffset = offset; StringAssign(&p->Filename, 0, filename); p->InQuotes = false; p->StringPos = p->Line = 0;
+}
+static Parser* NewParser(Parser* p)
+{
+    ++g_parsers; p->Vptr = 0; StringDefault(&p->Filename); StringDefault(&p->TempCharString);
+    p->Comments = static_cast<void**>(std::malloc(16)); p->Comments[0] = p->Comments[1] = p->Comments;      // an empty list
+    return p;
+}
+extern "C" Parser* __fastcall ParserFromLetters(Parser* p, int, const char* text, Callback callback, const String* filename, long offset) { NewParser(p); ParserInit(p, 0, text, callback, filename, offset); return p; }
+extern "C" Parser* __fastcall ParserCopy(Parser* p, int, const Parser* other) { NewParser(p); ParserInit(p, 0, other->Text, other->ErrorCallback, &other->Filename, other->BaseLineOffset); p->StringPos = other->StringPos; return p; }
+static bool InWord(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_'; }
+static const char* Here(const Parser* p) { return p->Text + p->StringPos; }
+static void White(Parser* p) { while (*Here(p) == ' ' || *Here(p) == '\n') ++p->StringPos; }
+extern "C" bool __fastcall SkipPastWholeString(Parser* p, int, const String* s)
+{
+    long n = long(std::strlen(Letters(*s))); Lives(s);
+    for (const char* f = Here(p); (f = std::strstr(f, Letters(*s))) != 0; ++f)
+        if ((f == p->Text || !InWord(f[-1])) && !InWord(f[n])) { p->StringPos = f - p->Text + n; return true; }
+    return false;
+}
+extern "C" bool __fastcall SkipPastString(Parser* p, int, const String* s)
+{
+    const char* f = std::strstr(Here(p), Letters(*s)); Lives(s);
+    p->StringPos = f ? f - p->Text + std::strlen(Letters(*s)) : std::strlen(p->Text) + 1; return f != 0;
+}
+extern "C" void __fastcall SetStringPos(Parser* p, int, unsigned long n) { p->StringPos = n; }
+extern "C" String* __fastcall ReadAsSymbol(Parser* p, int, String* result) { White(p); Make(result, Here(p), *Here(p) ? 1 : 0); p->StringPos += result->PStringData->Length; return result; }
+extern "C" String* __fastcall ReadAsString(Parser* p, int, String* result) { White(p); long n = 0; while (InWord(Here(p)[n])) ++n; Make(result, Here(p), n); p->StringPos += n; return result; }
+extern "C" String* __fastcall ReadAsStringUntilPastString(Parser* p, int, String* result, const String* end)
+{
+    const char* f = std::strstr(Here(p), Letters(*end)); long n = f ? long(f - Here(p) + std::strlen(Letters(*end))) : long(std::strlen(Here(p)));
+    Lives(end); Make(result, Here(p), n); p->StringPos += n; return result;
+}
+static long Number(Parser* p) { char* end; White(p); long n = std::strtol(Here(p), &end, 10); p->StringPos = end - p->Text; return n; }
+
+// What the function does is written down word by word.
+static char g_log[512], g_said[256];
+static void Log(const char* form, long a = 0, long b = 0) { std::sprintf(g_log + std::strlen(g_log), form, a, b); }
+static Context g_context; static Parser g_parser; static String g_clean;
+extern "C" void __fastcall ReadLong(Context* context, Parser* parser, long* value) { if (context != &g_context || parser == &g_parser) g_bad = 1; *value = Number(parser); }
+extern "C" void __fastcall PersistError(const Context* context, int, const Parser* parser, const String* message) { if (context != &g_context || parser == &g_parser || parser->Text != g_parser.Text) g_bad = 1; std::strcat(g_said, Letters(*message)); }
+
+struct Object {
+    virtual void TransferOut(Context&, String&) { Unexpected(); }
+    virtual void TransferIn(Context& context, Parser& parser) { if (&context != &g_context || &parser == &g_parser) { g_bad = 1; return; } Log("%ld ", Number(&parser)); }
+};
+static Object g_object;
+
+extern "C" void __fastcall Run(Context*, int, const char* name, Object*);
+enum { FINISHED = 1, SINGLE = 2, NO_CLEAN = 4 };
+// text: the parts in braces are the ones that have to be blank afterwards, with the line ends left. Everything that the function made is given back, the
+// parser of the context stands where it stood, and nothing in the context changes but Finished.
+static bool Loads(const char* marked, const char* name, int how, const char* log, const char* said, bool finished = false)
+{
+    char text[256], after[256]; int n = 0; bool blank = false;
+    for (const char* c = marked; *c; ++c) { if (*c == '{' || *c == '}') { blank = *c == '{'; continue; } text[n] = *c; after[n++] = blank && *c != '\n' && !(how & NO_CLEAN) ? ' ' : *c; }
+    text[n] = after[n] = 0; g_bad = g_parsers = g_strings = 0; std::memset(g_live, 0, sizeof g_live); g_log[0] = g_said[0] = 0;
+    String file; Make(&file, "file.txt", -1); Make(&g_clean, text, -1); NewParser(&g_parser); ParserInit(&g_parser, 0, text, OnParserError, &file, 3);
+    std::memset(&g_context, 0xCD, sizeof g_context); g_context.Definitions = &g_log; g_context.Symbols = &g_said; g_context.PParser = &g_parser; g_context.ErrorCallback = OnContextError;
+    g_context.PStringToClean = how & NO_CLEAN ? 0 : &g_clean; g_context.UseDefaults = false; g_context.UseCRCCheck = false; g_context.SingleTransfer = (how & SINGLE) != 0; g_context.Finished = (how & FINISHED) != 0; g_context.Mode = 0;
+    Context context = g_context; Parser parser = g_parser; int strings = g_strings;
+    Run(&g_context, 0, name, &g_object);
+    context.Finished = finished;
+    bool good = !g_bad && g_parsers == 1 && g_strings == strings && !std::memcmp(&context, &g_context, sizeof context) && !std::memcmp(&parser, &g_parser, sizeof parser) && !std::strcmp(Letters(g_clean), after);
+    if (!good || std::strcmp(g_log, log) || std::strcmp(g_said, said)) { std::printf("%s: %d <%s> <%s> <%s>\n", marked, good, Letters(g_clean), g_log, g_said); return false; }
     return true;
 }
-CCharString CStringParser::ReadAsSymbol()
-{
-    SkipSpaces(String, CursorPos.StringPos);
-    char buf[2] = { String[CursorPos.StringPos], 0 };
-    if (buf[0]) ++CursorPos.StringPos;
-    return CCharString(buf, -1);
-}
-void CPersistContext_TransferableObjectBase::v00() {}
-void CPersistContext_TransferableObjectBase::TransferIn(CPersistContext*, CStringParser*) {}
-static int s_items = 0, s_errors = 0;
-struct Item : CPersistContext_TransferableObjectBase {
-    void v00() {}
-    void TransferIn(CPersistContext*, CStringParser* parser)
-    {   // consume " <digits>"
-        ++s_items;
-        SkipSpaces(parser->String, parser->CursorPos.StringPos);
-        while (parser->String[parser->CursorPos.StringPos] >= '0' && parser->String[parser->CursorPos.StringPos] <= '9') ++parser->CursorPos.StringPos;
-    }
-};
-void CPersistContext::Error(const CStringParser&, const CCharString&) { ++s_errors; }
-static int fails = 0;
-static void check(bool c, int n) { if (!c) { std::printf("fail %d\n", n); ++fails; } }
-static void Reset(CPersistContext& c, CStringParser* p, CCharString* clean, bool single)
-{
-    std::memset(&c, 0, sizeof(c));
-    c.PParser = p; c.PStringToClean = clean; c.SingleTransfer = single;
-    s_items = 0; s_errors = 0;
-}
+#define CHECK(x) if (!(x)) { std::printf("009bba40_TEST FAIL line %d\n", __LINE__); return 1; }
+
 int main()
 {
-    char text[] = "Foo 12;\nBar 3;\nFoo 45\n;Foo 7 x";
-    CStringParser source(text);
-    CCharString clean(text, -1);
-    CPersistContext ctx;
-    Item item;
-    Reset(ctx, &source, &clean, false);
-    ctx.TransferObjectLoadText("Foo", item);
-    check(s_items == 3 && s_errors == 1, 1);                 // third Foo has no ';' (reads 'x')
-    check(std::strcmp(clean.GetString(), "       \nBar 3;\n      \n Foo 7 x") == 0, 2);
-    check(source.CursorPos.StringPos == 0, 3);              // the context's parser is untouched (copy)
-    check(!ctx.Finished, 4);
-    CCharString clean2(text, -1);
-    Reset(ctx, &source, &clean2, true);
-    ctx.TransferObjectLoadText("Foo", item);
-    check(s_items == 1 && s_errors == 0 && ctx.Finished, 5);
-    check(std::strncmp(clean2.GetString(), "       \nBar", 11) == 0, 6);
-    Reset(ctx, &source, 0, false);
-    ctx.TransferObjectLoadText("Bar", item);
-    check(s_items == 1 && s_errors == 0, 7);
-    Reset(ctx, &source, 0, false);
-    ctx.Finished = true;
-    ctx.TransferObjectLoadText("Foo", item);
-    check(s_items == 0, 8);
-    if (fails == 0) std::printf("009bba40_TEST PASS\n");
-    return fails;
+    CHECK(Loads("{Foo 12;}\nBar 3;\n{Foo 45\n;}Foo 7 x", "Foo", 0, "12 45 7 ", "Unable to find terminating semicolon."));
+    CHECK(Loads("Foo 1 x {Foo 2;}", "Foo", 0, "1 2 ", "Unable to find terminating semicolon."));          // the search goes on after a fault
+    CHECK(Loads("{Foo 12;}\nBar 3;Foo 4;", "Foo", SINGLE, "12 ", "", true) && Loads("Foo 1 x Foo 2;", "Foo", SINGLE, "1 ", "Unable to find terminating semicolon.", true));
+    CHECK(Loads("aFoo 1; Foo2; {Foo 3;}", "Foo", 0, "3 ", "") && Loads("Bar 3;", "Foo", SINGLE, "", ""));
+    CHECK(Loads("{Foo 12;}", "Foo", NO_CLEAN, "12 ", "") && Loads("Foo 12;", "Foo", FINISHED, "", "", true));
+    std::printf("009bba40_TEST PASS\n");
+    return 0;
 }

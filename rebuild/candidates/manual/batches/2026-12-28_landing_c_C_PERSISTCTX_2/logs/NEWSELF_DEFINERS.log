@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 31125 landed candidate objects
+orphan check: preprocessor cache 34065 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31114 hits (2943 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ?CleanOutLine@CPersistContext@@IAEXJJ@Z: 6 landed objects define or reference it, 6 not cleared
+  ?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferVectorLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z: 20 landed objects define or reference it, 20 not cleared
+  ?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z: 13 landed objects define or reference it, 13 not cleared

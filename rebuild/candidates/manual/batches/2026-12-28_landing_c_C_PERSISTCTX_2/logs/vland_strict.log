@@ -1,0 +1,23 @@
+addr       parity           behav  name
+009ba9d0   MATCH            PASS   Init
+009bc120   RELOCATION_MATCH PASS   TransferVectorOfSubComponentsLoadText
+009bbcc0   RELOCATION_MATCH PASS   TransferSubComponentLoadText
+
+WINS: 3
+  009ba9d0 MATCH CPersistContext::?Init@CPersistContext@@QAEXAAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV3@@Z
+  009bc120 RELOCATION_MATCH CPersistContext::?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z
+  009bbcc0 RELOCATION_MATCH CPersistContext::?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+addr       parity           behav  name
+009badd0   MATCH            PASS   CPersistContext
+009bb0d0   RELOCATION_MATCH PASS   CleanOutLine
+
+WINS: 2
+  009badd0 MATCH CPersistContext::??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z
+  009bb0d0 RELOCATION_MATCH CPersistContext::?CleanOutLine@CPersistContext@@IAEXJJ@Z
+addr       parity           behav  name
+009bb110   RELOCATION_MATCH PASS   TransferVectorLoadText
+009bba40   RELOCATION_MATCH PASS   TransferObjectLoadText
+
+WINS: 2
+  009bb110 RELOCATION_MATCH CPersistContext::?TransferVectorLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z
+  009bba40 RELOCATION_MATCH CPersistContext::?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z

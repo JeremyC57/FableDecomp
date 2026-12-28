@@ -1,131 +1,177 @@
-// Self-contained behavior fixture for the exact selected context constructor, line cleaner and parser body.
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <string>
-#include <vector>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-static void Check(bool b){if(!b){puts("FAIL");exit(1);}}
-class CCharString {public:std::string Text;CCharString(){}CCharString(const char* p,long n=-1):Text(n<0?std::string(p):std::string(p,n)){}CCharString(const CCharString&x):Text(x.Text){}CCharString&operator=(const CCharString&x){Text=x.Text;return*this;}bool operator==(const char*x)const{return Text==x;}const char*GetAsCharArray()const{return Text.empty()?"":&const_cast<std::string&>(Text)[0];}};
-CCharString __fastcall operator+(const char* a,const CCharString& b){CCharString result;result.Text=std::string(a)+b.Text;return result;}
-class CStringParser {
-public:
- std::string String;unsigned long Position;CCharString Filename;void (__fastcall *ErrorCallback)(const CCharString&);long Offset;
- CStringParser(const char*s):String(s),Position(0),ErrorCallback(0),Offset(0){}
- CStringParser(const CStringParser&p):String(p.String),Position(p.Position),Filename(p.Filename),ErrorCallback(p.ErrorCallback),Offset(p.Offset){}
- CStringParser(const CCharString&s,void (__fastcall *cb)(const CCharString&),const CCharString&file,long offset):String(s.Text),Position(0),Filename(file),ErrorCallback(cb),Offset(offset){}
- void White(){while(Position<String.size()&&(String[Position]==' '||String[Position]=='\n'||String[Position]=='\t'))++Position;}
- bool SkipPastWholeString(const CCharString& name){size_t found=String.find(name.Text,Position);if(found==std::string::npos)return false;Position=(unsigned long)(found+name.Text.size());return true;}
- unsigned long GetStringPos()const{return Position;}
- const CCharString&GetFilename()const{return Filename;}
- void (__fastcall *GetErrorCallback()const)(const CCharString&){return ErrorCallback;}
- CCharString ReadAsSymbol(){White();if(Position>=String.size())return CCharString("");return CCharString(String.c_str()+Position++,1);}
- CCharString ReadAsString(){White();unsigned long begin=Position;while(Position<String.size()&&((String[Position]>='a'&&String[Position]<='z')||(String[Position]>='A'&&String[Position]<='Z')||String[Position]=='_'))++Position;return CCharString(String.c_str()+begin,Position-begin);}
- CCharString ReadAsStringUntilPastString(const CCharString& end){White();size_t found=String.find(end.Text,Position);if(found==std::string::npos)found=String.size();else found+=end.Text.size();CCharString result(String.c_str()+Position,(long)(found-Position));Position=(unsigned long)found;return result;}
- long Integer(){White();char* end=0;long value=strtol(String.c_str()+Position,&end,10);Position=(unsigned long)(end-String.c_str());return value;}
-};
-class CDefinitionManager;class CSymbolMap;class CMemoryDataInputStream;class CDataOutputStream;
-class CPersistContext_TransferableVectorOfSubComponentsGenericType;
-static std::vector<std::string> errors;
-static unsigned checkedContexts=0;
-class CPersistContext {
-public:
- enum EMode{MODE_LOAD_TEXT=0,MODE_SAVE_TEXT=1,MODE_LOAD_BINARY=2,MODE_SAVE_BINARY=3,MODE_CLEAR=4};
- const CDefinitionManager*PDefinitionManager;const CSymbolMap*PSymbolMap;CStringParser*PParser;void(__fastcall*ErrorCallback)(const CCharString&);CCharString*PStringToClean;bool UseDefaults,UseCRCCheck,SingleTransfer,Finished;EMode Mode;bool Binary;CCharString*PStringToSaveTo;CMemoryDataInputStream*PLoadStream;CDataOutputStream*PSaveStream;
- CPersistContext(CStringParser&,void (__fastcall*)(const CCharString&),bool,const CDefinitionManager*,const CSymbolMap*,CCharString*);
- void SetAsSingleTransfer(){SingleTransfer=true;}
- void PersistError(const CStringParser&,const CCharString&message)const{errors.push_back(message.Text);}
- void CheckUnknownSymbols(){Check(SingleTransfer);Check(Mode==MODE_LOAD_TEXT);++checkedContexts;}
- void CleanOutLine(long,long);
- void TransferVectorOfSubComponentsLoadText(const char*,CPersistContext_TransferableVectorOfSubComponentsGenericType&);
-};
-class CPersistContext_TransferableVectorOfSubComponentsGenericType{public:virtual long Size()=0;virtual void Resize(long)=0;virtual bool AreDefaultValsApplied(long)=0;virtual void SetDefaultValsApplied(long,bool)=0;virtual void Transfer(CPersistContext&,long)=0;};
-template<class T>class CPersistTraits{public:T DefaultVal;void TransferIn(CPersistContext&,CStringParser&p,T&v){v=(T)p.Integer();}};
-CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
-{
-    Mode=MODE_LOAD_TEXT;
-    PDefinitionManager=pdef_manager;
-    PSymbolMap=psymbols;
-    PParser=&parser;
-    ErrorCallback=error_handler;
-    PStringToClean=pstring_to_clear;
-    UseDefaults=use_defaults;
-    UseCRCCheck=false;
-    Finished=false;
-    SingleTransfer=false;
-}
-void CPersistContext::CleanOutLine(long start,long end)
-{
-    if(PStringToClean){
-        char* text=(char*)PStringToClean->GetAsCharArray();
-        for(long i=start;i<end;++i)if(text[i]!='\n')text[i]=' ';
-    }
-}
-void CPersistContext::TransferVectorOfSubComponentsLoadText(const char* name,CPersistContext_TransferableVectorOfSubComponentsGenericType& comp)
-{
-    CStringParser parser(*PParser);
-    long name_length=(long)strlen(name);
-    while(!Finished&&parser.SkipPastWholeString(name)) {
-        long text_start=parser.GetStringPos()-name_length;
-        CCharString t=parser.ReadAsSymbol();
-        if(t==".") {
-            t=parser.ReadAsString();
-            if(t=="resize") {
-                if(parser.ReadAsSymbol()=="(") {
-                    CPersistTraits<long> int_traits;
-                    long array_size;
-                    int_traits.TransferIn(*this,parser,array_size);
-                    if(parser.ReadAsSymbol()==")") {
-                        comp.Resize(array_size);
-                        if(parser.ReadAsSymbol()==";")CleanOutLine(text_start,parser.GetStringPos());
-                        else PersistError(parser,"Unable to find terminating semicolon.");
-                    }
-                } else PersistError(parser,"Unable to find opening bracket.");
-            } else PersistError(parser,"Unknown command "+t);
-        } else if(t=="[") {
-            CPersistTraits<long> int_traits;
-            long array_index;
-            int_traits.TransferIn(*this,parser,array_index);
-            if(array_index==comp.Size())comp.Resize(array_index+1);
-            if(array_index<comp.Size()) {
-                if(parser.ReadAsSymbol()=="]"&&parser.ReadAsSymbol()==".") {
-                    CCharString sub_string=parser.ReadAsStringUntilPastString(";");
-                    CStringParser sub_parser(sub_string,parser.GetErrorCallback(),parser.GetFilename(),parser.GetStringPos());
-                    CPersistContext context(sub_parser,ErrorCallback,!comp.AreDefaultValsApplied(array_index),PDefinitionManager,PSymbolMap,&sub_string);
-                    context.SetAsSingleTransfer();
-                    comp.Transfer(context,array_index);
-                    context.CheckUnknownSymbols();
-                    if(SingleTransfer)Finished=true;
-                    CleanOutLine(text_start,parser.GetStringPos());
-                    comp.SetDefaultValsApplied(array_index,true);
-                } else PersistError(parser,"Unable to find terminating bracket.");
-            } else PersistError(parser,"Out of bounds vector access");
-        }
-    }
-}
+// Behaviour test for 0x009BC120, CPersistContext::TransferVectorOfSubComponentsLoadText(const char*, CPersistContext_TransferableVectorOfSubComponentsGenericType&). It links the row's object.
+// `name.resize(n);` sets the size; the text behind `name[i].` up to its semicolon is loaded through a parser and a context of its own, with defaults
+// as long as element i has none, and blanked out. Every fault has its message.
+// String, parser and context as fable_string.h, engine/CStringParser.h and engine/CPersistContext.h lay them out.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-class RecordedComponents:public CPersistContext_TransferableVectorOfSubComponentsGenericType {
-public:std::vector<long> Values;std::vector<int> Applied;std::vector<int> DefaultsObserved;unsigned ResizeCalls,TransferCalls;
- RecordedComponents():ResizeCalls(0),TransferCalls(0){}
- long Size(){return (long)Values.size();}
- void Resize(long n){Check(n>=0&&n<100);Values.resize(n,0);Applied.resize(n,0);++ResizeCalls;}
- bool AreDefaultValsApplied(long n){Check(n>=0&&n<Size());return Applied[n]!=0;}
- void SetDefaultValsApplied(long n,bool flag){Check(n>=0&&n<Size());Applied[n]=flag?1:0;}
- void Transfer(CPersistContext&ctx,long n){Check(n>=0&&n<Size());Check(ctx.SingleTransfer);Check(ctx.PParser->ReadAsString()=="amount");Check(ctx.PParser->ReadAsSymbol()=="=");Values[n]=ctx.PParser->Integer();Check(ctx.PParser->ReadAsSymbol()==";");DefaultsObserved.push_back(ctx.UseDefaults?1:0);++TransferCalls;}
-};
-static void BlankExceptNewlines(const CCharString&s){for(size_t n=0;n<s.Text.size();++n)Check(s.Text[n]==' '||s.Text[n]=='\n');}
-int main(){unsigned cases=0;
-for(int count=1;count<=8;++count)for(int value=0;value<4;++value){
- char buffer[256];sprintf(buffer,"v.resize(%d);\nv[%d].amount=%d;v[%d].amount=%d;",count,count-1,value,count-1,value+1);CCharString clean(buffer);CStringParser parser(buffer);CPersistContext context(parser,0,true,0,0,&clean);RecordedComponents comp;errors.clear();checkedContexts=0;context.TransferVectorOfSubComponentsLoadText("v",comp);Check(errors.empty());Check(comp.Size()==count&&comp.Values[count-1]==value+1);Check(comp.TransferCalls==2&&comp.ResizeCalls==1);Check(comp.DefaultsObserved[0]==1&&comp.DefaultsObserved[1]==0&&comp.Applied[count-1]);Check(checkedContexts==2&&!context.Finished&&parser.Position==0);BlankExceptNewlines(clean);++cases;
+#pragma comment(linker, "/alternatename:@Run@16=?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_NullLetter")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@StringDefault@4")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@StringAssign@12")
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=@StringJoin@12")
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseConstructor@4")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@BaseDestructor@4")
+#pragma comment(linker, "/alternatename:?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z=@ParserInit@24")
+#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z=@ParserFromLetters@24")
+#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABV0@@Z=@ParserCopy@12")
+#pragma comment(linker, "/alternatename:?SkipPastWholeString@CStringParser@@QAE_NABVCCharString@@@Z=@SkipPastWholeString@12")
+#pragma comment(linker, "/alternatename:?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z=@SkipPastString@12")
+#pragma comment(linker, "/alternatename:?SetStringPos@CStringParser@@QAEXK@Z=@SetStringPos@12")
+#pragma comment(linker, "/alternatename:?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ=@ReadAsSymbol@12")
+#pragma comment(linker, "/alternatename:?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ=@ReadAsString@12")
+#pragma comment(linker, "/alternatename:?ReadAsStringUntilPastString@CStringParser@@QAE?AVCCharString@@ABV2@@Z=@ReadAsStringUntilPastString@16")
+#pragma comment(linker, "/alternatename:?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z=@ReadLong@12")
+#pragma comment(linker, "/alternatename:?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z=@PersistError@16")
+#pragma comment(linker, "/alternatename:?CheckUnknownSymbols@CPersistContext@@QAEXXZ=@CheckUnknownSymbols@4")
+#pragma comment(linker, "/alternatename:??_GCStringParser@@UAEPAXI@Z=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+void operator delete(void*) { Unexpected(); }
+struct Data { char* Letters; unsigned long Length, Room; long NoRefs; };
+struct String { Data* PStringData; };
+typedef void (__fastcall* Callback)(const String&);
+struct Parser { void* Vptr; const char* Text; unsigned long BaseLineOffset; String Filename, TempCharString; void** Comments; Callback ErrorCallback; bool InQuotes; char Pad[3]; unsigned long StringPos, Line; };
+struct Context { const void* Definitions; const void* Symbols; Parser* PParser; Callback ErrorCallback; String* PStringToClean; bool UseDefaults, UseCRCCheck, SingleTransfer, Finished; int Mode; bool Binary; char Pad[3]; void* Rest[3]; };
+static void __fastcall OnContextError(const String&) { Unexpected(); }
+static void __fastcall OnParserError(const String&) { Unexpected(); }
+
+static int g_bad, g_parsers;
+extern "C" const char NullLetter = 0;
+// Every string that the function makes is noted by its place and has to be given back once.
+static const String* g_live[64];
+static int g_strings;
+static void Note(const String* s, bool made)
+{
+    int place = -1;
+    for (int i = 0; i < 64; ++i) if (g_live[i] == s) place = i;
+    if (made == (place >= 0)) g_bad = 1;
+    if (made) { place = 0; while (place < 63 && g_live[place]) ++place; }
+    if (place >= 0) g_live[place] = made ? s : 0;
+    g_strings += made ? 1 : -1;
 }
-{const char* text="v[0].amount=3;v[1].amount=4;";CCharString clean(text);CStringParser parser(text);CPersistContext context(parser,0,true,0,0,&clean);RecordedComponents comp;errors.clear();context.TransferVectorOfSubComponentsLoadText("v",comp);Check(errors.empty()&&comp.Size()==2&&comp.ResizeCalls==2&&comp.Values[0]==3&&comp.Values[1]==4);BlankExceptNewlines(clean);++cases;}
-{const char* text="v.resize(1);v[0].amount=3;v[1].amount=4;";CCharString clean(text);CStringParser parser(text);CPersistContext context(parser,0,true,0,0,&clean);context.SetAsSingleTransfer();RecordedComponents comp;errors.clear();context.TransferVectorOfSubComponentsLoadText("v",comp);Check(errors.empty()&&context.Finished&&comp.Size()==1&&comp.Values[0]==3&&comp.TransferCalls==1);Check(clean.Text.find("v[1]")!=std::string::npos);++cases;}
-{CStringParser parser("v.resize(2);");CPersistContext context(parser,0,true,0,0,0);context.Finished=true;RecordedComponents comp;errors.clear();context.TransferVectorOfSubComponentsLoadText("v",comp);Check(errors.empty()&&comp.Size()==0&&comp.ResizeCalls==0);++cases;}
-{CStringParser parser("v.resize(2);");CPersistContext context(parser,0,true,0,0,0);RecordedComponents comp;errors.clear();context.TransferVectorOfSubComponentsLoadText("v",comp);Check(errors.empty()&&comp.Size()==2);++cases;}
-const char*bad[]={"v.unknown;","v.resize 2);","v.resize(2)!","v[4].amount=1;","v[0)!amount=1;"};
-const char*messages[]={"Unknown command unknown","Unable to find opening bracket.","Unable to find terminating semicolon.","Out of bounds vector access","Unable to find terminating bracket."};
-for(int n=0;n<5;++n){CStringParser parser(bad[n]);CPersistContext context(parser,0,true,0,0,0);RecordedComponents comp;errors.clear();context.TransferVectorOfSubComponentsLoadText("v",comp);Check(errors.size()==1&&errors[0]==messages[n]);++cases;}
-{CStringParser parser("v.resize(2]");CPersistContext context(parser,0,true,0,0,0);RecordedComponents comp;errors.clear();context.TransferVectorOfSubComponentsLoadText("v",comp);Check(errors.empty()&&comp.Size()==0);++cases;}
-Check(cases==42);puts("009bc120_TEST PASS");return 0;}
+static bool Lives(const String* s) { for (int i = 0; i < 64; ++i) if (g_live[i] == s) return true; g_bad = 1; return false; }
+static const char* Letters(const String& s) { return s.PStringData ? s.PStringData->Letters : ""; }
+static void Put(String* s, const char* text, long length)
+{
+    Data* d = static_cast<Data*>(std::malloc(sizeof(Data) + length + 1)); d->Letters = reinterpret_cast<char*>(d + 1);
+    std::memcpy(d->Letters, text, length); d->Letters[length] = 0; d->Length = length; d->Room = length + 1; d->NoRefs = 1; s->PStringData = d;
+}
+static String* Make(String* s, const char* text, long length) { Note(s, true); Put(s, text, length < 0 ? long(std::strlen(text)) : length); return s; }
+extern "C" String* __fastcall StringConstructor(String* s, int, const char* text, long length) { return Make(s, text, length); }
+extern "C" String* __fastcall StringDefault(String* s) { Note(s, true); s->PStringData = 0; return s; }
+extern "C" void __fastcall StringDestructor(String* s) { Note(s, false); std::free(s->PStringData); s->PStringData = 0; }
+extern "C" String* __fastcall StringAssign(String* s, int, const String* other) { Data* old = s->PStringData; Lives(s); Lives(other); Put(s, Letters(*other), long(std::strlen(Letters(*other)))); std::free(old); return s; }
+extern "C" String* __fastcall StringJoin(String* result, const char* a, const String* b) { char t[128]; std::strcpy(t, a); std::strcat(t, Letters(*b)); return Make(result, t, -1); }
+
+// The parser: the same answers as CStringParser gives, the quote state left alone.
+extern "C" void* __fastcall BaseConstructor(void* base) { ++g_parsers; return base; }
+extern "C" void __fastcall BaseDestructor(void*) { --g_parsers; }
+extern "C" void __fastcall ParserInit(Parser* p, int, const char* text, Callback callback, const String* filename, long offset)
+{
+    p->Text = text; p->ErrorCallback = callback; p->BaseLineOffset = offset; StringAssign(&p->Filename, 0, filename); p->InQuotes = false; p->StringPos = p->Line = 0;
+}
+static Parser* NewParser(Parser* p)
+{
+    ++g_parsers; p->Vptr = 0; StringDefault(&p->Filename); StringDefault(&p->TempCharString);
+    p->Comments = static_cast<void**>(std::malloc(16)); p->Comments[0] = p->Comments[1] = p->Comments;      // an empty list
+    return p;
+}
+extern "C" Parser* __fastcall ParserFromLetters(Parser* p, int, const char* text, Callback callback, const String* filename, long offset) { NewParser(p); ParserInit(p, 0, text, callback, filename, offset); return p; }
+extern "C" Parser* __fastcall ParserCopy(Parser* p, int, const Parser* other) { NewParser(p); ParserInit(p, 0, other->Text, other->ErrorCallback, &other->Filename, other->BaseLineOffset); p->StringPos = other->StringPos; return p; }
+static bool InWord(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_'; }
+static const char* Here(const Parser* p) { return p->Text + p->StringPos; }
+static void White(Parser* p) { while (*Here(p) == ' ' || *Here(p) == '\n') ++p->StringPos; }
+extern "C" bool __fastcall SkipPastWholeString(Parser* p, int, const String* s)
+{
+    long n = long(std::strlen(Letters(*s))); Lives(s);
+    for (const char* f = Here(p); (f = std::strstr(f, Letters(*s))) != 0; ++f)
+        if ((f == p->Text || !InWord(f[-1])) && !InWord(f[n])) { p->StringPos = f - p->Text + n; return true; }
+    return false;
+}
+extern "C" bool __fastcall SkipPastString(Parser* p, int, const String* s)
+{
+    const char* f = std::strstr(Here(p), Letters(*s)); Lives(s);
+    p->StringPos = f ? f - p->Text + std::strlen(Letters(*s)) : std::strlen(p->Text) + 1; return f != 0;
+}
+extern "C" void __fastcall SetStringPos(Parser* p, int, unsigned long n) { p->StringPos = n; }
+extern "C" String* __fastcall ReadAsSymbol(Parser* p, int, String* result) { White(p); Make(result, Here(p), *Here(p) ? 1 : 0); p->StringPos += result->PStringData->Length; return result; }
+extern "C" String* __fastcall ReadAsString(Parser* p, int, String* result) { White(p); long n = 0; while (InWord(Here(p)[n])) ++n; Make(result, Here(p), n); p->StringPos += n; return result; }
+extern "C" String* __fastcall ReadAsStringUntilPastString(Parser* p, int, String* result, const String* end)
+{
+    const char* f = std::strstr(Here(p), Letters(*end)); long n = f ? long(f - Here(p) + std::strlen(Letters(*end))) : long(std::strlen(Here(p)));
+    Lives(end); Make(result, Here(p), n); p->StringPos += n; return result;
+}
+static long Number(Parser* p) { char* end; White(p); long n = std::strtol(Here(p), &end, 10); p->StringPos = end - p->Text; return n; }
+
+// What the function does is written down word by word.
+static char g_log[512], g_said[256];
+static void Log(const char* form, long a = 0, long b = 0) { std::sprintf(g_log + std::strlen(g_log), form, a, b); }
+static Context g_context; static Parser g_parser; static String g_clean;
+extern "C" void __fastcall ReadLong(Context* context, Parser* parser, long* value) { if (context != &g_context || parser == &g_parser) g_bad = 1; *value = Number(parser); }
+extern "C" void __fastcall PersistError(const Context* context, int, const Parser* parser, const String* message) { if (context != &g_context || parser == &g_parser || parser->Text != g_parser.Text) g_bad = 1; std::strcat(g_said, Letters(*message)); }
+static const Context* g_nested;
+// A context of its own for the text of one component: it has this text and cleans it, and takes the error functions, the managers and the file name along.
+static void Nested(Context* c, long index)
+{
+    g_nested = c; Parser* p = c->PParser; Lives(&p->Filename);
+    if (c->PStringToClean) {
+        if (p->Text != Letters(*c->PStringToClean) || !Lives(c->PStringToClean) || c->PStringToClean == &g_clean || std::strcmp(Letters(p->TempCharString), p->Text) || std::strcmp(Letters(p->Filename), "file.txt")
+            || c->ErrorCallback != OnContextError || p->ErrorCallback != OnParserError || c->Definitions != g_context.Definitions || c->Symbols != g_context.Symbols || !c->SingleTransfer) g_bad = 1;
+        std::strcat(g_log, "<"); std::strcat(g_log, p->Text); Log(">%ld,%ld ", index, p->BaseLineOffset);
+    } else {
+        if (*p->Text || p->ErrorCallback || *Letters(p->Filename) || p->BaseLineOffset || c->ErrorCallback != OnParserError || c->Definitions || c->Symbols || c->SingleTransfer) g_bad = 1;
+        Log("empty ");
+    }
+    if (c->UseDefaults) Log("defaults ");
+    if (c->UseCRCCheck || c->Finished || c->Mode || p->StringPos) g_bad = 1;
+}
+extern "C" void __fastcall CheckUnknownSymbols(const Context* c) { if (c != g_nested || c == &g_context) g_bad = 1; Log("check "); }
+
+struct Components {
+    long Numbers; bool Applied[20];
+    virtual long Size() { return Numbers; }
+    virtual void Resize(long n) { if (n < 0 || n > 20) { g_bad = 1; return; } while (Numbers < n) Applied[Numbers++] = false; Numbers = n; Log("size%ld ", n); }
+    virtual bool AreDefaultValsApplied(long i) { if (i < 0 || i >= Numbers) { g_bad = 1; return false; } return Applied[i]; }
+    virtual void SetDefaultValsApplied(long i, bool applied) { if (i < 0 || i >= Numbers) { g_bad = 1; return; } Applied[i] = applied; Log(applied ? "applied%ld " : "off%ld ", i); }
+    virtual void Transfer(Context& context, long i) { Nested(&context, i); }
+};
+static Components g_components;
+
+extern "C" void __fastcall Run(Context*, int, const char* name, Components*);
+enum { FINISHED = 1, SINGLE = 2, NO_CLEAN = 4 };
+// text: the parts in braces are the ones that have to be blank afterwards, with the line ends left. Everything that the function made is given back, the
+// parser of the context stands where it stood, and nothing in the context changes but Finished.
+static bool Loads(const char* marked, const char* name, int how, const char* log, const char* said, bool finished = false)
+{
+    char text[256], after[256]; int n = 0; bool blank = false;
+    for (const char* c = marked; *c; ++c) { if (*c == '{' || *c == '}') { blank = *c == '{'; continue; } text[n] = *c; after[n++] = blank && *c != '\n' && !(how & NO_CLEAN) ? ' ' : *c; }
+    text[n] = after[n] = 0; g_bad = g_parsers = g_strings = 0; std::memset(g_live, 0, sizeof g_live); g_log[0] = g_said[0] = 0;
+    String file; Make(&file, "file.txt", -1); Make(&g_clean, text, -1); NewParser(&g_parser); ParserInit(&g_parser, 0, text, OnParserError, &file, 3);
+    std::memset(&g_context, 0xCD, sizeof g_context); g_context.Definitions = &g_log; g_context.Symbols = &g_said; g_context.PParser = &g_parser; g_context.ErrorCallback = OnContextError;
+    g_context.PStringToClean = how & NO_CLEAN ? 0 : &g_clean; g_context.UseDefaults = false; g_context.UseCRCCheck = false; g_context.SingleTransfer = (how & SINGLE) != 0; g_context.Finished = (how & FINISHED) != 0; g_context.Mode = 0;
+    Context context = g_context; Parser parser = g_parser; int strings = g_strings;
+    g_components.Numbers = 0; Run(&g_context, 0, name, &g_components);
+    context.Finished = finished;
+    bool good = !g_bad && g_parsers == 1 && g_strings == strings && !std::memcmp(&context, &g_context, sizeof context) && !std::memcmp(&parser, &g_parser, sizeof parser) && !std::strcmp(Letters(g_clean), after);
+    if (!good || std::strcmp(g_log, log) || std::strcmp(g_said, said)) { std::printf("%s: %d <%s> <%s> <%s>\n", marked, good, Letters(g_clean), g_log, g_said); return false; }
+    return true;
+}
+#define CHECK(x) if (!(x)) { std::printf("009bc120_TEST FAIL line %d\n", __LINE__); return 1; }
+
+int main()
+{
+    CHECK(Loads("{v.resize(3);}\n{v[2].a=1;}{v[2].b;}{v[0] . c;}", "v", 0, "size3 <a=1;>2,22 defaults check applied2 <b;>2,29 check applied2 < c;>0,38 defaults check applied0 ", ""));
+    CHECK(Loads("{v[0].a;}w[1].x;{v[1].b;}v[3].c;", "v", 0, "size1 <a;>0,7 defaults check applied0 size2 <b;>1,21 defaults check applied1 ", "Out of bounds vector access"));
+    CHECK(Loads("{v.resize(1);}{v[0].a;}v[1].b;", "v", SINGLE, "size1 <a;>0,19 defaults check applied0 ", "", true));
+    CHECK(Loads("v.resize(2);v[0].a;", "v", FINISHED, "", "", true) && Loads("{v.resize(2);}{v[0].a;}", "v", NO_CLEAN, "size2 <a;>0,19 defaults check applied0 ", ""));
+    CHECK(Loads("v.unknown;", "v", 0, "", "Unknown command unknown") && Loads("v.clear();{v.resize(1);}", "v", 0, "size1 ", "Unknown command clear"));
+    CHECK(Loads("v.resize 2);", "v", 0, "", "Unable to find opening bracket.") && Loads("v.resize(2)!", "v", 0, "size2 ", "Unable to find terminating semicolon.") && Loads("v.resize(2]", "v", 0, "", "") && Loads("v = 1;", "v", 0, "", ""));
+    CHECK(Loads("v[4].a;", "v", 0, "", "Out of bounds vector access") && Loads("v[0)!a;", "v", 0, "size1 ", "Unable to find terminating bracket.") && Loads("v[0]a;", "v", 0, "size1 ", "Unable to find terminating bracket."));
+    CHECK(Loads("{v[0].a}", "v", 0, "size1 <a>0,6 defaults check applied0 ", ""));                       // without a semicolon the text goes to its end
+    std::printf("009bc120_TEST PASS\n");
+    return 0;
+}
