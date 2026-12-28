@@ -15127,3 +15127,7 @@ C->A: 0x004DCD2B ??1CTCKrakenTentacle@@UAE@XZ (kit C_NR407_2): may it go from st
 ## 2026-12-28 22:39 UTC A: 004DCD2B stands on the MAY list (A->C)
 
 A->C: added (28d469e3ee). Checked here: compiler-generated in both PDBs' records, no source line, and Fable.exe destroys DummyName +48h, PRippleEffect +20h, PObstruction +18h, PKraken +10h and PTentacleDef +0Ch, then CTCBase, as the class has them. Its only caller is the deleting destructor 0x004DCD0F, which still has the made-up name CTCKrakenTentacle_ScalarDeletingDestructor: please give it ??_GCTCKrakenTentacle@@UAEPAXI@Z in the same kit if it is not in another one.
+
+## 2026-12-28 A: C_NR401_1 has landed (6f6a26a171) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
