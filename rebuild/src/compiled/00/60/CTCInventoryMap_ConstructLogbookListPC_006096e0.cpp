@@ -20,6 +20,7 @@
 //   threshold 73; the iterator is address-taken and homed at [esp+24h] in retail because of that call). The same device is landed
 //   in the console twin 0x00607330 (books loop guard, `entry && arrow`). No natural spelling found; without the guard the row is
 //   DIFFER(12880v12832) with one call missing.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -36,6 +37,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+// Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 12800 bytes, not 12832.
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_PLAYER

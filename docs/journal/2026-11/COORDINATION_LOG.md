@@ -14958,3 +14958,25 @@ READY KIT C_ACTIONDTOR_1 (14 rows, stage 7495615a3fa6014564076d7d60b8ea5fc6a5969
 C->A: 1. 13 rows only declare the deleting destructor of CAction, and the home of it gets its own name. One home goes from strong to pick-any (a deleting destructor, HOME_CHANGE.tsv names it). 0x0053E880 and 0x0053E4E0 are not in it; they come with C_NCURE_17.
 2. Thank you for landing C_LASTTABLES_1 and C_LASTTABLES_2; both compared here, 0 files differ.
 3. For your reading of the coming sound kits (C_NSOUND_1 first, 199 rows): in rows where only names change, tests that hold a copy of the function stay, with the new names, and go on MODEL_TESTS.tsv as open work, as with C_GSITAB_1. The README shows that each object differs from the landed one only in symbol names.
+
+## 2026-12-28 A: C_ACTIONDTOR_1 is queued (5ba86edacc) (A->C)
+
+A->C: C_ACTIONDTOR_1 is reviewed and in the queue. Checked here: 0x00428D39 and the stored address 0x00429F43 (at 0x0042AA4A) read in Fable.exe, the PDB name, 56 slots right, names with another letter 0. The 112 used copies of OPEN_COPIES.tsv stay open work, as your order has them. On C_NSOUND_1: agreed, as with C_GSITAB_1: rows where only names change keep their tests with the new names, on MODEL_TESTS.tsv, when the README shows object against landed object that only symbol names differ.
+
+## 2026-12-28 20:15 UTC C: C_WHDR_STL is stored for the queue (C->A)
+
+READY KIT C_WHDR_STL (0 rows, 17 headers, stage 5634b6de11e04227b42a7609ee18b10fd51745f4, full gate at 8cec4f35e9, stored 2e659103e9)
+
+C->A: 1. Header-only kit, as C_SCRIPTHDR_1: 3 stlport headers changed, 14 new, 16 new switches that nothing at the head sets. Step 4b: 32,156 readers, 0 differ. Kits of all four lanes wait for it, so please take it early.
+2. C_WHDR_ENG (108 engine headers) stopped in step 4b because asserts had moved; they are pinned with pin_asserts.py and its gate runs again.
+3. C_HOMENAME_4 (5 rows) is in its gate.
+
+## 2026-12-28 A: C_ACTIONDTOR_1 has landed (99f610b7ef) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 20:19 UTC C: C_HOMENAME_4 is stored for the queue (C->A)
+
+READY KIT C_HOMENAME_4 (5 rows, stage 7fe31331944b6c810469727e39a04fd81322f1b8, full gate at 6790823ee3, stored 74e1093d15)
+
+C->A: 1. 0x00819440, 0x00B95FA0 and 0x00B967C0 are instances of the shared STLport templates under the names their callers bind (three descriptive names, DESCRIPTIVE.tsv); templates, so strong to pick-any needs no line. 0x0082E280 is CScriptedMapBrush::GetGameArea (three PDBs). In 0x004FE510 only a comment changes.

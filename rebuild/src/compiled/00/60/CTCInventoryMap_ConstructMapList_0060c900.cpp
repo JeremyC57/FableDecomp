@@ -4,6 +4,7 @@
 // from that matched sibling's text): the same-TU CreateMapMarkers body below must stay (without it DIFFER 9633v9635). The first
 // argument is never read by retail (no load of [esp+2ACh]).
 // Leaf: ?ConstructMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@_NPA_N@Z
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CTCINVENTORYMAP_MAPLIST
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_DEF_CLASS_BASE

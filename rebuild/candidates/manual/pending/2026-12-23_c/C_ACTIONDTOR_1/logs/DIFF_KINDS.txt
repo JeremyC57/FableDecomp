@@ -1,0 +1,34 @@
+# C_ACTIONDTOR_1: every changed line against 21fc1e10c2: 14 source files, 43 lines. X is the class the row declares.
+# lines	files	pattern
+13	13	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY // ...
+2	2	- #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #include "engine/NUISystem_CAction.h"
+1	1	+ (empty line)
+
+# lines that fit no pattern, in full: 24
+00428d39	- #pragma optimize("s",on)
+00428d39	- // Leaf: ?VecDel@T@@QAEPAXI@Z
+00428d39	- // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+00428d39	- // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+00428d39	- struct T { void Dtor_0053fd00(); void* VecDel(unsigned flags); };
+00428d39	- void operator delete(void*);
+00428d39	- void* T::VecDel(unsigned flags) {
+00428d39	-     this->Dtor_0053fd00();
+00428d39	-     if (flags & 1) operator delete(this);
+00428d39	-     return this;
+00428d39	+ // NUISystem::CAction::`scalar deleting destructor'(unsigned int)
+00428d39	+ // Leaf: ??_GCAction@NUISystem@@QAEPAXI@Z
+00428d39	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00428D39, thiscall, `ret 4`; size-optimised unit; nothing in Fable.exe refers to it.
+00428d39	+ // Name: FableWin.pdb and Ego_d.pdb. Callee: CAction::~CAction 0x0053FD00.
+00428d39	+ #pragma optimize("s", on)
+00428d39	+ namespace {
+00428d39	+ // Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+00428d39	+ void DeleteObject(NUISystem::CAction* object) { delete object; }
+00549b20	- //   expanded here), engine/NUISystem_CActionParamSLONG.h, stlport/fable_containers.h (vector overflow visible, out of line).
+00549b20	+ //   expanded here), engine/NUISystem_CActionParamSLONG.h, stlport/fable_containers.h (vector overflow visible).
+006096e0	+ // Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 12800 bytes, not 12832.
+00622a00	+ // Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 845 bytes, not 877.
+00626110	+ // Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 1545 bytes, not 1596.
+00626750	+ // Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 1713 bytes, not 1771.

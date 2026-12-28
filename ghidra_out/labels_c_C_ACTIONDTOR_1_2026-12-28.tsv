@@ -1,0 +1,2 @@
+address	name	evidence
+00428d39	NUISystem::CAction::`scalar deleting destructor'	FableWin.pdb and Ego_d.pdb; calls ~CAction 0053fd00 and operator delete

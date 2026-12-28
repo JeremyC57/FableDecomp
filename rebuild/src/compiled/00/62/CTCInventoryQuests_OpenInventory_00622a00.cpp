@@ -26,10 +26,12 @@
 //   `add ebp,4`); with a declaration only the vector escapes at the call and every push_back reloads it. The body below is the landed
 //   row's text, unchanged (rebuild/src/compiled/00/61/CTCInventoryQuests_ConstructQuestList_0061b610.cpp, byte-proven; this file also
 //   grades RELOCATION_MATCH against 0x0061B610), with that row's own opt-ins and includes.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+// Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 845 bytes, not 877.
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
 #define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING

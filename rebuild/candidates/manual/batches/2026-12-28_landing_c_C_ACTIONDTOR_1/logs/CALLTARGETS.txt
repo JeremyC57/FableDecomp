@@ -1,0 +1,4 @@
+stand-in 006096e0 -> 00615820 ??$find@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@?$_Rb_tree@W4ECat | home self ?find@?$_Rb_tree@UCUnprovenKey_00615820@@UCUnprovenValue_00615820@@UCU
+stand-in 0060c900 -> 0051d200 ?push_back@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXA | home self ?PushBack_CRegion_0051d200@CRetailVector_CRegion@@QAEXABVCRegion@@@Z
+stand-in 0060eeb0 -> 0051d200 ?push_back@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXA | home self ?PushBack_CRegion_0051d200@CRetailVector_CRegion@@QAEXABVCRegion@@@Z
+CALLTARGETS C_ACTIONDTOR_1: 2865 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

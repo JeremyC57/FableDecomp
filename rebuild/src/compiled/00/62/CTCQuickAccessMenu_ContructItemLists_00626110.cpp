@@ -29,6 +29,7 @@
 //   stays 0 when the bit is clear).
 //   The map walk caches end() (retail [esp+44h]; the items parameter slot is reused for the def index) and
 //   expands _Rb_global::_M_increment; the entry is default-constructed and Reset (called) in either template arm.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
@@ -36,6 +37,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+// Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 1545 bytes, not 1596.
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CTCINVENTORYBASE

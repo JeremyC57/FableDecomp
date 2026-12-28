@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00428d39	standin	->	agree_pdb	1	??_GCAction@NUISystem@@QAEPAXI@Z
+MOVE	0053fd00	split_fixable	->	agree_pdb	1	??1CAction@NUISystem@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

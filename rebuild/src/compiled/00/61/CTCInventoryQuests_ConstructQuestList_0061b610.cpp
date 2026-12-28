@@ -8,6 +8,7 @@
 //  - GetWorld / GetTextBank through the smart pointers (FableWin 10 instructions: one more call than the member word read)
 //  - CRGBColour(r,g,b,a) through Initialise (FableWin 18 instructions) and CDefPointer::Release through the pointee Release
 //  - the boast section sits inside the QUEST_SCREEN_TYPE_CURRENT arm (retail 0x0061C87B jumps over it to 0x0061CE38)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_QUESTLIST
