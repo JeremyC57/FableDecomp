@@ -775,3 +775,4 @@ State at the pause:
 - CB1: C_ONEFILE_3 (headers read, YES, claimed), C_COMPDELETE_1 after C_GETDEFUI_1 has landed.
 RESUME ORDER: sync.sh; for each landed kit lcheck + claims done; census refill; restart watcher (738); tell CB1, CB2, B2; first the two LASTTABLES kits.
 - NAMES.tsv of A's table sweep (554 slots, 458 rows): plan after the shared-class kits.
+- CB1 CONFIRMED PAUSED (12:1x). On resume: C_ONEFILE_3 needs a NEW yes from me: my old yes for the byte_vector_owners opt-in is VOID (erase 0x00485B18 was USED). Read lanes/CB1/k/onefile3_keep/*.h.diff: fable_animation_byte_vector_owners.h (4 lines, FABLE_RETAIL_STLP_BYTE_VECTOR_ERASE_OWNER) and stlport/fable_containers.h line 308 (needs a claim, widely read header: check all readers). Header comparison with new headers + controls of 00b3be10 00b3c5d0 00b3c4b0 NOT done. Its notes: lanes/CB1/STATE.md.
