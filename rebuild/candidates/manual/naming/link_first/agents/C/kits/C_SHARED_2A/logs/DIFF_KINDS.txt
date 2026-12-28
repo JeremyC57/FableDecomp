@@ -1,0 +1,649 @@
+# C_SHARED_2A: every changed line against 21fc1e10c2: 17 source files, 837 lines. X is the class the row declares.
+# lines	files	pattern
+47	14	- };
+41	13	- (empty line)
+34	15	- }
+28	15	- {
+25	5	- public:
+11	11	+ #include "../src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp"
+7	5	+ (empty line)
+4	4	+ #define FABLE_RETAIL_STLP_LIST
+3	3	+ #include "engine/CAnimateThing.h"
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	+ #define FABLE_RETAIL_STLP_DESTROY_FASTCALL // ...
+2	2	- namespace std {
+2	2	- protected:
+2	2	- struct CActiveFile;
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_CTOR_BODY_PASS26
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_GENERATED_SPECIALS_PASS23
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+1	1	+ #define FABLE_RETAIL_CANIMATETHING_CLEARALLANIMS
+1	1	+ #define FABLE_RETAIL_CANIMATETHING_CTOR_PASS26
+1	1	+ #define FABLE_RETAIL_CANIMFROMFILEINFO_CTOR_PASS26
+1	1	+ #define FABLE_RETAIL_CANIMSET_CLEAR
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
+1	1	+ #define FABLE_RETAIL_CTCBASE
+1	1	+ #define FABLE_RETAIL_CTCENEMY_ADDENEMYTHING
+1	1	+ #define FABLE_RETAIL_CTCENEMY_REMOVEENEMYTHING
+1	1	+ #define FABLE_RETAIL_CTCVILLAGE
+1	1	+ #define FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_PLAYER
+1	1	+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+1	1	+ #include "../src/compiled/00/9a/CBankFileManager_CBankFileManager_009a7b70.cpp"
+1	1	+ #include "engine/CIntelligentPointer.h"
+1	1	+ #include "engine/CPlayer.h"
+1	1	+ #include "engine/CPlayerManager.h"
+1	1	+ #include "engine/CTCEnemy.h"
+1	1	+ #include "engine/CTCVillage.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/CThingPlayerCreature.h"
+1	1	+ #include "engine/CVectorMap.h"
+1	1	+ #include "fable_compiler.h"
+1	1	+ #include "fable_string.h"
+1	1	- #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	- #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+1	1	- #include "engine/CPlayerManager.h"
+1	1	- #include "engine/CThing.h"
+1	1	- #include "engine/CVectorMap.h"
+1	1	- class CTCBase;
+1	1	- class CThing;
+1	1	- class CTransitionBlendAlpha;
+1	1	- private:
+1	1	- struct CAnimSetNode;
+1	1	- struct SAnimSetNode; // ...
+1	1	- virtual void v00();
+
+# lines that fit no pattern, in full: 581
+0065a852	+ // CTCVillage::SetEnemyToHeroStatus() -- the hero becomes an enemy of the village's enemy component while the village is hostile and the hero is alive; else the hero is taken from its enemies
+0065a852	+ // Leaf: ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
+0065a852	+ // Inline-budget: FABLE_FORCEINLINE on CThing::GetTC, by the rule for these header helpers (EXTRA_RULES: Fable.exe has no copy of its own); measured alone: with plain inline the function has 111 bytes, not 156.
+0065a852	+ template<class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // IS_THING_ALIVE<const CThing*> 0x00436380
+0065a852	- // Naming (PLAN5 agent A, P4A_B2A): the callee 0x0076D1B0 binds its self spelling ?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z (the callee row's own leaf; was ?AddEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z).
+0065a852	- // CTCVillage::SetEnemyToHeroStatus() -- through the village thing's enemy component (interface 73): add the hero as an enemy while the village stance is hostile (1) and the hero is alive, else remove the hero from its enemies
+0065a852	- // Leaf: ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
+0065a852	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
+0065a852	- // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+0065a852	- // Retail: Fable.exe @ 0x0065A852, 156 bytes; size TU (unaligned entry): `optimize("s",on)`.
+0065a852	- // Callees: std::bitset<>::test(size_t) const 0x00410DE0 (interface 73); CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound
+0065a852	- //          0x0040F020 (inlined GetInterface); CTCBase::GetPlayerManager() 0x00686D40 (x2); CPlayerManager::GetMainPlayer()
+0065a852	- //          0x00449970 (x2); CPlayer::GetPControlledCreature() 0x00487DC0 (x2); IS_THING_ALIVE<CThing*>(CThing* const&) 0x00436380
+0065a852	- //          (__fastcall); CTCEnemy::AddEnemyThing(CThing*) 0x0076D1B0 (manifest "CCreature_AddEnemyToList" is a gap-scan
+0065a852	- //          name), CTCEnemy::RemoveEnemyThing(CThing*) 0x0076CC00.
+0065a852	- // Layout: retail CTCVillage StanceToHero +0x98 (PDB +0x124, minus 0x8c); CTCBase::ParentThing +0x04.
+0065a852	- // Shape: the out-pointer GetInterface with its result ignored: the component local is UNinitialised and shares the
+0065a852	- //        [ebp-4] slot with the lookup key (the false arm loads it as is) and later with the hero pointer whose address
+0065a852	- //        IS_THING_ALIVE takes.
+0065a852	- // NF196 (2026-11-20, q6447): 0x00436380 is the IS_THING_ALIVE<const CThing*> instance (FableWin.pdb 0x01AE3C10
+0065a852	- //   ??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z; the PAV instance is 0x0040DCE0, and 0x007BDAC7 calls both from one function, so
+0065a852	- //   they are two COMDATs); five landed rows already bind it. The call names that instance through the declared template with the
+0065a852	- //   explicit argument (Inferred: the hero is a CThing* local, so the const instance is reached through a converted temporary; RELOCATION_MATCH
+0065a852	- //   in one grade); was the stand-in ?IS_THING_ALIVE_00436380@@YI_NABQAVCThing@@@Z.
+0065a852	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+0065a852	- class CThingPlayerCreature : public CThing { };
+0065a852	- template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // IS_THING_ALIVE<const CThing*> 0x00436380
+0065a852	- class CPlayer { public:
+0065a852	-     CThingPlayerCreature* GetPControlledCreature() const;                // 0x00487DC0
+0065a852	- // CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+0065a852	- //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+0065a852	- //   GetMainPlayerNumber 0x00449700).
+0065a852	- class CTCEnemy { public:
+0065a852	-     void AddEnemyThing(const CThing* enemy);    // 0x0076D1B0
+0065a852	-     void RemoveEnemyThing(CThing const*);       // 0x0076CC00
+0065a852	- class CTCBase
+0065a852	-     CPlayerManager& GetPlayerManager();   // 0x00686D40
+0065a852	- class CTCVillage : public CTCBase { public:
+0065a852	-     CThing*       ParentThing;                  // +0x04
+0065a852	-     unsigned char _pad_0x08[0x90];
+0065a852	-     long          StanceToHero;                 // +0x98 EVillageStanceToHero
+0065a852	-     void SetEnemyToHeroStatus();
+0065a852	-     if (StanceToHero == 1) {
+0065a852	+     if (StanceToHero == VILLAGE_STANCE_HOSTILE) {
+0065a852	+ #pragma optimize("", on)   // the inline and template copies are compiled in the mode of the command line, as their homes
+0070b800	- // CUnprovenRecord_0070b800::~CUnprovenRecord_0070b800() -- implicit destructor: destroy the vector at +0x10, then the one at +0x04 (free each block when there is one)
+0070b800	- // Leaf: ??1CUnprovenRecord_0070b800@@QAE@XZ
+0070b800	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0070b800, 37 bytes, thiscall, plain `ret`.
+0070b800	- // Identity (descriptive): no call, jump or data reference reaches it (unreferenced COMDAT); its own bytes free the blocks of two vectors at +0x10 and +0x04 in that order (members destroyed in reverse) with nothing else to destroy, so the record is {4 bytes, vector, vector} with trivially-destroyed elements; the record and element types are unproven.
+0070b800	- // Callee: free 0x00BFEA14 (twice).
+0070b800	- // Shape (family L047): two inlined STLport ~vector (trivial _Destroy, deallocate = `if (start) free(start)`), the later
+0070b800	- //   member first.
+0070b800	- extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+0070b800	- template <class _Tp> class allocator {
+0070b800	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+0070b800	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+0070b800	- template <class _ForwardIterator>
+0070b800	- inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+0070b800	-     for (; __first != __last; ++__first)
+0070b800	-         _Destroy(&*__first);
+0070b800	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+0070b800	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+0070b800	-     _Value _M_data;
+0070b800	- template <class _Tp, class _Alloc = allocator<_Tp> >
+0070b800	- class vector {                                             // STLport 4.6, 12 bytes
+0070b800	-     _Tp* _M_start;                                        // +0x00
+0070b800	-     _Tp* _M_finish;                                       // +0x04
+0070b800	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;  // +0x08
+0070b800	-     ~vector()
+0070b800	-         _Destroy(this->_M_start, this->_M_finish);
+0070b800	-         this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+0070b800	- class CUnprovenElementA_0070b800 {                            // descriptive: the element types are unproven
+0070b800	-     unsigned long Word;
+0070b800	- class CUnprovenElementB_0070b800 {
+0070b800	-     unsigned long Word;
+0070b800	- class CUnprovenRecord_0070b800 {                                              // descriptive: the record type is unproven
+0070b800	-     unsigned long Word00;                                 // +0x00 (trivially destroyed)
+0070b800	-     std::vector<CUnprovenElementA_0070b800> First;           // +0x04
+0070b800	-     std::vector<CUnprovenElementB_0070b800> Second;          // +0x10
+0070b800	-     ~CUnprovenRecord_0070b800();
+0070b800	- CUnprovenRecord_0070b800::~CUnprovenRecord_0070b800()
+0070b800	+ // CAnimSet::~CAnimSet(), compiled where the unit uses it, with the bytes of Fable.exe
+0070b800	+ // Leaf: ??1CAnimSet@@QAE@XZ
+0070b800	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070b800	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070B800, 37 bytes; the callees are named by the unit.
+0070b800	+ // Name: Ego_r.pdb and FableWin.pdb; compiler-generated in both. std::_Destroy<CAnimSet> 0x0070B870 has the same code. This one stands before the deleting
+0070b800	+ //   destructor of the class 0x0070B830, the other behind it: its place in Fable.exe: the functions of the animation lists stand from 0x0070B800 to 0x0070BA70 in
+0070b800	+ //   the order in which the compiler puts them out.
+0070b830	- // CBufferPair_0070b830::`scalar deleting destructor'(unsigned int) -- non-virtual: free the malloc'd buffers at +0x10 and +4 (each when held), then the flag-tested operator delete
+0070b830	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B830, length 55 bytes.
+0070b830	- // Callees: free @ 0x00BFEA14 twice, operator delete @ 0x00BFE9BC. Shape: the landed CBufferOwner family (@ 0x00AD4F80 ...) with two buffers: members in reverse
+0070b830	- // declaration order, each `test ; je ; push ; call ; add esp,4`, then `test byte ptr [esp+8],1`. The chunk label is propagated; the class is named by address.
+0070b830	- extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+0070b830	+ // CAnimSet::`scalar deleting destructor'(unsigned int), compiled where the unit uses it, with the bytes of Fable.exe
+0070b830	+ // Leaf: ??_GCAnimSet@@QAEPAXI@Z
+0070b830	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070b830	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070B830, 57 bytes; the callees are named by the unit.
+0070b830	+ // Name: compiler-made, in no PDB; the only function of Fable.exe with this code. It has the destructor 0x0070B800, which stands before it, expanded.
+0070b830	- struct CBufferPair_0070b830 {
+0070b830	-     unsigned char _pad[4];
+0070b830	-     void*         m_bufferA;                       // +0x04
+0070b830	-     unsigned char _pad08[8];
+0070b830	-     void*         m_bufferB;                       // +0x10
+0070b830	-     ~CBufferPair_0070b830()
+0070b830	-         if (m_bufferB)
+0070b830	-             free(m_bufferB);
+0070b830	-         if (m_bufferA)
+0070b830	-             free(m_bufferA);
+0070b830	- // The delete-expression that makes the compiler emit the scalar deleting destructor.
+0070b830	- void Destroy_CBufferPair_0070b830(CBufferPair_0070b830* object)
+0070b830	-     delete object;
+0070b870	- // CUnprovenRecord_0070b870::~CUnprovenRecord_0070b870() -- implicit destructor: destroy the vector at +0x10, then the one at +0x04 (free each block when there is one)
+0070b870	- // Leaf: ??1CUnprovenRecord_0070b870@@QAE@XZ
+0070b870	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0070b870, 37 bytes, thiscall, plain `ret`.
+0070b870	- // Identity (descriptive): no call, jump or data reference reaches it (unreferenced COMDAT); its own bytes free the blocks of two vectors at +0x10 and +0x04 in that order (members destroyed in reverse) with nothing else to destroy, so the record is {4 bytes, vector, vector} with trivially-destroyed elements; the record and element types are unproven.
+0070b870	+ // std::_Destroy<CAnimSet>(CAnimSet* p) -- STLport 4.6 _construct.h, `p->~CAnimSet()` expanded: frees the two vectors at +0x10 and +0x04
+0070b870	+ // Leaf: ??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z
+0070b870	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B870, 37 bytes; the pointer comes in ecx.
+0070b870	+ // Name: STLport's name, in no PDB (they use another STL). Nothing refers to the function. Its place decides: Fable.exe has the functions of the animation
+0070b870	+ //   lists from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out; this one stands behind the deleting destructor of CAnimSet
+0070b870	+ //   0x0070B830 and before clear of list<CAnimSet> 0x0070B8A0, which destroys each element with it. The same 37 bytes stand once more, ~CAnimSet 0x0070B800.
+0070b870	- // Shape (family L047): two inlined STLport ~vector (trivial _Destroy, deallocate = `if (start) free(start)`), the later
+0070b870	- //   member first.
+0070b870	- extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+0070b870	- template <class _Tp> class allocator {
+0070b870	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+0070b870	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+0070b870	- template <class _ForwardIterator>
+0070b870	- inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+0070b870	-     for (; __first != __last; ++__first)
+0070b870	-         _Destroy(&*__first);
+0070b870	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+0070b870	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+0070b870	-     _Value _M_data;
+0070b870	- template <class _Tp, class _Alloc = allocator<_Tp> >
+0070b870	- class vector {                                             // STLport 4.6, 12 bytes
+0070b870	-     _Tp* _M_start;                                        // +0x00
+0070b870	-     _Tp* _M_finish;                                       // +0x04
+0070b870	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;  // +0x08
+0070b870	-     ~vector()
+0070b870	-         _Destroy(this->_M_start, this->_M_finish);
+0070b870	-         this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+0070b870	- class CUnprovenElementA_0070b870 {                            // descriptive: the element types are unproven
+0070b870	-     unsigned long Word;
+0070b870	- class CUnprovenElementB_0070b870 {
+0070b870	-     unsigned long Word;
+0070b870	- class CUnprovenRecord_0070b870 {                                              // descriptive: the record type is unproven
+0070b870	-     unsigned long Word00;                                 // +0x00 (trivially destroyed)
+0070b870	-     std::vector<CUnprovenElementA_0070b870> First;           // +0x04
+0070b870	-     std::vector<CUnprovenElementB_0070b870> Second;          // +0x10
+0070b870	-     ~CUnprovenRecord_0070b870();
+0070b870	- CUnprovenRecord_0070b870::~CUnprovenRecord_0070b870()
+0070b870	+ template void __fastcall std::_Destroy<CAnimSet>(CAnimSet*);
+0070b8f0	- struct CActiveFile {
+0070b8f0	- // Leaf: ?dtor_0070b8f0@@YIXPAUCActiveFile@@@Z
+0070b8f0	- // Name: dtor_0070b8f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+0070b8f0	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+0070b8f0	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+0070b8f0	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+0070b8f0	-     void* field0;
+0070b8f0	+ // std::_List_base<CAnimSet>::~_List_base(), compiled where the unit uses it, with the bytes of Fable.exe
+0070b8f0	+ // Leaf: ??1?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+0070b8f0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070b8f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070B8F0, 25 bytes; the callees are named by the unit.
+0070b8f0	+ // Name: STLport 4.6, in no PDB. Three other functions have the same code and call the same clear 0x0070B8A0; its place in Fable.exe: the functions of the
+0070b8f0	+ //   animation lists stand from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out.
+0070b8f0	- // __fastcall base method at 0x70b8a0 (same module)
+0070b8f0	- void __fastcall CActiveFile_base(CActiveFile* self);
+0070b8f0	- // cdecl free function at 0xbfea14
+0070b8f0	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+0070b8f0	- void __fastcall dtor_0070b8f0(CActiveFile* self)
+0070b8f0	-     CActiveFile_base(self);
+0070b8f0	-     void* p = self->field0;
+0070b8f0	-     if (p) {
+0070b8f0	-         free(p);
+0070b910	- // CActiveFile::OnReadFinished @ 0x0070b910
+0070b910	- // Leaf: ?dtor_0070b910@@YIXPAUCActiveFile@@@Z
+0070b910	- // Name: dtor_0070b910 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+0070b910	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+0070b910	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+0070b910	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+0070b910	- // shape: base thiscall call, then reload this->f0, if nonzero pass to cdecl free fn.
+0070b910	+ // std::list<CAnimSet>::~list(), compiled where the unit uses it, with the bytes of Fable.exe
+0070b910	+ // Leaf: ??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+0070b910	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070b910	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070B910, 25 bytes; the callees are named by the unit.
+0070b910	+ // Name: FableWin.pdb. Three other functions have the same code and call the same clear 0x0070B8A0; its place in Fable.exe: the functions of the animation
+0070b910	+ //   lists stand from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out.
+0070b910	- struct CActiveFile {
+0070b910	-     void *f0;
+0070b910	- // base function at 0x70b8a0 (thiscall, this only)
+0070b910	- void __fastcall CActiveFile_base(CActiveFile *self);
+0070b910	- // cdecl free function at 0x4f3104, one pointer arg
+0070b910	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+0070b910	- void __fastcall dtor_0070b910(CActiveFile *self)
+0070b910	-     CActiveFile_base(self);
+0070b910	-     void *p = self->f0;
+0070b910	-     if (p)
+0070b910	-         free(p);
+0070b930	- // CAnimateThing::CCompleteAnimation::~CCompleteAnimation() -- destroy the two anim-set lists, then the main anim set's two vectors
+0070b930	+ // CAnimateThing::CCompleteAnimation::~CCompleteAnimation(), compiled where the unit uses it, with the bytes of Fable.exe
+0070b930	- // Retail: Fable.exe @ 0x0070B930, 89 bytes, plain `ret`. Catalog label "CWound::Kill" is propagated; the only reference is
+0070b930	- // the tail `jmp` of CAnimateThing::~CAnimateThing 0x0070BA90 (CurrentAnim is its first member, at +0), and Ego_r.pdb
+0070b930	- // lists ??1CCompleteAnimation@CAnimateThing@@QAE@XZ.
+0070b930	- // Callees: STLport list<CAnimSet>::clear 0x0070B8A0 (each node's InternalAlphas then Anims buffer freed, the node freed,
+0070b930	- // the sentinel relinked; landed as CRetailList_0070b8a0::Clear), free 0x00BFEA14 (malloc allocator).
+0070b930	- // Layout (Ego_r.pdb with retail STLport containers: vector 12 bytes, list 4): CCompleteAnimation {MainAnimSet +0 (CAnimSet,
+0070b930	- // 0x54: UpdateMode +0, Anims vector<short> +4, InternalAlphas vector<CTransitionBlendAlpha> +0x10), TransitionAnimSets
+0070b930	- // list<CAnimSet> +0x54, CombinationAnims list<CAnimSet> +0x58, MainAnimCanTransitionOut +0x5C}.
+0070b930	- // Shape: implicit member destructors in reverse order; the list destructor is `clear(); deallocate(sentinel)` with the
+0070b930	- // allocator's null test.
+0070b930	- extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+0070b930	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070b930	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070B930, 89 bytes; the callees are named by the unit.
+0070b930	+ // Name: Ego_r.pdb and FableWin.pdb; compiler-generated in both. ~CAnimateThing 0x0070BA90 ends with a jump to it.
+0070b930	- template <class T> struct CRetailVector {           // STLport vector with the malloc allocator: three words
+0070b930	-     T* _M_start;
+0070b930	-     T* _M_finish;
+0070b930	-     T* _M_end_of_storage;
+0070b930	-     ~CRetailVector() { if (_M_start) free(_M_start); }
+0070b930	- class CAnimSet { public:                                   // 0x54 bytes retail (PDB 92)
+0070b930	-     long                                  UpdateMode;       // +0x00
+0070b930	-     CRetailVector<short>                  Anims;            // +0x04
+0070b930	-     CRetailVector<CTransitionBlendAlpha>  InternalAlphas;   // +0x10
+0070b930	-     unsigned char                         _rest[0x54 - 0x1C];
+0070b930	- struct CAnimSetList {                               // STLport list<CAnimSet>: the sentinel node pointer
+0070b930	-     CAnimSetNode* _M_node;
+0070b930	-     void clear();                                   // 0x0070B8A0
+0070b930	-     ~CAnimSetList() { clear(); if (_M_node) free(_M_node); }
+0070b930	- class CAnimateThing {
+0070b930	-     class CCompleteAnimation {
+0070b930	-         ~CCompleteAnimation();
+0070b930	-         CAnimSet     MainAnimSet;                   // +0x00
+0070b930	-         CAnimSetList TransitionAnimSets;            // +0x54
+0070b930	-         CAnimSetList CombinationAnims;              // +0x58
+0070b930	-         bool         MainAnimCanTransitionOut;      // +0x5C
+0070b930	- inline CAnimateThing::CCompleteAnimation::~CCompleteAnimation()
+0070b930	- namespace {
+0070b930	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+0070b930	- #pragma inline_depth(0)
+0070b930	- void ReferenceDestructor(CAnimateThing::CCompleteAnimation& object) { object.CAnimateThing::CCompleteAnimation::~CCompleteAnimation(); }
+0070b930	- #pragma inline_depth()
+0070b990	- // CActiveFile::OnReadFinished @ 0070b990
+0070b990	- // Leaf: ?dtor_0070b990@@YIXPAUCActiveFile@@@Z
+0070b990	- // Name: dtor_0070b990 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+0070b990	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+0070b990	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+0070b990	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+0070b990	- // base_70b8a0(this); p = *this; if(p) free_bfea14(p);
+0070b990	+ // CAnimateThing::CDelayedAnimation::~CDelayedAnimation(), compiled where the unit uses it, with the bytes of Fable.exe
+0070b990	+ // Leaf: ??1CDelayedAnimation@CAnimateThing@@QAE@XZ
+0070b990	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070b990	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070B990, 25 bytes; the callees are named by the unit.
+0070b990	+ // Name: FableWin.pdb; compiler-generated in the class records of Ego_r.pdb and FableWin.pdb. std::_Destroy<CDelayedAnimation> 0x0070B9E0 has the same code and
+0070b990	+ //   callees. This one stands before the deleting destructor of the class 0x0070B9B0, the other behind it: its place in Fable.exe: the functions of the animation
+0070b990	+ //   lists stand from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out.
+0070b990	- extern "C" void __fastcall base_70b8a0(CActiveFile* self);
+0070b990	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+0070b990	- struct CActiveFile {
+0070b990	-     void* ptr; // +0
+0070b990	- void __fastcall dtor_0070b990(CActiveFile* self)
+0070b990	-     base_70b8a0(self);
+0070b990	-     void* p = *(void**)self;
+0070b990	-     if (p)
+0070b990	-         free(p);
+0070b9b0	- // std::list<CAnimSet>::`scalar deleting destructor'(unsigned int flags) -- non-virtual: clear the animation-set list, free its sentinel node, then the flag-tested operator delete
+0070b9b0	- // Leaf: ??_G
+0070b9b0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B9B0, length 44 bytes (+ int3 padding). __fastcall (this in ecx), `ret 4`.
+0070b9b0	- // Callees: list<CAnimSet>::clear() @ 0x0070B8A0 (out of line; its manifest label "CNavigatorQueueManager::FrameUpdate" is
+0070b9b0	- //          propagated), free (CRT import thunk) @ 0x00BFEA14 (the sentinel), operator delete @ 0x00BFE9BC.
+0070b9b0	- // Identity: the manifest label "CNavigatorQueueManager_dtor" is propagated. 0x0070B8A0 is the clear of a list whose 0x5C-byte
+0070b9b0	- //   nodes hold a retail CAnimSet (84 bytes: UpdateMode, then the Anims / InternalAlphas vectors whose buffers it frees,
+0070b9b0	- //   node +0x0C / +0x18); it is called from the CAnimateThing TU (ClearQueues 0x0070D510 and others). The object here is
+0070b9b0	- //   the bare 4-byte STLport list (sentinel pointer at +0) -- the same body as Ego_r.pdb CAnimateThing::CDelayedAnimation,
+0070b9b0	- //   whose only member is that list. No callers (an unreferenced COMDAT).
+0070b9b0	- // Shape: STLport 4.x `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }` with the allocator's
+0070b9b0	- //   `if (p != 0)` free, then the scalar deleting destructor's `test byte ptr [esp+8],1` operator delete; the class is not
+0070b9b0	- //   polymorphic, so the non-virtual `??_G` comes from a `delete` helper (the landed 0x0070B830 / CBufferOwner idiom).
+0070b9b0	- extern "C" void __cdecl free(void* block);         // 0x00BFEA14 (import thunk)
+0070b9b0	+ // CAnimateThing::CDelayedAnimation::`scalar deleting destructor'(unsigned int), compiled where the unit uses it, with the bytes of Fable.exe
+0070b9b0	+ // Leaf: ??_GCDelayedAnimation@CAnimateThing@@QAEPAXI@Z
+0070b9b0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070b9b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070B9B0, 45 bytes; the callees are named by the unit.
+0070b9b0	+ // Name: compiler-made, in no PDB; the only function with this code that calls clear of list<CAnimSet> 0x0070B8A0.
+0070b9b0	- template <class _Tp> struct allocator {            // std::allocator (empty)
+0070b9b0	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+0070b9b0	- template <class _Value, class _Alloc> struct _STLP_alloc_proxy : _Alloc {
+0070b9b0	-     _Value _M_data;
+0070b9b0	- struct CAnimSetList {                               // list<CAnimSet> (retail 4 bytes)
+0070b9b0	-     _STLP_alloc_proxy<SAnimSetNode*, allocator<SAnimSetNode> > _M_node;
+0070b9b0	-     void clear();                                   // 0x0070B8A0
+0070b9b0	-     ~CAnimSetList()
+0070b9b0	-         clear();
+0070b9b0	-         _M_node.deallocate(_M_node._M_data, 1);
+0070b9b0	- // The delete-expression that makes the compiler emit the scalar deleting destructor.
+0070b9b0	- void Destroy_CAnimSetList(CAnimSetList* list)
+0070b9b0	-     delete list;
+0070b9e0	- // CActiveFile::OnReadFinished @ 0x0070b9e0
+0070b9e0	- // Leaf: ?dtor_0070b9e0@@YIXPAUCActiveFile@@@Z
+0070b9e0	- // Name: dtor_0070b9e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+0070b9e0	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+0070b9e0	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+0070b9e0	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+0070b9e0	- // 56 8bf1 e8b8feffff 8b36 85f6 7409 56 e820304f00 83c404 5e c3
+0070b9e0	- // push esi; mov esi,ecx; call base(0x70b8a0); mov esi,[esi]; test esi,esi;
+0070b9e0	- // jz end; push esi; call free(0xbfea14); add esp,4; end: pop esi; ret
+0070b9e0	+ // std::_Destroy<CAnimateThing::CDelayedAnimation>(CDelayedAnimation* p) -- STLport 4.6 _construct.h, `p->~CDelayedAnimation()` expanded: clears its list and frees the header node
+0070b9e0	+ // Leaf: ??$_Destroy@VCDelayedAnimation@CAnimateThing@@@std@@YIXPAVCDelayedAnimation@CAnimateThing@@@Z
+0070b9e0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B9E0, 25 bytes; the pointer comes in ecx.
+0070b9e0	+ // Name: STLport's name, in no PDB (they use another STL). Nothing refers to the function. Its place decides: Fable.exe has the functions of the animation
+0070b9e0	+ //   lists from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out; this one stands behind the deleting destructor of CDelayedAnimation
+0070b9e0	+ //   0x0070B9B0 and before clear of list<CDelayedAnimation> 0x0070BA00, which destroys each element with it. Four functions with this code call 0x0070B8A0:
+0070b9e0	+ //   ~_List_base 0x0070B8F0, ~list 0x0070B910, ~CDelayedAnimation 0x0070B990 and this one.
+0070b9e0	+ // Callees: clear of list<CAnimSet> 0x0070B8A0, free 0x00BFEA14.
+0070b9e0	- struct CActiveFile {
+0070b9e0	-     void* buffer; // +0x00
+0070b9e0	+ template void __fastcall std::_Destroy<CAnimateThing::CDelayedAnimation>(CAnimateThing::CDelayedAnimation*);
+0070b9e0	- // base @ 0x70b8a0, thiscall (this in ecx)
+0070b9e0	- extern "C" void __fastcall CActiveFile_base_Cleanup(CActiveFile* self);
+0070b9e0	- // free @ 0xbfea14, cdecl, one arg, add esp,4
+0070b9e0	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+0070b9e0	- void __fastcall dtor_0070b9e0(CActiveFile* self)
+0070b9e0	-     CActiveFile_base_Cleanup(self);
+0070b9e0	-     void* p = self->buffer;
+0070b9e0	-     if (p)
+0070b9e0	-         free(p);
+0070ba00	- // CRetailList_ListOfNavigatorQueue::clear() -- destroy every node's inner list (+0x8: clear it, free its head node), free the node, re-link the head to itself
+0070ba00	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070BA00, length 80 bytes.
+0070ba00	- // Callees: the inner list's clear @ 0x0070B8A0 (manifest "CNavigatorQueueManager::FrameUpdate", a nested list clear freeing two vectors per node), free @ 0x00BFEA14 (the inner head, then the node). Shape: the landed list clear @ 0x00A80A20 with the inner list's
+0070ba00	- // inlined destructor (its address kept in edi for the clear call, its head re-read through edi and null-tested before the free). The chunk label "CGuiControlTreePane::SortTreeRecursively"
+0070ba00	- // is a propagated STL label.
+0070ba00	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14
+0070ba00	- struct CRetailList_NavigatorQueue {                     // the inner list: one head-node pointer
+0070ba00	-     void* m_pHead;
+0070ba00	-     void clear();                                  // 0x0070B8A0
+0070ba00	-     ~CRetailList_NavigatorQueue()
+0070ba00	-         clear();
+0070ba00	-         if (m_pHead)
+0070ba00	-             free(m_pHead);
+0070ba00	+ // std::_List_base<CAnimateThing::CDelayedAnimation>::clear(), compiled where the unit uses it, with the bytes of Fable.exe
+0070ba00	+ // Leaf: ?clear@?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAEXXZ
+0070ba00	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070ba00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070BA00, 77 bytes; the callees are named by the unit.
+0070ba00	+ // Name: STLport 4.6 (the PDBs have the clear of their own library for the same list). ~CAnimateThing 0x0070BA90 and ClearAllAnims 0x0070EC30 call it for
+0070ba00	+ //   DelayedAnimQueue; the only function of Fable.exe with this code.
+0070ba00	- struct CRetailList_ListOfNavigatorQueue {
+0070ba00	-     struct node {
+0070ba00	-         node* next;                                // +0
+0070ba00	-         node* prev;                                // +4
+0070ba00	-         CRetailList_NavigatorQueue value;      // +0x8
+0070ba00	-     node* head;
+0070ba00	-     void clear();
+0070ba00	- void CRetailList_ListOfNavigatorQueue::clear()
+0070ba00	-     node* n = head->next;
+0070ba00	-     while (n != head) {
+0070ba00	-         node* victim = n;
+0070ba00	-         n = n->next;
+0070ba00	-         victim->value.~CRetailList_NavigatorQueue();
+0070ba00	-         free(victim);
+0070ba00	-     head->next = head;
+0070ba00	-     head->prev = head;
+0070ba50	- // CActiveFile::OnReadFinished @ 0x0070ba50
+0070ba50	- // Leaf: ?dtor_0070ba50@@YIXPAUCActiveFile@@@Z
+0070ba50	- // Name: dtor_0070ba50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+0070ba50	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+0070ba50	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+0070ba50	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+0070ba50	- struct CActiveFile { void* ptr; };
+0070ba50	+ // std::_List_base<CAnimateThing::CDelayedAnimation>::~_List_base(), compiled where the unit uses it, with the bytes of Fable.exe
+0070ba50	+ // Leaf: ??1?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+0070ba50	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070ba50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070BA50, 25 bytes; the callees are named by the unit.
+0070ba50	+ // Name: STLport 4.6, in no PDB. The other function with this code that calls clear 0x0070BA00 is ~list 0x0070BA70; its place in Fable.exe: the functions of
+0070ba50	+ //   the animation lists stand from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out.
+0070ba50	- extern void __fastcall base_OnReadFinished_impl(CActiveFile* self);
+0070ba50	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+0070ba50	- void __fastcall dtor_0070ba50(CActiveFile* self)
+0070ba50	-     base_OnReadFinished_impl(self);
+0070ba50	-     void* p = self->ptr;
+0070ba50	-     if (p)
+0070ba50	-         free(p);
+0070ba70	- // CActiveFile::OnReadFinished @ 0070ba70
+0070ba70	- // Leaf: ?dtor_0070ba70@@YIXPAUCActiveFile@@@Z
+0070ba70	- // Name: dtor_0070ba70 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+0070ba70	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+0070ba70	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
+0070ba70	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+0070ba70	+ // std::list<CAnimateThing::CDelayedAnimation>::~list(), compiled where the unit uses it, with the bytes of Fable.exe
+0070ba70	+ // Leaf: ??1?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+0070ba70	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+0070ba70	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070BA70, 25 bytes; the callees are named by the unit.
+0070ba70	+ // Name: FableWin.pdb. The other function with this code that calls clear 0x0070BA00 is ~_List_base 0x0070BA50; its place in Fable.exe: the functions of the
+0070ba70	+ //   animation lists stand from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out.
+0070ba70	- extern "C" void __fastcall CActiveFile_base_0x70ba00(CActiveFile* self);
+0070ba70	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+0070ba70	- struct CActiveFile {
+0070ba70	-     void* m_ptr; // offset 0
+0070ba70	- void __fastcall dtor_0070ba70(CActiveFile* self)
+0070ba70	-     CActiveFile_base_0x70ba00(self);
+0070ba70	-     void* p = self->m_ptr;
+0070ba70	-     if (p != 0)
+0070ba70	-         free(p);
+0070bd30	- // CAnimFromFileInfo::CAnimFromFileInfo() -- inactive, empty path name (L""), zero segment times
+0070bd30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070BD30, oracle length 44 bytes.
+0070bd30	- // Callees: CWideString::CWideString(const wchar_t*) @ 0x0099B6B0 (landed) with the pooled L"" literal at 0x0122D70C.
+0070bd30	- //
+0070bd30	- // Retail bytes:  push esi ; mov esi,ecx ; push offset L"" ; lea ecx,[esi+4] ; mov byte ptr [esi],0 ; call CWideString::CWideString ;
+0070bd30	- //                mov dword ptr [esi+8],0 ; mov dword ptr [esi+0Ch],0 ; mov dword ptr [esi+10h],0 ; mov eax,esi ; pop esi ; ret
+0070bd30	- // Identity: the manifest label "C3DSkeletalMorphTarget::C3DSkeletalMorphTarget" is propagated and rejected
+0070bd30	- // (that class starts with a CCharString). PDB layout (struct_layouts_egor.tsv, CAnimFromFileInfo = 24 bytes):
+0070bd30	- // +0 Active (bool), +4 PathName (CWideString), +8 SegmentStartTime, +0xC SegmentEndTime, +0x10 Duration
+0070bd30	- // (floats), +0x14 KeyFrameCount (long, left uninitialised). The neighbours at 0x0070Bxxx are CAnimateThing
+0070bd30	- // code, which owns this helper. The float zeroes are stored as immediate dwords (constant 0.0f).
+0070bd30	- typedef unsigned short wchar_t;          // VC7.1 without /Zc:wchar_t: wchar_t is the CRT typedef
+0070bd30	+ // CAnimFromFileInfo::CAnimFromFileInfo(), compiled where the unit uses it, with the bytes of Fable.exe
+0070bd30	+ // Leaf: ??0CAnimFromFileInfo@@QAE@XZ
+0070bd30	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, which has this constructor expanded; its object holds this function too, so the row has no code of its own.
+0070bd30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0070BD30, 44 bytes; the callees are named by the unit. Nothing in Fable.exe refers to it.
+0070bd30	+ // Name: FableWin.pdb. An inline function of the header: the line table of FableWin.pdb puts it on line 223 of animate_thing.hpp. The key frame count at +14h is not set.
+0070bd30	- class CWideString { public:
+0070bd30	-     wchar_t* m_pString;
+0070bd30	-     CWideString(const wchar_t* text);      // 0x0099B6B0
+0070bd30	- class CAnimFromFileInfo { public:
+0070bd30	-     bool        Active;                    // +0x00
+0070bd30	-     CWideString PathName;                  // +0x04
+0070bd30	-     float       SegmentStartTime;          // +0x08
+0070bd30	-     float       SegmentEndTime;            // +0x0C
+0070bd30	-     float       Duration;                  // +0x10
+0070bd30	-     long        KeyFrameCount;             // +0x14 (not initialised)
+0070bd30	-     CAnimFromFileInfo();
+0070bd30	- CAnimFromFileInfo::CAnimFromFileInfo()
+0070bd30	-     : Active(false), PathName(L""), SegmentStartTime(0.0f), SegmentEndTime(0.0f), Duration(0.0f)
+0070e710	+ // The destructor of the blend states is the one the compiler makes (both PDB files; as in 0x004C2DD0), so the deleting destructor in this object is that of 0x004C3CD0.
+0070ec30	- // CAnimateThing::ClearAllAnims() -- clear the main anim set, the transition and combination anim lists and the delayed-animation queue, refill the queue with three empty delayed animations and clear the current delayed animation
+0070ec30	+ // CAnimateThing::ClearAllAnims() -- clear the current animation, fill the queue with three empty delayed animations, clear the delayed animation
+0070ec30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070EC30, length 224 bytes. __fastcall, plain `ret`. Ego_r.pdb:
+0070ec30	- //         `?ClearAllAnims@CAnimateThing@@QAEXXZ` (Ego_r 0x00578160).
+0070ec30	- // Callees: CAnimSet::Clear @ 0x00711520 (landed as "CNavigatorOwner_00711520::ResetBuffers"), list<CAnimSet>::clear @
+0070ec30	- //          0x0070B8A0, list<CDelayedAnimation>::clear @ 0x0070BA00, malloc / free (CRT import thunks) @ 0x00BFEA0E /
+0070ec30	- //          0x00BFEA14, list<CAnimSet>::_M_insert_dispatch<const_iterator> @ 0x007119C0.
+0070ec30	- // Identity: the manifest label "Navigator_UpdateBuildingTreeUI" is propagated and wrong. Retail CAnimateThing: CurrentAnim
+0070ec30	- //   (CCompleteAnimation 0x60: MainAnimSet 0x54, TransitionAnimSets +0x54, CombinationAnims +0x58), DelayedAnimQueue +0x60
+0070ec30	- //   (list<CDelayedAnimation>), DelayedAnim +0x64 -- Ego_r.pdb offsets minus 8 per 16-byte container.
+0070ec30	- // Shape: STLport containers inlined: size() is the distance loop (head read once), push_back(CDelayedAnimation()) is
+0070ec30	- //   `insert(end(), x)` -- end() read before the node malloc, the CDelayedAnimation copy = list copy constructor (the
+0070ec30	- //   _M_create_node 0x00711E30 body) with the tag byte at [esp+13h], the link through n / prev locals, then the temporary's
+0070ec30	- //   ~_List_base: clear() and the sentinel free, unchecked because the sentinel was dereferenced. The two clear bodies are
+0070ec30	- //   same-TU stand-ins under auto_inline(off): with declarations only VC7.1 keeps the temporary in memory (its zero store,
+0070ec30	- //   a reload after clear() and the null test before free).
+0070ec30	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E (import thunk)
+0070ec30	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14 (import thunk)
+0070ec30	- inline void* operator new(unsigned int, void* where) { return where; }
+0070ec30	- struct __true_type { __true_type() {} };
+0070ec30	- struct __false_type { __false_type() {} };
+0070ec30	- template <class _Tp> class allocator {                  // STLport allocator over malloc / free (empty)
+0070ec30	-     allocator() {}
+0070ec30	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+0070ec30	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+0070ec30	- template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+0070ec30	-     _Value _M_data;
+0070ec30	-     _STLP_alloc_proxy(const _Alloc& __a, _Value __p) : _Alloc(__a), _M_data(__p) {}
+0070ec30	- class CAnimSet {
+0070ec30	-     unsigned char _body[0x54];                          // retail CAnimSet (Ego_r.pdb 0x5C minus 8)
+0070ec30	-     CAnimSet(const CAnimSet& other);                    // 0x00710B80
+0070ec30	-     ~CAnimSet();
+0070ec30	-     void Clear();                                       // 0x00711520
+0070ec30	- template <class _Tp> struct _Nonconst_traits { typedef _Tp* pointer; typedef _Tp& reference; };
+0070ec30	- template <class _Tp> struct _Const_traits { typedef const _Tp* pointer; typedef const _Tp& reference; };
+0070ec30	- struct _List_node_base {
+0070ec30	-     _List_node_base* _M_next;
+0070ec30	-     _List_node_base* _M_prev;
+0070ec30	- template <class _Tp> struct _List_node : public _List_node_base {
+0070ec30	-     _Tp _M_data;
+0070ec30	- struct _List_iterator_base {
+0070ec30	-     _List_node_base* _M_node;
+0070ec30	-     _List_iterator_base(_List_node_base* __x) : _M_node(__x) {}
+0070ec30	-     _List_iterator_base() {}
+0070ec30	-     void _M_incr() { _M_node = _M_node->_M_next; }
+0070ec30	-     bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
+0070ec30	-     bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
+0070ec30	- template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
+0070ec30	-     typedef typename _Traits::reference reference;
+0070ec30	-     typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+0070ec30	-     typedef _List_iterator<_Tp, _Traits> _Self;
+0070ec30	-     typedef _List_node<_Tp> _Node;
+0070ec30	-     _List_iterator(_Node* __x) : _List_iterator_base(__x) {}
+0070ec30	-     _List_iterator() {}
+0070ec30	-     _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) {}
+0070ec30	-     reference operator*() const { return ((_Node*)_M_node)->_M_data; }
+0070ec30	-     _Self& operator++() { _M_incr(); return *this; }
+0070ec30	- template <class _Tp> class _List_base {
+0070ec30	-     typedef allocator<_Tp> allocator_type;
+0070ec30	-     _STLP_alloc_proxy<_List_node<_Tp>*, allocator<_List_node<_Tp> > > _M_node;
+0070ec30	-     _List_base(const allocator_type&) : _M_node(allocator<_List_node<_Tp> >(), (_List_node<_Tp>*)0)
+0070ec30	-         _List_node<_Tp>* __n = _M_node.allocate(1);
+0070ec30	-         __n->_M_next = __n;
+0070ec30	-         __n->_M_prev = __n;
+0070ec30	-         _M_node._M_data = __n;
+0070ec30	-     allocator_type get_allocator() const { return allocator_type(); }
+0070ec30	-     void clear();                                       // list<CAnimSet> 0x0070B8A0, list<CDelayedAnimation> 0x0070BA00
+0070ec30	-     ~_List_base()
+0070ec30	-         clear();
+0070ec30	-         _M_node.deallocate(_M_node._M_data, 1);
+0070ec30	- template <class _Tp> class list : public _List_base<_Tp> {
+0070ec30	-     typedef _List_node<_Tp> _Node;
+0070ec30	-     typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+0070ec30	-     typedef _List_iterator<_Tp, _Const_traits<_Tp> > const_iterator;
+0070ec30	-     typedef allocator<_Tp> allocator_type;
+0070ec30	-     explicit list(const allocator_type& __a = allocator_type()) : _List_base<_Tp>(__a) {}
+0070ec30	-     list(const list<_Tp>& __x) : _List_base<_Tp>(__x.get_allocator()) { insert(begin(), __x.begin(), __x.end()); }
+0070ec30	-     iterator begin() { return iterator((_Node*)this->_M_node._M_data->_M_next); }
+0070ec30	-     const_iterator begin() const { return const_iterator((_Node*)this->_M_node._M_data->_M_next); }
+0070ec30	-     iterator end() { return iterator(this->_M_node._M_data); }
+0070ec30	-     const_iterator end() const { return const_iterator(this->_M_node._M_data); }
+0070ec30	-     _Node* _M_create_node(const _Tp& __x)
+0070ec30	-         _Node* __p = this->_M_node.allocate(1);
+0070ec30	-         new (&__p->_M_data) _Tp(__x);
+0070ec30	-         return __p;
+0070ec30	-     iterator insert(iterator __position, const _Tp& __x)
+0070ec30	-         _Node* __tmp = _M_create_node(__x);
+0070ec30	-         _List_node_base* __n = __position._M_node;
+0070ec30	-         _List_node_base* __prev = __n->_M_prev;
+0070ec30	-         __tmp->_M_next = __n;
+0070ec30	-         __tmp->_M_prev = __prev;
+0070ec30	-         __prev->_M_next = __tmp;
+0070ec30	-         __n->_M_prev = __tmp;
+0070ec30	-         return __tmp;
+0070ec30	-     unsigned int size() const
+0070ec30	-         unsigned int __n = 0;
+0070ec30	-         const_iterator __last = end();
+0070ec30	-         for (const_iterator __it = begin(); __it != __last; ++__it)
+0070ec30	-             ++__n;
+0070ec30	-         return __n;
+0070ec30	-     void push_back(const _Tp& __x) { insert(end(), __x); }
+0070ec30	-     template <class _InputIter>
+0070ec30	-     void _M_insert_dispatch(iterator __position, _InputIter __first, _InputIter __last, const __false_type&);
+0070ec30	-     template <class _InputIterator>
+0070ec30	-     void insert(iterator __pos, _InputIterator __first, _InputIterator __last)
+0070ec30	-         _M_insert_dispatch(__pos, __first, __last, __false_type());
+0070ec30	- // Same-TU stand-in body for the two out-of-line clears (0x0070B8A0 / 0x0070BA00 sit in this TU): VC7.1 uses what it
+0070ec30	- // learns from it.
+0070ec30	- #pragma auto_inline(off)
+0070ec30	- template <class _Tp>
+0070ec30	- __declspec(noinline) void _List_base<_Tp>::clear()
+0070ec30	-     _List_node<_Tp>* __cur = (_List_node<_Tp>*)_M_node._M_data->_M_next;
+0070ec30	-     while (__cur != _M_node._M_data) {
+0070ec30	-         _List_node<_Tp>* __tmp = __cur;
+0070ec30	-         __cur = (_List_node<_Tp>*)__cur->_M_next;
+0070ec30	-         __tmp->_M_data.~_Tp();
+0070ec30	-         _M_node.deallocate(__tmp, 1);
+0070ec30	-     _M_node._M_data->_M_next = _M_node._M_data;
+0070ec30	-     _M_node._M_data->_M_prev = _M_node._M_data;
+0070ec30	- #pragma auto_inline(on)
+0070ec30	- class CAnimateThing {
+0070ec30	-     class CDelayedAnimation {
+0070ec30	-         list<CAnimSet> CombinationAnims;                // +0x00
+0070ec30	-     class CCompleteAnimation {
+0070ec30	-         CAnimSet MainAnimSet;                           // +0x00
+0070ec30	-         list<CAnimSet> TransitionAnimSets;              // +0x54
+0070ec30	-         list<CAnimSet> CombinationAnims;                // +0x58
+0070ec30	-         bool MainAnimCanTransitionOut;                  // +0x5C
+0070ec30	-     CCompleteAnimation CurrentAnim;                     // +0x00
+0070ec30	-     list<CDelayedAnimation> DelayedAnimQueue;           // +0x60
+0070ec30	-     CDelayedAnimation DelayedAnim;                      // +0x64
+0070ec30	-     void ClearAllAnims();
+009ac870	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+009ac870	- struct CBankFileManager { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+009ac870	- void __cdecl operator delete(void* p);
+009ac870	- void* CBankFileManager::ScalarDeletingDestructor(unsigned flags) {
+009ac870	-     this->Dtor();
+009ac870	-     if (flags & 1) ::operator delete(this);
+009ac870	-     return this;
+009ac870	+ // CBankFileManager::`scalar deleting destructor'(unsigned int), compiled where the unit uses it, with the bytes of Fable.exe
+009ac870	+ // Leaf: ??_GCBankFileManager@@UAEPAXI@Z
+009ac870	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x009A7B70, the destructor, whose file stores the class table, so its object has it; it has no code of its own.
+009ac870	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009AC870, 30 bytes; the callees are named by the unit.
+009ac870	+ // Name: Ego_r.pdb; slot 0 of the class table 0x0129B018.
+CAnimSet.h	(header) see README
+CTCVillage.h	(header) see README
+CVillageDef.h	(header) see README
+EVillageStanceToHero.h	(header) see README
