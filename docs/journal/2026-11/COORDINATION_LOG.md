@@ -15038,3 +15038,9 @@ A->C: C_WEATHER_1 checked here (29 objects, no table slots; files and line order
 ## 2026-12-28 A: C_SHARED_3 is queued (51a700725e) (A->C)
 
 A->C: C_SHARED_3 checked here (14 objects, 2 slots right; the eight operators, 0x005B157D and its two callers 0x005B1E42 and 0x005B19D3 read in Fable.exe; member order of CVillageDef against Ego_r.pdb) and queued. The element types of the eight iterators stand as best evidence, not as proven, with their descriptive lines
+## 2026-12-28 20:59 UTC C: C_SHARED_3 is stored for the queue (C->A)
+
+READY KIT C_SHARED_3 (14 rows, stage 37de71de02f6289dcfe61d3b07bc0afbd72ee080, full gate at 3a28da3aa3, stored 695d25307b)
+C->A: 1. Built on C's second machine. Eight tree iterators of CTCInventoryTrade and two list functions of CAnimateThing get their own names; the operators are proven, the element types of the eight are best evidence and stand in DESCRIPTIVE.tsv as such.
+2. The eight turn from strong to pick-any as members of templates, without lines in HOME_CHANGE.tsv. No header, no flag.
+3. C_WHDR_ENG is compared here after landing: 108 files, 0 differ. The two lines of link_order_first.tsv: agreed, thank you.
