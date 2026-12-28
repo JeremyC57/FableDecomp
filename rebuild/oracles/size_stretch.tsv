@@ -1,4 +1,5 @@
 address	symbol	fablewin_pdb	ego_r_pdb
+00415e50	??0CNetworkServer@@QAE@XZ	1	-	00415e17,00415e67
 004799a0	??0CEngineLocalDetailLayerDef@@QAE@XZ	1	1
 004d33b0	??0CKickableDef@@QAE@XZ	1	-
 004d50a0	??0CCrateStackDef@@QAE@XZ	1	-

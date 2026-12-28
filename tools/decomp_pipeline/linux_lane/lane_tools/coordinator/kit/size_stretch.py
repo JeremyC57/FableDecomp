@@ -8,6 +8,9 @@ function of alignment 16 that would not start on 16. So a function of alignment 
   C. the row is listed in rebuild/oracles/size_stretch.tsv with its symbol, and the section of that symbol has alignment 1 in FableWin.pdb or Ego_r.pdb and another value in
      neither. The coordinator adds a row with `table`; a name in neither PDB is refused there.
 D. (the gate) the row's step-4 grade equals HEAD's.
+B may be replaced, for a row whose line in the list has a fifth column `BEFORE,AFTER` (owner, 2026-12-28, for 0x00415E50 alone, at the edge of its source file): one side has NEED starts, the other at
+least one, and the row's neighbours in the manifest are those two, both no multiple of 16. The coordinator writes the column by hand, only where both belong to the row's own object; `table` does not
+print it, so a line made anew needs it again.
   size_stretch.py check EXE FUNCTIONS.tsv TABLE ADDR SYMBOL      prints the measurement; exit 0 when A, B and C hold
   size_stretch.py table FableWin.pdb Ego_r.pdb NAMES.tsv ADDR...   prints the TABLE lines (NAMES.tsv: address, symbol; naming/status/NAMES.tsv), read from the section contributions of the PDBs
 The other way, 1 to 16 (leafeq.py R1e; owner, 2026-12-28: "Allow with proof"). link.exe 7.10.3077 puts filler only before a function of alignment 16 (test link of 2026-12-28: 60 functions of alignment 1
@@ -36,11 +39,14 @@ class Stretch:
             if self.byte(q - 1) in FILL or any(self.byte(m - 1) == 0xCC != self.byte(m) for m in range((lo | 15) + 1, hi, 16)): break
             n += q % 16 != 0; p = q
         return n, p
-    def measure(self, a):   # (A and B hold, text)
+    def measure(self, a, near=None):   # (A and B hold, text)
         i = bisect.bisect_left(self.f, a)
         if i == len(self.f) or self.f[i] != a: return False, '0x%08X is no function start of the manifest' % a
         if self.byte(a - 1) in FILL: return False, 'a filler byte 0x%02X stands before 0x%08X: alignment 16 is proven' % (self.byte(a - 1), a)
         (dn, lo), (up, hi) = self.side(a, -1), self.side(a, 1)
+        nb = self.f[max(i - 1, 0)], self.f[min(i + 1, len(self.f) - 1)]
+        if near and near == nb and min(dn, up) >= 1 and max(dn, up) >= NEED and all(q % 16 for q in nb):
+            return True, 'no filler byte before it; at the edge of its source file: the functions beside it, 0x%08X and 0x%08X, have alignment 1; %d and %d such starts before any filler' % (nb + (dn, up))
         return dn >= NEED and up >= NEED, 'no filler byte before it; %d starts of alignment 1 down to 0x%08X and %d up to 0x%08X before any filler (%d on each side needed)' % (dn, lo, up, hi, NEED)
 def starts(path): return [int(l[:8], 16) for l in open(path, encoding='utf-8', errors='replace') if l[8:9] == '\t' and l[0] == '0']
 def pdb_ok(f, e): return '1' in (f, e) and {f, e} <= {'1', '-'}
@@ -51,8 +57,12 @@ def listed(path, a, sym):   # (C holds, text)
             if q[1] != sym: return False, 'size_stretch.tsv lists 0x%08X as %s, not as %s' % (a, q[1], sym)
             return pdb_ok(q[2], q[3]), 'section alignment in FableWin.pdb %s, in Ego_r.pdb %s' % (q[2], q[3])
     return False, '0x%08X is not listed in size_stretch.tsv' % a
+def near(path, a):   # the fifth column of the row's line: (function before, function behind) or None
+    for l in open(path, encoding='utf-8', errors='replace'):
+        q = l.rstrip('\r\n').split('\t')
+        if len(q) > 4 and q[0] != 'address' and int(q[0], 16) == a: return tuple(int(x, 16) for x in q[4].split(','))
 def verdict(exe, functions, table, a, sym):
-    (k1, t1), (k2, t2) = Stretch(exe, starts(functions)).measure(a), listed(table, a, sym); return k1 and k2, t1 + '; ' + t2
+    (k1, t1), (k2, t2) = Stretch(exe, starts(functions)).measure(a, near(table, a)), listed(table, a, sym); return k1 and k2, t1 + '; ' + t2
 def at_head(a, sym):   # for leafeq.py: HEAD's manifest and list, never those of the kit under test
     import os, subprocess, tempfile
     show = lambda p: subprocess.run(['git', 'show', 'HEAD:' + p], capture_output=True)
