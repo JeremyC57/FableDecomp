@@ -17,85 +17,21 @@
 //   0x004AA840, while the first two expand inline.
 // Naming wave 35: identity reg 00cde8cf "EndGameBarrier" in 00cde420; Alloc 00cdfe30; vtable 012c3434 slot 1; PDB ?Main@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@; refs=1; replaces CMagicBarrierGraveyard::Main: current name also held by 00da5490; CMagicBarrierGraveyard::Main is at 00da5490 (its own vtable slot) (wave3/labels_alloc.tsv); PDB ?Main@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CMagicBarrierGraveyard@@UAEXXZ`; this source now defines the PDB member (class CMagicBarrierGraveyard renamed CEndGameBarrier); same bytes.
-#include "fable_compiler.h"
-namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-};
-void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
-class CCPPointerInfo { public:
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    CCountedPointer& operator=(const CCountedPointer& other);   // 0x00704580
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-#include "engine/C3DVector.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-struct CScriptThingImp;
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::~CScriptThing() {}
-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_ALLOC_INCLASS
+#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_VIRTUALS
+#include "engine/CPersonalScript_GlobalThingsScript.h"
 #include "engine/CGameScriptInterface.h"
-#include "engine/CPredicateBase.h"
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                    // vtable 0x012C32F0: a filter holding a script thing
-    CScriptThing m_thing;                                 // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive() { }
-};
-}
-using NScript::CIsThingAlive;
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-namespace NScript {
-class CPersonalScript_GlobalThingsScript {    // the PDB owner script; only its nested entity class is modelled here
-public:
-    class CEndGameBarrier;
-};
-}
-using NScript::CPersonalScript_GlobalThingsScript;
-namespace NScript {
-class CPersonalScript_GlobalThingsScript::CEndGameBarrier : public CEntityScriptBase {
-public:
-    void*        ParentClass;                             // +0x14
-    void*        PMasterData;                             // +0x18
-    CScriptThing Effect1;                                 // +0x1c
-    CScriptThing Effect2;                                 // +0x28
-private:
-    virtual void Main();                          // PDB ?Main@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
-    virtual void Init();
-    virtual void OnPredicateFail();
-public:
-    virtual CScriptBase* GetParentScript() const;
-};
-}
-
+#include "engine/CIsThingAlive.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
+template<> CCountedPointer<CScriptThing>& CCountedPointer<CScriptThing>::operator=(const CCountedPointer<CScriptThing>&);   // 0x00704580
+inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+inline CScriptThing::CScriptThing() { }   // 0x006E7B40
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
 // Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
 namespace {
 void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
@@ -106,17 +42,17 @@ inline void NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::Main()
     Game->NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
-    Effect1 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_01", Me.GetPos(), "", Me.GetAngleXY(), false, false);
-    Effect2 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_02", Me.GetPos(), "", Me.GetAngleXY(), false, false);
+    ForceField1 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_01", Me.GetPos(), "", Me.GetAngleXY(), false, false);
+    ForceField2 = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_02", Me.GetPos(), "", Me.GetAngleXY(), false, false);
     while (!IsActiveThreadTerminating()) {
-        if (Effect1.IsDead() && Effect2.IsDead()) {
+        if (ForceField1.IsDead() && ForceField2.IsDead()) {
             if (IsActiveThreadTerminating())
                 return;
-            Effect1.PImp = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_01", Me.GetPos(), "", Me.GetAngleXY(), false, false).PImp
+            ForceField1.PImp = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_01", Me.GetPos(), "", Me.GetAngleXY(), false, false).PImp
 #pragma inline_depth(0)
             ;
 #pragma inline_depth()
-            Effect2.PImp = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_02", Me.GetPos(), "", Me.GetAngleXY(), false, false).PImp
+            ForceField2.PImp = Game->CreateEffect("NEW_RED_FORCEFIELD_IDLE_02", Me.GetPos(), "", Me.GetAngleXY(), false, false).PImp
 #pragma inline_depth(0)
             ;
 #pragma inline_depth()
@@ -125,7 +61,16 @@ inline void NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00CDFE30 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
+}
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
 namespace {
-void* MakeEntity(const NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier& other) { return new NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier(other); }
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CPersonalScript_GlobalThingsScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::Alloc; }
 }

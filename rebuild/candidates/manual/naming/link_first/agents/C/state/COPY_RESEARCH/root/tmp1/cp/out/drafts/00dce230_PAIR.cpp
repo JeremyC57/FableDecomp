@@ -202,7 +202,16 @@ inline void NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+void* __cdecl operator new(unsigned int size);
+
+inline NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember::CCrateTeamMember(CQ_OrchardFarmRaidScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
+}
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes objects with the real constructor, so that the compiler
+//   writes the class table and Main. In this file VC7.1 expands the constructor only in a loop; in Fable.exe Alloc 0x00DCDE20 expands it. Alloc stays declared:
+//   its copy here would call the constructor, for which Fable.exe has no function.
 namespace {
-void* MakeEntity(const NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember& other) { return new NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember(other); }
+void MakeEntities(NScript::CQ_OrchardFarmRaidScript& parent, const CScriptThing* me, long count) { for (long i = 0; i < count; ++i) new NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember(parent, 0, me[i]); }
 }

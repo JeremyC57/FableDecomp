@@ -63,7 +63,8 @@ typedef char FableStlpVectorBoolOverflowSizeNotBoth[not_together_with_fable_vect
 #endif
 '''),
 ]
-# still to be measured, therefore no line: stlport/fable_map.h, allocator<_Rb_tree_node<CUIAliasEntry> >::allocate __forceinline (FABLE_RETAIL_STLP_TREE_ULONG_ULONG_INSERT_SIZE_OWNER, rows 0x00A8B990 0x00553E60 0x005542F0)
+# instead of a line: the forced inline goes. Measured: plain `inline` gives the same own bytes and the same copies in all seven users (00550dc0 00553e60 005542f0 009cda70 00a8b990 00ae3920 00bec680)
+R=[('stlport/fable_map.h','__forceinline _Rb_tree_node<CUIAliasEntry>* allocator<_Rb_tree_node<CUIAliasEntry> >::allocate(','inline _Rb_tree_node<CUIAliasEntry>* allocator<_Rb_tree_node<CUIAliasEntry> >::allocate(')]
 def edit(rel,t):
     """-> (text, [what did not fit])"""
     bad=[];cr='\r\n' in t;t=t.replace('\r\n','\n')
@@ -71,4 +72,8 @@ def edit(rel,t):
         if r!=rel or x in t:continue
         if t.count(a)!=n:bad.append('%d places in place of %d for the condition of main: %s'%(t.count(a),n,x.strip().split('\n')[0][:120]));continue
         t=t.replace(a,x+a)
+    for r,a,x in R:
+        if r!=rel:continue
+        if a in t:t=t.replace(a,x)
+        elif x not in t:bad.append('not found: '+a[:100])
     return (t.replace('\n','\r\n') if cr else t),bad

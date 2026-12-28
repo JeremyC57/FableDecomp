@@ -16,6 +16,7 @@
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_ENTITIES2
 #include "engine/C3DVector.h"
+#define FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_CNOVI_TEDDYGIRL_CTOR
 #include "engine/CQ_NewOakValeIntroScript.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
@@ -288,7 +289,21 @@ inline void NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
-namespace {
-void* MakeEntity(const NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl& other) { return new NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl(other); }
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00DAEF50 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl::CNOVI_TeddyGirl(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }
+inline CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl::Alloc(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+{
+    return CCountedPointer<CEntityScriptBase>(new CNOVI_TeddyGirl(parent, data, me));
+}
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
+namespace {
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl::Alloc; }
+}
+

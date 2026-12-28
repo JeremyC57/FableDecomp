@@ -80,6 +80,7 @@ for a in WORKN:
 HF_=C.defaultdict(list)
 for x,it in HI.items():
     for f in it['files']:HF_[f].append(x)
+SLIP=re.compile(r'(?m)^([^\n/]*;\s*)// 0x[0-9A-Fa-f]{8}(?=[A-Za-z_~])([^\n]*?;)(\s*//[^\n]*)$')
 def finish(f,only=None):
     """-> dict(text, base, ...) for one file; only = items whose changes are wanted (None: all)"""
     if only is None:EE,HH,wd=E[f],HF_[f],True
@@ -87,7 +88,11 @@ def finish(f,only=None):
     b=bt(f);q=dict(f=f,draft='',pat=0,ap=0,al=0,no=0,how=0,der=0,note=0,conf=0,base='tree',W=[]);H=[]
     say=lambda a,st,t:H.append((f,a,st,t))
     if f in HF and not f.startswith('rebuild/src'):cur=rd(ORD+'hdr/'+f[len('rebuild/include/'):]);q['draft']='hdr'
-    elif f in SRC and wd:cur=rd(SRC[f]['path']);q['draft']=SRC[f]['origin'];q['W']=SRC[f]['rows']
+    elif f in SRC and wd:
+        cur=rd(SRC[f]['path']);q['draft']=SRC[f]['origin'];q['W']=SRC[f]['rows']
+        for o_,n_ in DRAFT_EDIT.get(fa(f),()):
+            if cur.count(o_)==1:cur=cur.replace(o_,n_)
+            else:say('-','check','a line that belongs into the draft finds no place: '+n_[:200].strip())
     else:cur=b
     crlf=bool(b and '\r\n' in b)
     if b is None and cur is None:                                               # a file that is to be made
@@ -99,6 +104,9 @@ def finish(f,only=None):
                 if cur:q['pat']+=1
         q['text']=cur;q['H']=H;return q
     b=(b or '').replace('\r\n','\n');cur=cur.replace('\r\n','\n')
+    if fa(f) in HAND and q['draft'] and os.path.dirname(SRC[f]['path'])==ORD+'decided':                       # a finished text of main: it has the naming edits already
+        for z,e in EE:say(z,'auto',('line %s: '%e['l'] if e.get('l') else '')+str(e.get('how') or e.get('new') or '')[:300]+'   [done, proved by compile: %s]'%HAND[fa(f)])
+        q['au']=len(EE);q['text']=cur.replace('\n','\r\n') if crlf else cur;q['H']=H;return q
     # 1. prepared patches: on the base text, then merged with the draft
     pt=b;used=set();done=set();fk=[k for k in FIXED if f in FIXED[k] and k not in HK]
     for k in fk:
@@ -146,6 +154,7 @@ def finish(f,only=None):
     ED=sorted(EE,key=lambda ae:(ae[1].get('l') if isinstance(ae[1].get('l'),int) else 0,-len(ae[1].get('old','')),ae[0]))
     for a,e in ED:
         if id(e) in done:continue
+        if (a,f) in HALF and 'new' in e:q['how']+=1;say(a,'how','line %s: [%s]  ->  [%s]   %s; together with the other edits of this address and of 00c1b950 (alone the line does not compile)'%(e.get('l'),e.get('old','')[:200],e['new'][:200],e.get('how','')));continue
         if 'new' in e and 'old' in e:
             r=None
             if e['old'].startswith('// Leaf:') and re.match(r'// Leaf: \S+$',e['new'].rstrip()) and fa(f)==a:          # the own Leaf line: always the decided name
@@ -223,6 +232,7 @@ def finish(f,only=None):
         if n:q['conf']+=1;q['how']+=1;say('-','how','$W has changed since BASE_REV on the same lines: conflict marks in ready/')
         cur=z
     if '<<<<<<< ' in cur:q['conf']=max(1,q['conf'])
+    if cur is not None and cur!=b:cur=SLIP.sub(lambda m:m[1]+m[3].lstrip(),cur)          # the new text ends in a comment and the old line went on behind it
     q['text']=cur.replace('\n','\r\n') if crlf else cur;q['H']=H;return q
 AU,AL=auto();STALE=set()
 def layer(f,q):
@@ -303,6 +313,7 @@ if __name__=='__main__':
             if row(f) and a not in have and f in parts(PFILE[k]):
                 m=re.search(r'(?m)^// Flags:(.*)$',chain(f,k) or '');z=wdata.newflags(a,' '.join(re.findall(r'/\w+',m[1]))) if m else None
                 if z:have.add(a);cat.append(z)
+    tsv(ORD+'ASK.tsv',[('row','what the answer asks for beside its text')]+[(r,x) for r,w in WR.items() if not w['later'] for x in w.get('ask') or ()])
     tsv(ORD+'NOHOME.tsv',[('row','used copy without a home, new in the draft: read it before the kit is built')]+[(r,x) for r,w in WR.items() if not w['later'] for x in w.get('nohome') or ()])
     tsv(ORD+'APPLY.tsv',AP);tsv(ORD+'HOW.tsv',HOW);tsv(ORD+'CATALOG.tsv',cat)
     ne=sum(1 for a in WORKN for e in D[a]['edits'] if e['f'] not in SKIPF)

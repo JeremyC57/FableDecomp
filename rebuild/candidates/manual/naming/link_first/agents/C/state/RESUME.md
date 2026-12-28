@@ -841,3 +841,7 @@ RESUME ORDER: sync.sh; for each landed kit lcheck + claims done; census refill; 
 - 17:59 real: headers READ and accepted (DECISIONS 35; ord/read/hdr = state read; hdrscan.py). BUILDERS.md written. Census full at HEAD. Waiting for S01, pairs, planner, B2 Q14+R01.
 - 18:16 real: S01 DONE: 9 cured, host group 00c28870 (DECISIONS 36), rest open. Waiting: pairs, planner, B2 Q14+R01.
 - 18:16 real: B2 R01 done, Q04/Q07 lines replaced, 00cbfb7d cured (+ landed behaviour bug in CSExtractParameterList: pointer arithmetic). Only Q14 left.
+- 18:22 real: B2 ALL COMPLETE (Q14 pulled). Q14 finding: thin rows of 00e1ed50/00ef5ff0 cure && Mains and And members; told pairs agent. Backup 6958d586ad.
+- 19:00 real: ALL DATA COMPLETE; planner told to do the final run; pairs agent resumed for 21 drafts (stray copy ctor, DECISIONS 46), limit 45 min.
+- 19:24 real: audit.py (0 problems on run 19:16), maylist.py (107 Mains with .hpp line -> MAY request), claims.py, localcls.py in ord/read/. Waiting for planner's final report; then audit -> publish -> claims --write -> log to A -> start 4 builders.
+- 19:24 real: watcher restarted = bi1n8gs5i (log_seen748), 2 h.

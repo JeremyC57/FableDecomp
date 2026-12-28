@@ -1,0 +1,194 @@
+row	what the answer asks for beside its text
+004564eb	home row 00456531 (~CFactionDef) carries the junk name ?_Dest_val@@YIXPAUOwner@@@Z and 00456515 is a local stand-in; both want their real names
+00487b80	the file name and the self_symbols/reloc_bindings lines of 00487b80 follow the new name; the draft is an alternative to kit C_IPTR_2 for this row
+004b1670	004b91f0 and 004b99e0 (home-rename of the naming work, land together: until then the two names have no home)
+004b26b0	004baa50 (home-rename of the naming work, land together); the copy compared with Fable.exe by bytes: equal
+004b4a10	better: put the two defines in the owner 004b5500 (draft owner_004b5500.cpp, proved equal with 0 wrong used) and leave the thin rows 004b4a10, 004b2510, 004b3ce0, 004b4260 as they are; this cures all five (each compiled: equal, 0 wrong used)
+005079c0	004fde80 uses the same wrong spelling
+005150e0	do NOT land this draft as the thin row: it is the owner text with the leaf of 005150e0, only to prove the cure. Land owner_00519cd0.cpp as the source of 00519cd0 (proved equal, 0 wrong) and keep the thin row
+0052b270	callers of the row must use the new row name (home-rename 0052b270) Callers in reloc_bindings.tsv: 00834530 has the right name already, 0051f980 still has another (vector without allocator, non-const).
+0052b300	callers of the row must use the new row name (home-rename 0052b300) Caller in reloc_bindings.tsv: 0051fa00 still has another name (vector without allocator, non-const).
+0058f9bc	0059339a: its Leaf names a local tree type without _Select1st and allocator; the copy here calls the same function by its STLport name (owncheck prints COPY-NEW for that reason)
+005bbc4e	The copies now have the full four-argument std::map names; the short Leaf lines of the homes 005bacec, 005bbb7d and 005bb85a are to be respelled in the same step.
+005c2831	Leaf of 005c1121 should become ??$fill@PAVCItem@NInventory@@V12@@std@@.. (names entry 005c1121).
+005e4430	names.py: 005e9630 needs C_GETSUBDEF_2
+006186f0	callers of the row must use the new row name (home-rename 006186f0) The caller line in reloc_bindings.tsv has the right name already.
+00618790	callers of the row must use the new row name (home-rename 00618790) The caller line in reloc_bindings.tsv has the right name already.
+0065b6dd	home rows 0065f4e2 0065f50a 0065f532 0065f55a 0065f582 0065f5aa renamed by the same patch in the same landing
+00660ae2	name of 0065da6b (ws/out/S3.jsonl: ReleaseData, landed as ??1): land in the same step, until then the tools call the 5-byte destructor a wrong copy of 0065da6b
+00660cce	name of 0065da6b (ws/out/S3.jsonl: ReleaseData, landed as ??1): land in the same step, until then the tools call the 5-byte destructor a wrong copy of 0065da6b
+00660d49	name of 0065da6b (ws/out/S3.jsonl: ReleaseData, landed as ??1): land in the same step, until then the tools call the 5-byte destructor a wrong copy of 0065da6b
+006cf1d0	006d4730 (naming work only)
+0074cc90	the .inl of P05
+0076c8a0	names.py: 0076d900 needs 004406a0
+00770350	004db5bb home-rename (004e366b)
+00770790	004db5bb home-rename (004e366b)
+00770990	004db5bb home-rename (004e366b)
+00793a80	the .inl of P05
+0079d020	check2 reports ?ImmediateCancel@CTCBulletTime@@QAEXXZ as a new strong function: it is the row's own function, renamed from the invented class CTCBulletTimeImpl to the PDB name; self_symbols.tsv has no other definition of that symbol. rebuild/oracles/self_symbols.tsv and mech/lh.tsv still carry the old name. check.py therefore keeps 1 problem for this row; it goes away when self_symbols.tsv is written again at landing.
+0079fe90	007a0310 (land together: its local model calls the old symbol ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z, which this draft no longer defines; its own C_IPTR_2 patch is in names.py). 007a1b20 already calls the new name.
+007f98e0	C_GETSUBDEF_3
+00836260	00863260 (home-rename of the naming work, land together)
+0088a5e0	home rename 00477428
+0088aa30	home rename 00477428
+008f3020	names.py: 007c0ad0 needs C_GETSUBDEF_3
+0092e950	C_GETSUBDEF_1, C_IPTR_2
+00941210	C_GETSUBDEF_1, C_IPTR_2, C_LASTTABLES_1, C_R4NAMES_01 (naming patches) first
+009b05f0	009b71b0 (its IAE Leaf)
+009b71b0	009b7ca0 and 00ae2d90 bind the QAE spelling of 009b71b0: respell with it
+009ba390	the second strong ?SkipPastNewline@CStringParser@@QAEJXZ (home row 009b9d70) was there before; its bytes are now the same
+009cd140	009ccef0 holds the same wrong copies 00464ace and 004292c0: same switches
+00a2d3b0	00a2d8b0 binds the QAE spelling of 00a2d3b0: respell with it
+00a4b1d0	reloc_bindings.tsv: ??0CLipSyncFrameData@@QAE@ABV0@@Z from 00a49c60 to 00a4a870. Name fix 006e54d0: ??1CLipSyncFrameData@@QAE@XZ instead of ??1?$vector@VCLipSyncPhoneme@@...; caller row 00a4b020 goes into the same kit
+00a5e9c0	reloc_bindings.tsv: move ??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z from 00a5e0a0 to 00a5e5c0 (line of row 00ab3b40)
+00a90900	catalog CompilerFlags of 00a90900 AND of the thin row 00a97830 to /Gr /GS
+00a90fc0	descriptive_names.tsv line for ConvertAnimatedVertices (in no PDB list; the name the callers use); the old name is replaced in the binding tables
+00a91390	descriptive_names.tsv line for ConvertStaticVertices (in no PDB list; the name the callers use); the old name is replaced in the binding tables; 00a92740 declares it extern "C" (source and draft), which binds another symbol: drop the extern "C" there
+00a97830	00a90900 and this row's own catalog flags /Gr /GS (without them its four copies stay wrong)
+00ab3b40	reloc_bindings.tsv: move ??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z from 00a5e0a0 to 00a5e5c0 (line of row 00ab3b40)
+00ab4450	reloc_bindings.tsv: move ??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z from 00a5e0a0 to 00a5e5c0 (line of row 00ab3b40)
+00ab4490	reloc_bindings.tsv: move ??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z from 00a5e0a0 to 00a5e5c0 (line of row 00ab3b40)
+00ab4540	reloc_bindings.tsv: move ??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z from 00a5e0a0 to 00a5e5c0 (line of row 00ab3b40)
+00ab4640	reloc_bindings.tsv: move ??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z from 00a5e0a0 to 00a5e5c0 (line of row 00ab3b40)
+00ae3920	00ae8490 must call vector<C3DGroup2>::push_back too
+00bf44a0	00bf5fe0 gets the vector name in its own row (naming work)
+00caf230	self_symbols.tsv: ??1CDeferredCommand@@UAE@XZ -> 00caf480 (today 01217210 / 01217218, two EH funclet rows whose // Leaf is the parent)
+00cb8960	00cba190, 00cbdef0 and 00f359f0 carry other names in their own rows (naming work)
+00ce0600	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d04ae0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d1f610	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d38f70	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d62480	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d701c0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d706e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d71b30	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d82640	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00d9bf60	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00daf080	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00db1f00	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00db2b10	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00db3fa0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00dc4d70	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00dc5f80	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00dce230	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00dd4ad0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00dd6a60	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00de2610	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00de4cb0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00de6c20	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00de9690	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00dea3f0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00dee2e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00df1830	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00df2380	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e17840	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e33ea0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e383a0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e4a060	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e4a280	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e5fd40	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e6fc40	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e70460	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e70bc0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e740c0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e7bb30	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e7c8e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e801a0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e8bef0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e95e80	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00e998f0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ea0090	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ea0b10	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ea8f40	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eaafe0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eabb30	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eac5b0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eacf00	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eadbb0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eb2140	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eb3f40	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eb55d0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eb7b00	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eb8900	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ebcf70	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ebe620	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ebfd10	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec0ba0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec1ef0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec42f0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec46b0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec5de0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec68a0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec8300	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ec9d30	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ecb0e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ecd530	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ecd9e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ece7f0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00edf3a0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00edfa00	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ee06b0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ee0a20	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ee0c50	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ee3140	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ee3b20	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ee3ee0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ee3fc0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eed8b0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef12f0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef1690	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef1e10	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef2290	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef25e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef2ba0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef3000	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef3200	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef34a0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef3840	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef3aa0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef45b0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef54a0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef5670	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef71e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef7600	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef7be0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef80a0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef84d0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00ef8d30	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00efb360	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00efb8c0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00efbe20	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00efcc50	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00efe700	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00efe8d0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00efeb60	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00eff4d0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00f000e0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00f00c90	catalog CompilerFlags of 00f00c90: remove /d2inlT51
+00f01c50	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00f04cc0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00f051d0	HOME_CHANGE NODUPLICATES->ANY and the MAY list for this Main (sl_rs.txt: .hpp line)
+00f3b970	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3b970	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3ba70	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3ba70	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3cf50	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3cf50	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3d200	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3d200	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3d830	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3d830	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3d980	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3d980	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3e120	The old whole-compiland text must be kept in another file first: rows 00f3b970 00f3ba70 00f3cf50 00f3d200 00f3d830 00f3d980 00f3ea50 00f3f3a0 00f3f5a0 00f3f890 include this source (each writes the same 16 wrong copies and can probably be cut down the same way; not tried)
+00f3ea50	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3ea50	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3f3a0	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3f3a0	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3f5a0	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3f5a0	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+00f3f890	00f3e120: host draft out/drafts/owner_00f3e120.cpp in place of the P06 draft 00f3e120.cpp (P06 answered open)
+00f3f890	CompilerFlags of the host and all its thin rows: /GS added (/Gr /GS /d2inlT70); without it two wrong copies are left, FillInPolygons 0x00F3C990 and vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
+012171e0	self_symbols.tsv: ??1CDeferredCommand@@UAE@XZ -> 00caf480 (today 01217210 / 01217218, two EH funclet rows whose // Leaf is the parent)
+012171e8	self_symbols.tsv: ??1CDeferredCommand@@UAE@XZ -> 00caf480 (today 01217210 / 01217218, two EH funclet rows whose // Leaf is the parent)
+012171f3	self_symbols.tsv: ??1CDeferredCommand@@UAE@XZ -> 00caf480 (today 01217210 / 01217218, two EH funclet rows whose // Leaf is the parent)

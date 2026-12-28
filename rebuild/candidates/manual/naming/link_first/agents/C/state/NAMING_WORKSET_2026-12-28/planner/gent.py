@@ -77,6 +77,7 @@ def fine(a,u):
     for n in sorted(u):
         if n in OLD:return 'the test asks for the old name '+n[:140]
         if n in TODAY.get(a,()):continue                                       # today's test asks for it too and today's row does not hold it: the linker finds it elsewhere (weak name of a deleting destructor)
+        if n[:4]=='??_G' and n not in have:continue                             # default of a weak ??_E: whether anything calls it only the linker knows (linked() below)
         if n[:1]=='?' and n not in LIBN and ge(n) not in have and n not in have:return 'the test asks for %s, which the object of the row does not have'%n[:140]
     return None
 LIBN={'??2@YAPAXI@Z','??3@YAXPAX@Z','??_U@YAPAXI@Z','??_V@YAXPAX@Z','?set_new_handler@@YAP6AXXZP6AXXZ@Z','??_7type_info@@6B@','??3@YAXPAXI@Z'}
@@ -85,7 +86,7 @@ def linked(a,x,u):
     """a test that calls the object of its row: link both and run it. None = PASS"""
     if isinstance(u,str):return u
     s=RS.get(a);have=set(s['syms']) if isinstance(s,dict) else set();ge_={ge(n) for n in have}
-    if not any(n[:1] in'?@_' and n not in LIBN and (n in have or ge(n) in ge_) and (n[:1]!='_' or a in n) for n in u):return None
+    if not any(n[:4]=='??_G' and ge(n) not in ge_ for n in u) and not any(n[:1] in'?@_' and n not in LIBN and (n in have or ge(n) in ge_) and (n[:1]!='_' or a in n) for n in u):return None
     k=('run',a,hashlib.md5((x+HH+(current(SXF[a])[0] or '')).encode('utf8','surrogateescape')).hexdigest())
     if k not in CA:
         from pathlib import Path

@@ -1,6 +1,7 @@
 """merge_hdr.py: hdr/ = today's text of every changed shared header with the hunks of all inc_* folders. HDR_FILES.tsv (header, new?, off by default?, new switches, folders),
 HDR_CONFLICTS.tsv (what contradicts, and which form is proposed)."""
 from conf import *
+import hdr_edits
 import shutil
 CONF=[]
 def versions():
@@ -233,6 +234,7 @@ if __name__=='__main__':
             if wt('rebuild/include/'+dn+'/'+x) is not None and wt('rebuild/include/'+x) is not None and not any(os.path.exists(os.path.dirname(p)+'/'+x) for _,p,_ in V[rel]):
                 t=re.sub(r'(?m)^([ \t]*#[ \t]*include[ \t]+")%s"'%re.escape(x),lambda m:m[1]+'../'*(dn.count('/')+1)+x+'"',t);CONF.append((rel,'includes "%s": in the tree that is %s/%s, not the main header the draft was tested with'%(x,dn,x),','.join(n for n,_,_ in V[rel]),'mended here: "%s%s", as stlport/fable_map.h does'%('../'*(dn.count('/')+1),x)))
         if b is not None and t==b:OUT.append((rel,'-','unchanged','-',','.join(n for n,_,_ in V[rel]),''));continue
+        t,no=hdr_edits.edit(rel,t);CONF.extend((rel,'condition of main (DECISIONS.md 35, hdr_edits.py) not put in',','.join(n for n,_,_ in V[rel]),x) for x in no)
         wr(H+rel,t);nm=sorted({x for l in t.split('\n') if IF.match(l) or re.match(r'\s*#\s*define\s',l) for x in WM.findall(l)[:1 if not IF.match(l) else None]}-allm);d=''
         if new and b is None:off='yes'
         else:

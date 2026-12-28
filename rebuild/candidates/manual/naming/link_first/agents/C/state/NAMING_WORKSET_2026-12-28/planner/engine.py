@@ -126,13 +126,41 @@ def srcfile(p,t=None):
 def syncsrc():
     """eng/src: the finished sources"""
     shutil.rmtree(BD+'src',ignore_errors=True);os.system('cp -rs %sready/rebuild/src %ssrc'%(ORD,BD))
+_adj={};_md={};_clo={}
+def _incs(p):
+    """headers that the file p names (whatever #if they stand under), found as cl finds them"""
+    if p not in _adj:
+        b=Q.rd(p);_md[p]=hashlib.md5(b.encode('utf8','surrogateescape')).hexdigest();o=set()
+        for h in re.findall(r'^[ \t]*#[ \t]*include[ \t]+["<]([^">]+)[">]',b,re.M):
+            for q in(os.path.normpath(os.path.dirname(p)+'/'+h),os.path.normpath(INC+h)):
+                if os.path.isfile(q):o.add(q)
+        _adj[p]=o
+    return _adj[p]
+def _reach(p):
+    if p not in _clo:
+        S_={p};st=[p]
+        while st:
+            for q in _incs(st.pop()):
+                if q not in S_:S_.add(q);st.append(q)
+        _clo[p]=S_
+    return _clo[p]
+def closure(x):
+    """hash of every header that the text can reach: a change of another header leaves its result valid"""
+    S_=set()
+    for h in re.findall(r'^[ \t]*#[ \t]*include[ \t]+["<]([^">]+)[">]',x,re.M):
+        q=os.path.normpath(INC+h)
+        if os.path.isfile(q) and '/src/compiled/' not in h:S_|=_reach(q)
+    return hashlib.md5(''.join(sorted(p+_md[p] for p in S_)).encode()).hexdigest()
 def run(J,keep=False,say=None,FL={}):
     """J: {address: text} -> {address: result of sites() or str = error}. Results are cached by text, flags and headers"""
     R={};K={};B=[]
     for a,x in J.items():
         fl=flags(a) if FL.get(a) is None else tuple(FL[a]);m=LEAF.search(x);leaf=m[1] if m else None
         k=(a,hashlib.md5((x+repr(fl)+HH+repr(DEC.get(a))+''.join(srcfile(p) for p in INCS.findall(x))).encode('utf8','surrogateescape')).hexdigest());K[a]=k
-        if k in CA and not keep:R[a]=CA[k];continue
+        h_=[srcfile(p) for p in INCS.findall(x)];k2=(a,'c'+hashlib.md5((x+repr(fl)+closure(x)+repr(DEC.get(a))+''.join(z+closure(z) for z in h_)).encode('utf8','surrogateescape')).hexdigest())
+        if k in CA and k2 not in CA:CA[k2]=CA[k]
+        K[a]=k2
+        if k2 in CA and not keep:R[a]=CA[k2];continue
         if a not in c or c[a].get('Compiler'):R[a]='other toolset';continue
         if braces(x)!=0:R[a]='braces do not match (%+d)'%braces(x);continue          # cl waits without end for the missing one
         q=lack(x)

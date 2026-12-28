@@ -11,7 +11,7 @@ W_SRC=[(CP+'out/P*.jsonl',CP+'out/drafts/'),(CP+'out/M*.jsonl',CP+'out/drafts/')
 FINISHED=[WS+'out/tmp_S3/v/',WS+'out/tmp_S3/v_cure/']                                # finished texts <row>.cpp that belong to naming answers (gen15.py tries them; the later folder first)
 HDR_DROP={'stlport/fable_vector_ccharstring_speed.h'}      # DECISIONS.md 33: not landed; inc_Q07 fable_vector_ccharstring_grow_speed.h stands
 # folders whose sub-folders inc_*, host_*, owner_* hold changed headers (<x>/engine.. or <x>/tu/include/engine..) and host drafts (<x>/tu/src/compiled/..)
-INC_ROOT=[CP+'out/drafts/',CP+'b2/drafts/',ORD+'nhdr/',ORD+'auto_hdr/']          # nhdr/: header hunks that the naming patches need (nhdr.py)
+INC_ROOT=[CP+'out/drafts/',CP+'b2/drafts/',ORD+'nhdr/',ORD+'auto_hdr/',ORD+'hand_hdr/']          # nhdr/: header hunks that the naming patches need (nhdr.py); hand_hdr/: three hunks of the patch library set anew by hand
 # scripted cures (result.jsonl + ROW.cpp); the first folder that cures a row most wins
 MECH=[CP+'mech/a/',CP+'mech/b/',CP+'mech/c/',CP+'b2/mech_a/']
 W_ALL=CP+'ALL_WRONG.tsv';W_IN=CP+'in/';THIN=CP+'THIN_HOSTS.tsv'
@@ -24,7 +24,9 @@ ORDER16="cookbook section 16"
 TOGETHER=['00ab3b40 00ab4450 00ab4490 00ab4540 00ab4640 00a5e9c0 00a5e5c0','00a90fc0 00a91390 00a92740','004db5bb 004e366b 00770350 00770790 00770990 00770810',
           '0079fe90 007a0310','004fe630 00516180','004b1670 004b91f0 004b99e0','00b3fc40 00b3f5e0','00a4b1d0 00a495f0',
           '0056f03d 0056f497 0056f4a1 0056f4b0','007fd580 007fdb10 007fda80','006f9640 006f9720','006e22f0 006e2000','005c1121 005c2831','005bacec 005bbb7d 005bb85a 005bbc4e',
-          '0065d507 0065d533 0065d5a0 0065da6b 00660ae2 00660cce 00660d49 00660787 00660894 0066090a 00660980 006609f6 00660a6c','0059339a 0058f9bc']
+          '0065d507 0065d533 0065d5a0 0065da6b 00660ae2 00660cce 00660d49 00660787 00660894 0066090a 00660980 006609f6 00660a6c','0059339a 0058f9bc',
+          '00c338c0 00c33920 00c1c280',
+          '00c27ef0 00c28050 00c28080 00c286f0 00c28870 012134d1 00c27ea0 00c29af0 00c29b30']
 # what a builder must know beside the texts (DECISIONS.md): addresses -> line; stage.sh prints it with the kit that holds one of them
 KITNOTE=[('00ab3b40 00ab4450 00ab4490 00ab4540 00ab4640 00a5e9c0','README line for A: rebuild/oracles/reloc_bindings.tsv ??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z: 00a5e0a0 -> 00a5e5c0 (00a5e0a0 is the vector copy constructor, 00a5e5c0 the 19-byte wrapper that calls it)'),
          ('00a4b1d0 00a495f0','README line for A: rebuild/oracles/reloc_bindings.tsv ??0CLipSyncFrameData@@QAE@ABV0@@Z -> 00a49c60 is wrong (00a49c60 = vector<CLipSyncPhoneme> copy constructor): the line moves to 00a4a870; 00a4a4f0 is the copy constructor of CArray<CLipSyncPhoneme> (evidence: order in two of our own compiled units, bodies identical)'),
@@ -50,12 +52,32 @@ KITNOTE=[('00ab3b40 00ab4450 00ab4490 00ab4540 00ab4640 00a5e9c0','README line f
          ('0098dfd0 009f9cd0 00a01b10 00af6550 00905330 00ab37f0 00a98760 00a987b0','helper = the FUNCTION template DestroyDirectly<X> in an unnamed namespace, with a marker line; class templates DirectUse / CImplicitDestructorEmission are not allowed'),
          ('0065d507 0065d533 0065d5a0 0065da6b','one kit with their 28 user sources (ready texts tmp1/ws/out/tmp_S3/v and v_cure) and 00660ae2 00660cce 00660d49'),
          ('00708600 0075f3e0 007092b0 007094d0','needs the header hunks of B_CALLERNAMES_5')]
+KITNOTE+=[('00c28870 00c27ef0 00c28050 00c28080 00c286f0 012134d1','00c27ef0 00c28050 00c28080 00c286f0 are thin rows of 00c28870 now: catalog CompilerFlags /O2 /Oy /W3 /EHsc /Gr /MD AND Compiler rtm-vs2003 for the four (CATALOG.tsv holds only the flags); 012134d1 is the funclet of 00c28870 and is compiled again. The behaviour tests of the five carry their own model and do not link the source'),
+          ('0067cdd0','includes 0067c520 in place of 0067c720'),
+          ('00cbfb7d','mends a REAL behaviour fault (`current + c` was pointer arithmetic in the CSExtractParameterList copy): the behaviour test must ask for "a,b" -> two entries')]
+KITNOTE+=[('00ef71e0 00ef7600 00ef7be0 00ef80a0 00ef8d30','the five Mains become inline: HOME_CHANGE.tsv lines, they join the one request to A for the MAY list (DECISIONS.md 25 42)'),
+          ('00f00c90','loses /d2inlT51 (catalog CompilerFlags empty)'),
+          ('00e1ed50 00ef5ff0','thin rows accepted; "new STRONG function" for the Reference* helpers comes from the two landed hosts: accepted as it stands (DECISIONS.md 42)')]
+# line edits that are half of a change (the rest is free text): not laid in, they stay with their free text for a hand
+HALF={('00c1ac40','rebuild/include/libpk/CSoundSystemOwner.h'),('00c1ac40','rebuild/src/compiled/00/c0/CSoundSystem_CSoundSystem_00c094a0.cpp')}
+# DECISIONS.md 47: lines put into a draft (address -> old, new)
+_oc='#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR\n'
+DRAFT_EDIT={a:[(_oc,'// Inline-budget: declared only (measured): without the define the Alloc 0x%s of this unit has the constructor 0x007E72A0 expanded, Fable.exe calls it; own bytes are the same.\n'%h+_oc)]
+            for a,h in(('00eb3f40','00EB3C60'),('00eb55d0','00EB5450'))}
+# addresses whose unit gets a kit of its own as early as its headers allow (DECISIONS.md 39)
+EARLY={'00cbfb7d'}
+# rows whose finished text in decided/ holds every naming edit: address -> proof (apply.py takes the text as it is)
+HAND={r:'text of ord/decided/%s.cpp: %s'%(r,'own bytes equal with the host flags and rtm-vs2003, all names as decided') for r in('00c28870','00c27ef0','00c28050','00c28080','00c286f0')}
 # the same for kits by the beginning of their name
 KITNOTE2=[('C_WHDR_','no header with text for every reader: engine/CPersonalScript_EmptyScript.h, engine/CPersonalScript_alextestScript.h, engine/NGraphicAppearance_CTCGraphicAppearance_HelperPoint.h stand in the kit of their readers'),
-          ('C_WHDR_','`// Inline-budget:` line is missing at: CDecal.h 174, CDefClassBase.h 69, CDefinitionManager.h 421, CQuestManager.h 859 867, fable_containers.h 1551 1857, fable_map.h 1436, fable_nuisystem_list_owners.h 14, fable_vector_long_speed.h 56 (line numbers of ord/read/hdr, 18:00)'),
-          ('C_WHDR_STL','fable_vector_bool_grow_size.h and fable_vector_bool_overflow_size.h define the same member: each gets an #error (typedef guard for MSVC as in the first) against the other')]
+          ('C_WHDR_','the conditions of DECISIONS.md 35 are in the texts (hdr_edits.py): `// Inline-budget:` lines with the measurement of the draft; allocate of map<ulong,ulong> in fable_map.h is plain inline now (forcing was not needed: 7 users measured)'),
+          ('C_WHDR_STL','fable_vector_bool_grow_size.h and fable_vector_bool_overflow_size.h stop with an #error / typedef guard when both are included')]
 # answers decided by main over the jsonl lines (row -> fields that replace those of the last answer)
-DECIDED={'00eed6b0':dict(hdr=['engine/CPersonalScript_alextestScript.h']),**{r:dict(kind='cured',draft=S+'tmp1/ord/decided/%s.cpp'%r,left='',needs='0056f03d',cure='thin row of 0056f03d (main)') for r in('0056f497','0056f4a1','0056f4b0')},
+POOL='class PKCHandleBasedMemoryPool, one unit: DECISIONS.md 36 38, compiled with the host flags and rtm-vs2003: 00c28870 522, 00c27ef0 81, 00c28050 47, 00c28080 85, 00c286f0 231 bytes EQUAL, no wrong copy'
+DECIDED={'00c28870':dict(kind='cured',draft=S+'tmp1/ord/decided/00c28870.cpp',left='',needs='',cure=POOL),'012134d1':dict(kind='cured-by-host',host='00c28870',draft='',left='',needs='',cure='funclet of 00c28870, unchanged'),
+         **{r:dict(kind='cured',draft=S+'tmp1/ord/decided/%s.cpp'%r,left='',needs='00c28870',b='main',dir=S+'tmp1/ord/decided/',flags='/EHsc /Gr /MD',cure='thin row of 00c28870. '+POOL) for r in('00c27ef0','00c28050','00c28080','00c286f0')},
+         '0067cdd0':dict(kind='cured',draft='0067cdd0.cpp',dir=CP+'out/drafts/',b='FIXmain',left='',needs='0067c520',cure='thin row of 0067c520 in place of 0067c720 (DECISIONS.md 37)'),
+         '00eed6b0':dict(hdr=['engine/CPersonalScript_alextestScript.h']),**{r:dict(kind='cured',draft=S+'tmp1/ord/decided/%s.cpp'%r,left='',needs='0056f03d',cure='thin row of 0056f03d (main)') for r in('0056f497','0056f4a1','0056f4b0')},
          '0056f03d':dict(kind='cured',draft='owner_0056f03d.cpp',left='',dir=CP+'out/drafts/',b='main',cure='source of four rows: 0056f497 0056f4a1 0056f4b0 stand in it (main)'),
          '00f3e120':dict(kind='cured',draft='owner_00f3e120.cpp',flags='/Gr /GS /d2inlT70',inc='inc_M04',hdr=['stlport/fable_containers.h','stlport/fable_vector_bool_grow_size.h'],cure='H04: owner draft + /GS on host and thin rows; replaces the REFUSED line of P06',left=''),
          '00770350':dict(kind='cured',draft='00770350.cpp',left='',cure='replacement draft of M07 stands (main), with the rename of 004db5bb'),'00770790':dict(kind='cured',draft='00770790.cpp',left='',cure='replacement draft of M07 stands (main), with the rename of 004db5bb')}

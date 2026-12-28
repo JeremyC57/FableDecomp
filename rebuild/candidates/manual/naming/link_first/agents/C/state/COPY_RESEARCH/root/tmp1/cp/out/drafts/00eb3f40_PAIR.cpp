@@ -31,6 +31,9 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_ASSASSIN
+#define FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTASSASSIN_CTOR
+// Declared only: Alloc 0x00EB3C60 calls the handle's constructor 0x007E72A0.
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
 #include "engine/CV_MurderTwistFinalScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
@@ -104,7 +107,21 @@ inline void NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
-namespace {
-void* MakeEntity(const NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin& other) { return new NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin(other); }
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00EB3C60 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::CMurderTwistAssassin(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }
+inline CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::Alloc(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+{
+    return CCountedPointer<CEntityScriptBase>(new CMurderTwistAssassin(parent, data, me));
+}
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
+namespace {
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CV_MurderTwistFinalScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::Alloc; }
+}
+

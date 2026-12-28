@@ -364,7 +364,15 @@ inline void NScript::CV_SickChildScript::CManInLove::Main()
 }
 // Attempts: see STATUS.tsv / ATTEMPTS.log (best = probe/mil_a3.cpp)
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+void* __cdecl operator new(unsigned int size);
+
+inline NScript::CV_SickChildScript::CManInLove::CManInLove(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
+}
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object with the real constructor, as Alloc 0x00EC8160 does, so that
+//   the compiler writes the class table and Main. Alloc stays declared: its copy here would expand CScriptThing's copy constructor, which Fable.exe calls there (0x004ABE90).
 namespace {
-void* MakeEntity(const NScript::CV_SickChildScript::CManInLove& other) { return new NScript::CV_SickChildScript::CManInLove(other); }
+void* MakeEntity(NScript::CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me) { return new NScript::CV_SickChildScript::CManInLove(parent, data, me); }
 }

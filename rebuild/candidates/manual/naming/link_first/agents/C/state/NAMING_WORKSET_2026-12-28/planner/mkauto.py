@@ -44,6 +44,7 @@ def main():
     for q in L[1:]:
         if '/src/' in q[0]:ST[q[1]].append(q[4]=='done')
     OPT=re.compile(r'shared class does not declare it yet|not needed when|no edit gives the text|opt-in|default-off|new switch|no text change|nothing to change|NEW FILE',re.I)
+    BLK={l[0] for f in F for l in H[f] if not isinstance(R.get(Q.fa(f)),dict) or R[Q.fa(f)]['own']!='equal'}          # a row that does not come right yet: it may miss just this declaration
     RT={}
     for f in H:
         if '/src/' in f:RT[f]=current(f)[0]
@@ -54,7 +55,7 @@ def main():
             if l[1] in('applied','fault'):continue
             v=ST.get(l[0]);W=None
             if re.search(r'no text change|nothing to change',l[2]):W='the edit says itself that no text changes'
-            elif OPT.search(l[2]) and (v is None or all(v)):
+            elif OPT.search(l[2]) and l[0] not in BLK and (v is None or all(v)):
                 own_=SXF.get(l[0]);W='not needed or already declared behind a switch: '+('all %d edits of this address in sources are proved by compile without it'%len(v) if v else 'no source has an open edit of this address')
             if W and (x is not None or 'NEW FILE' in l[2] or 'no edit gives' in l[2]):ok.append(l);L.append((f,l[0],l[1],md(l[2]),'done',W))
             else:nl+=1

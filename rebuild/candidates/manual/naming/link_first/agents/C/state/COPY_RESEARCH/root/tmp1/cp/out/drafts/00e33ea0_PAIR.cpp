@@ -34,6 +34,7 @@
 #include "engine/CScriptThing.h"
 #include "stlport/fable_containers.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
+#define FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_CAC_OWNER_CTOR
 #include "engine/CV_ArcheryCompetitionScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CScriptGameResourceObjectMovieBase.h"
@@ -368,7 +369,10 @@ inline void NScript::CV_ArcheryCompetitionScript::CAC_Owner::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+void* __cdecl operator new(unsigned int size);
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object with the real constructor, as Alloc 0x00E335B0 does, so that
+//   the compiler writes the class table and Main. Alloc stays declared: its copy here would expand CScriptThing's copy constructor, which Fable.exe calls there (0x004ABE90).
 namespace {
-void* MakeEntity(const NScript::CV_ArcheryCompetitionScript::CAC_Owner& other) { return new NScript::CV_ArcheryCompetitionScript::CAC_Owner(other); }
+void* MakeEntity(NScript::CV_ArcheryCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me) { return new NScript::CV_ArcheryCompetitionScript::CAC_Owner(parent, data, me); }
 }

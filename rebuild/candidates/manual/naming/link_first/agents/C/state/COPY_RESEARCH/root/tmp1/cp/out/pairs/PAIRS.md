@@ -4,7 +4,8 @@
 006e7b80 00e241b0 00ef5b80 007e7520 006e7ab0 00cd27b4 00cd344a 00cdd4c0). Question: did retail's own object hold the same
 differing copy, which lost at link time? Owner's rule: retail's own stay, others are fixed.
 Answer: for the homes in the row's own object no (proved); for the two /O1 homes yes (that they differed is proved, the exact bytes are
-likely); for 006e7bd0 46 bytes yes (proved, point 7); for the rest likely no.
+likely); for 006e7bd0 46 bytes yes by an object-wide test (point 7), but rated open: Fable.exe itself keeps only one copy;
+for the rest likely no.
 
 ## Evidence
 
@@ -23,11 +24,12 @@ likely); for 006e7bd0 46 bytes yes (proved, point 7); for the rest likely no.
    some landed rows is therefore an emulation, not retail's setting.
 6. **Size against speed.** The homes 00cd27b4 and 00cd344a are /O1 code; register_scripts.obj is /O2 and uses the same templates,
    whose bodies stand in headers. Its own copies could not have the home's bytes.
-7. **006e7bd0: 46 bytes is retail's own form.** The first function of the object that uses the class is `CTargetForKey::Main` 0x00CE15E0
+7. **006e7bd0: 46 bytes is what retail's object made, as far as a rebuilt unit can show it.** The first function of the object that uses the class is `CTargetForKey::Main` 0x00CE15E0
    (first use of the table 0x00CE1845). `g1/proof_006e7bd0.cpp` holds it with the other Mains of its quest (inline, through the class
    tables, /O2 /Oy, no inline control): 00ce15e0 is EQUAL (954 bytes) and the file's ??_G has 46 bytes. The compiler writes ??_G right after
    its first user; 00ce15e0 expands ~MovieBase and calls only the release, so ??_G does the same. Retail calls ~MovieBase whole first
-   at 0x00D328A2, far behind. Counter-test `g1/g8.cpp` (0x00E1ED50 in front): ??_G has 87 bytes and 00ce15e0 is different (919).
+   at 0x00D328A2, far behind. With 0x00E1ED50 in front (`g1/g8.cpp`, the unit of b2 Q14) ??_G has 87 bytes, but then
+   00ce15e0 is different (919); CTraderToEscort stands far behind it in Fable.exe and is not the first user of this class.
    Left out: 00ce1280 and 00cdec40, and earlier scripts, which never use the class; the MK_*_SOUL Mains and the owner's Main in
    the file are not EQUAL yet; 00cdf430 and 00ce0600 were not compared.
 
@@ -47,7 +49,7 @@ Unit: a row or home with 0x00CD4450 <= address <= 0x00F28D90 is in register_scri
 | 00cd344a (123) | 125: 42 | stay | proved that retail's copy differed from the home (point 6); exact bytes likely |
 | 00cd344a | 70: 5 (00d0f640 00d29880 00d45060 00dc1770 00e27e90) | fix | likely: made by the OUTOFLINE_DTOR switch of the handle |
 | 00cd27b4 (19) | 78: 41 | stay | as 00cd344a 125 |
-| 006e7bd0 (87) | 46: 170 | stay | proved (point 7) |
+| 006e7bd0 (87) | 46: 170 | open | point 7 speaks for staying; no second copy can be shown in Fable.exe. Lead for a cure: the unit of 0x00E1ED50 makes 87 |
 | 006e7bd0 | 30: 4 | fix | likely (declared-only destructor) |
 | 006e7b80 (66) | 25: 86 | fix | likely: every form with a visible release gives 66; the landed late Main 00e20600 (14510 bytes) is EQUAL in a file whose copy has 66, though with about 20 `inline_depth(0)` regions |
 | 007e7520 (87) | 30: 55, 28: 1, 81: 1 | fix | likely (declared-only destructor); 19 copies are gone in the drafts |
@@ -59,12 +61,13 @@ Unit: a row or home with 0x00CD4450 <= address <= 0x00F28D90 is in register_scri
 
 ## Which copies may stay
 
-In rows of register_scripts.obj: **006e7bd0 46 bytes, 00cd344a 125 bytes and 00cd27b4 78 bytes** (`may_stay.tsv`). 74 rows hold nothing else
-(kind `not-wrong`); 18 `partly` rows have only such copies left (`left` starts with "row finished").
+In rows of register_scripts.obj: **00cd344a 125 bytes and 00cd27b4 78 bytes**; 12 rows hold nothing else (kind `not-wrong`).
+006e7bd0 46 bytes: 62 rows hold nothing else that is wrong (kind `open`, field `likely`: `not-wrong`), 18 `partly` rows have only it left.
+`may_stay.tsv` lists all three.
 
 ## Cure for the rest (clean C++; the Mains are unchanged in text)
 
-- Main `inline`, reached through its class table by a small helper in an unnamed namespace (retail: RegisterMain takes Alloc's address).
+- Main `inline`, reached through its class table by a small helper in an unnamed namespace (retail: RegisterMain takes Alloc's address). 21 rows use the real inline constructor (14: Alloc's address; 7: helper, 00d71b30 00dce230 in a loop).
 - Predicates, `~CScriptThing` and the handle with their plain bodies from the shared headers; no declared-only destructors.
 - Where a predicate's destructor is already compiled in retail (rows from 00e20600 on): `inline_depth(0)` at the end of its block,
   or, without any control, the landed file of the scripts that stand before (0x00E1ED50 or 0x00EF5FF0) included first.
@@ -95,17 +98,22 @@ In rows of register_scripts.obj: **006e7bd0 46 bytes, 00cd344a 125 bytes and 00c
 - **Strong members** 00e4e800 00e6ad20 00e6af20 00e7c010 00e86e60 00ec5010 00ed7320 00ed94d0 00ed9790 00edc980 00edcb80: in retail inline,
   their address is taken by an in-class Main or Init. Tried as units of that kind: 00e7c010 with CFisherman::Init (own bytes differ at 137),
   00edcb80 with CTOL_AcolyteGood::Init (differ at 4): the Init and the watchers want ~/copy of CScriptThing treated differently. Not cured.
+- **`&&` Mains and And members.** All And members are cured (00ef6e40 and 00ef6ec0 as thin rows of 0x00EF5FF0). Four open rows have `&&`;
+  tried by script behind 0x00E1ED50 (`front.py`, `fr/`): `untried.txt` has the recipe. 00e84b80: no wrong copy left, own Main 8844 bytes for 8848 (frame and one block order); 00e87030: pair copies right,
+  two map copies wrong, own 13119 bytes; 00e4e800 00e86e60: own 3436 / 467 bytes for 3404 / 467: Fable.exe calls the And constructor 0x00E24760, the draft expands it,
+  and a strong own function brings the 30-byte ??_G back; they need their spawning Main in the unit (00e84b80 starts FisticuffsChallenge, 00e4b5b0 CheckForBanditTollPaid).
 - **00cbfb7d** (/O1 object, about 40 copies of /O2 homes): point 6 applies the other way round; not checked copy by copy.
 
-Checked: check.py compiled all 203 drafts again (own bytes EQUAL; cured: no wrong used copy). check2 reports only the unnamed-namespace helpers.
+Checked: check.py compiled 225 of the 229 drafts again (own bytes EQUAL; cured: no wrong used copy), try.py the 4 added last (00dc5f80 00dc93f0 00ea8f40 00f0fb70).
+check2 reports only helpers in unnamed namespaces (163 lines).
 
 ## State of the 443 rows (PAIR.jsonl)
 
 | kind | rows |
 |---|---|
-| cured | 151 |
-| partly | 52, of these 18 finished |
-| not-wrong | 74 |
-| open | 166: 66 movie rows, 11 strong members, 89 others |
+| cured | 155 |
+| partly | 74, of these 18 with only 006e7bd0 (46) left |
+| not-wrong | 12 |
+| open | 202: 62 with only 006e7bd0 (46), 49 movie rows, 11 strong members, 80 others |
 
-`left` names the copies and says whether the scripted search ran on the row; `untried.txt` lists the rows it never reached.
+`left` names the copies and says whether the scripted search ran on the row; `untried.txt` lists the 20 rows it made no trial on and has the recipe for the unit cures.

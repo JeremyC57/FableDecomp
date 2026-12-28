@@ -53,6 +53,8 @@ def main(k,d,tree=None):
         if k.startswith(g):print('NOTE\t-\t'+x)
     for l in open(ORD+'NOHOME.tsv').read().split('\n')[1:]:
         if l[:8] in A:print('READ\t'+l)
+    for l in open(ORD+'ASK.tsv').read().split('\n')[1:] if os.path.exists(ORD+'ASK.tsv') else ():
+        if l[:8] in A:print('NEED\t'+l)
     H=[l.split('\t') for l in open(ORD+'HOW_KIT.tsv').read().split('\n')[1:] if l.startswith(k+'\t')]
     for s in('how','check','not applicable','derived','auto','note'):
         x=[h for h in H if h[3]==s]

@@ -62,7 +62,9 @@ AP={l.split('\t')[0]:l.split('\t') for l in open(ORD+'APPLY.tsv').read().split('
 b=[]
 for t,h in R('NEWTHIN.tsv'):
     for f,k in((SX.get(h),K2) for K2 in own.get(SX.get(t),())):
-        if f in own and not set(own[f])&(anc[k]|{k}):b.append((t,h,k,own[f]))
+        if f in own and not set(own[f])&(anc[k]|{k}):
+            p_=stage.source(k,SX[t])                                             # a row in two kits is thin only from the kit whose text includes the host
+            if p_ is None or os.path.basename(f) in rd(p_):b.append((t,h,k,own[f]))
 say('row that its draft makes thin, but the host changes in a kit that is not before it',b)
 say('W source with a draft that no kit holds',[f for f,x in AP.items() if x[1] not in('n','hdr') and f not in own])
 hk={f for k in F if K[k][3]=='header switches' for f in F[k]}
