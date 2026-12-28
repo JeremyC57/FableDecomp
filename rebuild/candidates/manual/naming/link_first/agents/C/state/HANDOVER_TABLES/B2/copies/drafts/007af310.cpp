@@ -1,0 +1,55 @@
+// Leaf: ?SetHelperCreature@CTCBoss@@QAEXAAVCThingAICreature@@@Z
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBOSS_SETHELPERCREATURE
+#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_STLP_VECTOR_INDEX_BEGIN
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CTCBoss.h"
+void CTCBoss::SetHelperCreature(CThingAICreature& creature)
+{
+    unsigned int i;
+    for (i = 0; i < HelperCreatures.size(); ++i) {
+        if (IS_THING_ALIVE(HelperCreatures[i]) && (&creature) == (HelperCreatures[i].Get()))
+            return;
+    }
+    for (i = 0; i < HelperCreatures.size(); ++i) {
+        if (!IS_THING_ALIVE(HelperCreatures[i])) {
+            HelperCreatures[i] = CIntelligentPointer<CThingAICreature>((&creature));
+            return;
+        }
+    }
+    HelperCreatures.push_back(CIntelligentPointer<CThingAICreature>((&creature)));
+}
