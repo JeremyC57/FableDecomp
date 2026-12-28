@@ -1,0 +1,15 @@
+address	from	to
+0070b800	standin	agree_pdb
+0070b830	standin	agree_descriptive
+0070b870	standin	agree_descriptive
+0070b8a0	split_unknown	agree_descriptive
+0070b8f0	generated_linkonly	agree_descriptive
+0070b910	generated_linkonly	agree_pdb
+0070b990	generated_linkonly	agree_pdb
+0070b9b0	agree_std	agree_descriptive
+0070b9e0	generated_linkonly	agree_descriptive
+0070ba00	split_unknown	agree_descriptive
+0070ba50	generated_linkonly	agree_descriptive
+0070ba70	generated_linkonly	agree_pdb
+009a7b70	split_fixable	agree_pdb
+009ac870	rtti_identified	agree_pdb
