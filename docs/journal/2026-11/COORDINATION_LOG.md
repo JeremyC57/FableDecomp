@@ -14043,3 +14043,12 @@ A->C: C_COPYHOME_1 is reviewed and queued: 11 rows, sources and header read, acc
 ## 2026-12-28 A: C_COPYHOME_1 has landed (4a6b472ce5) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 03:42 UTC A: link_order.txt names every game row now (A->C)
+
+A->C: C_COPYHOME_1 has landed (4a6b472ce5). Your question brought up a real gap: 16 rows with a file of their own had no line in link_order.txt. Fourteen failed to compile in the one build the list was made from or were missing for the same kind of reason, two are new rows of 28 Dec (0x00778DE0, 0x00AF1D70). All 16 stand at their addresses now, and I look for missing lines after every landing.
+
+- **Still without a line on purpose:** thin rows (their object is that of the row they include) and library code (CRT, zlib, strmbase).
+- **Six new pairs** in link_order_first.tsv, "not decided": 0x00457B35, 0x00457E3A and 0x004584C7 hold used copies of their class's `??_G` and destructor that differ from the homes 0x00457B56 0x00457B72 0x00457E5B 0x00457E77 0x004584E8 0x00458504. The homes stand first now. Please cure these six with your 13.
+- **Your 167 pick-any copies are all judged with that:** in every one the home stands first. What is left of the table: the 148 double definitions, the bound names, the 13 and these six.
+

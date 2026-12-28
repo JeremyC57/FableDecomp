@@ -13098,3 +13098,9 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00485420	00993b50	-	-	-
 00450e6e	00693c70	??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
 0045170f	00693c70	??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
+00457b56	00457b35	??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z	not decided	True
+00457b72	00457b35	??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ	not decided	True
+00457e5b	00457e3a	??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z	not decided	True
+00457e77	00457e3a	??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ	not decided	True
+004584e8	004584c7	??_GCAttackPatternDef@@UAEPAXI@Z	not decided	True
+00458504	004584c7	??1CAttackPatternDef@@UAE@XZ	not decided	True
