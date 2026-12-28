@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00d29db0	C_MOVIE_2	self	self	hand_port	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	00d29db0	
+00d2a180	C_MOVIE_2	self	self	hand_port	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	00d2a180	
+006e7ab0	C_MOVIE_2	binder	binder	hand_port	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00d29db0,00d2a180	
+008ab1e0	C_MOVIE_2	binder	binder	hand_port	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	00d29db0,00d2a180	
+0099a430	C_MOVIE_2	binder	binder	hand_port	??1CBaseObject@@MAE@XZ	00d29db0,00d2a180	
+0126008c	C_MOVIE_2	binder	binder	hand_port	??_7CScriptGameResourceObjectBase@@6B@	00d29db0,00d2a180	

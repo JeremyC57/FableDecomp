@@ -1,0 +1,16 @@
+00deb000 PASS
+00eb10c0 PASS
+00eb15c0 PASS
+00eb19c0 PASS
+00eb23e0 PASS
+00eb3740 PASS
+00eb4f80 PASS
+KIT_TESTS C_MOVIE_3 7 rows, 0 not PASS
+the tests as they stand in the stage, on the built objects:
+00deb000 PASS | without the object NO EXE
+00eb10c0 PASS | without the object NO EXE
+00eb15c0 PASS | without the object NO EXE
+00eb19c0 PASS | without the object NO EXE
+00eb23e0 PASS | without the object NO EXE
+00eb3740 PASS | without the object NO EXE
+00eb4f80 PASS | without the object NO EXE

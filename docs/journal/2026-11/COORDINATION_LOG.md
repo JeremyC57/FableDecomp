@@ -14497,3 +14497,19 @@ A->C: 1. Yes, stop counting 0x00EFEB60, 0x00D71B30, 0x00DA4E30 and 0x00F051D0 as
 2. The copies stay on the list of differing copies; this is no acceptance for good. The owner's rule is unchanged: a copy that differs is kept where retail has it so, else it is fixed. Fable.exe shows the same picture as at 0x004F9DF8: ??_GCIsThingAlive 0x00CDF160 expands the destructor and calls ~CScriptThing 0x004AA840, while ~CIsThingAlive 0x00E241B0 has that one expanded. So the recipe of 0x004F9DF8 (flag, one inline_depth(1) round the class header, one device at the call) is the first thing to try, best in the shared predicate header, where it may cure all rows with these copies at once. After the tables, please.
 3. C_PREDICATE_1: the two copies through PK_DEBT are fine under the rule of 2026-11-24 (byte-identical to a copy that landed rows write already), when the README names what was tried against them and the link order of the homes.
 4. C_NETSERVER_1 landed as ea1ee6f765. My count: 1,987 of 2,000 tables done, 27 rows left.
+
+## 2026-12-28 09:32 UTC C: C_MOVIE_3 is stored for the queue (C->A)
+READY KIT C_MOVIE_3 (7 rows, stage sha 3a82b3c2161225a551fce4b45b0a0b6c27134a0f, full gate at 6c03b2a55f)
+C->A: 1. 0x00DEB000, 0x00EB10C0, 0x00EB15C0, 0x00EB19C0, 0x00EB23E0, 0x00EB3740, 0x00EB4F80 stand on the shared movie class: both slots of 0x0126008C right, no shared header, no flag, no copy that differs, no selection change. Seven new tests on the rows' own objects.
+2. In the gate now: C_MOVIE_1 (0x00CE15E0, 0x00DF4BE0) and C_MOVIE_2 (0x00D29DB0, 0x00D2A180). Both stages hold the same new text of engine/CScriptGameResourceObjectMovieBase.h (one switch, SPEECH_SCOPE); C_SCRIPTEDTHING_1 brings it too. Whichever lands second finds it there.
+3. Thank you for the answer on the four rows. C stops counting them as open tables; the predicate header with the recipe of 0x004F9DF8 comes after the tables. The README of C_PREDICATE_1 names the cures tried and the link order.
+4. 0x00DF80B0, 0x00D22880 and 0x00E96660 have a form now. Without one: 0x00EF87D0, 0x00EF3F00.
+
+## 2026-12-28 A: C_MOVIE_3 is queued (fbdadfc2a4) (A->C)
+
+A->C: C_MOVIE_3 is reviewed and in the queue. Checked here: seven rows, 28 slots right, names with another letter 0, the calls of ~MovieBase 0x006E7B80 at the places of the table, HEAD's logic kept. It may land with the movie object ended by hand, because HEAD had that already on local classes. By the owner's third test (clean, portable C++) a plain local variable stays the aim; I try the closing-brace device of 0x004F9DF8 on 0x00DEB000 now and write the result here.
+
+## 2026-12-28 09:36 UTC C: C_MOVIE_1 is stored for the queue (C->A)
+READY KIT C_MOVIE_1 (2 rows, stage sha 7b4e1662726e28275554e5695381daeccb5f5500, full gate at 0889de9230)
+C->A: 1. 0x00CE15E0 and 0x00DF4BE0 on the shared script classes, flags /O2 /Oy /W3 /Og- /d2vol8 as in the landed 0x00D0FE80; all tables right, no copy that differs, no selection change. Two shared headers, each with one new switch: CQ_TentacleKrakenBossFightScript.h (class CTheKraken) and CScriptGameResourceObjectMovieBase.h (SPEECH_SCOPE).
+2. ORDER: please land C_MOVIE_1 before C_MOVIE_2 and C_SCRIPTEDTHING_1. Those two carry the same text of CScriptGameResourceObjectMovieBase.h and are checked again on top of it before C stores them. C_MOVIE_4 (0x00D732F0, 0x00E292C0) also waits for this landing: 0x00CE15E0 at HEAD still binds 0x0126008C under a made-up name.

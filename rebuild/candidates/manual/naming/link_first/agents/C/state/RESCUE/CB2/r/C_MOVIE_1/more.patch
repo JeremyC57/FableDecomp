@@ -1,0 +1,45 @@
+diff --git a/rebuild/include/engine/CQ_TentacleKrakenBossFightScript.h b/rebuild/include/engine/CQ_TentacleKrakenBossFightScript.h
+index 10350a5..1b1a5df 100644
+--- a/rebuild/include/engine/CQ_TentacleKrakenBossFightScript.h
++++ b/rebuild/include/engine/CQ_TentacleKrakenBossFightScript.h
+@@ -118,7 +118,24 @@ public:
+     bool KrakenAutoSaveCheckPoint;                                       // +0x4a
+     CScriptThing TheKraken;                                              // +0x4c
+     class CKrakenMinion;                                                 // Alloc 0x00DF4520
++#ifdef FABLE_RETAIL_CQ_TENTACLEKRAKENBOSSFIGHTSCRIPT_CTHEKRAKEN
++    // Alloc 0x00DF4730; vtable 0x012DE5AC. Ego_r.pdb: 0x1c bytes, ParentClass +0x14, PMasterData +0x18; access from the FableWin.pdb names.
++    class CTheKraken : public CEntityScriptBase {
++    public:
++        CTheKraken(CQ_TentacleKrakenBossFightScript&, CScriptDataBase*, const CScriptThing&);
++        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TentacleKrakenBossFightScript&, CScriptDataBase*, const CScriptThing&);
++        virtual CScriptBase* GetParentScript() const;                    // 0x00DF47D0
++    private:
++        virtual void Main();                                             // 0x00DF4BE0
++        virtual void Init();                                             // 0x00DF47E0
++        virtual void OnPredicateFail();                                  // 0x00DF47F0
++    protected:
++        CQ_TentacleKrakenBossFightScript& ParentClass;
++        CQ_SunnyvaleMasterData* PMasterData;
++    };
++#else
+     class CTheKraken;                                                    // Alloc 0x00DF4730
++#endif
+     class CM_Experience;                                                 // Alloc 0x00DF4820
+ };
+ }
+diff --git a/rebuild/include/engine/CScriptGameResourceObjectMovieBase.h b/rebuild/include/engine/CScriptGameResourceObjectMovieBase.h
+index b45474a..2b49ca5 100644
+--- a/rebuild/include/engine/CScriptGameResourceObjectMovieBase.h
++++ b/rebuild/include/engine/CScriptGameResourceObjectMovieBase.h
+@@ -68,5 +68,11 @@ private: // Both original full class records: PImp is private.
+     CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;            // +0x08
+ };
+ FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectMovieBase) == 0x10);
++#ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
++// Per-TU opt-in (rows 0x00CE15E0, 0x00DF4BE0): the movie handle as the one member of a scope, so that VC7.1 expands its destructor at the end of the
++// scope and calls the counted release 0x006E7AB0 there, as retail does. The scope is inferred from that and from the order in which retail ends the
++// locals; the name is descriptive (FableWin.pdb has the plain local speech_movie). Landed rows with the same scope of their own: 0x00D0FE80, 0x00D0EE70.
++struct SpeechMovie { CScriptGameResourceObjectMovieBase movie; };
++#endif
+ #endif // FABLE_RETAIL_BASE_OBJECT
+ #endif // FABLE_ENGINE_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_H

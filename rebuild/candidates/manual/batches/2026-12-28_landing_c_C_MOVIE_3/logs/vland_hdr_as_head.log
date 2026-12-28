@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00deb000   RELOCATION_MATCH PASS   DealWithHeroHittingMe
+00eb19c0   RELOCATION_MATCH PASS   DoSayingWellDoneToHero
+00eb4f80   RELOCATION_MATCH PASS   DoRemindingHeroToKillSheriff
+
+WINS: 3
+  00deb000 RELOCATION_MATCH CVictimsBrother::?DealWithHeroHittingMe@CVictimsBrother@CQ_RansomVictimScript@NScript@@AAEXXZ
+  00eb19c0 RELOCATION_MATCH CMurderTwistSheriff::?DoSayingWellDoneToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+  00eb4f80 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::?DoRemindingHeroToKillSheriff@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+addr       parity           behav  name
+00eb10c0   RELOCATION_MATCH PASS   DoBecomingSuspiciousOfHero
+00eb23e0   RELOCATION_MATCH PASS   DoAskingHeroToSpeakToBoss
+
+WINS: 2
+  00eb10c0 RELOCATION_MATCH CMurderTwistSheriff::?DoBecomingSuspiciousOfHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+  00eb23e0 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::?DoAskingHeroToSpeakToBoss@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+addr       parity           behav  name
+00eb15c0   RELOCATION_MATCH PASS   DoGivingRewardToHero
+00eb3740   RELOCATION_MATCH PASS   DoSayingThankYouToHero
+
+WINS: 2
+  00eb15c0 RELOCATION_MATCH CMurderTwistSheriff::?DoGivingRewardToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+  00eb3740 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::?DoSayingThankYouToHero@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ

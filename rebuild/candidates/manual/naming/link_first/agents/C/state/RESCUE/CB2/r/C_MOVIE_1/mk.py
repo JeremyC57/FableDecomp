@@ -4,7 +4,7 @@ R='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_MOVIE_1/'; P='/tmp/clau
 exec(open(R+'heads.py').read())
 for a in HD:
     t=open(P+a+'.cpp').read(); b=t[t.index('\nvoid NScript::')+1:]
-    b=re.sub(r'\bspeech_movie\b(?!\.movie)','speech.movie',re.sub(r'(?m)^(\s*)%s speech_movie;'%M,r'\1struct SpeechMovie { %s movie; } speech;'%M,b))
+    b=re.sub(r'\bspeech_movie\b(?!\.movie)','speech.movie',re.sub(r'(?m)^(\s*)%s speech_movie;'%M,r'\1SpeechMovie speech;',b))
     if a=='00df4be0':
         P0='#ifdef _MSC_VER\n#pragma inline_depth(0)\n#endif\n'; P1='#ifdef _MSC_VER\n#pragma inline_depth()\n#endif\n'
         o='        if (IsActiveThreadTerminating()) return _Fail_Val.Return();\n    }\n    if (IsActiveThreadTerminating()) return _Fail_Val.Return();\n    {'; assert b.count(o)==1

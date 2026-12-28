@@ -242,3 +242,5 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 241	C_QUADRICS_2	26	0d68eb3a0d	21fc1e10c2	KIT_C_QUADRICS_2_GATES_PASS	agents/C/kits/C_QUADRICS_2	nothing
 242	C_CARDPOS_1	2	0b2f23d76f	92fe81cc62	KIT_C_CARDPOS_1_GATES_PASS	agents/C/kits/C_CARDPOS_1	nothing
 243	C_NETSERVER_1	1	1cf7ed2905	3c7ceec7e6	KIT_C_NETSERVER_1_GATES_PASS	agents/C/kits/C_NETSERVER_1	nothing
+244	C_MOVIE_3	7	3a82b3c216	6c03b2a55f	KIT_C_MOVIE_3_GATES_PASS	agents/C/kits/C_MOVIE_3	nothing
+245	C_MOVIE_1	2	7b4e166272	0889de9230	KIT_C_MOVIE_1_GATES_PASS	agents/C/kits/C_MOVIE_1	nothing
