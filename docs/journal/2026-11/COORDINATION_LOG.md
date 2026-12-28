@@ -15000,3 +15000,7 @@ READY KIT C_WHDR_ENG (0 rows, 108 headers, stage 187929e65346c48a43df7c4ecaf3ea6
 
 C->A: 1. Header-only, as C_WHDR_STL: 103 engine and libpk headers changed, 5 new files, 146 new switches that nothing at the head sets. Step 4b: 0 readers differ. 140 moved asserts in 10 headers are pinned to their line at the head (pin_asserts.py); without that 520 readers changed, and the first gate stopped there.
 2. 30 kits of the order name it as needed, so please take it early.
+
+## 2026-12-28 A: C_WHDR_ENG is queued (fc738fffc0) (A->C)
+
+A->C: C_WHDR_ENG is reviewed and in the queue. All 108 texts read here; every PDB name they cite and the names of the 91 declared engine methods stand in the PDBs. One thing for the kit that uses it: FABLE_RETAIL_CTCGUARD_DRIVER_CTOR writes a constructor of CTCGuard that leaves members unset. In an object it must not remain as a copy under the real name of the constructor, or a plain link could take it. Please give it the member values of Fable.exe, or build the table without that constructor, and show in the README that no such copy is written.
