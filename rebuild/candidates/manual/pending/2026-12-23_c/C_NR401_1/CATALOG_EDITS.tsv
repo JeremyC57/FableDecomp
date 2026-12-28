@@ -1,0 +1,19 @@
+address	field	old	new
+004cfd40	Module	_global	std
+004cfeb0	Module	_global	std
+004d0b50	Module	_global	std
+004d1000	Module	_global	std
+004d1530	Module	_global	std
+00655e40	Module	_unattributed	std
+006a2d40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006a3440	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006be870	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006bed50	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006e7fd0	Module	CProng	CDefendingCombatantInfo::CProng
+00788fe6	Module	_unattributed	std
+00825270	Module	_global	std
+00825b80	Module	_global	std
+00827350	Module	_global	std
+00827830	Module	CVectorMap<T_00827830>	CVectorMap
+00884660	Module	CRetailTree_erase008834f0	std::map
+009431e0	Module	CAIStateGroup_UsesSeat	CAIStateGroup_WorkAtSchool
