@@ -82892,7 +82892,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5edf0'
-        Module = 'CVtable_012b914c'
+        Module = 'CSalOutputKS'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0_test.cpp'
         PassPattern = 'PASS_00c5edf0'
@@ -107856,7 +107856,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ed80'
-        Module = '_gapscan'
+        Module = 'CSalOutputKS'
         Source = '00/c5/gapscan_sub00c5ed80_00c5ed80.cpp'
         TestSource = '00/c5/gapscan_sub00c5ed80_00c5ed80_test.cpp'
         PassPattern = 'PASS_00c5ed80'
@@ -185240,7 +185240,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5e2a0'
-        Module = '_unattributed'
+        Module = 'CSalOutputKS'
         Source = '00/c5/unattributed_IsBelow00c5e2a0_00c5e2a0.cpp'
         TestSource = '00/c5/unattributed_IsBelow00c5e2a0_00c5e2a0_test.cpp'
         PassPattern = '00c5e2a0_TEST PASS'
@@ -205312,21 +205312,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5e130'
-        Module = 'CHandleOwner_00c5e130'
+        Module = 'CSalEvent'
         Source = '00/c5/CHandleOwner00c5e130_voidCloseHandle00c5e130_00c5e130.cpp'
         TestSource = '00/c5/CHandleOwner00c5e130_voidCloseHandle00c5e130_00c5e130_test.cpp'
         PassPattern = '00c5e130_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5e1c0'
-        Module = 'CThread'
+        Module = 'CSalThread'
         Source = '00/c5/CThread_Close_00c5e1c0.cpp'
         TestSource = '00/c5/CThread_Close_00c5e1c0_test.cpp'
         PassPattern = '00c5e1c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5e630'
-        Module = 'CHandleOwner_00c5e630'
+        Module = 'CSalOutputKS'
         Source = '00/c5/CHandleOwner00c5e630_Shutdown_00c5e630.cpp'
         TestSource = '00/c5/CHandleOwner00c5e630_Shutdown_00c5e630_test.cpp'
         PassPattern = '00c5e630_TEST PASS'
@@ -225736,7 +225736,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5e050'
-        Module = 'CKsObject'
+        Module = 'CSalKsPin'
         Source = '00/c5/CKsObject_SetProperty_00c5e050.cpp'
         TestSource = '00/c5/CKsObject_SetProperty_00c5e050_test.cpp'
         PassPattern = '00c5e050_TEST PASS'
@@ -265477,7 +265477,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ead0'
-        Module = 'CWound_00c5eca0'
+        Module = 'CSalOutputKS'
         Source = '00/c5/CWound00c5eca0_Kill_00c5ead0.cpp'
         TestSource = '00/c5/CWound00c5eca0_Kill_00c5ead0_test.cpp'
         PassPattern = '00c5ead0_TEST PASS'
@@ -390062,7 +390062,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5dfe0'
-        Module = 'CKsObject'
+        Module = 'CSalFile'
         Source = '00/c5/CKsObject_IsValid_00c5dfe0.cpp'
         TestSource = '00/c5/CKsObject_IsValid_00c5dfe0_test.cpp'
         PassPattern = '00c5dfe0_TEST PASS'

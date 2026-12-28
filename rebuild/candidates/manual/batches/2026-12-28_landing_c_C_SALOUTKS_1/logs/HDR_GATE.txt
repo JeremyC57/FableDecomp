@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/c5/CKsObject_IsValid_00c5dfe0_test.cpp: new local class GUID (no shared header)
+NOTE	rebuild/tests/00/c5/CSalKsPin_SetConnectionState_00c5e0c0_test.cpp: new local class GUID (no shared header)
+NOTE	rebuild/tests/00/c5/CHandleOwner00c5e130_voidCloseHandle00c5e130_00c5e130_test.cpp: new local class GUID (no shared header)
+NOTE	rebuild/tests/00/c5/CThread_Close_00c5e1c0_test.cpp: new local class GUID (no shared header)
+NOTE	rebuild/tests/00/c5/unattributed_IsBelow00c5e2a0_00c5e2a0_test.cpp: new local class GUID (no shared header)
+NOTE	rebuild/tests/00/c5/CHandleOwner00c5e630_Shutdown_00c5e630_test.cpp: new local class GUID (no shared header)

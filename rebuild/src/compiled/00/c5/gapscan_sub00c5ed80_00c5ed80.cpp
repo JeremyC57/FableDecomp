@@ -1,9 +1,6 @@
-// Leaf: ?ReturnConstant_00c5ed80@T@@QAEHXZ
-// Name: ReturnConstant_00c5ed80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x200. __fastcall this=ecx.
-struct T { int ReturnConstant_00c5ed80(); };
-int T::ReturnConstant_00c5ed80() { return 0x200; }
+// CSalOutputKS::GetMinBufferSamples() const -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5ED90, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5ED80, 6 bytes.
+// Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); no PDB covers this library. The 6 bytes are short; slot 9 of the class table 0x012B914C decides.
+#include "../src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp"

@@ -1,0 +1,7 @@
+includer	00c5e130	rebuild/src/compiled/00/c5/CHandleOwner00c5e130_voidCloseHandle00c5e130_00c5e130.cpp	../src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	carried
+includer	00c5dfe0	rebuild/src/compiled/00/c5/CKsObject_IsValid_00c5dfe0.cpp	../src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	carried
+includer	00c5edf0	rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp	../src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp	rebuild/src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp	carried
+includer	00c5e0c0	rebuild/src/compiled/00/c5/CSalKsPin_SetConnectionState_00c5e0c0.cpp	../src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	carried
+includer	00c5e1c0	rebuild/src/compiled/00/c5/CThread_Close_00c5e1c0.cpp	../src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp	carried
+includer	00c5ed80	rebuild/src/compiled/00/c5/gapscan_sub00c5ed80_00c5ed80.cpp	../src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp	rebuild/src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp	carried
+include_gate: 21 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 23 file(s)

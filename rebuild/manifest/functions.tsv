@@ -47258,15 +47258,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5dc60	OpenDeviceRegistryKey	CDSoundAccelerationQuery	unknown	undefined	0		0	yes	accepted									
 00c5dd70	GetAccelerationLevel	CDSoundAccelerationQuery	unknown	undefined	0		0	yes	accepted									
 00c5dfd0	sub_00c5dfd0	_gapscan	unknown	undefined	0		0			discovered	boundary							
-00c5dfe0	sub_00c5dfe0	_gapscan	unknown	undefined	0		0			discovered	boundary							
+00c5dfe0	IsOpen	CSalFile	unknown	undefined	0		0			discovered	boundary							
 00c5dff0	sub_00c5dff0	_gapscan	unknown	undefined	0		0			discovered	boundary							
 00c5e000	sub_00c5e000	_gapscan	unknown	undefined	0		0			discovered	boundary							
-00c5e050	SetProperty	CKsObject	__thiscall	void	5	CEngineDebug *,C3DBoundingSphere *,CMatrix3x4 *,CRGBColour *,bool	1	yes	accepted									
-00c5e0c0	Unwind@00fbe57b	_global	unknown	undefined	0		0	yes	accepted									
-00c5e130	void CloseHandle_00c5e130	CHandleOwner_00c5e130	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
+00c5e050	SetProperty	CSalKsPin	__thiscall	void	5	CEngineDebug *,C3DBoundingSphere *,CMatrix3x4 *,CRGBColour *,bool	1	yes	accepted									
+00c5e0c0	SetConnectionState	CSalKsPin	unknown	undefined	0		0	yes	accepted									
+00c5e130	Close	CSalEvent	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
 00c5e180	Create	CThread	unknown	undefined	0		0	yes	accepted									
-00c5e1c0	Close	CThread	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
-00c5e2a0	IsBelow_00c5e2a0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00c5e1c0	Close	CSalThread	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
+00c5e2a0	FrameIsReady	CSalOutputKS	unknown	undefined	0		0			discovered	gapscan							
 00c5e2b0	LockChunk	CWound_00c5eca0	unknown	undefined	0		0			discovered	gapscan							
 00c5e2c0	FrameUnlock	CSalOutputKS	__thiscall	void	1	void *	1			discovered	gapscan							
 00c5e3d0	ClearTextures	CLandscapeBackgroundPatch	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_ClearTextures_00c5e3d0.cpp
@@ -47276,17 +47276,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5e480	~CSalThread	CSalThread	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_ClearTextures_00c5e480.cpp
 00c5e4a0	`scalar deleting destructor'	CSalThread	__thiscall	void *	2	CWaterPatchMesh *,uint	1	yes	accepted									
 00c5e4e0	sub_00c5e4e0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c5e630	Shutdown	CHandleOwner_00c5e630	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
+00c5e630	Release	CSalOutputKS	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
 00c5e650	CreateBuffer	CSalOutputKS	unknown	undefined	0		0			discovered	gapscan							
-00c5ead0	Kill	CWound_00c5eca0	__thiscall	void	2	CWound *,CTCTextureDecal *	1	yes	accepted									
+00c5ead0	ReleaseBuffer	CSalOutputKS	__thiscall	void	2	CWound *,CTCTextureDecal *	1	yes	accepted									
 00c5ebd0	~CSalFile	CSalFile	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
 00c5ec00	`scalar deleting destructor'	CSalFile	__thiscall	void *	2	CWaterPatchMesh *,uint	1	yes	accepted									
 00c5ec50	~CSalKsPin	CSalKsPin	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									
 00c5ec80	`scalar deleting destructor'	CSalKsPin	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ec80.cpp
 00c5eca0	CVtable_012b5868	CVtable_012b5868	__thiscall	void	2	CWound *,CTCTextureDecal *	1	yes	accepted									
-00c5ed80	sub_00c5ed80	_global	unknown	undefined	0		0			discovered	gapscan							
+00c5ed80	GetMinBufferSamples	CSalOutputKS	unknown	undefined	0		0			discovered	gapscan							
 00c5ed90	CSalOutputKS	CSalOutputKS	__thiscall	undefined	1	CSpecialAbilitiesBattleChargeDef *	0	yes	accepted									
-00c5edf0	vfunc_0	CVtable_012b914c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp
+00c5edf0	`scalar deleting destructor'	CSalOutputKS	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp
 00c5ee10	Create	CSalOutputNull	unknown	undefined	0		0			discovered	gapscan							
 00c5ee20	Uninitialize	CVtable_012b9174	unknown	undefined	0		0			discovered	gapscan							
 00c5ee50	ReleaseBuffer	CSalOutputNull	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\Clear_Clear_00c5ee50.cpp

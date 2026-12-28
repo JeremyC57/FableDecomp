@@ -1,0 +1,8 @@
+# leaf ?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z  source_a=yes  
+EQ	EQ	00c5dfe0	b,c	pickany	12	12	n	n	?IsOpen@CSalFile@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Set@CSalEvent@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Wait@CSalThread@@QAE_NK@Z
+EQ	EQ	00c5e3d0	b,c	pickany	27	27	n	n	?Close@CSalFile@@QAEXXZ
+EQ	EQ	00c5e130	b,c	pickany	26	26	n	n	?Close@CSalEvent@@QAEXXZ
+EQ	EQ	00c5e1c0	b,c	pickany	26	26	n	n	?Close@CSalThread@@QAEXXZ
+EQ	EQ	00c5ead0	b,c	strong	241	241	n	n	?ReleaseBuffer@CSalOutputKS@@UAEXXZ

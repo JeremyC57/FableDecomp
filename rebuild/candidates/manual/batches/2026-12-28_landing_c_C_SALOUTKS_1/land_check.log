@@ -1,0 +1,125 @@
+[step 0] 07:31:45 +1s
+[step 0b] 07:32:04 +20s
+[step 0e] 07:32:10 +26s
+header snapshot: 21 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 07:32:11 +27s
+include_gate: 21 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 23 file(s)
+placeholder_gate: 22 staged files, 0 new placeholder identifiers
+[step 1e] 07:32:16 +32s
+header policy: 21 staged sources / tests, 0 gained warnings, 6 notes (HDR_GATE.txt)
+[step 1b] 07:32:16 +32s
+catalog edits 9
+oracle edits 9
+rows: 0; owners: 11
+[step 2] 07:32:16 +32s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 10 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 07:32:19 +35s
+strict headers: 11 rows, 0 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 11 owners, 0 the regrade refuses
+[step 3] 07:32:21 +37s
+table lines 12 to apply; 0 adds already in the table
+{'delete': 4, 'add': 8} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 3 replaced (in-place rows) 6
+descriptive lines added/replaced 9 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 763, now 763; widened or new 0
+respelt selves 9; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3d] 07:32:22 +38s
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13663 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 402 landed candidate objects
+orphan check: preprocessor cache 266 hits, 229 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 402 hits (93 of them thin rows read from their unit), 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c5eca0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?KSPROPSETID_Connection@@3UGUID@@B: 0 landed objects define or reference it, 0 not cleared
+  ?Kill@CWound_00c5eca0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00c5ed80@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown@CHandleOwner_00c5e630@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 07:32:34 +50s
+# residual binders: 0
+[step 4] 07:32:39 +55s
+regrade 11 / 11 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 07:32:46 +62s
+CALLTARGETS C_SALOUTKS_1: 25 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 07:32:46 +62s
+ROWDATA C_SALOUTKS_1: 11 rows read, 3 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 07:32:46 +62s
+header includers to check 163 via 15 headers
+header equivalence: 163 includers, 2 differ (kit rows only: yes)
+[step 4w] 07:32:51 +67s
+datum witnesses: none
+[step 4p] 07:32:51 +67s
+einit proc anchors: none; einit thunks: none
+[step 5] 07:32:51 +67s
+00c5dfe0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5e050 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5e0c0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5e130 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5e1c0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5e2a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5e630 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5ead0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5ed80 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5ed90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c5edf0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 80 NOADDR 28 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 22 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 22 lines in 8 (copies of one unit grouped)
+[step 6] 07:33:04 +80s
+vtgate2: 3 objects with a vftable, 3 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 07:33:11 +87s
+new-self definers (N4_TOOLS3): 12 landed objects outside the kit define 4 of the 10 new selves (orphan cache census)
+strong-definition pre-check: 11 row objects, 48 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 10 new selves (0 homes define no copy, 0 anonymous-namespace), 106 candidate objects read (30 landed compiled, 0 not compilable), 32 define the self: 32 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 07:33:54 +130s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 07:33:54 +130s
+rename equality 00c5e050: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00c5e2a0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 07:33:55 +131s
+SELECTION_CHANGE 00c5dfe0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsOpen@CSalFile@@QBE_NXZ
+SELECTION_CHANGE 00c5e0c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z
+SELECTION_CHANGE 00c5e130 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Close@CSalEvent@@QAEXXZ
+SELECTION_CHANGE 00c5e1c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Close@CSalThread@@QAEXXZ
+SELECTION_CHANGE 00c5ed80 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
+SELECTION_CHANGE 00c5edf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalOutputKS@@UAEPAXI@Z
+SELECTION_CHANGE summary: 11 rows measured, 5 unchanged, 6 changed, 0 not measured
+HOME_CHANGE 00c5dfe0 NODUPLICATES -> ANY, as measured (GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class)
+HOME_CHANGE 00c5e0c0 NODUPLICATES -> ANY, as measured (GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class)
+HOME_CHANGE 00c5e130 NODUPLICATES -> ANY, as measured (GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class)
+HOME_CHANGE 00c5e1c0 NODUPLICATES -> ANY, as measured (GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class)
+HOME_CHANGE 00c5ed80 NODUPLICATES -> ANY, as measured (GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class)
+leaf equality 00c5dfe0: LEAFEQ PASS (12 bytes, 0 relocations, map 1 lines)
+leaf equality 00c5e0c0: LEAFEQ PASS (22 bytes, 2 relocations, map 1 lines)
+leaf equality 00c5e130: LEAFEQ PASS (26 bytes, 1 relocations, map 1 lines)
+leaf equality 00c5e1c0: LEAFEQ PASS (26 bytes, 1 relocations, map 1 lines)
+leaf equality 00c5e630: LEAFEQ PASS (32 bytes, 1 relocations, map 1 lines)
+leaf equality 00c5ead0: LEAFEQ PASS (241 bytes, 10 relocations, map 3 lines)
+leaf equality 00c5ed80: LEAFEQ PASS (6 bytes, 0 relocations, map 1 lines)
+leaf equality 00c5ed90: LEAFEQ PASS (89 bytes, 7 relocations, map 1 lines)
+leaf equality 00c5edf0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+[step 7b] 07:33:58 +134s
+owner link: 11 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 07:33:58 +134s
+moves 15 expected 15
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 07:34:10 +146s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 07:34:11 +147s
+[step end] 07:34:11 +147s
+steps (s): 0=19 0b=6 0e=1 1=5 1e=0 1b=0 2=3 2b=2 3=1 3d=12 3b=5 4=7 4c=0 4d=0 4b=5 4w=0 4p=0 5=13 6=7 6b=43 7=0 7c=1 7d=3 7b=0 8=12 9=1 10=0 total=147
+KIT_C_SALOUTKS_1_GATES_PASS

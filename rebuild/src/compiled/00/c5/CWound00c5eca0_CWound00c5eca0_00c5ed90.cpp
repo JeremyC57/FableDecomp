@@ -16,6 +16,7 @@
 //   the CSalOutput / CCodaObjectBase stores at +0 are dead under the CSalOutputKS one.
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
+#define FABLE_RETAIL_CSALOUTPUTKS_GETMINBUFFERSAMPLES   // slot 9 of the class table: 0x00C5ED80, a thin row of this file
 #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
 #define FABLE_RETAIL_CSALOUTPUTKS_KSPIN_DTOR_DECL_ONLY
 // FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY (NFB36 run cso, scaffolding, same reason): the CSalOutput vtable this TU references makes it

@@ -3154,7 +3154,7 @@ va	section	kind	evidence
 0x012B8FCC	.rdata	bound	??_7CSalOutputMM@@6B@ (witness 00c5d750)
 0x012B8FF4	.rdata	bound	__GUID_00000000_0000_0000_0000_000000000000 (witness 00c5e4e0)
 0x012B90D4	.rdata	bound	??_7CSalFile@@6B@ (witness 00c5ed90)
-0x012B90D8	.rdata	bound	?KSPROPSETID_Connection@@3UGUID@@B (witness 00c5ead0)
+0x012B90D8	.rdata	bound	__GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000 (witness 00c5e0c0)
 0x012B90E8	.rdata	bound	??_7CSalEvent@@6B@ (witness 00c5ed90)
 0x012B90EC	.rdata	bound	??_7CSalThread@@6B@ (witness 00c5ed90)
 0x012B90F0	.rdata	bound	__GUID_05589f81_c356_11ce_bf01_00aa0055595a (witness 00c5e650)

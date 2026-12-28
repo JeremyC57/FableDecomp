@@ -10,6 +10,14 @@ extern "C" {
  __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
 }
 #endif
+#ifdef FABLE_RETAIL_CSALOUTPUTKS_RELEASEBUFFER
+// Opt-in (kit C_SALOUTKS_1, row 0x00C5EAD0 CSalOutputKS::ReleaseBuffer; needs FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS): the Win32 imports of
+// CSalEvent::Set and CSalThread::Wait. Both stand out of line in Fable.exe too, 0x00C5E150 and 0x00C5E200; neither address has a landed row.
+extern "C" {
+ __declspec(dllimport) BOOL __stdcall SetEvent(HANDLE);                          // IAT 0x0143FDE0
+ __declspec(dllimport) DWORD __stdcall WaitForSingleObject(HANDLE, DWORD);       // IAT 0x0143FEAC
+}
+#endif
 #ifdef FABLE_RETAIL_CSALMUTEX_ENTER_LEAVE
 // NF447 opt-in (the GameCODA render rows: 0x00C6CC60 / 0x00C6D150 / 0x00C6D630 / 0x00C6F3E0 ...): the Win32 imports of CSalMutex::Enter / Leave.
 extern "C" {
@@ -51,7 +59,22 @@ extern "C" __declspec(dllimport) BOOL __stdcall DeviceIoControl(
 class CSalKsPin:public CSalFile {
 public:
  virtual ~CSalKsPin();
+#ifdef FABLE_RETAIL_CSALOUTPUTKS_RELEASEBUFFER
+ // Opt-in (row 0x00C5EAD0): the body of ?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z in the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj,
+ // 22 B); Fable.exe expands it there and has it out of line as 0x00C5E0C0. Needs FABLE_RETAIL_CSAL_KS_PIN_PASS22_PROPERTIES (SetProperty 0x00C5E050).
+ bool SetConnectionState(KSSTATE state)
+ {
+#ifdef _MSC_VER
+  return SetProperty(__uuidof(KSPROPSETID_Connection),KSPROPERTY_CONNECTION_STATE,&state,sizeof(state));
+#else
+  // Public KS GUID value, equivalent to the compiler's UUID metadata on other compilers.
+  const GUID connection={0x1d58c920,0xac9b,0x11cf,{0xa5,0xd6,0x28,0xdb,0x04,0xc1,0x00,0x00}};
+  return SetProperty(connection,KSPROPERTY_CONNECTION_STATE,&state,sizeof(state));
+#endif
+ }
+#else
  bool SetConnectionState(KSSTATE);
+#endif
 #ifdef FABLE_RETAIL_CSALOUTPUTKS_WRITE_DATA
  // CODAApiDbg.lib, SalOutputKS.obj, FrameUnlock calls this public pin method.
  bool WriteData(KSSTREAM_HEADER* header,OVERLAPPED* signal) {
@@ -73,6 +96,9 @@ public:
  virtual ~CSalEvent();
  bool Create(SECURITY_ATTRIBUTES* attributes,bool manual,bool initial,const char* name){m_handle=CreateEventA(attributes,manual,initial,name);return m_handle!=0;}
  void Close();
+#ifdef FABLE_RETAIL_CSALOUTPUTKS_RELEASEBUFFER
+ void Set(){SetEvent(m_handle);}                                                  // SDK ?Set@CSalEvent@@QAEXXZ (11 B), expanded in 0x00C5EAD0
+#endif
  operator void*(){return m_handle;}
 private:HANDLE m_handle;
 };
@@ -83,6 +109,9 @@ public:
  void Close();
 #endif
  virtual ~CSalThread();
+#ifdef FABLE_RETAIL_CSALOUTPUTKS_RELEASEBUFFER
+ bool Wait(DWORD timeout){if(!m_handle)return true;return WaitForSingleObject(m_handle,timeout)==0;}   // SDK ?Wait@CSalThread@@QAE_NK@Z (32 B), expanded in 0x00C5EAD0
+#endif
  bool Create(LPTHREAD_START_ROUTINE,void*,SECURITY_ATTRIBUTES*,unsigned int,unsigned int);
  void SetPriority(int priority){SetThreadPriority(m_handle,priority);}
 private:HANDLE m_handle;DWORD m_threadId;
@@ -136,7 +165,12 @@ public:
  virtual bool FrameIsReady();
  virtual void* FrameLock();
  virtual void FrameUnlock(void*);
+#ifdef FABLE_RETAIL_CSALOUTPUTKS_GETMINBUFFERSAMPLES
+ // Opt-in (row 0x00C5ED90, whose class table holds it): in the class, as in the SDK (6 B, pick-any); 0x00C5ED80.
+ virtual unsigned int GetMinBufferSamples()const{return 0x200;}
+#else
  virtual unsigned int GetMinBufferSamples()const;
+#endif
 private:
  static unsigned long __stdcall NotifyProc(void*);
  CSalFile m_filter;

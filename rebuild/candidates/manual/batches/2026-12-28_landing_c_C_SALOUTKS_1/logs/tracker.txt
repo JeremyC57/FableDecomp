@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	00c5e050	split_unknown	->	agree_descriptive	1	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
+MOVE	00c5e130	split_unknown	->	agree_descriptive	1	?Close@CSalEvent@@QAEXXZ
+MOVE	00c5e2a0	standin	->	agree_descriptive	1	?FrameIsReady@CSalOutputKS@@UAE_NXZ
+MOVE	00c5e630	standin	->	agree_descriptive	1	?Release@CSalOutputKS@@UAEXXZ
+MOVE	00c5ead0	standin	->	agree_descriptive	1	?ReleaseBuffer@CSalOutputKS@@UAEXXZ
+MOVE	00c5eca0	split_unknown	->	agree_descriptive	1	??1CSalOutputKS@@UAE@XZ
+MOVE	00c5ed80	generated_linkonly	->	agree_descriptive	1	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
+MOVE	00c5edf0	standin	->	agree_descriptive	1	??_GCSalOutputKS@@UAEPAXI@Z
+MOVE	01216360	agree_descriptive	->	agree_std	1	??1CSalOutputKS@@UAE@XZ
+MOVE	01216368	agree_descriptive	->	agree_std	1	??1CSalOutputKS@@UAE@XZ
+MOVE	01216373	agree_descriptive	->	agree_std	1	??1CSalOutputKS@@UAE@XZ
+MOVE	0121637e	agree_descriptive	->	agree_std	1	??1CSalOutputKS@@UAE@XZ
+MOVE	01216389	agree_descriptive	->	agree_std	1	??1CSalOutputKS@@UAE@XZ
+MOVE	01216394	agree_descriptive	->	agree_std	1	??1CSalOutputKS@@UAE@XZ
+MOVE	012b90d8	split_unknown	->	standin	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

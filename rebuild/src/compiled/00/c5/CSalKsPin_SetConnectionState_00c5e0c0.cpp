@@ -1,16 +1,6 @@
-// CSalKsPin::SetConnectionState(KSSTATE) -- send the kernel-streaming connection state property.
+// CSalKsPin::SetConnectionState(KSSTATE state) -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
 // Leaf: ?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z
-// Retail: 0x00C5E0C0,22 bytes,thiscall; the assigned107-byte span includes two later functions.
-// Flags: none
-#define FABLE_RETAIL_CSAL_KS_PIN_PASS22_PROPERTIES
-#include "engine/CSalOutputKS.h"
-bool CSalKsPin::SetConnectionState(KSSTATE state)
-{
-#ifdef _MSC_VER
-    return SetProperty(__uuidof(KSPROPSETID_Connection), KSPROPERTY_CONNECTION_STATE, &state, sizeof(state));
-#else
-    // Public KS GUID value, equivalent to the compiler's UUID metadata on other compilers.
-    const GUID connection = {0x1d58c920,0xac9b,0x11cf,{0xa5,0xd6,0x28,0xdb,0x04,0xc1,0x00,0x00}};
-    return SetProperty(connection, KSPROPERTY_CONNECTION_STATE, &state, sizeof(state));
-#endif
-}
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5EAD0, whose function expands it, so its object has it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E0C0, 22 bytes.
+// Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); its place in the order of that object decides.
+#include "../src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp"

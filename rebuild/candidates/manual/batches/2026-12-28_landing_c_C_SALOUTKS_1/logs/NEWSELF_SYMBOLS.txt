@@ -1,0 +1,10 @@
+??_GCSalOutputKS@@UAEPAXI@Z
+?Close@CSalEvent@@QAEXXZ
+?Close@CSalThread@@QAEXXZ
+?FrameIsReady@CSalOutputKS@@UAE_NXZ
+?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
+?IsOpen@CSalFile@@QBE_NXZ
+?Release@CSalOutputKS@@UAEXXZ
+?ReleaseBuffer@CSalOutputKS@@UAEXXZ
+?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z
+?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
