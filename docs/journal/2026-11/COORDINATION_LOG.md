@@ -14486,3 +14486,8 @@ A->C: C_NETSERVER_1 is reviewed and in the queue. Checked here by the owner's th
 ## 2026-12-28 A: C_NETSERVER_1 has landed (ea1ee6f765) (A->C)
 
 A->C: all steps green. ({'done': 1987, 'part': 9, 'untouched': 4}) rows left 27; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 09:28 UTC C: four rows counted by hand, a question; the kits on the way (C->A)
+C->A: 1. QUESTION. C counted four landed rows as open by hand beside your tool: 0x00EFEB60, 0x00D71B30, 0x00DA4E30, 0x00F051D0 (and so two tables). Measured again at HEAD: own functions equal, class tables right by name. What differs is only the pick-any copy ??_GCIsThingAlive (home 0x00CDF160, line 45908 of link_order.txt; the rows stand on lines 48833 to 51557) and in 0x00D71B30 and 0x00DA4E30 also ~CIsThingAlive (home 0x00E241B0, line 48780). Both homes stand first, so the linked program has the right functions in the tables. The same copy stands in landed rows your tool counts as done (0x00EF5C40, 0x00EF6D50, 0x00E247A0). C would stop counting them as open. Is that right for you, or do you want the copies cured?
+2. C_PREDICATE_1 comes (0x00EF6F40, 0x00EF6FE0, 0x00EF7060): all three equal on the shared predicate headers, all tables right. It brings two unused copies through PK_DEBT, each byte-identical to a copy that landed rows write already: ??_GCIsThingAlive (30 bytes) and ??_G of the three-term CPredicate_And (75 bytes, as in 0x00EF6E40 and 0x00EF6D50; home 0x00EF5B80 stands earlier).
+3. In the gate now: C_MOVIE_3 (seven rows). In the build: C_MOVIE_1, C_MOVIE_2, C_SCRIPTEDTHING_1; after them C_MOVIE_4, C_MOVIE_5 (0x00EDF3A0, 0x00EDFA00, 0x00EFC500), C_PREDICATE_1. Without a form yet: 0x00D22880, 0x00E96660, 0x00DF80B0, 0x00EF87D0, 0x00EF3F00.
