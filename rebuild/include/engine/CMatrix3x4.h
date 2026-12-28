@@ -29,6 +29,9 @@ template<class T> inline void FABLE_FASTCALL SWAP(T& a, T& b) { T temp = a; a = 
 #endif
 class CMatrix3x4 {
 public:
+#ifdef FABLE_RETAIL_CMATRIX3X4_NORMALISEAXES
+    void NormaliseAxes();                                                // opt-in, libpk, descriptive: 0x00C1D4E0
+#endif
 #ifdef FABLE_RETAIL_KEYFRAME_MATRIX_ROWS_PASS29
     bool Equals(const CMatrix3x4&) const;
 #ifndef FABLE_RETAIL_CMATRIX3X4_BILLBOARD

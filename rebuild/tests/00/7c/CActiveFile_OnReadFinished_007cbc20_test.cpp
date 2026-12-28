@@ -1,34 +1,25 @@
-#include <cstdio>
-
-struct CActiveFile {
-    void* m_ptr;
-};
-
-static int g_baseCalled = 0;
-static void* g_freed = (void*)-1;
-
-void __fastcall OnReadFinishedBase(CActiveFile* self) { g_baseCalled++; (void)self; }
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
+// Behaviour test for 0x007CBC20: the destructor of the base of std::list<pair<CIntelligentPointer<CThingObject>, bool> >
+// It links the row's own object. Expected from the code of Fable.exe: clear, then the header node is freed if there is one.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ")
+extern "C" void __fastcall Clear(void* list) { Say("clear", list); }
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAEXXZ=@Clear@4")
+static char g_freed[0x400];                                                                // a freed block as it was at that moment, at its place in the object
+extern "C" void __cdecl free(void* p) { if (!g_on) return; Say("free", p); memcpy(g_freed + ((char*)p - g_object), p, 0x10); memset(p, 0xDD, 0x10); }
+int main()
 {
-    if (!g_free_hook) return; g_freed = p; }
-
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
-
-int main() {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    int dummy = 7;
-    CActiveFile a; a.m_ptr = &dummy;
-    g_baseCalled = 0; g_freed = (void*)-1;
-    CActiveFile_OnReadFinished(&a);
-    bool ok = (g_baseCalled == 1) && (g_freed == &dummy);
-
-    CActiveFile b; b.m_ptr = 0;
-    g_baseCalled = 0; g_freed = (void*)-1;
-    CActiveFile_OnReadFinished(&b);
-    ok = ok && (g_baseCalled == 1) && (g_freed == (void*)-1);
-
-    if (ok) printf("007cbc20_TEST PASS\n");
-    else printf("FAIL base=%d\n", g_baseCalled);
-    return 0;
+    g_on = true;
+    At<void*>(g_object, 0) = g_object + 0x40; Function(g_object); EXPECT("clear@0 free@40 ");
+    At<void*>(g_object, 0) = 0; Function(g_object); EXPECT("clear@0 ");
+    g_on = false;
+    printf(g_fails ? "007cbc20_TEST FAIL\n" : "007cbc20_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

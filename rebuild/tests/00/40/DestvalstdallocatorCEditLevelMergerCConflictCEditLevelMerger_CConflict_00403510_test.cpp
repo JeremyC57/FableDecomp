@@ -1,59 +1,26 @@
-#include <cstdio>
-
-struct MemberA { char pad[4]; };
-struct MemberB { char pad[4]; };
-
-static int   g_seq   = 0;
-static void* g_ptr[8];
-static int   g_kind[8];   // 1 = dtorA, 2 = dtorB
-static int   g_n     = 0;
-
-extern "C" void __fastcall dtorA_0099b510(MemberA* p) { g_ptr[g_n] = p; g_kind[g_n] = 1; ++g_n; ++g_seq; }
-extern "C" void __fastcall dtorB(MemberB* p) { g_ptr[g_n] = p; g_kind[g_n] = 2; ++g_n; ++g_seq; }
-
-struct Host {
-    char     pad0[0x0c];
-    MemberA  m_0c;
-    char     pad1[0x2c - 0x10];
-    MemberB  m_2c;
-    MemberB  m_30;
-    char     pad2[0x94 - 0x34];
-    MemberA  m_94;
-    char     pad3[0xb8 - 0x98];
-    MemberA  m_b8;
-    MemberA  m_bc;
-};
-
-void __fastcall Dest_val(Host* self)
-{
-    dtorA_0099b510(&self->m_bc);
-    dtorA_0099b510(&self->m_b8);
-    dtorA_0099b510(&self->m_94);
-    dtorB(&self->m_30);
-    dtorB(&self->m_2c);
-    dtorA_0099b510(&self->m_0c);
-}
-
+// Behaviour test for 0x00403510: CSystemManagerInit::~CSystemManagerInit()
+// It links the row's own object. Expected from the code of Fable.exe: the members are destroyed last to first at +BC, +B8, +94, +30, +2C, +C; nothing else is written.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=??1CSystemManagerInit@@QAE@XZ")
+extern "C" void __fastcall DestroyWide(void* p) { Say("wide", p); }
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DestroyWide@4")
+extern "C" void __fastcall DestroyString(void* p) { Say("string", p); }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DestroyString@4")
 int main()
 {
-    unsigned char buf[0x100];
-    Host* self = reinterpret_cast<Host*>(buf);
-    unsigned char* base = buf;
-
-    Dest_val(self);
-
-    if (g_n != 6) { std::printf("FAIL n=%d\n", g_n); return 1; }
-
-    // Exact offsets, kinds, and order.
-    struct Exp { int off; int kind; } exp[6] = {
-        { 0xbc, 1 }, { 0xb8, 1 }, { 0x94, 1 },
-        { 0x30, 2 }, { 0x2c, 2 }, { 0x0c, 1 }
-    };
-    for (int i = 0; i < 6; ++i) {
-        if (g_ptr[i] != (void*)(base + exp[i].off)) { std::printf("FAIL ptr%d\n", i); return 2; }
-        if (g_kind[i] != exp[i].kind)               { std::printf("FAIL kind%d\n", i); return 3; }
-    }
-
-    std::printf("FABLETLC_DESTVAL_CCONFLICT_00403510 PASS\n");
-    return 0;
+    g_on = true;
+    memset(g_object, 0xAB, sizeof g_object); Function(g_object);
+    EXPECT("wide@bc wide@b8 wide@94 string@30 string@2c wide@c ");
+    for (int i = 0; i < (int)sizeof g_object; ++i) CHECK(g_object[i] == (char)0xAB);
+    g_on = false;
+    printf(g_fails ? "00403510_TEST FAIL\n" : "FABLETLC_DESTVAL_CCONFLICT_00403510 PASS\n");
+    return g_fails ? 1 : 0;
 }

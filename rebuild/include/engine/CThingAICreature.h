@@ -161,6 +161,10 @@ public:
     // Original FableWin02496dd0 and native006d4ebc: existing original flag.
     bool IsAllowedToFollowHero()const{return AllowedToFollowHero;}
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_INITCREATUREPOSITION
+    // Opt-in (row 0x006D5AC0): Ego_r.pdb / FableWin.pdb ?InitCreaturePosition@CThingAICreature@@QAEXXZ, out of line. Declaration only.
+    void InitCreaturePosition();                                         // 0x006D5AC0
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_SCRIPTPRIORITY
     // Nested opt-in (chunk 1010b, row 0x0089B5B0 StartScriptingEntity): Ego_r.pdb
     // ?GetCurrentStateGroupScriptPriority@CThingAICreature@@QBE?AW4EScriptAIPriority@@XZ, out of line in retail at 0x006D5AD0

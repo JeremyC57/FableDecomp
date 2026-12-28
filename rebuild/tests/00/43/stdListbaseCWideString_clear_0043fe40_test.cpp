@@ -1,63 +1,31 @@
-#include <cstdio>
-#include <stdlib.h>
-class CWideString {
-public:
-    void* PData;
-    ~CWideString();                                      // 0x0099B510
-};
-namespace std {
-struct _List_node_base {
-    _List_node_base* _M_next;                            // +0x00
-    _List_node_base* _M_prev;                            // +0x04
-};
-template <class T> struct _List_node : public _List_node_base {
-    T _M_data;                                           // +0x08
-};
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-template <class T> class _List_base {
-public:
-    _List_node<T>* _M_node;                              // sentinel
-    void clear()
-    {
-        _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
-        while (cur != _M_node) {
-            _List_node<T>* tmp = cur;
-            cur = (_List_node<T>*)cur->_M_next;
-            _Destroy(&tmp->_M_data);
-            free(tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
-    }
-};
-}
-template class std::_List_base<CWideString>;
-
-static int g_dtors;
-CWideString::~CWideString() { ++g_dtors; }
-#include <new>
-template <class T> static std::_List_node<T>* MakeList(std::_List_base<T>& l, int n)
+// Behaviour test for 0x0043FE40: std::list<CScreenMessage>, the clear of its base
+// It links the row's own object. Expected from the code of Fable.exe: each node loses its value and is freed, first to last; the header is linked to itself.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=?clear@?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXXZ")
+struct Node { Node* Next; Node* Previous; char Value[0x20]; }; static Node g_nodes[5]; static Node* g_list[2];
+static int Index(void* p) { return (int)((char*)p - (char*)g_nodes) / (int)sizeof(Node); }
+static void Note(const char* what, void* p) { char b[32]; sprintf(b, "%s%d", what, Index(p)); int o = (int)((char*)p - (char*)(g_nodes + Index(p))); if (o) sprintf(b + strlen(b), "+%x", o); strcat(g_log, b); strcat(g_log, " "); }
+static void Make(int count) { memset(g_nodes, 0xAB, sizeof g_nodes); for (int i = 0; i <= count; ++i) { g_nodes[i].Next = g_nodes + (i == count ? 0 : i + 1); g_nodes[i].Previous = g_nodes + (i ? i - 1 : count); } g_list[0] = g_nodes; g_list[1] = (Node*)0x5A5A5A5A; }
+extern "C" void __fastcall DestroyString(void* p) { Note("string", p); }
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DestroyString@4")
+extern "C" void __cdecl free(void* p) { if (!g_on) return; Note("free", p); memset(p, 0xDD, sizeof(Node)); }
+void __cdecl operator delete(void*) { CHECK(false); }
+int main()
 {
-    std::_List_node<T>* s = (std::_List_node<T>*)malloc(sizeof(std::_List_node<T>));
-    s->_M_next = s; s->_M_prev = s; l._M_node = s;
-    for (int i = 0; i < n; ++i) {
-        std::_List_node<T>* node = (std::_List_node<T>*)malloc(sizeof(std::_List_node<T>));
-        new (&node->_M_data) T;
-        node->_M_next = s; node->_M_prev = s->_M_prev; s->_M_prev->_M_next = node; s->_M_prev = node;
+    g_on = true;
+    for (int count = 0; count < 5; ++count) {
+        Make(count); Function(g_list); char want[256]; want[0] = 0; for (int i = 1; i <= count; ++i) sprintf(want + strlen(want), "string%d+8 free%d ", i, i); EXPECT(want);
+        CHECK(g_list[0] == g_nodes && g_nodes[0].Next == g_nodes && g_nodes[0].Previous == g_nodes && g_list[1] == (Node*)0x5A5A5A5A);
     }
-    return s;
+    g_on = false;
+    printf(g_fails ? "0043fe40_TEST FAIL\n" : "0043fe40_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
-template <class T> static bool Check(const char* tag)
-{
-    std::_List_base<T> l;
-    std::_List_node<T>* s = MakeList(l, 3);
-    g_dtors = 0; l.clear();
-    bool ok = g_dtors == 3 && l._M_node == s && s->_M_next == s && s->_M_prev == s;
-    MakeList(l, 0); free(s); s = l._M_node;
-    l.clear();
-    ok = ok && g_dtors == 3 && s->_M_next == s && s->_M_prev == s;
-    free(s);
-    std::printf(ok ? "%s_TEST PASS\n" : "FAIL\n", tag);
-    return ok;
-}
-int main() { Check<CWideString>("0043fe40"); return 0; }

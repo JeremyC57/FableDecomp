@@ -1,166 +1,43 @@
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __forceinline inline
-#define __declspec(x)
-#endif
-#define free test_free
-#define malloc test_malloc
-// Behaviour test for 009a7b70: the reconstructed source below (copied verbatim from src/) runs against stub callees.
-// CBankFileManager::~CBankFileManager() -- close every bank, then destroy the created-bank set, the base path, the bank alias map, the retail bank list and the bank map in reverse order, and the CBaseClass base
-// Leaf: ??1CBankFileManager
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A7B70, length 229 bytes. Called by the deleting destructor 0x009AC870 (slot 0
-// of CBankFileManager's vtable 0x0129B018) and 0x0122A6A5 (static teardown); the catalog label
-// "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated.
-// Callees: CBankFileManager::Close @ 0x009A7990 (landed), the tree erase helpers @ 0x009AA880 (CreatedRetailBanks),
-//          @ 0x009AA830 (BankAliasMap) and @ 0x009AA7C0 (Banks) (landed CRetailTree_erase* family), ~CWideString @ 0x0099B510,
-//          the RetailBanks list clear @ 0x009AAE50 (label "remove_if" propagated), free @ 0x00BFEA14 (x4),
-//          ~CBaseClass @ 0x0099A2E0 (tail jump).
-// Layout: Ego_r.pdb CBankFileManager with the retail containers (as the landed Close 0x009A7990): Banks +0x04 (12-byte map),
-// RetailBanks +0x10 (one-word list), UsingRetailBanks +0x14, BankAliasMap +0x18, BasePath +0x24, CreatedRetailBanks +0x28,
-// FileVersion +0x34.
-// Shape: the destructor body is Close(); every map destructor is inline (erase from the root when non-empty, reset the
-// header through the re-read header pointer, free it), the zero kept in ebx; the list destructor is its out-of-line clear
-// plus the inline header free.
-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
-
-class CBaseClass {
-public:
-    virtual void v00();
-    ~CBaseClass();                                          // 0x0099A2E0
-};
-
-class CWideString {
-public:
-    void* PStringData;
-    ~CWideString();                                         // 0x0099B510
-};
-
-struct CRetailTree_erase009aa7c0 {                          // map<CCharString, CBankFileManager::CBankInfo>
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    unsigned long _comp;
-    void Erase(node* root);                                 // 0x009AA7C0
-    ~CRetailTree_erase009aa7c0()
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-        if (head)
-            free(head);
-    }
-};
-struct CRetailTree_erase009aa830 {                          // map<CCharString, CCharString>
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    unsigned long _comp;
-    void Erase(node* root);                                 // 0x009AA830
-    ~CRetailTree_erase009aa830()
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-        if (head)
-            free(head);
-    }
-};
-struct CRetailTree_erase009aa880 {                          // set<CWideString>
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    unsigned long _comp;
-    void Erase(node* root);                                 // 0x009AA880
-    ~CRetailTree_erase009aa880()
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-        if (head)
-            free(head);
-    }
-};
-
-struct CRetailBankList {                                    // list<CCountedPointer<NBankFileManager::CRetailBank>> (one word)
-    void* m_pNode;
-    void clear_009aae50();                                  // 0x009AAE50
-    ~CRetailBankList()
-    {
-        clear_009aae50();
-        if (m_pNode)
-            free(m_pNode);
-    }
-};
-
-class CBankFileManager : public CBaseClass {                // vtable 0x0129B018
-public:
-    CRetailTree_erase009aa7c0 Banks;                        // +0x04
-    CRetailBankList           RetailBanks;                  // +0x10
-    bool                      UsingRetailBanks;             // +0x14
-    CRetailTree_erase009aa830 BankAliasMap;                 // +0x18
-    CWideString               BasePath;                     // +0x24
-    CRetailTree_erase009aa880 CreatedRetailBanks;           // +0x28
-    unsigned long             FileVersion;                  // +0x34
-    void Close();                                           // 0x009A7990
-    virtual ~CBankFileManager();
-};
-
-CBankFileManager::~CBankFileManager()
-{
-    Close();
-}
-
-// ---- stubs and driver ----
-static char g_log[1024];
-static char g_num[64];
-static void Log(const char* s) { std::strcat(g_log, s); std::strcat(g_log, ","); }
-static bool g_armed = false;
-static void* g_freed[32];
-static int g_nfreed = 0;
-extern "C" void test_free(void* p) { if (g_armed && g_nfreed < 32) g_freed[g_nfreed++] = p; }
-static bool Freed(void* p) { for (int i = 0; i < g_nfreed; ++i) if (g_freed[i] == p) return true; return false; }
-static long g_dummy[64];
-#define FAKE(i) ((void*)&g_dummy[i])
-void CBaseClass::v00() {}
-CBaseClass::~CBaseClass() { Log("BaseClass"); }
-CWideString::~CWideString() { Log("BasePath"); }
-void CRetailTree_erase009aa7c0::Erase(node*) { Log("EBanks"); }
-void CRetailTree_erase009aa830::Erase(node*) { Log("EAlias"); }
-void CRetailTree_erase009aa880::Erase(node*) { Log("ECreated"); }
-void CRetailBankList::clear_009aae50() { Log("RetailClear"); }
-void CBankFileManager::Close() { Log("Close"); }
+// Behaviour test for 0x009A7B70: CBankFileManager::~CBankFileManager()
+// It links the row's own object. Expected from the code of Fable.exe: Close; then CreatedRetailBanks (+28), BasePath (+24), BankAliasMap (+18), RetailBanks (+10, empty here) and Banks (+4) are destroyed, then the base class; each container frees its header.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=??1CBankFileManager@@UAE@XZ")
+extern "C" void __fastcall EraseCreated(void* tree, void*, void* root) { Say("created", tree); Say("root", root); }
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z=@EraseCreated@12")
+extern "C" void __fastcall EraseAlias(void* tree, void*, void* root) { Say("alias", tree); Say("root", root); }
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@2@@Z=@EraseAlias@12")
+extern "C" void __fastcall EraseBanks(void* tree, void*, void* root) { Say("banks", tree); Say("root", root); }
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@2@@Z=@EraseBanks@12")
+extern "C" void __fastcall DestroyWide(void* p) { Say("wide", p); }
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DestroyWide@4")
+extern "C" void __fastcall Close(void* p) { Say("close", p); }
+#pragma comment(linker, "/alternatename:?Close@CBankFileManager@@QAEXXZ=@Close@4")
+extern "C" void __fastcall DestroyBase(void* p) { Say("base", p); }
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@DestroyBase@4")
+static char g_freed[0x400];                                                                // a freed block as it was at that moment, at its place in the object
+extern "C" void __cdecl free(void* p) { if (!g_on) return; Say("free", p); memcpy(g_freed + ((char*)p - g_object), p, 0x10); memset(p, 0xDD, 0x10); }
+extern "C" void __cdecl Unused() { CHECK(false); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_GCBankFileManager@@UAEPAXI@Z=_Unused")
+void __cdecl operator delete(void*) { CHECK(false); }
 int main()
 {
-    static CRetailTree_erase009aa7c0::node h1;
-    static CRetailTree_erase009aa830::node h2;
-    static CRetailTree_erase009aa880::node h3;
-    static unsigned char buf[sizeof(CBankFileManager)];
-    CBankFileManager* m = (CBankFileManager*)buf;
-    m->Banks.head = &h1; m->Banks.size = 0;
-    m->BankAliasMap.head = &h2; m->BankAliasMap.size = 2;
-    m->CreatedRetailBanks.head = &h3; m->CreatedRetailBanks.size = 1;
-    m->RetailBanks.m_pNode = FAKE(5);
-    g_armed = true;
-    m->CBankFileManager::~CBankFileManager();
-    g_armed = false;
-    bool ok = std::strcmp(g_log, "Close,ECreated,BasePath,EAlias,RetailClear,BaseClass,") == 0 && g_nfreed == 4 &&
-              g_freed[0] == &h3 && g_freed[1] == &h2 && g_freed[2] == FAKE(5) && g_freed[3] == &h1 && h2.left == &h2 && h2.right == &h2;
-    if (!ok) { std::printf("009a7b70_TEST FAIL\n"); return 1; }
-    std::printf("009a7b70_TEST PASS\n");
-    return 0;
+    g_on = true;
+    static const int trees[] = { 0x28, 0x18, 4 };
+    for (int full = 0; full < 8; ++full) {
+        memset(g_object, 0, sizeof g_object); int i; for (i = 0; i < 3; ++i) { char* h = g_object + 0x100 + i * 0x40; At<void*>(g_object, trees[i]) = h; if ((full >> i) & 1) { At<long>(g_object, trees[i] + 4) = 5; At<void*>(h, 4) = g_object + 0x300 + i; } }
+        { char* h = g_object + 0x200; At<void*>(g_object, 0x10) = At<void*>(h, 0) = At<void*>(h, 4) = h; } Function(g_object); char want[512]; strcpy(want, "close@0 "); if (full & 1) strcat(want, "created@28 root@300 "); strcat(want, "free@100 wide@24 ");
+        if (full & 2) strcat(want, "alias@18 root@301 "); strcat(want, "free@140 free@200 "); if (full & 4) strcat(want, "banks@4 root@302 "); strcat(want, "free@180 base@0 "); EXPECT(want);
+        for (i = 0; i < 3; ++i) if ((full >> i) & 1) { char* h = g_object + 0x100 + i * 0x40; char* was = g_freed + 0x100 + i * 0x40; CHECK(!At<long>(g_object, trees[i] + 4) && !At<void*>(was, 4) && At<void*>(was, 8) == h && At<void*>(was, 0xC) == h); }
+    }
+    g_on = false;
+    printf(g_fails ? "009a7b70_TEST FAIL\n" : "009a7b70_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

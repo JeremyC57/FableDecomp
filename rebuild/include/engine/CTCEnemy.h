@@ -45,6 +45,10 @@ public:
     // (landed self row; EntityUnsetThingAsAllyOfThing 0x008A7EE0 binds it).
     void RemoveAllyThing(const CThing& thing);                                // 0x0076C850
 #endif
+#ifdef FABLE_RETAIL_CTCENEMY_REMOVEENEMYTHING
+    // Opt-in (row 0x0076CC00): Ego_r.pdb + FableWin.pdb ?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z. Declaration only.
+    void RemoveEnemyThing(const CThing* enemy);                               // 0x0076CC00
+#endif
 protected:
     virtual void OnSerialise(CPersistContext&,bool);
 private:

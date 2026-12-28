@@ -1,74 +1,29 @@
-#include <cstdio>
-
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_009aa880(unsigned int a);
-};
-
-static int   g_detach_called = 0;
-static unsigned int g_detach_arg = 0;
-
-void CTCCarryable::Detach_009aa880(unsigned int a) {
-    g_detach_called++;
-    g_detach_arg = a;
-}
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+// Behaviour test for 0x009AAD20: std::set<CWideString>, the clear of its tree
+// It links the row's own object. Expected from the code of Fable.exe: with nodes: they are erased from the root, the header is reset and the count is 0; without: nothing is written.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[512];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static char g_object[0x400]; static bool g_on;                                             // the C library frees memory of its own before and after the test
+static void Say(const char* what, void* p) { char b[32]; sprintf(b, "%s@%x ", what, (int)((char*)p - g_object)); strcat(g_log, b); }     // what happened, and the place in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=?clear@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAEXXZ")
+extern "C" void __fastcall EraseNodes(void* tree, void*, void* root) { Say("erase", tree); Say("root", root); }
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z=@EraseNodes@12")
+int main()
 {
-    if (self->ParentThing != 0) {
-        self->Detach_009aa880(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
+    g_on = true;
+    for (int count = 0; count < 3; ++count) {
+        memset(g_object, 0, sizeof g_object); char* header = g_object + 0x40; At<void*>(g_object, 0) = header; At<long>(g_object, 4) = count; At<long>(header, 0) = 0x77;
+        At<long>(header, 4) = 0x11; At<long>(header, 8) = 0x22; At<long>(header, 0xC) = 0x33; if (count) At<void*>(header, 4) = g_object + 0x80;
+        Function(g_object); EXPECT(count ? "erase@0 root@80 " : "");
+        CHECK(At<void*>(g_object, 0) == header && !At<long>(g_object, 4)); CHECK(!At<long>(header, 0) || At<long>(header, 0) == 0x77);
+        if (count) CHECK(!At<void*>(header, 4) && At<void*>(header, 8) == header && At<void*>(header, 0xC) == header);
+        else CHECK(At<long>(header, 4) == 0x11 && At<long>(header, 8) == 0x22 && At<long>(header, 0xC) == 0x33);
     }
-}
-
-int main() {
-    CTCCarryableNode node;
-    CTCCarryable o;
-
-    /* active path: m4 != 0 */
-    node.f0 = (void*)0xAAAA;
-    node.f4 = 77;
-    node.f8 = (void*)0xBBBB;
-    node.fc = (void*)0xCCCC;
-    o.m0 = &node;
-    o.ParentThing = 5;
-
-    CTCCarryable_OnKill(&o);
-
-    if (g_detach_called != 1) { std::printf("FAIL detach_called\n"); return 1; }
-    if (g_detach_arg != 77)   { std::printf("FAIL detach_arg\n"); return 1; }
-    if (node.f8 != (void*)&node) { std::printf("FAIL f8\n"); return 1; }
-    if (node.f4 != 0)            { std::printf("FAIL f4\n"); return 1; }
-    if (node.fc != (void*)&node) { std::printf("FAIL fc\n"); return 1; }
-    if (o.ParentThing != 0)              { std::printf("FAIL m4\n"); return 1; }
-
-    /* null path: m4 == 0 -> no-op */
-    g_detach_called = 0;
-    node.f4 = 123;
-    node.f8 = (void*)0x1;
-    node.fc = (void*)0x2;
-    o.m0 = &node;
-    o.ParentThing = 0;
-
-    CTCCarryable_OnKill(&o);
-
-    if (g_detach_called != 0)   { std::printf("FAIL null detach\n"); return 1; }
-    if (node.f4 != 123)         { std::printf("FAIL null f4\n"); return 1; }
-    if (node.f8 != (void*)0x1)  { std::printf("FAIL null f8\n"); return 1; }
-    if (node.fc != (void*)0x2)  { std::printf("FAIL null fc\n"); return 1; }
-    if (o.ParentThing != 0)              { std::printf("FAIL null m4\n"); return 1; }
-
-    std::printf("CTCCARRYABLE_ONKILL_009AAD20_TEST PASS\n");
-    return 0;
+    g_on = false;
+    printf(g_fails ? "009aad20_TEST FAIL\n" : "CTCCARRYABLE_ONKILL_009AAD20_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,3 @@
+# leaf ??1CSystemManagerInit@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CDisplayManagerInit@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	63	-	n	n	?DestroyInit@?A0xc9d2b89a@@YAXPAVCSystemManagerInit@@@Z

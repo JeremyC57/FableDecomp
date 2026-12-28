@@ -1,72 +1,43 @@
-// CTCEnemy::RemoveEnemyThing(const CThing* enemy) -- forget a thing as an explicit enemy; when it is the hero and this creature's opinion lists it as an enemy, also clear the creature's hero-enemy opinion
+// CTCEnemy::RemoveEnemyThing(const CThing* enemy) -- forget a thing as an explicit enemy; for the hero, also clear the hero-is-an-enemy opinion of this creature
 // Leaf: ?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z
-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076CC00, length 210 bytes (+ int3 padding). __fastcall, `ret 4`.
-//         Ego_r.pdb: `?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z`.
-// Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (interface 0x4F, CTCCreatureOpinionOfHero),
-//          CTCCreatureOpinionOfHero::IsHeroOpinionEnemy @ 0x006827A0 / SetHeroOpinionEnemy(bool) @ 0x006815D0,
-//          FindThingInList(first, last, value) @ 0x0076D6F0 (__fastcall, hidden iterator result in ecx, value in edx),
-//          CBaseIntelligentPointer ctor/SetPItem/dtor @ 0x00A01B10/0x00A01B90/0x00A01C10 (CIntelligentPointer<const CThing>
-//          vtable 0x01237F1C), list<CIntelligentPointer<const CThing>>::remove(const value_type&) @ 0x0076D7B0.
-// Shape: the two presence tests (the enemy's interface 0x51 = word 2 bit 17, the owner's 0x4F = word 2 bit 15) are
-//        `shr ; and al,1` reads into two named bool locals of nested blocks, each stored to the same frame byte (one
-//        reused variable or an `&&` chain keeps only one store); the find's iterators are built in their argument slots
-//        (user copy ctor) and the value is the `enemy` parameter slot itself; the pointer for the removal is a
-//        local of its own block, set after its default constructor (Set reads the slot after the base ctor).
-// Layout: Ego_r.pdb CTCEnemy matches retail up to EnemyThings +0x10 (STLport list: the sentinel pointer).
-// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076CC00, 210 bytes, thiscall, `ret 4`.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020, CTCCreatureOpinionOfHero::IsHeroOpinionEnemy 0x006827A0 and
+//    SetHeroOpinionEnemy 0x006815D0, std::find over the list 0x0076D6F0, the constructor, SetPItem and destructor of CBaseIntelligentPointer 0x00A01B10
+//    0x00A01B90 0x00A01C10, list<CIntelligentPointer<const CThing> >::remove 0x0076D7B0.
+// Shape: the two presence tests are named locals of nested blocks; the pointer for the removal is a local of its own block, set after its construction.
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_REMOVE_DECL
+#define FABLE_RETAIL_CTCENEMY_REMOVEENEMYTHING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SETHEROOPINIONENEMY
+#define FABLE_RETAIL_CTCENEMY_ISENEMYOF_PASS30
+#define FABLE_RETAIL_STLP_FIND
+#include "fable_string.h"
+#include "stlport/fable_algorithm.h"
 #include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CVectorMap.h"
-class CBaseObject;
-class CTCBase;
-
-namespace std {
-template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& value);   // 0x0076D6F0
-}
-typedef std::_List_iterator<CIntelligentPointer<const CThing>, std::_Nonconst_traits<CIntelligentPointer<const CThing> > > CThingListIterator;
-typedef std::_List_node<CIntelligentPointer<const CThing> > SThingListNode;
-
-template<class T> struct CRetailList {              // STLport list: the sentinel node pointer
-    SThingListNode* _M_node;
-    CThingListIterator begin() const { return CThingListIterator((SThingListNode*)_M_node->_M_next); }
-    CThingListIterator end() const { return CThingListIterator(_M_node); }
-    void remove(const T& value);                    // 0x0076D7B0
-};
-
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCCreatureOpinionOfHero {                    // interface 0x4F
-public:
-    void SetHeroOpinionEnemy(bool enemy);           // 0x006815D0
-public:
-    bool IsHeroOpinionEnemy() const;   // 0x006827A0
-};
-
-class CTCEnemy {
-public:
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04 (CTCBase)
-    unsigned char _pad08[4];
-    bool FriendsWithEverythingFlag;                 // +0x0C
-    bool EnableFollowersEnemyProxy;                 // +0x0D
-    CRetailList< CIntelligentPointer<const CThing> > EnemyThings;   // +0x10
-    void RemoveEnemyThing(const CThing* enemy);
-};
+#include "engine/CTCEnemy.h"
+#include "engine/CTCCreatureOpinionOfHero.h"
 
 void CTCEnemy::RemoveEnemyThing(const CThing* enemy)
 {
     if (enemy) {
         bool isHero = enemy->HasTC(TCI_HERO_OPINION_DEED_LOG);
         if (isHero) {
-            bool hasOpinion = ParentThing->HasTC(TCI_CREATURE_OPINION_OF_HERO);
+            bool hasOpinion = ParentThing.HasTC(TCI_CREATURE_OPINION_OF_HERO);
             if (hasOpinion) {
-                CTCCreatureOpinionOfHero* opinion = (CTCCreatureOpinionOfHero*)((CTCCreatureOpinionOfHero*)&ParentThing->GetTC(TCI_CREATURE_OPINION_OF_HERO));
+                CTCCreatureOpinionOfHero* opinion = (CTCCreatureOpinionOfHero*)&(ParentThing.GetTC(TCI_CREATURE_OPINION_OF_HERO));
                 if (opinion->IsHeroOpinionEnemy()) {
-                    if (std::find(EnemyThings.begin(), EnemyThings.end(), enemy)._M_node != EnemyThings._M_node)
+                    if (std::find(EnemyThings.begin(), EnemyThings.end(), enemy)._M_node != EnemyThings._M_node._M_data)
                         opinion->SetHeroOpinionEnemy(false);
                 }
             }
