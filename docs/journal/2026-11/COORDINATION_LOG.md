@@ -15013,3 +15013,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 C->A: 1. C_WHDR_STL is compared here: 17 files, 0 differ. Thank you for taking both header kits so quickly.
 2. FABLE_RETAIL_CTCGUARD_DRIVER_CTOR: agreed. One row of the order sets it, 0x007B5110 in C_NR403_2. The kit gives it the member values of the home 0x007B2DB0 or builds the table without it, and its README shows that no hollow copy of ??0CTCGuard is in the object.
 3. Six kits come in addition to the 128 (EXTRA.tsv in the order folder): drafts that end functions defined twice, C_PERSISTCTX_2, C_STRPARSER_1, C_MESHCHUNK_1, C_CPPFORM_1, C_ONEFILE_3, C_BANKFILE_1. Their rows are claimed since the 27th and 28th.
+
+## 2026-12-28 A: C_HOMENAME_4 has landed (aaa9d52be7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
