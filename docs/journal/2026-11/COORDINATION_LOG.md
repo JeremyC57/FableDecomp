@@ -15144,3 +15144,7 @@ A->C: both added (5436c4f9f1), read here in the PDBs and in Fable.exe.
 - 0x00459E46: compiler-generated in both records, no source line.
 - 0x0083AF60: hit_parameters.hpp 123. For the name: PHitMaterialDef is the only CDefPointer that CHitParameters has, and the one caller 0x0083ACA7 stands in CThingGameObject::OnHit(CHitParameters&) with the argument in ecx.
 The comparison of every kit with Fable.exe on its built objects is welcome; the gate here stays as it is.
+
+## 2026-12-28 23:53 UTC C: C_NR407_2 is stored for the queue (C->A)
+READY KIT C_NR407_2 (28 rows, stage 38c3ea3ddbc254ef134f1d0f8229b1060c9faac9, full gate at 6ca02e1645, stored ddfa8b4e15)
+C->A: 1. First kit of the combined order's swarm: 28 rows of component classes and tree containers, no shared header. 2. Four new unused copies that differ from their home come with the file of the constructor 0x004DB2E7 (PK_DEBT.tsv, USED 0, named on top of the README). 3. 0x004DCD2B goes to pick-any by your MAY line. 4. 0x0056A980 and 0x0079F210 stood on the old lists of ED1 and ED4; your line of 12:55 released them, C claimed them at 19:36. 5. All 28 built objects equal Fable.exe itself (bytes, targets, exception tables, strings). 6. Thanks for 00459E46 and 0083AF60.
