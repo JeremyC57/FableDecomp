@@ -1,0 +1,338 @@
+# C_SCRIPTEDTHING_1: every changed line against 0cfa73d47b: 3 source files, 449 lines. X is the class the row declares.
+# lines	files	pattern
+20	3	- (empty line)
+19	3	- };
+5	3	- }
+4	3	- #define FABLE_RETAIL_NSCRIPT
+3	3	+ #define FABLE_RETAIL_BASE_OBJECT
+3	3	+ #define FABLE_RETAIL_CCHARSTRING
+3	3	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+3	3	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+3	3	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
+3	3	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
+3	3	+ #define FABLE_RETAIL_NSCRIPT
+3	3	+ #define FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
+3	3	+ #define FABLE_RETAIL_SCOPED_MOVIE_PASS33
+3	3	+ #define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+3	3	+ #define FABLE_RETAIL_STLP_MAP
+3	3	+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+3	3	+ #include "engine/CEntityScriptBase.h"
+3	3	+ #include "engine/CGameScriptInterfaceBase.h"
+3	3	+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+3	3	+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+3	3	+ #include "engine/CScriptThing.h"
+3	3	+ #include "engine/CWideScreenMagicPauseEntities.h"
+3	3	+ #include "engine/EScriptAIPriority.h"
+3	3	+ #include "engine/fable_script_cutscene.h"
+3	3	+ #include "fable_string.h"
+3	3	+ (empty line)
+3	3	- #define FABLE_RETAIL_BASE_OBJECT
+3	3	- #define FABLE_RETAIL_STLP_MAP
+3	3	- #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY // ...
+3	3	- #include "engine/CBaseObject.h" // ...
+3	3	- #include "engine/CGameScriptInterface.h"
+3	3	- #include "stlport/fable_map.h"
+3	3	- namespace NScript {
+3	3	- struct CScriptThingImp;
+3	2	- {
+2	2	+ #define FABLE_RETAIL_PRISON_EVENT_PASS33
+2	2	+ #define FABLE_RETAIL_STLP_MAP_CLEAR_DECL_ONLY
+2	2	+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+2	2	- #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY // ...
+2	2	- #include "engine/CScriptBase.h"
+2	2	- class CScriptThing;
+2	2	- public:
+2	2	- virtual ~X() {}
+2	2	- } // ...
+1	1	+ #define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_THUNDER
+1	1	+ #define FABLE_RETAIL_SCYTHE_INFO_CUTSCENE_MEMBER_PASS32
+1	1	+ #define FABLE_RETAIL_SCYTHE_INFO_PASS30
+1	1	+ #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ #include "engine/CQS_ScytheInfoScript.h"
+1	1	+ #include "engine/CQ_HeroSoulsBriarScript.h"
+1	1	+ #include "engine/CV_TravellingHeroesScript.h"
+1	1	+ #include "fable_compiler.h"
+1	1	- #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE // ...
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- #include "engine/CScriptThing.h"
+1	1	- { // ...
+
+# lines that fit no pattern, in full: 276
+00d823a0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00D823A0, 667 bytes (`ret 4`; the by-value name is destroyed by the callee).
+00d823a0	- //   Catalog label CWomanToAttract::DoLeavingCutscene is propagated and wrong: the callers are CQ_HeroSoulsBriarScript::Main
+00d823a0	- //   0x00D80E40 and CBriarRose::Main 0x00D82640, `this` holds the CGameScriptInterface at +0x40 (a quest script, not an
+00d823a0	- //   entity script), and FableWin.pdb names ?PlayCutscene@CQ_HeroSoulsBriarScript@NScript@@QAEXVCCharString@@@Z.
+00d823a0	- // Callees: CBaseObject ctor/dtor/operator= 0x0099A380 / 0x0099A430 / 0x0099A3B0, CCharString 0x0099EBF0 / 0x0099EAE0, CRT
+00d823a0	- //   malloc 0x00BFEA0E / free 0x00BFEA14 (cast-map header), operator delete 0x00BFE9BC, cast map operator[] 0x00CD3D2E and
+00d823a0	- //   _M_erase 0x00CD344A, argument map clear 0x009AACE0, movie PImp dtor 0x006E7AB0, cut-scene runner 0x00CBFB7D (__fastcall);
+00d823a0	- //   CGameScriptInterface slots 8 StartScriptingEntity, 70 GetHero, 370 StartMovieSequence, 371 FixMovieSequenceCamera,
+00d823a0	- //   379 PauseAllNonScriptedEntities. Literals "HERO" 0x01255174, "ROSE" 0x012CC604, "" 0x0122D70E.
+00d823a0	- // Layout (retail = Ego_r.pdb - 0x14, 12-byte STLport maps): Game +0x40, PlayedBriarCS +0x48, seh_BriarRose +0x4c (PDB +0x60),
+00d823a0	- //   csargs +0x5c (PDB +0x70).
+00d823a0	- // Shape: the landed CQ_WaspBossScript::WaspIntro 0x00E12F20 model (local cast map with malloc'd header, implicit-literal
+00d823a0	- //   movie name, one named copy of Game for the pause pair); here the cast map's destructor is inline (free of the header).
+00d823a0	- // Pick-any: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ (the cast map's tree clear() (home 0x00CD3699, a size copy)) is emitted here but not referenced; the copy is the one the landed 0x00D32630 emits (PK_DEBT).
+00d823a0	+ // Flags: /O2 /Oy /W3 /Og- /d2vol9
+00d823a0	+ // Inline-budget: `/Og-` with `#pragma optimize("g", on)` and `/d2vol9`, as in 0x00D0FE80. Measured 5 to 14: only 9 gives the function (8: 619 bytes, 10: 655); plain /O2 /Oy gives 705.
+00d823a0	+ //   The marks behind PRISON_EVENT, ORCHARD_FARMER and FORCEINLINE_ASSIGN are needed, each measured with plain inline or without its switch; SCOPED_MOVIE is there for its body, its
+00d823a0	+ //   mark is not needed. With them ~CCountedPointer<Movie> 0x006E7AB0 is a call here and expanded in the movie's deleting destructor 0x006E7BD0, as in Fable.exe.
+00d823a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00D823A0, 669 bytes (`ret 4`; the callee destroys the by-value name).
+00d823a0	+ // Identity: FableWin.pdb has this name; the callers are CQ_HeroSoulsBriarScript::Main 0x00D80E40 and CBriarRose::Main 0x00D82640.
+00d823a0	+ // Callees: CBaseObject ctor / dtor / operator= 0x0099A380 / 0x0099A430 / 0x0099A3B0, CCharString 0x0099EBF0 / 0x0099EAE0, malloc 0x00BFEA0E and free 0x00BFEA14 (header of the cast
+00d823a0	+ //   map), operator delete 0x00BFE9BC, the cast map's operator[] 0x00CD3D2E and _M_erase 0x00CD344A, the argument map's clear 0x009AACE0, ~CCountedPointer<Movie> 0x006E7AB0,
+00d823a0	+ //   RunCutsceneMacro 0x00CBFB7D; CGameScriptInterface slots 8, 70, 370, 371, 379. Texts "HERO" 0x01255174, "ROSE" 0x012CC604, "" 0x0122D70E.
+00d823a0	+ // Layout: Game +0x40, seh_BriarRose +0x4C, csargs +0x5C (engine/CQ_HeroSoulsBriarScript.h).
+00d823a0	+ // Shape: the movie handle stands in a scope of its own (SpeechMovie, inferred from the cleanup, as in 0x00D0FE80): its destructor is expanded, the release of its pointer is called.
+00d823a0	+ #ifdef _MSC_VER
+00d823a0	+ #pragma optimize("g", on)
+00d823a0	+ #endif
+00d823a0	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+00d823a0	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+00d823a0	- class CCharString { public:
+00d823a0	-     void* PStringData;
+00d823a0	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00d823a0	-     ~CCharString();                                     // 0x0099EAE0
+00d823a0	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00d823a0	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+00d823a0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00d823a0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00d823a0	- inline CScriptThing::~CScriptThing() {}
+00d823a0	- class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
+00d823a0	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
+00d823a0	-     CCountedPointer<CScriptThingImp> PImp;
+00d823a0	-     // implicit destructor; out of line: 0x007E74D0
+00d823a0	-     FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+00d823a0	-         CBaseObject::operator=(other);
+00d823a0	-         PImp = other.PImp;
+00d823a0	-         return *this;
+00d823a0	- struct CMovieImpPointer {
+00d823a0	-     void* Data;
+00d823a0	-     void* Info;
+00d823a0	-     CMovieImpPointer() : Data(0), Info(0) {}
+00d823a0	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00d823a0	- class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4
+00d823a0	-     CMovieImpPointer PImp;
+00d823a0	- extern template void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
+00d823a0	- typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+00d823a0	- typedef std::map<CCharString, bool> CCutsceneFlagMap;
+00d823a0	- typedef std::map<CCharString, CCharString> CCutsceneArgMap;
+00d823a0	- void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneCastMap& cast, CCutsceneFlagMap* flags, CCutsceneArgMap* args, bool a5, bool a6);   // 0x00CBFB7D
+00d823a0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00d823a0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00d823a0	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00d823a0	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00d823a0	- class CQ_HeroSoulsBriarScript : public CScriptBase { public:
+00d823a0	-     CGameScriptInterface* Game;                         // +0x40
+00d823a0	-     void*                 PMasterData;                  // +0x44
+00d823a0	-     bool                  PlayedBriarCS;                // +0x48
+00d823a0	-     CScriptGameResourceObjectScriptedThingBase seh_BriarRose;   // +0x4c
+00d823a0	-     CCutsceneArgMap       csargs;                       // +0x5c
+00d823a0	-     void PlayCutscene(CCharString name);
+00d823a0	- void CQ_HeroSoulsBriarScript::PlayCutscene(CCharString name)
+00d823a0	+ void NScript::CQ_HeroSoulsBriarScript::PlayCutscene(CCharString name)
+00d823a0	-     Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+00d823a0	-     CCutsceneCastMap cast;
+00d823a0	+     Game.StartScriptingEntity(Game.GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST);
+00d823a0	+     std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
+00d823a0	-     CScriptGameResourceObjectMovieBase movie;
+00d823a0	-     Game->StartMovieSequence("", movie);
+00d823a0	-     CGameScriptInterface* game = Game;
+00d823a0	-     game->PauseAllNonScriptedEntities(true);
+00d823a0	-     Game->FixMovieSequenceCamera(true);
+00d823a0	+     SpeechMovie speech;
+00d823a0	+     Game.StartMovieSequence("", speech.movie);
+00d823a0	+     CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+00d823a0	+     Game.FixMovieSequenceCamera(true);
+00d823a0	-     Game->FixMovieSequenceCamera(false);
+00d823a0	+     Game.FixMovieSequenceCamera(false);
+00d823a0	-     game->PauseAllNonScriptedEntities(false);
+00e2a900	- // CQS_ScytheInfoScript::PlayCutscene(CCharString name, bool inMovieSequence) -- play a scripted cut-scene: take the hero under scripted control and enter him in the cut-scene cast as the hero, fix the movie camera, run the cut-scene (inside a paused movie sequence when inMovieSequence), then release the camera and clear the argument and cast maps
+00e2a900	+ // NScript::CQS_ScytheInfoScript::PlayCutscene(CCharString name, bool inMovieSequence) -- play a scripted cut-scene: take the hero under scripted control and enter him in the cast, fix the movie camera, run the cut-scene (inside a paused movie sequence when inMovieSequence), then release the camera and clear the argument and cast maps
+00e2a900	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00E2A900, 499 bytes (`ret 8`; the by-value name is destroyed by the callee). Callees: CBaseObject
+00e2a900	- // ctor/dtor/operator= 0x0099A380 / 0x0099A430 / 0x0099A3B0, CCharString(const char*, long) 0x0099EBF0 / dtor 0x0099EAE0, operator delete
+00e2a900	- // 0x00BFE9BC, the cast map's operator[] 0x00CD3D2E and clear 0x00CD3699, the argument map's clear 0x009AACE0, the movie PImp dtor
+00e2a900	- // 0x006E7AB0, the __fastcall cut-scene runner 0x00CBFB7D (descriptive name; ecx = name, edx = the cast map, then 0, &cs_args, 0, true);
+00e2a900	- // CGameScriptInterface (+0x40) slots 8 StartScriptingEntity, 70 GetHero, 370 StartMovieSequence, 371 FixMovieSequenceCamera, 379
+00e2a900	- // PauseAllNonScriptedEntities (ghidra_out/cgsi_slots_aligned.tsv). Vtables: ScriptedThingBase 0x0127094C, MovieBase 0x01260EF4,
+00e2a900	- // ScriptGameResourceObjectBase 0x0126008C. Literals: the cast key @ 0x01255174 (text not recovered; "HERO" is a placeholder,
+00e2a900	- // relocation-masked), "" 0x0122D70E.
+00e2a900	- // Layout (retail = Ego_r.pdb - 0x14, 12-byte STLport maps): Game +0x40, MissionSucceeded +0x48, cs_args +0x4c, cs_chars +0x58.
+00e2a900	- // Shape: the cast-map key converts IMPLICITLY (the temporary's address is re-taken for the push); CCountedPointer::operator= copies
+00e2a900	- // the source's Data/Info into locals before releasing (two frame words); the scripted-thing handle's destructor is inline (PImp
+00e2a900	- // release + base vptr store) while the movie handle's PImp dtor is out of line (as the landed CFireHeartHolder::Main 0x00DF2D30); the
+00e2a900	- // movie-sequence name is a block-local named string; Pause/unpause go through one named copy of Game.
+00e2a900	- // Pick-any: ?clear@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEXXZ (the cast map's clear() (home 0x00CD3699; here the jump to it)) is emitted here but not referenced; the copy is the one the landed 0x00CBFB7D emits (PK_DEBT).
+00e2a900	- class CCharString { public:
+00e2a900	-     void* PStringData;
+00e2a900	-     CCharString(const char* text, long length = -1);        // 0x0099EBF0
+00e2a900	-     ~CCharString();                                         // 0x0099EAE0
+00e2a900	- void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
+00e2a900	+ // Flags: /O2 /Oy /W3 /Og- /d2vol9
+00e2a900	+ // Inline-budget: `/Og-` with `#pragma optimize("g", on)` and `/d2vol9`, as in 0x00D0FE80. Measured 3 to 14: only 9 gives the function (8: 445 bytes, 10: 482); plain /O2 /Oy gives 537.
+00e2a900	+ //   The marks behind ORCHARD_FARMER and FORCEINLINE_ASSIGN are needed, each measured with plain inline or without its switch; SCOPED_MOVIE is there for its body, its
+00e2a900	+ //   mark is not needed. With them ~CCountedPointer<Movie> 0x006E7AB0 is a call here and expanded in the movie's deleting destructor 0x006E7BD0, as in Fable.exe.
+00e2a900	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E2A900, 499 bytes (`ret 8`; the callee destroys the by-value name).
+00e2a900	+ // Callees: CBaseObject ctor / dtor / operator= 0x0099A380 / 0x0099A430 / 0x0099A3B0, CCharString 0x0099EBF0 / 0x0099EAE0, operator delete 0x00BFE9BC, the cast map's operator[]
+00e2a900	+ //   0x00CD3D2E and clear 0x00CD3699, the argument map's clear 0x009AACE0, ~CCountedPointer<Movie> 0x006E7AB0, RunCutsceneMacro 0x00CBFB7D; CGameScriptInterface slots 8, 70, 370,
+00e2a900	+ //   371, 379. Texts "HERO" 0x01255174, "" 0x0122D70E.
+00e2a900	+ // Layout: Game +0x40, cs_args +0x4C, cs_chars +0x58 (engine/CQS_ScytheInfoScript.h).
+00e2a900	+ // Shape: the movie handle stands in a scope of its own (SpeechMovie, inferred from the cleanup, as in 0x00D0FE80): its destructor is expanded, the release of its pointer is called.
+00e2a900	+ #ifdef _MSC_VER
+00e2a900	+ #pragma optimize("g", on)
+00e2a900	+ #endif
+00e2a900	- class CScriptGameResourceObjectBase : public CBaseObject { public:        // vtable 0x0126008C
+00e2a900	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+00e2a900	-     CCountedPointer<CScriptThingImp> PImp;                  // +0x08
+00e2a900	- struct CMovieImpPointer {
+00e2a900	-     void* Data;
+00e2a900	-     void* Info;
+00e2a900	-     CMovieImpPointer() : Data(0), Info(0) {}
+00e2a900	-     ~CMovieImpPointer();                                    // 0x006E7AB0
+00e2a900	- class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4
+00e2a900	-     CMovieImpPointer PImp;                                  // +0x08
+00e2a900	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+00e2a900	- #define VPAD1(a) virtual void a() const;
+00e2a900	- #define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
+00e2a900	- #define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
+00e2a900	- #define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
+00e2a900	- #define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
+00e2a900	- #define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
+00e2a900	- #define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
+00e2a900	- #define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
+00e2a900	- #define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
+00e2a900	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e2a900	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e2a900	- typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+00e2a900	- typedef std::map<CCharString, bool> CCutsceneFlagMap;
+00e2a900	- typedef std::map<CCharString, CCharString> CCutsceneArgMap;
+00e2a900	- void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneCastMap& cast, CCutsceneFlagMap* flags, CCutsceneArgMap* args, bool a5, bool a6);   // 0x00CBFB7D
+00e2a900	- class CQS_ScytheInfoScript {
+00e2a900	-     unsigned char         _pad00[0x40];
+00e2a900	-     CGameScriptInterface* Game;                             // +0x40
+00e2a900	-     unsigned char         _pad44[0x48 - 0x44];
+00e2a900	-     bool                  MissionSucceeded;                 // +0x48 (PDB +0x5c)
+00e2a900	-     CCutsceneArgMap       cs_args;                          // +0x4c (PDB +0x60)
+00e2a900	-     CCutsceneCastMap      cs_chars;                         // +0x58 (PDB +0x70)
+00e2a900	-     void PlayCutscene(CCharString name, bool inMovieSequence);
+00e2a900	- void CQS_ScytheInfoScript::PlayCutscene(CCharString name, bool inMovieSequence)
+00e2a900	+ void NScript::CQS_ScytheInfoScript::PlayCutscene(CCharString name, bool inMovieSequence)
+00e2a900	-     Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+00e2a900	+     Game.StartScriptingEntity(Game.GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST);
+00e2a900	-     Game->FixMovieSequenceCamera(true);
+00e2a900	+     Game.FixMovieSequenceCamera(true);
+00e2a900	-         CScriptGameResourceObjectMovieBase movie;
+00e2a900	-             CCharString sequence("");
+00e2a900	-             Game->StartMovieSequence(sequence, movie);
+00e2a900	-         CGameScriptInterface* game = Game;
+00e2a900	-         game->PauseAllNonScriptedEntities(true);
+00e2a900	+         SpeechMovie speech;
+00e2a900	+         Game.StartMovieSequence("", speech.movie);
+00e2a900	+         CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+00e2a900	-         game->PauseAllNonScriptedEntities(false);
+00e2a900	-     Game->FixMovieSequenceCamera(false);
+00e2a900	+     Game.FixMovieSequenceCamera(false);
+00ee2db0	- // CV_TravellingHeroesScript::PlayCutscene(CCharString name) -- take the hero under scripted control, cast him with the rival, girl and boy handles, run the named cut-scene inside a paused movie sequence with the fixed camera, then clear the cut-scene arguments
+00ee2db0	+ // NScript::CV_TravellingHeroesScript::PlayCutscene(CCharString name) -- take the hero under scripted control, cast him with the rival, girl and boy handles, run the named cut-scene inside a paused movie sequence with the fixed camera, then clear the cut-scene arguments
+00ee2db0	- // Label: (catalog says CV_ExposeMayorScript, propagated:
+00ee2db0	- //   ExposeMayor's PlayCutscene takes (CCharString, bool, bool); this one is `ret 4`, its cast keys are HERO/RIVAL/GIRL/BOY and
+00ee2db0	- //   it reads handles +0x48/+0x58/+0x68 and the argument map +0x80 = Ego_r CV_TravellingHeroesScript seh_Rival / seh_Girl /
+00ee2db0	- //   seh_Boy / csargs at PDB 92/108/124/148.)
+00ee2db0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00EE2DB0, 0x384 bytes, `ret 4` (the by-value name is destroyed here).
+00ee2db0	- // Callees: CBaseObject ctor / operator= / dtor 0x0099A380 / 0x0099A3B0 / 0x0099A430, CCharString 0x0099EBF0 / ~ 0x0099EAE0,
+00ee2db0	- //   malloc 0x00BFEA0E / free 0x00BFEA14, operator delete 0x00BFE9BC, the cast map's operator[] 0x00CD3D2E / _M_erase 0x00CD344A,
+00ee2db0	- //   the argument map's clear 0x009AACE0, the movie PImp dtor 0x006E7AB0, the __fastcall cut-scene runner 0x00CBFB7D; Game
+00ee2db0	- //   slots 8 StartScriptingEntity, 70 GetHero, 370 StartMovieSequence, 371 FixMovieSequenceCamera, 379 PauseAllNonScriptedEntities.
+00ee2db0	- // Shape: the landed CQ_WizardBattleScript::CutsceneScreamers 0x00E1CD40 with a __forceinline handle operator= (the implicit one
+00ee2db0	- //   is emitted out of line once four assignments share the function).
+00ee2db0	- // Layout (retail = Ego_r.pdb - 0x14): Game +0x40, seh_Rival +0x48, seh_Girl +0x58, seh_Boy +0x68, csargs +0x80.
+00ee2db0	- // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+00ee2db0	- //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+00ee2db0	- //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+00ee2db0	- // Pick-any: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ (the cast map's tree clear() (home 0x00CD3699, a size copy)) is emitted here but not referenced; the copy is the one the landed 0x00D32630 emits (PK_DEBT).
+00ee2db0	+ // Flags: /O2 /Oy /W3 /Og- /d2vol9
+00ee2db0	+ // Inline-budget: `/Og-` with `#pragma optimize("g", on)` and `/d2vol9`, as in 0x00D0FE80. Measured 6 to 14: only 9 gives the function (8: 852 bytes, 10: 888); plain /O2 /Oy gives 938.
+00ee2db0	+ //   The marks behind PRISON_EVENT, ORCHARD_FARMER and FORCEINLINE_ASSIGN are needed, each measured with plain inline or without its switch; SCOPED_MOVIE is there for its body, its
+00ee2db0	+ //   mark is not needed. With them ~CCountedPointer<Movie> 0x006E7AB0 is a call here and expanded in the movie's deleting destructor 0x006E7BD0, as in Fable.exe.
+00ee2db0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00EE2DB0, 902 bytes (`ret 4`; the callee destroys the by-value name).
+00ee2db0	+ // Identity: the cast keys HERO, RIVAL, GIRL and BOY and the handles at +0x48, +0x58 and +0x68 are the members seh_Rival, seh_Girl and seh_Boy of this class.
+00ee2db0	+ // Callees: CBaseObject ctor / dtor / operator= 0x0099A380 / 0x0099A430 / 0x0099A3B0, CCharString 0x0099EBF0 / 0x0099EAE0, malloc 0x00BFEA0E and free 0x00BFEA14 (header of the cast
+00ee2db0	+ //   map), operator delete 0x00BFE9BC, the cast map's operator[] 0x00CD3D2E and _M_erase 0x00CD344A, the argument map's clear 0x009AACE0, ~CCountedPointer<Movie> 0x006E7AB0,
+00ee2db0	+ //   RunCutsceneMacro 0x00CBFB7D; CGameScriptInterface slots 8, 70, 370, 371, 379.
+00ee2db0	+ // Layout: Game +0x40, seh_Rival +0x48, seh_Girl +0x58, seh_Boy +0x68, csargs +0x80 (engine/CV_TravellingHeroesScript.h).
+00ee2db0	+ // Shape: the movie handle stands in a scope of its own (SpeechMovie, inferred from the cleanup, as in 0x00D0FE80): its destructor is expanded, the release of its pointer is called.
+00ee2db0	+ #ifdef _MSC_VER
+00ee2db0	+ #pragma optimize("g", on)
+00ee2db0	+ #endif
+00ee2db0	- class CCharString { public:
+00ee2db0	-     void* PStringData;
+00ee2db0	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00ee2db0	-     ~CCharString();                                     // 0x0099EAE0
+00ee2db0	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00ee2db0	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+00ee2db0	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+00ee2db0	- class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
+00ee2db0	-     virtual FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() {}
+00ee2db0	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
+00ee2db0	-     CCountedPointer<CScriptThingImp> PImp;              // +0x08
+00ee2db0	-     CScriptGameResourceObjectScriptedThingBase() {}
+00ee2db0	-     FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+00ee2db0	-         CBaseObject::operator=(other);
+00ee2db0	-         PImp = other.PImp;
+00ee2db0	-         return *this;
+00ee2db0	-     // implicit destructor (no vptr store of its own); out of line 0x007E74D0
+00ee2db0	- struct CMovieImpPointer {
+00ee2db0	-     void* Data;
+00ee2db0	-     void* Info;
+00ee2db0	-     CMovieImpPointer() : Data(0), Info(0) {}
+00ee2db0	-     ~CMovieImpPointer();                                // 0x006E7AB0
+00ee2db0	- class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x01260EF4
+00ee2db0	-     CMovieImpPointer PImp;                              // +0x08
+00ee2db0	-     CScriptGameResourceObjectMovieBase() {}
+00ee2db0	-     // implicit destructor
+00ee2db0	- struct CHeldMovie {                                     // holder: its forceinline dtor expands the movie's implicit dtor at every exit
+00ee2db0	-     CScriptGameResourceObjectMovieBase Obj;
+00ee2db0	-     FABLE_FORCEINLINE CHeldMovie() {}
+00ee2db0	-     FABLE_FORCEINLINE ~CHeldMovie() {}
+00ee2db0	- extern template void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
+00ee2db0	- typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+00ee2db0	- typedef std::map<CCharString, bool> CCutsceneFlagMap;
+00ee2db0	- typedef std::map<CCharString, CCharString> CCutsceneArgMap;
+00ee2db0	- void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneCastMap& cast, CCutsceneFlagMap* flags, CCutsceneArgMap* args, bool a5, bool a6);   // 0x00CBFB7D
+00ee2db0	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00ee2db0	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00ee2db0	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00ee2db0	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00ee2db0	- class CV_TravellingHeroesScript : public CScriptBase {
+00ee2db0	-     CGameScriptInterface* Game;                         // +0x40
+00ee2db0	-     void*                 PMasterData;                  // +0x44
+00ee2db0	-     CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48 (PDB 92)
+00ee2db0	-     CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58 (PDB 108)
+00ee2db0	-     CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68 (PDB 124)
+00ee2db0	-     bool ThunderKidsTalking;                            // +0x78
+00ee2db0	-     bool ThunderSceneStarted;                           // +0x79
+00ee2db0	-     bool ThunderSceneDone;                              // +0x7a
+00ee2db0	-     bool MazeCutsceneDone;                              // +0x7b
+00ee2db0	-     bool WhisperCutscenePlayed;                         // +0x7c
+00ee2db0	-     bool SnowTrollSceneDone;                            // +0x7d
+00ee2db0	-     CCutsceneArgMap csargs;                             // +0x80 (PDB 148)
+00ee2db0	-     void PlayCutscene(CCharString name);
+00ee2db0	- using NScript::CV_TravellingHeroesScript;
+00ee2db0	-     Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+00ee2db0	-     CCutsceneCastMap cast;
+00ee2db0	+     Game.StartScriptingEntity(Game.GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST);
+00ee2db0	+     std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cast;
+00ee2db0	-     CHeldMovie movie;
+00ee2db0	-         CCharString sequence("");
+00ee2db0	-         Game->StartMovieSequence(sequence, movie.Obj);
+00ee2db0	-     CGameScriptInterface* game = Game;
+00ee2db0	-     game->PauseAllNonScriptedEntities(true);
+00ee2db0	-     Game->FixMovieSequenceCamera(true);
+00ee2db0	+     SpeechMovie speech;
+00ee2db0	+     Game.StartMovieSequence("", speech.movie);
+00ee2db0	+     CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+00ee2db0	+     Game.FixMovieSequenceCamera(true);
+00ee2db0	-     Game->FixMovieSequenceCamera(false);
+00ee2db0	+     Game.FixMovieSequenceCamera(false);
+00ee2db0	-     game->PauseAllNonScriptedEntities(false);
