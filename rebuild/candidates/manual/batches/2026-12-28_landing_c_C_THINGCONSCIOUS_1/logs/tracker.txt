@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0099a430	split_fixable	->	agree_pdb	1	??1CBaseObject@@MAE@XZ
+MOVE	00ef3f00	agree_unverified	->	agree_pdb	1	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+MOVE	0126008c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

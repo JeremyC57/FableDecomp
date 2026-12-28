@@ -1,0 +1,9 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13655 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 44 landed candidate objects
+orphan check: 20 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 26 hits, 18 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27 hits (0 of them thin rows read from their unit), 17 compiled ($S/orphan_cache)
+  ??1CBaseObjectDtor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CScriptGameResourceObjectBaseDtor@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CLeader@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

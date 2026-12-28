@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00ef3f00	?Main@CLeader@@QAEXXZ	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00ef3f00	?Main@CLeader@@QAEXXZ	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
+00ef3f00	?Main@CLeader@@QAEXXZ	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00ef3f00	?Main@CLeader@@QAEXXZ	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@

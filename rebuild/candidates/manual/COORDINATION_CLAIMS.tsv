@@ -6370,3 +6370,10 @@ date	account	item	kind	status	note
 2026-12-28	C	00d29db0,00d2a180,00d823a0,00e2a900,00ee2db0	naming	done	C_MOVIE_2 and C_SCRIPTEDTHING_1 (362360f1ab) landed; checked after the landing: 20 used copies equal, 0 differ
 2026-12-28	C	00d22880,00e96660,00df80b0,engine/CQ_TraderConflictEvilScript.h	naming	done	C_MOVIE_6 (01d494980a) and C_SCRIPTEDTHING_2 (76b3545429) landed; checked after the landing
 2026-12-28	C	007fc730,007fc800,007fc6f0,007fc710,007fc7a0,007fc7d0,007fc820	naming	claimed	C_KRAKENBEAM_1: EndAttackBeam joins the file of SetMode
+2026-12-28	C	00605570,005ff190,0041d8e7,005c770c,005ee3b3,005fb630	naming	claimed	C_GETDEFUI_1: the copies of GetDef<CUIMiscThingsDef> (home 0x0042B312), taken out of C_GETSUBDEF_3
+2026-12-28	C	00ef87d0	naming	done	C_UNDEADFELLOW_1 landed 3029e070f3; copies 0x00CDF160 and 0x00EF5B80 in it stay open work, as before
+2026-12-28	C	00ef5ff0,00ef5840,rebuild/include/engine/CPersonalScript_EmptyScript.h	naming	claimed	C_PREDICATE_1: CCinemaMan::Main as the unit file of the predicate rows, CBanditWalker::Main as thin row; order of the two classes in the header as in the PDB
+2026-12-28	C	rebuild/include/engine/CTCInventoryMap.h	naming	claimed	C_GETDEFUI_1: one opt-in declaration, GetRelativePosOnMap (0x005FB630)
+2026-12-28	C	00658fa2,00783380,004085f0,00408820,00417a58,00b26360,0051fd80,0064bfba,00859ef0,00cbfb7d	naming	claimed	C_GETSUBDEF_2 (second machine): GetSubDef and GetDef defined a second time in the row; 00783380 taken from ED1, ED4, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00ef0090,00ef1b70,00ef1f90,00ef4320,00ef4b40,00ef5cb0,00ef87d0	naming	claimed	C_PREDICATE_1: come along without any edit, because the order of two classes in engine/CPersonalScript_EmptyScript.h changes their preprocessed text
+2026-12-28	C	00ef3f00	naming	done	C_THINGCONSCIOUS_1 landed d32eec5c2b

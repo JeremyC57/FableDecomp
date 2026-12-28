@@ -1,0 +1,6 @@
+owner	old	new	target
+00ef3f00	?Main@CLeader@@QAEXXZ	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef3f00
+00ef3f00	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0
+00ef3f00	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	0126008c
+00ef3f00	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	0099a430
+00ef3f00	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	01238c8c

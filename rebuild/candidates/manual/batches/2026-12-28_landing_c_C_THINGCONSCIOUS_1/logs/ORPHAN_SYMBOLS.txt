@@ -1,0 +1,3 @@
+??1CBaseObjectDtor@@UAE@XZ	0099a430
+??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c
+?Main@CLeader@@QAEXXZ	00ef3f00

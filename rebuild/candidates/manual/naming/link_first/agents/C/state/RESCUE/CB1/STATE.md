@@ -1267,3 +1267,12 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 10:09 MOVIE_6 READY sha cdb0a35a -> main; COMPDELETE_1 build next (MOVIE_6 gate later in wt_cb4_t)
 10:10 MOVIE_6 cdb0a35a accepted, gate starts wt_cb4_t; COMPDELETE_1 build runs; MOVIE_2 stored
 10:14 MOVIE_6 GATES_PASS -> main
+10:42 COMPDELETE_1 PRECHECK_PASS; chain in hdreq (18k rows, load 34); then rd fill, final.sh (W must be free), sha
+10:44 main: HOLD all compute (load 33; UNDEADFELLOW gate + PREDICATE build first). COMPDELETE_1: chain DONE but NOT READY: strongdef 5 clashes GetDef<CUIMiscThingsDef> 0042b312 (005fb7e0 strong->pickany; strong in 0041d8e7 005c770c 005ee3b3 005fb630 = C_GETSUBDEF_3; 00605570 differing pick-any). Trial when allowed: 005fb7e0 without GETDEF body switches (declared only), script in transcript, cb1tmp/gd
+10:44 README uc: 00535ad0 callee spelling sentence added (rd_uc.src). Reported to main; waiting for word to run 4 trial compiles
+10:45 main: 4 trial compiles of 005fb7e0 allowed (nice 15, one at a time); result to main before any new build
+10:46 005fb7e0 declared-only: 286 v 270 (T39+T58, with/without REREAD): NOT equal -> C_COMPDELETE_1 rests behind C_GETSUBDEF_3. Now 00605570 GetDef copy (read + small trials), then README parts
+10:46 00605570 cure found (cb1tmp/getdef_trial/h5.cpp): size-state 'template<> inline' GetDef<CUIMiscThingsDef> + SETDYNAMICCAST_REREAD: fn 1890 EQUAL, copy 98 = home
+10:50 00605570 DRAFT DONE v12/gk: NO flag (for loops, UNINIT_COPY_FORCEINLINE as home 00618420, size-state GetDef specialisation): 1890 EQUAL, GetDef copy = home, used copies ok, ~CCountedPointer unused differs as at HEAD
+10:51 v12/gk: 00605570 (no flag) + 005ff190 (GetDef only) drafts equal, copies = home; kept in k/drafts_keep; README uc filled. COMPDELETE_1 rests behind C_GETSUBDEF_3 + 00605570
+10:54 main: I take C_GETSUBDEF_3; split C_GETDEFUI_1 = GetDef<CUIMiscThingsDef> 0042b312: 0041d8e7 005c770c 005ee3b3 005fb630 00605570 005ff190. READING first (claims, HANDOVER_TABLES/B2/drafts_wait/GETSUBDEF_1_HDR). Header diff to main before any build. Trials 1 at a time nice 15; NO build until C_PREDICATE_1 stored; strongdef step read to end
