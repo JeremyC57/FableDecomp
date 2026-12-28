@@ -1,0 +1,56 @@
+--- a/rebuild/include/engine/CFileFormatBrush.h
++++ b/rebuild/include/engine/CFileFormatBrush.h
+@@ -128,11 +128,41 @@ FABLE_STATIC_ASSERT_AT(97, offsetof(COldFileFormatHeightMapCell5,SoundLayer)==17
+ // ??0CFileLargeThemePalette@@QAE@XZ 0x0050EE40 calls at +0x16 / +0x841E, 0x00821AB6..0x00821AC4) and the game-map cell's (version byte 1,
+ // 0x00822223).
+ class COldFileFormatMapHeader8;class COldFileFormatHeightMapCell6;
++#ifdef FABLE_RETAIL_CFILEFORMAT_MAPHEADER_CONVERT
++// Opt-in (rows 0x004FA7F0, 0x004FA860): the versions 7 and 8 of the map header, 33822 and 67614 bytes in Ego_r.pdb. ConvertFromOld: public in Ego_r.pdb and
++// FableWin.pdb, bodies in the header (FableWin.pdb: file_format_map.hpp 173-182 and 201-211); here they stand below, behind _CONVERT_BODY.
++class COldFileFormatMapHeader6;
++class COldFileFormatMapHeader7:public CReplaceSerialise<COldFileFormatMapHeader7,COldFileFormatMapHeader6>{public:
++ unsigned __int64 ThingUIDCount;unsigned long WorldSizeX,WorldSizeY;bool UsingExtraMapCells;
++ CFileLargeThemePalette LargeThemePalette;unsigned long VersionNumber,NoSoundThemeEntries;
++};
++class COldFileFormatMapHeader8:public CReplaceSerialise<COldFileFormatMapHeader8,COldFileFormatMapHeader7>{public:
++ unsigned __int64 ThingUIDCount;unsigned long WorldSizeX,WorldSizeY;bool UsingExtraMapCells;
++ CFileLargeThemePalette LargeThemePalette;unsigned long VersionNumber,NoSoundThemeEntries;CFileLargeThemePalette AtmosThemePalette;
++ void ConvertFromOld(const COldFileFormatMapHeader7* old);                  // 0x004FA7F0
++};
++#endif
+ class CFileFormatMapHeader:public CReplaceSerialise<CFileFormatMapHeader,COldFileFormatMapHeader8>{public:
++#ifdef FABLE_RETAIL_CFILEFORMAT_MAPHEADER_CONVERT
++ void ConvertFromOld(const COldFileFormatMapHeader8* old);                  // 0x004FA860
++#endif
+  unsigned __int64 ThingUIDCount;unsigned long WorldSizeX,WorldSizeY;bool UsingExtraMapCells;
+  CFileLargeThemePalette LargeThemePalette;unsigned long VersionNumber,NoSoundThemeEntries;CFileLargeThemePalette AtmosThemePalette;
+  unsigned long StaticMapChecksum;
+ };
++#ifdef FABLE_RETAIL_CFILEFORMAT_MAPHEADER_CONVERT_BODY
++// Nested opt-in (rows 0x004FA7F0, 0x004FA860 themselves). Fable.exe calls both out of line (0x0051B940, 0x0051C2F0). Include <stdio.h> before this header.
++inline void COldFileFormatMapHeader8::ConvertFromOld(const COldFileFormatMapHeader7* old){
++ ThingUIDCount=old->ThingUIDCount;WorldSizeX=old->WorldSizeX;WorldSizeY=old->WorldSizeY;UsingExtraMapCells=old->UsingExtraMapCells;
++ LargeThemePalette=old->LargeThemePalette;VersionNumber=old->VersionNumber;NoSoundThemeEntries=old->NoSoundThemeEntries;
++ sprintf(AtmosThemePalette.GetThemePaletteEntry(0).ThemePaletteEntryName,"UNINITIALISED");
++}
++inline void CFileFormatMapHeader::ConvertFromOld(const COldFileFormatMapHeader8* old){
++ ThingUIDCount=old->ThingUIDCount;WorldSizeX=old->WorldSizeX;WorldSizeY=old->WorldSizeY;UsingExtraMapCells=old->UsingExtraMapCells;
++ LargeThemePalette=old->LargeThemePalette;VersionNumber=old->VersionNumber;NoSoundThemeEntries=old->NoSoundThemeEntries;
++ AtmosThemePalette=old->AtmosThemePalette;StaticMapChecksum=0;
++}
++#endif
+ class CFileFormatHeightMapCell:public CReplaceSerialise<CFileFormatHeightMapCell,COldFileFormatHeightMapCell6>{public:
+  float Height;unsigned char TextureBlendAlpha,EngineTheme[3],EngineBlend[2],Passable,CameraPassable;
+  signed char SoundLayerPaletteIndex,MinimapZone;bool ShorePoint,NavPreferred;
+--- a/rebuild/include/engine/CAEnvironmentInteraction.h
++++ b/rebuild/include/engine/CAEnvironmentInteraction.h
+@@ -21,5 +21,9 @@ public:
+  virtual C3DVector GetVectorParam(const CCharString&)const;
+  virtual void GetCameraPos(C3DVector&)const=0;
+ };
++#ifdef FABLE_RETAIL_CAENVIRONMENTINTERACTION_GET
++// Opt-in (row 0x00AECF90): Ego_r.pdb and FableWin.pdb ?GetEnvironmentInteraction@NParticleEngine@@YIAAVCAEnvironmentInteraction@1@XZ. Declaration only.
++CAEnvironmentInteraction& FABLE_FASTCALL GetEnvironmentInteraction();       // 0x00AEAB10
++#endif
+ }
+ #endif
