@@ -1,0 +1,3 @@
+# leaf ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetThemePaletteEntry@CFileLargeThemePalette@@QAEAAVCFileLargeThemePaletteEntry@@J@Z
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?ConvertHeader@?A0xd201c97b@@YAXAAVCOldFileFormatMapHeader8@@ABVCOldFileFormatMapHeader7@@@Z

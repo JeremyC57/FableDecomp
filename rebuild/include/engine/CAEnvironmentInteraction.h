@@ -21,5 +21,9 @@ public:
  virtual C3DVector GetVectorParam(const CCharString&)const;
  virtual void GetCameraPos(C3DVector&)const=0;
 };
+#ifdef FABLE_RETAIL_CAENVIRONMENTINTERACTION_GET
+// Opt-in (row 0x00AECF90): Ego_r.pdb and FableWin.pdb ?GetEnvironmentInteraction@NParticleEngine@@YIAAVCAEnvironmentInteraction@1@XZ. Declaration only.
+CAEnvironmentInteraction& FABLE_FASTCALL GetEnvironmentInteraction();       // 0x00AEAB10
+#endif
 }
 #endif

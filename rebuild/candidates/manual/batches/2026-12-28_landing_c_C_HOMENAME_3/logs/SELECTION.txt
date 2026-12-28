@@ -1,0 +1,4 @@
+SELECTION_CHANGE 0040f390 NODUPLICATES -> ANY NOT STATED (template) ?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
+SELECTION_CHANGE 004fa7f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z
+SELECTION_CHANGE 004fa860 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
+SELECTION_CHANGE summary: 12 rows measured, 9 unchanged, 3 changed, 0 not measured

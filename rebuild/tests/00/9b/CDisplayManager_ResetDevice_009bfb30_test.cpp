@@ -9,6 +9,8 @@ static int g_fails;
 static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
 #define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
 template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z=_Unused")
 extern "C" long __fastcall Function(void* manager, void* edx, const void* parameters);
 #pragma comment(linker, "/alternatename:@Function@12=?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z")
 struct Parameters { long First, Width, Height, Depth, ZDepth, BackBuffers, RefreshRate; bool FullScreen; long AtOnce, Blanks, Samples; };

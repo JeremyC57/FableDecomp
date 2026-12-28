@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0040f390   RELOCATION_MATCH PASS   erase
+009be340   RELOCATION_MATCH PASS   ReadDeviceRefreshRate
+009bfb30   RELOCATION_MATCH PASS   ResetDevice
+
+WINS: 3
+  0040f390 RELOCATION_MATCH std::vector<char, std::allocator<char>>::?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z
+  009be340 RELOCATION_MATCH CDisplayManager::?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ
+  009bfb30 RELOCATION_MATCH CDisplayManager::?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
+addr       parity           behav  name
+004fa7f0   RELOCATION_MATCH PASS   ConvertFromOld
+009be380   MATCH            PASS   CalcPresentationIntervalTime
+
+WINS: 2
+  004fa7f0 RELOCATION_MATCH COldFileFormatMapHeader8::?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z
+  009be380 MATCH CDisplayManager::?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z
+addr       parity           behav  name
+004fa860   MATCH            PASS   ConvertFromOld
+009bf7e0   RELOCATION_MATCH PASS   CreateDevice
+
+WINS: 2
+  004fa860 MATCH CFileFormatMapHeader::?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z
+  009bf7e0 RELOCATION_MATCH CDisplayManager::?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z

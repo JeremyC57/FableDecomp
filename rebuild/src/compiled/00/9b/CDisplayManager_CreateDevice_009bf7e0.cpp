@@ -1,9 +1,11 @@
 // CDisplayManager::CreateDevice(const CCreateDeviceParameters& parameters) -- create the D3D device for the requested mode and wrap its back and depth buffers
 // Leaf: ?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
-// Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009BF7E0, 846 bytes, `ret 4`, no frame pointer (`sub esp, 18h`), three exits (0 at 0x009BFAEE
-//   shared by the four failures, 2 at 0x009BFB22). /EHsc because the expanded ReadDeviceRefreshRate throws (0x009BF9FC
-//   _CxxThrowException with ThrowInfo 0x013692F8); the function itself has no unwind state and no EH frame.
+//   shared by the four failures, 2 at 0x009BFB22). The expanded ReadDeviceRefreshRate throws (0x009BF9FC _CxxThrowException with ThrowInfo 0x013692F8);
+//   the function has no unwind state and no EH frame, with and without /EHsc.
+// Unit: this file holds CreateDevice, ResetDevice 0x009BFB30, ReadDeviceRefreshRate 0x009BE340, CalcPresentationIntervalTime 0x009BE380 and IsAntiAliasingModeValid 0x009BE3C0 of
+//   lib_display_manager.cpp in the order of its lines (202, 447, 847, 862, 956); CreateDevice and ResetDevice expand the last three. The rows of 0x009BFB30, 0x009BE340 and
+//   0x009BE380 include it.
 // Identity: Ego_d.pdb ?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z (debug length
 //   1688) + the two retail call sites 0x009C0F84 (the landed CDisplayManager::Init 0x009C0E50, result compared with 2) and
 //   0x009C1112. Parameters and locals exactly as Ego_d.pdb:
@@ -76,6 +78,8 @@
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CDISPLAYMANAGER_RESETDEVICE
+#define FABLE_RETAIL_CDISPLAYMANAGER_DEVICERESET
 #include <string.h>
 #include "engine/C2DExtentsI.h"
 #include "engine/CPixelFormat.h"
@@ -191,7 +195,93 @@ CDisplayManager::ECreateDeviceSuccess CDisplayManager::CreateDevice(const CCreat
     return CREATE_DEVICE_SUCCESS;
 }
 
-// Fidelity: same-TU strong definition of 0x009BE340 (retail TU-mate)
+// 0x009BFB30
+CDisplayManager::ECreateDeviceSuccess CDisplayManager::ResetDevice(const CCreateDeviceParameters& parameters)
+{
+    LastDeviceCreationParameters = parameters;
+
+    PreDeviceReset();
+    BackBufferSurface.Uninitialise();
+    DepthBufferSurface.Uninitialise();
+    RenderTargetSurface.Uninitialise();
+    RenderTargetDepthBuffer.Uninitialise();
+    BackBufferCopyTexture.Uninitialise();
+
+    CurrentMode = GetClosestMode(parameters.BackBufferDimensions, parameters.BackBufferBitDepth, parameters.ExclusiveMode);
+    CurrentScreenIndex = 0;
+    NoBackBuffers = parameters.BackBufferCount;
+    PresentationInterval = parameters.PresentationInterval;
+
+    memset(&PresentParams, 0, sizeof(PresentParams));
+    PresentParams.BackBufferWidth = CurrentMode.Width;
+    PresentParams.BackBufferHeight = CurrentMode.Height;
+    PresentParams.BackBufferFormat = CurrentMode.Format;
+    PresentParams.Windowed = !parameters.ExclusiveMode;
+    if (parameters.MultisampleType != SURFACE_MULTISAMPLE_NONE && !PresentParams.Windowed) {
+        if (IsAntiAliasingModeValid(parameters.MultisampleType, CPixelFormat(PresentParams.BackBufferFormat)))
+            MultisampleType = parameters.MultisampleType;
+        else
+            MultisampleType = SURFACE_MULTISAMPLE_NONE;
+    }
+    else
+        MultisampleType = SURFACE_MULTISAMPLE_NONE;
+    PresentParams.MultiSampleType = (D3DMULTISAMPLE_TYPE)MultisampleType;
+    PresentParams.SwapEffect = D3DSWAPEFFECT_DISCARD;
+    PresentParams.EnableAutoDepthStencil = 1;
+    PresentParams.AutoDepthStencilFormat = GetClosestDepthBufferFormat(CurrentMode, parameters.ZBufferBitDepth).GetAsD3DPixelFormat();
+    PresentParams.hDeviceWindow = WindowHandle;
+    PresentParams.BackBufferCount = NoBackBuffers;
+    if (parameters.ExclusiveMode) {
+        PresentParams.FullScreen_RefreshRateInHz = parameters.RefreshRate;
+        PresentParams.PresentationInterval = CalculateD3DPresentationInterval(PresentationInterval);
+    }
+    else {
+        PresentParams.FullScreen_RefreshRateInHz = 0;
+        PresentParams.PresentationInterval = 0;
+    }
+
+    HRESULT hr = D3DDevice->Reset(&PresentParams);
+    if (hr < 0) {
+        if (hr == (HRESULT)0x88760868) {                                     // D3DERR_DEVICELOST
+            DeviceLostFlag = true;
+            return CREATE_DEVICE_DEVICE_LOST;
+        }
+        DeviceLostFlag = false;
+        return CREATE_DEVICE_FAILED;
+    }
+    DeviceLostFlag = false;
+
+    RefreshRate = ReadDeviceRefreshRate();
+    PresentationIntervalTime = CalcPresentationIntervalTime(RefreshRate, PresentationInterval.VSyncCount);
+
+    IDirect3DSurface9* pbackbuffer_surface;
+    hr = D3DDevice->GetBackBuffer(0, 0, 0, &pbackbuffer_surface);
+    if (hr < 0)
+        return CREATE_DEVICE_FAILED;
+    BackBufferSurface.InitialiseFromPreallocatedSurface(pbackbuffer_surface, false);
+    BackBufferDimensions = BackBufferSurface.GetDimensions();
+    BackBufferFormat = BackBufferSurface.GetPixelFormat();
+
+    IDirect3DSurface9* pdepthbuffer_surface;
+    hr = D3DDevice->GetDepthStencilSurface(&pdepthbuffer_surface);
+    if (hr < 0)
+        return CREATE_DEVICE_FAILED;
+    DepthBufferSurface.InitialiseFromPreallocatedSurface(pdepthbuffer_surface, false);
+    DepthBufferFormat = DepthBufferSurface.GetPixelFormat();
+
+    RenderTargetSurface = BackBufferSurface;
+    RenderTargetDepthBuffer = DepthBufferSurface;
+    RenderTargetDimensions = BackBufferDimensions;
+    ExclusiveMode = parameters.ExclusiveMode;
+
+    if (!SetupDepthAndBackBufferTextures())
+        return CREATE_DEVICE_FAILED;
+    if (!PostDeviceReset())
+        return CREATE_DEVICE_FAILED;
+    return CREATE_DEVICE_SUCCESS;
+}
+
+// 0x009BE340
 long CDisplayManager::ReadDeviceRefreshRate()
 {
     D3DDISPLAYMODE mode;
@@ -204,13 +294,13 @@ long CDisplayManager::ReadDeviceRefreshRate()
     return mode.RefreshRate;
 }
 
-// Fidelity: same-TU strong definition of 0x009BE380 (retail TU-mate)
+// 0x009BE380
 float CDisplayManager::CalcPresentationIntervalTime(long refresh_rate, long vsync_count)
 {
     return (float)vsync_count / refresh_rate;
 }
 
-// Fidelity: same-TU strong definition of 0x009BE3C0 (retail TU-mate)
+// 0x009BE3C0 (no row of its own)
 bool CDisplayManager::IsAntiAliasingModeValid(ESurfaceMultisampleType multisampling_mode, const CPixelFormat& pixel_format)
 {
     return D3D->CheckDeviceMultiSampleType(D3DADAPTER_DEFAULT, D3DDeviceCaps.DeviceType, pixel_format.GetAsD3DPixelFormat(), 0, (D3DMULTISAMPLE_TYPE)multisampling_mode, 0) == 0;

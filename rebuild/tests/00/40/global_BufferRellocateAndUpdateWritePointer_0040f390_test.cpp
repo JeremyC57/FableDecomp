@@ -1,30 +1,19 @@
-#include <string.h>
+// Behaviour test for 0x0040F390: std::vector<char>::erase(first, last) -- the characters behind the range move down
+// Every range of a text of ten characters, the empty one at the end too; the start and the end of the memory stay, and so do the characters behind the new end.
 #include <stdio.h>
-
-struct VectorState { unsigned char unused[4]; void* tail; };
-
-static void* EraseAndMove(VectorState* self, void* dst, void* src)
-{
-    if (self->tail == src) {
-        self->tail = dst;
-        return dst;
-    }
-    int size = (char*)self->tail - (char*)src;
-    void* moved = memmove(dst, src, size);
-    self->tail = (char*)moved + size;
-    return dst;
-}
-
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" char* __fastcall Function(char** data, void* edx, char* first, char* last);
+#pragma comment(linker, "/alternatename:@Function@16=?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z")
 int main()
 {
-    char data[12] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
-    VectorState state;
-    state.tail = data + 10;
-    if (EraseAndMove(&state, data + 2, data + 5) != data + 2) return 1;
-    if (state.tail != data + 7 || data[2] != 6 || data[6] != 10) return 2;
-    state.tail = data + 4;
-    if (EraseAndMove(&state, data + 1, data + 4) != data + 1) return 3;
-    if (state.tail != data + 1) return 4;
-    puts("BUFFER_RELOCATE_WRITE_PASS");
-    return 0;
+    for (int count = 0; count < 11; ++count) for (int first = 0; first <= count; ++first) for (int last = first; last <= count; ++last) {
+        char text[16], want[sizeof text]; for (int i = 0; i < 16; ++i) want[i] = text[i] = (char)('a' + i); char* data[3] = { text, text + count, text + 16 };
+        for (i = last; i < count; ++i) want[first + i - last] = (char)('a' + i);
+        CHECK(Function(data, 0, text + first, text + last) == text + first); CHECK(data[0] == text && data[1] == text + count - (last - first) && data[2] == text + 16); CHECK(!memcmp(text, want, sizeof text));
+    }
+    printf(g_fails ? "0040f390_TEST FAIL\n" : "BUFFER_RELOCATE_WRITE_PASS\n");
+    return g_fails ? 1 : 0;
 }

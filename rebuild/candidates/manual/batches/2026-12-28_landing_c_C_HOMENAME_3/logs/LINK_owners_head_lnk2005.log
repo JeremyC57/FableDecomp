@@ -1,0 +1,2 @@
+009bf7e0.obj : error LNK2005: "private: long __thiscall CDisplayManager::ReadDeviceRefreshRate(void)" (?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ) already defined in 009be340.obj
+009bf7e0.obj : error LNK2005: "private: float __thiscall CDisplayManager::CalcPresentationIntervalTime(long,long)" (?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z) already defined in 009be380.obj

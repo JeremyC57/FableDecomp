@@ -1,91 +1,52 @@
-// Behaviour test for 0x009C1050 CDisplayManager::SetClientWindow (model copy).
-#include <cstdio>
+// Behaviour test for 0x009C1050: CDisplayManager::SetClientWindow(window) -- makes the device again for another window
+// Sizes below, at and above 32 on each side, with and without a device and a render manager before it, and a device that cannot be made.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <setjmp.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??1CRenderManager2D@@UAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??_GCRenderManager@@UAEPAXI@Z=_Unused")
+extern "C" bool __fastcall Function(void* manager, void* edx, void* window);
+#pragma comment(linker, "/alternatename:@Function@12=?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z")
 
-class C2DExtentsI { public: int X, Y; C2DExtentsI() : X(0), Y(0) {} };
-struct CPresentationIntervalDesc { int Type, Interval; };
-struct CCreateDeviceParameters {
-    int WinHandle; C2DExtentsI BackBufferDimensions; int BackBufferBitDepth; int ZBufferBitDepth; int BackBufferCount;
-    int RefreshRate; bool ExclusiveMode; CPresentationIntervalDesc PresentationInterval; int MultisampleType;
-};
-struct CDevice { int Released; CDevice() : Released(0) {} void Release() { ++Released; } };
-class CSurface { public: int Released; CSurface() : Released(0) {} void Uninitialise() { ++Released; } };   // NF142: respelled with the row (Release -> Uninitialise)
-static int g_Deleted = 0;
-struct CRenderManagerBase {
-    int Flags; CDevice* Device;
-    CRenderManagerBase(int flags) : Flags(flags), Device(0) {}
-    virtual ~CRenderManagerBase() { ++g_Deleted; }
-    void Init(CDevice* d) { Device = d; }
-};
-class CDisplayManager { public:
-    CRenderManagerBase* PRenderManager; CSurface BackBufferSurface, DepthBufferSurface; CDevice* D3DDevice;
-    int RenderManagerInitFlags; CCreateDeviceParameters LastDeviceCreationParameters;
-    int WinW, WinH, WinDepth, CreateResult, StateInits; CCreateDeviceParameters Seen;
-    void GetWindowDimensions(int, C2DExtentsI* d, int* depth) { d->X = WinW; d->Y = WinH; *depth = WinDepth; }
-    int CreateDevice(const CCreateDeviceParameters* p) { Seen = *p; return CreateResult; }
-    void InitialiseDeviceState() { ++StateInits; }
-    bool SetClientWindow(int window)
-    {
-        BackBufferSurface.Uninitialise();
-        DepthBufferSurface.Uninitialise();
-        if (D3DDevice)
-            D3DDevice->Release();
-        {
-            C2DExtentsI dims;
-            int bitDepth;
-            GetWindowDimensions(window, &dims, &bitDepth);
-            int width = dims.X;
-            if (width <= 32) width = 32;
-            int height = dims.Y;
-            if (height <= 32) height = 32;
-            CCreateDeviceParameters params;
-            params.ZBufferBitDepth = LastDeviceCreationParameters.ZBufferBitDepth;
-            params.BackBufferCount = LastDeviceCreationParameters.BackBufferCount;
-            params.RefreshRate = LastDeviceCreationParameters.RefreshRate;
-            params.PresentationInterval = LastDeviceCreationParameters.PresentationInterval;
-            params.MultisampleType = LastDeviceCreationParameters.MultisampleType;
-            params.BackBufferDimensions.Y = height;
-            params.BackBufferDimensions.X = width;
-            params.WinHandle = window;
-            params.BackBufferBitDepth = bitDepth;
-            params.ExclusiveMode = false;
-            if (CreateDevice(&params) != 2)
-                return false;
-        }
-        InitialiseDeviceState();
-        if (PRenderManager) {
-            CRenderManagerBase* manager = new CRenderManagerBase(RenderManagerInitFlags);
-            CRenderManagerBase* old = PRenderManager;
-            PRenderManager = manager;
-            delete old;
-            PRenderManager->Init(D3DDevice);
-        }
-        return true;
-    }
-};
+static char g_manager[0x300], g_want[sizeof g_manager], g_block[0x3EA8], g_window[4], g_device[8]; static bool g_deviceOk, g_memory; static jmp_buf g_back; static long g_parameters[11];
+struct Manager { void** Table; }; static Manager g_old;
+static void LogAt(const char* what, const void* where) { sprintf(g_log + strlen(g_log), "%s+%x ", what, (unsigned)((const char*)where - g_manager)); }
+extern "C" long __fastcall CreateDevice(void* manager, void*, const long* parameters) { LogAt("device", manager); memcpy(g_parameters, parameters, sizeof g_parameters); return g_deviceOk ? 2 : 0; }
+extern "C" void __fastcall ResizeWindow(void* manager) { LogAt("resize", manager); }
+extern "C" void* __fastcall RenderManager(void* made, void*, void* manager, const void* path, unsigned long flags) { LogAt("render", manager); LogAt("path", path); CHECK(made == g_block && flags == 0x77); return made; }
+extern "C" void __fastcall InitRender(void* render, void*, void* device) { Log("init"); CHECK(render == g_block && device == g_device && At<void*>(g_manager, 8) == g_block); }
+static void* __fastcall Delete(Manager* old, void*, unsigned int free) { Log("old"); CHECK(old == &g_old && free == 1 && At<void*>(g_manager, 8) == g_block); return old; }
 
+static long g_size[2];
+void* operator new(unsigned int size) { Log("new"); CHECK(size == 0x3EA4); return g_block; }
+extern "C" void __fastcall Uninitialise(void* surface) { LogAt("surface", surface); }
+extern "C" void __fastcall GetSettings(void* manager, void*, void* window, long* size, long* depth) { LogAt("settings", manager); CHECK(window == g_window && size[0] == 0 && size[1] == 0); size[0] = g_size[0]; size[1] = g_size[1]; *depth = 16; }
+static unsigned long __stdcall Release(void* device) { Log("release"); CHECK(device == g_device); return 0; }
+static void __stdcall Wrong(void*) { CHECK(false); exit(1); }
+#pragma comment(linker, "/alternatename:?Uninitialise@CSurface@@QAEXXZ=@Uninitialise@4")
+#pragma comment(linker, "/alternatename:?GetCurrentWindowedSettings@CDisplayManager@@AAEXPAUHWND__@@AAVC2DExtentsI@@AAJ@Z=@GetSettings@20")
+#pragma comment(linker, "/alternatename:?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z=@CreateDevice@12")
+#pragma comment(linker, "/alternatename:?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ=@ResizeWindow@4")
+#pragma comment(linker, "/alternatename:??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z=@RenderManager@20")
+#pragma comment(linker, "/alternatename:?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z=@InitRender@12")
 int main()
 {
-    CDevice dev; CDisplayManager m;
-    m.D3DDevice = &dev; m.RenderManagerInitFlags = 7; m.StateInits = 0;
-    m.LastDeviceCreationParameters.ZBufferBitDepth = 24; m.LastDeviceCreationParameters.BackBufferCount = 2;
-    m.LastDeviceCreationParameters.RefreshRate = 60; m.LastDeviceCreationParameters.ExclusiveMode = true;
-    m.LastDeviceCreationParameters.PresentationInterval.Type = 3; m.LastDeviceCreationParameters.PresentationInterval.Interval = 4;
-    m.LastDeviceCreationParameters.MultisampleType = 5;
-    m.PRenderManager = new CRenderManagerBase(1);
-    m.WinW = 640; m.WinH = 20; m.WinDepth = 32; m.CreateResult = 1;
-    bool ok = m.SetClientWindow(99) == false && m.StateInits == 0 && dev.Released == 1 && m.BackBufferSurface.Released == 1 &&
-              m.Seen.WinHandle == 99 && m.Seen.BackBufferDimensions.X == 640 && m.Seen.BackBufferDimensions.Y == 32 &&
-              m.Seen.BackBufferBitDepth == 32 && m.Seen.ZBufferBitDepth == 24 && m.Seen.BackBufferCount == 2 && m.Seen.RefreshRate == 60 &&
-              !m.Seen.ExclusiveMode && m.Seen.PresentationInterval.Type == 3 && m.Seen.PresentationInterval.Interval == 4 &&
-              m.Seen.MultisampleType == 5 && g_Deleted == 0;
-    m.WinW = 32; m.WinH = 480; m.CreateResult = 2;
-    CRenderManagerBase* first = m.PRenderManager;
-    ok = ok && m.SetClientWindow(5) && m.StateInits == 1 && m.Seen.BackBufferDimensions.X == 32 && m.Seen.BackBufferDimensions.Y == 480 &&
-         g_Deleted == 1 && m.PRenderManager != 0 && m.PRenderManager->Device == &dev && m.PRenderManager->Flags == 7 && dev.Released == 2;
-    (void)first;
-    delete m.PRenderManager; m.PRenderManager = 0; m.D3DDevice = 0;
-    ok = ok && m.SetClientWindow(6) && m.StateInits == 2 && m.PRenderManager == 0;
-    if (!ok) { std::printf("009c1050_TEST FAIL\n"); return 1; }
-    std::printf("009c1050_TEST PASS\n");
-    return 0;
+    void* deviceTable[4] = { (void*)Wrong, (void*)Wrong, (void*)Release, (void*)Wrong }; void* oldTable[2] = { (void*)Delete, (void*)Wrong }; g_old.Table = oldTable; static const long sizes[] = { -4, 31, 32, 33, 800 };
+    for (int k = 0; k < 8; ++k) for (int w = 0; w < 5; ++w) for (int h = 0; h < 5; ++h) {
+        bool device = (k & 1) != 0, render = (k & 2) != 0; g_deviceOk = (k & 4) != 0; g_size[0] = sizes[w]; g_size[1] = sizes[h]; At<void*>(g_device, 0) = deviceTable; memset(g_block, 0, sizeof g_block);
+        for (int i = 0; i < (int)sizeof g_manager; ++i) g_manager[i] = (char)(i * 3 + 1); At<void*>(g_manager, 8) = render ? &g_old : 0; At<void*>(g_manager, 0x58) = device ? g_device : 0; At<long>(g_manager, 0x260) = 0x77; memcpy(g_want, g_manager, sizeof g_want); if (g_deviceOk && render) At<void*>(g_want, 8) = g_block;
+        if (render && !device) continue;                                    // the new render manager gets the device
+        CHECK(Function(g_manager, 0, g_window) == g_deviceOk); char expected[300]; sprintf(expected, "surface+2c surface+3c %ssettings+0 device+0 %s%s", device ? "release " : "", g_deviceOk ? "resize+0 " : "", g_deviceOk && render ? "new render+0 path+258 old init " : ""); EXPECT(expected);
+        CHECK(!memcmp(g_want, g_manager, sizeof g_want)); const long* last = (long*)(g_manager + 0x268); const long* p = g_parameters;
+        CHECK(p[0] == (long)g_window && p[1] == (sizes[w] < 32 ? 32 : sizes[w]) && p[2] == (sizes[h] < 32 ? 32 : sizes[h]) && p[3] == 16 && p[4] == last[4] && p[5] == last[5] && p[6] == last[6] && (p[7] & 255) == 0 && p[8] == last[8] && p[9] == last[9] && p[10] == last[10]);
+    }
+    printf(g_fails ? "009c1050_TEST FAIL\n" : "009c1050_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
