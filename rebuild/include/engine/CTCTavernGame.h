@@ -111,6 +111,11 @@ public:
     void ChangeBet(bool);                                                // 0x005EB810
     CThingObject* CreateGamePiece(long);                                 // 0x005EA9B0
     long GetBanter() const;                                              // 0x005EA3C0
+#ifdef FABLE_RETAIL_CTCTAVERNGAME_DESTROYGAMEPIECE
+    // Opt-in (rows 0x005E9A60, 0x007D4DE0, 0x007D5F60, 0x007D8E20, 0x008F20F0): Ego_r.pdb 0x00647490 / FableWin.pdb 0x022D1A60
+    // ?DestroyGamePiece@CTCTavernGame@@QAEXPAVCThingObject@@@Z. Declaration only.
+    void DestroyGamePiece(CThingObject* piece);                          // 0x005E9A60
+#endif
 #ifdef FABLE_RETAIL_CTCTAVERNGAME_POSITIONMESH
     // Opt-in (w22 agent1016, row 0x005EABC0): Ego_r.pdb / FableWin.pdb
     // ?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z (public static __fastcall). Declaration only.

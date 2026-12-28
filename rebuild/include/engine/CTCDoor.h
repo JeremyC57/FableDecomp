@@ -116,6 +116,16 @@ public:
     virtual void BulletTimeFrameUpdate();  // slot 10, 0x007312F0
 public:
 #endif // FABLE_RETAIL_CTCDOOR_VSLOTS3
+#ifdef FABLE_RETAIL_CTCDOOR_POSTVANDALISMCRIMEIFDESTROYED_DECL
+    // Retail opt-in (row 0x007305F0): declaration of 0x007305F0 only, under its decided name and types; off by default, no layout change.
+public:
+    bool PostVandalismCrimeIfDestroyed() const;   // 0x007305F0
+#endif
+#ifdef FABLE_RETAIL_CTCDOOR_ISLOCKABLEBYOWNER_DECL
+    // Opt-in (row 0x00730610): PDB name. Declaration only, no layout change.
+public:
+    bool IsLockableByOwner() const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(77, sizeof(CTCDoor) == 0x24);
 FABLE_STATIC_ASSERT_AT(78, offsetof(CTCDoor, Jammed) == 0xc);
@@ -142,6 +152,10 @@ public:
     long             UpdateID;                               // +0x18
     unsigned char    TriggerType[0x4];                       // +0x1c EDoorTriggerType
     CDefPointeeBase* PDef_Object;                            // +0x20 CDefPointer<CDoorDef_const_>::Object
+#ifdef FABLE_RETAIL_CTCDOOR_FLAT_ISCLOSED
+    // Opt-in (row 0x0082CF40, which defines it): FableWin.pdb ?IsClosed@CTCDoor@@QBE_NXZ. Declaration only: no layout change.
+    bool IsClosed() const;                                               // 0x0082CF40
+#endif
 #ifdef FABLE_RETAIL_CTCDOOR_FLAT_UPDATEOPENSTATUSTRIGGERTYPESCRIPT
     // Add-only opt-in (naming agent NF292, 2026-11-23, binder 0x007311F0 CTCDoor::FrameUpdate): Ego_r.pdb / FableWin.pdb
     // ?UpdateOpenStatusTriggerTypeScript@CTCDoor@@IAEXXZ (retail 0x007310C0, protected), as FABLE_RETAIL_CTCDOOR_OPENCLOSE declares it
@@ -155,6 +169,11 @@ public:
     // FableWin.pdb ?IsLockPickable@CTCDoor@@QBE_NXZ (retail 0x00730AE0, public const), as FABLE_RETAIL_CONTEXTSENSITIVEITEM_QUERY_PASS28
     // declares it in the retail branch. Declaration only: no layout change.
     bool IsLockPickable() const;                                         // 0x00730AE0
+#endif
+#ifdef FABLE_RETAIL_CTCDOOR_POSTVANDALISMCRIMEIFDESTROYED_DECL
+    // Retail opt-in (row 0x007305F0): declaration of 0x007305F0 only, under its decided name and types; off by default, no layout change.
+public:
+    bool PostVandalismCrimeIfDestroyed() const;   // 0x007305F0
 #endif
 };
 #pragma pack(pop)

@@ -241,6 +241,9 @@ public:
     };
     class CSecretPassageWoman : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CSECRETPASSAGEWOMAN_CTOR   // Opt-in: Alloc 0x00DC5E50 expands this constructor
+        CSecretPassageWoman(CQ_OpeningGraveyardSecretPassageScript&, CScriptDataBase*, const CScriptThing&);
+#endif
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OpeningGraveyardSecretPassageScript&,CScriptDataBase*,const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
         CQ_SunnyvaleMasterData* GetMasterData();
@@ -255,6 +258,9 @@ public:
     };
     class CSecretPassageMan : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CSECRETPASSAGEMAN_CTOR   // Opt-in: Alloc 0x00DC4C40 expands this constructor
+        CSecretPassageMan(CQ_OpeningGraveyardSecretPassageScript&, CScriptDataBase*, const CScriptThing&);
+#endif
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OpeningGraveyardSecretPassageScript&,CScriptDataBase*,const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
         CQ_SunnyvaleMasterData* GetMasterData();

@@ -22,6 +22,11 @@
 #include "engine/NPlayerTargeting.h"
 #endif
 class CTCTargetingPlayer : public CTCTargetingBase {
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
+public:
+    // Opt-in (rows 0x008023A0, 0x007A16F0): both PDBs, public. Declaration only.
+    void SetAsPickUpNewLockTarget();                                     // 0x008023A0
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 public:
     // Original public overrides in both complete PDB types; existing base slots.
@@ -93,7 +98,7 @@ private:
     long          ZLockTargetSelectionTimer;                    // +0x38
     bool          TargetNextThing;                              // +0x3c
     bool          ForcedToHaveNoTarget;                         // +0x3d
-#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#if defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || (defined(FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET) && defined(FABLE_RETAIL_CTCTARGETINGPLAYER_SETASTARGETNEXTTHINGINDIRECTION))
     ETargetNextThingMethod TargetNextThingMethod;                   // +0x40 ETargetNextThingMethod
 #else
     unsigned char TargetNextThingMethod[0x4];                   // +0x40 ETargetNextThingMethod

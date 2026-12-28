@@ -19,11 +19,29 @@ public:
 public:
     FABLE_FORCEINLINE CShoveHaPennyRegionDef(const CShoveHaPennyRegionDef& other) : CSubDefClassBase(other), Start(other.Start), Score(other.Score) { }
 #endif
+#ifdef FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_MEMBERS
+    // Opt-in (row 0x007D2260 std::vector::erase, whose __copy 0x007D14B0 expands the whole copy at every element): the compiler's own
+    // assignment with the member copy of CDefClassBase written here (no inline control is needed). Through CDefClassBase::operator= the unit
+    // also holds a copy of that function with CResource's part expanded (102 bytes); the one in Fable.exe, 0x00431F10, calls it (77 bytes).
+public:
+    CShoveHaPennyRegionDef& operator=(const CShoveHaPennyRegionDef& other)
+    {
+        CDefPointeeBase::operator=(other);
+        PDefManager = other.PDefManager;
+        GlobalIndex = other.GlobalIndex;
+        Setup = other.Setup;
+        Template = other.Template;
+        DefaultValsApplied = other.DefaultValsApplied;
+        Start = other.Start;
+        Score = other.Score;
+        return *this;
+    }
+#endif
 #ifdef FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_FORCEINLINE
     // Inline-budget opt-in (row 0x007D24F0 std::vector::_M_fill_insert): the body of the compiler's own assignment, forced; Fable.exe expands it in the fill loop.
 public:
     FABLE_FORCEINLINE CShoveHaPennyRegionDef& operator=(const CShoveHaPennyRegionDef& other) { CDefClassBase::operator=(other); Start = other.Start; Score = other.Score; return *this; }
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CShoveHaPennyRegionDef) == 0x30);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CShoveHaPennyRegionDef) == 0x30);
 #endif

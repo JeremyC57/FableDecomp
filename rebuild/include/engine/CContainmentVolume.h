@@ -17,6 +17,11 @@ public:   // members: flat class of this header
     CPlane*                     ContainmentPlanes;           // +0x04
     unsigned long               Size;                        // +0x08
     CMovableResourceMemoryPool* MemoryPool;                  // +0x0c
+#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SAVEBINARY_DECL
+    // Retail opt-in (row 0x00A75400): declaration of 0x00A75400 only, under its decided name and types; off by default, no layout change.
+public:
+    void SaveBinary(class CDataOutputStream& stream);   // 0x00A75400
+#endif
 };
 #endif
 #endif
@@ -58,6 +63,11 @@ private:
     CPlane*                     ContainmentPlanes;           // +0x04
     unsigned long               Size;                        // +0x08
     CMovableResourceMemoryPool* MemoryPool;                  // +0x0c
+#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SAVEBINARY_DECL
+    // Retail opt-in (row 0x00A75400): declaration of 0x00A75400 only, under its decided name and types; off by default, no layout change.
+public:
+    void SaveBinary(class CDataOutputStream& stream);   // 0x00A75400
+#endif
 };
 FABLE_STATIC_ASSERT_AT(25, sizeof(CContainmentVolume) == 0x10);
 #else
@@ -108,6 +118,11 @@ public:
     // row 0x00A755C0: ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
 public:
     bool Initialise(class CPlane const * planes, unsigned long count, class CMovableResourceMemoryPool * pool);
+#endif
+#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SAVEBINARY_DECL
+    // Retail opt-in (row 0x00A75400): declaration of 0x00A75400 only, under its decided name and types; off by default, no layout change.
+public:
+    void SaveBinary(class CDataOutputStream& stream);   // 0x00A75400
 #endif
 };
 #pragma pack(pop)

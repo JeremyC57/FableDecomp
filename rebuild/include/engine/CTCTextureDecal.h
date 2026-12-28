@@ -32,6 +32,10 @@ public:
     long AddDecal(long original_texture_index, CCompositeBlendDesc& blend);   // 0x0070A490
     void ChangeDecal(long alloc_entry_id, CCompositeBlendDesc& blend);
     void DeleteDecal(long alloc_entry_id);
+#ifdef FABLE_RETAIL_CTCTEXTUREDECAL_PEEKENGINEDECALS
+    // Opt-in (row 0x0070A570; caller 0x004BD6E0): Ego_r.pdb and FableWin.pdb ?PeekEngineDecals@CTCTextureDecal@@QAEABV?$vector@VCEngineTextureDecal@@..@std@@XZ.
+    const std::vector<CEngineTextureDecal>& PeekEngineDecals();              // 0x0070A570
+#endif
 private:
     std::list<CEntry> Decals;                          // +0x0c
     std::vector<CEngineTextureDecal> EngineDecals;     // +0x10

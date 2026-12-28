@@ -59,6 +59,9 @@ public:
 #endif                                                     // Alloc 0x00EBE540
     class CVO_OracleMarker : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_ORACLESCRIPT_CVO_ORACLEMARKER_CTOR   // Opt-in: Alloc 0x00EBCE80 expands this constructor
+        CVO_OracleMarker(CV_OracleScript&, CScriptDataBase*, const CScriptThing&);
+#endif
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_OracleScript&, CScriptDataBase*, const CScriptThing&); // 0x00EBCE80
         virtual CScriptBase* GetParentScript() const;                    // 0x00EBCF20
     private:

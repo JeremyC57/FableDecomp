@@ -341,6 +341,11 @@ public:
 bool FixedFunctionPipelineEnabled;
 public:
 IDirect3DBaseTexture9* CurrentlySelectedTextures[8];
+#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_INIT_DECL
+    // Retail opt-in (row 0x00A0A940): declaration of 0x00A0A940 only, under its decided name and types; off by default, no layout change.
+public:
+    void Init(struct IDirect3DDevice9* device);   // 0x00A0A940
+#endif
 };
 
 #else
@@ -586,6 +591,11 @@ public:
     bool                   XBoxShaderConstantsEnabled;                   // +0x3cfc
     bool                   FixedFunctionPipelineEnabled;                 // +0x3cfd
     IDirect3DBaseTexture9* CurrentlySelectedTextures[8];                 // +0x3d00
+#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_INIT_DECL
+    // Retail opt-in (row 0x00A0A940): declaration of 0x00A0A940 only, under its decided name and types; off by default, no layout change.
+public:
+    void Init(struct IDirect3DDevice9* device);   // 0x00A0A940
+#endif
 };
 #endif
 
@@ -4388,6 +4398,11 @@ struct CRenderManagerCore {
     bool                   FixedFunctionPipelineEnabled;     // +0x3cfd
     unsigned char          _pad_0x3cfe[0x2];                 // +0x3cfe
     IDirect3DBaseTexture9* CurrentlySelectedTextures[8];     // +0x3d00
+#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_INIT_DECL
+    // Retail opt-in (row 0x00A0A940): declaration of 0x00A0A940 only, under its decided name and types; off by default, no layout change.
+public:
+    void Init(struct IDirect3DDevice9* device);   // 0x00A0A940
+#endif
 };
 #pragma pack(pop)
 

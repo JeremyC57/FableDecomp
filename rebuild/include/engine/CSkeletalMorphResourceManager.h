@@ -5,6 +5,8 @@
 // ?Get@?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@SIAAVCSkeletalMorphResourceManager@@XZ; the singleton's PClass
 // CCountedPointer is 0x013BAB10, reset out of line through 0x004A9A80). Ego_r.pdb: CachedMorphs map<CCharString,
 // CCountedPointer<C3DSkeletalMorphTarget> > +0x04 (retail STLport 0xC; sizeof 0x10, `push 10h` 0x004A76CD).
+// Opt-in FABLE_RETAIL_CSKELETALMORPHRESOURCEMANAGER_IMPLICIT_DTOR (off by default): the destructor is not declared, as in the home row
+// 0x004AE3B0: ??_G calls ~map 0x004AE200 and stores only the base's vtable 0x01238C50, no store of the own vtable, which a written destructor has.
 #include "rebuild_abi.h"
 #include "engine/CTBaseSingleton.h"
 #include "stlport/fable_map.h"
@@ -19,7 +21,9 @@ public:
 #else
     CSkeletalMorphResourceManager();                                           // 0x004AE2A0
 #endif
+#ifndef FABLE_RETAIL_CSKELETALMORPHRESOURCEMANAGER_IMPLICIT_DTOR
     virtual ~CSkeletalMorphResourceManager();                                  // ??_G 0x004AE3B0
+#endif
     void PreloadBoneConfigs();                                                 // 0x006C37D0
     void UnloadBoneConfigs();                                                  // 0x006C35E0
 #ifdef FABLE_RETAIL_CSKELETALMORPHRESOURCEMANAGER_GETMORPHTARGET

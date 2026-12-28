@@ -19,12 +19,28 @@
 #include "engine/CCountedPointer.h"
 class CThing;
 class CLightningDef;
+#ifdef FABLE_RETAIL_CTCLIGHTNINGNODE_VTABLE
+#include "engine/ETCInterfaceType.h"
+class CCharString;
+#endif
 
 class CTCLightningNode : public CTCBase {
 public:
     class CLightningBranch;
     CTCLightningNode(CThing&);                                           // ??0CTCLightningNode@@QAE@AAVCThing@@@Z
+#ifdef FABLE_RETAIL_CTCLIGHTNINGNODE_VTABLE
+    // Opt-in (row 0x004E6D17, the constructor, which writes the class table 0x0124337C): the seven virtuals the class declares (FableWin.pdb class
+    // record). The destructor is implicit: 0x004E769F has no store of the class's own table at its start.
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 0x004E6D71
+    virtual CCharString GetClassTypeName() const;                        // 0x004E6D77
+    virtual void OnInitialActivate();                                    // 0x007F20C0
+    virtual void FrameUpdate();                                          // 0x007F2DC0
+    virtual bool HasFrameUpdate() const;                                 // 0x004E6D87
+    virtual void OnKill();                                               // 0x007F20E0
+    virtual void OnRemove();                                             // 0x007F20F0
+#else
     virtual ~CTCLightningNode();
+#endif
 #ifdef FABLE_RETAIL_CTCLIGHTNINGNODE_SETTERS_DECL
     // NF39 opt-in (rows 0x007F39A0 / 0x007F39F0 / 0x007F3A40): the three pointer setters declared only, for the rows that define their
     // out-of-line copies (the same bodies as the default in-class ones).
@@ -37,7 +53,7 @@ public:
     void SetPSourceOfHit(CThing* source) { PSourceOfHit = source; }      // ?SetPSourceOfHit@..QAEXPAVCThing@@@Z (0x007F3A40)
 #endif
     void SetPDef(const CDefPointer<const CLightningDef>& def) { PDef = def; }   // ?SetPDef@..QAEXABV?$CDefPointer@$$CBVCLightningDef@@@@@Z (0x007F3A90)
-#ifdef FABLE_RETAIL_CTCLIGHTNINGNODE_FRAMEUPDATE
+#if defined(FABLE_RETAIL_CTCLIGHTNINGNODE_FRAMEUPDATE) && !defined(FABLE_RETAIL_CTCLIGHTNINGNODE_VTABLE)
     // Nested opt-in (w22 agent2042, row 0x007F2DC0): Ego_r.pdb / FableWin.pdb ?FrameUpdate@CTCLightningNode@@UAEXXZ (vtable 0x0124337C slot 9)
     // and the inline static ?StatGetInterfaceType@CTCLightningNode@@SI?AW4ETCInterfaceType@@XZ (FableWin.pdb; TCI_LIGHTNING_NODE = 267: the
     // node removes itself with RemoveTC(0x10B) and tests its parent's bitset word +0x40 bit 11, `test ch,8` 0x007F2E44).

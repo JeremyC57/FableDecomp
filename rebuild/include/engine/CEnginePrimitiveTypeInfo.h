@@ -34,6 +34,11 @@ private:
 private:
     unsigned char _pad_0x10[0xbc];
 #endif              // +0x10 members not modelled yet (Ego_r.pdb names; retail STLport sizes)
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTERPRIMITIVEMANAGER_DECL
+    // Retail opt-in (row 0x00B8FAD0): declaration of 0x00B8FAD0 only, under its decided name and types; off by default, no layout change.
+public:
+    void RegisterPrimitiveManager(class CEnginePrimitiveManager* manager);   // 0x00B8FAD0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(35, sizeof(CEnginePrimitiveTypeInfo) == 0xcc);
 #else // generated flattened Ego_r layout (the landed default, unchanged)
@@ -55,6 +60,11 @@ public:
     unsigned char            _pad_0x08[0x4];                 // +0x08
     unsigned char            _pad_0x0c[0x4];                 // +0x0c
     CEnginePrimitiveManager* PrimitiveManagers[47];          // +0x10
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTERPRIMITIVEMANAGER_DECL
+    // Retail opt-in (row 0x00B8FAD0): declaration of 0x00B8FAD0 only, under its decided name and types; off by default, no layout change.
+public:
+    void RegisterPrimitiveManager(class CEnginePrimitiveManager* manager);   // 0x00B8FAD0
+#endif
 };
 #pragma pack(pop)
 

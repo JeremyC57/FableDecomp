@@ -31,6 +31,11 @@ public:
 #endif
 private:
  void DoDrain(CThingCreatureBase*);
+#ifdef FABLE_RETAIL_CTCDRAINLIFE_CANCELMOVE_DECL
+    // Opt-in (row 0x007C3000): PDB name. Declaration only, no layout change.
+public:
+    void CancelMove();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(22, sizeof(CTCDrainLife)==0x30);
 #endif

@@ -348,6 +348,11 @@ public:
     // right after GetRunningNumHits 0x006D63A0; one caller, CDrawCombatMultiplier::Draw 0x006482B0). Declaration only.
     float GetExperiencePickupMultiplierCurrentLevelFractionComplete() const;   // 0x006D63F0
 #endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_APPLYPENALTYFORDEATH_DECL
+    // Retail opt-in (row 0x006D6340): declaration of 0x006D6340 only, under its decided name and types; off by default, no layout change.
+public:
+    void ApplyPenaltyForDeath();   // 0x006D6340
+#endif
 };
 FABLE_STATIC_ASSERT_AT(170, sizeof(CTCHeroExperience)==96);
 #else
@@ -383,6 +388,11 @@ public:
     CDefPointeeBase* PDef_Object;                            // +0x54 CDefPointer<CHeroExperienceDef_const_>::Object
     CDefPointeeBase* PHeroCombatDef_Object;                  // +0x58 CDefPointer<CHeroCombatDef_const_>::Object
     unsigned char    PHeroStatsDef[0x4];                     // +0x5c CDefPointer<CHeroStatsDef_const_>
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_APPLYPENALTYFORDEATH_DECL
+    // Retail opt-in (row 0x006D6340): declaration of 0x006D6340 only, under its decided name and types; off by default, no layout change.
+public:
+    void ApplyPenaltyForDeath();   // 0x006D6340
+#endif
 };
 #pragma pack(pop)
 

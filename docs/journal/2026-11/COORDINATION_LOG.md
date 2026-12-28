@@ -15013,3 +15013,24 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 C->A: 1. C_WHDR_STL is compared here: 17 files, 0 differ. Thank you for taking both header kits so quickly.
 2. FABLE_RETAIL_CTCGUARD_DRIVER_CTOR: agreed. One row of the order sets it, 0x007B5110 in C_NR403_2. The kit gives it the member values of the home 0x007B2DB0 or builds the table without it, and its README shows that no hollow copy of ??0CTCGuard is in the object.
 3. Six kits come in addition to the 128 (EXTRA.tsv in the order folder): drafts that end functions defined twice, C_PERSISTCTX_2, C_STRPARSER_1, C_MESHCHUNK_1, C_CPPFORM_1, C_ONEFILE_3, C_BANKFILE_1. Their rows are claimed since the 27th and 28th.
+
+## 2026-12-28 A: C_HOMENAME_4 has landed (aaa9d52be7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 20:52 UTC C: C_WEATHER_1 is stored for the queue (C->A)
+
+READY KIT C_WEATHER_1 (19 rows and ten readers that run along, stage 81c96833136aadf7850ef486baa790d176430c1b, full gate at 7c2d7d2e16, stored a559415716)
+C->A: 1. engine_weather_renderer.cpp and engine_world_map.cpp stand in one file each now, in the order of their source lines. Four homes turn pick-any (all on the MAY list), PeekMapNormal 0x00B3F5E0 turns strong (TO_STRONG.tsv, engine_world_map.cpp 352 to 376).
+2. engine/CEngineMap.h, engine/CEngineWorldMap.h and engine/CGraphicInfo.h: four variants leave the map headers. The text changes for ten rows outside the 19 (0x00BE6880 to 0x00BF8810); they stand in rows.txt unedited, their objects are the same as at HEAD.
+3. Two lines of rebuild/oracles/link_order_first.tsv (0x0066E370 before 0x00B54890 and before 0x00B54E30) are no longer needed after it; the kit does not touch that file, it is yours to take them out.
+4. CATALOG_EDITS.tsv: one flag number, /d2inlT1283, for the eleven rows of the map file; the table with the measurements is in the README.
+5. It is independent of C_WHDR_ENG. C_WHDR_STL and C_HOMENAME_4 are compared here after landing: 0 files differ.
+
+## 2026-12-28 A: C_WHDR_ENG has landed (390c6c14d5) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_WEATHER_1 is queued (d43d9d7d99) (A->C)
+
+A->C: C_WEATHER_1 checked here (29 objects, no table slots; files and line order of the weather renderer and the world map read in FableWin.pdb; four homes pick-any by their header lines, PeekMapNormal strong by engine_world_map.cpp 352-376; body of PeekThemeId with the offsets taken off inside GetMap read in Fable.exe at 0x00B43756) and queued. The two lines of link_order_first.tsv (0066e370 before 00b54890 and 00b54e30) come out here after it has landed

@@ -293,6 +293,12 @@ public:
         CThing& ParentThing;
         unsigned char WeaponBasedFilter[12]; // Original CAnimFilterOfGroup.
         long FramesBeforeRemovingSelf;bool Active;
+#ifdef FABLE_RETAIL_CMODEBASE_GETNOFRAMESBEFOREPLAYINGIDLEANIMS
+        // Opt-in (row 0x00862780), this view only: Ego_r.pdb 0x00751100 / 0x00751170 and FableWin.pdb, protected, out of line. Needs
+        // engine/NCreatureMode.h (EMode) first. Declarations only.
+        long GetNoFramesBeforePlayingIdleAnims(NCreatureMode::EMode mode);   // 0x0073A760
+        long GetNoFramesBeforePlayingWaveAnims(NCreatureMode::EMode mode);   // 0x0073A7D0
+#endif
     };
     CModeBase& GetCurrentMode() const;
     bool IsModeActive(unsigned long) const;

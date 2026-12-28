@@ -10,6 +10,9 @@
 
 class CCPPointerInfo;
 struct CViewBase;
+#ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_SETVIEW
+namespace NDisplayView { class CViewBase; }
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_GETCURRENTVIEW
 namespace NDisplayView { class CViewBase; }
 #endif
@@ -17,6 +20,11 @@ namespace NDisplayView { class CViewBase; }
 #pragma pack(push, 1)
 class CDisplayViewManager {
 public:
+#ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_SETVIEW
+    // Opt-in (row 0x00640050 and its four callers): Ego_r.pdb 0x006793F0 / FableWin.pdb 0x0220EF40
+    // ?SetView@CDisplayViewManager@@QAEXPAVCViewBase@NDisplayView@@@Z. Declaration only.
+    void SetView(NDisplayView::CViewBase* view);             // 0x00640050
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_GETCURRENTVIEW
     // Opt-in (wfA2, row 0x00435530 CDisplayEngine::DoRender): the Data word typed as its Ego_r.pdb pointee NDisplayView::CViewBase (same
     // 4 bytes) and Ego_r.pdb / FableWin.pdb ?GetCurrentView@CDisplayViewManager@@QBEPAVCViewBase@NDisplayView@@XZ, inline in retail

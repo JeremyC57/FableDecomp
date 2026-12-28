@@ -52,6 +52,16 @@ public:
     virtual CCharString GetClassTypeName() const;            // slot 22 0x0074DA00
     virtual bool IsComponentSerialisable() const;            // slot 23 0x0074DA20
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_GENERATOR; }
+#ifdef FABLE_RETAIL_CTCCREATUREGENERATOR_STATREGISTERCLASS
+    // Nested opt-in (row 0x00749D60, which defines it): Ego_r.pdb 0x0075BDB0 / FableWin.pdb 0x02512EB0
+    // ?StatRegisterClass@CTCCreatureGenerator@@SIXXZ. Declaration only: no layout change.
+    static void __fastcall StatRegisterClass();                          // 0x00749D60
+#endif
+#ifdef FABLE_RETAIL_CTCCREATUREGENERATOR_AREALLCREATURESALIVE
+    // Nested opt-in (row 0x00749DC0, which defines it): Ego_r.pdb 0x0075BC90 / FableWin.pdb 0x02518E40
+    // ?AreAllCreaturesAlive@CTCCreatureGenerator@@QBE_NXZ. Declaration only: no layout change.
+    bool AreAllCreaturesAlive() const;                                   // 0x00749DC0
+#endif
 #ifdef FABLE_RETAIL_CTCCREATUREGENERATOR_SCRIPTTRIGGERERS
     // Nested opt-in (NF435, rows 0x0089EC60 / 0x0089ECC0 CGameScriptInterface::CreatureGeneratorAdd/RemoveTriggerer): Ego_r.pdb / FableWin.pdb
     // ?AddCreatureTriggerer@CTCCreatureGenerator@@QAEXAAVCThingCreatureBase@@@Z and ?RemoveCreatureTriggerer@..., out of line in retail at

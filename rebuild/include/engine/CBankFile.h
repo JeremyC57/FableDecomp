@@ -392,6 +392,10 @@ private:
     void AllocateBuffers(unsigned long size);                            // 0x009CEAE0
 public:
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_FINDINDEXBYPATHNAME
+    // Opt-in (row 0x009CD140): Ego_r.pdb 0x00B1AEA0 + FableWin.pdb 0x02F983E0 ?FindIndexByPathname@CBankFile@@QBEKABVCCharString@@J@Z. Declaration only.
+    unsigned long FindIndexByPathname(const CCharString& pathname, long unused) const;                 // 0x009CD140
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_ENTRIES
     // Retail opt-in (chunk 2018, row 0x00B2D330 CEngineSurfaceCompositionManager::UpdateDiskCacheTexture): Ego_r.pdb
     // ?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z (Ego_r 0x00B1A780 = retail 0x009CCDC0, the landed manifest label) and
@@ -438,6 +442,19 @@ public:
     // NF72 opt-in (row 0x009D5260 CBankFileAsyncEntry::CBankFileAsyncEntry): Ego_r.pdb 0x00B198E0 ?Align@CBankFile@@QBEKK@Z (retail 0x009CBB90,
     // the landed CBankFile::Align), out of line. Declaration only.
     unsigned long Align(unsigned long size) const;                       // 0x009CBB90
+#endif
+#ifdef FABLE_RETAIL_CBANKFILE_READDATA_DECL
+    // K5 opt-in (rows 0x009CBF60, 0x009D5970, 0x009D6100): functions that CBankFileAsyncEntry calls on its bank, in the Ego_r.pdb + FableWin.pdb
+    // spellings ?GetEntryDataOffset@CBankFile@@QBEKK@Z and ?ReadData@CBankFile@@IBEXKPAXK@Z (protected; the entry is the caller, so a friend) and,
+    // where FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL does not declare it, ?GetAlignment@CBankFile@@QBEKXZ. Declarations only.
+#if !defined(FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) || !defined(FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL)
+    unsigned long GetAlignment() const;                                  // 0x009CBB80
+#endif
+    unsigned long GetEntryDataOffset(unsigned long index) const;         // 0x009CC270
+protected:
+    friend class CBankFileAsyncEntry;
+    void ReadData(unsigned long offset, void* buffer, unsigned long size) const;   // 0x009CBF60
+public:
 #endif
 #ifdef FABLE_RETAIL_CBANKFILE_RECOVERYFILEPATH
     // Opt-in (kit P2_BF_1, row 0x009D0380 ReadRecoveryFile; the includer provides CWideString, e.g. fable_string.h with FABLE_RETAIL_CWIDESTRING):

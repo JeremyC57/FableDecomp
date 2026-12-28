@@ -34,6 +34,11 @@ public: CTCEntityEvents(CThing&);
  // ?HasEventOfType@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@@Z (retail 0x00811340, out of line). Declaration only.
  bool HasEventOfType(NEntityEvents::EEventType type) const;         // 0x00811340
 #endif
+#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPECREATEDAFTERFRAME
+ // Nested opt-in (row 0x006594BB CTCVillage::UpdateCrowds; needs _HASEVENTOFTYPE for the enum): Ego_r.pdb 0x00807450 + FableWin.pdb 0x025A8490
+ // ?HasEventOfTypeCreatedAfterFrame@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@J@Z (retail 0x00811380, out of line). Declaration only.
+ bool HasEventOfTypeCreatedAfterFrame(NEntityEvents::EEventType type,long frame) const;   // 0x00811380
+#endif
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
  // Nested opt-in (agentNF12, 2026-11-11, row 0x0083DDC0 CThingPhysicalSwitch::TriggerMe): Ego_r.pdb / FableWin.pdb
  // ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z (retail 0x008113C0, out of line). Declaration only.

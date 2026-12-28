@@ -5,6 +5,11 @@
 // Ego_r TPI: Data is offset zero, Duration offset four. Native reads the float at +4.
 class CLipSyncDataBankEntry {
 public:
+#ifdef FABLE_RETAIL_CLIPSYNCDATABANKENTRY_CTOR
+    // Opt-in (row 0x00A43FF0 vector<CLipSyncDataBankEntry>::resize(n)): FableWin.pdb ??0CLipSyncDataBankEntry@@QAE@XZ, inline in retail
+    // (null pointer and 0.0f stored for the temporary of resize(n, _Tp())).
+    CLipSyncDataBankEntry() : Duration(0.0f) { }
+#endif
 #ifdef FABLE_RETAIL_LIPSYNC_ENTRY_SIZEOF
     unsigned long Sizeof() const;
 #endif

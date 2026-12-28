@@ -47,6 +47,12 @@ protected:
     void Clear() { if(Start) delete[] Start; Start=0; Size=0; }
 public:
 #endif
+#if defined(FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_CLEARINFO) && !defined(FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26)
+    ~CSmallVector() { Clear(); }
+protected:
+    void Clear();                                                   // 0x009D2110, called out of line
+public:
+#endif
     T* Start;                                                       // +0x00
     signed char Size;                                               // +0x04
 };
@@ -90,6 +96,15 @@ public:
     unsigned long GetFileCount() const { return Filenames.Size; }
     const CCharString& GetFilename(unsigned long index) const { return Filenames.Start[index]; }
 private:
+#endif
+#ifdef FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_CLEARINFO
+    // Opt-in (unit of 0x009CD850; needs FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL): Ego_r.pdb / FableWin.pdb
+    // ?ClearInfo@CBankFileEntryUpdateData@@QAEXXZ and the private ??1CBankFileEntryUpdateData@@AAE@XZ, which that file defines.
+    // Declarations only: no layout change.
+public:
+    void ClearInfo();                                               // 0x009CBEE0
+private:
+    ~CBankFileEntryUpdateData();                                    // 0x009CC6C0
 #endif
     bool RequiresUpdate;                                            // +0x14
     bool Exists;                                                    // +0x15

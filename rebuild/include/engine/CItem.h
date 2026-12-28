@@ -18,15 +18,20 @@ struct CItem {
     CPerItemData*   PPerItemData_Data;                       // +0x08 CCountedPointer<NInventory::CPerItemData>::Data
     CCPPointerInfo* PPerItemData_Info;                       // +0x0c CCountedPointer<NInventory::CPerItemData>::Info
     long            AverageBoughtPrice;                      // +0x10
+#ifdef FABLE_RETAIL_CITEM_ISQUESTPERSISTENT_DECL
+    // Retail opt-in (row 0x005BC729): declaration of 0x005BC729 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsQuestPersistent() const;   // 0x005BC729
+#endif
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CItem) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CItem, ItemType) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CItem, NumberOfItems) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CItem, PPerItemData_Data) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CItem, PPerItemData_Info) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CItem, AverageBoughtPrice) == 0x10);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CItem) == 0x14);
+FABLE_STATIC_ASSERT_AT(25, offsetof(CItem, ItemType) == 0x0);
+FABLE_STATIC_ASSERT_AT(26, offsetof(CItem, NumberOfItems) == 0x4);
+FABLE_STATIC_ASSERT_AT(27, offsetof(CItem, PPerItemData_Data) == 0x8);
+FABLE_STATIC_ASSERT_AT(28, offsetof(CItem, PPerItemData_Info) == 0xc);
+FABLE_STATIC_ASSERT_AT(29, offsetof(CItem, AverageBoughtPrice) == 0x10);
 
 #ifdef FABLE_RETAIL_NINVENTORY_CITEM_QUESTFLAG
 // Retail opt-in (E1_CALLS_1, rows 0x005BC746 / 0x005BC836): the PDB class over the layout above, for the one member that reads the item's quest flag.
@@ -45,6 +50,11 @@ namespace NInventory {
 class CItem : public ::CItem {
 public:
     bool IsQuestPersistentFlagSet() const;                   // 0x005BC746
+#ifdef FABLE_RETAIL_CITEM_ISQUESTPERSISTENT_DECL
+    // Retail opt-in (row 0x005BC729): declaration of 0x005BC729 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsQuestPersistent() const;   // 0x005BC729
+#endif
 };
 }
 #endif

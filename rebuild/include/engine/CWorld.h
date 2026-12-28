@@ -899,6 +899,11 @@ public:
 public:
     void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
 #endif
+#ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL
+    // Retail opt-in (row 0x0049E200): declaration of 0x0049E200 only, under its decided name and types; off by default, no layout change.
+public:
+    unsigned long GetChecksum() const;   // 0x0049E200
+#endif
 };
 FABLE_STATIC_ASSERT_AT(536, sizeof(CWorld) == 0x198);
 #else // flattened Ego_r layout (the landed default, unchanged)
@@ -1078,6 +1083,11 @@ public:
 #ifdef FABLE_RETAIL_CWORLD_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
 public:
     void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
+#endif
+#ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL
+    // Retail opt-in (row 0x0049E200): declaration of 0x0049E200 only, under its decided name and types; off by default, no layout change.
+public:
+    unsigned long GetChecksum() const;   // 0x0049E200
 #endif
 };
 #pragma pack(pop)

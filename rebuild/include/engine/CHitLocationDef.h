@@ -32,8 +32,12 @@ public:
  virtual void Transfer(CPersistContext & p0);
  CHitLocationDef(const CHitLocationDef & p0);
  CHitLocationDef();
+#ifndef FABLE_RETAIL_CHITLOCATIONDEF_IMPLICIT_DTOR
+// Opt-in (row 0x004585E0): the destructor is the implicit one -- the deleting destructor 0x0045887F expands it (the member's ReleaseData
+// 0x0044F3B2, then ~CParentDefClassBase 0x00430300) without a vtable store.
  virtual ~CHitLocationDef();
+#endif
  CHitLocationDef & operator=(const CHitLocationDef & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CHitLocationDef)==124);
+FABLE_STATIC_ASSERT_AT(38, sizeof(CHitLocationDef)==124);
 #endif

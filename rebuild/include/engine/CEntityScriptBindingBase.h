@@ -20,12 +20,16 @@
 #endif
 
 class FABLE_NSCRIPT_NOVTABLE CEntityScriptBindingBase {
+#ifdef FABLE_RETAIL_CENTITYSCRIPTBINDINGBASE_CSCRIPTBASE_FRIEND
+    // Opt-in (row 0x00CB8960): CScriptBase::OnScriptedEntityActivated calls the protected slot 1 (call at 0x00CB8A39), so CScriptBase is a friend. No layout change.
+    friend class CScriptBase;
+#endif
 public:
     virtual const CCharString& GetEntityScriptName() const = 0;                                         // slot 0
 protected:
     virtual CCountedPointer<CActiveEntityScriptBase> CreateActiveEntityScript(const CScriptThing&, FableNScriptUInt64) = 0; // slot 1
 };
-FABLE_STATIC_ASSERT(sizeof(CEntityScriptBindingBase) == 0x4);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CEntityScriptBindingBase) == 0x4);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CENTITYSCRIPTBINDINGBASE_H

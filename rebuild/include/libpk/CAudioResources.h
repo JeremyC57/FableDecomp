@@ -38,6 +38,11 @@ struct CAudioResources {
     // go to 0x00C336F0 under the profile lock 0x0143BAFC. Descriptive name (libpk has no PDB), after its caller. Declaration only.
     void SetHeadroomBits(unsigned int bits);                // 00C1BED0
 #endif
+#ifdef FABLE_RETAIL_CAUDIORESOURCES_GETSAMPLERATE_DECL
+    // Retail opt-in (row 0x00C1C030): declaration of 0x00C1C030 only, under its decided name and types; off by default, no layout change.
+public:
+    int GetSampleRate();   // 0x00C1C030
+#endif
 };
 FABLE_STATIC_ASSERT_AT(27, sizeof(CAudioResources) == 0x1c);
 #endif

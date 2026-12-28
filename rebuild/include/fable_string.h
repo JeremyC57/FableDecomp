@@ -70,7 +70,13 @@ public:
 #endif
     }
 #endif
+#ifdef FABLE_RETAIL_CWIDESTRINGDATA_EQ_DIRECT
+    // Opt-in, off by default (row 0x00563920): the same comparison without the named reference. std::__find over list<CClanMember> 0x00567240 then loads
+    // the first string's start into edx and the searched one's into ecx, as in Fable.exe (0x00567263, 0x00567268); the text below gives them the other way round.
+    bool operator==(const CWideStringData& other) const { return Data==other.Data; }
+#else
     bool operator==(const CWideStringData& other) const { const std::basic_string<unsigned short>& other_data=other.Data; return Data==other_data; }
+#endif
 #ifdef FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
     // Retail opt-in (NF80, q10939: row 0x0099B2C0 CWideString::ToCharString): Ego_r.pdb ?GetLength@CWideStringData@@QBEJXZ and
     // ?PeekStringData@CWideStringData@@QAEPB_WXZ (public; the STLport string's finish - start and start), expanded in retail under

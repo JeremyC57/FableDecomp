@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0041c090	CB2	self	self	hand_port	?Release@CGraphicFrameData@@QAEXXZ	0041c090	
+00b3f5e0	CB2	self	self	hand_port	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z	00b3f5e0	
+00b3fc40	CB2	self	self	hand_port	?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z	00b3fc40	
+00b40260	CB2	self	self	hand_port	?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z	00b40260	
+00b40670	CB2	self	self	hand_port	?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z	00b40670	
+00b40bd0	CB2	self	self	hand_port	?PeekWaterDepth@CEngineMap@@QBEMJJ@Z	00b40bd0	
+00b412a0	CB2	self	self	hand_port	?PeekHasWater@CEngineMap@@QBE_NJJ@Z	00b412a0	
+00b41770	CB2	self	self	hand_port	?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z	00b41770	
+00b41a80	CB2	self	self	hand_port	?PeekWaterHeight@CEngineMap@@QBEMJJ@Z	00b41a80	
+00b41c30	CB2	self	self	hand_port	?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z	00b41c30	
+00b43720	CB2	self	self	hand_port	?PeekThemeId@CEngineMap@@QBEJJJJ@Z	00b43720	
+00b43870	CB2	self	self	hand_port	?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z	00b43870	
+00b439c0	CB2	self	self	hand_port	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z	00b439c0	
+00b51f60	CB2	self	self	hand_port	?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	00b51f60	
+00b52090	CB2	self	self	hand_port	?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	00b52090	
+00b52160	CB2	self	self	hand_port	?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z	00b52160	
+00b52dd0	CB2	self	self	hand_port	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	00b52dd0	
+00b54890	CB2	self	self	hand_port	?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z	00b54890	
+00b54e30	CB2	self	self	hand_port	?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z	00b54e30	

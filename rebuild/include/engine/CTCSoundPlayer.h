@@ -113,6 +113,14 @@ public:
     // modelled as a friend (unproven: the TLC header may have made the member public instead). No layout change.
     friend class CTCTalk;
 #endif
+#ifdef FABLE_RETAIL_CTCSOUNDPLAYER_ENABLECRITERIASOUNDS
+    // Opt-in (rows 0x0066A9E0 0x0066B370 0x0066BC10 0x0088F620): the private static of Ego_d.pdb ?EnableCriteriaSounds@CTCSoundPlayer@@0_NA.
+    // No PDB has an accessor for its writer CGameScriptInterface::EnableSounds, so the access is modelled as a friend. No layout change.
+    friend class CGameScriptInterface;
+private:
+    static bool EnableCriteriaSounds;                                    // 0x0137E974
+public:
+#endif
 protected:
     CIntelligentPointer<CThingSoundEmitter> PAttachedEmitter;
     CCharString VoiceName,ExtraTag;

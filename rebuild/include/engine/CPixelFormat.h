@@ -127,6 +127,16 @@ public:
  bool IsSigned() const;                                         // 0x009E3970
  _D3DFORMAT GetAsD3DPixelFormat() const {return GD3DFormats[FormatIndex].D3DFormat;}
 #endif
+#ifdef FABLE_RETAIL_CPIXELFORMAT_ISCOMPRESSED_DECL
+    // Retail opt-in (row 0x009FD2B0): declaration of 0x009E3940 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsCompressed() const;   // 0x009E3940
+#endif
+#ifdef FABLE_RETAIL_CPIXELFORMAT_ISSIGNED_DECL
+    // Retail opt-in (row 0x009FD2B0): declaration of 0x009E3970 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsSigned() const;   // 0x009E3970
+#endif
 };
 #endif
 #else
@@ -148,6 +158,16 @@ public:
     // Add-only opt-in (naming agent NF302, 2026-11-23, binder 0x00993F60 CDataOutputStream::WritePixelFormat): Ego_r.pdb / FableWin.pdb
     // ?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ (const, CPixelFormatInit by value; retail 0x009E3870, landed). Declaration only.
     class CPixelFormatInit GetInit() const;                  // 0x009E3870
+#endif
+#ifdef FABLE_RETAIL_CPIXELFORMAT_ISCOMPRESSED_DECL
+    // Retail opt-in (row 0x009FD2B0): declaration of 0x009E3940 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsCompressed() const;   // 0x009E3940
+#endif
+#ifdef FABLE_RETAIL_CPIXELFORMAT_ISSIGNED_DECL
+    // Retail opt-in (row 0x009FD2B0): declaration of 0x009E3970 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsSigned() const;   // 0x009E3970
 #endif
 };
 #pragma pack(pop)

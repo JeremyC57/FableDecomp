@@ -135,6 +135,12 @@ public:
         if(index<1)index=1;else if(index>3)index=3;
         return PositionBuffer[index].Interpolate(PositionBuffer[index-1],(float)index-t);
     }
+#ifdef FABLE_RETAIL_CPARTICLE_PRIMITIVEINFO_FORCEINLINE
+    // Opt-in (row 0x00B03CA0): Inline-budget: retail expands GetPrimID and SetPrimitiveInfo in the PreparePrimitives rows (0x00B04E90..0x00B04F90,
+    // 0x00B054B0..0x00B055A0); the default budget calls them. With the budget raised by /d2inlT1537 instead, the vector instances of the object
+    // (0x00440F00, 0x00AFE6F0, 0x00AFE7C0, 0x00AFE910) are expanded too far.
+    FABLE_FORCEINLINE
+#endif
     bool GetPrimID(long list, long index, long& id) const
     {
         if (PrimIDList.size() > (unsigned long)list && PrimIDList[list].size() > (unsigned long)index) {
@@ -143,6 +149,9 @@ public:
         }
         return false;
     }
+#ifdef FABLE_RETAIL_CPARTICLE_PRIMITIVEINFO_FORCEINLINE
+    FABLE_FORCEINLINE
+#endif
     void SetPrimitiveInfo(long list, long index, const CEnginePrimitiveHandle& parent, long id)
     {
         if (PrimIDList.size() <= (unsigned long)list)

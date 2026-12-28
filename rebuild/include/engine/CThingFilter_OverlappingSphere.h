@@ -25,8 +25,15 @@ public:
         float radius;
         C3DVector test_pos;
         test_thing.GetPhysicsTC()->GetBoundingInfo(test_pos,radius);
+#ifdef FABLE_RETAIL_CTHINGFILTER_OVERLAPPINGSPHERE_GFSQR
+        // Opt-in (rows 0x00666EF0, 0x00785620): the radius sum through GFSqr, as in CThingFilter_OverlappingCircle. In the copy 0x006698D0 of
+        // GetPFirstLeafThing<CFilter_Bind2<..>, CThingBuilding> retail squares Z, Y, X (0x00669942); the written-out product gives Z, X, Y.
+        // Needs C3DVector's GFSqr (FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER).
+        if ((test_pos-SpherePos).GetSquaredMagnitude() < GFSqr(radius+Radius))
+#else
         if ((test_pos-SpherePos).GetSquaredMagnitude() <
             (radius+Radius)*(radius+Radius))
+#endif
             return true;
         return false;
     }

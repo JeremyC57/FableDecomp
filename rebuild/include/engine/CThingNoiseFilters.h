@@ -20,7 +20,11 @@ class CThingFilter_NoiseCanBeHeardFromPosition:public std::unary_function<CThing
  C3DVector Position;float ListenersHearingRange;
 public:CThingFilter_NoiseCanBeHeardFromPosition(const CThingFilter_NoiseCanBeHeardFromPosition&);
  CThingFilter_NoiseCanBeHeardFromPosition(const C3DVector&pos,float range):Position(pos),ListenersHearingRange(range){}
+#ifdef FABLE_RETAIL_CTHINGFILTER_NOISECANBEHEARDFROMPOSITION_DECL
+ bool operator()(const CThing&thing)const;   // opt-in (row 0x00744FB0, which calls it out of line at 0x006A8240): declared only
+#else
  bool operator()(const CThing&thing)const{const CTCNoise*ptc_noise;if(thing.PeekTC(&ptc_noise)){float distance_squared=(thing.GetPos()-Position).GetSquaredMagnitude();float noise_range=ptc_noise->GetDistanceCanBeHeardFrom();float range=std::min(noise_range,ListenersHearingRange);return distance_squared<=range*range;}return false;}
+#endif
 };
 // Layout: complete original Ego38abb/FW3cbcd,size12; Pos is genuinely unused in this comparator.
 class CThingCompare_GetMostRecentlyCreatedThing{
@@ -33,5 +37,5 @@ public:CThingCompare_GetMostRecentlyCreatedThing(){}
   return first->GetWorldFrameCreatedAt()>second->GetWorldFrameCreatedAt()?first:second;
  }
 };
-FABLE_STATIC_ASSERT(sizeof(CThingCompare_GetMostRecentlyCreatedThing)==12);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CThingCompare_GetMostRecentlyCreatedThing)==12);
 #endif

@@ -51,6 +51,9 @@ public:
     bool KickOffQuestStartScreen;                                        // +0x70
     class CBriarRose : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CQ_HEROSOULSBRIARSCRIPT_CBRIARROSE_CTOR   // Opt-in: Alloc 0x00D81630 expands this constructor
+        CBriarRose(CQ_HeroSoulsBriarScript&, CScriptDataBase*, const CScriptThing&);
+#endif
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HeroSoulsBriarScript&, CScriptDataBase*, const CScriptThing&); // 0x00D81630
         virtual CScriptBase* GetParentScript() const;                    // 0x00D816D0
     protected:

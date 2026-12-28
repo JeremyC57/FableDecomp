@@ -77,6 +77,13 @@ protected:
     bool PreventObservation; // +10
 };
 // Layout: original second secondary base, size8 in donor and retail.
+#if defined(FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER) && defined(_MSC_VER)
+// Opt-in (P01, rows 0x00535AB0 / 0x00535AC0 / 0x00549B20), off by default. Fidelity: scaffolding, not retail. The kept copy of
+// ??_GCActionParam@NUISystem@@UAEPAXI@Z 0x0041C88F comes from a size unit (`pop ecx` after operator delete); a speed unit that emits the class table writes a
+// 31-byte copy (`add esp,4`). VC7.1 gives the deleting destructor the optimize mode in force at the class. Ends with optimize("", on) (VC7.1 has no push /
+// pop): no optimize pragma of the row above this include.
+#pragma optimize("s", on)
+#endif
 class CActionParam {
 public:
     CActionParam() : ActionParamType(UI_ACTION_PARAM_TYPE_NONE) { }
@@ -84,6 +91,9 @@ public:
     virtual ~CActionParam() { }
     EActionParamType ActionParamType;
 };
+#if defined(FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER) && defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
 // Layout: complete native0x134. PDB fields checked against ctor005334a0;
 // real bases at+0,+4,+18. Unused composites retain their original storage.
 // Retail opt-in (chunk 862, row 0x00531EC0 NUISystem::CComponent::Update): FABLE_RETAIL_NUISYSTEM_CCOMPONENT_MEMBERS types two of

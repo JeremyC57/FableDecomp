@@ -59,6 +59,13 @@ private:
     void*                __vfptr;                                        // +0x00
 #endif
     const CMeshDataBank* MeshDataBank;                                   // +0x04
+#ifdef FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_PARTS
+    // Opt-in (rows 0x006F9720 AnimHasEvent, 0x006F9790 GetEventTimeInSeconds): both PDBs, private. Declarations only.
+    bool AnimHasExtraEvent(unsigned long animation, const CCharString& event) const;      // 0x006F9640
+    bool AnimHasEmbeddedEvent(unsigned long animation, const CCharString& event) const;   // 0x006F90D0
+    float GetEmbeddedEventTime(unsigned long animation, const CCharString& event) const;  // 0x006F9130
+    float GetExtraEventTime(unsigned long animation, const CCharString& event) const;     // 0x006F96C0
+#endif
     CSymbolMap           EventSymbolMap;                                 // +0x08
 #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
     CVectorMap<unsigned long,CSmallVector<CEvent,32> > AnimToExtraEventsMap;

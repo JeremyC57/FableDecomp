@@ -118,6 +118,11 @@ public:
     // ?IsAbleToBeUsedToBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z; one caller (CTCCombat, 0x00735039).
     bool IsAbleToBeUsedToBlock(const CThing& blocker, const CThing* attacker, const CThing* attackerWeapon) const;   // 0x005DACF0
 #endif
+#ifdef FABLE_RETAIL_CTCWEAPON_ISPROJECTILEWEAPONCLASS
+    // Opt-in (row 0x005CBC36 CTCInventoryWeapons::OnItemAdded): Ego_r.pdb + FableWin.pdb ?IsProjectileWeaponClass@CTCWeapon@@SI_NW4EWeaponClass@@@Z,
+    // static, out of line in retail. Declaration only.
+    static bool __fastcall IsProjectileWeaponClass(EWeaponClass weaponClass);   // 0x005DA530
+#endif
 #ifdef FABLE_RETAIL_CTCWEAPON_DAMAGE
     // Nested opt-in (chunk 900, rows 0x005C8459 / 0x005C9A95 CTCInventoryWeapons::ConstructScreen(PC)): Ego_r.pdb
     // ?GetDamage@CTCWeapon@@QBEMXZ (0x005DAAA0, the active melee weapon's damage) and ?IsMeleeWeaponClass@CTCWeapon@@SI_NW4EWeaponClass@@@Z
@@ -181,6 +186,21 @@ public:
     virtual void OnSerialise(CPersistContext&, bool);  // slot 1, 0x005DA9B0
 public:
 #endif // FABLE_RETAIL_CTCWEAPON_VSLOTS3
+#ifdef FABLE_RETAIL_CTCWEAPON_GETANIMATIONSPEEDVALUE_DECL
+    // Retail opt-in (row 0x005DA850): declaration of 0x005DA850 only, under its decided name and types; off by default, no layout change.
+public:
+    float GetAnimationSpeedValue() const;   // 0x005DA850
+#endif
+#ifdef FABLE_RETAIL_CTCWEAPON_ISCAPABLEOFSTEALTHATTACKBY_DECL
+    // Retail opt-in (row 0x005DAD60): declaration of 0x005DAD60 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsCapableOfStealthAttackBy(const class CThing& thing) const;   // 0x005DAD60
+#endif
+#ifdef FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL
+    // Retail opt-in (row 0x005DAB10): declaration of 0x005DA7F0 only, under its decided name and types; off by default, no layout change.
+public:
+    enum EWeaponClass GetWeaponClass() const;   // 0x005DA7F0
+#endif
 };
 #ifdef FABLE_RETAIL_CTCWEAPON_MEMBERS
 FABLE_STATIC_ASSERT_AT(125, sizeof(CTCWeapon) == 0x28);
@@ -242,6 +262,21 @@ public:
     // row 0x005DAA00: ?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
 public:
     bool IsMeleeWeapon() const;
+#endif
+#ifdef FABLE_RETAIL_CTCWEAPON_GETANIMATIONSPEEDVALUE_DECL
+    // Retail opt-in (row 0x005DA850): declaration of 0x005DA850 only, under its decided name and types; off by default, no layout change.
+public:
+    float GetAnimationSpeedValue() const;   // 0x005DA850
+#endif
+#ifdef FABLE_RETAIL_CTCWEAPON_ISCAPABLEOFSTEALTHATTACKBY_DECL
+    // Retail opt-in (row 0x005DAD60): declaration of 0x005DAD60 only, under its decided name and types; off by default, no layout change.
+public:
+    bool IsCapableOfStealthAttackBy(const class CThing& thing) const;   // 0x005DAD60
+#endif
+#ifdef FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL
+    // Retail opt-in (row 0x005DAB10): declaration of 0x005DA7F0 only, under its decided name and types; off by default, no layout change.
+public:
+    enum EWeaponClass GetWeaponClass() const;   // 0x005DA7F0
 #endif
 };
 #pragma pack(pop)

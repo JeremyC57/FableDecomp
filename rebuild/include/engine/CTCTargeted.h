@@ -111,6 +111,10 @@ public:
     bool             ValidTargetWithoutLOS;                  // +0x12
     unsigned char    _pad_0x13[0x1];                         // +0x13
     CDefPointeeBase* PTargetingDef_Object;                   // +0x14 CDefPointer<CTargetingDef_const_>::Object
+#ifdef FABLE_RETAIL_CTCTARGETED_FLAT_RETURNTODEFAULTTARGETINGFLAGS
+    // Opt-in (row 0x007EA2B0, which defines it): Ego_r.pdb / FableWin.pdb ?ReturnToDefaultTargetingFlags@CTCTargeted@@QAEXXZ. Declaration only: no layout change.
+    void ReturnToDefaultTargetingFlags();                    // 0x007EA2B0
+#endif
 };
 #pragma pack(pop)
 

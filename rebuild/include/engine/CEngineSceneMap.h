@@ -46,6 +46,13 @@ class CEngineSceneGridCell;
 class CEngineSceneGrid : public CBaseClassNonCopyable {
     friend class CEngineSceneMap;
 private:
+#ifdef FABLE_RETAIL_CENGINESCENEGRID_DTOR_DECL
+    // Opt-in (row 0x00B94540), off by default: Ego_r.pdb ??1CEngineSceneGrid@@UAE@XZ, written by hand in retail (0x00B93E40 deletes every cell; the
+    // deleting destructor 0x00B97A60 calls it). Without it the implicit destructor (27 bytes) stands under that name. Declaration only.
+public:
+    virtual ~CEngineSceneGrid();                                                                 // 0x00B93E40
+private:
+#endif
     CEngineSceneGrid(unsigned long level) : Level(level), LevelUp(0), LevelDown(0), GridCells()
     {
         Size = 1 << level;
@@ -94,7 +101,11 @@ public:
 class CEngineSceneMap {
 public:
 #endif
+#ifndef FABLE_RETAIL_CENGINESCENEMAP_IMPLICIT_DTOR
+    // The switch leaves the destructor implicit: retail's ??_G 0x00B98560 calls ~vector (GridLevels, 0x00B97AF0) and the base destructor
+    // 0x0099A300 and stores no own vtable pointer (a written destructor would store it).
     virtual ~CEngineSceneMap();
+#endif
     void Update();                                                                               // 0x00B947E0 ?Update@CEngineSceneMap@@QAEXXZ
     unsigned long GetCurrentLevels() const { return GridLevels.size(); }                        // FableWin ?GetCurrentLevels@CEngineSceneMap@@QBEKXZ (inline)
 #ifdef FABLE_RETAIL_CENGINESCENEMAP_ADDPRIMITIVE

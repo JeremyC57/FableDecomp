@@ -28,4 +28,11 @@ public:
     FABLE_FORCEINLINE CSkeletalMorphs& operator=(const CSkeletalMorphs& other) { Morphs = other.Morphs; return *this; }
 #endif
 };
+#ifdef FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
+// Opt-in (the sort of CTCHeroMorph::UpdateTextureMorphs 0x0071DE80, 0x0071EC60 .. 0x00721C10): Ego_r.pdb has the class, empty.
+class CIsSkeletalMorphLowerPriorityThan {
+public:
+    bool operator()(const std::pair<CSkeletalMorphs::CEntry, float>& a, const std::pair<CSkeletalMorphs::CEntry, float>& b) const { return a.first.Priority < b.first.Priority; }
+};
+#endif
 #endif

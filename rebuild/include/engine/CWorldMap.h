@@ -471,6 +471,11 @@ public:
     // Declaration only: no layout change.
     bool FindLastUnblockedGroundPositionAndReportCollision(const C3DVector& from, const C3DVector& to, C3DVector& result) const;   // 0x0063D960
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_FINDLASTUNBLOCKEDTHEME
+    // Opt-in (row 0x0063DB30): the theme twin, Ego_r.pdb / FableWin.pdb ?FindLastUnblockedThemePositionAndReportCollision@CWorldMap@@
+    // QBE_NABVC3DVector@@0AAV2@@Z. Declaration only: no layout change.
+    bool FindLastUnblockedThemePositionAndReportCollision(const C3DVector& from, const C3DVector& to, C3DVector& result) const;    // 0x0063DB30
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_FINDMAXZINCELL
     // Opt-in (NF52, rows 0x0063B750 / 0x0063B7F0): Ego_r.pdb ?IsPosInMap@CWorldMap@@QBE_NABVC2DCoordI@@@Z (Ego_r 0x004CFD60; retail
     // 0x004FC5B0), ?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z (Ego_r 0x006E6F30; retail 0x0063A660) and the protected

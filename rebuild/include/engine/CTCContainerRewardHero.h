@@ -24,6 +24,11 @@ public:
     // wf18 (row 0x007EB6A0): Ego_r.pdb ?HasReward@CTCContainerRewardHero@@QBE_NXZ, out of line at 0x0074E500 (landed). Declaration only.
     bool HasReward() const;  // 0x0074E500
 #endif
+#ifdef FABLE_RETAIL_CTCCONTAINERREWARDHERO_REWARDHEROWITHITEMS
+public:
+    // Opt-in (row 0x0074EE90): Ego_r.pdb ?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ. Declaration only.
+    bool RewardHeroWithItems();                                          // 0x0074EE90
+#endif
 #ifdef FABLE_RETAIL_CTCCONTAINERREWARDHERO_GETREWARDITEMS
     // agentC29 (row 0x0074E860): Ego_r.pdb ?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@...@@std@@AAJ@Z
     // (FableWin 0x0259A5F0), ?GetDynamicPotionDefIndex / ?GetDynamicResurrectionDefIndex@CTCContainerRewardHero@@IBEJXZ (retail 0x0074E280 /

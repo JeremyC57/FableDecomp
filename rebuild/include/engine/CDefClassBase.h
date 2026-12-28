@@ -25,6 +25,9 @@
 // default ctor ??0CDefClassBase@@AAE@XZ (derived defs reach it through friendship); it is not declared here yet.
 #ifdef FABLE_RETAIL_DEF_CLASS_BASE
 #include <stddef.h>
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_FORCEINLINE
+#include "fable_compiler.h"
+#endif
 #include "rebuild_abi.h"
 #include "engine/CDefPointeeBase.h"
 class CCharString;
@@ -59,7 +62,23 @@ public:
 #endif
     };
     CDefClassBase(const CDefClassBase&);                                 // 0x0046644C
-#ifndef FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
+#if defined(FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_FORCEINLINE)
+    // Retail opt-in (rows 0x007D14B0, 0x007D17A0, 0x007D24F0): the member copy of 0x00431F10 written out and expanded at every site, the base copy
+    // 0x00431F60 with it, as those rows show it. The implicit operator= gives the same row, but also an out-of-line copy with the base copy expanded that the derived
+    // operator= calls; the home 0x00431F10 (77 bytes, `call 0x00431F60` at 0x00431F19) is inferred to come from another unit. Not with FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN.
+    // Inline-budget: FABLE_FORCEINLINE -- Fable.exe expands the member copy at every element; with the implicit operator= the rows are the same, but the derived
+    //   operator= in those units calls a ??4CDefClassBase of 102 bytes (0x00431F10: 77 bytes).
+    FABLE_FORCEINLINE CDefClassBase& operator=(const CDefClassBase& other)
+    {
+        CDefPointeeBase::operator=(other);
+        PDefManager = other.PDefManager;
+        GlobalIndex = other.GlobalIndex;
+        Setup = other.Setup;
+        Template = other.Template;
+        DefaultValsApplied = other.DefaultValsApplied;
+        return *this;
+    }
+#elif !defined(FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN)
     CDefClassBase& operator=(const CDefClassBase&);                      // 0x00431F10 (Ego_r ??4CDefClassBase@@QAEAAV0@ABV0@@Z; out of line: an implicit one inlines the 0x00431F60 base copy, retail calls it)
 #else
     // Retail opt-in (chunk 783, row 0x004321F0 NUISystem::CUIMiscThingsDef::operator=): operator= is the implicit one. In the

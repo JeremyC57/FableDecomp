@@ -86,6 +86,11 @@ private:
     float ShinyStrength;
     float Transparency;
     CCharString Name;
+#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_HASEXTENDEDPROPERTIES_DECL
+    // Retail opt-in (row 0x00ABFCD0): declaration of 0x00ABFCD0 only, under its decided name and types; off by default, no layout change.
+public:
+    bool HasExtendedProperties() const;   // 0x00ABFCD0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(46, sizeof(C3DMeshFileMaterialChunk) == 0x50);
 #endif // FABLE_ENGINE_C3DMESHFILEMATERIALCHUNK_H
@@ -122,6 +127,11 @@ public:
     float            ShinyStrength;                          // +0x44
     float            Transparency;                           // +0x48
     CCharStringData* Name_PStringData;                       // +0x4c CCharString::PStringData
+#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_HASEXTENDEDPROPERTIES_DECL
+    // Retail opt-in (row 0x00ABFCD0): declaration of 0x00ABFCD0 only, under its decided name and types; off by default, no layout change.
+public:
+    bool HasExtendedProperties() const;   // 0x00ABFCD0
+#endif
 };
 #pragma pack(pop)
 

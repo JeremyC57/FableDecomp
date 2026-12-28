@@ -30,6 +30,10 @@ public:
     CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
 #endif
 public:
+#ifdef FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_CTOR
+    // Opt-in (row 0x00DF5C90): Ego_r.pdb / FableWin.pdb ??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z. Declaration only.
+    CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00DF5C90
+#endif
     virtual void RegisterMain();                                         // 0x00DF5F50
     virtual void Main();                                                 // 0x00DF6010
     virtual void Init();

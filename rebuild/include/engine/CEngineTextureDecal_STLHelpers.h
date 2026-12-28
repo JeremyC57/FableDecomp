@@ -37,6 +37,10 @@ inline _Vector_base<CCompositeBlendDesc, allocator<CCompositeBlendDesc> >::_Vect
 
 #pragma optimize("y", off)
 template<>
+#ifdef FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_CALLED
+// Inline-budget: noinline, opt-in -- the units of 0x00BEEA00, 0x00BEEDA0 and 0x00B2F5E0 call 0x005BB346 and need its body visible (a declaration alone changes their bytes); VC7.1 expands the size body without this.
+__declspec(noinline)
+#endif
 inline vector<CCompositeBlendDesc, allocator<CCompositeBlendDesc> >::vector(const vector& other)
     : _Vector_base<CCompositeBlendDesc, allocator<CCompositeBlendDesc> >(other.size(), other.get_allocator())
 {
