@@ -1,0 +1,23 @@
+orphan check: 19 symbols to census (--symbols)
+orphan check: 34922 landed candidate objects
+orphan check: preprocessor cache 37870 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34922 hits (2948 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$_M_allocate_and_copy@PAVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPAV2@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CQuadric@QuadricOptimiserInternals@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ComputeContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCVertexPairContraction@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ComputeOptimalVertexPlacement@COptimisedPrimitive@QuadricOptimiserInternals@@AAE?AVC3DVector@@ABVCQuadric@2@ABV3@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ComputeSubContractionCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEMABVCSubContraction@2@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ComputeVertexCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCOptimisedVertex@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EvaluateError@CQuadric@QuadricOptimiserInternals@@QBENABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimisedFace@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@@QBEMABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetInverseMatrixPart@CQuadric@QuadricOptimiserInternals@@QBE?AVCMatrix3x4@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?MakeOrthogonal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Optimise@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@ABVCVertexPairContraction@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

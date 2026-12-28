@@ -1,0 +1,9 @@
+# leaf ?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimisedFace@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?GFFastOneOverSqrt@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??TC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	144	-	n	n	?Normalise@C3DVector@@QAEAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?IsNonZero@C3DVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@VCOptimisedVertex@QuadricOptimiserInternals@@@@QBEABVCOptimisedVertex@QuadricOptimiserInternals@@I@Z

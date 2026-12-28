@@ -1,0 +1,7 @@
+# leaf ?reserve@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@QAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@QAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXXZ

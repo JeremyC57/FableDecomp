@@ -1,0 +1,9 @@
+selection	2	2	same
+size	114	114	same
+value	0	0	same
+bytes	63d21eef14f16693ea8c7414d51e56f3769a53a4	63d21eef14f16693ea8c7414d51e56f3769a53a4	same
+relocs	3	3	same
+  reloc	+2c	type 20	??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z
+  reloc	+3a	type 20	_free
+  reloc	+50	type 20	_malloc
+IDENTICAL

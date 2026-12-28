@@ -1,0 +1,17 @@
+# leaf ?ComputeOptimalVertexPlacement@COptimisedPrimitive@QuadricOptimiserInternals@@AAE?AVC3DVector@@ABVCQuadric@2@ABV3@1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??GC3DVector@@QBE?BV0@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+EQ	EQ	00c25970	b,c	pickany	33	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?GetDeterminant@CQuadric@QuadricOptimiserInternals@@QBENXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetVectorPart@CQuadric@QuadricOptimiserInternals@@QBE?AVC3DVector@@XZ
+EQ	EQ	00ac6d50	a,b,c	strong	104	104	y	y	?EvaluateError@CQuadric@QuadricOptimiserInternals@@QBENABVC3DVector@@@Z
+NEQ	NEQ	00ac70f0	a,b,c	strong	231	237	y	y	?GetInverseMatrixPart@CQuadric@QuadricOptimiserInternals@@QBE?AVCMatrix3x4@@XZ

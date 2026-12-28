@@ -1,0 +1,9 @@
+??$?0K@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z
+??0?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV?$less@K@1@ABV?$allocator@K@1@@Z
+??0?$_Rb_tree_base@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@K@std@@U12@V?$allocator@U?$_Rb_tree_node@K@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@K@std@@@1@PAU?$_Rb_tree_node@K@1@@Z
+??0?$allocator@K@std@@QAE@XZ
+??0?$set@KV?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+??0CIndexList@QuadricOptimiserInternals@@QAE@XZ
+?_M_empty_initialize@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXXZ
+?allocate@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAEPAU?$_Rb_tree_node@K@2@I@Z

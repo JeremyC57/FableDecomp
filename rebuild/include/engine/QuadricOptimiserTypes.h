@@ -62,6 +62,11 @@ class CIndexList {public:
 #ifdef FABLE_RETAIL_QUADRIC_INDEX_LOOKUP_PASS32
  bool HasIndex(unsigned long index) const;
 #endif
+#ifdef FABLE_RETAIL_QUADRIC_CINDEXLIST_SIZE
+ // Opt-in (row 0x00AC8C80): FableWin.pdb ?Empty@ and ?GetSize@CIndexList (both const), lib_3d_quadric_optimiser_internals.hpp lines 49 and 50.
+ bool Empty() const { return Indices.size() == 0; }
+ unsigned long GetSize() const { return Indices.size(); }
+#endif
  void AddIndex(unsigned long index){Indices.insert(index);}
 #ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
  // Nested opt-in (row 0x00ACCBF0): Ego_r.pdb / FableWin.pdb ?GetUnion@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z (out of
@@ -85,6 +90,15 @@ class CUniqueVertex {public:
 class CContractionReference;class COptimisedPrimitive;
 #endif
 class COptimisedVertex {public:
+#ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_CGROUP
+ // Opt-in (rows 0x00ACA5F0 0x00AD04E0 0x00AD4010): Ego_r.pdb / FableWin.pdb record COptimisedVertex::CGroup, 8 bytes, both constructors written in the class;
+ // the default one is not used here. CompareWeight is out of line at 0x00AC6B40.
+ class CGroup {public:
+  unsigned long BoneIndex;float BoneWeight;
+  CGroup(unsigned long bone_index,float bone_weight):BoneIndex(bone_index),BoneWeight(bone_weight){}
+  static bool FABLE_FASTCALL CompareWeight(const CGroup& a,const CGroup& b);                       // 0x00AC6B40
+ };
+#endif
  C3DVector Position,Normal,TextureCoord;CQuadric PositionError;float Cost;
 #ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
  // Retail opt-in (row 0x00ACDB80; needs FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX): Ego_r.pdb COptimisedVertex FaceList is a CIndexList and

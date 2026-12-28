@@ -1,6 +1,7 @@
 // QuadricOptimiserInternals::COptimisedPrimitive::Initialise(const COptimisationParameters& parameters) -- set up the quadric optimiser: per-vertex face lists, adjacency and segments, the plane / crease / border quadrics of every vertex, the initial vertex costs, then every edge and same-position vertex pair as a contraction in the cost-ordered list, registered with both of its vertices
 // Grade: RELOCATION_MATCH (wfE8 8th agent; 7th agent left DIFFER(7256v7256) with a 12-line x87 order residue).
 // Leaf: ?Initialise@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXABVCOptimisationParameters@2@@Z
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ACA830, 7256 bytes, thiscall `ret 4`, aligned frame 0xD4, no EH.
 // Spellings: EVIDENCED -- crease `COptimisedVertex* vertices = Vertices.begin();` (Vertices._M_start loaded once into ebx at 0x00ACB122,
@@ -16,7 +17,25 @@
 // Inferred: 6 dead release asserts (fable_assert.h, FABLE_RETAIL_ASSERT_DEAD_ARM) before the unique-vertex pair loop: device d, they
 //   re-key the c2 symbol-numbered ties (pass-2 product order 0x00ACABD2, first length 0x00ACAAF9, SIB order 0x00ACBF3B); 7..12
 //   identical asserts also match, 0..5 do not.
+// FITTED too: MakeOrthogonal's dot product is written as running statements in X, Y, Z order; FableWin 0x034C7F20 calls C3DVector::Dot there. With that call and the Dot
+//   text that Initialise and FindAdjacentFaces need, the products load `normal` first (0x00AC7263 loads `vect` first); the running-sum Dot of the shared header
+//   gives MakeOrthogonal its bytes and takes them from the other two.
+// Inferred: the index asserts before the three uses of Faces in ComputeVertexCost. FableWin's CArray::At 0x034D0650 has that check ("index<size()"); here it is a dead
+//   arm that sets the order of three squared lengths (first at 0x00AC8DB5). Two of the three are enough, one is not.
+// Inline-budget: #pragma inline_depth(0) -- the first `itr++` of ComputeVertexCost: 0x00AC8F49 calls 0x00AD0A70, while the `itr++` of the loop below it is expanded, so neither
+//   a flag for the row nor a body that is only declared can do it. The pragma covers that one statement.
+// Unit: this file is also the source of the thin rows 0x00AC7200 (MakeOrthogonal), 0x00AC7CB0 (GetFaceNormal), 0x00AC8C80 (ComputeVertexCost) and 0x00AC9A60 (FindAdjacentFaces). Initialise and FindAdjacentFaces need the body of GetFaceNormal 0x00AC7CB0 visible (7272 and 743 bytes with it only declared).
 #define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_SET_COPY
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_CARRAY_ORIGINAL_AT_VECTOR_INDEX_PASS22
+#define FABLE_RETAIL_QUADRIC_ADJACENT_FACE_PASS32
+#define FABLE_RETAIL_QUADRIC_FACE_FOLD_PASS27
+#define FABLE_RETAIL_QUADRIC_CINDEXLIST_INTERSECTION
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_JOINADJACENTFACES
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_SET
@@ -39,65 +58,31 @@
 #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
 #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_TREE_POSTINC
+#define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
+#define FABLE_RETAIL_QUADRIC_CINDEXLIST_SIZE
 #include <new>
+#include "fable_compiler.h"
 #include "fable_assert.h"
 #include "stlport/fable_map.h"
 #include "engine/CArray.h"
 #include "engine/CCountedPointer.h"
 #include "engine/C3DVector.h"
+#include "engine/GFIsNonZero.h"
+#include "engine/GFSqr.h"
 #include "engine/QuadricOptimiserTypes.h"
 #include "engine/COptimisedPrimitive.h"
 
 // operator[] of the contraction map is the landed 0x00AD6740; with the shared header's body the row used a copy with other bytes (150 against 137). The declaration leaves the call and the frame as in retail.
-extern template CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>& std::map<std::pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const std::pair<long, long>&);
-namespace QuadricOptimiserInternals {
+// operator[] of the vertices' contraction map is the landed 0x00AD64C0; built here the body has 169 bytes and is no copy of it.
+extern template QuadricOptimiserInternals::CContractionReference& std::map<unsigned long, QuadricOptimiserInternals::CContractionReference>::operator[](const unsigned long&);   // 0x00AD64C0
+extern template CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>& std::map<std::pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const std::pair<long, long>&);namespace QuadricOptimiserInternals {
 
 typedef std::map<unsigned long,CContractionReference> CPairContractionMap;
-
-void CQuadric::Clear()
-{
-    AA = 0.0;
-    AB = 0.0;
-    AC = 0.0;
-    AD = 0.0;
-    BB = 0.0;
-    BC = 0.0;
-    BD = 0.0;
-    CC = 0.0;
-    CD = 0.0;
-    DD = 0.0;
-    Weight = 0.0;
-}
-
-void CQuadric::operator+=(const CQuadric& other)
-{
-    AA += other.AA;
-    AB += other.AB;
-    AC += other.AC;
-    AD += other.AD;
-    BB += other.BB;
-    BC += other.BC;
-    BD += other.BD;
-    CC += other.CC;
-    CD += other.CD;
-    DD += other.DD;
-    Weight += other.Weight;
-}
-
-void CQuadric::operator*=(double scale)
-{
-    AA *= scale;
-    AB *= scale;
-    AC *= scale;
-    AD *= scale;
-    BB *= scale;
-    BC *= scale;
-    BD *= scale;
-    CC *= scale;
-    CD *= scale;
-    DD *= scale;
-    Weight *= scale;
-}
 
 C3DVector COptimisedPrimitive::GetFaceNormal(const COptimisedFace& face) const
 {
@@ -110,6 +95,52 @@ C3DVector COptimisedPrimitive::GetFaceNormal(const COptimisedFace& face) const
     return normal;
 }
 
+namespace {
+// Fidelity: scaffolding, not retail. Clear, operator*= and operator+= (0x00AC6CE0, 0x00AC6EF0, 0x00AC6E80) are expanded at every use here, and called in 0x00AC92C0 of
+//   the same retail object. With their bodies in this file the homes stand twice; only declared, the row calls them (DIFFER 5737v7256). So the expansions are written as helpers.
+inline void ClearQuadric(CQuadric& quadric)
+{
+    quadric.AA = 0.0;
+    quadric.AB = 0.0;
+    quadric.AC = 0.0;
+    quadric.AD = 0.0;
+    quadric.BB = 0.0;
+    quadric.BC = 0.0;
+    quadric.BD = 0.0;
+    quadric.CC = 0.0;
+    quadric.CD = 0.0;
+    quadric.DD = 0.0;
+    quadric.Weight = 0.0;
+}
+inline void ScaleQuadric(CQuadric& quadric, double scale)
+{
+    quadric.AA *= scale;
+    quadric.AB *= scale;
+    quadric.AC *= scale;
+    quadric.AD *= scale;
+    quadric.BB *= scale;
+    quadric.BC *= scale;
+    quadric.BD *= scale;
+    quadric.CC *= scale;
+    quadric.CD *= scale;
+    quadric.DD *= scale;
+    quadric.Weight *= scale;
+}
+inline void AddQuadric(CQuadric& quadric, const CQuadric& other)
+{
+    quadric.AA += other.AA;
+    quadric.AB += other.AB;
+    quadric.AC += other.AC;
+    quadric.AD += other.AD;
+    quadric.BB += other.BB;
+    quadric.BC += other.BC;
+    quadric.BD += other.BD;
+    quadric.CC += other.CC;
+    quadric.CD += other.CD;
+    quadric.DD += other.DD;
+    quadric.Weight += other.Weight;
+}
+}
 void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
 {
     Parameters = parameters;
@@ -118,7 +149,7 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
 
     for (unsigned long i = 0; i < Vertices.size(); i++) {
         COptimisedVertex& vertex = Vertices[i];
-        vertex.PositionError.Clear();
+        ClearQuadric(vertex.PositionError);
         vertex.Cost = 0.0f;
     }
 
@@ -153,17 +184,17 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
         if (normal.IsNonZero()) {
             normal.Normalise();
             quadric.Initialise(normal, vertex2.Position, 1.0f);
-            quadric *= longest * longest * 0.5f;
-            vertex0.PositionError += quadric;
-            vertex1.PositionError += quadric;
-            vertex2.PositionError += quadric;
+            ScaleQuadric(quadric, longest * longest * 0.5f);
+            AddQuadric(vertex0.PositionError, quadric);
+            AddQuadric(vertex1.PositionError, quadric);
+            AddQuadric(vertex2.PositionError, quadric);
         }
     }
 
     for (unsigned long i = 0; i < Vertices.size(); i++) {
         COptimisedVertex& vertex = Vertices[i];
         if (vertex.PositionError.Weight > 0.0)
-            vertex.PositionError *= scaling_squared / vertex.PositionError.Weight;
+            ScaleQuadric(vertex.PositionError, scaling_squared / vertex.PositionError.Weight);
     }
 
     for (unsigned long i = 0; i < Faces.size(); i++) {
@@ -184,9 +215,9 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
                     unsigned long index_b = face.VertexIndices[(e + 1) % 3];
                     quadric.Initialise(crease_normal, vertex_a.Position, 1.0f);
                     float weight = -dot;    // FITTED: one more float IL tuple moves the post-call scheduling (0x00ACB22D..0x00ACB258)
-                    quadric *= weight;
-                    vertex_a.PositionError += quadric;
-                    vertices[index_b].PositionError += quadric;
+                    ScaleQuadric(quadric, weight);
+                    AddQuadric(vertex_a.PositionError, quadric);
+                    AddQuadric(vertices[index_b].PositionError, quadric);
                 }
             }
         }
@@ -205,9 +236,9 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
             if (edge_normal.IsNonZero())
                 edge_normal.Normalise();
             quadric.Initialise(edge_normal, vertex_a.Position, 0.0f);
-            quadric *= edge.GetSquaredMagnitude() * parameters.EdgeWeight * scaling_squared;
-            vertex_a.PositionError += quadric;
-            vertex_b.PositionError += quadric;
+            ScaleQuadric(quadric, edge.GetSquaredMagnitude() * parameters.EdgeWeight * scaling_squared);
+            AddQuadric(vertex_a.PositionError, quadric);
+            AddQuadric(vertex_b.PositionError, quadric);
             vertex_a.Cost += parameters.EdgeCost;
             vertex_b.Cost += parameters.EdgeCost;
         }
@@ -304,4 +335,107 @@ void COptimisedPrimitive::Initialise(const COptimisationParameters& parameters)
     }
 }
 
+
+void COptimisedPrimitive::FindAdjacentFaces()
+{
+    Edges.clear();
+    for (unsigned long c_face = 0; c_face < Faces.size(); ++c_face) {
+        COptimisedFace& face = Faces[c_face];
+        for (unsigned long c_side = 0; c_side < 3; ++c_side) {
+            if (face.Edges[c_side] == -1) {
+                unsigned long unique1 = face.GetUniqueVertexIndex(c_side);
+                unsigned long unique2 = face.GetUniqueVertexIndex((c_side + 1) % 3);
+                CIndexList facelist_1(UniqueVertices.At(unique1).FaceList);
+                CIndexList facelist_2(UniqueVertices.At(unique2).FaceList);
+                CIndexList facelist = facelist_1.GetIntersection(facelist_2);
+                std::set<unsigned long>::iterator face_itr;
+                for (face_itr = facelist.Begin();
+                     face_itr != facelist.End(); ++face_itr) {
+                    unsigned long face_index = *face_itr;
+                    if (face_index != c_face) {
+                        COptimisedFace& face2 = Faces[face_index];
+                        if (GetFaceNormal(face).Dot(GetFaceNormal(face2)) > -0.99f)
+                            JoinAdjacentFaces(c_face, face_index);
+                    }
+                }
+            }
+        }
+    }
+}
+
+C3DVector COptimisedPrimitive::MakeOrthogonal(const C3DVector& vect, const C3DVector& normal) const
+{
+    C3DVector result = vect;
+    float vect_len = vect.GetMagnitude();
+    if (GFIsNonZero(vect_len)) {
+        float dot = vect.X * normal.X;
+        dot += vect.Y * normal.Y;
+        dot += vect.Z * normal.Z;
+        result -= normal * dot;
+        if (result.IsNonZero())
+            result *= vect_len / result.GetMagnitude();
+    }
+    return result;
+}
+
+void COptimisedPrimitive::ComputeVertexCost(COptimisedVertex& vertex)
+{
+    float cost = 0.0f;
+    const CIndexList& face_indices = vertex.FaceList;
+    if (!face_indices.Empty()) {
+        std::set<unsigned long>::iterator itr;
+        C3DVector vertex_normal(0.0f, 0.0f, 0.0f);
+        CArray<C3DVector> face_normals;
+        face_normals.reserve(face_indices.GetSize());
+        for (itr = face_indices.Begin(); itr != face_indices.End(); ++itr) {
+            unsigned long face_index = *itr;
+            FABLE_RETAIL_ASSERT(face_index < Faces.size());
+            C3DVector face_normal = GetFaceNormal(Faces[face_index]);
+            vertex_normal += face_normal;
+            face_normals.push_back(face_normal);
+        }
+        if (vertex_normal.IsNonZero())
+            vertex_normal.Normalise();
+        itr = face_indices.Begin();
+        unsigned long face_index = *itr;
+        FABLE_RETAIL_ASSERT(face_index < Faces.size());
+        const COptimisedFace& first_face = Faces[face_index];
+        C3DVector u_tangent = MakeOrthogonal(first_face.UTangent, vertex_normal);
+        C3DVector v_tangent = MakeOrthogonal(first_face.VTangent, vertex_normal);
+        C3DVector min_u_tangent = u_tangent;
+        C3DVector max_u_tangent = u_tangent;
+        C3DVector min_v_tangent = v_tangent;
+        C3DVector max_v_tangent = v_tangent;
+        float u_magnitude = u_tangent.GetMagnitude();
+        float v_magnitude = v_tangent.GetMagnitude();
+#pragma inline_depth(0)
+        itr++;
+#pragma inline_depth()
+        for (; itr != face_indices.End(); itr++) {
+            face_index = *itr;
+            FABLE_RETAIL_ASSERT(face_index < Faces.size());
+            const COptimisedFace& face = Faces[face_index];
+            u_tangent = MakeOrthogonal(face.UTangent, vertex_normal);
+            v_tangent = MakeOrthogonal(face.VTangent, vertex_normal);
+            min_u_tangent.LimitUpper(u_tangent);
+            max_u_tangent.LimitLower(u_tangent);
+            min_v_tangent.LimitUpper(v_tangent);
+            max_v_tangent.LimitLower(v_tangent);
+            if (u_magnitude < u_tangent.GetMagnitude())
+                u_magnitude = u_tangent.GetMagnitude();
+            if (v_magnitude < v_tangent.GetMagnitude())
+                v_magnitude = v_tangent.GetMagnitude();
+        }
+        C3DVector delta_u_tangent = max_u_tangent - min_u_tangent;
+        C3DVector delta_v_tangent = max_v_tangent - min_v_tangent;
+        if (GFIsNonZero(u_magnitude) && cost < delta_u_tangent.GetMagnitude() / u_magnitude)
+            cost = delta_u_tangent.GetMagnitude() / u_magnitude;
+        if (GFIsNonZero(v_magnitude) && cost < delta_v_tangent.GetMagnitude() / v_magnitude)
+            cost = delta_v_tangent.GetMagnitude() / v_magnitude;
+    }
+    cost = GFSqr(cost);
+    if (cost > 1.0f)
+        vertex.Cost = Parameters.TexturePenalty;
+    vertex.Cost = cost * Parameters.TextureWeight;
+}
 }

@@ -1,0 +1,9 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13662 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 34201 landed candidate objects
+orphan check: preprocessor cache 37070 hits, 75 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34195 hits (2944 of them thin rows read from their unit), 6 compiled ($S/orphan_cache)
+  ??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_allocate_and_copy@PBVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPBV234@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@X_00ac7ff0@@QBEMABU123@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV3@0@Z: 0 landed objects define or reference it, 0 not cleared

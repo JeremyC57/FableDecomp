@@ -1,0 +1,5 @@
+# leaf ?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@X_00ac7ff0@@QBEMABU123@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?increment@_Rb_tree_iterator@std@X_00ac7ff0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?find@?$map@IM@std@X_00ac7ff0@@QBEPAU_Rb_tree_node@23@I@Z

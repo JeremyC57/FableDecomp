@@ -5475,7 +5475,6 @@ __imp__ntohs@4	01440538	008f8bb0
 ?remove@?$list@PAVLSocket@@@@QAEXABQAVLSocket@@@Z	0090b8e0	0090ac50
 ??$_Construct@VCBezierCurve@@V1@@std@@YIXPAVCBezierCurve@@ABV1@@Z	00913590	00913e70
 ?_M_push_back_aux_v@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXABVCBezierCurve@@@Z	00913d60	00913e70
-?_M_allocate_and_copy@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV3@0@Z	00920f90	00920ff0
 ??$__adjust_heap@PAV?$CIntelligentPointer@$$CBVCThing@@@@HV1@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@HHV1@P6I_N11@Z@Z	00926850	009274b0
 ??$__copy_backward@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00926760	00927740
 ??$__unguarded_linear_insert@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@V1@P6I_N11@Z@Z	009265c0	00927740
@@ -10434,7 +10433,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_7C3DMeshFileTrianglesChunk@@6B@	0129ed34	00abc890
 ??$__uninitialized_copy@PBV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PBV1@0PAV1@ABU__false_type@0@@Z	00ad1ae0	00ad26d0
 ?_M_erase@?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@Z	00ad3fb0	00ad3fb0
-??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z	00ad04e0	00ad4010
 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@Z	00ad5240	00ad5240
 ??4COptimisedVertex@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z	00ad7050	00ad78d0
 ??$__copy@PAVC3DGroup2@@PAV1@H@std@@YIPAVC3DGroup2@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00ae7a20	00ae7f30
@@ -48751,3 +48749,6 @@ __real@45942000	01257088	005faba0
 ?GetMinBufferSamples@CSalOutputKS@@UBEIXZ	00c5ed80	00c5ed80
 ??1CSalOutputKS@@UAE@XZ	00c5eca0	00c5edf0
 ??_GCSalOutputKS@@UAEPAXI@Z	00c5edf0	00c5edf0
+??$_M_allocate_and_copy@PAVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPAV2@0@Z	00920f90	00920f90
+??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z	00ad04e0	00ad04e0
+?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z	00ad8310	00ad8310

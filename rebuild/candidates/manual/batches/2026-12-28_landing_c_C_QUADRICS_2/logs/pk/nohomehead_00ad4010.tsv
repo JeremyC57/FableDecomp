@@ -1,0 +1,6 @@
+?_M_clear@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@00@Z
+?allocate@?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@QAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@I@Z
+?capacity@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@QAEXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@I@Z
+?size@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ

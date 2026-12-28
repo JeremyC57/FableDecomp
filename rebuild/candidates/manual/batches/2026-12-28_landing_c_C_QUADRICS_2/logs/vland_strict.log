@@ -1,0 +1,57 @@
+addr       parity           behav  name
+00920f90   RELOCATION_MATCH PASS   _M_allocate_and_copy
+00ac6d50   MATCH            PASS   EvaluateError
+00ac70f0   RELOCATION_MATCH PASS   GetInverseMatrixPart
+00ac7cb0   RELOCATION_MATCH PASS   GetFaceNormal
+00ac9a60   WARN RELOC_NAME: ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z -> 00ad3a10 labelled 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree'
+00ac9a60   RELOCATION_MATCH PASS   FindAdjacentFaces
+00accbf0   RELOCATION_MATCH PASS   PerformSubContraction
+00ad04e0   RELOCATION_MATCH PASS   _M_allocate_and_copy
+00ad8310   RELOCATION_MATCH PASS   resize
+
+WINS: 8
+  00920f90 RELOCATION_MATCH std::vector<C3DVector>::??$_M_allocate_and_copy@PAVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPAV2@0@Z
+  00ac6d50 MATCH QuadricOptimiserInternals::CQuadric::?EvaluateError@CQuadric@QuadricOptimiserInternals@@QBENABVC3DVector@@@Z
+  00ac70f0 RELOCATION_MATCH QuadricOptimiserInternals::CQuadric::?GetInverseMatrixPart@CQuadric@QuadricOptimiserInternals@@QBE?AVCMatrix3x4@@XZ
+  00ac7cb0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimisedFace@2@@Z
+  00ac9a60 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?FindAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ
+  00accbf0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@ABVCVertexPairContraction@2@@Z
+  00ad04e0 RELOCATION_MATCH std::vector<COptimisedVertex::CGroup>::??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z
+  00ad8310 RELOCATION_MATCH std::vector<QuadricOptimiserInternals::CUniqueVertex>::?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+00920ff0   RELOCATION_MATCH PASS   reserve
+00ac6e80   MATCH            PASS   operator+=
+00ac7200   RELOCATION_MATCH PASS   MakeOrthogonal
+00ac7ff0   RELOCATION_MATCH PASS   GetGroupDifference
+00aca5f0   WARN RELOC_NAME: ??$sort@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z@Z -> 00ad7550 labelled 'std::sort<QuadricOptimiserInternals::COptimisedVertex::CGroup *, bool (__fastcall *)(QuadricOptimiserInternals::COptimisedVertex::CGroup const &, QuadricOptimiserInternals::COptimisedVertex::CGroup const &)>'
+00aca5f0   RELOCATION_MATCH PASS   LimitGroupCount
+00acd960   RELOCATION_MATCH PASS   Optimise
+00ad4010   RELOCATION_MATCH PASS   reserve
+00ac8c80   RELOCATION_MATCH PASS   ComputeVertexCost
+
+WINS: 8
+  00920ff0 RELOCATION_MATCH std::vector::?reserve@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z
+  00ac6e80 MATCH QuadricOptimiserInternals::CQuadric::??YCQuadric@QuadricOptimiserInternals@@QAEXABV01@@Z
+  00ac7200 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?MakeOrthogonal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABV3@0@Z
+  00ac7ff0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@@QBEMABV12@@Z
+  00aca5f0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?LimitGroupCount@COptimisedVertex@QuadricOptimiserInternals@@QAEXK@Z
+  00acd960 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?Optimise@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+  00ad4010 RELOCATION_MATCH std::vector::?reserve@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z
+  00ac8c80 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?ComputeVertexCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCOptimisedVertex@2@@Z
+addr       parity           behav  name
+00ac6ce0   RELOCATION_MATCH PASS   Clear
+00ac6f50   MATCH            PASS   RemapIndex
+00ac7750   RELOCATION_MATCH PASS   ComputeOptimalVertexPlacement
+00ac82a0   RELOCATION_MATCH PASS   ComputeSubContractionCost
+00aca830   RELOCATION_MATCH PASS   Initialise
+00acdb80   RELOCATION_MATCH PASS   COptimisedPrimitive
+00ad4c40   RELOCATION_MATCH PASS   CUniqueVertex
+
+WINS: 7
+  00ac6ce0 RELOCATION_MATCH QuadricOptimiserInternals::CQuadric::?Clear@CQuadric@QuadricOptimiserInternals@@QAEXXZ
+  00ac6f50 MATCH QuadricOptimiserInternals::COptimisedFace::?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z
+  00ac7750 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?ComputeOptimalVertexPlacement@COptimisedPrimitive@QuadricOptimiserInternals@@AAE?AVC3DVector@@ABVCQuadric@2@ABV3@1@Z
+  00ac82a0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?ComputeSubContractionCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEMABVCSubContraction@2@ABVC3DVector@@@Z
+  00aca830 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?Initialise@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXABVCOptimisationParameters@2@@Z
+  00acdb80 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::??0COptimisedPrimitive@QuadricOptimiserInternals@@QAE@AAVC3DMeshFilePrimitiveChunk@@@Z
+  00ad4c40 RELOCATION_MATCH QuadricOptimiserInternals::CUniqueVertex::??0CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ

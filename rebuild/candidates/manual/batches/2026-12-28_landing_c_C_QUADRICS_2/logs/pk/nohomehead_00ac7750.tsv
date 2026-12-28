@@ -1,0 +1,13 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CMatrix3x4@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??GC3DVector@@QBE?BV0@XZ
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetDeterminant@CQuadric@QuadricOptimiserInternals@@QBENXZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?GetVectorPart@CQuadric@QuadricOptimiserInternals@@QBE?AVC3DVector@@XZ
+?sqrt@@YAMM@Z
+_sqrtf

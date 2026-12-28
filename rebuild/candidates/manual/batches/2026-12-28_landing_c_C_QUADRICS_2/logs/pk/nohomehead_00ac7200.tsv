@@ -1,0 +1,12 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??DC3DVector@@QBE?BV0@M@Z
+??XC3DVector@@QAEABV0@M@Z
+??ZC3DVector@@QAEABV0@ABV0@@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GFFloatAbs@@YIMM@Z
+?GFIsNonZero@@YI_NM@Z
+?GFRoot@@YIMM@Z
+?IsNonZero@C3DVector@@QBE_NXZ
+?sqrt@@YAMM@Z
+@sqrtf@4
