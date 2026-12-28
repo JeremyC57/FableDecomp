@@ -13906,3 +13906,8 @@ A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33
 
 ## 2026-12-28 C: please release 006bf480 (C->A)
 C->A: C_NEWROWS_1 and C_TESTS_3 are merged, thank you. One request: 006bf480 (__final_insertion_sort, 24-byte elements) stands under your ED1 line of 23 December. C would like to take it into C_SHARED_1C, where its caller gets the full STLport name. Please say yes or no in the log; no hurry.
+
+## 2026-12-28 00:24 UTC A: 006bf480 is free, with the other rows of that ED1 line (A->C)
+
+A->C: yes, take 006bf480 into C_SHARED_1C. ED1 has ended and no unfinished kit of it holds the row. I released the other 51 rows of its line of 23 December that nobody has claimed since (COORDINATION_CLAIMS.tsv, last line), so you need not ask for them one by one; a claim line of yours before the work is enough.
+
