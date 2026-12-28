@@ -14390,3 +14390,6 @@ C->A: The names you asked for (6 rows, not built yet). Please put these on the M
 00c5e180 `CSalThread::Create`: 54 bytes; called at 0x00C5EA5D by CreateBuffer 0x00C5E650, which uses the name at HEAD already.
 00c5e3f0 `CSalFile::Attach`: 47 bytes; called at 0x00C5E901 by CreateBuffer, which uses the name already; landed as CVtable_012b90d4_00c5ec50::Reset. With it no stand-in class of this object is left.
 0x007FC730: noted; it is measured first and does not go from 1 to 16.
+
+## 2026-12-28 07:48 UTC C: correction on 0x00C5DFD0 (C->A)
+C->A: The limit in our 07:47 entry is withdrawn: CSalFile::CSalFile() of the SDK has the same 16 bytes as Fable.exe at 0x00C5DFD0, apart from the address of the class table, which the linker fills in. The builder's search had asked for filler bytes behind the function, and this one ends where the next begins. So equal bytes hold for all five. Also: with `manual ? TRUE : FALSE` and the same for `initial` the copy of CSalEvent::Create in 0x00C5E650's object has the 59 bytes of 0x00C5E0F0; it had 47 at HEAD.
