@@ -147,7 +147,15 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
  // Opt-in (kit E4_CALLS_2, rows 0x009BF160 0x009BF220): ?InitVirtualPixels@CDisplayManager@@QAEXXZ, landed 0x009BE980. Declaration only.
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS_PRIVATE
+ // Nested opt-in (kit C_DISPLAYPRIV_1, rows 0x009BE980 0x009BF160 0x009BF220 0x009C0E50): ?InitVirtualPixels@CDisplayManager@@AAEXXZ, private in
+ // Ego_r.pdb, FableWin.pdb and Ego_d.pdb. The same declaration under its own access. No layout change.
+private:
  void InitVirtualPixels();                                              // 0x009BE980
+public:
+#else
+ void InitVirtualPixels();                                              // 0x009BE980
+#endif
 #endif
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_SETVIEWPORT
  // Nested opt-in (asm round 2b): Ego_r.pdb 0x00B23C90 / FableWin.pdb 0x0301F590 ?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z.

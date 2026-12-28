@@ -1,0 +1,4 @@
+009c0e50.obj ??_7CRenderManager@@6B@ retail 0129b400 slots 1 OK notes 0
+  0 OK 009c3100 ??_ECRenderManager@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 006d002e is in .text but no manifest function start (A4.1)
+GATE2 OK

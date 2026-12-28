@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009bf160   RELOCATION_MATCH PASS   SetRenderTarget
+
+WINS: 1
+  009bf160 RELOCATION_MATCH CDisplayManager::?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z
+addr       parity           behav  name
+009bf220   RELOCATION_MATCH PASS   SetRenderTargetAsBackScreen
+
+WINS: 1
+  009bf220 RELOCATION_MATCH CDisplayManager::?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ
+addr       parity           behav  name
+009c0e50   RELOCATION_MATCH PASS   Init
+
+WINS: 1
+  009c0e50 RELOCATION_MATCH CDisplayManager::?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z

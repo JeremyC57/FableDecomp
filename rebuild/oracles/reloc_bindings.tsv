@@ -24146,7 +24146,6 @@ _g_LeaderboardApproachDistance	013bb6ac	0092ae70
 ??1?$_List_base@PAVCDeviceResetCallback@@V?$allocator@PAVCDeviceResetCallback@@@std@@@std@@QAE@XZ	009c2220	009c01c0
 ??1CBusyResourceManager@@QAE@XZ	00a61b10	009c01c0
 ??1CVsyncCallbackTimer@@QAE@XZ	009f7330	009c01c0
-?InitVirtualPixels@CDisplayManager@@QAEXXZ	009be980	009c0e50
 ?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z	0098acf0	009c0e50
 ?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ	009be490	009c0e50
 _Direct3DCreate9@4	00bfefb0	009c0e50
@@ -48733,3 +48732,4 @@ __real@3f666666	0125fedc	006e11f0
 ??$AIAction_WaitForMessageCallback@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPBVCMessageEvent@@@Z	00969760	009683a0
 ?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da6d50	00da6d50
 ?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da7830	00da7830
+?InitVirtualPixels@CDisplayManager@@AAEXXZ	009be980	009be980

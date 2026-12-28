@@ -17481,7 +17481,7 @@ address	symbol	status	leaf_given
 009be870	?GetBestCompressedAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	RELOCATION_MATCH	?GetBestCompressedAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z
 009be8f0	?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z	RELOCATION_MATCH	?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z
 009be930	?IsValidRenderTargetFormat@CDisplayManager@@QAE_NABVCPixelFormat@@0@Z	RELOCATION_MATCH	IsValidRenderTargetFormat
-009be980	?InitVirtualPixels@CDisplayManager@@QAEXXZ	RELOCATION_MATCH	InitVirtualPixels
+009be980	?InitVirtualPixels@CDisplayManager@@AAEXXZ	RELOCATION_MATCH	?InitVirtualPixels@CDisplayManager@@AAEXXZ
 009beaa0	?SetGamma@CDisplayManager@@QAEXM_N@Z	RELOCATION_MATCH	SetGamma
 009becb0	?GetAVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	MATCH	GetAVisibleTelevisionScreenArea
 009bece0	?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	RELOCATION_MATCH	GetVVisibleTelevisionScreenArea

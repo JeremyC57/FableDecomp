@@ -1,0 +1,4 @@
+# leaf ?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetD3DSurface@CSurface@@QBEPAUIDirect3DSurface9@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@C2DBoxI@@QAEXJJJJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z

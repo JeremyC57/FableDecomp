@@ -1,0 +1,21 @@
+# leaf ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CRenderManager@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CCreateDeviceParameters@CDisplayManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CShaderRenderManager@@SIAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CExceptionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CGenericException@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ
+EQ	EQ	009c1220	b,c	pickany	3	3	n	n	?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCRenderManager@@@boost@@QAE@PAVCRenderManager@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?swap@?$scoped_ptr@VCRenderManager@@@boost@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAE@PAVCVsyncCallbackTimer@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?swap@?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$checked_delete@VCRenderManager@@@boost@@YAXPAVCRenderManager@@@Z
+EQ	EQ	009c1810	b,c	pickany	30	30	n	n	??_GCVsyncCallbackTimer@@QAEPAXI@Z
+EQ	EQ	009c3100	c	pickany	30	30	n	y	??_GCRenderManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCRenderManager@@@boost@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$checked_delete@VCVsyncCallbackTimer@@@boost@@YAXPAVCVsyncCallbackTimer@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@?$scoped_ptr@VCRenderManager@@@boost@@QAEXPAVCRenderManager@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?reset@?$scoped_ptr@VCVsyncCallbackTimer@@@boost@@QAEXPAVCVsyncCallbackTimer@@@Z
