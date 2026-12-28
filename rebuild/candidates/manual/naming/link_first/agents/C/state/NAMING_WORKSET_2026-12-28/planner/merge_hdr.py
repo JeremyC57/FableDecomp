@@ -1,6 +1,7 @@
 """merge_hdr.py: hdr/ = today's text of every changed shared header with the hunks of all inc_* folders. HDR_FILES.tsv (header, new?, off by default?, new switches, folders),
 HDR_CONFLICTS.tsv (what contradicts, and which form is proposed)."""
 from conf import *
+import hdr_edits
 import shutil
 CONF=[]
 def versions():
@@ -12,7 +13,7 @@ def versions():
             for b in(d,d+'tu/include/'):
                 for sub in('engine','stlport','libpk',''):
                     for p in glob.glob(b+(sub+'/**/*' if sub else '*.h'),recursive=bool(sub)):
-                        if os.path.isfile(p) and p.endswith(('.h','.inl')):p[len(b):] in KITHDR or V[p[len(b):]].append((n,p,os.path.getmtime(p)))
+                        if os.path.isfile(p) and p.endswith(('.h','.inl')):p[len(b):] in KITHDR or p[len(b):] in HDR_DROP or V[p[len(b):]].append((n,p,os.path.getmtime(p)))
     for k in V:V[k]=sorted(set(V[k]),key=lambda x:(x[0]!='inc_merged',x[2]))
     return V
 def hunks(B,p):
@@ -192,11 +193,14 @@ def strip_new(t,new):
             else:st.append(['k']);o.append('#if '+v)
         elif k=='endif':
             s=st.pop() if st else ['k']
+            if s[0]=='e':s[0]='k'
             if s[0]=='k' and live():o.append('#endif')
             elif len(s)>1 and len(s)>3 and live():o.append('#endif')
         else:
             s=st[-1]
             if s[0]=='d':continue
+            if s[0]=='e':s[0]='k'
+            if s[0]=='k' and len(s)==1 and k=='elif' and simp(e)=='0':s[0]='e';continue          # an arm of a kept group that nobody can take
             if s[0]=='k' and len(s)==1:o.append('#'+k+(simp(e) if k=='elif' else ''));continue
             up=all(x[0] in'k1' for x in st[:-1])
             if s[2]:s[0]='0';continue                                                      # an arm was taken
@@ -216,7 +220,11 @@ def strip_new(t,new):
         m=re.match(r'#\s*define\s+(\w+)(?:\s+(.*))?$',x)
         if m and m[1] in new:D[m[1]]=m[2] or ''
     if D:z=[re.sub(r'\s+',' ',re.sub(r'\b(%s)\b'%'|'.join(D),lambda m:D[m[1]],x)).strip() for x in z if not re.match(r'#\s*(define|undef)\s+(%s)\b'%'|'.join(D),x)]
-    return z
+    j=[]                                                                                     # line breaks between plain lines mean nothing
+    for x in z:
+        if j and x[0]!='#' and j[-1][0]!='#':j[-1]+=' '+x
+        else:j.append(x)
+    return j
 if __name__=='__main__':
     allm=allmacros();V=versions();H=ORD+'hdr/';shutil.rmtree(H,ignore_errors=True);os.makedirs(H);OUT=[('header','new file','off by default','new switches','folders','first difference for a reader without the switches')];HM=C.defaultdict(set)
     for rel in sorted(V):
@@ -226,6 +234,7 @@ if __name__=='__main__':
             if wt('rebuild/include/'+dn+'/'+x) is not None and wt('rebuild/include/'+x) is not None and not any(os.path.exists(os.path.dirname(p)+'/'+x) for _,p,_ in V[rel]):
                 t=re.sub(r'(?m)^([ \t]*#[ \t]*include[ \t]+")%s"'%re.escape(x),lambda m:m[1]+'../'*(dn.count('/')+1)+x+'"',t);CONF.append((rel,'includes "%s": in the tree that is %s/%s, not the main header the draft was tested with'%(x,dn,x),','.join(n for n,_,_ in V[rel]),'mended here: "%s%s", as stlport/fable_map.h does'%('../'*(dn.count('/')+1),x)))
         if b is not None and t==b:OUT.append((rel,'-','unchanged','-',','.join(n for n,_,_ in V[rel]),''));continue
+        t,no=hdr_edits.edit(rel,t);CONF.extend((rel,'condition of main (DECISIONS.md 35, hdr_edits.py) not put in',','.join(n for n,_,_ in V[rel]),x) for x in no)
         wr(H+rel,t);nm=sorted({x for l in t.split('\n') if IF.match(l) or re.match(r'\s*#\s*define\s',l) for x in WM.findall(l)[:1 if not IF.match(l) else None]}-allm);d=''
         if new and b is None:off='yes'
         else:

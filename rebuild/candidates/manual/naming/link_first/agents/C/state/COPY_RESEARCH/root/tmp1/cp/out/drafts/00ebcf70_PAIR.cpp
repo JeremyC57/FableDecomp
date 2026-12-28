@@ -19,6 +19,7 @@
 #include <string.h>
 #include "engine/C3DVector.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
+#define FABLE_RETAIL_CV_ORACLESCRIPT_CVO_ORACLEMARKER_CTOR
 #include "engine/CV_OracleScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 class CScriptGameResourceObjectMovieBase;
@@ -215,7 +216,21 @@ inline void NScript::CV_OracleScript::CVO_OracleMarker::Main()
     if (IsActiveThreadTerminating()) return _Fail_Val.Return();
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
-namespace {
-void* MakeEntity(const NScript::CV_OracleScript::CVO_OracleMarker& other) { return new NScript::CV_OracleScript::CVO_OracleMarker(other); }
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00EBCE80 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CV_OracleScript::CVO_OracleMarker::CVO_OracleMarker(CV_OracleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }
+inline CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CV_OracleScript::CVO_OracleMarker::Alloc(CV_OracleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+{
+    return CCountedPointer<CEntityScriptBase>(new CVO_OracleMarker(parent, data, me));
+}
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
+namespace {
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CV_OracleScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CV_OracleScript::CVO_OracleMarker::Alloc; }
+}
+

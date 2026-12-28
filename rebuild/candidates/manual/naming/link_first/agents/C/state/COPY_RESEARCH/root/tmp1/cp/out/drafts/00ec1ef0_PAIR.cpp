@@ -19,149 +19,48 @@
 // CHTG_FreedomFighter::Main 0x00D701C0 walk loop; the village ~CScriptThing exits call it out of line by VC7.1's per-site frequency rule (docs/pipeline/INLINE_DEPTH_REVISIT.md).
 // Naming wave 35: identity reg 00ec1959 "RandomPopulationVillager" in 00ec1910; Alloc 00ec1b70; vtable 012f1390 slot 1; PDB ?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CRandomPopulationCreature::Main (wave3/labels_alloc.tsv); PDB ?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CRandomPopulationCreature@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic); outer stand-in CV_RandomPopulationSimScript moved into NScript); same bytes.
-namespace NScript { class CPredicateBase; }
-#include "engine/C3DVector.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-struct CCountBlock { long References; void (__fastcall* DeleteFunc)(void* data); void* Data; };
-struct CCountedPointer {                                // CCountedPointer<CScriptThing>: {Data, Info}
-    void* Data;
-    CCountBlock* Info;
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->References;
-            if (Info->References == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C {vptr, PImp}
-    
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-                                 // slots 1..5
-                                // slots 7..74
-    CCountedPointer PImp;
-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
-    ~CScriptThing() { }                   // out of line 0x004AA840
-};
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CPredicateBase.h"
-#undef FABLE_RETAIL_NSCRIPT
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
-    CScriptThing Thing;
-    CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive() { }                                   // 0x00E241B0
-};
-}
-using NScript::CIsThingAlive;
-struct CCountedPointerWords { void* Data; void* Info; };
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-enum EScriptEntityMoveType;
-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
-    CCountedPointerWords PImp;
-    CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
-    virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
-    bool IsValid() const;                                 // 0x00CD23B9
-    void Release();                                     // 0x00CD2770
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 29
-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
-};
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CLevelScriptBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CGameScriptInterface.h"
+#include "engine/CIsThingAlive.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-bool __fastcall IsDistanceFromThingToPositionOver(const CScriptThing& thing, const C3DVector& pos, float distance);   // 0x00CBE45C
-class CGameScriptInterface { public:
-    VPAD4(pa) VPAD2(pb) VPAD1(pc)                                                    // slots 0..6
-    virtual void NewScriptFrame() const;                                             // slot 7 (+0x1c)
-    virtual bool StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& object, EScriptAIPriority priority);   // slot 8 (+0x20)
-    VPAD32(qa) VPAD16(qb) VPAD8(qc) VPAD4(qd) VPAD2(qe) VPAD1(qf)                    // slots 9..71
-    virtual CScriptThing GetThingWithScriptName(const CCharString& name) const;      // slot 72 (+0x120)
-    VPAD32(ra) VPAD2(rb) VPAD1(rc)                                                   // slots 73..107
-    virtual void RemoveThing(const CScriptThing& thing, bool a, bool b) const;       // slot 108 (+0x1b0)
-    VPAD256(sa) VPAD64(sb) VPAD32(sc) VPAD16(sd)                           // slots 109..476
-    virtual void SetThingPersistent(const CScriptThing& thing, bool persistent) const;   // slot 477 (+0x774)
-    VPAD8(ua) VPAD4(ub) VPAD2(uc)                                                    // slots 478..491
-    virtual void EntityAttachToVillage(const CScriptThing& thing, const CScriptThing& village) const;   // slot 492 (+0x7b0)
-};
+enum EScriptEntityMoveType { SCRIPT_MOVE_DEFAULT };
+bool FABLE_FASTCALL IsDistanceFromThingToPositionOver(const CScriptThing& thing, const C3DVector& pos, float distance);   // 0x00CBE45C
 namespace NScript {
-class CV_RandomPopulationSimScript {
+class CQ_SunnyvaleMasterData;
+class CV_RandomPopulationSimScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    unsigned char _pad00[0x48];
     float CurrentPopulationScale[4];                    // +0x48
     bool  HighDetailSimulationActive;                   // +0x58
     long  CurrentPopulationRegion;                      // +0x5c
-public:
-    class CRandomPopulationCreature; // the entity class below (naming wave 35)
+    class CRandomPopulationCreature : public CEntityScriptBase {
+    public:
+        CRandomPopulationCreature(CV_RandomPopulationSimScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_RandomPopulationSimScript&, CScriptDataBase*, const CScriptThing&);   // 0x00EC1B70
+        virtual CScriptBase* GetParentScript() const;
+        CV_RandomPopulationSimScript* ParentClass;      // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+        CScriptThing Exit;                              // +0x1c
+        long MyType;                                    // +0x28
+        bool AttachedToVillage;                         // +0x2c
+    private:
+        virtual void Main();                            // PDB ?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ
+        virtual void Init();
+        virtual void OnPredicateFail();
+    };
 };
 }
-using NScript::CV_RandomPopulationSimScript;
-class CScriptBase;
-class CPersistContext;
-class CGameScriptInterface;
-class CEntityScriptBase
-{
-public:
-    virtual ~CEntityScriptBase();     // 0x00F35B40; the seven slots of the class table 0x012C3224
-    virtual void Main() = 0;
-    virtual void Init();
-    virtual CScriptBase* GetParentScript() const = 0;
-    virtual void OnPersist(CPersistContext&);
-    virtual void OnPredicateFail();
-    virtual void OnInterrupted();
-
-       // retail slot 0 (the stand-in is polymorphic, as retail: the vptr moves here)
-
-public:
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-public:
-    CGameScriptInterface* Game;
-    CScriptThing Me;
-};
-
-namespace NScript {
-class CV_RandomPopulationSimScript::CRandomPopulationCreature : public CEntityScriptBase {
-public:
-                                            // +0x08
-    CV_RandomPopulationSimScript* ParentClass;          // +0x14
-    void* PMasterData;                                  // +0x18 CQ_SunnyvaleMasterData*
-    CScriptThing Exit;                                  // +0x1c
-    long MyType;                                        // +0x28
-    bool AttachedToVillage;                             // +0x2c
-private:
-    virtual void Main();                          // PDB ?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ
-    virtual void Init();
-    virtual void OnPredicateFail();
-public:
-    virtual CScriptBase* GetParentScript() const;
-};
-}
-
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
 // Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
 namespace {
 void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
@@ -254,7 +153,20 @@ inline void NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::Ma
     while (!IsActiveThreadTerminating());
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00EC1B70 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::CRandomPopulationCreature(CV_RandomPopulationSimScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
+}
+inline CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::Alloc(CV_RandomPopulationSimScript& parent, CScriptDataBase* data, const CScriptThing& me)
+{
+    return CCountedPointer<CEntityScriptBase>(new CRandomPopulationCreature(parent, data, me));
+}
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
 namespace {
-void* MakeEntity(const NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature& other) { return new NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature(other); }
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CV_RandomPopulationSimScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::Alloc; }
 }

@@ -1,0 +1,24 @@
+One work order for naming edits (N) and cures of wrong copies (W). Inputs are only read; everything written lies in this folder.
+
+Repeat
+  run_all.sh        inputs -> hdr/ ready/ ready_kit/ ready_fixed/, ORDER.tsv/.md, HOW.tsv, PROOF.txt (about 25 seconds, no compiles). This alone does the final run on new data.
+                    Good = last line "RESULT all proved". "N texts stand on an older ready/" = auto texts whose base changed: their edits went back to `how`; auto.sh proves them again.
+  auto.sh           the script layer by pattern, every text proved by compile (45 to 60 minutes the first time, short as a repeat: results are cached by text and by the headers it reaches).
+  try_all.sh -w     every row that needs no hand, kit after kit: tc/ALL.txt, tc/FAULTS.tsv.
+  pack2.py          after run_all.sh: m2/ = what machine 2 needs for lanes 3 and 4 (parts below 400 KB, unpack.sh SCRATCH, LANE3.tsv, LANE4.tsv).
+  New inputs: run_all.sh ; auto.sh ; run_all.sh ; try_all.sh -w     (in the background; one compile at a time, waits above load 12)
+
+Inputs (top of conf.py)
+  ws/out/[BS]*.jsonl; cp/out/*.jsonl, cp/b2/*.jsonl, cp/b2/mech_a; drafts and inc_* folders of both machines; DECISIONS.md is built into conf.py (TOGETHER, POOL, DECIDED, EARLY, HAND, KITNOTE, KITNOTE2) and hdr_edits.py (point 35).
+  One row answered twice: wdata.py RANK (cured > cured-by-host > cured-by-names > not-wrong > partly > open; between equal ones the later look; FIX* wins always).
+
+Layers
+  hdr_edits.py      Inline-budget lines, #error guard of the two vector<bool> headers, one forced inline of fable_map.h taken out. A place that does not fit is a line of HDR_CONFLICTS.tsv.
+  nhdr/ auto_hdr/ hand_hdr/   header hunks of the patch library, of the script layer, set by hand. All switches off by default.
+  decided/          texts written for a decision (HAND: final, no edit is laid over them).
+  auto/ AUTO.tsv    texts of the script layer (file, edits covered, proof). AUTO_LINES.tsv: line edits that need no action or are proved; AUTO_FLAGS.tsv: flags; AUTO_THIN.tsv: rows that became thin.
+  WITHDRAWN.tsv     (optional) file, md5 of the text, why: a prepared text that failed in its kit; mkauto.py leaves it out.
+  gen*.py gent.py   one pattern each, see the first line of each file. engine.py: compile and read; pick.py: keeps the best text of a file (eng/best.pkl).
+  eng/              caches of auto.sh; can be deleted, then auto.sh takes its full time.
+
+For builders: BUILDERS.md, stage.sh KIT DIR [TREE], trycheck.py KIT, stage prints NOTE / NEED / READ lines (ASK.tsv: what an answer asks for beside its text).

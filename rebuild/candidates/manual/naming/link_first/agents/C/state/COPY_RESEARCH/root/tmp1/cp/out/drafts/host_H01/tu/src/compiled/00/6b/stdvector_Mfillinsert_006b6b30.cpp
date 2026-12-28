@@ -23,8 +23,7 @@
 #define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
-#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
-#include "stlport/fable_vector_float_copy_size.h"
+#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_COPY_DECL_ONLY   // 0x006B6010 is called
 #include "engine/CIDrawEnvironment.h"
 
 typedef CIDrawEnvironmentParams::CThemeChannel CThemeChannel;

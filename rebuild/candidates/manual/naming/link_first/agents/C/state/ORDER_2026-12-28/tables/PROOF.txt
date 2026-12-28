@@ -1,0 +1,39 @@
+ok   N address answered twice in the inputs 0 
+3777 N addresses, 2560 W rows, 128 kits, 9075 files, 344 lines in LATER
+ok   kit named twice in ORDER 0 
+ok   kit name longer than 16 characters 0 
+ok   N neither in a kit nor in LATER 0 
+ok   N in two kits, or in a kit and in LATER 0 
+ok   N in the plan but not in the inputs 0 
+     N: 3674 in kits + 103 in LATER = 3777 of 3777
+ok   N total differs from the inputs 0 
+ok   W neither in a kit nor in LATER 0 
+ok   W in two kits, or in a kit and in LATER 0 
+ok   W in the plan but not in the inputs 0 
+     W: 2340 in kits + 225 in LATER = 2565 of 2565
+ok   W total differs from the inputs 0 
+ok   hunk item in two kits 0 
+ok   ORDER.tsv and KIT_ITEMS.tsv differ 0 
+ok   needed kit that does not exist 0 
+ok   needs have no circle
+ok   needed kit with a later number 0 
+ok   changed file in two kits without an order 0 
+ok   thin row that one kit changes and another takes along unedited, without an order 0 
+     changed files in more than one kit, all with an order: 280 of them headers: [('fable_map.h', ['C_WHDR_STL', 'C_COMPDELETE_1', 'C_NHEAD_4']), ('CBankFile.h', ['C_WHDR_ENG', 'C_NHARD_3']), ('CBankFileEntryUpdateData.h', ['C_WHDR_ENG', 'C_NHARD_15']), ('CCodeSectionManager.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CContainmentVolume.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CDefinitionManager.h', ['C_WHDR_ENG', 'C_NHEAD_4']), ('CDisplayViewManager.h', ['C_WHDR_ENG', 'C_NIPT2_4']), ('CEngineSceneMap.h', ['C_WHDR_ENG', 'C_NHARD_15']), ('CEngineScreenEffectGlowRenderer.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CEngineWaterBackgroundSubPatch.h', ['C_WHDR_ENG', 'C_NR402_3']), ('CInputProcessGameBase.h', ['C_WHDR_ENG', 'C_NHEAD_4']), ('CItem.h', ['C_WHDR_ENG', 'C_NHEAD_4']), ('CPlayer.h', ['C_WHDR_ENG', 'C_NIPT2_4']), ('CPlayerManager.h', ['C_WHDR_ENG', 'C_NHEAD_4']), ('CQ_BanditCampBossBattleScript.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CTCAISummon.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CTCCameraPointScriptedSpline.h', ['C_WHDR_ENG', 'C_NENGINE_2']), ('CTCCombat.h', ['C_WHDR_ENG', 'C_NHARD_14']), ('CTCCreatureModeManager.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CTCDoor.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CTCHeroExperience.h', ['C_WHDR_ENG', 'C_NHARD_14']), ('CTCInventoryAbilities.h', ['C_WHDR_ENG', 'C_NHEAD_4']), ('CTCInventoryExperience.h', ['C_WHDR_ENG', 'C_NHEAD_4']), ('CTCSoundPlayer.h', ['C_WHDR_ENG', 'C_NR403_2']), ('CTCTargeted.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CTCTavernGame.h', ['C_WHDR_ENG', 'C_NIPT2_4']), ('CTCUserActionPointBase.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('CTCWeapon.h', ['C_WHDR_ENG', 'C_NHARD_14']), ('CWorld.h', ['C_WHDR_ENG', 'C_NHARD_16']), ('NTCScriptedControl_CActionTalkBase.h', ['C_WHDR_ENG', 'C_NHEAD_5']), ('fable_string.h', ['C_WHDR_ENG', 'C_ONEFILE_2', 'C_NHEAD_4']), ('fable_threaded_file.h', ['C_WHDR_ENG', 'C_NHARD_13']), ('CASyncDecoder.h', ['C_WHDR_ENG', 'C_NSOUND_2']), ('CAudioFormat.h', ['C_WHDR_ENG', 'C_NSOUND_3']), ('CAudioResources.h', ['C_WHDR_ENG', 'C_NSOUND_4']), ('CEngineWorldMap.h', ['C_WEATHER_1', 'C_NHEAD_4']), ('CTCEnemy.h', ['C_GETSUBDEF_1', 'C_NHARD_18']), ('CTCHeroAttachableAppearanceModifiers.h', ['C_GETSUBDEF_1', 'C_NENGINE_2'])]
+     thin rows that join two kits unedited (no change, only compiled twice): 79
+ok   listed file that is neither in the tree nor new nor made 0 
+ok   file of an N edit that its kit does not list 0 
+ok   changed header of N that its kit does not list 0 
+ok   changed flag that no kit holds 0 
+     changed flags: 243 in 44 kits
+ok   W row whose own source or host is not in its kit 0 
+ok   row that its draft makes thin, but the host changes in a kit that is not before it 0 
+ok   W source with a draft that no kit holds 0 
+ok   header of hdr/ that no kit holds 0 
+ok   source that uses a new switch or new header which no earlier kit brings 0 
+ok   naming patch that turns on a switch which no earlier kit brings 0 
+ok   N address whose need is built later 0 
+ok   N address whose needed kit is not before it 0 
+ok   header in a header kit that is not off by default 0 
+     N needs on an address of LATER: []
+RESULT all proved

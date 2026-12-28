@@ -1,0 +1,244 @@
+address	field	old	new
+0042b98b	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0042ba99	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0042bba7	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004313e9	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+00432aa8	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045c212	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045c442	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045c811	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045ca8f	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0045d871	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045dd9f	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045e0fa	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0045e221	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045e4b4	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0045e707	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045ee0e	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0045f0ad	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0045f4fd	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0046140e	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+00461533	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0046180c	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+00461a40	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0046225c	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+00462381	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+00463057	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+00463eb4	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004647b9	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004661c5	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /Oa /d2inlS20
+004669bf	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+00469639	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0046fbc9	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+00472a05	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0047c8c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0049a0b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0049b5a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0049b6b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004b5080	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004e4399	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e4c89	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e4e3a	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e4f5f	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e51f6	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e5425	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e553f	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e57ac	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e58eb	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e5ba7	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e6180	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e6466	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e6593	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e66b8	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004e699e	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e6c39	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e7c3b	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e9299	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e94c8	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004e9a21	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004ec28c	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004ec3b1	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004ec79d	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004eca59	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004ecee6	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+004f927a	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004f9763	CompilerFlags	-	/O2 /Oy /W3 /d2inlS22
+004f98a4	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+004f99de	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /d2inlS20
+0050a650	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0051c1f0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0051d630	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00549b20	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0054b4b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0054df50	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005542f0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0057b26f	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3 /O1
+005808a0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+0059b1be	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005b23bf	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005b25db	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005bb220	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005bbc4e	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005e1a40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005e4be0	CompilerFlags	/O2 /Oy /W3 /d2inlT60 /d2inlS48	/O2 /Oy /W3 /d2inlT60
+005f4b30	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005f519f	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005f64dd	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3 /O1 /d2inlS20
+005f915d	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005f926b	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+00621a20	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00626750	CompilerFlags	/O2 /Oy /W3 /d2inlT59	/O2 /Oy /W3
+0063fd40	CompilerFlags	-	/O2 /Oy /W3 /d2inlT200
+0064db2b	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0066a1e0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT200
+006a02b0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+006dcb20	CompilerFlags	-	/O2 /Oy /W3 /d2inlS22
+00701750	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00707b10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00722bd0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00728830	CompilerFlags	-	/O2 /Oy /W3 /Gr
+007677e0	CompilerFlags	/O2 /Oy /W3 /d2inlT60	/O2 /Oy /W3 /d2inlT60 /Gr
+0077d5b0	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
+00792550	CompilerFlags	-	/O2 /Oy /W3 /Gr
+007979b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+007ce1f0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00806c80	CompilerFlags	-	/O2 /Oy /W3 /Gr
+008099b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0080cc40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00821850	CompilerFlags	/O2 /Oy /W3 /d2inlT120	/O2 /Oy /W3
+00863ca0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086be40	CompilerFlags	/O2 /Oy /W3 /d2inlT49	/O2 /Oy /W3
+008c7280	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+008cdd40	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+008dd7e0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00970f30	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009710d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099ba70	CompilerFlags	/O2 /Oy /W3 /GS /d2inlT200	/O2 /Oy /W3 /Gr /GS /d2inlT200
+0099bb80	CompilerFlags	/O2 /Oy /W3 /d2inlT200	/O2 /Oy /W3 /Gr /d2inlT200
+009ae390	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009fed30	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a43ff0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a48f10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a4b1d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a5b650	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a5e9c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a725d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a72cc0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a75010	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a750e0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a752a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a793d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a79680	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a81790	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a83d70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84270	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84500	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84690	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84940	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a852b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a85560	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a85b90	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a90900	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00a97830	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00ab3b40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ab4450	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ab4490	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ab4640	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ad9980	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ae3920	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ae3c30	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00afe9b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00b03ca0	CompilerFlags	/O2 /Oy /W3 /d2inlT1537	/O2 /Oy /W3 /Gr
+00b1f200	CompilerFlags	/O2 /Oy /W3 /d2inlT1156	/O2 /Oy /W3 /Gr
+00b3be10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00b3c5d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00be3110	CompilerFlags	-	/O2 /Oy /W3 /GS
+00beeda0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00bef830	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /d2inlT41
+00bf44a0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT100
+00c27ef0	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c28050	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c28080	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c286f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc /Gr /MD
+00c3d7b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00dd6440	CompilerFlags	-	/O2 /Oy /W3 /d2inlT65
+00eda8c0	CompilerFlags	/O2 /Oy /W3 /d2inlT59	/O2 /Oy /W3
+00ef4b40	CompilerFlags	/O2 /Oy /W3 /d2inlT36	/O2 /Oy /W3
+00f00c90	CompilerFlags	/O2 /Oy /W3 /d2inlT51	/O2 /Oy /W3
+00f3b970	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3ba70	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3cf50	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3d200	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3d830	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3d980	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3e120	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3ea50	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3f3a0	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3f5a0	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+00f3f890	CompilerFlags	/O2 /Oy /W3 /Gr /d2inlT70	/O2 /Oy /W3 /Gr /GS /d2inlT70
+0046bd11	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00479c94	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00565a90	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005938b1	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+005931b5	CompilerFlags	-	/O2 /Oy /W3 /Os
+005f891f	CompilerFlags	-	/O2 /Oy /W3 /Os
+0066e260	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0069d300	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006b7f70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006f2200	CompilerFlags	-	/O2 /Oy /W3 /Gr
+007196d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0081ba10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00885ed0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ae6c70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0080b4f0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00805fe0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00806910	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00807320	CompilerFlags	-	/O2 /Oy /W3 /Gr
+008081b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00808230	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00809650	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00809700	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00809f30	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0080a240	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0080af70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006be870	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006bed50	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006a2d40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006a3440	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099be70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b7d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099aed0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b510	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b860	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099c1e0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b8d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099af10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b240	CompilerFlags	-	/O2 /Oy /W3 /Gr
+01223da0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b720	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b4d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b2c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099bf30	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b3c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099af20	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b800	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099cc40	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099af00	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b940	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b560	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b220	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0122a550	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099b6b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099bff0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099af70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00b40bd0	CompilerFlags	/O2 /Oy /W3 /d2inlT576	/O2 /Oy /W3 /d2inlT1283
+00b41770	CompilerFlags	/O2 /Oy /W3 /d2inlT400	/O2 /Oy /W3 /d2inlT1283
+00b3f5e0	CompilerFlags	/O2 /Oy /W3 /d2inlT444	/O2 /Oy /W3 /d2inlT1283
+00b412a0	CompilerFlags	/O2 /Oy /W3 /d2inlT1267	/O2 /Oy /W3 /d2inlT1283
+00b3fc40	CompilerFlags	/O2 /Oy /W3 /d2inlT444	/O2 /Oy /W3 /d2inlT1283
+00b43720	CompilerFlags	/O2 /Oy /W3 /d2inlT301	/O2 /Oy /W3 /d2inlT1283
+00b41a80	CompilerFlags	/O2 /Oy /W3 /d2inlT576	/O2 /Oy /W3 /d2inlT1283
+00b40260	CompilerFlags	/O2 /Oy /W3 /d2inlT1267	/O2 /Oy /W3 /d2inlT1283
+00b439c0	CompilerFlags	/O2 /Oy /W3 /d2inlT301	/O2 /Oy /W3 /d2inlT1283
+00b43870	CompilerFlags	/O2 /Oy /W3 /d2inlT301	/O2 /Oy /W3 /d2inlT1283
+00b41c30	CompilerFlags	-	/O2 /Oy /W3 /d2inlT1283

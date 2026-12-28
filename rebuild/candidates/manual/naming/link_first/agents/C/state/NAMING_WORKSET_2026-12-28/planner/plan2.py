@@ -147,6 +147,7 @@ def bundle(us):
 for kd,us in loose.items():
     parts=C.defaultdict(list)
     for t in us:
+        if any(adr(x) in EARLY for x in t):mk(t if 0 else [t],kd,'FAULT',-1);continue
         w=fixneed(t);w='H' if w and w<=set(HK) else 'wait' if w else '';pk='A' if kd in 'TGM' and any(q.startswith('A/') for q in drafts(t)) else ''
         if kd=='K':pk=C.Counter(x[0] for x in t if isH(x)).most_common(1)[0][0]
         parts[(w,pk,easy(t))].append(t)
@@ -169,9 +170,9 @@ while ch:
     for k in sorted(KITS,key=size):
         if k['needs'] or any(id(k) in j['needs'] for j in KITS):
             tgt=[]
-        if size(k)>=.45*CAP[k['kind']] or k['needs']:continue
+        if size(k)>=.45*CAP[k['kind']] or k['needs'] or k['tag']=='FAULT':continue
         ok={'K':'K','T':'TM','G':'G','M':'MH','H':'HM','X':'X','S':'SC','C':'CS'}[k['kind']]
-        c=[j for j in KITS if j is not k and j['kind'] in ok and size(j)+size(k)<=CAP[j['kind']]*(1 if j['kind'] in 'SC' else 1.2) and (j['fix']>=k['fix'] or not j['chain'])
+        c=[j for j in KITS if j is not k and j['kind'] in ok and j['tag']!='FAULT' and size(j)+size(k)<=CAP[j['kind']]*(1 if j['kind'] in 'SC' else 1.2) and (j['fix']>=k['fix'] or not j['chain'])
            and not (j['needs'] and any(id(k) in q['needs'] for q in KITS))]
         if any(id(k) in q['needs'] for q in KITS):continue          # head of a chain keeps its place
         c=[j for j in c if j['kind']==k['kind']] or c
@@ -232,6 +233,26 @@ if hc:
         if k!=h0:
             J[k]['files'].discard(NEWH)
             if h0 not in anc(k):J[k]['needs'].add(h0)
+# a header whose text changes for every reader: it goes with the kit that holds most of its readers, the other readers' kits come after it (DECISIONS.md 2, 35)
+def anc_(k,s=None):
+    s=set() if s is None else s
+    for n in J[k]['needs']:
+        if n not in s:s.add(n);anc_(n,s)
+    return s
+for l_ in open(ORD+'HDR_FILES.tsv').read().split('\n')[1:]:
+    q_=l_.split('\t')
+    if len(q_)<3 or q_[2]!='NO':continue
+    h_='rebuild/include/'+q_[0];ho=[k for k in J if h_ in J[k]['files'] and k not in FIXED]
+    rk=C.Counter(k for k in J if k not in FIXED for f in J[k]['files'] if row(f) and os.path.exists(ORD+'ready/'+f) and any(w_ in rd(ORD+'ready/'+f) for w_ in ['"'+q_[0]+'"']+[s_ for s_ in q_[3].split(',') if len(s_)>5]))
+    if len(ho)!=1 or not rk:continue
+    b_=max(rk,key=lambda k:(rk[k],k==ho[0]));n_=any(isN(x) and h_ in ifiles(x) for x in J[ho[0]]['items'])
+    if n_ or rk[b_]<=rk[ho[0]]:b_=ho[0]                                              # naming edits of the header keep it where they are
+    else:J[ho[0]]['files'].discard(h_);J[b_]['files'].add(h_)
+    for k in rk:
+        if k!=b_ and b_ not in anc_(k):
+            if k in anc_(b_):print('LOOK: circle',h_,b_,k)
+            else:J[k]['needs'].add(b_)
+    print('header with text for every reader:',q_[0],'in',b_,'readers',dict(rk))
 # --- schedule: a free lane takes the best ready kit; tail = longest chain behind a kit
 suc=C.defaultdict(set)
 for k in J:
@@ -249,7 +270,7 @@ while todo:
     if not r:
         nx=[e for e in end.values() if e>now+1e-9]+[v for v in free.values() if v>now+1e-9]
         free[l]=min(nx);continue
-    k=min(r,key=lambda k:(k not in FIRST,J[k]['kind']!='F',J[k]['pri'] if J[k]['kind']=='K' else 0 if 'DRAFT' in k else 1,-tail(k) if J[k]['chain'] or suc[k] and tail(k)>J[k]['h']+1 else 0,J[k]['pri'],[int(q) if q.isdigit() else q for q in re.split(r'(\d+)',k)]))
+    k=min(r,key=lambda k:(k not in FIRST,'FAULT_' not in k,J[k]['kind']!='F',J[k]['pri'] if J[k]['kind']=='K' else 0 if 'DRAFT' in k else 1,-tail(k) if J[k]['chain'] or suc[k] and tail(k)>J[k]['h']+1 else 0,J[k]['pri'],[int(q) if q.isdigit() else q for q in re.split(r'(\d+)',k)]))
     J[k]['lane']=l;J[k]['start']=now;end[k]=free[l]=now+J[k]['h'];todo.discard(k);SEQ.append(k)
     if J[k]['chain'] is not None:clane[J[k]['chain']]=l
 KN=[l.split('\t') for l in open(OD+'KITNAMES.tsv').read().split('\n')[1:] if l]
@@ -338,6 +359,7 @@ Made by `run_all.sh` (plan2.py). Files: `ORDER.tsv` (the order), `KIT_FILES.tsv`
 4. %d files stand in more than one kit. The later kit names the earlier one under "needs kits"; `ready_kit/KIT/` holds the text for each step.
 5. Thin rows whose host changes join unedited (`KIT_FILES.tsv`, third column).
 6. `%s` only gets lines at its end. It is left out of the file lists.
+7. Lines of state `auto` in HOW.tsv were written by script and proved by a compile (`AUTO.tsv`: per file what was done and the proof; made by `auto.sh`, laid over by `run_all.sh`). A line that begins with `[script: ...]` was tried by script: the bracket says what failed.
 '''%(len(SEQ),sum(x[4] for x in ln),sum(x[5] for x in ln),len(L)-1,' (%d of them PENDING: research not finished)'%pend if pend else '',len({f for k in J for f in J[k]['files'] if row(f)}),len({f for k in J for f in J[k]['files']}),
       '\n'.join('| %d | %d | %d | %d | %d | %d | %.2f |'%x[:7] for x in ln),'\n'.join('| %s | %d | %d |'%(a,b[0],b[1]) for a,b in sorted(fr.items(),key=lambda q:-q[1][1])),gr['a'],gr['b'],gr['c'],gr['own draft'],idle,tail(cp[0]),', '.join(cp),len(free0),len(dbl),DN))
     for k in SEQ:

@@ -187,7 +187,17 @@ inline void NScript::CV_FishingCompetitionScript::CFishCompOrganiser::Main()
     Game->RemoveThing(Me, false, true);
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
-namespace {
-void* MakeEntity(const NScript::CV_FishingCompetitionScript::CFishCompOrganiser& other) { return new NScript::CV_FishingCompetitionScript::CFishCompOrganiser(other); }
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00E7EEF0 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
+namespace {
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CV_FishingCompetitionScript::CFishCompOrganiser::Alloc; }
+}
+

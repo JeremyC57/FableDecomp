@@ -19,6 +19,7 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY   // map<CCharString, bool>::operator[] 0x008ADF10, called out of line
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"

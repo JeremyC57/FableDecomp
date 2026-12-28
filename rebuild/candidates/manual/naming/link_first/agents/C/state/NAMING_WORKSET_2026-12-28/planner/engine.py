@@ -22,7 +22,8 @@ def headers():
         open(BD+'h','w').write(h)
     return h
 HH=headers()
-mt=open(Q.CP+'mech.py').read();sys.argv=['x','-',BD+'o','1'];exec(mt[mt.index('import sys,os'):mt.index('# --- header switches that name')],globals())
+mt=open(Q.CP+'mech.py').read();assert 'cl(v,45)' in mt and 't0>44' in mt;mt=mt.replace('cl(v,45)','cl(v,20)').replace('t0>44','t0>19')          # a text that keeps cl busy: go on sooner
+sys.argv=['x','-',BD+'o','1'];exec(mt[mt.index('import sys,os'):mt.index('# --- header switches that name')],globals())
 os.environ['FABLE_HDR_OVERLAY']=BD+'include'
 exec(mt[mt.index("V.use_toolset('')"):mt.index("if __name__=='__main__':")].replace("if y[2]>0 and y[3]==2 and s[y[2]][0]","if y[2]>0 and (y[3]==2 or y[0][:3]=='_$E') and s[y[2]][0]"),globals());TD=BD+'o/_t'
 D=Q.naming();u=bind()[1];OLD={};SXF,TXF=Q.index()
@@ -77,7 +78,7 @@ def fits(x,sn):
     return None
 CACHE=BD+'cache.pkl';CA=pickle.load(open(CACHE,'rb')) if os.path.exists(CACHE) else {}
 def msg(a,x,fl):
-    open(TD+'/%s.cpp'%a,'w',errors='surrogateescape',newline='').write(x);g=V.BASE_FLAGS+list(fl);z=V.cl(['/nologo','/c']+g+V.row_defines(g)+['/Fo'+TD+'/',TD+'/%s.cpp'%a],dict(E,MECH_LIMIT='9'))
+    open(TD+'/%s.cpp'%a,'w',errors='surrogateescape',newline='').write(x);g=V.BASE_FLAGS+list(fl);z=V.cl(['/nologo','/c']+g+V.row_defines(g)+['/Fo'+TD+'/',TD+'/%s.cpp'%a],dict(E,MECH_LIMIT='6'))
     os.path.exists(TD+'/%s.cpp'%a) and os.remove(TD+'/%s.cpp'%a)
     if os.path.exists(TD+'/%s.obj'%a):return None
     t_=(getattr(z,'stdout','') or '')+(getattr(z,'stderr','') or '');l=[q.strip() for q in t_.split('\n') if 'error' in q][:2];return ' // '.join(re.sub(r'^.*[\\/]','',q)[:240] for q in l) or 'no message: '+t_[-200:]
@@ -91,6 +92,16 @@ def bare(x):
         elif m and m[1]=='endif' and st:st.pop()
         o.append(' '*len(l) if any(st) or m else l)
     return '\n'.join(o)
+def reap():
+    """a cl that ran into its time limit stays behind: end it (only processes of this folder: their command line names BD)"""
+    import signal
+    for p in os.listdir('/proc'):
+        if p.isdigit():
+            try:x=open('/proc/%s/cmdline'%p,'rb').read()
+            except OSError:continue
+            if b'cl.exe' in x[:200] and rb'\tmp1\ord\eng\o' in x:
+                try:os.kill(int(p),signal.SIGTERM)
+                except OSError:pass
 def braces(x):
     z=bare(x);return z.count('{')-z.count('}')
 _ok=set()
@@ -115,13 +126,41 @@ def srcfile(p,t=None):
 def syncsrc():
     """eng/src: the finished sources"""
     shutil.rmtree(BD+'src',ignore_errors=True);os.system('cp -rs %sready/rebuild/src %ssrc'%(ORD,BD))
+_adj={};_md={};_clo={}
+def _incs(p):
+    """headers that the file p names (whatever #if they stand under), found as cl finds them"""
+    if p not in _adj:
+        b=Q.rd(p);_md[p]=hashlib.md5(b.encode('utf8','surrogateescape')).hexdigest();o=set()
+        for h in re.findall(r'^[ \t]*#[ \t]*include[ \t]+["<]([^">]+)[">]',b,re.M):
+            for q in(os.path.normpath(os.path.dirname(p)+'/'+h),os.path.normpath(INC+h)):
+                if os.path.isfile(q):o.add(q)
+        _adj[p]=o
+    return _adj[p]
+def _reach(p):
+    if p not in _clo:
+        S_={p};st=[p]
+        while st:
+            for q in _incs(st.pop()):
+                if q not in S_:S_.add(q);st.append(q)
+        _clo[p]=S_
+    return _clo[p]
+def closure(x):
+    """hash of every header that the text can reach: a change of another header leaves its result valid"""
+    S_=set()
+    for h in re.findall(r'^[ \t]*#[ \t]*include[ \t]+["<]([^">]+)[">]',x,re.M):
+        q=os.path.normpath(INC+h)
+        if os.path.isfile(q) and '/src/compiled/' not in h:S_|=_reach(q)
+    return hashlib.md5(''.join(sorted(p+_md[p] for p in S_)).encode()).hexdigest()
 def run(J,keep=False,say=None,FL={}):
     """J: {address: text} -> {address: result of sites() or str = error}. Results are cached by text, flags and headers"""
     R={};K={};B=[]
     for a,x in J.items():
         fl=flags(a) if FL.get(a) is None else tuple(FL[a]);m=LEAF.search(x);leaf=m[1] if m else None
         k=(a,hashlib.md5((x+repr(fl)+HH+repr(DEC.get(a))+''.join(srcfile(p) for p in INCS.findall(x))).encode('utf8','surrogateescape')).hexdigest());K[a]=k
-        if k in CA and not keep:R[a]=CA[k];continue
+        h_=[srcfile(p) for p in INCS.findall(x)];k2=(a,'c'+hashlib.md5((x+repr(fl)+closure(x)+repr(DEC.get(a))+''.join(z+closure(z) for z in h_)).encode('utf8','surrogateescape')).hexdigest())
+        if k in CA and k2 not in CA:CA[k2]=CA[k]
+        K[a]=k2
+        if k2 in CA and not keep:R[a]=CA[k2];continue
         if a not in c or c[a].get('Compiler'):R[a]='other toolset';continue
         if braces(x)!=0:R[a]='braces do not match (%+d)'%braces(x);continue          # cl waits without end for the missing one
         q=lack(x)
@@ -133,6 +172,7 @@ def run(J,keep=False,say=None,FL={}):
         for a,*_ in P:
             if os.path.exists(TD+'/%s.obj'%a):os.remove(TD+'/%s.obj'%a)
         comp([z[:3] for z in P])
+        reap()
         for a,x,fl,leaf in P:
             o=TD+'/%s.obj'%a;m=msg(a,x,fl) if not os.path.exists(o) else None
             if m:R[a]='no object: '+m

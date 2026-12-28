@@ -27,6 +27,10 @@
 //   for sale B=G=0x80. The first PC/UI template choice keeps both complete arms; VC7.1 tail-merges the other three (as in Shops).
 // Levers (from the landed Shops row): the same-TU bodies of GetAllLeafThings (FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY), of GetDef<T>
 //   and of map::operator[]. Graded RELOCATION_MATCH at the first grade.
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- map<unsigned long, CUIState>::operator[] 0x0042D5B1 calls the tree walk 0x0042AD6C;
+// with the switch the copy of it has the bytes of its home.
+// Inline-budget: FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE (shared header) -- Fable.exe calls 0x0042D5B1 at every state lookup here; without it VC7.1 expands
+// the size body (2,425 for 1,963 bytes).
 #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CWORLDMAP
@@ -47,10 +51,8 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY
-// GetAllLeafThings<CThingBuilding, ..> 0x00617A90 with the switches of its own row.
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY_CASTARG
+// GetAllLeafThings<CThingBuilding, ..> 0x00617A90: the scan test is IsAlive, as in its own row.
 #define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
-#define FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
 #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CTEXT
@@ -105,9 +107,7 @@ namespace NGameText {
 bool __fastcall ConstructString(CWideString& text, long value);          // 0x009C7B70
 }
 
-#pragma auto_inline(off)
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
-#pragma auto_inline(on)
 
 void CTCInventoryMap::ConstructRegionDescriptionBuyableBuildings(NUISystem::CComponent* parent, CRegion& region, CUIRegionInfo* info, bool compute, bool pc)
 {

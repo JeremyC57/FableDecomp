@@ -11,8 +11,7 @@
 //   _M_finish = __i; return __first;` with __copy_ptrs(__false_type) = `__copy(first, last, result,
 //   random_access_iterator_tag(), (ptrdiff_t*)0)` and _Destroy = the __destroy_aux(__false_type) loop of `p->~T()`.
 #include <stddef.h>
-// Inline-budget: FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_MEMBERS (FORCEINLINE, engine/CShoveHaPennyRegionDef.h) -- as in the row of __copy 0x007D14B0, which expands the
-//   whole member copy of the def at every element.
+// FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_MEMBERS: the assignment member by member, as __copy 0x007D14B0 expands it at every element.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_MEMBERS
 #include "engine/CShoveHaPennyRegionDef.h"                      // 48 bytes, vtable 0x0124383C (RTTI .?AVCShoveHaPennyRegionDef@@)

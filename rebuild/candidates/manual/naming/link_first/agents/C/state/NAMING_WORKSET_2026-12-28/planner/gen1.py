@@ -1,6 +1,6 @@
 """gen1.py: candidates from finished texts of others: every patch of the library that has a part for the file; both sides of the conflict files. -> eng/cand1.pkl {file: [(origin, text)]}"""
 from patches import *
-import pickle,wdata
+import pickle,wdata,os
 WR,SRC,_=wdata.load();SV=pickle.load(open(ORD+'eng/survey.pkl','rb'));BROKEN={a for a,r in SV.items() if not isinstance(r,dict) or r['own']=='DIFFERENT'}
 IX=pickle.load(open(ORD+'eng/libidx.pkl','rb'))
 H=C.defaultdict(list)

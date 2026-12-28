@@ -64,6 +64,9 @@ public:
         CMurderTwistAssassinGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me);
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
             CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me);
+#elif defined(FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTASSASSINGUARD_CTOR)   // Opt-in: only the two declarations; the unit defines both inline
+        CMurderTwistAssassinGuard(CV_MurderTwistFinalScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_MurderTwistFinalScript&, CScriptDataBase*, const CScriptThing&);   // 0x00EB5450
 #endif
         virtual CScriptBase* GetParentScript() const;
     protected:
@@ -423,6 +426,10 @@ public:
 // Ego_r.pdb / FableWin.pdb name sets (Do* / AttackHero / IsFeelingThreatened private AAE, Init / Main / OnPredicateFail /
 // OnPersist private virtual EAE).
 class CV_MurderTwistFinalScript::CMurderTwistAssassin : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTASSASSIN_CTOR   // Opt-in: Alloc 0x00EB3C60 expands this constructor; the unit defines both inline
+public:
+    CMurderTwistAssassin(CV_MurderTwistFinalScript&, CScriptDataBase*, const CScriptThing&);
+#endif
 #ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_ASSASSIN_CTOR
     // Opt-in (row 0x00EB3C60): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@.
 public:

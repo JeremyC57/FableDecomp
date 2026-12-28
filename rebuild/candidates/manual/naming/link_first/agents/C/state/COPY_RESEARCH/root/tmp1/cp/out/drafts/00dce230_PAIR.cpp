@@ -29,7 +29,7 @@
 inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
 inline CScriptThing::CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+inline bool CScriptThing::IsAlive() const { const CScriptThing* imp = PImp.Data; return imp != 0 && imp->IsAlive(); }   // text of 0x004AB130
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAFE0 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 FABLE_FORCEINLINE bool CScriptThing::IsBeingCarriedBy(const CCharString& carrier) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->IsBeingCarriedBy(carrier); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
@@ -202,7 +202,16 @@ inline void NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+void* __cdecl operator new(unsigned int size);
+
+inline NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember::CCrateTeamMember(CQ_OrchardFarmRaidScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
+}
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes objects with the real constructor, so that the compiler
+//   writes the class table and Main. In this file VC7.1 expands the constructor only in a loop; in Fable.exe Alloc 0x00DCDE20 expands it. Alloc stays declared:
+//   its copy here would call the constructor, for which Fable.exe has no function.
 namespace {
-void* MakeEntity(const NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember& other) { return new NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember(other); }
+void MakeEntities(NScript::CQ_OrchardFarmRaidScript& parent, const CScriptThing* me, long count) { for (long i = 0; i < count; ++i) new NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember(parent, 0, me[i]); }
 }

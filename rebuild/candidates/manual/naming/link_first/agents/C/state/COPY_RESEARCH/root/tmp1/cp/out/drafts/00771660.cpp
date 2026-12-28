@@ -23,38 +23,25 @@ extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 class CThing;
 class CWorld;
 
-template <class T> FABLE_FORCEINLINE T* FillN(T* first, unsigned long count, const T& value)
-{
-    T* cur = first;
-    for (; count > 0; --count, ++cur)
-        *cur = value;
-    return cur;
-}
-template <class T> struct SAllocProxy {             // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T* _M_data;
-    FABLE_FORCEINLINE SAllocProxy(T* data) : _M_data(data) { }
-};
-template <class T> struct CArrayBase {              // STLport _Vector_base
-    T*              m_pData;
-    T*              m_pLast;
-    SAllocProxy<T>  m_End;
-    FABLE_FORCEINLINE CArrayBase(unsigned long count) : m_pData(0), m_pLast(0), m_End(0)
-    {
-        m_pData = (T*)malloc(count * sizeof(T));
-        m_pLast = m_pData;
-        m_End._M_data = m_pData + count;
-    }
-};
 #include "rebuild_abi.h"
 #define FABLE_RETAIL_STLP_VECTOR_BASE_FLOAT_SIZE_BODY
 #define FABLE_RETAIL_STLP_FILL_N_FASTCALL
 #define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #include "engine/CArray.h"
 namespace std {
+// vector<float>(n, x, a) 0x004516E7 and its fill dispatch are size code in Fable.exe (expanded here at the row's speed); text of STLport 4.6.
 #ifdef _MSC_VER
 #pragma optimize("s", on)
 #endif
-template<> FABLE_FORCEINLINE vector<float>::vector(size_type n, const float& value, const allocator<float>& a)
+template<> inline float* __uninitialized_fill_n(float* first, unsigned int n, const float& x, const __true_type&)
+{
+    return std::fill_n(first, n, x);
+}
+template<> inline float* uninitialized_fill_n(float* first, unsigned int n, const float& x)
+{
+    return __uninitialized_fill_n(first, n, x, __true_type());
+}
+template<> inline vector<float>::vector(size_type n, const float& value, const allocator<float>& a)
     : _Vector_base<float, allocator<float> >(n, a)
 {
     this->_M_finish = uninitialized_fill_n(this->_M_start, n, value);
@@ -65,8 +52,9 @@ template<> FABLE_FORCEINLINE vector<float>::vector(size_type n, const float& val
 }
 class COpinionSet { public:                                // retail 12 bytes
     CArray<float> OpinionValues;
-    FABLE_FORCEINLINE COpinionSet() : OpinionValues(5) { }
+    COpinionSet() : OpinionValues(5) { }
 };
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #include "engine/CCountedPointer.h"
 
 class CBaseObject;
@@ -85,7 +73,7 @@ template <class T> struct SListNode {
 template <class T> struct CList {                   // STLport list: sentinel pointer only
     SListNode<T>* Node;
 };
-template <class T> FABLE_FORCEINLINE void ListInsert(SListNode<T>* position, const T& value)
+template <class T> inline void ListInsert(SListNode<T>* position, const T& value)
 {
     SListNode<T>* node = (SListNode<T>*)malloc(sizeof(SListNode<T>));
     new (&node->Data) T(value);

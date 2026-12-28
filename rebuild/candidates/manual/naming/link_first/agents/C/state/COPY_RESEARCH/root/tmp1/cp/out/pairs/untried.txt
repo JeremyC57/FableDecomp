@@ -1,0 +1,41 @@
+# Open rows with work that is not done, and the recipe. (All rows with && and all And members were run; results in fr/res.jsonl and PAIRS.md.)
+# A. && members and Mains that need their spawning Main in the unit:
+#    1. #include the landed 0x00E1ED50 file first. 2. Own text behind it, `Game->` as `Game.`, second bodies of shared inline functions removed (front.py does both).
+#    3. Own function inline; root = helper that constructs the entity whose Main or Init takes its address (never a helper that takes the address itself:
+#       then ~CIsThingAlive is compiled first and ??_G gets 30 bytes). 4. Fable.exe calls the And constructor 0x00E24760 there; the draft still expands it.
+00e84b80	fr/00e84b80I.cpp, th4o/00e84b80.cpp: 0 wrong copies, own 8844 bytes for 8848
+00e87030	fr/00e87030I.cpp: map copies 00cd3699 00cd344a wrong, own bytes differ
+00e86e60	root 00e84b80 CFisticuffsMember::Main (not cured itself yet)
+00e4e800	root 00e4b5b0 CTollBandit::Main (not cured itself yet)
+# B. Other strong members (one plain predicate): as A, with the root CFisherman::Init 00e7bd60 / CTOL_AcolyteGood::Init 00edc720 / CCOE_AcolyteEvil::Init 00e6aac0 /
+#    CRTFERockTroll::Main 00ec4a00 / CSwordCrowd::Main 00ed5f50 / CTB_Bard::Main 00ed8680. Started: fi/00e7c010b.cpp, st/00edcb80a.cpp and b.cpp (own bytes differ).
+00e7c010
+00edc980
+00edcb80
+00e6ad20
+00e6af20
+00ec5010
+00ed7320
+00ed94d0
+00ed9790
+# C. No trial made by the scripted search: RNDS=2 python3 climb5.py FILE_WITH_ROWS OUT 1 (env: . cps/env.sh), then fin.py verify, fin.py write
+00d05910
+00d059b0
+00d05a60
+00d05fe0
+00d06080
+00d06130
+00d08b40
+00d5ae70
+00d92940
+00d93c30
+00d95910
+00d9c4a0
+00d9f270
+00da6d50
+00da71e0
+00da7830
+00e6ea30
+00e71980
+00ed8680
+00ee7a20

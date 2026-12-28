@@ -53,6 +53,8 @@ def fwd(types,t):
         if re.search(r'\b(?:class|struct|enum)\s+%s\b'%p[-1],bare(t)) :continue
         if len(p)==1:o.append('%s %s;'%(k,n))
         elif len(p)==2 and re.match(r'N[A-Z]',p[0]):o.append('namespace %s { %s %s; }'%(p[0],k,p[1]))
+        elif len(p)==2 and p[0]!='std' and k!='enum' and not re.search(r'\b(?:class|struct)\s+%s\b'%p[0],bare(t)) and '/%s.h"'%p[0] not in t:o.append('class %s { public: %s %s; };'%(p[0],k,p[1]))
+        elif len(p)==3 and re.match(r'N[A-Z]',p[0]) and k!='enum' and not re.search(r'\b(?:class|struct)\s+%s\b'%p[1],bare(t)) and '/%s.h"'%p[1] not in t:o.append('namespace %s { class %s { public: %s %s; }; }'%(p[0],p[1],k,p[2]))
     return list(dict.fromkeys(o))
 def addfwd(t,F):
     if not F:return t
@@ -95,7 +97,7 @@ def redecl(t,fn,P):
     acc,st,cc,ret,ps,con=P;b=bare(t)
     if len(b)!=len(t):return None
     ed=[];n=0
-    for m in re.finditer(r'(?m)^([ \t]*)((?:(?:virtual|static|inline|extern|FABLE_\w+|__declspec\(\w+\)|\w+:)\s+)*)([\w:<>,*& ]*?[\w*&>]\s*?)?([ *&]*)\b((?:\w+::)*)%s\s*\('%re.escape(fn),b):
+    for m in re.finditer(r'(?m)(^[ \t]*|(?<=[{;}:])[ \t]*)((?:(?:virtual|static|inline|extern|FABLE_\w+|__declspec\(\w+\)|\w+:)\s+)*)([\w:<>,*& ]*?[\w*&>]\s*?)?([ *&]*)\b((?:\w+::)*)%s\s*\('%re.escape(fn),b):
         if re.search(r'\b(return|else|if|while|new)\b',m[0]) :continue
         d=0;j=None
         for k in range(m.end()-1,len(b)):
@@ -148,6 +150,9 @@ def one_fix(t,sn,R,own):
                 if p0 and len(p0[4])==len(P[4]):
                     v=args(body(z,fn,p0[4],P[4]) if own else z,fn,p0[4],P[4])
                     if v and v!=z:o.append((', '.join(w+['%s with the decided types, arguments follow'%fn]),v))
+                    if own:
+                        v=bodycast(z,fn,p0[4],P[4])
+                        if v and v!=z:o.append((', '.join(w+['%s with the decided types, the old type by a cast'%fn]),v))
     return o
 def body(t,fn,a0,a1):
     """the function's own body: a pointer parameter that has become a reference"""
@@ -164,6 +169,21 @@ def body(t,fn,a0,a1):
             elif p[-1:]=='&' and q[-1:]=='*':x=re.sub(r'\b%s\.'%n,n+'->',x);x=re.sub(r'&%s\b'%n,n,x)
         t=t[:m.end()]+x+t[j:];break
     return t
+def bodycast(t,fn,a0,a1):
+    """the function's own body: a parameter that is handed on or compared keeps its old type by a cast"""
+    b=bare(t)
+    for m in re.finditer(r'\b%s\s*\(([^;{}]*)\)\s*(?:const\s*)?\{'%re.escape(fn),b):
+        A=splitp(t[m.start(1):m.end(1)]);j=blk(b,m.end()-1)
+        if j is None or len(A)!=len(a1):continue
+        x=t[m.end():j]
+        for d,p,q in zip(A,a0,a1):
+            n=names(d)
+            if not n or p==q:continue
+            c_='('+style(p,t)+')';y=('&' if q[-1:]=='&' and p[-1:]=='*' else '')+n
+            if p[-1:]=='&':continue
+            x=re.sub(r'(?<![\w.>&*])%s\b(?=\s*(?:[,);]|[=!]=|[+\-/|]))'%n,lambda m:c_+y,x);x=re.sub(r'(?<![\w.>&*])%s->'%n,'(%s%s)->'%(c_,y),x)
+        return t[:m.end()]+x+t[j:]
+    return None
 def args(t,fn,a0,a1):
     b=bare(t);ed=[]
     for m in re.finditer(r'(?:->|\.|::|[(=!,;{}&|]\s*|\breturn\s+)%s\s*\('%re.escape(fn),b):
@@ -203,9 +223,10 @@ def round_(H,n):
         al=t0;nm=[]
         for sn,R_,own_ in w[:8]:
             z=one_fix(t0,sn,R_,own_)
-            for o,x in z[-3:]:
+            for o,x in z[-4:]:
                 if x not in[c_[1] for c_ in C]:C.append((o,leaf(x)))
             z=one_fix(al,sn,R_,own_)
+            z=[q for q in z if 'by a cast' not in q[0]]
             if z:al=z[-1][1];nm.append(z[-1][0])
         if len(nm)>1:C.insert(0,('; '.join(nm)[:240],leaf(al)))
         C=[c_ for c_ in C if c_[1]!=t0 and braces(c_[1])==0]

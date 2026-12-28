@@ -15,6 +15,7 @@
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
 #define FABLE_RETAIL_CASOUNDBANK_SOUNDINDEX
 #define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22   // _M_allocate_and_copy 0x005F83D7 is protected, as in STLport
 // Inline-budget: noinline by FABLE_STLP_OUTOFLINE_UNINIT_COPY -- operator= 0x005F9F5A calls 0x005F7B30; without it the copy is 196 bytes, retail 177.
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY   // operator= 0x005F9F5A calls __uninitialized_copy 0x005F7B30
 #define FABLE_RETAIL_CTHING

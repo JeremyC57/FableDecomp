@@ -191,7 +191,21 @@ inline void NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::Main()
     if (IsActiveThreadTerminating()) return _Fail_Val.Return();
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
-namespace {
-void* MakeEntity(const NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan& other) { return new NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan(other); }
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00EBFB00 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::CSecretWhisperingMan(CV_ParanoidWhispersScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }
+inline CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::Alloc(CV_ParanoidWhispersScript& parent, CScriptDataBase* data, const CScriptThing& me)
+{
+    return CCountedPointer<CEntityScriptBase>(new CSecretWhisperingMan(parent, data, me));
+}
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
+namespace {
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CV_ParanoidWhispersScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::Alloc; }
+}
+

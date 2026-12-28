@@ -1,0 +1,443 @@
+004abf40 64  | 004ab170:30 | 
+004abf80 176  | 004ab170:30 | 
+006e7b40 32  | 004ab170:30 | 
+00704730 96  | 004ab170:30 | 
+00891610 112  | 004ab170:30 | 
+00896120 144  | 004ab170:30 | 
+008ac120 32  | 004ab170:30 | /O2 /Oy /W3 /Gr
+008ac140 64  | 004ab170:30 | 
+008ac180 128  | 004ab170:30 | 
+008ad5f0 288  | 004ab170:46 | 
+008adf90 80  | 008ad5f0:33 004ab170:30 | 
+00905330 48  | 007e7520:30 | 
+00cbfb7d 74804 st1=171 sb1=8 stcopy=53 | 006e70a0:34 004038c0:34 00401400:42 004115a0:20 004baa30:20 007ace20:41 007e70e0:44 00429950:58 008ac2a0:50 0042a990:37 007e72a0:26 007e74d0:25 007e7520:28 004aa220:17 008aa8e0:38 00905330:39 0040f020:61 00cd2b86:73 007acc90:73 00414ea0:28 008ab1e0:23 00433530:181 00cd36df:183 00cd3dcd:183 00cd2a71:95 0042b467:73 009ab5d0:73 008aca50:38 008abd10:33 0044bff0:56 0049b760:39 00410de0:31 008ac970:38 007adb30:20 007adb50:23 008ac9d0:57 008ad5f0:187 004408a0:142 00cbf9de:209 00cbfaca:168 00515700:20 00cd3d2e:119 008adf90:56 008ad5c0:11 00568850:49 007add10:25 008adf10:100 00cd3a16:103 009ef360:20 0066e370:190 0066e630:55 00cd3228:57 | 
+00cdf130 48 stcopy=1 | 006e7bd0:46 | 
+00ce0600 800 st1=3 stcopy=1 | 00e241b0:14 00cdf160:30 | 
+00ce7670 32064 st1=8 cp1=1 sb1=2 | 006e7bd0:46 00cd344a:125 00cdbfb0:179 | /O2 /Oy /W3 /d2inlT89690
+00cf18d0 4544 st1=11 cp1=11 sb1=6 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00cf2b70 4304 st1=11 cp1=11 sb1=5 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00cf3d20 4304 st1=11 cp1=11 sb1=6 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00cf68c0 8080 st1=32 cp1=6 sb1=1 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15 /d2inlT69
+00cfbdf0 2320 st1=12 stcopy=1 | 00cdf160:46 | 
+00cfce90 1856 st1=4 cp1=4 sb1=3 stcopy=1 | 006e7bd0:46 | 
+00cff9a0 448 cp1=1 | 006e7bd0:46 | 
+00d01630 5184 st1=17 cp1=4 sb1=1 stcopy=1 | 006e7bd0:46 | 
+00d04ae0 3632 st1=9 cp1=6 sb1=5 stcopy=1 | 00e241b0:14 006e7bd0:46 00cdf160:30 | /O2 /Oy /W3 /d2inlS15
+00d05910 160 stcopy=1 | 007e7520:30 006e7bd0:46 | 
+00d059b0 16  | 007e7520:30 006e7bd0:46 | 
+00d05a60 1408 st1=3 cp1=4 sb1=3 stcopy=1 | 007e7520:30 006e7bd0:46 | 
+00d05fe0 160 stcopy=1 | 007e7520:30 006e7bd0:46 | 
+00d06080 16  | 007e7520:30 006e7bd0:46 | 
+00d06130 1408 st1=3 cp1=4 sb1=3 stcopy=1 | 007e7520:30 006e7bd0:46 | 
+00d067a0 2640 st1=4 cp1=3 sb1=7 stcopy=1 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d07490 2192 st1=3 cp1=4 sb1=4 stcopy=1 | 006e7bd0:46 | 
+00d07e50 2080 st1=3 cp1=6 sb1=5 stcopy=1 | 006e7bd0:46 | 
+00d08b40 784 st1=2 stcopy=1 | 00cdf160:46 | 
+00d09010 5872 st1=16 cp1=9 sb1=3 stcopy=1 | 006e7bd0:46 | 
+00d0a830 2720 st1=2 cp1=2 sb1=2 stcopy=1 | 006e7bd0:46 | 
+00d0b3e0 3808 st1=3 sb1=1 stcopy=1 | 00e241b0:14 00cdf160:30 | 
+00d0c410 5376 st1=11 cp1=5 sb1=3 stcopy=1 | 006e7bd0:46 | 
+00d0d910 4752 st1=9 cp1=9 sb1=3 stcopy=1 | 006e7bd0:46 | 
+00d0f640 2112 st1=1 cp1=1 sb1=1 | 006e7bd0:46 007e7520:30 00cd344a:70 | /O2 /Oy /W3 /d2inlT59
+00d11930 4080 st1=5 cp1=5 sb1=7 stcopy=1 | 006e7bd0:46 00cd27b4:78 00e241b0:25 00cdf160:30 00cd344a:125 | /O2 /Oy /W3 /d2inlS15
+00d13580 6928 st1=10 cp1=2 sb1=8 | 006e7bd0:46 00cdd4c0:76 | /O2 /Oy /W3 /d2inlS15
+00d17f20 3072 st1=8 cp1=2 sb1=3 stcopy=5 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d18df0 3328 st1=9 cp1=2 sb1=8 stcopy=5 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d19bd0 2928 st1=4 cp1=2 sb1=4 stcopy=1 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d1a740 2752 st1=5 cp1=1 sb1=2 stcopy=5 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d1b200 6112 st1=11 cp1=7 sb1=3 stcopy=2 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d1f610 768 st1=3 sb1=1 stcopy=2 | 00e241b0:14 00cdf160:30 | 
+00d1fa00 560 st1=2 sb1=1 stcopy=1 | 00cdf160:39 | 
+00d1fd30 2256 st1=11 cp1=2 sb1=1 stcopy=1 | 006e7bd0:46 007e7520:30 | 
+00d21040 2768 st1=9 sb1=1 stcopy=1 | 00cdf160:39 004ab170:30 | 
+00d21b40 2976 st1=9 cp1=2 sb1=8 stcopy=1 | 006e7bd0:46 | 
+00d22f30 3408 st1=6 cp1=7 sb1=9 stcopy=1 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d24a40 2416 st1=3 cp1=4 sb1=6 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS15
+00d27050 496 cp1=1 | 006e7bd0:46 | 
+00d29880 1328 st1=1 cp1=1 sb1=2 | 007e7520:30 006e7bd0:46 00cd344a:70 | /O2 /Oy /W3 /d2inlT1000
+00d2c530 288 st1=1 sb1=1 stcopy=1 | 006e70a0:30 007e7520:30 | 
+00d2d1a0 624 st1=2 sb1=1 stcopy=2 | 00cdf160:39 | 
+00d2d930 5104 st1=13 cp1=4 sb1=10 | 006e7bd0:46 00cd27b4:78 00cd344a:125 00cd3d2e:257 | /O2 /Oy /W3 /d2inlS15
+00d2ed20 2256 st1=1 cp1=3 sb1=6 | 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d30030 8592 st1=19 cp1=2 | 006e7bd0:46 | /O2 /Oy /W3 /d2inlS25
+00d321c0 1136 st1=6 cp1=1 sb1=2 | 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d32630 656 cp1=1 mb1=1 sb1=1 | 006e7b80:25 006e7bd0:46 | 
+00d38f70 960 st1=1 stcopy=1 | 00cdf160:46 008adf10:122 | 
+00d39330 1584 cp1=1 | 00cd27b4:78 00cd344a:125 | 
+00d3d150 4256 st1=3 cp1=3 mb1=3 sb1=2 | 006e7b80:25 006e7bd0:46 | 
+00d3e2e0 9440 st1=18 cp1=4 mb1=4 sb1=1 stcopy=1 | 006e7b80:25 00ef7ab0:14 006e7bd0:46 00cddb10:30 | 
+00d408b0 304 st1=1 sb1=1 stcopy=1 | 004ab170:30 | 
+00d45060 3440 st1=3 mb1=1 sb1=4 | 007e70e0:53 004ab170:30 008abd10:59 00cd344a:70 | /O2 /Oy /W3 /d2inlT53
+00d496f0 816 st1=1 cp1=1 sb1=2 | 006e7bd0:46 | 
+00d49a20 816 st1=1 cp1=1 sb1=2 | 006e7bd0:46 | 
+00d49d50 1312 st1=4 mb1=1 sb1=3 | 007e72a0:26 007e7520:30 | 
+00d4a270 9392 st1=19 mb1=19 sb1=8 | 00cd27b4:78 00cd344a:125 | 
+00d4c720 6016 st1=12 mb1=11 sb1=3 | 00cd27b4:78 00cd344a:125 | 
+00d4dea0 4416 st1=3 cp1=4 mb1=5 sb1=8 | 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d4efe0 5664 st1=7 mb1=11 sb1=3 | 00cd27b4:78 00cd344a:125 | 
+00d50c60 1888 cp1=2 mb1=2 sb1=6 | 006e7b80:25 006e7bd0:46 | 
+00d51520 2288 st1=3 mb1=1 sb1=8 | 00cd27b4:78 00cd344a:125 | 
+00d52e90 11904 st1=20 mb1=13 sb1=11 stcopy=1 | 00cd27b4:78 00cd344a:125 00cd3d2e:257 | 
+00d55e90 1824 st1=1 cp1=1 sb1=2 | 006e7bd0:46 | 
+00d56790 6160 st1=5 cp1=1 mb1=3 sb1=6 | 006e7b80:25 006e7bd0:46 | 
+00d58490 9568 st1=13 cp1=2 mb1=6 sb1=18 | 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d5ae70 11648 st1=9 cp1=2 mb1=7 sb1=10 | 004ab0c0:20 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d5e0c0 15088 st1=33 cp1=1 mb1=7 sb1=15 | 004ab0c0:20 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d62480 6208 st1=14 cp1=4 mb1=11 sb1=2 stcopy=1 | 006e7b80:25 00ef7ab0:14 006e7bd0:46 00cddb10:30 | 
+00d6aea0 736 st1=3 sb1=1 stcopy=1 | 007e7520:30 | 
+00d6b240 800 st1=4 sb1=1 stcopy=1 | 007e7520:30 | 
+00d6c830 608 st1=1 | 004ab170:30 | /O2 /Oy /W3 /d2inlT62
+00d6d080 1520 cp1=1 sb1=1 | 006e7bd0:46 | 
+00d6d670 5792 st1=6 cp1=1 mb1=2 sb1=8 | 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 00cd3d2e:257 | 
+00d701c0 864 st1=4 sb1=1 stcopy=1 | 007e7520:30 00cdf160:46 | 
+00d706e0 4768 st1=6 cp1=4 mb1=1 sb1=5 stcopy=1 | 006e7b80:25 006e7bd0:46 00e241b0:14 00cdf160:30 | 
+00d71b30 1456 st1=4 sb1=2 stcopy=1 | 00cdf160:46 | 
+00d72200 720 st1=4 sb1=2 stcopy=1 | 007e7520:30 | 
+00d72590 784 st1=4 sb1=3 stcopy=1 | 007e7520:30 | 
+00d77690 3072 st1=10 cp1=2 mb1=3 sb1=10 | 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d7aa30 544 cp1=1 | 006e7bd0:46 | 
+00d7b510 3536 st1=4 cp1=1 mb1=3 sb1=4 stcopy=1 | 006e7b80:25 006e7bd0:46 | 
+00d7c470 560 cp1=1 | 006e7bd0:46 | 
+00d7f460 848 st1=1 sb1=1 stcopy=1 | 004ab170:30 007e7520:30 | 
+00d7f880 560 st1=2 sb1=1 stcopy=1 | 007e7520:30 | 
+00d7fc70 544 cp1=1 | 006e7bd0:46 | 
+00d81c50 1472 st1=9 stcopy=1 | 004ab130:30 00cdf160:46 | 
+00d82640 3264 st1=6 mb1=4 sb1=1 stcopy=2 | 00e241b0:14 00cdf160:30 | 
+00d83fa0 1232 st1=2 sb1=2 stcopy=2 | 00cdf160:46 | 
+00d848d0 544 cp1=1 | 006e7bd0:46 | 
+00d85b40 1120 st1=1 sb1=3 stcopy=1 | 00cdf160:39 | 
+00d872d0 544 cp1=1 | 006e7bd0:46 | 
+00d886b0 2064 st1=3 cp1=1 mb1=5 sb1=4 stcopy=1 | 007e7520:30 006e7b80:25 006e7bd0:46 | /O2 /Oy /W3 /d2inlT23
+00d89ad0 544 cp1=1 | 006e7bd0:46 | 
+00d8a240 624 st1=2 | 004ab170:30 | /O2 /Oy /W3 /d2inlT57
+00d8abf0 4320 st1=7 cp1=3 mb1=2 sb1=5 | 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00d8bcd0 6352 st1=14 cp1=5 mb1=14 sb1=3 stcopy=1 | 006e7b80:25 00e241b0:14 006e7bd0:46 00cd27b4:78 00cdf160:30 00cd344a:125 | 
+00d91960 1088 st1=2 sb1=4 stcopy=1 | 007e7520:30 | 
+00d92940 4848 st1=12 cp1=2 mb1=3 sb1=2 stcopy=2 | 006e7b80:25 006e7bd0:46 00cd27b4:78 00cdf160:46 00cd344a:125 | 
+00d93c30 7392 st1=24 mb1=6 sb1=10 stcopy=1 | 00cd27b4:78 00cdf160:46 00cd344a:125 | 
+00d95910 6240 st1=18 mb1=4 sb1=2 stcopy=4 | 00cd27b4:78 00cdf160:46 00cd344a:125 | 
+00d973d0 9824 st1=21 mb1=5 sb1=9 stcopy=4 | 00e241b0:14 00cdf160:30 | 
+00d9bf60 624 st1=3 sb1=1 stcopy=1 | 007e7520:30 | 
+00d9c4a0 192 st1=1 stcopy=1 | 00cddb10:39 | 
+00d9f270 832 st1=3 stcopy=1 | 00ef7ab0:25 00cddb10:30 | 
+00d9f6c0 1728 st1=3 sb1=1 stcopy=1 | 00cdf160:39 | 
+00da2ca0 672 cp1=1 | 006e7bd0:46 | 
+00da4e30 1392 st1=7 stcopy=1 | 00cdf160:46 | 
+00da5490 784 st1=5 stcopy=1 | 00e241b0:14 00cdf160:30 | 
+00da6d50 1168 st1=5 stcopy=2 | 00cdf160:39 | 
+00da71e0 1552 st1=4 stcopy=1 | 00cdf160:46 | /O2 /Oy /W3 /d2inlS64
+00da7830 1280 st1=5 stcopy=2 | 00cdf160:39 | 
+00daa260 1184 st1=3 mb1=1 sb1=1 stcopy=1 | 00cdf160:46 | 
+00daa700 1136 st1=2 mb1=1 sb1=1 stcopy=1 | 00cdf160:46 | 
+00daf080 5504 st1=16 mb1=4 sb1=1 stcopy=1 | 00ef7ab0:14 00cddb10:30 | 
+00db1f00 2720 st1=8 mb1=6 sb1=1 stcopy=2 | 00cddb10:46 | 
+00db2b10 4896 st1=13 mb1=7 sb1=6 stcopy=1 | 004ab170:30 | 
+00db3fa0 4048 st1=11 mb1=2 sb1=2 stcopy=1 | 00cddb10:46 | 
+00db5330 6160 st1=24 mb1=4 sb1=1 stcopy=1 | 00ef7ab0:14 00cddb10:30 | 
+00db6c60 4256 st1=8 cp1=1 mb1=4 sb1=2 stcopy=1 | 006e7b80:25 006e7bd0:46 | 
+00db8300 544 st1=3 sb1=1 stcopy=1 | 007e7520:30 | 
+00db97a0 7024 st1=10 mb1=16 sb1=4 stcopy=1 | 00ef7ab0:14 00cd27b4:78 00cddb10:30 00cd344a:125 | 
+00dbb310 6640 st1=11 mb1=12 sb1=6 stcopy=1 | 00ef7ab0:14 00cd27b4:78 00cddb10:30 00cd344a:125 | 
+00dbf2d0 1792 st1=2 cp1=1 sb1=2 | 007e7520:30 006e7bd0:46 | 
+00dc0ff0 1920 cp1=1 | 006e7bd0:46 | 
+00dc1770 2560 st1=4 mb1=2 sb1=7 stcopy=2 | 00cd344a:70 | 
+00dc4d70 4320 st1=5 cp1=2 mb1=3 sb1=3 stcopy=1 | 006e7b80:25 006e7bd0:46 00ef7ab0:14 00cddb10:30 | 
+00dc5f80 4256 st1=4 cp1=2 mb1=2 sb1=1 stcopy=1 | 006e7b80:25 006e7bd0:46 00ef7ab0:14 00cddb10:30 | 
+00dc93f0 4512 st1=3 cp1=4 mb1=1 sb1=2 stcopy=1 | 006e7b80:25 00cdd4c0:76 006e7bd0:46 | /O2 /Oy /W3 /d2inlT75
+00dcdc50 464 st1=2 stcopy=1 | 00e241b0:14 00cdf160:30 | 
+00dce230 2592 st1=5 sb1=1 stcopy=9 | 00e241b0:14 004ab130:30 004ab170:30 00cdf160:30 | 
+00dd03d0 2784 st1=9 cp1=1 mb1=2 sb1=6 | 006e7b80:25 006e7bd0:46 | 
+00dd1af0 960 st1=1 cp1=1 mb1=2 sb1=1 | 006e7b80:25 006e7bd0:46 | 
+00dd4ad0 3472 st1=8 cp1=1 mb1=2 sb1=4 stcopy=1 | 006e7b80:25 00e241b0:14 006e7bd0:46 00cdf160:30 | 
+00dd6440 1120 sb1=3 | 007e7520:30 | 
+00dd6a60 6496 st1=10 cp1=5 mb1=4 sb1=3 stcopy=1 | 006e7b80:25 00e241b0:14 006e7bd0:46 00cdf160:30 | 
+00dd84b0 736 st1=2 sb1=2 stcopy=1 | 007e7520:30 | 
+00ddd430 2048 st1=2 cp1=2 sb1=6 | 006e7bd0:46 | 
+00ddf090 4608 st1=9 cp1=2 mb1=4 sb1=11 | 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00de2610 4432 st1=4 cp1=4 mb1=4 stcopy=1 | 006e7b80:25 00e241b0:14 00cdf160:30 006e7bd0:46 | 
+00de3ce0 688 st1=3 stcopy=1 | 00cdf160:39 | 
+00de4cb0 6784 st1=12 cp1=3 mb1=7 stcopy=1 | 006e7b80:25 00e241b0:14 006e7bd0:46 00cdf160:30 | 
+00de6730 1264  | 00cd27b4:78 00cd344a:125 | 
+00de6c20 5520 st1=8 cp1=2 mb1=11 stcopy=4 | 006e7b80:25 00e241b0:14 00cdf160:30 00cdd4c0:76 006e7bd0:46 | 
+00de8370 4896 st1=11 mb1=4 stcopy=1 | 006e7b80:25 006e7bd0:46 | /O2 /Oy /W3 /d2inlS13 /d2inlT29
+00de9690 3424 st1=6 mb1=6 sb1=2 stcopy=2 | 00e241b0:14 00cdf160:30 | 
+00dea3f0 3088 st1=8 cp1=2 mb1=4 stcopy=1 | 006e7b80:25 006e7bd0:46 00e241b0:14 00cdf160:30 | 
+00dee2e0 3104 st1=7 cp1=1 mb1=5 sb1=5 stcopy=1 | 00cdf160:39 006e7b80:25 004ab170:30 006e7bd0:46 | 
+00def3b0 624 st1=3 | 004ab170:30 | 
+00defb10 1104 st1=4 | 004ab170:30 | /O2 /Oy /W3 /Gr
+00df0200 1184 st1=7 | 004ab170:30 00cdd4c0:76 | 
+00df0750 768 st1=3 cp1=1 sb1=2 | 007e7520:30 006e7bd0:46 | 
+00df0b70 1296 st1=3 cp1=1 sb1=2 | 007e7520:30 006e7bd0:46 | 
+00df1830 2144 st1=8 stcopy=1 | 004ab170:30 | 
+00df2380 1504 st1=6 sb1=1 stcopy=1 | 007e7520:30 004ab170:30 | 
+00df2d30 352 cp1=1 | 006e7bd0:46 | 
+00df3e50 544 cp1=1 | 006e7bd0:46 | 
+00df5000 3072 st1=13 cp1=1 sb1=1 | 006e7bd0:46 | 
+00df9e00 544 cp1=1 | 006e7bd0:46 | 
+00dfba60 656 st1=1 sb1=1 stcopy=1 | 007e7520:30 | 
+00dfded0 544 cp1=1 | 006e7bd0:46 | 
+00e02470 1024 st1=2 sb1=1 stcopy=1 | 007e7520:30 | 
+00e055b0 2720 st1=10 mb1=6 sb1=1 stcopy=1 | 007e7520:30 | 
+00e06440 4608 st1=9 cp1=1 mb1=1 sb1=3 | 006e7b80:25 006e7bd0:46 | 
+00e0a820 1312 st1=2 cp1=1 sb1=3 | 006e7bd0:46 00cd27b4:78 00cd344a:125 | /O2 /Oy /W3 /Gr
+00e10bf0 384 st1=2 sb1=1 stcopy=1 | 007e7520:30 | 
+00e11dc0 944 st1=2 sb1=2 stcopy=1 | 007e7520:30 | 
+00e12330 592 st1=1 cp1=1 sb1=1 | 007e7520:30 006e7bd0:46 | 
+00e12580 1456 st1=3 | 00cdd4c0:76 004ab170:30 | /O2 /Oy /W3 /d2inlT60
+00e12f20 1008 st1=1 cp1=2 sb1=2 | 006e7bd0:46 | 
+00e137b0 1088 st1=5 cp1=2 sb1=2 | 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00e17840 2528 st1=7 mb1=3 sb1=1 stcopy=1 | 00e241b0:14 004ab170:30 00cdf160:30 | /O2 /Oy /W3 /d2inlS13
+00e18630 2160 st1=2 cp1=1 sb1=2 | 006e7bd0:46 00cdd4c0:76 | 
+00e19d80 2544 st1=4 cp1=4 mb1=3 sb1=6 stcopy=1 | 006e7b80:25 006e7bd0:46 | 
+00e1cd40 656 cp1=2 sb1=1 | 006e7bd0:46 | 
+00e1d7b0 576 cp1=1 | 006e7bd0:46 | 
+00e1e960 1008 st1=4 stcopy=1 | 004ab170:30 | 
+00e241b0 96  | 00cdf160:30 | 
+00e245a0 64 alive1=2 | 00cdf160:30 | 
+00e24760 64 stcopy=2 | 00e245a0:47 00cdf160:30 | 
+00e247a0 80 stcopy=2 | 00e245a0:47 00cdf160:30 | 
+00e25f70 2064 alive1=1 st1=2 mb1=3 sb1=3 stcopy=1 | 00cdf160:30 00cd27b4:78 00cd344a:125 00cd3d2e:257 | 
+00e26e30 2480 alive1=1 st1=2 mb1=4 sb1=6 stcopy=1 | 00cdf160:30 | 
+00e27e90 3600 alive1=1 st1=4 mb1=5 sb1=7 stcopy=1 | 00cdf160:30 007e7520:30 00cd344a:70 | 
+00e295e0 944 cp1=1 sb1=4 | 006e7bd0:46 | 
+00e2a320 1504 alive1=1 st1=2 cp1=1 mb1=2 sb1=4 stcopy=1 | 00cdf160:30 007e7520:30 006e7b80:25 006e7bd0:46 | 
+00e2c100 8960 alive1=1 st1=21 mb1=10 sb1=1 stcopy=14 | 00cdf160:30 007e7520:30 | 
+00e33ea0 9232 alive1=1 st1=27 mb1=3 sb1=1 stcopy=2 | 00cdf160:30 | 
+00e37e40 1104 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00e383a0 560 alive1=1 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e3bb70 10160 alive1=1 st1=24 cp1=4 mb1=6 sb1=3 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | /O2 /Oy /W3 /d2inlT69
+00e3eb10 6336 alive1=1 st1=11 cp1=1 mb1=2 sb1=2 stcopy=1 | 006e7b80:25 006e7bd0:46 00cdf160:30 | 
+00e40420 2656 alive1=1 st1=7 mb1=4 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e40e80 15104 alive1=1 st1=25 cp1=11 mb1=14 sb1=1 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 00cdd4c0:76 | 
+00e44ea0 7008 alive1=1 st1=11 cp1=2 mb1=19 sb1=1 stcopy=1 | 00cdf160:30 006e7b80:25 006e7bd0:46 | 
+00e49020 2096 alive1=1 st1=1 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e49980 1424 alive1=1 st1=7 sb1=2 stcopy=1 | 00cdf160:30 007e7520:30 | 
+00e4a060 304 alive1=1 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e4a280 992 alive1=1 st1=1 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e4aa00 1360 alive1=1 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e4b5b0 10608 alive1=1 st1=19 mb1=7 sb1=2 stcopy=1 | 00cdf160:30 00cdd4c0:76 | 
+00e4e800 3408 alive1=4 st1=7 and0=1 stcopy=2 | 00cdf160:30 | 
+00e50fd0 9888 st1=27 cp1=3 mb1=14 sb1=1 stcopy=1 | 006e7b80:25 006e7bd0:46 | 
+00e54e90 3536 st1=6 cp1=2 mb1=5 | 006e7b80:25 006e7bd0:46 | 
+00e566f0 736 st1=4 | 004ab170:30 | 
+00e58d40 9616 alive1=1 st1=15 cp1=1 mb1=14 sb1=1 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00e5b3b0 7024 alive1=1 st1=11 cp1=1 mb1=7 sb1=1 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00e5f2b0 784 st1=1 | 004ab170:30 | 
+00e5f6b0 336 st1=1 | 004ab170:30 | 
+00e5fd40 9392 alive1=1 st1=6 cp1=3 mb1=2 sb1=5 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00e63890 1936 cp1=2 sb1=2 stcopy=1 | 006e7bd0:46 | /O2 /Oy /W3 /Gr
+00e64fb0 15216 st1=35 cp1=5 mb1=15 sb1=5 stcopy=1 | 006e7b80:25 006e7bd0:46 009ac700:159 | 
+00e6ad20 512 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00e6af20 736 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00e6bc50 7664 st1=9 mb1=6 sb1=8 | 00cd27b4:78 00cd344a:125 | 
+00e6da80 912  | 00cd27b4:78 00cd344a:125 | 
+00e6ea30 1552 alive1=1 st1=6 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 006e7bd0:30 | 
+00e6f1c0 1152 alive1=1 st1=3 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e6f710 1120 alive1=1 st1=3 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e6fc40 1664 alive1=1 st1=6 cp1=1 mb1=1 sb1=2 stcopy=1 | 00cdf160:30 006e7b80:25 006e7bd0:46 | 
+00e70460 1680 alive1=1 st1=4 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e70bc0 1984 alive1=1 st1=5 mb1=3 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e71450 1120 alive1=1 st1=3 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e71980 1216 alive1=1 st1=3 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 006e7bd0:30 | 
+00e71f10 1616 alive1=1 st1=3 mb1=4 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e72630 2256 alive1=1 st1=9 cp1=1 mb1=1 sb1=2 stcopy=1 | 00cdf160:30 006e7b80:25 006e7bd0:46 | 
+00e73410 1104 alive1=1 st1=3 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e73930 1728 alive1=1 st1=6 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e740c0 2816 alive1=1 st1=8 mb1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e74d70 2080 alive1=1 st1=5 mb1=4 sb1=2 stcopy=1 | 00cdf160:30 | 
+00e776f0 2576 st1=1 cp1=1 mb1=3 stcopy=1 | 006e7b80:25 006e7bd0:46 | 
+00e78100 1328 cp1=1 | 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00e78630 5056 st1=15 cp1=4 mb1=8 stcopy=1 | 006e7b80:25 006e7bd0:46 | 
+00e799f0 2592 st1=3 cp1=3 mb1=6 stcopy=1 | 006e7b80:25 006e7bd0:46 00cddb10:46 | 
+00e7bb30 176 alive1=1 sb1=1 stcopy=1 | 00cdf160:30 007e7520:30 | 
+00e7c010 1632 alive1=1 st1=10 mb1=3 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e7c8e0 5360 alive1=2 st1=16 mb1=5 sb1=12 stcopy=1 | 00cdf160:30 | 
+00e7dfe0 64 alive1=1 | 00cdf160:30 | 
+00e7e020 64 stcopy=1 | 00cdf160:30 00e7dde0:35 00e7e060:31 | 
+00e7e060 80 stcopy=1 | 00cdf160:30 | 
+00e7f7f0 912  | 004ab170:87 | 
+00e801a0 2656 alive1=1 st1=1 cp1=2 mb1=3 stcopy=1 | 006e7b80:25 006e7bd0:46 00cdd4c0:76 00cdf160:30 | 
+00e82950 1584 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00e84b80 8848 alive1=2 st1=18 mb1=3 sb1=1 stcopy=1 | 00cdf160:30 00cdd4c0:76 | 
+00e86e60 464 alive1=4 and0=1 stcopy=2 | 00cdf160:30 | 
+00e87030 12560 alive1=2 st1=20 cp1=2 mb1=9 sb1=10 stcopy=1 | 00cdf160:30 006e7b80:25 006e7bd0:46 00cd27b4:78 00cd344a:125 | 
+00e8a2b0 3264 st1=3 cp1=1 sb1=3 | 006e7bd0:46 00cd27b4:78 00cd344a:125 | /O2 /Oy /W3 /Gr
+00e8b020 1760 alive1=2 st1=3 mb1=2 sb1=5 stcopy=1 | 00cdf160:30 | 
+00e8bef0 2928 alive1=1 st1=7 mb1=3 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e8dfa0 4064 alive1=1 st1=1 mb1=2 sb1=5 stcopy=1 | 00cdf160:30 | 
+00e8ef80 6000 alive1=1 st1=15 mb1=3 sb1=11 stcopy=1 | 00cdf160:30 | /O2 /Oy /W3 /d2inlT72
+00e90be0 4928 alive1=1 st1=15 cp1=2 mb1=7 sb1=9 stcopy=1 | 00cdf160:30 006e7b80:25 006e7bd0:46 | 
+00e93120 2368 alive1=1 stcopy=1 | 00cdf160:30 | 
+00e95e80 144 alive1=1 stcopy=1 | 00cdf160:30 | 
+00e97070 3632 st1=3 cp1=3 mb1=4 sb1=10 | 006e7b80:25 006e7bd0:46 | 
+00e998f0 2032 alive1=1 st1=2 sb1=2 stcopy=1 | 00cdf160:30 007e7520:30 | 
+00e9a5c0 944 alive1=1 sb1=1 stcopy=1 | 00cdf160:30 | 
+00e9a970 1344 st1=6 mb1=2 sb1=6 | 00cd27b4:78 00cd344a:125 | /O2 /Oy /W3 /Gr
+00e9aeb0 912 st1=2 cp1=1 sb1=4 | 006e7bd0:46 | 
+00e9b240 1104 st1=2 mb1=2 sb1=4 | 00cd27b4:78 00cd344a:125 | /O2 /Oy /W3 /Gr
+00e9bbc0 672 cp1=1 sb1=1 | 006e7bd0:46 | 
+00e9be60 1184 st1=4 mb1=2 sb1=3 | 00cd27b4:78 00cd344a:125 | /O2 /Oy /W3 /Gr
+00e9cfd0 1840 st1=3 cp1=2 mb1=1 sb1=2 | 006e7b80:25 006e7bd0:46 | 
+00e9e420 5920 alive1=1 st1=17 mb1=3 sb1=6 stcopy=1 | 00cdf160:30 00cd27b4:78 00cd344a:125 00cd3d2e:257 | 
+00ea0090 2400 alive1=1 st1=2 mb1=3 sb1=4 stcopy=1 | 00cdf160:30 | 
+00ea0b10 1008 alive1=1 st1=1 sb1=2 stcopy=1 | 00cdf160:30 | 
+00ea2720 1344 st1=3 cp1=1 sb1=3 | 006e7bd0:46 | 
+00ea36b0 4816 alive1=1 st1=6 cp1=1 mb1=5 sb1=7 stcopy=1 | 00cdf160:30 006e7b80:25 006e7bd0:46 | 
+00ea59e0 6784 alive1=1 st1=12 mb1=23 sb1=17 stcopy=3 | 00cdf160:30 00cdd4c0:76 00cd27b4:78 00cd344a:125 | 
+00ea8f40 7936 alive1=1 st1=34 cp1=1 mb1=9 sb1=8 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00eaafe0 2608 alive1=1 st1=3 cp1=4 mb1=4 sb1=7 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00eabb30 2480 alive1=1 st1=2 cp1=4 mb1=4 sb1=7 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00eac5b0 2096 alive1=1 st1=2 cp1=4 mb1=4 sb1=7 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00eacf00 2096 alive1=1 st1=2 cp1=4 mb1=4 sb1=7 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00ead800 96 alive1=1 stcopy=1 | 00cdf160:30 | 
+00eadbb0 2464 alive1=1 st1=3 cp1=4 mb1=5 sb1=8 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00eae670 144  | 004ab170:46 | 
+00eae700 144  | 004ab170:46 | 
+00eae790 144  | 004ab170:46 | 
+00eae820 112  | 004ab170:30 | 
+00eaed90 112 stcopy=1 | 007e74d0:60 007e7520:81 | 
+00eaef30 688 alive1=1 stcopy=1 | 00cdf160:30 | 
+00eaf1e0 1584 st1=4 cp1=1 mb1=3 | 006e7b80:25 006e7bd0:46 | 
+00eaf810 2960 st1=7 cp1=2 mb1=5 | 006e7b80:25 006e7bd0:46 | 
+00eb2140 672 alive1=1 stcopy=1 | 00cdf160:30 | 
+00eb2900 1216 st1=2 cp1=2 mb1=3 | 006e7b80:25 006e7bd0:46 | 
+00eb2dc0 1216 st1=2 cp1=2 mb1=3 | 006e7b80:25 006e7bd0:46 | 
+00eb3280 1216 st1=2 cp1=2 mb1=3 | 006e7b80:25 006e7bd0:46 | 
+00eb3f40 384 alive1=1 stcopy=1 | 00cdf160:30 | 
+00eb40c0 1616 st1=4 cp1=2 mb1=4 | 006e7b80:25 006e7bd0:46 | 
+00eb4760 2080 st1=6 cp1=1 mb1=2 | 006e7b80:25 006e7bd0:46 | 
+00eb55d0 384 alive1=1 stcopy=1 | 00cdf160:30 | 
+00eb5750 1536 st1=3 cp1=2 mb1=4 | 006e7b80:25 006e7bd0:46 | 
+00eb5d50 1200 st1=2 cp1=2 mb1=3 | 006e7b80:25 006e7bd0:46 | 
+00eb7b00 3344 alive1=1 st1=4 mb1=8 sb1=8 stcopy=1 | 00cdf160:30 | 
+00eb8900 2976 alive1=1 st1=5 cp1=1 mb1=5 sb1=4 stcopy=1 | 00cdf160:30 006e7b80:25 007e7520:30 006e7bd0:46 | 
+00eb9980 12768 alive1=1 st1=1 cp1=1 mb1=25 sb1=30 stcopy=1 | 00cdf160:30 006e7b80:25 006e7bd0:46 00cdd4c0:76 | 
+00ebcf70 5584 alive1=1 st1=1 cp1=5 mb1=2 sb1=5 stcopy=1 | 006e7b80:25 006e7bd0:46 00cdf160:30 | 
+00ebe620 1488 alive1=1 st1=3 mb1=3 sb1=2 stcopy=1 | 00cdf160:30 | 
+00ebfd10 3056 alive1=1 st1=3 sb1=2 stcopy=1 | 00cdf160:30 | 
+00ec0ba0 1120 alive1=1 st1=3 sb1=2 stcopy=1 | 007e7520:30 00cdf160:30 | 
+00ec1ef0 848 alive1=1 st1=2 sb1=2 stcopy=1 | 00cdf160:30 007e7520:30 | 
+00ec42f0 416 alive1=1 st1=3 stcopy=1 | 00cdf160:30 | 
+00ec46b0 272 alive1=1 sb1=1 stcopy=1 | 00cdf160:30 | 
+00ec4a00 1552 st1=2 mb1=1 sb1=4 stcopy=3 | 00cd27b4:78 00cd344a:125 00cd3d2e:257 | 
+00ec5010 304 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00ec5de0 2512 alive1=1 st1=7 mb1=3 sb1=5 stcopy=1 | 00cdf160:30 | 
+00ec68a0 5968 alive1=1 st1=10 mb1=13 sb1=8 stcopy=1 | 00cdf160:30 | 
+00ec8300 6400 alive1=1 st1=16 mb1=8 sb1=7 stcopy=1 | 00cdf160:30 | 
+00ec9d30 4720 alive1=1 st1=15 mb1=5 sb1=2 stcopy=1 | 00cdf160:30 | 
+00ecb0e0 2976 alive1=1 st1=9 mb1=3 sb1=1 stcopy=2 | 00cdf160:30 | 
+00ecbdf0 2928 alive1=1 st1=5 mb1=7 sb1=2 stcopy=1 | 00cdf160:30 007e7520:30 | 
+00eccad0 2048 alive1=1 st1=5 mb1=7 sb1=2 stcopy=1 | 00cdf160:30 | 
+00ecd530 160 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ecd9e0 2688 alive1=1 st1=3 mb1=10 stcopy=1 | 00cdf160:30 | 
+00ece7f0 4096 alive1=1 st1=5 cp1=4 mb1=9 stcopy=1 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00ecf7f0 4896 alive1=1 st1=7 mb1=8 stcopy=1 | 00cdf160:30 | 
+00ed0b10 752  | 00cd27b4:78 00cd344a:125 | 
+00ed17d0 4288 alive1=1 st1=8 cp1=1 mb1=15 sb1=1 stcopy=1 | 006e7b80:25 004ab170:30 006e7bd0:46 007e7520:30 00cdf160:30 | /O2 /Oy /W3 /d2inlT51
+00ed2bb0 1984 st1=3 cp1=2 | 006e7bd0:46 | 
+00ed54d0 784 alive1=1 st1=2 stcopy=1 | 004ab170:30 00cdf160:30 | 
+00ed5830 1824 st1=7 cp1=1 mb1=4 sb1=5 | 006e7b80:25 006e7bd0:46 | 
+00ed5f50 5024 alive1=1 st1=10 mb1=4 sb1=3 stcopy=5 | 00cd27b4:78 00cdf160:30 00cd344a:125 | 
+00ed7320 608 alive1=1 st1=2 sb1=1 stcopy=1 | 00cdf160:30 | 
+00ed8680 3664 alive1=1 st1=9 cp1=1 mb1=2 sb1=1 stcopy=3 | 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00ed94d0 704 alive1=1 st1=1 stcopy=5 | 00cdf160:30 | 
+00ed9790 464 alive1=1 st1=1 stcopy=1 | 00cdf160:30 | 
+00edc980 512 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00edcb80 736 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00edd170 6608 st1=13 cp1=1 mb1=19 sb1=2 | 006e7b80:25 006e7bd0:46 | 
+00edf3a0 1392 alive1=1 st1=6 cp1=2 mb1=1 stcopy=1 | 00cdf160:30 | 
+00edfa00 1392 alive1=1 st1=6 cp1=2 mb1=1 stcopy=1 | 00cdf160:30 | 
+00ee06b0 304 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ee0a20 320 alive1=1 st1=1 stcopy=1 | 00cdf160:30 | 
+00ee0c50 1888 alive1=1 st1=13 stcopy=1 | 00cdf160:30 | 
+00ee1500 1520 alive1=1 st1=6 stcopy=1 | 00cdf160:30 | 
+00ee1e40 1616 alive1=1 st1=2 cp1=1 mb1=5 sb1=2 stcopy=1 | 007e7520:30 006e7b80:25 00cdf160:30 006e7bd0:46 | 
+00ee2490 1344 alive1=1 st1=1 stcopy=1 | 00cdf160:30 | 
+00ee3140 1376 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ee36a0 1152 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ee3b20 960 alive1=1 st1=1 stcopy=1 | 00cdf160:30 | 
+00ee3ee0 224 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ee3fc0 224 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ee76f0 816 alive1=1 cp1=1 sb1=4 stcopy=1 | 00cdf160:30 006e7bd0:46 | 
+00ee7a20 1664 alive1=1 st1=2 mb1=4 sb1=8 stcopy=1 | 00cdf160:30 | 
+00ee8390 1248 st1=1 cp1=1 | 008ac2a0:66 006e7bd0:46 00cdd4c0:76 | 
+00eea020 544 st1=1 cp1=1 sb1=1 stcopy=1 | 006e7bd0:46 00cdd4c0:76 | 
+00eea460 544 st1=1 cp1=1 sb1=1 stcopy=1 | 006e7bd0:46 | 
+00eeaef0 1920 st1=8 mb1=5 stcopy=1 | 004ab170:30 006e7bd0:30 | /O2 /Oy /W3 /d2inlT58
+00eed6b0 288 alive1=1 stcopy=1 | 00cdf160:30 | 
+00eed8b0 400 alive1=1 stcopy=1 | 00cdf160:30 | 
+00eedc20 2736 alive1=1 st1=6 mb1=3 sb1=3 stcopy=1 | 00cdf160:30 | 
+00ef12f0 704 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00ef1690 1248 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ef1e10 384 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ef2150 96 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ef2290 400 alive1=1 st1=1 stcopy=1 | 00cdf160:30 | 
+00ef25e0 576 alive1=1 st1=1 stcopy=1 | 00cdf160:30 | 
+00ef29e0 224 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ef2ba0 896 alive1=1 st1=2 stcopy=1 | 00cdf160:30 | 
+00ef3000 288 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ef3200 448 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ef34a0 448 alive1=1 st1=2 sb1=1 stcopy=1 | 00cdf160:30 | 
+00ef3840 384 alive1=1 stcopy=1 | 00cdf160:30 | 
+00ef3aa0 448 alive1=1 st1=2 sb1=1 stcopy=1 | 00cdf160:30 | 
+00ef4320 432 alive1=1 stcopy=3 | 00cdf160:30 | /O2 /Oy /W3
+00ef45b0 528 alive1=1 sb1=1 stcopy=1 | 007e7520:30 00cdf160:30 | 
+00ef4b40 1280 st1=5 mb1=3 sb1=3 stcopy=1 | 007e7520:30 | /O2 /Oy /W3 /d2inlT36
+00ef54a0 464 alive1=4 st1=2 and0=1 stcopy=2 | 00cdf160:30 | 
+00ef5670 464 alive1=4 st1=2 and0=1 stcopy=2 | 00cdf160:30 | 
+00ef5b50 48 alive1=2 | 00cdf160:30 | 
+00ef5bc0 64 stcopy=1 | 00ef5b50:27 00cdf160:30 00ef5b80:47 | 
+00ef5c00 64 stcopy=2 | 00cdf160:30 | 
+00ef5c40 112 stcopy=3 | 00ef5b50:27 00cdf160:30 00e245a0:47 00ef5b80:47 | 
+00ef6d50 64 alive1=3 | 00ef5b80:75 00cdf160:30 00ef5c40:31 | 
+00ef6d90 80 alive1=4 | 00cdf160:30 00ef5b80:75 00ef5c40:31 | 
+00ef6de0 96 alive1=5 | 00cdf160:30 00ef5b80:75 00ef5c40:31 00ef7100:31 | 
+00ef6e40 96 alive1=4 | 00ef5b80:75 | 
+00ef6ea0 32  | 00cdf160:30 00e245a0:30 00ef5b80:30 00ef6e40:30 00ef6fa0:82 | 
+00ef6ec0 64 alive1=1 | 00ef5b80:75 | 
+00ef6f00 64 stcopy=1 | 00ef6d50:42 00cdf160:30 00ef6e40:47 | 
+00ef6fa0 64 stcopy=1 | 00cdf160:30 00ef6d90:50 00ef6ea0:47 | 
+00ef7020 64 stcopy=1 | 00cdf160:30 00ef6de0:61 00ef6ec0:47 | 
+00ef70b0 80 stcopy=1 | 00cdf160:30 00ef6d50:42 00ef6e40:47 | 
+00ef7100 96 stcopy=2 | 00cdf160:30 00ef6d90:50 00ef6e40:70 00ef6ea0:47 | 
+00ef7160 128 stcopy=3 | 00cdf160:30 00ef6e40:70 00ef6de0:61 00ef6ea0:81 00ef6ec0:47 | 
+00ef71e0 1056 alive1=13 st1=3 and0=1 sb1=1 stcopy=4 | 00ef5b80:75 00cdf160:30 | 
+00ef7600 512 alive1=8 and0=1 stcopy=3 | 00ef5b80:75 00cdf160:30 | 
+00ef7800 640 alive1=2 st1=2 cons1=1 stcopy=2 | 00cdf160:30 | 
+00ef7ab0 96  | 00cddb10:30 | 
+00ef7b10 64 alive1=1 cons1=1 | 00cddb10:30 00cdf160:30 | 
+00ef7b50 64 stcopy=2 | 00ef7b10:47 00cddb10:30 00cdf160:30 | 
+00ef7b90 80 stcopy=2 | 00ef7b10:47 00cddb10:30 00cdf160:30 | 
+00ef7be0 1216 alive1=13 st1=4 and0=1 sb1=1 stcopy=4 | 00ef5b80:75 00cdf160:30 | 
+00ef80a0 1072 alive1=13 st1=3 and0=1 sb1=1 stcopy=4 | 00ef5b80:75 00cdf160:30 | 
+00ef84d0 512 st1=1 cons1=4 sb1=1 stcopy=2 | 007e7520:30 00cddb10:30 | 
+00ef8700 64 cons1=2 | 00cddb10:30 | 
+00ef8740 64 stcopy=2 | 00ef8700:47 00cddb10:30 | 
+00ef8780 80 stcopy=2 | 00ef8700:47 00cddb10:30 | 
+00ef8d30 1024 alive1=8 st1=1 and0=1 sb1=1 stcopy=3 | 00ef5b80:75 00cdf160:30 | 
+00efa4f0 1376 cp1=1 mb1=3 | 006e7b80:25 006e7bd0:46 | /O2 /Oy /W3 /d2inlT36
+00efb360 256 cons1=1 stcopy=1 | 00cddb10:30 | 
+00efb8c0 256 cons1=1 stcopy=1 | 00cddb10:30 | 
+00efbe20 352 cons1=1 stcopy=1 | 00cddb10:30 | 
+00efcc50 2528 st1=8 cons1=1 mb1=2 sb1=3 stcopy=1 | 00cddb10:30 | 
+00efdc40 1856 st1=2 cons1=1 cp1=4 mb1=4 sb1=6 stcopy=1 | 00cddb10:30 006e7b80:25 006e7bd0:46 | 
+00efe700 240 cons1=1 sb1=1 stcopy=1 | 00cddb10:30 007e7520:30 | 
+00efe8d0 288 cons1=1 stcopy=1 | 00cddb10:30 | 
+00efeb60 752 alive1=1 st1=2 sb1=2 stcopy=1 | 00cdf160:30 | 
+00eff4d0 240 cons1=1 sb1=1 stcopy=1 | 00cddb10:30 007e7520:30 | 
+00f000e0 2352 alive1=1 st1=5 mb1=2 sb1=3 stcopy=1 | 00cdf160:30 | 
+00f00c90 1216 alive1=1 st1=1 mb1=2 sb1=1 stcopy=1 | 004ab170:30 007e7520:30 006e7bd0:30 00cdf160:30 | /O2 /Oy /W3 /d2inlT51
+00f01480 736 cp1=1 | 006e7bd0:46 | 
+00f01c50 208 cons1=1 sb1=1 stcopy=1 | 00cddb10:30 007e7520:30 | 
+00f02210 592 cp1=1 | 006e7bd0:46 | 
+00f04cc0 1056 alive1=1 st1=2 sb1=1 stcopy=1 | 00cdf160:30 007e7520:30 | 
+00f051d0 1232 alive1=1 st1=2 sb1=1 stcopy=1 | 00cdf160:30 | 
+00f05f30 416 st1=1 stcopy=1 | 004ab170:30 | 
+00f063b0 5664 alive1=1 st1=11 mb1=11 sb1=1 stcopy=12 | 00cdf160:30 00cdd4c0:76 | 
+00f0a960 2000 alive1=1 st1=3 cp1=1 mb1=3 sb1=3 stcopy=2 | 006e7b80:25 006e7bd0:46 00cdf160:30 | 
+00f0bb10 1584 cp1=1 | 006e7bd0:46 | 
+00f0d630 6000 alive1=1 st1=13 mb1=4 sb1=4 stcopy=7 | 00cdf160:30 004ab170:30 00cdd4c0:76 | 
+00f0fb70 18144 st1=58 cp1=2 mb1=9 sb1=40 | 006e7b80:25 006e7bd0:46 00cdd4c0:76 | 
+00f170c0 2736 st1=6 cp1=1 mb1=2 sb1=1 | 006e7b80:25 006e7bd0:46 | 
+00f1a990 1888 st1=3 cons1=1 stcopy=1 | 00cddb10:30 | 
+00f1b220 912 st1=2 cons1=1 stcopy=1 | 00cddb10:30 | 

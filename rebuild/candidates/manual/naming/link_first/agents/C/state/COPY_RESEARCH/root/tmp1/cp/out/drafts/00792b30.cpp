@@ -14,7 +14,6 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCDIVINEWRATH_IMPLICIT_INFO_DTORS   // _M_erase 0x00792300 expands the implicit ~PerCreatureInfo
 #include "stlport/fable_map.h"
 #include "engine/CTCDivineWrath.h"
 

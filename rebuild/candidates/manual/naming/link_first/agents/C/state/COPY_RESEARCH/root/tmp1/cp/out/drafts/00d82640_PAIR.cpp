@@ -23,6 +23,7 @@
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
+#define FABLE_RETAIL_CQ_HEROSOULSBRIARSCRIPT_CBRIARROSE_CTOR
 #include "engine/CQ_HeroSoulsBriarScript.h"
 #include "engine/CIsThingAlive.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
@@ -210,7 +211,15 @@ inline void NScript::CQ_HeroSoulsBriarScript::CBriarRose::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+void* __cdecl operator new(unsigned int size);
+
+inline NScript::CQ_HeroSoulsBriarScript::CBriarRose::CBriarRose(CQ_HeroSoulsBriarScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
+}
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object with the real constructor, as Alloc 0x00D81630 does, so that
+//   the compiler writes the class table and Main. Alloc stays declared: its copy here would expand CScriptThing's copy constructor, which Fable.exe calls there (0x004ABE90).
 namespace {
-void* MakeEntity(const NScript::CQ_HeroSoulsBriarScript::CBriarRose& other) { return new NScript::CQ_HeroSoulsBriarScript::CBriarRose(other); }
+void* MakeEntity(NScript::CQ_HeroSoulsBriarScript& parent, CScriptDataBase* data, const CScriptThing& me) { return new NScript::CQ_HeroSoulsBriarScript::CBriarRose(parent, data, me); }
 }

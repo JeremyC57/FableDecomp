@@ -10,6 +10,9 @@
 #define FABLE_RETAIL_STLP_TRUE_TAG_POD   // 0x00454907 zeroes the value-initialised tag byte
 #include "fable_compiler.h"
 #include "rebuild_abi.h"
+#ifndef FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22   // _M_allocate_and_copy is protected, as in STLport (the name of 0x00454961 says so)
+#endif
 #ifndef FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27   // Inline-budget: allocator::allocate is forced inline -- 0x00454961 holds it (malloc call at 0x00454970)
 #endif

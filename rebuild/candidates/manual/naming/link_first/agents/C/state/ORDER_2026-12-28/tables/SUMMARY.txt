@@ -1,0 +1,36 @@
+== 2026-12-28 19:33:00 UTC
+-- headers
+new headers named or included by N: 9, with a text in the patch library 3; without: ['CRACBuffer.h', 'CSalXTC.h', 'CPKDecompressedStream.h', 'CSalRenderHrtfMMX.h', 'CSalRenderHrtfSSE2.h', 'CRegistryKey.h']
+switches of naming patches that no header reads: 45 in 92 files: {'no header reads it: no effect': 17, 'header': 28} ; headers with taken hunks 23
+headers: 130 changed or new (19 new), off by default 127, text changes for everybody 3 (engine/CPersonalScript_EmptyScript.h, engine/CPersonalScript_alextestScript.h, engine/NGraphicAppearance_CTCGraphicAppearance_HelperPoint.h); conflicts 7, hints 25
+33 lines in HDR_CONFLICTS.tsv (with head)
+engine/CIntelligentPointer_SizeOwner.inl	new file with 2 texts	inc_merged,inc_P05,inc_P04,inc_P03,inc_H03,inc_M03 | inc_M10
+stlport/fable_vector_bool_grow_size.h	new file with 2 texts	inc_H04_00f3e120 | inc_M04
+stlport/fable_vector_ccharstring_dtor.h	includes "fable_string.h": in the tree that is stlport/fable_string.h, not the main header the draft was tested with	inc_merged,inc_P01,inc_M03
+stlport/fable_vector_ccharstring_grow_speed.h	includes "fable_string.h": in the tree that is stlport/fable_string.h, not the main header the draft was tested with	inc_H01,host_H01,inc_Q07
+stlport/fable_vector_float_copy_size.h	new file with 2 texts	inc_merged,inc_P04,inc_M03,host_H01 | inc_Q07
+stlport/fable_vector_long_assign_size.h	new file with 2 texts	inc_merged,inc_P04,inc_M03 | inc_M19
+stlport/fable_vector_save_list_size.h	includes "fable_string.h": in the tree that is stlport/fable_string.h, not the main header the draft was tested with	inc_Q07
+-- texts
+files 8154: {'b': 1475, 'a': 6672, 'conflict': 7, 'fixed kit files': 136}; N edits 13467: line edits done 4980, already there 434, patches 875, names derived 68, NOT APPLICABLE 13, free text left 2640, remarks 445; auto/: 5454 edits done by script, 0 texts stand on an older ready/ (run auto.sh); flags changed 243
+  conflict: rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h
+  conflict: rebuild/src/compiled/00/54/NUISystemCTextSlider_Initialise_00549230.cpp
+  conflict: rebuild/src/compiled/00/5f/CTCInventoryAbilities_OnCreate_005f4a86.cpp
+  conflict: rebuild/src/compiled/00/5f/CTCInventoryAbilities_OpenInventory_005f05e5.cpp
+  conflict: rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
+  conflict: rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
+  conflict: rebuild/src/compiled/00/9d/stdRbtree_insertunique_009d4380.cpp
+-- order
+lane 1 machine 1: 32 kits, 1502 rows, 843 N, 491 W, 25.25 h, ends 25.25
+lane 2 machine 1: 32 kits, 1452 rows, 750 N, 464 W, 26.00 h, ends 26.00
+lane 3 machine 2: 32 kits, 1644 rows, 942 N, 634 W, 23.75 h, ends 25.00
+lane 4 machine 2: 32 kits, 2016 rows, 1139 N, 751 W, 23.75 h, ends 25.00
+128 kits {'header switches': 2, 'open kit': 11, 'text only': 11, 'shared header': 9, 'prepared name kit': 14, 'small models': 30, 'scripted cures': 5, 'hard': 23, 'proved cures': 21, 'thin ??_G rows': 2} ready {'a': 43, 'own draft': 4, 'b': 58, 'c': 23} idle 2.50 longest chain 5.25 C_WHDR_ENG -> C_NSOUND_1 -> C_NSOUND_2 -> C_NSOUND_3 -> C_NSOUND_4 -> C_NR407_6
+largest [(198, 'C_NSOUND_1'), (108, 'C_NTEXT_9'), (107, 'C_NTEXT_8')] no needs 72 files in two kits 280
+files in more than one kit: 229 step texts in ready_kit/
+  LATER N: 119
+  LATER W, done by C_WEATHER_1: 8
+  LATER W, open: 213
+  LATER W, pair: 4
+-- proof
+RESULT all proved

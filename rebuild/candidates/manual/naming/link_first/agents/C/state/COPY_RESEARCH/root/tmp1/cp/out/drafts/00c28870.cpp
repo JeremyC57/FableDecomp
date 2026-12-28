@@ -24,6 +24,9 @@
 //   being grown lives in the dead `size` argument slot (size stays in ebp) because GrowFreeArea takes it by reference and the
 //   same-TU bodies show VC7.1 that nothing else writes it; the clamp `cap < 0xff ? cap : 0xff` puts the 0xff arm out of line;
 //   `blocksTried` is declared before the vector (its zero store comes first).
+// One unit: Ego_r.pdb lists this function's engine twin with InsertFreeArea, UpdateLargestFreeArea and GrowFreeArea in one object
+//   (lib_handle_based_memory_pool.obj, functions 4, 9, 37, 38), and Fable.exe has the libpk versions in the same order (0x00C27EF0, 0x00C28080,
+//   0x00C286F0, 0x00C28870). The rows of the three others include this file; their only bodies are here.
 #include <vector>
 
 struct CHeader {                                // PKCHandleBasedMemoryPool::CHeader, 32 bytes in front of every area

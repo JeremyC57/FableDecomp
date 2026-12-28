@@ -3,6 +3,8 @@ from conf import *
 def lst(x):
     if not x:return []
     return x if isinstance(x,list) else [x]
+RANK={'cured':0,'flag-only':0,'cured-by-host':1,'cured-by-names':2,'not-wrong':3,'partly':4,'pair':5,'open':6}
+LOOK=lambda b:bool(re.match(r'S\d|R\d|FIX',b))          # second looks and repairs
 NEWTHIN={}
 def load():
     SX,_=index();T=thin();H=hosts();A=C.OrderedDict();DIFF=[]
@@ -11,11 +13,14 @@ def load():
             for d in jl(f):
                 r=d.get('row','')
                 if not re.fullmatch('[0-9a-f]{8}',r):print('  no row in',f,str(d)[:80]);continue
-                if r in A and A[r]['kind'] not in('open','pair') and d['kind'] in('open','pair'):continue           # a later "open" does not take a cure away
-                if r in A:DIFF.append((r,'answered twice: %s (%s), %s (%s); the later one is used'%(A[r]['b'],A[r]['kind'],os.path.basename(f)[:-6],d['kind'])))
-                d['b']=os.path.basename(f)[:-6];d['dir']=dr;A[r]=d
+                d['b']=os.path.basename(f)[:-6];d['dir']=dr
+                if r in A:                                                          # DECISIONS.md 41: the better proved answer wins; between equal ones the later look, then the later file
+                    o=A[r];new=(d['b'].startswith('FIX'),-RANK.get(d['kind'],4),LOOK(d['b']))>=(o['b'].startswith('FIX'),-RANK.get(o['kind'],4),LOOK(o['b']))
+                    DIFF.append((r,'answered twice: %s (%s), %s (%s); used: %s'%(o['b'],o['kind'],d['b'],d['kind'],(d if new else o)['b'])))
+                    if not new:continue
+                A[r]=d
     for r,x in DECIDED.items():
-        if r in A and not A[r]['b'].startswith('FIX'):A[r]={**A[r],**x}
+        if r in A and not A[r]['b'].startswith('FIX') or r not in A and 'b' in x:A[r]={**A.get(r,{'row':r}),**x}
     BAD={}
     for g in OWNLOG:
         for f in sorted(glob.glob(g)):
@@ -57,11 +62,11 @@ def load():
         w['nohome']=[] if d and d['b'].startswith('FIX') else BAD.get((r,'NOHOME'),[])
         if d:
             w.update(kind=d['kind'],eff=int(d.get('effort') or 2),grp=d.get('grp') or '-',cure=str(d.get('cure','')),b=d['b'],left=str(d.get('left','')))
-            w['hdr']=lst(d.get('hdr'));w['needs']=[x for q in lst(d.get('needs')) for x in re.findall(r'(?<![0-9A-Za-z])([0-9a-f]{8})(?![0-9A-Za-z])',str(q))];w['names']=[x for q in lst(d.get('names')) for x in re.findall('[0-9a-f]{8}',str(q))]
+            w['hdr']=lst(d.get('hdr'));w['needs']=[x for q in lst(d.get('needs')) for x in re.findall(r'(?<![0-9A-Za-z])([0-9a-f]{8})(?![0-9A-Za-z])',str(q))];w['ask']=[str(q) for q in lst(d.get('needs')) if len(re.sub(r'(0x)?[0-9a-fA-F]{8}|\W|_','',str(q)))>8];w['names']=[x for q in lst(d.get('names')) for x in re.findall('[0-9a-f]{8}',str(q))]
             if d.get('flags') is not None:w['flags']=str(d['flags']).strip()                  # '' = no flags at all: check.py proves the row that way
             k=d['kind']
             if k in('open','pair','not-wrong'):w['later']={'open':'open: ','pair':'pair: ','not-wrong':'not wrong: '}[k]+str(d.get('left') or d.get('cure') or '')[:200];continue
-            if r in T:                                                               # a thin row is never changed: its host is
+            if r in T and not(d['b'].startswith('FIX') and k=='cured' and own(d)):   # a thin row is never changed: its host is (a repair with an own draft takes the row out of its host)
                 h=str(d.get('host') or T[r][0]).lower();w['host']=h;p=hostdraft(h,d)
                 if not p and h in A and own(A[h]) and A[h]['kind'] not in('open','pair'):p=own(A[h])
                 if p and SX.get(h):cand[SX[h]].append((2,p,'host draft '+d['b'],r));w['files']=[SX[h]]

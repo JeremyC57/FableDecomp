@@ -30,6 +30,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+#define FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTSHERIFFGUARD_CTOR
 #include "engine/CV_MurderTwistFinalScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
@@ -115,7 +116,21 @@ inline void NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::Main()
     }
 }
 
-// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
-namespace {
-void* MakeEntity(const NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard& other) { return new NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard(other); }
+void* __cdecl operator new(unsigned int size);
+// The constructor and Alloc 0x00EB1F80 are inline as FableWin.pdb has them; Alloc stores the class table, and with it Main is written.
+inline NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::CMurderTwistSheriffGuard(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+{
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }
+inline CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::Alloc(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+{
+    return CCountedPointer<CEntityScriptBase>(new CMurderTwistSheriffGuard(parent, data, me));
+}
+
+// Fidelity: scaffolding, not retail. In retail the script's RegisterMain takes the address of Alloc; here this helper does.
+namespace {
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *EntityFactory)(NScript::CV_MurderTwistFinalScript&, CScriptDataBase*, const CScriptThing&);
+EntityFactory ReferenceEntity() { return &NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::Alloc; }
+}
+

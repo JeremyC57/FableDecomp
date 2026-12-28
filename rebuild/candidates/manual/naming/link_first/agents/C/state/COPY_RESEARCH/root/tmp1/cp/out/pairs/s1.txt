@@ -1,0 +1,4 @@
+00e6fc40 /tmp/claude-0/s/912842151751/scratchpad/tmp1/cp/out/pairs/mv/00e6fc40_0.cpp
+00eb40c0 /tmp/claude-0/s/912842151751/scratchpad/tmp1/cp/out/pairs/mv/00eb40c0_0.cpp
+00d32630 /tmp/claude-0/s/912842151751/scratchpad/tmp1/cp/out/pairs/mv/00d32630_0.cpp
+00eabb30 /tmp/claude-0/s/912842151751/scratchpad/tmp1/cp/out/pairs/mv/00eabb30_0.cpp

@@ -3,8 +3,6 @@
 #define FABLE_RETAIL_PALETTE_BUILD_PASS30
 #define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
 #define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
-#define FABLE_RETAIL_STLP_VECTOR_BASE_FLOAT_SIZE_BODY   // the float one alone: Fable.exe holds _Vector_base<long> 0x0050FA40 from a speed unit
-#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #define FABLE_RETAIL_STLP_FILL_NOINLINE
 #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
 #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
@@ -30,8 +28,8 @@
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR
 
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_COPY_CTOR_DECL
 #include "fable_string.h"
-#include "stlport/fable_vector_float_copy_size.h"   // the called copy of vector<float> copy constructor is from a size unit (0x00477428)
 #include "engine/CEnvironmentThemeDaySetDef.h"
 #include "engine/CEnvironmentThemeResourcePallette.h"
 #include "engine/CGameDefinitionManager.h"

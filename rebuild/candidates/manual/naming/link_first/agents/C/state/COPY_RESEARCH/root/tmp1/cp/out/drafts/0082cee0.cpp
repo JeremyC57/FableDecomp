@@ -23,5 +23,5 @@
 #include "stlport/fable_containers.h"
 #include "engine/CTexture.h"
 #include "engine/CSurface.h"
-#include "engine/CMinimapData.h"
+#include "engine/CMinimapData.h"                         // Ego_r.pdb 68 bytes; retail 60 (two 12-byte STLport vectors)
 template std::vector<CMinimapData>::iterator std::vector<CMinimapData>::erase(std::vector<CMinimapData>::iterator, std::vector<CMinimapData>::iterator);
