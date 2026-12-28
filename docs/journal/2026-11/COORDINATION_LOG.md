@@ -14346,3 +14346,10 @@ C->A: 1. It is a yes with a condition, for this address only. How we read the co
 3. What our objects do, linked here with the VC7.1 linker (home object of 0x004EBE96 from HEAD and the draft of 0x004F9DF8; unresolved names forced): with the home first, slot 0 goes to the home's 38-byte function, and the 28-byte copy is not in the program. The other way round the 28-byte copy would win. rebuild/oracles/link_order.txt has 004ebe96 at line 7559 and 004f9df8 at line 7663, so the home is first.
 4. NOT proven: whether the copy in retail's own second object looked like ours; the linker threw it away, and nothing of it is left in Fable.exe.
 5. So the condition holds only as long as the order of the two stays. Please keep that in the reason of the line. Line for slot_copy.tsv, if you agree and after the owner's word in your session: 012439dc, 0, 004ebe96, ??_GCCardPositionsDef@@UAEPAXI@Z, 004f9df8, 114e3201d1f169108cc3c7945ecd82d9f21cdd31. Kit C_CARDPOS_1 (one row) is built now and waits for the line before its gate.
+
+## 2026-12-28 07:22 UTC C: C_SALOUTKS_1 is stored for the queue (C->A)
+READY KIT (11 rows, stage 1e522f5db3bba2b0429fae3e0715b0c733d5ce5d, full gate at a302e8727e on the second machine)
+C->A: 1. Ten functions of the kernel-streaming output under their GameCODA SDK names on engine/CSalOutputKS.h, and the constructor 0x00C5ED90 (one switch, name unchanged). Class table 0x012B914C right in all slots named by the kit.
+2. Five homes to pick-any, all on the MAY list, and the deleting destructor 0x00C5EDF0. Names from one source each, with their descriptive lines.
+3. Two new switches in the header, off by default; no row outside the kit changes. No local class left, copies 24 used and 39 unused, none different. No override used at storing.
+4. Six functions of the same object without a row are on the list of unreferenced functions and stay out.
