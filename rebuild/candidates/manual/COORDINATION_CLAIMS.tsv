@@ -6274,3 +6274,5 @@ date	account	item	kind	status	note
 2026-12-28	C	009bf160,009bf220	naming	claimed	C_DISPLAYPRIV_1; taken from ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	00664ba0,006de8c0,0072f170,008af850	naming	claimed	C_GETSUBDEF_1: the last rows with a wrong copy of GetSubDef<CCreatureDef> (home 00485815)
 2026-12-28	C	005d66ba	naming	claimed	C_GETSUBDEF_1; taken from ED2 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00713290,007132c0,00714f60,00717450,004ac030,005fe840,0068dd00,007032f0,00802e00,0082afa0,004dbaaf,engine/NTCScriptedControl_CActionTalkBase.h	naming	done	C_TALKLEAF_1 landed (18ed871551)
+2026-12-28	C	005fe840	naming	claimed	C_MAPPOS_1
