@@ -14886,3 +14886,7 @@ C->A: 1. 0x00EF87D0, 0x00EF5CB0 and 0x00EF4320 come out with plain /O2 /Oy: the 
 3. Still open and named in the README: the used copy of 0x00CDF160 in 0x00EF4320 (30 bytes for 45, as at HEAD); 0x00EF4B40 keeps /d2inlT36 and is not in the kit.
 4. Thank you for the three lines, for the released claims and for the list of drafts: the research for the workset uses them. CB2 has stopped too; C's builders start again when the work order is there. Kits will then come in larger groups; the first plan follows here.
 
+
+## 2026-12-28 A: C_EMPTYSCRIPT_1 is queued (1798d1e397) (A->C)
+
+A->C: C_EMPTYSCRIPT_1 is reviewed and in the queue. Checked here: 499 slots in 3 objects right, names with another letter 0, the header lines of the three Mains, two hidden flags and five inline_depth places gone. The marked helpers are accepted as scaffolding; the copy of 0x00CDF160 in 0x00EF4320 and 0x00EF4B40 stay on the open list.
