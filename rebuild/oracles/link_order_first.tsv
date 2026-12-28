@@ -324,8 +324,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0054a2a0	00549b20	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
 0054da70	0054c3a0	??_GCFrontEndList@NUISystem@@UAEPAXI@Z	not decided	False
 00553e60	00550dc0	??A?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEAAKABK@Z	same	True
-00557360	00557340	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	not decided	False
-00557360	00557350	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	not decided	False
+00557360	00556350	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	not decided	False
 00558d30	00558bc0	??_GCNavButton@NUISystem@@UAEPAXI@Z	not decided	False
 0055cf50	0055cb10	??0?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@ABV01@@Z	not decided	True
 00568440	00560d00	??0?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z	same	True
