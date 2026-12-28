@@ -1,0 +1,1 @@
+- Cures tried for 0x00656837 0x009D83E0: with the default setting back at the end of the file erase differs, 57 bytes for 55, and so do `__copy` and operator=. With `first->~T()` in the loop of `__destroy_aux` in place of `_Destroy(&*first)` the copy stays, and stays different; so it does with `_Destroy` specialized under the default setting.

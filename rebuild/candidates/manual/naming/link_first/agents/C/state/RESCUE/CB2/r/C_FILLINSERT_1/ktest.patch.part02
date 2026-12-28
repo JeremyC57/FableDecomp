@@ -221,10 +221,10 @@ index 2f96c46..54f5f0d 100644
    // Opt-in (account C, 2026-12-26; row 0x00B215A0): names of Ego_r.pdb and FableWin.pdb; Initialise (FableWin.pdb 0x02F5CEF0) is inline in Fable.exe,
    // OffsetSplinePositions stands at 0x00B206B0. No layout change.
 diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
-index b93cc5c..307fcdf 100644
+index 45f09ae..5f97725 100644
 --- a/rebuild/include/stlport/fable_containers.h
 +++ b/rebuild/include/stlport/fable_containers.h
-@@ -1429,13 +1429,7 @@ public:
+@@ -1437,13 +1437,7 @@ public:
  #else
      void resize(size_type n) { resize(n,_Tp()); }
  #endif

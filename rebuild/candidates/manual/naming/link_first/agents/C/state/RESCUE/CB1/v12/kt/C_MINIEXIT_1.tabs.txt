@@ -1,0 +1,36 @@
+## 00518dc0 obj_old
+GATE2 OK
+## 00518dc0 obj
+GATE2 OK
+## 00617ca0 obj_old
+GATE2 OK
+## 00617ca0 obj
+GATE2 OK
+## 00618e60 obj_old
+GATE2 OK
+## 00618e60 obj
+GATE2 OK
+## 0064dd9a obj_old
+GATE2 OK
+## 0064dd9a obj
+GATE2 OK
+## 0065470c obj_old
+GATE2 OK
+## 0065470c obj
+GATE2 OK
+## 00654dd4 obj_old
+GATE2 OK
+## 00654dd4 obj
+GATE2 OK
+## 00654eb6 obj_old
+GATE2 OK
+## 00654eb6 obj
+GATE2 OK
+## 00655828 obj_old
+GATE2 OK
+## 00655828 obj
+GATE2 OK
+## 00656837 obj_old
+GATE2 OK
+## 00656837 obj
+GATE2 OK

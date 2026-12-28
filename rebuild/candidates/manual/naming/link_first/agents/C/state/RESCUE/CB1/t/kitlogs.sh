@@ -14,7 +14,7 @@ for n in ('README.md','DIFFCOPY_OK.txt'):
         if m not in have and not os.path.isdir(D+'/'+m): miss.append((n,m))
     if n!='README.md':
         for m in set(re.findall(r'[\w-]+\.(?:py|txt|log)\b',t)):
-            if m not in base: miss.append((n,m))
+            if m not in base and not os.path.exists(os.environ['S']+'/wt_coord/rebuild/oracles/'+m): miss.append((n,m))
 for x in miss: print('KITLOGS STOP: %s names %s, not in the kit folder'%x)
 print('kitlogs %d files under logs/, %d named files missing'%(sum(f.startswith('logs/') for f in have),len(miss))); sys.exit(bool(miss))
 E2

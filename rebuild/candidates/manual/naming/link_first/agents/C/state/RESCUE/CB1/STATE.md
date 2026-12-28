@@ -1145,3 +1145,13 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 03:58 CARDVEC STORED 30286f4f92; TALKLEAF build 1 stopped on 'Flags: default' of 00802e00 (packleft.py checks it now), build 2
 04:03 CARDVEC QUEUED 7b51d79b93; no new build until main says disk above 2 GB; 004f9df8 into MINIEXIT; mkkit/final must check logs/ names
 04:04 main: TALKLEAF as is; new kit C_MAPPOS_1 (005faba0 005fbaa0 005fe840 00603000, after TALKLEAF landed); order MINIEXIT, MAPPOS, QUADRICS; disk 2.6 GB ok; foreignsel for every kit
+04:17 r8: tests of 00617ca0 00618e60 with own malloc pass; next mutbytes, README rd_r8, 004f9df8 (needs CARDVEC applied)
+04:20 CARDVEC LANDED b8ee5563b4 (main deletes its folders); pm/rd_r8.txt written; open: old tests line, 004f9df8 into r8 on new head
+04:21 TALKLEAF build 2 through (B1END)
+04:25 TALKLEAF sha 3d46902e6b sent to main, needs SHIP_UNUSED_OK=1 (2 OUTSIDE lines)
+04:28 main ACCEPTED TALKLEAF 3d46902e6b, SHIP_UNUSED_OK=1 for this sha and its 2 lines; gate in wt_cb4_t on 1aff91d3ca
+04:29 004f9df8: cause found: VC7.1 expands ~CCardPositionsDef in ??_G only when the object has ONE call of it (cb1tmp/fd2 h0 h1); own needs a second call, so ??_G of this object cannot equal home; take with DIFFCOPY
+04:32 main: 004f9df8 waits for the owner's word (slot_copy.tsv, 0x004EBE96); goes to k/C_CARDPOS_1 (draft v12/r9); MINIEXIT with 9 rows, harm/ written
+04:38 MINIEXIT build 1 starts on 355f877de8 (9 rows, harm 1 line, 5 descriptive); TALKLEAF gate still runs
+04:44 MAPPOS: all four EQUAL in one object (v12/mp, u3.cpp with the three leaf-type includes FIRST); drop 4 scaffolding switches + SET_FIND
+04:44 TALKLEAF GATES_PASS (896 s), kit filled; MINIEXIT build 1 through (B1END)

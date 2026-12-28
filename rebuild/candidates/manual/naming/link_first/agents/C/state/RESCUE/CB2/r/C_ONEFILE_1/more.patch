@@ -1,43 +1,19 @@
-diff --git a/rebuild/include/engine/CEngineMap.h b/rebuild/include/engine/CEngineMap.h
-index ddb1726..0423fab 100644
---- a/rebuild/include/engine/CEngineMap.h
-+++ b/rebuild/include/engine/CEngineMap.h
-@@ -85,6 +85,12 @@ public:
-     long PeekWorldX() const { return WorldPosX; }
-     long PeekWorldY() const { return WorldPosY; }
-     const CIDrawMap* PeekGameMap() const { return GameMap; }
-+    // Opt-in FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE (the file of 0x00B52DD0, 0x00B54890 and 0x00B54E30): MapHasDataAtPoint, PeekLandscapeHeight and
-+    // CEngineWorldMap::GetMap(x, y) are expanded at every call of ClipBoxToLandscape 0x00B52DD0, while the compiler's own limit holds for the
-+    // rest of that file.
-+#ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
-+    FABLE_FORCEINLINE
+diff --git a/rebuild/include/engine/CCombatManager.h b/rebuild/include/engine/CCombatManager.h
+index 2c1c6c8..57d5271 100644
+--- a/rebuild/include/engine/CCombatManager.h
++++ b/rebuild/include/engine/CCombatManager.h
+@@ -131,6 +131,14 @@ private:
+  void RegisterAttackedCombatant(CThingCreatureBase& attacker, CThingCreatureBase& attacked);    // 0x006ED270
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERATTACKCOMBATANT
++ // Opt-in (row 0x006ED8C0): the three PDBs, private, ?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z and
++ // ?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z, both out of line in retail. Declarations only: no layout change.
++private:
++ void DeregisterAttackingCombatant(CThingCreatureBase& attacker);   // 0x006ED510
++ void DeregisterAttackedCombatant(CThingCreatureBase& attacked);    // 0x006ED8C0
++public:
 +#endif
-     bool MapHasDataAtPoint(long x, long y) const
-     {
- #ifdef FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
-@@ -280,7 +286,11 @@ inline unsigned char CEngineMap::PeekThemeBlend(long x, long y, long layer) cons
-     return 0;
- }
- 
-+#ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
-+FABLE_FORCEINLINE float CEngineMap::PeekLandscapeHeight(long x, long y) const
-+#else
- inline float CEngineMap::PeekLandscapeHeight(long x, long y) const
-+#endif
- {
-     if (x >= PeekWidth() || y >= PeekHeight() || x < 0 || y < 0 || !GameMap) {
-         long worldX = PeekWorldX() - FABLE_CENGINEMAP_WORLDMAP->MapOffsetX + x;
-diff --git a/rebuild/include/engine/CEngineWorldMap.h b/rebuild/include/engine/CEngineWorldMap.h
-index 6cd6dd8..16fbbaf 100644
---- a/rebuild/include/engine/CEngineWorldMap.h
-+++ b/rebuild/include/engine/CEngineWorldMap.h
-@@ -66,6 +66,9 @@ public:
-         return 0;
-     }
- #else
-+#ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE   // engine/CEngineMap.h
-+    FABLE_FORCEINLINE
-+#endif
-     CEngineMap* GetMap(long x, long y) const
-     {
-         if (x < 0 || y < 0 || x >= MapArrayWidth * 32 || y >= MapArrayHeight * 32)
+ #ifdef FABLE_RETAIL_CCOMBATMANAGER_FILLCOMBATSEQUENCELIST
+  // Opt-in (row 0x006EC4F0): Ego_r.pdb (0x00715AE0) + FableWin.pdb (0x0241AFE0) private const
+  // ?FillCombatSequenceList@CCombatManager@@ABEXAAVCThingCreatureBase@@0AAV?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@..@std@@@Z.

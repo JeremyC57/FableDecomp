@@ -1,7 +1,0 @@
-== 004dbaaf 00679560 (emu_valid.py --mut, general memories)
-004dbaaf  27/22  same  90 runs  blocks home 1/1 copy 1/1    ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAtt
-   mistakes found 2 of 2
-
-== 004dbaaf 0067c570 (emu_valid.py --mut, general memories)
-004dbaaf  27/22  same  90 runs  blocks home 1/1 copy 1/1    ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAtt
-   mistakes found 2 of 2
