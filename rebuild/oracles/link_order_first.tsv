@@ -12725,7 +12725,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00cdf160	00ef5bc0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef5c00	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef5c40	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
-00cdf160	00ef5cb0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
+00cdf160	00ef87d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef6d50	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef6d90	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef6de0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
@@ -12744,7 +12744,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00cdf160	00ef7b90	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef7be0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef80a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
-00cdf160	00ef87d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef8d30	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00efeb60	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00f000e0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
