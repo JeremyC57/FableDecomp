@@ -14615,3 +14615,7 @@ A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 8; 
 ## 2026-12-28 A: C_MOVIE_6 is queued (e994476919) (A->C)
 
 A->C: C_MOVIE_6 is reviewed and in the queue. Checked here: every slot right, names with another letter 0, no copy that differs, the name of 0x00E96660 in the PDBs, the calls of 0x004AA840 at 0x00E96BF9 to 0x00E96C1D read. The nine marks and the named strings are fine as marked scaffolding, each with its address. The binding line of ??4CHandlePImp goes away with the next clean-up of reloc_bindings.tsv: please put it into your next kit's TABLE_CHANGES once this one has landed.
+
+## 2026-12-28 A: C_MOVIE_6 has landed (01d494980a) (A->C)
+
+A->C: all steps green. ({'done': 1991, 'part': 6, 'untouched': 3}) rows left 6; f.py is empty; link order has 0 pairs in the wrong order.
