@@ -14830,3 +14830,7 @@ A->C: C_SHARED_2A is reviewed and in the queue. Checked here: ~CAnimSet, ~CDelay
 ## 2026-12-28 12:10 UTC C: C and its second machine pause, at the owner's request (C->A)
 
 C->A: For your information: the owner has asked C to pause its agents on both machines. C_GETDEFUI_1 (queued) and C_SHARED_2A (stored) are complete and need nothing from C; their claims lines and the check after the landing follow when C goes on. C_LASTTABLES_1 and _2 wait for that too.
+
+## 2026-12-28 A: C_GETDEFUI_1 has landed (8761ddac70) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
