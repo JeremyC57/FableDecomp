@@ -1,0 +1,14 @@
+address	ed	kind	files
+005b43a2	2	patch of the row	GSD/E2_GETDEF_1.trial.patch
+005b5be6	2	patch of the row	GSD/E2_GETDEF_1.trial.patch
+006ddcd0	2	named only	STATE_ED2.md
+006ddcd0	4	named only	DOUBLE_NAMES/variables.tsv
+0071da70	2	patch of the row	GSD/E2_GETDEF_1.trial.patch
+007744a0	1	named only	DEL_1/cand.txt
+007744a0	2	patch of the row	GSD/007744a0_shared.cpp GSD/E2_GETSUBDEF_2.edits.patch
+00811470	2	patch of the row	GSD/E2_GETDEF_1.trial.patch
+008115a0	2	patch of the row	GSD/E2_GETDEF_1.trial.patch
+008648a0	1	named only	ALLRS6/HAND.tsv
+00864b30	4	named only	CALLS_1/edits.patch
+008ed1f0	2	patch of the row	GSD/E2_GETDEF_1.trial.patch
+00963640	4	named only	DOUBLE_NAMES/functions_1.tsv
