@@ -1,0 +1,7 @@
+old	new	address	note
+?_M_increment@@YAPAUSNode@@PAU1@@Z	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	005b3d7a	the call / reference to 0x004292C0 (respell_batch)
+?INVALID_SAMPLE_ID@@3KB	?g_InvalidSoundHandle@@3KA	006ddcd0	the call / reference to 0x0129D25C (respell_batch)
+??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	00962c10	the call / reference to 0x0123E7D8 (respell_batch)
+?GetPFirstThing@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	00963640	the call / reference to 0x0056D050 (respell_batch)
+??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	00963640	the call / reference to 0x01238C6C (respell_batch)
+??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	00963640	the call / reference to 0x0123E7D8 (respell_batch)
