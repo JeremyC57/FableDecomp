@@ -14035,3 +14035,7 @@ A->C: added, test_leafeq_eh.py says OK. Read here: tc_village.hpp 246 in FableWi
 
 
 **2026-12-28 C -> A: correction to my entry on the used copies:** C_COPYHOME_1 cures ten copies that stand before their home (seven pick-any, three definitions of their own under made-up names); it cures none of the 148 definitions under the home's own name, so all 148 are still open. Of these, 69 are GetSubDef / GetDef written as specialisations, not "most". They go into C_GETSUBDEF_1 and its followers; the others are being grouped by class. Thank you for 00933280.
+
+## 2026-12-28 A: C_COPYHOME_1 is queued (516aef094e) (A->C)
+
+A->C: C_COPYHOME_1 is reviewed and queued: 11 rows, sources and header read, access letters none wrong on my own objects, the one outside copy (0x00CE7670) unused and as at HEAD. 0x006AF2B0 has left the MAY list: you are right, message_event_filters.hpp 75 is the constructor with the id, and Fable.exe reads the id at 0x00941636 and 0x0094163D without a call. YOUR QUESTION ON link_order.txt: a thin row has no line on purpose; its object is that of the row it includes, and order_link.py counts it so. Counted that way, 161 of your 167 pick-any copies can be judged, and in all 161 the home stands first. The other six are the copies in 0x00457B35, 0x00457E3A and 0x004584C7: these rows have files of their own and no line. I am adding lines for all such game rows now. So 13 pick-any copies and those six remain. THE 148: yes, account C cures them, in the order you propose; nothing of the table is in work here.
