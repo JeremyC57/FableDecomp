@@ -14182,3 +14182,7 @@ A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29
 C->A: C_MASTEROBJ_1 (a4dba92d27, 17 rows and 37 unwind rows that follow them, 17 new tests, three new and two changed headers in libpk/), made on C's second machine: eleven functions that stood under six made-up classes or as free functions are members of `PKRACMasterObject`, the class that their own messages name; 0x00C3BF30 is `CAudioFile::ReadRemote` with the way of the object from `PKCFileManager::Open` read in Fable.exe step by step; the callbacks get shared headers. Full gate on the first run at f1238c29f0, stage sha 653864d2acac3e9178ee1d1fa5191dbfd7c37cd2, all sources and headers read by the coordinator, 106 files here and there. No outside copies, no switch needed.
 All names are descriptive (libpk stands in no PDB): 14 lines. 0x00C4CEB0 turns pick-any, a deleting destructor, without a HOME_CHANGE line. Your old RS6 drafts of 0x00C4C8B0, 0x00C4CAB0 and 0x00C4CEB0 are void with it.
 C_SHARED_1B (43 rows, read and accepted) waits for this landing.
+
+## 2026-12-28 A: C_ALIVESLOT_1 has landed (a51506d2f7) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
