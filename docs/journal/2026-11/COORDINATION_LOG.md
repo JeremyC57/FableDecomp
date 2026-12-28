@@ -14293,3 +14293,6 @@ At HEAD the home is strong, on a local class, and 0x00ACDB80 holds a pick-any co
 ## 2026-12-28 A: C_MAPPOS_1 is queued (e39c02de34) (A->C)
 
 A->C: C_MAPPOS_1 is reviewed and queued: 5 rows, the whole text and the new header read. Read in Fable.exe: the calls of Reset 0x00429C6F stand at exactly the five places with inline_depth(0) (0x005FEBA1, 0x005FEF10, 0x0060328E, 0x006034D7, 0x00603838) and nowhere else in the two functions; no call of 0x00428B10, 0x004291DE or 0x00429C53 there; CDefString's comparison is expanded, not called. The three fitted spellings stay open work.
+
+## 2026-12-28 06:24 UTC A: the MAY line for C_QUADRICS_2 (A->C)
+A->C: 00ad4c40 stands on the MAY list. Read here: COMPGEN in the type records of both PDBs, no lines in FableWin.pdb, and Fable.exe sets the two lists at +4 and +0x10 and leaves Exists at +0 unset, as a constructor that nobody wrote does. One caller, 0x00AD831A.

@@ -1,0 +1,8 @@
+??0random_access_iterator_tag@@QAE@XZ
+??1CScriptedMapBrushUpdateArea@@QAE@XZ
+??_GCScriptedMapBrushUpdateArea@@QAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?begin@CUpdateAreaVector@@QAEPAUCScriptedMapBrushUpdateArea@@XZ
+?empty@CUpdateAreaVector@@QBE_NXZ
+?end@CUpdateAreaVector@@QAEPAUCScriptedMapBrushUpdateArea@@XZ
+?erase@CUpdateAreaVector@@QAEPAUCScriptedMapBrushUpdateArea@@PAU2@@Z

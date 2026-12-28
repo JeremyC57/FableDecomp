@@ -1,0 +1,7 @@
+?ApplyAllScriptedMapBrushes@CMap@@QAEXXZ
+?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
+?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
+?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@ABVCCharString@@@Z
+?PeekScriptedMapBrush@CMap@@QBEABVCScriptedMapBrush@@J@Z
+?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z

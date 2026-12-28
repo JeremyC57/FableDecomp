@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13666 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 34503 landed candidate objects
+orphan check: preprocessor cache 36983 hits, 456 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34494 hits (2936 of them thin rows read from their unit), 9 compiled ($S/orphan_cache)
+  ?ApplyAll@CMapBrushApplier_00820c90@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyScriptBrush@CWorldMap_Retail@@QAEXABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyScriptedMapBrush@CMapBrushApplier_00820c90@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimFilter@CModeBlock_00820c90@@QAEPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBrushName@CScriptedMapBrush@@QBEABVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName@CModeBlock@@QAEAAVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetScriptedMapBrush@CMapBrushList_0081e960@@QAEPAUCModeBlock@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetScriptedMapBrush@CMapBrushList_0081e9f0@@QAEPAUCModeBlock@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YIPAUCScriptedMapBrushUpdateArea@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared

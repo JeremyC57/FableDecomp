@@ -1,0 +1,15 @@
+??$_Destroy@VCScriptedMapBrushUpdateArea@CMap@@@std@@YAXPAVCScriptedMapBrushUpdateArea@CMap@@@Z
+??$__copy_ptrs@PAVCScriptedMapBrushUpdateArea@CMap@@PAV12@@std@@YAPAVCScriptedMapBrushUpdateArea@CMap@@PAV12@00ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CScriptedMapBrushUpdateArea@CMap@@QAE@XZ
+??4CScriptedMapBrushUpdateArea@CMap@@QAEAAV01@ABV01@@Z
+??_GCScriptedMapBrushUpdateArea@CMap@@QAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreationTime@CScriptedMapBrush@@QBEMXZ
+?begin@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@QAEPAVCScriptedMapBrushUpdateArea@CMap@@XZ
+?empty@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@QBE_NXZ
+?end@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@QAEPAVCScriptedMapBrushUpdateArea@CMap@@XZ
+?erase@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@QAEPAVCScriptedMapBrushUpdateArea@CMap@@PAV34@@Z
