@@ -24817,7 +24817,7 @@ address	symbol	status	leaf_given
 00d72b40	??_G?$CActiveEntityScript@VCQ_HangingTreeGoodScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_HangingTreeGoodScript@NScript@@@@UAEPAXI@Z
 00d72b70	?CleanUp@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	CleanUp
 00d73270	?GetParentScript@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ	MATCH	?GetParentScript@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
-00d732f0	?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z	RELOCATION_MATCH	RemoveParty
+00d732f0	?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z	RELOCATION_MATCH	?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z
 00d736b0	?SpawnEnemies@CQ_HangingTreeGoodScript@NScript@@QAEXABVC3DVector@@VCCharString@@J@Z	RELOCATION_MATCH	SpawnEnemies
 00d73970	?Main@CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
 00d73c70	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@EAEXXZ

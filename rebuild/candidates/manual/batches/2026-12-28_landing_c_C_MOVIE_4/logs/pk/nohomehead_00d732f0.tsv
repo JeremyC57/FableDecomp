@@ -1,0 +1,11 @@
+??0CRGBColour@@QAE@EEEE@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+??_GCMovieImpPointer@@QAEPAXI@Z
+?DestroyInline@CScriptGameResourceObjectMovieBase@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+?back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@XZ
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?empty@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE_NXZ
+?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?pop_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
