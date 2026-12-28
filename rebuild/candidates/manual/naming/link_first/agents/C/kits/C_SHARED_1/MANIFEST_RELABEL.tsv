@@ -1,0 +1,34 @@
+address	module	name	manifest_name_now	manifest_module_now
+00403510	CSystemManagerInit	~CSystemManagerInit	_Dest_val<std::allocator<CEditLevelMerger::CConflict>,CEditLevelMerger::CConflict>	std
+0043fe40	std::_List_base<NPlayerGui::CScreenMessage>	clear	clear	std::_List_base<NPlayerGui::CScreenMessage>
+004404b0	std	_Destroy<CSubtitleRenderer::CSetTextInfo>	Dtor_CCharStringBase_004404b0	_global
+00440650	std::_List_base<NPlayerGui::CScreenMessage>	~_List_base	~list	std::list<T_00440650>
+00440d40	std::list<NPlayerGui::CScreenMessage>	~list	StdList_Dtor_00440d40	_global
+00470a28	std::vector<std::pair<unsigned_long,CDefString>>	resize	push_back	CArray<std::pair<long,long>_>
+00475e92	std::vector<C2DVector>	resize	push_back	CArray<std::pair<long,long>_>
+00591f62	std::pair<CCharString,CCharString>	~pair	Dtor_CCharStringBase_00591f62	_global
+00592701	std::pair<CCharString,CCharString>	`scalar deleting destructor'	ScalarDeletingDtor_00592701	_global
+00593764	std::_List_base<std::pair<CCharString,CCharString>>	clear	clear	CRetailList_CValue_00591f62
+00656f6d	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>>	resize	push_back	CArray<std::pair<long,long>_>
+006d5ac0	CThingAICreature	InitCreaturePosition	Forward_InitCreaturePosition_via0x1a8_006d5ac0	_global
+0070b8a0	std::_List_base<CAnimSet>	clear	Clear	CRetailList_0070b8a0
+0070d510	CAnimateThing	ClearCombinationAnims	ClearQueues	CAnimateThing
+0073cf70	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData	~CIcicleData	Dtor_CBaseIntelligentPointerBase_0073cf70	_global
+0073dec0	std	_Destroy<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData>	Dtor_CBaseIntelligentPointerBase_0073dec0	_global
+0076d7b0	std::list<CIntelligentPointer<CThing_const>>	remove	remove	std::list<CIntelligentPointer<CThing> >
+0078df30	CTCDivineWrath::PerCreatureInfo	~PerCreatureInfo	Dtor_CBaseIntelligentPointerBase_0078df30	_global
+007936c0	CTCUnholyPower::PerCreatureInfo	~PerCreatureInfo	Dtor_CBaseIntelligentPointerBase_007936c0	_global
+007cbc20	std::_List_base<std::pair<CIntelligentPointer<CThingObject>,bool>>	~_List_base	StdList_Dtor_007cbc20	_global
+007cbc80	std::list<std::pair<CIntelligentPointer<CThingObject>,bool>>	~list	~list	std::list<T_007cbc80>
+008fcf30	CAIStateGroupBase	UpdateMain	operator()	CThingFilter_IsValid
+009aa880	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>	_M_erase	FreeTree_CTreeOwner_009aa880	_unattributed
+009aad20	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>	clear	RbTree_Clear_009aad20	_global
+009ab7c0	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>	~_Rb_tree	~CRetailTree_erase009aa880	CRetailTree_erase009aa880
+009ac3c0	std::set<CWideString>	~set	~CRetailTree_erase009aa880	CRetailTree_erase009aa880
+009d31b0	std::multimap<CCharString,unsigned_long>	clear	RbTree_Clear_009d31b0	_global
+00a98600	std::vector<CCountedPointer<C3DClothPrimitive>>	resize	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+00b840a0	std::vector<CCountedPointer<CParticleSimulation>>	resize	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+00c1d4e0	CMatrix3x4	NormaliseAxes	_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>	std
+00c258d0	CVector3	GetMagnitudeAndNormalise	GetMagnitudeAndNormalise	C3DVector
+00f34c50	std::vector<CArenaRoundDef>	resize	resize	CRetailVector_elem56
+00f35450	std::vector<CHeroSoulsRoundDef>	resize	resize	CRetailVector_elem56
