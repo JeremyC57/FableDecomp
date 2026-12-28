@@ -5,6 +5,7 @@
 007afe20	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z
 007b5210	?resize@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXI@Z
 007b9b40	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z
+0080fd90	?OnInitialActivate@CTCNymph@@UAEXXZ
 0081d9f0	?resize@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QAEXIABU?$pair@KVCEntry@CSkeletalMorphs@@@2@@Z
 009d3a20	?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXPAVCRuntimeData@CBankFile@@IABV34@@Z
 009d4010	?resize@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXIABVCRuntimeData@CBankFile@@@Z

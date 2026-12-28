@@ -1,3 +1,5 @@
-00ac7cb0	=flags	-	/O2 /Oy /W3 /Gr	one source file with 0x00ACA830, which has /Gr (README)
-00ac9a60	=flags	-	/O2 /Oy /W3 /Gr	one source file with 0x00ACA830, which has /Gr (README)
-00accbf0	=flags	-	/O2 /Oy /W3	one source file with 0x00AC92C0, which has no /Gr (README)
+00ac7cb0	=flags	-	/O2 /Oy /W3 /EHsc
+00ac7ff0	QuadricOptimiserInternals::COptimisedVertex	GetGroupDifference	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; summed weight difference of two vertices' bone groups; the compiled name of the row is ?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@@QBEMABV12@@Z
+00ac9a60	=flags	-	/O2 /Oy /W3 /EHsc
+00accbf0	=flags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /EHsc
+00ad04e0	std::vector<COptimisedVertex::CGroup>	_M_allocate_and_copy	descriptive, no PDB lists this STLport 4.6 instance (the PDB builds use another STL); _vector.h; Fable.exe: one call, at 0x00AD403B in reserve 0x00AD4010, which passes _M_start and _M_finish, so the iterators are not const; STLport 4.6 _vector.h: room for n bone groups, then a copy of the range; the compiled name of the row is ??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z

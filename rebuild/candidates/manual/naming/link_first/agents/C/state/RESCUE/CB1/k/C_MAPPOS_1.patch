@@ -1,40 +1,3 @@
-diff --git a/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp b/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
-index 3b95c8c5ae..bbba5d0721 100644
---- a/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
-+++ b/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
-@@ -1,25 +1,10 @@
--// CCountedPointer<NUISystem::CComponent>::DeleteData(void* data) -- the counted pointer's per-type deleter: null-guarded virtual destroy
--//   (vtable slot 0, flag arg 1), i.e. `delete (CComponent*)data` through the scalar deleting destructor.
-+// CCountedPointer<NUISystem::CComponent>::DeleteData(void* data) -- the counted pointer's deleter for this type: deletes the component through slot 0 of its class table, does nothing for a null pointer
- // Leaf: ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
--// __fastcall pointer=ecx; the callee is the object's own slot 0.
--// Names (NF360, 2026-11-24; was the behavioural extern "C" @DeleteIfSet@4, catalog CCountedPointer<NUISystem::CComponent>::DeleteData):
--//   FableWin.pdb ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z (static __fastcall void(void*)); retail stores this
--//   address as the count block's DeleteFunc (`mov dword ptr [eax+4], 0x00428B10`) in Reset<NUISystem::CComponent> 0x00429C6F and in the
--//   CCountedPointer<NUISystem::CComponent>(CComponent*) constructor 0x00429C15; the reloc_bindings line witnessed by 0x005331A0 binds that
--//   symbol here. Respelled in place: an explicit specialization of engine/CCountedPointer.h's member (a strong definition, as the landed
--//   extern "C" function was) with the landed body over its local slot-0 model; the header only forward-declares NUISystem::CComponent.
--//   FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (the landed NF222 / NF282 opt-in) keeps the member declaration-only: with the header's
--//   in-class body instead, VC7.1 emitted no symbol for this specialization (NF360 measurement).
--#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
-+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00428B10, 11 bytes, static __fastcall. Reset 0x00429C6F (at 0x00429C95) and the constructor 0x00429C15 (at 0x00429C36) store its address as the
-+//   count block's DeleteFunc.
-+// Shape: the body of engine/CCountedPointer.h, as an explicit instantiation. The class must be complete, so that `delete` finds its virtual destructor.
-+#include "engine/NUISystem_CComponent.h"
- #include "engine/CCountedPointer.h"
- 
--namespace NUISystem { class CComponent; }
--
--struct Obj { virtual void Destroy(int flags); };
--
--template <>
--void FABLE_FASTCALL CCountedPointer<NUISystem::CComponent>::DeleteData(void* data)
--{
--    if (data)
--        static_cast<Obj*>(data)->Destroy(1);
--}
-+template void FABLE_FASTCALL CCountedPointer<NUISystem::CComponent>::DeleteData(void* data);
 diff --git a/rebuild/src/compiled/00/5b/CDefString_operator_005b3440.cpp b/rebuild/src/compiled/00/5b/CDefString_operator_005b3440.cpp
 index 0a568a1353..441b621602 100644
 --- a/rebuild/src/compiled/00/5b/CDefString_operator_005b3440.cpp
@@ -504,10 +467,10 @@ index e2420c0427..1e1edfaf10 100644
 +// Thin row of 0x005FABA0 CTCInventoryMap::IsThingAsPosBeingDrawn: that file holds the text of the unit; devices and settings are named there.
 +#include "../src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp"
 diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp
-index b612be2cfe..1375d5f268 100644
+index b612be2cfe..c616137529 100644
 --- a/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp
 +++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp
-@@ -1,38 +1,754 @@
+@@ -1,38 +1,755 @@
 -// CTCInventoryMap::IsPositionInsideClipEdges(const C3DVector& pos) const -- false when an enabled edge (four flags at +0x184..+0x187) excludes the position's Z (+8) or Y (+4) against the two map-edge limits, true otherwise
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x005FABA0, length 117 bytes (padded to 128).
 -// Label correction: the catalog "CGameTimeManager::IsDaybreak" is propagated over the byte-identical twin shape; the
@@ -549,6 +512,7 @@ index b612be2cfe..1375d5f268 100644
 +#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
 +#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
 +#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x00428B10 is a strong function at its home
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
 +#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
@@ -1873,36 +1837,6 @@ index 368147fc3e..2bef180615 100644
 +//   (3) The map's iterator is kept in a local before it is compared with end(); FableWin has a reference `graphic_name` instead, which changes the order at +0x31.
 +// Thin row of 0x005FABA0 CTCInventoryMap::IsThingAsPosBeingDrawn: that file holds the text of the unit; devices and settings are named there.
 +#include "../src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp"
-diff --git a/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp b/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
-index cf0d8b1fa8..b26cf47cab 100644
---- a/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
-+++ b/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
-@@ -1,2 +1,23 @@
-+// Behaviour test for 0x00428B10, CCountedPointer<NUISystem::CComponent>::DeleteData(void*), linked with the row's object: slot 0 of the component's class table is
-+// called once, on the component, with flag 1 (destroy and free); no other slot is called, and a null pointer does nothing.
- #include <stdio.h>
--int main(void){ printf("PASS_00428b10\n"); return 0; }
-\ No newline at end of file
-+
-+extern "C" void __fastcall DeleteComponent(void* data);
-+#pragma comment(linker, "/alternatename:@DeleteComponent@4=?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z")
-+
-+static int Deleted, Other; static void* Object; static unsigned Flag;
-+static void* __fastcall Destroy(void* self, int, unsigned flag) { ++Deleted; Object = self; Flag = flag; return self; }
-+static void* __fastcall OtherSlot(void* self, int, unsigned) { ++Other; return self; }
-+
-+int main()
-+{
-+    void* table[4] = { (void*)Destroy, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot };
-+    void* object[4] = { table, 0, 0, 0 };
-+    DeleteComponent(0);
-+    if (Deleted || Other) { printf("FAIL null: %d %d\n", Deleted, Other); return 1; }
-+    DeleteComponent(object);
-+    if (Deleted != 1 || Other || Object != object || Flag != 1) { printf("FAIL deleted %d other %d flag %u\n", Deleted, Other, Flag); return 2; }
-+    if (object[0] != table || object[1] || object[2] || object[3]) { printf("FAIL the object changed\n"); return 3; }
-+    printf("PASS_00428b10\n");
-+    return 0;
-+}
 diff --git a/rebuild/tests/00/5b/CDefString_operator_005b3440_test.cpp b/rebuild/tests/00/5b/CDefString_operator_005b3440_test.cpp
 index b33baa1471..565270d1f9 100644
 --- a/rebuild/tests/00/5b/CDefString_operator_005b3440_test.cpp
@@ -1956,10 +1890,10 @@ index b33baa1471..565270d1f9 100644
 +    return 0;
 +}
 diff --git a/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp b/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp
-index 71ec171928..6f8c58cfc6 100644
+index 71ec171928..40bbd887ab 100644
 --- a/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp
 +++ b/rebuild/tests/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0_test.cpp
-@@ -1,77 +1,133 @@
+@@ -1,77 +1,134 @@
 -// Behaviour test for 0x005FBAA0 CTCInventoryMap::GetRelativePosOnMiniMap: a copy of the row's logic over plain models of the
 -// maps (world position / size), the region (mini-map scale / offset) and the mini-map graphic's frame size.
 +// Behaviour test for 0x005FBAA0, CTCInventoryMap::GetRelativePosOnMiniMap, linked with the row's object: the bounds of all maps of the region, the position in them with the
@@ -2048,6 +1982,7 @@ index 71ec171928..6f8c58cfc6 100644
 +// Nothing else of the object runs here.
 +extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
 +#pragma comment(linker, "/alternatename:??M?$CBasicString@D@@QBE_NABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z=_NotReached")
 +#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NotReached")
 +#pragma comment(linker, "/alternatename:?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z=_NotReached")
 +#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_NotReached")
@@ -2165,10 +2100,10 @@ index 71ec171928..6f8c58cfc6 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp b/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp
-index 88a0c1efb5..00f96a046d 100644
+index 88a0c1efb5..f5c07f62e5 100644
 --- a/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp
 +++ b/rebuild/tests/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0_test.cpp
-@@ -1,35 +1,83 @@
+@@ -1,35 +1,84 @@
 -#include <cstdio>
 -// Host model of the four-edge clip test: each enabled edge rejects positions beyond the Z / Y limits.
 -struct Vec { float X, Y, Z; };
@@ -2197,6 +2132,7 @@ index 88a0c1efb5..00f96a046d 100644
 +// Nothing else of the object runs here.
 +extern "C" void __cdecl NotReached() { printf("FAIL a function outside the test was called\n"); fflush(stdout); exit(16); }
 +#pragma comment(linker, "/alternatename:??M?$CBasicString@D@@QBE_NABV0@@Z=_NotReached")
++#pragma comment(linker, "/alternatename:?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z=_NotReached")
 +#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NotReached")
 +#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_NotReached")
 +#pragma comment(linker, "/alternatename:?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z=_NotReached")

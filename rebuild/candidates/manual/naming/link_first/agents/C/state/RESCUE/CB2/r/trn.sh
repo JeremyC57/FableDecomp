@@ -1,3 +1,5 @@
 # trn.sh KIT OUT ROW.. : trial for the kit in work (no trial.lock: not a later kit)
 . /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/e.sh; S=/tmp/claude-0/s/912842151751/scratchpad; K=$1; O=$S/lanes/CB2/r/$K/$2; shift 2; cd $S/wt_cb2_h
+# 2026-12-28 (C_WEATHER_1): a thin row includes "../src/compiled/.." of its parent; from e/ that is r/KIT/src, else HEAD's text of the parent was built. The kit's own texts are laid there under the names of the tree
+for f in $S/lanes/CB2/r/$K/e/*.cpp; do a=$(basename $f .cpp); q=$(git ls-files rebuild/src/compiled | grep "_$a\.cpp$"); [ -n "$q" ] || { echo "trn: $a has no file at HEAD"; continue; }; t=$S/lanes/CB2/r/$K/${q#rebuild/}; mkdir -p $(dirname $t); cp $f $t; done
 TT=wt_cb2_h XF="-IZ:$S/lanes/CB2/r/$K/inc $X2" nice -n 10 bash $S/lanes/CB2/tools/try1.sh $K "$@" > $O 2>&1; echo T_DONE >> $O; n=$(grep -c . $S/lanes/CB2/r/$K/in.txt); [ $# -ge $n ] && cp $O $S/lanes/CB2/r/$K/try.out   # 2026-12-27: selch.py and sd7.sh read try.out; a trial of all rows is one

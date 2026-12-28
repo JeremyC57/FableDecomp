@@ -1,8 +1,0 @@
-address	field	old	new	reason
-008203a0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT80	CMap::SetEngineThemeAtIncludingExtraCells, map.cpp 1677-1688, is expanded in this function; 80 is the smallest budget that does it (79 does not)
-0081ef30	CompilerFlags	-	/O2 /Oy /W3 /d2inlT80	the function stands in the file of 0x008203A0, which has the flag; its own bytes are the same with and without it
-0081e9c0	CompilerFlags	/O2 /Oy /W3 /EHsc	/O2 /Oy /W3	the two functions beside it have none, and this body needs none
-0081e960	Module	CMapBrushList_0081e960	CMap	the class of the function
-0081e9f0	Module	CMapBrushList_0081e9f0	CMap	the class of the function
-004fe510	Module	CMapBrushOwner004fe510	CWorldMap	the class of the function
-00820c90	Module	CMapBrushApplier_00820c90	CMap	the class of the function
