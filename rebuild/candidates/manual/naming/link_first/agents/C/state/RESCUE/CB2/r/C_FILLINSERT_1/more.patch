@@ -77,7 +77,7 @@ index 2f96c46..54f5f0d 100644
    // Opt-in (account C, 2026-12-26; row 0x00B215A0): names of Ego_r.pdb and FableWin.pdb; Initialise (FableWin.pdb 0x02F5CEF0) is inline in Fable.exe,
    // OffsetSplinePositions stands at 0x00B206B0. No layout change.
 diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
-index 45f09ae..5f97725 100644
+index 45f09ae..0eceaec 100644
 --- a/rebuild/include/stlport/fable_containers.h
 +++ b/rebuild/include/stlport/fable_containers.h
 @@ -1437,13 +1437,7 @@ public:
@@ -95,3 +95,14 @@ index 45f09ae..5f97725 100644
  #ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
      // Per-TU opt-in (row 0x00523CF0, for the same-TU CThingManager::SaveEntitiesToScript / SaveEntitiesBinary bodies): STLport 4.6
      // _vector.h `insert(iterator __pos, _InputIterator __first, _InputIterator __last)` -> _M_insert_dispatch -> _M_range_insert(...,
+@@ -1852,8 +1846,8 @@ template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_fill_insert(iterato
+                 fill(position,old_finish,x_copy);
+             }
+ #if defined(FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33) && defined(_MSC_VER)
+-            // Inline-budget: 00D34B30 destroys the saved CScriptThing with
+-            // a call on each exit. Its deleting destructor expands that same body.
++            // Inline-budget: 00D34B30 (CScriptThing) and 004F9DF8 (CCardPositionsDef) destroy the saved
++            // element with a call on each exit. The deleting destructor of each class expands that same body.
+ #pragma inline_depth(0)
+ #endif
+         } else _M_insert_overflow(position,x,_IsPODType(),n,false);

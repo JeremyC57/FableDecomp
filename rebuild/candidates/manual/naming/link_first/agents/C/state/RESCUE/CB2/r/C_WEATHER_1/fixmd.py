@@ -17,4 +17,6 @@ import re
 t=re.sub(r"\*\*Called names\.\*\*[^\n]*\n\n\| Target \| Name \| Rows \|\n\|---\|---\|---\|\n\n","",t); assert 'Called names' not in t
 a="The three functions that call each other have to stand together:"
 r(a,"CGraphicDataBank::PeekGraphicInfoFrame is marked FABLE_FORCEINLINE there: with plain `inline` RenderSnow has 1,837 bytes instead of 1,901, and nothing else in the object changes. "+a)
+b="Five rows (0x00B3FC40, 0x00B41770, 0x00B41A80, 0x00B439C0, 0x00B52DD0) run the shared assembler helpers for the rounding; each has its own `// Retail-asm:` line with address and instruction. RenderRain 0x00B54890 and RenderSnow 0x00B54E30 have no such line any more and count as plain C++: their own code in Fable.exe has no `fistp`, and at HEAD the line was there only because their files held a second text of ClipBoxToLandscape. It began, in both files: `// Retail-asm: same-TU callee body only (this row's own leaf has no asm): ClipBoxToLandscape 0x00B52DD0 expands the shared helpers GFFloatToLongFloor (...), GFFloatToLongCeil (...) and GFFloatToLongNear (...)`. "
+r(a,b+a)
 open(p,'w').write(t); print('FIXMD ok')

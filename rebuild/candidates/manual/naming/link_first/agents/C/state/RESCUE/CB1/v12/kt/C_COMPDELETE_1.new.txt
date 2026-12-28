@@ -1,0 +1,2 @@
+00549230.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+00549230.obj ??_7CActionParamULONG@NUISystem@@6B@ retail 0122f844 slots 1 OK notes 0

@@ -1,0 +1,109 @@
+diff --git a/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp b/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
+index afa819038e..dfc4355a35 100644
+--- a/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
++++ b/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
+@@ -1,32 +1,16 @@
++// CNetworkServer::CNetworkServer() -- the base constructor, then the class table
+ // Leaf: ??0CNetworkServer@@QAE@XZ
+-// CNetworkServer::CNetworkServer() -- base CInitBaseClass() then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00415E50, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass ; mov dword ptr [esi],offset CNetworkServer::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x0099A310 runs, then the compiler stores this class's vtable (0x0122ED30
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-class CInitBaseClass { public:
+-    virtual void v00();
+-    CInitBaseClass();                           // 0x0099A310
+-};
+-
+-struct CNetworkServer : CInitBaseClass {
+-    virtual void v00();                    // this class has its own vtable
+-    CNetworkServer();
+-};
+-
+-inline CNetworkServer::CNetworkServer()
+-    : CInitBaseClass()
+-{
+-}
+-
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00415E50, 18 bytes, thiscall.
++// Name: FableWin.pdb and Ego_d.pdb. The class records of Ego_r.pdb and FableWin.pdb mark the constructor as made by the compiler; the class of the shared header declares none.
++// Callee: CInitBaseClass::CInitBaseClass 0x0099A310. Class table 0x0122ED30, two slots: the deleting destructor 0x00415E67 and CInitBaseClass::Validate 0x0099A340.
++// Built for size: no filler stands between 0x00415E17 and 0x00415E83, and the deleting destructor 0x00415E67 of the same object has the size-compiled form.
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#include "engine/CNetworkServer.h"
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
+ namespace {
+-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CNetworkServer(); }
+-#pragma inline_depth()
++// Fidelity: scaffolding, not retail: makes this object write the constructor and the class table. Internal to this file; never called.
++template <class T> T* Make() { return new T; }
++template CNetworkServer* Make<CNetworkServer>();
+ }
+diff --git a/rebuild/tests/00/41/CNetworkServer_CNetworkServer_00415e50_test.cpp b/rebuild/tests/00/41/CNetworkServer_CNetworkServer_00415e50_test.cpp
+index e3c4042b59..4f6f2d0f19 100644
+--- a/rebuild/tests/00/41/CNetworkServer_CNetworkServer_00415e50_test.cpp
++++ b/rebuild/tests/00/41/CNetworkServer_CNetworkServer_00415e50_test.cpp
+@@ -1,10 +1,47 @@
+-#include <cstdio>
+-static int g_b = 0; struct Base { virtual void v00() {} Base() { ++g_b; } };
+-struct D : Base { virtual void v00() {} D() : Base() {} };
++// Behaviour test for CNetworkServer::CNetworkServer 0x00415E50, linked with the row's object: the base constructor runs once on the object, before the class table is stored; the
++// constructor returns the object and writes nothing else. The table's two slots are the deleting destructor of the object (base destructor, then the free) and CInitBaseClass::Validate.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++struct SServer { const void* const* table; unsigned char valid; unsigned char rest[3]; };   // CNetworkServer, 8 bytes
++static int g_faults = 0, g_makes = 0, g_drops = 0, g_frees = 0, g_validates = 0;
++static SServer g_objects[3]; static SServer* const g_server = g_objects + 1;
++static const void* const g_baseTable[2] = { 0, 0 };
++
++extern "C" SServer* __fastcall MakeBase(SServer* self)                                       // CInitBaseClass::CInitBaseClass
++{
++    if (self != g_server || self->table != 0) ++g_faults;
++    ++g_makes; self->table = g_baseTable; self->valid = 0x5a; return self;
++}
++extern "C" void __fastcall DropBase(SServer* self) { if (self != g_server || g_frees) ++g_faults; ++g_drops; }          // CInitBaseClass::~CInitBaseClass
++extern "C" void __fastcall ValidateBase(const SServer* self) { if (self != g_server) ++g_faults; ++g_validates; }   // CInitBaseClass::Validate
++void* __cdecl operator new(size_t size) { return malloc(size); }
++void __cdecl operator delete(void* p) { if (p != g_server) { ++g_faults; return; } ++g_frees; }
++#pragma comment(linker, "/alternatename:??0CInitBaseClass@@QAE@XZ=@MakeBase@4")
++#pragma comment(linker, "/alternatename:??1CInitBaseClass@@UAE@XZ=@DropBase@4")
++#pragma comment(linker, "/alternatename:?Validate@CInitBaseClass@@UBEXXZ=@ValidateBase@4")
++extern "C" SServer* __fastcall Construct(SServer* self);
++#pragma comment(linker, "/alternatename:@Construct@4=??0CNetworkServer@@QAE@XZ")
++typedef void* (__fastcall *Destroy)(const SServer* self, int, unsigned int flags);
++typedef void (__fastcall *Check)(const SServer* self);
++
++static int Fail(const char* what, int value) { printf("FAIL %s %d\n", what, value); return 1; }
++
+ int main()
+ {
+-    D d; if (g_b != 1) { std::printf("00415e50_TEST FAIL\n"); return 1; }
++    if (sizeof(SServer) != 8) return Fail("size", sizeof(SServer));
++    memset(g_objects, 0, sizeof g_objects);
++    if (Construct(g_server) != g_server) return Fail("returned object", 0);
++    if (g_faults || g_makes != 1 || g_drops || g_frees || g_validates) return Fail("calls of the constructor", g_makes);
++    if (!g_server->table || g_server->table == g_baseTable || g_server->valid != 0x5a) return Fail("class table", g_server->valid);
++    const SServer clean = { 0, 0, { 0, 0, 0 } };
++    if (memcmp(g_objects, &clean, sizeof clean) || memcmp(g_objects + 2, &clean, sizeof clean) || g_server->rest[0] || g_server->rest[1] || g_server->rest[2]) return Fail("write outside", 0);
+ 
+-    std::printf("00415e50_TEST PASS\n");
++    ((Check)g_server->table[1])(g_server);
++    if (g_faults || g_validates != 1 || g_drops || g_frees) return Fail("slot 1", g_validates);
++    if (((Destroy)g_server->table[0])(g_server, 0, 0) != g_server || g_faults || g_drops != 1 || g_frees) return Fail("slot 0 without the free", g_drops);
++    if (((Destroy)g_server->table[0])(g_server, 0, 1) != g_server || g_faults || g_drops != 2 || g_frees != 1) return Fail("slot 0 with the free", g_frees);
++    printf("00415e50_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

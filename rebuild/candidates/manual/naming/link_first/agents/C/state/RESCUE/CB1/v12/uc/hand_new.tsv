@@ -1,4 +1,5 @@
 00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	00428b10
+00546320	?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z	?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z	00546320
 00549230	?Initialise@CTextSlider@NUISystem@@UAEXXZ	?Initialise@CTextSlider@NUISystem@@UAEXXZ	00549230
 005566a0	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	005566a0
 00558770	?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ	?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ	00558770
