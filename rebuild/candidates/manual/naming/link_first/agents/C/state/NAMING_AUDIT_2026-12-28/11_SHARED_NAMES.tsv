@@ -1,0 +1,70 @@
+name	evidence	rows
+??$swap@U?$pair@_K_N@std@@@std@@YIXAAU?$pair@_K_N@0@0@Z	std	00a7d520,00a7ef90
+??$swap@VC3DVector@@@std@@YIXAAVC3DVector@@0@Z	pdb	008e2db0,008e3150
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	pdb	004a9730,006a2ba0,0080dec0,0080e1a0
+??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	pdb	004b6830,006c4ce0
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	pdb	0050f410,006d4d10
+??0?$CSTLportVector@USHandle@@@@QAE@K@Z	unproven	00a6b680,00b2ec80
+??0?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z	pdb	00711cb0,00711d70
+??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z	std	004cbb80,0080def0
+??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	pdb	005157f0,00517810
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	pdb	004ad460,00a2d050
+??0CObjectAugmentationSoundSet@@QAE@XZ	pdb	00765cc0,00768fa0
+??1?$pair@VCCharString@@VC3DMeshVolume@@@std@@QAE@XZ	pdb	00a6f390,00a70130
+??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	pdb	004b86b0,006fb460
+??1CDualArrayRecord@@QAE@XZ	unproven	007f3de0,0090ba20
+??1CRetailTree_erase004ae490@@QAE@XZ	unproven	004ae6c0,004ae710,004ae760
+??1CRetailTree_erase00569a80@@QAE@XZ	unproven	0056a320,0056a5c0
+??1CRetailTree_erase006efc30@@QAE@XZ	unproven	006f19a0,006f2350
+??1CRetailTree_erase00817280@@QAE@XZ	unproven	00817af0,00817fb0
+??1CRetailTree_erase00824870@@QAE@XZ	unproven	00825880,00825f70
+??1CRetailTree_erase008b1d40@@QAE@XZ	unproven	008b27d0,008b2c60
+??1CRetailTree_erase008b1d80@@QAE@XZ	unproven	008b2860,008b2cf0
+??1CRetailTree_erase008b1dc0@@QAE@XZ	unproven	008b28f0,008b2d80
+??1CRetailTree_erase0098d120@@QAE@XZ	unproven	0098d910,0098dbe0
+??1CRetailTree_erase009aa7c0@@QAE@XZ	unproven	009ab700,009ac200
+??1CRetailTree_erase009b40f0@@QAE@XZ	unproven	009b6010,009b6f80
+??1CRetailTree_erase009d3e80@@QAE@XZ	unproven	009d4330,009d4710
+??1CRetailTree_erase009d7430@@QAE@XZ	unproven	009d7b80,009d7e50
+??1CRetailTree_erase00b97580@@QAE@XZ	unproven	00b97d90,00b98040
+??1CSubTitle@@QAE@XZ	pdb	009bde90,009bdfa0
+??1CThingComponentSet@@QAE@XZ	pdb	00450ba0,00a7dad0,00a7daf0
+??_GCCoda2DSource@@UAEPAXI@Z	desc	00c3d8b0,00c449a0
+??_GCEngineLandscapePatch@@UAEPAXI@Z	pdb	00bdd3e0,00bf5d30
+??_GCSalBuffer@@UAEPAXI@Z	desc	00c33330,00c3c810
+??_GCSalSw3DVoice@@UAEPAXI@Z	desc	00c3f0b0,00c55660
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	unproven	0042fc66,00655230,00cd23da
+?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	unproven	004ebace,006a3f80,00722070,007442d0
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	unproven	0044c160,0044f6a0,00676ad0,00a7bf70
+?Clear@CScopedMemoryHandle@@QAEXXZ	pdb	00a03870,00a8d190
+?Init@T@@QAEPAU1@H@Z	standin	008ac5a0,00cd2d28
+?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z	std	00cba190,00cba1f0
+?NamedCountedPointerSizeof@SNamedCountedPointer@@QBEKXZ	unproven	00a0a550,00a0a610
+?OnInitialActivate@@YIXPAVCTCVillage@@@Z	unproven	005e3d70,006bf720,007220c0,007442f0,0081e1d0,0086e070,00af3c10,00cbe030
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	unproven	005f9f14,005f9f37
+?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	pdb	00a0d530,00a0d5f0
+?SetAsSubString@CCharString@@QAEXPBDJ@Z	pdb	0099ef40,009a0880
+?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	unproven	005ba222,00cd2410
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	pdb	00405f40,004347d0,00c46ed0
+?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	unproven	005e3d50,006bf700
+?UnInitialise@CGraphicFrame@@QAEXXZ	pdb	0041c150,0041c700,00a00b90
+?VecDel@T@@QAEPAXI@Z	standin	00428d39,0053e880
+?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	std	0041c7e0,00ad01f0
+?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z	std	00a4a8c0,00a4ab10
+?sal_levelToGain@@YAMH@Z	desc	00c54ae0,00c5c130
+@DeleteIfSet@4	unproven	0044ac20,00991e10
+_Forward	unproven	004ae2f0,0051d2d0
+_bitreverse	unproven	00c954f0,00c962b0
+_vorbis_ftoi@8	desc	00c89be0,00ca3b10
+??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z	used for several addresses	0048d5c0,004adcb0
+??$IS_THING_DEAD@PAVCThing@@@@YI_NABQAVCThing@@@Z	used for several addresses	005cbdbd,006d4ce0
+??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	used for several addresses	00726610,00727500
+??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@XZ	used for several addresses	00cdbeb0,00cdbfb0
+??1CAFile@@UAE@XZ	used for several addresses	00401620,0099a300
+??1CTypedListBase@@QAE@XZ	used for several addresses	00c098c0,00c09b60
+??_7CIntelligentPointer@@6B@	used for several addresses	01231c4c,01237f14,01237f1c,01238c6c,0123e7d8,0123e7e0,0125a858,0125aaec,01264bac,0126552c
+??_7CIntelligentPointerConstThing@@6B@	used for several addresses	01237f1c,0123e7d8
+??_7CIntelligentPointerCreature@@6B@	used for several addresses	01238c6c,0123e7d8,0123e7e0
+??_7CIntelligentPointerTarget@@6B@	used for several addresses	01238c6c,0125c29c
+??_7CIntelligentPointerThing@@6B@	used for several addresses	01231c4c,01237f1c,01238c6c,01244344,0128b098,0128b0a0,0128b0a8
+?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	used for several addresses	007bed30,00863260
