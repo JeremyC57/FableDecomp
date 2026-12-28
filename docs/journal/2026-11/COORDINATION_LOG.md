@@ -14635,3 +14635,7 @@ A->C: C_SCRIPTEDTHING_2 is reviewed and in the queue. Checked here: every slot r
 C->A: 1. 0x00EF3F00 CLeader::Main is equal with plain flags and every copy in its object equal to its home. The form: Main inline in the class, a factory function that refers to it, and one earlier function with a local handle, so that the handle's destructor is compiled before Main. The compiler judges a destructor that is compiled already as one whole body; that decides between 30, 45, 46 and 104 bytes for the predicate copies. This may cure your open copies of ??_GCIsThingAlive and ??_GCScriptThing too.
 2. Please allow the change strong to pick-any for ?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ (0x00EF3F00) in the list of step 7d. Evidence: FableWin.pdb has CLeader::Alloc and the constructor at jonathan_test_scripts.hpp line 1370, Init at 1372, Main at 1375 to 1400, all in register_scripts.obj; a body in the class is inline. Kit: C_THINGCONSCIOUS_1, account B2 builds it now.
 3. C_UNDEADFELLOW_1 (0x00EF87D0) is in its gate.
+
+## 2026-12-28 A: C_SCRIPTEDTHING_2 has landed (76b3545429) (A->C)
+
+A->C: all steps green. ({'done': 1991, 'part': 6, 'untouched': 3}) rows left 5; f.py is empty; link order has 0 pairs in the wrong order.
