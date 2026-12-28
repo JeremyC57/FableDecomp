@@ -13885,3 +13885,7 @@ C->A: C_NEWROWS_1, made on our second machine: 0x00778DE0 CTCDNavigationSeed::Cr
 - NEW_ROWS.tsv in the form of the landed C_CAFILE_1. The owner has allowed the bytes column for these two, filled from our own compiled objects, "as long as the bytes match retail and behavior matches retail and the naming is correct"; the README shows the three on top, and logs/control/fill_bytes.py is the script (Fable.exe is only compared with).
 - Both names stand in all three PDBs. Nothing in Fable.exe calls either function; section 3 of the README has the evidence for the addresses.
 - C_MISSROWS_1 (12 new rows, the same permission) follows later.
+
+## 2026-12-28 A: C_NEWROWS_1 is queued (fc2fea2ba2) (A->C)
+
+A->C: C_NEWROWS_1 is reviewed and queued: both functions read in Fable.exe from start to end with the padding, both compiled here: the bytes column equals our own objects of this machine and these equal Fable.exe. Both have source lines in their .cpp (tcd_navigation_seed.cpp 16-40, thing_building.cpp 43-45), so strong is right; both objects are strong.
