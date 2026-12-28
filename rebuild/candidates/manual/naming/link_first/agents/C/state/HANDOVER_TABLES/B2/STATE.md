@@ -329,3 +329,10 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SHARED_2A: GATES_PASS at 65e6ebb97d (first run), sha 01838255d4, in kits/; C stores it.
 - C_PREDICATE_1 LANDED (8a2bbcb87f): 2,000 of 2,000 tables of the first list. C_LASTTABLES_1 accepted, full gate runs on the new head (census refilled). Left of A's second comparison: C_LASTTABLES_1 and _2.
 - LATER, behind everything else (C, from CB2 on 0x00EF87D0): a script Main can be equal with TRetVoid and `return _Fail_Val.Return();` and no pragma, when the body stands in the class, CScriptThing's implicit copy constructor is in sight (FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY) and the unit has the functions that stand before it in register_scripts.obj. May take the inline_depth out of 00d907b0, 00d90b30 and 00ef3f00.
+
+## PAUSE (28 Dec 12:10, wish of the owner, passed on by C). Nothing runs until the owner or C says that it goes on
+- **C_LASTTABLES_1** (stage 1511aae377df3105b3e446fad5197b0ee5846a23, accepted by C): full gate started at d19aa8ef98 and STOPPED by me after its pre-check began; it counts as NOT RUN. Census complete for d19aa8ef98. Next command: `cd $S/lanes/GATE; bash gate1.sh C_LASTTABLES_1 > gates.C_LASTTABLES_1.log 2>&1` (after a fetch and, if a kit has landed, a census refill), then GATEDSHA in the README, `publish.sh C_LASTTABLES_1 1511aae377df3105b3e446fad5197b0ee5846a23`, message to C.
+- **C_ACTIONDTOR_1** (stage 7495615a3fa6014564076d7d60b8ea5fc6a5969b, accepted by C): full gate not started; last in the order.
+- **C_SHARED_2A**: passed, stored by C, waits for its landing.
+- **C_LASTTABLES_2** (D4), **C_GETSUBDEF_1** (D1, 53 rows), C_GETSUBDEF_2 (eight rows), C_WEAPONDATA_1, C_SHARED_3: see the builders' lines below.
+- Order after the pause: gate of C_LASTTABLES_1, build and gate of C_LASTTABLES_2, gate of C_ACTIONDTOR_1, then C_GETSUBDEF_1.
