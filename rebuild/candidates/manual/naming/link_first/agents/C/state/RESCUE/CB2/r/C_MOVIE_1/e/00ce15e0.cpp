@@ -16,6 +16,7 @@
 #endif
 #include "fable_compiler.h"
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_BASE_OBJECT
@@ -73,7 +74,7 @@ void NScript::CPersonalScript_GlobalThingsScript::CTargetForKey::Main()
         Game.CreateObjectOnEntity("OBJECT_SILVER_KEY", PutKeyHere, "");
         std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> mymap;
         mymap["HERO"] = seh_hero;
-        struct SpeechMovie { CScriptGameResourceObjectMovieBase movie; } speech;
+        SpeechMovie speech;
         Game.StartMovieSequence("", speech.movie);
         CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
         Game.Pause(1.0f);

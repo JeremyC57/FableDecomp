@@ -14,7 +14,9 @@ Account C link-first kit, from the shared addresses that had more than one name.
 
 ## 1. What changes
 
-107 rows are in the kit, and 40 of them have a changed source file. 30 of the 40 are the work of this kit. The other ten, 0x0067DF60, 0x0067E4E0, 0x0067E5F0, 0x0067E720, 0x0067E870, 0x0067EA30, 0x0067EC70, 0x0067F220, 0x0067F3A0 and 0x0067F430, get one comment line from the kit builder, `// Flags: /O2 /Oy /W3 /Gr`, which says what their catalog flags are at HEAD. The same line goes into 0x0067EF00, 0x00B96280 and 0x00BCDEE0, and a `// Leaf:` line into 0x00BCD660. The files of the other 67 rows stay as they are. 62 of them are homes of functions of which an object of the 40 holds a copy (OWNERS.tsv), five are callers whose binding line takes the new name (TABLE_CHANGES.tsv: 0x007B00C0, 0x007B9EC0, 0x00A90D60, 0x00B1A870, 0x00B22670); the checks read them along.
+108 rows are in the kit, and 40 of them have a changed source file. 30 of the 40 are the work of this kit. The other ten, 0x0067DF60, 0x0067E4E0, 0x0067E5F0, 0x0067E720, 0x0067E870, 0x0067EA30, 0x0067EC70, 0x0067F220, 0x0067F3A0 and 0x0067F430, get one comment line from the kit builder, `// Flags: /O2 /Oy /W3 /Gr`, which says what their catalog flags are at HEAD. The same line goes into 0x0067EF00, 0x00B96280 and 0x00BCDEE0, and a `// Leaf:` line into 0x00BCD660. The files of the other 68 rows stay as they are. 62 of them are homes of functions of which an object of the 40 holds a copy (OWNERS.tsv), five are callers whose binding line takes the new name (TABLE_CHANGES.tsv: 0x007B00C0, 0x007B9EC0, 0x00A90D60, 0x00B1A870, 0x00B22670); the checks read them along.
+
+0x005790FC (std::uninitialized_fill_n for ExperienceSpendInfo) comes along with its text as it is: C_SHARED_1B gave it the switch FABLE_RETAIL_CHUNK_READER_PASS29, under which stlport/fable_containers.h makes _M_fill_insert protected, and this kit takes those lines out; the row does not use the function and its object is the same. The comment at the switch FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33 in stlport/fable_containers.h, which now also names 0x004F9DF8 (CCardPositionsDef), belongs to C_CARDPOS_1; no line of code changes there.
 
 13 functions take another name; the others keep theirs and only call by better names. Shared headers: 3 edited, 1 new; see below.
 
@@ -55,7 +57,7 @@ Account C link-first kit, from the shared addresses that had more than one name.
 
 **Flags.** CompilerFlags of the catalog (CATALOG_EDITS.tsv): 0x00BCD660 - -> /O2 /Oy /W3 /Gr, 0x00BCDEE0 - -> /O2 /Oy /W3 /Gr, 0x00B94540 /O2 /Oy /W3 /d2inlT150 -> /O2 /Oy /W3.
 
-**Not a plain rename.** `std::vector<T>::_M_fill_insert` had two spellings. Most homes have the public one, seven had the protected one, because three switches of stlport/fable_containers.h put `protected:` in front of the member. No PDB has the name, not once: Ego_r.pdb, FableWin.pdb and Ego_d.pdb come from builds with Visual C++'s own library, whose `_Insert_n` is protected (IAEX, 1086, 2106 and 1947 names). Some comments took that letter for the access of `_M_fill_insert`; they are gone. At HEAD 124 homes are QAE and 7 IAE; after this kit no name of `_M_fill_insert` is IAE. STLport 4.6 itself has the member public, at line 370 of stl/_vector.h; the `protected:` part of the class ends before it. So a row under one switch and a row without it could not call the same function by one name. 0x00BCD660 (CEngineInternalPrimitiveWeaponTrail::Update) and 0x00BCDEE0 (the resize of its two tracks) wrote their classes out by hand. Eight homes that these rows and their neighbours call had made-up or wrong names: six of the vector of `CCountedPointer<CEngineSceneGrid>` (an element called CUnprovenPointee_00b97cb0, or a struct Elem), 0x00F28100 (CRetailVector_elem60) and 0x00442770 (`unsigned int` for float). The kit has 107 rows.
+**Not a plain rename.** `std::vector<T>::_M_fill_insert` had two spellings. Most homes have the public one, seven had the protected one, because three switches of stlport/fable_containers.h put `protected:` in front of the member. No PDB has the name, not once: Ego_r.pdb, FableWin.pdb and Ego_d.pdb come from builds with Visual C++'s own library, whose `_Insert_n` is protected (IAEX, 1086, 2106 and 1947 names). Some comments took that letter for the access of `_M_fill_insert`; they are gone. At HEAD 124 homes are QAE and 7 IAE; after this kit no name of `_M_fill_insert` is IAE. STLport 4.6 itself has the member public, at line 370 of stl/_vector.h; the `protected:` part of the class ends before it. So a row under one switch and a row without it could not call the same function by one name. 0x00BCD660 (CEngineInternalPrimitiveWeaponTrail::Update) and 0x00BCDEE0 (the resize of its two tracks) wrote their classes out by hand. Eight homes that these rows and their neighbours call had made-up or wrong names: six of the vector of `CCountedPointer<CEngineSceneGrid>` (an element called CUnprovenPointee_00b97cb0, or a struct Elem), 0x00F28100 (CRetailVector_elem60) and 0x00442770 (`unsigned int` for float). The kit has 108 rows.
 
 **Renamed homes.** 13 homes change their name. 1 of the new names are in the PDBs. Not in this spelling in a PDB: 0x00442770 0x0067EF00 0x0075BB00 0x007AFE20 0x007B9B40 0x009D3A20 0x00A97F70 0x00B95F60 0x00B97CB0 0x00B97E90 0x00F28100 0x00F281E0; the reason is given below.
 
@@ -190,12 +192,12 @@ The row has an Inline-budget line for it.
 
 ## 4. Checks
 
-- Each row was compiled at HEAD and with the kit; the row's own function is byte-equal to Fable.exe in all 107.
-- Behaviour tests (`logs/kit_tests.log`): 107 rows, 0 not passed.
-- Class tables (gate step 6, run ahead on the built objects): 107 rows pass, 0 stop.
-- Call targets (step 4c): C_FILLINSERT_1: 1261 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
-- Row data (step 4d): C_FILLINSERT_1: 107 rows read, 365 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
-- Copies (step 6b, run ahead): 107 row objects, 0 clashes; 22 new self names, 36 identical pick-any copies elsewhere, 0 outside copies that differ.
+- Each row was compiled at HEAD and with the kit; the row's own function is byte-equal to Fable.exe in all 108.
+- Behaviour tests (`logs/kit_tests.log`): 108 rows, 0 not passed.
+- Class tables (gate step 6, run ahead on the built objects): 108 rows pass, 0 stop.
+- Call targets (step 4c): C_FILLINSERT_1: 1262 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+- Row data (step 4d): C_FILLINSERT_1: 108 rows read, 365 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+- Copies (step 6b, run ahead): 108 row objects, 0 clashes; 22 new self names, 36 identical pick-any copies elsewhere, 0 outside copies that differ.
 - Stage files compiled again on the present head and every copy read against Fable.exe: COPIES DIFFERENT, NEW 4 (the four unused copies of PK_DEBT.tsv, see on top); NONAME lines 5, all five the call of _M_fill_insert 0x0075BB00 in copies of resize by its public name, which HEAD does not have yet.
 - Call sites of the renamed homes in Fable.exe (`callkit.py`): C_FILLINSERT_1 renamed homes 25 call sites 81 groups to look at 16
 - Local classes (`local_models.py`): 40 sources, 0 new models, OK.

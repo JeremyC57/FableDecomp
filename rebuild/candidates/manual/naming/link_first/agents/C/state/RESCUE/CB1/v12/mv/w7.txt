@@ -1,0 +1,289 @@
+   @@ -2,3 +2,2 @@
+    push ebx
+   -push ebp
+    push esi
+   @@ -26,4 +25,3 @@
+    mov eax, dword ptr [ecx]
+   -xor ebx, ebx
+   -push ebx
+   +push 0
+    lea edx, [esp..]
+   @@ -41,3 +39,2 @@
+    jne .
+   -lea ebx, [ebx]
+    mov ecx, dword ptr [esi + 4]
+   @@ -84,3 +81,3 @@
+    mov ecx, dword ptr [esp..]
+   -cmp ecx, ebx
+   +test ecx, ecx
+    jne .
+   @@ -88,19 +85,6 @@
+    jmp .
+   -mov eax, dword ptr [esp..]
+   -cmp eax, ebx
+   +lea ecx, [esp..]
+    mov dword ptr [esp..],  ??_7CScriptThing@@6B@
+   -je .
+   -dec dword ptr [eax]
+   -mov eax, dword ptr [esp..]
+   -cmp dword ptr [eax], ebx
+   -jne .
+   -mov ecx, dword ptr [eax + 8]
+   -call dword ptr [eax + 4]
+   -mov ecx, dword ptr [esp..]
+   -push ecx
+   -call  ??3@YAXPAX@Z
+   -add esp, 4
+   -lea ecx, [esp..]
+   -mov dword ptr [esp..], ebx
+   -mov dword ptr [esp..], ebx
+   +call  ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+   +lea ecx, [esp..]
+    call  ??1CBaseClass@@UAE@XZ
+   @@ -108,3 +92,2 @@
+    pop esi
+   -pop ebp
+    pop ebx
+   @@ -116,5 +99,5 @@
+    mov edx, dword ptr [ecx]
+   -push ebx
+   -push ebx
+   -push ebx
+   +push 0
+   +push 0
+   +push 0
+    lea edi, [esp..]
+   @@ -140,3 +123,3 @@
+    mov ecx, dword ptr [esp..]
+   -cmp ecx, ebx
+   +test ecx, ecx
+    jne .
+   @@ -148,5 +131,5 @@
+    mov edx, dword ptr [ecx]
+   -push ebx
+   -push ebx
+   -push ebx
+   +push 0
+   +push 0
+   +push 0
+    lea edi, [esp..]
+   @@ -165,3 +148,3 @@
+    mov edx, dword ptr [ecx]
+   -push ebx
+   +push 0
+    call dword ptr [edx + 0x8d4]
+   @@ -194,3 +177,3 @@
+    mov eax, dword ptr [esi + 4]
+   -mov ebp, dword ptr [eax]
+   +mov ebx, dword ptr [eax]
+    push -1
+   @@ -199,3 +182,3 @@
+    mov edx, dword ptr [edi]
+   -push ebx
+   +push 0
+    mov ecx, edi
+   @@ -207,13 +190,13 @@
+    push eax
+   -call dword ptr [ebp..]
+   -lea ecx, [esp..]
+   -call  ??1CScriptThing@@UAE@XZ
+   -lea ecx, [esp..]
+   -call  ??1CCharString@@QAE@XZ
+   -lea ecx, [esp..]
+   -call  ??0CBaseObject@@IAE@XZ
+   +call dword ptr [ebx + 0x1a4]
+   +lea ecx, [esp..]
+   +call  ??1CScriptThing@@UAE@XZ
+   +lea ecx, [esp..]
+   +call  ??1CCharString@@QAE@XZ
+   +lea ecx, [esp..]
+   +call  ??0CScriptGameResourceObjectBase@@QAE@XZ
+    lea ecx, [esp..]
+    mov dword ptr [esp..],  ??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+   -mov dword ptr [esp..], ebx
+   -mov dword ptr [esp..], ebx
+   +call  ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QA
+   +lea ecx, [esp..]
+    call  ?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+   @@ -278,9 +261,6 @@
+    lea ecx, [esp..]
+   -call  ??0CBaseObject@@IAE@XZ
+   -push -1
+   -push  ??_C@_00CNPNBAHC@?$AA@
+   -lea ecx, [esp..]
+   -mov dword ptr [esp..],  ??_7CScriptGameResourceObjectMovieBase@@6B@
+   -mov dword ptr [esp..], ebx
+   -mov dword ptr [esp..], ebx
+   +call  ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+   +push -1
+   +push  ??_C@_00CNPNBAHC@?$AA@
+   +lea ecx, [esp..]
+    call  ??0CCharString@@QAE@PBDJ@Z
+   @@ -305,5 +285,5 @@
+    push 1
+   -push ebx
+   -push ebx
+   -push ebx
+   +push 0
+   +push 0
+   +push 0
+    lea edx, [esp..]
+   @@ -314,3 +294,3 @@
+    mov eax, dword ptr [edi]
+   -push ebx
+   +push 0
+    mov ecx, edi
+   @@ -318,6 +298,3 @@
+    lea ecx, [esp..]
+   -call  ??1CMovieImpPointer@@QAE@XZ
+   -lea ecx, [esp..]
+   -mov dword ptr [esp..],  ??_7CScriptGameResourceObjectBaseDtor@@6B@
+   -call  ??1CBaseObjectDtor@@UAE@XZ
+   +call  ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+    lea ecx, [esp..]
+   @@ -325,3 +302,5 @@
+    lea ecx, [esp..]
+   -call  ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+   +call  ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QA
+   +lea ecx, [esp..]
+   +call  ??1CScriptGameResourceObjectBase@@UAE@XZ
+    mov ecx, dword ptr [esi + 0x14]
+   @@ -329,4 +308,6 @@
+    mov edx, dword ptr [esi + 0x14]
+   -cmp byte ptr [edx + 0x50], bl
+   -jne .
+   +mov al, byte ptr [edx + 0x50]
+   +test al, al
+   +jne .
+   +lea esp, [esp..]
+    mov ecx, dword ptr [esi + 4]
+   @@ -339,3 +320,4 @@
+    mov ecx, dword ptr [esi + 0x14]
+   -cmp byte ptr [ecx + 0x50], bl
+   +mov al, byte ptr [ecx + 0x50]
+   +test al, al
+    je .
+   @@ -352,3 +334,3 @@
+    push 1
+   -push ebx
+   +push 0
+    lea edx, [esp..]
+   @@ -359,3 +341,3 @@
+    push 1
+   -push ebx
+   +push 0
+    lea edx, [esp..]
+   @@ -366,3 +348,3 @@
+    push 1
+   -push ebx
+   +push 0
+    lea edx, [esp..]
+   @@ -373,3 +355,3 @@
+    push 1
+   -push ebx
+   +push 0
+    lea edx, [esp..]
+   @@ -385,27 +367,23 @@
+    call  ??0CCharString@@QAE@PBDJ@Z
+   -mov ecx, dword ptr [esp..]
+   -cmp ecx, ebx
+   -jne .
+   -mov eax,  ?NullCoord@CScriptThing@@1VC3DVector@@A
+   -jmp .
+   -mov eax, dword ptr [ecx]
+   -call dword ptr [eax + 0x18]
+   -mov ecx, dword ptr [esi + 4]
+   -mov edx, dword ptr [ecx]
+   -push ebx
+   -push ebx
+   -push ebx
+   -lea edi, [esp..]
+   -push edi
+   -push eax
+   -lea eax, [esp..]
+   -push eax
+   -lea eax, [esp..]
+   -push eax
+   -call dword ptr [edx + 0x190]
+   -lea ecx, [esp..]
+   -call  ??1CScriptThing@@UAE@XZ
+   -lea ecx, [esp..]
+   -call  ??1CCharString@@QAE@XZ
+   -mov ecx, edi
+   +mov eax, dword ptr [esi + 4]
+   +mov edi, dword ptr [eax]
+   +push 0
+   +push 0
+   +push 0
+   +lea ecx, [esp..]
+   +push ecx
+   +lea ecx, [esp..]
+   +call  ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+   +mov ecx, dword ptr [esi + 4]
+   +push eax
+   +lea edx, [esp..]
+   +push edx
+   +lea eax, [esp..]
+   +push eax
+   +call dword ptr [edi + 0x190]
+   +lea ecx, [esp..]
+   +call  ??1CScriptThing@@UAE@XZ
+   +lea ecx, [esp..]
+   +call  ??1CCharString@@QAE@XZ
+   +lea ecx, [esp..]
+    call  ??1CCharString@@QAE@XZ
+   @@ -419,27 +397,23 @@
+    call  ??0CCharString@@QAE@PBDJ@Z
+   -mov ecx, dword ptr [esp..]
+   -cmp ecx, ebx
+   -jne .
+   -mov eax,  ?NullCoord@CScriptThing@@1VC3DVector@@A
+   -jmp .
+   -mov edx, dword ptr [ecx]
+   -call dword ptr [edx + 0x18]
+   -mov ecx, dword ptr [esi + 4]
+   -mov edx, dword ptr [ecx]
+   -push ebx
+   -push ebx
+   -push ebx
+   -lea esi, [esp..]
+   -push esi
+   -push eax
+   -lea eax, [esp..]
+   -push eax
+   -lea eax, [esp..]
+   -push eax
+   -call dword ptr [edx + 0x190]
+   -lea ecx, [esp..]
+   -call  ??1CScriptThing@@UAE@XZ
+   -lea ecx, [esp..]
+   -call  ??1CCharString@@QAE@XZ
+   -mov ecx, esi
+   +mov ecx, dword ptr [esi + 4]
+   +mov edi, dword ptr [ecx]
+   +push 0
+   +push 0
+   +push 0
+   +lea edx, [esp..]
+   +push edx
+   +lea ecx, [esp..]
+   +call  ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+   +push eax
+   +lea eax, [esp..]
+   +push eax
+   +lea ecx, [esp..]
+   +push ecx
+   +mov ecx, dword ptr [esi + 4]
+   +call dword ptr [edi + 0x190]
+   +lea ecx, [esp..]
+   +call  ??1CScriptThing@@UAE@XZ
+   +lea ecx, [esp..]
+   +call  ??1CCharString@@QAE@XZ
+   +lea ecx, [esp..]
+    call  ??1CCharString@@QAE@XZ
+   @@ -457,3 +431,2 @@
+    pop esi
+   -pop ebp
+    pop ebx
+00e96660 not size 1425/1482 difflines 203
+{'?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEX': 1425, '??_GCScriptThing@@UAEPAXI@Z': 30, '??1CScriptThing@@UAE@XZ': 66, '?IsAlive@CScriptThing@@UBE_NXZ': 28, '?IsDead@CScriptThing@@UBE_NXZ': 14, '?GetPos@CScriptThing@@UBEABVC3DVector@@XZ': 18, '??1CScriptGameResourceObjectBase@@UAE@XZ': 11, '??_GCScriptGameResourceObjectBase@@UAEPAXI@Z': 36, '??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ': 19, '??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z': 30, '??0CScriptGameResourceObjectBase@@QAE@XZ': 18, '??0CScriptGameResourceObjectMovieBase@@QAE@XZ': 26, '??1CScriptGameResourceObjectMovieBase@@UAE@XZ': 19, '??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@': 53, '??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z': 30, '??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@': 16, '??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ': 53, '??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThing': 16, '??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThing': 53, '??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThi': 54}

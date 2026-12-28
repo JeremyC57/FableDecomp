@@ -1232,3 +1232,18 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 09:01 main: d29db0+d2a180 right size with STLP_MAP_CTOR_NOINLINE, form W /Og- /d2vol8: $S/tmp1/mv/o/t21/ROW_m_8/x.cpp -> kit C_MOVIE_2 (2 rows; Inline-budget as 00d0fe80; tests on row object); 00d22880+00e96660 later kit. My tools v12/mv/d.py c.py
 09:04 CARDPOS GATES_PASS sent. NETSERVER draft v12/ns whole, mkkit done, pre-build checks
 09:05 NETSERVER build runs (b3); then movie rows in v12/mv. Form B for d22880/e96660 (plain flags): $S/tmp1/mv/o/t26/ar/x.cpp: real class, placement new, by-hand ends qualified dtor calls under inline_depth(0)
+09:09 00d29db0+00d2a180 EQUAL, tables OK (v12/mv/src); homes+tests next. NETSERVER built, finishing
+09:14 NETSERVER sha accepted, gate runs. MOVIE_2 tests: v12/mv/mktests.py (being written). Tip D3: /d2vol9 + FORCEINLINE what Fable.exe expands (handle assign, release, pause ctor)
+09:15 NETSERVER gate restarted after census fill of 2 rows; MOVIE_2: both rows EQUAL, tests PASS on row objects; mkkit
+09:18 MOVIE_2 build runs (b3); mut_mv.out runs; next 00d22880 00e96660 in v12/mv/x
+09:19 NETSERVER GATES_PASS sent; mut done
+09:20 00d22880 EQUAL at 1711 (inline_depth(0) round the two seh_hero declarations, /d2vol8) -> v12/mw = kit C_MOVIE_3
+09:20 main: MOVIE_2 must use switch FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_SPEECH_SCOPE from $S/research/hdr_SPEECH_SCOPE/CScriptGameResourceObjectMovieBase.h (byte equal to CB2's) in both rows (local_models stop), rebuild
+09:22 MOVIE_2 with SPEECH_SCOPE header: hdrpre + build run
+09:23 00d22880: form with 9 plain returns under inline_depth(0), no OUTOFLINE_DTOR switch: 1711, only stand-in names differ (x/00d22880_n_red.cpp, vol8)
+09:23 00d22880 in mw EQUAL, homes 0 (SPEECH_SCOPE header); greedy runs; now 00e96660
+09:26 00e96660: x/00e96660_t1.cpp (s2.py: returns depth0 but first, inner block with closing brace at depth0, barrier depth0) vol7 = 29 difflines: open: first return must expand ~CCountedPointer, movie base ctor, ??_G 30 at vol7; at vol8 the _OFF temporaries expand
+09:28 C_MOVIE_2 PRECHECK_PASS. 00e96660: x/00e96660_t1p.cpp vol8 (overlay CScriptThing.h TRY_PTR forced ~CCountedPointer<CScriptThing>, SCRIPT_RESOURCE_BASE_EXPAND_PASS31) leaves only the two _OFF effect temporaries expanded; trying named locals
+09:28 00e96660 EQUAL: x/00e96660_u1.cpp vol8 (1482, only stand-in names differ); goes into mw
+09:30 C_MOVIE_2 READY sha 6f0a2c31661e8c0bec7caa79201a7f4e9380f738 on c22712d7a0 -> main
+09:31 main: C_MOVIE_2 ACCEPTED, gate runs (gatet). Next kit name C_MOVIE_6 = 00d22880 00e96660 (draft v12/mw, both EQUAL, tables+homes 0): conditions: PDB locals of the _OFF effects else 'descriptive'; every inline_depth(0) region in the Inline-budget line with site address + what retail calls; comment at closing brace; no new header text without main

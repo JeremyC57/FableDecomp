@@ -313,3 +313,8 @@ C_QUADRICS_2 0d68eb3a0d9d31168b64d462a44b71f3076bf2e8 accepted
 C_FILLINSERT_1 29daf9de9186d1e7781ba68066f87e9bfe607200 accepted (GATE STOPPED 4b 08:27: 005790fc; new sha follows)
 C_WEATHER_1 485d6ac7e32595bd387a578def8bcc8f5071fda8 accepted (GATE STOPPED step 4 08:29: Retail-asm lines; new sha follows, comments only)
 C_CARDPOS_1 0b2f23d76faed1cd6f887e75bdb464c38237a24d accepted
+C_NETSERVER_1 1cf7ed2905d20b4e35855f5576222c4d820f2503 accepted
+C_FILLINSERT_1 778238131a35d7dcf219010fe3ca6abeb565a8cf accepted (gate after the table kits)
+C_MOVIE_3 3a82b3c2161225a551fce4b45b0a0b6c27134a0f accepted
+C_MOVIE_1 7b4e1662726e28275554e5695381daeccb5f5500 accepted
+C_MOVIE_2 6f0a2c31661e8c0bec7caa79201a7f4e9380f738 accepted
