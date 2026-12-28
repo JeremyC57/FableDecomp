@@ -1,0 +1,31 @@
+action	symbol	target	witness	note
+delete	??$_Construct@VCCardDef@@@std@@YIXPAVCCardDef@@ABV1@@Z	004ec08a	004ebf32	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebf32,004ec10f,004fa516)
+delete	??$_Construct@VCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z	004ebdf1	004ebca9	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebca9,004ebedb,004fa087)
+delete	??$__copy_ptrs@VCCardDef@@@std@@YIPAVCCardDef@@PBV1@0PAV1@ABU__false_type@0@@Z	004ec03f	004ebf32	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebf32,004ec03f)
+delete	??$__copy_ptrs@VCCardPositionsDef@@@std@@YIPAVCCardPositionsDef@@PBV1@0PAV1@ABU__false_type@0@@Z	004ebdb0	004ebca9	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebca9,004ebdb0)
+delete	??$__destroy_aux@VCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z	004da636	004ebf32	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebf32,004fa1f0)
+delete	??$__destroy_aux@VCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@0ABU__false_type@0@@Z	004da61a	004ebca9	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebca9)
+delete	??0CBlurredAttitudesDef@@QAE@ABU0@@Z	0067c6d0	0067cc50	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (0067cc50)
+delete	??4C2DVectorVector@@QAEAAU0@ABU0@@Z	0046eabd	004ebdb0	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebdb0)
+delete	??4CCardDefVector@@QAEAAU0@ABU0@@Z	004ebf32	004ebc16	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebc16)
+delete	??4CCardPositionsVector@@QAEAAU0@ABU0@@Z	004ebca9	004ebc16	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebc16)
+delete	?_M_allocate_and_copy@?$vector@VCCardDef@@@std@@QAEPAVCCardDef@@IPBV3@0@Z	004ec10f	004ebf32	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebf32,004ec10f)
+delete	?_M_allocate_and_copy@?$vector@VCCardPositionsDef@@@std@@QAEPAVCCardPositionsDef@@IPBV3@0@Z	004ebedb	004ebca9	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebca9,004ebedb)
+delete	?_M_clear@?$vector@VCCardDef@@@std@@QAEXXZ	004ec01c	004fa434	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebf32,004fa434)
+delete	?_M_clear@?$vector@VCCardPositionsDef@@@std@@QAEXXZ	004ebd8d	004f9fa3	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (004ebca9,004f9fa3)
+delete	?_M_insert_overflow@CBlurredAttitudesDefVector@@QAEXPAUCBlurredAttitudesDef@@ABU2@ABU__false_type@@K_N@Z	0067cb20	0067cc50	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (0067cc50)
+delete	?__copy_backward@@YIPAUCBlurredAttitudesDef@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	0067c8b0	0067cc50	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (0067cc50)
+delete	?__uninitialized_copy@@YIPAUCBlurredAttitudesDef@@PAU1@00ABU__false_type@@@Z	0067c9f0	0067cc50	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (0067cc50)
+delete	?__uninitialized_fill_n@@YIPAUCBlurredAttitudesDef@@PAU1@KABU1@ABU__false_type@@@Z	0067ca70	0067cc50	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (0067cc50)
+delete	?fill@@YIXPAUCBlurredAttitudesDef@@0ABU1@@Z	0067c720	0067cc50	respell_batch C_CARDVEC_1: every binder of this spelling is respelt (0067cc50)
+add	??4?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004ebca9	004ebc16	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebc16
+add	??4?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004ebf32	004ebc16	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebc16
+add	?_M_clear@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEXXZ	004ebd8d	004ebca9	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebca9
+add	??$__copy_ptrs@PBVCCardPositionsDef@@PAV1@@std@@YIPAVCCardPositionsDef@@PBV1@0PAV1@ABU__false_type@0@@Z	004ebdb0	004ebca9	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebca9
+add	??$_M_allocate_and_copy@PBVCCardPositionsDef@@@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEPAVCCardPositionsDef@@IPBV2@0@Z	004ebedb	004ebca9	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebca9
+add	?_M_clear@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXXZ	004ec01c	004ebf32	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebf32
+add	??$__copy_ptrs@PBVCCardDef@@PAV1@@std@@YIPAVCCardDef@@PBV1@0PAV1@ABU__false_type@0@@Z	004ec03f	004ebf32	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebf32
+add	??$_M_allocate_and_copy@PBVCCardDef@@@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEPAVCCardDef@@IPBV2@0@Z	004ec10f	004ebf32	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ebf32
+add	?Transfer@CCardDef@@UAEXAAVCPersistContext@@@Z	004ec0b3	004ec0b3	respell_batch C_CARDVEC_1: the PDB spelling, bound by 004ec0b3
+add	??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z	0067c720	0067cc50	respell_batch C_CARDVEC_1: the PDB spelling, bound by 0067cc50
+add	??$__copy_backward@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0067c8b0	0067cc50	respell_batch C_CARDVEC_1: the PDB spelling, bound by 0067cc50
