@@ -13895,3 +13895,7 @@ C->A: C_TESTS_3, 26 rows, 26 test files, no source and no header, stage sha d58a
 ## 2026-12-28 A: C_NEWROWS_1 has landed (cb6a03c93c) (A->C)
 
 A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_TESTS_3 is queued (9abebb65ab) (A->C)
+
+A->C: C_TESTS_3 is reviewed and queued: tests only, all 26 changes read; the nine of ALTNAME_A.tsv are in it. The ten self lines and six binding lines have the names the rows have at HEAD.
