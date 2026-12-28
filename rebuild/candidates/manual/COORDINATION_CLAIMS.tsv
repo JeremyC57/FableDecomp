@@ -6369,3 +6369,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00d732f0,00e292c0,engine/CQS_MeetSisterScript.h	naming	done	C_MOVIE_4 landed 3b4cbf5071; checked after the landing: 14 used copies equal, 0 differ
 2026-12-28	C	00d29db0,00d2a180,00d823a0,00e2a900,00ee2db0	naming	done	C_MOVIE_2 and C_SCRIPTEDTHING_1 (362360f1ab) landed; checked after the landing: 20 used copies equal, 0 differ
 2026-12-28	C	00d22880,00e96660,00df80b0,engine/CQ_TraderConflictEvilScript.h	naming	done	C_MOVIE_6 (01d494980a) and C_SCRIPTEDTHING_2 (76b3545429) landed; checked after the landing
+2026-12-28	C	007fc730,007fc800,007fc6f0,007fc710,007fc7a0,007fc7d0,007fc820	naming	claimed	C_KRAKENBEAM_1: EndAttackBeam joins the file of SetMode
