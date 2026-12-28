@@ -13,9 +13,8 @@
 // NF65 (round 7): ported onto the shared headers, as the landed sibling FrameUpdate 0x008E0A10 (engine/NCreatureMode_CModeScorpionKingVulnerable.h,
 //   Recover private there; CThing / CThingCreatureBase / CCombatActionBase / CTCAnimationComplex / CAnimateThing / CTCCreatureModeManager /
 //   CTCHitLocations / CHitLocation / CIntelligentPointer / CCharString from their headers). The self symbol is now the private
-//   ?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ (was the local public QAEXXZ). CCreatureAction_ScorpionTailPlunge has no shared
-//   header: it stays a local class (no own members modelled beyond its 0xc tail) with the Ego_r.pdb / FableWin.pdb ctor spelling
-//   ??0CCreatureAction_ScorpionTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z.
+//   ?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ (was the local public QAEXXZ). CCreatureAction_ScorpionTailPlunge comes from its
+//   shared header too: sizeof 0x120, constructor ??0CCreatureAction_ScorpionTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS
@@ -41,18 +40,12 @@
 #include "engine/CThingCreatureBase.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_ScorpionTailPlunge.h"
 #include "engine/CTCAnimationComplex.h"
 #include "engine/CAnimateThing.h"
 #include "engine/CTCHitLocations.h"
 #include "engine/NHitLocations_CHitLocation.h"
 #include "engine/NCreatureMode_CModeScorpionKingVulnerable.h"
-
-class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase {   // retail sizeof 0x120 (no shared header)
-public:
-    CCreatureAction_ScorpionTailPlunge(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008E4640
-private:
-    unsigned char _own[0xc];
-};
 
 void NCreatureMode::CModeScorpionKingVulnerable::Recover()
 {

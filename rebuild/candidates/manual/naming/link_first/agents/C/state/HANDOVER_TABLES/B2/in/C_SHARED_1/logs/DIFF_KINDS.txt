@@ -1,14 +1,14 @@
-# C_SHARED_1: every changed line against 7018e0d698: 38 source files, 1782 lines. X is the class the row declares.
+# C_SHARED_1: every changed line against 7018e0d698: 38 source files, 1800 lines. X is the class the row declares.
 # lines	files	pattern
-60	33	- };
-59	20	- (empty line)
-47	24	- }
+61	34	- };
+60	21	- (empty line)
+48	25	- }
 31	25	- {
 19	13	+ (empty line)
 18	18	+ #include "stlport/fable_containers.h"
 17	17	+ #define FABLE_RETAIL_CCHARSTRING
 14	14	+ #include "fable_string.h"
-11	4	- public:
+12	5	- public:
 9	9	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
 9	9	+ #define FABLE_RETAIL_STLP_LIST
 8	8	+ #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -22,9 +22,9 @@
 5	5	+ #define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
 5	5	+ #include "engine/CThing.h"
 5	5	+ #include "stlport/fable_map.h"
+5	5	- namespace std {
 4	4	+ #define FABLE_RETAIL_CTHING
 4	4	+ {
-4	4	- namespace std {
 3	3	+ #define FABLE_RETAIL_CCLASS
 3	3	+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY // ...
 3	3	- }; // ...
@@ -90,6 +90,7 @@
 1	1	+ #define FABLE_RETAIL_SPEECH_SET_DTOR26
 1	1	+ #define FABLE_RETAIL_STLP_DESTROY_FASTCALL
 1	1	+ #define FABLE_RETAIL_STLP_DESTROY_FASTCALL // ...
+1	1	+ #define FABLE_RETAIL_STLP_FIND
 1	1	+ #define FABLE_RETAIL_STLP_LIST_REMOVE_DECL
 1	1	+ #define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
 1	1	+ #define FABLE_RETAIL_STLP_TREE_ERASE
@@ -101,6 +102,7 @@
 1	1	+ #include "engine/CArenaRoundDef.h"
 1	1	+ #include "engine/CArenaWaveDef.h"
 1	1	+ #include "engine/CBaseObject.h"
+1	1	+ #include "engine/CCreatureAction_ScorpionTailPlunge.h"
 1	1	+ #include "engine/CDefClassBase.h"
 1	1	+ #include "engine/CDefPointer.h"
 1	1	+ #include "engine/CDefString.h"
@@ -119,6 +121,7 @@
 1	1	+ #include "engine/NPlayerGui_CScreenMessage.h"
 1	1	+ #include "fable_compiler.h"
 1	1	+ #include "fable_retail_banks.h"
+1	1	+ #include "stlport/fable_algorithm.h"
 1	1	+ class C3DClothPrimitive;
 1	1	+ class CParticleSimulation;
 1	1	+ class CThing;
@@ -132,6 +135,7 @@
 1	1	- class CBaseObject;
 1	1	- class CBaseObjectPointer;
 1	1	- class CTCBase;
+1	1	- private:
 1	1	- virtual void Target();
 1	1	- virtual void slot0();
 1	1	- virtual void slot1();
@@ -148,7 +152,7 @@
 1	1	- virtual void v00();
 1	1	- virtual ~X();
 
-# lines that fit no pattern, in full: 1263
+# lines that fit no pattern, in full: 1272
 00403510	- // Leaf: ?Dest_val@@YIXPAUHost@@@Z
 00403510	- // std::_Dest_val<std::allocator<CEditLevelMerger::CConflict>, CEditLevelMerger::CConflict>(CConflict*) -- destroy one CConflict in place
 00403510	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00403510, 61 bytes. Callees: member destructor A 0x00598000 (x4), member destructor B 0x0059B5D0 (x2).
@@ -721,6 +725,7 @@
 0076cc00	+ //    SetHeroOpinionEnemy 0x006815D0, std::find over the list 0x0076D6F0, the constructor, SetPItem and destructor of CBaseIntelligentPointer 0x00A01B10
 0076cc00	+ //    0x00A01B90 0x00A01C10, list<CIntelligentPointer<const CThing> >::remove 0x0076D7B0.
 0076cc00	+ // Shape: the two presence tests are named locals of nested blocks; the pointer for the removal is a local of its own block, set after its construction.
+0076cc00	- template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& value);   // 0x0076D6F0
 0076cc00	- typedef std::_List_iterator<CIntelligentPointer<const CThing>, std::_Nonconst_traits<CIntelligentPointer<const CThing> > > CThingListIterator;
 0076cc00	- typedef std::_List_node<CIntelligentPointer<const CThing> > SThingListNode;
 0076cc00	- template<class T> struct CRetailList {              // STLport list: the sentinel node pointer
@@ -963,6 +968,14 @@
 008df3a0	+ // NCreatureMode::CModeScorpionKingVulnerable::Recover() -- the scorpion king tries a tail plunge at its target; on success the owner's combination animations are cleared and mode 0x37 dropped, otherwise the belly hit location is closed and the body one reopened
 008df3a0	- //   0x0070B460, CAnimateThing 0x0070D510 (clears the queues at +0x58/+0x64), CTCCreatureModeManager::RemoveMode 0x0073ABA0,
 008df3a0	+ //   0x0070B460, CAnimateThing::ClearCombinationAnims 0x0070D510, CTCCreatureModeManager::RemoveMode 0x0073ABA0,
+008df3a0	- //   ?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ (was the local public QAEXXZ). CCreatureAction_ScorpionTailPlunge has no shared
+008df3a0	- //   header: it stays a local class (no own members modelled beyond its 0xc tail) with the Ego_r.pdb / FableWin.pdb ctor spelling
+008df3a0	- //   ??0CCreatureAction_ScorpionTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z.
+008df3a0	+ //   ?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ (was the local public QAEXXZ). CCreatureAction_ScorpionTailPlunge comes from its
+008df3a0	+ //   shared header too: sizeof 0x120, constructor ??0CCreatureAction_ScorpionTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z.
+008df3a0	- class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase {   // retail sizeof 0x120 (no shared header)
+008df3a0	-     CCreatureAction_ScorpionTailPlunge(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008E4640
+008df3a0	-     unsigned char _own[0xc];
 008df3a0	-         animComplex->GetAnimation().ClearQueues();
 008df3a0	+         animComplex->GetAnimation().ClearCombinationAnims();
 008fcf30	- // Non-virtual member whose entire body calls one of its own virtuals; VC7.1

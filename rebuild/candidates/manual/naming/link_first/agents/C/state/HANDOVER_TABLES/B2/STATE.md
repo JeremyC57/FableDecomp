@@ -175,3 +175,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_HOMENAME_2 (D1, next): 19 rows, 13 header texts in drafts_wait/HOMENAME_2_HDR, asked C 28 Dec; 007fc6f0/007fc710 same bytes, order from the PDBs only. C_HOMENAME_1 waits for build.lock.
 - C_HOMENAME_2: C says yes to all 13 headers, rows claimed (28 Dec 00:36); conditions sent to D1 (kraken pair: second leg from FableWin; skipped offsets; friend marked as inference; SetPhase private).
 - NEW CHECK for every kit (C, 28 Dec): TO_B2/testinc.py TREE KITFOLDER before the sha; run the listed outside tests on the stage, output in logs/.
+- C_SHARED_1 stage 3bf90dfa81cc534daf9b27f162063c4c58297bd9: difference to 20330121f0 only 008df3a0, 0076cc00, README, FILES.tsv, DIFF_KINDS; testinc 0; gate started 28 Dec. C_SHARED_1B: wrong used copies 14 at HEAD, 0 in the kit (005b43a2 cured too).

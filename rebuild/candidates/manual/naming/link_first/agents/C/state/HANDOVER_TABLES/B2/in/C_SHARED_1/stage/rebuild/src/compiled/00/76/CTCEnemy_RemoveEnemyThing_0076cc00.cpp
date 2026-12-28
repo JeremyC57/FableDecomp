@@ -19,15 +19,14 @@
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SETHEROOPINIONENEMY
 #define FABLE_RETAIL_CTCENEMY_ISENEMYOF_PASS30
+#define FABLE_RETAIL_STLP_FIND
 #include "fable_string.h"
+#include "stlport/fable_algorithm.h"
 #include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CVectorMap.h"
 #include "engine/CTCEnemy.h"
 #include "engine/CTCCreatureOpinionOfHero.h"
-namespace std {
-template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& value);   // 0x0076D6F0
-}
 
 void CTCEnemy::RemoveEnemyThing(const CThing* enemy)
 {
