@@ -6257,3 +6257,5 @@ date	account	item	kind	status	note
 2026-12-28	C	005faba0,005fbaa0	naming	claimed	C_MAPPOS_1, with 005fe840 and 00603000: IsThingAsPosBeingDrawn and GetRelativePosOnMiniMap defined a second time in both callers
 2026-12-28	C	engine/CFileFormatBrush.h,engine/CAEnvironmentInteraction.h,engine/CDisplayManager.h,engine/CRenderManager.h	naming	claimed	C_HOMENAME_3: switches that are off by default
 2026-12-28	C	009be980,009bf160,009bf220	naming	claimed	C_DISPLAYPRIV_1, with 009c0e50 (after C_HOMENAME_3): InitVirtualPixels is private in the three PDBs
+2026-12-28	C	00b51f60,00b52090,00b52160	naming	claimed	C_ONEFILE_1 or a kit of its own: the other rows of the weather file (home PeekLandscapeHeight 00b439c0)
+2026-12-28	C	00820ab0,0082e250	naming	claimed	C_MAPBRUSH_1, with 00820b80 008203a0 0081e960: CMap::ApplyScriptedMapBrushUpdate, GetScriptedMapBrush, CScriptedMapBrush::GetName, names of the three PDBs
