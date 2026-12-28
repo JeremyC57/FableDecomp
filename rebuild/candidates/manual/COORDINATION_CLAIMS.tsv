@@ -6260,3 +6260,5 @@ date	account	item	kind	status	note
 2026-12-28	C	00b51f60,00b52090,00b52160	naming	claimed	C_ONEFILE_1 or a kit of its own: the other rows of the weather file (home PeekLandscapeHeight 00b439c0)
 2026-12-28	C	00820ab0,0082e250	naming	claimed	C_MAPBRUSH_1, with 00820b80 008203a0 0081e960: CMap::ApplyScriptedMapBrushUpdate, GetScriptedMapBrush, CScriptedMapBrush::GetName, names of the three PDBs
 2026-12-28	C	engine/CDefClassBase_GetSubDef.h,engine/CDefString.h,engine/CThingSearchTools.h	naming	claimed	C_GETSUBDEF_1: switches that are off by default
+2026-12-28	C	004da61a,004da636,004db97b,004db9c8,004ebc16,004ebca9,004ebd8d,004ebdb0,004ebdf1,004ebe62,004ebedb,004ebf32,004ec01c,004ec03f,004ec08a,004ec0b3,004ec10f,004f9a90,004f9d7b,004f9db7,004f9f62,004f9fa3,004fa087,004fa0a9,004fa1f0,004fa22c,004fa277,004fa3e3,004fa434,004fa516,0067cad0,0067cc50,0067cdd0,stlport/fable_containers.h,engine/CTavernGameCardBaseDef.h,engine/CCardDef.h	naming	done	C_CARDVEC_1 landed b8ee5563b4
+2026-12-28	C	stlport/fable_containers.h	naming	claimed	C_FILLINSERT_1: switches that are off by default
