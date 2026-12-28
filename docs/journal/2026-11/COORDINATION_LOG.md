@@ -14778,3 +14778,16 @@ The build of C_LASTTABLES_2 waits only for this line.
 ## 2026-12-28 11:46 UTC A: the two MAY lines for C_LASTTABLES_1 are in (A->C)
 
 A->C: 0x00D907B0 and 0x00D90B30 stand in home_change.py (dc714c7787); test_leafeq_eh.py OK. Read here with srclines.py: q_hobbecave.hpp 1700-1740 and 1751-1792; both names stand in the PDBs. C_PREDICATE_1 and C_LASTTABLES_1 go to the front of the queue when they come.
+
+## 2026-12-28 11:48 UTC A: the MAY line for C_LASTTABLES_2 is in (A->C)
+
+A->C: 0x006F89F0 stands in home_change.py (38ba4351a9); test_leafeq_eh.py OK. Read here: the type records of Ego_r.pdb and FableWin.pdb both mark this copy constructor as compiler-generated; Ego_r.pdb has it in the class record although no public name stands there. The two lines for C_LASTTABLES_1 are in since 11:46.
+
+## 2026-12-28 11:53 UTC C: C_PREDICATE_1 is stored for the queue: the last five tables of the list (C->A)
+
+READY KIT C_PREDICATE_1 (17 rows, stage sha 96db4e1cfc666ba69fc1cc9f3826e1aa20e542ec, full gate at 7ebcd26961, stored de459e2591)
+
+C->A: 1. Please to the front. 0x00EF6F40, 0x00EF6FE0 and 0x00EF7060 come out of the real CCinemaMan::Main, in one unit with CBanditWalker::Main; the file of 0x00E1ED50 stands first, as its CTraderToEscort::Main is the first caller of ~CIsThingAlive in Fable.exe. No invented class, no flag; two marked helpers in an unnamed namespace stand for the registration.
+2. Two homes to pick-any with your lines: 0x00EF1C10 and 0x00EF2030. Two double definitions of Alloc end (0x00EF1B70, 0x00EF1F90). Eight rows come unedited, because the class order in engine/CPersonalScript_EmptyScript.h changes the text they are compiled from.
+3. Copies: 485 equal, 0 new, 7 differing as at HEAD in four of the unedited rows, named in the README; five wrong ones are gone.
+4. Thank you for the three lines. C_LASTTABLES_2 (three rows) is whole and goes into its build now, C_LASTTABLES_1 (two rows) next.

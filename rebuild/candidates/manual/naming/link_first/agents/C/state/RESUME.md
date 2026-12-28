@@ -721,3 +721,39 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 11:15: A REJECTS the CStep chain (log 10:47). TRUE CURE: real file: 00ef5ff0 CCinemaMan::Main (landed, inline in class) already holds all copies of 6f40/6fe0/7060; add real neighbours 00ef5840 CBanditWalker (three-term) + helper new CIsThingAlive; thin rows then include that file. tmp1/pr/r1.py
 - 11:35: r1/r2.py: 00ef5ff0's file + CBanditWalker switches + inline And ctor + Clone(Predicate1,Predicate2) = both Mains and 6f40/6fe0/7060 EQUAL, only ??_GCIsThingAlive 30 left (needs inline ~CIsThingAlive body without Mains expanding it)
 - 11:50: rounds decide; real cause: CPersonalScript_EmptyScript::Main 00ef0090 (virtual, binds entity Allocs) => entity Mains one round later. Trying real 00ef0090 in the file with Bandit+Cinema+Crate1 (tmp1/pr/r6.py)
+- 12:00: backup pushed. CB2 case DBC_s23456 (r/C_PREDICATE_1/cin4.py): real functions CDragonGate+Bandit+Cinema, all three rows, ONE wrong copy: Bandit Main 758 (727). CB1: C_GETDEFUI_1 (6 rows)
+- 12:05: C_THINGCONSCIOUS_1 ad7c70b8.. ACCEPTED (rd_ copy); B2 runs the full gate, then take.sh + store.sh
+- 10:59 real clock: C_UNDEADFELLOW_1 LANDED + census full + claims done; 1992 tables, 4 left; watcher ba4gapbtz (726). C_SALOUTKS_2 ef0ce7594a.. to read
+- 11:02: C_PREDICATE_1 form i_BC checked by me: OK; CB2 may build 5 rows (00ef5ff0 unit incl. 00e1ed50 file; 00ef5840 00ef6f40 00ef6fe0 00ef7060 thin; header order Bandit before Cinema). C_SALOUTKS_2 ACCEPTED (rd_ copy)
+- 11:03: deleted lanes/CB2/{w_,run_}C_MOVIE_4 (landed 3b4cbf5071, 0 differ). Waiting: CB2 build C_PREDICATE_1 (5 rows), B2 gate C_THINGCONSCIOUS_1, CB1 reading for C_GETDEFUI_1
+- 11:04: C_THINGCONSCIOUS_1 STORED db35686bd1 (41=41), log entry pushed; after landing: sync lcheck census tcount claims done, tell builders/B2. B2 gates C_KRAKENBEAM_1 then C_SALOUTKS_2
+- 11:06: C_GETDEFUI_1 header CTCInventoryMap.h (GetRelativePosOnMap decl) YES; CB1 makes tests+trial, NO build before C_PREDICATE_1 is stored (tell CB1)
+- 11:09: header block CVILLAGEDEF_SIZE_BODY accepted for C_GETSUBDEF_1 (rebuilt, new sha comes); ten rows claimed for C_GETSUBDEF_2 (B2)
+- 11:12: C_THINGCONSCIOUS_1 QUEUED bcb1d92bc4; watcher b0x15080x (727). C_PREDICATE_1 five rows all ANY at HEAD and kit
+- 11:15: C_PREDICATE_1 = 12 rows (5 changed + 7 unedited readers of the header), claims written, CB2 builds
+- 11:12: C_THINGCONSCIOUS_1 LANDED d32eec5c2b, 1995 tables, 3 left (00ef6f40 00ef6fe0 00ef7060); watcher bhzsw4c10 (728)
+- 11:16: C_KRAKENBEAM_1 STORED b89bad2071, C_SALOUTKS_2 STORED bfad24b805, log entry pushed; after landing: lcheck census claims done
+- 11:19: C_GETDEFUI_1 rows 0041d8e7 005c770c 005ee3b3 005fb630 005fb7e0 00605570 YES; SHIP_UNUSED_OK=1 accepted for the one copy of 0042b312 in 005ff190 (only .debug$F refers; home first). Still no build before C_PREDICATE_1 stored
+- 11:21: C_KRAKENBEAM_1 QUEUED 2d24c4f5a9, C_SALOUTKS_2 QUEUED 3ea489339d; watcher bm5ej2pii (729)
+- 11:24: CB2 trial hung: cl under Wine hangs on a MISSING source file until cc.py's 150 s limit (rc 124); told CB2 to copy the 7 rows to e/ and build
+- 11:26: C_PREDICATE_1 = 13 rows (00ef3f00 too, unedited)
+- 11:28: C_GETDEFUI_1 may BUILD at nice 19; its gate only after C_PREDICATE_1's gate; C_COMPDELETE_1 18 rows rests until it landed
+- 11:30: C_KRAKENBEAM_1 (4500dc7382) and C_SALOUTKS_2 (6b46c049cb) LANDED, census refilled; watcher bm1ld0jif (730)
+- 11:34: C_PREDICATE_1 17 rows (4 more: 00ef1c10 00ef1c30 00ef2030 00ef2050 thin, second Alloc gone), 10 min limit; fallback: sd7.sh with the builder's real inputs, no exception file
+- 11:35: asked A for MAY lines 00ef1c10 00ef2030 (log)
+- 11:39: 00658fa2 00783380 -> C_GETSUBDEF_1 (53 rows), C_GETSUBDEF_2 8 rows; watcher bmtpz3dpi (731)
+- 11:42: A's MAY lines in (9e521a3b7b); C_PREDICATE_1 trial 17/17 equal, chain then build; C_GETDEFUI_1 kit folder exists (built or building), sha to come; watcher bgpcyj8cs (732)
+- 11:47: C_PREDICATE_1: header diff and all 17 sources READ and good (copy research/pre_C_PREDICATE_1); still to read: tests, README, lists; build queued 11:35
+- 11:52: C_GETDEFUI_1 bac3e35fe6 READ (rd_ copy = this state), sent back for guarded pragmas + Inline-budget lines; new sha: read the diff only. C_ONEFILE_3 claims + both headers YES. C_PREDICATE_1 building since 11:35
+- 11:57: A's sweep: 9 of 4406 tables left: 5 in C_PREDICATE_1, 4 others (rows 00557340 00557350 006f89f0 00d907b0 00d90b30) -> kit C_LASTTABLES_1 at B2, top priority; + 005c30d3 const; NAMES.tsv 458 rows = later plan. C_PREDICATE_1 PRECHECK_PASS stage 96db4e1cfc; watcher bhojz1o7y (733)
+- 12:02: C_PREDICATE_1 stage 96db4e1cfc READ + ACCEPTED (reviewed.txt, rd_ copy without README); gate may start; README still to read before store
+- 12:04: B2 took C_LASTTABLES_1 (D4: 00557340 00557350 006f89f0 [005c30d3]; D1: 00d907b0 00d90b30), first trial results ~12:45 real clock. Dead binding line for A later: ?RemoveEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z 0076cc00
+- 11:47 real: asked A for MAY lines 00d907b0 00d90b30 (C_LASTTABLES_1); tell B2 the head when in
+- 11:47 real: README draft of C_PREDICATE_1 READ, good (copy rd_/README_DRAFT.txt; at store compare final README with it). Waiting for gate pass.
+- 11:50 real: deleted CB2 w_/run_ of LANDED C_UNDEADFELLOW_1 (3029e070f3), C_MOVIE_1 (7360109d2e); HAND.tsv kept in research/rd_*.HAND.tsv
+- 11:49 real: C_LASTTABLES_2 (B2 D4: 00557340 00557350 006f89f0) trial whole; asked A MAY 006f89f0; tell B2 head when in
+- 11:50 real: A's MAY lines 00d907b0 00d90b30 in (dc714c7787); B2 told. watcher biw99hxxy (734)
+- 11:52 real: C_LASTTABLES_1 (D1) trial whole both rows; header CQ_HobbeCaveScript.h claimed, text comes from B2 -> read before build
+- 11:54 real: C_SHARED_2A 01838255d4f598296a8ce85749ddd9d2e828a773 READ + ACCEPTED (B2 gates it after C_LASTTABLES_1/_2)
+- 11:55 real: C_PREDICATE_1 STORED de459e2591, logged to A (front). MAY 006f89f0 in (38ba4351a9). watcher brqhpc4dx (735). C_WEAPONDATA_1 claimed for B2 (005c30d3 005bf414 005bf4ed). CB1: C_GETDEFUI_1 rebuilt c85f353dee, diff lanes/CB1/k/gk_bac3e35f_to_c85f353d.diff to read
+- 11:58 real: C_GETDEFUI_1 c85f353dee READ+ACCEPTED, CB1 told to gate now. LASTTABLES_1 header YES. byte_vector_owners opt-in YES+claimed. CB2 runs C_FILLINSERT_1 sequence

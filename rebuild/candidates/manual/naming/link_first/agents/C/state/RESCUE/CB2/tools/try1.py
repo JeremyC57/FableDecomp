@@ -11,6 +11,7 @@ flags=lambda a: FE[a] if a in FE else C.fl(a)
 for a in rows:
     src='rebuild/src/compiled/'+C.ent[a]['Source']; e=f'{R}/e/{a}.cpp'; ob=f'{R}/e/{a}.obj'; h=C.cc(a,'head')
     if os.path.exists(ob): os.remove(ob)
+    if not os.path.exists(e): print(a,'COMPILE error: no source',e); continue   # cl under Wine waits for the time limit on a missing file (main, 2026-12-28)
     r=subprocess.run(['python3','-I',C.CC,e,ob]+flags(a)+os.environ.get('XF','').split(),capture_output=True,text=True,cwd=G,env=env,timeout=200)
     if not os.path.exists(ob): print(a,'COMPILE',(' | '.join(x[-190:] for x in (r.stdout+r.stderr).split('\n') if 'error' in x)[:900]) or (r.stdout+r.stderr)[-900:]); continue
     X,Q=C.sect(h),C.sect(ob); old=P_.get(a+'#self'); o=[v for k,v in X.items() if k[1].startswith('.text') and lead(k)==C.N(old)][0]

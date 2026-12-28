@@ -129,3 +129,6 @@ Count now: **tables 2000, done 1591, part 22, rows 2130 of 2661** (531 rows left
 - A destructor nobody has called up to and including the round of its ??_G is expanded raw into it (??_GCIsThingAlive 45, ??_GAnd3 53); one compiled before is taken whole (30, 75, 90). So: strong Main = one round = wrong copies; Main inline in the class + factory reference = right ones.
 - One earlier function with a local object makes that object's destructor "whole" (0x00EF3F00).
 - Chain of virtual scaffold steps sets rounds exactly: agents/C/state/PREDICATE_FORM/p14.py, p15.py; CONSCIOUS_FORM/i5.py; order of an object: tmp1/pr/order.py OBJ.
+
+## Trap: cl under Wine and a missing source
+cl.exe does not end with an error when the source file does not exist: it runs until cc.py's limit (150 s, rc=124, "TIMEOUT"). A row that always takes exactly 150 s has no source file. Check that the file is there before the compile.
