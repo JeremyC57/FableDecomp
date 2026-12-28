@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp: new local class Alive (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp: new local class Block (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp: new local class Handle (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp: new local class Spawned (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp: new local class Three (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp: new local class Two (no shared header)

@@ -36070,3 +36070,4 @@ address	symbol	status	leaf_given
 00d29db0	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMK_GHC_HERO3@CQ_EndGameScript@NScript@@EAEXXZ
 00d2a180	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ
 00d22880	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ
+00ef87d0	?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ
