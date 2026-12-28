@@ -1,9 +1,8 @@
 // CEngineResourceManager::SetupAlphaStippleTexture(bool rebuild) -- create the 32x32 alpha stipple texture and the four 2x2 dither textures; load the stipple threshold texture and the hardware stipple masks from the engine cache (StippleAlphaTexture.dat, version 8) or, when allowed, rebuild them and write the cache file
 // Leaf: ?SetupAlphaStippleTexture@CEngineResourceManager@@AAEX_N@Z
-// Inline-budget: FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE + FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE (STLport resize bodies visible,
-//   kept out of line) -- retail calls vector<CTexture>::resize(4) 0x0049B7F0 (0x00B3C665) and vector<unsigned long>::resize(0x2000, 0)
-//   0x00464931 (0x00B3C8CA); with the plain inline bodies VC7.1 expands the second (1425v1363), with only resize(n, x) out of line it
-//   expands the first (1387v1363).
+// Flags: /Gr
+// Calls out of line: vector<CTexture>::resize(4) 0x0049B7F0 (0x00B3C665) and vector<unsigned long>::resize(0x2000, 0) 0x00464931 (0x00B3C8CA); the unit
+//   declares both specialisations and does not define them.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3C5D0, 1363 bytes, thiscall, `ret 4`.
 // Identity: Ego_r.pdb / FableWin.pdb ?SetupAlphaStippleTexture@CEngineResourceManager@@AAEX_N@Z (private, bool); retail follows the
 //   PDB order BuildAlphaStippleTexture 0x00B3BE10 / BuildHWStipplePatterns 0x00B3C4B0 / SetupAlphaStippleTexture; one caller

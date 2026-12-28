@@ -5,9 +5,8 @@
 // Identity: Ego_r.pdb ?BuildSharedIndexBuffers@CEngineLandscapeMeshBuilder@@AAEXXZ (private); its one callee is BuildSharedIndexBufferGenerationTables 0x00BE2CD0
 //   (Ego_r ?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG1JJAAJ@Z).
 // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (STLport vector storage), BuildSharedIndexBufferGenerationTables 0x00BE2CD0
-//   (same-TU stand-in body below), operator new 0x00BFEA1A, CEngineResourceManager::GetIndexBufferUsage 0x00B3B060 /
+//   (defined before it in the same unit), operator new 0x00BFEA1A, CEngineResourceManager::GetIndexBufferUsage 0x00B3B060 /
 //   GetIndexBufferMemPool 0x00B3B0A0, CIndexBuffer::CIndexBuffer 0x00AC2010 / Lock 0x00AC1FB0 / Unlock 0x00AC1F00; memcpy
 //   intrinsic; NEngineInternal::GPResourceManager 0x01436E98.
-// Stand-in: BuildSharedIndexBufferGenerationTables is a same-TU noinline stand-in for the real retail callee (its writes through
-//   the index pointer keep VC7.1 from dropping the vector's zero-fill stores); it is not part of this row.
+// Flags: /GS
 #include "../src/compiled/00/be/CEngineLandscapeMeshBuilder_BuildSharedIndexBufferGenerationTables_00be2cd0.cpp"

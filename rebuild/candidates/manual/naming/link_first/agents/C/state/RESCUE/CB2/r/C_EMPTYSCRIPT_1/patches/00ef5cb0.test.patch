@@ -1,0 +1,195 @@
+diff --git a/rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCLookAtMe1_Main_00ef5cb0_test.cpp b/rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCLookAtMe1_Main_00ef5cb0_test.cpp
+index 8b6a405..21b5078 100644
+--- a/rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCLookAtMe1_Main_00ef5cb0_test.cpp
++++ b/rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCLookAtMe1_Main_00ef5cb0_test.cpp
+@@ -22,6 +22,97 @@
+ #include "engine/CIsThingAlive.h"
+ #define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
+ #include "engine/CPredicate_And.h"
++// The other scripts of the row's file (escort trader, bandit walker, cinema man, undead fellow) are in its object too; nothing of them may run.
++extern "C" void Elsewhere() { std::printf("unexpected call into another script\n"); std::exit(1); }
++#pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:??0CScriptBase@@QAE@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:??1CEntityScriptBase@@UAE@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:??1CScriptBase@@UAE@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:??1CSuspendableProcessMicrothread@@MAE@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:??4CScriptThing@@QAEAAV0@ABV0@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:??YCCharString@@QAEABV0@ABV0@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ChangeAlpha@CPersonalScript_EmptyScript@NScript@@QAEXVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ExpressionEnableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ExpressionEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?FadeOutAndKillEntity@@YIXABVCScriptThing@@M_N1@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ForceDisableFollow@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ForceEnableWait@CQR_EscortTraderScript@NScript@@QAEXABVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GFIntToCharString@@YI?AVCCharString@@J@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetDistanceBetweenThings@@YIMABVCScriptThing@@0@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetParentScript@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetParentScript@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetRandomSpeech@CTraderToEscort@CQR_EscortTraderScript@NScript@@AAE?AVCCharString@@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetString@CDefString@@QBE?AVCCharString@@XZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetSuccessType@CQR_EscortTraderScript@NScript@@QAE?AW4EscortTraderSuccessType@12@ABVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?GetTraderRandomSpeechEnabled@CQR_EscortTraderScript@NScript@@QAE_NXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?InFinalRegion@CQR_EscortTraderScript@NScript@@QAE_NXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CEntityScriptBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CQR_EscortTraderScript@NScript@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CScriptBase@@MAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Init@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Main@CQR_EscortTraderScript@NScript@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Main@CScriptBase@@MAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?NullCoord@CScriptThing@@1VC3DVector@@A=_Elsewhere")
++#pragma comment(linker, "/alternatename:?OnInterrupted@CEntityScriptBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?OnInterrupted@CSpawnedFuncBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?OnPersist@CQR_EscortTraderScript@NScript@@UAEXAAVCPersistContext@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?OnPredicateFail@CEntityScriptBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?RegisterMain@CQR_EscortTraderScript@NScript@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?RegisterMain@CScriptBase@@MAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?ResetTraderRandomSpeechTime@CQR_EscortTraderScript@NScript@@QAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Restart@CSuspendableProcessMicrothread@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?RunSuspendableProcess@CSuspendableProcessMicrothread@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?TravellingWrongPath@CQR_EscortTraderScript@NScript@@QAE_NXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z=_Elsewhere")
++#pragma comment(linker, "/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Elsewhere")
++#pragma comment(linker, "/alternatename:?pDSTGame@@3PAVCGameScriptInterfaceBase@@A=_Elsewhere")
++#pragma comment(linker, "/alternatename:?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A=_Elsewhere")
+ // The script and the entity as far as their names go; the row's object has the function
+ namespace NScript {
+ struct Access;
+@@ -49,7 +140,6 @@ CCharString CScriptThing::GetDefName() const { Unexpected(__LINE__); return GetD
+ CCharString CScriptThing::GetDataString() const { Unexpected(__LINE__); return GetDataString(); }
+ void CScriptThing::SetDataString(const CCharString& a0) STUB
+ C3DVector CScriptThing::GetFocalPos() const { Unexpected(__LINE__); return GetFocalPos(); }
+-const C3DVector& CScriptThing::GetPos() const { Unexpected(__LINE__); return *(const C3DVector*)0; }
+ C3DVector CScriptThing::GetHomePos() const { Unexpected(__LINE__); return GetHomePos(); }
+ CCharString CScriptThing::GetCurrentMapName() const { Unexpected(__LINE__); return GetCurrentMapName(); }
+ CCharString CScriptThing::GetHomeMapName() const { Unexpected(__LINE__); return GetHomeMapName(); }
+@@ -107,7 +197,6 @@ bool CScriptThing::MsgIsKicked() const STUBR(0)
+ bool CScriptThing::IsUnconscious() const STUBR(0)
+ bool CScriptThing::IsUsable() const STUBR(0)
+ bool CScriptThing::IsBeingCarriedBy(const CCharString& a0) const STUBR(0)
+-bool CScriptThing::IsOpenDoor() const STUBR(0)
+ bool CScriptThing::IsSummonedCreature() const STUBR(0)
+ void CScriptThing::SetAsUsable(bool a0) STUB
+ void CScriptThing::SetFriendsWithEverythingFlag(bool a0) STUB
+@@ -118,7 +207,6 @@ void CScriptThing::UpdateThingAttachment() STUB
+ void CScriptThing::IncrementScriptCounter() STUB
+ void CScriptThing::DecrementScriptCounter() STUB
+ long CScriptThing::GetScriptCounter() STUBR(0)
+-bool CScriptThing::IsAlive() const STUBR(0)
+ bool CScriptThing::IsDead() const STUBR(0)
+ bool CScriptThing::IsNull() const STUBR(0)
+ bool CScriptThing::IsEqualTo(const CScriptThing& a0) const STUBR(0)
+@@ -131,7 +219,6 @@ static void* Make(void** thing, const char* name) { thing[0] = g_thingSlots; thi
+ static const char* Name(const CScriptThing& thing) { const SImpl* i = ((const SImpl* const*)&thing)[1]; return i ? i->Name : "nobody"; }
+ static const char* At(const C3DVector& at) { return ((const SImpl*)&at)->Name; }                                      // GetPos gives the object itself
+ static const char* Who(void* self) { return ((SImpl*)self)->Name; }
+-CScriptThing::CScriptThing(const CScriptThing& other) : PImp(other.PImp) { *(const void**)this = *(const void* const*)&other; }
+ // Questions: what is in the list is answered yes
+ static const char* g_fact[8]; static int g_facts; static void Fact(const char* text) { g_fact[g_facts++] = text; }
+ static bool Is(const char* what, const char* who, const char* by) { char s[100]; std::strcpy(s, what); if (*who) { std::strcat(s, " "); std::strcat(s, who); } if (by) { std::strcat(s, " "); std::strcat(s, by); } bool r = false; for (int i = 0; i < g_facts; ++i) if (!std::strcmp(s, g_fact[i])) r = true; Log("%s = %d", s, r); return r; }
+@@ -154,15 +241,8 @@ static bool Ends(void* self) { CHECK(self == g_entity); Look(); ++g_asked; retur
+ bool CEntityScriptBase::IsActiveThreadTerminating() const { return Ends((void*)this); }
+ // The predicate: asked, copied and destroyed through its class table
+ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+-NScript::CIsThingAlive::~CIsThingAlive() { }
+ bool NScript::CIsThingAlive::operator()() const { return Is("Alive", Name(Thing), 0); }
+ NScript::CPredicateBase* NScript::CIsThingAlive::Clone() const { return new CIsThingAlive(Thing); }
+-namespace NScript {
+-template <class P1, class P2> CPredicate_And<P1, P2>::CPredicate_And(const P1& p1, const P2& p2) : Predicate1(p1), Predicate2(p2) { }
+-template <class P1, class P2> bool CPredicate_And<P1, P2>::operator()() const { bool a = Predicate1(), b = Predicate2(); return a && b; }
+-template <class P1, class P2> CPredicateBase* CPredicate_And<P1, P2>::Clone() const { return new CPredicate_And(*this); }
+-template class CPredicate_And<CIsThingAlive, CIsThingAlive>;
+-}
+ void CEntityScriptBase::SetPredicate(const NScript::CPredicateBase& predicate)
+ {
+     CHECK((void*)this == g_entity); long owners = g_owners[0]; Look(); Log("predicate"); predicate();
+@@ -186,7 +266,7 @@ static void EachFrame()
+ static const char* const g_expected0[] = {   // the hero uses him twice
+     "GetThingWithScriptName 'WalkToHere'",
+     "predicate",
+-    "Alive me = 0",
++    "Alive me = 1",
+     "Alive WalkToHere = 0",
+     "frame 1",
+     "GetThingWithScriptName 'TriggerCrate'",
+@@ -216,20 +296,22 @@ static void Reset(int scene)
+     std::memset(g_entity, 0, sizeof(g_entity)); std::memset(g_parent, 0, sizeof(g_parent)); g_lines = g_strings = g_threads = g_asked = g_stopAt = g_stopFrame = g_frame = g_startAt = g_numbers = g_facts = 0; g_owners[0] = 5; g_handle[0] = 5; g_exitName = "exit"; g_scene = scene;
+     g_entity[1] = (unsigned long)g_game; Make((void**)(g_entity + 2), "me"); g_entity[5] = (unsigned long)g_parent;
+     switch (scene) {
+-    case 0: g_stopFrame = 10; break;
++    case 0: g_stopFrame = 10; Fact("Alive me"); break;
+     }
+     std::memcpy(g_parentWas, g_parent, sizeof(g_parent)); std::memcpy(g_entityWas, g_entity, sizeof(g_entity));
+ }
+ static void Gone() { CHECK(g_strings == 2 * g_threads && g_owners[0] == 5 + g_threads && g_handle[0] == 5 && g_objects == 0); }      // what is left belongs to the threads
+-static void Run(int scene, const char* const* expected)
++// how many lines stand in the log at each question: after a frame, at the head of the loop, after the wait
++static const int g_questions0[] = { 5, 6, 8, 10, 11, 13, 14, 16, 18, 19, 21, 22, 23, 25, 0 };
++static void Run(int scene, const char* const* expected, const int* linesAt)
+ {
+     static char all[200][160]; int lines = 0; while (expected[lines]) ++lines;
+-    Reset(scene); NScript::Access::Run(g_entity); Look(); Gone(); int questions = g_asked;
++    Reset(scene); NScript::Access::Run(g_entity); Look(); Gone(); int questions = g_asked, known = 0; while (linesAt[known]) ++known; CHECK(questions == known);
+     CHECK(g_lines == lines); bool same = g_lines == lines; for (int n = 0; n < g_lines && n < lines; ++n) if (std::strcmp(g_log[n], expected[n])) { ++g_failed; same = false; }
+     if (!same) { for (int m = 0; m < g_lines; ++m) std::printf("LOG x|%s\n", g_log[m]); std::printf("LOG x|=\n"); }
+     int whole = g_lines; std::memcpy(all, g_log, sizeof(all));
+     for (int k = 1; k <= questions; ++k) {                                                                      // every way out
+-        Reset(scene); g_stopAt = k; NScript::Access::Run(g_entity); Look(); CHECK(g_asked == k && g_lines <= whole); Gone();
++        Reset(scene); g_stopAt = k; NScript::Access::Run(g_entity); Look(); CHECK(g_asked == k && g_lines <= whole && k <= known && g_lines == linesAt[k - 1]); Gone();
+         for (int j = 0; j < g_lines; ++j) CHECK(!std::strcmp(all[j], g_log[j]));
+     }
+ }
+@@ -238,7 +320,7 @@ int main()
+     for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never; for (int j = 0; j < 90; ++j) g_thingSlots[j] = g_implSlots[j] = (void*)Never;
+     g_slots[72] = (void*)GetThingWithScriptName; g_slots[7] = (void*)NewScriptFrame; g_slots[190] = (void*)SetHeroAsWearing;
+     g_implSlots[20] = (void*)ThingMsgIsUsedBy; g_thingSlots[20] = (void*)OfMsgIsUsedBy;
+-    Run(0, g_expected0);
++    Run(0, g_expected0, g_questions0);
+     std::printf(g_failed ? "00ef5cb0_TEST FAIL\n" : "00ef5cb0_TEST PASS\n");
+     return g_failed != 0;
+ }

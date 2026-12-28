@@ -1,0 +1,1 @@
+GO C_EMPTYSCRIPT_1 /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ONEFILE_1

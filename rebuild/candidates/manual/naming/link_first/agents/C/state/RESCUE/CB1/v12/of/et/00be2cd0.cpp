@@ -27,6 +27,24 @@ extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <cstring>
+
+// The heap of this test: every block is filled with 0xCD, has eight guard bytes in front and behind, and is counted. A block may be given back once and unspoiled.
+struct Block { unsigned int Size; unsigned int Live; unsigned char Before[8]; };
+static int g_live, g_spoiled; static unsigned int g_asked;
+extern "C" void* __cdecl malloc(unsigned int size)
+{
+    static unsigned char store[0x400000]; static unsigned int used; unsigned int whole = (sizeof(Block) + size + 8 + 15) & ~15u; if (used + whole > sizeof store) used = 0;      // the blocks go round; far more room than ever lives
+    Block* b = reinterpret_cast<Block*>(store + used); used += whole; if (b->Live) g_spoiled = 1; b->Size = size; b->Live = 0x4C495645; std::memset(b + 1, 0xCD, size); for (int i = 0; i < 8; ++i) b->Before[i] = reinterpret_cast<unsigned char*>(b + 1)[size + i] = static_cast<unsigned char>(0xA0 + i);
+    ++g_live; g_asked += size; return b + 1;
+}
+extern "C" void __cdecl free(void* p)
+{
+    if (!p) return; if (reinterpret_cast<unsigned int>(p) < 0x10000) { g_spoiled = 1; return; }
+    Block* b = static_cast<Block*>(p) - 1; const unsigned char* after = static_cast<unsigned char*>(p) + b->Size; if (b->Live != 0x4C495645) { g_spoiled = 1; return; }
+    for (int i = 0; i < 8; ++i) if (b->Before[i] != 0xA0 + i || after[i] != 0xA0 + i) g_spoiled = 1;
+    b->Live = 0; --g_live;
+}
 
 // The row's file also holds BuildSharedIndexBuffers 0x00BE3110, which this test does not run: what only that one needs ends in Unexpected.
 #pragma comment(linker, "/alternatename:?Unlock@CIndexBuffer@@QAEXXZ=_Unexpected")
@@ -141,8 +159,9 @@ static int Grid(CEngineLandscapeMeshBuilder& builder, long w, long h, bool own_s
     memset(g_strip, 0x5a, sizeof(g_strip)); memset(g_mstrip, 0x5a, sizeof(g_mstrip));
     memset(g_list, 0x5a, sizeof(g_list)); memset(g_mlist, 0x5a, sizeof(g_mlist));
     long count = -7, mcount = -7;
-    int inserts = std::g_fill_inserts;
+    int inserts = std::g_fill_inserts; g_live = 0;
     builder.BuildSharedIndexBufferGenerationTables(g_verts, own_strip ? g_strip : 0, with_list ? g_list : 0, w, h, count);
+    if (g_live || g_spoiled) return Fail("temporary buffer not given back once and unspoiled", w, h);
     Model(g_mverts, g_mstrip, with_list ? g_mlist : 0, w, h, mcount);
     if (count != mcount) return Fail("strip count", w, h);
     if (memcmp(g_verts, g_mverts, sizeof(g_verts)) != 0) return Fail("vertex coordinates", w, h);
@@ -172,6 +191,12 @@ int main()
     ok &= count == -7 ? 1 : Fail("overflowing size not rejected", 0x8000, 0x8000);
     builder.BuildSharedIndexBufferGenerationTables(g_verts, g_strip, g_list, 0x10000, 0x10000, count);
     ok &= count == -7 ? 1 : Fail("64-bit size not rejected", 0x10000, 0x10000);
+    // Both sides of the border 0x7fffffff, with two negative sizes, so that the loops do not run: 6 * 0x15555555 passes, 6 * 0x15555556 does not.
+    builder.BuildSharedIndexBufferGenerationTables(g_verts, g_strip, g_list, -1, -0x15555556, count);
+    ok &= count == -7 ? 1 : Fail("size above the border not rejected", -1, -0x15555556);
+    builder.BuildSharedIndexBufferGenerationTables(g_verts, g_strip, g_list, -1, -0x15555555, count);
+    ok &= count == 0 ? 1 : Fail("size at the border rejected", -1, -0x15555555);
+    count = -7;
     // A zero-area grid passes the guard and resets the count.
     builder.BuildSharedIndexBufferGenerationTables(g_verts, g_strip, g_list, 0, 5, count);
     ok &= count == 0 ? 1 : Fail("empty grid count", 0, 5);

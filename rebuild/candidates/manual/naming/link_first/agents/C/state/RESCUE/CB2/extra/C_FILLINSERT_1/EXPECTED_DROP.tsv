@@ -1,3 +1,0 @@
-00b96920	split_unknown	agree_std	descriptive_names.tsv has this name at HEAD; the prediction does not read it
-009d3a20	agree_descriptive	agree_std	its descriptive line stays, in the public spelling; the prediction does not read DESCRIPTIVE.tsv
-00a97f70	agree_descriptive	agree_std	its descriptive line stays, in the public spelling; the prediction does not read DESCRIPTIVE.tsv
