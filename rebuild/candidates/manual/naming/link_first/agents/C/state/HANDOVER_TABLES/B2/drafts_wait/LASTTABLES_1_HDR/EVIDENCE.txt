@@ -1,0 +1,38 @@
+1. Readers of engine/CQ_HobbeCaveScript.h without the switch
+engine/CQ_HobbeCaveScript.h: seen by 24 rows (3 of them through another row's source) and 0 other headers
+rows that differ: 0
+The 24 rows: 00d8dcc0 00d8dd10 00d8e990 00d8ee50 00d8f4f0 00d8f590 00d8f5b0 00d8f5c0 00d8f5e0 00d8f680 00d8f6a0 00d8f6b0 00d8f6d0 00d90290 00d915b0 00d91710 00d91960 00d91e00 00d92380 00d92940 00d93c30 00d95910 00d97360 00d973d0 
+Tests that include the header: 1 (rebuild/tests/00/d9/..._CBanditCommentMarker_Main_00d90290_test.cpp); its preprocessed text is the same with the old and the new header (5,578 lines).
+
+2. The class records of the three PDBs (type stream; offsets, access, virtuals). FableWin.pdb, Ego_r.pdb and Ego_d.pdb have the same record.
+NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv properties 21a
+   MEMBER ParentClass                              offset 0x14  protected
+   MEMBER PMasterData                              offset 0x18  protected
+   CJamesCommentMarkerAdv                         public COMPILER-GENERATED
+   CJamesCommentMarkerAdv                         public
+   Alloc                                          public static
+   GetParentScript                                public virtual
+   GetMasterData                                  public
+   Init                                           private virtual
+   Main                                           private virtual
+   ~CJamesCommentMarkerAdv                        public virtual COMPILER-GENERATED
+   __vecDelDtor                                   public intro-virtual COMPILER-GENERATED
+NScript::CQ_HobbeCaveScript::CJamesCommentMarker properties 21a
+   MEMBER ParentClass                              offset 0x14  protected
+   MEMBER PMasterData                              offset 0x18  protected
+   CJamesCommentMarker                            public COMPILER-GENERATED
+   CJamesCommentMarker                            public
+   Alloc                                          public static
+   GetParentScript                                public virtual
+   GetMasterData                                  public
+   Init                                           private virtual
+   Main                                           private virtual
+   ~CJamesCommentMarker                           public virtual COMPILER-GENERATED
+   __vecDelDtor                                   public intro-virtual COMPILER-GENERATED
+
+3. The class tables in Fable.exe: slot 0 ??_G, 1 Main, 2 Init, 3 GetParentScript, 4 to 6 CEntityScriptBase's
+0x012D5A5C  00d90790 00d907b0 00d90780 00d90770 00cdebc0 00cdebd0 00cdebe0
+0x012D5A78  00d90b10 00d90b30 00d90b00 00d90af0 00cdebc0 00cdebd0 00cdebe0
+Landed rows: Alloc 00d906d0 and 00d90a50 (they allocate 0x1c, store the table, ParentClass +0x14, PMasterData +0x18), ??_G, GetParentScript, Init, Main.
+
+4. HobbesCloseby is +0x6b in Fable.exe (PDB +0x7f), as in the landed MakeBanditComment 00d905c0; the quest class is not changed.
