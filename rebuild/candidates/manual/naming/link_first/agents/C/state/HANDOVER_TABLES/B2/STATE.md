@@ -165,3 +165,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SHARED_1 (D3): rebuilt without unneeded noinline switches (00a98600 00b840a0 with /Gr); pre-check runs; sha to come.
 - C_SHARED_1B: fable_algorithm.h v2 accepted by C (comment names six rows and says the compiler keeps __find 0052dec0 out of line).
 - C_MASTEROBJ_1: 16 rows (00c1da30 with it, 00c1b030 not) and 30 unwind rows without text change. Accepted by C: SFileReply with constructor, IUserCallback novtable, no CAsyncFileReader.h but CAudioFile::ReadRemote behind FABLE_RETAIL_CAUDIOFILE_READREMOTE. I retraced the chain 00c17640 to 00c3bf30 and the slots: right. Open work: CAudioFile is probably PKCFile (C plans a kit).
+- C_NEWROWS_1 LANDED (cb6a03c93c); stage files and the bytes column compared: the same.
