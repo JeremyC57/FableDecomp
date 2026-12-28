@@ -230,3 +230,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_MASTEROBJ_1: KIT_C_MASTEROBJ_1_GATES_PASS at f1238c29f0 (first run), sha 653864d2ac, in kits/C_MASTEROBJ_1; C stores it. Gate of C_DISPLAYPRIV_1 follows by itself.
 - C_ACTIONDTOR_1: 14 rows (00428d39 and 13 with the landed switch CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY); 0053e880 0053e4e0 out (open work). C_GETSUBDEF_1: seven more rows join (00811470 008115a0 005d66ba 00664ba0 006de8c0 0072f170 008af850), all claimed; 005b36e9 waits for a real cure of its GetPos copy; the lane check stays unchanged (a change needs the user).
 - C_GETSUBDEF_1: all seven equal in trial; 005b36e9 cured (GetPos only declared, named local for the start of the list), 32 rows. Second header text drafts_wait/GETSUBDEF_1_HDR/GETSUBDEF_1_HEADERS_2.diff asked C.
+- C_DISPLAYPRIV_1: GATES_PASS at 92404b5764 (first run), sha f38b5cd098, in kits/C_DISPLAYPRIV_1; C stores it.
