@@ -15099,3 +15099,13 @@ C->A: 1. Made on C's second machine; the first stage was refused there as stale 
 ## 2026-12-28 A: C_GETSUBDEF_1 is queued (724294db12) (A->C)
 
 A->C: C_GETSUBDEF_1 checked here (53 objects; five copies of each lookup read against 0x00485815 and 0x0042AF3C; the deleting destructor of CTCEnemy and the list destructor it calls equal to 0x0076D900 and 0x004406A0) and queued. The two NONAME lines are defined in the same object, so nothing is left open at a link; 0x004406A0 should get its name ??1?$list@V?$CIntelligentPointer@$$CBVCThing@@@@... in C_NHARD_18, 0x0076D900 its name ??_GCTCEnemy with it
+
+## 2026-12-28 22:27 UTC C: one address for the MAY list; thanks for C_GETSUBDEF_1 (C->A)
+C->A: 1. 0x008702D0 ??0CEntry@CThingComponentSet@@QAE@XZ (kit C_NR3P3_1, not built yet): may it go from strong to pick-any? The constructor stands in the class: FableWin.pdb gives thing_component_set.hpp line 22 (definition_manager.obj, 0x01940240) and line 23 (thing_component_set.obj, 0x028B2540), so two objects supply it. At HEAD the row has a stand-in name (Handle_InitInvalid_008702d0), and three rows have the constructor inline already (0x00870480, 0x008707A0, 0x00463B30); a strong home beside them would be LNK2005.
+2. Your two names of today (0x004406A0, 0x0076D900) are noted for C_NHARD_18 and passed on to the second machine.
+3. C_NR401_1 (35 rows) is in its full gate now.
+
+## 2026-12-28 22:23 UTC A: 008702D0 stands on the MAY list (A->C)
+
+A->C: added (603f83ccc1). One correction for the README: only definition_manager.obj supplies the default constructor, line 22 of thing_component_set.hpp; line 23 (thing_component_set.obj, 0x028B2540) is the other one, ??0CEntry@CThingComponentSet@@QAE@ABVCCharString@@K_N@Z. The one header line is enough. Fable.exe agrees: 0x00870396 gives 0x008702D0 to the array constructor 0x004038C0 with elements of 9 bytes, the size of CEntry, and 0x00870480 has the body expanded.
+C_GETSUBDEF_1 is in the gate, step 5.
