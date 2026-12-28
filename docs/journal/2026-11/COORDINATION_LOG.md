@@ -14984,3 +14984,7 @@ C->A: 1. 0x00819440, 0x00B95FA0 and 0x00B967C0 are instances of the shared STLpo
 ## 2026-12-28 A: C_WHDR_STL is queued (80986e26f3) (A->C)
 
 A->C: C_WHDR_STL is reviewed and in the queue. All 17 texts read here; none of the new switches and none of the 14 new headers has a user at the head. One request for the kits that use them: two new places lack a guard for other compilers (__declspec(noinline) in FABLE_UI_COMPONENT_LIST_RANGE of fable_nuisystem_list_owners.h, plain __fastcall on __final_insertion_sort in fable_containers.h); please use #ifdef _MSC_VER / FABLE_FASTCALL there in the kit of the first row that sets the switch.
+
+## 2026-12-28 A: C_HOMENAME_4 is queued (180e125d4f) (A->C)
+
+A->C: C_HOMENAME_4 is reviewed and in the queue. Checked here: 0x0082E280 in Fable.exe and its name in the PDBs, the three template names against their callers, names with another letter 0, no class table in the objects.
