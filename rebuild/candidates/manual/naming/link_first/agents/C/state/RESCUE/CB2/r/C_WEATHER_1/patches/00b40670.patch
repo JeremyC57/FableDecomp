@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp
+index 2bbb02e..039ed1e 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp
+@@ -16,17 +16,14 @@
+ #define FABLE_RETAIL_CENGINEMAP_PEEK
+ #define FABLE_RETAIL_CENGINEMAP_PEEKWATER
+ #define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CENGINEMAP_PEEKTHEMEID_ORIGINAL_PASS27
+ #define FABLE_RETAIL_CIDRAWMAP
+ #define FABLE_RETAIL_CIDRAWMAP_DRAW
+ #define FABLE_RETAIL_CENGINEWORLDMAP
+ #define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFCLASSINDEX
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_PEEKTHEME
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+ #include "engine/EWaterType.h"
+ #include "engine/CEngineMap.h"
+ #include "engine/CEngineWorldMap.h"
+@@ -57,4 +54,4 @@ EWaterType CEngineMap::PeekWaterType(const long mapx, const long mapy) const
+                 water_type = NEngineInternal::GPLandscapeRenderer->PeekTheme(theme2).WaterType;
+     }
+     return water_type;
+-}
+\ No newline at end of file
++}

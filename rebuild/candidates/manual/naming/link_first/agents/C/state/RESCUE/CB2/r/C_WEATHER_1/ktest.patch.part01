@@ -1,0 +1,2861 @@
+diff --git a/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp b/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+index 47d8ef3..43bfa8f 100644
+--- a/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+@@ -1,31 +1,220 @@
+-// CEngineMap::PeekMapNormal(long x, long y) const -- the landscape normal at a cell from central differences of the quantised heights of its four neighbours: the x and y slopes over two cells, each a 2D vector (height difference, 2) normalised, combined into (dx.X, dy.X, dx.Y * dy.Y) and fast-normalised
++// CEngineMap::PeekMapNormal(long xp, long yp) const -- the landscape normal at a cell, from the heights of its four neighbours.
+ // Leaf: ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+-// Flags: /d2inlT444
+-// Inline-budget: /d2inlT444 -- the four expanded PeekLandscapeHeight sites (inline trace, c2.dll 0x1078D1AA: c1 345, f=1, score 443
+-//   each): retail expands all four (0x00B3F5E0.., 0x00B3F75B.., 0x00B3F8BF.., 0x00B3FA1C..), T<=443 calls them; straight-line sites
+-//   cannot rise above f=1. The same TU's 0x00B40BD0 needs T576 and this row matches at T576 too.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B3F5E0, 1624 bytes (0x00B3F5E0..0x00B3FC37, `ret 0Ch` at 0x00B3FC35; the next function,
+-//   CEngineMap::PeekInterpolatedMapNormal 0x00B3FC40, follows after int3 padding), thiscall, hidden C3DVector result + two longs.
+-// Identity (proven): Ego_r.pdb / FableWin.pdb ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z (Ego_r donor order: after
+-//   ReadMapInfoBlock and before PeekInterpolatedMapNormal, as retail); its only caller is PeekInterpolatedMapNormal 0x00B3FC40
+-//   (four calls 0x00B3FCCD..0x00B3FCFE: the corner normals it blends).
+-// Callees: the header inline CEngineMap::PeekLandscapeHeight (Ego_r / FableWin ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z) expanded
+-//   four times, (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1); its out-of-line COMDAT copy 0x00B439C0 (this TU's inline run) is
+-//   called only for a cell held by the neighbouring map (the inline self call). Inside it: g_pEngineWorldMap 0x01436E8C
+-//   (CEngineWorldMap::GetMap(x, y)), the game map's CIDrawMap::DrawBlockGetSizeZAt (slot 5, `call [edx+14h]`) and the private
+-//   inline QuantiseLandscapeHeight (x 128, round, / 128). Then ?Normalise@C2DVector@@QAEAAV1@XZ 0x00A14540 (out of line, twice)
+-//   and the inline C3DVector::Normalise (GFFastOneOverSqrt: exponent 0x17C, mantissa table GFastOneOverSqrtTable 0x013CE558,
+-//   one Newton step with 3.0f / 0.5f).
+-// Constants: 128.0f __real@43000000 (0x012571B0), 1/128 __real@3c000000 (0x012A1F34), 0.0f (0x0122DEDC), 3.0f (0x0122DED4),
+-//   0.5f (0x0122F59C); the 2.0f slope run is the immediate 0x40000000.
+-// Retail-asm: 0x00B3F735 `fld dword ptr [esp+20h]` + 0x00B3F739 `fistp dword ptr [esp+1Ch]`, 0x00B3F899 / 0x00B3F89D (same),
+-//   0x00B3F9F6 `fld dword ptr [esp+4Ch]` + 0x00B3F9FA `fistp dword ptr [esp+20h]`, 0x00B3FB3B `fld dword ptr [esp+4Ch]` +
+-//   0x00B3FB3F `fistp dword ptr [esp+48h]`: the four expanded QuantiseLandscapeHeight roundings, the shared
+-//   engine/GFFloatToLongNear.h helper (its header proof rules out every plain C++ / intrinsic spelling at a bare dword fistp:
+-//   `(long)x` / `(int)x` give __ftol2, /QIfist gives `fistp qword`, /arch:SSE2 gives cvttss2si; VC7.1 RTM has no x87 fistp
+-//   intrinsic). The out-of-line copy's site is 0x00B43B00 (row 0x00B439C0).
+-// TU: VC7.1 emits ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z as a pick-any COMDAT in the landed row 0x00B3FC40 (CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp), whose own TU
+-//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
+-//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
+-//   retail compiland.
+-#include "../src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp"
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest value at which every row of the file is right: PeekHasWaterFast 0x00B40260 expands PeekThemeId at its first
++//   site only from 1283 on (1282 fails at 0x00B40260). Alone the rows need 449 (0x00B3F5E0), 583 (0x00B40BD0, 0x00B412A0), 513 (0x00B41A80),
++//   304 (0x00B41770) and 93 (0x00B43720, 0x00B43870, 0x00B439C0).
++// Retail-asm: 0x00B3F735 `fld dword ptr [esp+20h]` + 0x00B3F739 `fistp dword ptr [esp+1Ch]` and the like at 0x00B3F899, 0x00B3F9F6, 0x00B3FB3B: the shared
++//   engine/GFFloatToLongNear.h in CEngineMap::QuantiseLandscapeHeight (also 0x00B419F4, 0x00B41BEA, 0x00B43AFC); engine/GFFloatToLongFloor.h at 0x00B3FC5F
++//   and 0x00B3FC90. Each header has the proof that no VC7.1 C++ spelling emits a bare dword fistp. No asm of its own in this file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B3F5E0, 1624 bytes, thiscall, `ret 0Ch`.
++// File: engine_world_map.cpp (FableWin.pdb), eight functions in the order of its lines: PeekMapNormal 352-376, PeekInterpolatedMapNormal 381-401 (0x00B3FC40),
++//   PeekHasWater 406-433 (0x00B412A0), PeekHasWaterFast 438-470 (0x00B40260), PeekInterpolatedWaterHeight 604-653 (0x00B41770), PeekWaterHeight 658-661
++//   (0x00B41A80), PeekInterpolatedWaterDepth 666-713 (0x00B41C30), PeekWaterDepth 718-749 (0x00B40BD0). The compiler also writes the copies of PeekThemeId
++//   0x00B43720, PeekThemeBlend 0x00B43870 and PeekLandscapeHeight 0x00B439C0 (engine_world_map_inline.hpp, in engine/CEngineMap.h) in this file. The ten other
++//   rows include it.
++// Not in this file: PeekWaterType 482-523 (0x00B40670), whose row needs another text of CArray's index operator.
++// Names (two sources): Ego_r.pdb / FableWin.pdb; parameters and locals from FableWin.pdb.
++// FITTED: FABLE_RETAIL_GFFASTONEOVERSQRT_NEWTON_SQUARE_PAREN, the text of the Newton step for 0x00B3FC40, as at its landing.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_GFFASTONEOVERSQRT_NEWTON_SQUARE_PAREN
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DVECTOR_NORMALISE
++#define FABLE_RETAIL_CENGINEMAP_PEEK
++#define FABLE_RETAIL_CENGINEMAP_PEEKNORMAL
++#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CENGINEWORLDMAP
++#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
++#define FABLE_RETAIL_PASS22_WATER_PATCH_LOAD
++#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFCLASSINDEX
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_PEEKTHEME
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
++#define FABLE_RETAIL_CENGINEMAP_PEEKWATERHEIGHT
++#include "engine/EWaterType.h"
++#include "engine/C3DVector.h"
++#include "engine/C2DVector.h"
++#include "engine/CEngineMap.h"
++#include "engine/CEngineWorldMap.h"
++#include "engine/CIDrawMap.h"
++#include "engine/GFFloatToLongFloor.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CEngineLandscapeRenderer.h"
++
++namespace NEngineInternal { extern const CDefinitionManager* GPDefinitionManager; }
++
++C3DVector CEngineMap::PeekMapNormal(long xp, long yp) const
++{
++    float height_left = PeekLandscapeHeight(xp - 1, yp);
++    float height_right = PeekLandscapeHeight(xp + 1, yp);
++    float height_top = PeekLandscapeHeight(xp, yp - 1);
++    float height_bottom = PeekLandscapeHeight(xp, yp + 1);
++    C2DVector normal_comp_hor(height_left - height_right, 2.0f);
++    C2DVector normal_comp_ver(height_top - height_bottom, 2.0f);
++    normal_comp_hor.Normalise();
++    normal_comp_ver.Normalise();
++    C3DVector normal(normal_comp_hor.X, normal_comp_ver.X, normal_comp_hor.Y * normal_comp_ver.Y);
++    normal.Normalise();
++    return normal;
++}
++
++C3DVector CEngineMap::PeekInterpolatedMapNormal(float xp, float yp) const
++{
++    long int_xp = GFFloatToLongFloor(xp);
++    long int_yp = GFFloatToLongFloor(yp);
++    float frac_x = xp - int_xp;
++    float frac_y = yp - int_yp;
++    C3DVector normal00 = PeekMapNormal(int_xp, int_yp);
++    C3DVector normal10 = PeekMapNormal(int_xp + 1, int_yp);
++    C3DVector normal01 = PeekMapNormal(int_xp, int_yp + 1);
++    C3DVector normal11 = PeekMapNormal(int_xp + 1, int_yp + 1);
++    C3DVector normal = normal00 * ((1.0f - frac_x) * (1.0f - frac_y)) + normal10 * (frac_x * (1.0f - frac_y)) + normal01 * ((1.0f - frac_x) * frac_y) + normal11 * (frac_x * frac_y);
++    normal.Normalise();
++    return normal;
++}
++
++bool CEngineMap::PeekHasWater(const long mapx, const long mapy) const
++{
++    long t0 = PeekThemeId(mapx, mapy, 0);
++    if (t0 > 0) {
++        t0 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t0);
++        bool has_water = NEngineInternal::GPLandscapeRenderer->PeekTheme(t0).WaterType != WATER_TYPE_NULL;
++        long t1 = PeekThemeId(mapx, mapy, 1);
++        if (t1 > 0) {
++            t1 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t1);
++            has_water |= NEngineInternal::GPLandscapeRenderer->PeekTheme(t1).WaterType != WATER_TYPE_NULL;
++            long t2 = PeekThemeId(mapx, mapy, 2);
++            if (t2 > 0) {
++                t2 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t2);
++                has_water |= NEngineInternal::GPLandscapeRenderer->PeekTheme(t2).WaterType != WATER_TYPE_NULL;
++            }
++        }
++        return has_water && PeekWaterDepth(mapx, mapy) > 0.001f;
++    }
++    return false;
++}
++
++bool CEngineMap::PeekHasWaterFast(const long mapx, const long mapy) const
++{
++    long t0 = PeekThemeId(mapx, mapy, 0);
++    if (t0 > 0) {
++        if (NEngineInternal::GPLandscapeRenderer->PeekTheme(NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t0)).WaterType != WATER_TYPE_NULL)
++            return true;
++        long t1 = PeekThemeId(mapx, mapy, 1);
++        if (t1 > 0) {
++            if (NEngineInternal::GPLandscapeRenderer->PeekTheme(NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t1)).WaterType != WATER_TYPE_NULL)
++                return true;
++            long t2 = PeekThemeId(mapx, mapy, 2);
++            if (t2 > 0) {
++                if (NEngineInternal::GPLandscapeRenderer->PeekTheme(NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t2)).WaterType != WATER_TYPE_NULL)
++                    return true;
++            }
++        }
++    }
++    return false;
++}
++
++float CEngineMap::PeekInterpolatedWaterHeight(const long mapx, const long mapy, const long distance_to_look) const
++{
++    long min_i = mapx - distance_to_look;
++    long min_j = mapy - distance_to_look;
++    long max_i = mapx + distance_to_look;
++    long max_j = mapy + distance_to_look;
++    if (!PeekHasWater(mapx, mapy)) {
++        bool found = false;
++        for (long i = min_i; i <= max_i && !found; ++i) {
++            for (long j = min_j; j <= max_j && !found; ++j) {
++                if (PeekHasWaterFast(i, j)) {
++                    min_i = i - distance_to_look;
++                    min_j = j - distance_to_look;
++                    max_i = i + distance_to_look;
++                    max_j = j + distance_to_look;
++                    found = true;
++                }
++            }
++        }
++        if (!found)
++            return 0.0f;
++    }
++    float total_water_depth = 0.0f;
++    float points_with_water = 0.0f;
++    for (long i = min_i; i <= max_i; ++i) {
++        for (long j = min_j; j <= max_j; ++j) {
++            float water_depth = PeekWaterDepth(i, j);
++            if (water_depth > 0.001f) {
++                total_water_depth += PeekLandscapeHeight(i, j) + water_depth;
++                points_with_water += 1.0f;
++            }
++        }
++    }
++    return points_with_water > 0.0f ? total_water_depth / points_with_water : 0.0f;
++}
++
++float CEngineMap::PeekWaterHeight(const long mapx, const long mapy) const
++{
++    const float water_depth = PeekWaterDepth(mapx, mapy);
++    return water_depth > 0.001f ? PeekLandscapeHeight(mapx, mapy) + water_depth : 0.0f;
++}
++
++float CEngineMap::PeekInterpolatedWaterDepth(const long mapx, const long mapy, const long distance_to_look) const
++{
++    long min_i = mapx - distance_to_look;
++    long min_j = mapy - distance_to_look;
++    long max_i = mapx + distance_to_look;
++    long max_j = mapy + distance_to_look;
++    if (!PeekHasWaterFast(mapx, mapy)) {
++        bool found = false;
++        for (long i = min_i; i <= max_i && !found; ++i) {
++            for (long j = min_j; j <= max_j && !found; ++j) {
++                if (PeekHasWaterFast(i, j)) {
++                    min_i = i - distance_to_look;
++                    min_j = j - distance_to_look;
++                    max_i = i + distance_to_look;
++                    max_j = j + distance_to_look;
++                    found = true;
++                }
++            }
++        }
++        if (!found)
++            return 0.0f;
++    }
++    float total_water_depth = 0.0f;
++    float points_with_water = 0.0f;
++    for (long i = min_i; i <= max_i; ++i) {
++        for (long j = min_j; j <= max_j; ++j) {
++            float water_depth = PeekWaterDepth(i, j);
++            if (water_depth > 0.001f) {
++                total_water_depth += water_depth;
++                points_with_water += 1.0f;
++            }
++        }
++    }
++    return points_with_water > 0.0f ? total_water_depth / points_with_water : 0.0f;
++}
++
++float CEngineMap::PeekWaterDepth(const long mapx, const long mapy) const
++{
++    long t0 = PeekThemeId(mapx, mapy, 0);
++    if (t0 > 0) {
++        t0 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t0);
++        unsigned char b0 = PeekThemeBlend(mapx, mapy, 0);
++        float water_depth = (b0 * NEngineInternal::GPLandscapeRenderer->PeekTheme(t0).WaterHeight) * (1.0f / 255.0f);
++        long t1 = PeekThemeId(mapx, mapy, 1);
++        if (t1 > 0) {
++            t1 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t1);
++            unsigned char b1 = PeekThemeBlend(mapx, mapy, 1);
++            water_depth += (b1 * NEngineInternal::GPLandscapeRenderer->PeekTheme(t1).WaterHeight) * (1.0f / 255.0f);
++            long t2 = PeekThemeId(mapx, mapy, 2);
++            if (t2 > 0) {
++                t2 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t2);
++                unsigned char b2 = 255 - b1 - b0;
++                water_depth += (b2 * NEngineInternal::GPLandscapeRenderer->PeekTheme(t2).WaterHeight) * (1.0f / 255.0f);
++            }
++        }
++        return water_depth;
++    }
++    return 0.0f;
++}
+diff --git a/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp b/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp
+index a2081ee..b7a3a2b 100644
+--- a/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp
+@@ -1,68 +1,8 @@
+-// CEngineMap::PeekInterpolatedMapNormal(float xp, float yp) const -- the landscape normal at a fractional cell position: the four corner cells' map normals blended bilinearly, then normalised
++// CEngineMap::PeekInterpolatedMapNormal(float xp, float yp) const -- the normals of the four corner cells, blended and normalised.
+ // Leaf: ?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z
+-// Flags: /d2inlT444
+-// Inline-budget: /d2inlT444 -- smallest N for the same-TU body CEngineMap::PeekMapNormal defined below: its four PeekLandscapeHeight sites
+-//   expand only at T>=444 (as landed row 0x00B3F5E0, same flag); with it that body grades RELOCATION_MATCH at 0x00B3F5E0 (1624 bytes).
+-//   Measured: no flag -- this row RELOCATION_MATCH but the defined helper DIFFER(298v1624); T443 -- the helper is expanded into this row
+-//   (DIFFER 1403v528); T444 -- both RELOCATION_MATCH.
+-// Retail: Fable.exe (TLC, VC7.1 RTM) @ 0x00B3FC40, 528 bytes, ebp frame, `ret 0Ch` (hidden C3DVector result + two floats).
+-// Identity: Ego_r.pdb / FableWin.pdb ?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z; Ego_d.pdb (engine_map.obj, right after
+-//   PeekMapNormal) gives the parameter names xp / yp and the locals int_xp, int_yp, frac_x, frac_y, normal00, normal10, normal01, normal11,
+-//   normal (no named weights or partial sums: the blend is one expression).
+-// Callees: CEngineMap::PeekMapNormal 0x00B3F5E0 (four calls: (x,y) (x+1,y) (x,y+1) (x+1,y+1)), the shared GFFloatToLongFloor helper
+-//   (expanded twice) and the inline C3DVector::Normalise (GFFastOneOverSqrt table 0x013CE558).
+-// Shape: PeekMapNormal is the previous function of this object file (Ego_d order, retail 0x00B3F5E0 directly before this row); its
+-//   landed body is defined here as in retail's TU. With the body visible c2 knows the four results do not escape, which gives retail's
+-//   frame (0x60) and slot order: the old 29 frame hunks (0x54 frame) closed at the first grade.
+-// Retail-asm: 0x00B3FC5F..0x00B3FC79 `fld [ebp-10h] ; fsub [ebp-4] ; fistp dword ptr [ebp-8] ; fild [ebp-8] ; fadd [ebp-0Ch] ; fstp [ebp-14h] ; mov eax,[ebp-10h] ; cmp eax,[ebp-14h] ; jne ; inc dword ptr [ebp-8]` (and again 0x00B3FC90..0x00B3FCAA for y) -- the shared engine/GFFloatToLongFloor.h helper expanded twice.
+-// FITTED: FABLE_RETAIL_GFFASTONEOVERSQRT_NEWTON_SQUARE_PAREN (no-code text of the Newton step; existing opt-in) -- the default text leaves
+-//   one x87 / epilogue interleave hunk at the tail (0x00B3FE3A..0x00B3FE44: retail `mov eax,[ebp+8] ; fxch st(2) ; pop edi ; fstp [eax]`);
+-//   NEWTON_GROUPED / NEWTON_PAREN leave 5 hunks. The defined PeekMapNormal body matches 0x00B3F5E0 under this text too (one text per TU).
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_GFFASTONEOVERSQRT_NEWTON_SQUARE_PAREN
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DVECTOR_NORMALISE
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEKNORMAL
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#include "engine/C3DVector.h"
+-#include "engine/C2DVector.h"
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-
+-#include "engine/GFFloatToLongFloor.h"
+-
+-inline C3DVector CEngineMap::PeekMapNormal(long x, long y) const
+-{
+-    float left = PeekLandscapeHeight(x - 1, y);
+-    float right = PeekLandscapeHeight(x + 1, y);
+-    float down = PeekLandscapeHeight(x, y - 1);
+-    float up = PeekLandscapeHeight(x, y + 1);
+-    C2DVector dx(left - right, 2.0f);
+-    C2DVector dy(down - up, 2.0f);
+-    dx.Normalise();
+-    dy.Normalise();
+-    C3DVector normal(dx.X, dy.X, dx.Y * dy.Y);
+-    normal.Normalise();
+-    return normal;
+-}
+-C3DVector CEngineMap::PeekInterpolatedMapNormal(float xp, float yp) const
+-{
+-    long int_xp = GFFloatToLongFloor(xp);
+-    long int_yp = GFFloatToLongFloor(yp);
+-    float frac_x = xp - int_xp;
+-    float frac_y = yp - int_yp;
+-    C3DVector normal00 = PeekMapNormal(int_xp, int_yp);
+-    C3DVector normal10 = PeekMapNormal(int_xp + 1, int_yp);
+-    C3DVector normal01 = PeekMapNormal(int_xp, int_yp + 1);
+-    C3DVector normal11 = PeekMapNormal(int_xp + 1, int_yp + 1);
+-    C3DVector normal = normal00 * ((1.0f - frac_x) * (1.0f - frac_y)) + normal10 * (frac_x * (1.0f - frac_y)) + normal01 * ((1.0f - frac_x) * frac_y) + normal11 * (frac_x * frac_y);
+-    normal.Normalise();
+-    return normal;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail-asm: the shared engine/GFFloatToLongFloor.h; addresses in the included file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B3FC40, 528 bytes, `ret 0Ch`.
++// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWaterFast_00b40260.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWaterFast_00b40260.cpp
+index 660696d..c795ad6 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWaterFast_00b40260.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWaterFast_00b40260.cpp
+@@ -1,54 +1,7 @@
+-// CEngineMap::PeekHasWaterFast(const long mapx, const long mapy) const -- true when any of the cell's first three theme layers (stopping at the first empty one) has a water type
++// CEngineMap::PeekHasWaterFast(const long mapx, const long mapy) const -- one of the first three theme layers has a water type.
+ // Leaf: ?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z
+-// Flags: /d2inlT1267
+-// Inline-budget: /d2inlT1267 -- retail expands PeekThemeId at all three layer sites (0x00B40260.., 0x00B403C6.., 0x00B40513..; the
+-//   out-of-line copy 0x00B43720 is called only for the neighbouring map). With the default threshold none expands; T576 (the twin
+-//   PeekWaterDepth 0x00B40BD0's value) expands the two later sites but not the first; bisected: T1266 leaves the first site a call,
+-//   T1267 is the smallest that expands all three (no c2 inline trace tool in this lane; the first site is the one not yet compiled
+-//   when this function is costed in a one-function TU).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B40260, 1037 bytes, thiscall `ret 8`, bool in al.
+-// Ego_d.pdb: parameters `const long mapx, const long mapy`, locals t0 (function scope), { t1 { t2 } } -- the nesting below; the text
+-//   follows the landed twin CEngineMap::PeekWaterDepth 0x00B40BD0 (same Peek bodies, same globals, theme lookup per layer).
+-#define FABLE_RETAIL_PASS22_WATER_PATCH_LOAD
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFCLASSINDEX
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_PEEKTHEME
+-// NF44 (round 6): the world-map global 0x01436E8C is NEngineInternal::GPEngineWorldMap (Ego_r.pdb / FableWin.pdb
+-// ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A), through the engine/CEngineMap.h opt-in (was g_pEngineWorldMap).
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+-#include "engine/EWaterType.h"
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-#include "engine/CDefinitionManager.h"
+-#include "engine/CEngineLandscapeRenderer.h"
+-
+-namespace NEngineInternal { extern const CDefinitionManager* GPDefinitionManager; }   // 0x01436E28 ?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B (Ego_r / FableWin / Ego_d)
+-
+-bool CEngineMap::PeekHasWaterFast(const long mapx, const long mapy) const
+-{
+-    long t0 = PeekThemeId(mapx, mapy, 0);
+-    if (t0 > 0) {
+-        if (NEngineInternal::GPLandscapeRenderer->PeekTheme(NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t0)).WaterType != WATER_TYPE_NULL)
+-            return true;
+-        long t1 = PeekThemeId(mapx, mapy, 1);
+-        if (t1 > 0) {
+-            if (NEngineInternal::GPLandscapeRenderer->PeekTheme(NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t1)).WaterType != WATER_TYPE_NULL)
+-                return true;
+-            long t2 = PeekThemeId(mapx, mapy, 2);
+-            if (t2 > 0) {
+-                if (NEngineInternal::GPLandscapeRenderer->PeekTheme(NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t2)).WaterType != WATER_TYPE_NULL)
+-                    return true;
+-            }
+-        }
+-    }
+-    return false;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B40260, 1037 bytes, `ret 8`.
++// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp
+index 2bbb02e..039ed1e 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterType_00b40670.cpp
+@@ -16,17 +16,14 @@
+ #define FABLE_RETAIL_CENGINEMAP_PEEK
+ #define FABLE_RETAIL_CENGINEMAP_PEEKWATER
+ #define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CENGINEMAP_PEEKTHEMEID_ORIGINAL_PASS27
+ #define FABLE_RETAIL_CIDRAWMAP
+ #define FABLE_RETAIL_CIDRAWMAP_DRAW
+ #define FABLE_RETAIL_CENGINEWORLDMAP
+ #define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFCLASSINDEX
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_PEEKTHEME
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+ #include "engine/EWaterType.h"
+ #include "engine/CEngineMap.h"
+ #include "engine/CEngineWorldMap.h"
+@@ -57,4 +54,4 @@ EWaterType CEngineMap::PeekWaterType(const long mapx, const long mapy) const
+                 water_type = NEngineInternal::GPLandscapeRenderer->PeekTheme(theme2).WaterType;
+     }
+     return water_type;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterDepth_00b40bd0.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterDepth_00b40bd0.cpp
+index d09d793..75e0c69 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterDepth_00b40bd0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterDepth_00b40bd0.cpp
+@@ -1,75 +1,7 @@
+-// CEngineMap::PeekWaterDepth(long x, long y) const -- the water depth of a landscape cell: the blend-weighted (1/255) sum of the water heights of the CLandscapeTheme records of the cell's first three engine theme layers, stopping at the first layer with no theme (0 when the first has none); the third layer's blend is what the first two leave of 255
++// CEngineMap::PeekWaterDepth(const long mapx, const long mapy) const -- the blend-weighted sum of the water heights of the first three theme layers.
+ // Leaf: ?PeekWaterDepth@CEngineMap@@QBEMJJ@Z
+-// Flags: /d2inlT576
+-// Inline-budget: /d2inlT576 -- the five expanded Peek sites (inline trace, c2.dll 0x1078D1AA: c1 308 each; scores PeekThemeId 403 at
+-//   f=1, PeekThemeBlend / PeekThemeId 460 at f=0.5, PeekThemeBlend / PeekThemeId 575 at f=0.25): retail expands all five
+-//   (0x00B40BD0..0x00B40CEF, 0x00B40D0F.., 0x00B40E71.., 0x00B40FA9.., 0x00B41133..), T<=575 calls the last two; no plain control
+-//   flow raises a straight-line site above f=1, where the default budget already calls it. The same TU's 0x00B3F5E0 matches at
+-//   T576 too (its own smallest is T444).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B40BD0, 1736 bytes (0x00B40BD0..0x00B41297, `ret 8` at 0x00B41285 and 0x00B41295; the
+-//   next function, CEngineMap::PeekHasWater 0x00B412A0, follows after int3 padding), thiscall, float in st(0).
+-// Identity (proven): Ego_r.pdb ?PeekWaterDepth@CEngineMap@@QBEMJJ@Z (const, two longs, float; donor order between
+-//   PeekInterpolatedHasWaterFast and the CEngineWorldMap members, as retail 0x00B40BD0 sits after PeekWaterType 0x00B40670); also FableWin.pdb; callers
+-//   0x00B416A0 (PeekHasWater), 0x00B418A4 (PeekInterpolatedWaterHeight), 0x00B41A96 (PeekWaterHeight) and 0x00B41D3C (the landed
+-//   CEngineMap::PeekInterpolatedWaterDepth 0x00B41C30, which declares it with this spelling).
+-// Callees: the header inline CEngineMap::PeekThemeId (x3) / PeekThemeBlend (x2), expanded (their out-of-line COMDAT copies
+-//   0x00B43720 / 0x00B43870 in this TU's inline run are called only for a cell held by the neighbouring map, the inline self
+-//   call); ?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z 0x009ACCA0 on NEngineInternal::GPDefinitionManager 0x01436E28;
+-//   the inline FableWin.pdb ?PeekTheme@CEngineLandscapeRenderer@@QBEABUCLandscapeTheme@@K@Z on g_LandscapeRenderer_01436EA8
+-//   (LandscapeThemes +0x4B8, 0x38-byte records, WaterHeight +0x34); the CIDrawMap virtuals DrawGetEngineThemeAt (slot 6,
+-//   `call [reg+18h]`) and DrawGetEngineBlendAt (slot 7, `call [reg+1Ch]`); g_pEngineWorldMap 0x01436E8C (GetMap(x, y)).
+-// Constants: 1/255 is the float pool __real@3b808081 (0x01231724), 0.0f __real@00000000 (0x0122DEDC).
+-// Shape (what made it match, 9 grades):
+-//   - the Peek bodies are the shared header's (hdr/engine/CEngineMap.h FABLE_RETAIL_CENGINEMAP_PEEK_BODIES, plain inline) and read
+-//     g_pEngineWorldMap at each use: a `worldMap` local copy kept the first copy's MapWidth CSE out of its spill slot (retail
+-//     0x00B40BF3 `mov [esp+38h],ecx`, reused at 0x00B40CC0) and shifted the x / y copies' registers;
+-//   - nested ifs with one `return depth` (retail's last layer stores depth and joins the `fld [esp+18h]` exit 0x00B4127A; the
+-//     `return 0.0f` block sits at the end, 0x00B41288);
+-//   - one `index` local per layer (retail keeps index0 / index1 in their own slots [esp+24h] / [esp+2Ch]);
+-//   - `(blend * WaterHeight) * (1.0f / 255.0f)`: the grouping's PAREN tuple puts the second layer's `fmul` before the two
+-//     copy stores (0x00B4111D..0x00B41127), as retail; the other two layers schedule the same either way.
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFCLASSINDEX
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_PEEKTHEME
+-// NF44 (round 6): the world-map global 0x01436E8C is NEngineInternal::GPEngineWorldMap (Ego_r.pdb / FableWin.pdb
+-// ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A), through the engine/CEngineMap.h opt-in (was g_pEngineWorldMap).
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-#include "engine/CDefinitionManager.h"
+-#include "engine/CEngineLandscapeRenderer.h"
+-
+-namespace NEngineInternal { extern const CDefinitionManager* GPDefinitionManager; }   // 0x01436E28 ?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B (Ego_r / FableWin / Ego_d)
+-
+-float CEngineMap::PeekWaterDepth(long x, long y) const
+-{
+-    long theme0 = PeekThemeId(x, y, 0);
+-    if (theme0 > 0) {
+-        long index0 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(theme0);
+-        unsigned char blend0 = PeekThemeBlend(x, y, 0);
+-        float depth = (blend0 * NEngineInternal::GPLandscapeRenderer->PeekTheme(index0).WaterHeight) * (1.0f / 255.0f);
+-        long theme1 = PeekThemeId(x, y, 1);
+-        if (theme1 > 0) {
+-            long index1 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(theme1);
+-            unsigned char blend1 = PeekThemeBlend(x, y, 1);
+-            depth += (blend1 * NEngineInternal::GPLandscapeRenderer->PeekTheme(index1).WaterHeight) * (1.0f / 255.0f);
+-            long theme2 = PeekThemeId(x, y, 2);
+-            if (theme2 > 0) {
+-                long index2 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(theme2);
+-                unsigned char blend2 = 255 - blend1 - blend0;
+-                depth += (blend2 * NEngineInternal::GPLandscapeRenderer->PeekTheme(index2).WaterHeight) * (1.0f / 255.0f);
+-            }
+-        }
+-        return depth;
+-    }
+-    return 0.0f;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B40BD0, 1736 bytes, `ret 8`.
++// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWater_00b412a0.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWater_00b412a0.cpp
+index e7aa68b..1dfd6a4 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWater_00b412a0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekHasWater_00b412a0.cpp
+@@ -1,51 +1,7 @@
+-// CEngineMap::PeekHasWater — water-type and depth test for up to three landscape theme layers.
++// CEngineMap::PeekHasWater(const long mapx, const long mapy) const -- one of the first three theme layers has a water type and the water is deeper than 0.001.
+ // Leaf: ?PeekHasWater@CEngineMap@@QBE_NJJ@Z
+-// Flags: /d2inlT1267
+-// Inline-budget: expand all three retail PeekThemeId sites while retaining
+-// the original self-recursive COMDAT for translated coordinates in other maps.
+-#define FABLE_RETAIL_PASS22_WATER_PATCH_LOAD
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CENGINEMAP_PEEKTHEMEID_ORIGINAL_PASS27
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFCLASSINDEX
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_PEEKTHEME
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-#include "engine/EWaterType.h"
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-#include "engine/CDefinitionManager.h"
+-#include "engine/CEngineLandscapeRenderer.h"
+-
+-namespace NEngineInternal {
+-extern const CDefinitionManager* GPDefinitionManager;
+-extern CEngineLandscapeRenderer* GPLandscapeRenderer;
+-}
+-
+-bool CEngineMap::PeekHasWater(const long mapx, const long mapy) const
+-{
+-    long t0 = PeekThemeId(mapx, mapy, 0);
+-    if (t0 > 0) {
+-        t0 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t0);
+-        bool has_water = NEngineInternal::GPLandscapeRenderer->PeekTheme(t0).WaterType != WATER_TYPE_NULL;
+-        long t1 = PeekThemeId(mapx, mapy, 1);
+-        if (t1 > 0) {
+-            t1 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t1);
+-            has_water |= NEngineInternal::GPLandscapeRenderer->PeekTheme(t1).WaterType != WATER_TYPE_NULL;
+-            long t2 = PeekThemeId(mapx, mapy, 2);
+-            if (t2 > 0) {
+-                t2 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t2);
+-                has_water |= NEngineInternal::GPLandscapeRenderer->PeekTheme(t2).WaterType != WATER_TYPE_NULL;
+-            }
+-        }
+-        return has_water && PeekWaterDepth(mapx, mapy) > 0.001f;
+-    }
+-    return false;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B412A0, 1081 bytes, `ret 8`.
++// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770.cpp
+index 8dd4098..ca61f4c 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770.cpp
+@@ -1,75 +1,9 @@
+-// Original Ego_d variable/parameter names, and original same-TU landscape member/helper.
++// CEngineMap::PeekInterpolatedWaterHeight(const long mapx, const long mapy, const long distance_to_look) const -- the mean water surface height of the wet cells
++//   round (mapx, mapy), or round the first wet cell found near it.
+ // Leaf: ?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z
+-// Flags: /d2inlT400
+-// Inline-budget: retail expands the original same-TU PeekLandscapeHeight; T301 calls it and T400 expands it exactly.
+-// Retail-asm: 00B419F4 fld dword ptr [esp+2Ch],00B419F8 fistp dword ptr [esp+30h]; shared GFFloatToLongNear.
+-#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-
+-namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }
+-
+-float CEngineMap::PeekLandscapeHeight(long xp, long yp) const
+-{
+-    if (!MapHasDataAtPoint(xp,yp)) {
+-        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(
+-            PeekWorldX() + xp,
+-            PeekWorldY() + yp);
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY()))
+-            return map->PeekLandscapeHeight(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY());
+-        if (xp < 0)
+-            xp = 0;
+-        else if (xp > PeekWidth() - 1)
+-            xp = PeekWidth() - 1;
+-        if (yp < 0)
+-            yp = 0;
+-        else if (yp > PeekHeight() - 1)
+-            yp = PeekHeight() - 1;
+-    }
+-    if (GameMap)
+-        return QuantiseLandscapeHeight(GameMap->DrawBlockGetSizeZAt(xp, yp, 1.0f));
+-    return 0.0f;
+-}
+-
+-float CEngineMap::PeekInterpolatedWaterHeight(const long mapx, const long mapy, const long distance_to_look) const
+-{
+-    long min_i = mapx - distance_to_look;
+-    long min_j = mapy - distance_to_look;
+-    long max_i = mapx + distance_to_look;
+-    long max_j = mapy + distance_to_look;
+-    if (!PeekHasWater(mapx, mapy)) {
+-        bool found = false;
+-        for (long i = min_i; i <= max_i && !found; ++i) {
+-            for (long j = min_j; j <= max_j && !found; ++j) {
+-                if (PeekHasWaterFast(i, j)) {
+-                    min_i = i - distance_to_look;
+-                    min_j = j - distance_to_look;
+-                    max_i = i + distance_to_look;
+-                    max_j = j + distance_to_look;
+-                    found = true;
+-                }
+-            }
+-        }
+-        if (!found)
+-            return 0.0f;
+-    }
+-    float total_water_depth = 0.0f;
+-    float points_with_water = 0.0f;
+-    for (long i = min_i; i <= max_i; ++i) {
+-        for (long j = min_j; j <= max_j; ++j) {
+-            float water_depth = PeekWaterDepth(i, j);
+-            if (water_depth > 0.001f) {
+-                total_water_depth += PeekLandscapeHeight(i, j) + water_depth;
+-                points_with_water += 1.0f;
+-            }
+-        }
+-    }
+-    return points_with_water > 0.0f ? total_water_depth / points_with_water : 0.0f;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail-asm: the shared engine/GFFloatToLongNear.h; addresses in the included file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B41770, 777 bytes, `ret 0Ch`.
++// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterHeight_00b41a80.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterHeight_00b41a80.cpp
+index 39592af..2678215 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterHeight_00b41a80.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekWaterHeight_00b41a80.cpp
+@@ -1,29 +1,8 @@
+-// CEngineMap::PeekWaterHeight(long x, long y) const -- the water surface height at map cell (x, y): the landscape height under it plus the water depth where the depth exceeds 0.001, else 0
++// CEngineMap::PeekWaterHeight(const long mapx, const long mapy) const -- the height of the water surface at a cell, 0 where the water is not deeper than 0.001.
+ // Leaf: ?PeekWaterHeight@CEngineMap@@QBEMJJ@Z
+-// Flags: /d2inlT576
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B41A80, 424 bytes, thiscall, `ret 8`.
+-// Identity: Ego_r.pdb 0x009E19B0 / FableWin.pdb 0x02D5DD80 ?PeekWaterHeight@CEngineMap@@QBEMJJ@Z.
+-// Shape: FableWin 0x02D5DD80: depth = PeekWaterDepth(x, y); depth > 0.001 ? PeekLandscapeHeight(x, y) + depth : 0. PeekLandscapeHeight is
+-//   the header inline body (FABLE_RETAIL_CENGINEMAP_PEEK_BODIES), expanded here as in the landed rows of this TU; its neighbour branch
+-//   calls the COMDAT copy 0x00B439C0. Retail's literals are floats (FableWin: the 0 is a double).
+-// Callees: CEngineMap::PeekWaterDepth 0x00B40BD0, CEngineMap::PeekLandscapeHeight 0x00B439C0, CIDrawMap::DrawBlockGetSizeZAt (slot 5).
+-// Retail-asm: 0x00B41BEA `fistp dword ptr [esp+1Ch]` -- engine/GFFloatToLongNear.h inside the inline CEngineMap::QuantiseLandscapeHeight.
+-//   This row carries no asm of its own.
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
+-#define FABLE_RETAIL_CENGINEMAP_PEEKWATERHEIGHT
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-
+-float CEngineMap::PeekWaterHeight(long x, long y) const
+-{
+-    float depth = PeekWaterDepth(x, y);
+-    return depth > 0.001f ? PeekLandscapeHeight(x, y) + depth : 0.0f;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail-asm: the shared engine/GFFloatToLongNear.h; addresses in the included file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B41A80, 424 bytes, `ret 8`.
++// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30.cpp
+index 4434486..453ab55 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30.cpp
+@@ -1,52 +1,8 @@
+-// CEngineMap::PeekInterpolatedWaterDepth(long x, long y, long radius) const -- average water depth (over 0.001) of the square of cells within radius of (x, y); when (x, y) itself is dry, the square is re-centred on the first wet cell found inside it (scanning x outer, y inner), and 0 is returned when there is none
+-// Grade: RELOCATION_MATCH -- bounds written mins first (minX, minY, maxX, maxY) in both the initial setup and the re-centring block; the earlier x-pair-first order (minX, maxX, minY, maxY) left 377v377 register scheduling (prologue x + radius in ecx, re-centring eax/ecx/edx), and y-first / max-first orders were worse.
++// CEngineMap::PeekInterpolatedWaterDepth(const long mapx, const long mapy, const long distance_to_look) const -- the mean water depth of the wet cells round
++//   (mapx, mapy), or round the first wet cell found near it.
+ // Leaf: ?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B41C30, 377 bytes, thiscall `ret 0Ch`, float result in st(0).
+-// Identity (proven): Ego_r.pdb ?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z (const, three longs, float -- the row's
+-//   three stack arguments and x87 result); its callees are the Ego_r CEngineMap members PeekHasWaterFast(long, long) const
+-//   0x00B40260 and PeekWaterDepth(long, long) const 0x00B40BD0 (their siblings PeekInterpolatedHasWaterFast /
+-//   PeekInterpolatedWaterType take the same (x, y, radius)). No callers in retail (an emitted out-of-line copy).
+-// Shape: one ternary return at the end, so the not-found `return 0.0f` keeps its own epilogue as in retail.
+-// Globals: 0.0f 0x0122DEDC, 1.0f 0x0122DED8, 0.001f 0x012A1ED8.
+-class CEngineMap {
+-public:
+-    bool PeekHasWaterFast(long x, long y) const;           // 0x00B40260
+-    float PeekWaterDepth(long x, long y) const;            // 0x00B40BD0
+-    float PeekInterpolatedWaterDepth(long x, long y, long radius) const;
+-};
+-
+-float CEngineMap::PeekInterpolatedWaterDepth(long x, long y, long radius) const
+-{
+-    long minX = x - radius;
+-    long minY = y - radius;
+-    long maxX = x + radius;
+-    long maxY = y + radius;
+-    if (!PeekHasWaterFast(x, y)) {
+-        bool found = false;
+-        for (long i = minX; i <= maxX && !found; ++i) {
+-            for (long j = minY; j <= maxY && !found; ++j) {
+-                if (PeekHasWaterFast(i, j)) {
+-                    minX = i - radius;
+-                    minY = j - radius;
+-                    maxX = i + radius;
+-                    maxY = j + radius;
+-                    found = true;
+-                }
+-            }
+-        }
+-        if (!found)
+-            return 0.0f;
+-    }
+-    float total = 0.0f;
+-    float count = 0.0f;
+-    for (long i = minX; i <= maxX; ++i) {
+-        for (long j = minY; j <= maxY; ++j) {
+-            float depth = PeekWaterDepth(i, j);
+-            if (depth > 0.001f) {
+-                total += depth;
+-                count += 1.0f;
+-            }
+-        }
+-    }
+-    return count > 0.0f ? total / count : 0.0f;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B41C30, 377 bytes, `ret 0Ch`.
++// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeId_00b43720.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeId_00b43720.cpp
+index 22d4dee..b52bfae 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeId_00b43720.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeId_00b43720.cpp
+@@ -1,40 +1,9 @@
+-// Inferred: compare an equivalent bounds-control spelling; no added locals or arithmetic.
+-// Original Ego_d locals: xp, yp, level, and one block-local map.
+-// FTOL_SCOPE_TRAPPER is checked-build-only and generates no release operations.
+-// Original global: NEngineInternal::GPEngineWorldMap (Anniversary PDB and native engine forwarders).
++// CEngineMap::PeekThemeId(long xp, long yp, long level) const -- the engine theme of a cell in one layer; a cell outside this map is asked of the map that
++//   holds it, or clamped to the edge.
+ // Leaf: ?PeekThemeId@CEngineMap@@QBEJJJJ@Z
+-// Inline-budget: native expands GetMap here.
+-// Flags: /d2inlT301
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-
+-namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }
+-
+-long CEngineMap::PeekThemeId(long xp, long yp, long level) const
+-{
+-    if (!MapHasDataAtPoint(xp,yp)) {
+-        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(
+-            PeekWorldX() + xp,
+-            PeekWorldY() + yp);
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY()))
+-            return map->PeekThemeId(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY(), level);
+-        if (xp < 0)
+-            xp = 0;
+-        else if (xp > PeekWidth() - 1)
+-            xp = PeekWidth() - 1;
+-        if (yp < 0)
+-            yp = 0;
+-        else if (yp > PeekHeight() - 1)
+-            yp = PeekHeight() - 1;
+-    }
+-    if (GameMap)
+-        return GameMap->DrawGetEngineThemeAt(xp, yp, level);
+-    return 0;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B43720, 324 bytes, `ret 0Ch`.
++// The body is inline in engine/CEngineMap.h (engine_world_map_inline.hpp); the compiler writes this copy in the file of PeekMapNormal 0x00B3F5E0
++//   (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeBlend_00b43870.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeBlend_00b43870.cpp
+index 15a1529..2e5be70 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeBlend_00b43870.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekThemeBlend_00b43870.cpp
+@@ -1,39 +1,8 @@
+-// Original Ego_d locals: xp, yp, level, and one block-local map.
+-// FTOL_SCOPE_TRAPPER is checked-build-only and generates no release operations.
+-// Original global: NEngineInternal::GPEngineWorldMap (Anniversary PDB and native engine forwarders).
++// CEngineMap::PeekThemeBlend(long xp, long yp, long level) const -- the blend value of a cell in one layer; cells outside this map as in PeekThemeId.
+ // Leaf: ?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z
+-// Inline-budget: original nested GetMap bounds are expanded in retail.
+-// Flags: /d2inlT301
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-
+-namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }
+-
+-unsigned char CEngineMap::PeekThemeBlend(long xp, long yp, long level) const
+-{
+-    if (!MapHasDataAtPoint(xp,yp)) {
+-        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(
+-            PeekWorldX() + xp,
+-            PeekWorldY() + yp);
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY()))
+-            return map->PeekThemeBlend(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY(), level);
+-        if (xp < 0)
+-            xp = 0;
+-        else if (xp > PeekWidth() - 1)
+-            xp = PeekWidth() - 1;
+-        if (yp < 0)
+-            yp = 0;
+-        else if (yp > PeekHeight() - 1)
+-            yp = PeekHeight() - 1;
+-    }
+-    if (GameMap)
+-        return GameMap->DrawGetEngineBlendAt(xp, yp, level);
+-    return 0;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B43870, 324 bytes, `ret 0Ch`.
++// The body is inline in engine/CEngineMap.h (engine_world_map_inline.hpp); the compiler writes this copy in the file of PeekMapNormal 0x00B3F5E0
++//   (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CEngineMap_PeekLandscapeHeight_00b439c0.cpp b/rebuild/src/compiled/00/b4/CEngineMap_PeekLandscapeHeight_00b439c0.cpp
+index 5a80a88..1d99eb2 100644
+--- a/rebuild/src/compiled/00/b4/CEngineMap_PeekLandscapeHeight_00b439c0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_PeekLandscapeHeight_00b439c0.cpp
+@@ -1,40 +1,9 @@
+-// Original Ego_d locals: xp, yp, and one block-local map.
+-// FTOL_SCOPE_TRAPPER is checked-build-only and generates no release operations.
+-// Original global: NEngineInternal::GPEngineWorldMap (Anniversary PDB and native engine forwarders).
++// CEngineMap::PeekLandscapeHeight(long xp, long yp) const -- the height of the landscape at a cell in steps of 1/128; cells outside this map as in PeekThemeId.
+ // Leaf: ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+-// Inline-budget: original nested GetMap bounds are expanded in retail.
+-// Flags: /d2inlT301
+-// Retail-asm: 00B43AFC fld dword ptr [esp+1Ch], 00B43B00 fistp dword ptr [esp+18h]; shared GFFloatToLongNear inside QuantiseLandscapeHeight.
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-
+-namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }
+-
+-float CEngineMap::PeekLandscapeHeight(long xp, long yp) const
+-{
+-    if (!MapHasDataAtPoint(xp,yp)) {
+-        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(
+-            PeekWorldX() + xp,
+-            PeekWorldY() + yp);
+-        if (map && map->MapHasDataAtPoint(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY()))
+-            return map->PeekLandscapeHeight(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY());
+-        if (xp < 0)
+-            xp = 0;
+-        else if (xp > PeekWidth() - 1)
+-            xp = PeekWidth() - 1;
+-        if (yp < 0)
+-            yp = 0;
+-        else if (yp > PeekHeight() - 1)
+-            yp = PeekHeight() - 1;
+-    }
+-    if (GameMap)
+-        return QuantiseLandscapeHeight(GameMap->DrawBlockGetSizeZAt(xp, yp, 1.0f));
+-    return 0.0f;
+-}
+\ No newline at end of file
++// Flags: /d2inlT1283
++// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
++// Retail-asm: the shared engine/GFFloatToLongNear.h; addresses in the included file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B439C0, 356 bytes, `ret 8`.
++// The body is inline in engine/CEngineMap.h (engine_world_map_inline.hpp); the compiler writes this copy in the file of PeekMapNormal 0x00B3F5E0
++//   (engine_world_map.cpp), which is included here.
++#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
+index f8aaa3a..1d93dfb 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
+@@ -1,31 +1,115 @@
+-// CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const -- rejects weather boxes outside the distance /
+-// frustum limits: the box's smallest particle span is its radius; a box whose centre lies further than radius + span from the camera,
+-// or whose span matrix the camera clips, is WEATHER_BOX_CLIPPED.
++// CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const -- a weather box whose centre lies further than radius plus its
++//   smallest span from the camera, or whose span matrix the camera clips, is WEATHER_BOX_CLIPPED.
+ // Leaf: ?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B51F60, 292 bytes. Native minimum uses ordered less-than (including NaNs); distance
+-// rejection treats unordered as outside.
+-// NF46 (round 7): ported onto the shared headers, as the same body already lives in the landed RenderRain TU 0x00B54890 (chunk 2037).
+-//   Identity: Ego_r.pdb / FableWin.pdb ?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z (private
+-//   const; was landed as CWeatherRendererMethods::ClipBoxToCamera, a local stand-in). The 0x01436EA0 global is NEngineInternal::GPCamera
+-//   (Ego_r.pdb / FableWin.pdb ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A; was gWeatherCamera / CWeatherCameraMethods), its position
+-//   CEngineCamera::PeekCameraPos() (CameraDesc.WorldPosition) and CEngineCamera::ClipBox(const CMatrix3x4&) const 0x00B30610 (Ego_r.pdb);
+-//   the box span is Settings.ParticleBoxSpan (CEngineWeatherSettings, +0x114 + 0xC0).
++// Inline-budget: FABLE_FORCEINLINE for CEngineMap::MapHasDataAtPoint, CEngineMap::PeekLandscapeHeight and CEngineWorldMap::GetMap(x, y)
++//   (FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE, set by this file only) -- ClipBoxToLandscape 0x00B52DD0 expands all three at every site
++//   (0x00B52E73..0x00B53F22). Plain C++ leaves calls there (562 bytes differ). No /d2inlT<N> does it for the file: tried 60, 93, 100, 120,
++//   150, 200, 250, 304, 400, 507, 700, 1000, 1300 without a forced inline (ClipBoxToLandscape differs each time) and 93, 118, 150, 507,
++//   1000, 1300 with only the two forced CEngineWorldMap members of the header: 1000 and 1300 give ClipBoxToLandscape, but from 118 on
++//   RenderRain 0x00B54890 and RenderSnow 0x00B54E30 expand helpers that retail calls. The three functions stay in one file: without the
++//   body of ClipBoxToLandscape in it RenderRain and RenderSnow differ in 27 bytes each. Smallest set: leaving out any one of the five
++//   forced members makes ClipBoxToLandscape differ.
++// Retail-asm: bare `fld ; fistp dword ptr ; fild` blocks of the shared helpers in ClipBoxToLandscape: engine/GFFloatToLongFloor.h at 0x00B52E22,
++//   0x00B52E56, 0x00B5326F, 0x00B536F0; engine/GFFloatToLongCeil.h at 0x00B532A3, 0x00B536BC, 0x00B53B09, 0x00B53B3D; engine/GFFloatToLongNear.h
++//   (CEngineMap::QuantiseLandscapeHeight) at 0x00B53231, 0x00B5367E, 0x00B53ACB, 0x00B53F1F. Each helper header has the proof that no VC7.1 C++
++//   spelling emits a bare dword fistp. No asm of its own in this file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B51F60, 292 bytes.
++// File: engine_weather_renderer.cpp (FableWin.pdb), six functions in the order of its lines: ClipBoxToCamera 915-933, ClipBoxToLandscape 938-979
++//   (0x00B52DD0), ClipBoxToWeatherMaskSphere 984-997 (0x00B52090), SetCommonParticleShaderConstants 1156-1169 (0x00B52160), RenderRain 1200-1282
++//   (0x00B54890), RenderSnow 1308-1385 (0x00B54E30). The other five rows include this file. RenderRainBox, RenderSnowBox and the rest of the original
++//   file have rows of their own.
++// Identity (two sources): Ego_r.pdb / FableWin.pdb, names of the functions, parameters and globals (NEngineInternal::GP..). The enumerator names
++//   WEATHER_BOX_VISIBLE (0) / WEATHER_BOX_CLIPPED (1) are descriptive: no PDB has the enumerators of EWeatherBoxVisible.
++#include "fable_compiler.h"
+ #define FABLE_RETAIL_CENGINECOMPONENT
+ #define FABLE_RETAIL_CENGINEWEATHERRENDERER
+ #define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
+ #define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
+ #define FABLE_RETAIL_CENGINEWEATHERSETTINGS_TAIL
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CGRAPHICINFO_GETVOLUMETEXTURE
++#define FABLE_RETAIL_CRENDERMANAGERCORE
++#define FABLE_RETAIL_CRENDERMANAGERCORE_VOLUMETEXTURE_INLINE
++#define FABLE_RETAIL_CTEXTURE
+ #define FABLE_RETAIL_CENGINECAMERA_POSITION
++#define FABLE_RETAIL_CENGINECAMERA_NONHOMOGENOUS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENVIRONMENTDEF_PARENT
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+ #define FABLE_RETAIL_CENGINECAMERA_CLIPBOX
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_CLIPBODIES
++#define FABLE_RETAIL_CENGINEMAP_PEEK
++#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
++#define FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
++#define FABLE_RETAIL_CIDRAWMAP
++#define FABLE_RETAIL_CIDRAWMAP_DRAW
++#define FABLE_RETAIL_CENGINEWORLDMAP
++#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
++#define FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE
++#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOW
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
++#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
++#define FABLE_RETAIL_CRENDERSTATEMANAGER_POINTSPRITE_INLINE
++#define FABLE_RETAIL_CENGINEENVIRONMENT
++#define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CDISPLAYMANAGER_GETVIEWPORT
++#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+ #include "fable_string.h"
+ #include "engine/C3DVector.h"
+-#include "engine/CMatrix3x4.h"
+ #include "engine/CEngineWeatherRenderer.h"
++#include "engine/CEngineResourceManager.h"
++#include "engine/CGraphicInfo.h"
++#include "engine/CVolumeTexture.h"
++#include "engine/CRenderManager.h"
++#include "engine/CShaderRenderManager.h"
++#include "engine/CRenderStateCaptureBlock.h"
++#include "engine/CEngineEnvironment.h"
++#include "engine/Win32Types.h"
++#include "engine/Direct3D9Types.h"
++#include "engine/CDisplayManager.h"
++#include "engine/CEnvironmentDef.h"
++#include "engine/CArray.h"
+ #include "engine/CEngineCamera.h"
+-#include <math.h>
++#include "engine/C3DBoundingSphere.h"
++#include "engine/CEngineMap.h"
++#include "engine/CEngineWorldMap.h"
++#include "engine/CIDrawMap.h"
++#include "engine/GFFloatToLongFloor.h"
++#include "engine/GFFloatToLongCeil.h"
++extern "C" double __cdecl sqrt(double value);
++#pragma intrinsic(sqrt)
++#define WEATHER_MIN(a, b) ((a) < (b) ? (a) : (b))
++
++namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
++namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
++namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
++namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
++namespace NEngineInternal { extern CEngineEnvironment* GPEngineEnvironment; }                             // 0x01436E48
++namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }                // 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (Ego_r.pdb + FableWin.pdb)
++
++inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
++{
++    return index < GraphicList.size() ? &GraphicList[index] : 0;
++}
++FABLE_FORCEINLINE const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFrame(unsigned long graphic, unsigned long frame) const
++{
++    return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
++}
+ 
+ namespace NEngineInternal { extern CEngineCamera* GPCamera; }                          // 0x01436EA0
+-#define WEATHER_MIN(a, b) ((a) < (b) ? (a) : (b))
+ 
+ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const
+ {
+@@ -47,4 +131,185 @@ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCame
+     }
+     return WEATHER_BOX_CLIPPED;
+ }
+-#undef WEATHER_MIN
++
++CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToLandscape(const C3DVector& box_centre) const
++{
++    const float half_side_x = Settings.ParticleBoxSpan.X * 0.5f;
++    const float half_side_y = Settings.ParticleBoxSpan.Y * 0.5f;
++    const float half_side_z = Settings.ParticleBoxSpan.Z * 0.5f;
++    const float test_z = box_centre.Z + half_side_z;
++    long test_pos_x = GFFloatToLongFloor(box_centre.X - half_side_x);
++    long test_pos_y = GFFloatToLongFloor(box_centre.Y - half_side_y);
++    if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(test_pos_x, test_pos_y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(test_pos_x, test_pos_y) < test_z)
++    {
++        return WEATHER_BOX_VISIBLE;
++    }
++    test_pos_x = GFFloatToLongFloor(box_centre.X - half_side_x);
++    test_pos_y = GFFloatToLongCeil(box_centre.Y + half_side_y);
++    if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(test_pos_x, test_pos_y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(test_pos_x, test_pos_y) < test_z)
++    {
++        return WEATHER_BOX_VISIBLE;
++    }
++    test_pos_x = GFFloatToLongCeil(box_centre.X + half_side_x);
++    test_pos_y = GFFloatToLongFloor(box_centre.Y - half_side_y);
++    if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(test_pos_x, test_pos_y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(test_pos_x, test_pos_y) < test_z)
++    {
++        return WEATHER_BOX_VISIBLE;
++    }
++    test_pos_x = GFFloatToLongCeil(box_centre.X + half_side_x);
++    test_pos_y = GFFloatToLongCeil(box_centre.Y + half_side_y);
++    if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(test_pos_x, test_pos_y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(test_pos_x, test_pos_y) < test_z)
++    {
++        return WEATHER_BOX_VISIBLE;
++    }
++    return WEATHER_BOX_CLIPPED;
++}
++
++CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere(const C3DVector& pos) const
++{
++    float box_radius = (float)sqrt(GetBoxBoundingSphereRadiusSquared());
++    for (long i = 0; i < 3; ++i) {
++        const C3DBoundingSphere& sphere = WeatherMaskList[i].BSphere;
++        if ((pos - sphere.GetCenter()).GetMagnitude() < box_radius + sphere.Radius)
++            return WEATHER_BOX_CLIPPED;
++    }
++    return WEATHER_BOX_VISIBLE;
++}
++
++void CEngineWeatherRenderer::SetCommonParticleShaderConstants(long& index)
++{
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, Settings.ParticleBoxSpan.X, Settings.ParticleBoxSpan.Y, Settings.ParticleBoxSpan.Z, 8388608.0f);
++    for (long m = 0; m < 3; ++m) {
++        const CMatrix3x4& transform = WeatherMaskList[m].InvTransform;
++        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E11, transform.E21, transform.E31, transform.E41);
++        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E12, transform.E22, transform.E32, transform.E42);
++        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E13, transform.E23, transform.E33, transform.E43);
++        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, WeatherMaskList[m].BBox.PeekMinCoord(), 0.0f);
++        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, WeatherMaskList[m].BBox.PeekMaxCoord(), 0.0f);
++    }
++}
++
++void CEngineWeatherRenderer::RenderRain(const CEngineComponentRenderParams& params)
++{
++    CRenderStateScopedCaptureBlock capture;
++    CVolumeTexture* texture;
++    if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphic(NEngineInternal::GPEnvironmentDef->RainTexturePC)->GetVolumeTexture(&texture, 0))
++        return;
++    NEngineInternal::GPRenderManager->AttachVolumeTextureToStage(0, texture);
++    NEngineInternal::GPRenderManager->SelectVertexBuffer(0, &RainVertexBuffer);
++    NEngineInternal::GPRenderManager->SelectIndexBuffer(&RainIndexBuffer, 0);
++
++    const CMatrix3x4& view = NEngineInternal::GPCamera->PeekNonHomogenousViewTransform();
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(1, view.E11, view.E21, view.E31, view.E41);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(2, view.E12, view.E22, view.E32, view.E42);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(3, view.E13, view.E23, view.E33, view.E43);
++    const CMatrix3x4& inverse = NEngineInternal::GPCamera->PeekInverseNonHomogenousViewTransform();
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(4, inverse.E11, inverse.E21, inverse.E31, inverse.E41);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(5, inverse.E12, inverse.E22, inverse.E32, inverse.E42);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(6, inverse.E13, inverse.E23, inverse.E33, inverse.E43);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(7, Settings.RainDropSize.X,
++        (Settings.RainDropSize.Y - Settings.RainDropMinSize.Y) * Settings.CurrentRainStrength + Settings.RainDropMinSize.Y,
++        Settings.RainFadeEnd / (Settings.RainFadeStart - Settings.RainFadeEnd) + 1.0f,
++        1.0f / (Settings.RainFadeEnd - Settings.RainFadeStart));
++    long constant = 9;
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(8, Settings.WindVector.X * Settings.RainWindSpeedMultiplier,
++        Settings.WindVector.Y * Settings.RainWindSpeedMultiplier, Settings.WindVector.Z * Settings.RainWindSpeedMultiplier, Settings.RainTimePassed);
++    SetCommonParticleShaderConstants(constant);
++    for (long set = 0; set < 5; ++set)
++        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(constant++, Settings.RainWindFactors[(unsigned long)set % 5],
++            Settings.RainSpeedFactors[(unsigned long)set % 5], Settings.RainMaxAlpha, 0.0f);
++
++    float max_z = Settings.ParticleBoxSpan.Z * 5.0f;
++    CArray<C3DVector> boxes;
++    CArray<C3DVector> clipped_boxes;
++    long level = 1;
++    for (float z = Settings.ParticleBoxSpan.Z * -4.0f; z < max_z; z += Settings.ParticleBoxSpan.Z, ++level) {
++        for (long i = 0; i < 81; ++i) {
++            C3DVector pos(Settings.ParticleBoxPos[i].X, Settings.ParticleBoxPos[i].Y, Settings.ParticleBoxPos[i].Z + z);
++            float radius = Settings.RainFadeEnd;
++            EWeatherBoxVisible& visible = SavedBoxVisibility[i * level];
++            if (!Settings.ParticleBoxLocked)
++                visible = ClipBoxToCamera(pos, radius);
++            if (visible != WEATHER_BOX_VISIBLE)
++                continue;
++            if (ClipBoxToLandscape(pos) != WEATHER_BOX_VISIBLE)
++                continue;
++            if (ClipBoxToWeatherMaskSphere(pos) == WEATHER_BOX_CLIPPED)
++                clipped_boxes.push_back(pos);
++            else
++                boxes.push_back(pos);
++        }
++    }
++
++    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(RainParticlePixelShader);
++    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(RainParticleVertexShader, false);
++    long count = boxes.size();
++    for (long b = 0; b < count; ++b)
++        RenderRainBox(boxes[b]);
++    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(RainParticleClippingVertexShader, false);
++    long clipped_count = clipped_boxes.size();
++    for (long c = 0; c < clipped_count; ++c)
++        RenderRainBox(clipped_boxes[c]);
++}
++
++void CEngineWeatherRenderer::RenderSnow(const CEngineComponentRenderParams& params)
++{
++    CRenderStateScopedCaptureBlock capture;
++    CGraphicFrame frame;
++    long texture = NEngineInternal::GPEnvironmentDef->SnowTexture;
++    if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphicInfoFrame(texture, 0)->GetFrame(frame, 0, 0))
++        return;
++    NEngineInternal::GPRenderManager->AttachTextureToStage(3, frame.GetTexture());
++    NEngineInternal::GPRenderManager->SelectVertexBuffer(0, &SnowVertexBuffer);
++    NEngineInternal::GPRenderManager->SetPointSpriteEnable(true);
++    NEngineInternal::GPRenderManager->SetPointScaleEnable(true);
++
++    C3DVector wind = NEngineInternal::GPEngineEnvironment->GetClampedScaledCurrentWindVector(Settings.WeatherWindSpeedMultiplier,
++        Settings.WeatherWindMinSpeed, Settings.WeatherWindMaxSpeed);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(1, wind.X * Settings.SnowWindSpeedMultiplier,
++        wind.Y * Settings.SnowWindSpeedMultiplier, wind.Z * Settings.SnowWindSpeedMultiplier, Settings.SnowTimePassed);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(2,
++        Settings.SnowFadeEnd / (Settings.SnowFadeStart - Settings.SnowFadeEnd) + 1.0f,
++        1.0f / (Settings.SnowFadeEnd - Settings.SnowFadeStart), Settings.SnowMaxAlpha, 0.0f);
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(3,
++        (float)NEngineInternal::GPDisplayManager->GetViewport().GetHeight() * Settings.SnowflakeBaseSize,
++        Settings.SnowflakeScaleOffset, Settings.SnowflakeScaleDistanceFactor, Settings.SnowflakeScaleDistanceSqrFactor);
++    long constant = 5;
++    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(4, Settings.SnowflakeScaleMin, Settings.SnowflakeScaleMax, 0.0f, 0.0f);
++    SetCommonParticleShaderConstants(constant);
++    for (long set = 0; set < 5; ++set)
++        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(constant++, Settings.SnowWindFactors[set % 5],
++            Settings.SnowSpeedFactors[set % 5], 0.0f, 0.0f);
++
++    float max_z = Settings.ParticleBoxSpan.Z * 5.0f;
++    CArray<C3DVector> boxes;
++    CArray<C3DVector> clipped_boxes;
++    long level = 1;
++    for (float z = Settings.ParticleBoxSpan.Z * -4.0f; z < max_z; z += Settings.ParticleBoxSpan.Z, ++level) {
++        for (long i = 0; i < 81; ++i) {
++            C3DVector pos(Settings.ParticleBoxPos[i].X, Settings.ParticleBoxPos[i].Y, Settings.ParticleBoxPos[i].Z + z);
++            float radius = Settings.SnowFadeEnd;
++            EWeatherBoxVisible& visible = SavedBoxVisibility[i * level];
++            if (!Settings.ParticleBoxLocked)
++                visible = ClipBoxToCamera(pos, radius);
++            if (visible != WEATHER_BOX_VISIBLE)
++                continue;
++            if (ClipBoxToLandscape(pos) != WEATHER_BOX_VISIBLE)
++                continue;
++            if (ClipBoxToWeatherMaskSphere(pos) == WEATHER_BOX_CLIPPED)
++                clipped_boxes.push_back(pos);
++            else
++                boxes.push_back(pos);
++        }
++    }
++
++    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(SnowParticlePixelShader);
++    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(SnowParticleVertexShader, false);
++    long count = boxes.size();
++    for (long b = 0; b < count; ++b)
++        RenderSnowBox(boxes[b]);
++    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(SnowParticleClippingVertexShader, false);
++    long clipped_count = clipped_boxes.size();
++    for (long c = 0; c < clipped_count; ++c)
++        RenderSnowBox(clipped_boxes[c]);
++}
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090.cpp
+index 3d90cee..bde7cee 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToWeatherMaskSphere_00b52090.cpp
+@@ -1,40 +1,6 @@
++// CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere(const C3DVector& pos) const -- WEATHER_BOX_CLIPPED when the point lies in one of the three weather
++//   masks' bounding spheres grown by the bounding sphere of the weather box.
+ // Leaf: ?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+-// CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere(const C3DVector& pos) const -- WEATHER_BOX_CLIPPED (1) when the point lies within any of the three weather masks' bounding spheres grown by the weather box's bounding-sphere radius
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local Length respelled GetMagnitude (the header / FableWin.pdb method, same computation).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B52090, 142 bytes (+ int3 padding).
+-// Callees: CEngineWeatherRenderer::GetBoxBoundingSphereRadiusSquared() @ 0x00B50E50 (float), the `fsqrt` intrinsic.
+-// NF35 (2026-11-16): renamed from the descriptive IsPointInPrecipitation to Ego_r + FableWin
+-//   ?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z (private const, enum result) and moved
+-//   onto engine/CEngineWeatherRenderer.h (RENDERRAIN typed layout + CLIPBODIES: GetBoxBoundingSphereRadiusSquared private const, ABEMXZ).
+-// Old layout note: engine/CEngineWeatherRenderer.h keeps WeatherMaskList (CWeatherMask[3], 0x5c bytes each) at +0x66c as opaque bytes;
+-//   a CWeatherMask starts with its C3DBoundingSphere BSphere { C3DVector Centre; float Radius; } (Ego_r.pdb), so the
+-//   class is modelled locally with the masks typed.
+-// Shape: the box radius is a named float local (stored once to the frame); the loop walks the masks by pointer (stride
+-//   0x5c) with an int counter; the sphere centre comes through a BY-VALUE getter (`GetCentre()`, a memberwise-copied C3DVector
+-//   temporary: x/y stay on the FPU, z is copied as a dword into the frame) and `(point - centre).Length()` builds the
+-//   difference through C3DVector's value constructor (dx spilled to the frame), VC summing z*z + y*y before x*x; the 0x1c
+-//   frame is the box radius plus the two vector temporaries. `Length() < boxRadius + Radius` is `fcompp ; test ah,41h ;
+-//   je`; the result is an int 0/1. (Reading `sphere.Centre` directly folds the subtraction into memory operands.)
+-extern "C" double __cdecl sqrt(double value);
+-#pragma intrinsic(sqrt)
+-
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CENGINECOMPONENT
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_CLIPBODIES
+-#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+-#include "engine/C3DVector.h"
+-#include "engine/CEngineWeatherRenderer.h"
+-
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere(const C3DVector& pos) const
+-{
+-    float boxRadius = (float)sqrt(GetBoxBoundingSphereRadiusSquared());
+-    for (long i = 0; i < 3; ++i) {
+-        const C3DBoundingSphere& sphere = WeatherMaskList[i].BSphere;
+-        if ((pos - sphere.GetCenter()).GetMagnitude() < boxRadius + sphere.Radius)
+-            return WEATHER_BOX_CLIPPED;
+-    }
+-    return WEATHER_BOX_VISIBLE;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B52090, 142 bytes. Callee: CEngineWeatherRenderer::GetBoxBoundingSphereRadiusSquared 0x00B50E50.
++// The body stands in the file of ClipBoxToCamera 0x00B51F60 (engine_weather_renderer.cpp), which is included here.
++#include "../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160.cpp
+index 29f0ebb..740043a 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_SetCommonParticleShaderConstants_00b52160.cpp
+@@ -1,34 +1,6 @@
++// CEngineWeatherRenderer::SetCommonParticleShaderConstants(long& index) -- hands the box span and, for each of the three weather masks, its transposed
++//   inverse transform and its box corners to the vertex shader.
+ // Leaf: ?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z
+-// CEngineWeatherRenderer::SetCommonParticleShaderConstants(long& index) -- upload span and three clipping masks.
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail 00b52160, 235 bytes. Shared PDB layout agrees: Settings+0xc0=ParticleBoxSpan;
+-// WeatherMaskList+0x28=InvTransform. Calls 00989b00 four-float and 00989a60 vector shader setters.
+-// NF35 (2026-11-16): renamed from the stand-in WeatherRendererMethods::SetCommonParticleShaderConstants(long*) to Ego_r.pdb + FableWin.pdb
+-//   ?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z (private, long&) and moved onto engine/CEngineWeatherRenderer.h
+-//   (RENDERRAIN typed layout: Settings.ParticleBoxSpan +0x114+0xc0, WeatherMaskList CWeatherMask[3] +0x66c); the five-float constant
+-//   setter 0x00989B00 is ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z (Ego_r + FableWin).
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CENGINECOMPONENT
+-#define FABLE_RETAIL_C3DBOUNDINGBOX
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
+-#include "engine/C3DVector.h"
+-#include "engine/CEngineWeatherRenderer.h"
+-class CShaderRenderManager { public:
+- void SetUserVertexShaderConstant(unsigned long,float,float,float,float); // 0x00989b00
+- void SetUserVertexShaderConstant(unsigned long,const C3DVector&,float); // 0x00989a60 Ego_r.pdb / FableWin.pdb ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z (NF127 q4695; was SetVertexShaderConstant(long,...))
+-};
+-namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; } // 0x01436e14
+-void CEngineWeatherRenderer::SetCommonParticleShaderConstants(long& index) {
+- const C3DVector& span=Settings.ParticleBoxSpan;
+- NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++,span.X,span.Y,span.Z,8388608.0f);
+- CWeatherMask* mask=WeatherMaskList;
+- for(int n=3;n;--n,++mask) {
+-  NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++,mask->InvTransform.E11,mask->InvTransform.E21,mask->InvTransform.E31,mask->InvTransform.E41);
+-  NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++,mask->InvTransform.E12,mask->InvTransform.E22,mask->InvTransform.E32,mask->InvTransform.E42);
+-  NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++,mask->InvTransform.E13,mask->InvTransform.E23,mask->InvTransform.E33,mask->InvTransform.E43);
+-  NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++,mask->BBox.PeekMinCoord(),0.0f);
+-  NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++,mask->BBox.PeekMaxCoord(),0.0f);
+- }
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B52160, 235 bytes. Callees: CShaderRenderManager::SetUserVertexShaderConstant 0x00989B00 / 0x00989A60.
++// The body stands in the file of ClipBoxToCamera 0x00B51F60 (engine_weather_renderer.cpp), which is included here.
++#include "../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0.cpp
+index 6a66877..8e306f8 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0.cpp
+@@ -1,95 +1,9 @@
+-// CEngineWeatherRenderer::ClipBoxToLandscape(const C3DVector& pos) const -- a weather box is clipped when the landscape under all four corners of its footprint lies at or above the box top (a corner without map data, or one whose landscape is below the top, leaves it visible)
+-// Grade: RELOCATION_MATCH (4489v4489) at /d2inlT507 under the chunk-2037 overlay (g8). The residue of g1..g7 (corner 4,
+-//   0x00B53B65..0x00B53F13) was the shared header, not this body: CEngineMap::PeekLandscapeHeight's written-out neighbour test passed
+-//   its named cells to the recursive call; with the call's own argument expressions (engine/CEngineMap.h, IFRETURN opt-in) corner 4
+-//   spills the cells as retail. The body below is g3's unchanged.
++// CEngineWeatherRenderer::ClipBoxToLandscape(const C3DVector& box_centre) const -- a weather box is clipped when the landscape under all four corners
++//   of its footprint lies at or above the top of the box; a corner without map data, or with landscape below the top, leaves it visible.
+ // Leaf: ?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+-// Flags: /d2inlT507
+-// Inline-budget: /d2inlT507 -- inside the two FABLE_FORCEINLINE CEngineWorldMap wrappers (forced: c2 never plain-inlines a callee costing
+-//   over 450, c2.dll 0x1078D248, and MapHasDataAtPoint costs 533) retail expands every CEngineWorldMap::GetMap(x, y) (c1 73, scores 73..146),
+-//   CEngineMap::MapHasDataAtPoint (c1 45, 51..141) and CEngineMap::PeekLandscapeHeight (c1 345, score 506 at f 0.5, four sites);
+-//   tools/inl.sh trace (tools/inl/xL3.txt): T507 is the smallest value that expands all four PeekLandscapeHeight sites (score 506).
+-//   c1 345 is the cost c2021 measured for the same body in the CEngineMap TU (0x00B3F5E0, score 443 at f 1, /d2inlT444).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B52DD0, 4489 bytes (0x00B52DD0..0x00B53F59; int3 padding before and after), thiscall, `ret 4`,
+-//   ebp frame 0x34 + ebx / esi / edi; the dead `pos` home [ebp+8] is reused in corner 4. Callers: RenderRain 0x00B54C65, RenderSnow 0x00B55395.
+-// Identity (two sources): Ego_r.pdb 0x009F3A70 / FableWin.pdb 0x02D3AF40 ?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+-//   (private const; FableWin lists CEngineWorldMap::PeekLandscapeHeight 0x02D3B1F0 and MapHasDataAtPoint 0x02D3B260 right after it, retail
+-//   keeps their uncalled COMDATs in this TU at 0x00B566B0 / 0x00B56880). Enumerator names WEATHER_BOX_VISIBLE (0) / WEATHER_BOX_CLIPPED (1)
+-//   are descriptive (the PDB name sets carry no enumerators of EWeatherBoxVisible).
+-// Callees: CEngineMap::PeekLandscapeHeight 0x00B439C0 (out-of-line copy, called only from the four expanded neighbour paths:
+-//   0x00B531DD / 0x00B5362A / 0x00B53A77 / 0x00B53ECE), CIDrawMap::DrawBlockGetSizeZAt (vtable slot 5, `call [edx+14h]`). Global
+-//   g_pEngineWorldMap 0x01436E8C (established spelling). Constants 0.5f 0x0122F59C, 128.0f 0x012571B0, 1/128 0x012A1F34, 0.0f 0x0122DEDC.
+-// Shape: the half extents X / Y are two float locals and the box top `pos.Z + Span.Z * 0.5f` a third (a C3DVector half takes a 12-byte frame
+-//   node: frame 0x38, grade 2); the four corners in retail's layout order (floor X, floor Y), (floor X, ceil Y), (ceil X, floor Y),
+-//   (ceil X, ceil Y), each `if (!MapHasDataAtPoint(x, y) || PeekLandscapeHeight(x, y) < top) return WEATHER_BOX_VISIBLE;`
+-//   (`fcomp [top] ; test ah,5 ; jnp` to the shared `xor eax,eax` exit). CEngineWorldMap::MapHasDataAtPoint returns CEngineMap's
+-//   if-return body as a setne value (0x00B52F7F..0x00B52F87, then 0x00B530D0 `test al,al`); see hdr/README.md for the header conflict.
+-// Retail-asm: bare `fld ; fistp dword ptr ; fild` blocks of the shared helpers. GFFloatToLongFloor (engine/GFFloatToLongFloor.h) at 0x00B52E22..0x00B52E3C, 0x00B52E56..0x00B52E70, 0x00B5326F..0x00B53289,
+-//   0x00B536F0..0x00B5370A (`fld [v] ; fsub [half] ; fistp dword ptr [r] ; fild [r] ; fadd [one] ; fstp [n] ; mov eax,[v] ; cmp eax,[n] ;
+-//   jne ; inc dword ptr [r]`); GFFloatToLongCeil (engine/GFFloatToLongCeil.h) at 0x00B532A3..0x00B532BD, 0x00B536BC..0x00B536D6,
+-//   0x00B53B09..0x00B53B23, 0x00B53B3D..0x00B53B57 (`fadd [half]` / `fsub [one]` / `dec`); GFFloatToLongNear (QuantiseLandscapeHeight,
+-//   engine/GFFloatToLongNear.h) at 0x00B53231..0x00B53234, 0x00B5367E..0x00B53681, 0x00B53ACB..0x00B53ACE, 0x00B53F1F..0x00B53F22 (bare
+-//   `fld [v] ; fistp dword ptr [r]`). Each helper header carries the proof that no VC7.1 C++ spelling emits a bare dword fistp. Per-site attempts
+-//   (one fragment TU, cl 13.10.3077 /O2 and /O2 /QIfist; table probe/asm/result.tsv, spellings probe/asm/spell.tsv): Near sites 32 C++
+-//   spellings ((long)x, (int)x, (short)x, (long)(double)x, (long)(x + 0.5f), (long)floor(x + 0.5f), the magic-number add, (__int64)x, ...),
+-//   Floor sites 30 ((long)floor(x), floorf, (long)x with a compare fix-up, (long)(x - 0.5f) with retail's == fix-up written in C++, ...),
+-//   Ceil sites 31 (the ceil mirrors, -(long)floor(-x), ...): every one calls __ftol2 under /O2 and emits `fistp qword` under /QIfist,
+-//   never a bare `fistp dword`; 12 intrinsic spellings (_mm_cvtss_si32, _mm_cvttss_si32, _mm_cvt_ss2si, _mm_cvtt_ss2si, _mm_cvtsd_si32,
+-//   _mm_cvttsd_si32, _mm_cvtps_pi32, _mm_cvttps_pi32, _mm_cvtps_epi32, _mm_cvttps_epi32 + two biased forms) emit cvtss2si / cvttss2si /
+-//   cvtsd2si / cvttsd2si / cvtps2pi / cvttps2pi / cvtps2dq / cvttps2dq. So the shared helpers stay (ASM_RULES step 2).
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CENGINECOMPONENT
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
+-#define FABLE_RETAIL_CENGINEWEATHERSETTINGS_TAIL
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE
+-#define FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
+-#include "engine/C3DVector.h"
+-#include "engine/CEngineWeatherRenderer.h"
+-// NF44 (round 6): the world-map global 0x01436E8C is NEngineInternal::GPEngineWorldMap (Ego_r.pdb / FableWin.pdb
+-// ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A), through the engine/CEngineMap.h opt-in (was g_pEngineWorldMap).
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-#include "engine/GFFloatToLongFloor.h"
+-#include "engine/GFFloatToLongCeil.h"
+-
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToLandscape(const C3DVector& pos) const
+-{
+-    float halfX = Settings.ParticleBoxSpan.X * 0.5f;
+-    float halfY = Settings.ParticleBoxSpan.Y * 0.5f;
+-    float top = pos.Z + Settings.ParticleBoxSpan.Z * 0.5f;
+-    {
+-        long x = GFFloatToLongFloor(pos.X - halfX);
+-        long y = GFFloatToLongFloor(pos.Y - halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongFloor(pos.X - halfX);
+-        long y = GFFloatToLongCeil(pos.Y + halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongCeil(pos.X + halfX);
+-        long y = GFFloatToLongFloor(pos.Y - halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongCeil(pos.X + halfX);
+-        long y = GFFloatToLongCeil(pos.Y + halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    return WEATHER_BOX_CLIPPED;
+-}
+\ No newline at end of file
++// Retail-asm: the shared helpers GFFloatToLongFloor, GFFloatToLongCeil and GFFloatToLongNear; addresses in the included file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B52DD0, 4489 bytes, thiscall, `ret 4`. Callers: RenderRain 0x00B54C65, RenderSnow 0x00B55395.
++// Callees: the copy of CEngineMap::PeekLandscapeHeight 0x00B439C0 (four times, for a cell in another map), CIDrawMap::DrawBlockGetSizeZAt (slot 5).
++// Names of the locals: FableWin.pdb.
++// The body stands in the file of ClipBoxToCamera 0x00B51F60 (engine_weather_renderer.cpp), which is included here.
++#include "../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderRain_00b54890.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderRain_00b54890.cpp
+index c3d78cd..5923f74 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderRain_00b54890.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderRain_00b54890.cpp
+@@ -1,245 +1,8 @@
+-// CEngineWeatherRenderer::RenderRain(const CEngineComponentRenderParams& params) -- draw the rain particle boxes: inside a render-state capture block, bind the environment's PC rain volume texture and the rain vertex / index buffers, upload the camera's two non-homogenous view matrices (transposed, constants 1..6), the drop size / fade / wind / time constants and the five per-set wind and speed factors, then walk the 81 particle box columns over nine height levels (each box clipped against the camera unless the boxes are locked, then against the landscape; boxes inside a weather mask sphere go to the clipping list) and render the plain boxes with the particle vertex shader and the masked ones with the clipping vertex shader
+-// Pair-landing (chunk 2037): the same TU now holds the three clip bodies retail calls -- ClipBoxToCamera 0x00B51F60 and
+-//   ClipBoxToWeatherMaskSphere 0x00B52090 (ported onto the shared headers from the landed CWeatherRendererMethods::ClipBoxToCamera /
+-//   CEngineWeatherRenderer::IsPointInPrecipitation; each compiled out of line grades RELOCATION_MATCH against its retail bytes) and
+-//   ClipBoxToLandscape 0x00B52DD0 (this chunk; the same body text as the matched src/00b52dd0.cpp, which grades RELOCATION_MATCH at
+-//   /d2inlT507; here it is compiled at the TU's default budget) -- each __declspec(noinline) as retail calls them. With their side effects visible VC7.1
+-//   schedules the two inline push_back C3DVector copies load-ahead as retail (0x00B54C8D..0x00B54C9F, 0x00B54CD3..0x00B54CE4); the 2031/2008 hand-backs
+-//   graded DIFFER only there without them.
+-// Retail-asm: same-TU callee body only (this row's own leaf has no asm): ClipBoxToLandscape 0x00B52DD0 expands the shared helpers GFFloatToLongFloor (0x00B52E22 `fld [v] ; fsub [half] ; fistp dword ptr [r] ; fild [r] ; fadd [one] ; fstp [n] ; mov eax,[v] ; cmp eax,[n] ; jne ; inc dword ptr [r]`), GFFloatToLongCeil (0x00B532A3 `fld ; fadd ; fistp dword ptr ; fild ; fsub ; fstp ; mov ; cmp ; jne ; dec`) and GFFloatToLongNear (0x00B53231 `fld [v] ; fistp dword ptr [r]`); each helper header holds the proof that VC7.1 emits no bare dword fistp from C++.
++// CEngineWeatherRenderer::RenderRain(const CEngineComponentRenderParams& params) -- sets the state, the volume texture, the buffers and the shader constants
++//   of the rain, walks the particle boxes round the camera, and draws those that the camera and the landscape leave visible.
+ // Leaf: ?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B54890, 1431 bytes, thiscall, `ret 4`.
+-// Identity (two sources): Ego_r.pdb 0x009FAAD0 / FableWin.pdb 0x02D3BE30 ?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+-//   (private); the body renders through RenderRainBox 0x00B54100 (Ego_r ?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z) with the
+-//   Rain* shaders and reads Settings.Rain* only (the snow twin is RenderSnow).
+-// Callees: CGraphicInfo::GetVolumeTexture 0x009FFB20 (graphic bank 0 of NEngineInternal::GPResourceManager 0x01436E98, the environment def's
+-//   RainTexturePC), CShaderRenderManager::SetUserVertexShaderConstant(unsigned long, float x 4) 0x00989B00 / ApplyPixelShader 0x00988140 /
+-//   ApplyVertexShader 0x00988020 (NEngineInternal::GPShaderRenderManager 0x01436E14), SetCommonParticleShaderConstants 0x00B52160,
+-//   ClipBoxToCamera 0x00B51F60, ClipBoxToLandscape 0x00B52DD0, ClipBoxToWeatherMaskSphere 0x00B52090, STLport
+-//   vector<C3DVector>::_M_insert_overflow 0x0066E370, RenderRainBox 0x00B54100, free 0x00BFEA14, RestoreCaptureBlock 0x00A05840; the inline
+-//   CRenderManagerCore AttachVolumeTextureToStage / SelectVertexBuffer / SelectIndexBuffer (NEngineInternal::GPRenderManager 0x01436E18).
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CENGINECOMPONENT
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
+-#define FABLE_RETAIL_CENGINEWEATHERSETTINGS_TAIL
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER
+-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CMOVABLERESOURCE
+-#define FABLE_RETAIL_CGRAPHICINFO_GETVOLUMETEXTURE
+-#define FABLE_RETAIL_CRENDERMANAGERCORE
+-#define FABLE_RETAIL_CRENDERMANAGERCORE_VOLUMETEXTURE_INLINE
+-#define FABLE_RETAIL_CTEXTURE
+-#define FABLE_RETAIL_CENGINECAMERA_POSITION
+-#define FABLE_RETAIL_CENGINECAMERA_NONHOMOGENOUS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENVIRONMENTDEF_PARENT
+-#define FABLE_RETAIL_C3DBOUNDINGBOX
+-#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+-#define FABLE_RETAIL_CENGINECAMERA_CLIPBOX
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_CLIPBODIES
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP   // 0x01436E8C ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A (Ego_r.pdb + FableWin.pdb): the header bodies and this row read the PDB spelling
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE
+-#define FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CEngineWeatherRenderer.h"
+-#include "engine/CEngineResourceManager.h"
+-#include "engine/CGraphicInfo.h"
+-#include "engine/CVolumeTexture.h"
+-#include "engine/CRenderManager.h"
+-#include "engine/CShaderRenderManager.h"
+-#include "engine/CRenderStateCaptureBlock.h"
+-#include "engine/CEngineCamera.h"
+-#include "engine/CEnvironmentDef.h"
+-#include "engine/CArray.h"
+-#include "engine/C3DBoundingSphere.h"
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-#include "engine/GFFloatToLongFloor.h"
+-#include "engine/GFFloatToLongCeil.h"
+-extern "C" double __cdecl sqrt(double value);
+-#pragma intrinsic(sqrt)
+-#define WEATHER_MIN(a, b) ((a) < (b) ? (a) : (b))
+-
+-namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
+-namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
+-namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
+-namespace NEngineInternal { extern CEngineCamera* GPCamera; }                          // 0x01436EA0
+-namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
+-
+-// FableWin.pdb ?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z, inline in retail (0x00B548CE..0x00B548FE: the index tested
+-// against GraphicList's size, a null graphic otherwise), as the landed 0x00BA48F0 spells it.
+-inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
+-{
+-    return index < GraphicList.size() ? &GraphicList[index] : 0;
+-}
+-
+-
+-// 0x00B51F60 (same TU, before RenderRain / RenderSnow; landed as CWeatherRendererMethods::ClipBoxToCamera): out of line, as retail calls it.
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const
+-{
+-    const CEngineCamera* camera = NEngineInternal::GPCamera;
+-    float box_radius = WEATHER_MIN(WEATHER_MIN(Settings.ParticleBoxSpan.X, Settings.ParticleBoxSpan.Y), Settings.ParticleBoxSpan.Z);
+-    float x = camera->PeekCameraPos().X - pos.X, y = camera->PeekCameraPos().Y - pos.Y, z = camera->PeekCameraPos().Z - pos.Z;
+-    float squared = y * y;
+-    squared += z * z;
+-    squared += x * x;
+-    if (sqrt(squared) - box_radius <= radius) {
+-        CMatrix3x4 box;
+-        box.E11 = Settings.ParticleBoxSpan.X;
+-        box.E22 = Settings.ParticleBoxSpan.Y;
+-        box.E33 = Settings.ParticleBoxSpan.Z;
+-        box.E12 = 0; box.E13 = 0; box.E21 = 0; box.E23 = 0; box.E31 = 0; box.E32 = 0;
+-        box.E41 = pos.X; box.E42 = pos.Y; box.E43 = pos.Z;
+-        if (camera->ClipBox(box))
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    return WEATHER_BOX_CLIPPED;
+-}
+-
+-// 0x00B52090 (same TU; landed as CEngineWeatherRenderer::IsPointInPrecipitation): out of line, as retail calls it.
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere(const C3DVector& pos) const
+-{
+-    float box_radius = (float)sqrt(GetBoxBoundingSphereRadiusSquared());
+-    for (long i = 0; i < 3; ++i) {
+-        const C3DBoundingSphere& sphere = WeatherMaskList[i].BSphere;
+-        if ((pos - sphere.GetCenter()).GetMagnitude() < box_radius + sphere.Radius)
+-            return WEATHER_BOX_CLIPPED;
+-    }
+-    return WEATHER_BOX_VISIBLE;
+-}
+-
+-// 0x00B52160 (same TU, compiled before RenderRain): the box span with the 2^23 rounding constant, then each weather mask's inverse
+-// transform (transposed) and box corners. Visible but kept out of line as retail calls it, so VC7.1 knows the index it steps through
+-// the reference is not captured (RenderRain keeps it in ebx after the call, 0x00B54B56).
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-void CEngineWeatherRenderer::SetCommonParticleShaderConstants(long& index)
+-{
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, Settings.ParticleBoxSpan.X, Settings.ParticleBoxSpan.Y, Settings.ParticleBoxSpan.Z, 8388608.0f);
+-    for (long m = 0; m < 3; ++m) {
+-        const CMatrix3x4& transform = WeatherMaskList[m].InvTransform;
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E11, transform.E21, transform.E31, transform.E41);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E12, transform.E22, transform.E32, transform.E42);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E13, transform.E23, transform.E33, transform.E43);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, WeatherMaskList[m].BBox.PeekMinCoord(), 0.0f);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, WeatherMaskList[m].BBox.PeekMaxCoord(), 0.0f);
+-    }
+-}
+-
+-// 0x00B52DD0 (same TU, row of this chunk): out of line, as retail calls it.
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToLandscape(const C3DVector& pos) const
+-{
+-    float halfX = Settings.ParticleBoxSpan.X * 0.5f;
+-    float halfY = Settings.ParticleBoxSpan.Y * 0.5f;
+-    float top = pos.Z + Settings.ParticleBoxSpan.Z * 0.5f;
+-    {
+-        long x = GFFloatToLongFloor(pos.X - halfX);
+-        long y = GFFloatToLongFloor(pos.Y - halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongFloor(pos.X - halfX);
+-        long y = GFFloatToLongCeil(pos.Y + halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongCeil(pos.X + halfX);
+-        long y = GFFloatToLongFloor(pos.Y - halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongCeil(pos.X + halfX);
+-        long y = GFFloatToLongCeil(pos.Y + halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    return WEATHER_BOX_CLIPPED;
+-}
+-
+-void CEngineWeatherRenderer::RenderRain(const CEngineComponentRenderParams& params)
+-{
+-    CRenderStateScopedCaptureBlock capture;
+-    CVolumeTexture* texture;
+-    if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphic(NEngineInternal::GPEnvironmentDef->RainTexturePC)->GetVolumeTexture(&texture, 0))
+-        return;
+-    NEngineInternal::GPRenderManager->AttachVolumeTextureToStage(0, texture);
+-    NEngineInternal::GPRenderManager->SelectVertexBuffer(0, &RainVertexBuffer);
+-    NEngineInternal::GPRenderManager->SelectIndexBuffer(&RainIndexBuffer, 0);
+-
+-    const CMatrix3x4& view = NEngineInternal::GPCamera->PeekNonHomogenousViewTransform();
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(1, view.E11, view.E21, view.E31, view.E41);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(2, view.E12, view.E22, view.E32, view.E42);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(3, view.E13, view.E23, view.E33, view.E43);
+-    const CMatrix3x4& inverse = NEngineInternal::GPCamera->PeekInverseNonHomogenousViewTransform();
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(4, inverse.E11, inverse.E21, inverse.E31, inverse.E41);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(5, inverse.E12, inverse.E22, inverse.E32, inverse.E42);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(6, inverse.E13, inverse.E23, inverse.E33, inverse.E43);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(7, Settings.RainDropSize.X,
+-        (Settings.RainDropSize.Y - Settings.RainDropMinSize.Y) * Settings.CurrentRainStrength + Settings.RainDropMinSize.Y,
+-        Settings.RainFadeEnd / (Settings.RainFadeStart - Settings.RainFadeEnd) + 1.0f,
+-        1.0f / (Settings.RainFadeEnd - Settings.RainFadeStart));
+-    long constant = 9;
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(8, Settings.WindVector.X * Settings.RainWindSpeedMultiplier,
+-        Settings.WindVector.Y * Settings.RainWindSpeedMultiplier, Settings.WindVector.Z * Settings.RainWindSpeedMultiplier, Settings.RainTimePassed);
+-    SetCommonParticleShaderConstants(constant);
+-    for (long set = 0; set < 5; ++set)
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(constant++, Settings.RainWindFactors[(unsigned long)set % 5],
+-            Settings.RainSpeedFactors[(unsigned long)set % 5], Settings.RainMaxAlpha, 0.0f);
+-
+-    float max_z = Settings.ParticleBoxSpan.Z * 5.0f;
+-    CArray<C3DVector> boxes;
+-    CArray<C3DVector> clipped_boxes;
+-    long level = 1;
+-    for (float z = Settings.ParticleBoxSpan.Z * -4.0f; z < max_z; z += Settings.ParticleBoxSpan.Z, ++level) {
+-        for (long i = 0; i < 81; ++i) {
+-            C3DVector pos(Settings.ParticleBoxPos[i].X, Settings.ParticleBoxPos[i].Y, Settings.ParticleBoxPos[i].Z + z);
+-            float radius = Settings.RainFadeEnd;
+-            EWeatherBoxVisible& visible = SavedBoxVisibility[i * level];
+-            if (!Settings.ParticleBoxLocked)
+-                visible = ClipBoxToCamera(pos, radius);
+-            if (visible != WEATHER_BOX_VISIBLE)
+-                continue;
+-            if (ClipBoxToLandscape(pos) != WEATHER_BOX_VISIBLE)
+-                continue;
+-            if (ClipBoxToWeatherMaskSphere(pos) == WEATHER_BOX_CLIPPED)
+-                clipped_boxes.push_back(pos);
+-            else
+-                boxes.push_back(pos);
+-        }
+-    }
+-
+-    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(RainParticlePixelShader);
+-    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(RainParticleVertexShader, false);
+-    long count = boxes.size();
+-    for (long b = 0; b < count; ++b)
+-        RenderRainBox(boxes[b]);
+-    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(RainParticleClippingVertexShader, false);
+-    long clipped_count = clipped_boxes.size();
+-    for (long c = 0; c < clipped_count; ++c)
+-        RenderRainBox(clipped_boxes[c]);
+-}
+\ No newline at end of file
++// Callees: CGraphicInfo::GetVolumeTexture 0x009FFB20, CShaderRenderManager 0x00989B00 / 0x00988140 / 0x00988020, the four functions above it in the file,
++//   vector<C3DVector>::_M_insert_overflow 0x0066E370, RenderRainBox 0x00B54100, CRenderStateManager::RestoreCaptureBlock 0x00A05840.
++// The body stands in the file of ClipBoxToCamera 0x00B51F60 (engine_weather_renderer.cpp), which is included here.
++#include "../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp
+index c7f4250..77d5e80 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnow_00b54e30.cpp
+@@ -1,283 +1,12 @@
+-// CEngineWeatherRenderer::RenderSnow(const CEngineComponentRenderParams& params) -- draw the snow particle boxes: inside a render-state capture block, fetch frame 0 of the environment's snow texture (requesting the load and drawing nothing while it is not loaded), bind it on stage 3 with the snow vertex buffer, point sprites and point scaling on, upload the clamped scaled current wind times the snow wind speed with the snow time (constant 1), the snow fade terms (2), the viewport-height flake size and the flake scale distance factors (3) and limits (4), the common particle constants and the five per-set snow wind / speed factors, then walk the 81 particle box columns over nine height levels (each box clipped against the camera unless the boxes are locked, then against the landscape; boxes inside a weather mask sphere go to the clipping list) and render the plain boxes with the snow particle vertex shader and the masked ones with the clipping vertex shader
+-// Pair-landing (chunk 2037): the same TU now holds the three clip bodies retail calls -- ClipBoxToCamera 0x00B51F60 and
+-//   ClipBoxToWeatherMaskSphere 0x00B52090 (ported onto the shared headers from the landed CWeatherRendererMethods::ClipBoxToCamera /
+-//   CEngineWeatherRenderer::IsPointInPrecipitation; each compiled out of line grades RELOCATION_MATCH against its retail bytes) and
+-//   ClipBoxToLandscape 0x00B52DD0 (this chunk; the same body text as the matched src/00b52dd0.cpp, which grades RELOCATION_MATCH at
+-//   /d2inlT507; here it is compiled at the TU's default budget) -- each __declspec(noinline) as retail calls them. With their side effects visible VC7.1
+-//   schedules the two inline push_back C3DVector copies load-ahead as retail (0x00B553BD..0x00B553CF, 0x00B55403..0x00B55414); the 2031/2008 hand-backs
+-//   graded DIFFER only there without them.
+-// Retail-asm: same-TU callee body only (this row's own leaf has no asm): ClipBoxToLandscape 0x00B52DD0 expands the shared helpers GFFloatToLongFloor (0x00B52E22 `fld [v] ; fsub [half] ; fistp dword ptr [r] ; fild [r] ; fadd [one] ; fstp [n] ; mov eax,[v] ; cmp eax,[n] ; jne ; inc dword ptr [r]`), GFFloatToLongCeil (0x00B532A3 `fld ; fadd ; fistp dword ptr ; fild ; fsub ; fstp ; mov ; cmp ; jne ; dec`) and GFFloatToLongNear (0x00B53231 `fld [v] ; fistp dword ptr [r]`); each helper header holds the proof that VC7.1 emits no bare dword fistp from C++.
++// CEngineWeatherRenderer::RenderSnow(const CEngineComponentRenderParams& params) -- the snow twin of RenderRain: a texture frame and point sprites, wind and
++//   flake size constants, and the same walk over the particle boxes; draws nothing while the texture is not loaded.
+ // Leaf: ?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+-// Inline-budget: FABLE_FORCEINLINE Lionhead header helpers (owner 2026-11-01 rule: retail copies uncalled or absent), measured with the c2
+-//   inline trace (tools/inl.sh, default threshold 74): CGraphicDataBank::PeekGraphicInfoFrame (c1 102, score 102 at f 1; retail copy 0x0041C1F0
+-//   uncalled), CGraphicInfoFrame::GetFrame (overlay; retail copy 0x0041C260 uncalled), CManagedTexture::TouchTexture (c1 56, score 133;
+-//   copy 0x0041BB70 uncalled), CResource::TouchResource (c1 51, score 199; copy 0x0041B9C0 uncalled), ~CGraphicFrame (c1 88, score 88;
+-//   ~CFrameData 0x009FE6C0 calls UnInitialise yet expands the member destructor), CEngineEnvironment::GetClampedScaledCurrentWindVector
+-//   (c1 73, score 83 at f 0.5) -- with them every other inline decision of the trace is r=1 as retail.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B54E30, 1901 bytes (the extent is right: prologue at the function start after RenderRain's int3
+-//   padding, last instruction `ret 4` at 0x00B5559A, int3 padding after), thiscall, `ret 4`, 0x44-byte frame, no EH frame.
+-// Identity (two sources): Ego_r.pdb 0x009FB0F0 / FableWin.pdb ?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+-//   (private), Ego_r donor order RenderRain 0x009FAAD0 -> RenderSnow 0x009FB0F0 = retail 0x00B54890 -> 0x00B54E30; the body renders
+-//   through RenderSnowBox 0x00B54210 (Ego_r ?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z, landed) and reads Settings.Snow*.
+-// Callees: CFrameData::BeginLoading 0x009FDE80 / CFrameData(const CGraphicInfoFrame*) 0x009FE380, CResource::ListRemove 0x009FBFB0 /
+-//   ListInsert 0x009FBF90, CGraphicFrameData::Uninitialise 0x009FCBA0, operator new 0x00BFEA1A / delete 0x00BFE9BC (the expanded
+-//   GetFrame / ~CGraphicFrame), CShaderRenderManager::SetUserVertexShaderConstant 0x00989B00 / ApplyPixelShader 0x00988140 /
+-//   ApplyVertexShader 0x00988020, SetCommonParticleShaderConstants 0x00B52160, ClipBoxToCamera 0x00B51F60, ClipBoxToLandscape 0x00B52DD0,
+-//   ClipBoxToWeatherMaskSphere 0x00B52090, STLport vector<C3DVector>::_M_insert_overflow 0x0066E370, RenderSnowBox 0x00B54210,
+-//   free 0x00BFEA14, CRenderStateManager::RestoreCaptureBlock 0x00A05840; D3D device SetTexture (+0x104) / SetStreamSource (+0x190).
+-// Globals: NEngineInternal::GPResourceManager 0x01436E98 (graphic bank 0, +0x954), GPRenderManager 0x01436E18, GPShaderRenderManager
+-//   0x01436E14, NEngineInternal::GPEnvironmentDef 0x01436E24 (SnowTexture +0xFC), g_pEngineEnvironment_01436e48 0x01436E48 (CEngineEnvironment;
+-//   established spelling of CEngine::Initialise 0x00B26360), NEngineInternal::GPDisplayManager 0x01436E1C (ViewportBox +0x1F4), the capture-block
+-//   state manager 0x013CB508. All four NEngineInternal / g_ spellings are the established (bound) ones; no PDB data symbol exists.
+-// Shape: the twin of RenderRain 0x00B54890 (c2008 differ/00b54890.cpp: same box walk, same SetCommonParticleShaderConstants body visible
+-//   and noinline so `constant` stays in ebp). The texture index is read into a named local before the bank (`long texture = ...`): c2
+-//   then generates the def load first (rotation eax) and the GPResourceManager load second (ecx), retail's 0x00B54E60..0x00B54E71
+-//   allocation; inline in the call it is generated after the bank (eax / edx). The frame-fetch is the shared GetFrame (overlay
+-//   engine/CGraphicInfo.h; compiled out of line it grades RELOCATION_MATCH against retail's uncalled copy 0x0041C260). The frame's
+-//   destructor runs on the success path only: after `frame.GetTexture()` dereferenced the copied frame data, VC7.1 drops its null test
+-//   (0x00B55542) because the frame never escapes.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_CENGINECOMPONENT
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAIN
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOW
+-#define FABLE_RETAIL_CENGINEWEATHERSETTINGS_TAIL
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER
+-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+-#define FABLE_RETAIL_CMOVABLERESOURCE
+-#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+-#define FABLE_RETAIL_CGRAPHICFRAME
+-#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
+-#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+-#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
+-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+-#define FABLE_RETAIL_CRENDERMANAGERCORE
+-#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
+-#define FABLE_RETAIL_CRENDERSTATEMANAGER_POINTSPRITE_INLINE
+-#define FABLE_RETAIL_CTEXTURE
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENVIRONMENTDEF_PARENT
+-#define FABLE_RETAIL_CENGINEENVIRONMENT
+-#define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
+-#define FABLE_RETAIL_CDISPLAYMANAGER
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CDISPLAYMANAGER_GETVIEWPORT
+-#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+-#define FABLE_RETAIL_C3DBOUNDINGBOX
+-#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+-#define FABLE_RETAIL_CENGINECAMERA_POSITION
+-#define FABLE_RETAIL_CENGINECAMERA_CLIPBOX
+-#define FABLE_RETAIL_CENGINEWEATHERRENDERER_CLIPBODIES
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP   // 0x01436E8C ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A (Ego_r.pdb + FableWin.pdb): the header bodies and this row read the PDB spelling
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#define FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE
+-#define FABLE_RETAIL_CENGINEMAP_MAPHASDATA_IFRETURN
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CEngineWeatherRenderer.h"
+-#include "engine/CEngineResourceManager.h"
+-#include "engine/CGraphicInfo.h"
+-#include "engine/CRenderManager.h"
+-#include "engine/CShaderRenderManager.h"
+-#include "engine/CRenderStateCaptureBlock.h"
+-#include "engine/CEngineEnvironment.h"
+-#include "engine/Win32Types.h"
+-#include "engine/Direct3D9Types.h"
+-#include "engine/CDisplayManager.h"
+-#include "engine/CEnvironmentDef.h"
+-#include "engine/CArray.h"
+-#include "engine/CEngineCamera.h"
+-#include "engine/C3DBoundingSphere.h"
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-#include "engine/GFFloatToLongFloor.h"
+-#include "engine/GFFloatToLongCeil.h"
+-extern "C" double __cdecl sqrt(double value);
+-#pragma intrinsic(sqrt)
+-#define WEATHER_MIN(a, b) ((a) < (b) ? (a) : (b))
+-
+-namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
+-namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
+-namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
+-namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (Ego_r.pdb + FableWin.pdb)
+-// Naming (NF481 gen): 0x01436E48 ?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A (was ?g_pEngineEnvironment_01436e48@@3PAVCEngineEnvironment@@A, DATA)
+-class CEngineEnvironment;  // NF481: forward declaration
+-namespace NEngineInternal { extern CEngineEnvironment * GPEngineEnvironment; }  /* NF481: PDB declaration (bodiless, r3) */                             // 0x01436E48
+-namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }                // 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (Ego_r.pdb + FableWin.pdb)
+-
+-inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
+-{
+-    return index < GraphicList.size() ? &GraphicList[index] : 0;
+-}
+-FABLE_FORCEINLINE const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFrame(unsigned long graphic, unsigned long frame) const
+-{
+-    return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
+-}
+-
+-namespace NEngineInternal { extern CEngineCamera* GPCamera; }                          // 0x01436EA0
+-
+-// 0x00B51F60 (same TU, before RenderRain / RenderSnow; landed as CWeatherRendererMethods::ClipBoxToCamera): out of line, as retail calls it.
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const
+-{
+-    const CEngineCamera* camera = NEngineInternal::GPCamera;
+-    float box_radius = WEATHER_MIN(WEATHER_MIN(Settings.ParticleBoxSpan.X, Settings.ParticleBoxSpan.Y), Settings.ParticleBoxSpan.Z);
+-    float x = camera->PeekCameraPos().X - pos.X, y = camera->PeekCameraPos().Y - pos.Y, z = camera->PeekCameraPos().Z - pos.Z;
+-    float squared = y * y;
+-    squared += z * z;
+-    squared += x * x;
+-    if (sqrt(squared) - box_radius <= radius) {
+-        CMatrix3x4 box;
+-        box.E11 = Settings.ParticleBoxSpan.X;
+-        box.E22 = Settings.ParticleBoxSpan.Y;
+-        box.E33 = Settings.ParticleBoxSpan.Z;
+-        box.E12 = 0; box.E13 = 0; box.E21 = 0; box.E23 = 0; box.E31 = 0; box.E32 = 0;
+-        box.E41 = pos.X; box.E42 = pos.Y; box.E43 = pos.Z;
+-        if (camera->ClipBox(box))
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    return WEATHER_BOX_CLIPPED;
+-}
+-
+-// 0x00B52090 (same TU; landed as CEngineWeatherRenderer::IsPointInPrecipitation): out of line, as retail calls it.
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToWeatherMaskSphere(const C3DVector& pos) const
+-{
+-    float box_radius = (float)sqrt(GetBoxBoundingSphereRadiusSquared());
+-    for (long i = 0; i < 3; ++i) {
+-        const C3DBoundingSphere& sphere = WeatherMaskList[i].BSphere;
+-        if ((pos - sphere.GetCenter()).GetMagnitude() < box_radius + sphere.Radius)
+-            return WEATHER_BOX_CLIPPED;
+-    }
+-    return WEATHER_BOX_VISIBLE;
+-}
+-
+-// 0x00B52160 (same TU, compiled before RenderSnow; landed under a stand-in spelling): visible but kept out of line as retail calls it, so
+-// VC7.1 knows the index it steps through the reference is not captured (RenderSnow keeps it in ebp after the call, 0x00B5528A).
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-void CEngineWeatherRenderer::SetCommonParticleShaderConstants(long& index)
+-{
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, Settings.ParticleBoxSpan.X, Settings.ParticleBoxSpan.Y, Settings.ParticleBoxSpan.Z, 8388608.0f);
+-    for (long m = 0; m < 3; ++m) {
+-        const CMatrix3x4& transform = WeatherMaskList[m].InvTransform;
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E11, transform.E21, transform.E31, transform.E41);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E12, transform.E22, transform.E32, transform.E42);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, transform.E13, transform.E23, transform.E33, transform.E43);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, WeatherMaskList[m].BBox.PeekMinCoord(), 0.0f);
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(index++, WeatherMaskList[m].BBox.PeekMaxCoord(), 0.0f);
+-    }
+-}
+-
+-// 0x00B52DD0 (same TU, row of this chunk): out of line, as retail calls it.
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToLandscape(const C3DVector& pos) const
+-{
+-    float halfX = Settings.ParticleBoxSpan.X * 0.5f;
+-    float halfY = Settings.ParticleBoxSpan.Y * 0.5f;
+-    float top = pos.Z + Settings.ParticleBoxSpan.Z * 0.5f;
+-    {
+-        long x = GFFloatToLongFloor(pos.X - halfX);
+-        long y = GFFloatToLongFloor(pos.Y - halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongFloor(pos.X - halfX);
+-        long y = GFFloatToLongCeil(pos.Y + halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongCeil(pos.X + halfX);
+-        long y = GFFloatToLongFloor(pos.Y - halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    {
+-        long x = GFFloatToLongCeil(pos.X + halfX);
+-        long y = GFFloatToLongCeil(pos.Y + halfY);
+-        if (!NEngineInternal::GPEngineWorldMap->MapHasDataAtPoint(x, y) || NEngineInternal::GPEngineWorldMap->PeekLandscapeHeight(x, y) < top)
+-            return WEATHER_BOX_VISIBLE;
+-    }
+-    return WEATHER_BOX_CLIPPED;
+-}
+-
+-void CEngineWeatherRenderer::RenderSnow(const CEngineComponentRenderParams& params)
+-{
+-    CRenderStateScopedCaptureBlock capture;
+-    CGraphicFrame frame;
+-    long texture = NEngineInternal::GPEnvironmentDef->SnowTexture;
+-    if (!NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0)->PeekGraphicInfoFrame(texture, 0)->GetFrame(frame, 0, 0))
+-        return;
+-    NEngineInternal::GPRenderManager->AttachTextureToStage(3, frame.GetTexture());
+-    NEngineInternal::GPRenderManager->SelectVertexBuffer(0, &SnowVertexBuffer);
+-    NEngineInternal::GPRenderManager->SetPointSpriteEnable(true);
+-    NEngineInternal::GPRenderManager->SetPointScaleEnable(true);
+-
+-    C3DVector wind = NEngineInternal::GPEngineEnvironment->GetClampedScaledCurrentWindVector(Settings.WeatherWindSpeedMultiplier,
+-        Settings.WeatherWindMinSpeed, Settings.WeatherWindMaxSpeed);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(1, wind.X * Settings.SnowWindSpeedMultiplier,
+-        wind.Y * Settings.SnowWindSpeedMultiplier, wind.Z * Settings.SnowWindSpeedMultiplier, Settings.SnowTimePassed);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(2,
+-        Settings.SnowFadeEnd / (Settings.SnowFadeStart - Settings.SnowFadeEnd) + 1.0f,
+-        1.0f / (Settings.SnowFadeEnd - Settings.SnowFadeStart), Settings.SnowMaxAlpha, 0.0f);
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(3,
+-        (float)NEngineInternal::GPDisplayManager->GetViewport().GetHeight() * Settings.SnowflakeBaseSize,
+-        Settings.SnowflakeScaleOffset, Settings.SnowflakeScaleDistanceFactor, Settings.SnowflakeScaleDistanceSqrFactor);
+-    long constant = 5;
+-    NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(4, Settings.SnowflakeScaleMin, Settings.SnowflakeScaleMax, 0.0f, 0.0f);
+-    SetCommonParticleShaderConstants(constant);
+-    for (long set = 0; set < 5; ++set)
+-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(constant++, Settings.SnowWindFactors[set % 5],
+-            Settings.SnowSpeedFactors[set % 5], 0.0f, 0.0f);
+-
+-    float max_z = Settings.ParticleBoxSpan.Z * 5.0f;
+-    CArray<C3DVector> boxes;
+-    CArray<C3DVector> clipped_boxes;
+-    long level = 1;
+-    for (float z = Settings.ParticleBoxSpan.Z * -4.0f; z < max_z; z += Settings.ParticleBoxSpan.Z, ++level) {
+-        for (long i = 0; i < 81; ++i) {
+-            C3DVector pos(Settings.ParticleBoxPos[i].X, Settings.ParticleBoxPos[i].Y, Settings.ParticleBoxPos[i].Z + z);
+-            float radius = Settings.SnowFadeEnd;
+-            EWeatherBoxVisible& visible = SavedBoxVisibility[i * level];
+-            if (!Settings.ParticleBoxLocked)
+-                visible = ClipBoxToCamera(pos, radius);
+-            if (visible != WEATHER_BOX_VISIBLE)
+-                continue;
+-            if (ClipBoxToLandscape(pos) != WEATHER_BOX_VISIBLE)
+-                continue;
+-            if (ClipBoxToWeatherMaskSphere(pos) == WEATHER_BOX_CLIPPED)
+-                clipped_boxes.push_back(pos);
+-            else
+-                boxes.push_back(pos);
+-        }
+-    }
+-
+-    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(SnowParticlePixelShader);
+-    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(SnowParticleVertexShader, false);
+-    long count = boxes.size();
+-    for (long b = 0; b < count; ++b)
+-        RenderSnowBox(boxes[b]);
+-    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(SnowParticleClippingVertexShader, false);
+-    long clipped_count = clipped_boxes.size();
+-    for (long c = 0; c < clipped_count; ++c)
+-        RenderSnowBox(clipped_boxes[c]);
+-}
+\ No newline at end of file
++// Inline-budget: FABLE_FORCEINLINE helpers of the shared headers, as at the landing of this row (retail never calls their copies): CGraphicDataBank::
++//   PeekGraphicInfoFrame, CGraphicInfoFrame::GetFrame, CManagedTexture::TouchTexture, CResource::TouchResource, ~CGraphicFrame,
++//   CEngineEnvironment::GetClampedScaledCurrentWindVector. The device of the landscape test stands in the included file.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B54E30, 1901 bytes, thiscall, `ret 4`.
++// Callees: CFrameData::BeginLoading 0x009FDE80, CFrameData(const CGraphicInfoFrame*) 0x009FE380, CResource::ListRemove 0x009FBFB0 / ListInsert 0x009FBF90,
++//   CGraphicFrameData::Uninitialise 0x009FCBA0, CShaderRenderManager 0x00989B00 / 0x00988140 / 0x00988020, the four functions of the file that RenderRain
++//   calls too, vector<C3DVector>::_M_insert_overflow 0x0066E370, RenderSnowBox 0x00B54210, CRenderStateManager::RestoreCaptureBlock 0x00A05840.
++// The body stands in the file of ClipBoxToCamera 0x00B51F60 (engine_weather_renderer.cpp), which is included here.
++#include "../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp"
+diff --git a/rebuild/tests/00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp b/rebuild/tests/00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp
+index 5e254b3..562bfe5 100644
+--- a/rebuild/tests/00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp
++++ b/rebuild/tests/00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp
+@@ -1,131 +1,145 @@
+-// Behaviour test for 0x00B3F5E0 CEngineMap::PeekMapNormal(long x, long y) const: a host copy of the row's logic (the header inline
+-// PeekLandscapeHeight with the neighbouring-map lookup through the engine world map grid and the 1/128 quantisation, the two
+-// normalised 2D slope vectors, the combined normal) checked on hand-made height fields. The retail normalisations are the fast
+-// table-plus-Newton reciprocal square roots (C2DVector::Normalise 0x00A14540, GFFastOneOverSqrt); this model uses the exact
+-// 1/sqrt and compares with a tolerance.
++// Behaviour test for 0x00B3F5E0, CEngineMap::PeekMapNormal. It links the row's object.
++// Twelve arrangements of four maps, 361 cells inside, beside and far off each map: the normal of the slopes between the four neighbours, against exact
++// arithmetic (the table root of the engine is right to about 0.0001). The table and C2DVector::Normalise are the test's own.
+ #include <cstdio>
+-#include <cmath>
++#include <cstdlib>
++#include <cstring>
+ 
+-static long RoundNearestEven(float v)        // GFFloatToLongNear under the default x87 control word
+-{
+-    double f = std::floor((double)v);
+-    double d = (double)v - f;
+-    long r = (long)f;
+-    if (d > 0.5 || (d == 0.5 && (r & 1))) ++r;
+-    return r;
+-}
++#pragma comment(linker, "/alternatename:@Normal@20=?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z")
++#pragma comment(linker, "/alternatename:?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z=@ClassIndex@12")
++#pragma comment(linker, "/alternatename:?Normalise@C2DVector@@QAEAAV1@XZ=@Normalise2@4")
+ 
+-struct DrawMap {                             // CIDrawMap slot 5: block height of (x, y) times scale
+-    float h[4][4];
+-    virtual float DrawBlockGetSizeZAt(unsigned long x, unsigned long y, float scale) const { return h[y][x] * scale; }
+-    virtual ~DrawMap() {}
+-};
++extern "C" float* __fastcall Normal(const void* map, int, float* out, long x, long y);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
+ 
+-struct EngineMap;
+-struct WorldMap {
+-    short grid[4];
+-    long MapArrayWidth, MapArrayHeight, MapOffsetX, MapOffsetY;
+-    EngineMap* list[3];
+-    EngineMap* GetMap(long x, long y) const
+-    {
+-        if (x < 0 || y < 0 || x >= MapArrayWidth * 32 || y >= MapArrayHeight * 32)
+-            return 0;
+-        long index = grid[(y >> 5) * MapArrayWidth + (x >> 5)];
+-        if (index <= 0)
+-            return 0;
+-        return list[index];
+-    }
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
+ };
+-static WorldMap g_world;
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
+ 
+-struct Vec2 { float X, Y; Vec2(float x, float y) : X(x), Y(y) {} void Normalise() { float r = 1.0f / std::sqrt(X * X + Y * Y); X *= r; Y *= r; } };
+-struct Vec3 { float X, Y, Z; Vec3(float x, float y, float z) : X(x), Y(y), Z(z) {} void Normalise() { float r = 1.0f / std::sqrt(X * X + Y * Y + Z * Z); X *= r; Y *= r; Z *= r; } };
++static void SetUp(int variant)
++{
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
++    }
++    g_list[0] = 0; g_maps[3].Width = 20; g_maps[3].Height = 16; g_maps[4].GameMap = 0;
++    switch (variant) {
++    case 1: g_grid[1] = 0; break;                 // no map to the right
++    case 2: g_grid[1] = -1; break;
++    case 3: g_list[2] = 0; break;                 // a number without a map
++    case 4: g_maps[2].Width = 4; break;           // the map to the right does not reach the cell
++    case 5: g_maps[2].Height = 5; break;
++    case 6: g_maps[2].WorldX += 5; break;         // the cell lies left of it, above it
++    case 7: g_maps[2].WorldY += 3; break;
++    case 8: g_maps[2].GameMap = 0; break;
++    case 9: g_maps[1].GameMap = 0; break;         // the map itself has no data
++    case 10: g_maps[1].Width = 20; g_maps[1].Height = 16; break;
++    case 11: g_maps[1].Width = 33; g_maps[1].Height = 33; g_grid[1] = g_grid[3] = g_grid[4] = 0; break;   // one cell more than its grid cells, on the shared edge
++    }
++    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_maps[m].Width; g_games[m].Height = g_maps[m].Height; }
++    g_world.Grid = g_grid; g_world.ArrayWidth = 3; g_world.ArrayHeight = 2; g_world.OffsetX = 64; g_world.OffsetY = 96; g_world.First = g_list; g_world.Last = g_world.End = g_list + 5;
++    NEngineInternal::GPEngineWorldMap = (CEngineWorldMap*)&g_world; NEngineInternal::GPDefinitionManager = (CDefinitionManager*)g_definitions; NEngineInternal::GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; g_renderer[0x4b8 / 4] = (unsigned long)g_themes;
++}
++static const int kVariants = 12;
+ 
+-struct EngineMap {
+-    const DrawMap* GameMap;
+-    unsigned short MapWidth, MapHeight, WorldPosX, WorldPosY;
+-    long PeekWidth() const { return MapWidth; }
+-    long PeekHeight() const { return MapHeight; }
+-    long PeekWorldX() const { return WorldPosX; }
+-    long PeekWorldY() const { return WorldPosY; }
+-    bool MapHasDataAtPoint(long x, long y) const { return x < PeekWidth() && y < PeekHeight() && x >= 0 && y >= 0 && GameMap != 0; }
+-    float QuantiseLandscapeHeight(float height) const { return (float)RoundNearestEven(height * 128.0f) * (1.0f / 128.0f); }
+-    float PeekLandscapeHeight(long x, long y) const
+-    {
+-        if (x >= PeekWidth() || y >= PeekHeight() || x < 0 || y < 0 || !GameMap) {
+-            long worldX = PeekWorldX() - g_world.MapOffsetX + x;
+-            long worldY = PeekWorldY() - g_world.MapOffsetY + y;
+-            const EngineMap* map = g_world.GetMap(worldX, worldY);
+-            if (map && map->MapHasDataAtPoint(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y))
+-                return map->PeekLandscapeHeight(PeekWorldX() - map->PeekWorldX() + x, PeekWorldY() - map->PeekWorldY() + y);
+-            if (x < 0) x = 0; else if (x > PeekWidth() - 1) x = PeekWidth() - 1;
+-            if (y < 0) y = 0; else if (y > PeekHeight() - 1) y = PeekHeight() - 1;
+-        }
+-        if (GameMap)
+-            return QuantiseLandscapeHeight(GameMap->DrawBlockGetSizeZAt(x, y, 1.0f));
+-        return 0.0f;
++// Where the value of cell (x, y) of a map comes from: the map itself, the map that holds the cell in the world, or the nearest cell of the map's edge.
++struct Place { const Game* Holder; long X, Y; };
++static bool Holds(const Map* map, long x, long y) { return map && map->GameMap && x >= 0 && y >= 0 && x < map->Width && y < map->Height; }
++static const Map* Owner(long x, long y)
++{
++    x -= 64; y -= 96; if (x < 0 || y < 0 || x >= 96 || y >= 64) return 0;
++    int number = g_grid[y / 32 * 3 + x / 32]; return number > 0 ? g_list[number] : 0;
++}
++static Place Find(const Map* map, long x, long y)
++{
++    Place p = { map->GameMap, x, y }; if (Holds(map, x, y)) return p;
++    long wx = map->WorldX + x, wy = map->WorldY + y; const Map* other = Owner(wx, wy);
++    if (other && Holds(other, wx - other->WorldX, wy - other->WorldY)) { p.Holder = other->GameMap; p.X = wx - other->WorldX; p.Y = wy - other->WorldY; return p; }
++    p.X = x < 0 ? 0 : x >= map->Width ? map->Width - 1 : x; p.Y = y < 0 ? 0 : y >= map->Height ? map->Height - 1 : y; return p;
++}
++static double Snapped(long n) { long q = n >> 1; if ((n & 1) && (q & 1)) ++q; return q / 128.0; }      // 256ths to 128ths, a half to the even neighbour
++static double GroundOf(const Map* map, long x, long y) { Place p = Find(map, x, y); return p.Holder ? Snapped(p.Holder->Cells[p.Y][p.X].Height256) : 0.0; }
++static void Fill(long height_range, long wet_in_100)      // random cells; a dry cell has no theme or one without water
++{
++    for (int m = 1; m < 5; ++m) for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) {
++        Cell& c = g_games[m].Cells[y][x]; c.Height256 = Next(height_range) - height_range / 8;
++        bool wet = Next(100) < wet_in_100;
++        for (int l = 0; l < 6; ++l) { c.Theme[l] = Next(5) == 0 ? (Next(2) ? 0 : -3) : wet ? 101 + Next(7) : 101 + Next(2); c.Blend[l] = (unsigned char)(1 + Next(127)); }
+     }
+-    Vec3 PeekMapNormal(long x, long y) const
+-    {
+-        float left = PeekLandscapeHeight(x - 1, y);
+-        float right = PeekLandscapeHeight(x + 1, y);
+-        float down = PeekLandscapeHeight(x, y - 1);
+-        float up = PeekLandscapeHeight(x, y + 1);
+-        Vec2 dx(left - right, 2.0f);
+-        Vec2 dy(down - up, 2.0f);
+-        dx.Normalise();
+-        dy.Normalise();
+-        Vec3 normal(dx.X, dy.X, dx.Y * dy.Y);
+-        normal.Normalise();
+-        return normal;
++}
++static void SetThemes()                                   // index 0 is wet, so that a missing test for "no theme" shows; 1, 2 dry; 3 to 5 wet; 6 a type without water; 7 water without a type
++{
++    static const long type[8] = { 3, 0, 0, 1, 2, 8, 7, 0 }; static const float height[8] = { 5.0f, 0.0f, 0.0f, 2.0f, 4.0f, 8.0f, 0.0f, 10.0f };
++    for (int i = 0; i < 8; ++i) { g_themes[i].WaterType = type[i]; g_themes[i].WaterHeight = height[i]; }
++}
++static long g_wanted_lookups;
++static double DepthOf(const Map* map, long x, long y)
++{
++    Place p = Find(map, x, y); if (!p.Holder) return 0.0; const Cell& c = p.Holder->Cells[p.Y][p.X]; if (c.Theme[0] <= 0) return 0.0;
++    double depth = c.Blend[0] * (double)g_themes[c.Theme[0] - 100].WaterHeight; ++g_wanted_lookups;
++    if (c.Theme[1] > 0) {
++        depth += c.Blend[1] * (double)g_themes[c.Theme[1] - 100].WaterHeight; ++g_wanted_lookups;
++        if (c.Theme[2] > 0) { depth += (unsigned char)(255 - c.Blend[0] - c.Blend[1]) * (double)g_themes[c.Theme[2] - 100].WaterHeight; ++g_wanted_lookups; }
+     }
+-};
++    return depth / 255.0;
++}
++static int LayersWithTheme(const Map* map, long x, long y) { Place p = Find(map, x, y); int n = 0; if (p.Holder) while (n < 3 && p.Holder->Cells[p.Y][p.X].Theme[n] > 0) ++n; return n; }
++static bool TypeOf(const Map* map, long x, long y) { Place p = Find(map, x, y); for (int l = 0, n = LayersWithTheme(map, x, y); l < n; ++l) if (g_themes[p.Holder->Cells[p.Y][p.X].Theme[l] - 100].WaterType) return true; return false; }
++static bool WaterOf(const Map* map, long x, long y) { return TypeOf(map, x, y) && DepthOf(map, x, y) > 0.001; }
++static const long kCells[] = { -100, -33, -1, 0, 1, 3, 4, 5, 15, 16, 19, 20, 31, 32, 33, 36, 63, 64, 200 };
++static const int kCount = sizeof kCells / sizeof kCells[0];
++static void Clear() { g_lookups = g_wanted_lookups = 0; for (int m = 0; m < 5; ++m) g_games[m].Heights = g_games[m].Themes = g_games[m].Blends = 0; }
+ 
+-static bool near(float a, float b) { return std::fabs(a - b) < 1e-4f; }
+-static bool check(const Vec3& n, float hx, float hy)     // the expected normal for slopes hx = left - right, hy = down - up
++unsigned long GFastOneOverSqrtTable[128];                 // the engine's table: exponent bit and six bits of the number -> eight bits of 1 / sqrt
++static double Root(double v) { double r = v > 1.0 ? v : 1.0; for (int i = 0; i < 60; ++i) r = 0.5 * (r + v / r); return r; }
++static void MakeTable()
++{
++    for (unsigned long i = 0; i < 128; ++i) { double n = 1.0 + ((i & 63) + 0.5) / 64.0; if (!(i & 64)) n *= 2.0; float r = (float)(1.0 / Root(n)); unsigned long bits; std::memcpy(&bits, &r, 4); GFastOneOverSqrtTable[i] = (bits >> 15) & 0xff; }
++}
++extern "C" float* __fastcall Normalise2(float* v) { double r = 1.0 / Root((double)v[0] * v[0] + (double)v[1] * v[1]); v[0] = (float)(v[0] * r); v[1] = (float)(v[1] * r); return v; }
++static void NormalOf(const Map* map, long x, long y, double* n)
+ {
+-    float ax = hx / std::sqrt(hx * hx + 4.0f), ay = 2.0f / std::sqrt(hx * hx + 4.0f);
+-    float bx = hy / std::sqrt(hy * hy + 4.0f), by = 2.0f / std::sqrt(hy * hy + 4.0f);
+-    float z = ay * by, len = std::sqrt(ax * ax + bx * bx + z * z);
+-    return near(n.X, ax / len) && near(n.Y, bx / len) && near(n.Z, z / len)
+-        && near(n.X * n.X + n.Y * n.Y + n.Z * n.Z, 1.0f);
++    double dx = GroundOf(map, x - 1, y) - GroundOf(map, x + 1, y), dy = GroundOf(map, x, y - 1) - GroundOf(map, x, y + 1), a = 1.0 / Root(dx * dx + 4.0), b = 1.0 / Root(dy * dy + 4.0);
++    n[0] = dx * a; n[1] = dy * b; n[2] = 4.0 * a * b; double r = 1.0 / Root(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]); for (int i = 0; i < 3; ++i) n[i] *= r;
+ }
+ 
+ int main()
+ {
+-    int fail = 0;
+-    static DrawMap a, b;
+-    for (int y = 0; y < 4; ++y)
+-        for (int x = 0; x < 4; ++x) { a.h[y][x] = 0.0f; b.h[y][x] = 0.0f; }
+-    static EngineMap ma, mb;
+-    ma.GameMap = &a; ma.MapWidth = 4; ma.MapHeight = 4; ma.WorldPosX = 0; ma.WorldPosY = 0;
+-    mb.GameMap = &b; mb.MapWidth = 4; mb.MapHeight = 4; mb.WorldPosX = 4; mb.WorldPosY = 0;
+-    g_world.MapArrayWidth = 1; g_world.MapArrayHeight = 1; g_world.MapOffsetX = 0; g_world.MapOffsetY = 0;
+-    g_world.grid[0] = 0; g_world.list[0] = 0; g_world.list[1] = &ma; g_world.list[2] = &mb;
+-
+-    // flat map: straight up
+-    Vec3 n = ma.PeekMapNormal(1, 1);
+-    if (!near(n.X, 0.0f) || !near(n.Y, 0.0f) || !near(n.Z, 1.0f)) fail = 1;
+-    // a ramp in x (h = x): left - right = -2 at an inner cell
+-    for (int y = 0; y < 4; ++y) for (int x = 0; x < 4; ++x) a.h[y][x] = (float)x;
+-    if (!check(ma.PeekMapNormal(1, 2), -2.0f, 0.0f)) fail = 2;
+-    // at the left edge the left neighbour clamps to column 0: left - right = 0 - 1
+-    if (!check(ma.PeekMapNormal(0, 2), -1.0f, 0.0f)) fail = 3;
+-    // a ramp in y (h = 0.5 y) with quantisation: heights snap to 1/128 (0.5 y is exact)
+-    for (int y = 0; y < 4; ++y) for (int x = 0; x < 4; ++x) a.h[y][x] = 0.5f * y + 0.001f;   // 0.001 rounds away
+-    if (!check(ma.PeekMapNormal(2, 1), 0.0f, -1.0f)) fail = 4;
+-    // the right neighbour of column 3 comes from map B through the world grid: B's column 0 holds 7
+-    for (int y = 0; y < 4; ++y) for (int x = 0; x < 4; ++x) { a.h[y][x] = 1.0f; b.h[y][x] = 7.0f; }
+-    g_world.grid[0] = 2;     // the 32x32 world cell (0, 0) points at map B
+-    if (!check(ma.PeekMapNormal(3, 1), 1.0f - 7.0f, 0.0f)) fail = 5;
+-    g_world.grid[0] = 0;     // no neighbour: column 3 clamps to itself
+-    if (!check(ma.PeekMapNormal(3, 1), 0.0f, 0.0f)) fail = 6;
+-    // a map without a game map reads 0 everywhere
+-    static EngineMap mc; mc.GameMap = 0; mc.MapWidth = 4; mc.MapHeight = 4; mc.WorldPosX = 200; mc.WorldPosY = 200;
+-    n = mc.PeekMapNormal(1, 1);
+-    if (!near(n.Z, 1.0f)) fail = 7;
+-    if (RoundNearestEven(2.5f) != 2 || RoundNearestEven(3.5f) != 4 || RoundNearestEven(-1.5f) != -2) fail = 8;
+-    if (fail) { std::printf("00b3f5e0_TEST FAIL %d\n", fail); return 1; }
+-    std::printf("00b3f5e0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    MakeTable();
++    Fill(1200, 50); SetThemes();
++    for (int v = 0; v < kVariants; ++v) { SetUp(v); for (int m = 1; m < 5; ++m) for (int i = 0; i < kCount; ++i) for (int j = 0; j < kCount; ++j) {
++        const Map* map = &g_maps[m]; long x = kCells[i], y = kCells[j]; Clear();
++        float got[3] = { 9.0f, 9.0f, 9.0f }; double want[3]; if (Normal(map, 0, got, x, y) != got) Bad("result", x, y); NormalOf(map, x, y, want);
++        for (int k = 0; k < 3; ++k) if (!Near(got[k], want[k], 0.0005)) Bad("normal", x, y);
++    } }
++    SetUp(0); for (int r = 0; r < 32; ++r) for (int c = 0; c < 32; ++c) g_games[1].Cells[r][c].Height256 = 700; float flat[3]; Normal(&g_maps[1], 0, flat, 5, 5);
++    if (flat[0] != 0.0f || flat[1] != 0.0f || !Near(flat[2], 1.0, 0.0002)) Bad("flat ground", 0, 0);
++    if (g_bad) { std::printf("00b3f5e0_TEST FAIL\n"); return 1; }
++    std::printf("00b3f5e0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40_test.cpp b/rebuild/tests/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40_test.cpp
+index e09637e..cf4f284 100644
+--- a/rebuild/tests/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40_test.cpp
++++ b/rebuild/tests/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40_test.cpp
+@@ -1,72 +1,145 @@
+-// Behaviour test for CEngineMap::PeekInterpolatedMapNormal (0x00B3FC40): a standalone model -- floor of both coordinates, the four
+-// corner map normals (x,y) (x+1,y) (x,y+1) (x+1,y+1) blended with bilinear weights from the fractional parts, then normalised.
+-// Distinct corner normals and asymmetric fractions make every weight / corner / index mutant visible; integer and negative inputs
+-// pin the floor.
++// Behaviour test for 0x00B3FC40, CEngineMap::PeekInterpolatedMapNormal. It links the row's object.
++// Points on whole cells, halves, quarters and tenths, on both sides of 0: the normals of the four corners by their share of the cell, made one long, against exact
++// arithmetic (tolerance as for 0x00B3F5E0, whose code the object holds). Whole numbers below 0 stay, fractions go down.
+ #include <cstdio>
+-#include <cmath>
++#include <cstdlib>
++#include <cstring>
+ 
+-struct V { float X, Y, Z; };
+-static long g_calls; static long g_cx[4], g_cy[4];
+-static V PeekMapNormal(long x, long y)            // a distinct normal per cell
++#pragma comment(linker, "/alternatename:@Blended@20=?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z")
++#pragma comment(linker, "/alternatename:?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z=@ClassIndex@12")
++#pragma comment(linker, "/alternatename:?Normalise@C2DVector@@QAEAAV1@XZ=@Normalise2@4")
++
++extern "C" float* __fastcall Blended(const void* map, int, float* out, float x, float y);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
++
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
++};
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
++
++static void SetUp(int variant)
+ {
+-    if (g_calls < 4) { g_cx[g_calls] = x; g_cy[g_calls] = y; }
+-    ++g_calls;
+-    V n = { (float)x * 0.5f + 1.0f, (float)y * 0.25f - 2.0f, 3.0f + (float)(x * 7 + y * 3) * 0.125f };
+-    return n;
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
++    }
++    g_list[0] = 0; g_maps[3].Width = 20; g_maps[3].Height = 16; g_maps[4].GameMap = 0;
++    switch (variant) {
++    case 1: g_grid[1] = 0; break;                 // no map to the right
++    case 2: g_grid[1] = -1; break;
++    case 3: g_list[2] = 0; break;                 // a number without a map
++    case 4: g_maps[2].Width = 4; break;           // the map to the right does not reach the cell
++    case 5: g_maps[2].Height = 5; break;
++    case 6: g_maps[2].WorldX += 5; break;         // the cell lies left of it, above it
++    case 7: g_maps[2].WorldY += 3; break;
++    case 8: g_maps[2].GameMap = 0; break;
++    case 9: g_maps[1].GameMap = 0; break;         // the map itself has no data
++    case 10: g_maps[1].Width = 20; g_maps[1].Height = 16; break;
++    case 11: g_maps[1].Width = 33; g_maps[1].Height = 33; g_grid[1] = g_grid[3] = g_grid[4] = 0; break;   // one cell more than its grid cells, on the shared edge
++    }
++    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_maps[m].Width; g_games[m].Height = g_maps[m].Height; }
++    g_world.Grid = g_grid; g_world.ArrayWidth = 3; g_world.ArrayHeight = 2; g_world.OffsetX = 64; g_world.OffsetY = 96; g_world.First = g_list; g_world.Last = g_world.End = g_list + 5;
++    NEngineInternal::GPEngineWorldMap = (CEngineWorldMap*)&g_world; NEngineInternal::GPDefinitionManager = (CDefinitionManager*)g_definitions; NEngineInternal::GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; g_renderer[0x4b8 / 4] = (unsigned long)g_themes;
+ }
+-static long FloatToLongFloor(float v) { return (long)std::floor(v); }   // GFFloatToLongFloor
++static const int kVariants = 12;
+ 
+-static V PeekInterpolatedMapNormal(float xp, float yp)
++// Where the value of cell (x, y) of a map comes from: the map itself, the map that holds the cell in the world, or the nearest cell of the map's edge.
++struct Place { const Game* Holder; long X, Y; };
++static bool Holds(const Map* map, long x, long y) { return map && map->GameMap && x >= 0 && y >= 0 && x < map->Width && y < map->Height; }
++static const Map* Owner(long x, long y)
++{
++    x -= 64; y -= 96; if (x < 0 || y < 0 || x >= 96 || y >= 64) return 0;
++    int number = g_grid[y / 32 * 3 + x / 32]; return number > 0 ? g_list[number] : 0;
++}
++static Place Find(const Map* map, long x, long y)
++{
++    Place p = { map->GameMap, x, y }; if (Holds(map, x, y)) return p;
++    long wx = map->WorldX + x, wy = map->WorldY + y; const Map* other = Owner(wx, wy);
++    if (other && Holds(other, wx - other->WorldX, wy - other->WorldY)) { p.Holder = other->GameMap; p.X = wx - other->WorldX; p.Y = wy - other->WorldY; return p; }
++    p.X = x < 0 ? 0 : x >= map->Width ? map->Width - 1 : x; p.Y = y < 0 ? 0 : y >= map->Height ? map->Height - 1 : y; return p;
++}
++static double Snapped(long n) { long q = n >> 1; if ((n & 1) && (q & 1)) ++q; return q / 128.0; }      // 256ths to 128ths, a half to the even neighbour
++static double GroundOf(const Map* map, long x, long y) { Place p = Find(map, x, y); return p.Holder ? Snapped(p.Holder->Cells[p.Y][p.X].Height256) : 0.0; }
++static void Fill(long height_range, long wet_in_100)      // random cells; a dry cell has no theme or one without water
+ {
+-    long int_xp = FloatToLongFloor(xp);
+-    long int_yp = FloatToLongFloor(yp);
+-    float frac_x = xp - int_xp;
+-    float frac_y = yp - int_yp;
+-    V normal00 = PeekMapNormal(int_xp, int_yp);
+-    V normal10 = PeekMapNormal(int_xp + 1, int_yp);
+-    V normal01 = PeekMapNormal(int_xp, int_yp + 1);
+-    V normal11 = PeekMapNormal(int_xp + 1, int_yp + 1);
+-    float w00 = (1.0f - frac_x) * (1.0f - frac_y), w10 = frac_x * (1.0f - frac_y), w01 = (1.0f - frac_x) * frac_y, w11 = frac_x * frac_y;
+-    V normal = { normal00.X * w00 + normal10.X * w10 + normal01.X * w01 + normal11.X * w11,
+-                 normal00.Y * w00 + normal10.Y * w10 + normal01.Y * w01 + normal11.Y * w11,
+-                 normal00.Z * w00 + normal10.Z * w10 + normal01.Z * w01 + normal11.Z * w11 };
+-    float f = 1.0f / std::sqrt(normal.X * normal.X + normal.Y * normal.Y + normal.Z * normal.Z);   // retail: GFFastOneOverSqrt
+-    normal.X *= f; normal.Y *= f; normal.Z *= f;
+-    return normal;
++    for (int m = 1; m < 5; ++m) for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) {
++        Cell& c = g_games[m].Cells[y][x]; c.Height256 = Next(height_range) - height_range / 8;
++        bool wet = Next(100) < wet_in_100;
++        for (int l = 0; l < 6; ++l) { c.Theme[l] = Next(5) == 0 ? (Next(2) ? 0 : -3) : wet ? 101 + Next(7) : 101 + Next(2); c.Blend[l] = (unsigned char)(1 + Next(127)); }
++    }
+ }
++static void SetThemes()                                   // index 0 is wet, so that a missing test for "no theme" shows; 1, 2 dry; 3 to 5 wet; 6 a type without water; 7 water without a type
++{
++    static const long type[8] = { 3, 0, 0, 1, 2, 8, 7, 0 }; static const float height[8] = { 5.0f, 0.0f, 0.0f, 2.0f, 4.0f, 8.0f, 0.0f, 10.0f };
++    for (int i = 0; i < 8; ++i) { g_themes[i].WaterType = type[i]; g_themes[i].WaterHeight = height[i]; }
++}
++static long g_wanted_lookups;
++static double DepthOf(const Map* map, long x, long y)
++{
++    Place p = Find(map, x, y); if (!p.Holder) return 0.0; const Cell& c = p.Holder->Cells[p.Y][p.X]; if (c.Theme[0] <= 0) return 0.0;
++    double depth = c.Blend[0] * (double)g_themes[c.Theme[0] - 100].WaterHeight; ++g_wanted_lookups;
++    if (c.Theme[1] > 0) {
++        depth += c.Blend[1] * (double)g_themes[c.Theme[1] - 100].WaterHeight; ++g_wanted_lookups;
++        if (c.Theme[2] > 0) { depth += (unsigned char)(255 - c.Blend[0] - c.Blend[1]) * (double)g_themes[c.Theme[2] - 100].WaterHeight; ++g_wanted_lookups; }
++    }
++    return depth / 255.0;
++}
++static int LayersWithTheme(const Map* map, long x, long y) { Place p = Find(map, x, y); int n = 0; if (p.Holder) while (n < 3 && p.Holder->Cells[p.Y][p.X].Theme[n] > 0) ++n; return n; }
++static bool TypeOf(const Map* map, long x, long y) { Place p = Find(map, x, y); for (int l = 0, n = LayersWithTheme(map, x, y); l < n; ++l) if (g_themes[p.Holder->Cells[p.Y][p.X].Theme[l] - 100].WaterType) return true; return false; }
++static bool WaterOf(const Map* map, long x, long y) { return TypeOf(map, x, y) && DepthOf(map, x, y) > 0.001; }
++static const long kCells[] = { -100, -33, -1, 0, 1, 3, 4, 5, 15, 16, 19, 20, 31, 32, 33, 36, 63, 64, 200 };
++static const int kCount = sizeof kCells / sizeof kCells[0];
++static void Clear() { g_lookups = g_wanted_lookups = 0; for (int m = 0; m < 5; ++m) g_games[m].Heights = g_games[m].Themes = g_games[m].Blends = 0; }
+ 
+-static int fails = 0;
+-static void Check(bool ok, int id) { if (!ok) { std::printf("case %d failed\n", id); ++fails; } }
+-static bool Near(float a, float b) { return std::fabs(a - b) < 1e-4f; }
+-// independent expectation: bilinear blend written per corner, normalised
+-static bool Expect(float xp, float yp, long ix, long iy, float fx, float fy, int id)
++unsigned long GFastOneOverSqrtTable[128];                 // the engine's table: exponent bit and six bits of the number -> eight bits of 1 / sqrt
++static double Root(double v) { double r = v > 1.0 ? v : 1.0; for (int i = 0; i < 60; ++i) r = 0.5 * (r + v / r); return r; }
++static void MakeTable()
+ {
+-    g_calls = 0;
+-    V r = PeekInterpolatedMapNormal(xp, yp);
+-    bool ok = g_calls == 4 && g_cx[0] == ix && g_cy[0] == iy && g_cx[1] == ix + 1 && g_cy[1] == iy && g_cx[2] == ix && g_cy[2] == iy + 1 &&
+-              g_cx[3] == ix + 1 && g_cy[3] == iy + 1;
+-    g_calls = 4;   // stop recording
+-    V a = PeekMapNormal(ix, iy), b = PeekMapNormal(ix + 1, iy), c = PeekMapNormal(ix, iy + 1), d = PeekMapNormal(ix + 1, iy + 1);
+-    float ex = a.X * (1 - fx) * (1 - fy) + b.X * fx * (1 - fy) + c.X * (1 - fx) * fy + d.X * fx * fy;
+-    float ey = a.Y * (1 - fx) * (1 - fy) + b.Y * fx * (1 - fy) + c.Y * (1 - fx) * fy + d.Y * fx * fy;
+-    float ez = a.Z * (1 - fx) * (1 - fy) + b.Z * fx * (1 - fy) + c.Z * (1 - fx) * fy + d.Z * fx * fy;
+-    float m = std::sqrt(ex * ex + ey * ey + ez * ez);
+-    ok = ok && Near(r.X, ex / m) && Near(r.Y, ey / m) && Near(r.Z, ez / m) && Near(r.X * r.X + r.Y * r.Y + r.Z * r.Z, 1.0f);
+-    Check(ok, id);
+-    return ok;
++    for (unsigned long i = 0; i < 128; ++i) { double n = 1.0 + ((i & 63) + 0.5) / 64.0; if (!(i & 64)) n *= 2.0; float r = (float)(1.0 / Root(n)); unsigned long bits; std::memcpy(&bits, &r, 4); GFastOneOverSqrtTable[i] = (bits >> 15) & 0xff; }
++}
++extern "C" float* __fastcall Normalise2(float* v) { double r = 1.0 / Root((double)v[0] * v[0] + (double)v[1] * v[1]); v[0] = (float)(v[0] * r); v[1] = (float)(v[1] * r); return v; }
++static void NormalOf(const Map* map, long x, long y, double* n)
++{
++    double dx = GroundOf(map, x - 1, y) - GroundOf(map, x + 1, y), dy = GroundOf(map, x, y - 1) - GroundOf(map, x, y + 1), a = 1.0 / Root(dx * dx + 4.0), b = 1.0 / Root(dy * dy + 4.0);
++    n[0] = dx * a; n[1] = dy * b; n[2] = 4.0 * a * b; double r = 1.0 / Root(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]); for (int i = 0; i < 3; ++i) n[i] *= r;
+ }
+ 
+ int main()
+ {
+-    Expect(3.25f, 5.6f, 3, 5, 0.25f, 0.6f, 1);        // asymmetric fractions
+-    Expect(3.0f, 5.0f, 3, 5, 0.0f, 0.0f, 2);          // exact integers: corner 00 only
+-    Expect(-0.25f, 2.75f, -1, 2, 0.75f, 0.75f, 3);    // negative x floors down
+-    Expect(7.9f, -3.1f, 7, -4, 0.9f, 0.9f, 4);
+-    Expect(10.5f, 0.125f, 10, 0, 0.5f, 0.125f, 5);
+-    Expect(-2.0f, -1.5f, -2, -2, 0.0f, 0.5f, 6);      // negative exact integer stays; negative half floors down
+-    Expect(2.5f, 3.5f, 2, 3, 0.5f, 0.5f, 7);          // halves on both rounding parities floor down
+-    Expect(0.0f, -0.5f, 0, -1, 0.0f, 0.5f, 8);        // zero and the first negative half
+-    if (fails) { std::printf("00b3fc40_TEST FAIL\n"); return 1; }
+-    std::printf("00b3fc40_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static const float at[] = { 3.25f, 5.6f, 3.0f, -0.25f, 2.75f, 7.9f, -3.1f, 10.5f, 0.125f, -2.0f, -1.5f, 2.5f, 3.5f, 0.0f, -0.5f, 31.5f, 30.75f, 33.0f, 12.0f, 19.9f }; const int n = sizeof at / sizeof at[0];
++    MakeTable(); Fill(1200, 50); SetThemes();
++    for (int v = 0; v < kVariants; ++v) { SetUp(v); for (int m = 1; m < 5; ++m) for (int i = 0; i < n; ++i) for (int j = 0; j < n; ++j) {
++        const Map* map = &g_maps[m]; float got[3]; double c[4][3], want[3]; long ix = (long)at[i], iy = (long)at[j]; if (ix > at[i]) --ix; if (iy > at[j]) --iy; double fx = (double)at[i] - ix, fy = (double)at[j] - iy;
++        if (Blended(map, 0, got, at[i], at[j]) != got) Bad("result", i, j);
++        NormalOf(map, ix, iy, c[0]); NormalOf(map, ix + 1, iy, c[1]); NormalOf(map, ix, iy + 1, c[2]); NormalOf(map, ix + 1, iy + 1, c[3]); double sum = 0.0;
++        for (int k = 0; k < 3; ++k) { want[k] = c[0][k] * (1 - fx) * (1 - fy) + c[1][k] * fx * (1 - fy) + c[2][k] * (1 - fx) * fy + c[3][k] * fx * fy; sum += want[k] * want[k]; }
++        for (int l = 0; l < 3; ++l) if (!Near(got[l], want[l] / Root(sum), 0.0005)) Bad("normal", i, j);
++    } }
++    if (g_bad) { std::printf("00b3fc40_TEST FAIL\n"); return 1; }
++    std::printf("00b3fc40_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/b4/CEngineMap_PeekHasWaterFast_00b40260_test.cpp b/rebuild/tests/00/b4/CEngineMap_PeekHasWaterFast_00b40260_test.cpp
+index 59e83ed..261baa1 100644
+--- a/rebuild/tests/00/b4/CEngineMap_PeekHasWaterFast_00b40260_test.cpp
++++ b/rebuild/tests/00/b4/CEngineMap_PeekHasWaterFast_00b40260_test.cpp
+@@ -1,72 +1,141 @@
+-// Behaviour test for row 0x00B40260 CEngineMap::PeekHasWaterFast (links the row's object): a fake map (GameMap +0x08, MapWidth /
+-// MapHeight +0x5C / +0x5E as unsigned short) whose draw map returns a theme id per layer, an identity definition manager and a theme
+-// table (+0x4B8, 0x38-byte records, WaterType +0x30). Checks each layer test (id <= 0 stops the search, a water type returns true,
+-// dry layers fall through), the three-layer limit and the clamp of an off-map cell (the world map has no neighbouring map).
+-#include <stdio.h>
+-#include <string.h>
++// Behaviour test for 0x00B40260, CEngineMap::PeekHasWaterFast. It links the row's object.
++// Ten cases for the layers (a layer without a theme ends the search, a water type ends it with true, a dry one goes on, no fourth layer), then twelve arrangements of
++// four maps with 361 cells each; the number of layers asked is checked too.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ 
+-class CEngineWorldMap;
+-class CEngineLandscapeRenderer;
+-class CDefinitionManager { public: long GetDefClassIndexFromGlobalIndex(long index) const; };
+-long CDefinitionManager::GetDefClassIndexFromGlobalIndex(long index) const { return index; }
+-static unsigned char g_def_obj[16];
+-static unsigned char g_world_obj[0x40];
+-static unsigned char g_renderer_obj[0x500];
+-namespace NEngineInternal { const CDefinitionManager* GPDefinitionManager = (CDefinitionManager*)g_def_obj; }   // 0x01436E28 (PDB name)
+-namespace NEngineInternal { CEngineLandscapeRenderer* GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer_obj; }   // 0x01436EA8 (PDB name)
+-namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap = (CEngineWorldMap*)g_world_obj; }
++#pragma comment(linker, "/alternatename:@Fast@16=?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z")
++#pragma comment(linker, "/alternatename:?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z=@ClassIndex@12")
++#pragma comment(linker, "/alternatename:?Normalise@C2DVector@@QAEAAV1@XZ=@Normalise2@4")
+ 
+-class CEngineMap { public: bool PeekHasWaterFast(const long mapx, const long mapy) const; };
++extern "C" bool __fastcall Fast(const void* map, int, long x, long y);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
+ 
+-static long g_ids[4];
+-static long g_last_x, g_last_y, g_calls;
+-static long __fastcall ThemeAt(void*, void*, long x, long y, long layer)
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
++};
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
++
++static void SetUp(int variant)
+ {
+-    g_last_x = x; g_last_y = y; ++g_calls;
+-    return g_ids[layer];
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
++    }
++    g_list[0] = 0; g_maps[3].Width = 20; g_maps[3].Height = 16; g_maps[4].GameMap = 0;
++    switch (variant) {
++    case 1: g_grid[1] = 0; break;                 // no map to the right
++    case 2: g_grid[1] = -1; break;
++    case 3: g_list[2] = 0; break;                 // a number without a map
++    case 4: g_maps[2].Width = 4; break;           // the map to the right does not reach the cell
++    case 5: g_maps[2].Height = 5; break;
++    case 6: g_maps[2].WorldX += 5; break;         // the cell lies left of it, above it
++    case 7: g_maps[2].WorldY += 3; break;
++    case 8: g_maps[2].GameMap = 0; break;
++    case 9: g_maps[1].GameMap = 0; break;         // the map itself has no data
++    case 10: g_maps[1].Width = 20; g_maps[1].Height = 16; break;
++    case 11: g_maps[1].Width = 33; g_maps[1].Height = 33; g_grid[1] = g_grid[3] = g_grid[4] = 0; break;   // one cell more than its grid cells, on the shared edge
++    }
++    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_maps[m].Width; g_games[m].Height = g_maps[m].Height; }
++    g_world.Grid = g_grid; g_world.ArrayWidth = 3; g_world.ArrayHeight = 2; g_world.OffsetX = 64; g_world.OffsetY = 96; g_world.First = g_list; g_world.Last = g_world.End = g_list + 5;
++    NEngineInternal::GPEngineWorldMap = (CEngineWorldMap*)&g_world; NEngineInternal::GPDefinitionManager = (CDefinitionManager*)g_definitions; NEngineInternal::GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; g_renderer[0x4b8 / 4] = (unsigned long)g_themes;
+ }
+-static void* g_vtable[16];
+-static void* g_draw_obj[1];
+-static unsigned char g_themes[16][0x38];
+-static unsigned char g_map_obj[0x100];
++static const int kVariants = 12;
+ 
+-static int g_fail;
+-static void Case(const char* name, long t0, long t1, long t2, long x, long y, bool want, long want_x, long want_calls)
++// Where the value of cell (x, y) of a map comes from: the map itself, the map that holds the cell in the world, or the nearest cell of the map's edge.
++struct Place { const Game* Holder; long X, Y; };
++static bool Holds(const Map* map, long x, long y) { return map && map->GameMap && x >= 0 && y >= 0 && x < map->Width && y < map->Height; }
++static const Map* Owner(long x, long y)
++{
++    x -= 64; y -= 96; if (x < 0 || y < 0 || x >= 96 || y >= 64) return 0;
++    int number = g_grid[y / 32 * 3 + x / 32]; return number > 0 ? g_list[number] : 0;
++}
++static Place Find(const Map* map, long x, long y)
++{
++    Place p = { map->GameMap, x, y }; if (Holds(map, x, y)) return p;
++    long wx = map->WorldX + x, wy = map->WorldY + y; const Map* other = Owner(wx, wy);
++    if (other && Holds(other, wx - other->WorldX, wy - other->WorldY)) { p.Holder = other->GameMap; p.X = wx - other->WorldX; p.Y = wy - other->WorldY; return p; }
++    p.X = x < 0 ? 0 : x >= map->Width ? map->Width - 1 : x; p.Y = y < 0 ? 0 : y >= map->Height ? map->Height - 1 : y; return p;
++}
++static double Snapped(long n) { long q = n >> 1; if ((n & 1) && (q & 1)) ++q; return q / 128.0; }      // 256ths to 128ths, a half to the even neighbour
++static double GroundOf(const Map* map, long x, long y) { Place p = Find(map, x, y); return p.Holder ? Snapped(p.Holder->Cells[p.Y][p.X].Height256) : 0.0; }
++static void Fill(long height_range, long wet_in_100)      // random cells; a dry cell has no theme or one without water
++{
++    for (int m = 1; m < 5; ++m) for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) {
++        Cell& c = g_games[m].Cells[y][x]; c.Height256 = Next(height_range) - height_range / 8;
++        bool wet = Next(100) < wet_in_100;
++        for (int l = 0; l < 6; ++l) { c.Theme[l] = Next(5) == 0 ? (Next(2) ? 0 : -3) : wet ? 101 + Next(7) : 101 + Next(2); c.Blend[l] = (unsigned char)(1 + Next(127)); }
++    }
++}
++static void SetThemes()                                   // index 0 is wet, so that a missing test for "no theme" shows; 1, 2 dry; 3 to 5 wet; 6 a type without water; 7 water without a type
++{
++    static const long type[8] = { 3, 0, 0, 1, 2, 8, 7, 0 }; static const float height[8] = { 5.0f, 0.0f, 0.0f, 2.0f, 4.0f, 8.0f, 0.0f, 10.0f };
++    for (int i = 0; i < 8; ++i) { g_themes[i].WaterType = type[i]; g_themes[i].WaterHeight = height[i]; }
++}
++static long g_wanted_lookups;
++static double DepthOf(const Map* map, long x, long y)
+ {
+-    g_ids[0] = t0; g_ids[1] = t1; g_ids[2] = t2; g_ids[3] = 0;
+-    g_calls = 0;
+-    bool got = ((const CEngineMap*)g_map_obj)->PeekHasWaterFast(x, y);
+-    if (got != want || g_last_x != want_x || g_calls != want_calls) {
+-        printf("%s: got %d want %d (x %ld calls %ld)\n", name, got, want, g_last_x, g_calls);
+-        g_fail = 1;
++    Place p = Find(map, x, y); if (!p.Holder) return 0.0; const Cell& c = p.Holder->Cells[p.Y][p.X]; if (c.Theme[0] <= 0) return 0.0;
++    double depth = c.Blend[0] * (double)g_themes[c.Theme[0] - 100].WaterHeight; ++g_wanted_lookups;
++    if (c.Theme[1] > 0) {
++        depth += c.Blend[1] * (double)g_themes[c.Theme[1] - 100].WaterHeight; ++g_wanted_lookups;
++        if (c.Theme[2] > 0) { depth += (unsigned char)(255 - c.Blend[0] - c.Blend[1]) * (double)g_themes[c.Theme[2] - 100].WaterHeight; ++g_wanted_lookups; }
+     }
++    return depth / 255.0;
+ }
++static int LayersWithTheme(const Map* map, long x, long y) { Place p = Find(map, x, y); int n = 0; if (p.Holder) while (n < 3 && p.Holder->Cells[p.Y][p.X].Theme[n] > 0) ++n; return n; }
++static bool TypeOf(const Map* map, long x, long y) { Place p = Find(map, x, y); for (int l = 0, n = LayersWithTheme(map, x, y); l < n; ++l) if (g_themes[p.Holder->Cells[p.Y][p.X].Theme[l] - 100].WaterType) return true; return false; }
++static bool WaterOf(const Map* map, long x, long y) { return TypeOf(map, x, y) && DepthOf(map, x, y) > 0.001; }
++static const long kCells[] = { -100, -33, -1, 0, 1, 3, 4, 5, 15, 16, 19, 20, 31, 32, 33, 36, 63, 64, 200 };
++static const int kCount = sizeof kCells / sizeof kCells[0];
++static void Clear() { g_lookups = g_wanted_lookups = 0; for (int m = 0; m < 5; ++m) g_games[m].Heights = g_games[m].Themes = g_games[m].Blends = 0; }
++
++unsigned long GFastOneOverSqrtTable[128];                 // the engine's table: exponent bit and six bits of the number -> eight bits of 1 / sqrt
++extern "C" float* __fastcall Normalise2(float* v) { Bad("a normal is asked for", 0, 0); return v; }
++
+ int main()
+ {
+-    g_vtable[6] = (void*)&ThemeAt;
+-    g_draw_obj[0] = g_vtable;
+-    memset(g_map_obj, 0, sizeof(g_map_obj));
+-    *(void**)(g_map_obj + 0x08) = g_draw_obj;
+-    *(unsigned short*)(g_map_obj + 0x5C) = 10;
+-    *(unsigned short*)(g_map_obj + 0x5E) = 12;
+-    *(unsigned char**)(g_renderer_obj + 0x4B8) = &g_themes[0][0];
+-    memset(g_themes, 0, sizeof(g_themes));
+-    *(long*)(g_themes[0] + 0x30) = 3;                 // index 0 is wet: a missing `> 0` test would report water
+-    *(long*)(g_themes[2] + 0x30) = 1;                 // 2 = lake
+-    *(long*)(g_themes[5] + 0x30) = 8;                 // 5 = ice
+-    // 1, 3, 4 dry
+-    Case("none", 0, 2, 2, 3, 4, false, 3, 1);
+-    Case("neg", -2, 2, 2, 3, 4, false, 3, 1);
+-    Case("l0", 2, 1, 1, 3, 4, true, 3, 1);
+-    Case("l1", 1, 5, 3, 3, 4, true, 3, 2);
+-    Case("l1stop", 1, 0, 2, 3, 4, false, 3, 2);
+-    Case("l2", 1, 3, 2, 3, 4, true, 3, 3);
+-    Case("l2stop", 3, 4, 0, 3, 4, false, 3, 3);
+-    Case("dry", 1, 3, 4, 3, 4, false, 3, 3);
+-    Case("clamp_hi", 2, 0, 0, 25, 4, true, 9, 1);     // off-map: no neighbour map, x clamped to MapWidth - 1
+-    Case("clamp_lo", 1, 2, 0, -3, 30, true, 0, 2);
+-    if (g_last_y != 11) g_fail = 1;
+-    if (g_fail) { printf("00b40260_TEST FAIL\n"); return 1; }
+-    printf("00b40260_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    struct Case { long T0, T1, T2; bool Want; long Themes, Lookups; };
++    static const Case cases[] = {
++        { 0, 103, 103, false, 1, 0 }, { -2, 103, 103, false, 1, 0 }, { 103, 101, 101, true, 1, 1 }, { 101, 105, 102, true, 2, 2 }, { 101, 0, 103, false, 2, 1 },
++        { 101, 102, 104, true, 3, 3 }, { 101, 102, 0, false, 3, 2 }, { 101, 102, 101, false, 3, 3 }, { 106, 0, 0, true, 1, 1 }, { 107, 0, 0, false, 2, 1 }
++    };
++    SetUp(0); SetThemes();
++    for (int i = 0; i < (int)(sizeof cases / sizeof cases[0]); ++i) {
++        const Case& c = cases[i]; Cell& cell = g_games[1].Cells[4][3]; cell.Theme[0] = c.T0; cell.Theme[1] = c.T1; cell.Theme[2] = c.T2; cell.Theme[3] = 103; cell.Blend[0] = cell.Blend[1] = 85; Clear();
++        if (Fast(&g_maps[1], 0, 3, 4) != c.Want || g_games[1].Themes != c.Themes || g_lookups != c.Lookups) { std::printf("case %d: themes %ld lookups %ld\n", i, g_games[1].Themes, g_lookups); ++g_bad; }
++    }
++    Fill(5000, 35); SetThemes();
++    for (int v = 0; v < kVariants; ++v) { SetUp(v); for (int m = 1; m < 5; ++m) for (int i = 0; i < kCount; ++i) for (int j = 0; j < kCount; ++j) {
++        const Map* map = &g_maps[m]; long x = kCells[i], y = kCells[j]; Clear();
++        if (Fast(map, 0, x, y) != TypeOf(map, x, y)) Bad("water", x, y);
++    } }
++    if (g_bad) { std::printf("00b40260_TEST FAIL\n"); return 1; }
++    std::printf("00b40260_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp b/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
+index 0960124..55fdb5f 100644
+--- a/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
++++ b/rebuild/tests/00/b4/CEngineMap_PeekWaterType_00b40670_test.cpp
+@@ -1,379 +1,147 @@
+-#include <stdio.h>
+-#include <stdlib.h>
+-
+-// Ego_r and FableWin define the same values, including DUMMY_SHORE_POINT = 7.
+-enum EWaterType {
+-    WATER_TYPE_NULL = 0,
+-    WATER_TYPE_LAKE,
+-    WATER_TYPE_RIVER,
+-    WATER_TYPE_SEA,
+-    WATER_TYPE_REFLECTIVE_SEA,
+-    WATER_TYPE_NON_REFLECTIVE_SEA,
+-    WATER_TYPE_OLD,
+-    WATER_TYPE_DUMMY_SHORE_POINT,
+-    WATER_TYPE_ICE,
+-    WATER_TYPE_COUNT
+-};
+-typedef char ConfirmDummyShorePoint[WATER_TYPE_DUMMY_SHORE_POINT == 7 ? 1 : -1];
+-
+-struct CIDrawMap;
+-struct CEngineWorldMap;
+-struct CDefinitionManager;
+-struct CEngineLandscapeRenderer;
+-
+-struct Trace {
+-    const CIDrawMap* draw;
+-    const CEngineWorldMap* world;
+-    const CDefinitionManager* definition;
+-    const CEngineLandscapeRenderer* renderer;
+-    long world_x, world_y, draw_x, draw_y;
+-    int draw_calls, world_calls, definition_calls, theme_calls;
+-    long definitions[3];
+-    unsigned long theme_indices[6];
++// Behaviour test for 0x00B40670, CEngineMap::PeekWaterType. It links the row's object.
++// All thousand sets of three water types with each layer absent, without a class, or present, theme 0 without and with a type; then twelve arrangements of four maps with 361 cells each. The first real
++// type wins; "none" and the shore dummy (7) let the next layer speak; a third layer counts only behind a second one with a type. Three themes and three classes are asked.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Type@16=?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z")
++#pragma comment(linker, "/alternatename:?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z=@ClassIndex@12")
++
++extern "C" long __fastcall Type(const void* map, int, long x, long y);
++static int g_bad;
++static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
++static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
++static unsigned long g_seed = 1;
++static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
++
++// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
++class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
++namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
++struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
++struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
++    virtual void Slot0() const { Bad("slot 0", 0, 0); }
++    virtual void Slot1() const { Bad("slot 1", 0, 0); }
++    virtual void Slot2() const { Bad("slot 2", 0, 0); }
++    virtual void Slot3() const { Bad("slot 3", 0, 0); }
++    virtual void Slot4() const { Bad("slot 4", 0, 0); }
++    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
++    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
++    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
++    virtual void Slot8() const { Bad("slot 8", 0, 0); }
++    virtual void Slot9() const { Bad("slot 9", 0, 0); }
++    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
++    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
+ };
+-
+-static Trace trace;
+-static const char* current_scene;
+-static int current_type[3], current_presence[3], current_world;
+-
+-static void Require(bool condition, const char* description)
++struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
++struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
++struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
++static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
++static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
++extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
++
++static void SetUp(int variant)
+ {
+-    if (!condition) {
+-        fprintf(stderr, "%s world=%d types=%d/%d/%d IDs=%d/%d/%d: %s\n", current_scene,
+-            current_world, current_type[0], current_type[1], current_type[2],
+-            current_presence[0], current_presence[1], current_presence[2], description);
+-        exit(1);
+-    }
+-}
+-
+-struct CIDrawMap {
+-    long layer[3];
+-    long DrawGetEngineThemeAt(long x, long y, long layer_index) const
+-    {
+-        Require(this == trace.draw, "draw map receiver");
+-        Require(trace.definition_calls == 0 && layer_index == trace.draw_calls && layer_index < 3, "draw layer order");
+-        Require(x == trace.draw_x && y == trace.draw_y, "draw coordinates");
+-        ++trace.draw_calls;
+-        return layer[layer_index];
+-    }
+-};
+-
+-struct CEngineMap {
+-    long Width, Height, WorldX, WorldY;
+-    CIDrawMap* GameMap;
+-    long PeekWidth() const { return Width; }
+-    long PeekHeight() const { return Height; }
+-    long PeekWorldX() const { return WorldX; }
+-    long PeekWorldY() const { return WorldY; }
+-    bool MapHasDataAtPoint(long x, long y) const
+-    {
+-        return x < Width && y < Height && x >= 0 && y >= 0 && GameMap;
++    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
++    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
++    for (int m = 1; m < 5; ++m) {
++        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
+     }
+-    long PeekThemeId(long xp, long yp, long level) const;
+-    EWaterType PeekWaterType(long, long) const;
+-};
+-
+-struct CEngineWorldMap {
+-    long MapOffsetX, MapOffsetY, MapArrayWidth, MapArrayHeight;
+-    short Map[6];
+-    CEngineMap* MapList[3];
+-    CEngineMap* GetMap(long world_x, long world_y) const
+-    {
+-        Require(this == trace.world, "GPEngineWorldMap receiver");
+-        Require(trace.definition_calls == 0 && trace.world_calls < 3, "world lookup order");
+-        Require(world_x == trace.world_x && world_y == trace.world_y, "unadjusted world coordinates");
+-        ++trace.world_calls;
+-        world_x -= MapOffsetX;
+-        world_y -= MapOffsetY;
+-        if (world_x >= 0 && world_y >= 0) {
+-            if (world_x < MapArrayWidth * 32 && world_y < MapArrayHeight * 32) {
+-                const long index = Map[(world_x >> 5) + (world_y >> 5) * MapArrayWidth];
+-                return index > 0 ? MapList[index] : 0;
+-            }
+-        }
+-        return 0;
+-    }
+-};
+-
+-struct CDefinitionRecord {
+-    long ClassIndex;
+-};
+-
+-struct CDefinitionManager {
+-    const CDefinitionRecord* definitions[55];
+-    long GetDefClassIndexFromGlobalIndex(long global_id) const
+-    {
+-        Require(this == trace.definition, "GPDefinitionManager receiver");
+-        Require(trace.definition_calls < 3 && global_id == trace.definitions[trace.definition_calls], "definition lookup value or order");
