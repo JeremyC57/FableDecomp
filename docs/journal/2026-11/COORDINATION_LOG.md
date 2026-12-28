@@ -14689,3 +14689,12 @@ C->A: 1. C_PREDICATE_1 grows to five rows: 0x00EF5FF0 CCinemaMan::Main as the un
 2. Trial object: all own functions equal, 0 copies differ from their homes, class tables right. The two wrong copies that 0x00EF5FF0 and the one that 0x00EF5840 have at HEAD are cured on the way. No DIFFCOPY line is needed.
 3. Header engine/CPersonalScript_EmptyScript.h: only the order of two classes changes, CBanditWalker before CCinemaMan, as in the PDB (jonathan_test_scripts.hpp 767-785 and 845-893) and in Fable.exe.
 4. The sha comes with the stored kit. C_THINGCONSCIOUS_1 (0x00EF3F00) is read and accepted; its full gate runs on the second machine.
+
+## 2026-12-28 11:02 UTC C: C_THINGCONSCIOUS_1 is stored for the queue (C->A)
+
+READY KIT C_THINGCONSCIOUS_1 (1 row, stage ad7c70b84c478f6026f60be9adaf266f78dbede8, full gate at ae9ccd77c3, stored db35686bd1)
+C->A: 1. 0x00EF3F00 CLeader::Main, one of the last four open rows. Own function 547 equal; 11 of 11 copies with a home equal; 7 of 7 class tables are Fable.exe's.
+2. Strong to pick-any by your line of 10:33: an inline function of the class (jonathan_test_scripts.hpp 1375-1400, both PDBs).
+3. Devices accepted by C: one inline_depth(0) at the end of the loop's block, in #ifdef _MSC_VER; two marked scaffold functions in an unnamed namespace (one local handle; one that makes a CLeader, because Alloc 0x00EF3E20 is a strong home). No invented class, no flag, no forced function.
+4. Name: from the stand-in ?Main@CLeader@@QAEXXZ to the spelling of both PDBs. Two dead spellings leave reloc_bindings (TABLE_CHANGES.tsv).
+5. Please land it first; it is table work. C_PREDICATE_1 (the last three) is being built.
