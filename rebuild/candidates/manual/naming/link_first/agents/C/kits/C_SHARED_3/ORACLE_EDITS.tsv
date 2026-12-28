@@ -1,0 +1,10 @@
+address	field	old	new
+005b1546	name	_global::RbTreeIterator_PreIncrement_005b1546	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >::operator++
+005b167f	name	_global::RbTreeIterator_PreIncrement_005b167f	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >::operator++
+005b16e8	name	_global::RbTreeIterator_PreIncrement_005b16e8	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >::operator++
+005b172e	name	_global::RbTreeIterator_PreIncrement_005b172e	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >::operator++
+005b198d	name	RBTree_Iterator_SetToMaxNode_005b198d	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >::operator--
+005b199e	name	RBTree_Iterator_SetToMaxNode_005b199e	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* > >::operator--
+005b19af	name	RBTree_Iterator_SetToMaxNode_005b19af	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > >::operator--
+005b19c0	name	RBTree_Iterator_SetToMaxNode_005b19c0	std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > >::operator--
+00711e30	name	std::list<CDelayedAnimation>::_M_create_node	std::list<CAnimateThing::CDelayedAnimation>::_M_create_node
