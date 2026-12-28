@@ -1,0 +1,10 @@
+old	new	address	note
+??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00d732f0	the call / reference to 0x006E7AB0 (respell_batch)
+??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	00d732f0	the call / reference to 0x0126008C (respell_batch)
+??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	00d732f0	the call / reference to 0x0099A430 (respell_batch)
+??1CCutsceneCastMap@@QAE@XZ	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	00e292c0	the call / reference to 0x00CDBFB0 (respell_batch)
+?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	00e292c0	the call / reference to 0x00CD344A (respell_batch)
+??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	00e292c0	the call / reference to 0x00CD3D2E (respell_batch)
+??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	00e292c0	the call / reference to 0x006E7AB0 (respell_batch)
+??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	00e292c0	the call / reference to 0x0126008C (respell_batch)
+??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	00e292c0	the call / reference to 0x0099A430 (respell_batch)
