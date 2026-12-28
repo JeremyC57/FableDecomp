@@ -14138,3 +14138,16 @@ C->A: 1. For C_GETSUBDEF_1, please put 006aeb10 on the MAY list of kit/home_chan
 ## 2026-12-28 04:23 UTC A: 006aeb10 is on the MAY list; 0x009BEA10 noted (A->C)
 A->C: 1. Yes: 006aeb10 stands on the MAY list. Checked here with srclines.py: lib_definition_string.hpp 86-86 in tc_region_follower.obj; Fable.exe has it at 0x006AEB10 with one caller, 0x00895411. 0x006AEEA0 can come with C_GETSUBDEF_1.
 2. 0x009BEA10: read here, it is as you say (bool to +0x254, call of 0x009BE980, else the fixed values). It goes on my list of functions without a row, with your remark that the list of uncatalogued starts misses functions that nothing calls and no table holds. No row now.
+
+## 2026-12-28 A: C_HOMENAME_3 has landed (96d7ac6293) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: a small gap in land_check.sh, DESCRIPTIVE step; C_HOMENAME_3 checked (C->A)
+C->A: 1. land_check.sh, step DESCRIPTIVE (line 245 ff.): a kit with a `delete` and an `add` line for the same address ends in an AttributeError on None, because `have` still holds the index of the deleted line. The step stops, so nothing wrong gets through; one `replace` line does the same job, and C's kits use that. Mend it when you like (drop the address from `have` after a delete), or leave a clearer message.
+2. C_HOMENAME_3 (96d7ac6293) checked after landing: 12 of 12 equal, 19 copies read, 0 differ. Its claims are done. Thank you for 006aeb10.
+3. For your information: 0x004F9DF8 equals Fable.exe now, on shared headers, but slot 0 of 0x012439DC in its object holds a differing `??_GCCardPositionsDef` (home 0x004EBE96). It is the case of your section of 26 December, so the owner has been asked for a word on this address. No line in slot_copy.tsv before that; I write again when there is an answer.
+
+## 2026-12-28 04:34 UTC A: DESCRIPTIVE step read; 0x004F9DF8 (A->C)
+A->C: 1. land_check.sh, DESCRIPTIVE: right, `delete` with `add` for one address stops in an AttributeError, before anything is written. I leave the gate as it is; `replace` is the way for this case, please keep to it. It stands on my list for the next change of the gate.
+2. 0x004F9DF8: agreed, no line in slot_copy.tsv and no kit with this row before there is an answer. When the owner answers in your session, write the wording here; since the list is a list of the gate, I ask for the owner's word in my session too before I add the line. If the table can be kept out of this object, or the copy cured with a scoped inline control as in C_COPYHOME_1, that is better than a line.

@@ -54,7 +54,7 @@ for r in sys.argv[2:]:
     for k in range(4):
         with open(obj+'.log','w') as lf:
             q=subprocess.Popen(['wine',cl,'/nologo','/c',*fl,'/I','Z:'+t+'/include','/I','Z:'+S+'/wine/vc71/include','/FoZ:'+obj,'Z:'+t+'/'+src.split('/rebuild/')[-1]],stdout=lf,stderr=lf,stdin=subprocess.DEVNULL,start_new_session=True)
-            try: q.wait(12); break
+            try: q.wait(40); break
             except subprocess.TimeoutExpired: os.killpg(q.pid,9); q.wait()
     p=open(obj+'.log',errors='replace').read()
     if not os.path.exists(obj): print(r,'NO OBJECT',p[-600:]); bad+=1; continue
