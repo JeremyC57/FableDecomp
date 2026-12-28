@@ -6324,3 +6324,4 @@ date	account	item	kind	status	note
 2026-12-28	C	005b43a2,005b5be6,0076c8a0	naming	claimed	C_GETSUBDEF_1: taken from ED2 ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	00667d30,006de280,006de8c0	naming	claimed	C_GETSUBDEF_1: taken from ED3 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	005cd33f,005f4a86,008648a0	naming	claimed	C_GETSUBDEF_1: taken from ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	01223da0,0122a550	naming	claimed	C_ONEFILE_2: initializer and atexit destructor of CWideString::NullString in the text of lib_wide_string.cpp
