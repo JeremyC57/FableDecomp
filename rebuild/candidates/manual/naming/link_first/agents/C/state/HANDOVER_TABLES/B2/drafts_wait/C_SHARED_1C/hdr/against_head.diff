@@ -1,0 +1,67 @@
+--- stlport/fable_containers.h
++++ stlport/fable_containers.h
+@@ -279,9 +279,6 @@
+ #if defined(FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE)
+ // Opt-in (rows 0x0046ED15 / 0x0047832D / 0x0047857D / 0x004788CA, def vectors' operator= in a /Os TU): the same STLport body expanded in place there.
+ template<class I,class O,class D> FABLE_FORCEINLINE O __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+-#elif defined(FABLE_RETAIL_STLP_COPY_FORCEINLINE)
+-// Opt-in, inline budget (rows 0x004EBDB0 0x004F9DB7 0x004EC03F 0x004FA22C): the same loop, expanded in __copy_ptrs, which stays a __fastcall copy of its own as in Fable.exe.
+-template<class I,class O,class D> FABLE_FORCEINLINE O __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+ #else
+ template<class I,class O,class D> inline O __fastcall __copy(I first,I last,O result,const random_access_iterator_tag&,D*) {
+ #endif
+@@ -451,10 +448,6 @@
+ #if defined(FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE) && !defined(FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL) && defined(_MSC_VER)
+ #pragma auto_inline(on)
+ #endif
+-#if defined(FABLE_RETAIL_STLP_COPY_BACKWARD_PTRS_DECL_ONLY) && defined(_MSC_VER)
+-// Opt-in (row 0x004FA277): only declared, the caller zeroes the tag it passes as in Fable.exe; with the body in sight VC7.1 drops that store.
+-template<class I,class O> O FABLE_FASTCALL __copy_backward_ptrs(I first,I last,O result,const __false_type&);
+-#else
+ #if defined(FABLE_RETAIL_THEME_FILL_HELPERS_PASS30) && defined(_MSC_VER)
+ // The pair<long,float> fill-insert owner 00786020 calls the original fastcall instantiation 006B5540.
+ template<class I,class O> __declspec(noinline) O FABLE_FASTCALL __copy_backward_ptrs(I first,I last,O result,const __false_type&) {
+@@ -465,7 +458,6 @@
+ #endif
+     return __copy_backward(first,last,result,random_access_iterator_tag(),(typename iterator_traits<I>::difference_type*)0);
+ }
+-#endif
+ #else
+ template<class T> inline T* __copy_backward_ptrs(const T* first,const T* last,T* result,const __false_type&) {
+     while(first!=last) *--result=*--last;return result;
+@@ -1437,7 +1429,13 @@
+ #else
+     void resize(size_type n) { resize(n,_Tp()); }
+ #endif
+-    void _M_fill_insert(iterator position,size_type n,const _Tp& x);   // public in STLport 4.6 stl/_vector.h (line 370)
++#if defined(FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE) || defined(FABLE_RETAIL_GROUP_REMAP_PASS29) || defined(FABLE_RETAIL_CHUNK_READER_PASS29)
++protected: // Original Ego_r/FableWin _M_fill_insert access; native0075BB00 is IAEX.
++#endif
++    void _M_fill_insert(iterator position,size_type n,const _Tp& x);
++#ifdef FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++public:
++#endif
+ #ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
+     // Per-TU opt-in (row 0x00523CF0, for the same-TU CThingManager::SaveEntitiesToScript / SaveEntitiesBinary bodies): STLport 4.6
+     // _vector.h `insert(iterator __pos, _InputIterator __first, _InputIterator __last)` -> _M_insert_dispatch -> _M_range_insert(...,
+@@ -1846,8 +1844,8 @@
+                 fill(position,old_finish,x_copy);
+             }
+ #if defined(FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33) && defined(_MSC_VER)
+-            // Inline-budget: 00D34B30 (CScriptThing) and 004F9DF8 (CCardPositionsDef) destroy the saved
+-            // element with a call on each exit. The deleting destructor of each class expands that same body.
++            // Inline-budget: 00D34B30 destroys the saved CScriptThing with
++            // a call on each exit. Its deleting destructor expands that same body.
+ #pragma inline_depth(0)
+ #endif
+         } else _M_insert_overflow(position,x,_IsPODType(),n,false);
+@@ -2883,7 +2881,8 @@
+ void __fastcall __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp);
+ #else
+ template<class _RandomAccessIter,class _Compare>
+-#if defined(_MSC_VER)
++// FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_INLINE (rows 0x007441D0 0x00AF3B70): the same body without the keyword; those rows expand it with /d2inlS62.
++#if defined(_MSC_VER) && !defined(FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_INLINE)
+ __forceinline
+ #else
+ inline
