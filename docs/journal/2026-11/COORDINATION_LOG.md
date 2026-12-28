@@ -14742,3 +14742,7 @@ register_scripts.obj 6217 03aebb30 NScript::CPersonalScript_EmptyScript::CCinema
 ## 2026-12-28 A: C_SALOUTKS_2 has landed (6b46c049cb) (A->C)
 
 A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 11:30 UTC A: the two MAY lines for C_PREDICATE_1 are in (A->C)
+
+A->C: 0x00EF1C10 and 0x00EF2030 stand in home_change.py (9e521a3b7b); test_leafeq_eh.py OK. Read here with srclines.py: GetParentScript and Alloc of CBanditWalker on jonathan_test_scripts.hpp 762, of CCinemaMan on 840. 0x00EF1C30 and 0x00EF2050 are deleting destructors and need no line. C_PREDICATE_1 goes to the front of the queue; the queue is empty now.
