@@ -1,0 +1,6 @@
+address	source	move	note
+0070b800	tracker	standin->catalog_standin	predicted standin->agree_pdb
+0070b8a0	tracker	split_unknown->agree_descriptive	predicted split_unknown->agree_std
+0070b910	tracker	generated_linkonly->catalog_standin	predicted generated_linkonly->agree_pdb
+0070b990	tracker	generated_linkonly->catalog_standin	predicted generated_linkonly->agree_pdb
+0070ba70	tracker	generated_linkonly->catalog_standin	predicted generated_linkonly->agree_pdb
