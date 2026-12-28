@@ -1,4 +1,0 @@
-# cc1.sh ROW SRC OUT [flags] : compile with these flags into v/OUT.obj and compare the leaf with Fable.exe
-S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; R=$L/r/C_COPYHOME_1; . $L/e.sh; cd $S/wt_cb2_h; export S=/tmp/claude-0/s/912842151751/scratchpad L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2; a=$1; s=$2; o=$3; shift 3; rm -f $R/v/$o.obj; [ -f "$s" ] || { echo "no source $s"; exit 1; }
-timeout 100 python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $s $R/v/$o.obj "$@" -I$R/inc -I$PWD/rebuild/include </dev/null 2>&1 | grep -v "^rc=0" | grep -v "warning" | cut -c1-260 | head -12
-[ -f $R/v/$o.obj ] && { bash $L/tools/fdiff.sh $R/v/$o.obj '^\?OnReplace@|^\?Main@|^\?IsRunnable|^\?IsStillValid|^\?GetPaymentRequest' $a > $R/v/$o.d; echo "$o $(grep -c '^[<>]' $R/v/$o.d) $(tail -1 $R/v/$o.d | cut -c1-80)"; }

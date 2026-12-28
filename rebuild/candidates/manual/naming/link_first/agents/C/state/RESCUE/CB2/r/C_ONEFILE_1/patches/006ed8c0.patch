@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/6e/CCombatManager_DeregisterAttackedCombatant_006ed8c0.cpp b/rebuild/src/compiled/00/6e/CCombatManager_DeregisterAttackedCombatant_006ed8c0.cpp
+index 6a65eec..cc70aca 100644
+--- a/rebuild/src/compiled/00/6e/CCombatManager_DeregisterAttackedCombatant_006ed8c0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_DeregisterAttackedCombatant_006ed8c0.cpp
+@@ -141,15 +141,6 @@ public:
+     private: void DeregisterAttackingCombatant(CThingCreatureBase& attacker); public:   // 0x006ED510 (Ego_r.pdb + FableWin.pdb, private)
+     void DeregisterAttackedCombatant(CThingCreatureBase* attacked);
+ };
+-long NearSink_s7_0(const void* self, long seen);   // stand-in: the work DeregisterAttackingCombatant does outside this TU
+-#pragma auto_inline(off)
+-// Same-TU stand-in for CCombatManager::DeregisterAttackingCombatant @ 0x006ED510 (compiled in retail's TU): reads its const reference / pointer-to-const
+-// arguments, updates its out-parameters, and lets no argument escape.
+-__declspec(noinline) void CCombatManager::DeregisterAttackingCombatant(CThingCreatureBase& attacker)
+-{
+-    NearSink_s7_0(this, (long)&attacker);
+-}
+-#pragma auto_inline(on)
+ 
+ void CCombatManager::DeregisterAttackedCombatant(CThingCreatureBase* attacked)
+ {

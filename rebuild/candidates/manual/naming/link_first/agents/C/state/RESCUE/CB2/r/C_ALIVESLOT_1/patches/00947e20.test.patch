@@ -1,0 +1,216 @@
+diff --git a/rebuild/tests/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20_test.cpp b/rebuild/tests/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20_test.cpp
+index 8edc405..f20029b 100644
+--- a/rebuild/tests/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20_test.cpp
++++ b/rebuild/tests/00/94/CAIStateGroupGoToPub_GetPaymentRequestReplyMessage_00947e20_test.cpp
+@@ -1,158 +1,64 @@
+-// Behaviour test for 00947e20: src/00947e20.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
+-// and arguments are observable. CAIStateGroup_GoToPub::GetPaymentRequestReplyMessage()
++// Behaviour test for 0x00947E20, CAIStateGroup_GoToPub::GetPaymentRequestReplyMessage. It links the row's object, its copies of AIAction_WaitForMessageCallback (0x0091A670) and
++// FindMostRecentMessage (0x0091A5B0) included.
++// One look for a payment request (message type 0x30) from the barman (PBarman, +0x2C) aimed at this creature. Found: it is taken out of the manager, true. Not found: the brain waits a frame, false.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-// ---- source (verbatim) ----
+-// CAIStateGroup_GoToPub::GetPaymentRequestReplyMessage() -- wait for the barman's reply message (type 0x30) aimed at this creature; on arrival remove it and report success
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00947E20, length 132 bytes (+ int3 padding).
+-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PBarman at +0x2c),
+-// CMessageEventFilter_IsTargettedAtThing(const CThing*) @ 0x006AF290 and
+-// CMessageEventFilter_IsOriginatedByThing(const CThing&) @ 0x006AF2B0 (byte-identical UID copies; the PDB
+-// CFilter_Bind3<IsOfType, IsOriginatedByThing, IsTargettedAtThing> fixes which is which),
+-// CAIStateGroupBase::AIAction_WaitForMessage<Bind3> @ 0x0091A670 (manifest "CCOE_AltarEvil::Main" is a
+-// propagated label), the state group's world accessor @ 0x008FCFC0 (PBrain->+0x1c->+0x24),
+-// CMessageEventManager::RemoveMessage @ 0x00493B5B.
+-// Shape: the creature (edi) and the barman (ebx) are named locals read before the filter is built; the Bind3 is
+-// built directly from three references (frame 0x24 = type 4 + event 4 + two UID filters 8+8 + Bind3 12). The
+-// template callee AIAction_WaitForMessage is a same-TU out-of-line stand-in that reads the bound filter (the
+-// landed 0x00922600 B-17 idiom), which schedules the Bind3.F1 = &IsOfType store right after the first filter
+-// constructor as in retail. On EAIActionReturn 2 the event is removed through the world's message manager
+-// (+0x60, inline accessor so its load follows the event push) and `true` returns via `mov al,1`. No engine
+-// header for the class.
+-class CThing { public:
+-    unsigned char _pad[0x18];
+-    unsigned __int64 UID;                       // +0x18
+-};
+-class CMessageEvent;
+ 
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-
+-class CMessageEventFilter_IsOriginatedByThing { public:
+-    unsigned __int64 UID;
+-    CMessageEventFilter_IsOriginatedByThing(const CThing& thing);   // 0x006AF2B0
+-};
+-
+-class CMessageEventFilter_IsTargettedAtThing { public:
+-    unsigned __int64 UID;
+-    CMessageEventFilter_IsTargettedAtThing(const CThing* thing);    // 0x006AF290
+-};
+-
+-template<class A, class B> class CFilter_Bind2 { public:
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-
+-template<class A, class B, class C> class CFilter_Bind3 { public:
+-    const A* F1;
+-    const B* F2;
+-    const C* F3;
+-    CFilter_Bind3(const A& a, const B& b, const C& c) : F1(&a), F2(&b), F3(&c) { }
+-};
+-
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-
+-
+-typedef CFilter_Bind3<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatedByThing,
+-    CMessageEventFilter_IsTargettedAtThing> CReplyFilter;
+-
+-class CMessageEventManager { public:
+-    void RemoveMessage(const CMessageEvent* event);     // 0x00493B5B
+-};
+-
+-class CWorld { public:
+-    unsigned char _pad[0x60];
+-    CMessageEventManager* m_pMessageManager;    // +0x60
+-    CMessageEventManager* GetPMessageManager() { return m_pMessageManager; }
+-};
+-
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    void* m_pItem;
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-};
+-
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                           // +0x04
+-    unsigned char _pad[0x0c];                   // +0x08..+0x13
+-    CWorld* GetPWorld();                        // 0x008FCFC0
+-    long AIAction_WaitForMessage(long mode, const CReplyFilter& filter, CMessageEvent** ppEvent);   // 0x0091A670
+-};
+-
+-struct CAIStateGroup_GoToPub : CAIStateGroupBase {
+-    CBaseIntelligentPointer PPub;               // +0x14 CIntelligentPointer<CThingBuilding>
+-    CBaseIntelligentPointer PBar;               // +0x1c CIntelligentPointer<CThingObject>
+-    CBaseIntelligentPointer PTable;             // +0x24 CIntelligentPointer<CThingObject>
+-    CBaseIntelligentPointer PBarman;            // +0x2c CIntelligentPointer<CThingAICreature>
+-    bool GetPaymentRequestReplyMessage();
+-};
+-long TmplSink_00947e20(const void* self, long seen, CMessageEvent** ppEvent);   // stand-in: the work AIAction_WaitForMessage does
+-#pragma auto_inline(off)
+-__declspec(noinline) long CAIStateGroupBase::AIAction_WaitForMessage(long mode, const CReplyFilter& filter, CMessageEvent** ppEvent)
++#pragma comment(linker, "/alternatename:@Ask@4=?GetPaymentRequestReplyMessage@CAIStateGroup_GoToPub@@IAE_NXZ")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z=@IsTargettedAtThing@12")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z=@IsOriginatedByThing@12")
++#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z=@IsOfType@12")
++#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z=@TargettedAtThing@12")
++#pragma comment(linker, "/alternatename:??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z=@OriginatedByThing@12")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetPItem@4")
++#pragma comment(linker, "/alternatename:?RemoveMessage@CMessageEventManager@@QAEXPBVCMessageEvent@@@Z=@RemoveMessage@12")
++#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
++#pragma comment(linker, "/alternatename:?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ=@PeekWorld@4")
++#pragma comment(linker, "/alternatename:?IsStopping@CAIStateGroupBase@@IBE_NXZ=@IsStopping@4")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++extern "C" bool __fastcall Ask(void* group);
++
++struct Node { Node* Next; Node* Prev; long Message[0x58 / 4]; };   // a node of the manager's list; in the message: Type +0x08, OriginatorUID +0x20, TargetUID +0x28
++static Node g_nodes[8]; static void* g_manager[2] = { 0, &g_nodes[7] }; static void* g_world[0x80 / 4]; static bool g_bad, g_stop; static int g_waits;
++static void* g_brain[8]; static void* g_group[0x70 / 4]; static void* g_creature[0xA0 / 4]; static void* g_partner[0xA0 / 4]; static int g_removed; static const long* g_message;
++static void Queue(int at, long type, void* const* from, void* const* to)
+ {
+-    return TmplSink_00947e20(this, mode + *(const long*)&filter, ppEvent);
++    Node* head = &g_nodes[7]; Node* n = &g_nodes[at];
++    if (at == 0) head->Next = head->Prev = head;
++    std::memset(n->Message, 0, sizeof n->Message); n->Message[2] = type; n->Message[8] = (long)from[6]; n->Message[9] = (long)from[7]; n->Message[10] = (long)to[6]; n->Message[11] = (long)to[7];
++    n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n;
+ }
+-#pragma auto_inline(on)
+-
+-bool CAIStateGroup_GoToPub::GetPaymentRequestReplyMessage()
++extern "C" bool __fastcall IsOfType(const long* filter, int, const long* message) { return message[2] == *filter; }
++extern "C" bool __fastcall IsOriginatedByThing(const long* filter, int, const long* message) { return message[8] == filter[0] && message[9] == filter[1]; }
++extern "C" bool __fastcall IsTargettedAtThing(const long* filter, int, const long* message) { return message[10] == filter[0] && message[11] == filter[1]; }
++extern "C" void* __fastcall TargettedAtThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
++extern "C" void* __fastcall OriginatedByThing(void** filter, int, void* const* thing) { filter[0] = thing[6]; filter[1] = thing[7]; return filter; }
++extern "C" void* __fastcall GetPItem(void** pointer) { if (pointer != g_group + 11) g_bad = true; return pointer[1]; }
++extern "C" void* __fastcall GetWorld(void* group) { if (group != g_group) g_bad = true; return g_world; }
++extern "C" void __fastcall RemoveMessage(void* manager, int, const long* message) { ++g_removed; g_message = message; if (manager != g_manager) g_bad = true; }
++extern "C" void* __fastcall PeekWorld(void* group) { if (group != g_group) g_bad = true; return g_world; }
++extern "C" bool __fastcall IsStopping(void* group) { if (group != g_group) g_bad = true; return g_stop; }
++static void __fastcall Wait(void* brain) { ++g_waits; if (brain != g_brain) g_bad = true; }
++static void Never() { Unexpected(); }
++static void* g_brainTable[4] = { (void*)&Never, (void*)&Never, (void*)&Wait, (void*)&Never };
++
++static bool Run(const char* what, void* partner, bool there, bool stop, int waits, bool want)
+ {
+-    CThing* creature = PBrain->PCreature;
+-    CThing* barman = PBarman.GetPItem();
+-    CMessageEvent* event;
+-    if (AIAction_WaitForMessage(2, CReplyFilter(CMessageEventFilter_IsOfType(0x30), CMessageEventFilter_IsOriginatedByThing(*barman),
+-            CMessageEventFilter_IsTargettedAtThing(creature)), &event) == 2) {
+-        GetPWorld()->GetPMessageManager()->RemoveMessage(event);
+-        return true;
+-    }
+-    return false;
++    void* after[0x70 / 4]; std::memset(g_group, 0xCD, sizeof g_group); g_group[1] = g_brain; g_group[12] = partner; std::memcpy(after, g_group, sizeof after); g_stop = stop; g_waits = g_removed = 0; g_message = 0;
++    Queue(0, 0x30, g_partner, g_partner); Queue(1, 0x30, g_creature, g_creature); Queue(2, 0x31, g_partner, g_creature); if (there) Queue(3, 0x30, g_partner, g_creature); Queue(4, 0x31, g_partner, g_creature);   // only number 3 is right in all three
++    bool got = Ask(g_group), good = !g_bad && got == want && g_waits == waits && g_removed == (want ? 1 : 0) && g_message == (want ? g_nodes[3].Message : 0) && std::memcmp(after, g_group, sizeof after) == 0;
++    if (!good) std::printf("00947e20_TEST FAIL %s\n", what);
++    return good;
+ }
+ 
+-// ---- stubs and driver ----
+-void CBaseIntelligentPointer::v00() { }
+-CThing* CBaseIntelligentPointer::GetPItem() const { return (CThing*)m_pItem; }
+-CAIStateGroupBase::~CAIStateGroupBase() { }
+-static const CThing* g_orig; static const CThing* g_target;
+-CMessageEventFilter_IsOriginatedByThing::CMessageEventFilter_IsOriginatedByThing(const CThing& thing) { g_orig = &thing; UID = thing.UID; }
+-CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing* thing) { g_target = thing; UID = thing->UID; }
+-static CMessageEventManager g_mgr; static CWorld g_world;
+-CWorld* CAIStateGroupBase::GetPWorld() { return &g_world; }
+-static const CMessageEvent* g_removed; static int g_removes = 0;
+-void CMessageEventManager::RemoveMessage(const CMessageEvent* event) { ++g_removes; g_removed = event; CHECK(this == &g_mgr); }
+-static long g_ret = 2; static long g_type = -1; static long g_mode = -1; static int g_waits = 0;
+-static CMessageEvent* g_ev = (CMessageEvent*)0x1234;
+-long TmplSink_00947e20(const void* self, long seen, CMessageEvent** ppEvent)
+-{
+-    ++g_waits;
+-    // seen = mode + address of the bound IsOfType filter; mode is 2
+-    g_type = ((const CMessageEventFilter_IsOfType*)(seen - 2))->m_type;
+-    if (g_ret == 2) *ppEvent = g_ev;
+-    return g_ret;
+-}
+ int main()
+ {
+-    static long storage[0x20];
+-    CAIStateGroup_GoToPub* group = (CAIStateGroup_GoToPub*)storage;
+-    static CAIBrain brain; static CThing creature, barman;
+-    creature.UID = 11; barman.UID = 22;
+-    brain.PCreature = &creature; group->PBrain = &brain; group->PBarman.m_pItem = &barman;
+-    g_world.m_pMessageManager = &g_mgr;
+-    CHECK(group->GetPaymentRequestReplyMessage() == true);
+-    CHECK(g_waits == 1 && g_type == 0x30 && g_orig == &barman && g_target == &creature && g_removes == 1 && g_removed == g_ev);
+-    g_ret = 1;
+-    CHECK(group->GetPaymentRequestReplyMessage() == false && g_waits == 2 && g_removes == 1);
+-    g_ret = 0;
+-    CHECK(group->GetPaymentRequestReplyMessage() == false && g_removes == 1);
+-    if (fails == 0) printf("00947e20_TEST PASS\n");
+-    return fails;
++    g_brain[0] = g_brainTable; g_brain[6] = g_creature; g_creature[6] = (void*)71; g_creature[7] = (void*)72; g_partner[6] = (void*)81; g_partner[7] = (void*)72; g_world[0x60 / 4] = g_manager;
++    if (!Run("the message is there", g_partner, true, false, 0, true)) return 1;
++    if (!Run("no such message", g_partner, false, false, 1, false)) return 1;
++    if (!Run("the group stops", g_partner, true, true, 0, false)) return 1;
++    std::printf("00947e20_TEST PASS\n");
++    return 0;
+ }

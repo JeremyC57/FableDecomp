@@ -11,7 +11,7 @@ def run(exe):
     try: r=subprocess.run([V.WINE,str(exe)],capture_output=True,text=True,errors='replace',env=e,timeout=20); return r.returncode,(r.stdout.strip().split('\n') or [''])[-1][:80]
     except subprocess.TimeoutExpired: return 'timeout',''
 GR={}
-NR={'0122a2f0':['','','','0092a3f0']}   # the thin row: its parent's text
+NR={'0122a2f0':['','','','0092a3f0'],'00933280':['','','','009331e0']}   # the thin row: its parent's text
 _ps=open('rebuild/build_candidates.ps1',encoding='latin-1').read()
 for _a in (R/'in.txt').read_text().split():   # the row's own flags as the catalog has them
     _i=_ps.index("Address = '%s'"%_a); _m=re.search(r"CompilerFlags = '([^']*)'",_ps[_i:_ps.index('\n    }',_i)]); GR[_a]=[x for x in (_m[1].split() if _m else []) if x not in ('/O2','/Oy','/W3')]

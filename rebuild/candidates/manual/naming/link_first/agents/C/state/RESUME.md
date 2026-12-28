@@ -531,3 +531,15 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 28 Dec 03:08: A: MAY 004fa860 004fa7f0 yes. Watcher brxf0nztq (664), next 665.
 - 28 Dec 03:11: C_COPYHOME_1 2c47158a21 read, all fine but ONE comment line in 00ab3550 (~vector -> ~CArray<CCharString> 0x00414EF0); new sha to be accepted after a diff against rd_C_COPYHOME_1_old.
 - 28 Dec 03:12: **C_HOMENAME_2 STORED 71e17999be** (98=98), log to A. C_COPYHOME_1 ACCEPTED ef9ae0ed65, gate at CB2. C_HOMENAME_3 14 rows (+007fc730), HEADERS_2 accepted; build after HOMENAME_2 landed (tell B2).
+- 28 Dec 03:14: backup pushed (next ~03:45). C_ALIVESLOT_1 19 rows (+00933280 = CTCVillage::SetGuardWarningHero, 009331e0).
+- 28 Dec 03:17: C_HOMENAME_2 QUEUED dd15b0bd54. Watcher bs34idbkw (665), next 666. Copies run restarted batc6kzqv (parts 74, 75), then python3 research/leafeval2.py 50 -> gs/LEAFREST.tsv, NODUP list to A.
+- MAY 00933280 asked from A (C_ALIVESLOT_1).
+- 28 Dec 03:25: **copies run DONE**: 4,254 differ in 2,517 rows; 148 NODUP same name (114 rows, tmp1/nd148.txt), 104 NODUP bound, 13 ANY row first; table state/LEAFHOME_COPIES.tsv; programs research/leafall.py. **C_COPYHOME_1 STORED e451c18612** (63=63), log to A.
+- 28 Dec 03:26: **C_HOMENAME_2 LANDED 83dbbb7881**; claims done; lcheck+census running; MAY 00933280 yes; 148 NODUP: CB2 plans non-GetSubDef groups, B2 plans the 69 GetSubDef/GetDef (C_GETSUBDEF_1+). Next watcher 667.
+- 28 Dec 03:27: C_HOMENAME_2 lcheck 7/40 equal, 0 differ. Watcher bugg70dar (667), next 668.
+- 28 Dec 03:28: 00c4a3b0 joins C_MASTEROBJ_1 (17 rows + unwind).
+- 28 Dec 03:32: B2 later kits: 00c1df70+00c1d950+00c1b030; 99 callers of 0042a34e 004292c0 0099b720 004aa840 (logs/OPEN_CALLERS.tsv of 1B); 57 spellings of hook 0143bb2c.
+- 28 Dec 03:35: C_COPYHOME_1 QUEUED 516aef094e. A: 148 are ours; 161 of the 167 judged = home first; six copies left (00457b35 00457e3a 004584c7, A adds link order lines). 006af2b0 off MAY list. Watcher bsy0lf0xm (668), next 669.
+- 28 Dec 03:36: **C_CARDVEC_1 ACCEPTED a1701d21fc** (33 rows, 3 headers); gate at CB1 (README: two '?' in thin table to fill). After store: 14 model tests to MODEL_TESTS.tsv when landed; then CB2 FILLINSERT_1.
+- 28 Dec 03:42: **Plan for the 79 NODUP copies (CB2)**: T1 "declare only" works for 5 callers; else ONE FILE for caller and home (FableWin source lines). Kits: C_ONEFILE_1 = declare-only 5 (0047a9f0 006ed8c0 00820b80 00b2a010 00f3e120) + CSlider 4 + weather 3; C_ONEFILE_2 = CWideString 9; K2 Quadric 12 + chunks 11; K3 library pairs 20; K4 game pairs 25; K5 14 callers on shared headers. K1 claimed (29). Full text of the plan in the transcript, CB2 keeps r/P148.
+- 28 Dec 04:00: C_COPYHOME_1 LANDED 4a6b472ce5, lcheck ok (13 differ = README's 13), census full, claims done. **Owner rule on wrong copies (REFERENCE.md last lines)**; all 252 NODUP copies read against Fable.exe: all go to the home (COPY_CALLS.tsv; research/realcall.py, copysearch.py, tmp1/via4.py). Two homes under one name: HeuristicBitch 00978790/0097abf0. A: the 104 bound-name NODUP copies right after 148+19; the 1,579 ANY bound after that. CB2 GO for C_ALIVESLOT_1.

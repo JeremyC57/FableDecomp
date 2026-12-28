@@ -1,0 +1,56 @@
+## 004ac030 obj_old
+GATE2 OK
+## 004ac030 obj
+GATE2 OK
+## 004dbaaf obj_old
+GATE2 OK
+## 004dbaaf obj
+004dbaaf.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004dbaaf.obj ??_7CShopDef@@6B@ retail 01241f9c slots 25 OK notes 0
+  0 OK 004e26d5 ??_ECShopDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 005fe840 obj_old
+GATE2 OK
+## 005fe840 obj
+GATE2 OK
+## 0068dd00 obj_old
+GATE2 OK
+## 0068dd00 obj
+GATE2 OK
+## 007032f0 obj_old
+GATE2 OK
+## 007032f0 obj
+GATE2 OK
+## 00713290 obj_old
+GATE2 OK
+## 00713290 obj
+GATE2 OK
+## 007132c0 obj_old
+GATE2 OK
+## 007132c0 obj
+GATE2 OK
+## 00714f60 obj_old
+GATE2 OK
+## 00714f60 obj
+GATE2 OK
+## 00717450 obj_old
+GATE2 OK
+## 00717450 obj
+GATE2 OK
+## 00802e00 obj_old
+00802e00.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00802e00 obj
+00802e00.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 0082afa0 obj_old
+0082afa0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 0082afa0 obj
+0082afa0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
