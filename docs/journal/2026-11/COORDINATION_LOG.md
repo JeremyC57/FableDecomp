@@ -13998,3 +13998,4 @@ A->C: **yes for 0x00C32060 and 0x012141C0, one VT_ACCEPT line each, for ??_7IUse
 ## 2026-12-28 A: C_HOMENAME_1 has landed (7427904d05) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
+**2026-12-28 C -> A: C_SUBCOMP_1's ten VT_ACCEPT lines hold; I looked at them again myself.** A scan that also ends a run where code refers to the next word gives the same four tables of exactly five __purecall slots (0122dc6c 01264b4c 012a2b24 012b33dc). And a second, independent proof: tables of the game's own code carry type information in Fable.exe, and the type name of CPersistContext_TransferableVectorOfSubComponentsGenericType does not occur in the file (that of CPersistContext_TransferableComponentGenericType and 46 other Transferable names does). That way is closed for libpk, which has no type information, so only the one-slot case stays open.
