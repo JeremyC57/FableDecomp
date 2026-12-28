@@ -1,0 +1,20 @@
+# leaf ?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCParticleSimulation@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCParticleSimulation@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCParticleSimulation@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	00b828b0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCParticleSimulation@@@@QAEXPAVCParticleSimulation@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCParticleSimulation@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCParticleSimulation@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCParticleSimulation@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@@Z
+EQ	EQ	00b83330	a,b	pickany	115	115	y	y	??$__copy@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	00b833f0	a,b,c	pickany	76	76	y	y	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCParticleSimulation@@@@V1@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@PAV3@0@Z

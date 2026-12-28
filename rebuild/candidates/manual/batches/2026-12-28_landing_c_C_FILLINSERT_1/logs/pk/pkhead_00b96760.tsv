@@ -1,0 +1,4 @@
+# leaf ??$fill@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAEXPAVCUnprovenPointee_00b97cb0@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAEAAV0@ABV0@@Z

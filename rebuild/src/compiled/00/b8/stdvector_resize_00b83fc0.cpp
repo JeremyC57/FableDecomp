@@ -1,30 +1,15 @@
-// std::vector::resize(unsigned int n, const T& value) -- Resize a counted-pointer vector with explicit destruction on shrink.
+// std::vector<CCountedPointer<CParticleSimulation> >::resize(size_type n, const value_type& x) -- shorter: erase the tail and destroy it; longer: insert copies of x at the end
 // Leaf: ?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCParticleSimulation@@@@@Z
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Identity: Own erase00b83d30/reserve00b83970 use the exact CParticleSimulation counted-pointer helpers.
-// Layout: original pointer wrapper is8bytes; STLport vector is12bytes.
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#endif
-class CThingBaseDef;class CParticleSimulation;class CEngineSceneGrid;class CCPPointerInfo;
-template<class T>class CDefPointer{public:T* Object;~CDefPointer();};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B83FC0, 88 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
+// The element: erase 0x00B83D30 and reserve 0x00B83970 use the CParticleSimulation helpers of the counted pointer.
+// Callees: __copy and __destroy_aux (both __fastcall; from the expanded erase) and _M_fill_insert 0x00B83B00, all out of line.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
 #include "engine/CCountedPointer.h"
-namespace std {
-struct __false_type{__false_type(){}};
-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{random_access_iterator_tag(){}};
-template<class Input,class Output,class Distance>Output __fastcall __copy(Input,Input,Output,const random_access_iterator_tag&,Distance*);
-template<class Iter>void __fastcall __destroy_aux(Iter,Iter,const __false_type&);
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
-template<class T,class A=allocator<T> >class vector {
-public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
-    unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
-    FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
-    void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
-protected:void _M_fill_insert(T*,unsigned int,const T&);
-};
-}
-typedef CCountedPointer<CParticleSimulation> Element;
-template void std::vector<Element>::resize(unsigned int,const Element&);
+#include "stlport/fable_containers.h"
+class CParticleSimulation;
+
+template void std::vector<CCountedPointer<CParticleSimulation> >::resize(unsigned int, const CCountedPointer<CParticleSimulation>&);

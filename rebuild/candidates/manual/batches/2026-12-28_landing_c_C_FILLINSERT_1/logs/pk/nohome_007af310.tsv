@@ -1,0 +1,12 @@
+??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z
+??$_Construct@V?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+??A?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCThingAICreature@@@@I@Z
+??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?GetPointer@?$CIntelligentPointer@VCThingAICreature@@@@ABEPAVCThingAICreature@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+?begin@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+?size@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEIXZ

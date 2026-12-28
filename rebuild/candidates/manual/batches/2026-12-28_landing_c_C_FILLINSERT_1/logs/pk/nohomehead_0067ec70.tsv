@@ -1,0 +1,12 @@
+??$_Construct@VCDegradableInfo@@V1@@std@@YIXPAVCDegradableInfo@@ABV1@@Z
+??$_Destroy@PAVCDegradableInfo@@@std@@YIXPAVCDegradableInfo@@0@Z
+??$_Destroy@VCDegradableInfo@@@std@@YIXPAVCDegradableInfo@@@Z
+??$__destroy@PAVCDegradableInfo@@V1@@std@@YIXPAVCDegradableInfo@@00@Z
+??$__destroy_aux@PAVCDegradableInfo@@@std@@YIXPAVCDegradableInfo@@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCDegradableInfo@@IV1@@std@@YIPAVCDegradableInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_set@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXPAVCDegradableInfo@@00@Z
+?allocate@?$allocator@VCDegradableInfo@@@std@@QAEPAVCDegradableInfo@@IPBX@Z
+?deallocate@?$allocator@VCDegradableInfo@@@std@@QAEXPAVCDegradableInfo@@I@Z
+?size@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QBEIXZ

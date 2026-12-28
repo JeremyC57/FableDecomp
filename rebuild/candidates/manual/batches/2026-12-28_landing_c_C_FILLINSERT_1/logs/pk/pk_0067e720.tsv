@@ -1,0 +1,8 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCDegradableInfo@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CEngineGraphic@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDegradableInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCDegradableInfo@@@@QAEXAAVCDataOutputStream@@ABVCDegradableInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CPersistTraits@VCDegradableInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEPAVCDegradableInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEAAVCDegradableInfo@@I@Z

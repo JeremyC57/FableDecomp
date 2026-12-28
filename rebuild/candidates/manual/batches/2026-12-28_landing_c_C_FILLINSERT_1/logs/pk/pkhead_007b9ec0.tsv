@@ -1,0 +1,20 @@
+# leaf ?resize@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+EQ	EQ	00717f90	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@XZ
+NEQ	NEQ	0065d7ba	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingObject@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingObject@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QBEIXZ
+EQ	EQ	007b82c0	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThingObject@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	007b8460	a2,b	pickany	60	60	n	y	??$__copy@PAV?$CIntelligentPointer@VCThingObject@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThingObject@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAV?$CIntelligentPointer@VCThingObject@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAV?$CIntelligentPointer@VCThingObject@@@@PAV1@@std@@YAPAV?$CIntelligentPointer@VCThingObject@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAV?$CIntelligentPointer@VCThingObject@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAV?$CIntelligentPointer@VCThingObject@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingObject@@@@0@Z
+EQ	EQ	007b9870	a,b,c	pickany	77	77	y	y	?erase@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingObject@@@@PAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCThingObject@@@@@Z

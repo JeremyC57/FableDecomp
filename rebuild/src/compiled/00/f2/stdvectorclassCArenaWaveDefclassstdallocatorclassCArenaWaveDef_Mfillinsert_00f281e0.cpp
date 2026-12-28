@@ -1,5 +1,5 @@
 // 00f281e0 std::vector<CArenaWaveDef>::_M_fill_insert
-// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z
+// Leaf: ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z
 // Flags: /Og- /d2vol4
 // Inline-budget: the two placement copies at 00f2828c and 00f28337 call the element copy constructor directly.
 #define FABLE_RETAIL_ARENA_FILL_UNINITIALIZED_COPY_PASS29
@@ -26,4 +26,4 @@
 #include "engine/CArenaWaveDef.h"
 #include "stlport/fable_containers.h"
 inline CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef& x) : CSubDefClassBase(x), NumWaveCreatures(x.NumWaveCreatures), Creatures(x.Creatures), ShortWave(x.ShortWave) {}
-namespace std { template void vector<CArenaWaveDef>::_M_fill_insert(CArenaWaveDef*, unsigned int, const CArenaWaveDef&); }
+template void std::vector<CArenaWaveDef>::_M_fill_insert(CArenaWaveDef*, unsigned int, const CArenaWaveDef&);

@@ -1,0 +1,33 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13639 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 39258 landed candidate objects
+orphan check: 3 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 14283 hits, 28581 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39253 hits (3606 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??$__copy_backward@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@IABV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailVector_elem60@@QAEPAUSElement60@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailVector_elem60@@QAEXPAUSElement60@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveWeaponTrail@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@IV?$allocator@I@std@@@std@@QAEXPAIIABI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEXPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@IABU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCParticleSimulation@@@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXPAVCCrimeWaitingForBribe@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXPAVCDegradableInfo@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CNativeVector12@M@@QAEXKABM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CNativeVector12@U?$CNativeVector12@VC3DVector@@@@@@QAEXKABU?$CNativeVector12@VC3DVector@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CNativeVector12@VC3DVector@@@@QAEXKABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRetailVector_elem60@@QAEXKABUSElement60@@@Z: 0 landed objects define or reference it, 0 not cleared

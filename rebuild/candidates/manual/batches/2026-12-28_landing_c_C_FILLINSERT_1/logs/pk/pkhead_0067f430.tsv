@@ -1,0 +1,15 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCDegradableInfo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CEngineGraphic@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDegradableInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$ReadType@E@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@M@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CPersistTraits@VCDegradableInfo@@@@QAE@XZ
+EQ	EQ	0067f3a0	c	pickany	45	45	n	n	?resize@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEPAVCDegradableInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStream@@QAEMXZ
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadEBOOL@CDataInputStream@@QAE_NXZ
+EQ	EQ	0067df60	a,b,c	strong	452	452	y	y	?TransferBinaryIn@?$CPersistTraits@VCDegradableInfo@@@@QAEXAAVCMemoryDataInputStream@@AAVCDegradableInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEAAVCDegradableInfo@@I@Z

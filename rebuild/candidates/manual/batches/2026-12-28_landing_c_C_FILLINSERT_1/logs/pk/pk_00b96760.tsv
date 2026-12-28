@@ -1,0 +1,4 @@
+# leaf ??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z  source_a=yes  
+EQ	EQ	00b953e0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCEngineSceneGrid@@@@QAEXXZ
+EQ	EQ	00b95750	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCEngineSceneGrid@@@@QAEXPAVCEngineSceneGrid@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCEngineSceneGrid@@@@QAEAAV0@ABV0@@Z

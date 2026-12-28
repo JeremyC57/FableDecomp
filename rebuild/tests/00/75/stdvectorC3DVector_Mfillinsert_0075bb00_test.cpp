@@ -15,7 +15,6 @@ public:
     _Tp* _M_start;
     _Tp* _M_finish;
     _Tp* _M_end_of_storage;
-protected:
     void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
 };
 }

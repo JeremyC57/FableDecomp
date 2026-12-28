@@ -1,0 +1,5 @@
+00cdcc20.obj ??_7?$CPersistContext_TransferableComponent@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2ecc slots 2 OK notes 0
+  BOUND 012c2ecc from the landed bindings; stored by the instruction at 00cdcc94, 00cdcccc
+  END next table 012c2ed4 starts here, stored by the instruction at 00cdce44
+00cdcc20.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

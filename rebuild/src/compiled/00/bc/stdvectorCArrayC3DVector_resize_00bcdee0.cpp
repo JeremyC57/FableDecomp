@@ -1,73 +1,24 @@
-// std::vector<CArray<C3DVector>>::resize(size_type new_size) -- STLport one-argument resize: resize(new_size, CArray<C3DVector>()) through the out-of-line two-argument resize; the zero default value needs no destruction
+// std::vector<CArray<C3DVector> >::resize(size_type n) -- STLport one-argument resize: resize(n, CArray<C3DVector>()) through the two-argument resize 0x00BCDE70
 // Leaf: ?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BCDEE0, 36 bytes, thiscall, `ret 4`.
-// Identity (proven): FableWin.pdb ?resize@?$vector@V?$CArray@VC3DVector@@@@...@QAEXI@Z; the landed vector<CArray<C3DVector> >::resize(n, x) 0x00BCDE70 lists this one-argument resize 0x00BCDEE0 among its callers.
-// Callees: vector<CArray<C3DVector>>::resize(size_type, const value_type&) 0x00BCDE70 (thiscall, `ret 8`).
-// Shape (family K030, representative 0x0086DE40): STLport 4.6 `void resize(size_type __new_size) { resize(__new_size,
-//   _Tp()); }` -- the default value is three zero words in the frame (a value-initialised pair / an empty CArray), whose
-//   inline destructor folds to nothing because its storage pointers are known null -- VC7.1 knows that only because the two-argument resize has a same-TU body that never writes through the value reference (the retail TU holds the real one; declaration-only, the temporary's destroy loop and free stay).
-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+// Name: stands in all three PDBs; the landed 0x00BCDE70 lists this one-argument resize among its callers.
+// Shape: the default value is three zero words in the frame. Its destructor is gone, because the compiler sees the bodies below resize(n, x) and that none of
+//   them writes to the value. The helpers this file writes beside it are the functions 0x00BCD850..0x00BCDE70.
+// Pick-any: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z (home 0x006F0810, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
+// Pick-any: ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z (home 0x0075B8D0, here 19 bytes), a copy that nothing calls; the landed 0x00B122C0 emits the same one.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
+#include "engine/CArray.h"
 
 namespace std {
-template <class _T1, class _T2> struct pair {
-    _T1 first;                                           // +0x00
-    _T2 second;                                          // +0x04
-    pair() : first(_T1()), second(_T2()) { }
-};
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { for (; __first != __last; ++__first) _Destroy(__first); }
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    ~_Vector_base()
-    {
-        if (_M_start != 0)
-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
-    }
-    _Tp* _M_start;                                          // +0x0
-    _Tp* _M_finish;                                         // +0x4
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
-    typedef _Tp* iterator;
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
-    iterator erase(iterator __first, iterator __last);
-    static unsigned long _M_fill_value_words;               // stand-in sink (see below)
-    void resize(unsigned int __new_size, const _Tp& __x);   // 0x00BCDE70 for this element
-    void resize(unsigned int __new_size) { resize(__new_size, _Tp()); }
-};
+template<> void FABLE_FASTCALL fill(CArray<C3DVector>* first, CArray<C3DVector>* last, const CArray<C3DVector>& x);   // 0x00BCD8F0
 }
-// 0x%(R2)s resize(n, x) (out of line in retail): a same-TU noinline stand-in (not graded) that, like the retail body,
-// reads the value but never writes through the reference (the real one fill-inserts copies of it).
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void std::vector<_Tp, _Alloc>::resize(unsigned int __new_size, const _Tp& __x)
-{
-    if (__new_size < size())
-        erase(begin() + __new_size, end());
-    else
-        _M_fill_value_words = *(const unsigned long*)&__x;
-}
-#pragma auto_inline(on)
-template <class T> class CArray : public std::vector<T> {   // Fable's CArray<T>: an STLport vector<T>, 12 bytes in retail
-};
-typedef CArray<C3DVector> TElem;
-template void std::vector<TElem>::resize(unsigned int);
+template void std::vector<CArray<C3DVector> >::resize(unsigned int);

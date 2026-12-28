@@ -1,0 +1,4 @@
+# leaf ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z  source_a=yes  
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+EQ	EQ	00f25c60	a,b,c	pickany	51	51	y	y	??0CArenaWaveDef@@QAE@ABV0@@Z
+EQ	EQ	00f25cb0	b,c	pickany	46	46	n	y	??_GCArenaWaveDef@@UAEPAXI@Z

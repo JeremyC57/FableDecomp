@@ -240547,6 +240547,7 @@ $catalog = @(
         Module = 'CEngineInternalPrimitiveWeaponTrail'
         Source = '00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp'
         TestSource = '00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00bcd660_TEST PASS'
     }
     [pscustomobject]@{
@@ -338527,6 +338528,7 @@ $catalog = @(
         Module = 'std::vector<CArray<C3DVector>>'
         Source = '00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp'
         TestSource = '00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00bcdee0_TEST PASS'
     }
     [pscustomobject]@{
@@ -403233,7 +403235,7 @@ $catalog = @(
         Module = 'CEngineSceneMap'
         Source = '00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp'
         TestSource = '00/b9/CEngineSceneMap_ResizeLevels_00b94540_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT150'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00b94540_TEST PASS'
     }
     [pscustomobject]@{
