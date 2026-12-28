@@ -217,3 +217,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - LOOKUP_CHECK_RESULT.tsv (D3, 4a6b472ce5): 38 of 42 pick-any, used, equal; four strong, used, equal: 0064bfba (00655d28) 007d3820 (007d4bd0) 007d8570 007d8e20 (007d9a80): along with their rows only. 009041a0 clean, claim released.
 - C_HOMENAME_3, 12 rows, stage 08d1f5a3a544d0c5fc30bea7fba63c22aa586fac (base facc33723d) read, in B2/in, sent to C. D1 takes C_GETSUBDEF_1 (23 rows, home 00485815) from D3, header text first; beside it trials for InitVirtualPixels 009be980 009bf160 009bf220 009c0e50.
 - C_HOMENAME_3: KIT_C_HOMENAME_3_GATES_PASS at 3c2119c09e, sha 08d1f5a3a5, in kits/C_HOMENAME_3; C stores it. After its landing: C_DISPLAYPRIV_1 (009be980 009bf160 009bf220 009c0e50, private in all three PDBs).
+- C_GETSUBDEF_1 (D1): 23 of 23 rows and copies equal in trial; header texts in drafts_wait/GETSUBDEF_1_HDR and DISPLAYPRIV_1_HDR, asked C.

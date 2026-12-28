@@ -1,0 +1,24 @@
+row	own_bytes	own_equal	copy_now	copy_new	copy_equal_home	note
+005b36e9	270	yes	26 strong	162 pick-any	yes	definition base is a counted copy (GetPBaseDef); LowerBound copy cured with an existing switch; ClothingInventory. GetPos stand-in stays (7 bytes, equal to its home 004c73d0, strong as at HEAD)
+005cd33f	244	yes	139 strong	162 pick-any	yes	as 005b36e9; const LowerBound copy cured with an existing switch
+005f4a86	170	yes	27 strong	162 pick-any	yes	counted copy; member HeroAbilitiesScreenInventory
+0061a6a0	508	yes	182 strong	162 pick-any	yes	classes were shared already
+00665e90	241	yes	25 strong	162 pick-any	yes	definition classes moved
+00666850	74	yes	25 strong	162 pick-any	yes	classes were shared already
+00667d30	1210	yes	182 strong	162 pick-any	yes	classes were shared already
+006aebf0	250	yes	193 strong	162 pick-any	yes	definition classes moved
+006aeea0	429	yes	161 strong	162 pick-any	yes	needs the new EqualsCaseInsensitive switch in CDefString.h (HEAD: a local operator== with that body)
+006e2c00	165	yes	182 strong	162 pick-any	yes	classes were shared already
+006e3780	77	yes	25 strong	162 pick-any	yes	map lookup as in 00666850
+007079e0	234	yes	25 strong	162 pick-any	yes	definition classes moved
+00729410	134	yes	25 strong	162 pick-any	yes	PExpressions
+007294a0	445	yes	25 strong	162 pick-any	yes	PExpressions
+00757b30	352	yes	156 strong	162 pick-any	yes	definition classes moved
+00757c90	764	yes	156 strong	162 pick-any	yes	definition classes moved
+008077b0	114	yes	25 strong	162 pick-any	yes	AGhostIsWhatIBe
+00811190	87	yes	120 strong	162 pick-any	yes	definition classes moved
+008648a0	645	yes	156 strong	162 pick-any	yes	definition classes moved
+00864b30	374	yes	156 strong	162 pick-any	yes	definition classes moved
+008b7350	278	yes	156 strong	162 pick-any	yes	CreatureGroup
+00962c10	313	yes	25 strong	162 pick-any	yes	release by the handle, CreatureGroup
+00963640	456	yes	156 strong	162 pick-any	yes	CreatureGroup. Local GetPFirstThing stand-in (32 bytes, name in no PDB) stays as at HEAD

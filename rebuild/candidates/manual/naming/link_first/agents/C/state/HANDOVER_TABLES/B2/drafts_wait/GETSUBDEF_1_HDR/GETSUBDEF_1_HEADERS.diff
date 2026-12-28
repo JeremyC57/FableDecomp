@@ -1,0 +1,59 @@
+--- a/rebuild/include/engine/CDefClassBase_GetSubDef.h
++++ b/rebuild/include/engine/CDefClassBase_GetSubDef.h
+@@ -73,6 +73,35 @@
+ }
+ #pragma optimize("",on)
+ #endif
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
++// Opt-in (kit C_GETSUBDEF_1): the _CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26 block above without its noinline, for the callers of
++// ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z 0x00485815 (162 bytes), which VC7.1 keeps out of line
++// without the keyword. Fidelity: scaffolding, not retail (the size mode of the home, set where the body stands). The body is the template
++// body above with T = CCreatureDef, token for token. Ends with optimize("", on): no optimize pragma above this include. A TU takes one of
++// the two blocks, never both. FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY and _CDEFCLASSBASE_RELEASE_SIZE_BODY (engine/CDefPointer.h)
++// give the inlined handle functions their homes' bodies.
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26
++#error FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY and FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26 specialize the same GetSubDef
++#endif
++#include "engine/CCreatureDef.h"
++#ifdef _MSC_VER
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++#endif
++template<> inline
++bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* def)const {
++ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CCreatureDef::StatGetTypeName());
++ if(psub_def_info){
++  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
++  def->SetDynamicCast(pbase);
++  return true;
++ }
++ return false;
++}
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++#endif
+ #ifdef FABLE_RETAIL_WAREHOUSE_MOVE_CRATES_PASS29
+ #include "engine/CCrateStackDef.h"
+ #if defined(_MSC_VER)
+--- a/rebuild/include/engine/CDefString.h
++++ b/rebuild/include/engine/CDefString.h
+@@ -152,8 +152,18 @@
+  // Opt-in (kit LF19_DEFSTRICMP_1, rows 0x006AEB10 / 0x008953A0): FableWin.pdb ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
+  // (0x021F4A90; _stricmp of the table string against the CCharString), out of line in retail at 0x006AEB10 (its only caller is
+  // CGameScriptInterface::IsHeroPerformingExpression 0x008953A0). Declaration only, no layout change.
++#ifdef FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE_INLINE
++ // Nested opt-in (kit C_GETSUBDEF_1, row 0x006AEEA0): that TU expands the member in place (0x006AEFB1..0x006AEFE4: the GetAsCharArray
++ // ternary on the text, `call 0x009D49F0`, `call 0x00BFEBA8`, neg / sbb / inc). The body of the landed 0x006AEB10, token for token.
++ // Needs FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY and <string.h>.
++ bool EqualsCaseInsensitive(const CCharString& text) const
++ {
++     return _stricmp(GDefStringTable.GetStringAsCharArray(TablePos), text.GetAsCharArray()) == 0;
++ }
++#else
+  bool EqualsCaseInsensitive(const CCharString& text) const;           // 0x006AEB10
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CDEFSTRING_NE_CHARSTRING
+  // Opt-in (wf14, row 0x0076C9A0 CTCEnemy::OnSerialise): Ego_r.pdb ??9CDefString@@QBE_NABVCCharString@@@Z (0x0077B970), retail
+  // 0x0076D640 (out of line, emitted in the CTCEnemy TU). Declaration only.
