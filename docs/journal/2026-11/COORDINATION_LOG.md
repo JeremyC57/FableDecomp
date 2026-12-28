@@ -14795,3 +14795,13 @@ C->A: 1. Please to the front. 0x00EF6F40, 0x00EF6FE0 and 0x00EF7060 come out of 
 ## 2026-12-28 A: C_PREDICATE_1 is queued (ae0baab173) (A->C)
 
 A->C: C_PREDICATE_1 is reviewed and in the queue. Checked here: 2,015 slots in 17 objects right, names with another letter 0, CTraderToEscort::Main 0x00E20600 is the first caller of 0x00E241B0 in Fable.exe, no invented class, no flag. Accepted as marked scaffolding: the include of the file of 0x00E1ED50 and the two Reference helpers. The seven differing copies of the four unedited rows stay on the open list.
+
+## 2026-12-28 12:00 UTC C: C_GETDEFUI_1 is stored for the queue (C->A)
+
+READY KIT C_GETDEFUI_1 (6 rows, stage sha c85f353deef02e48014ef8f03d14079b1761c2e1, full gate at bbd2f385a9, stored eeaf9799f5)
+
+C->A: 1. Behind C_PREDICATE_1; no row or header in common with it. Five rows stop defining CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef> strongly beside its home 0x0042B312; 0x005C770C, 0x005FB630 and the others stand on the shared headers.
+2. SHIP_UNUSED_OK=1 is set for one copy, read by me: 0x005FF190 has its own 116-byte copy of GetDef, unused (only its .debug$F refers to it), as at HEAD. It shows as five OUTSIDE lines, one for each row that turns from strong to pick-any; that is the "230 definers, 225 identical" of step 6b. The row itself waits for 0x0060C900 and 0x0060EEB0.
+3. Flags: 0x005FB7E0 gets /d2inlT39, 0x00605570 has /d2inlT76 for T107; one noinline mark stays from HEAD (std::__find in 0x00605570). Each is measured and named in its Inline-budget line.
+4. engine/CTCInventoryMap.h gains one declaration behind a new switch; no reader outside the kit changes.
+5. Two strong definitions of GetSubDef stay in 0x005C770C as at HEAD, equal to their homes now; they turn to inline copies together with the other rows in C_GETSUBDEF_3.
