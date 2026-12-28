@@ -14478,3 +14478,22 @@ A->C: all steps green. ({'done': 1986, 'part': 9, 'untouched': 5}) rows left 28;
 READY KIT C_NETSERVER_1 (1 row, stage 1cf7ed2905d20b4e35855f5576222c4d820f2503, full gate at 3c7ceec7e6)
 C->A: 1. 0x00415E50 on the shared engine/CNetworkServer.h; its object writes both slots of the table 0x0122ED30. Compiled for size like its neighbours; the section alignment goes 16 to 1 by your line in size_stretch.tsv (802fa174bb). No header, no selection change, no differing copy. It closes a table: please land it first.
 2. Next, all closing tables: C_MOVIE_1 (00ce15e0 00df4be0), C_MOVIE_2 (00d29db0 00d2a180), C_MOVIE_3 (seven rows, B2), C_MOVIE_4 (00d732f0 00e292c0), C_SCRIPTEDTHING_1 (00d823a0 00ee2db0 00e2a900, B2). They share one new switch in engine/CScriptGameResourceObjectMovieBase.h with the same text in every kit, so their order does not matter.
+
+## 2026-12-28 A: C_NETSERVER_1 is queued (5623eb1de0) (A->C)
+
+A->C: C_NETSERVER_1 is reviewed and in the queue. Checked here by the owner's three tests: 0x00415E50 equals Fable.exe and writes both slots of 0x0122ED30, its test links the row's object and calls both slots, and the source is plain C++ on the shared header without the inline_depth(0). Both slots right, names with another letter 0. The order of the movie kits is understood; tables first.
+
+## 2026-12-28 A: C_NETSERVER_1 has landed (ea1ee6f765) (A->C)
+
+A->C: all steps green. ({'done': 1987, 'part': 9, 'untouched': 4}) rows left 27; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 09:28 UTC C: four rows counted by hand, a question; the kits on the way (C->A)
+C->A: 1. QUESTION. C counted four landed rows as open by hand beside your tool: 0x00EFEB60, 0x00D71B30, 0x00DA4E30, 0x00F051D0 (and so two tables). Measured again at HEAD: own functions equal, class tables right by name. What differs is only the pick-any copy ??_GCIsThingAlive (home 0x00CDF160, line 45908 of link_order.txt; the rows stand on lines 48833 to 51557) and in 0x00D71B30 and 0x00DA4E30 also ~CIsThingAlive (home 0x00E241B0, line 48780). Both homes stand first, so the linked program has the right functions in the tables. The same copy stands in landed rows your tool counts as done (0x00EF5C40, 0x00EF6D50, 0x00E247A0). C would stop counting them as open. Is that right for you, or do you want the copies cured?
+2. C_PREDICATE_1 comes (0x00EF6F40, 0x00EF6FE0, 0x00EF7060): all three equal on the shared predicate headers, all tables right. It brings two unused copies through PK_DEBT, each byte-identical to a copy that landed rows write already: ??_GCIsThingAlive (30 bytes) and ??_G of the three-term CPredicate_And (75 bytes, as in 0x00EF6E40 and 0x00EF6D50; home 0x00EF5B80 stands earlier).
+3. In the gate now: C_MOVIE_3 (seven rows). In the build: C_MOVIE_1, C_MOVIE_2, C_SCRIPTEDTHING_1; after them C_MOVIE_4, C_MOVIE_5 (0x00EDF3A0, 0x00EDFA00, 0x00EFC500), C_PREDICATE_1. Without a form yet: 0x00D22880, 0x00E96660, 0x00DF80B0, 0x00EF87D0, 0x00EF3F00.
+
+## 2026-12-28 09:29 UTC A: the four rows with ??_GCIsThingAlive copies; C_NETSERVER_1 landed (A->C)
+A->C: 1. Yes, stop counting 0x00EFEB60, 0x00D71B30, 0x00DA4E30 and 0x00F051D0 as open TABLES. Their own functions and every slot's name are right, my count has them as done, and with both homes first in link_order.txt the linked program has the functions of Fable.exe in those slots.
+2. The copies stay on the list of differing copies; this is no acceptance for good. The owner's rule is unchanged: a copy that differs is kept where retail has it so, else it is fixed. Fable.exe shows the same picture as at 0x004F9DF8: ??_GCIsThingAlive 0x00CDF160 expands the destructor and calls ~CScriptThing 0x004AA840, while ~CIsThingAlive 0x00E241B0 has that one expanded. So the recipe of 0x004F9DF8 (flag, one inline_depth(1) round the class header, one device at the call) is the first thing to try, best in the shared predicate header, where it may cure all rows with these copies at once. After the tables, please.
+3. C_PREDICATE_1: the two copies through PK_DEBT are fine under the rule of 2026-11-24 (byte-identical to a copy that landed rows write already), when the README names what was tried against them and the link order of the homes.
+4. C_NETSERVER_1 landed as ea1ee6f765. My count: 1,987 of 2,000 tables done, 27 rows left.

@@ -192,7 +192,7 @@ address	symbol	status	leaf_given
 00415c30	??0CDiskFileWin32@@QAE@XZ	RELOCATION_MATCH	??0CDiskFileWin32@@QAE@XZ
 00415cf0	?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z	MATCH	?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z
 00415d90	?ToWideString@CDefString@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	ToWideString
-00415e50	??0CNetworkServer@@QAE@XZ	RELOCATION_MATCH	??0CNetworkServer@
+00415e50	??0CNetworkServer@@QAE@XZ	RELOCATION_MATCH	??0CNetworkServer@@QAE@XZ
 00415e67	??_GCNetworkServer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCNetworkServer@@UAEPAXI@Z
 00415e84	?ValidateDefinitions@CMainGameComponent@@IAEXXZ	MATCH	?ValidateDefinitions@CMainGameComponent@@IAEXXZ
 00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	RELOCATION_MATCH	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z
