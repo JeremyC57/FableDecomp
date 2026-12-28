@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp
-index 80eee7e..b1eab4f 100644
+index 80eee7e..bdf33d8 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp
-@@ -1,174 +1,77 @@
+@@ -1,174 +1,79 @@
 -// CAIStateGroup_MinionGossip::OnReplace() -- drop the pending gossip message from this creature, clear the CTCGossip target, remove the gossip mode (0x1B) and remember the frame of the last gossip
 -// Grade: RELOCATION_MATCH -- two levers together: the B-17 same-TU noinline FindMostRecentMessage stand-in (reads the const-reference filter, nothing escapes) puts the bound filter's first-pointer store before the UID-filter ctor call, and the creature read into a named local ahead of the call chain (`CThing* creature = PBrain->PCreature;`) gives retail's this=esi / message=edi and the late type-word store
 +// CAIStateGroup_MinionGossip::OnReplace() -- withdraws the creature's own request for a gossip, clears the gossip partner, ends the gossip mode (0x1B) and notes the frame of the last gossip
@@ -19,7 +19,6 @@ index 80eee7e..b1eab4f 100644
 -// bound filter passed by const reference); both components used unconditionally (miss arms read the key slot);
 -// the gossip target cleared through a CIntelligentPointer temporary of null.
 -// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
--#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
 +// Callees: CMessageEventFilter_IsOriginatedByThing ctor 0x006AF2B0, CAIStateGroupBase::GetWorld 0x008FCFC0 (twice),
 +//   CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, IsOriginatedByThing> > 0x0090DEE0 (the spelling of FableWin.pdb),
 +//   CMessageEventManager::RemoveMessage 0x00493B5B, CVectorMap::LowerBound 0x0040F020 (GetTC, expanded: CTCGossip is bit 1 of +0x38,
@@ -27,6 +26,8 @@ index 80eee7e..b1eab4f 100644
 +//   CTCCreatureModeManager::RemoveMode 0x0073ABA0, CWorld::GetFrame 0x0049D870.
 +// Shape: both components are used without a test; the gossip partner is cleared through a CIntelligentPointer temporary of null.
 +// The unused copy of the called template in this object has the bytes of 0x0090DEE0.
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
 +#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 +#define FABLE_RETAIL_BASE_OBJECT
 +#define FABLE_RETAIL_CCLASS
@@ -234,7 +235,7 @@ index 80eee7e..b1eab4f 100644
 +    GetCreature().GetTC(&ptc_gossip);
 +    ptc_gossip->Gossipee = CIntelligentPointer<CThingAICreature>(0);
 +    CTCCreatureModeManager* ptc_modes;
-+    GetCreature().GetTC(&ptc_modes);
++    GetCreature().GetTC(TCI_ENTITY_MODE_MANAGER, &ptc_modes);
 +    ptc_modes->RemoveMode(0x1b);
      FrameOfLastGossip = CWorld::GetFrame();
 -}

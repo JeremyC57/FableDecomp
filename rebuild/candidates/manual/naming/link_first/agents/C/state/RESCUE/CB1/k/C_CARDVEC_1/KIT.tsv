@@ -3,7 +3,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 004da636	C_CARDVEC_1	self	self	hand_port	??$__destroy_aux@PAVCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z	004da636	
 004db97b	C_CARDVEC_1	self	self	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@1@@Z	004db97b	
 004db9c8	C_CARDVEC_1	self	self	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@1@@Z	004db9c8	
-004dbaaf	C_CARDVEC_1	self	self	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z	004dbaaf	
 004ebc16	C_CARDVEC_1	self	self	hand_port	??4CTavernGameCardBaseDef@@QAEAAV0@ABV0@@Z	004ebc16	
 004ebca9	C_CARDVEC_1	self	self	hand_port	??4?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004ebca9	
 004ebd8d	C_CARDVEC_1	self	self	hand_port	?_M_clear@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEXXZ	004ebd8d	
@@ -23,6 +22,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 004f9f62	C_CARDVEC_1	self	self	hand_port	??$__copy_backward_ptrs@PAVCCardPositionsDef@@PAV1@@std@@YIPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z	004f9f62	
 004f9fa3	C_CARDVEC_1	self	self	hand_port	?_M_insert_overflow@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEXPAVCCardPositionsDef@@ABV3@ABU__false_type@2@I_N@Z	004f9fa3	
 004fa087	C_CARDVEC_1	self	self	hand_port	??$uninitialized_fill_n@PAVCCardPositionsDef@@IV1@@std@@YIPAVCCardPositionsDef@@PAV1@IABV1@@Z	004fa087	
+004fa0a9	C_CARDVEC_1	self	self	hand_port	??$TransferVectorOfSubComponents@VCCardDef@@@CPersistContext@@QAEXAAV?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@@Z	004fa0a9	
 004fa1f0	C_CARDVEC_1	self	self	hand_port	?erase@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@PAV3@0@Z	004fa1f0	
 004fa22c	C_CARDVEC_1	self	self	hand_port	??$__copy_ptrs@PAVCCardDef@@PAV1@@std@@YIPAVCCardDef@@PAV1@00ABU__false_type@0@@Z	004fa22c	
 004fa277	C_CARDVEC_1	self	self	hand_port	?_M_fill_insert@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEXPAVCCardDef@@IABV3@@Z	004fa277	

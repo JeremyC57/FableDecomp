@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70.cpp
-index 3bc076a..1633438 100644
+index 3bc076a..6d8dda8 100644
 --- a/rebuild/src/compiled/00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70.cpp
 +++ b/rebuild/src/compiled/00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70.cpp
-@@ -1,237 +1,118 @@
+@@ -1,237 +1,119 @@
 -// CCreatureAction_BalverineCorneredJumpIntoSky::FinishAction() -- base FinishAction; make the balverine willable again, flying flag on, full alpha; when the jump ran its full time: put it down at EndPos facing a living target, enter an intangible mode (the battle def's time, else 5s) that ends in a lunge at the target (or a drop-in from the sky), and detach its attached particles
 +// CCreatureAction_BalverineCorneredJumpIntoSky::FinishAction() -- after the base: the balverine may be willed and pushed again and is fully visible; when the jump ran its full time, it is put down at EndPos facing its living target and enters an intangible mode that ends with the drop out of the sky
  // Leaf: ?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ
@@ -57,6 +57,7 @@ index 3bc076a..1633438 100644
 +//   the target is a named local, read before the creature's position. The mode's time is CBalverineBattleDef::TimeInTrees, 5 seconds
 +//   when the creature has no such def.
 +// The unused copy of GetSubDef in this object has the bytes of 0x008CD0D0.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
  #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
 -#include "fable_compiler.h"
 -namespace NGraphicAppearance { class CTCGraphicAppearance; }

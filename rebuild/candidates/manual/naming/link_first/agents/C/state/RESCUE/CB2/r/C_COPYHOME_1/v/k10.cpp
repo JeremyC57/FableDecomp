@@ -4,6 +4,7 @@
 // Leaf: ?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ
 // Retail: 0x00804020, 5587 bytes, thiscall.
 // Flags: /d2inlT68
+#define FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33
 #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 #define FABLE_RETAIL_TARGET_SIZE_OWNERS_PASS33
 #define FABLE_RETAIL_CBASEOBJECT_ORIGINAL_ACCESS
@@ -52,6 +53,7 @@
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_TARGET_POINT_FOV_EXTERNAL_PASS32
 #define FABLE_RETAIL_TARGET_POINT_ENEMY_PREDICATE_PASS32
 #define FABLE_RETAIL_MAP_VALIDATE
 #define FABLE_RETAIL_CTCMAPWHO
@@ -163,7 +165,7 @@ void CTCTargetingPlayer::UpdateTargetList()
     for(std::vector<CThing*>::iterator it=target_list.begin();it!=target_list.end();++it){
         CThing* pthing=*it;
         CTCTargeted* ptc_targeted;
-        pthing->GetTC(&ptc_targeted);
+        pthing->GetTC(TCI_TARGETED,&ptc_targeted);
         long num_pnts=ptc_targeted->GetNumTargetPoints();
         for(long c1=0;c1<num_pnts;++c1){
             NPlayerTargeting::CTargetPoint tpoint;

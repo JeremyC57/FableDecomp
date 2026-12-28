@@ -1,0 +1,6 @@
+address	field	old	new	reason
+00804020	CompilerFlags	/O2 /Oy /W3 /d2inlT68	/O2 /Oy /W3	the row matches with the default flags; two calls of vector::erase take a scoped inline_depth(0) (README)
+00ab3550	PassPattern	PASS_00ab3550	00ab3550_TEST PASS	the old test printed its line without calling anything; the new one runs the function
+00414ef0	Module	CCombatWheel	CArray<CCharString>	the class of the function; both PDBs have ??1?$CArray@VCCharString@@@@QAE@XZ
+00414ef0	PassPattern	CCombatWheel_00414ef0_TEST PASS	00414ef0_TEST PASS	the old test ran a copy written into the test; the new one runs the function
+0090e590	PassPattern	BANDITGOSSIP_ONREPLACE_OK	0090e590_TEST PASS	the old test ran a copy written into the test; the new one runs the function
