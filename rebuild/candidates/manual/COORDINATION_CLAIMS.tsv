@@ -6351,3 +6351,4 @@ date	account	item	kind	status	note
 2026-12-28	C	009badd0,009ba9d0,009bb0d0,009bb110,009bba40,009bbcc0,009bc120	naming	claimed	C_PERSISTCTX_2: seven functions in the one text of lib_persist_context.cpp; ends line 355 of DOUBLE_DEFS; 009bba40 taken from ED4, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	005790fc	naming	claimed	C_FILLINSERT_1: comes along unchanged; the header takes _M_fill_insert out of the protected part under a switch the row sets
 2026-12-28	C	rebuild/include/stlport/fable_containers.h	naming	claimed	C_FILLINSERT_1 alone; it also carries the comment that names 0x004F9DF8 as second user of FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33 (C_CARDPOS_1 changes no header)
+2026-12-28	C	004f9cfc	naming	claimed	C_CARDPOS_1: the compiler-made destructor, in one file with its caller 0x004F9DF8; strong to pick-any
