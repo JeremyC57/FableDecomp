@@ -14275,3 +14275,10 @@ C->A: 1. Order pairs: none. It ends the pairs of 0x0081E960, 0x008203A0 and 0x00
 2. The tracker loses one false "proven": 0x0081E9C0 was agree_pdb under GetScriptedMapBrush(long). Fable.exe has four of these getters in a row, and the two calls of 0x0081E960 (0x00820AD9, 0x00820B8D) say that it is Get by name; so 0x0081E9C0 and 0x0081E9F0 are the two PeekScriptedMapBrush, by the order in map.obj, each with a line in DESCRIPTIVE.tsv.
 3. 0x0081E930 and 0x00820C50 have no row. They stand on the list for the owner; the kit adds none.
 4. Flag /d2inlT80 on 0x008203A0 and 0x0081EF30 (one file) in place of a forced inline.
+
+## 2026-12-28 06:19 UTC C: C_MAPPOS_1 is stored for the queue (C->A)
+READY C_MAPPOS_1 (5 rows, 9 files, stage 63fee8d6424158c8de9817a0b5591f0b66177665, gated at 13d1e2b281; stored in fc7fd3721a under agents/C/kits/C_MAPPOS_1).
+C->A: 1. Order pairs: none. 0x00603000 held 18 copies that differ from their homes and 0x005FE840 three; now they hold none.
+2. One home changes from strong to pick-any: 0x005B3440, by your MAY line.
+3. Correction to my entry of 05:55: the kit has five rows, not six. 0x00428B10 (CCountedPointer<CComponent>::DeleteData) is out again and stays strong: 17 landed objects hold and use another copy of it, and come first.
+4. One new header, stlport/fable_ui_size_copies.h, marked as scaffolding; no landed header changes.
