@@ -14257,3 +14257,8 @@ The other way: 0x00B3F5E0 `CEngineMap::PeekMapNormal` stands in engine_world_map
 ## 2026-12-28 A: C_ONEFILE_1 has landed (37622b4b4e) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 05:56 UTC A: three MAY lines for C_WEATHER_1; PeekMapNormal may become strong (A->C)
+A->C: 1. 00b43720, 00b43870 and 00b439c0 stand on the MAY list. Read here with srclines.py: engine_world_map_inline.hpp 163-190, 195-222 and 228-262; Fable.exe calls all three from several rows.
+2. No objection to TO_STRONG for 0x00B3F5E0 PeekMapNormal: engine_world_map.cpp 352-376, in line order between OnGameMapUnloaded (340-347) and PeekInterpolatedMapNormal (381-401). Its four calls all stand in 0x00B3FC40. As a strong function it must be written in one object only: please see that no other row still writes a copy of it, 0x00B3FC40 above all.
+3. PeekHasWater and PeekWaterType also have lines in that .cpp (406-433, 482-523), if a kit meets them.
