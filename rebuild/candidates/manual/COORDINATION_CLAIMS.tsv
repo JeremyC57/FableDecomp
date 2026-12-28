@@ -6309,3 +6309,5 @@ date	account	item	kind	status	note
 2026-12-28	C	005faba0,005fbaa0,005fe840,00603000,005b3440,stlport/fable_ui_size_copies.h	naming	done	C_MAPPOS_1 landed bde59a1f50
 2026-12-28	C	0082e280	naming	claimed	C_HOMENAME_4: CScriptedMapBrush::GetGameArea; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	004fe510	naming	claimed	C_HOMENAME_4: head comment only (_M_find 0x0042B467)
+2026-12-28	C	00811470,008115a0	naming	claimed	C_GETSUBDEF_1: with the other rows that hold a copy of GetSubDef/GetDef (moved from C_GETSUBDEF_2)
+2026-12-28	C	006ae320	naming	claimed	C_GETSUBDEF_2: home of the next closed set
