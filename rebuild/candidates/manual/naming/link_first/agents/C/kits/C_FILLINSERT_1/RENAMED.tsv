@@ -1,0 +1,14 @@
+old_symbol	target
+?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z	00442770
+?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXPAVCDegradableInfo@@IABV3@@Z	0067ef00
+?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@IABV3@@Z	0075bb00
+?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@IABV3@@Z	007afe20
+?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z	007b9b40
+?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@IAEXPAVCRuntimeData@CBankFile@@IABV34@@Z	009d3a20
+?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z	00a97f70
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	00b95f60
+??$fill@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABV1@@Z	00b96760
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@ABV3@ABU__false_type@2@I_N@Z	00b97cb0
+?_M_fill_insert@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IABV3@@Z	00b97e90
+?resize@CRetailVector_elem60@@QAEXKABUSElement60@@@Z	00f28100
+?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z	00f281e0
