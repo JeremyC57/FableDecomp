@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00ef1c10   MATCH            PASS   GetParentScript
+00ef2050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef7060   WARN STANDIN_LEAF ??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z (catalog NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>::CPredicate_And; names another function)
+00ef7060   RELOCATION_MATCH PASS   CPredicate_And
+
+WINS: 3
+  00ef1c10 MATCH NScript::CPersonalScript_EmptyScript::CBanditWalker::?GetParentScript@CBanditWalker@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+  00ef2050 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CCinemaMan::??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+  00ef7060 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>::??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z
+addr       parity           behav  name
+00ef1c30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef6f40   RELOCATION_MATCH PASS   CPredicate_And
+
+WINS: 2
+  00ef1c30 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CBanditWalker::??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+  00ef6f40 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>::??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z
+addr       parity           behav  name
+00ef2030   MATCH            PASS   GetParentScript
+00ef6fe0   RELOCATION_MATCH PASS   CPredicate_And
+
+WINS: 2
+  00ef2030 MATCH NScript::CPersonalScript_EmptyScript::CCinemaMan::?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+  00ef6fe0 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>::??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z

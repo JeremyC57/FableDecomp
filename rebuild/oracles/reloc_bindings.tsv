@@ -48763,3 +48763,13 @@ __real@45942000	01257088	005faba0
 ??0CSalFile@@QAE@XZ	00c5dfd0	00c5dfd0
 ??BCSalFile@@QAEPAXXZ	00c5dff0	00c5dff0
 ?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	00c5e000	00c5e000
+?Main@CPersonalScript_EmptyScript@NScript@@UAEXXZ	00ef0090	00ef0090
+?GetParentScript@CBanditWalker@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ	00ef1c10	00ef1c10
+??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z	00ef1c30	00ef1c30
+?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ	00ef2030	00ef2030
+??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z	00ef2050	00ef2050
+?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef4320	00ef4320
+?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef4b40	00ef4b40
+?Main@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5840	00ef5840
+?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5cb0	00ef5cb0
+?Main@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5ff0	00ef5ff0

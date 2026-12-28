@@ -1026,7 +1026,6 @@ void CScriptGameResourceObjectScriptedThingBase::FollowPreCalculatedRoute(const 
 }
 NScript::CPersonalScript_EmptyScript::CPersonalScript_EmptyScript(CScriptDataBase* data,CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CEmptyData>(data,game), ReachedGoalInStealthMission(false) {}
-CScriptBase* NScript::CPersonalScript_EmptyScript::CBanditWalker::GetParentScript() const {return &ParentClass;}
 int main() {
     for(int mask=0;mask<8;++mask) for(int retry=0;retry<3;++retry)
     for(int limit=1;limit<=8;++limit) for(int previous=0;previous<2;++previous){

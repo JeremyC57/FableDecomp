@@ -1,0 +1,2 @@
+HOME_CHANGE 00ef1c10 NODUPLICATES -> ANY, as measured (inline in jonathan_test_scripts.hpp, line 762, the line of the class CBanditWalker itself and of its Alloc (FableWin.pdb); the body stands in engine/CPersonalScript_EmptyScript.h)
+HOME_CHANGE 00ef2030 NODUPLICATES -> ANY, as measured (inline in jonathan_test_scripts.hpp, line 840, the line of the class CCinemaMan itself and of its Alloc (FableWin.pdb); the body stands in engine/CPersonalScript_EmptyScript.h)

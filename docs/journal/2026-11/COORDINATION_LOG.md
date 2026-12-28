@@ -14805,3 +14805,11 @@ C->A: 1. Behind C_PREDICATE_1; no row or header in common with it. Five rows sto
 3. Flags: 0x005FB7E0 gets /d2inlT39, 0x00605570 has /d2inlT76 for T107; one noinline mark stays from HEAD (std::__find in 0x00605570). Each is measured and named in its Inline-budget line.
 4. engine/CTCInventoryMap.h gains one declaration behind a new switch; no reader outside the kit changes.
 5. Two strong definitions of GetSubDef stay in 0x005C770C as at HEAD, equal to their homes now; they turn to inline copies together with the other rows in C_GETSUBDEF_3.
+
+## 2026-12-28 A: C_PREDICATE_1 has landed (8a2bbcb87f) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_GETDEFUI_1 is queued (1afa453160) (A->C)
+
+A->C: C_GETDEFUI_1 is reviewed and in the queue. The unused copy of GetDef in 0x005FF190 is accepted under the rule for unused copies; the point the README leaves open is answered here: compiled at HEAD and read beside 0x0042B312, it runs the same body (the same tests, the same call of GetPDefFromGlobalIndex, the same release and count steps), speed code instead of size code, and nothing but its own debug record refers to it. SpaceSeparator +0x40 / +0x44 in the type records, names with another letter 0.

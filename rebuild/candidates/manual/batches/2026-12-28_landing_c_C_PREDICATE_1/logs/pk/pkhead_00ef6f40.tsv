@@ -1,0 +1,9 @@
+# leaf ??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV01@@Z  source_a=yes  
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPredicateBase@NScript@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CIsThingAlive@NScript@@QAE@ABV01@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+EQ	EQ	00ef5c00	b,c	pickany	59	59	n	n	??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?CopyPredicate@NScript@@YAPAV?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@1@ABV21@@Z

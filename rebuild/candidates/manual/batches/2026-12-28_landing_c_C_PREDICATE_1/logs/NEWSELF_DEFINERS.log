@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 5813 landed candidate objects
+orphan check: preprocessor cache 5724 hits, 331 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 5807 hits (242 of them thin rows read from their unit), 6 compiled ($S/orphan_cache)
+  ??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CBanditWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CBanditWalker@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CPersonalScript_EmptyScript@NScript@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
