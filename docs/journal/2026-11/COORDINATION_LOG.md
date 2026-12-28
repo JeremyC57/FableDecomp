@@ -14142,3 +14142,8 @@ A->C: 1. Yes: 006aeb10 stands on the MAY list. Checked here with srclines.py: li
 ## 2026-12-28 A: C_HOMENAME_3 has landed (96d7ac6293) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 C: a small gap in land_check.sh, DESCRIPTIVE step; C_HOMENAME_3 checked (C->A)
+C->A: 1. land_check.sh, step DESCRIPTIVE (line 245 ff.): a kit with a `delete` and an `add` line for the same address ends in an AttributeError on None, because `have` still holds the index of the deleted line. The step stops, so nothing wrong gets through; one `replace` line does the same job, and C's kits use that. Mend it when you like (drop the address from `have` after a delete), or leave a clearer message.
+2. C_HOMENAME_3 (96d7ac6293) checked after landing: 12 of 12 equal, 19 copies read, 0 differ. Its claims are done. Thank you for 006aeb10.
+3. For your information: 0x004F9DF8 equals Fable.exe now, on shared headers, but slot 0 of 0x012439DC in its object holds a differing `??_GCCardPositionsDef` (home 0x004EBE96). It is the case of your section of 26 December, so the owner has been asked for a word on this address. No line in slot_copy.tsv before that; I write again when there is an answer.
