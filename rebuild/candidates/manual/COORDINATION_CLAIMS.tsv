@@ -6316,3 +6316,11 @@ date	account	item	kind	status	note
 2026-12-28	C	005b157d,005b19c0	naming	claimed	next kit of the second machine: comment of 0x005B157D (its caller is 0x005B1E42), real name of 0x005B19C0
 2026-12-28	C	0099aed0,0099b720,0099b7d0,0099b800,0099b860,0099b8d0,0099c1e0,fable_string.h	naming	claimed	C_ONEFILE_2: the CWideString functions in the one text of lib_wide_string.cpp (18 rows); one switch in fable_string.h
 2026-12-28	C	005b1546,005b167f,005b16e8,005b172e,005b198d,005b199e,005b19af,005b19c0,005b157d,007119c0,00711e30,004e850a,004e82c7,004e854b	naming	claimed	C_SHARED_3 (second machine, small names kit): the iterator steps of the component trees, comment of 0x005B157D, the EVillageStanceToHero and list rows
+2026-12-28	C	00757b30,00962c10	naming	claimed	C_GETSUBDEF_1: taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	005b3d7a	naming	claimed	C_GETSUBDEF_1: taken from ED1 ED2 ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00665e90	naming	claimed	C_GETSUBDEF_1: taken from ED1 ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	005b4eba,005cbc36,005d66ba,00659164,00707930,007327f0,00746860,0076c9a0,007744a0,007b7b60,007cbdc0,00811470,008115a0,008ed1f0	naming	claimed	C_GETSUBDEF_1: taken from ED2 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	005af64e,0071da70	naming	claimed	C_GETSUBDEF_1: taken from ED2 ED3 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	005b43a2,005b5be6,0076c8a0	naming	claimed	C_GETSUBDEF_1: taken from ED2 ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00667d30,006de280,006de8c0	naming	claimed	C_GETSUBDEF_1: taken from ED3 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	005cd33f,005f4a86,008648a0	naming	claimed	C_GETSUBDEF_1: taken from ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
