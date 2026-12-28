@@ -1,4 +1,4 @@
-# used copies in landed rows that differ from their home (uc_count.py with Leaf homes, 11,939 rows, 2026-12-28; 659 copies in 343 rows, 223 names). place: home first = the home stands before the row in link_order.txt
+# used copies in the 11,939 rows of the shipped kits of account C (NOT all 58,966 landed rows; the other rows are being read since 2026-12-28 01:20) that differ from their home (uc_count.py with Leaf homes, 2026-12-28; 659 copies in 343 rows, 223 names). place: home first = the home stands before the row in link_order.txt
 place	row	home	copy_size	symbol
 ROW FIRST	0041e6d3	0053fd00	20	??1CAction@NUISystem@@QAE@XZ
 ROW FIRST	006ac140	006ae830	115	?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z
