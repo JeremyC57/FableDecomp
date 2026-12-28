@@ -1,0 +1,21 @@
+engine/CAnimSet.h, behind `bool IsOwnedByMainAnim()const{return OwnedByMainAnim;}`:
+
+#ifdef FABLE_RETAIL_CANIMSET_CLEAR
+ // Opt-in (row 0x0070EC30 CAnimateThing::ClearAllAnims): Ego_r.pdb / FableWin.pdb ?Clear@CAnimSet@@QAEXXZ. Declaration only.
+ void Clear();                                                         // 0x00711520
+#endif
+
+engine/CTCVillage.h, first lines of the private part (before FABLE_RETAIL_CTCVILLAGE_REMOVE_TASK):
+
+#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
+    // Opt-in (row 0x0065A852): Ego_r.pdb / FableWin.pdb ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ. Declaration only.
+    void SetEnemyToHeroStatus();                             // 0x0065A852
+#endif
+
+and the member at +0x98 of the same class:
+
+#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
+    long             StanceToHero;                           // +0x98 EVillageStanceToHero
+#else
+    unsigned char    StanceToHero[0x4];                      // +0x98 EVillageStanceToHero
+#endif

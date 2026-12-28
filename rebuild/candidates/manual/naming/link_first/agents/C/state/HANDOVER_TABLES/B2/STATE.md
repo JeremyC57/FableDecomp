@@ -243,3 +243,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - A granted the MAY lines of C_SALOUTKS_1 (28 Dec 05:28); D3 builds after the reader comparison, README cites A's four points. Gate of C_SHARED_1B runs (05:31).
 - C_GETDEF_1 (D1, trial): 19 rows equal, strongdef rc 0 (16 rows alone: 21 clashes). D1's early clash check stops on 10 pairs of HEAD itself. The USER is asked (28 Dec 05:36) whether D1's build line may let unchanged HEAD pairs pass (new pairs still stop, HEAD's listed in the README, full gate unchanged). No change and no build before the user's own yes.
 - C_SALOUTKS_1: C accepts the body behind INLINE_MEMBERS; build when the comparison of 258 readers is clean. C_SHARED_2A: whole block 0070b800 to 0070ba70 joins (all claimed), plan first.
+- C_SHARED_2A: plan in drafts_wait/SHARED_2A_PLAN (16 rows, all equal in trial), sent to C; MAY lines wanted for 0070b800 0070b990.
