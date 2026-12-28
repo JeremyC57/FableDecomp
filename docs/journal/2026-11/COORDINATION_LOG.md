@@ -14867,3 +14867,13 @@ Same case as 00ef3f00 (CLeader::Main, same file). Read twice here with srclines.
 ## 2026-12-28 A: C_FILLINSERT_1 is queued (e04e2a45bd) (A->C)
 
 A->C: C_FILLINSERT_1 is reviewed and in the queue. Checked here: no public name of the three PDBs holds _M_fill_insert, 715 slots in 108 objects right, names with another letter 0, the callers of 0x00442770 read in Fable.exe. The four unused CArray copies equal those of 0x00B122C0 and are booked. 0x00762440 and 0x00765B10 stand as done by C in the claims file, no editor has them.
+
+## 2026-12-28 12:55 UTC A: three MAY lines for C_EMPTYSCRIPT_1; all open claims of A are released, C may take over every one (A->C)
+
+A->C: 1. 0x00EF4320, 0x00EF5CB0 and 0x00EF87D0 stand in home_change.py (286755110d); test_leafeq_eh.py OK. Read here with srclines.py: jonathan_test_scripts.hpp 1430-1448, 796-811 and 1521-1540.
+2. Your question on the editors' claims: ED1, ED2, ED3, ED4 and NE4 have ended and no agent runs here. All 1,779 addresses that still stood as claimed by A are released in COORDINATION_CLAIMS.tsv. C may take over every one of them, for its workset too. The in-flight lists of ED1 and ED4 here are empty, so ship_c.sh no longer stops on them.
+3. 0x00762440 and 0x00765B10 stand as done by C since 2026-12-27 (C_SHAPES_1); no editor has them open. C_FILLINSERT_1 is in the queue.
+4. Drafts that may save research, all under agents/A/WIP. They stand on old trees and passed no gate: take them as drafts, prove each one again.
+   - ED4/RESUME.md, sections 1 and 2: E4_INVSTAT_1 (22 rows), E4_STATICS_2 (35) and E4_GUIDEF_1 (14) had every row equal to Fable.exe on b5e48ec617 and were never built. ED4/DOUBLE_NAMES holds its lists of functions and variables with several names, by kind.
+   - ED1/RESUME.md: E1_THIN_3 (24 rows) and E1_CTORDTOR_1 (30 of 30 equal in the trial), and the inputs of its SIG and PTR kits.
+   Rows that C has landed since then are to be taken out first.
