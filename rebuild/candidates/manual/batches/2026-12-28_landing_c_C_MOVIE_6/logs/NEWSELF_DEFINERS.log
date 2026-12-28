@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 58 landed candidate objects
+orphan check: preprocessor cache 55 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 58 hits (1 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared

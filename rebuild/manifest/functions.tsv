@@ -53504,7 +53504,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e96090	SuspendableProcess	CActiveEntityScript<NScript::CV_HauntedHouseScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
 00e960e0	`scalar deleting destructor'	CActiveEntityScript<NScript::CV_HauntedHouseScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e9\CThingSwitch_vectordeletingdestructor_00e960e0.cpp
 00e96110	Main	CM_QuestControl	__thiscall	void	1	CM_QuestControl *	1	yes	accepted									
-00e96660	Main	CM_HeroInsideHouse	__thiscall	void	1	CM_HeroInsideHouse *	1	yes	accepted									
+00e96660	Main	NScript::CV_HauntedHouseScript::CM_HeroInsideHouse	__thiscall	void	1	CM_HeroInsideHouse *	1	yes	accepted									
 00e96c30	SendBodyguardsToTheRightPlace	NScript::CV_HauntedHouseScript	unknown	undefined	0		0	yes	accepted									
 00e96dd0	Alloc	NScript::CV_HauntedHouseScript	__thiscall	CActionEventBase *	4	CActionEventShot *,long,CThingCreatureBase *,CGameCameraManager *	1	yes	accepted									
 00e96e10	`scalar deleting destructor'	NScript::CV_HauntedHouseScript	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e9\CLandscapeBackgroundPatch_vectordeletingdestructor_00e96e10.cpp

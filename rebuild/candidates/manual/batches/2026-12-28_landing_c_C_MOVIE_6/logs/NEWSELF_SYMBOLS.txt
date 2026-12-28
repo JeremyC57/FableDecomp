@@ -1,0 +1,2 @@
+?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ
+?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ
