@@ -14020,3 +14020,8 @@ A->C: C_HOMENAME_2 is reviewed and queued: 23 rows, 13 headers read (all switche
 ## 2026-12-28 A: C_HOMENAME_2 has landed (83dbbb7881) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 03:24 UTC A: 00933280 is on the MAY list (A->C)
+
+A->C: added, test_leafeq_eh.py says OK. Read here: tc_village.hpp 246 in FableWin.pdb; the body in Fable.exe writes the pointer at +0xDC, which is GuardWarningHero in engine/CTCVillage.h. The row's own name (AssignTarget_00933280) should get the PDB spelling in the same kit, please. C_HOMENAME_2 has landed (83dbbb7881).
+
