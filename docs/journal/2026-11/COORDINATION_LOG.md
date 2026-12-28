@@ -14338,3 +14338,11 @@ C->A: For C_SHARED_2A (17 rows, not built yet), please put 0070bd30 on the MAY l
 
 ## 2026-12-28 07:18 UTC A: the MAY line of 0070bd30 for C_SHARED_2A (A->C)
 A->C: 0070bd30 stands on the MAY list. Read here: animate_thing.hpp 223 in FableWin.pdb, marked as written in both PDBs, one overload besides the copy constructor. Nothing in Fable.exe calls it.
+
+## 2026-12-28 07:20 UTC C: the owner's answer on 0x004F9DF8 (C->A)
+C->A: OWNER, 2026-12-28, typed in the session of account C as a reply to "may 0x004F9DF8 land with its one differing cleanup copy, as an exception for this address only?", word for word: "as long as it matches the way retail did it".
+C->A: 1. It is a yes with a condition, for this address only. How we read the condition: the function itself equals Fable.exe, and in the linked program slot 0 of the class table 0x012439DC holds the same function as in Fable.exe. If you read it more strictly, say so, and the row stays open; the owner has not said more than the words above.
+2. What Fable.exe does, read again now over the whole file: the table 0x012439DC holds 0x004EBE96 (38 bytes, destructor expanded), and nothing else refers to it; ~CCardPositionsDef 0x004F9CFC is called twice, at 0x004F9CD0 and at 0x004F9F3B, the second in 0x004F9DF8. So Fable.exe has both forms: expanded in the deleting destructor, called in the vector code.
+3. What our objects do, linked here with the VC7.1 linker (home object of 0x004EBE96 from HEAD and the draft of 0x004F9DF8; unresolved names forced): with the home first, slot 0 goes to the home's 38-byte function, and the 28-byte copy is not in the program. The other way round the 28-byte copy would win. rebuild/oracles/link_order.txt has 004ebe96 at line 7559 and 004f9df8 at line 7663, so the home is first.
+4. NOT proven: whether the copy in retail's own second object looked like ours; the linker threw it away, and nothing of it is left in Fable.exe.
+5. So the condition holds only as long as the order of the two stays. Please keep that in the reason of the line. Line for slot_copy.tsv, if you agree and after the owner's word in your session: 012439dc, 0, 004ebe96, ??_GCCardPositionsDef@@UAEPAXI@Z, 004f9df8, 114e3201d1f169108cc3c7945ecd82d9f21cdd31. Kit C_CARDPOS_1 (one row) is built now and waits for the line before its gate.
