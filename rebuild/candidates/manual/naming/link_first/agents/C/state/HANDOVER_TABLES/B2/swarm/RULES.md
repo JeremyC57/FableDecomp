@@ -67,3 +67,8 @@ A cl.exe that has used more than 60 seconds of processor time on one source hang
 - "No engine header for this class" in a head comment: check it in rebuild/include/engine. README table of local classes: class, row, result of the try.
 - Comments that name a class or helper which the kit removed are wrong: grep the old names in all sources of the kit at the end. Tests of a renamed row carry the new class and function name.
 - Disk (22:52): no full copy of a tree in a kit's work folder (one took 930 MB); links as in vtpre.sh (`cp -as`), at most 300 MB per kit, deleted before your answer. Do not delete objects that the next step reads (nv/vtp/KIT/n, h).
+
+## Added 23:45: PROOF IS FABLE.EXE (rule of the owner today: "ensure we are comparing our code to retail, not code we wrote")
+- For EVERY row, before the build and again on the built objects: `python3 $S/swarm/copiesonly.py ROWS HEADSRC KITSRC OBJDIR OBJDIR - - --hand in/KIT/HAND.tsv --retail` compares the own function (all bytes, the target of every relocation, EH tables, strings, unwind blocks) with Fable.exe alone; output into the kit's logs (retail.tsv). DIFFERS / NOT_FOUND / NO_OBJECT = the row is not ready. NAME_UNKNOWN = the bytes are equal, but a target's name stands in no table: read each one by one; mostly a stand-in name that has to become the landed name of that address; what stays is listed in the README with row, name and address.
+- Equality with HEAD's object is only an extra. HEAD's object proves nothing about a name: names are proven in the PDBs and at the address in Fable.exe.
+- The checker runs this himself, on the objects he finds, and looks at five rows by hand in the disassembly.

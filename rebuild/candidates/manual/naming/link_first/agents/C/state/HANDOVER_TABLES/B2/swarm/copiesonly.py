@@ -10,6 +10,7 @@ TESTS     lines "ROW PASS"; fills column 3
 #pragma pack, comment, init_seg and the like are not free under point 2, nor is a switch that the row's own text uses.
 --hand    names that the kit gives (owner, old, new, target); without it KITSRC/../HAND.tsv. A line counts only where Fable.exe's own field has that target
 --all     every reason of a row (joined by " || "), not only the first of each point
+--retail  only the comparison of each row's own function in KITOBJ with Fable.exe (HEAD's objects are not read; give any folder): EQUAL / DIFFERS / NAME_UNKNOWN; exit 1 unless every row is EQUAL
 lane 3: copiesonly.py in/KIT/rows.txt $S/wt_cb3_t in/KIT/src nv/vtp/KIT/h nv/vtp/KIT/n in/KIT/CATALOG_EDITS.tsv
 lane 4: copiesonly.py LANE/rows.txt LANE/head LANE/src LANE/obj/h LANE/obj/n in/KIT/CATALOG_EDITS.tsv --hand in/KIT/HAND.tsv
 Output, tab separated: address, NAME_ONLY | COPIES_ONLY | TEST_NEEDED, point 5 (pass / not run / the word of the table), reason; last line on stderr: counts. Exit 0 = the run is complete.
@@ -20,7 +21,7 @@ Not seen: text of shared headers (a change there that alters no object), whether
 import sys,os,re,io,glob,struct,tempfile,shutil,contextlib,collections
 S='SCRATCH'
 def opts():
-    A=sys.argv[1:];O={'--tables':None,'--hand':None};al='--all' in A;A=[a for a in A if a!='--all']
+    A=sys.argv[1:];O={'--tables':None,'--hand':None};al='--all' in A;global RETAIL;RETAIL='--retail' in A;A=[a for a in A if a not in('--all','--retail')]
     for k in O:
         if k in A:i=A.index(k);O[k]=os.path.abspath(A[i+1]);del A[i:i+2]
     if len(A)<5 or len(A)>7:sys.exit(__doc__)
@@ -30,7 +31,7 @@ def opts():
 A,TREE,HANDF,ALL=opts()
 if not os.environ.get('CO_ENV'):
     real=os.path.realpath(TREE);lk='census' if 'wt_census' in real or 'wt_coord' in real else 'head4' if '/CD2/' in real+'/' else 'head3'
-    os.execvp('flock',['flock','-s',S+'/lanes/%s.lock'%lk,'bash','-c','. %s/cr/tmp1/cps/env.sh; export W="$1" FABLE_ROOT="$1" FABLE_REPO="$1" CP_ENV=1 CO_ENV=1; shift; cd "$W" || exit 3; exec nice -n 19 python3 "$@"'%S,'x',TREE,os.path.abspath(__file__)]+A+['--tables',TREE,'--hand',HANDF]+['--all']*ALL)
+    os.execvp('flock',['flock','-s',S+'/lanes/%s.lock'%lk,'bash','-c','. %s/cr/tmp1/cps/env.sh; export W="$1" FABLE_ROOT="$1" FABLE_REPO="$1" CP_ENV=1 CO_ENV=1; shift; cd "$W" || exit 3; exec nice -n 19 python3 "$@"'%S,'x',TREE,os.path.abspath(__file__)]+A+['--tables',TREE,'--hand',HANDF]+['--all']*ALL+['--retail']*RETAIL)
 # --- the proven tools, run without work so that only their functions stay
 def tool(path,argv):
     g={'__name__':'__tool__','__file__':path};old=sys.argv;sys.argv=[path]+argv
@@ -45,7 +46,10 @@ tmp=tempfile.mkdtemp(prefix='copiesonly_',dir=S+'/swarm');os.makedirs(tmp+'/k');
 try:NO=tool(S+'/lanes/CD2/d4/nameonly.py',[os.path.relpath(tmp,S+'/lanes/CD2'),os.path.relpath(tmp+'/k',S+'/lanes/CD2/in')])
 finally:shutil.rmtree(tmp)
 hx=lambda v:'%08x'%(v&0xffffffff);LAB=re.compile(r'\$[A-Z]+\d+$');cut=lambda s:s if len(s)<150 else s[:147]+'...'
-def homes(n):return set(t.get(n,()))|MM.get(mk(n),set())
+LIB=collections.defaultdict(set)
+for q in (l.rstrip('\n').split('\t') for l in open(TREE+'/rebuild/oracles/library_signatures.tsv',errors='surrogateescape')):
+    if len(q)>5 and re.fullmatch('[0-9a-f]{8}',q[0]):LIB[q[4]].add(q[0])      # library bodies and import thunks proven in the VC7.1 libraries
+def homes(n):return set(t.get(n,()))|MM.get(mk(n),set())|LIB.get(n,set())
 def table(p):
     if p=='-' or not os.path.exists(p):return []
     return [l.rstrip('\r\n').split('\t') for l in open(p,errors='surrogateescape')]
@@ -255,7 +259,9 @@ def row(a):
             if not na(y) and not ha(x) and idle(h,x) and idle(n,y):note.append('unused copy, no home for either name, nothing refers to it: %s -> %s'%(cut(x),cut(y)))
             elif z:note.append('%s has no home in the tables, but its body is the one of %s and equals %s'%(cut(y),cut(x),z))
             elif not same(x,y):bad.append('name change %s -> %s: %s'%(cut(x),cut(y),'homes %s and %s'%('/'.join(sorted(ha(x))[:2]),'/'.join(sorted(na(y))[:2])) if ha(x) and na(y) else 'no home known for '+cut(y if not na(y) else x)))
-        bad+=[f for f in fo if 'has home' in f]
+        v5,w5=retail(a)                               # equality with HEAD's object is no proof: the own function against Fable.exe
+        if v5=='NAME_UNKNOWN':note+=['Fable.exe comparison: '+x for x in w5]
+        elif v5!='EQUAL':bad+=['Fable.exe comparison: %s %s'%(v5,x) for x in w5]
         return ('TEST_NEEDED',['1: '+b for b in bad]) if bad else ('NAME_ONLY',['%d names changed'%len(P) if P else 'no difference']+note)
     L=[]
     # point 1
@@ -348,6 +354,37 @@ LEAFOF=collections.defaultdict(set)
 for r in R:
     x=leaf([A[2]],r)
     if x:LEAFOF[x].add(r)
+UNW={}
+for q in table(TREE+'/rebuild/oracles/self_symbols.tsv'):
+    if len(q)>3 and q[3].startswith('Unwind@'):UNW[q[0]]=q[1]
+for q in table(HANDF):
+    if len(q)>3 and q[0] in UNW and q[1]==UNW[q[0]]:UNW[q[0]]=q[2]
+def retail(a):
+    """own function of the kit's object against Fable.exe alone (HEAD's object is not read): all bytes, every target, EH tables, strings. A target without a known address is a fault to be read"""
+    p=objp(A[4],a)
+    if not p:return 'NO_OBJECT',['']
+    n=Obj(p);ln=leaf([A[2]],a) or leaf([A[1],TREE],a);on=ownof(n,a,ln)
+    if a in UNW:                                    # unwind funclet: the function it belongs to is laid at its home; its EH tables lead to the block that must cover this address
+        h=[int(x,16) for x in sorted(homes(UNW[a]))]+[int(x,16) for x in re.findall(r'parent @ 0x([0-9A-Fa-f]{8})',open(find(A[2],a) or find(TREE,a),errors='replace').read())]
+        k=next(((k,d[0]) for k in n.sec for d in n.defs[k] if n.isfn(k) and d[1]==UNW[a]),None) or ownof(n,a,UNW[a]);best=None
+        for x in [y for y in dict.fromkeys(h) if hx(y) not in UNW] if k else ():
+            seen=set();f=at(n,k[0],x-k[1],(UNW[a],hx(x)),n.slots(),seen,lambda y:HAND.get((a,y),set()))
+            c=[(q,b) for q,b in seen if b<=int(a,16)<b+len(n.sec[q][2])]
+            if c and (best is None or len(f)<len(best[0])):best=(f,sum(len(n.sec[q][2]) for q,_ in c),hx(x))
+        if not best:return 'NOT_FOUND',['no funclet block of %s covers this address; tried %s, reached %s'%(UNW[a],[hx(x) for x in h],[(n.sec[q][0],hx(b)) for q,b in seen] if k and h else k)]
+        hd=[x for x in best[0] if ' has no home, Fable.exe goes to ' not in x]
+        return ('DIFFERS' if hd else 'NAME_UNKNOWN' if best[0] else 'EQUAL'),best[0] or ['unwind block of %s, %d bytes, reached from its function at %s'%(cut(UNW[a]),best[1],best[2])]
+    if not on:return 'NOT_FOUND',['own function not found (Leaf %s)'%ln]
+    seen=set();f=at(n,on[0],int(a,16)-on[1],(on[2],a),n.slots(),seen,lambda x:HAND.get((a,x),set())|kitleaf(x))
+    hd=[x for x in f if ' has no home, Fable.exe goes to ' not in x];sz=sum(len(n.sec[k][2]) for k,_ in seen)
+    return ('DIFFERS' if hd else 'NAME_UNKNOWN' if f else 'EQUAL'),f or ['%d bytes in %d sections, all targets proven'%(sz,len(seen))]
+if RETAIL:
+    C=collections.Counter()
+    for r in R:
+        try:v,w=retail(r)
+        except Exception as e:v,w='NOT_COMPARED',['%s %s'%(type(e).__name__,e)]
+        C[v]+=1;print(r,v,' || '.join(w).replace('\t',' '),sep='\t',flush=True)
+    print('RETAIL rows %d'%len(R),dict(C),file=sys.stderr);sys.exit(0 if C['EQUAL']==len(R) else 1)
 T5={}
 for q in (l.split() for l in open(A[6])) if A[6]!='-' else []:
     if len(q)>1 and T5.get(q[0],'PASS')=='PASS':T5[q[0]]=q[1]       # of several lines one that is not PASS wins
