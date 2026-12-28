@@ -16,6 +16,11 @@ def own(o,a,leaf):
     for y in Y:
         if y[2]>0 and y[3]==2 and s[y[2]][0].startswith('.text') and any(mech.mk(y[0])==mech.mk(k) or y[0]=='_'+k for k in N):
             b=s[y[2]][1];return len(b)-y[1],{k-y[1]:(sn,ty,struct.unpack_from('<I',b,k)[0]) for k,sn,ty in s[y[2]][2] if k>=y[1]}
+def used(o):
+    # functions written AND used in the object whose name has no home: {name: size}
+    if not os.path.exists(o):return {}
+    s,Y=read(o);ref={sn for q in s.values() if q[0][:6]!='.debug' for k,sn,ty in q[2]}
+    return {y[0]:len(s[y[2]][1])-y[1] for y in Y if y[2]>0 and y[3]==2 and s[y[2]][0].startswith('.text') and y[0] in ref and not t.get(y[0]) and not mech.M.get(mech.mk(y[0])) and '?A0x' not in y[0]}
 G={};items=[]
 for o in O:
     p=o.get('draft') and DD+'/'+os.path.basename(o['draft']);m=DD+'/mended/%s.cpp'%o['row']
@@ -24,7 +29,7 @@ for o in O:
     if not p or not os.path.exists(p):print(o['row'],'draft missing');continue
     inc=o.get('inc');inc=inc and (inc if inc.startswith('/') else DD+'/'+os.path.basename(inc.rstrip('/')));fl=tuple(f for f in o['flags'].split() if f not in mech.DROP) if o.get('flags') is not None else mech.flg(o['row'])
     G.setdefault(inc if inc and os.path.isdir(inc) else None,[]).append((o['row'],p,fl))
-bad=unk=ok=0
+bad=unk=ok=nh=0
 rdt=lambda p:open(p,errors='surrogateescape').read()
 for inc,v in G.items():
     ov=os.pathsep.join(x for x in (inc,CP+'out/drafts/inc_merged',W+'/rebuild/include') if x);os.environ['FABLE_HDR_OVERLAY']=ov;mech.E=mech.V.env()
@@ -43,8 +48,11 @@ for inc,v in G.items():
                 if h and '%08x'%tg in h or same:continue
                 if h:L.append('BAD at %x: %s has home %s, Fable.exe goes to %08x%s'%(q,sn[:90],'/'.join(sorted(h)[:2]),tg,'' if not old else ' (today: %s)'%old[0][:60]))
                 elif sn[:1] in '?_' and not sn.startswith(('??_C','__real')):L.append('UNKNOWN at %x: %s -> %08x%s'%(q,sn[:90],tg,'' if not old else ' (today: %s)'%old[0][:60]))
+            u=used(mech.TD+'/%s_d.obj'%r);v0={mech.mk(k) for k in used(mech.TD+'/%s_b.obj'%r)}
+            for n,z in u.items():
+                if mech.mk(n) not in v0:print(r,'NOHOME used copy new in the draft, not compared by any tool:',z,n[:170]);nh+=1
             b=[l for l in L if l[:3]=='BAD'];bad+=bool(b);unk+=bool(L) and not b;ok+=not L
             for l in L:print(r,l)
         for f in os.listdir(mech.TD):os.unlink(mech.TD+'/'+f)
 import shutil;shutil.rmtree(TDO)
-print('OWNCHECK rows ok',ok,'with unknown names only',unk,'BAD',bad);sys.exit(bool(bad))
+print('OWNCHECK rows ok',ok,'with unknown names only',unk,'BAD',bad,'| new used copies without a home',nh,flush=True);sys.exit(bool(bad))
