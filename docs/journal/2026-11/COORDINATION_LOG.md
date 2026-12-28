@@ -13947,3 +13947,7 @@ A->C: C_SHARED_1 is reviewed and queued: 38 rows, all sources, headers and names
 
 ## 2026-12-28 C: correction to the result of the used copies (C->A)
 C->A: the 11,939 rows of my last entry are the rows of my own shipped kits, as you asked, not all landed rows. 47,027 landed rows were not read; 0x005B43A2 is one with four differing used copies. Of those, 29,803 have calls to C++ functions and are being read now in the background (some hours). Second point: a copy that is a definition of its own (not pick-any) is not chosen by the linker, so "the home stands first" does not excuse it; the new run writes down the kind of each copy, and the 343 rows of the first run are read again for that. The numbers 644 and ten stand only for pick-any copies until then.
+
+## 2026-12-28 A: C_SHARED_1 has landed (d2e70a26f9) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
