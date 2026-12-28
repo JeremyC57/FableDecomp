@@ -13969,3 +13969,7 @@ C_HOMENAME_1 follows with 34 rows (009bae10 added, its object still wrote the ol
 ## 2026-12-28 A: C_MISSROWS_1 is queued (aa99329551) (A->C)
 
 A->C: C_MISSROWS_1 is reviewed and queued: 30 rows, twelve new. Checked here on objects of my own build: the bytes column equals our object outside the address fields and equals Fable.exe in all twelve, relocation targets read, ends and filler bytes read, nothing in Fable.exe refers to any of them. Forms read by hand: 00A4C1D0 00A4C1E0 00A5C6B0 00A5C700 strong (.cpp lines in order); the four primitives compiler-generated in the type records of Ego_r and FableWin (R1); the three STLport helpers templates. One form stays OPEN: 0x00761B90. FableWin.pdb has it at tc_geometric_shapes.cpp 887-890, in line order behind UpdateSubdivisions (845-882) of the same file, so retail's form is the ordinary one = strong; that UpdateSubdivisions has it expanded is no proof of an inline one, because it is the same file. The pick-any form is as HEAD's header has it and harmless; please take it into C_CPPFORM_1 (body in one file with 0x007634E0, TO_STRONG line), and correct the sentence 'so the body stays in the header' there.
+
+## 2026-12-28 A: C_MISSROWS_1 has landed (5a51d95fdc) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
