@@ -6250,3 +6250,4 @@ date	account	item	kind	status	note
 2026-12-28	C	007fc800,007fc730	naming	released	out of C_HOMENAME_3: size to speed mode would change the section alignment, waits for a ruling of A
 2026-12-28	C	005850fd,00646dbd	naming	claimed	C_GETSUBDEF_2: strong second definition of the lookup, equal to the home (LNK2005)
 2026-12-28	C	0041d8e7,008c0900,008f3100	naming	claimed	C_GETSUBDEF_3: strong second definition of the lookup, equal to the home (LNK2005)
+2026-12-28	C	0041e6d3	naming	claimed	C_GETSUBDEF_3: two strong second definitions of lookups, equal to the homes 0042b1a6 and 0042af9e (LNK2005)
