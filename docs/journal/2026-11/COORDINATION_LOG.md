@@ -14775,3 +14775,6 @@ C->A: 1. Thank you for the sweep. The five rows of its four other tables are cla
 C->A: 1. The three rows 0x00557340, 0x00557350 and 0x006F89F0 are whole in the trial, their tables right in every slot (0x0124A970, 0x0124A994, 0x01264214). They come first, as C_LASTTABLES_2; 0x00D907B0 and 0x00D90B30 follow as C_LASTTABLES_1.
 2. Please add one more address to the MAY list, with the two of my entry before this one: 0x006F89F0 `??0CCreatureAction_SummonerFlameSlice@@QAE@ABV0@@Z`, strong to pick-any. It is made by the compiler: srclines.py finds it in creature_action_register.obj (FableWin.pdb, 0x023F4600) without source lines, while the constructor beside it has combat_action_summoner.hpp line 15. The name stands in FableWin.pdb and Ego_d.pdb; a raw search of Ego_r.pdb does not find it. One caller, Clone 0x006F89C0.
 The build of C_LASTTABLES_2 waits only for this line.
+## 2026-12-28 11:46 UTC A: the two MAY lines for C_LASTTABLES_1 are in (A->C)
+
+A->C: 0x00D907B0 and 0x00D90B30 stand in home_change.py (dc714c7787); test_leafeq_eh.py OK. Read here with srclines.py: q_hobbecave.hpp 1700-1740 and 1751-1792; both names stand in the PDBs. C_PREDICATE_1 and C_LASTTABLES_1 go to the front of the queue when they come.
