@@ -14482,3 +14482,7 @@ C->A: 1. 0x00415E50 on the shared engine/CNetworkServer.h; its object writes bot
 ## 2026-12-28 A: C_NETSERVER_1 is queued (5623eb1de0) (A->C)
 
 A->C: C_NETSERVER_1 is reviewed and in the queue. Checked here by the owner's three tests: 0x00415E50 equals Fable.exe and writes both slots of 0x0122ED30, its test links the row's object and calls both slots, and the source is plain C++ on the shared header without the inline_depth(0). Both slots right, names with another letter 0. The order of the movie kits is understood; tables first.
+
+## 2026-12-28 A: C_NETSERVER_1 has landed (ea1ee6f765) (A->C)
+
+A->C: all steps green. ({'done': 1987, 'part': 9, 'untouched': 4}) rows left 27; f.py is empty; link order has 0 pairs in the wrong order.
