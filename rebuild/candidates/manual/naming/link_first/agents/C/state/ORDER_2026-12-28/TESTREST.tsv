@@ -1,0 +1,16 @@
+kit	test	old	new	changed	left	where
+C_NSOUND_1	rebuild/tests/00/c1/PKCDefaultFileManager_OpenFile_00c1a510_test.cpp	g_pfnErrorReport	g_pfnAssertHook	3	2	one line
+C_NSOUND_1	rebuild/tests/00/c1/PKCOneShotQueueSFileReply_Push_00c1de50_test.cpp	g_pfnErrorReport	g_pfnAssertHook	2	1	one line
+C_NSOUND_1	rebuild/tests/00/c3/PKCTRArray_GetFirst_00c325f0_test.cpp	g_pfnErrorReport	g_pfnAssertHook	2	1	one line
+C_NSOUND_1	rebuild/tests/00/c3/PKCTRArray_GetLast_00c326d0_test.cpp	g_pfnErrorReport	g_pfnAssertHook	2	1	one line
+C_NSOUND_1	rebuild/tests/00/c4/PKCBufferedReader_OnReadComplete_00c4ab90_test.cpp	g_pfnErrorReport	g_pfnAssertHook	2	1	one line
+C_NSOUND_1	rebuild/tests/00/c4/PKCBufferedReader_ReturnCompletedBuffers_00c4b060_test.cpp	g_pfnErrorReport	g_pfnAssertHook	2	1	one line
+C_NSOUND_1	rebuild/tests/00/c4/PKCStaticQueueSDecoderMessage_Push_00c49010_test.cpp	g_pfnErrorReport	g_pfnAssertHook	2	1	one line
+C_NSOUND_1	rebuild/tests/00/c6/C16BitSamplePtr_C16BitSamplePtr_00c62a50_test.cpp	g_pfnErrorReport	g_pfnAssertHook	3	2	one line
+C_NTEXT_5	rebuild/tests/00/c4/CScriptThing_func00c40e20_00c40e20_test.cpp	CAudioOwner7C_Retail	CCodaEnvironment	1	2	
+C_NTEXT_6	rebuild/tests/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0_test.cpp	CSummonedCreature	CSUMMONED_CREATURE	4	1	one line
+C_NTEXT_6	rebuild/tests/00/e7/NScriptCVExposeMayorScript_Main_00e75ba0_test.cpp	DeclareGossipCategories	GossipSetup	3	1	one line
+C_NHEAD_3	rebuild/tests/00/c2/CSharedEntryTable_Acquire_00c2a3d0_test.cpp	CSharedEntry	CSoundResource	4	9	
+C_NMIX_10	rebuild/tests/00/5e/global_UnguardedLinearInsertPairAnimComponent005e07f0_005e07f0_test.cpp	UnguardedLinearInsert_PairAnimComponent_005e07f0	__unguarded_linear_insert	3	1	
+C_NHARD_16	rebuild/tests/00/41/CGameInitialiser_SetupProgressDisplay_00413120_test.cpp	m_startupValue	CurrentGameComponent	2	1	
+C_NHARD_16	rebuild/tests/00/41/CGameInitialiser_SetupProgressDisplay_00413120_test.cpp	m_startupFlag	Quit	2	1	
