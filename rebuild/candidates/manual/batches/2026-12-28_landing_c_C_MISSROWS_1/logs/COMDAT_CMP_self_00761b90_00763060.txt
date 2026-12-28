@@ -1,0 +1,10 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	899cd7ad926c9414152f89ae0c737476f9c99915	899cd7ad926c9414152f89ae0c737476f9c99915	same
+relocs	4	4	same
+  reloc	+11	type 6	??_7CShape@NShape@@6B@
+  reloc	+19	type 20	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+2c	type 6	??_7CSubdivisionTriangle@NShape@@6B@
+  reloc	+31	type 20	?GetUpDirection@CSubdivisionTriangle@NShape@@AAEXXZ
+IDENTICAL

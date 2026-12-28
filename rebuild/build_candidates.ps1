@@ -417819,6 +417819,90 @@ $catalog = @(
         TestSource = '00/82/CThingBuilding_ConstructFromParams_0082cfd0_test.cpp'
         PassPattern = '0082cfd0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a4c1d0'
+        Module = 'C3DAnimation2'
+        Source = '00/a4/C3DAnimation2_SetAllocationCapacity_00a4c1d0.cpp'
+        TestSource = '00/a4/C3DAnimation2_SetAllocationCapacity_00a4c1d0_test.cpp'
+        PassPattern = '00a4c1d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a4c1e0'
+        Module = 'C3DAnimation2'
+        Source = '00/a4/C3DAnimation2_GetAllocationSize_00a4c1e0.cpp'
+        TestSource = '00/a4/C3DAnimation2_GetAllocationSize_00a4c1e0_test.cpp'
+        PassPattern = '00a4c1e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a5c6b0'
+        Module = 'CSimpleMemoryPool::CMemoryBlock'
+        Source = '00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6b0.cpp'
+        TestSource = '00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6b0_test.cpp'
+        PassPattern = '00a5c6b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a5c700'
+        Module = 'CSimpleMemoryPool'
+        Source = '00/a5/CSimpleMemoryPool_Free_00a5c700.cpp'
+        TestSource = '00/a5/CSimpleMemoryPool_Free_00a5c700_test.cpp'
+        PassPattern = '00a5c700_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0067f590'
+        Module = 'NHitLocations::CPhysicalPrimitiveBase'
+        Source = '00/67/NHitLocationsCPhysicalPrimitiveBase_CPhysicalPrimitiveBase_0067f590.cpp'
+        TestSource = '00/67/NHitLocationsCPhysicalPrimitiveBase_CPhysicalPrimitiveBase_0067f590_test.cpp'
+        PassPattern = '0067f590_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0067f5a0'
+        Module = 'NHitLocations::CPhysicalPrimitiveMesh'
+        Source = '00/67/NHitLocationsCPhysicalPrimitiveMesh_CPhysicalPrimitiveMesh_0067f5a0.cpp'
+        TestSource = '00/67/NHitLocationsCPhysicalPrimitiveMesh_CPhysicalPrimitiveMesh_0067f5a0_test.cpp'
+        PassPattern = '0067f5a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0067f6d0'
+        Module = 'NHitLocations::CPhysicalPrimitiveSphere'
+        Source = '00/67/NHitLocationsCPhysicalPrimitiveSphere_CPhysicalPrimitiveSphere_0067f6d0.cpp'
+        TestSource = '00/67/NHitLocationsCPhysicalPrimitiveSphere_CPhysicalPrimitiveSphere_0067f6d0_test.cpp'
+        PassPattern = '0067f6d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0067f730'
+        Module = 'NHitLocations::CPhysicalPrimitiveCylinder'
+        Source = '00/67/NHitLocationsCPhysicalPrimitiveCylinder_CPhysicalPrimitiveCylinder_0067f730.cpp'
+        TestSource = '00/67/NHitLocationsCPhysicalPrimitiveCylinder_CPhysicalPrimitiveCylinder_0067f730_test.cpp'
+        PassPattern = '0067f730_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00761b90'
+        Module = 'NShape::CSubdivisionTriangle'
+        Source = '00/76/NShapeCSubdivisionTriangle_CSubdivisionTriangle_00761b90.cpp'
+        TestSource = '00/76/NShapeCSubdivisionTriangle_CSubdivisionTriangle_00761b90_test.cpp'
+        PassPattern = '00761b90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00af1d70'
+        Module = 'std'
+        Source = '00/af/std_copyptrs_00af1d70.cpp'
+        TestSource = '00/af/std_copyptrs_00af1d70_test.cpp'
+        PassPattern = '00af1d70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00af1e50'
+        Module = 'std::vector<NParticleEngine::CParticleEmitterInfo>'
+        Source = '00/af/stdvectorCParticleEmitterInfo_erase_00af1e50.cpp'
+        TestSource = '00/af/stdvectorCParticleEmitterInfo_erase_00af1e50_test.cpp'
+        PassPattern = '00af1e50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00af1fd0'
+        Module = 'std::vector<NParticleEngine::CParticleEmitterInfo>'
+        Source = '00/af/stdvectorCParticleEmitterInfo_clear_00af1fd0.cpp'
+        TestSource = '00/af/stdvectorCParticleEmitterInfo_clear_00af1fd0_test.cpp'
+        PassPattern = '00af1fd0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

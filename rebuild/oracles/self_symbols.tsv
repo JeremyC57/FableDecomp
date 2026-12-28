@@ -35985,3 +35985,15 @@ address	symbol	status	leaf_given
 0073dec0	??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z	RELOCATION_MATCH	??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z
 0078df30	??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ	RELOCATION_MATCH	??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ
 007936c0	??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ	RELOCATION_MATCH	??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ
+00a4c1d0	?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z	RELOCATION_MATCH	?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z
+00a4c1e0	?GetAllocationSize@C3DAnimation2@@QBEKXZ	RELOCATION_MATCH	?GetAllocationSize@C3DAnimation2@@QBEKXZ
+00a5c6b0	??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z	RELOCATION_MATCH	??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z
+00a5c700	?Free@CSimpleMemoryPool@@QAEXPAX@Z	MATCH	?Free@CSimpleMemoryPool@@QAEXPAX@Z
+0067f590	??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ	RELOCATION_MATCH	??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ
+0067f5a0	??0CPhysicalPrimitiveMesh@NHitLocations@@QAE@XZ	RELOCATION_MATCH	??0CPhysicalPrimitiveMesh@NHitLocations@@QAE@XZ
+0067f6d0	??0CPhysicalPrimitiveSphere@NHitLocations@@QAE@XZ	RELOCATION_MATCH	??0CPhysicalPrimitiveSphere@NHitLocations@@QAE@XZ
+0067f730	??0CPhysicalPrimitiveCylinder@NHitLocations@@QAE@XZ	RELOCATION_MATCH	??0CPhysicalPrimitiveCylinder@NHitLocations@@QAE@XZ
+00761b90	??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	RELOCATION_MATCH	??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+00af1d70	??$__copy_ptrs@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__copy_ptrs@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z
+00af1e50	?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z	RELOCATION_MATCH	?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z
+00af1fd0	?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ

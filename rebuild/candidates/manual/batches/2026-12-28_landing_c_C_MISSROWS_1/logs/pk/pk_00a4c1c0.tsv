@@ -1,0 +1,4 @@
+# leaf ?Sizeof@C3DAnimation2@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCSimpleMemoryPool@@@@QBEPAVCSimpleMemoryPool@@XZ
+EQ	EQ	00a4c1d0	c	strong	8	8	n	n	?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z
+EQ	EQ	00a4c1e0	c	strong	8	8	n	n	?GetAllocationSize@C3DAnimation2@@QBEKXZ
