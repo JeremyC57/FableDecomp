@@ -1,0 +1,6 @@
+00ef3f00	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00ef3f00	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ef3f00	??0CLeader@CPersonalScript_EmptyScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ef3f00	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00ef3f00	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00ef3f00	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached

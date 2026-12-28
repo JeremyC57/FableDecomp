@@ -25375,7 +25375,7 @@ address	symbol	status	leaf_given
 00eedbc0	??_G?$CActiveEntityScript@VCPersonalScript_alextestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCPersonalScript_alextestScript@NScript@@@@UAEPAXI@Z
 00eeed20	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ	RELOCATION_MATCH	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ
 00ef2290	?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ
-00ef3f00	?Main@CLeader@@QAEXXZ	RELOCATION_MATCH	Main
+00ef3f00	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ
 00ef49a0	?Init@CVillager@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	Init
 00ef4b40	?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ
 00ef5070	?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_EmptyScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_EmptyScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
