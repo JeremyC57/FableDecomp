@@ -210,6 +210,15 @@ public:
     // Ego_r 004B8660, FableWin 01C52A50; retail 004B2CA0, with a set reference.
     void GetActiveQuestSectionNames(std::set<CCharString>&) const;
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE
+    // Opt-in (account C, row 0x00896A30 CGameScriptInterface::SetQuestCardObjective): Ego_r.pdb / FableWin.pdb
+    // ?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z, out of line at 0x004B0D30. Declaration only.
+    bool SetQuestCardObjective(const CCharString& quest_name, const CCharString& objective, const CCharString& region_1, const CCharString& region_2);   // 0x004B0D30
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_CARDFROMSCRIPTNAME
+    // Opt-in (account C, the same row; not together with _FAILUREBOOKKEEP or _BOASTUI, which declare it too): both PDBs, 0x004B0C80.
+    CThing* GetActiveQuestCardFromScriptName(const CCharString& script_name) const;   // 0x004B0C80
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE
     // Retail opt-in (chunk 2016, row 0x0061AD60): Ego_r.pdb 0x004B4930 / FableWin.pdb 0x01C53CE0 ?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z,
     // out of line in retail at 0x004AF610 (called on the singleton's PClass object word 0x013B89FC, 0x0061B103). Declaration only.
@@ -250,10 +259,11 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK
         // e01 opt-in (row 0x004B01B0 IsRegionValidInRegionLockingMode, on the full record): the REGIONLOCK block's inline ContainsAnyRegions /
-        // GetRegions (same bodies; expanded in that row: the by-value copy malloc / memmove / free). ContainsRegion is declared here and defined in
-        // the unit of 0x004B01B0. Ego_d quest_manager.obj lists ContainsAnyRegions and GetRegions right after the row.
+        // GetRegions (same bodies; expanded in that row: the by-value copy malloc / memmove / free). Ego_d quest_manager.obj lists both right
+        // after the row. ContainsRegion is a function of quest_manager.cpp (2867-2874 in FableWin.pdb): with _CONTAINSREGION it is only declared,
+        // and its home 0x004AFD80 stands in the unit of 0x004B01B0. The inline body is left for 0x004B3860 and 0x004B3A20, which do not call it.
 #ifndef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_CONTAINSREGION
-        bool ContainsRegion(const CRegion& region) const;              // 0x004AFD80, quest_manager.cpp 2867-2874 in FableWin.pdb
+        bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end(); }
 #endif
         bool ContainsAnyRegions() const { return !Regions.empty(); }
         const std::vector<const CRegion*> GetRegions() const { return Regions; }
@@ -332,6 +342,17 @@ public:
     // KickOffQuestStartScreen 0x00896BD9 and the quest completion UI 0x005E7619). The landed row and catalog call it
     // AddActivatedQuestName, a name in neither PDB (NAME_FIXES.tsv). Declaration only: no layout change.
     bool OnQuestStartScreenDisplayed(const CCharString& questName);      // 0x004B2FE0
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_OBJECTIVE
+    // Opt-in (rows 0x004B7630, 0x004B8330): the element of Objectives, 12 bytes; Ego_r.pdb and FableWin.pdb, with the enumerators; copy and destructor are
+    // compiler-generated in both.
+    class CObjective {
+    public:
+        enum ECompletionStatus { QUEST_NOT_COMPLETED = 0, QUEST_COMPLETED = 1, QUEST_FAILED = 2 };
+        CWideString       Name;                              // +0x0
+        unsigned long     Index;                             // +0x4
+        ECompletionStatus CompletionStatus;                  // +0x8
+    };
 #endif
     // Chunk 732 (row 0x004B05C0 TransferBoasts): the nested boast record. Ego_r.pdb layout CBoast (32 bytes): ID +0, Cost +4,
     // Reward +8, ScriptName +0xC, Text +0x10, Title +0x14, Evil +0x18, Failed +0x19, Completed +0x1A, GroupIndex +0x1C; nested

@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/global_operator_0099c120_test.cpp b/rebuild/tests/00/99/global_operator_0099c120_test.cpp
-index 9c680cb..d0ab92b 100644
+index 9c680cb..14e708d 100644
 --- a/rebuild/tests/00/99/global_operator_0099c120_test.cpp
 +++ b/rebuild/tests/00/99/global_operator_0099c120_test.cpp
-@@ -1,48 +1,80 @@
+@@ -1,48 +1,79 @@
 -#include <stdio.h>
 -// global::operator+(const CWideString& left,wchar_t right) -- Copy the left string, append the right value and return the result.
 -// Leaf: ??H@YI?AVCWideString@@ABV0@G@Z
@@ -31,6 +31,8 @@ index 9c680cb..d0ab92b 100644
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
 +
++#include "stlport/fable_string.h"
++
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
 +struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
@@ -49,11 +51,6 @@ index 9c680cb..d0ab92b 100644
 +    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
-+}
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
  }
 -class CWideStringData{public:std::basic_string<wchar_t> Data;long NoRefs;CWideStringData(const wchar_t* text,unsigned long n):Data(text,n),NoRefs(1){}};
 -extern long g_CWideStringInstanceCount;
@@ -64,6 +61,8 @@ index 9c680cb..d0ab92b 100644
 -protected:void UnassignString();void MakeOwnCopyOfData();CWideStringData* AllocStringData(const wchar_t*,long);
 -public:const CWideString& operator+=(wchar_t);
 -};
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
  
 -#pragma auto_inline(off)

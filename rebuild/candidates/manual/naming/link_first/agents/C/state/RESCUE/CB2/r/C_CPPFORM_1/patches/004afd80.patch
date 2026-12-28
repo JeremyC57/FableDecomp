@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80.cpp b/rebuild/src/compiled/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80.cpp
+index 1e86fe2..2d5ddc5 100644
+--- a/rebuild/src/compiled/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80.cpp
++++ b/rebuild/src/compiled/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80.cpp
+@@ -1,28 +1,5 @@
+ // CQuestManager::CActiveQuest::ContainsRegion(const CRegion&) const -- true when the region is in the active quest's region list
+ // Leaf: ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+-// Model: the row-local std / CQuestManager models replaced by the shared headers with the opt-ins of 0x004AFDD0,
+-//   whose object already holds this body as a pick-any copy IDENTICAL to the landed row; the file-local address helper keeps it out of line.
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_CQUESTMANAGER_CONTAINSREGION_BOOL_ARMS
+-#define FABLE_RETAIL_CQUESTMANAGER
+-#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+-#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
+-#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK
+-#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_ADDPREGION
+-#define FABLE_RETAIL_CQUESTMANAGER_ISACTIVEQUESTINREGION
+-#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
+-#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+-#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+-class CRegion;
+-#include "fable_string.h"
+-#include "stlport/fable_containers.h"
+-#include "stlport/fable_algorithm.h"
+-#include "engine/CQuestManager.h"
+-
+-namespace {
+-bool (CQuestManager::CActiveQuest::*AddressOfContainsRegion())(const CRegion&) const
+-{
+-    return &CQuestManager::CActiveQuest::ContainsRegion;
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004AFD80, 41 bytes. Written in quest_manager.cpp, lines 2867-2874 in FableWin.pdb. Callee: std::__find 0x004B74E0.
++// The file of 0x004B01B0 holds the code: the functions of that source file which expand this one stand there with it.
++#include "../src/compiled/00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0.cpp"

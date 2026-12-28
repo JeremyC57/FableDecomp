@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp b/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp
+index f0b094d..f8c476f 100644
+--- a/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp
++++ b/rebuild/src/compiled/00/76/NShape_FractureShape_00763060.cpp
+@@ -1,5 +1,7 @@
+-// NShape::FractureShape(const std::vector<C3DVector>&, ECirculationOrder&, std::vector<std::vector<C3DVector> >&, std::vector<std::vector<C3DVector> >&)
++// NShape::FractureShape(test_shape, circ, convex_shapes, concave_shapes) -- cut one triangle off the shape, or turn the order of its points around when none can be cut
+ // Leaf: ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z
+ // Flags: /Gr
+-// Option S thin row: the body is in the unit owner 0x007634E0.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00763060, 1146 bytes. Name: FableWin.pdb; tc_geometric_shapes.cpp 189-293.
++// Callees: IsLineIntersectingWithOthersInList 0x00760020, IsTriangleWithPointsInside 0x00760190, functions of vector<C3DVector> and of vector<vector<C3DVector> >.
++// The function stands in the file of UpdateSubdivisions 0x007634E0, which is included here and has all of the text.
+ #include "../src/compiled/00/76/NShapeCBasicShape_UpdateSubdivisions_007634e0.cpp"

@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp b/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp
-index 8903f3a..9ecc28f 100644
+index 8903f3a..74fe025 100644
 --- a/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp
-@@ -1,109 +1,79 @@
+@@ -1,109 +1,78 @@
 -#include <stdio.h>
 -#include <string.h>
 +// Behaviour test for 0x0099BE70, operator+(const CWideString&, const CWideString&). It links the row's object.
@@ -17,22 +17,10 @@ index 8903f3a..9ecc28f 100644
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
  
 -fable_i32 g_CWideStringInstanceCount_013BCA20 = 0;
-+struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
-+struct String { Data* PStringData; };
-+struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
-+extern "C" { long g_strings; }                                                     // CWideString::NoStrings
++#include "stlport/fable_string.h"
  
 -namespace
-+// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
-+static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
-+static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
-+static wchar_t g_pool[8192]; static int g_poolUsed;
-+static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
-+void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
-+void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
-+extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
-+static void SetText(Data* data, const wchar_t* first, int length, int room)
- {
+-{
 -    CWideStringData g_sumStorage;
 -    wchar_t g_sumText[] = L"left-right";
 -    unsigned int g_addAssignCalls;
@@ -71,20 +59,31 @@ index 8903f3a..9ecc28f 100644
 -    g_sumStorage.text = g_sumText;
 -    g_sumStorage.owners = 1;
 -    temporary = &g_sumStorage;
+-}
++struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
++struct String { Data* PStringData; };
++struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
++extern "C" { long g_strings; }                                                     // CWideString::NoStrings
+ 
+-extern "C" void FABLE_FASTCALL
+-FableWideUnassign_0099BE70(void*, void*)
++// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
++static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
++static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
++static wchar_t g_pool[8192]; static int g_poolUsed;
++static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
++void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
++void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
++extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
++static void SetText(Data* data, const wchar_t* first, int length, int room)
+ {
+-    ++g_unassignCalls;
 +    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
--
--extern "C" void FABLE_FASTCALL
--FableWideUnassign_0099BE70(void*, void*)
--{
--    ++g_unassignCalls;
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
- }
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
  
 -extern "C" void FABLE_CDECL

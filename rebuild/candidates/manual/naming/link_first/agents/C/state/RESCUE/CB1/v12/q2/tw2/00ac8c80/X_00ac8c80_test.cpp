@@ -47,11 +47,11 @@ static void FillTable()                                                 // index
 }
 struct Node { unsigned char colour, pad[3]; Node* parent; Node* left; Node* right; unsigned long value; };
 static Node g_node[8], g_header;
-static Node* Tree(int low, int high, int shape, Node* parent)             // a search tree over the faces low .. high - 1, leaning right, leaning left, even, or left below a first step to the right
+static Node* Tree(int low, int high, int shape, Node* parent)             // a search tree over the faces low .. high - 1, leaning right, leaning left, even, or left below one or two steps to the right
 {
     if (low == high) return 0;
-    int middle = shape == 0 || shape == 3 ? low : shape == 1 ? high - 1 : (low + high) / 2; Node* n = g_node + middle;
-    n->colour = 0x7f; memset(n->pad, 0x7f, 3); n->parent = parent; n->left = Tree(low, middle, shape, n); n->right = Tree(middle + 1, high, shape == 3 ? 1 : shape, n); return n;
+    int middle = shape == 0 || shape >= 3 ? low : shape == 1 ? high - 1 : (low + high) / 2; Node* n = g_node + middle;
+    n->colour = 0x7f; memset(n->pad, 0x7f, 3); n->parent = parent; n->left = Tree(low, middle, shape, n); n->right = Tree(middle + 1, high, shape == 4 ? 3 : shape == 3 ? 1 : shape, n); return n;
 }
 static double Length(const double* v) { return sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
 static int g_close;                                                       // a length so near the limit that the fast square root may decide
@@ -103,7 +103,7 @@ int main()
         at = vertices; memcpy(primitive + 0x10, &at, 4); at = faces; memcpy(primitive + 0x1c, &at, 4); memcpy(primitive + 0x6c, &weight, 4); memcpy(primitive + 0x70, &penalty, 4);
         for (i = 0; i < 6; ++i) memcpy(vertices + i * 0xb8, g_position[i], 12);
         for (f = 0; f < 8; ++f) { memcpy(faces + f * 0x48, g_index[f], 12); memcpy(faces + f * 0x48 + 0x24, g_tangent[f], 24); g_node[f].value = f; }
-        g_header.parent = Tree(0, count, n / 6 % 4, &g_header); g_header.left = count ? g_node : &g_header; g_header.right = count ? g_node + count - 1 : &g_header;
+        g_header.parent = Tree(0, count, n / 6 % 5, &g_header); g_header.left = count ? g_node : &g_header; g_header.right = count ? g_node + count - 1 : &g_header;
         Node* header = &g_header; memcpy(vertices + 0x84, &header, 4); memcpy(vertices + 0x88, &count, 4);
         memcpy(primitive0, primitive, sizeof primitive); memcpy(vertices0, vertices, sizeof vertices); memcpy(faces0, faces, sizeof faces);
         memset(g_block, 0x7f, sizeof g_block); g_made = g_freed = g_wrong = 0; g_watch = 1; Cost(primitive, 0, vertices); g_watch = 0;

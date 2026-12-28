@@ -9,7 +9,7 @@ for f in sorted(os.listdir(N+'b')):
     O=[x.strip() for x in o if x.startswith('   ')]
     st=re.findall(r'(?m)^//@S (\S+) (\S+)$',t); assert all(s in O for s,_ in st),[s for s,_ in st if s not in O]
     keep=set((re.search(r'(?m)^//@K (.*)$',t) or [0,''])[1].split())|{'__fltused'}
-    L=[(n,s) for n,s in re.findall(r'(?m)^//@T (\S+) (\S+)$',t)]+st+[(s,'_Unexpected') for s in O if s not in keep and s not in dict(st)]
+    L=[(n,s) for n,s in re.findall(r'(?m)^//@T (\S+) (\S+)$',t)]+st+[(s,'_Unexpected') for s in O if s not in keep and s not in dict(st) and s not in set(re.findall(r'(?m)^//@T \S+ (\S+)$',t))]   # never a trap for the function under test: then the test links without the row
     LIB={'??3@YAXPAX@Z':'void operator delete(void*) { Unexpected(); }\n','??_V@YAXPAX@Z':'void operator delete[](void*) { Unexpected(); }\n'}   # the C library defines these too, so an alternate name does nothing: the test defines them
     own=''.join(LIB[a] for a,b in L if b=='_Unexpected' and a in LIB); L=[x for x in L if not (x[1]=='_Unexpected' and x[0] in LIB)]
     CRT=set(open(os.environ['S']+'/cb1tmp/crtsyms.txt').read().split('\n')); assert not [x for x in L if x[0] in CRT],[x for x in L if x[0] in CRT]   # the C library's own definition would win

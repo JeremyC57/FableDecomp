@@ -1,0 +1,4 @@
+symbol	row	use	verdict
+?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z	00b52120	references	ORPHAN
+?RenderRain@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z	00b555a0	references	ORPHAN
+?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z	00b555a0	references	ORPHAN

@@ -1,0 +1,36 @@
+diff --git a/rebuild/include/engine/CQuestManager.h b/rebuild/include/engine/CQuestManager.h
+index 0600717..3cb4535 100644
+--- a/rebuild/include/engine/CQuestManager.h
++++ b/rebuild/include/engine/CQuestManager.h
+@@ -258,13 +258,11 @@ public:
+         bool ContainsRegion(const class CRegion& region) const;              // 0x004AFD80
+ #endif
+ #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK
+-        // e01 opt-in (row 0x004B01B0 IsRegionValidInRegionLockingMode, on the full record): the REGIONLOCK block's inline ContainsRegion /
+-        // ContainsAnyRegions / GetRegions (same bodies; expanded in that row: std::__find 0x004B74E0, the by-value copy malloc / memmove /
+-        // free). Ego_d quest_manager.obj lists ContainsAnyRegions and GetRegions right after the row. Not with _CONTAINSREGION.
+-#ifdef FABLE_RETAIL_CQUESTMANAGER_CONTAINSREGION_BOOL_ARMS
+-        // Opt-in (row 0x004AFDD0): the body as its home 0x004AFD80 has it, so that this TU's pick-any copy equals the home's.
+-        bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end() ? true : false; }
+-#else
++        // e01 opt-in (row 0x004B01B0 IsRegionValidInRegionLockingMode, on the full record): the REGIONLOCK block's inline ContainsAnyRegions /
++        // GetRegions (same bodies; expanded in that row: the by-value copy malloc / memmove / free). Ego_d quest_manager.obj lists both right
++        // after the row. ContainsRegion is a function of quest_manager.cpp (2867-2874 in FableWin.pdb): with _CONTAINSREGION it is only declared,
++        // and its home 0x004AFD80 stands in the unit of 0x004B01B0. The inline body is left for 0x004B3860 and 0x004B3A20, which do not call it.
++#ifndef FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_CONTAINSREGION
+         bool ContainsRegion(const CRegion& region) const { return std::find(Regions.begin(), Regions.end(), &region) != Regions.end(); }
+ #endif
+         bool ContainsAnyRegions() const { return !Regions.empty(); }
+diff --git a/rebuild/include/engine/NShape_CSubdivisionTriangle.h b/rebuild/include/engine/NShape_CSubdivisionTriangle.h
+index c200920..25806ec 100644
+--- a/rebuild/include/engine/NShape_CSubdivisionTriangle.h
++++ b/rebuild/include/engine/NShape_CSubdivisionTriangle.h
+@@ -5,7 +5,7 @@ namespace NShape {
+ class CSubdivisionTriangle:public CClosedShapeBase {
+ public:
+ #ifdef FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
+- CSubdivisionTriangle(CTCShapeManager& owner,const std::vector<C3DVector>& pnts):CClosedShapeBase(owner,pnts){GetUpDirection();}
++ CSubdivisionTriangle(CTCShapeManager& owner,const std::vector<C3DVector>& pnts);       // tc_geometric_shapes.cpp 887-890
+ #endif
+  virtual ~CSubdivisionTriangle();
+  virtual bool IsPosInShape(const C3DVector&)const;

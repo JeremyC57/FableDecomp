@@ -1,3 +1,63 @@
+ }
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
+ 
+-// ---- test stubs ----
+-static int g_fail = 0, g_own = 0, g_reserve = 0, g_lenerr = 0, g_alloc = 0, g_fillcalls = 0;
+-static size_t g_lastReserve = 0;
+-static jmp_buf g_jb;
+-static void check(int ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); g_fail = 1; } }
+-
+-void CWideString::MakeOwnCopyOfData() { ++g_own; }
+-void CWideBasicString::_M_throw_length_error() const { ++g_lenerr; longjmp(g_jb, 1); }
+-void CWideBasicString::reserve(size_t n)
++static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }
++static void Set(String& s, const Text& text, int room) { if (text.Length < 0) { s.PStringData = 0; return; } Data* data = static_cast<Data*>(operator new(sizeof(Data))); SetText(data, text.Letters, text.Length, text.Length + room); data->NoRefs = 1; s.PStringData = data; }
++static void Share(String& s, const String& other) { s = other; if (s.PStringData) ++s.PStringData->NoRefs; }
++static bool Holds(const String& s, const Text& text)
+ {
+-    ++g_reserve; g_lastReserve = n;
+-    size_t sz = size();
+-    wchar_t* p = (wchar_t*)malloc((n + 1) * sizeof(wchar_t));
+-    memcpy(p, _M_start, (sz + 1) * sizeof(wchar_t));
+-    free(_M_start);
+-    _M_start = p; _M_finish = p + sz; _M_end_of_storage = p + n + 1;
++    const Data* data = s.PStringData; if (text.Length < 0 || !data) return text.Length < 0 && !data;
++    if (data->Finish - data->Start != text.Length || data->End <= data->Finish || *data->Finish) return false;
++    return std::memcmp(data->Start, text.Letters, text.Length * sizeof(wchar_t)) == 0;
+ }
+-wchar_t* __fastcall CWideBasicString::UninitFillN(wchar_t* first, size_t n, const wchar_t& value)
++// `strings` are all strings there are: the owners of every block are counted right, a block without an owner was deleted once with its letters, and nothing else was given back.
++static bool Sound(String* const* strings, int count, int living)
+ {
+-    ++g_fillcalls;
+-    for (size_t i = 0; i < n; ++i) first[i] = value;
+-    return first + n;
++    int i, j; for (i = 0; i < g_blockCount; ++i) Buffer(g_blocks[i]->Start);
++    for (i = 0; i < count; ++i) { bool known = !strings[i]->PStringData; for (j = 0; j < g_blockCount; ++j) known |= g_blocks[j] == strings[i]->PStringData; if (!known) return false; }
++    for (j = 0; j < g_bufferCount; ++j) { int used = 0; for (i = 0; i < g_blockCount; ++i) used += !g_deleted[i] && g_blocks[i]->Start == g_buffers[j]; if (used > 1 || g_freed[j] != 1 - used) return false; }
++    for (i = 0; i < g_blockCount; ++i) {
++        int owners = 0; for (j = 0; j < count; ++j) owners += strings[j]->PStringData == g_blocks[i];
++        if (g_deleted[i] != (owners == 0) || (owners && g_blocks[i]->NoRefs != owners)) return false;
++    }
++    return !g_bad && g_strings == 100 + living;
+ }
+-CWideStringData* CWideString::AllocStringData(const wchar_t* text, long length)
++static Text Joined(const Text& a, const Text& b)     // the text of a, then the text of b
+ {
+-    ++g_alloc;
+-    check(length == -1, "alloc length");
+-    size_t len = 0; while (text[len]) ++len;
+-    CWideStringData* d = (CWideStringData*)malloc(sizeof(CWideStringData));
+-    d->Data._M_start = (wchar_t*)malloc((len + 1) * sizeof(wchar_t));
+-    memcpy(d->Data._M_start, text, (len + 1) * sizeof(wchar_t));
+-    d->Data._M_finish = d->Data._M_start + len;
+-    d->Data._M_end_of_storage = d->Data._M_finish + 1;
+-    d->NoRefs = 1;
+-    return d;
++    static wchar_t letters[64]; Text t = { 0, letters };
++    if (a.Length < 0 && b.Length < 0) { t.Length = -1; return t; }
 +    for (int i = 0; i < a.Length; ++i) letters[t.Length++] = a.Letters[i];
 +    for (int k = 0; k < b.Length; ++k) letters[t.Length++] = b.Letters[k];
 +    return t;
@@ -53,10 +113,10 @@
 \ No newline at end of file
 +}
 diff --git a/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp b/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp
-index 8903f3a..9ecc28f 100644
+index 8903f3a..74fe025 100644
 --- a/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_AddWideStrings_0099be70_test.cpp
-@@ -1,109 +1,79 @@
+@@ -1,109 +1,78 @@
 -#include <stdio.h>
 -#include <string.h>
 +// Behaviour test for 0x0099BE70, operator+(const CWideString&, const CWideString&). It links the row's object.
@@ -71,22 +131,10 @@ index 8903f3a..9ecc28f 100644
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
  
 -fable_i32 g_CWideStringInstanceCount_013BCA20 = 0;
-+struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
-+struct String { Data* PStringData; };
-+struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
-+extern "C" { long g_strings; }                                                     // CWideString::NoStrings
++#include "stlport/fable_string.h"
  
 -namespace
-+// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
-+static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
-+static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
-+static wchar_t g_pool[8192]; static int g_poolUsed;
-+static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
-+void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
-+void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
-+extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
-+static void SetText(Data* data, const wchar_t* first, int length, int room)
- {
+-{
 -    CWideStringData g_sumStorage;
 -    wchar_t g_sumText[] = L"left-right";
 -    unsigned int g_addAssignCalls;
@@ -125,20 +173,31 @@ index 8903f3a..9ecc28f 100644
 -    g_sumStorage.text = g_sumText;
 -    g_sumStorage.owners = 1;
 -    temporary = &g_sumStorage;
+-}
++struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
++struct String { Data* PStringData; };
++struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
++extern "C" { long g_strings; }                                                     // CWideString::NoStrings
+ 
+-extern "C" void FABLE_FASTCALL
+-FableWideUnassign_0099BE70(void*, void*)
++// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
++static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
++static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
++static wchar_t g_pool[8192]; static int g_poolUsed;
++static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
++void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
++void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
++extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
++static void SetText(Data* data, const wchar_t* first, int length, int room)
+ {
+-    ++g_unassignCalls;
 +    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
--
--extern "C" void FABLE_FASTCALL
--FableWideUnassign_0099BE70(void*, void*)
--{
--    ++g_unassignCalls;
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
- }
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
  
 -extern "C" void FABLE_CDECL
@@ -227,16 +286,37 @@ index 8903f3a..9ecc28f 100644
      return 0;
  }
 diff --git a/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp b/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp
-index 06ff5dd..01eb433 100644
+index 06ff5dd..88e42ad 100644
 --- a/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp
-@@ -1,101 +1,80 @@
+@@ -1,101 +1,79 @@
 -#include "fable_string.h"
 -
 -#include <stdio.h>
 -#include <wchar.h>
 -
 -namespace
+-{
+-    wchar_t g_leftBuffer[64];
+-    wchar_t g_resultBuffer[64];
+-    CWideStringData g_leftStorage;
+-    CWideStringData g_resultStorage;
+-    unsigned int g_copyCalls;
+-    unsigned int g_appendLiteralCalls;
+-
+-    CWideStringData*& Storage(CWideString& text)
+-    {
+-        return *reinterpret_cast<CWideStringData**>(&text);
+-    }
+-}
+-
+-fable_i32 g_CWideStringInstanceCount_013BCA20 = 0;
+-
+-extern "C" const CWideString& __fastcall
+-FableWideStringAppendLiteral_0099B940(
+-    CWideString* self,
+-    void*,
+-    const wchar_t* text)
 +// Behaviour test for 0x0099BF30, operator+(const CWideString&, const wchar_t*). It links the row's object.
 +// The result has both texts, the string stays as it is, every temporary string is gone, and one string more is counted.
 +#include <cstdio>
@@ -246,6 +326,8 @@ index 06ff5dd..01eb433 100644
 +#pragma comment(linker, "/alternatename:@Plus@12=??H@YI?AVCWideString@@ABV0@PBG@Z")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++
++#include "stlport/fable_string.h"
 +
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
@@ -262,40 +344,18 @@ index 06ff5dd..01eb433 100644
 +extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
 +static void SetText(Data* data, const wchar_t* first, int length, int room)
  {
--    wchar_t g_leftBuffer[64];
--    wchar_t g_resultBuffer[64];
--    CWideStringData g_leftStorage;
--    CWideStringData g_resultStorage;
--    unsigned int g_copyCalls;
--    unsigned int g_appendLiteralCalls;
--
--    CWideStringData*& Storage(CWideString& text)
--    {
--        return *reinterpret_cast<CWideStringData**>(&text);
--    }
+-    return self->operator+=(text);
 +    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
 -
--fable_i32 g_CWideStringInstanceCount_013BCA20 = 0;
--
--extern "C" const CWideString& __fastcall
--FableWideStringAppendLiteral_0099B940(
--    CWideString* self,
--    void*,
--    const wchar_t* text)
--{
--    return self->operator+=(text);
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
- }
-+extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
- 
 -extern "C" void __fastcall
 -FableWideStringUnassign_0099B4D0(CWideString* self)
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
++
 +static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }
 +static void Set(String& s, const Text& text, int room) { if (text.Length < 0) { s.PStringData = 0; return; } Data* data = static_cast<Data*>(operator new(sizeof(Data))); SetText(data, text.Letters, text.Length, text.Length + room); data->NoRefs = 1; s.PStringData = data; }
 +static void Share(String& s, const String& other) { s = other; if (s.PStringData) ++s.PStringData->NoRefs; }
@@ -308,10 +368,6 @@ index 06ff5dd..01eb433 100644
  }
 -
 -extern "C" void __cdecl FableWideStringFree_00BFEA14(void*)
--{
--}
--
--extern "C" void __cdecl FableWideStringDelete_00BFE9BC(void*)
 +// `strings` are all strings there are: the owners of every block are counted right, a block without an owner was deleted once with its letters, and nothing else was given back.
 +static bool Sound(String* const* strings, int count, int living)
  {
@@ -325,9 +381,18 @@ index 06ff5dd..01eb433 100644
 +    return !g_bad && g_strings == 100 + living;
  }
 -
--const CWideString& CWideString::operator+=(const wchar_t* text)
+-extern "C" void __cdecl FableWideStringDelete_00BFE9BC(void*)
 +static Text Joined(const Text& a, const Text& b)     // the text of a, then the text of b
  {
++    static wchar_t letters[64]; Text t = { 0, letters };
++    if (a.Length < 0 && b.Length < 0) { t.Length = -1; return t; }
++    for (int i = 0; i < a.Length; ++i) letters[t.Length++] = a.Letters[i];
++    for (int k = 0; k < b.Length; ++k) letters[t.Length++] = b.Letters[k];
++    return t;
+ }
+-
+-const CWideString& CWideString::operator+=(const wchar_t* text)
+-{
 -    ++g_appendLiteralCalls;
 -    ++g_copyCalls;
 -    g_resultStorage = *Storage(*this);
@@ -337,12 +402,7 @@ index 06ff5dd..01eb433 100644
 -    Storage(*this) = &g_resultStorage;
 -    wcscat(Storage(*this)->text, text);
 -    return *this;
-+    static wchar_t letters[64]; Text t = { 0, letters };
-+    if (a.Length < 0 && b.Length < 0) { t.Length = -1; return t; }
-+    for (int i = 0; i < a.Length; ++i) letters[t.Length++] = a.Letters[i];
-+    for (int k = 0; k < b.Length; ++k) letters[t.Length++] = b.Letters[k];
-+    return t;
- }
+-}
 +static const Text g_texts[5] = { { -1, 0 }, { 0, L"" }, { 1, L"x" }, { 3, L"abc" }, { 9, L"\x263A longer1" } };
 +#define CHECK(x) if (!(x)) { std::printf("0099bf30_TEST FAIL line %d\n", __LINE__); return 1; }
 +extern "C" String* __fastcall Plus(String* result, const String* left, const wchar_t* right);
@@ -397,10 +457,10 @@ index 06ff5dd..01eb433 100644
 -    return Storage(const_cast<CWideString&>(*this))->text;
 -}
 diff --git a/rebuild/tests/00/99/global_operator_0099bff0_test.cpp b/rebuild/tests/00/99/global_operator_0099bff0_test.cpp
-index 283b54d..051a9f8 100644
+index 283b54d..cfaf5b0 100644
 --- a/rebuild/tests/00/99/global_operator_0099bff0_test.cpp
 +++ b/rebuild/tests/00/99/global_operator_0099bff0_test.cpp
-@@ -1,115 +1,79 @@
+@@ -1,115 +1,78 @@
 -// Behaviour test for 0x0099BFF0 operator+(const wchar_t*, const CWideString&): result = left, then += right.
 +// Behaviour test for 0x0099BFF0, operator+(const wchar_t*, const CWideString&). It links the row's object.
 +// The result has both texts, the string stays as it is, every temporary string is gone, and one string more is counted. For a null or an empty text the result shares the block of the string.
@@ -485,6 +545,8 @@ index 283b54d..051a9f8 100644
 -};
 -static WStr Widen(const CStr& s) { return WStr(s.Text()); }
 -static CStr Narrow(const WStr& s)
++#include "stlport/fable_string.h"
++
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
 +struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
@@ -511,11 +573,8 @@ index 283b54d..051a9f8 100644
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
-+}
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
  
 -// Path stand-ins shared by the CAFile tests: the current path is C:\Game; ExpandPath joins a relative path onto it.
@@ -582,10 +641,10 @@ index 283b54d..051a9f8 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/tests/00/99/global_operator_0099c120_test.cpp b/rebuild/tests/00/99/global_operator_0099c120_test.cpp
-index 9c680cb..d0ab92b 100644
+index 9c680cb..14e708d 100644
 --- a/rebuild/tests/00/99/global_operator_0099c120_test.cpp
 +++ b/rebuild/tests/00/99/global_operator_0099c120_test.cpp
-@@ -1,48 +1,80 @@
+@@ -1,48 +1,79 @@
 -#include <stdio.h>
 -// global::operator+(const CWideString& left,wchar_t right) -- Copy the left string, append the right value and return the result.
 -// Leaf: ??H@YI?AVCWideString@@ABV0@G@Z
@@ -614,6 +673,8 @@ index 9c680cb..d0ab92b 100644
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
 +
++#include "stlport/fable_string.h"
++
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
 +struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
@@ -632,11 +693,6 @@ index 9c680cb..d0ab92b 100644
 +    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
-+}
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
  }
 -class CWideStringData{public:std::basic_string<wchar_t> Data;long NoRefs;CWideStringData(const wchar_t* text,unsigned long n):Data(text,n),NoRefs(1){}};
 -extern long g_CWideStringInstanceCount;
@@ -647,6 +703,8 @@ index 9c680cb..d0ab92b 100644
 -protected:void UnassignString();void MakeOwnCopyOfData();CWideStringData* AllocStringData(const wchar_t*,long);
 -public:const CWideString& operator+=(wchar_t);
 -};
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
  
 -#pragma auto_inline(off)
@@ -713,10 +771,10 @@ index 9c680cb..d0ab92b 100644
 +    return 0;
 +}
 diff --git a/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp b/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
-index 901fc6e..2b0ae38 100644
+index 901fc6e..cf8efae 100644
 --- a/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
-@@ -1,89 +1,77 @@
+@@ -1,89 +1,90 @@
 -#define FABLE_TEST_LINK_SUBJECT
 -#include <stdio.h>
 -#include <wchar.h>
@@ -739,12 +797,13 @@ index 901fc6e..2b0ae38 100644
 -#include "fable_string.h"
 -#include "stlport/fable_string_bodies.h"
 -#include <wchar.h>
++#include "stlport/fable_string.h"
+ 
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
 +struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
 +extern "C" { long g_strings; }                                                     // CWideString::NoStrings
  
--
 -#ifdef FABLE_TEST_WITH_LENGTH_GROUP
 -const char CCharString::NullChar = 0;
 -#endif
@@ -763,20 +822,18 @@ index 901fc6e..2b0ae38 100644
  {
 -    ++NoStrings;
 -    SetString(text);
-+    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
-+    for (int i = 0; i < length; ++i) start[i] = first[i];
-+    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
- }
+-}
 -#endif
 -#ifndef FABLE_TEST_WITH_RANGE_OWNER
 -namespace std {
 -template void basic_string<wchar_t>::_M_range_initialize<const wchar_t*>(
 -    const wchar_t*,const wchar_t*,const forward_iterator_tag&);
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
++    for (int i = 0; i < length; ++i) start[i] = first[i];
++    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
  
 -#endif
@@ -866,12 +923,208 @@ index 901fc6e..2b0ae38 100644
 +        Set(s, cases[i].Before, 0); Set(what, cases[i].What, 0); Set(with, cases[i].With, 0); if (shared) Share(other, s); else other.PStringData = 0;
 +        Replace(&s, 0, &what, &with);
 +        CHECK(Holds(s, cases[i].After) && Holds(what, cases[i].What) && Holds(with, cases[i].With) && (!shared || Holds(other, cases[i].Before)) && Sound(all, 4, 0));
++    }
++    // Texts of four letters, drawn; What and With may be the string itself, With may be What or a string that shares the block.
++    unsigned long seed = 41;
++    #define DRAW(n) (seed = seed * 1664525 + 1013904223, (seed >> 8) % (n))
++    for (int round = 0; round < 4096; ++round) {
++        wchar_t letters[3][25], after[601]; Text texts[3]; int j, k, sizes[3]; sizes[0] = DRAW(25); sizes[1] = 1 + DRAW(5); sizes[2] = DRAW(7);
++        for (j = 0; j < 3; ++j) { for (k = 0; k < sizes[j]; ++k) letters[j][k] = (wchar_t)(0x410 + DRAW(4)); letters[j][sizes[j]] = 0; texts[j].Letters = letters[j]; texts[j].Length = sizes[j] ? sizes[j] : -1; }
++        String s, what, with, other; String* all[4] = { &s, &what, &with, &other }; Start(); Set(s, texts[0], 0); Set(what, texts[1], 0); Set(with, texts[2], 0); Share(other, s);
++        int form = round % 6; bool self = sizes[0] && (form == 2 || form == 3); const String* search = self ? &s : &what; const String* put = form == 1 || (self && form == 3) ? &s : form == 4 ? &other : form == 5 ? &what : &with;
++        const Text& find = texts[self ? 0 : 1]; const Text& in = texts[form == 1 || form == 4 || (self && form == 3) ? 0 : form == 5 ? 1 : 2];
++        int length = 0, hits = 0; for (j = 0; j < sizes[0];) if (j + find.Length <= sizes[0] && !std::memcmp(letters[0] + j, find.Letters, find.Length * 2)) { for (k = 0; k < in.Length; ++k) after[length++] = in.Letters[k]; j += find.Length; ++hits; } else after[length++] = letters[0][j++];
++        Text want = { hits || length ? length : -1, after };
++        Replace(&s, 0, search, put);
++        CHECK(Holds(s, want) && Holds(what, texts[1]) && Holds(with, texts[2]) && Holds(other, texts[0]) && Sound(all, 4, 0));
      }
 -    printf("0099c1e0_TEST %s 4096 cases, %u checks, %u failures\n", failures?"FAIL":"PASS", checks, failures);
 -    return failures!=0;
 +    std::printf("0099c1e0_TEST PASS\n");
 +    return 0;
  }
+diff --git a/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp b/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp
+index 3397ebc..42e81d9 100644
+--- a/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp
++++ b/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp
+@@ -1,10 +1,68 @@
++// Behaviour test for 0x01223DA0, the dynamic initializer of CWideString::NullString. It links the row's object.
++// It runs before main: one string is counted, it has no block, and one function is registered, which counts the string off again.
+ #include <cstdio>
+-static int g_c = 0, g_d = 0; struct S { S(const char*, long) { ++g_c; } S() { ++g_c; } ~S() { ++g_d; } };
+-S g_one("x", -1); S g_two;
+-int main()
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:_g_null=?NullString@CWideString@@2V1@A")
++#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
++#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++
++#include "stlport/fable_string.h"
++
++struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
++struct String { Data* PStringData; };
++struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
++extern "C" { long g_strings; }                                                     // CWideString::NoStrings
++
++// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
++static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
++static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
++static wchar_t g_pool[8192]; static int g_poolUsed;
++static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
++void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
++void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
++extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
++static void SetText(Data* data, const wchar_t* first, int length, int room)
+ {
+-    if (g_c != 2 || g_d != 0) { std::printf("01223da0_TEST FAIL\n"); return 1; }
++    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
++    for (int i = 0; i < length; ++i) start[i] = first[i];
++    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
++}
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
+ 
++static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }
++static void Set(String& s, const Text& text, int room) { if (text.Length < 0) { s.PStringData = 0; return; } Data* data = static_cast<Data*>(operator new(sizeof(Data))); SetText(data, text.Letters, text.Length, text.Length + room); data->NoRefs = 1; s.PStringData = data; }
++static void Share(String& s, const String& other) { s = other; if (s.PStringData) ++s.PStringData->NoRefs; }
++static bool Holds(const String& s, const Text& text)
++{
++    const Data* data = s.PStringData; if (text.Length < 0 || !data) return text.Length < 0 && !data;
++    if (data->Finish - data->Start != text.Length || data->End <= data->Finish || *data->Finish) return false;
++    return std::memcmp(data->Start, text.Letters, text.Length * sizeof(wchar_t)) == 0;
++}
++// `strings` are all strings there are: the owners of every block are counted right, a block without an owner was deleted once with its letters, and nothing else was given back.
++static bool Sound(String* const* strings, int count, int living)
++{
++    int i, j; for (i = 0; i < g_blockCount; ++i) Buffer(g_blocks[i]->Start);
++    for (i = 0; i < count; ++i) { bool known = !strings[i]->PStringData; for (j = 0; j < g_blockCount; ++j) known |= g_blocks[j] == strings[i]->PStringData; if (!known) return false; }
++    for (j = 0; j < g_bufferCount; ++j) { int used = 0; for (i = 0; i < g_blockCount; ++i) used += !g_deleted[i] && g_blocks[i]->Start == g_buffers[j]; if (used > 1 || g_freed[j] != 1 - used) return false; }
++    for (i = 0; i < g_blockCount; ++i) {
++        int owners = 0; for (j = 0; j < count; ++j) owners += strings[j]->PStringData == g_blocks[i];
++        if (g_deleted[i] != (owners == 0) || (owners && g_blocks[i]->NoRefs != owners)) return false;
++    }
++    return !g_bad && g_strings == 100 + living;
++}
++#define CHECK(x) if (!(x)) { std::printf("01223da0_TEST FAIL line %d\n", __LINE__); return 1; }
++extern "C" String g_null;                                                           // CWideString::NullString 0x013BCA24, in the row's object
++static void (__cdecl* g_atEnd[8])(); static int g_ends;
++extern "C" int __cdecl atexit(void (__cdecl* f)()) { if (g_ends < 8) g_atEnd[g_ends] = f; ++g_ends; return 0; }     // the start of the row's object, before main, comes here
++
++int main()
++{
++    CHECK(g_strings == 1 && g_null.PStringData == 0 && g_blockCount == 0 && g_bufferCount == 0 && !g_bad);
++    CHECK(g_ends == 1); g_atEnd[0](); CHECK(g_strings == 0 && g_null.PStringData == 0 && g_ends == 1 && !g_bad);
+     std::printf("01223da0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/22/CWideString_DestroyNullString_0122a550_test.cpp b/rebuild/tests/01/22/CWideString_DestroyNullString_0122a550_test.cpp
+index 430481b..cf58848 100644
+--- a/rebuild/tests/01/22/CWideString_DestroyNullString_0122a550_test.cpp
++++ b/rebuild/tests/01/22/CWideString_DestroyNullString_0122a550_test.cpp
+@@ -1,23 +1,76 @@
+-// Behaviour test for CWideString's NullString atexit destructor (0x0122A550): drop the data block's owner count, free the
+-// text and the block on the last owner, clear the pointer; the instance count drops either way.
+-#include <stdio.h>
+-#include <stdlib.h>
+-struct Data { wchar_t* text; unsigned long a, b; long owners; };
+-static long instances; static int frees, deletes;
+-struct WS {
+-    Data* storage_;
+-    static long Dec(long* owners) { long count = --*owners; return count; }
+-    static void FreeData(Data* d) { if (d) { if (d->text) { free(d->text); ++frees; } delete d; ++deletes; } }
+-    void Destroy() { if (storage_) { if (Dec(&storage_->owners) <= 0) FreeData(storage_); storage_ = 0; } --instances; }
+-};
++// Behaviour test for 0x0122A550, the dynamic atexit destructor of CWideString::NullString. It links the row's object.
++// It is called through the pointer that the start of the object registers. The other owners keep the block, the last one deletes it with its letters, the pointer is cleared and one string less is counted.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:_g_null=?NullString@CWideString@@2V1@A")
++#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
++#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++
++#include "stlport/fable_string.h"
++
++struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
++struct String { Data* PStringData; };
++struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
++extern "C" { long g_strings; }                                                     // CWideString::NoStrings
++
++// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
++static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
++static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
++static wchar_t g_pool[8192]; static int g_poolUsed;
++static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
++void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
++void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
++extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
++static void SetText(Data* data, const wchar_t* first, int length, int room)
++{
++    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
++    for (int i = 0; i < length; ++i) start[i] = first[i];
++    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
++}
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
++
++static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }
++static void Set(String& s, const Text& text, int room) { if (text.Length < 0) { s.PStringData = 0; return; } Data* data = static_cast<Data*>(operator new(sizeof(Data))); SetText(data, text.Letters, text.Length, text.Length + room); data->NoRefs = 1; s.PStringData = data; }
++static void Share(String& s, const String& other) { s = other; if (s.PStringData) ++s.PStringData->NoRefs; }
++static bool Holds(const String& s, const Text& text)
++{
++    const Data* data = s.PStringData; if (text.Length < 0 || !data) return text.Length < 0 && !data;
++    if (data->Finish - data->Start != text.Length || data->End <= data->Finish || *data->Finish) return false;
++    return std::memcmp(data->Start, text.Letters, text.Length * sizeof(wchar_t)) == 0;
++}
++// `strings` are all strings there are: the owners of every block are counted right, a block without an owner was deleted once with its letters, and nothing else was given back.
++static bool Sound(String* const* strings, int count, int living)
++{
++    int i, j; for (i = 0; i < g_blockCount; ++i) Buffer(g_blocks[i]->Start);
++    for (i = 0; i < count; ++i) { bool known = !strings[i]->PStringData; for (j = 0; j < g_blockCount; ++j) known |= g_blocks[j] == strings[i]->PStringData; if (!known) return false; }
++    for (j = 0; j < g_bufferCount; ++j) { int used = 0; for (i = 0; i < g_blockCount; ++i) used += !g_deleted[i] && g_blocks[i]->Start == g_buffers[j]; if (used > 1 || g_freed[j] != 1 - used) return false; }
++    for (i = 0; i < g_blockCount; ++i) {
++        int owners = 0; for (j = 0; j < count; ++j) owners += strings[j]->PStringData == g_blocks[i];
++        if (g_deleted[i] != (owners == 0) || (owners && g_blocks[i]->NoRefs != owners)) return false;
++    }
++    return !g_bad && g_strings == 100 + living;
++}
++static const Text g_texts[5] = { { -1, 0 }, { 0, L"" }, { 1, L"x" }, { 3, L"abc" }, { 9, L"\x263A longer1" } };
++#define CHECK(x) if (!(x)) { std::printf("0122a550_TEST FAIL line %d\n", __LINE__); return 1; }
++extern "C" String g_null;                                                           // CWideString::NullString 0x013BCA24, in the row's object
++static void (__cdecl* g_atEnd[8])(); static int g_ends;
++extern "C" int __cdecl atexit(void (__cdecl* f)()) { if (g_ends < 8) g_atEnd[g_ends] = f; ++g_ends; return 0; }     // the start of the row's object, before main, comes here
++
+ int main()
+ {
+-    WS s; Data* d = new Data(); d->owners = 2; d->text = (wchar_t*)malloc(4); s.storage_ = d; instances = 3;
+-    s.Destroy();
+-    if (s.storage_ != 0 || d->owners != 1 || frees || deletes || instances != 2) { printf("0122a550_TEST FAIL\n"); return 1; }
+-    s.storage_ = d; s.Destroy();
+-    if (s.storage_ != 0 || frees != 1 || deletes != 1 || instances != 1) { printf("0122a550_TEST FAIL\n"); return 1; }
+-    s.storage_ = 0; s.Destroy();
+-    if (instances != 0 || deletes != 1) { printf("0122a550_TEST FAIL\n"); return 1; }
+-    printf("0122a550_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    CHECK(g_ends == 1);
++    for (int i = 0; i < 5; ++i) for (int others = 0; others < 3; ++others) {
++        String o[2]; String* all[3] = { &g_null, &o[0], &o[1] };
++        Start(); Set(g_null, g_texts[i], 0); for (int k = 0; k < others; ++k) Share(o[k], g_null);
++        g_atEnd[0]();
++        CHECK(g_null.PStringData == 0);
++        for (int j = 0; j < others; ++j) CHECK(Holds(o[j], g_texts[i]));
++        CHECK(Sound(all, 1 + others, -1));
++    }
++    std::printf("0122a550_TEST PASS\n");
++    return 0;
++}
 diff --git a/rebuild/include/fable_string.h b/rebuild/include/fable_string.h
 index c71bf8c..3268761 100644
 --- a/rebuild/include/fable_string.h

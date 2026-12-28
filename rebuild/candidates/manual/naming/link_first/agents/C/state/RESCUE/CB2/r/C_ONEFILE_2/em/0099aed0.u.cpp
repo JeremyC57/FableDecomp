@@ -1,9 +1,10 @@
 // CWideString::CWideString() -- the empty wide string: no data, one more living string counted
 // Leaf: ??0CWideString@@QAE@XZ
 // Flags: /Gr
-// Inline-budget: __forceinline on SetString(const wchar_t*, long) -- the constructor 0x0099B6B0, operator= 0x0099B800 and 0x0099B860, operator+= 0x0099B940 and 0x0099B9A0, operator+ 0x0099BFF0 and Replace 0x0099C1E0 expand it and call AllocStringData 0x0099B3C0 (0x0099B70B, 0x0099BA59). Plain C++ keeps the call of SetString. /d2inlS<N> does the same up to 54 and breaks other functions of the file from 57 on; /d2inlT<N> breaks them at each of 300 to 2000.
+// Inline-budget: __forceinline on SetString(const wchar_t*, long) -- the constructor 0x0099B6B0, operator= 0x0099B800 and 0x0099B860, operator+= 0x0099B940 and 0x0099B9A0, operator+ 0x0099BFF0 and Replace 0x0099C1E0 expand it and call AllocStringData 0x0099B3C0 (0x0099B70B, 0x0099BA59). Plain C++ keeps the call of SetString. No /d2inlS or /d2inlT value nor a pair of both gives 0x0099B6B0: SetString is called, or UnassignString is, or AllocStringData is expanded too.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0099AED0, 15 bytes. No callees.
-// This is the file of lib_wide_string.cpp: 18 rows, the functions in the order of the source lines of FableWin.pdb. The other 17 rows include it.
+// This is the file of lib_wide_string.cpp: 20 rows, the functions in the order of the source lines of FableWin.pdb. The other 19 rows include it.
+//   0x01223DA0 and 0x0122A550, start and end of NullString (line 18)
 //   0x0099AED0 constructor (lines 33-39)           0x0099B510 destructor (43-46)                  0x0099B6B0 constructor from a text (51-55)
 //   0x0099B720 copy constructor (60-64)            0x0099C1E0 Replace (108-130)                   0x0099B7D0 0x0099B800 0x0099B860 operator= (134-158)
 //   0x0099B8D0 0x0099B940 0x0099B9A0 operator+= (204-264)    0x0099B560 MakeOwnCopyOfData (517-529)    0x0099B4D0 UnassignString (556-578, body in fable_string.h)
@@ -11,6 +12,7 @@
 // /Gr: operator+=(wchar_t) calls std::uninitialized_fill_n 0x005123A0 with its arguments in ecx and edx; the library header names no calling convention for it.
 // Layout: CWideString is one pointer to a CWideStringData, a basic_string<unsigned short> and the number of its owners at +0xC. NoStrings 0x013BCA20 counts the living strings.
 #define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_NULLSTRING
 #define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24
 #define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
 #define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
@@ -28,6 +30,8 @@
 #include <wchar.h>
 
 namespace std { template<> void basic_string<unsigned short>::reserve(size_type count); }   // 0x0099C990, a row of its own
+
+CWideString CWideString::NullString(L"");      // line 18, 0x013BCA24; the compiler writes 0x01223DA0 and 0x0122A550 for it
 
 CWideString::CWideString()
 {
