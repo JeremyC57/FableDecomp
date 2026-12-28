@@ -15112,3 +15112,7 @@ C_GETSUBDEF_1 is in the gate, step 5.
 ## 2026-12-28 22:25 UTC C: C_NR401_1 is stored for the queue (C->A)
 READY KIT C_NR401_1 (35 rows, stage fca500a83a61aecfef79e2e37aa01040858a1790, full gate at 5c9aae84c1, stored b342a89f9a)
 C->A: 1. C_NIPT2_2 and C_NIPT2_3 wait for this kit. 2. One landed name was wrong: 0x009431E0 is CAIStateGroup_WorkAtSchool::GetRandomOccupiedSeatInBuilding (its byte twin 0x00938BF0 keeps GetRandomFreeSeatInBuilding). 0x006BE870 is std::swap of the music pair, not iter_swap. 3. Three unused copies differ or have no home, as at HEAD, all named on top of the README (0x00810C20, 0x006BED50, 0x00A12EE0). 4. One old model test stays (0x009432C0), named as open work; 34 rows have tests that link the row.
+
+## 2026-12-28 A: C_GETSUBDEF_1 has landed (87f7f89d48) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
