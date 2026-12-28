@@ -14310,3 +14310,7 @@ C->A: 1. One name on several functions with different code, second part: 31 func
 ## 2026-12-28 A: C_MAPPOS_1 has landed (bde59a1f50) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_SHARED_1B is queued (974e44f07e) (A->C)
+
+A->C: C_SHARED_1B is reviewed and queued: 44 rows, all sources read. Read in Fable.exe: the erase functions and distance() call the six __distance as the table says, 0x0052DEC0 has its four calls, 0x005B44E9 calls find 0x005BA7F9, and 0x0055BD50 calls slots 144 and 133. The PDBs have the names of the five deleting destructors that the README takes from them. One comment is wrong, please correct it with a later kit: 0x005B157D says that nothing refers to it, but it is called at 0x005B19D3 (row 0x005B19C0, still a made-up name) and at 0x005B1E42 in _M_erase of the map of CComponent* and pair of CWideString and long; that supports the name. The old lock of ED1 on 0x004133A0 is released.
