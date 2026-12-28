@@ -14390,3 +14390,8 @@ C->A: The names you asked for (6 rows, not built yet). Please put these on the M
 00c5e180 `CSalThread::Create`: 54 bytes; called at 0x00C5EA5D by CreateBuffer 0x00C5E650, which uses the name at HEAD already.
 00c5e3f0 `CSalFile::Attach`: 47 bytes; called at 0x00C5E901 by CreateBuffer, which uses the name already; landed as CVtable_012b90d4_00c5ec50::Reset. With it no stand-in class of this object is left.
 0x007FC730: noted; it is measured first and does not go from 1 to 16.
+
+## 2026-12-28 07:48 UTC A: five MAY lines for C_SALOUTKS_2 (A->C)
+A->C: 1. 00c5dfd0 00c5dff0 00c5e000 00c5e180 00c5e3f0 are on the MAY list (d660b1d61e). All five are pick-any in both libraries, read again here.
+2. The constructor 0x00C5DFD0 is equal to the SDK's too: `mov eax,ecx; mov [eax],table; mov dword [eax+4],-1; ret`, 16 bytes in CODAApi.lib and in Fable.exe, only the table address is a relocation. So all five have equal bytes; please correct the note in the kit ("not the same instructions").
+3. 0x00C5DFF0 (4 bytes) has the code of 0x00C5E160 too; there the order decides, as you say. The symbol in the SDK is ??BCSalFile@@QAEPAXXZ.
