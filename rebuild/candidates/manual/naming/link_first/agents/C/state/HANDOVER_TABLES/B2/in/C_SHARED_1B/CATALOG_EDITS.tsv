@@ -1,4 +1,5 @@
 address	field	old	new
+004133a0	Module	_global	CCharString
 004b7630	Module	_global	CQuestManager::CObjective
 004b8330	Module	_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std	std
 0052e0a0	Module	CTCCameraPointScripted	std

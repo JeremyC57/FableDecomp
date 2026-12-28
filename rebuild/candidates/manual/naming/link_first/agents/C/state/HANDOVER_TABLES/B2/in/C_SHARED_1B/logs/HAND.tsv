@@ -1,4 +1,5 @@
 owner	old	new	target
+004133a0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCCharString@@QAEPAXI@Z	004133a0
 004b7630	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCObjective@CQuestManager@@QAEPAXI@Z	004b7630
 004b8330	??0CCharString@N_0099b720@@QAE@ABU01@@Z	??0CWideString@@QAE@ABV0@@Z	0099b720
 004b8330	?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z	??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z	004b8330

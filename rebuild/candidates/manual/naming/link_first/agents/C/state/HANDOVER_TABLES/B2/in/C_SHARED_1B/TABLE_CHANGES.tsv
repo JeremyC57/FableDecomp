@@ -23,6 +23,7 @@ delete	_helper_5b155a_0057f906	0057f906	00580133	respell_batch C_SHARED_1B: ever
 delete	_helper_5b155a_005b155a	005b155a	005b1975	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005b1975)
 delete	_helper_5b155a_005cbe5d	005cbe5d	005cbfc1	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005cbfc1)
 delete	_helper_5b155a_005d8218	005d8218	005d847a	respell_batch C_SHARED_1B: every binder of this spelling is respelt (005d847a)
+add	??_GCCharString@@QAEPAXI@Z	004133a0	004133a0	respell_batch C_SHARED_1B: the PDB spelling, bound by 004133a0
 add	??_GCObjective@CQuestManager@@QAEPAXI@Z	004b7630	004b7630	respell_batch C_SHARED_1B: the PDB spelling, bound by 004b7630
 add	??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z	004b8330	004b8330	respell_batch C_SHARED_1B: the PDB spelling, bound by 004b8330
 add	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	0052dec0	0052d900	respell_batch C_SHARED_1B: the PDB spelling, bound by 0052d900

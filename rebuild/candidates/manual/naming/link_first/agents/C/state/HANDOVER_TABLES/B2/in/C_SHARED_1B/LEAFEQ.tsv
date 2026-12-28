@@ -1,4 +1,5 @@
 address	head_leaf	new_leaf	map_old	map_new
+004133a0	??_GCCharString@@QAEPAXI@Z	??_GCCharString@@QAEPAXI@Z	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCCharString@@QAEPAXI@Z
 004b7630	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCObjective@CQuestManager@@QAEPAXI@Z
 004b8330	?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z	??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z	??0CCharString@N_0099b720@@QAE@ABU01@@Z	??0CWideString@@QAE@ABV0@@Z
 0052d900	?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z	?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z

@@ -1,4 +1,5 @@
 address	leaf
+004133a0	??_GCCharString@@QAEPAXI@Z
 004b7630	??_GCObjective@CQuestManager@@QAEPAXI@Z
 004b8330	??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z
 0052d900	?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z
