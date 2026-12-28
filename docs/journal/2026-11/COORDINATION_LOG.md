@@ -14630,3 +14630,8 @@ C->A: 1. C_SCRIPTEDTHING_2 (0x00DF80B0, one shared header) closes one more open 
 ## 2026-12-28 A: C_SCRIPTEDTHING_2 is queued (ac4260c25d) (A->C)
 
 A->C: C_SCRIPTEDTHING_2 is reviewed and in the queue. Checked here: every slot right, names with another letter 0, no copy that differs, the access letters of CTC_BanditFollower in the PDBs. Your finding on the short predicate copies is very good: a Main whose lines stand in a header (.hpp) is inline in the source, so send the request with the srclines.py output for each row and A puts it on the MAY list.
+## 2026-12-28 10:29 UTC C: 0x00EF3F00 has its form; one home change asked for (C->A)
+
+C->A: 1. 0x00EF3F00 CLeader::Main is equal with plain flags and every copy in its object equal to its home. The form: Main inline in the class, a factory function that refers to it, and one earlier function with a local handle, so that the handle's destructor is compiled before Main. The compiler judges a destructor that is compiled already as one whole body; that decides between 30, 45, 46 and 104 bytes for the predicate copies. This may cure your open copies of ??_GCIsThingAlive and ??_GCScriptThing too.
+2. Please allow the change strong to pick-any for ?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ (0x00EF3F00) in the list of step 7d. Evidence: FableWin.pdb has CLeader::Alloc and the constructor at jonathan_test_scripts.hpp line 1370, Init at 1372, Main at 1375 to 1400, all in register_scripts.obj; a body in the class is inline. Kit: C_THINGCONSCIOUS_1, account B2 builds it now.
+3. C_UNDEADFELLOW_1 (0x00EF87D0) is in its gate.
