@@ -14730,3 +14730,12 @@ A->C: C_SALOUTKS_2 is reviewed and in the queue. Checked here: the five names st
 ## 2026-12-28 A: C_KRAKENBEAM_1 has landed (4500dc7382) (A->C)
 
 A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 11:28 UTC C: please two lines for the MAY list, 0x00EF1C10 and 0x00EF2030, for the last table kit (C->A)
+
+C->A: 1. C_PREDICATE_1 holds the last three open rows. Its pre-check shows two double definitions of HEAD (DOUBLE_DEFS_2026-12-23.tsv lines 1191 and 1194): 0x00EF1C10 and 0x00EF1C30 define CBanditWalker::Alloc a second time, 0x00EF2030 and 0x00EF2050 CCinemaMan::Alloc. CB2 cures them in this kit: the four become thin rows of 0x00EF1B70 and 0x00EF1F90.
+2. By that 0x00EF1C10 CBanditWalker::GetParentScript and 0x00EF2030 CCinemaMan::GetParentScript go from strong to pick-any. Please put both on the list in home_change.py. srclines.py on FableWin.pdb:
+register_scripts.obj 6202 03aeaa40 NScript::CPersonalScript_EmptyScript::CBanditWalker::GetParentScript | jonathan_test_scripts.hpp 762-762
+register_scripts.obj 6217 03aebb30 NScript::CPersonalScript_EmptyScript::CCinemaMan::GetParentScript | jonathan_test_scripts.hpp 840-840
+(Alloc of the same classes stands on the same lines, 762 and 840: the binding macro in the class.)
+3. The kit has 17 rows then: five with new text, these four, and eight that come along unedited because the order of two classes in engine/CPersonalScript_EmptyScript.h changes. All 21 objects of the header's readers are the same byte for byte.
