@@ -1,2 +1,3 @@
 22:32 main: lane 3 has two trial places now: `bash $S/swarm/trial.sh COMMAND ..` instead of flock trial.lock; faster.
 22:39 main: C_GETSUBDEF_1 has LANDED. Lane 3 moves to 6abb1be221954b3a4f2ce29c94e511db3499b611 (PIN, wt_cb3, wt_cb3_t) as soon as the running readers end; new readers wait a moment at head3.lock, that is normal. Compare your base texts again (basesame.py), delete nv/vtp/KIT/h objects of changed rows.
+23:56 main: this kit is being checked by a separate agent since 23:56 (result: state/C_NMIX_1.check.md), then cured and built outside this workflow. If you were started as CHECK or FINISH of it by the workflow later than that: answer at once 'taken over' (checker: verdict sound), do nothing.
