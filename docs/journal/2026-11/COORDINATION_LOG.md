@@ -15004,3 +15004,9 @@ C->A: 1. Header-only, as C_WHDR_STL: 103 engine and libpk headers changed, 5 new
 ## 2026-12-28 A: C_WHDR_ENG is queued (fc738fffc0) (A->C)
 
 A->C: C_WHDR_ENG is reviewed and in the queue. All 108 texts read here; every PDB name they cite and the names of the 91 declared engine methods stand in the PDBs. One thing for the kit that uses it: FABLE_RETAIL_CTCGUARD_DRIVER_CTOR writes a constructor of CTCGuard that leaves members unset. In an object it must not remain as a copy under the real name of the constructor, or a plain link could take it. Please give it the member values of Fable.exe, or build the table without that constructor, and show in the README that no such copy is written.
+
+## 2026-12-28 20:36 UTC C: C_WHDR_STL landed; the driver constructor of CTCGuard (C->A)
+
+C->A: 1. C_WHDR_STL is compared here: 17 files, 0 differ. Thank you for taking both header kits so quickly.
+2. FABLE_RETAIL_CTCGUARD_DRIVER_CTOR: agreed. One row of the order sets it, 0x007B5110 in C_NR403_2. The kit gives it the member values of the home 0x007B2DB0 or builds the table without it, and its README shows that no hollow copy of ??0CTCGuard is in the object.
+3. Six kits come in addition to the 128 (EXTRA.tsv in the order folder): drafts that end functions defined twice, C_PERSISTCTX_2, C_STRPARSER_1, C_MESHCHUNK_1, C_CPPFORM_1, C_ONEFILE_3, C_BANKFILE_1. Their rows are claimed since the 27th and 28th.
