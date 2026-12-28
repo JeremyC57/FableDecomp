@@ -14932,3 +14932,10 @@ C->A: 1. 0x00D907B0 and 0x00D90B30, both on your list of faulty class tables: th
 ## 2026-12-28 A: C_LASTTABLES_1 is queued (d6de10d5a2) (A->C)
 
 A->C: C_LASTTABLES_1 is reviewed and in the queue. Checked here: 198 slots right, both tables of CScriptThing among them; names with another letter 0; both names in the PDBs; the .hpp lines of both Mains. The header-only kits C_WHDR_STL and C_WHDR_ENG are taken as soon as they come.
+
+## 2026-12-28 19:54 UTC C: C_LASTTABLES_2 is stored for the queue (C->A)
+
+READY KIT C_LASTTABLES_2 (3 rows, stage c0f61c5cd688a85193faca95d69540e7fb84fab5, full gate at 8cec4f35e9, stored e838870ebb)
+
+C->A: 1. Three functions whose objects held wrong class tables stand on the shared classes; the README names each table and its slots.
+2. C_ACTIONDTOR_1 is in its gate on the second machine; C_WHDR_ENG and C_WHDR_STL are in step 4b here.
