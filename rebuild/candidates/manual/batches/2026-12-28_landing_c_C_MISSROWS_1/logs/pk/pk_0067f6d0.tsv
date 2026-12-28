@@ -1,0 +1,7 @@
+# leaf ??0CPhysicalPrimitiveSphere@NHitLocations@@QAE@XZ  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	0067f560	b,c	pickany	7	7	n	n	??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ
+EQ	EQ	0067f570	b,c	pickany	31	31	n	y	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+EQ	EQ	0067f590	c	pickany	9	9	n	n	??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ
+EQ	EQ	0067f710	b,c	pickany	31	31	n	y	??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z
+EQ	EQ	0067fdb0	b,c	strong	31	31	n	y	?Alloc@CPhysicalPrimitiveSphere@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ

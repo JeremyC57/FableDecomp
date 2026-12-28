@@ -59000,3 +59000,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004536a4	CHeroAbilityStatPackage::~CHeroAbilityStatPackage	CHeroAbilityStatPackage	unknown	undefined	0		0			discovered	function_partition							
 00778de0	CTCDNavigationSeed::Create	CTCDNavigationSeed	unknown	undefined	0		0			discovered	function_partition							
 0082cfd0	CThingBuilding::ConstructFromParams	CThingBuilding	unknown	undefined	0		0			discovered	function_partition							
+00a4c1d0	C3DAnimation2::SetAllocationCapacity	C3DAnimation2	unknown	undefined	0		0			discovered	function_partition							
+00a4c1e0	C3DAnimation2::GetAllocationSize	C3DAnimation2	unknown	undefined	0		0			discovered	function_partition							
+00a5c6b0	CSimpleMemoryPool::CMemoryBlock::CMemoryBlock	CSimpleMemoryPool::CMemoryBlock	unknown	undefined	0		0			discovered	function_partition							
+00a5c700	CSimpleMemoryPool::Free	CSimpleMemoryPool	unknown	undefined	0		0			discovered	function_partition							
+0067f590	NHitLocations::CPhysicalPrimitiveBase::CPhysicalPrimitiveBase	NHitLocations::CPhysicalPrimitiveBase	unknown	undefined	0		0			discovered	function_partition							
+0067f5a0	NHitLocations::CPhysicalPrimitiveMesh::CPhysicalPrimitiveMesh	NHitLocations::CPhysicalPrimitiveMesh	unknown	undefined	0		0			discovered	function_partition							
+0067f6d0	NHitLocations::CPhysicalPrimitiveSphere::CPhysicalPrimitiveSphere	NHitLocations::CPhysicalPrimitiveSphere	unknown	undefined	0		0			discovered	function_partition							
+0067f730	NHitLocations::CPhysicalPrimitiveCylinder::CPhysicalPrimitiveCylinder	NHitLocations::CPhysicalPrimitiveCylinder	unknown	undefined	0		0			discovered	function_partition							
+00761b90	NShape::CSubdivisionTriangle::CSubdivisionTriangle	NShape::CSubdivisionTriangle	unknown	undefined	0		0			discovered	function_partition							
+00af1d70	std::__copy_ptrs	std	unknown	undefined	0		0			discovered	function_partition							
+00af1e50	std::vector<NParticleEngine::CParticleEmitterInfo>::erase	std::vector<NParticleEngine::CParticleEmitterInfo>	unknown	undefined	0		0			discovered	function_partition							
+00af1fd0	std::vector<NParticleEngine::CParticleEmitterInfo>::clear	std::vector<NParticleEngine::CParticleEmitterInfo>	unknown	undefined	0		0			discovered	function_partition							

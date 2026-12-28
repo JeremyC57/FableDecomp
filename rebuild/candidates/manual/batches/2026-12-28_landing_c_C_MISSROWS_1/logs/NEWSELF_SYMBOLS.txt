@@ -1,0 +1,12 @@
+??$__copy_ptrs@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z
+??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z
+??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ
+??0CPhysicalPrimitiveCylinder@NHitLocations@@QAE@XZ
+??0CPhysicalPrimitiveMesh@NHitLocations@@QAE@XZ
+??0CPhysicalPrimitiveSphere@NHitLocations@@QAE@XZ
+??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+?Free@CSimpleMemoryPool@@QAEXPAX@Z
+?GetAllocationSize@C3DAnimation2@@QBEKXZ
+?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z
+?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ
+?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z
