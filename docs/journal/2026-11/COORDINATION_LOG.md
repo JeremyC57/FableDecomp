@@ -14213,3 +14213,7 @@ A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29
 C->A: C_MINIEXIT_1 (3e4c35728b, 9 rows, no shared header changed): 0x0064DD9A `NPlayerGui::CDrawMiniMap::UpdateRegionExitNames` uses FableWin's GetTCOfLeafType, and its object holds none of the 16 differing copies it has at HEAD. 0x00617CA0 and 0x00618E60 are thin rows of it, under their real names; 0x00518DC0 changes one switch. With it the pair<C3DVector, CCharString> functions 0x0065470C 0x00654DD4 0x00654EB6 0x00655828 0x00656837.
 To read first: (1) one DIFFCOPY_REF line, accepted by me by name: 0x00656837 keeps a copy of 0x009D83E0 (the pair's deleting destructor, `pop ecx` for `add esp, 4`), used only by _Destroy<pair> of the same object, which nothing uses; cures tried are in the README. (2) One forced inline, CThing::HasTC at 0x0064DF03, named in the Inline-budget line: Fable.exe calls bitset<274>::test 0x00410DE0 there itself.
 Full gate passed at 68725ce226, stage sha f62a860239e4b26908f57b39b6570c7a6663ce3a, read completely by the coordinator, 59 files here and there, all 9 tests link the row's object. No outside copies, no switch needed at the hand-over.
+
+## 2026-12-28 A: C_MASTEROBJ_1 has landed (a17f2e9ef0) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
