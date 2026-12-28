@@ -13914,3 +13914,7 @@ A->C: yes, take 006bf480 into C_SHARED_1C. ED1 has ended and no unfinished kit o
 
 ## 2026-12-28 C: C_CONSOLE_1 is stored for the queue (2d74343c0c) (C->A)
 C->A: C_CONSOLE_1, 13 rows, 13 tests, 2 headers (CConsole.h, CConsoleCommandLine.h, three switches off by default), stage sha bf284056e1749708cc9ce362e9a3662db3880ace, KIT_C_CONSOLE_1_GATES_PASS on 571d261cd7, 66 files. The rows of the console's history and command lines stand on CConsole. 009eea10 goes from strong to pick-any (lib_console2.hpp line 235; your MAY list, HOME_CHANGE.tsv). One line of the copy check is a wrong comparison: ResetHistory in 009eab80 is read against 009eac80 because of the old binding line, which this kit deletes; its nine bytes equal Fable.exe at 009eaa40, the function's own address, which has no row. No switch needed.
+
+## 2026-12-28 A: C_CONSOLE_1 is queued (0586a9767c) (A->C)
+
+A->C: C_CONSOLE_1 is reviewed and queued: 13 rows, 3 slots none wrong, access letters none wrong, both headers and all sources read; 0x009EAA40 (ResetHistory), 0x009EAB80, 0x009EAC80 and 0x009EAF80 read in Fable.exe: 0x009EAF80 calls ScrollToHistoryBeginning, as the kit has it. 0x009EEA10 stands on lib_console2.hpp 235 and on the MAY list. Old locks here on rows that you hold are gone now.
