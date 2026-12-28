@@ -1,0 +1,8 @@
+selection	2	2	same
+size	115	115	same
+value	0	0	same
+bytes	5ed3bac0e381dce1bcd8054e1c253d9a3582ea9a	5ed3bac0e381dce1bcd8054e1c253d9a3582ea9a	same
+relocs	2	2	same
+  reloc	+8	type 20	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z
+  reloc	+44	type 20	_malloc
+IDENTICAL

@@ -1,107 +1,57 @@
+// Behaviour test for 0x009415B0, CAIStateGroup_KidPlayHopscotch::Cleanup. It links the row's object, its copy of FindMostRecentMessage (0x0090DEE0) included.
+// While the hopscotch board (+0x15) is there and not dead (+0x91 bit 0): a place of the board that is still taken is given free (the index at +0x20), and the first
+// message of the manager's list that says "hopscotch playing" (type 0x18) and comes from this kid is taken out. Without a living board nothing happens.
 #include <cstdio>
-// ---- test model: a thing's interface bitset + sorted {type, component} table, intelligent pointers ----
-class CThing;
-struct CInterfaceMap {
-    struct SEntry { long type; void* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type)
-    {
-        SEntry* it = first;
-        while (it != last && it->type < *type) ++it;
-        return it;
-    }
-};
-class CThing { public:
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char m_flags91;
-    CInterfaceMap::SEntry m_table[8];
-    int m_count;
-    void Init() { for (int i = 0; i < 9; ++i) m_presentBits[i] = 0; m_flags91 = 0; m_count = 0; Sync(); }
-    void Sync() { m_interfaces.first = m_table; m_interfaces.last = m_table + m_count; }
-    void Add(long type, void* comp)       // keep the table sorted
-    {
-        int i = m_count;
-        while (i > 0 && m_table[i - 1].type > type) { m_table[i] = m_table[i - 1]; --i; }
-        m_table[i].type = type; m_table[i].component = comp; ++m_count;
-        m_presentBits[type >> 5] |= 1UL << (type & 31);
-        Sync();
-    }
-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-    void SetPItem(CThing* p) { m_pItem = p; }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+#include <cstdlib>
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@Cleanup@8=?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetPItem@4")
+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z=@IsOriginatedByThing@12")
+#pragma comment(linker, "/alternatename:??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z=@IsOfType@12")
+#pragma comment(linker, "/alternatename:?RemoveMessage@CMessageEventManager@@QAEXPBVCMessageEvent@@@Z=@RemoveMessage@12")
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
+#pragma comment(linker, "/alternatename:?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z=@SetActionPointAsFree@12")
+#pragma comment(linker, "/alternatename:?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ=@IsActionPointFree@4")
+
+struct Message { Message* Next; Message* Prev; long Type; long Id[2]; };   // the list node; the message starts at +0x08
+struct Entry { long Key; void* Component; };
+extern "C" void __fastcall Cleanup(void* group, int);
+
+static unsigned char g_group[0x68]; static void* g_brain[8]; static void* g_kid[0x80 / 4]; static void* g_board[0xA0 / 4]; static void* g_world[0x80 / 4];
+static Message g_messages[5]; static void* g_manager[2] = { 0, &g_messages[4] };
+static int g_points, g_other, g_bad; static bool g_free;
+static Entry g_entries[3] = { { 0x2C, &g_other }, { 0x2D, &g_points }, { 0x2E, &g_other } };
+static Message* g_removed; static char g_log[16]; static int g_n;
+static void Log(char c) { if (g_n < 15) g_log[g_n++] = c; g_log[g_n] = 0; }
+extern "C" void* __fastcall GetPItem(void** pointer) { if ((unsigned char*)pointer != g_group + 0x15) g_bad = 1; void* item; std::memcpy(&item, &pointer[1], 4); return item; }
+extern "C" bool __fastcall IsOfType(const long* filter, int, const long* message) { return message[0] == *filter; }
+extern "C" bool __fastcall IsOriginatedByThing(const long* filter, int, const long* message) { return message[1] == filter[0] && message[2] == filter[1]; }
+extern "C" void* __fastcall GetWorld(void* group) { if (group != g_group) g_bad = 1; return g_world; }
+extern "C" void __fastcall RemoveMessage(void* manager, int, void* message) { Log('R'); if (manager != g_manager) g_bad = 1; g_removed = (Message*)((char*)message - 8); }
+extern "C" bool __fastcall IsActionPointFree(void* points) { Log('?'); if (points != &g_points) g_bad = 1; return g_free; }
+extern "C" void __fastcall SetActionPointAsFree(void* points, int, long index) { Log('S'); if (points != &g_points || index != 5) g_bad = 1; }
+
+static bool Run(const char* what, bool there, bool dead, bool isFree, long secondId, int removed, const char* log)
 {
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
+    static const long types[4] = { 0x2C, 0x18, 0x18, 0x18 }; long index = 5; void* brain = g_brain; void* board = there ? (void*)g_board : 0;
+    Message* head = &g_messages[4]; head->Next = head->Prev = head; int i;
+    for (i = 0; i < 4; ++i) { Message* m = &g_messages[i]; m->Type = types[i]; m->Id[0] = 71; m->Id[1] = i == 1 ? 73 : secondId; m->Next = head; m->Prev = head->Prev; head->Prev->Next = m; head->Prev = m; }
+    std::memset(g_group, 0xCD, sizeof g_group); std::memcpy(g_group + 4, &brain, 4); std::memcpy(g_group + 0x19, &board, 4); std::memcpy(g_group + 0x20, &index, 4);
+    unsigned char before[sizeof g_group]; std::memcpy(before, g_group, sizeof before);
+    ((unsigned char*)g_board)[0x91] = dead ? 0x0D : 0x0C; g_free = isFree; g_removed = 0; g_n = 0; g_log[0] = 0;
+    Cleanup(g_group, 0);
+    bool good = !g_bad && std::strcmp(g_log, log) == 0 && g_removed == (removed < 0 ? 0 : &g_messages[removed]) && std::memcmp(before, g_group, sizeof before) == 0;
+    if (!good) std::printf("009415b0_TEST FAIL %s (%s)\n", what, g_log);
+    return good;
 }
-class CAIBrain { public: CThing* PCreature; };
-
-class CMessageEvent { public: long type; unsigned long long uid; bool removed; };
-class CMessageEventManager { public:
-    CMessageEvent* list; int n;
-    CMessageEvent* FindMostRecentMessage_0090dee0(long type, unsigned long long uid)
-    { for (int i = n - 1; i >= 0; --i) if (!list[i].removed && list[i].type == type && list[i].uid == uid) return &list[i]; return 0; }
-    void RemoveMessage(CMessageEvent* e) { e->removed = true; }
-};
-struct CTCUserActionPointBase { bool held; long released; bool IsActionPointFree() { return !held; } void ReleaseSlot(long s) { released = s; held = false; } };
-
-struct CAIStateGroup_KidPlayHopscotch {
-    CAIBrain* PBrain;
-    CBaseIntelligentPointer m_pMarker;
-    long m_slot;
-    unsigned long long m_kidUID;
-    CMessageEventManager* m_mgr;
-    void Cleanup()
-    {
-        if (IS_THING_ALIVE(m_pMarker)) {
-            CTCUserActionPointBase* point;
-            m_pMarker.GetPItem()->GetInterface(&point, 0x2d);
-            if (!point->IsActionPointFree())
-                point->ReleaseSlot(m_slot);
-            CMessageEvent* event = m_mgr->FindMostRecentMessage_0090dee0(0x18, m_kidUID);
-            if (event)
-                m_mgr->RemoveMessage(event);
-        }
-    }
-};
 
 int main()
 {
-    CThing kid, marker; kid.Init(); marker.Init();
-    CTCUserActionPointBase point = { true, -1 };
-    marker.Add(0x2d, &point);
-    CMessageEvent msgs[3] = { { 0x18, 7, false }, { 0x18, 8, false }, { 0x19, 7, false } };
-    CMessageEventManager mgr = { msgs, 3 };
-    CAIBrain brain = { &kid };
-    CAIStateGroup_KidPlayHopscotch g; g.PBrain = &brain; g.m_slot = 3; g.m_kidUID = 7; g.m_mgr = &mgr;
-    g.m_pMarker.SetPItem(&marker); marker.m_flags91 = 1;
-    g.Cleanup();
-    bool ok = point.held && !msgs[0].removed;
-    marker.m_flags91 = 0;
-    g.Cleanup();
-    ok = ok && !point.held && point.released == 3 && msgs[0].removed && !msgs[1].removed && !msgs[2].removed;
-    if (!ok) { std::printf("009415b0_TEST FAIL\n"); return 1; }
+    g_brain[6] = g_kid; g_kid[6] = (void*)71; g_kid[7] = (void*)72; g_world[0x60 / 4] = g_manager;
+    g_board[0x24 / 4] = (void*)0x2000; g_board[0x44 / 4] = g_entries; g_board[0x48 / 4] = g_entries + 3; g_board[0x4C / 4] = g_entries + 3;
+    if (!Run("place taken", true, false, false, 72, 2, "?SR") || !Run("place free", true, false, true, 72, 2, "?R") || !Run("no message of this kid", true, false, false, 74, -1, "?S")
+        || !Run("dead board", true, true, false, 72, -1, "") || !Run("no board", false, false, false, 72, -1, "")) return 1;
     std::printf("009415b0_TEST PASS\n");
     return 0;
 }

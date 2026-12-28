@@ -1,0 +1,6 @@
+??$GetTC@VCTCTargeted@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCTargeted@@@Z
+??RCTargetPointIsNotEnemyOfThing@?A0xf80a4e1d@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ
+??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xf80a4e1d@@@std@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0xf80a4e1d@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xf80a4e1d@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xf80a4e1d@@@std@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z

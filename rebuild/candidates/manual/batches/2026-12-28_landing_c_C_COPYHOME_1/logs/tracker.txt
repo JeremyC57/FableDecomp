@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00414ef0	split_unknown	->	agree_pdb	1	??1?$CArray@VCCharString@@@@QAE@XZ
+MOVE	006ae830	split_unknown	->	agree_pdb	1	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+MOVE	006af2b0	split_fixable	->	agree_pdb	1	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+MOVE	0090ca60	split_fixable	->	agree_pdb	1	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ
+MOVE	0090dee0	split_fixable	->	agree_pdb	1	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z
+MOVE	00ab3550	rtti_identified	->	agree_pdb	1	??_GC3DAnimationBuilder@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

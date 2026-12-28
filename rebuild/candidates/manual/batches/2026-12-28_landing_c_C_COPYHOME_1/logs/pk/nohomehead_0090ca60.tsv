@@ -1,0 +1,16 @@
+??$?VVCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureModeManager@@@Z
+??$GetTC@VCTCGossip@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCGossip@@@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+?GetPMessageManager@CWorld@@QAEPAVCMessageEventManager@@XZ
+?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

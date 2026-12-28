@@ -1,0 +1,4 @@
+??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+??1?$CArray@VCCharString@@@@QAE@XZ
+??_GC3DAnimationBuilder@@UAEPAXI@Z
+?Cleanup@CAIStateGroup_KidPlayHopscotch@@UAEXXZ

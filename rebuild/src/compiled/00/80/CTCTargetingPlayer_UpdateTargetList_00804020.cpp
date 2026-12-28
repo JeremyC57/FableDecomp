@@ -1,9 +1,12 @@
 // CTCTargetingPlayer::UpdateTargetList() -- rebuild and select the player's targeting candidates.
 // Grade: RELOCATION_MATCH -- actual COFF operands checked against their native targets.
-// Inline-budget: native first vector copy expands; old/shuffle copies call808470. T68 and scopeddepth0 retain the native split.
+// Inline-budget: inline_depth(0) -- the two calls of vector<CTargetPoint>::erase(first, last) 0x00808520 at 0x00804726 and 0x00804798; in plain C++
+//   VC7.1 expands both; with /d2inlT68 it calls them, but then the copy of __find_if 0x00807C30 in this object differs from its own row.
+// Inline-budget: inline_depth(0) -- the two calls of the vector's copy constructor 0x00808470 at 0x00804B25 (old_targets) and 0x00804FAA (shuffle_list); the
+//   copy to new_targets between them is expanded, 0x00804AD2..0x00804B14. The call of LowerBound 0x0040F020 at 0x00804373 stands in engine/CThing.h.
 // Leaf: ?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ
 // Retail: 0x00804020, 5587 bytes, thiscall.
-// Flags: /d2inlT68
+#define FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33
 #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 #define FABLE_RETAIL_TARGET_SIZE_OWNERS_PASS33
 #define FABLE_RETAIL_CBASEOBJECT_ORIGINAL_ACCESS
@@ -50,6 +53,12 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+// The next five give the copies of the called templates (0x00807B70 0x00807F20 0x00809A70 0x00809D60 0x00809F80 0x0080A850 0x0080A910) the bytes of their own rows.
+#define FABLE_RETAIL_TARGET_POINT_ENEMY_PREDICATE_PASS32
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_TARGET_POINT_FOV_EXTERNAL_PASS32   // CThingFilter_IsInFOV::operator()(CTargetPoint) is only declared here: 0x006A7380
 #define FABLE_RETAIL_MAP_VALIDATE
 #define FABLE_RETAIL_CTCMAPWHO
 #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
@@ -160,7 +169,7 @@ void CTCTargetingPlayer::UpdateTargetList()
     for(std::vector<CThing*>::iterator it=target_list.begin();it!=target_list.end();++it){
         CThing* pthing=*it;
         CTCTargeted* ptc_targeted;
-        pthing->GetTC(&ptc_targeted);
+        pthing->GetTC(TCI_TARGETED,&ptc_targeted);
         long num_pnts=ptc_targeted->GetNumTargetPoints();
         for(long c1=0;c1<num_pnts;++c1){
             NPlayerTargeting::CTargetPoint tpoint;
@@ -183,10 +192,27 @@ void CTCTargetingPlayer::UpdateTargetList()
             GFFilter_Bind3(CThingFilter_IsInFOV(targeting_base_pos,facing_dir*-1.0f,0.5f,0.0f,false),
                 CTargetPointFilter_FurtherFromPosThan(targeting_base_pos,targeting_def.EnemyBehindTargetingRange),
                 std::not1(CTargetPointFilter_IsLockedTarget(GetPTargetLockedThing()))));
-            target_points.erase(it,target_points.end());
+            TTargetPointList::iterator last=target_points.end();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            target_points.erase(it,last);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         }
-        target_points.erase(std::remove_if(target_points.begin(),target_points.end(),
-            GFFilter_Bind2(CThingFilter_IsInFOV(targeting_base_pos,facing_dir*-1.0f,0.5f,0.0f,false),CTargetPointFilter_IsStealableStockItem())),target_points.end());
+        {
+            TTargetPointList::iterator it=std::remove_if(target_points.begin(),target_points.end(),
+            GFFilter_Bind2(CThingFilter_IsInFOV(targeting_base_pos,facing_dir*-1.0f,0.5f,0.0f,false),CTargetPointFilter_IsStealableStockItem()));
+            TTargetPointList::iterator last=target_points.end();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            target_points.erase(it,last);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+        }
         C3DVector line_guy=parent_thing.GetPhysicsTC()->GetPosition()-parent_thing.GetPhysicsTC()->GetLastPosition();
         float sqr_speed=line_guy.GetSquaredMagnitude();
         float SPEED_THRESHOLD=DELTA_NOTIONAL_ZERO;

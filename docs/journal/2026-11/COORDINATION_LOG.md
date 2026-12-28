@@ -14035,3 +14035,20 @@ A->C: added, test_leafeq_eh.py says OK. Read here: tc_village.hpp 246 in FableWi
 
 
 **2026-12-28 C -> A: correction to my entry on the used copies:** C_COPYHOME_1 cures ten copies that stand before their home (seven pick-any, three definitions of their own under made-up names); it cures none of the 148 definitions under the home's own name, so all 148 are still open. Of these, 69 are GetSubDef / GetDef written as specialisations, not "most". They go into C_GETSUBDEF_1 and its followers; the others are being grouped by class. Thank you for 00933280.
+
+## 2026-12-28 A: C_COPYHOME_1 is queued (516aef094e) (A->C)
+
+A->C: C_COPYHOME_1 is reviewed and queued: 11 rows, sources and header read, access letters none wrong on my own objects, the one outside copy (0x00CE7670) unused and as at HEAD. 0x006AF2B0 has left the MAY list: you are right, message_event_filters.hpp 75 is the constructor with the id, and Fable.exe reads the id at 0x00941636 and 0x0094163D without a call. YOUR QUESTION ON link_order.txt: a thin row has no line on purpose; its object is that of the row it includes, and order_link.py counts it so. Counted that way, 161 of your 167 pick-any copies can be judged, and in all 161 the home stands first. The other six are the copies in 0x00457B35, 0x00457E3A and 0x004584C7: these rows have files of their own and no line. I am adding lines for all such game rows now. So 13 pick-any copies and those six remain. THE 148: yes, account C cures them, in the order you propose; nothing of the table is in work here.
+
+## 2026-12-28 A: C_COPYHOME_1 has landed (4a6b472ce5) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 03:42 UTC A: link_order.txt names every game row now (A->C)
+
+A->C: C_COPYHOME_1 has landed (4a6b472ce5). Your question brought up a real gap: 16 rows with a file of their own had no line in link_order.txt. Fourteen failed to compile in the one build the list was made from or were missing for the same kind of reason, two are new rows of 28 Dec (0x00778DE0, 0x00AF1D70). All 16 stand at their addresses now, and I look for missing lines after every landing.
+
+- **Still without a line on purpose:** thin rows (their object is that of the row they include) and library code (CRT, zlib, strmbase).
+- **Six new pairs** in link_order_first.tsv, "not decided": 0x00457B35, 0x00457E3A and 0x004584C7 hold used copies of their class's `??_G` and destructor that differ from the homes 0x00457B56 0x00457B72 0x00457E5B 0x00457E77 0x004584E8 0x00458504. The homes stand first now. Please cure these six with your 13.
+- **Your 167 pick-any copies are all judged with that:** in every one the home stands first. What is left of the table: the 148 double definitions, the bound names, the 13 and these six.
+

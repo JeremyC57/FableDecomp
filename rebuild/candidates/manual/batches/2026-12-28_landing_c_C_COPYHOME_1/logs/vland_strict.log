@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00414ef0   WARN STANDIN_LEAF ??1?$CArray@VCCharString@@@@QAE@XZ (catalog CDefendingCombatantInfo::CCombatWheel::ResetRings; names another function)
+00414ef0   RELOCATION_MATCH PASS   ResetRings
+
+WINS: 1
+  00414ef0 RELOCATION_MATCH CArray<CCharString>::??1?$CArray@VCCharString@@@@QAE@XZ
+addr       parity           behav  name
+00804020   WARN RELOC_NAME: ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xf80a4e1d@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xf80a4e1d@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xf80a4e1d@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xf80a4e1d@@@std@@@@ABUrandom_access_iterator_tag@0@@Z -> 00807c30 labelled 'std::__find_if<NPlayerTargeting::CTargetPoint *, CFilter_Bind3<CThingFilter_IsInFOV, `anonymous namespace'::CTargetPointFilter_FurtherFromPosThan, std::unary_negate<`anonymous namespace'::CTargetPointFilter_IsLockedTarget>>>'
+00804020   WARN RELOC_NAME: ?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z -> 00808520 labelled '_global::NPlayerTargeting_CTargetPoint_Vector_Assign'
+00804020   WARN RELOC_NAME: ??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z -> 00807980 labelled 'std::__uninitialized_copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>'
+00804020   WARN RELOC_NAME: ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@VCTargetPointIsNotEnemyOfThing@?A0xf80a4e1d@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0VCTargetPointIsNotEnemyOfThing@?A0xf80a4e1d@@ABUrandom_access_iterator_tag@0@@Z -> 00807f20 labelled 'std::__find_if<NPlayerTargeting::CTargetPoint *, `anonymous namespace'::CTargetPointIsNotEnemyOfThing>'
+00804020   RELOCATION_MATCH PASS   UpdateTargetList
+
+WINS: 1
+  00804020 RELOCATION_MATCH CTCTargetingPlayer::?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ
+addr       parity           behav  name
+00ab3550   WARN RELOC_NAME: ??1?$CArray@VCCharString@@@@QAE@XZ -> 00414ef0 labelled 'CDefendingCombatantInfo::CCombatWheel::ResetRings'
+00ab3550   WARN STANDIN_LEAF ??_GC3DAnimationBuilder@@UAEPAXI@Z (catalog C3DAnimationBuilder::`scalar_deleting_destructor'; names another function)
+00ab3550   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00ab3550 RELOCATION_MATCH C3DAnimationBuilder::??_GC3DAnimationBuilder@@UAEPAXI@Z

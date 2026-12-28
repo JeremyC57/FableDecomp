@@ -1,0 +1,11 @@
+??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultList@PAVCThingAICreature@@@@@Z	006ae830
+??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z	006af2b0
+?C3DAnimationBuilder_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00ab3550
+?C3DAnimationBuilder_Destruct@@YIXPAX@Z	0099a300
+?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z	00414ef0
+?DestructMember_00414ef0@@YIXPAX@Z	00414ef0
+?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	0090dee0
+?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	0090dee0
+?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z	006ae830
+?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	008cd0d0
+@BaseGroupOnReplace@4	0090ca60

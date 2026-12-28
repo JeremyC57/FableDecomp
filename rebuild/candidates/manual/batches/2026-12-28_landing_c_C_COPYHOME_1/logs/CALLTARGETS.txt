@@ -1,0 +1,14 @@
+stand-in 0041e6d3 -> 0056a980 ?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z | home self ?BoastTaken@CTCBoastUI@@QAEXPBUCBoast@@@Z
+stand-in 0041e6d3 -> 005b4ea8 ?AddClothingToMannequin@CTCInventoryClothing@@QAEXJ@Z | home self ?fn_005b4ea8@@YIHPAUIC@@HH@Z
+stand-in 0041e6d3 -> 00429cfb ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Non | home self ?Fixup@T@@QAEPAU1@XZ
+stand-in 0041e6d3 -> 0042d191 ??4?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$C | home self ?M@S@@QAEPAU1@PAX@Z
+stand-in 0041e6d3 -> 00408360 ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ | home self ?CPlayerGui_ForceClose@@YIXPAVCPlayerGui@@@Z
+stand-in 0041e6d3 -> 005f4519 ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KJ | home self ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKKPAUCComponent@@
+stand-in 00804020 -> 00805890 ??0CThingFilter_IsValidTargetForPlayerCreature@?A0x@@QAE@ABVCThingPlay | home self ??0CThingFilter_IsValidTargetForPlayerCreature@@QAE@PAVCThingPlayerCre
+stand-in 00804020 -> 007ea2d0 ?GetNumTargetPoints@CTCTargeted@@QBEJXZ | home self ?CTCTargeted_GetNumTargetPoints@@YIJPAVCTCTargeted@@@Z
+stand-in 00804020 -> 0080a850 ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_B | home self ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_B
+stand-in 00804020 -> 00807b70 ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCTargetPoin | home self ??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00807b70@@PAU123@U
+stand-in 00804020 -> 008059f0 ??0CGetBestTargetInDirection@?A0x@@QAE@ABVC3DVector@@0M@Z | home self ??0CGetBestTargetInDirection@@QAE@PBVC3DVector@@ABV1@M@Z
+stand-in 00804020 -> 008065c0 ??$for_each@PAVCTargetPoint@NPlayerTargeting@@VCGetBestTargetInDirecti | home self ??$for_each@PAVCTargetPoint@NPlayerTargeting@@VCGetBestTargetInDirecti
+stand-in 009415b0 -> 007febf0 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ | home self ?Free@C@@QAE_NXZ
+CALLTARGETS C_COPYHOME_1: 1986 references, 0 BAD, 0 BAD VALUE, 13 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
