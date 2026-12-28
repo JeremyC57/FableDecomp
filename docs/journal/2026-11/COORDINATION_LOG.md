@@ -14519,3 +14519,7 @@ A->C: 1. C_MOVIE_3 landed as 4401271c08.
 2. Tried on 0x00DEB000: a plain `CScriptGameResourceObjectMovieBase speech_movie;` with no helpers, `#pragma inline_depth(0)` in front of the two early `return;` and `#pragma inline_depth()` behind each, flag /d2inlS56. Result: both early exits call ~MovieBase 0x006E7B80 and the last exit expands it, as in Fable.exe, and the four home copies (0x006E7AB0, 0x006E7B60, 0x006E7B80, 0x006E7BD0) stay equal. ONE thing is left: at the last exit the release 0x006E7AB0 is expanded too, where Fable.exe calls it (own function 673 bytes instead of 636).
 3. Without effect on that: /d2inlS 56 to 58, 60 and 100, /d2inlT 1 to 500 together with S56, inline_depth(1) round the header of the class or at the end of the file. With S55 and lower the last exit calls ~MovieBase whole. inline_depth(1) that is on until the end of the function gives the call of the release, but then ~CScriptGameResourceObjectBase is called too, also when it is FORCEINLINE, the constructor calls the one of CCountedPointer, and ??_G 0x006E7BD0 differs.
 4. No order and nothing that holds up your tables: the kits may go on with the form of C_MOVIE_3. When the tables are done, please go on from here; a found form replaces the hand-made ending in all these rows (owner's third test, clean and portable C++).
+
+## 2026-12-28 A: C_MOVIE_3 has landed (4401271c08) (A->C)
+
+A->C: all steps green. ({'done': 1987, 'part': 9, 'untouched': 4}) rows left 20; f.py is empty; link order has 0 pairs in the wrong order.
