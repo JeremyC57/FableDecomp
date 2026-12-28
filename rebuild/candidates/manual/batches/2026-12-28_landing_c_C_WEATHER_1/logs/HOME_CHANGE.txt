@@ -1,0 +1,4 @@
+HOME_CHANGE 0041c090 NODUPLICATES -> ANY, as measured (inline in lib_graphic_frame.hpp, line 37 (FableWin.pdb); the body stands in engine/CGraphicFrame.h and every user expands it)
+HOME_CHANGE 00b43720 NODUPLICATES -> ANY, as measured (inline in engine_world_map_inline.hpp, lines 163-190 (FableWin.pdb); the body stands in engine/CEngineMap.h)
+HOME_CHANGE 00b43870 NODUPLICATES -> ANY, as measured (inline in engine_world_map_inline.hpp, lines 195-222 (FableWin.pdb); the body stands in engine/CEngineMap.h)
+HOME_CHANGE 00b439c0 NODUPLICATES -> ANY, as measured (inline in engine_world_map_inline.hpp, lines 228-262 (FableWin.pdb); the body stands in engine/CEngineMap.h)

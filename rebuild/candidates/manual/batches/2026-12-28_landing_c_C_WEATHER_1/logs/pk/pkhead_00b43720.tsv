@@ -1,0 +1,8 @@
+# leaf ?PeekThemeId@CEngineMap@@QBEJJJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWidth@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekHeight@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineMap@@@@QBEABQAVCEngineMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z

@@ -1,0 +1,16 @@
+?ClipBoxToCamera@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@M@Z
+?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+?ClipBoxToWeatherMaskSphere@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z
+?PeekHasWater@CEngineMap@@QBE_NJJ@Z
+?PeekHasWaterFast@CEngineMap@@QBE_NJJ@Z
+?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z
+?PeekInterpolatedWaterDepth@CEngineMap@@QBEMJJJ@Z
+?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z
+?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z
+?PeekThemeId@CEngineMap@@QBEJJJJ@Z
+?PeekWaterDepth@CEngineMap@@QBEMJJ@Z
+?PeekWaterHeight@CEngineMap@@QBEMJJ@Z
+?Release@CGraphicFrameData@@QAEXXZ
+?SetCommonParticleShaderConstants@CEngineWeatherRenderer@@AAEXAAJ@Z

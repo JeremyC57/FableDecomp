@@ -120,7 +120,9 @@ public:
 private:
 #endif
 #endif
-#if defined(FABLE_RETAIL_CGRAPHICINFOFRAME_FREE) || defined(FABLE_RETAIL_CGRAPHICINFO_SPRITE)
+// FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE: FableWin.pdb and Ego_d.pdb ?GetBank@CGraphicInfo@@ABEPAVCGraphicDataBank@@XZ is private; CGraphicInfoFrame
+// reads the bank. The switch changes the access of GetBank only: GetTransparencyType and InitialiseFramesAsSurfaceSections below have switches of their own.
+#if defined(FABLE_RETAIL_CGRAPHICINFOFRAME_FREE) || defined(FABLE_RETAIL_CGRAPHICINFO_SPRITE) || defined(FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE)
 private:
     friend class CGraphicInfoFrame;
 #elif defined(FABLE_RETAIL_CGRAPHICINFOFRAME_GETBANK_DIRECT)

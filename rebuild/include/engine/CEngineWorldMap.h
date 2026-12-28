@@ -48,42 +48,32 @@ public:
     // Retail opt-in (chunk 1013b): FableWin.pdb ?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z, inline in retail: the map that
     // owns world cell (x, y) from the 32x32-cell index grid Map (0 or less = none), NULL off the grid. Expanded in
     // CEngineMap::PeekThemeId 0x00B43720 (`test edx,edx ; jl` .. `shl ebp,5 ; cmp` .. `movsx eax,word [edx+eax*2] ; test ; jle`
-    // .. `mov eax,[edx+eax*4]`) and its two siblings.
-#ifdef FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
-    // Pass26 00b43720/00b43870/00b439c0. Original donor02cc98a0
-    // subtracts offsets in the callee, then positive nested tests and direct MapList[].
-    CEngineMap* GetMap(long world_x,long world_y) const
-    {
-        world_x-=MapOffsetX;
-        world_y-=MapOffsetY;
-        if (world_x>=0 && world_y>=0) {
-            if (world_x<MapArrayWidth*32 && world_y<MapArrayHeight*32) {
-                long index=Map[(world_x>>5)+(world_y>>5)*MapArrayWidth];
-                if (index>0) return MapList[index];
-                else return 0;
-            }
-        }
-        return 0;
-    }
-#else
-    CEngineMap* GetMap(long x, long y) const
-    {
-        if (x < 0 || y < 0 || x >= MapArrayWidth * 32 || y >= MapArrayHeight * 32)
-            return 0;
-        long index = Map[(y >> 5) * MapArrayWidth + (x >> 5)];
-        if (index <= 0)
-            return 0;
-        return GetMap(index);
-    }
+    // .. `mov eax,[edx+eax*4]`) and its two siblings. Body: engine_world_map_inline.hpp 110-130 (FableWin.pdb; parameters world_x, world_y,
+    // local index); it subtracts the map offset itself.
+#ifdef FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
+    FABLE_FORCEINLINE
 #endif
+    CEngineMap* GetMap(long world_x, long world_y) const
+    {
+        world_x -= MapOffsetX;
+        world_y -= MapOffsetY;
+        if (world_x >= 0 && world_y >= 0 && world_x < MapArrayWidth * 32 && world_y < MapArrayHeight * 32) {
+            long index = Map[(world_x >> 5) + (world_y >> 5) * MapArrayWidth];
+            if (index > 0)
+                return MapList[index];
+            else
+                return 0;
+        } else
+            return 0;
+    }
 #endif
 #ifdef FABLE_RETAIL_CENGINEWORLDMAP_PEEKLANDSCAPE
     // Retail opt-in (chunk 2037, row 0x00B52DD0 CEngineWeatherRenderer::ClipBoxToLandscape): FableWin.pdb
     // ?MapHasDataAtPoint@CEngineWorldMap@@QBE_NJJ@Z (also Ego_r.pdb 0x009FC700) and ?PeekLandscapeHeight@CEngineWorldMap@@QBEMJJ@Z,
     // inline in retail (FableWin keeps their COMDATs right after ClipBoxToLandscape, 0x02D3B1F0 / 0x02D3B260). Bodies in
     // engine/CEngineMap.h (FABLE_RETAIL_CENGINEMAP_PEEK_BODIES): they need CEngineMap complete.
-    bool MapHasDataAtPoint(long x, long y) const;
-    float PeekLandscapeHeight(long x, long y) const;
+    bool MapHasDataAtPoint(long xp, long yp) const;
+    float PeekLandscapeHeight(long xp, long yp) const;
 #endif
     short*         Map;                                    // +0x0c
     long             MapArrayWidth;                          // +0x10

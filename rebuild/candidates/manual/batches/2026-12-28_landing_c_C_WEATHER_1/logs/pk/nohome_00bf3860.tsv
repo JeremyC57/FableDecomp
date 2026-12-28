@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GetDistance@CPlane@@QBEMXZ
+?GetNormal@CPlane@@QBEABVC3DVector@@XZ
+?PeekMaxCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?PeekMinCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?Reference@?$ClipPatchOwner@$1?ClipPatch@CEngineLandscapePatch@@AAE_NXZ@?A0xd8fe695c@@SAP8CEngineLandscapePatch@@AE_NXZXZ

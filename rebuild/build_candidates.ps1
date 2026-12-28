@@ -372249,6 +372249,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30.cpp'
         TestSource = '00/b4/CEngineMap_PeekInterpolatedWaterDepth_00b41c30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b41c30_TEST PASS'
     }
     [pscustomobject]@{
@@ -397086,7 +397087,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp'
         TestSource = '00/b3/CEngineMap_PeekMapNormal_00b3f5e0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT444'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b3f5e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -397166,7 +397167,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekWaterDepth_00b40bd0.cpp'
         TestSource = '00/b4/CEngineMap_PeekWaterDepth_00b40bd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT576'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b40bd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -397316,7 +397317,7 @@ $catalog = @(
         Module = 'CEngineWeatherRenderer'
         Source = '00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0.cpp'
         TestSource = '00/b5/CEngineWeatherRenderer_ClipBoxToLandscape_00b52dd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT507'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00b52dd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -401016,7 +401017,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp'
         TestSource = '00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT444'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b3fc40_TEST PASS'
     }
     [pscustomobject]@{
@@ -401157,7 +401158,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekHasWaterFast_00b40260.cpp'
         TestSource = '00/b4/CEngineMap_PeekHasWaterFast_00b40260_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT1267'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b40260_TEST PASS'
     }
     [pscustomobject]@{
@@ -401997,7 +401998,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekWaterHeight_00b41a80.cpp'
         TestSource = '00/b4/CEngineMap_PeekWaterHeight_00b41a80_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT576'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b41a80_TEST PASS'
     }
     [pscustomobject]@{
@@ -403745,7 +403746,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekThemeId_00b43720.cpp'
         TestSource = '00/b4/CEngineMap_PeekThemeId_00b43720_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT301'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b43720_TEST PASS'
     }
     [pscustomobject]@{
@@ -403753,7 +403754,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekThemeBlend_00b43870.cpp'
         TestSource = '00/b4/CEngineMap_PeekThemeBlend_00b43870_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT301'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b43870_TEST PASS'
     }
     [pscustomobject]@{
@@ -403761,7 +403762,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekLandscapeHeight_00b439c0.cpp'
         TestSource = '00/b4/CEngineMap_PeekLandscapeHeight_00b439c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT301'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b439c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -403931,7 +403932,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770.cpp'
         TestSource = '00/b4/CEngineMap_PeekInterpolatedWaterHeight_00b41770_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT400'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b41770_TEST PASS'
     }
     [pscustomobject]@{
@@ -404874,7 +404875,7 @@ $catalog = @(
         Module = 'CEngineMap'
         Source = '00/b4/CEngineMap_PeekHasWater_00b412a0.cpp'
         TestSource = '00/b4/CEngineMap_PeekHasWater_00b412a0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT1267'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT1283'
         PassPattern = '00b412a0_TEST PASS'
     }
     [pscustomobject]@{

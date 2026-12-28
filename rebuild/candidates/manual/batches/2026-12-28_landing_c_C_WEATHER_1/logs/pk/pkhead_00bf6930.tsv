@@ -1,0 +1,7 @@
+# leaf ?GetEdgeStrip@CLandscapeBackgroundTreeNode@@QAEPAVCPatchTesselationEdgeStrip@@JJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z  source_a=yes  
+EQ	EQ	00bf6130	b,c	pickany	36	36	n	n	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ
+EQ	EQ	00bf6160	b,c	pickany	36	36	n	n	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?PeekWorldX@CLandscapeBackgroundTreeNode@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?PeekWorldY@CLandscapeBackgroundTreeNode@@QAEJXZ

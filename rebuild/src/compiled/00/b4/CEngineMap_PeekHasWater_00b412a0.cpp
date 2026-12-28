@@ -1,51 +1,7 @@
-// CEngineMap::PeekHasWater — water-type and depth test for up to three landscape theme layers.
+// CEngineMap::PeekHasWater(const long mapx, const long mapy) const -- one of the first three theme layers has a water type and the water is deeper than 0.001.
 // Leaf: ?PeekHasWater@CEngineMap@@QBE_NJJ@Z
-// Flags: /d2inlT1267
-// Inline-budget: expand all three retail PeekThemeId sites while retaining
-// the original self-recursive COMDAT for translated coordinates in other maps.
-#define FABLE_RETAIL_PASS22_WATER_PATCH_LOAD
-#define FABLE_RETAIL_CENGINEMAP_PEEK
-#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
-#define FABLE_RETAIL_CENGINEMAP_PEEKTHEMEID_ORIGINAL_PASS27
-#define FABLE_RETAIL_CIDRAWMAP
-#define FABLE_RETAIL_CIDRAWMAP_DRAW
-#define FABLE_RETAIL_CENGINEWORLDMAP
-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFCLASSINDEX
-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_PEEKTHEME
-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
-#include "engine/EWaterType.h"
-#include "engine/CEngineMap.h"
-#include "engine/CEngineWorldMap.h"
-#include "engine/CIDrawMap.h"
-#include "engine/CDefinitionManager.h"
-#include "engine/CEngineLandscapeRenderer.h"
-
-namespace NEngineInternal {
-extern const CDefinitionManager* GPDefinitionManager;
-extern CEngineLandscapeRenderer* GPLandscapeRenderer;
-}
-
-bool CEngineMap::PeekHasWater(const long mapx, const long mapy) const
-{
-    long t0 = PeekThemeId(mapx, mapy, 0);
-    if (t0 > 0) {
-        t0 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t0);
-        bool has_water = NEngineInternal::GPLandscapeRenderer->PeekTheme(t0).WaterType != WATER_TYPE_NULL;
-        long t1 = PeekThemeId(mapx, mapy, 1);
-        if (t1 > 0) {
-            t1 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t1);
-            has_water |= NEngineInternal::GPLandscapeRenderer->PeekTheme(t1).WaterType != WATER_TYPE_NULL;
-            long t2 = PeekThemeId(mapx, mapy, 2);
-            if (t2 > 0) {
-                t2 = NEngineInternal::GPDefinitionManager->GetDefClassIndexFromGlobalIndex(t2);
-                has_water |= NEngineInternal::GPLandscapeRenderer->PeekTheme(t2).WaterType != WATER_TYPE_NULL;
-            }
-        }
-        return has_water && PeekWaterDepth(mapx, mapy) > 0.001f;
-    }
-    return false;
-}
+// Flags: /d2inlT1283
+// Inline-budget: /d2inlT1283 -- the smallest number for the whole file: 1282 fails at 0x00B40260 (see the included file).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B412A0, 1081 bytes, `ret 8`.
+// The body stands in the file of PeekMapNormal 0x00B3F5E0 (engine_world_map.cpp), which is included here.
+#include "../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp"

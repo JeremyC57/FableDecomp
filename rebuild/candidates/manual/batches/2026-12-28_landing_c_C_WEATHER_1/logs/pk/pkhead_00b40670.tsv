@@ -1,0 +1,13 @@
+# leaf ?PeekWaterType@CEngineMap@@QBE?AW4EWaterType@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWidth@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekHeight@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QBEPBQAVCEngineMap@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCLandscapeTheme@@V?$allocator@UCLandscapeTheme@@@std@@@std@@QBEPBUCLandscapeTheme@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineMap@@@@QBEABQAVCEngineMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@UCLandscapeTheme@@@@QBEABUCLandscapeTheme@@I@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+EQ	EQ	00b43720	a,b,c	pickany	324	324	y	y	?PeekThemeId@CEngineMap@@QBEJJJJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?PeekTheme@CEngineLandscapeRenderer@@QBEABUCLandscapeTheme@@K@Z

@@ -1,0 +1,26 @@
+# leaf ?BuildDefaultSection@CLandscapeBackgroundPatch@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekWorldPosition@CEngineMap@@QBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekMap@CLandscapeBackgroundTreeNode@@QBEPAVCEngineLandscapeMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@CVertexBufferBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetAsPackedInt@C3DPackedNormal@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?PackUVForVertexBuffer@CLandscapeBackgroundPatch@@CIJM@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Initialise@C3DPackedNormal@@QAEXABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?PeekWorldPosition@CEngineLandscapeMap@@QBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?PeekWorldX@CLandscapeBackgroundPatch@@ABEJXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?PeekWorldY@CLandscapeBackgroundPatch@@ABEJXZ
+EQ	EQ	00be66f0	a,b	strong	150	150	y	y	?SetTargetVertexNormal@CLandscapeBackgroundPatch@@SIXAAVCTVertexLandscapeBackground@@K@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@QAEAAUCVertex@CPatchTesselationEdgeStrip@@J@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAEAAUCFanBaseVertex@CPatchTesselationEdgeStrip@@J@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?SetPosition@?$CGenericVertex@VCTVertexLandscapeBackgroundBase@@@@QAEXABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SetU1@?$CGenericVertex@VCTVertexLandscapeBackgroundBase@@@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SetV1@?$CGenericVertex@VCTVertexLandscapeBackgroundBase@@@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetVert@CPatchTesselationEdgeStrip@@QAEAAUCVertex@1@K@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetFanBaseVert@CPatchTesselationEdgeStrip@@QAEAAUCFanBaseVertex@1@K@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C3DPackedNormal@@QAE@ABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?PackVertexNormal@CLandscapeBackgroundPatch@@AAEKABVC3DVector@@@Z

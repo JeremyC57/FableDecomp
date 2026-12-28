@@ -1,0 +1,7 @@
+??A?$CArray@PAVCEngineMap@@@@QBEABQAVCEngineMap@@I@Z
+??A?$CArray@UCLandscapeTheme@@@@QBEABUCLandscapeTheme@@I@Z
+?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+?PeekTheme@CEngineLandscapeRenderer@@QBEABUCLandscapeTheme@@K@Z
+?begin@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QBEPBQAVCEngineMap@@XZ
+?begin@?$vector@UCLandscapeTheme@@V?$allocator@UCLandscapeTheme@@@std@@@std@@QBEPBUCLandscapeTheme@@XZ

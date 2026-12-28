@@ -1,158 +1,137 @@
-// Complete unchanged production source and actual shared class models.
-#define FABLE_RETAIL_STLP_MAP
-// Original Ego_d variable/parameter names, and original same-TU landscape member/helper.
-// Leaf: ?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z
-// Flags: /d2inlT400
-// Inline-budget: retail expands the original same-TU PeekLandscapeHeight; T301 calls it and T400 expands it exactly.
-// Retail-asm: 00B419F4 fld dword ptr [esp+2Ch],00B419F8 fistp dword ptr [esp+30h]; shared GFFloatToLongNear.
-#define FABLE_RETAIL_CENGINEMAP_PEEKWATER
-#define FABLE_RETAIL_CENGINEMAP_PEEK
-#define FABLE_RETAIL_CIDRAWMAP
-#define FABLE_RETAIL_CIDRAWMAP_DRAW
-#define FABLE_RETAIL_CENGINEWORLDMAP
-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26
-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
-#include "engine/CEngineMap.h"
-#include "engine/CEngineWorldMap.h"
-#include "engine/CIDrawMap.h"
-
-namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }
-
-float CEngineMap::PeekLandscapeHeight(long xp, long yp) const
-{
-    if (!MapHasDataAtPoint(xp,yp)) {
-        CEngineMap* map = NEngineInternal::GPEngineWorldMap->GetMap(
-            PeekWorldX() + xp,
-            PeekWorldY() + yp);
-        if (map && map->MapHasDataAtPoint(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY()))
-            return map->PeekLandscapeHeight(PeekWorldX() + xp - map->PeekWorldX(), PeekWorldY() + yp - map->PeekWorldY());
-        if (xp < 0)
-            xp = 0;
-        else if (xp > PeekWidth() - 1)
-            xp = PeekWidth() - 1;
-        if (yp < 0)
-            yp = 0;
-        else if (yp > PeekHeight() - 1)
-            yp = PeekHeight() - 1;
-    }
-    if (GameMap)
-        return QuantiseLandscapeHeight(GameMap->DrawBlockGetSizeZAt(xp, yp, 1.0f));
-    return 0.0f;
-}
-
-float CEngineMap::PeekInterpolatedWaterHeight(const long mapx, const long mapy, const long distance_to_look) const
-{
-    long min_i = mapx - distance_to_look;
-    long min_j = mapy - distance_to_look;
-    long max_i = mapx + distance_to_look;
-    long max_j = mapy + distance_to_look;
-    if (!PeekHasWater(mapx, mapy)) {
-        bool found = false;
-        for (long i = min_i; i <= max_i && !found; ++i) {
-            for (long j = min_j; j <= max_j && !found; ++j) {
-                if (PeekHasWaterFast(i, j)) {
-                    min_i = i - distance_to_look;
-                    min_j = j - distance_to_look;
-                    max_i = i + distance_to_look;
-                    max_j = j + distance_to_look;
-                    found = true;
-                }
-            }
-        }
-        if (!found)
-            return 0.0f;
-    }
-    float total_water_depth = 0.0f;
-    float points_with_water = 0.0f;
-    for (long i = min_i; i <= max_i; ++i) {
-        for (long j = min_j; j <= max_j; ++j) {
-            float water_depth = PeekWaterDepth(i, j);
-            if (water_depth > 0.001f) {
-                total_water_depth += PeekLandscapeHeight(i, j) + water_depth;
-                points_with_water += 1.0f;
-            }
-        }
-    }
-    return points_with_water > 0.0f ? total_water_depth / points_with_water : 0.0f;
-}
-
-#include "engine/C2DExtentsI.h"
-#include "engine/CEngineInit.h"
+// Behaviour test for 0x00B41770, CEngineMap::PeekInterpolatedWaterHeight. It links the row's object.
+// Sparse water, distances -1 to 3, cells on and off four maps: the mean over the square round the cell when it has water (with depth), else round
+// the first cell with a water type, column by column; 0 without any. Cells not deeper than 0.001 do not count.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-#include <cmath>
-// Deterministic dependency bodies; all classes/layouts come from selected shared headers.
-CCharString::CCharString() {}
-CCharString::CCharString(const CCharString&) {}
-CCharString::~CCharString() {}
-CWideString::CWideString() {}
-CWideString::~CWideString() {}
-CEngineMemoryInit::CEngineMemoryInit() {}
-CEngineInit::CEngineInit() {}
-CEngineInit::~CEngineInit() {}
-CEngineComponent::CEngineComponent() {}
-CEngineComponent::~CEngineComponent() {}
-void CEngineComponent::FrameStart(const CEngineComponentParams&) {}
-void CEngineComponent::FrameEnd(const CEngineComponentParams&) {}
-bool CEngineComponent::LoadNewScene(const CEngineComponentLoadNewSceneParams&) {return false;}
-void CEngineComponent::Render(const CEngineComponentRenderParams&) {}
-void CEngineComponent::PreLayerRender(const CEngineComponentRenderParams&) {}
-void CEngineComponent::PostLayerRender(const CEngineComponentRenderParams&) {}
-void CEngineComponent::WorldFrameUpdate(bool) {}
-void CEngineComponent::PausedWorldFrameUpdate() {}
-CCharString CEngineComponent::GetConsoleEnableFunctionName() {return CCharString();}
-void CEngineComponent::OnReleaseDefaultPoolResources() {}
-bool CEngineComponent::OnRestoreDefaultPoolResources() {return true;}
-CEngineWorldMap::CEngineWorldMap(const CEngineInit&) : Map(0),MapArrayWidth(0),MapArrayHeight(0),MapOffsetX(0),MapOffsetY(0) {}
-CEngineWorldMap::~CEngineWorldMap() {}
-unsigned long CEngineWorldMap::PeekSceneFilterFlags() const {return 0;}
-CEngineStaticMapFileBlockManager::~CEngineStaticMapFileBlockManager() {}
-CEngineMap::CEngineMap(const CIDrawMap* map,long w,long h,long x,long y,long,CCharString,bool)
- : LandscapeMap(0),LocalDetailCacheMap(0),GameMap(map),MapWidth((unsigned short)w),MapHeight((unsigned short)h),WorldPosX((unsigned short)x),WorldPosY((unsigned short)y),EdgeHeights(0) {}
-CEngineMap::~CEngineMap() {}
-CIDrawMap::~CIDrawMap() {}
-long CIDrawMap::DrawGetEngineThemeAt(long,long,long) const {return 0;}
-unsigned char CIDrawMap::DrawGetEngineBlendAt(long,long,long) const {return 0;}
-bool CIDrawMap::DrawFindLastUnblockedPosition(const C3DVector*,const C3DVector*,C3DVector*) const {return false;}
-namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap=0; }
-struct TestDrawMap : CIDrawMap {
- mutable long x,y,layer;mutable int calls;float height;int marker;
- explicit TestDrawMap(int m):x(-999),y(-999),layer(-999),calls(0),height(1.0f),marker(m) {}
- virtual long DrawGetHeightMapSizeX() const {return 16;}
- virtual long DrawGetHeightMapSizeY() const {return 16;}
- virtual C2DExtentsI DrawGetHeightMapExtents() const {return C2DExtentsI(16,16);}
- virtual float DrawGetSizeZAt(const C3DVector*,float) const {return height;}
- virtual float DrawBlockGetSizeZAt(unsigned long a,unsigned long b,float scale) const {x=(long)a;y=(long)b;layer=0;++calls;return height*scale;}
- virtual long DrawGetEngineThemeAt(long a,long b,long c) const {x=a;y=b;layer=c;++calls;return marker+a+b*16+c*256;}
- virtual unsigned char DrawGetEngineBlendAt(long a,long b,long c) const {x=a;y=b;layer=c;++calls;return (unsigned char)(marker+a+b*16+c*7);}
- virtual float DrawGetSeaLevel(float) const {return 0;}
-};
 
-static float water[64][64];static bool wet[64][64];static bool centre_wet;
-static int centre_calls=0,search_calls=0,depth_calls=0;static long first_i=0,first_j=0,last_i=0,last_j=0;
-static bool Valid(long x,long y){return x>=-32&&x<32&&y>=-32&&y<32;}
-bool CEngineMap::PeekHasWater(long,long)const {++centre_calls;return centre_wet;}
-bool CEngineMap::PeekHasWaterFast(long x,long y)const {if(!search_calls){first_i=x;first_j=y;}++search_calls;last_i=x;last_j=y;return Valid(x,y)&&wet[x+32][y+32];}
-float CEngineMap::PeekWaterDepth(long x,long y)const {++depth_calls;return Valid(x,y)?water[x+32][y+32]:0;}
-static int failed=0;
-#define CHECK(x) do{if(!(x)){++failed;std::printf("FAIL %d\n",__LINE__);}}while(0)
-static bool Near(float x,float y){return std::fabs(x-y)<0.00001f;}
-static void Reset(bool centre){std::memset(water,0,sizeof(water));std::memset(wet,0,sizeof(wet));centre_wet=centre;centre_calls=search_calls=depth_calls=0;}
-static void Wet(long x,long y,float depth){wet[x+32][y+32]=true;water[x+32][y+32]=depth;}
-int main(){
- CEngineInit init;CEngineWorldMap world(init);NEngineInternal::GPEngineWorldMap=&world;short grid[4]={0,0,0,0};world.Map=grid;world.MapArrayWidth=2;world.MapArrayHeight=2;world.MapOffsetX=64;world.MapOffsetY=96;
- TestDrawMap own(1),other(2);CEngineMap here(&own,16,16,64,96,0,CCharString(),false),there(&other,16,16,80,96,0,CCharString(),false);
- world.MapList.push_back((CEngineMap*)0);world.MapList.push_back(&here);world.MapList.push_back(&there);
- Reset(true);Wet(2,2,2);own.calls=0;CHECK(here.PeekInterpolatedWaterHeight(2,2,0)==3);CHECK(centre_calls==1&&search_calls==0&&depth_calls==1&&own.calls==1);
- Reset(true);Wet(2,2,2);Wet(1,2,4);own.calls=0;CHECK(here.PeekInterpolatedWaterHeight(2,2,1)==4);CHECK(search_calls==0&&depth_calls==9&&own.calls==2);
- Reset(true);Wet(1,1,0.001f);Wet(1,2,0.00099f);Wet(2,2,0.00101f);own.height=1.00390625f;own.calls=0;CHECK(Near(here.PeekInterpolatedWaterHeight(2,2,1),1.00101f));CHECK(own.calls==1);own.height=1;
- Reset(true);own.calls=0;CHECK(here.PeekInterpolatedWaterHeight(2,2,1)==0);CHECK(depth_calls==9&&own.calls==0);
- Reset(false);own.calls=0;CHECK(here.PeekInterpolatedWaterHeight(3,3,1)==0);CHECK(search_calls==9&&depth_calls==0&&own.calls==0);
- Reset(false);Wet(2,2,4);Wet(1,1,2);Wet(3,3,6);CHECK(here.PeekInterpolatedWaterHeight(3,3,1)==5);CHECK(search_calls==1&&first_i==2&&first_j==2&&depth_calls==9);
- Reset(false);Wet(4,4,8);CHECK(here.PeekInterpolatedWaterHeight(3,3,1)==9);CHECK(search_calls==9&&last_i==4&&last_j==4&&depth_calls==9);
- Reset(true);Wet(-1,-1,2);own.calls=0;CHECK(here.PeekInterpolatedWaterHeight(0,0,1)==3);CHECK(own.calls==1&&own.x==0&&own.y==0);
- Reset(true);Wet(20,3,2);grid[0]=2;other.height=3;other.calls=0;CHECK(here.PeekInterpolatedWaterHeight(20,3,0)==5);CHECK(other.calls==1&&other.x==4&&other.y==3);grid[0]=0;
- Reset(true);CHECK(here.PeekInterpolatedWaterHeight(2,2,-1)==0&&depth_calls==0);
- Reset(false);CHECK(here.PeekInterpolatedWaterHeight(2,2,-1)==0&&search_calls==0&&depth_calls==0);
- std::puts(failed?"00b41770_TEST FAIL":"00b41770_TEST PASS");return failed?1:0;
+#pragma comment(linker, "/alternatename:@MeanSurface@20=?PeekInterpolatedWaterHeight@CEngineMap@@QBEMJJJ@Z")
+#pragma comment(linker, "/alternatename:?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z=@ClassIndex@12")
+#pragma comment(linker, "/alternatename:?Normalise@C2DVector@@QAEAAV1@XZ=@Normalise2@4")
+
+extern "C" float __fastcall MeanSurface(const void* map, int, long x, long y, long distance);
+static int g_bad;
+static void Bad(const char* what, long a, long b) { if (g_bad++ < 12) std::printf("%s (%ld, %ld)\n", what, a, b); }
+static bool Near(double a, double b, double limit) { double d = a > b ? a - b : b - a; double m = b < 0 ? -b : b; return d <= limit * (1.0 + m); }
+static unsigned long g_seed = 1;
+static long Next(long n) { g_seed = g_seed * 1103515245UL + 12345UL; return (long)((g_seed >> 16) & 0x7fff) % n; }
+
+// Four maps on a 3 x 2 grid of 32 x 32 cells whose corner is world cell (64, 96): 1 | 2 | none over 3 | 4 | none.
+class CEngineWorldMap; class CDefinitionManager; class CEngineLandscapeRenderer;
+namespace NEngineInternal { CEngineWorldMap* GPEngineWorldMap; const CDefinitionManager* GPDefinitionManager; CEngineLandscapeRenderer* GPLandscapeRenderer; }
+struct Cell { long Height256; long Theme[6]; unsigned char Blend[6]; };          // Height256: 256ths
+struct Game {                                                                  // the object behind the map's draw interface, slots 0 to 9
+    virtual void Slot0() const { Bad("slot 0", 0, 0); }
+    virtual void Slot1() const { Bad("slot 1", 0, 0); }
+    virtual void Slot2() const { Bad("slot 2", 0, 0); }
+    virtual void Slot3() const { Bad("slot 3", 0, 0); }
+    virtual void Slot4() const { Bad("slot 4", 0, 0); }
+    virtual float BlockSizeZ(unsigned long x, unsigned long y, float scale) const { ++Heights; return (float)At((long)x, (long)y).Height256 / 256.0f * scale; }
+    virtual long ThemeAt(long x, long y, long layer) const { ++Themes; Layer = layer; return At(x, y).Theme[layer]; }
+    virtual unsigned char BlendAt(long x, long y, long layer) const { ++Blends; Layer = layer; return At(x, y).Blend[layer]; }
+    virtual void Slot8() const { Bad("slot 8", 0, 0); }
+    virtual void Slot9() const { Bad("slot 9", 0, 0); }
+    const Cell& At(long x, long y) const { if (x < 0 || y < 0 || x >= Width || y >= Height) { Bad("cell off the map", x, y); return Cells[0][0]; } return Cells[y][x]; }
+    long Width, Height; mutable long Heights, Themes, Blends, Layer; Cell Cells[33][33];
+};
+struct Map { void* Skip0[2]; Game* GameMap; unsigned char Skip1[0x50]; unsigned short Width, Height, WorldX, WorldY; unsigned char Skip2[0x3c]; };
+struct World { void* Skip[3]; short* Grid; long ArrayWidth, ArrayHeight, OffsetX, OffsetY; Map** First; Map** Last; Map** End; };
+struct Theme { unsigned char Skip[0x30]; long WaterType; float WaterHeight; };
+static Game g_games[5]; static Map g_maps[5]; static Map* g_list[5]; static short g_grid[6]; static World g_world; static Theme g_themes[16];
+static unsigned long g_renderer[0x500 / 4]; static unsigned long g_definitions[4]; static long g_lookups;
+extern "C" long __fastcall ClassIndex(const void* self, int, long id) { if (self != g_definitions) Bad("definition manager", id, 0); ++g_lookups; return id > 0 ? id - 100 : 0; }
+
+static void SetUp(int variant)
+{
+    static const short grid[6] = { 1, 2, 0, 3, 4, -1 };
+    for (int i = 0; i < 6; ++i) g_grid[i] = grid[i];
+    for (int m = 1; m < 5; ++m) {
+        g_maps[m].GameMap = &g_games[m]; g_maps[m].Width = g_maps[m].Height = 32; g_maps[m].WorldX = (unsigned short)(m & 1 ? 64 : 96); g_maps[m].WorldY = (unsigned short)(m < 3 ? 96 : 128); g_list[m] = &g_maps[m];
+    }
+    g_list[0] = 0; g_maps[3].Width = 20; g_maps[3].Height = 16; g_maps[4].GameMap = 0;
+    switch (variant) {
+    case 1: g_grid[1] = 0; break;                 // no map to the right
+    case 2: g_grid[1] = -1; break;
+    case 3: g_list[2] = 0; break;                 // a number without a map
+    case 4: g_maps[2].Width = 4; break;           // the map to the right does not reach the cell
+    case 5: g_maps[2].Height = 5; break;
+    case 6: g_maps[2].WorldX += 5; break;         // the cell lies left of it, above it
+    case 7: g_maps[2].WorldY += 3; break;
+    case 8: g_maps[2].GameMap = 0; break;
+    case 9: g_maps[1].GameMap = 0; break;         // the map itself has no data
+    case 10: g_maps[1].Width = 20; g_maps[1].Height = 16; break;
+    case 11: g_maps[1].Width = 33; g_maps[1].Height = 33; g_grid[1] = g_grid[3] = g_grid[4] = 0; break;   // one cell more than its grid cells, on the shared edge
+    }
+    for (int m = 1; m < 5; ++m) { g_games[m].Width = g_maps[m].Width; g_games[m].Height = g_maps[m].Height; }
+    g_world.Grid = g_grid; g_world.ArrayWidth = 3; g_world.ArrayHeight = 2; g_world.OffsetX = 64; g_world.OffsetY = 96; g_world.First = g_list; g_world.Last = g_world.End = g_list + 5;
+    NEngineInternal::GPEngineWorldMap = (CEngineWorldMap*)&g_world; NEngineInternal::GPDefinitionManager = (CDefinitionManager*)g_definitions; NEngineInternal::GPLandscapeRenderer = (CEngineLandscapeRenderer*)g_renderer; g_renderer[0x4b8 / 4] = (unsigned long)g_themes;
+}
+static const int kVariants = 12;
+
+// Where the value of cell (x, y) of a map comes from: the map itself, the map that holds the cell in the world, or the nearest cell of the map's edge.
+struct Place { const Game* Holder; long X, Y; };
+static bool Holds(const Map* map, long x, long y) { return map && map->GameMap && x >= 0 && y >= 0 && x < map->Width && y < map->Height; }
+static const Map* Owner(long x, long y)
+{
+    x -= 64; y -= 96; if (x < 0 || y < 0 || x >= 96 || y >= 64) return 0;
+    int number = g_grid[y / 32 * 3 + x / 32]; return number > 0 ? g_list[number] : 0;
+}
+static Place Find(const Map* map, long x, long y)
+{
+    Place p = { map->GameMap, x, y }; if (Holds(map, x, y)) return p;
+    long wx = map->WorldX + x, wy = map->WorldY + y; const Map* other = Owner(wx, wy);
+    if (other && Holds(other, wx - other->WorldX, wy - other->WorldY)) { p.Holder = other->GameMap; p.X = wx - other->WorldX; p.Y = wy - other->WorldY; return p; }
+    p.X = x < 0 ? 0 : x >= map->Width ? map->Width - 1 : x; p.Y = y < 0 ? 0 : y >= map->Height ? map->Height - 1 : y; return p;
+}
+static double Snapped(long n) { long q = n >> 1; if ((n & 1) && (q & 1)) ++q; return q / 128.0; }      // 256ths to 128ths, a half to the even neighbour
+static double GroundOf(const Map* map, long x, long y) { Place p = Find(map, x, y); return p.Holder ? Snapped(p.Holder->Cells[p.Y][p.X].Height256) : 0.0; }
+static void Fill(long height_range, long wet_in_100)      // random cells; a dry cell has no theme or one without water
+{
+    for (int m = 1; m < 5; ++m) for (int y = 0; y < 33; ++y) for (int x = 0; x < 33; ++x) {
+        Cell& c = g_games[m].Cells[y][x]; c.Height256 = Next(height_range) - height_range / 8;
+        bool wet = Next(100) < wet_in_100;
+        for (int l = 0; l < 6; ++l) { c.Theme[l] = Next(5) == 0 ? (Next(2) ? 0 : -3) : wet ? 101 + Next(7) : 101 + Next(2); c.Blend[l] = (unsigned char)(1 + Next(127)); }
+    }
+}
+static void SetThemes()                                   // index 0 is wet, so that a missing test for "no theme" shows; 1, 2 dry; 3 to 5 wet; 6 a type without water; 7 water without a type
+{
+    static const long type[8] = { 3, 0, 0, 1, 2, 8, 7, 0 }; static const float height[8] = { 5.0f, 0.0f, 0.0f, 2.0f, 4.0f, 8.0f, 0.0f, 10.0f };
+    for (int i = 0; i < 8; ++i) { g_themes[i].WaterType = type[i]; g_themes[i].WaterHeight = height[i]; }
+}
+static long g_wanted_lookups;
+static double DepthOf(const Map* map, long x, long y)
+{
+    Place p = Find(map, x, y); if (!p.Holder) return 0.0; const Cell& c = p.Holder->Cells[p.Y][p.X]; if (c.Theme[0] <= 0) return 0.0;
+    double depth = c.Blend[0] * (double)g_themes[c.Theme[0] - 100].WaterHeight; ++g_wanted_lookups;
+    if (c.Theme[1] > 0) {
+        depth += c.Blend[1] * (double)g_themes[c.Theme[1] - 100].WaterHeight; ++g_wanted_lookups;
+        if (c.Theme[2] > 0) { depth += (unsigned char)(255 - c.Blend[0] - c.Blend[1]) * (double)g_themes[c.Theme[2] - 100].WaterHeight; ++g_wanted_lookups; }
+    }
+    return depth / 255.0;
+}
+static int LayersWithTheme(const Map* map, long x, long y) { Place p = Find(map, x, y); int n = 0; if (p.Holder) while (n < 3 && p.Holder->Cells[p.Y][p.X].Theme[n] > 0) ++n; return n; }
+static bool TypeOf(const Map* map, long x, long y) { Place p = Find(map, x, y); for (int l = 0, n = LayersWithTheme(map, x, y); l < n; ++l) if (g_themes[p.Holder->Cells[p.Y][p.X].Theme[l] - 100].WaterType) return true; return false; }
+static bool WaterOf(const Map* map, long x, long y) { return TypeOf(map, x, y) && DepthOf(map, x, y) > 0.001; }
+static const long kCells[] = { -100, -33, -1, 0, 1, 3, 4, 5, 15, 16, 19, 20, 31, 32, 33, 36, 63, 64, 200 };
+static const int kCount = sizeof kCells / sizeof kCells[0];
+static void Clear() { g_lookups = g_wanted_lookups = 0; for (int m = 0; m < 5; ++m) g_games[m].Heights = g_games[m].Themes = g_games[m].Blends = 0; }
+
+unsigned long GFastOneOverSqrtTable[128];                 // the engine's table: exponent bit and six bits of the number -> eight bits of 1 / sqrt
+extern "C" float* __fastcall Normalise2(float* v) { Bad("a normal is asked for", 0, 0); return v; }
+
+int main()
+{
+    SetThemes(); g_themes[5].WaterHeight = 0.0009f; long moved = 0, dry = 0, own = 0, shallow = 0;      // theme 5: a water type, but never deeper than 0.0009
+    for (int round = 0; round < 6; ++round) { Fill(3000, round < 3 ? 4 : 30); SetUp(round == 5 ? 1 : 0); for (int m = 1; m < 5; ++m) for (long x = -3; x < 36; x += 3) for (long y = -3; y < 36; y += 2) for (long distance = -1; distance < 4; ++distance) {
+        const Map* map = &g_maps[m]; long cx = x, cy = y; bool found = WaterOf(map, x, y);
+        if (found) ++own;
+        else for (long i = x - distance; i <= x + distance && !found; ++i) for (long j = y - distance; j <= y + distance && !found; ++j) if (TypeOf(map, i, j)) { cx = i; cy = j; found = true; ++moved; }
+        double sum = 0.0; long cells = 0;
+        if (found) { for (long i = cx - distance; i <= cx + distance; ++i) for (long j = cy - distance; j <= cy + distance; ++j) { double depth = DepthOf(map, i, j); if (depth > 0.001) { sum += GroundOf(map, i, j) + depth; ++cells; } else if (depth > 0.0) ++shallow; } }
+        else ++dry;
+        if (!Near(MeanSurface(map, 0, x, y, distance), cells ? sum / cells : 0.0, 1e-5)) Bad("mean", x, y);
+    } }
+    if (moved < 500 || dry < 500 || own < 500 || shallow < 500) Bad("the cases do not reach every branch", moved, dry);
+    if (g_bad) { std::printf("00b41770_TEST FAIL\n"); return 1; }
+    std::printf("00b41770_TEST PASS\n"); return 0;
 }

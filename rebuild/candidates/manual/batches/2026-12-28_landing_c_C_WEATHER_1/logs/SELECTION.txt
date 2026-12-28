@@ -1,0 +1,6 @@
+SELECTION_CHANGE 0041c090 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Release@CGraphicFrameData@@QAEXXZ
+SELECTION_CHANGE 00b3f5e0 ANY -> NODUPLICATES stated in TO_STRONG.tsv (written in engine_world_map.cpp, lines 352-376 in FableWin.pdb (srclines.py), directly before PeekInterpolatedMapNormal; no other source file of Fable.exe expands it) ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+SELECTION_CHANGE 00b43720 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PeekThemeId@CEngineMap@@QBEJJJJ@Z
+SELECTION_CHANGE 00b43870 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z
+SELECTION_CHANGE 00b439c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+SELECTION_CHANGE summary: 29 rows measured, 24 unchanged, 5 changed, 0 not measured
