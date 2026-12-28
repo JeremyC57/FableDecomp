@@ -1,0 +1,5 @@
+address	head_table	emitter	emitter_table
+0089f9e0	??_7ScriptMethods@@6B@	0089f9e0	??_7CScriptThing@@6B@
+0089f910	??_7ScriptMethods@@6B@	0089f910	??_7CScriptThing@@6B@
+0089fbb0	??_7ScriptMethods@@6B@	0089fbb0	??_7CScriptThing@@6B@
+008abba0	??_7CIntelligentPointer@@6B@	008abba0	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
