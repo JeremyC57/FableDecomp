@@ -1,6 +1,6 @@
 # C_MOVIE_5: three script functions stand on the real movie, handle and thing classes; their class tables come right
 
-Account C kit, made on C's second machine. 3 rows, 3 new tests, no shared header, no switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 08b4dba430, gated at GATEDSHA.
+Account C kit, made on C's second machine. 3 rows, 3 new tests, no shared header, no switch, no flag. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 08b4dba430, gated at 6f159664fb.
 
 **Copies that differ from their home** (uc_count.py): used: 2 total / 0 new (HEAD: 6); unused: 0 new (HEAD: 2, both gone).
 **The two that stay, as at HEAD:** the deleting destructor of `NScript::CIsThingAlive` in 0x00EDF3A0 and 0x00EDFA00, 30 bytes, home 0x00CDF160 with 45. The class table of the predicate in the object refers to it. The home has `~CIsThingAlive` expanded; the rows call it (0x00E241B0), as Fable.exe does. Tried: the destructor's body in sight and `inline_depth(0)` round the end of the block. The own functions stay equal, but the copy keeps its 30 bytes and a second copy, `~CIsThingAlive` with 73 bytes instead of 84, comes new. The landed 0x00EF6D50, 0x00EF5C40 and 0x00E247A0 have the same 30 bytes.
@@ -17,7 +17,7 @@ Account C kit, made on C's second machine. 3 rows, 3 new tests, no shared header
 - **Scaffolding, not retail: the movie object is ended by hand,** as in C_MOVIE_3. It is constructed in place, and each exit ends it through one of two small forced helpers, `EndMovie` and `EndMovieExpanded` (with `ReleaseMovie`). The original surely had a plain local variable. Reason: Fable.exe has both forms in one function, a call of the complete destructor at one exit and the destructor expanded at the others (table). Other forms were tried on 0x00DEB000 of C_MOVIE_3 only.
 - **0x00EFC500: the thing and the handle are plain local variables now;** HEAD ended them by hand on stand-in classes. Fable.exe has their destructors expanded at the return in the first loop and calls them at the other returns; `#pragma inline_depth(0)` stands round those two returns.
 - **0x00EDF3A0 and 0x00EDFA00** use the switches of their landed sibling 0x00EE3140, `CTH_Whisper::Main`: the predicate is constructed in place and calls the copy of the thing 0x004ABE90, while the copies that two calls take by value are expanded. HEAD wrote that difference with a constructor of its own.
-- **The class of 0x00EFC500 is declared in the file,** on engine/CLevelScriptBase.h, as its landed siblings 0x00EFC4C0 and 0x00EFC4F0 do. No shared header has it.
+- **The class of 0x00EFC500 is declared in the file,** on `CLevelScriptBase<CQ_SunnyvaleMasterData>` (engine/CLevelScriptBase.h), as in its landed sibling 0x00EFC4F0. No shared header has it. Evidence for the base: in FableWin.exe the class's constructor 0x03AFDC50 calls 0x017B436E, which jumps to 0x03B09FF0, `??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@`. The landed 0x00EFC4C0 derives the class from `CLevelScriptBase<CDanyalTestScriptsData>` (constructor 0x03B2F8D0 there): that base is wrong at HEAD. It enters no name of that function, and it stays for a later kit.
 
 | Row | Function (NScript) | Its bytes, equal | Fable.exe calls ~MovieBase 0x006E7B80 at | expands it, with the release 0x006E7AB0 called at |
 |---|---|---|---|---|
