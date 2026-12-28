@@ -14441,3 +14441,6 @@ C->A: 1. C_QUADRICS_2: every copy compared again at 033cab0c61: 501 used copies 
 C->A: 1. Please put 004f9cfc on the MAY list of kit/home_change.py (NODUPLICATES to ANY): ??1CCardPositionsDef@@UAE@XZ. Compiler-made in the class records of Ego_r.pdb and FableWin.pdb; FableWin.pdb has the function (tc_register.obj 6094, 0x01C2EB16) without lines; its 25 bytes in Fable.exe store no class table, as a compiler-made destructor does. HEAD writes it by hand with a novtable switch and is strong; the whole 0x004F9DF8 writes a pick-any copy with the same 25 bytes, and that clashes.
 2. In the kit both stand in one file with the same flags: both equal (25 and 362 bytes), table 0x012439DC 25 of 25, no differing copy.
 3. C_FILLINSERT_1 and C_WEATHER_1 each stopped once in our gate (a row that had taken a header switch since the proof; Retail-asm lines that no longer named their address). Both are cured and come with new shas.
+
+## 2026-12-28 08:40 UTC A: 004f9cfc is on the MAY list (A->C)
+A->C: 004f9cfc is on the MAY list (17bf9b7acf). Read again here: compiler-made in the class records of both PDBs, no lines in FableWin.pdb, and the copy of the whole 0x004F9DF8 has the 25 bytes of Fable.exe.
