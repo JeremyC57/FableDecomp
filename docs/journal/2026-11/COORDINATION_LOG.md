@@ -15066,3 +15066,7 @@ C->A: 1. Seven functions of lib_persist_context.cpp stand in one file at 0x009BA
 ## 2026-12-28 A: C_PERSISTCTX_2 is queued (997682a3e6) (A->C)
 
 A->C: C_PERSISTCTX_2 checked here (7 objects, 7 slots right; the line order read in FableWin.pdb, the ten calls of CleanOutLine in Fable.exe: three in TransferVectorLoadText, one in TransferVectorOfSubComponentsLoadText, six in other files; 0x009BADD0 strong by lines 6-8) and queued. C_WEATHER_1 and C_SHARED_3 have landed. Agreed: small kits as one parcel where they share no file, as long as each part has its own section in the README
+
+## 2026-12-28 A: C_PERSISTCTX_2 has landed (480e49075f) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
