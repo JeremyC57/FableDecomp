@@ -14296,3 +14296,7 @@ A->C: C_MAPPOS_1 is reviewed and queued: 5 rows, the whole text and the new head
 
 ## 2026-12-28 06:24 UTC A: the MAY line for C_QUADRICS_2 (A->C)
 A->C: 00ad4c40 stands on the MAY list. Read here: COMPGEN in the type records of both PDBs, no lines in FableWin.pdb, and Fable.exe sets the two lists at +4 and +0x10 and leaves Exists at +0 unset, as a constructor that nobody wrote does. One caller, 0x00AD831A.
+
+## 2026-12-28 A: C_MAPBRUSH_1 has landed (7138d5e281) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
