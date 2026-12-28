@@ -1,0 +1,65 @@
+action	symbol	target	witness	note
+delete	??1CValue_00591f62@@QAE@XZ	00591f62	00593764	respell_batch C_SHARED_1: every binder of this spelling is respelt (00593764)
+delete	?AutoTinyScalarDestructor_00591f62@@YIXPAX@Z	00591f62	00592701	respell_batch C_SHARED_1: every binder of this spelling is respelt (00592701)
+delete	?ClearQueues@CAnimateThing@@QAEXXZ	0070d510	008df3a0	respell_batch C_SHARED_1: every binder of this spelling is respelt (008df3a0)
+delete	?Detach_00579435@CTCCarryable@@QAEXI@Z	00579435	009d31b0	respell_batch C_SHARED_1: every binder of this spelling is respelt (009d31b0)
+delete	?Detach_009aa880@CTCCarryable@@QAEXI@Z	009aa880	009aad20	respell_batch C_SHARED_1: every binder of this spelling is respelt (009aad20)
+delete	?Erase@CRetailTree_erase009aa830@@QAEXPAUnode@1@@Z	009aa830	009a7b70	respell_batch C_SHARED_1: every binder of this spelling is respelt (009a7b70)
+delete	?Erase@CRetailTree_erase009aa880@@QAEXPAUnode@1@@Z	009aa880	009ab7c0	respell_batch C_SHARED_1: every binder of this spelling is respelt (009a7b70,009ab7c0,009ac3c0)
+delete	?Erase_00f34cc0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f34cc0	00f34c50	respell_batch C_SHARED_1: every binder of this spelling is respelt (00f34c50)
+delete	?Erase_00f354c0@CRetailVector_elem56@@QAEPAUSElement56@@PAU2@0@Z	00f354c0	00f35450	respell_batch C_SHARED_1: every binder of this spelling is respelt (00f35450)
+delete	?FreeTree_CTreeOwner_009aa880@CTreeOwner_009aa880@@QAEXPAUSNode@@@Z	009aa880	009aa880	respell_batch C_SHARED_1: every binder of this spelling is respelt (009aa880)
+delete	?Insert_00f34d70@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z	00f34d70	00f34c50	respell_batch C_SHARED_1: every binder of this spelling is respelt (00f34c50)
+delete	?Insert_00f35570@CRetailVector_elem56@@QAEXPAUSElement56@@KABU2@@Z	00f35570	00f35450	respell_batch C_SHARED_1: every binder of this spelling is respelt (00f35450)
+delete	?OnReadFinishedBase@@YIXPAUCActiveFile@@@Z	007cbb80	007cbc20	respell_batch C_SHARED_1: every binder of this spelling is respelt (007cbc20)
+delete	?Process@CAIStateGroupBase@@QAEXXZ	008fcf30	0088b7a0	respell_batch C_SHARED_1: every binder of this spelling is respelt (0088b7a0)
+delete	?Release@Part@@QAEXXZ	0099eae0	00591f62	respell_batch C_SHARED_1: every binder of this spelling is respelt (00591f62)
+delete	?Release_0070b8a0@Part@@QAEXXZ	0070b8a0	0070d510	respell_batch C_SHARED_1: every binder of this spelling is respelt (0070d510)
+delete	?Release_00a01c10@Part@@QAEXXZ	00a01c10	0073cf70	respell_batch C_SHARED_1: every binder of this spelling is respelt (0073cf70,0073dec0,0078df30,007936c0)
+delete	?Run_0088bbb0@Sub@@QAEXXZ	0088bbb0	006d5ac0	respell_batch C_SHARED_1: every binder of this spelling is respelt (006d5ac0)
+delete	?ScalarDeletingDestructor_00592701@@YIPAXPAXHI@Z	00592701	00592701	respell_batch C_SHARED_1: every binder of this spelling is respelt (00592701)
+delete	?_Insert_n_00470a9c@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00470a9c	00470a28	respell_batch C_SHARED_1: every binder of this spelling is respelt (00470a28)
+delete	?_Insert_n_00475ed0@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00475ed0	00475e92	respell_batch C_SHARED_1: every binder of this spelling is respelt (00475e92)
+delete	?_Insert_n_006568f2@CArrayPair@@QAEXPAUPair@@IABU2@@Z	006568f2	00656f6d	respell_batch C_SHARED_1: every binder of this spelling is respelt (00656f6d)
+delete	?callee_a98540_00a98540@@YIPAHPAXHHPAUIter8@@@Z	00a98540	00a98600	respell_batch C_SHARED_1: every binder of this spelling is respelt (00a98600)
+delete	?callee_a98540_00b83fc0@@YIPAHPAXHHPAUIter8@@@Z	00b83fc0	00b840a0	respell_batch C_SHARED_1: every binder of this spelling is respelt (00b840a0)
+delete	?clear@list_T_00440650@std@@QAEXXZ	0043fe40	00440650	respell_batch C_SHARED_1: every binder of this spelling is respelt (00440650)
+delete	?clear_009aae50@CRetailBankList@@QAEXXZ	009aae50	009a7b70	respell_batch C_SHARED_1: every binder of this spelling is respelt (009a7b70)
+delete	?erase@CArrayPair@@QAEXPAUPair@@0@Z	00440e00	00475e92	respell_batch C_SHARED_1: every binder of this spelling is respelt (00475e92)
+delete	?erase_00470a66@CArrayPair@@QAEXPAUPair@@0@Z	00470a66	00470a28	respell_batch C_SHARED_1: every binder of this spelling is respelt (00470a28)
+delete	?erase_00656202@CArrayPair@@QAEXPAUPair@@0@Z	00656202	00656f6d	respell_batch C_SHARED_1: every binder of this spelling is respelt (00656f6d)
+delete	?remove@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	0076d7b0	0076cc00	respell_batch C_SHARED_1: every binder of this spelling is respelt (0076cc00)
+delete	@CActiveFile_Helper_0043fe40@4	0043fe40	00440d40	respell_batch C_SHARED_1: every binder of this spelling is respelt (00440d40)
+delete	@pair_dtor@4	00c258d0	00c1d4e0	respell_batch C_SHARED_1: every binder of this spelling is respelt (00c1d4e0)
+add	??1CSystemManagerInit@@QAE@XZ	00403510	00403510	respell_batch C_SHARED_1: the PDB spelling, bound by 00403510
+add	??$_Destroy@VCSetTextInfo@CSubtitleRenderer@@@std@@YIXPAVCSetTextInfo@CSubtitleRenderer@@@Z	004404b0	004404b0	respell_batch C_SHARED_1: the PDB spelling, bound by 004404b0
+add	??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ	00440650	00440650	respell_batch C_SHARED_1: the PDB spelling, bound by 00440650
+add	??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ	00440d40	00440d40	respell_batch C_SHARED_1: the PDB spelling, bound by 00440d40
+add	?_M_fill_insert@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXPAU?$pair@KVCDefString@@@2@IABU32@@Z	00470a9c	00470a28	respell_batch C_SHARED_1: the PDB spelling, bound by 00470a28
+add	?erase@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEPAU?$pair@KVCDefString@@@2@PAU32@0@Z	00470a66	00470a28	respell_batch C_SHARED_1: the PDB spelling, bound by 00470a28
+add	??1?$pair@VCCharString@@V1@@std@@QAE@XZ	00591f62	00591f62	respell_batch C_SHARED_1: the PDB spelling, bound by 00591f62
+add	??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z	00592701	00592701	respell_batch C_SHARED_1: the PDB spelling, bound by 00592701
+add	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IABV3@@Z	006568f2	00656f6d	respell_batch C_SHARED_1: the PDB spelling, bound by 00656f6d
+add	?ClearCombinationAnims@CAnimateThing@@QAEXXZ	0070d510	0070d510	respell_batch C_SHARED_1: the PDB spelling, bound by 0070d510
+add	??1CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ	0073cf70	0073cf70	respell_batch C_SHARED_1: the PDB spelling, bound by 0073cf70
+add	??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z	0073dec0	0073dec0	respell_batch C_SHARED_1: the PDB spelling, bound by 0073dec0
+add	??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ	0078df30	0078df30	respell_batch C_SHARED_1: the PDB spelling, bound by 0078df30
+add	??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ	007936c0	007936c0	respell_batch C_SHARED_1: the PDB spelling, bound by 007936c0
+add	??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ	007cbc20	007cbc20	respell_batch C_SHARED_1: the PDB spelling, bound by 007cbc20
+add	??1?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ	007cbc80	007cbc80	respell_batch C_SHARED_1: the PDB spelling, bound by 007cbc80
+add	?UpdateMain@CAIStateGroupBase@@QAEXXZ	008fcf30	0088b7a0	respell_batch C_SHARED_1: the PDB spelling, bound by 0088b7a0
+add	?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z	009aa880	009a7b70	respell_batch C_SHARED_1: the PDB spelling, bound by 009a7b70
+add	?clear@?$_List_base@V?$CCountedPointer@VCRetailBank@NBankFileManager@@@@V?$allocator@V?$CCountedPointer@VCRetailBank@NBankFileManager@@@@@std@@@std@@QAEXXZ	009aae50	009a7b70	respell_batch C_SHARED_1: the PDB spelling, bound by 009a7b70
+add	?clear@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAEXXZ	009aad20	009aad20	respell_batch C_SHARED_1: the PDB spelling, bound by 009aad20
+add	??1?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAE@XZ	009ab7c0	009ab7c0	respell_batch C_SHARED_1: the PDB spelling, bound by 009ab7c0
+add	??1?$set@VCWideString@@U?$less@VCWideString@@@std@@V?$allocator@VCWideString@@@3@@std@@QAE@XZ	009ac3c0	009ac3c0	respell_batch C_SHARED_1: the PDB spelling, bound by 009ac3c0
+add	?clear@?$multimap@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ	009d31b0	009d31b0	respell_batch C_SHARED_1: the PDB spelling, bound by 009d31b0
+add	?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VC3DClothPrimitive@@@@@Z	00a98540	00a98600	respell_batch C_SHARED_1: the PDB spelling, bound by 00a98600
+add	?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z	00a98600	00a98600	respell_batch C_SHARED_1: the PDB spelling, bound by 00a98600
+add	?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCParticleSimulation@@@@@Z	00b83fc0	00b840a0	respell_batch C_SHARED_1: the PDB spelling, bound by 00b840a0
+add	?NormaliseAxes@CMatrix3x4@@QAEXXZ	00c1d4e0	00c1d4e0	respell_batch C_SHARED_1: the PDB spelling, bound by 00c1d4e0
+add	?GetMagnitudeAndNormalise@CVector3@@QAEMXZ	00c258d0	00c1d4e0	respell_batch C_SHARED_1: the PDB spelling, bound by 00c1d4e0
+add	?erase@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEPAVCArenaRoundDef@@PAV3@0@Z	00f34cc0	00f34c50	respell_batch C_SHARED_1: the PDB spelling, bound by 00f34c50
+add	?_M_fill_insert@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXPAVCArenaRoundDef@@IABV3@@Z	00f34d70	00f34c50	respell_batch C_SHARED_1: the PDB spelling, bound by 00f34c50
+add	?erase@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEPAVCHeroSoulsRoundDef@@PAV3@0@Z	00f354c0	00f35450	respell_batch C_SHARED_1: the PDB spelling, bound by 00f35450
+add	?_M_fill_insert@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXPAVCHeroSoulsRoundDef@@IABV3@@Z	00f35570	00f35450	respell_batch C_SHARED_1: the PDB spelling, bound by 00f35450
