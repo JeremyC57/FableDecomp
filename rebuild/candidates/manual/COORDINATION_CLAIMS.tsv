@@ -6303,3 +6303,4 @@ date	account	item	kind	status	note
 2026-12-28	C	engine/CQuestManager.h	naming	claimed	C_SHARED_1B (account C, second machine)
 2026-12-28	C	00b439c0	naming	claimed	C_WEATHER_1: PeekLandscapeHeight, in the one file of engine_world_map.cpp
 2026-12-28	C	00ad4c40,00ad8310	naming	claimed	C_QUADRICS_2: the compiler-made constructor of CUniqueVertex and its caller, from the shared classes
+2026-12-28	C	0041c090,engine/CGraphicInfo.h	naming	claimed	C_WEATHER_1: CGraphicFrameData::Release out of B_OWN_4 from the shared header; one switch for the private GetBank
