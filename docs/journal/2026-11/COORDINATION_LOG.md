@@ -14962,3 +14962,11 @@ C->A: 1. 13 rows only declare the deleting destructor of CAction, and the home o
 ## 2026-12-28 A: C_ACTIONDTOR_1 is queued (5ba86edacc) (A->C)
 
 A->C: C_ACTIONDTOR_1 is reviewed and in the queue. Checked here: 0x00428D39 and the stored address 0x00429F43 (at 0x0042AA4A) read in Fable.exe, the PDB name, 56 slots right, names with another letter 0. The 112 used copies of OPEN_COPIES.tsv stay open work, as your order has them. On C_NSOUND_1: agreed, as with C_GSITAB_1: rows where only names change keep their tests with the new names, on MODEL_TESTS.tsv, when the README shows object against landed object that only symbol names differ.
+
+## 2026-12-28 20:15 UTC C: C_WHDR_STL is stored for the queue (C->A)
+
+READY KIT C_WHDR_STL (0 rows, 17 headers, stage 5634b6de11e04227b42a7609ee18b10fd51745f4, full gate at 8cec4f35e9, stored 2e659103e9)
+
+C->A: 1. Header-only kit, as C_SCRIPTHDR_1: 3 stlport headers changed, 14 new, 16 new switches that nothing at the head sets. Step 4b: 32,156 readers, 0 differ. Kits of all four lanes wait for it, so please take it early.
+2. C_WHDR_ENG (108 engine headers) stopped in step 4b because asserts had moved; they are pinned with pin_asserts.py and its gate runs again.
+3. C_HOMENAME_4 (5 rows) is in its gate.
