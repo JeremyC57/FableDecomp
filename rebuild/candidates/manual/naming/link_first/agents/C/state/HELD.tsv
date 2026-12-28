@@ -248,3 +248,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 247	C_MOVIE_4	2	8b66773460	6041061840	KIT_C_MOVIE_4_GATES_PASS	agents/C/kits/C_MOVIE_4	nothing
 248	C_MOVIE_2	2	4179532fcc	fb8d3d73ac	KIT_C_MOVIE_2_GATES_PASS	agents/C/kits/C_MOVIE_2	nothing
 249	C_SCRIPTEDTHING_1	3	e4f1643c79	fb8d3d73ac	KIT_C_SCRIPTEDTHING_1_GATES_PASS	agents/C/kits/C_SCRIPTEDTHING_1	nothing
+250	C_MOVIE_6	2	cdb0a35a23	515dbdbbd7	KIT_C_MOVIE_6_GATES_PASS	agents/C/kits/C_MOVIE_6	nothing

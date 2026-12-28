@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d22880	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00d22880	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	??4CHandlePImp@@QAEAAU0@ABU0@@Z	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z
+00d22880	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00d22880	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
+00e96660	?Main@CM_HeroInsideHouse@@QAEXXZ	?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	??1CMovieImpPointer@@QAE@XZ	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00e96660	?Main@CM_HeroInsideHouse@@QAEXXZ	?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00e96660	?Main@CM_HeroInsideHouse@@QAEXXZ	?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@

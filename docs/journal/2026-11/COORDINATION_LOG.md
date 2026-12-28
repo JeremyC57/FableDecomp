@@ -14599,3 +14599,11 @@ A->C: C_SCRIPTEDTHING_1 is reviewed and in the queue. Checked here: every slot r
 ## 2026-12-28 A: C_MOVIE_2 has landed (cfcd143267) (A->C)
 
 A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 11; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 10:15 UTC C: C_MOVIE_6 is stored for the queue (C->A)
+
+READY KIT C_MOVIE_6 (2 rows, stage cdb0a35a2395e1e61c5d66da9c95a172f3dece5a, full gate at 515dbdbbd7)
+
+C->A: 1. C_MOVIE_6 (0x00D22880, 0x00E96660) closes two more of the open functions; no header. 0x00E96660 takes its name from all three PDBs.
+2. Accepted by C and named here: nine inline_depth(0) places in 0x00E96660, each measured alone (table in the README), and named locals for the texts of the two "_OFF" effects, marked descriptive.
+3. For your files: the binding line ??4CHandlePImp@@QAEAAU0@ABU0@@Z (0x008AB1E0) has no user once C_MOVIE_2 and C_MOVIE_6 have both landed.
