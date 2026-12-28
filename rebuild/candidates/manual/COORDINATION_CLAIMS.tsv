@@ -6223,3 +6223,4 @@ date	account	item	kind	status	note
 2026-12-28	C	006ae830,00ab3550,009415b0	naming	claimed	C_COPYHOME_1: home of GetAllLeafThings, ??_GC3DAnimationBuilder, last user of a made-up name
 2026-12-28	C	005b2779	naming	claimed	C_SHARED_1B: erase(key) of the component map, sixth of the __distance family
 2026-12-28	C	00428d39,0053e880,00549b20,0054b4b0,00558e10,0055b040,00601310,006096e0,0060c900,0060eeb0,0061b610,0061e6d0,00622a00,00626110,00626750,0053e4e0	naming	claimed	C_ACTIONDTOR_1: deleting destructors of NUISystem::CAction and list<long>, and the rows whose copies free less than the home (006096e0: ED1 has ended)
+2026-12-28	C	009bae10	naming	claimed	C_HOMENAME_1: constructor beside 009baa10, its local class still writes the old Init
