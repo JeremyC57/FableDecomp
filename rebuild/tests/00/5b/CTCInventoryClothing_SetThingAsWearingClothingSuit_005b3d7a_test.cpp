@@ -1,151 +1,52 @@
-// Behaviour test for 005b3d7a: body copied from src/005b3d7a.cpp (CTCInventoryClothing::SetThingAsWearingClothingSuit), callees stubbed.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-struct CPresenceBits {
-    unsigned long bits[9];
-    bool test(long bit) { return (bits[bit >> 5] & (1UL << (bit & 31))) != 0; }
-};
-struct CInterfaceMap {
-    struct SEntry { long type; void* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-};
-class CThing { public:
-    unsigned char _pad_0x00[0x20];
-    CPresenceBits m_present;
-    unsigned char _pad_0x21[0x23 + 0x20 - 0x24];
-    CInterfaceMap m_interfaces;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long wanted)
-    {
-        if (m_present.test(wanted)) {
-            long type = wanted;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            CInterfaceMap::SEntry* found = (it == map->last || wanted < it->type) ? map->last : it;
-            *out = (T*)found->component;
-            return true;
-        }
-        return false;
-    }
-};
-enum { APPEARANCE_MODIFIER_CLOTHING = 2 };
-static const char* g_log[32]; static long g_logArg[32]; static int g_logN = 0;
-static void Log(const char* s, long a) { g_log[g_logN] = s; g_logArg[g_logN++] = a; }
-class CTCHeroAttachableAppearanceModifiers { public:
-    void RemoveAllAppearanceModifiers(long type) { Log("remove", type); }
-    void AddAppearanceModifierWithReplace(long defIndex) { Log("add", defIndex); }
-    void EditFrameUpdate() { Log("update", 0); }
-};
-struct SNode {
-    long   _M_color;
-    SNode* _M_parent;
-    SNode* _M_left;
-    SNode* _M_right;
-    long   first;
-    long   second;
-};
-static SNode g_nodes[3]; static SNode g_header;
-SNode* __cdecl _M_increment(SNode* node) { for (int i = 0; i < 3; ++i) if (node == &g_nodes[i]) return i + 1 < 3 ? &g_nodes[i + 1] : &g_header; return &g_header; }
-struct CSuitPartMap {
-    SNode* _M_header;
-    unsigned long _M_node_count;
-    long _M_key_compare;
-    SNode* begin() { return _M_header->_M_left; }
-    SNode* end() { return _M_header; }
-};
-static int g_destroyed = 0;
-class CDefPointeeBase { public:
-    virtual void v00() {}
-    virtual void Destroy() { ++g_destroyed; }
-    long m_refCount;
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    T* operator->() const { return Object; }
-};
-class CHeroSuitDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x28 - 0x08];
-    CSuitPartMap  SuitParts;
-};
-static CHeroSuitDef* g_suit = 0;
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<CHeroSuitDef>* out);
-};
-bool CDefClassBase::GetSubDef(CDefPointer<CHeroSuitDef>* out)
+// Behaviour test for 0x005B3D7A: CTCInventoryClothing::SetThingAsWearingClothingSuit(thing, suit) -- the thing takes off its clothes and puts on every part of the suit that is in the inventory
+// A thing with and without the component, suits of 0 to 4 parts, parts that are there, missing or counted below 0; other holders or none.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* self, void* edx, void* thing, long suit);
+#pragma comment(linker, "/alternatename:@Function@16=?SetThingAsWearingClothingSuit@CTCInventoryClothing@@AAEXAAVCThing@@J@Z")
+static char g_self[0x160]; static void* g_manager[2]; static void* g_table[8]; static char g_base[0x80], g_def[2][0x120]; static long g_number; static bool g_known = true;
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void __fastcall Delete(void* d) { Log(d == g_base ? "base-gone" : d == g_def[0] ? "def-gone" : "def2-gone"); }
+static void SetDefinitions(long base, long def, long def2)            // what others hold of the three definitions; 0 = the row's own handle is the last
 {
-    if (!g_suit) return false;
-    ++g_suit->m_refCount; out->Object = g_suit; return true;
+    for (int i = 0; i < 8; ++i) g_table[i] = (void*)Wrong; g_table[1] = (void*)Delete; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def);
+    At<void*>(g_base, 0) = At<void*>(g_def[0], 0) = At<void*>(g_def[1], 0) = g_table; At<long>(g_base, 4) = base; At<long>(g_def[0], 4) = def; At<long>(g_def[1], 4) = def2;
 }
-static CDefClassBase* g_classDef = 0; static long g_askedIndex = 0;
-class CDefinitionManager { public:
-    bool GetDef(long index, CDefPointer<CDefClassBase>* out);
-};
-bool CDefinitionManager::GetDef(long index, CDefPointer<CDefClassBase>* out)
-{
-    g_askedIndex = index;
-    if (!g_classDef) return false;
-    ++g_classDef->m_refCount; out->Object = g_classDef; return true;
-}
-static CDefinitionManager g_manager; static long g_counts[64];
-namespace NInventory {
-class CTCInventoryBase { public:
-    unsigned char _pad00[0x130];
-    CDefinitionManager* GetDefinitions() { return &g_manager; }
-    long GetNumberOfItemsOfTypeInInventory(long itemType) { Log("count", itemType); return g_counts[itemType]; }
-};
-struct CTCInventoryClothing : CTCInventoryBase {
-    void SetThingAsWearingClothingSuit(CThing* thing, long suitDefIndex);
-};
-void CTCInventoryClothing::SetThingAsWearingClothingSuit(CThing* thing, long suitDefIndex)
-{
-    CTCHeroAttachableAppearanceModifiers* modifiers;
-    if (thing->GetInterface(&modifiers, 0x5E)) {
-        modifiers->RemoveAllAppearanceModifiers(APPEARANCE_MODIFIER_CLOTHING);
-        CDefPointer<CDefClassBase> def;
-        def.Object = 0;
-        GetDefinitions()->GetDef(suitDefIndex, &def);
-        CDefPointer<CHeroSuitDef> suit;
-        suit.Object = 0;
-        def->GetSubDef(&suit);
-        CHeroSuitDef* suitDef = suit.Object;
-        for (SNode* it = suitDef->SuitParts.begin(); it != suitDef->SuitParts.end(); it = _M_increment(it)) {
-            if (GetNumberOfItemsOfTypeInInventory(it->second) > 0)
-                modifiers->AddAppearanceModifierWithReplace(it->second);
-        }
-        modifiers->EditFrameUpdate();
-        if (--suitDef->m_refCount == 0)
-            suitDef->Destroy();
-        CDefClassBase* owner = def.Object;
-        if (owner && --owner->m_refCount == 0)
-            owner->Destroy();
-    }
-}
-}
+extern "C" void* __fastcall GetManager(const void* self) { CHECK(self == g_self); return g_manager; }
+extern "C" void** __fastcall GetConstDefinition(void* manager, void*, void** result, long index) { CHECK(manager == g_manager && index == g_number); *result = g_known ? g_base : 0; if (g_known) ++At<long>(g_base, 4); return result; }
+#pragma comment(linker, "/alternatename:?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ=@GetManager@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@GetConstDefinition@16")
+
+struct Part { long Type; void* Object; };
+static void SetParts(char* thing, Part* parts, int n) { memset(thing + 0x20, 0, 36); for (int i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n; }
+extern "C" bool __fastcall TestBit(const unsigned long* bits, void*, unsigned int bit) { return (bits[bit >> 5] >> (bit & 31)) & 1; }
+#pragma comment(linker, "/alternatename:?test@?$bitset@$0BBC@@std@@QBE_NI@Z=@TestBit@12")
+struct Node { long Color; Node* Parent; Node* Left; Node* Right; long First; long Second; }; static Node g_nodes[5]; static char g_thing[0xC0], g_wear[4], g_other[4]; static int g_have[4];
+extern "C" void* FindSuit() { ++At<long>(g_def[0], 4); return g_def[0]; }
+extern "C" void __fastcall TakeOff(void* wear, void*, long kind) { CHECK(wear == g_wear && kind == 2); Log("off"); }
+extern "C" void __fastcall PutOn(void* wear, void*, long item) { CHECK(wear == g_wear); char b[20]; sprintf(b, "on%ld", item); Log(b); }
+extern "C" void __fastcall Upload(void* wear) { CHECK(wear == g_wear); Log("upload"); }
+extern "C" long __fastcall Count(const void* self, void*, long item) { CHECK(self == g_self && item >= 70 && item < 74); return g_have[item - 70]; }
+#pragma comment(linker, "/alternatename:?FindDef_CDefClassBase_GetSubDef_1@@YAPAXXZ=_FindSuit")
+#pragma comment(linker, "/alternatename:?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z=@TakeOff@12")
+#pragma comment(linker, "/alternatename:?AddAppearanceModifierWithReplace@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z=@PutOn@12")
+#pragma comment(linker, "/alternatename:?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ=@Upload@4")
+#pragma comment(linker, "/alternatename:?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z=@Count@12")
 int main()
 {
-    static CThing thing; static CInterfaceMap::SEntry entries[2]; static CTCHeroAttachableAppearanceModifiers mods; static CHeroSuitDef suit; static CDefClassBase classDef;
-    memset(&thing, 0, sizeof(thing)); entries[0].type = 0x10; entries[1].type = 0x5E; entries[1].component = &mods;
-    thing.m_interfaces.first = entries; thing.m_interfaces.last = entries + 2; thing.m_present.bits[0x5E >> 5] |= 1UL << (0x5E & 31);
-    g_header._M_left = &g_nodes[0]; for (int i = 0; i < 3; ++i) { g_nodes[i].first = i; g_nodes[i].second = 20 + i; }
-    suit.m_refCount = 1; suit.SuitParts._M_header = &g_header; classDef.m_refCount = 1; g_suit = &suit; g_classDef = &classDef;
-    g_counts[20] = 1; g_counts[21] = 0; g_counts[22] = 3;
-    NInventory::CTCInventoryClothing inv; memset(&inv, 0, sizeof(inv));
-    inv.SetThingAsWearingClothingSuit(&thing, 42);
-    CHECK(g_askedIndex == 42); CHECK(suit.m_refCount == 1 && classDef.m_refCount == 1 && g_destroyed == 0);
-    CHECK(g_logN == 7); CHECK(strcmp(g_log[0], "remove") == 0 && g_logArg[0] == 2);
-    CHECK(strcmp(g_log[1], "count") == 0 && g_logArg[1] == 20); CHECK(strcmp(g_log[2], "add") == 0 && g_logArg[2] == 20);
-    CHECK(strcmp(g_log[3], "count") == 0 && g_logArg[3] == 21); CHECK(strcmp(g_log[4], "count") == 0 && g_logArg[4] == 22);
-    CHECK(strcmp(g_log[5], "add") == 0 && g_logArg[5] == 22); CHECK(strcmp(g_log[6], "update") == 0);
-    // defs held only by the lookups are destroyed
-    suit.m_refCount = 0; classDef.m_refCount = 0; g_logN = 0;
-    inv.SetThingAsWearingClothingSuit(&thing, 42); CHECK(g_destroyed == 2);
-    // no modifiers component: nothing happens
-    thing.m_present.bits[0x5E >> 5] = 0; g_logN = 0; g_askedIndex = 0;
-    inv.SetThingAsWearingClothingSuit(&thing, 42); CHECK(g_logN == 0 && g_askedIndex == 0);
-    if (fails == 0) printf("005b3d7a_TEST PASS\n"); else printf("005b3d7a_TEST FAIL\n");
-    return fails;
+    for (int k = 0; k < 5 * 81 * 4; ++k) for (int m = 0; m < 8; ++m) {
+        int parts = k % 5, i, c = k / 5 % 81, base = k / 405 & 1, def = k / 405 >> 1; bool there = m & 1, near_ = (m & 2) != 0, past = (m & 4) != 0; g_number = 0x20000 + k; SetDefinitions(base, def, 5); Node* h = &g_nodes[4]; At<void*>(g_def[0], 0x28) = h; At<long>(g_def[0], 0x2C) = parts;
+        for (i = 0; i < 4; ++i) { g_have[i] = c % 3 - 1; c /= 3; g_nodes[i].First = i + 1; g_nodes[i].Second = 70 + i; g_nodes[i].Color = 1; g_nodes[i].Left = 0; g_nodes[i].Right = i + 1 < parts ? &g_nodes[i + 1] : 0; g_nodes[i].Parent = i ? &g_nodes[i - 1] : h; } h->Color = 0; h->Parent = parts ? &g_nodes[0] : 0; h->Left = parts ? &g_nodes[0] : h; h->Right = parts ? &g_nodes[parts - 1] : h;
+        Part p[5]; int n = 0; if (near_) { p[n].Type = 0x5A; p[n++].Object = g_other; p[n].Type = 0x5D; p[n++].Object = g_other; } if (there && !past) { p[n].Type = 0x5E; p[n++].Object = g_wear; } if (near_) { p[n].Type = 0x5F; p[n++].Object = g_other; } p[n].Type = 0; p[n].Object = past ? g_wear : g_other; SetParts(g_thing, p, n); if (there) At<unsigned long>(g_thing, 0x28) |= 0x40000000;                // past: the bit is set, the map lacks the component: the entry behind the last one is read
+        char want[120]; want[0] = 0; if (there) { strcpy(want, "off "); for (i = 0; i < parts; ++i) if (g_have[i] > 0) sprintf(want + strlen(want), "on%d ", 70 + i); strcat(want, "upload "); if (!def) strcat(want, "def-gone "); if (!base) strcat(want, "base-gone "); }
+        Function(g_self, 0, g_thing, g_number); EXPECT(want); CHECK(At<long>(g_base, 4) == base && At<long>(g_def[0], 4) == def);
+    }
+    printf(g_fails ? "005b3d7a_TEST FAIL\n" : "005b3d7a_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

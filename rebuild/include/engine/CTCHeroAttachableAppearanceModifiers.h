@@ -188,6 +188,23 @@ public:
 #endif
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ONCREATE
+    // Opt-in (kit C_GETSUBDEF_1, the unit file of rows 0x007079E0 OnCreate / 0x00707930 UploadChangesToGraphics). Ego_r.pdb, FableWin.pdb and
+    // Ego_d.pdb: ?AddAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z (public, one long), ?UpdateHiddenModifiers@..@@AAEXXZ,
+    // ?UpdateHiddenMaterials@..@@AAEXXZ (private), ?UploadChangesToGraphics@..@@QAEXXZ (public). FableWin.pdb has the bodies in
+    // tc_hero_attachable_appearance_modifiers.cpp, lines 221-237, 137-178 and 80-90. Declarations only: no layout change.
+public:
+    void AddAppearanceModifier(long modifier_def_index);                 // 0x00706880
+#ifndef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_UPLOADCHANGES
+    void UploadChangesToGraphics();                                      // 0x00707930
+#endif
+private:
+    void UpdateHiddenModifiers();                                        // 0x00706040
+#if !defined(FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29) || !defined(FABLE_RETAIL_HERO_HIDDEN_MATERIALS)
+    void UpdateHiddenMaterials();                                        // 0x00706510
+#endif
+public:
+#endif
 };
 #pragma pack(pop)
 #ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29

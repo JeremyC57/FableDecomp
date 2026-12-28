@@ -1,0 +1,17 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?StatGetTypeName@CCreatureDef@@SI?AVCCharString@@XZ
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ

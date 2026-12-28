@@ -2,7 +2,8 @@
 // Grade: RELOCATION_MATCH -- the real GetSubDef body (size 246 -> 244) plus the GetInterface entry pick written as the
 // ternary `((it == map->last || typeId < it->type) ? map->last : it)->component` (retry 10b20 lever): the two reads of
 // map->last outweigh `this` in the esi/edi tie, giving retail this=edi (edi pushed at entry) and thingDef/owner=esi.
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCInventoryStats@@UAEXXZ
+// Inline-budget: __forceinline on GetInterface -- Fable.exe has it expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x44 - 0x21] removed re-padded by-value maps +8.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -15,88 +16,37 @@
 // @ 0x00410DE0 on the owner's UsingComponents (+0x20), the const component-map LowerBound @ 0x004365B0, the defs' slot 1 on
 // release.
 // Shape: the landed CTCInventoryExperience::OnCreate (0x0057713F) / CTCInventoryTrade::OnCreate (0x0059C8F2) def dance (the
-// null-safe conversion to the CBase secondary base, the owner def add-ref'd and released by hand around GetSubDef, the sub-def
+// null-safe conversion to the CBase secondary base, a copy of the owner's def handle around GetSubDef, the sub-def
 // released without a null test at the end); each component is the landed GetInterface bitset-test + const LowerBound shape
 // with the owner re-read, the size-optimised `push 68h ; pop ebx` constant serving the test and the key.
 // Layout: CThing PDef +0x70; CCreatureDef StatsScreenInventory retail +0x90 (PDB +0xA0); retail CTCInventoryBase 0x130 bytes
 // with CBase at +0x130; CTCInventoryStats CreaturesKilled +0x134 (12-byte map), pMannequin +0x140, UseMannequin +0x144,
 // lastCategoryIdx +0x148, pTCHeroExperience +0x14c, pTCHeroStats +0x150 (PDB minus 0x18).
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "fable_compiler.h"
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
-FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_refCount;                            // +0x04
-    void Release() { if (DecRefToZero(m_refCount)) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    T* operator->() const { return Object; }
-};
-class CCreatureDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x90 - 0x08];
-    long StatsScreenInventory;                  // +0x90 (PDB +0xA0)
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-struct CDefSubRef { long DefIndex; };
-class CDefinitionManager { public:
-    CDefPointer<CDefPointeeBase> GetDef(long index);    // 0x009ADA10 (hidden result)
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual const CDefSubRef* FindSubDef(const CCharString& typeName);   // slot 14 (+0x38)
-    unsigned char _pad08[0x1c - 0x08];
-    CDefinitionManager* DefManager;                     // +0x1c
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-// 0x00485815 CDefClassBase::GetSubDef<CCreatureDef>, the retail body: look the sub def up by its class name, fetch it from
-// the definition manager and assign it into *out (addref/release); only *out is written, so the caller's def word does
-// not escape the call.
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* outConst) const
-{
-    CDefClassBase* self = const_cast<CDefClassBase*>(this);
-    CDefPointer<CCreatureDef>* out = reinterpret_cast<CDefPointer<CCreatureDef>*>(outConst);
-    const CDefSubRef* sub = self->FindSubDef(CCharString("CCreatureDef"));
-    if (!sub)
-        return false;
-    CCreatureDef* def;
-    {
-        CDefPointer<CDefPointeeBase> fetched = self->DefManager->GetDef(sub->DefIndex);
-        def = (CCreatureDef*)fetched.Object;
-        if (def)
-            ++def->m_refCount;
-        if (fetched.Object) {
-            fetched.Object->Release();
-            fetched.Object = 0;
-        }
-    }
-    if (out->Object != def) {
-        if (out->Object) {
-            out->Object->Release();
-            out->Object = 0;
-        }
-        out->Object = def;
-        if (def)
-            ++def->m_refCount;
-    }
-    if (def)
-        def->Release();
-    return true;
-}
-#pragma auto_inline(on)
 class CTCBase;
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing { public:
     unsigned char _pad00[0x20];
@@ -104,6 +54,7 @@ class CThing { public:
     CInterfaceMap Components;                   // +0x44
     unsigned char _pad54[0x1c];
     CDefPointer<CDefClassBase> PDef;            // +0x70
+    CDefPointer<CDefClassBase> GetPBaseDef() const { return PDef; }
     template <class T> FABLE_FORCEINLINE void GetInterface(long typeId, T** out) const
     {
         if (UsingComponents.test(typeId)) {
@@ -155,17 +106,10 @@ public:
 void CTCInventoryStats::OnCreate()
 {
     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager()->RegisterScreen(*this);
-    CDefClassBase* thingDef = ParentThing->PDef.Object;
     CDefPointer<const CCreatureDef> def;
-    def.Object = 0;
-    if (thingDef)
-        ++thingDef->m_refCount;
-    thingDef->GetSubDef(&def);
-    if (thingDef && --thingDef->m_refCount == 0)
-        thingDef->Destroy();
+    ParentThing->GetPBaseDef()->GetSubDef(&def);
     SetPDef(def->StatsScreenInventory);
     reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
     ParentThing->GetInterface(0x68, &pTCHeroExperience);
     ParentThing->GetInterface(4, &pTCHeroStats);
-    const_cast<CCreatureDef*>(def.Object)->Release();
 }

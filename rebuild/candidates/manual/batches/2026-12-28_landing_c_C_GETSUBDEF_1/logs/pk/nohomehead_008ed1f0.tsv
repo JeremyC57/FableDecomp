@@ -1,0 +1,10 @@
+??$_Construct@U?$pair@JVCCharString@@@std@@U12@@std@@YAXPAU?$pair@JVCCharString@@@0@ABU10@@Z
+??0?$CDefHolder@$$CBVCThingBaseDef@@@@QAE@PAUCDefPointeeBase@@@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??0?$pair@JVCCharString@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CDefHolder@$$CBVCThingBaseDef@@@@QAE@XZ
+??1?$pair@JVCCharString@@@std@@QAE@XZ
+??C?$CDefHolder@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetItemDef@CTCContainer@@QBEPAUCDefPointeeBase@@J@Z
+?PersistsGameState@CThingBaseDef@@QBE_NXZ

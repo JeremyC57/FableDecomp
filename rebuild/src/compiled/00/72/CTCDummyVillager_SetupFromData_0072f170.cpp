@@ -13,6 +13,8 @@
 // Name fix (agentNF10 2026-11-11): moved off the local CTCBase / CTCDummyVillager / CDefinitionManager / CDefClassBase / CDefPointer
 // stand-ins onto the shared headers. The thing def handle is CDefPointer<const CThingBaseDef>, so 0x0042AF3C binds GetDef<CThingBaseDef>
 // (was GetDef<CDefClassBase>, which belongs to 0x0042B144: agentNF9 NAME_FIXES); the row's own symbol takes the PDB spelling.
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCBASE_WORLDSEED
@@ -25,7 +27,6 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // NF349: GetDef<T> copies = retail (the re-reading SetDynamicCast, owner 0x0066C340; as 0x0066B370)
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CRESOURCE
@@ -46,6 +47,8 @@
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CCreatureDef.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingBuilding.h"

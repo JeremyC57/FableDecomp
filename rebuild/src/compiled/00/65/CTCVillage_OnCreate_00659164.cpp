@@ -1,5 +1,6 @@
 // CTCVillage::OnCreate() -- takes the village def from the thing's def, copies its default stance to the hero, clears the guard respawn and curfew state, schedules the next guard respawn from the hero's renown ratio when the hero is alive, sets the light state from the time of day and resets the crier
 // Leaf: ?OnCreate@CTCVillage@@UAEXXZ
+// Inline-budget: __forceinline on GetTC -- Fable.exe has it expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed re-padded by-value maps +8.
 // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -18,78 +19,40 @@
 //          LightActiveStateToChange +0xcc, MaxFrameToAssignTask +0xd0; CThing def index (ushort) +0x8c, bitset +0x20,
 //          interface map +0x44; CVillageDef::DefaultStanceToHero +0x38; CVillagePeopleDef GuardRespawnMaxRenownBasedOffset
 //          +0xc0; CMainGameComponent::Get() +0x24 the world.
-// Shape: frame-pointer size TU; the thing def and the people def are out-locals whose lookups are this TU's / link-time
-//        knowledge (stand-ins below), so VC keeps the thing def in ebx (reloaded from its slot once ebx holds the 0x14
+// Shape: frame-pointer size TU; the thing def and the people def are out-locals whose lookups VC7.1 sees
+//        (the shared bodies of engine/CDefinitionManager.h and engine/CDefClassBase_GetSubDef.h), so it keeps the thing def in ebx (reloaded from its slot once ebx holds the 0x14
 //        key) and the people def is read back for the release; the hero stays in edi: IS_THING_ALIVE<const CThing*> takes a converted
 //        temporary copy (its frame word then holds the lookup key).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CREATE_VILLAGER_PASS27
+#define FABLE_RETAIL_BASE_OBJECT
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CVillageDef.h"
+#include "engine/CVillagePeopleDef.h"
+#include "engine/CGameDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CVILLAGEDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 class CThing;
 class CTCBase;
 
-struct CDefBase {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_count;                               // +0x04
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
-template<class T> class CDefPointer { public:
-    CDefBase* Object;                           // the pointee as its non-const base (engine/CDefPointer.h)
-    CDefPointer() : Object(0) {}
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) Object->Release(); }
-    T* operator->() const { return static_cast<T*>(Object); }
-};
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // GetSubDef<CVillageDef> 0x0065F440 / <CVillagePeopleDef> 0x00512FE0 (Ego_r / FableWin templates)
-};
-class CThingBaseDef : public CDefClassBase { public: };
-class CVillageDef : public CDefClassBase { public:
-    unsigned char _pad_0x08[0x30];
-    long          DefaultStanceToHero;          // +0x38 (EVillageStanceToHero)
-};
-class CVillagePeopleDef : public CDefClassBase { public:
-    unsigned char _pad_0x08[0xb8];
-    long          GuardRespawnMaxRenownBasedOffset;   // +0xc0
-};
-
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
-};
-class CGameDefinitionManager : public CDefinitionManager
-{
-};
-CDefBase* FindRef_CDefinitionManager_GetDef_0(long index);   // stand-in callees of the stand-in bodies below
-CDefBase* FindRef_CThingDef_GetSubDef_0(const CDefClassBase* def);
-// Stand-in bodies (the real ones are out of line: 0x0042AF3C elsewhere, 0x00512FE0 in another TU; retail's link-time
-// knowledge): they only write the def through the out parameter, so VC7.1 knows the caller's address-taken pointer does
-// not escape the call.
-#pragma auto_inline(off)
-template <> bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
-{
-    CDefBase* def = FindRef_CDefinitionManager_GetDef_0(index);
-    if (!def)
-        return false;
-    out->Object = def;
-    return true;
-}
-template <> bool CDefClassBase::GetSubDef<CVillagePeopleDef>(CDefPointer<const CVillagePeopleDef>* out) const
-{
-    CDefBase* def = FindRef_CThingDef_GetSubDef_0(this);
-    if (!def)
-        return false;
-    out->Object = def;
-    return true;
-}
-#pragma auto_inline(on)
-
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "engine/CVectorMap.h"
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing {
 public:
@@ -193,3 +156,9 @@ void CTCVillage::OnCreate()
     MaxFrameToAssignTask = -1;
     ResetCrier();
 }
+
+// VC7.1 compiles the template copies of a file in the mode that holds at its end. The function above is size-mode code; the homes of the four copies
+// GetSubDef<CVillagePeopleDef> 0x00512FE0, LowerBound 0x0040F020, CDefPointer<const CVillagePeopleDef>::Release 0x0050BFF0 and its destructor 0x0050F820 are in the command line's mode.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif

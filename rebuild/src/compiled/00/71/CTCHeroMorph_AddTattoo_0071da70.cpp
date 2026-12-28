@@ -1,7 +1,7 @@
 // CTCHeroMorph::AddTattoo(long tattooDefIndex) -- look the tattoo item def up by global index and apply its tattoo sub-def: one that removes all tattoos clears the list; otherwise every existing tattoo covering an overlapping body area is erased and the def appended; then the morph is marked changed at the current world frame
 // Leaf: ?AddTattoo@CTCHeroMorph@@QAEXJ@Z
 //
-// Retail 0x0071DA70, 340 bytes (+12 int3 padding, `ret 4`). Ego_r.pdb `?AddTattoo@CTCHeroMorph@@QAEXJ@Z` (the third AddTattoo
+// Retail 0x0071DA70, 342 bytes (+12 int3 padding, `ret 4`). Ego_r.pdb `?AddTattoo@CTCHeroMorph@@QAEXJ@Z` (the third AddTattoo
 // overload; 0x0071D7C0 is AddTattoo(const CThing&)).
 // Callees: CTCBase::GetDefinitionManager @ 0x006869D0, CDefinitionManager::GetDef<CThingBaseDef>(long, CDefPointer*) @ 0x0042AF3C,
 // CDefClassBase::GetSubDef<const CTattooDef>(CDefPointer*) const @ 0x005B1EFC, vector<CDefPointer>::clear() @ 0x00721600 and
@@ -12,6 +12,8 @@
 // Layout: as 0x0071D7C0 (Tattoos +0x1c, FrameTattoosChanged +0x34, Changed +0x3d; CTattooDef RemovesAllTattoos +0x3c,
 // CoversBodyAreaFlags +0x40, SpecificCoversBodyAreaFlags +0x48).
 // B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; the vector members and 0x005B1EFC are called by their own names.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
 #define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
@@ -24,11 +26,7 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_COPY
-#define FABLE_RETAIL_STLP_COPY_NOINLINE
-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
-#define FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE
 #define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -63,24 +61,6 @@
 #include "engine/CTCHeroMorph.h"
 #include "engine/CTCHeroMorph_SerialiseOwners.h"
 
-// GetDef<CThingBaseDef> (0x0042AF3C) keeps its stand-in body, as before: eight other landed rows also define it strongly.
-void* FindDef(const CDefinitionManager* manager, long index);
-void ReleaseDef(void* def);
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
-{
-    void* def = FindDef(this, index);
-    if (!def)
-        return false;
-    void* old = *(void**)out;
-    if (old != def) {
-        if (old)
-            ReleaseDef(old);
-        *(void**)out = def;
-    }
-    return true;
-}
-#pragma auto_inline(on)
 
 static inline bool TattoosOverlap(const CTattooDef* a, const CTattooDef* b)
 {

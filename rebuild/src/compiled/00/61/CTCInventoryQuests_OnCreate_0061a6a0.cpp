@@ -13,12 +13,14 @@
 //   CWideString(const unsigned short*) 0x0099B6B0 / operator= 0x0099B7D0 / ~CWideString 0x0099B510; the defs' slot 1 (Delete).
 // Globals: the quest-card item selection index 0x013B8C64 and count 0x013B8C68 (module statics; the established descriptive
 //   spellings g_testQuestIndex / g_testQuestCount; IncrementQuestCardItemSelection 0x0061A1A0 wraps the index at the count).
-// Shape: the base def is a GetPBaseDef() copy (add-ref / release around GetSubDef); the same-TU GetSubDef<CCreatureDef> body lets
+// Shape: the base def is a GetPBaseDef() copy (add-ref / release around GetSubDef); the shared GetSubDef<CCreatureDef> body (engine/CDefClassBase_GetSubDef.h) lets
 //   VC7.1 keep the sub-def in ebp and drop the final release's null test; the item loop is a do-while (no aligned loop head, i = 0 in
 //   esi before the statics are stored); each header text is a block-scoped CWideString copy-initialised from the literal (the
 //   implicit conversion re-takes the temporary's address with `lea` after 0x0099B6B0; `CWideString(L"...")` pushes eax instead).
 // Headers: FABLE_HDR_OVERLAY=$A/hdr (CTCInventoryQuests.h, CQuestCardItem.h, CCreatureDef.h, NInventory_CTCInventoryBase.h,
 //   NHeroInformationScreens_CManager.h opt-ins).
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS
@@ -43,6 +45,8 @@
 #include "engine/CDefClassBase.h"
 #include "engine/CDefString.h"
 #include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CCreatureDef.h"
@@ -53,21 +57,6 @@
 
 extern long g_testQuestIndex;                    // 0x013B8C64 (quest-card item selection index; established spelling)
 extern long g_testQuestCount;                    // 0x013B8C68 (quest-card item count; established spelling)
-
-// GetSubDef<CCreatureDef> 0x00485815 (the landed CTCTalk::OnCreate 0x006E2C00 body): retail instantiated it in this TU, so VC7.1
-// sees that the out slot is not captured and keeps the sub-def pointer in ebp to the end, releasing it without a null test
-// (0x0061A701 `mov ebp,[esp+10h]` ... 0x0061A86F `dec dword ptr [ebp+4]`). Kept out of line, as retail calls it.
-template <>
-bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CCreatureDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
 
 enum { QUEST_CARD_SELECT_PRIMITIVE_COUNT = 4, QUEST_CARD_ITEM_COUNT = 6 };
 

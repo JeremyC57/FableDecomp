@@ -1,32 +1,6 @@
-// CTCEnemy::SetFaction(const CCharString& faction) -- look the named faction up in the world's faction manager and keep it
+// CTCEnemy::SetFaction(const CCharString& faction) -- looks the named faction up in the world's faction manager and keeps it
 // Leaf: ?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0076C810, 30 bytes, thiscall, `ret 4`.
-// Identity (naming wave 25): Ego_r.pdb ?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z and the catalog name. Callees:
-//   ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ 0x00686A80 (DECISIONS_W24_RESOLVED item 7), ?GetPFaction@CFactionManager@@QBEPAVCFaction@@
-//   ABVCCharString@@@Z 0x006B93D0 (Ego_r.pdb; bound by 0x00771540). Layout: CWorld +0x54 scoped_ptr<CFactionManager> PFactionManager
-//   (Ego_r.pdb / engine/CWorld.h); CTCEnemy +0x18 CFaction* PFaction (Ego_r.pdb +0x28: the two STLport lists EnemyThings / AllyThings
-//   are 4 bytes each in retail). Was a free SetFaction over an Enemy_GetObj stand-in and Sub::resolve.
-class CCharString;
-class CFaction;
-class CFactionManager { public:
-    CFaction* GetPFaction(const CCharString& name) const;   // 0x006B93D0
-};
-class CWorld { public:
-    unsigned char _pad00[0x54];
-    CFactionManager* PFactionManager;                    // +0x54 scoped_ptr<CFactionManager> (its one pointer, as the landed CWorld models)
-};
-class CTCBase {
-protected:
-    const CWorld& PeekWorld() const;                     // 0x00686A80
-};
-class CTCEnemy : public CTCBase { public:
-    void*         __vftable;                             // +0x00 (CTCBase)
-    unsigned char _pad04[0x18 - 0x04];
-    CFaction*     PFaction;                              // +0x18
-    void SetFaction(const CCharString& faction);
-};
-void CTCEnemy::SetFaction(const CCharString& faction)
-{
-    CFactionManager* manager = PeekWorld().PFactionManager;   // the manager in a local: the argument push follows the PeekWorld call
-    PFaction = manager->GetPFaction(faction);
-}
+// Pick-any: ??0?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z (home 0x00655AD8, size mode) is emitted here in speed mode but not referenced; the copy is the one the landed 0x0076C8A0 emits (PK_DEBT).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0076C810, 30 bytes.
+// Unit: include-only row (Option S) of 0x0076C8A0, the constructor, whose file defines this function (FableWin.pdb: tc_enemy.cpp, lines 50-52).
+#include "../src/compiled/00/76/CTCEnemy_CTCEnemy_0076c8a0.cpp"

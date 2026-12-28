@@ -16,13 +16,15 @@
 //          GoldDonated +0x4c, StallLike +0x50, Alarm +0x54; CThing DefIndex word +0x8c; CShopDef DefaultStock +0x40
 //          (STLport vector of 0x48-byte CShopItemDef: Type +0x28, CShopItem +0x2c); CShopItem Quantity +0x00, MaxStock +0x08; the world's game
 //          time manager +0x1c, day +0x14.
-// Shape: both defs are null-tested CDefPointer locals with GetDef/GetSubDef stand-ins (landed GetName idiom), the shop def
+// Shape: both defs are null-tested CDefPointer locals; GetDef<CThingBaseDef> and GetSubDef<CShopDef> are the shared bodies; the shop def
 //        out pointer in the dead `thing` argument slot; the stock copy is a 28-byte struct assignment (`rep movsd`) and the
 //        quantity is STLport `max` (`a < b ? b : a` over references).
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 
 template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? b : a; }
 
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
 #define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32   // ??_G of CIntelligentPointer<CThingCreatureBase> 0x004D6915 is size code
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
@@ -50,26 +52,6 @@ template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? 
 #include "engine/CShopItemDef.h"
 #include "engine/CShopDef.h"
 
-// GetDef<CThingBaseDef> 0x0042AF3C: the shared template's text (engine/CDefinitionManager.h) as a strong definition, as this row had one;
-// other landed rows still define the symbol strongly.
-#ifdef _MSC_VER
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-#endif
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
-{
-    if (index > 0) {
-        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-        if (def.Get()) {
-            out->SetDynamicCast(def);
-            return true;
-        }
-    }
-    return false;
-}
-#ifdef _MSC_VER
-#pragma optimize("", on)
-#endif
 
 class CThing { public:
     unsigned char  _pad00[0x8c];

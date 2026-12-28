@@ -4,93 +4,45 @@
 // Callees: CCharString(const CCharString&) @ 0x0099EC30 (the pair, then the placement copy), the item vector's
 // _M_insert_overflow @ 0x0074FCE0 (manifest "std::vector_InsertRangeWithCopy"), ~CCharString @ 0x0099EAE0,
 // CThing::IsGameStatePersisted() const @ 0x004C8280, CTCBase::GetDefinitionManager() @ 0x006869D0, CDefinitionManager::GetDef<T>
-// (long, CDefPointer*) @ 0x0042AF3C (manifest "GetDef<CSpecialAbilitiesDrunkennessDef>", byte twin), CThing::
+// (long, CDefPointer*) @ 0x0042AF3C, CThing::
 // SetAsGameStatePersisted(bool) @ 0x004C7880, the def's virtual slot 1 on the last release.
-// Layout: CTCContainer (Ego_r.pdb) ContainerItems vector<pair<long, CCharString>> +0x0c (8-byte elements); the item def's flag
-// byte +0x42 bit 1 (named descriptively).
-// Shape: a pair<long, CCharString> local (index stored next to the string copy) handed to the inline STLport push_back
-// (placement memberwise copy / _M_insert_overflow with the __false_type tag in the dead index slot); the def out pointer also
-// reuses the dead index slot, the def taken out of it into a holder whose release loses its null test after the flag read.
-// NF254 (2026-11-22, CODEXP27 L4 / L5 family): the item vector and its element were the row-local CContainerItemVector / SContainerItem /
-//   CCharString stand-ins (bound 0x0074FCE0 as ?_M_insert_overflow@CContainerItemVector@@...); they now come from the shared headers
-//   (fable_string.h CCharString, stlport/fable_containers.h vector<pair<long, CCharString> > with the overflow declaration only:
-//   FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY), so the call binds the protected STLport spelling the self row 0x0074FCE0 defines.
-//   The other local models are as at HEAD.
-#define FABLE_RETAIL_CCHARSTRING
+// Shape: a pair<long, CCharString> temporary handed to the inline STLport push_back; the definition is a CDefPointer local whose release loses its null
+//   test after the flag (GameStatePersisted) is read.
+// Model: shared headers (kit C_GETSUBDEF_1): engine/CTCContainer.h, CThing.h, CThingBaseDef.h; GetDef<CThingBaseDef> 0x0042AF3C is the shared body of
+//   engine/CDefinitionManager.h. FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY: _M_insert_overflow is called at its home 0x0074FCE0.
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_REWARD_PICKUP_PASS27
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
-struct CDefPointeeBase {
-    virtual void v00();
-    virtual void Delete();                              // slot 1 (+0x04)
-    long m_refCount;                                    // +0x04
-};
-class CDefClassBase : public CDefPointeeBase { public: };
-class CThingBaseDef : public CDefClassBase { public:
-    unsigned char _pad08[0x42 - 0x08];
-    unsigned char Flags42;                              // +0x42 (bit 1: persist the container's game state)
-    bool PersistsGameState() const { return (Flags42 & 2) != 0; }
-};
-template <class T> class CDefPointer { public:     // the out slot (released through the holder below)
-    CDefPointeeBase* Object;                            // the pointee as its non-const base (engine/CDefPointer.h)
-    CDefPointer() : Object(0) { }
-};
-template <class T> struct CDefHolder {                  // the def taken out of the out pointer, released at the end
-    CDefPointeeBase* Object;
-    CDefHolder(CDefPointeeBase* object) : Object(object) { }
-    ~CDefHolder() { if (Object && --Object->m_refCount == 0) Object->Delete(); }
-    T* operator->() const { return static_cast<T*>(Object); }
-};
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef>
-};
-class CGameDefinitionManager : public CDefinitionManager
-{
-};
-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
-{
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CThing { public:
-    bool IsGameStatePersisted() const;                  // 0x004C8280
-    void SetAsGameStatePersisted(bool persisted);       // 0x004C7880
-};
-class CTCBase
-{
-public:
-    virtual ~CTCBase();
-    CThing* ParentThing;                                // +0x04
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
-};
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCContainer.h"
 
-class CTCContainer : public CTCBase { public:
-    unsigned char _pad08[0x0c - 0x08];
-    std::vector<std::pair<long, CCharString> > ContainerItems;   // +0x0c (Ego_r.pdb)
-    FABLE_FORCEINLINE CDefPointeeBase* GetItemDef(long defIndex) const
-    {
-        CDefPointer<const CThingBaseDef> out;
-        GetDefinitionManager().GetDef(defIndex, &out);
-        return out.Object;
-    }
-    void InsertItem(long defIndex, const CCharString& name);
-};
-
-void CTCContainer::InsertItem(long defIndex, const CCharString& name)
+void CTCContainer::InsertItem(long def_index, const CCharString& name)
 {
-    ContainerItems.push_back(std::pair<long, CCharString>(defIndex, name));
+    ContainerItems.push_back(std::pair<long, CCharString>(def_index, name));
     if (!ParentThing->IsGameStatePersisted()) {
-        CDefHolder<const CThingBaseDef> def(GetItemDef(defIndex));
-        if (def->PersistsGameState())
+        CDefPointer<const CThingBaseDef> def;
+        GetDefinitionManager().GetDef(def_index, &def);
+        if (def->GameStatePersisted)
             ParentThing->SetAsGameStatePersisted(true);
     }
 }

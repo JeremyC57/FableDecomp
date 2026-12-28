@@ -1,33 +1,55 @@
-// Behaviour test for CThingCreatureBase::GetCurrentMeshRadius (0x00664BA0), a model of the row: 1 when the thing has no hero-experience
-// component or its creature def has no CCreatureDef sub-def; otherwise LowValue + (HighValue - LowValue) * param, where param is the
-// def's RadiusWeight.GetParameter(experience) (a stub here). Dyadic values keep the arithmetic exact.
+// Behaviour test for 0x00664BA0: CThingCreatureBase::GetCurrentMeshRadius() -- for the hero, the radius between its two limits by the ability weight; 1 for everybody else
+// With and without hero experience and a creature definition; weights below, within and above the limits.
 #include <stdio.h>
-struct CTCHeroExperience { float Level; };
-struct CHeroAbilityStatWeight { float Scale; float GetParameter(const CTCHeroExperience& e) const { return e.Level * Scale; } };
-struct CFloatRange { float HighValue, LowValue; };
-struct CCreatureDef { CHeroAbilityStatWeight RadiusWeight; CFloatRange RadiusSpread; };
-struct Thing { const CTCHeroExperience* Experience; const CCreatureDef* SubDef; };
-static float GetCurrentMeshRadius(const Thing& t)
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CCreatureDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the creature's definition; 0 = the row's own handle is the last
 {
-    const CTCHeroExperience* ptc_hero_experience = t.Experience;
-    if (!ptc_hero_experience)
-        return 1.0f;
-    const CCreatureDef* pcreature_def = t.SubDef;
-    if (!pcreature_def)
-        return 1.0f;
-    float param = pcreature_def->RadiusWeight.GetParameter(*ptc_hero_experience);
-    float rad = pcreature_def->RadiusSpread.LowValue + (pcreature_def->RadiusSpread.HighValue - pcreature_def->RadiusSpread.LowValue) * param;
-    return rad;
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
+
+struct Part { long Type; void* Object; };
+static void SetParts(char* thing, Part* parts, int n)
+{
+    static Part copies[64][24]; static int calls; static unsigned long turn; int i, k = 0, left; turn = turn * 1103515245u + 12345u; left = !n || (turn >> 24) % 2 ? -1 : (int)((turn >> 16 & 0xFF) % n); ++calls; memset(thing + 0x20, 0, 36);
+    if (left >= 0) {                                    // one component has its bit, but no entry in the map: Fable.exe reads the entry behind the last one then
+        Part* copy = copies[calls % 64]; for (i = 0; i < n; ++i) if (i != left) copy[k++] = parts[i]; copy[k].Type = 0x7FFFFFFF; copy[k].Object = parts[left].Object; for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); parts = copy; n = k;
+    }
+    for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n;
+}
+
+extern "C" float __fastcall Function(const void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?GetCurrentMeshRadius@CThingCreatureBase@@QBEMXZ")
+static char g_self[0x100], g_experience[4], g_other[4]; static float g_weight;
+extern "C" float __fastcall GetParameter(const void* weight, void*, const void* experience) { CHECK(weight == g_def[0] + 0xD0 && experience == g_experience); Log("weight"); return g_weight; }
+#pragma comment(linker, "/alternatename:?GetParameter@CHeroAbilityStatWeight@@QBEMABVCTCHeroExperience@@@Z=@GetParameter@12")
 int main()
 {
-    int bad = 0;
-    CTCHeroExperience e = { 2.0f };
-    CCreatureDef d = { { 0.25f }, { 3.0f, 1.0f } };
-    Thing none = { 0, &d }, nodef = { &e, 0 }, full = { &e, &d };
-    if (GetCurrentMeshRadius(none) != 1.0f) ++bad;
-    if (GetCurrentMeshRadius(nodef) != 1.0f) ++bad;
-    if (GetCurrentMeshRadius(full) != 1.0f + 2.0f * 0.5f) ++bad;              // param 0.5: halfway between 1 and 3
-    printf(bad ? "00664ba0_TEST FAIL\n" : "00664ba0_TEST PASS\n");
-    return bad ? 1 : 0;
+    for (int k = 0; k < 16; ++k) for (g_weight = -0.5f; g_weight <= 1.5f; g_weight += 0.25f) {
+        bool part = k & 1, has = (k & 2) != 0, neighbours = (k & 4) != 0; int count = k >> 3; SetLookup(has, count); At<void*>(g_self, 0xE0) = g_base[0]; At<float>(g_def[0], 0xDC) = 1.75f; At<float>(g_def[0], 0xE0) = 0.5f;
+        Part p[3]; int n = 0; if (neighbours) { p[n].Type = 0x67; p[n++].Object = g_other; } if (part) { p[n].Type = 0x68; p[n++].Object = g_experience; } if (neighbours) { p[n].Type = 0x69; p[n++].Object = g_other; } SetParts(g_self, p, n);
+        float got = Function(g_self); CHECK(got == (part && has ? 0.5f + 1.25f * g_weight : 1.0f)); char want[60]; sprintf(want, "%s%s", part && has ? "weight " : "", part && has && !count ? "def-gone " : ""); EXPECT(want); LOOKED(part ? 1 : 0, count);
+    }
+    printf(g_fails ? "00664ba0_TEST FAIL\n" : "00664ba0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

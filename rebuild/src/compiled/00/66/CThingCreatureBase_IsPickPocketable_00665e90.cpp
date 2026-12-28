@@ -1,5 +1,6 @@
 // CThingCreatureBase::IsPickPocketable() -- true when the creature def allows pick-pocketing, the hero is alive, the creature is not watching the hero, and the hero is within 2 units
 // Leaf: ?IsPickPocketable@CThingCreatureBase@@QBE_NXZ
+// Inline-budget: __forceinline on GetInterface -- Fable.exe has it expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00665E90, 241 bytes (+15 int3), `ret`, bool in al.
@@ -12,50 +13,28 @@
 //   (`__fastcall`), the def's virtual slot 1 (+4) at a zero count.
 // Layout: retail CThing PBaseDef +0x70, dead flag +0x91 bit 0, interface bitset +0x20, interface map +0x44; CCreatureDef
 //   PickPocketable +0xCA (PDB +0xDA).
-// Shape: the sub-def out pointer is the zeroed `push ecx` word (a same-TU stand-in GetSubDef keeps its address from escaping,
+// Shape: the sub-def out pointer is the zeroed `push ecx` word (the shared GetSubDef body in sight keeps its address from escaping,
 //   so the def lives in ebp and the lookup key reuses the word); a null def skips to the single shared `return false` exit (no release); the success
 //   path releases inline and returns `mov al,1`, every failure joins one release + `xor al,al`.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 bool __fastcall GFWorld3DDistanceSmallerThan(const C3DVector& a, const C3DVector& b, float distance);   // 0x006614F0
-class CDefPointeeBase { public:                        // a counted definition object
-    virtual void v000();
-    virtual void DestroyDef();                  // slot 1 (+4): called when the count drops to zero
-    long m_refCount;                            // +4
-    void ReleaseDef()
-    {
-        if (--m_refCount == 0)
-            DestroyDef();
-    }
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template<class T> class CDefPointer { public:          // CDefPointer<const T>: one counted pointer to a definition
-    typename CDefNonConst<T>::Type* m_pObject;
-    CDefPointer() : m_pObject(0) { }
-};
-class CCreatureDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0xca - 0x08];
-    bool PickPocketable;                        // +0xca
-};
-class CDefClassBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -108,21 +87,18 @@ bool CThingCreatureBase::IsPickPocketable() const
 {
     CDefPointer<const CCreatureDef> out;
     PBaseDef->GetSubDef(&out);
-    CCreatureDef* def = out.m_pObject;
-    if (def) {
-        if (def->PickPocketable) {
+    if (!out.IsNull()) {
+        if (out->PickPocketable) {
             CThing* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
             CTCPerceiveThing* perceive;
             if (hero && !(hero->m_statusFlags & 1) && GetInterface(&perceive, 0x34)) {
                 if (perceive->GetPerceivedThing() != hero || !perceive->IsThingPerceived()) {
                     if (GFWorld3DDistanceSmallerThan(GetPos(), hero->GetPos(), 2.0f)) {
-                        def->ReleaseDef();
                         return true;
                     }
                 }
             }
         }
-        def->ReleaseDef();
     }
     return false;
 }

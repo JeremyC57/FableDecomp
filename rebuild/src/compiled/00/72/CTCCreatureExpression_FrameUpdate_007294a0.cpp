@@ -1,5 +1,6 @@
 // CTCCreatureExpression::FrameUpdate() -- every 16th frame (staggered by the thing's id) pick the creature's facial expression: expression 7 while it faces along the camera, else by the hero stats' morality (8 below 45%, 9 above 55%, scaled), else expression 1
 // Leaf: ?FrameUpdate@CTCCreatureExpression@@UAEXXZ
+// Inline-budget: __forceinline on SetExpressionInline -- Fable.exe has it expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail 0x007294A0, 445 bytes (plain `ret`). Ego_r.pdb ?FrameUpdate@CTCCreatureExpression@@UAEXXZ.
@@ -15,15 +16,31 @@
 // copy of the landed body (SetExpressionInline). The id is a named local read before the frame call; the camera through an
 // inline accessor; the dot product accumulates Z, Y, X in statements; the morality weights are named float locals.
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
-#include "fable_compiler.h"
 #define FABLE_RETAIL_CEXPRESSIONSET_ADD_GETRANDOMEXPRESSION   // ?GetRandomExpression@CExpressionSet@@QBEJW4EExpressionType@@AAK@Z 0x0086F510 (PDB)
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "fable_compiler.h"
 #include "engine/CExpressionSet.h"
 #include "engine/C3DVector.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
 struct CExpressionState {
     long          AnimIndex;                        // +0x00
     float         MaxWeight;                        // +0x04
@@ -38,50 +55,6 @@ struct CExpressionStateList {                       // STLport list<CExpressionS
     node* head;
     bool empty() const { return head->next == head; }
 };
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                         // slot 1
-    long m_refCount;                                // +4
-};
-
-class CCreatureDef : public CDefPointeeBase { public:
-    unsigned char   _pad08[0x38 - 0x08];
-    CExpressionSet* Expressions;                    // +0x38
-};
-
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template <class T>
-class CDefPointer { public:
-    typename CDefNonConst<T>::Type* Object;
-    CDefPointer() : Object(0) {}
-    ~CDefPointer()
-    {
-        if (DecRefToZero(Object->m_refCount))
-            Object->Destroy();
-    }
-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
-};
-
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 
 struct CThingFacing {
 #define VF(n) virtual void v##n();
@@ -103,7 +76,7 @@ class CThing { public:
     unsigned char  _pad64[0x70 - 0x64];
     CDefClassBase* PDef_Object;                     // +0x70
     unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long wanted)
+    template<class T> T* GetTC(long wanted)
     {
         ETCInterfaceType type = (ETCInterfaceType)(wanted);
         CInterfaceMap* map = &m_interfaces;
@@ -139,7 +112,6 @@ inline float Dot(const C3DVector& a, const C3DVector& b)
 // NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
 // block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCCreatureExpression stays the row's local
 // retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
-#define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
 
 class CTCCreatureExpression : public CTCBase { public:
@@ -163,7 +135,7 @@ FABLE_FORCEINLINE void CTCCreatureExpression::SetExpressionInline(long expressio
     }
     CDefPointer<const CCreatureDef> def;
     ParentThing->PDef_Object->GetSubDef(&def);
-    CExpressionSet* expressions = def->Expressions;
+    CExpressionSet* expressions = def->PExpressions.Data;
     long anim = expressions->GetRandomExpression((EExpressionType)expressionType, *GetWorld().GetWorldSeed());
     if (anim)
         ForcePrimaryExpression(anim, maxWeight);

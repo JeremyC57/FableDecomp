@@ -13,10 +13,25 @@
 // else Primary = false); the sub-def out pointer starts null; its object is read once (ebp) and released
 // at the end without a null test.
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
-#include "fable_compiler.h"
 #define FABLE_RETAIL_CEXPRESSIONSET_ADD_GETRANDOMEXPRESSION   // ?GetRandomExpression@CExpressionSet@@QBEJW4EExpressionType@@AAK@Z 0x0086F510 (PDB)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "fable_compiler.h"
 #include "engine/CExpressionSet.h"
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
 struct CExpressionState {
     long          AnimIndex;                        // +0x00
     float         MaxWeight;                        // +0x04
@@ -31,50 +46,6 @@ struct CExpressionStateList {                       // STLport list<CExpressionS
     node* head;
     bool empty() const { return head->next == head; }
 };
-
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                         // slot 1
-    long m_refCount;                                // +4
-};
-
-class CCreatureDef : public CDefPointeeBase { public:
-    unsigned char   _pad08[0x38 - 0x08];
-    CExpressionSet* Expressions;                    // +0x38
-};
-
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template <class T>
-class CDefPointer { public:
-    typename CDefNonConst<T>::Type* Object;
-    CDefPointer() : Object(0) {}
-    ~CDefPointer()
-    {
-        if (DecRefToZero(Object->m_refCount))
-            Object->Destroy();
-    }
-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
-};
-
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
 
 class CThing { public:
     unsigned char  _pad00[0x70];
@@ -114,7 +85,7 @@ void CTCCreatureExpression::SetExpression(long expressionType, float maxWeight)
     }
     CDefPointer<const CCreatureDef> def;
     ParentThing->PDef_Object->GetSubDef(&def);
-    CExpressionSet* expressions = def->Expressions;
+    CExpressionSet* expressions = def->PExpressions.Data;
     long anim = expressions->GetRandomExpression((EExpressionType)expressionType, *GetWorld().GetWorldSeed());
     if (anim)
         ForcePrimaryExpression(anim, maxWeight);

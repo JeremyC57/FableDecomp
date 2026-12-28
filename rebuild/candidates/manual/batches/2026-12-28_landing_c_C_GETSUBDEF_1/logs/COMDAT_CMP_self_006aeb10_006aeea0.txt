@@ -1,0 +1,10 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	f4600f55e32dead3acf3d43a5618d358f115b011	f4600f55e32dead3acf3d43a5618d358f115b011	same
+relocs	4	4	same
+  reloc	+b	type 6	?NullChar@CCharString@@1DB
+  reloc	+18	type 6	?GDefStringTable@@3VCDefStringTable@@A
+  reloc	+1d	type 20	?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z
+  reloc	+23	type 20	__stricmp
+IDENTICAL

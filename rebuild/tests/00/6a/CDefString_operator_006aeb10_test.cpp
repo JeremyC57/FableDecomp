@@ -1,43 +1,24 @@
-#include <cstdio>
-#include <cctype>
-
-// Host model of CDefString::operator==(const CCharString&): the def-table string at TablePos compared with the CCharString's
-// text by _stricmp (case-insensitive); an unassigned CCharString reads as "".
-static int stricmp_(const char* a, const char* b)
-{
-    for (;; ++a, ++b) {
-        int ca = std::tolower((unsigned char)*a), cb = std::tolower((unsigned char)*b);
-        if (ca != cb) return ca - cb;
-        if (ca == 0) return 0;
-    }
-}
-class CCharStringData { public: const char* m_pChars; unsigned int m_length; };
-class CCharString { public:
-    CCharStringData* m_pStringData;
-    const char* GetChars() const { return m_pStringData == 0 ? "" : m_pStringData->m_pChars; }
-};
-struct CDefStringTable {
-    const char* Strings[4];
-    const char* GetStringAsCharArray(long id) { return Strings[id]; }
-};
-static CDefStringTable g_DefStringTable = { { "", "EXPRESSION_LAUGH", "Expression_Point", "WAVE" } };
-class CDefString { public:
-    long TablePos;
-    bool operator==(const CCharString& text) const { return stricmp_(g_DefStringTable.GetStringAsCharArray(TablePos), text.GetChars()) == 0; }
-};
-
+// Behaviour test for 0x006AEB10: CDefString::EqualsCaseInsensitive(text) -- the text of the definition string and a CCharString, upper and lower case alike
+// Pairs of texts that agree, differ in case, in length or in one letter; a string without data counts as empty.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" bool __fastcall Function(const long* self, void* edx, const void* text);
+#pragma comment(linker, "/alternatename:@Function@12=?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z")
+static const char* const g_texts[] = { "", "a", "A", "GHOSTLY_SWORD", "ghostly_sword", "Ghostly_Swore", "GHOSTLY_SWORD2", "[", "{" };
+extern "C" { char g_null[4]; char g_table[4]; }
+extern "C" const char* __fastcall GetChars(void* table, void*, long index) { CHECK(table == g_table); return g_texts[index - 100]; }
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_null")
+#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_g_table")
+#pragma comment(linker, "/alternatename:?GetStringAsCharArray@CDefStringTable@@QBEPBDJ@Z=@GetChars@12")
 int main()
 {
-    CCharStringData laugh = { "expression_laugh", 16 };
-    CCharStringData point = { "EXPRESSION_POINT", 16 };
-    CCharString s; s.m_pStringData = &laugh;
-    CDefString d1 = { 1 }, d2 = { 2 }, d0 = { 0 };
-    if (!(d1 == s)) { std::printf("006aeb10_TEST FAIL\n"); return 1; }        // case is ignored
-    if (d2 == s) { std::printf("006aeb10_TEST FAIL\n"); return 1; }
-    s.m_pStringData = &point;
-    if (!(d2 == s) || d1 == s) { std::printf("006aeb10_TEST FAIL\n"); return 1; }
-    s.m_pStringData = 0;                                                      // unassigned == ""
-    if (!(d0 == s) || d1 == s) { std::printf("006aeb10_TEST FAIL\n"); return 1; }
-    std::printf("006aeb10_TEST PASS\n");
-    return 0;
+    for (long i = 0; i < 9; ++i) for (int k = -1; k < 9; ++k) {
+        long self = 100 + i; const char* chars[2] = { k < 0 ? 0 : g_texts[k], 0 }; const void* text = k < 0 ? 0 : chars;
+        bool same = !_stricmp(g_texts[i], k < 0 ? "" : g_texts[k]); CHECK(Function(&self, 0, &text) == same); CHECK(self == 100 + i);
+    }
+    printf(g_fails ? "006aeb10_TEST FAIL\n" : "006aeb10_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

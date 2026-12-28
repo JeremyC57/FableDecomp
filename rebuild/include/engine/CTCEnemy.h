@@ -12,7 +12,12 @@ class CFaction;
 class CTCEnemy : public CTCBase {
 public:
     CTCEnemy(CThing& thing);
+#ifndef FABLE_RETAIL_CTCENEMY_IMPLICIT_DTOR
     virtual ~CTCEnemy();
+#else
+    // Opt-in (kit C_GETSUBDEF_1, row 0x0076C8A0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb mark ~CTCEnemy as compiler-generated, so the class declares
+    // none. The deleting destructor in slot 0 then has the two list members expanded and the 48 bytes of 0x0076D900. No layout change.
+#endif
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;
     virtual void OnInitialActivate();

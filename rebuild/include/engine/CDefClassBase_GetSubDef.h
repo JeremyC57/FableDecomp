@@ -73,6 +73,60 @@ bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* def
 }
 #pragma optimize("",on)
 #endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+// Opt-in (kit C_GETSUBDEF_1): the _CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26 block above without its noinline, for the callers of
+// ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z 0x00485815 (162 bytes), which VC7.1 keeps out of line
+// without the keyword. Fidelity: scaffolding, not retail (the size mode of the home, set where the body stands). The body is the template
+// body above with T = CCreatureDef, token for token. Ends with optimize("", on): no optimize pragma above this include. A TU takes one of
+// the two blocks, never both. FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY and _CDEFCLASSBASE_RELEASE_SIZE_BODY (engine/CDefPointer.h)
+// give the inlined handle functions their homes' bodies.
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26
+#error FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY and FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26 specialize the same GetSubDef
+#endif
+#include "engine/CCreatureDef.h"
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
+template<> inline
+bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* def)const {
+ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CCreatureDef::StatGetTypeName());
+ if(psub_def_info){
+  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+  def->SetDynamicCast(pbase);
+  return true;
+ }
+ return false;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CVILLAGEDEF_SIZE_BODY
+// Opt-in (kit C_GETSUBDEF_1): the CVillageDef twin of the CCreatureDef block above, same device, same conditions and same ordering rule, for the callers of
+// ??$GetSubDef@VCVillageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillageDef@@@@@Z 0x0065F440 (162 bytes), which VC7.1 keeps out of line without a
+// keyword. Fidelity: scaffolding, not retail (the size mode of the home, set where the body stands). The body is the template body above with
+// T = CVillageDef, token for token. Ends with optimize("", on): no optimize pragma above this include.
+#include "engine/CVillageDef.h"
+inline CCharString FABLE_FASTCALL CVillageDef::StatGetTypeName() { return CCharString("CVillageDef", -1); }   // FableWin.pdb ?StatGetTypeName@CVillageDef@@SI?AVCCharString@@XZ (inline)
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
+template<> inline
+bool CDefClassBase::GetSubDef<CVillageDef>(CDefPointer<const CVillageDef>* def)const {
+ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CVillageDef::StatGetTypeName());
+ if(psub_def_info){
+  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+  def->SetDynamicCast(pbase);
+  return true;
+ }
+ return false;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_WAREHOUSE_MOVE_CRATES_PASS29
 #include "engine/CCrateStackDef.h"
 #if defined(_MSC_VER)

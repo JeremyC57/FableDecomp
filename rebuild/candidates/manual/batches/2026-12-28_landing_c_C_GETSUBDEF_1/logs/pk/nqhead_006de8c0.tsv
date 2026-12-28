@@ -1,0 +1,8 @@
+00485015	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+004854af	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00485657	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00485815	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+0065de1d	?erase@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@U32@@Z

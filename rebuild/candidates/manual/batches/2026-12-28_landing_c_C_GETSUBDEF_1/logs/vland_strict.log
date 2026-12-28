@@ -1,0 +1,41 @@
+addr       parity           behav  name
+005b4eba   WARN RELOC_NAME: ??0?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@ABV?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@1@@Z -> 005bab9d labelled 'DoublyLinkedList_InitializeEmpty_12Bytes'
+005b4eba   RELOCATION_MATCH PASS   CalculateArmorValues
+00666850   RELOCATION_MATCH PASS   GetPhonemeAnim
+006de280   RELOCATION_MATCH PASS   TerminateMinigame
+0071da70   RELOCATION_MATCH PASS   AddTattoo
+008af850   RELOCATION_MATCH PASS   PlayBattleCry
+
+WINS: 5
+  005b4eba RELOCATION_MATCH CTCInventoryClothing::?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+  00666850 RELOCATION_MATCH CThingCreatureBase::?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z
+  006de280 RELOCATION_MATCH CTCTrophy::?TerminateMinigame@CTCTrophy@@AAEXXZ
+  0071da70 RELOCATION_MATCH CTCHeroMorph::?AddTattoo@CTCHeroMorph@@QAEXJ@Z
+  008af850 RELOCATION_MATCH CombatDialogueManager::?PlayBattleCry@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+0061a6a0   RELOCATION_MATCH PASS   OnCreate
+00667d30   RELOCATION_MATCH PASS   OnHit
+006de8c0   RELOCATION_MATCH PASS   OnShowTrophyPerformAction
+0072f170   RELOCATION_MATCH PASS   SetupFromData
+006ddcd0   RELOCATION_MATCH PASS   PlaySoundW
+
+WINS: 5
+  0061a6a0 RELOCATION_MATCH CTCInventoryQuests::?OnCreate@CTCInventoryQuests@@UAEXXZ
+  00667d30 RELOCATION_MATCH CThingCreatureBase::?OnHit@CThingCreatureBase@@UAEXAAVCHitParameters@@@Z
+  006de8c0 RELOCATION_MATCH CTCTrophy::?OnShowTrophyPerformAction@CTCTrophy@@QAEXAAVCThing@@@Z
+  0072f170 RELOCATION_MATCH CTCDummyVillager::?SetupFromData@CTCDummyVillager@@QAEXKPAVCThingBuilding@@0_N@Z
+  006ddcd0 RELOCATION_MATCH CTCTrophy::?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z
+addr       parity           behav  name
+00664ba0   RELOCATION_MATCH PASS   GetCurrentMeshRadius
+006aeb10   WARN STANDIN_LEAF ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z (catalog CDefString::operator==; names another function)
+006aeb10   RELOCATION_MATCH PASS   operator==
+006e2c00   RELOCATION_MATCH PASS   OnCreate
+0076c8a0   RELOCATION_MATCH PASS   CTCEnemy
+0076c810   RELOCATION_MATCH PASS   SetFaction
+
+WINS: 5
+  00664ba0 RELOCATION_MATCH CThingCreatureBase::?GetCurrentMeshRadius@CThingCreatureBase@@QBEMXZ
+  006aeb10 RELOCATION_MATCH CDefString::?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
+  006e2c00 RELOCATION_MATCH CTCTalk::?OnCreate@CTCTalk@@UAEXXZ
+  0076c8a0 RELOCATION_MATCH CTCEnemy::??0CTCEnemy@@QAE@AAVCThing@@@Z
+  0076c810 RELOCATION_MATCH CTCEnemy::?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z

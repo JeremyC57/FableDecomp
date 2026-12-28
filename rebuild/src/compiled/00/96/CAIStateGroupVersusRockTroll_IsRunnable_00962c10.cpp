@@ -1,281 +1,131 @@
+// CAIStateGroup_VersusRockTroll::IsRunnable() -- runnable against a living enemy of the creature group 0x10000 or 0x8000; keeps the enemy and draws the direction by lot (more than 50 of 100)
 // Leaf: ?IsRunnable@CAIStateGroup_VersusRockTroll@@MAE_NXZ
-// CAIStateGroup_VersusRockTroll::IsRunnable() -- runnable against a live enemy whose definition carries an ability
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
-// sub-def of one of the two rock-troll-relevant kinds (0x10000 / 0x8000); latch the enemy and flip a coin (> 50 of
-// 100) for the rock-throwing variant.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00962C10, length 309 bytes (+ int3 padding).
-// Callees: CVectorMap::LowerBound const @ 0x004365B0 (inlined GetInterface, type 8, ternary form into ecx for the
-// component's virtual slot 29 +0x74 GetEnemy), CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>*)
-// @ 0x00485815 on the enemy's def (+0x70), CAIStateGroupBase::GetWorld @ 0x008FCFC0, CWorld::GetPRandomSeed
-// @ 0x0049D810, GFROR13 @ 0x00497890, CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor (vtable 0x0123E7D8), the
-// ability def's virtual slot 1 (destroy on the last release).
-// Shape: the def holder is zeroed up front and its pointer copied to a local (edi) right after GetSubDef; the local
-// is released by hand (`if (--count == 0) Destroy()`), without a null test on the success path.
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-#include "fable_compiler.h"
-class CTCBase;
-class CWorld;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad9[0xc];
-    void* m_pSub60;                             // +0x60 (typed per use below)
-    unsigned char _pad2[0x91 - 0x64];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    unsigned char m_flags92;                    // +0x92
-    unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    bool TestTC(long interfaceType) const       // std::bitset::test: `shr ; and cl,1` (kept as a byte when reused)
-    {
-        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
-    FABLE_FORCEINLINE const CInterfaceMap::value_type* FindEntry(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound(type);
-        const CInterfaceMap::value_type* sel;
-        if (it == map->end()) sel = map->end();
-        else if (it->first <= interfaceType) sel = it;
-        else sel = map->end();
-        return sel;
-    }
-    // the bitset::test form: the test's bool is materialised (`shr ; and dl,1 ; mov [esp+x],dl`) and returned
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceT(T** ppOut, long interfaceType)
-    {
-        bool has = TestTC(interfaceType);
-        if (has) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-        }
-        return has;
-    }
-    // the ternary form (landed 0x00954690): the end/hit choice is ONE ternary, so the component lands straight in
-    // the register of its use (ecx for a call on it); the miss path reads the never-written slot
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-    // the KidCleanup form (landed 0x00915190): `if (mask) *pp = Lookup();` with an entry-value lookup
-    FABLE_FORCEINLINE CTCBase* LookupValue(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        const CInterfaceMap::value_type* p = m_interfaces.LowerBound(type);
-        if (p == m_interfaces.end()) p = m_interfaces.end();
-        else if (p->first > interfaceType) p = m_interfaces.end();
-        return p->second;
-    }
-    template<class T> FABLE_FORCEINLINE void GetInterfaceK(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            *ppOut = (T*)LookupValue(interfaceType);
-    }
-    // GetInterface<T>() returning the component: hit = the entry's component, miss = the never-written local
-    template<class T> FABLE_FORCEINLINE T* PeekInterface(long interfaceType)
-    {
-        T* component;
-        if (HasTC(interfaceType))
-            component = (T*)FindEntry(interfaceType)->second;
-        return component;
-    }
-    // the out-parameter form whose result is ignored (no bool to keep: the component lands in its use register)
-    template<class T> FABLE_FORCEINLINE void GetInterfaceV(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-        }
-    }
-};
-
-class CBaseObject;
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00962C10, length 309 bytes (+ int3 padding), virtual slot 11.
+// Callees: CVectorMap::LowerBound const @ 0x004365B0 (PeekTC of interface 8, CTCTargetingBase, expanded), its virtual slot 29
+//          GetPBestEnemyCreatureForAttack, CDefClassBase::GetSubDef<CCreatureDef> @ 0x00485815, CAIStateGroupBase::GetWorld
+//          @ 0x008FCFC0, CWorld::GetWorldSeed @ 0x0049D810, GFROR13 @ 0x00497890 (GFRandom expanded), CBaseIntelligentPointer
+//          ctor / SetPItem / GetPItem / dtor @ 0x00A01B10 / 0x00A01B90 / 0x00A01B50 / 0x00A01C10 (temporary vtable 0x0123E7D8,
+//          CIntelligentPointer<CThingCreatureBase>), the def's virtual slot 1 on the last release.
+// Model: shared classes only (kit C_GETSUBDEF_1); the lookup is the shared body of engine/CDefClassBase_GetSubDef.h, in sight of
+//        the caller as in retail's TU.
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_SETOUTPUT
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
+#define FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29
+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE
+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSROCKTROLL
+#define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACK_PROTOTYPE
+#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
+#define FABLE_RETAIL_CTCCREATURENAVIGATION
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_RADIUS_ACCESS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+#define FABLE_RETAIL_CBRAINOUTPUT_INLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSROCKTROLL_R1_DECLS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#include "fable_string.h"
 #include "engine/CIntelligentPointer.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM CThingCreatureBase
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"   // the deleting destructor 0x004D6915 is size-mode code
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/C3DVector.h"
+#include "engine/CDefPointer.h"
+#include "engine/CWorld.h"
+#include "engine/EAIAction.h"
+#include "engine/EMovementType.h"
+#include "engine/NCreatureMode.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCCreatureNavigation.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_InterruptableMidAttack.h"
+#include "engine/campfire_types.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/GFRandom.h"
+#include "engine/CAIStateGroup_VersusEnemyBase.h"
+#include "engine/ThingAlive.h"
+#include "engine/CAIStateGroup_VersusRockTroll.h"
 
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-long __fastcall GFGetCurrentFrame();            // 0x0049D870
-long __fastcall GFROR13(unsigned long value);   // 0x00497890
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void v13();
-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
-    virtual void v15(); virtual void v16(); virtual void v17();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    unsigned long* GetPWorldSeed();             // 0x008FCFD0
-    // the landed GetRandomObject random step: seed = ror13(seed*0x24A1 + 0x24DF), r = seed % range
-    unsigned long Random(unsigned long range)
-    {
-        unsigned long* seed = GetPWorldSeed();
-        unsigned long next = *seed * 0x24A1U + 0x24DFU;
-        *seed = next;
-        unsigned long rotated = GFROR13(next);
-        *seed = rotated;
-        return rotated % range;
-    }
-protected:
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-
-// vtable padding helpers: V4/V16 declare 4/16 placeholder virtual slots
-#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
-extern "C" double __cdecl sqrt(double);
-class CWorld { public:
-    unsigned long* GetWorldSeed() const;   // 0x0049D810 (Ego_r.pdb ?GetWorldSeed@CWorld@@QBEPAKXZ)
-};
-#pragma intrinsic(sqrt)
-struct CWorldR {
-};
-struct CTCEnemyTracker {                        // interface 8
-    V16(a) V4(b) V4(c)
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual CThing* GetEnemy();                 // slot 29 (+0x74)
-};
-class CCreatureDef { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_refCount;                            // +0x04
-    unsigned char _pad08[0xac - 0x08];
-    unsigned long AbilityType;                  // +0xac
-    void Release() { if (--m_refCount == 0) Destroy(); }
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template <class T>
-class CDefPointer { public:
-    typename CDefNonConst<T>::Type* Object;
-    CDefPointer() : Object(0) { }               // a plain holder here: released by hand through a local copy
-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
-};
-class CDefClassBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
-    virtual void v00();
-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-inline CDefClassBase* GetThingDef(CThing* thing) { return *(CDefClassBase**)((unsigned char*)thing + 0x70); }
-
-struct CAIStateGroup_VersusRockTroll : CAIStateGroupBase {
-    CIntelligentPointerCreature PEnemy;         // +0x14
-    bool UseRockThrowing;                       // +0x1c (descriptive)
-    protected:
-    virtual bool IsRunnable();
-    public:
-};
+#include "engine/CTCTargetingBase.h"
 
 bool CAIStateGroup_VersusRockTroll::IsRunnable()
 {
-    CTCEnemyTracker* tracker;
-    PBrain->PCreature->GetInterfaceX(&tracker, 8);
-    CThing* enemy = tracker->GetEnemy();
-    CDefPointer<const CCreatureDef> holder;
-    if (enemy && !(enemy->m_flags91 & 1)) {
-        bool found = GetThingDef(enemy)->GetSubDef(&holder);
-        CCreatureDef* ability = const_cast<CCreatureDef*>(holder.Object);
-        if (found && (ability->AbilityType == 0x10000 || ability->AbilityType == 0x8000)) {
-            unsigned long* seed = ((CWorld*)(((CWorldR*)&GetWorld())))->GetWorldSeed();
-            unsigned long next = *seed * 0x24A1U + 0x24DFU;
-            *seed = next;
-            unsigned long rotated = GFROR13(next);
-            *seed = rotated;
-            UseRockThrowing = rotated % 100 > 50;
-            PEnemy = CIntelligentPointerCreature(enemy);
-            ability->Release();
+    const CTCTargetingBase* ptc_targeting;
+    GetCreature().PeekTC(&ptc_targeting);
+    CThingCreatureBase* penemy = ptc_targeting->GetPBestEnemyCreatureForAttack();
+    CDefPointer<const CCreatureDef> creature_def;
+    if (IS_THING_ALIVE(penemy)) {
+        if (penemy->PeekBaseDef().GetSubDef(&creature_def) && (creature_def->CreatureGroup == 0x10000 || creature_def->CreatureGroup == 0x8000)) {
+            GoClockwise = GFRandom(100, GetWorld().GetWorldSeed()) > 50;
+            PTargetThing = penemy;
             return true;
         }
-        if (ability)
-            ability->Release();
     }
     return false;
 }

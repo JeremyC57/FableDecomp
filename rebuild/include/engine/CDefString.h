@@ -152,7 +152,17 @@ public:
  // Opt-in (kit LF19_DEFSTRICMP_1, rows 0x006AEB10 / 0x008953A0): FableWin.pdb ?EqualsCaseInsensitive@CDefString@@QBE_NABVCCharString@@@Z
  // (0x021F4A90; _stricmp of the table string against the CCharString), out of line in retail at 0x006AEB10 (its only caller is
  // CGameScriptInterface::IsHeroPerformingExpression 0x008953A0). Declaration only, no layout change.
+#ifdef FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE_INLINE
+ // Nested opt-in (kit C_GETSUBDEF_1, row 0x006AEEA0): that TU expands the member in place (0x006AEFB1..0x006AEFE4: the GetAsCharArray
+ // ternary on the text, `call 0x009D49F0`, `call 0x00BFEBA8`, neg / sbb / inc). The body of the landed 0x006AEB10, token for token.
+ // Needs FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY and <string.h>.
+ bool EqualsCaseInsensitive(const CCharString& text) const
+ {
+     return _stricmp(GDefStringTable.GetStringAsCharArray(TablePos), text.GetAsCharArray()) == 0;
+ }
+#else
  bool EqualsCaseInsensitive(const CCharString& text) const;           // 0x006AEB10
+#endif
 #endif
 #ifdef FABLE_RETAIL_CDEFSTRING_NE_CHARSTRING
  // Opt-in (wf14, row 0x0076C9A0 CTCEnemy::OnSerialise): Ego_r.pdb ??9CDefString@@QBE_NABVCCharString@@@Z (0x0077B970), retail

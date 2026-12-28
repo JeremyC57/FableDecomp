@@ -1,6 +1,7 @@
 // CTCRegionFollower::IsCreatureFollowingHeroAcrossRegions(const CThingAICreature& creature) const -- children follow when their creature def allows it; a wife follows only when permitted; summoned creatures and the ghostly sword always follow; otherwise ask the parent's followed component
 // Leaf: ?IsCreatureFollowingHeroAcrossRegions@CTCRegionFollower@@QBE_NABVCThingAICreature@@@Z
 // Flags: none
+// Inline-budget: __forceinline on PeekTC -- Fable.exe has it expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006AEEA0, 429 bytes, `ret 4`; Ego_r.pdb ?IsCreatureFollowingHeroAcrossRegions@CTCRegionFollower@@
 //   QBE_NABVCThingAICreature@@@Z (the creature is a const CThingAICreature&; the old draft had a CThingCreatureBase pointer).
 // Callees: CThingCreatureBase::IsChild const 0x00661F70, CDefClassBase::GetSubDef<CCreatureDef> const 0x00485815, CVectorMap<
@@ -10,87 +11,32 @@
 //   CTCFollowed::IsCreatureValidFollower(CThing*, bool*) 0x006D4E60.
 // Fix (chunk 759): the three component lookups are the PeekTC(ETCInterfaceType, T**) const shape over the real engine/CVectorMap.h
 //   (key copied into a local, explicit LowerBound / end() test, the header's same-TU noinline LowerBound); with that the eax/ecx/edx
-//   rotation of the old HasTC + GetTC form (7 diff lines) is gone. GetSubDef<CCreatureDef> keeps a same-TU noinline body (the landed
-//   CTCWound::AddWound 0x00757B30 stand-in shape, `__declspec(noinline)`, no pragma): an external declaration splits the def
-//   release into two blocks (21 diff lines). CCharString is fable_string.h (GetAsCharArray, NullChar 0x0129AAF4).
-#include "fable_compiler.h"
+//   rotation of the old HasTC + GetTC form (7 diff lines) is gone. GetSubDef<CCreatureDef> is the shared body of
+//   engine/CDefClassBase_GetSubDef.h; an external declaration splits the def release into two blocks (21 diff lines). The name
+//   compare is CDefString::EqualsCaseInsensitive, expanded here (FableWin.pdb has its line in lib_definition_string.hpp, 86). CCharString is fable_string.h (GetAsCharArray, NullChar 0x0129AAF4).
+#define FABLE_RETAIL_CDEFSTRINGTABLE_ASCHARARRAY
+#define FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE
+#define FABLE_RETAIL_CDEFSTRING_EQUALSCASEINSENSITIVE_INLINE
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #include "fable_string.h"
-#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "fable_compiler.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CVectorMap.h"
 extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
-class CDefStringTable { public:
-    const char* GetStringAsCharArray(long index) const;             // 0x009D49F0
-};
-extern CDefStringTable GDefStringTable;                // 0x013CA828
-class CDefString { public:                              // 4-byte def-name handle (user constructor: hidden-pointer return)
-    long TablePos;
-    CDefString();
-    bool operator==(const CCharString& text) const
-    {
-        return _stricmp(GDefStringTable.GetStringAsCharArray(TablePos), text.GetAsCharArray()) == 0;
-    }
-};
-class CDefBase { public:
-    virtual void v00();
-    virtual void Destroy() const;                       // slot 1
-    mutable long RefCount;                                      // +0x04
-};
-class CCreatureDef : public CDefBase { public:
-    unsigned char _pad08[0xcb - 0x08];
-    bool ChildThatCanRegionFollow;                      // +0xcb (PDB +0xdb; retail CDefBase-derived defs are 0x10 smaller)
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
-    bool IsValid() const { return Object != 0; }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CSubDefInfo { public: long DefIndex; long OriginalParentDefIndex; };
-class CDefinitionManager { public:
-    CDefPointer<const CCreatureDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
-};
-class CDefClassBase { public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual const CSubDefInfo* GetPSubDefInfo(const CCharString& name) const;   // slot 14 (+0x38)
-    unsigned char _pad04[0x1c - 4];
-    CDefinitionManager* PDefManager;                    // +0x1c
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;
-};
-// Same-TU body of GetSubDef<CCreatureDef> 0x00485815 (template member, visible in retail's TU; out of line there): the landed
-// CTCWound::AddWound 0x00757B30 stand-in shape. VC7.1 then knows the def pointer's address does not escape.
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    const CSubDefInfo* info;
-    {
-        CCharString name("CCreatureDef");
-        info = GetPSubDefInfo(name);
-    }
-    if (info) {
-        CDefPointer<const CCreatureDef> result = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        *out = result;
-        return true;
-    }
-    return false;
-}
 class CTCBase { public: virtual ~CTCBase(); };
 class CThing;
 class CThingCreatureBase;
@@ -149,7 +95,7 @@ bool CTCRegionFollower::IsCreatureFollowingHeroAcrossRegions(const CThingAICreat
     if (creature.IsChild()) {
         CDefPointer<const CCreatureDef> def;
         creature.PDef->GetSubDef(&def);
-        if (def.IsValid() && def->ChildThatCanRegionFollow)
+        if (!def.IsNull() && def->ChildThatCanRegionFollow)
             return true;
         return false;
     }
@@ -163,7 +109,7 @@ bool CTCRegionFollower::IsCreatureFollowingHeroAcrossRegions(const CThingAICreat
         if (summonable->HasBeenSummoned)
             return true;
     }
-    if (creature.GetDefName() == "GHOSTLY_SWORD")
+    if (creature.GetDefName().EqualsCaseInsensitive("GHOSTLY_SWORD"))
         return true;
     CTCFollowed* followed;
     ParentThing->PeekTC(TCI_FOLLOWED, &followed);

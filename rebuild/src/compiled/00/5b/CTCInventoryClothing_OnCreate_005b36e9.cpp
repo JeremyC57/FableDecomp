@@ -1,5 +1,6 @@
 // CTCInventoryClothing::OnCreate() -- registers the clothing screen, points the inventory at the clothing sub-def's inventory def, runs the base OnCreate, then creates every starting clothing item at the owner and adds it to this inventory
 // Leaf: ?OnCreate@CTCInventoryClothing@@UAEXXZ
+// Inline-budget: __forceinline on GetInterface -- Fable.exe has it expanded here; measured one mark at a time: with plain inline this function's bytes change
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x23] removed re-padded by-value maps +8.
@@ -14,59 +15,41 @@
 // (__fastcall (def index, const C3DVector&); manifest "Create"), std::bitset::test 0x00410DE0 + CVectorMap::LowerBound
 // 0x0040F020 (inline GetInterface for the inventory-item component 0x1A), CTCInventoryItem::AddToInventory(
 // CTCInventoryBase*, bool, bool, long, bool, bool) 0x005D8D50, the defs' slot 1 on release.
-// Shape: the def dance of the landed CTCInventoryWeapons::OnCreate 0x005C3057 (owner def add-ref'd/released by hand
-// around GetSubDef into a zeroed out slot); the starting list is walked by index with the size re-read every pass;
+// Shape: the def dance of the landed CTCInventoryWeapons::OnCreate 0x005C3057 (a copy of the owner's def handle around
+// GetSubDef); the starting list is walked by index with the size re-read every pass;
 // each created item is flagged (+0x20) and added silently; the sub-def is released at the end straight from its slot.
 // Per pass the owner's position is fetched first (a named reference) and the def index is read from the list start
-// cached by the size test (`_M_start[i]`): CThing::GetPos is LTCG-known to write nothing, so the start stays in
-// edi across it. GetSubDef is a template instantiation in retail's TU, so the def slot does not escape and the final
-// release is `dec [ecx+4] ; jne`. Same-TU stand-ins for both reproduce that.
+// of the size test, held in a named local, so it stays in edi across CThing::GetPos, which is only declared. GetSubDef<CCreatureDef> is the shared body of engine/CDefClassBase_GetSubDef.h, in sight of the caller as in
+// retail's TU, so the def slot does not escape and the final release is `dec [ecx+4] ; jne`.
 // Layout (retail): NHeroInformationScreens::CBase secondary base +0x130; the clothing def's inventory-def index +0x7C;
 // CTCInventoryItem flag +0x20.
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+#include "engine/CCreatureDef.h"
+#include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 #include "fable_compiler.h"
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
 
 #include "engine/C3DVector.h"
-class CDefPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_refCount;                            // +0x04
-    void Release() { if (--m_refCount == 0) Destroy(); }
-};
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template <class T> class CDefPointer { public:
-    typename CDefNonConst<T>::Type* Object;
-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
-};
-class CCreatureDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x7c - 0x08];
-    long InventoryDefIndex;                     // +0x7c
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x00485815 GetSubDef<CCreatureDef> (Ego_r.pdb member template)
-};
-CCreatureDef* FindSubDef_00485815(const CDefClassBase* defClass);   // the sub-def, add-ref'd (0 when absent)
-// Stand-in for CDefClassBase::GetSubDef<T> @ 0x00485815: same TU, writes the out slot only on success, so the caller's
-// def slot does not escape.
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    CCreatureDef* def = FindSubDef_00485815(this);
-    if (def == 0)
-        return false;
-    out->Object = def;
-    return true;
-}
-#pragma auto_inline(on)
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing { public:
     unsigned char _pad00[0x20];
@@ -76,6 +59,7 @@ class CThing { public:
     struct CPlacement { unsigned char _pad00[0xc]; C3DVector Position; }* PPlacement;   // +0x60
     unsigned char _pad64[0x70 - 0x64];
     CDefPointer<CDefClassBase> PDef;            // +0x70
+    CDefPointer<CDefClassBase> GetPBaseDef() const { return PDef; }
     const C3DVector& GetPos() const;       // 0x004C73D0
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long wanted)
     {
@@ -89,13 +73,6 @@ class CThing { public:
         return false;
     }
 };
-// Stand-in for CThing::GetPos() const @ 0x004C73D0 (the retail body; same TU so the caller sees it writes nothing).
-#pragma auto_inline(off)
-__declspec(noinline) const C3DVector& CThing::GetPos() const
-{
-    return PPlacement->Position;
-}
-#pragma auto_inline(on)
 
 namespace NHeroInformationScreens {
 class CBase { public:                                  // vtable 0x0123A3E0
@@ -239,20 +216,15 @@ class CTCDHeroSuit { public: static CThing* __fastcall Create(long, C3DVector co
 void CTCInventoryClothing::OnCreate()
 {
     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager()->RegisterScreen(*this);
-    CDefClassBase* thingDef = ParentThing->PDef.Object;
     CDefPointer<const CCreatureDef> def;
-    def.Object = 0;
-    if (thingDef)
-        ++thingDef->m_refCount;
-    thingDef->GetSubDef(&def);
-    if (thingDef && --thingDef->m_refCount == 0)
-        thingDef->Destroy();
-    SetPDef(def->InventoryDefIndex);
+    ParentThing->GetPBaseDef()->GetSubDef(&def);
+    SetPDef(def->ClothingInventory);
     NInventory::CTCInventoryBase::OnCreate();
     const CLongVector& startingItems = GetStartingItems();
     for (unsigned long i = 0; i < startingItems.size(); ++i) {
+        const long* start = startingItems._M_start;
         const C3DVector& pos = ParentThing->GetPos();
-        CThing* thing = CTCDHeroSuit::Create(startingItems._M_start[i], pos);
+        CThing* thing = CTCDHeroSuit::Create(start[i], pos);
         if (thing) {
             CTCInventoryItem* item;
             if (thing->GetInterface(&item, 0x1a)) {
@@ -261,6 +233,4 @@ void CTCInventoryClothing::OnCreate()
             }
         }
     }
-    if (--def->m_refCount == 0)
-        def->Destroy();
 }

@@ -1,6 +1,8 @@
 // CThingCreatureBase::OnHit(CHitParameters &) -- process the incoming hit and dispatch its component responses.
 // Leaf: ?OnHit@CThingCreatureBase@@UAEXAAVCHitParameters@@@Z
 // Grade: RELOCATION_MATCH (1210 bytes); typed component lookups with complete branch calls.
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -19,6 +21,7 @@
 #define FABLE_RETAIL_CTCBULLETTIME
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_CCREATUREDEF_DIALOGUEVOICES
 #include "engine/CThingCreatureBase.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CCreatureDef.h"
@@ -37,23 +40,14 @@
 #include "engine/CPlayerManager.h"
 #include "engine/NCreatureMode.h"
 #include "engine/CDefinitionManager.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
+#include "engine/CDefClassBase_GetSubDef.h"
 extern const float DELTA_NOTIONAL_ZERO;
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER   // the copy equals 0x0040DCE0
 #include "engine/ThingAlive.h"
 namespace {
 void __fastcall CreateWeaponHitTargetEffect(const CThing*,const C3DVector&,const C3DVector&,bool,bool,bool);
-}
-template<> __declspec(noinline) bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>* out) const
-{
-    const CSubDefInfo* index;
-    { CCharString name("CCreatureDef",-1); index=GetPSubDefInfo(name); }
-    if(index) {
-        CDefPointer<const CCreatureDef> result(PDefManager->GetPDefFromGlobalIndex(index->DefIndex));
-        *out=result;
-        return true;
-    }
-    return false;
 }
 void CThingCreatureBase::OnHit(CHitParameters& hit)
 {

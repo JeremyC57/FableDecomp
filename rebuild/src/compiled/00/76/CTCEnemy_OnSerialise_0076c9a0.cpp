@@ -9,11 +9,14 @@
 //   CDefinitionManager::GetDefNameFromGlobalIndex 0x009ACCC0, CDefString::operator!=(const CCharString&) 0x0076D640,
 //   CTCBase::PeekWorld 0x00686A80, CFactionManager::GetPFaction 0x006B93D0, CCharString ctor 0x0099E4B0 / (const char*,long)
 //   0x0099EBF0 / copy 0x0099EC30 / dtor 0x0099EAE0 / operator= 0x0099EFB0 / operator!=(const char*) 0x0099E960.
-// Shape: the GetSubDef<T> and GetDef<T> template bodies are visible to the compiler (out of line under auto_inline(off), as in
-//   the landed same-TU CTCEnemy::CTCEnemy 0x0076C8A0): with them VC7.1 keeps the enemy-def handle in ebp after the call and reuses
+// Shape: the GetSubDef<T> and GetDef<T> template bodies are visible to the compiler (the shared bodies, called out of line, as in
+//   CTCEnemy::CTCEnemy 0x0076C8A0): with them VC7.1 keeps the enemy-def handle in ebp after the call and reuses
 //   its stack slot (the dead context-argument slot) for the `differs` bool. CFaction::GetName() returns the name BY VALUE
 //   (FableWin.pdb ?GetName@CFaction@@QBE?AVCCharString@@XZ): the operator!= argument is that returned temporary, evaluated and
 //   pushed before the GetDefNameFromGlobalIndex object expression. CFaction has no shared header: local model of its +0 name only.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
 #define FABLE_RETAIL_CENEMYDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CEnemyDef> pick-any copy equals the home 0x006C7720 (was a call)
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
@@ -49,13 +52,6 @@
 #pragma auto_inline(off)
 #endif
 #include "engine/CDefClassBase_GetSubDef.h"
-template<class T> bool CDefinitionManager::GetDef(long index,CDefPointer<const T>* out) const
-{
-    if(index<=0) return false;
-    CDefPointer<const CDefClassBase> def=GetPDefFromGlobalIndex(index);
-    if(def.Get()) { out->SetDynamicCast(def); return true; }
-    return false;
-}
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif

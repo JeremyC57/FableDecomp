@@ -1,119 +1,53 @@
-// Behaviour test for 006e3780: src/006e3780.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CTCTalk::GetPhonemeAnim(const CCharString& phoneme) const
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CTCTalk::GetPhonemeAnim(const CCharString& phoneme) const -- the animation index the talk definition maps a phoneme name to (0 when the phoneme is not in the map)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E3780, length 77 bytes (+ int3 padding).
-// Callees: CDefClassBase::GetSubDef<CTalkDef>(CDefPointer<const CTalkDef>&) @ 0x00485815 (manifest template argument
-// "CAbilityDef" propagated), the phoneme map's find(const CCharString&) @ 0x0042B467 (manifest "StdMap_FindLE"; returns
-// the node pointer), the def's virtual slot 1 (+4) when the count drops to zero.
-// Identity: Ego_r.pdb has both `?GetPhonemeAnim@CThingCreatureBase@@MBEKABVCCharString@@@Z` and
-// `?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z`; this body reads `this+4` (CTCBase::ParentThing) and is called
-// from the CTCTalk speech code around 0x006E3CDA, so it is CTCTalk's (the manifest's CThingCreatureBase is propagated).
-// Layout (retail, local model): CTCBase's parent thing at +4, the thing's PBaseDef at +0x70 (landed CTCLook::OnCreate
-// 0x00753040); the talk definition's STLport map<CCharString, unsigned long> at +0x60 (header node pointer first);
-// STLport tree nodes {colour, parent, left, right, key +0x10, value +0x14}; a counted definition's count at +4.
-// Shape: the def pointer is zero-initialised in the frame and loaded ONCE into edi after GetSubDef; the map is a named
-// pointer local (esi, re-used for `cmp eax,[esi]` after the find); the found value is a ternary into esi; the def is
-// released through edi with NO null test (`dec [edi+4] ; jne`), so the release is written by hand on the local.
+// Behaviour test for 0x006E3780: CTCTalk::GetPhonemeAnim(phoneme) -- the animation that the definition of the talking thing maps to a phoneme, or 0
+// The phoneme is in the map or not, with and without other holders of the definition.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@ABVCCharString@@@Z=_Unused")
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CCreatureDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the creature's definition; 0 = the row's own handle is the last
+{
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
+}
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
+
+extern "C" unsigned long __fastcall Function(const void* self, void* edx, const void* name);
+#pragma comment(linker, "/alternatename:@Function@12=?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z")
+static char g_name[4], g_header[0x20], g_node[0x20]; static bool g_found;
+extern "C" void* __fastcall FindNode(void* tree, void*, const void* name) { CHECK(tree == g_def[0] + 0x60 && name == g_name && At<void*>(tree, 0) == g_header); Log("find"); return g_found ? g_node : g_header; }
 class CCharString;
-
-class CDefPointeeBase { public:                        // a counted definition object
-    virtual void v000();
-    virtual void DestroyDef();                  // slot 1 (+4): called when the count drops to zero
-    long m_refCount;                            // +4
-    void ReleaseDef()
-    {
-        if (--m_refCount == 0)
-            DestroyDef();
-    }
-};
-
-template<class T> class CDefPointer { public:          // CDefPointer<const T>: one counted pointer to a definition
-    T* m_pObject;
-    CDefPointer() : m_pObject(0) { }
-};
-
-struct SPhonemeNode {                           // STLport _Rb_tree_node<pair<const CCharString, unsigned long> >
-    long          m_colour;                     // +0x00
-    SPhonemeNode* m_parent;                     // +0x04
-    SPhonemeNode* m_left;                       // +0x08
-    SPhonemeNode* m_right;                      // +0x0c
-    void*         m_key;                        // +0x10 CCharString
-    unsigned long m_anim;                       // +0x14
-};
-
-struct CPhonemeMap {                            // map<CCharString, unsigned long>
-    SPhonemeNode* m_header;                     // +0x00 end()
-    unsigned long m_count;                      // +0x04
-    SPhonemeNode* Find(const CCharString& key) const;       // 0x0042B467
-};
-
-struct CTalkDef : CDefPointeeBase {
-    unsigned char _pad08[0x58];
-    CPhonemeMap   Phonemes;                     // +0x60
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CTalkDef>& out) const;       // 0x00485815
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CTalkDef>& out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)&out = def;
-    return true;
+namespace std {
+template<class A, class B> struct pair; template<class P> struct _Select1st; template<class T> struct less; template<class T> class allocator; template<class V> struct _Rb_tree_node;
+template<class K, class V, class S, class C, class A> class _Rb_tree { template<class T> _Rb_tree_node<V>* _M_find(const T&) const; };
+typedef pair<const CCharString, long> Item; typedef _Rb_tree<CCharString, Item, _Select1st<Item>, less<CCharString>, allocator<Item> > Tree;
+template<> template<> _Rb_tree_node<Item>* Tree::_M_find<CCharString>(const CCharString& name) const { return (_Rb_tree_node<Item>*)FindNode((void*)this, 0, &name); }
 }
-#pragma auto_inline(on)
-
-class CThing { public:
-    unsigned char  _pad00[0x70];
-    CDefClassBase* PBaseDef;                    // +0x70
-};
-
-class CTCTalk { public:
-    void*   __vftable;                          // +0x00
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    unsigned long GetPhonemeAnim(const CCharString& phoneme) const;
-};
-
-unsigned long CTCTalk::GetPhonemeAnim(const CCharString& phoneme) const
-{
-    CDefPointer<CTalkDef> def;
-    ParentThing->PBaseDef->GetSubDef(def);
-    CTalkDef* talk = def.m_pObject;
-    const CPhonemeMap* phonemes = &talk->Phonemes;
-    SPhonemeNode* it = phonemes->Find(phoneme);
-    unsigned long anim = (it != phonemes->m_header) ? it->m_anim : 0;
-    talk->ReleaseDef();
-    return anim;
-}
-
-// ---- stubs and driver ----
-static void* g_def = 0; static int g_destroyed = 0; static SPhonemeNode g_header, g_node; static bool g_found = false; static const void* g_key = 0;
-void* FindDef_CDefClassBase_GetSubDef_0() { return g_def; }
-void CDefPointeeBase::v000() {}
-void CDefPointeeBase::DestroyDef() { ++g_destroyed; }
-SPhonemeNode* CPhonemeMap::Find(const CCharString& key) const { g_key = &key; return g_found ? &g_node : m_header; }
+static char g_self[0x80], g_thing[0x80];
 int main()
 {
-    CTalkDef def; def.m_refCount = 3; def.Phonemes.m_header = &g_header; def.Phonemes.m_count = 0; g_def = &def;
-    CDefClassBase base;
-    CThing thing; memset(&thing, 0, sizeof(thing)); thing.PBaseDef = &base;
-    CTCTalk talk; talk.__vftable = 0; talk.ParentThing = &thing;
-    int key = 0; const CCharString& k = *(const CCharString*)&key;
-    g_found = true; g_node.m_anim = 0x77;
-    CHECK(talk.GetPhonemeAnim(k) == 0x77); CHECK(g_key == &key); CHECK(def.m_refCount == 2);
-    g_found = false; CHECK(talk.GetPhonemeAnim(k) == 0); CHECK(def.m_refCount == 1); CHECK(g_destroyed == 0);
-    g_found = true; CHECK(talk.GetPhonemeAnim(k) == 0x77); CHECK(def.m_refCount == 0); CHECK(g_destroyed == 1);
-    if (fails == 0) printf("006e3780_TEST PASS\n"); else printf("006e3780_TEST FAIL\n");
-    return fails;
+    for (int k = 0; k < 6; ++k) {
+        int count = k >> 1; g_found = k & 1; SetLookup(true, count); At<void*>(g_def[0], 0x60) = g_header; At<long>(g_header, 0x14) = 99; At<long>(g_node, 0x14) = 4711; At<void*>(g_self, 4) = g_thing; At<void*>(g_thing, 0x70) = g_base[0];
+        CHECK(Function(g_self, 0, g_name) == (g_found ? 4711u : 0u)); EXPECT(count ? "find " : "find def-gone "); LOOKED(1, count);
+    }
+    printf(g_fails ? "006e3780_TEST FAIL\n" : "006e3780_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
