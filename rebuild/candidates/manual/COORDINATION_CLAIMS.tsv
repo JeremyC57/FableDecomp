@@ -6231,3 +6231,4 @@ date	account	item	kind	status	note
 2026-12-28	C	008d46d0	naming	released	its name is right already, no change needed
 2026-12-28	C	00a25970,00a25b20,00a4c1c0,00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c670,00a5c6e0,00a5c720,00a5c790,00a5c7e0,00a5c850,00a5c890,00a5c910,00a5c9b0,00a26290,00a265b0,00a4c1d0,00a4c1e0,00a5c6b0,00a5c700,0067f590,0067f5a0,0067f6d0,0067f730,00761b90,00af1d70,00af1e50,00af1fd0,engine/C3DAnimation2.h	naming	done	C_MISSROWS_1 landed (5a51d95fdc)
 2026-12-28	C	00761b90	naming	claimed	C_CPPFORM_1: becomes an ordinary function (line again after C_MISSROWS_1 landed)
+2026-12-28	C	00414ef0	naming	claimed	moves from C_ALIVESLOT_1 to C_COPYHOME_1 (one address, one name)
