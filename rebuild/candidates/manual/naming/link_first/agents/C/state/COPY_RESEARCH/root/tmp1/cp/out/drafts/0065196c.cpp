@@ -44,7 +44,10 @@ class CThingCreatureBase : public CThing { public:
 class CThingPlayerCreature : public CThingCreatureBase { public: };
 template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBF0
 {
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
+    if (thing != 0) {
+        if (!(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1)) return true;   // CThing dead bit +0x91 (engine/ThingAlive.h text)
+    }
+    return false;
 }
 class CPlayer { public:
     const CThingPlayerCreature* PeekPControlledCreature() const; // 0x00487DD0

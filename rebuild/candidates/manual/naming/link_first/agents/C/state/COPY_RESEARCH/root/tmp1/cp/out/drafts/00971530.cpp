@@ -20,66 +20,9 @@
 #include "engine/CTCBase.h"
 #include <stddef.h>
 #include <new>
-extern "C" void* __cdecl memmove(void*, const void*, size_t);   // 0x00BFEAE6
-extern "C" void* __cdecl malloc(unsigned int);
-extern "C" void __cdecl free(void*);
-namespace std {
-struct __true_type { __true_type() {} };
-template <class _Tp> class allocator { };
-FABLE_FORCEINLINE void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return __last == __first ? __result
-        : (char*)memmove(__result, __first, (const char*)__last - (const char*)__first) + ((const char*)__last - (const char*)__first);
-}
-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector {
-public:
-    typedef _Tp* iterator;
-    typedef _Tp* pointer;
-    typedef unsigned int size_type;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-protected:
-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len, bool __atend = false);
-public:
-    FABLE_FORCEINLINE iterator begin() const { return _M_start; }
-    FABLE_FORCEINLINE iterator end() const { return _M_finish; }
-    FABLE_FORCEINLINE _Tp& operator[](size_type __n) const { return _M_start[__n]; }
-    FABLE_FORCEINLINE void push_back(const _Tp& __x)
-    {
-        if (this->_M_finish != this->_M_end_of_storage) {
-            _Construct(this->_M_finish, __x);
-            ++this->_M_finish;
-        }
-        else
-            _M_insert_overflow(this->_M_finish, __x, __true_type(), 1UL, true);
-    }
-    FABLE_FORCEINLINE void clear()
-    {
-        this->_M_finish = (pointer)__copy_trivial(this->_M_finish, this->_M_finish, this->_M_start);
-    }
-};
-}
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // 0x00436AC0, called in retail
+#include "stlport/fable_containers.h"
 class CThing;
-// Same-TU body (not graded), an explicit specialization defined above its caller: the growth callee only READS its value
-// through the const reference (a member-template body is instantiated at the end of the TU and gives the caller nothing).
-#pragma auto_inline(off)
-template <>
-void std::vector<CThing*>::_M_insert_overflow(CThing** __position, CThing* const& __x, const std::__true_type&, unsigned int __fill_len, bool __atend)
-{
-    unsigned int __size = _M_finish - _M_start;
-    unsigned int __len = __size + (__size < __fill_len ? __fill_len : __size);
-    CThing** __new_start = __len ? (CThing**)malloc(__len * sizeof(CThing*)) : 0;
-    CThing** __new_finish = __new_start;
-    for (CThing** __p = _M_start; __p != __position; ++__p, ++__new_finish) new (__new_finish) CThing*(*__p);
-    for (unsigned int __i = 0; __i < __fill_len; ++__i, ++__new_finish) new (__new_finish) CThing*(__x);
-    if (!__atend) for (CThing** __p = __position; __p != _M_finish; ++__p, ++__new_finish) new (__new_finish) CThing*(*__p);
-    if (_M_start) free(_M_start);
-    _M_start = __new_start; _M_finish = __new_finish; _M_end_of_storage = __new_start + __len;
-}
-#pragma auto_inline(on)
 class CThing { public:
     unsigned char _pad_0x00[0x6c];
     unsigned long ThingTypeFlags;                                  // +0x6c retail (PDB +0x7c)
@@ -176,8 +119,8 @@ void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& area, const TFilt
                     long offset = (unsigned char)layer * sizeof(NThingMap::CMapwhoLevelInfo);
                     long cellsOffset = (unsigned char)layer * sizeof(std::vector<CThingMapCell>);
                     for (; y < scaled.BRY; ++y) {
-                        long rowWidth = ((NThingMap::CMapwhoLevelInfo*)((char*)map->MapwhoLevelInfo._M_start + offset))->Extents.X;
-                        std::vector<CThingMapCell>& rowCells = *(std::vector<CThingMapCell>*)((char*)map->Cells._M_start + cellsOffset);
+                        long rowWidth = ((NThingMap::CMapwhoLevelInfo*)((char*)map->MapwhoLevelInfo.begin() + offset))->Extents.X;
+                        std::vector<CThingMapCell>& rowCells = *(std::vector<CThingMapCell>*)((char*)map->Cells.begin() + cellsOffset);
                         CThingMapCell* cell = &rowCells[y * rowWidth + scaled.TLX];
                         for (long x = scaled.TLX; x < scaled.BRX; ++x, ++cell) {
                             for (CMapwhoNode* node = cell->PFirstNode; node; node = node->PNext) {

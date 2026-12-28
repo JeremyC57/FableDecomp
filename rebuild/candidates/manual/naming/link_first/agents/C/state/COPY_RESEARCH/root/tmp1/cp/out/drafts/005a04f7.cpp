@@ -76,6 +76,8 @@
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CTCINVENTORYITEM
 #define FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (stlport/fable_map.h) -- the three map::operator[] 0x005B3076, 0x005B3100, 0x0042D1B7 call
+//   _M_lower_bound; without it their copies expand the walk.
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22   // their bodies are visible: the caller keeps its key in place across operator[]
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE   // map::operator[] calls _M_lower_bound (0x005B1DA0, 0x005B1DFE), as in Fable.exe
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER                // 0x0040F020: speed code in Fable.exe, this unit is size code

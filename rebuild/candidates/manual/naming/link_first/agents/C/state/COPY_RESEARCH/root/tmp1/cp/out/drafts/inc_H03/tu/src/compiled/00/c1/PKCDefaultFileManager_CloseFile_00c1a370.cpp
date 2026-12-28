@@ -40,9 +40,9 @@ struct PKCTRRedblackMapNode {
     PKCTRRedblackMapNode* Left;      // +0x00
     PKCTRRedblackMapNode* Right;     // +0x04
     PKCTRRedblackMapNode* Parent;    // +0x08
-    long                        Colour;    // +0x0c
-    unsigned long               Key;       // +0x10
-    void*                       Value;     // +0x14
+    long                  Colour;    // +0x0c
+    unsigned long         Key;       // +0x10
+    void*                 Value;     // +0x14
 };
 enum { PKCTR_BLACK = 0, PKCTR_RED = 1 };
 struct PKCTRRedblackNode;                  // the node type the landed Release spelling names
@@ -53,7 +53,7 @@ public:
     void Release(PKCTRRedblackNode** node);   // 0x00C1B1E0
 };
 struct PKCTRRedblackMap {                  // +0x20: PKCTRRedblackMap (0x24 bytes)
-    CMapNodeAllocator*          PAllocator;    // +0x00
+    CMapNodeAllocator*    PAllocator;    // +0x00
     PKCTRRedblackMapNode  Sentinel;      // +0x04
     PKCTRRedblackMapNode* Root;          // +0x1c
     PKCTRRedblackMapNode* LastFound;     // +0x20
@@ -61,7 +61,11 @@ struct PKCTRRedblackMap {                  // +0x20: PKCTRRedblackMap (0x24 byte
     long Remove(const unsigned long* key);               // 0x00C1B7D0
     void DeleteFixup(PKCTRRedblackMapNode* x);     // 0x00C1B560
 };
+// Inline-budget: auto_inline(off) -- CMapNodeAllocator::Release in Remove: retail calls 0x00C1B1E0 there (0x00C1B892); without the pragma it is
+//   expanded and the kept copy of Remove 0x00C1B7D0 has 200 bytes instead of 213. CloseFile itself is the same with and without it.
+#ifdef _MSC_VER
 #pragma auto_inline(off)
+#endif
 inline void CMapNodeAllocator::Release(PKCTRRedblackNode** node)      // 0x00C1B1E0, same-TU body as in the row of Remove 0x00C1B7D0
 {
     Free(*node);
@@ -135,7 +139,9 @@ inline long PKCTRRedblackMap::Remove(const unsigned long* key)
     LastFound = 0;
     return 0;
 }
+#ifdef _MSC_VER
 #pragma auto_inline(on)
+#endif
 struct PKCDefaultFileManager {
     void* m_vtable;                        // +0x00 (vtable 0x012B30E4)
     unsigned char m_section[0x18];         // +0x04 CRITICAL_SECTION

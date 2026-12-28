@@ -68,16 +68,19 @@
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+// Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE (stlport/fable_containers.h) -- vector<CComponent*>::_M_insert_overflow 0x00485DBC calls
+//   __copy_trivial; without it that copy differs.
 #define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26              // these three: vector<CComponent*>::_M_insert_overflow 0x00485DBC
 #define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI                      // range _Destroy __fastcall, for the header below
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER                // 0x0040F020: speed code in Fable.exe, this unit is size code
 #include "rebuild_abi.h"
 #include "engine/CVectorMap.h"
 #ifdef _MSC_VER
 #pragma optimize("s", on)      // below engine/CVectorMap.h: its owner switches end in optimize("", on)
 #endif
-#include "stlport/fable_containers.h"
+#include "stlport/fable_vector_ccharstring_speed.h"   // ~vector 0x00414EA0, push_back 0x0044BFF0, erase 0x0043336A and their callees
 #include "engine/CDisplayManager.h"
 #include "engine/CUserProfileManager.h"
 #include "engine/ETCInterfaceType.h"
@@ -101,13 +104,6 @@
 #include "engine/NUISystem_CActionParamEBOOL.h"
 #include "engine/CCountedPointer.h"
 #include "stlport/fable_map.h"
-
-// Fable.exe calls these vector<CCharString> members (0x0043336A from the inline clear()); most of them are speed code from other units, so they are only declared.
-namespace std {
-template<> vector<CCharString>::~vector();                                         // 0x00414EA0
-template<> void vector<CCharString>::push_back(const CCharString&);                // 0x0044BFF0
-template<> CCharString* vector<CCharString>::erase(CCharString*, CCharString*);    // 0x0043336A
-}
 
 using NUISystem::CComponent;
 using NUISystem::CViewport;

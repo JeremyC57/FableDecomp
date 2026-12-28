@@ -15,7 +15,7 @@
 //   WriteSLONG; `++it` inlines STLport's _M_increment.
 // Port (NF81, round 7, q10986 binder): the local std map / tree / iterator, CComboMultiplierData and CPersistTraits models, the
 //   COutputStreamMethods stand-in and the `#define CDataOutputStream CDataOutputStreamLayout` include are gone: the row is on
-//   engine/CDataOutputStream.h, stlport/fable_map.h (TREE_MERASE_NOINLINE: clear calls _M_erase, as in 0x006DCFA0),
+//   engine/CDataOutputStream.h, stlport/fable_map.h (TREE_MERASE_DECL_ONLY: clear calls _M_erase, as in 0x006DCFA0),
 //   engine/CComboMultiplierData.h and engine/CPersistTraits.h with the NF81 overlay opt-in
 //   FABLE_RETAIL_CPERSISTTRAITS_COMBOMULTIPLIERDATA_BINARYOUT. Its own leaf and its two callee spellings (the tree _M_erase,
 //   private; the traits writer, CDataOutputStream& and non-const) are now the PDB / STLport ones. Grade 1 (_M_erase body visible

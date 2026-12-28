@@ -17,7 +17,7 @@
 //   CHeroStatIncreaseData traits repeat the pattern at 0x006DC1B0 / 0x006DC1F0 after 0x006DC070). Best-supported name, not
 //   byte-provable (NOTES). Was NF81's descriptive ~_Rb_tree<EDamageAttribute, ...>, the leaf 0x00451AC6 defines.
 // Port (NF84): engine/CPersistTraits.h's primary template with its user constructor and empty destructor (FABLE_RETAIL_CPERSISTTRAITS +
-//   _EMPTY_DTOR), engine/CComboMultiplierData.h, and NF81's TREE_MERASE_NOINLINE (the clear's _M_erase stays a call, as retail).
+//   _EMPTY_DTOR), engine/CComboMultiplierData.h, and TREE_MERASE_DECL_ONLY (the clear's _M_erase stays a call, as retail).
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM

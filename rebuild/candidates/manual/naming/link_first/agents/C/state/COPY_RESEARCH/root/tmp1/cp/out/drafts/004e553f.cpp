@@ -3,7 +3,7 @@
 // Leaf: ?_M_copy@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@PAU32@0@Z
 // Flags: /d2inlS20
 // Inline-budget: /d2inlS20 -- STLport's inline _Construct inside _M_create_node: retail expands it (the flag of the _M_create_node home rows); without the
-//   flag the copy of _M_create_node in this unit calls _Construct (32 bytes, home 34). The leaf's bytes are the same with and without it.
+//   flag the copy of _M_create_node in this unit calls _Construct. The leaf's bytes are the same with and without it.
 // Inline-budget: FABLE_FORCEINLINE _M_clone_node (overlay opt-in FABLE_RETAIL_STLP_TREE_MCOPY_BODY) -- retail expands it at both
 //   clone sites (call _M_create_node, then the colour / child stores in place); VC7.1 /Os calls it out of line, also under
 //   /d2inlS20 (NF61 hand-proof on 0x00432AA8: 115 v 144 bytes both ways).

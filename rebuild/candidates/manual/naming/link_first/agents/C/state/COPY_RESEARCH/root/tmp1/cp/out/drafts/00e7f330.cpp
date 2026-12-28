@@ -6,6 +6,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY   // vector<long>::_M_fill_insert 0x00440F00 is size code and only called here
 #include "engine/fable_script_text.h"
 #include "stlport/fable_containers.h"
 #include "engine/fable_script_def_global.h"

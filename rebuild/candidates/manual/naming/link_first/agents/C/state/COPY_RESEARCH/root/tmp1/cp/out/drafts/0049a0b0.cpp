@@ -1,5 +1,6 @@
 // CProgressDisplay::InitialiseTextures(bool single_background, bool reduced) -- load the loading-screen textures (splash, shuffled backgrounds, guild seals, progress bar parts) and the shuffled loading-tip text tags
 // Leaf: ?InitialiseTextures@CProgressDisplay@@UAEX_N0@Z
+// Flags: /Gr
 // Retail: 0x0049A0B0, 2920 bytes (last instruction `ret 8` at 0x0049AC15). Name: Ego_r / FableWin ?InitialiseTextures@CProgressDisplay@@UAEX_N0@Z.
 //
 // FITTED (frame only, graded): the two `{ RandFunc random(&seed); std::random_shuffle(...); }` blocks. Retail's frame (sub esp,0B0h) shares
@@ -37,6 +38,7 @@
 #define FABLE_RETAIL_CSTRINGPARSER
 #define FABLE_RETAIL_CSTRINGPARSER_DTOR_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // push_back<long> 0x00485FF3 is size code with a frame
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // 0x0043336A as in Fable.exe

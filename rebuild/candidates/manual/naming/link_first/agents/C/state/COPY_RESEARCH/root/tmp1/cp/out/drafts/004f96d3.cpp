@@ -7,10 +7,11 @@
 //   spelling (was the stand-in CRetailTree_004f9763::Copy / Buynode). Descriptive-by-library (STLport 4.6).
 #pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_TREE_MCOPY_BODY
-#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
 #include "stlport/fable_map.h"
 #include "engine/CComboMultiplierData.h"
 namespace std {
+// 0x004F9763 is only called here (both clone sites): declared, not defined, so this object carries no copy of it or of the pair copy 0x004F9784.
+template<> _Rb_tree<long, pair<long const, CComboMultiplierData>, _Select1st<pair<long const, CComboMultiplierData> >, less<long>, allocator<pair<long const, CComboMultiplierData> > >::_Link_type _Rb_tree<long, pair<long const, CComboMultiplierData>, _Select1st<pair<long const, CComboMultiplierData> >, less<long>, allocator<pair<long const, CComboMultiplierData> > >::_M_create_node(const pair<long const, CComboMultiplierData>&);
 template _Rb_tree_node<pair<long const, CComboMultiplierData> >* _Rb_tree<long, pair<long const, CComboMultiplierData>, _Select1st<pair<long const, CComboMultiplierData> >, less<long>, allocator<pair<long const, CComboMultiplierData> > >::_M_copy(_Rb_tree_node<pair<long const, CComboMultiplierData> >*, _Rb_tree_node<pair<long const, CComboMultiplierData> >*);
 }

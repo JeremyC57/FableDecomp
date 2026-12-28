@@ -18,7 +18,7 @@
 //   SelectedKeyCamera +0x74, MyMessages +0x98 (4-byte list), MessageToBeSent +0x9c, Tension +0xa4, TimeToPlay +0xac, ValidAnimList +0xc0
 //   (set<long>, header node pointer); offsets confirmed by the retail reads [edi+0xac] / [edi+0xa4] / [edi+0xc0] / [edi+0x68] / [eax+0x74].
 // Shape: the two-argument Transfer is FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS (name converted first, then GetDefaultVal); the
-//   Transfer<T> switch bodies sit above the caller under `#pragma auto_inline(off)` (chunk 824) so VC7.1 hoists the zero default
+//   Transfer<T> switch bodies sit above the caller (inline specializations, called) so VC7.1 hoists the zero default
 //   temporaries of both key loops into their preheaders; the load arm's AnimationSpeed / RollAngle are explicit three-argument
 //   Transfers (their pushes precede the name build, 0x0075EC90 / 0x0075ECC7); the anim index and the world are named locals before
 //   GetEntrySymbol, whose result is a named CCharString (the push_back copy re-addresses it with `lea`); the save index is
@@ -29,6 +29,14 @@
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // CPersistTraits<long>::TransferBinaryIn 0x0040FE60
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26   // vector<CKeyCamera>::_M_insert_overflow 0x0075F860 calls it so
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY   // the readers are visible: the traits object is not read, Transfer<float> / <long> store nothing into it
+#define FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_BINARYIN
+#define FABLE_RETAIL_CPERSISTTRAITS_C3DVECTOR_BINARYIN
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE   // 0x00433530 as in Fable.exe
 // Inline-budget: FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE (shared header) -- the copy of 0x00433530 has the bytes of its home with it
@@ -58,8 +66,7 @@ template <> inline CCharString __fastcall CPersistContext::GetDefaultVal<CCharSt
 template <> inline float __fastcall CPersistContext::GetDefaultVal<float>() { return 0.0f; }
 template <> inline C3DVector __fastcall CPersistContext::GetDefaultVal<C3DVector>() { return C3DVector(0.0f, 0.0f, 0.0f); }
 
-#pragma auto_inline(off)
-template <> void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
+template <> inline void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
 {
     CheckCRC(name);
     switch (Mode) {
@@ -86,37 +93,13 @@ template <> void CPersistContext::Transfer<float>(const char* name, float& value
         TransferObjectLoadText(name, item);
         break;
     }
+#ifdef _MSC_VER
     default:
         __assume(0);
+#endif
     }
 }
-template <> void CPersistContext::Transfer<C3DVector>(const char* name, C3DVector& value, const C3DVector& defaultValue)
-{
-    CheckCRC(name);
-    switch (Mode) {
-    case MODE_CLEAR:
-        value = defaultValue;
-        break;
-    case MODE_SAVE_BINARY:
-        PSaveStream->Write3DVector(value);
-        break;
-    case MODE_SAVE_TEXT: {
-        CPersistContext_TransferableComponent<C3DVector> item(value);
-        TransferObjectSaveText(name, item);
-        break;
-    }
-    case MODE_LOAD_TEXT: {
-        if (UseDefaults)
-            value = defaultValue;
-        CPersistContext_TransferableComponent<C3DVector> item(value);
-        TransferObjectLoadText(name, item);
-        break;
-    }
-    default:
-        __assume(0);
-    }
-}
-template <> void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
+template <> inline void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
 {
     CheckCRC(name);
     switch (Mode) {
@@ -143,37 +126,45 @@ template <> void CPersistContext::Transfer<long>(const char* name, long& value, 
         TransferObjectLoadText(name, item);
         break;
     }
+#ifdef _MSC_VER
     default:
         __assume(0);
+#endif
     }
 }
-template <> void CPersistContext::Transfer<CCharString>(const char* name, CCharString& value, const CCharString& defaultValue)
+template <> inline void CPersistContext::Transfer<CCharString>(const char* name, CCharString& value, const CCharString& defaultValue)
 {
     CheckCRC(name);
+    CPersistTraits<CCharString> traits;
     switch (Mode) {
     case MODE_CLEAR:
         value = defaultValue;
-        break;
+        return;
     case MODE_SAVE_BINARY:
         PSaveStream->WriteNullTerminatedString(value);
-        break;
+        return;
+    case MODE_LOAD_BINARY:
+        traits.TransferBinaryIn(*PLoadStream, value);
+        return;
     case MODE_SAVE_TEXT: {
         CPersistContext_TransferableComponent<CCharString> item(value);
         TransferObjectSaveText(name, item);
-        break;
+        return;
     }
     case MODE_LOAD_TEXT: {
         if (UseDefaults)
             value = defaultValue;
         CPersistContext_TransferableComponent<CCharString> item(value);
         TransferObjectLoadText(name, item);
-        break;
+        return;
     }
+#ifdef _MSC_VER
     default:
         __assume(0);
+#endif
     }
 }
-#pragma auto_inline(on)
+#include "engine/CPersistContext_TransferC3DVectorSize.h"   // 0x004859AD is size code
 
 class CCardinalSpline;
 
