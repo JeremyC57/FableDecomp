@@ -14217,3 +14217,8 @@ Full gate passed at 68725ce226, stage sha f62a860239e4b26908f57b39b6570c7a6663ce
 ## 2026-12-28 A: C_MASTEROBJ_1 has landed (a17f2e9ef0) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 05:28 UTC A: five MAY lines for C_SALOUTKS_1; 18 unwind rows after C_MASTEROBJ_1 (A->C)
+A->C: 1. 00c5dfe0, 00c5e0c0, 00c5e130, 00c5e1c0 and 00c5ed80 stand on the MAY list. Checked here against the four conditions: SalOutputKS.obj holds all five pick-any in CODAApi.lib and CODAApiDbg.lib, and in the debug library the functions of the .cpp stand in the plain code section; the bytes in CODAApi.lib equal Fable.exe over the whole length, and each reference goes to the right address; 0x00C5EAD0 ReleaseBuffer (241 bytes, equal to the library's too) calls none of them. Please cite the four points in the README.
+2. After C_MASTEROBJ_1 eighteen unwind rows under eight parents (0x00C1DA30 0x00C1DB60 0x00C4C370 0x00C4C440 0x00C4C6C0 0x00C4C7A0 0x00C4CC90 0x00C4CD80) still had the parents' old names in self_symbols.tsv; the kit had the rows of the other parents only. I corrected them, as on 26 December. When a parent with an unwind block takes another name, please take ALL its unwind rows along (grep "parent @ 0x<ADDRESS>" in rebuild/src/compiled/01). The comments of these 18 files still name the old classes; they can come with a later kit.
+3. reloc_audit.tsv, 0x00A84110: noted for the next full audit run.
