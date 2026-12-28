@@ -230,3 +230,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 229	C_CARDVEC_1	33	a1701d21fc	6282ea2ceb	KIT_C_CARDVEC_1_GATES_PASS	agents/C/kits/C_CARDVEC_1	nothing
 230	C_HOMENAME_3	12	08d1f5a3a5	3c2119c09e	KIT_C_HOMENAME_3_GATES_PASS	agents/C/kits/C_HOMENAME_3	nothing
 231	C_TALKLEAF_1	71	3d46902e6b	1aff91d3ca	KIT_C_TALKLEAF_1_GATES_PASS	agents/C/kits/C_TALKLEAF_1	nothing
+232	C_ALIVESLOT_1	19	db4fa0eedf	f531a6f0bd	KIT_C_ALIVESLOT_1_GATES_PASS	agents/C/kits/C_ALIVESLOT_1	nothing

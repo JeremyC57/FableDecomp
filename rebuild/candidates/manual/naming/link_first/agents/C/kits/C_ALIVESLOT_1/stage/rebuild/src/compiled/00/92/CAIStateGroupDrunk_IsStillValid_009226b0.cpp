@@ -1,0 +1,47 @@
+// CAIStateGroup_Drunk::IsStillValid() const -- the group goes on while the creature is drunk and no player interaction is aimed at it
+// Leaf: ?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009226B0, length 156 bytes (+ int3 padding). FableWin.pdb: ai_state_group_drunk.cpp, lines 86-95.
+// Callees: CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing(const CThing&) 0x006AF290, CAIStateGroupBase::PeekWorld 0x008FCFA0,
+//   CMessageEventManager::FindMostRecentMessage with the bound pair of filters 0x008D46D0, the const LowerBound 0x004365B0 of the component map (interface 0xC3, drunkenness).
+// Shape: the message is kept in edi over the look-up; the answer of PeekTC is not tested, so without the component the pointer is not set (`mov eax,[esp+8]`).
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CMESSAGEEVENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
+#define FABLE_RETAIL_MINION_SINGLE_TARGET_PREDICATE_PASS29
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
+#define FABLE_RETAIL_CAISTATEGROUP_DRUNK_UPDATE_PASS27
+#define FABLE_RETAIL_CAISTATEGROUP_DRUNK_CTOR
+#define FABLE_RETAIL_VT_CTCDRUNKENNESS
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CMessageEventFilters.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CFilter_Bind2.h"
+#include "engine/CWorld.h"
+#include "engine/CAIStateGroup_Drunk.h"
+#include "engine/CTCDrunkenness.h"
+
+bool CAIStateGroup_Drunk::IsStillValid() const
+{
+    const CMessageEvent* message = PeekWorld().GetMessageEventManager().FindMostRecentMessage(
+        GFFilter_Bind2(CMessageEventFilter_IsOfType(MESSAGE_EVENT_PLAYER_INTERACTION), CMessageEventFilter_IsTargettedAtThing(GetCreature())));
+    const CTCDrunkenness* ptc_drunkenness;
+    static_cast<const CThing&>(GetCreature()).PeekTC(&ptc_drunkenness);
+    return !message && ptc_drunkenness->IsDrunk();
+}
