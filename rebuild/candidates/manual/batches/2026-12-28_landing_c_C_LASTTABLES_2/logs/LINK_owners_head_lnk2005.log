@@ -1,0 +1,1 @@
+00557350.obj : error LNK2005: "public: __thiscall NUISystem::CRedefinerList::CRedefinerList(long)" (??0CRedefinerList@NUISystem@@QAE@J@Z) already defined in 00557340.obj

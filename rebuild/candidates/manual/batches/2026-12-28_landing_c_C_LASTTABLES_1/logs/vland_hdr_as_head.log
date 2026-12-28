@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d907b0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d907b0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarker::?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d90b30   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d90b30 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ

@@ -1,26 +1,6 @@
-// NUISystem::CRedefinerList::`vector deleting destructor'(unsigned int) `adjustor{24}' -- CActionParam-subobject (+0x18) vtable entry: this -= 0x18, jump to the deleting destructor 0x00557360
+// NUISystem::CRedefinerList::`vector deleting destructor'(unsigned int) `adjustor{24}' -- entry of the CActionParam part (+0x18): this -= 0x18, jump to the deleting destructor 0x00557360
 // Leaf: ??_ECRedefinerList@NUISystem@@WBI@AEPAXI@Z
-// Flags: none
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00557350, 8 bytes: `sub ecx,18h ; jmp 0x00557360`. Compiler-generated adjustor thunk.
-// Identity (two sources): slot 0 of CRedefinerList's CActionParam vtable 0x0124A968 at +0x18 (rtti-vtables.tsv, RTTI .?AVCRedefinerList@NUISystem@@;
-//   the catalog's "vfunc_0"), and its jump target 0x00557360 is slot 0 of the primary vtable 0x0124A994, the class's ??_G. VC7.1 names
-//   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
-//   WBI@ = 24); objdump -t of this object shows the leaf.
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CRedefinerList(long) (0x00556350: CScrollableList(long) 0x00555180, the vptrs, the activation / fade / warning state cleared).
-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
-// Callees: ??_GCRedefinerList@NUISystem@@UAEPAXI@Z 0x00557360 (bound as its ??_E alias).
-// Header: engine/NUISystem_CRedefinerList.h.
-// Twin: 0x00557340 is the other adjustor thunk of the same vtable set (same TU).
-#include "engine/NUISystem_CRedefinerList.h"
-namespace NUISystem {
-CRedefinerList::CRedefinerList(long def)
-    : CScrollableList(def)
-    , IsActivated(false)
-    , RefreshAfterFade(false)
-    , FadeOutTime(0.0f)
-    , HaveUndefinedControls(false)
-    , PUndefinedWarning(0)
-    , PAcceptButton(0)
-{
-}
-}
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00556350, the constructor of CRedefinerList; it stores the class tables, so its object holds this function and the row has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00557350, 8 bytes, made by the compiler: `sub ecx,18h ; jmp 0x00557360`. Slot 0 of the CActionParam table 0x0124A968; nothing else in Fable.exe refers to it.
+// Name: 0x00557340 with the offset of this table's base; the PDB builds have another offset there. VC7.1 names the slot ??_E, a weak alias of the deleting destructor ??_G 0x00557360.
+#include "../src/compiled/00/55/NUISystemCRedefinerList_CRedefinerList_00556350.cpp"

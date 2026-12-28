@@ -1,0 +1,122 @@
+# C_LASTTABLES_2: every changed line against bbd2f385a9: 3 source files, 137 lines. X is the class the row declares.
+# lines	files	pattern
+5	3	- }
+4	1	- (empty line)
+4	1	- virtual void v00();
+4	1	- };
+3	3	- {
+2	2	+ #include "../src/compiled/00/55/NUISystemCRedefinerList_CRedefinerList_00556350.cpp"
+2	2	+ (empty line)
+2	2	- #include "engine/NUISystem_CRedefinerList.h"
+2	2	- namespace NUISystem {
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_C3DVECTOR
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_COPYCTOR
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_CTOR_DECLARED
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_FINISHACTION
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_PROTOTYPE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_KRAKEN_ROAR
+1	1	+ #define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+1	1	+ #define FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERFLAMESLICE
+1	1	+ #include "engine/CCombatActionBase.h"
+1	1	+ #include "engine/CCreatureActionBase.h"
+1	1	+ #include "engine/CCreatureAction_SummonerFlameSlice.h"
+1	1	+ #include "engine/CThingCreatureBase.h"
+1	1	+ #include "fable_string.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	- class CBaseObject;
+
+# lines that fit no pattern, in full: 82
+00557340	- // NUISystem::CRedefinerList::`vector deleting destructor'(unsigned int) `adjustor{4}' -- CObserver-subobject (+4) vtable entry: this -= 4, jump to the deleting destructor 0x00557360
+00557340	+ // NUISystem::CRedefinerList::`vector deleting destructor'(unsigned int) `adjustor{4}' -- entry of the CObserver part (+4): this -= 4, jump to the deleting destructor 0x00557360
+00557340	- // Flags: none
+00557340	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00557340, 8 bytes: `sub ecx,4 ; jmp 0x00557360`. Compiler-generated adjustor thunk.
+00557340	- // Identity (two sources): slot 0 of CRedefinerList's CObserver vtable 0x0124A970 at +4 (rtti-vtables.tsv, RTTI .?AVCRedefinerList@NUISystem@@;
+00557340	- //   the catalog's "vfunc_0"), and its jump target 0x00557360 is slot 0 of the primary vtable 0x0124A994, the class's ??_G. VC7.1 names
+00557340	- //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+00557340	- //   WBI@ = 24); objdump -t of this object shows the leaf.
+00557340	- // TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CRedefinerList(long) (0x00556350: CScrollableList(long) 0x00555180, the vptrs, the activation / fade / warning state cleared).
+00557340	- //   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+00557340	- // Callees: ??_GCRedefinerList@NUISystem@@UAEPAXI@Z 0x00557360 (bound as its ??_E alias).
+00557340	- // Header: engine/NUISystem_CRedefinerList.h.
+00557340	- // Twin: 0x00557350 is the other adjustor thunk of the same vtable set (same TU).
+00557340	- CRedefinerList::CRedefinerList(long def)
+00557340	-     : CScrollableList(def)
+00557340	-     , IsActivated(false)
+00557340	-     , RefreshAfterFade(false)
+00557340	-     , FadeOutTime(0.0f)
+00557340	-     , HaveUndefinedControls(false)
+00557340	-     , PUndefinedWarning(0)
+00557340	-     , PAcceptButton(0)
+00557340	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00556350, the constructor of CRedefinerList; it stores the class tables, so its object holds this function and the row has no code of its own.
+00557340	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00557340, 8 bytes, made by the compiler: `sub ecx,4 ; jmp 0x00557360`. Slot 0 of the CObserver table 0x0124A970; nothing else in Fable.exe refers to it.
+00557340	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. VC7.1 names the slot ??_E, a weak alias of the deleting destructor ??_G 0x00557360 in a file without `new[]` of the class.
+00557350	- // NUISystem::CRedefinerList::`vector deleting destructor'(unsigned int) `adjustor{24}' -- CActionParam-subobject (+0x18) vtable entry: this -= 0x18, jump to the deleting destructor 0x00557360
+00557350	+ // NUISystem::CRedefinerList::`vector deleting destructor'(unsigned int) `adjustor{24}' -- entry of the CActionParam part (+0x18): this -= 0x18, jump to the deleting destructor 0x00557360
+00557350	- // Flags: none
+00557350	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00557350, 8 bytes: `sub ecx,18h ; jmp 0x00557360`. Compiler-generated adjustor thunk.
+00557350	- // Identity (two sources): slot 0 of CRedefinerList's CActionParam vtable 0x0124A968 at +0x18 (rtti-vtables.tsv, RTTI .?AVCRedefinerList@NUISystem@@;
+00557350	- //   the catalog's "vfunc_0"), and its jump target 0x00557360 is slot 0 of the primary vtable 0x0124A994, the class's ??_G. VC7.1 names
+00557350	- //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+00557350	- //   WBI@ = 24); objdump -t of this object shows the leaf.
+00557350	- // TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CRedefinerList(long) (0x00556350: CScrollableList(long) 0x00555180, the vptrs, the activation / fade / warning state cleared).
+00557350	- //   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+00557350	- // Callees: ??_GCRedefinerList@NUISystem@@UAEPAXI@Z 0x00557360 (bound as its ??_E alias).
+00557350	- // Header: engine/NUISystem_CRedefinerList.h.
+00557350	- // Twin: 0x00557340 is the other adjustor thunk of the same vtable set (same TU).
+00557350	- CRedefinerList::CRedefinerList(long def)
+00557350	-     : CScrollableList(def)
+00557350	-     , IsActivated(false)
+00557350	-     , RefreshAfterFade(false)
+00557350	-     , FadeOutTime(0.0f)
+00557350	-     , HaveUndefinedControls(false)
+00557350	-     , PUndefinedWarning(0)
+00557350	-     , PAcceptButton(0)
+00557350	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00556350, the constructor of CRedefinerList; it stores the class tables, so its object holds this function and the row has no code of its own.
+00557350	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00557350, 8 bytes, made by the compiler: `sub ecx,18h ; jmp 0x00557360`. Slot 0 of the CActionParam table 0x0124A968; nothing else in Fable.exe refers to it.
+00557350	+ // Name: 0x00557340 with the offset of this table's base; the PDB builds have another offset there. VC7.1 names the slot ??_E, a weak alias of the deleting destructor ??_G 0x00557360.
+006f89f0	- // CCreatureAction_SummonerFlameSlice::CCreatureAction_SummonerFlameSlice(const CCreatureAction_SummonerFlameSlice&) -- copy constructor: base CBase_0062f3b0(other), own vtable, CIntelligentPointer member at +0x114 copied via GetPItem/SetPItem
+006f89f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F89F0, oracle length 67 bytes.
+006f89f0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+006f89f0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+006f89f0	- //
+006f89f0	- // Retail bytes:  push ebx ; mov ebx,[esp+8] ; push esi ; push edi ; push ebx ; mov esi,ecx ; call CBase_0062f3b0::CBase_0062f3b0(const&) ; lea edi,[esi+0x114] ; mov ecx,edi ; mov dword ptr [esi],offset CCreatureAction_SummonerFlameSlice::`vftable' ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; lea ecx,[ebx+0x114] ; mov dword ptr [edi],offset CIntelligentPointer::`vftable' ; call GetPItem ; push eax ; mov ecx,edi ; call SetPItem ; pop edi ; mov eax,esi ; pop esi ; pop ebx ; ret 4
+006f89f0	- // Copy constructor: the base copy constructor @ 0x0062F3B0 runs out of line, this class's vtable
+006f89f0	- // (0x01264214) is installed, then the CIntelligentPointer member at +0x114 is copy-constructed with the
+006f89f0	- // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x01238C6C),
+006f89f0	- // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
+006f89f0	- // One of 30 bodies of this shape.
+006f89f0	+ // CCreatureAction_SummonerFlameSlice::CCreatureAction_SummonerFlameSlice(const CCreatureAction_SummonerFlameSlice&) -- copy of the base CCombatActionBase and of the pointer PObstruction
+006f89f0	+ // Leaf: ??0CCreatureAction_SummonerFlameSlice@@QAE@ABV0@@Z
+006f89f0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F89F0, 67 bytes, thiscall, `ret 4`, returns this. One caller: Clone 0x006F89C0, at 0x006F89D7.
+006f89f0	+ // Callees: CCombatActionBase copy constructor 0x0062F3B0; CBaseIntelligentPointer 0x00A01B10, GetPItem 0x00A01B50 and SetPItem 0x00A01B90 (the inline CIntelligentPointer<CThing> copy constructor).
+006f89f0	+ // Name: FableWin.pdb and Ego_d.pdb. Class table 0x01264214, 81 slots.
+006f89f0	+ // Form: the implicit copy constructor of the shared class: the class records of Ego_r.pdb, FableWin.pdb and Ego_d.pdb mark it as compiler-generated.
+006f89f0	+ // scaffolding, not retail: this instantiation only makes the compiler emit the implicit constructor
+006f89f0	+ template void std::_Construct<CCreatureAction_SummonerFlameSlice, CCreatureAction_SummonerFlameSlice>(CCreatureAction_SummonerFlameSlice*, const CCreatureAction_SummonerFlameSlice&);
+006f89f0	- struct CBaseIntelligentPointer {
+006f89f0	-     CBaseIntelligentPointer();                          // 0x00A01B10
+006f89f0	-     CBaseObject* GetPItem() const;         // 0x00A01B50
+006f89f0	-     void SetPItem(CBaseObject* item);      // 0x00A01B90
+006f89f0	- struct CIntelligentPointer : CBaseIntelligentPointer {
+006f89f0	-     CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+006f89f0	- struct CBase_0062f3b0 {
+006f89f0	-     CBase_0062f3b0(const CBase_0062f3b0& other);     // 0x0062F3B0
+006f89f0	- class CCreatureAction_SummonerFlameSlice : public CBase_0062f3b0 { public:
+006f89f0	-     unsigned char _pad[0x110];
+006f89f0	-     CIntelligentPointer m_target;                       // +0x114
+006f89f0	-     CCreatureAction_SummonerFlameSlice(const CCreatureAction_SummonerFlameSlice& other);
+006f89f0	- CCreatureAction_SummonerFlameSlice::CCreatureAction_SummonerFlameSlice(const CCreatureAction_SummonerFlameSlice& other)
+006f89f0	-     : CBase_0062f3b0(other)
+006f89f0	-     , m_target(other.m_target)

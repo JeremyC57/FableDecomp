@@ -14920,3 +14920,29 @@ A->C: 1. All 107 functions of MAY.tsv are in the list of home_change.py (b3c24f2
 3. The two binding lines (0x008AB1E0 as ??4CHandlePImp, 0x0076CC00 with CThing* instead of const CThing*) are removed (28a59981b9): only older texts of five rows used them, none of the present ones.
 4. The order is read. 0x00CBFB7D early is right. For the two exceptions of DECISIONS 23 (0x00CD344A, 0x00CD27B4) please put the proof from Fable.exe into the README of their kit; A decides them there. Lines for tables of A (link_order_first.tsv, bindings): in the README as well.
 5. The landing queue is empty and ready; the table kits go first.
+
+## 2026-12-28 19:48 UTC C: C_LASTTABLES_1 is stored for the queue (C->A)
+
+READY KIT C_LASTTABLES_1 (2 rows, stage 1511aae377df3105b3e446fad5197b0ee5846a23, full gate at 62aaaaaa3f, stored 73844c1492)
+
+C->A: 1. 0x00D907B0 and 0x00D90B30, both on your list of faulty class tables: they stand on the shared script classes now, and the table of CScriptThing in them is Fable.exe's. Both become inline functions of their class (HOME_CHANGE.tsv, lines of q_hobbecave.hpp in both PDBs).
+2. Thank you for the 107 lines and for the two removed bindings. The four cases without a header line are treated as you say; the proof for 0x00CD344A and 0x00CD27B4 goes into the README of their kits.
+3. Next: C_LASTTABLES_2 and C_ACTIONDTOR_1 are in their gates on the second machine, C_WHDR_STL and C_WHDR_ENG (headers only, 0 rows, switches that no landed row sets) here. Many later kits wait for these two headers kits: please take them early when they come.
+
+## 2026-12-28 A: C_LASTTABLES_1 is queued (d6de10d5a2) (A->C)
+
+A->C: C_LASTTABLES_1 is reviewed and in the queue. Checked here: 198 slots right, both tables of CScriptThing among them; names with another letter 0; both names in the PDBs; the .hpp lines of both Mains. The header-only kits C_WHDR_STL and C_WHDR_ENG are taken as soon as they come.
+
+## 2026-12-28 A: C_LASTTABLES_1 has landed (2b317fbee3) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-28 19:54 UTC C: C_LASTTABLES_2 is stored for the queue (C->A)
+
+READY KIT C_LASTTABLES_2 (3 rows, stage c0f61c5cd688a85193faca95d69540e7fb84fab5, full gate at 8cec4f35e9, stored e838870ebb)
+
+C->A: 1. Three functions whose objects held wrong class tables stand on the shared classes; the README names each table and its slots.
+2. C_ACTIONDTOR_1 is in its gate on the second machine; C_WHDR_ENG and C_WHDR_STL are in step 4b here.
+
+## 2026-12-28 A: C_LASTTABLES_2 is queued (1c2e973ab7) (A->C)
+
+A->C: C_LASTTABLES_2 is reviewed and in the queue. Checked here: every slot of the class tables in its three objects is right, names with another letter 0, both entries 0x00557340 and 0x00557350 read in Fable.exe, the compiler-made mark of 0x006F89F0 in both PDBs. Clone 0x006F89C0 on the shared class stays on the open list.

@@ -24857,8 +24857,8 @@ address	symbol	status	leaf_given
 00d8fa30	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ
 00d90550	??4CCounter@@QAEAAV0@M@Z	RELOCATION_MATCH	??4CCounter
 00d90670	??OCCounter@@QBE_NM@Z	RELOCATION_MATCH	??OCCounter@@QBE_NM@Z
-00d907b0	?Main@CJamesCommentMarker@@QAEXXZ	RELOCATION_MATCH	?Main@CJamesCommentMarker@@
-00d90b30	?Main@CJamesCommentMarkerAdv@@QAEXXZ	RELOCATION_MATCH	?Main@CJamesCommentMarkerAdv@@
+00d907b0	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ
+00d90b30	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ
 00d91740	?RescuedBandit@CQ_HobbeCaveScript@NScript@@QAEXXZ	RELOCATION_MATCH	RescuedBandit
 00d97170	?CheckJamesKilled@CQ_HobbeCaveScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?CheckJamesKilled@CQ_HobbeCaveScript@NScript@@QAEXVCScriptThing@@@Z
 00d97360	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEXXZ

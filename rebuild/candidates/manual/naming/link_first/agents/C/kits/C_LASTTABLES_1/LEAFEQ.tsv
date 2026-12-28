@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d907b0	?Main@CJamesCommentMarker@@QAEXXZ	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@
+00d907b0	?Main@CJamesCommentMarker@@QAEXXZ	?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z
+00d90b30	?Main@CJamesCommentMarkerAdv@@QAEXXZ	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@
+00d90b30	?Main@CJamesCommentMarkerAdv@@QAEXXZ	?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z

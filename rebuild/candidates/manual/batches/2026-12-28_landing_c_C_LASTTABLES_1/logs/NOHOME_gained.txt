@@ -1,0 +1,4 @@
+00d907b0,00d90b30	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00d907b0	??0CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00d907b0,00d90b30	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00d90b30	??0CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached

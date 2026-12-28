@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Main_00d907b0_test.cpp: new local class Count (no shared header)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Main_00d907b0_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Main_00d907b0_test.cpp: new local class Thing (no shared header)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Main_00d90b30_test.cpp: new local class Count (no shared header)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Main_00d90b30_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Main_00d90b30_test.cpp: new local class Thing (no shared header)

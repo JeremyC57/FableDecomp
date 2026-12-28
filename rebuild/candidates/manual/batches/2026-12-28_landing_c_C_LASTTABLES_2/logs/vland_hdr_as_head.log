@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006f89f0   RELOCATION_MATCH PASS   CCreatureAction_SummonerFlameSlice
+
+WINS: 1
+  006f89f0 RELOCATION_MATCH CCreatureAction_SummonerFlameSlice::??0CCreatureAction_SummonerFlameSlice@@QAE@ABV0@@Z

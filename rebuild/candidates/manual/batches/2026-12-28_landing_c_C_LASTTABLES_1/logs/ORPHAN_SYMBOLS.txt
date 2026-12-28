@@ -1,0 +1,4 @@
+??_7CScriptThingInline@@6B@	01238c8c
+?Main@CJamesCommentMarker@@QAEXXZ	00d907b0
+?Main@CJamesCommentMarkerAdv@@QAEXXZ	00d90b30
+?MakeBanditComment@CQ_HobbeCaveScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d905c0
