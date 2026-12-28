@@ -1,0 +1,11 @@
+--- a/rebuild/include/libpk/CSoundEventGroup.h
++++ b/rebuild/include/libpk/CSoundEventGroup.h
+@@ -181,7 +181,7 @@
+     long IsPlayingPhysical();                                           // 0x00C20F20 (state 6)
+     long IsVirtualPlayback();                                           // 0x00C20F40 (state 5)
+ #else
+-    long IsActive();                                                    // 0x00C20840
++    long IsActive() const;                                              // 0x00C20840
+ #endif
+ #endif
+     bool IsPlaying(CSoundEventManager*);

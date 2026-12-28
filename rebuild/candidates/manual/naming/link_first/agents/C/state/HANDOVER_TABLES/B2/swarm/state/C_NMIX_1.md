@@ -4,3 +4,4 @@
 - Class tables with the kit's bindings: nm1/vtk.sh -> nm1/vtk.out (vtpre alone says STOP for 00c70120 1d0 a30 b00 bb0 1400: no RTTI, the name is bound only by the kit's own lines).
 - Control of unwind and constructor rows: nm1/funct.py -> nm1/funct.log. rt2 with the kit's headers: nm1/rt.sh LOG ROWS.
 - Running: sh2/chkkit.sh C_NMIX_1 sh2/m1 (ends with sh2/m1/done, done3)
+- 22:45: rt2 all in nm1/rt_all.log (objects nm1/robj); open: SetPosition test 00c708a0/00c71270 fails on the share compare (x87), tests of the older g_pSal rows have weak spots; chkkit still running (sh2/m1)

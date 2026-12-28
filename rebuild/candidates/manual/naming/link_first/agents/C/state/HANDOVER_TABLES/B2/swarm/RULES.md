@@ -17,7 +17,7 @@ The goal: every function, class and callee has retail's name and every used copy
 - A command that is refused is not repeated and not done another way: report it.
 
 ## Machine (4 processors for all)
-- Builds and gates go first. EVERY trial, chain, header comparison, test run of yours: `nice -n 19`, and trials that compile more than one row under `flock` of the lane's trial lock (lane 3 `$S/lanes/trial.lock`, lane 4 `$S/lanes/trial4.lock`, since 22:13), EXCEPT scripts that take that lock themselves (chkkit.sh, chk.sh, ct2.sh, stagecheck_kit.sh, clash.py, sd6b.py): around those you would wait for ever. When unsure: `grep -n 'trial4*.lock' SCRIPT`.
+- Builds and gates go first. EVERY trial, chain, header comparison, test run of yours: `nice -n 19`, and trials that compile more than one row in a trial place: lane 3 `bash $S/swarm/trial.sh COMMAND ..` (two places, nice 19 inside; do not put flock trial.lock around it), lane 4 `flock $S/lanes/trial4.lock nice -n 19 ..`, EXCEPT scripts that take that lock themselves (chkkit.sh, chk.sh, ct2.sh, stagecheck_kit.sh, clash.py, sd6b.py): around those you would wait for ever. When unsure: `grep -n 'trial4*.lock' SCRIPT`.
 - Whoever compiles from a reading tree holds its head shared for the whole command: lane 3 `flock -s $S/lanes/head3.lock ...`, lane 4 `flock -s $S/lanes/head4.lock ...`. Whoever reads wt_census (stage.sh, trycheck.py, owncheck.py, mech.py): `flock -s $S/lanes/census.lock ...`. Order when both are needed: census, head, trial. Never hold a lock while you think.
 - One compile job at a time per agent. Look at `uptime` before a trial of a whole kit; above load 10 wait a minute or two.
 - Commands over 100 seconds: in the background (nohup, `</dev/null`, log file), then look in short steps until the end word stands. Never report a result before the end word. Keep no process alive after your answer. cl.exe hangs on a missing header: rc 124 means a wrong #include.
@@ -51,3 +51,18 @@ copiesonly.py also decides NAME_ONLY and replaces swarm/nameonly.py (that one ta
 ## Added 22:13
 Lane 4 has its own trial lock, `$S/lanes/trial4.lock`; its scripts use it. Error controls that take over 5 minutes: run them per few rows and give the lock back in between, so that others get their turn.
 A cl.exe that has used more than 60 seconds of processor time on one source hangs (name lookup loop or missing include): stop that one PID if it is yours, and look at the source.
+
+## For the CHECKER, and for whoever prepares (22:15; the first four checks on the other machine all found true faults of this kind that no tool shows)
+- Signatures of ALL functions of a class that the kit writes, constructors too, against the three PDB name sets (return type, const, calling convention, parameters).
+- For every local class: is there an engine/X.h? One try with it.
+- Try every cast away. Base classes against ghidra_out/rtti_bases.tsv.
+- Every sentence and number of the README and of the comments against the files and logs.
+
+## Lessons of the checks on the other machine, 22:15
+- Every new name that stands in no PDB gets its DESCRIPTIVE.tsv line.
+- Before "ready_to_build": 6b trial clashes 0 and no new strong definition outside; a clash is a fault of the kit, named in the answer.
+- A row left out as "nothing to do": read its HOW_KIT line once more; a strong copy of a name that the kit gives to its home is something to do.
+- A callee whose name changes (also only public -> protected): its home row must have the same name, in this kit or at HEAD.
+- Count the tests that link without the row's object (build each test without it); every one stands in MODEL_TESTS.tsv or gets a real test. copiesonly.py decides, not the eye. "has no home" may be a name missing in the tables: look, never write a line by hand to silence it.
+- "No engine header for this class" in a head comment: check it in rebuild/include/engine. README table of local classes: class, row, result of the try.
+- Comments that name a class or helper which the kit removed are wrong: grep the old names in all sources of the kit at the end. Tests of a renamed row carry the new class and function name.

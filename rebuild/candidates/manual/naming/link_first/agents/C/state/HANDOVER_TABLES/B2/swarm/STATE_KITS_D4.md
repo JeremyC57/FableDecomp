@@ -31,7 +31,11 @@
 - Look at the Leaf lines before the build (HOWTO, first trap).
 - 72 thin rows (unwind rows) join unedited because their hosts change; 01211e45 too.
 - The kits' other headers in `n3/hdr` (CASyncDecoder, CFader, CInstance, PKC*) are those of C_NSOUND_2, CAudioResources.h is HEAD's: they must leave the folder once C_NSOUND_2 has landed.
+- The headers drop CBankDataOwner, CProcessor_00c09110, CSBAgents (that of CSoundSystemOwner.h) and CSBDefaultAgents, and AgentCount becomes FileManager. All sources that use them are in the kit. Not looked at yet: 11 landed tests of unwind rows (01210bae 01210bb6 01210bbe 01210bc9 01210bd4 01210bdc 01210be7 01210bf2 01210bfd 01210c08 01210c13) and the test of 00c09110 still use the old names; run them with the new header, respell what breaks.
+- The comment in lines 17 and 18 of 00c09380 still names CProcessor_00c09110 as the class of the loader; it is PKCFileManager now.
+- The header diffs stand in `swarm/hdr/C_NSOUND_3`. Three change text without a new switch: CSoundSystemOwner.h, PKCAutoFile.h and one declaration in CSoundEventGroup.h. The readers were not compared yet.
+- `ord/read/FAULTS.tsv` and the swarm's checks of 28 Dec (signatures against the PDB sets, SUPPLIER.tsv) were not gone through with the final texts.
 - README, chkall, readers, 6b, vt6: nothing done.
 
-## To delete once the build of C_NSOUND_1 has ended (main's word, all four kits have landed)
-CLEANSTATE
+## Cleaned at 21:32 (main's word; all three kits landed)
+Gone: runb_ and b/KIT/_work of C_SHARED_2A, C_LASTTABLES_2, C_ACTIONDTOR_1, and the lanes s2, ad, lt but for `lt/w` and `lt/v` (paths in BACK.tsv). The script templates of lt stand in `d4/ltpl`; mklane.sh reads them there. `s3/cc2.sh` and `d4/sites.py` name s2 and do not run any more. C_SHARED_3 was not touched.
