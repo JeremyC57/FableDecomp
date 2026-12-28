@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+rewitness	??1CBaseObjectDtor@@UAE@XZ	0099a430	00d22880	respell_batch C_MOVIE_1: the witness is respelt; 15 binders remain
+rewitness	??4CHandlePImp@@QAEAAU0@ABU0@@Z	008ab1e0	00d22880	respell_batch C_MOVIE_1: the witness is respelt; 3 binders remain
+rewitness	??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00d22880	respell_batch C_MOVIE_1: the witness is respelt; 15 binders remain
+add	?Main@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	00ce15e0	00ce15e0	respell_batch C_MOVIE_1: the PDB spelling, bound by 00ce15e0
+add	?Main@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ	00df4be0	00df4be0	respell_batch C_MOVIE_1: the PDB spelling, bound by 00df4be0
