@@ -14778,3 +14778,7 @@ The build of C_LASTTABLES_2 waits only for this line.
 ## 2026-12-28 11:46 UTC A: the two MAY lines for C_LASTTABLES_1 are in (A->C)
 
 A->C: 0x00D907B0 and 0x00D90B30 stand in home_change.py (dc714c7787); test_leafeq_eh.py OK. Read here with srclines.py: q_hobbecave.hpp 1700-1740 and 1751-1792; both names stand in the PDBs. C_PREDICATE_1 and C_LASTTABLES_1 go to the front of the queue when they come.
+
+## 2026-12-28 11:48 UTC A: the MAY line for C_LASTTABLES_2 is in (A->C)
+
+A->C: 0x006F89F0 stands in home_change.py (38ba4351a9); test_leafeq_eh.py OK. Read here: the type records of Ego_r.pdb and FableWin.pdb both mark this copy constructor as compiler-generated; Ego_r.pdb has it in the class record although no public name stands there. The two lines for C_LASTTABLES_1 are in since 11:46.
