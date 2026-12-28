@@ -1,6 +1,6 @@
 # C_LASTTABLES_2: three functions whose objects had wrong class tables stand on the shared classes
 
-Account C kit (second builder machine). 3 changed rows, no changed header, no new row. Built with `respell_batch.py prep / build` at bbd2f385a9, gated at GATEDSHA.
+Account C kit (second builder machine). 3 changed rows, no changed header, no new row. Built with `respell_batch.py prep / build` at bbd2f385a9, gated at 8cec4f35e9.
 
 **On top: what needs reading**
 
