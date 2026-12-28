@@ -1,0 +1,5 @@
+address	field	old	new	reason
+00b52dd0	CompilerFlags	/O2 /Oy /W3 /d2inlT507	-	one file with RenderRain and RenderSnow, which need the usual limit; the expansions come from the header switch FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE
+0054c140	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of ~CSlider 0x0054B360, which has /Gr
+0054c150	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of ~CSlider 0x0054B360, which has /Gr
+0054c1b0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of ~CSlider 0x0054B360, which has /Gr

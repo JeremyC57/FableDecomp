@@ -14,3 +14,5 @@
 00968460	?GetPaymentFinishedMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ
 00968510	?GetPaymentCancelledMessage@CAIStateGroup_TavernKeeper@@QAE_NXZ
 0096df50	?Update@CAIStateGroup_ScreamerPursueTarget@@UAEXXZ
+00933280	?SetGuardWarningHero@CTCVillage@@QAEXPAVCThingAICreature@@@Z
+009331e0	?OnReplace@CAIStateGroup_MinionGuardReactToCriminal@@UAEXXZ

@@ -62,3 +62,19 @@ index 7813932..ea74c42 100644
  #ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_MAPKEEPER
  // Opt-in (chunk 797): the CMapKeeper entity script (Ego_r.pdb CMapKeeper, 44 bytes: ParentClass +0x14, PMasterData +0x18,
  // DoneIntro +0x1c, ImprisonedFX +0x20; the offsets the landed Init 0x00DA4350 / OnPredicateFail 0x00DA4300 use). Entity vtable
+diff --git a/rebuild/include/engine/CTCVillage.h b/rebuild/include/engine/CTCVillage.h
+index 85d85d8..0dcc59f 100644
+--- a/rebuild/include/engine/CTCVillage.h
++++ b/rebuild/include/engine/CTCVillage.h
+@@ -189,7 +189,11 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_GUARD_CRIMINAL_UPDATE_PASS29
+     CThingAICreature* GetGuardWarningHero() {return GuardWarningHero.Get();}
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_BODY   // 0x00933280; FableWin.pdb tc_village.hpp:246, written in the class
++    void SetGuardWarningHero(CThingAICreature* hero) { GuardWarningHero = hero; }
++#else
+     void SetGuardWarningHero(CThingAICreature*);
++#endif
+     CCharString GetWarningStringForCurrentCrimes(long,bool&,long&)const;
+     void SetHeroAsEnemyBecauseOfCrime(){IsEnemyBecauseOfCrime=true;}
+ #endif

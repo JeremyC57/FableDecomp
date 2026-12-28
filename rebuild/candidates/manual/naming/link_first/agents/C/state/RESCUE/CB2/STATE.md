@@ -1026,3 +1026,22 @@ OPEN WORK (later kit, not now): homes 008059f0 008065c0 0080a850 00807b70 need t
 03:08 COPYHOME sha 2c47158a2115 sent, wait for accepted -> gate (cp README done). ALIVESLOT: README/TO_STRONG/GO next
 03:09 ALIVESLOT GO queued; rd.py/mkreadme.py written; ctl.out running
 03:11 COPYHOME new sha ef9ae0ed65 (comment 00ab3550) sent; wait accepted. ALIVESLOT GO stopped twoname 0123e7e0 (00933280 old name); 0092a3f0 needs new linked test
+03:14 COPYHOME ef9ae0ed65 accepted, gate started (gates.out)
+03:15 ALIVESLOT: main: no TWONAME line; take 00933280 (SetGuardWarningHero@CTCVillage, CTCVillage.h) + 009331e0 (shared headers, calls it) into the kit -> 19 rows; both claimed; srclines first; new linked tests; new header switch text to main before build
+03:16 (right starter is $L/gate.sh, not tools/gate.sh) COPYHOME gate started
+03:18 ALIVESLOT: CTCVillage.h switch accepted; check 00932b50 007b3120 objects = HEAD, _AT asserts below; 00933280 strong->pick-any: needs HOME_CHANGE.tsv line (reason text 'inline in the class: FableWin.pdb tc_village.hpp 246 (MAY list, A 2026-12-28)') + A's MAY list (main tells me; only gate needs it). e/ written, v/9331e0c OK; tests for 00933280 009331e0 next
+03:20 COPYHOME gate PASSED
+03:24 ALIVESLOT chain OK 19 rows, ctl running, rd.py updated for 19; found: landed tests of 00919a70 00930480 00947e20 00968460 00968510 0096df50 are text copies too -> writing linking tests b/ for them (NR of tests in rd.py then 16)
+03:26 COPYHOME stored e451c18612, with A; ALIVESLOT build when main says it landed; 00933280 on MAY list. b/ tests for 00919a70 00947e20 00968460 00968510 made by mkw.py (controls appended to ctl.txt, to run). 00930480 0096df50 tests still text copies.
+NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/C/state/LEAFHOME_COPIES.tsv (kind NODUP same name) in FullDecomp-C, rows $S/tmp1/nd148.txt. Ordinary families by class; which go together, cured by existing 'declaration only' switch or need work; leave GetSubDef/GetDef out (B2 C_GETSUBDEF_1); groups of 15-30 rows, cure per row one line.
+03:28 ctl 90/90 + 19 more OK; then plan148.py
+03:32 linked test 00930480 done (22 controls); left 0096df50. P148: r/P148/try.py try*.out done.txt (declare-only trial)
+03:32 0096df50 test stays (unnamed namespace names depend on path), rd.py: 15 new tests, 18 rows with controls; NCTL=90+19+22=131 (recount)
+03:36 a 'git fetch' in wt_coord of mine was DENIED (never fetch, not my tree); not run
+03:36 P148 results: try*.out (declared only), merge.out (home body in the row's file); next: srclines for all pairs -> plan to main
+03:38 plan K1-K5 for the 148 list SENT to main (r/P148/src.txt has the PDB lines); waits: claims for K1, COPYHOME landing for ALIVESLOT
+03:39 plan ACCEPTED, K1 claimed. Now C_ONEFILE_1 (12 rows, r/P148/PLAN.md), then C_ONEFILE_2 (CWideString 9)
+03:41 ALIVESLOT controls 131 caught 131 (NCTL=131), ready but for GO
+03:43 ONEFILE_1 weather: ONE FILE of 6 rows WORKS without flags (v/w2.cpp; 3 forceinline by header switch; needs claims 00b51f60 00b52090 00b52160). tools/cmpo.py NEW REF, tools/dupdef.py OBJ
+03:44 00f3e120: declaration only breaks 00f3ea50/00f3f5a0 (thin rows on the same file) -> OUT of ONEFILE_1, own kit (stripifier, 15 rows, FillInPolygons /GS = whole file /GS). ONEFILE_1 = 0047a9f0 006ed8c0 00820b80 00b2a010 + CSlider 4 + weather 6 = 14
+03:45 header switch FABLE_RETAIL_CENGINEMAP_PEEK_FORCEINLINE in inc/engine/CEngineMap.h + CEngineWorldMap.h (done, works); host = 00b52dd0, w5.cpp is the text

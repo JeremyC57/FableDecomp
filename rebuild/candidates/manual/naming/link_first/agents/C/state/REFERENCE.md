@@ -117,3 +117,4 @@ Count now: **tables 2000, done 1591, part 22, rows 2130 of 2661** (531 rows left
 
 
 **Inline controls (owner 2026-11-08, EXTRA_RULES.md line 136 ff.; overrides 2026-11-02):** /d2inlT|S<N> or a scoped #pragma inline_depth / auto_inline / noinline are allowed for a residue that is an inline decision, after plain C++ failed, smallest device, with the line `// Inline-budget: ...`.
+- **OWNER 28 Dec ~03:45 (verbatim): "Yes, make sure you check whether retail has multiple under the same name before you mark as wrong copy".** So: before a copy is called wrong, (1) read which address Fable.exe calls at the row's own call sites, (2) look for overloads of the name in the PDBs (srclines.py), (3) look for the copy's own bytes elsewhere in Fable.exe. Only a copy whose call really goes to the home, with other bytes, is wrong.

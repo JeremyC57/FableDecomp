@@ -1,0 +1,1 @@
+bash $(dirname $0)/cx.sh $1 $2 '^\?ClipBoxToCamera=00b51f60' '^\?ClipBoxToWeather=00b52090' '^\?SetCommon=00b52160' '^\?ClipBoxToLand=00b52dd0' '^\?RenderRain@=00b54890' '^\?RenderSnow@=00b54e30' -- "${@:3}"

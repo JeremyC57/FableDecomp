@@ -1,6 +1,6 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 004ac030	C_TALKLEAF_1	self	self	hand_port	??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z	004ac030	
-00518dc0	C_TALKLEAF_1	self	self	hand_port	??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z	00518dc0	
+004dbaaf	C_TALKLEAF_1	self	self	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@1@@Z	004dbaaf	
 005fe840	C_TALKLEAF_1	self	self	hand_port	?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	005fe840	
 0068dd00	C_TALKLEAF_1	self	self	hand_port	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068dd00	
 007032f0	C_TALKLEAF_1	self	self	hand_port	?OnCreate@CThingObject@@MAE_NXZ	007032f0	

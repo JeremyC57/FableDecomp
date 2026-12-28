@@ -1,6 +1,6 @@
 # C_CARDVEC_1: the vectors of the tavern cards' definitions, two Transfer functions and two tree constructors from the shared headers
 
-Account C link-first kit, @@NALL@@ rows, all edited.
+Account C link-first kit, 33 rows, all edited.
 
 **Open work, first.** The tests of 14 rows are models: each runs a copy of its function that is written in the test, does not link the row's object and shows nothing about its source. Ten of them are copy loops or a single _Construct (0x004EBDB0 0x004EBDF1 0x004EC03F 0x004EC08A 0x004F9DB7 0x004F9F62 0x004FA087 0x004FA22C 0x004FA3E3 0x004FA516). The other four, 0x004FA277 0x0067CAD0 0x0067CC50 0x0067CDD0, call functions of their own object that need whole definitions; a test for them needs a stand-in for the definition's base and its vectors.
 
@@ -21,7 +21,7 @@ Account C link-first kit, @@NALL@@ rows, all edited.
 
 - 29 rows declared their classes in the file, 159 class definitions in the sources of HEAD (nested ones included), the vectors and their allocators among them. The two tree constructors were free functions, 0x004EBDF1 is on the shared headers since C_OPENTAB_2.
 - 13 rows had a name that is not the function's: see "Names".
-- **0x004EBDF1 said "Name: Ego_d.pdb".** That was my mistake in C_OPENTAB_2: no PDB has the symbol. The name stays; this kit corrects the comment and adds the line in descriptive_names.tsv.
+- **0x004EBDF1 said "Name: Ego_d.pdb".** It was set wrongly in C_OPENTAB_2: no PDB has the symbol. The name stays; this kit corrects the comment and adds the line in descriptive_names.tsv.
 
 ## What to read
 
@@ -55,8 +55,8 @@ Account C link-first kit, @@NALL@@ rows, all edited.
 
 | file | thin rows |
 |---|---|
-| 0x004EC526 `?` | 0x004DB97B 0x004DB9C8 |
-| 0x0067C720 `?` | 0x0067CAD0 0x0067CC50 0x0067CDD0 |
+| 0x004EC526 `CObjectAugmentationsDef::Alloc` | 0x004DB97B 0x004DB9C8 |
+| 0x0067C720 `std::fill<CBlurredAttitudesDef>` | 0x0067CAD0 0x0067CC50 0x0067CDD0 |
 
 - **These headers get opt-ins,** all off by default:
 
@@ -155,25 +155,25 @@ So neither copy can be cured in this file without a change of a row that equals 
 
 ## Proof
 
-- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Call targets (step 4c).** @@CALLS@@
-- **Things (ROWDATA).** @@ROWDATA@@
-- **Local models.** @@LOCALS@@ localmodel.py: three hits, 0x004EBC16 0x004EBCA9 0x004EBF32, "defines an operator"; the three rows are assignment operators themselves.
+- **Bytes.** All 33 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** 9 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
+- **Copies that the rows use.** 0 differ. The copies that differ are used by nothing, or only by copies that nothing uses: 0x00431F10 in three rows, see "Copies that differ" (usedcopies.py calls that "used").
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 3 homes, 0x004DB97B, 0x004DB9C8, 0x0067CC50, go from strong to pick-any. 3 are members of class templates (0x004DB97B 0x004DB9C8 0x0067CC50): the language rule makes them pick-any. No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 33 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 34597 landed rows outside the kit include one of the 3 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Call targets (step 4c).** 110 references to landed or bound functions, 0 to a wrong address or value. calltgt.sh, which reads an older list of names, shows six calls to a home under another name, in the constructor and the destructor that the headers bring into the tree rows: 0x004DB97B and 0x004DB9C8 to 0x004DF8AD, 0x004EBAB0 and 0x004EB98F. The homes' own Leaf lines have the names used here. The copies have the homes' bytes, and their references were compared one by one: 0x004DD301, 0x004DD2D7, 0x004E8212 with 0x00BFEA14 (free).
+- **Things (ROWDATA).** 33 rows read, 1 thing compared, 0 rows differ, 0 not read.
+- **Local models.** local_models.py: 33 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0). localmodel.py: three hits, 0x004EBC16 0x004EBCA9 0x004EBF32, "defines an operator"; the three rows are assignment operators themselves.
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 24 addresses that got a name: 12 end as agree_descriptive, 8 end as agree_std, 4 end as agree_pdb.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIG@@
+**Signature check** (pdb_sig_check.py): four names. `erase` 0x004F9D7B, 0x004FA1F0 and 0x0067CAD0: the PDBs' signature has the iterator classes of their STL; in STLport 4.6 the iterator of a vector is a pointer. `resize(n, value)` 0x0067CDD0: the PDBs list only the overload with one argument for this vector; Fable.exe's function takes two, and Fable.exe is built with STLport 4.6, which has this one.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: the build proved all 33 rows that have a HEAD object.
 
 **Not checked.** The game was not run.
 
@@ -183,5 +183,5 @@ So neither copy can be cured in this file without a change of a row that equals 
 
 ## Landing
 
-- Queue subject: land: the vectors of the tavern cards' definitions from the shared headers, @@NALL@@ rows
-- Body: @@NALL@@ rows. The functions of vector<CCardPositionsDef> and vector<CCardDef> are instances of the shared STLport text; 13 rows get their right names, and 0x004EBDF1's name source is corrected.
+- Queue subject: land: the vectors of the tavern cards' definitions from the shared headers, 33 rows
+- Body: 33 rows. The functions of vector<CCardPositionsDef> and vector<CCardDef> are instances of the shared STLport text; 13 rows get their right names, and 0x004EBDF1's name source is corrected.

@@ -6243,3 +6243,4 @@ date	account	item	kind	status	note
 2026-12-28	C	009bfb30,007fc730	naming	claimed	C_HOMENAME_3 (second machine)
 2026-12-28	C	00c4a3b0,01215cf2,01215d22	naming	claimed	C_MASTEROBJ_1 (second machine): PKCBufferedReader::Refill calls 00c3bf30 by its new name, with the unwind rows on its text
 2026-12-28	C	0047a9f0,0099b510,006ed8c0,006ed510,00820b80,008203a0,00b2a010,009e9f40,00f3e120,00f3bdd0,00f3c990,00f3d320,00f3e6b0,0054b360,0054c140,0054c150,0054c1b0,0099b3c0,0099b4d0,0099b560,0099b6b0,0099b9a0,0099be70,0099bf30,0099bff0,0099c120,00b52dd0,00b54890,00b54e30	naming	claimed	C_ONEFILE_1 and C_ONEFILE_2: functions defined twice under one name (LEAFHOME_COPIES.tsv, NODUP): caller and home in one file as in FableWin.pdb, or only declared in the caller
+2026-12-28	C	00414ef0,0041e6d3,006ac140,006ae830,00804020,008ccd70,0090ca60,0090e590,009415b0,00ab1660,00ab3550,engine/CMessageEventFilters.h	naming	done	C_COPYHOME_1 landed 4a6b472ce5
