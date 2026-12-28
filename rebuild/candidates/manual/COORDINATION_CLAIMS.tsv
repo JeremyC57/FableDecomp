@@ -6270,3 +6270,4 @@ date	account	item	kind	status	note
 2026-12-28	C	005356a0,005408f0	naming	claimed	C_ONEFILE_1: std::_List_base<CCountedPointer<NUISystem::CAction> >::clear (from B_STLHOMES_1)
 2026-12-28	C	009331e0,00933280	naming	claimed	C_ALIVESLOT_1; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	engine/CCountedPointer.h,0053848f,005384dd,005359a0	naming	claimed	C_ONEFILE_1: one switch, off by default; three rows of the list of CAction pointers (from B_STLHOMES_1)
+2026-12-28	C	01212280,012141c0,01215910,01215918,01215920,0121592b,01215cfa,01215d02,01215d0a,01215d12,01215d1a,01216442,012164c0,00c19fa0,00c32fa0,00c62920	naming	claimed	C_MASTEROBJ_1: unwind rows that follow their parents, and three rows that only include a changed header
