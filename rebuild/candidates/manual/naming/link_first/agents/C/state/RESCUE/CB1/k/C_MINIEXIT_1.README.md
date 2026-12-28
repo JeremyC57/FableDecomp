@@ -24,6 +24,7 @@ Account C link-first kit, 9 rows in two families: **exits** (0x0064DD9A 0x00518D
 
 - `#pragma optimize("s", on)` stands behind the includes and is taken back after the function. The filter's operator, both searches, the list's base, PeekTCDriver, LowerBound and the bitset test get the default setting that their homes have.
 - push_back 0x00656EF2 and erase 0x00656837 are only declared (FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE, FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE).
+- HasTC in PeekTC is expanded by force (FABLE_RETAIL_CTHING_HASTC_FORCEINLINE): Fable.exe calls `bitset<274>::test` itself at 0x0064DF03. Plain inline leaves a call of HasTC, 579 bytes for 580. The Inline-budget line names it.
 - The pair's constructor 0x0065470C is compiled for size in Fable.exe, and the function must see its body: without it the own function differs. So it is specialized under the size setting.
 
 0x00617CA0 and 0x00618E60 are thin rows of 0x0064DD9A. 0x00518DC0 takes FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE_HASTC in place of the older switch.
@@ -101,23 +102,23 @@ For every copy that differed at HEAD: each name has one home in our records, and
 ## Proof
 
 - **Bytes.** All 9 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** 0 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
+- **Tables.** No object of the kit holds a class table.
 - **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
 - **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
 - **Selection change (step 7d).** No home changes its selection.
-- **Strong copies (foreignsel.py).** @@STRONG@@
+- **Strong copies (foreignsel.py).** 276 functions of other rows are defined in the nine objects, all pick-any but one: 0x00617CA0 and 0x00618E60 are thin rows and define their unit, 0x0064DD9A.
 - **Step 7b (owner link).** No unresolved name and no double definition is gained.
 - **Tests.** 9 rows have a test and pass it with the text of the kit (kit_tests.log).
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Call targets (step 4c).** @@CALLS@@
-- **Things (ROWDATA).** @@ROWDATA@@
+- **Rows that include the headers (--headers).** No shared header changes, so no other row is touched.
+- **Call targets (step 4c).** 46 references read, 0 to a wrong address or value. calltgt.sh, which reads an older list of names, shows two calls in 0x0064DD9A and its two thin rows: PeekTCDriver goes to 0x00617D30 and the list's base to 0x00615520, which are landed under other names (see "Open work"). The bytes are equal; the six lines are allowed for this kit.
+- **Things (ROWDATA).** 9 rows read, 1 thing compared, 0 rows differ.
 - **Local models.** local_models.py: 9 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
 **Names closed.** EXPECTED_MOVES.tsv has 7 addresses that got a name: 4 end as agree_descriptive, 3 end as agree_pdb.
 
 **NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIG@@
+**Signature check** (pdb_sig_check.py): four names of the pair, the two constructors, operator= and erase. The PDBs have the other STL's signatures for them; ours are those of STLport 4.6 and the names of HEAD.
 
 **LEFT.tsv.** No line: the build proved all 9 rows that have a HEAD object.
 
@@ -136,6 +137,7 @@ For every copy that differed at HEAD: each name has one home in our records, and
 
 - **0x00656D5E** (`_M_insert_overflow` of the same vector), **0x006555CE** and **0x006555F9** still have local classes. A first try of 0x00656D5E from the shared header has 183 bytes, Fable.exe 174.
 - **0x004A3740** (`CWorld::UpdateRegionLoad`) is the last row that uses the older body of GetTCOfLeafType: with the new one it has 8908 bytes, Fable.exe 8948.
+- **0x00617D30 and 0x00615520** are landed under other names: `GetTCDriver_CTCDExperienceOrb` and `DoublyLinkedList_InitializeHead`. By their only callers, all in 0x0064DD9A, they are `CThing::PeekTCDriver<const CTCDRegionExit>` and the constructor of `_List_base<const CThing*>`; reloc_bindings.tsv has these names for the calls. The bytes are equal. The two rows need the right names in a later kit.
 - The comment of 0x0064DD9A names two lines of Ego_d.pdb's line table, 1198 and 1229, whose debug code is larger than the call that Fable.exe keeps. As at HEAD.
 
 ## Landing

@@ -299,19 +299,24 @@ index 1fbb5f96e6..ac46138643 100644
 +// Thin row of 0x0064DD9A CDrawMiniMap::UpdateRegionExitNames: the file holds the copy.
 +#include "../src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp"
 diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
-index 8d397e5264..993309a469 100644
+index 8d397e5264..7373664864 100644
 --- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
 +++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMiniMap_UpdateRegionExitNames_0064dd9a.cpp
-@@ -8,7 +8,7 @@
+@@ -6,9 +6,11 @@
+ //   the _List_base ctor / dtor (FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE: calls 0x00615520 / 0x00615540, the allocator temporary
+ //   homed in the argument byte [ebp+0Bh]), the GetAllThings bodies (FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY: calls 0x00617CA0 /
  //   0x00618E60), and the visible filter call operator (FABLE_RETAIL_CTHINGFILTER_HASTCOFLEAFTYPE_BODY: declared only, the empty filter
- //   temporary takes its own frame word, frame 0x50 v 0x4C; stub-body probe and real body both match).
+-//   temporary takes its own frame word, frame 0x50 v 0x4C; stub-body probe and real body both match).
++//   temporary takes its own frame word, frame 0x50 v 0x4C; stub-body probe and real body both match). One forced: CThing::HasTC in
++//   PeekTC (FABLE_RETAIL_CTHING_HASTC_FORCEINLINE; one site: 0x0064DF03 calls bitset<274>::test 0x00410DE0 itself, `lea ecx, [esi+20h]`
++//   at 0x0064DF00; plain inline keeps a call of HasTC 0x004118C0 in this size-compiled function, 579 bytes for 580).
  // Retail: Fable.exe (TLC, VC7.1) @ 0x0064DD9A, 580 bytes, `ret 4` (size-optimised NPlayerGui TU, player_gui_draw_modules.obj).
 -// Identity: Ego_r.pdb / FableWin.pdb ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z (protected); called by the
 +// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z (protected); called by the
  //   landed SetRegion 0x0064DFDE. Locals and scopes: Ego_d.pdb.
  // Callees: vector<pair<C3DVector,CCharString> >::erase 0x00656837 / push_back 0x00656EF2, CWorld::PeekWorldMap (slot 13),
  //   CWorldMap::GetRegionNumberFromName 0x004FC210 / GetRegionNumberMapIsIn 0x004FC190, list<const CThing*> base ctor 0x00615520 /
-@@ -18,7 +18,12 @@
+@@ -18,7 +20,12 @@
  //   CRegion::GetMiniMapRegionExitTextOffset 0x006BC350, pair ctor 0x0065470C, ~CCharString 0x0099EAE0, bitset test 0x00410DE0,
  //   const CVectorMap::LowerBound 0x004365B0, CBaseIntelligentPointer::GetPItem 0x00A01B50,
  //   CTCActionUseScriptedHook::GetRegionEntranceName 0x00729C50 / GetRegionEntranceDisplayName 0x00729CA0.
@@ -325,13 +330,11 @@ index 8d397e5264..993309a469 100644
  //   scopes; both lists live to the end of the function (destroyed objects_list first, 0x0064DFC7); the region exit's name is asked
  //   before the thing's position (call order 0x0064DE3A / 0x0064DE45); the scripted hook through the expanded PeekTC
  //   (FABLE_RETAIL_CTHING_GETTC_EXPANDED: key 0xC2 in edi for HasTC and the LowerBound key) and its pointer read even when absent,
-@@ -26,7 +31,9 @@
+@@ -26,7 +33,7 @@
  // Ego_d line table (C13 lines, carved): every statement in the text's order and scopes (world_map 1184 before region_number 1185;
  //   exit_name 1202 before exit_pos 1204). Unreproduced: lines 1198 (474 B) and 1229 (481 B), each around the PeekTCDriver / PeekTC call,
  //   are far larger than the call (retail keeps only the call and ignores its result); not written.
 -#pragma optimize("s", on)
-+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
-+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
 +#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
  #define FABLE_RETAIL_DEF_CLASS_BASE
  #define FABLE_RETAIL_CWORLDMAP
@@ -573,10 +576,10 @@ index 8b508653d5..55503a3e5f 100644
 \ No newline at end of file
 +template std::pair<C3DVector, CCharString>::pair(const C3DVector&, const CCharString&);
 diff --git a/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp b/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp
-index d0af1c80ee..a8d1b64d10 100644
+index d0af1c80ee..2f105b7019 100644
 --- a/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp
 +++ b/rebuild/src/compiled/00/65/stdvector_erase_00656837.cpp
-@@ -1,99 +1,24 @@
+@@ -1,99 +1,29 @@
 -// std::vector::erase(iterator first, iterator last) -- (vector<std::pair<C3DVector, CCharString> >) STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, destroy the vacated tail through the out-of-line __destroy_aux, set finish to the copy's end, return first
 -// Leaf: ?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@
 -// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -642,14 +645,24 @@ index d0af1c80ee..a8d1b64d10 100644
 -template <class _RandomAccessIter, class _OutputIter, class _Distance>                   // 0x00655828 (same-TU body)
 -__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
 -                                                  const random_access_iterator_tag&, _Distance*)
--{
++typedef std::pair<C3DVector, CCharString> TPositionAndName;
++
++#ifdef _MSC_VER
++template<> inline __declspec(noinline)
++#else
++template<> inline
++#endif
++void FABLE_FASTCALL std::__destroy_aux(TPositionAndName* first, TPositionAndName* last, const std::__false_type&)
+ {
 -    for (_Distance __n = __last - __first; __n > 0; --__n) {
 -        *__result = *__first;
 -        ++__first;
 -        ++__result;
 -    }
 -    return __result;
--}
++    for (; first != last; ++first)
++        _Destroy(&*first);
+ }
 -#pragma auto_inline(on)
 -
 -template <class _Tp>
@@ -657,20 +670,16 @@ index d0af1c80ee..a8d1b64d10 100644
 -{
 -    return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
 -}
-+typedef std::pair<C3DVector, CCharString> TPositionAndName;
- 
+-
 -template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 -
 -#pragma auto_inline(off)
 -template <class _ForwardIterator>                                                        // 0x00440BD0 (same-TU body)
 -__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-+template<> inline __declspec(noinline) void __fastcall std::__destroy_aux(TPositionAndName* first, TPositionAndName* last, const std::__false_type&)
- {
+-{
 -    for ( ; __first != __last; ++__first)
 -        _Destroy(&*__first);
-+    for (; first != last; ++first)
-+        _Destroy(&*first);
- }
+-}
 -#pragma auto_inline(on)
 -
 -template <class _Tp> FABLE_FORCEINLINE void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }

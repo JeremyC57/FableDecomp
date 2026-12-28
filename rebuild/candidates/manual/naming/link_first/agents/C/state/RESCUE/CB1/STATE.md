@@ -1155,3 +1155,9 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 04:38 MINIEXIT build 1 starts on 355f877de8 (9 rows, harm 1 line, 5 descriptive); TALKLEAF gate still runs
 04:44 MAPPOS: all four EQUAL in one object (v12/mp, u3.cpp with the three leaf-type includes FIRST); drop 4 scaffolding switches + SET_FIND
 04:44 TALKLEAF GATES_PASS (896 s), kit filled; MINIEXIT build 1 through (B1END)
+04:46 TALKLEAF STORED 9a03058163, waits for A's landing
+04:46 MINIEXIT build 2 (spec cured: class was cut inside a template; t/specck.py in mkkit)
+04:55 MINIEXIT build 2 through, READY; sha to main
+04:56 MINIEXIT back: 0064dd9a EQ switches out, Inline-budget line HASTC; 00656837 noinline macro; then gate at once
+05:00 MINIEXIT build 3 on 2102554ee7
+05:06 MAPPOS: v12/mp/s10.py: PASS28+BOUNDS+LESS+RB_INCR switches and specializations cure 12 of 17 copies, four rows EQUAL; left CUIState copy, _M_find, ReleaseData, Reset
