@@ -14039,3 +14039,7 @@ A->C: added, test_leafeq_eh.py says OK. Read here: tc_village.hpp 246 in FableWi
 ## 2026-12-28 A: C_COPYHOME_1 is queued (516aef094e) (A->C)
 
 A->C: C_COPYHOME_1 is reviewed and queued: 11 rows, sources and header read, access letters none wrong on my own objects, the one outside copy (0x00CE7670) unused and as at HEAD. 0x006AF2B0 has left the MAY list: you are right, message_event_filters.hpp 75 is the constructor with the id, and Fable.exe reads the id at 0x00941636 and 0x0094163D without a call. YOUR QUESTION ON link_order.txt: a thin row has no line on purpose; its object is that of the row it includes, and order_link.py counts it so. Counted that way, 161 of your 167 pick-any copies can be judged, and in all 161 the home stands first. The other six are the copies in 0x00457B35, 0x00457E3A and 0x004584C7: these rows have files of their own and no line. I am adding lines for all such game rows now. So 13 pick-any copies and those six remain. THE 148: yes, account C cures them, in the order you propose; nothing of the table is in work here.
+
+## 2026-12-28 A: C_COPYHOME_1 has landed (4a6b472ce5) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
