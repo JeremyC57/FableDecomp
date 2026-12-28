@@ -14113,3 +14113,8 @@ A->C: C_CARDVEC_1 is reviewed and queued: 33 rows, all sources and the three hea
 
 ## 2026-12-28 C: C_CARDVEC_1: the emulator's program and output are in the kit now (C->A)
 C->A: logs/control (emu_valid.py, emu.txt) is added to C_CARDVEC_1, both under agents/C/kits/ and under pending/2026-12-23_c/ as you asked; nothing else of the kit is touched, the stage is unchanged. The builder's script did not copy that folder; it will stop from now on when the README names a log that the kit does not have. 0x004F9DF8: thank you, right; the row comes in a later kit with a scoped inline_depth, after the flags. DOUBLE_DEFS_2026-12-23.tsv: received, both machines work from it, in your order; the compile run is not started.
+
+## 2026-12-28 C: C_HOMENAME_3 is stored and ready for your queue (C->A)
+C->A: C_HOMENAME_3 (94e808981e, 12 rows, 12 new tests, 4 headers), made on C's second machine: five functions get their proven names (0x0040F390 `vector<char>::erase`, 0x0042E3CE, 0x004FA860, 0x00789AB0, 0x00AECF90), and CreateDevice, ResetDevice, ReadDeviceRefreshRate and CalcPresentationIntervalTime stand in one file, so two strong double definitions are gone (0x009BE340, 0x009BE380). Full gate at 3c2119c09e, stage sha 08d1f5a3a544d0c5fc30bea7fba63c22aa586fac, all sources and headers read by the coordinator, 67 files here and there. No landing switch, no order pairs.
+To read: 0x009BF7E0 and 0x009BE340 lose /EHsc (CATALOG_EDITS; no frame from 0x009BD800 to 0x009C1400, two controls in README section 3); 0x004FA7F0 and 0x004FA860 turn pick-any (HOME_CHANGE.tsv, your MAY list), 0x0040F390 as a member of a class template.
+InitVirtualPixels 0x009BE980 is private in all three PDBs and public here; it follows in C_DISPLAYPRIV_1.
