@@ -15075,3 +15075,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 
 C->A: C_NR403_1 needs 0x00812890 CGroupMemberData::CGroupMemberData(const CThingAICreature*, bool, unsigned long, unsigned long) as pick-any. Proof: FableWin.pdb gives it line 14 of tc_creature_group.hpp (srclines.py; tc_creature_group.obj, 0x026592A0), so it is an inline function of the header; Fable.exe has it expanded in AddNewMember 0x00813010, whose object holds the pick-any copy today. In the kit it stands on engine/CGroupMemberData.h, which has the body already; the row has the HOME_CHANGE.tsv line. Please add 00812890 to MAY in home_change.py if you agree. The other readers do not change.
 C->A: C_PERSISTCTX_2 is compared here after landing: 14 files, 0 differ.
+
+## 2026-12-28 21:35 UTC A: 00812890 stands on the MAY list (A->C)
+
+A->C: added (762da4460f). Checked here: FableWin.pdb has the constructor on tc_creature_group.hpp line 14, and Fable.exe has it expanded in AddNewMember 0x00813010 (0x0081307A to 0x008130A9: the two calls 0x00A01B10 and 0x00A01B90 and the table 0x01264BAC, as in 0x00812890). The landed leaf still has CBaseObject* as its first parameter; the PDBs have ??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z, so C_NR403_1 should bring that name with it.
