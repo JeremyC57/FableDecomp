@@ -6268,3 +6268,4 @@ date	account	item	kind	status	note
 2026-12-28	C	009bf7e0,009bfb30,009be340,009be380,009c0e50,009c1050,00789ab0,0042e3ce,00aecf90,004fa860,004fa7f0,0040f390,engine/CFileFormatBrush.h,engine/CAEnvironmentInteraction.h,engine/CDisplayManager.h,engine/CRenderManager.h	naming	done	C_HOMENAME_3 landed 96d7ac6293
 2026-12-28	C	009c0e50,engine/CDisplayManager.h	naming	claimed	C_DISPLAYPRIV_1
 2026-12-28	C	005356a0,005408f0	naming	claimed	C_ONEFILE_1: std::_List_base<CCountedPointer<NUISystem::CAction> >::clear (from B_STLHOMES_1)
+2026-12-28	C	009331e0,00933280	naming	claimed	C_ALIVESLOT_1; taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
