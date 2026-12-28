@@ -1,6 +1,5 @@
 #define FABLE_RETAIL_PRISON_EVENT_PASS33
 #define FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
-#include "fable_assert.h"
 #ifdef _MSC_VER
 #pragma optimize("g", on)
 #endif
@@ -15,6 +14,7 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_compiler.h"
+#include <new>
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -22,16 +22,13 @@
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
-#include "engine/CWideScreenMagicPauseEntities.h"
-#include "engine/EScriptAIPriority.h"
 #include "engine/EScriptAIPriority.h"
 #include "engine/EHeroAbility.h"
 #include "engine/ETextGroupSelectionMethod.h"
 #include "engine/CIsThingAlive.h"
 #include "engine/CRGBColour.h"
-#include "../hdr/engine/CQ_TraderConflictEvilScript.h"
-
-bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+#include "engine/fable_script_distance.h"
+#include "engine/CQ_TraderConflictEvilScript.h"
 
 void NScript::CQ_TraderConflictEvilScript::CTC_BanditFollower::Main()
 {
@@ -68,17 +65,49 @@ void NScript::CQ_TraderConflictEvilScript::CTC_BanditFollower::Main()
                 if (IsActiveThreadTerminating()) return;
             }
             if (IsActiveThreadTerminating()) return;
-            struct SpeechMovie { CScriptGameResourceObjectMovieBase movie; } speech;
-            Game.StartMovieSequence("", speech.movie);
-            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+            unsigned long movie_storage[sizeof(CScriptGameResourceObjectMovieBase) / sizeof(unsigned long)];
+            CScriptGameResourceObjectMovieBase& speech_movie = *new (movie_storage) CScriptGameResourceObjectMovieBase;
+            Game.StartMovieSequence("", speech_movie);
+            CGameScriptInterfaceBase& game = Game;
+            game.PauseAllNonScriptedEntities(true);
             if (Game.GetHealth(scripted.GetScriptThing()) > 0.0f) {
                 scripted.Speak(Game.GetHero(), "TEXT_QST_B12_OPENING_BANDIT_ON_SPEAK_TO", GROUP_SELECT_RANDOM_NO_REPEAT, false, true, false);
                 while (scripted.IsPerformingScriptTask()) {
                     Game.NewScriptFrame();
-                    if (IsActiveThreadTerminating()) return;
+                    if (IsActiveThreadTerminating()) {
+                        game.PauseAllNonScriptedEntities(false);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                        speech_movie.PImp.CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                        speech_movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+                        return;
+                    }
                 }
-                if (IsActiveThreadTerminating()) return;
+                if (IsActiveThreadTerminating()) {
+                    game.PauseAllNonScriptedEntities(false);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                    speech_movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+                    return;
+                }
             }
+            game.PauseAllNonScriptedEntities(false);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            speech_movie.PImp.CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            speech_movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
         }
         bool hitByHero = !SetAgainstHero
                       && (Me.MsgIsHitBy("SCRIPT_NAME_HERO")

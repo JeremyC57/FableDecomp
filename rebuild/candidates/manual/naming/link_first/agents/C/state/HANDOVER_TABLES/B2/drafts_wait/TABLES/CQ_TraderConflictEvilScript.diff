@@ -1,0 +1,17 @@
+62a63,76
+> #ifdef FABLE_RETAIL_TRADERCONFLICTEVIL_BANDITFOLLOWER_MEMBERS
+> class CQ_TraderConflictEvilScript::CTC_BanditFollower : public CEntityScriptBase {
+> public:
+>     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TraderConflictEvilScript&, CScriptDataBase*, const CScriptThing&);
+>     virtual CScriptBase* GetParentScript() const;
+> protected:
+>     CQ_TraderConflictEvilScript& ParentClass;                            // +0x14
+>     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+>     bool HitWarning;                                                     // +0x1c
+>     bool SetAgainstHero;                                                 // +0x1d
+> private:
+>     virtual void Main();                                                 // 0x00DF80B0
+> };
+> #else
+63a78
+> #endif
