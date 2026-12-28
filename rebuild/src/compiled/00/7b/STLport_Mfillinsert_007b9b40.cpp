@@ -1,4 +1,4 @@
-// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z
+// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCThingObject@@@@IABV3@@Z
 // Flags: /Gr
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
@@ -14,8 +14,4 @@
 #include "engine/CIntelligentPointer.h"
 #include "stlport/fable_containers.h"
 
-namespace std {
-template void vector<CIntelligentPointer<CThingObject> >::_M_fill_insert(CIntelligentPointer<CThingObject>*,
-                                                                             unsigned int,
-                                                                             const CIntelligentPointer<CThingObject>&);
-}
+template void std::vector<CIntelligentPointer<CThingObject> >::_M_fill_insert(CIntelligentPointer<CThingObject>*, unsigned int, const CIntelligentPointer<CThingObject>&);

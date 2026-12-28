@@ -18379,19 +18379,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0070b5e0	GetClassTypeName	CTCAnimationComplex	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0070b600	HasFrameUpdate	CTCAnimationComplex	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0070b680	`scalar_deleting_destructor'	CTCAnimationBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CLandscapeBackgroundPatch_vectordeletingdestructor_0070b680.cpp
-0070b800	~CUnprovenRecord_0070b800	CUnprovenRecord_0070b800	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
-0070b830	`scalar deleting destructor'	CBufferPair_0070b830	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
-0070b870	~CUnprovenRecord_0070b870	CUnprovenRecord_0070b870	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
+0070b800	~CAnimSet	CAnimSet	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
+0070b830	`scalar deleting destructor'	CAnimSet	__thiscall	void	1	CEngineScreenEffectOutlineGlow *	1	yes	accepted									
+0070b870	_Destroy<CAnimSet>	std	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 0070b8a0	clear	std::_List_base<CAnimSet>	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
-0070b8f0	StdList_Dtor_0070b8f0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b8f0.cpp
-0070b910	StdList_Dtor_0070b910	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b910.cpp
+0070b8f0	~_List_base	std::_List_base<CAnimSet>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b8f0.cpp
+0070b910	~list	std::list<CAnimSet>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b910.cpp
 0070b930	~CCompleteAnimation	CAnimateThing::CCompleteAnimation	__thiscall	void	2	CWound *,CTCTextureDecal *	1	yes	accepted									
-0070b990	StdList_Dtor_0070b990	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b990.cpp
-0070b9b0	`scalar deleting destructor'	std::list<CAnimSet>	unknown	undefined	0		0	yes	accepted									
-0070b9e0	StdList_Dtor_0070b9e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b9e0.cpp
-0070ba00	clear	CRetailList_ListOfNavigatorQueue	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
-0070ba50	StdList_Dtor_0070ba50	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070ba50.cpp
-0070ba70	StdList_Dtor_0070ba70	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070ba70.cpp
+0070b990	~CDelayedAnimation	CAnimateThing::CDelayedAnimation	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b990.cpp
+0070b9b0	`scalar deleting destructor'	CAnimateThing::CDelayedAnimation	unknown	undefined	0		0	yes	accepted									
+0070b9e0	_Destroy<CAnimateThing::CDelayedAnimation>	std	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070b9e0.cpp
+0070ba00	clear	std::_List_base<CAnimateThing::CDelayedAnimation>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
+0070ba50	~_List_base	std::_List_base<CAnimateThing::CDelayedAnimation>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070ba50.cpp
+0070ba70	~list	std::list<CAnimateThing::CDelayedAnimation>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CActiveFile_OnReadFinished_0070ba70.cpp
 0070ba90	~CAnimateThing	CAnimateThing	__thiscall	void	1	CAnimateThing *	1	yes	accepted									
 0070bb60	`scalar deleting destructor'	CAnimateThing	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CLandscapeBackgroundPatch_vectordeletingdestructor_0070bb60.cpp
 0070bb80	ScalarDeletingDestructor	CTCAnimationComplex	__thiscall	void *	2	CAInputProcess *,uint	1	yes	accepted									
@@ -33894,7 +33894,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009ac700	operator[]	std::map<CCharString, CCharString, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCharString>>>	__thiscall	CCharString *	2	map<CCharString,CCharString,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,CCharString>_>_> *,CCharString *	1	yes	accepted									
 009ac7a0	`scalar_deleting_destructor'	NBankFileManager::CRetailBank	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CLandscapeBackgroundPatch_vectordeletingdestructor_009ac7a0.cpp
 009ac7c0	~CRetailBank	NBankFileManager::CRetailBank	__thiscall	void	1	C3DMeshStripifier *	1	yes	accepted									
-009ac870	`scalar_deleting_destructor'	CBankFileManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CLandscapeBackgroundPatch_vectordeletingdestructor_009ac870.cpp
+009ac870	`scalar deleting destructor'	CBankFileManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CLandscapeBackgroundPatch_vectordeletingdestructor_009ac870.cpp
 009ac9e0	Nop_ret4_009ac9e0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\E2_E2_009ac9e0.cpp
 009ac9f0	Error	CDefinitionManager	__thiscall	void	3	CDefinitionManager *,CStringParser *,CCharString *	1	yes	accepted									
 009acab0	InternalSaveBinary	CDefClassBase	__thiscall	void	2	CDefClassBase *,CDataOutputStream *	1	yes	accepted									

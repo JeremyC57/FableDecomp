@@ -1,0 +1,7 @@
+selection	2	2	same
+size	98	116	DIFF
+value	0	0	same
+bytes	50f1452c6350a34cc2fe2530f04840a833fe62da	8d0e69bdb167a3ce3d00d4d12d9c55167737abc0	DIFF
+relocs	1	1	DIFF
+  reloc	+11	type 20	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+DIFFERENT

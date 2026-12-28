@@ -1,0 +1,21 @@
+# leaf ?SetHelperCreature@CTCBoss@@QAEXAAVCThingAICreature@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEIXZ
+EQ	EQ	0050f440	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingAICreature@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCThingAICreature@@@@ABEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+EQ_AMBIG	EQ	0050f410	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006d4d10	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z
+NEQ	NEQ	004d6931	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCThingAICreature@@@@I@Z
+EQ	EQ	0050f3f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Construct@V?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z
+EQ	EQ	007b0000	b	pickany	82	82	n	n	?push_back@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+EQ	EQ	004ab8f0	b	pickany	36	36	n	n	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z

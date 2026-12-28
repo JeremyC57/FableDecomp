@@ -1,0 +1,6 @@
+??A?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAEAAV?$CCountedPointer@VCChunkedFileChunk@@@@I@Z
+?Get@?$CCountedPointer@VCChunkedFileChunk@@@@QBEPAVCChunkedFileChunk@@XZ
+?GetChunkType@CChunkedFileChunk@@QBEPBDXZ
+?SetParent@CChunkedFileChunk@@AAEXPAVCChunkedFileSuperChunk@@@Z
+?begin@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCChunkedFileChunk@@@@XZ
+?size@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QBEIXZ

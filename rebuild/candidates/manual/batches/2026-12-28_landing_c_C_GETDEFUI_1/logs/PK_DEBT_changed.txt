@@ -1,0 +1,12 @@
+0041d8e7 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+0041d8e7 no-home debt copy changed: ??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+0041d8e7 no-home debt copy changed: ??1?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+005c770c no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+005c770c no-home debt copy changed: ??1?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@QAE@XZ
+005c770c no-home debt copy changed: ??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+005c770c no-home debt copy changed: ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+005ee3b3 no-home debt copy changed: ??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+005fb630 no-home debt copy changed: ??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+005fb7e0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+00605570 no-home debt copy changed: ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroStats@@@Z
+00605570 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z

@@ -1,0 +1,8 @@
+??$_Destroy@PAVCUnprovenElementA_0070b800@@@std@@YAXPAVCUnprovenElementA_0070b800@@0@Z
+??$_Destroy@PAVCUnprovenElementB_0070b800@@@std@@YAXPAVCUnprovenElementB_0070b800@@0@Z
+??$_Destroy@VCUnprovenElementA_0070b800@@@std@@YAXPAVCUnprovenElementA_0070b800@@@Z
+??$_Destroy@VCUnprovenElementB_0070b800@@@std@@YAXPAVCUnprovenElementB_0070b800@@@Z
+??1?$vector@VCUnprovenElementA_0070b800@@V?$allocator@VCUnprovenElementA_0070b800@@@std@@@std@@QAE@XZ
+??1?$vector@VCUnprovenElementB_0070b800@@V?$allocator@VCUnprovenElementB_0070b800@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCUnprovenElementA_0070b800@@@std@@QAEXPAVCUnprovenElementA_0070b800@@I@Z
+?deallocate@?$allocator@VCUnprovenElementB_0070b800@@@std@@QAEXPAVCUnprovenElementB_0070b800@@I@Z

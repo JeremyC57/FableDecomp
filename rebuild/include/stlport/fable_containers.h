@@ -1437,13 +1437,7 @@ public:
 #else
     void resize(size_type n) { resize(n,_Tp()); }
 #endif
-#if defined(FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE) || defined(FABLE_RETAIL_GROUP_REMAP_PASS29) || defined(FABLE_RETAIL_CHUNK_READER_PASS29)
-protected: // Original Ego_r/FableWin _M_fill_insert access; native0075BB00 is IAEX.
-#endif
-    void _M_fill_insert(iterator position,size_type n,const _Tp& x);
-#ifdef FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
-public:
-#endif
+    void _M_fill_insert(iterator position,size_type n,const _Tp& x);   // public in STLport 4.6 stl/_vector.h (line 370)
 #ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
     // Per-TU opt-in (row 0x00523CF0, for the same-TU CThingManager::SaveEntitiesToScript / SaveEntitiesBinary bodies): STLport 4.6
     // _vector.h `insert(iterator __pos, _InputIterator __first, _InputIterator __last)` -> _M_insert_dispatch -> _M_range_insert(...,
@@ -1852,8 +1846,8 @@ template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_fill_insert(iterato
                 fill(position,old_finish,x_copy);
             }
 #if defined(FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33) && defined(_MSC_VER)
-            // Inline-budget: 00D34B30 destroys the saved CScriptThing with
-            // a call on each exit. Its deleting destructor expands that same body.
+            // Inline-budget: 00D34B30 (CScriptThing) and 004F9DF8 (CCardPositionsDef) destroy the saved
+            // element with a call on each exit. The deleting destructor of each class expands that same body.
 #pragma inline_depth(0)
 #endif
         } else _M_insert_overflow(position,x,_IsPODType(),n,false);

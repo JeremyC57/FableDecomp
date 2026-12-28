@@ -1,9 +1,6 @@
 #ifndef FABLE_STLP_ANIMATION_BYTE_VECTOR_OWNERS_H
 #define FABLE_STLP_ANIMATION_BYTE_VECTOR_OWNERS_H
 #ifdef FABLE_RETAIL_STLP_ANIMATION_BYTE_VECTOR_OWNERS
-#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) || defined(FABLE_RETAIL_STLP_BYTE_VECTOR_OWNERS_CALLED_COPY)
-#define FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY
-#endif
 // Inline-budget: the speed-built enclosing leaf expands both resize overloads.
 // The out-of-line copies at 00486189 and 004861DF use size code; the latter has a frame.
 #if defined(_MSC_VER)
@@ -25,21 +22,21 @@ __declspec(noinline)
 void std::vector<unsigned char>::_M_insert_overflow(iterator position,const unsigned char& x,const std::__true_type&,size_type fillLength,bool atEnd) {
     const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
     unsigned char* newStart=this->_M_end_of_storage.allocate(len);
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 // Inline-budget: the retail byte-vector owner calls the shared pointer-copy routine here.
 #pragma inline_depth(0)
 #endif
     unsigned char* newFinish=(unsigned char*)__copy_trivial(this->_M_start,position,newStart);
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 #pragma inline_depth()
 #endif
     newFinish=fill_n(newFinish,fillLength,x);
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 // Inline-budget: the retail byte-vector owner calls the shared pointer-copy routine here.
 #pragma inline_depth(0)
 #endif
     if(!atEnd) newFinish=(unsigned char*)__copy_trivial(position,this->_M_finish,newFinish);
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 #pragma inline_depth()
 #endif
     _M_clear();_M_set(newStart,newFinish,newStart+len);
@@ -52,12 +49,12 @@ template<> inline void std::vector<unsigned char>::_M_fill_insert(
             const size_type elems_after=this->_M_finish-position;
             value_type* old_finish=this->_M_finish;
             if(elems_after>n) {
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 // Inline-budget: the retail byte-vector owner calls the shared pointer-copy routine here.
 #pragma inline_depth(0)
 #endif
                 __copy_trivial(this->_M_finish-n,this->_M_finish,this->_M_finish);
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 #pragma inline_depth()
 #endif
                 this->_M_finish+=n;
@@ -66,12 +63,12 @@ template<> inline void std::vector<unsigned char>::_M_fill_insert(
             } else {
                 fill(this->_M_finish,this->_M_finish+(n-elems_after),x_copy);
                 this->_M_finish+=n-elems_after;
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 // Inline-budget: the retail byte-vector owner calls the shared pointer-copy routine here.
 #pragma inline_depth(0)
 #endif
                 __copy_trivial(position,old_finish,this->_M_finish);
-#if defined(FABLE_BYTE_VECTOR_OWNERS_CALLED_COPY) && defined(_MSC_VER)
+#if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)
 #pragma inline_depth()
 #endif
                 this->_M_finish+=elems_after;
@@ -83,6 +80,10 @@ template<> inline void std::vector<unsigned char>::_M_fill_insert(
 #if defined(_MSC_VER)
 #pragma optimize("",on)
 #pragma optimize("s",on)
+#endif
+#ifdef FABLE_RETAIL_STLP_BYTE_VECTOR_ERASE_OWNER
+// 0x00485B18, which the size-built resize 0x00486189 calls: it calls std::__copy_trivial 0x00405BA0.
+template<> inline std::vector<unsigned char>::iterator std::vector<unsigned char>::erase(iterator first,iterator last) { this->_M_finish=(unsigned char*)__copy_trivial(last,this->_M_finish,first); return first; }
 #endif
 template<> inline
 #if defined(FABLE_RETAIL_STLP_DEFINITION_STREAM_BYTE_COPIES) && defined(_MSC_VER)

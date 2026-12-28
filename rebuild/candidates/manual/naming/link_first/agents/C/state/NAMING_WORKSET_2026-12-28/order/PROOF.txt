@@ -1,0 +1,16 @@
+3674 addresses, 91 kits, 6382 files, 52 lines in LATER
+ok   address neither in a kit nor in LATER 0 
+ok   address in two kits, or in a kit and in LATER 0 
+ok   address in a kit without a decision 0 
+ok   needed kit that does not exist 0 
+ok   needs have no circle
+ok   needed kit with a later number 0 
+ok   file in two kits without an order between them (any lane) 0 
+     files in more than one kit, all with an order: 171 of them headers: [('fable_string.h', ['C_ONEFILE_2', 'N_MIX_3']), ('CEngineWorldMap.h', ['C_WEATHER_1', 'N_MIX_3']), ('CTCEnemy.h', ['C_GETSUBDEF_1', 'N_HARD_17']), ('fable_map.h', ['C_COMPDELETE_1', 'N_MIX_3'])]
+ok   file of an edit that its kit does not list 0 
+ok   changed header that its kit does not list 0 
+ok   address whose need is built later 0 
+ok   address whose needed kit is not before it 0 
+     needs on an address of LATER: []
+     needs on kits not in the plan: ['00562710', '00579044', '005790e7', '0057f5e1', '0057f62d', '0057f929', '00592d0a', '00592d22', '00592d68', '00593f00', '00593f1f', '0059adf0', '0059adfc', '005ba81b', '005c13f9', '0065e8b8', '0065ea75', '00806990', '008081b0', '00808230', '00808950', '00809650', '00809700', '0080a240', '0080b4f0', '0080f240', '0081b490', '0081e170', '0081e1d0', '00827830', '00884660', '008f5220', '009b1aa0', '009b1b00', '009d38d0', '00af0aa0', '00b26360', '00b949a0', '00bbce10', '00bcd660', '00be7d70', '00c09380', '00c094a0', '00c15aa0', '00c1a510', '00c1b720', '00c267e0', '00c2c740', '00c40c70', '00c40cc0', '00c40cf0', '00c705b0', '00c70f80', '00cb9740', '0121ac70', '0121aca0', '0121ad20', '0121ad50', '0121adc0', '0121adf0', 'B_TARGETING_1', 'C_BASEDTOR', 'C_CODASOURCE_1', 'C_CODASOURCE_2', 'C_DRIVERTAB_1', 'C_FILLINSERT_1', 'C_HDRDECL_1', 'C_HDRDECL_3', 'C_IPTR_2', 'C_LHNET_2', 'C_LIBPK_4', 'C_PKLISTS_1', 'C_PKTABLES_1', 'C_PKTABLES_2', 'C_PKTABLES_5', 'C_R3HDR_1', 'C_R3PLAIN_3', 'C_R4NAMES_01', 'C_R4NAMES_02', 'C_R4NAMES_03', 'C_R4NAMES_07', 'C_R4NAMES_08', 'C_SHARED_1C', 'C_SNDCALL_1', 'C_SNDNAMES_2']
+RESULT all proved

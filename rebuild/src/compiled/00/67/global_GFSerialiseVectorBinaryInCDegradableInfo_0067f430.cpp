@@ -1,4 +1,5 @@
 // Leaf: ??$GFSerialiseVectorBinaryIn@VCDegradableInfo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
 #define FABLE_RETAIL_CCHARSTRING

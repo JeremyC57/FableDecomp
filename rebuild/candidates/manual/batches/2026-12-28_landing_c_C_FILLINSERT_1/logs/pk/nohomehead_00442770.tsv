@@ -1,0 +1,6 @@
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@IV?$allocator@I@std@@@std@@QAEPAIXZ
+?end@?$vector@IV?$allocator@I@std@@@std@@QAEPAIXZ
+?erase@?$vector@IV?$allocator@I@std@@@std@@QAEPAIPAI0@Z
+?insert@?$vector@IV?$allocator@I@std@@@std@@QAEXPAIIABI@Z
+?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ

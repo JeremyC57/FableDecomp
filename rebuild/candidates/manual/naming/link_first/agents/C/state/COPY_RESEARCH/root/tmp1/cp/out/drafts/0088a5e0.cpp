@@ -1,0 +1,40 @@
+// Leaf: ??$__copy@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
+#define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
+#define FABLE_RETAIL_STLP_VECTOR_BASE_FLOAT_SIZE_BODY   // the float one alone: Fable.exe holds _Vector_base<long> 0x0050FA40 from a speed unit
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR
+
+#include "fable_string.h"
+#include "stlport/fable_vector_float_copy_size.h"   // the called copy of vector<float> copy constructor is from a size unit (0x00477428)
+#include "engine/CEnvironmentThemeDaySetDef.h"
+#include "engine/CEnvironmentThemeResourcePallette.h"
+#include "engine/CGameDefinitionManager.h"
+
+typedef NEnvironmentInternal::CEnvironmentThemeSetDay Day;
+template Day* __fastcall std::__copy<Day*,Day*,int>(Day*,Day*,Day*,const std::random_access_iterator_tag&,int*);

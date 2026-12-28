@@ -1,4 +1,5 @@
 // Leaf: ?resize@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEXI@Z
+// Flags: /O2 /Oy /W3 /Gr
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

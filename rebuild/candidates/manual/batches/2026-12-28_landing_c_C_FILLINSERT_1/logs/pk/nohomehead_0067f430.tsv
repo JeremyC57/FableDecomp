@@ -1,0 +1,12 @@
+??$ReadType@E@CDataInputStream@@QAEEXZ
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??$ReadType@M@CDataInputStream@@QAEMXZ
+??0?$CPersistTraits@VCDegradableInfo@@@@QAE@XZ
+??0CDegradableInfo@@QAE@XZ
+??0CEngineGraphic@@QAE@XZ
+??A?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEAAVCDegradableInfo@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadEBOOL@CDataInputStream@@QAE_NXZ
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEPAVCDegradableInfo@@XZ

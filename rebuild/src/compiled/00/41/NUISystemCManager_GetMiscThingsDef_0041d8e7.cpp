@@ -1,82 +1,45 @@
-// NUISystem::CManager::GetMiscThingsDef() -- retrieve UI definition through supplied or global manager.
+// NUISystem::CManager::GetMiscThingsDef() -- the UI_MISC_THINGS_DEF definition from the manager's own definition manager, else from the game's.
 // Leaf: ?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ
-// Retail0041d8e7 length163. String ctor99EBF0/dtor99EAE0; class-array index9AD390; global44C6B0.
-// Refcount base native destructor slot0/Delete const slot1; template erases pointee to this base.
-// B_STRONG_20 (2026-12-22): the unused row-local body of GetDef<NUISystem::CUIIconsDef> (home 0x0042B374) is gone. The GetDef<NUISystem::CUIMiscThingsDef> body (home 0x0042B312) stays, as in 0x005C770C, 0x005EE3B3, 0x005FB630 and 0x005FB7E0.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (public virtual).
+// Retail 0x0041D8E7, 163 bytes; slot 42 of NUISystem::CManager's class table 0x01230134.
+// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CDefinitionManager::GetGlobalIndexFromClassIndex
+//   0x009AD390, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef> 0x0042B312 (called at
+//   0x0041D929 and 0x0041D965).
+// Layout: m_pDefinitionManager +0x64 (read at 0x0041D8F3).
+#if defined(_MSC_VER)
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-#define CManager CManagerDonor
-#include "engine/CManager.h"
-#undef CManager
-#define CDefinitionManager CDefinitionManagerDonor
-#include "engine/CDefinitionManager.h"
-#undef CDefinitionManager
-#define CIVCountedPointeeBase CIVCountedPointeeBaseDonor
-#include "engine/CIVCountedPointeeBase.h"
-#undef CIVCountedPointeeBase
-#define CCharString CCharStringDonor
-#include "fable_string.h"
-#undef CCharString
-class CCharString { public: CCharStringData* Data; CCharString(const char*,long); CCharString(const CCharString&); ~CCharString(); };
-class CIVCountedPointeeBase { public:
- virtual ~CIVCountedPointeeBase();
- virtual void Delete() const;
- unsigned long IVRefCount;
- void AddReference(){++IVRefCount;}
- void DecRef(){--IVRefCount;}
- void RemoveReference(){DecRef();if(GetRefCount()==0)Delete();}
- long GetRefCount()const{return IVRefCount;}
-};
-template<class T> class CDefPointer { public:
- CIVCountedPointeeBase* PObject;
- CDefPointer():PObject(0){}
- CDefPointer(const CDefPointer& p):PObject(p.PObject){if(PObject)PObject->AddReference();}
- template<class U> CDefPointer(const CDefPointer<U>& p):PObject(p.PObject){if(PObject)PObject->AddReference();} // Ego_r.pdb ??$?0$$CBV...@?$CDefPointer@V...@@QAE@ABV?$CDefPointer@$$CBV...@@@Z
- ~CDefPointer(){if(PObject)PObject->RemoveReference();}
- CDefPointer& operator=(const CDefPointer& p){if(PObject!=p.PObject){if(PObject){PObject->RemoveReference();PObject=0;}PObject=p.PObject;if(PObject)PObject->AddReference();}return *this;}
-};
-class CDefClassBase;
-namespace NUISystem { class CUIMiscThingsDef; class CUIIconsDef; }
-class CDefinitionManager { public:
- CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long) const; //009ad9e0
- long GetGlobalIndexFromClassIndex(const CCharString&,long)const; //009ad390
- template<class T> bool GetDef(long,CDefPointer<const T>*) const; //0042b312 GetDef<NUISystem::CUIMiscThingsDef>, 0042b374 GetDef<NUISystem::CUIIconsDef> (Ego_r.pdb member template)
-};
-class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0 ?Get@CGameDefinitionManager@@SIAAV1@XZ
-#pragma auto_inline(off)
-template<> bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long index,CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const{
- if(index>0){ CDefPointer<const CDefClassBase> value=GetPDefFromGlobalIndex(index); if(value.PObject){
-  if(out->PObject!=value.PObject){if(out->PObject){out->PObject->RemoveReference();out->PObject=0;}out->PObject=value.PObject;if(out->PObject)out->PObject->AddReference();}return true;
- }}return false;
-}
-#pragma auto_inline(on)
-namespace NUISystem {
-class CManager { public:
- // Explicit native member projection: PDB donor+88 is retail+64 (0041d8f3).
- // Header preserved above; preceding UI state is opaque, no fabricated vtable slots.
- // agentNF16: GetMiscThingsDef / GetIconsDef are virtual (NUISystem::CManager vtable 0x01230134 slots 42 / 43 = 0x0041D8E7 /
- // 0x0041D98A, rebuild/manifest/rtti-vtables.tsv; Ego_r + FableWin ?GetMiscThingsDef@CManager@NUISystem@@UAE...), so the vptr
- // takes the first dword of the opaque UI state.
- unsigned char NativeUIState[0x64-4];
- CDefinitionManager* m_pDefinitionManager;
- virtual CDefPointer<CUIMiscThingsDef> GetMiscThingsDef();
- virtual CDefPointer<CUIIconsDef> GetIconsDef();
-};
-}
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(offsetof(NUISystem::CManager,m_pDefinitionManager)==0x64);
-FABLE_STATIC_ASSERT(offsetof(CIVCountedPointeeBase,IVRefCount)==4);
-FABLE_STATIC_ASSERT(sizeof(CDefPointer<NUISystem::CUIIconsDef>)==4);
-FABLE_STATIC_ASSERT(sizeof(CIVCountedPointeeBase)==sizeof(CIVCountedPointeeBaseDonor));
 #endif
-CDefPointer<NUISystem::CUIMiscThingsDef> NUISystem::CManager::GetMiscThingsDef(){
- CDefPointer<const CUIMiscThingsDef> result;   // the GetDef<T> out slot is CDefPointer<const T>; returned through the converting copy
- if(m_pDefinitionManager){
-   long index; { CCharString name("UI_MISC_THINGS_DEF",-1); index=m_pDefinitionManager->GetGlobalIndexFromClassIndex(name,1); }
-   m_pDefinitionManager->GetDef(index,&result);
- } else {
-   long index; { CCharString name("UI_MISC_THINGS_DEF",-1); index=::CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex(name,1); }
-   ::CGameDefinitionManager::Get().GetDef(index,&result);
- }
- return result;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CMANAGER
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/NUISystem_CManager.h"
+
+CDefPointer<NUISystem::CUIMiscThingsDef> NUISystem::CManager::GetMiscThingsDef()
+{
+    CDefPointer<const CUIMiscThingsDef> misc;
+    if (m_pDefinitionManager) {
+        long index = m_pDefinitionManager->GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+        m_pDefinitionManager->GetDef(index, &misc);
+    } else {
+        long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+        CGameDefinitionManager::Get().GetDef(index, &misc);
+    }
+    return misc;
 }

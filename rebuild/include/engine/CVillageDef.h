@@ -5,7 +5,9 @@
 #include "engine/CVillageTaskBase.h"
 #include "stlport/fable_containers.h"
 class CValidateDefinitionInitBase;class CPersistContext;
-#ifdef _MSC_VER
+#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS   // engine/CTCVillage.h brings the whole enumeration in then
+#include "engine/EVillageStanceToHero.h"
+#elif defined(_MSC_VER)
 enum EVillageStanceToHero;
 #else
 enum EVillageStanceToHero{};

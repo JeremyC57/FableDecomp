@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0041d8e7   RELOCATION_MATCH PASS   GetMiscThingsDef
+005fb630   RELOCATION_MATCH PASS   GetRelativePosOnMap
+
+WINS: 2
+  0041d8e7 RELOCATION_MATCH NUISystem::CManager::?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ
+  005fb630 RELOCATION_MATCH CTCInventoryMap::?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z
+addr       parity           behav  name
+005c770c   RELOCATION_MATCH PASS   ConstructWeaponDescriptionWeight
+005fb7e0   RELOCATION_MATCH PASS   ConstructRegionDescriptionMapKeys
+
+WINS: 2
+  005c770c RELOCATION_MATCH CTCInventoryWeapons::?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z
+  005fb7e0 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+addr       parity           behav  name
+005ee3b3   RELOCATION_MATCH PASS   GetMiscThingsDef
+
+WINS: 1
+  005ee3b3 RELOCATION_MATCH CTCInventoryAbilities::?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ

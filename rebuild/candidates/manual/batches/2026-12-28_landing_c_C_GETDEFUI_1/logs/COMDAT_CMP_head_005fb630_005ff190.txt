@@ -1,0 +1,7 @@
+selection	2	2	same
+size	116	116	same
+value	0	0	same
+bytes	8d0e69bdb167a3ce3d00d4d12d9c55167737abc0	8d0e69bdb167a3ce3d00d4d12d9c55167737abc0	same
+relocs	1	1	same
+  reloc	+f	type 20	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+IDENTICAL

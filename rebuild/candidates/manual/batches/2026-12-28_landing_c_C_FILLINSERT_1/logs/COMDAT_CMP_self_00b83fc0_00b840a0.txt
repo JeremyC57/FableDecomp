@@ -1,0 +1,9 @@
+selection	2	2	same
+size	88	88	same
+value	0	0	same
+bytes	1b2745e5192d4c33f553899b66169b1fd5fb2312	1b2745e5192d4c33f553899b66169b1fd5fb2312	same
+relocs	3	3	same
+  reloc	+26	type 20	??$__copy@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+37	type 20	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z
+  reloc	+4f	type 20	?_M_fill_insert@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCParticleSimulation@@@@IABV3@@Z
+IDENTICAL

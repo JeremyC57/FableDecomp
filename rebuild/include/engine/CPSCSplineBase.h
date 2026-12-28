@@ -15,6 +15,7 @@ public:
  public:
   CSplineRandomOffsetData(const CCardinalSpline&);
   void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
+  void ReadBinary(CDataInputStream&);   // 0x00B22100
 #ifdef FABLE_RETAIL_CPSCSPLINEBASE_INITIALISE_PARTS
   // Opt-in (account C, 2026-12-26; row 0x00B215A0): names of Ego_r.pdb and FableWin.pdb; Initialise (FableWin.pdb 0x02F5CEF0) is inline in Fable.exe,
   // OffsetSplinePositions stands at 0x00B206B0. No layout change.

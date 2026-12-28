@@ -1,5 +1,14 @@
 // CEngineResourceManager::BuildAlphaStippleTexture(long,CArray<unsigned char>&) -- generates wrapped-density-ordered alpha dither texture
 // Leaf: ?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z
+// Flags: /Gr
+//   (the PDB names of the engine's free functions have it, ?GFRandom@@YIKKPAK@Z; without it the copies of 0x00485B6C and 0x00485F3A
+//   push the arguments of std::__copy_trivial, where Fable.exe has them in ecx and edx, 0x00485BA3)
+// Inline-budget: size and inline_depth regions of the shared STLport headers -- they give the copies in this object the bytes of their homes; this function has
+//   its 1684 bytes with and without each. FABLE_RETAIL_STLP_ANIMATION_BYTE_VECTOR_OWNERS: vector<unsigned char>::_M_insert_overflow 0x00485B6C, _M_fill_insert
+//   0x00485F3A, resize 0x00486189 and 0x004861DF (without it 218, 289, 85 and 25 bytes); FABLE_RETAIL_STLP_BYTE_VECTOR_OWNERS_CALLED_COPY: the called
+//   std::__copy_trivial in the first two (without it 170 and 201 bytes); FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26 and FABLE_RETAIL_VERTEX_BLOCK_BOOL_FILL_PASS30:
+//   vector<bool>(n, x) 0x00451583 and _Vector_base<bool> 0x00450CCC; FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26: vector<long>::push_back 0x00485FF3.
+//   No inliner flag builds one function for size inside a unit built for speed.
 // GFRandom: Ego_r 0x004183C0 / FableWin ?GFRandom@@YIKKPAK@Z, inline here (retail 0x00B3BE92 expands the recurrence; an
 // out-of-line copy is 0x004CDAE0); GFROR13 ?GFROR13@@YIJK@Z 0x00497890 stays a call. Same local definition as the landed rows.
 #define FABLE_RETAIL_CCHARSTRING
@@ -13,7 +22,7 @@
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
 #define FABLE_RETAIL_CARRAY
-#define FABLE_RETAIL_STLP_BYTE_VECTOR_OWNERS_CALLED_COPY
+#define FABLE_RETAIL_STLP_BYTE_VECTOR_ERASE_OWNER
 #define FABLE_RETAIL_STLP_VECTOR_ORIGINAL_RESIZE_INSERT_CHAIN_PASS22
 #define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
 #define FABLE_RETAIL_VERTEX_BLOCK_BOOL_FILL_PASS30

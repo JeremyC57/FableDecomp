@@ -1,0 +1,8 @@
+selection	2	2	same
+size	87	87	same
+value	0	0	same
+bytes	ef10b7f7b8042f5fcf24d44b9a6ff7d8fd428c71	ef10b7f7b8042f5fcf24d44b9a6ff7d8fd428c71	same
+relocs	2	2	same
+  reloc	+36	type 20	??$__copy@PAVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+4e	type 20	?_M_fill_insert@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXPAVC3DVector@@IABV3@@Z
+IDENTICAL

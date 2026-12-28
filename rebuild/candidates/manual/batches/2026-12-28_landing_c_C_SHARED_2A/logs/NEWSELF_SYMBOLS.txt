@@ -1,0 +1,13 @@
+??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z
+??$_Destroy@VCDelayedAnimation@CAnimateThing@@@std@@YIXPAVCDelayedAnimation@CAnimateThing@@@Z
+??0CAnimFromFileInfo@@QAE@XZ
+??1?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+??1?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+??1?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+??1CAnimSet@@QAE@XZ
+??1CDelayedAnimation@CAnimateThing@@QAE@XZ
+??_GCAnimSet@@QAEPAXI@Z
+??_GCBankFileManager@@UAEPAXI@Z
+??_GCDelayedAnimation@CAnimateThing@@QAEPAXI@Z
+?clear@?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAEXXZ

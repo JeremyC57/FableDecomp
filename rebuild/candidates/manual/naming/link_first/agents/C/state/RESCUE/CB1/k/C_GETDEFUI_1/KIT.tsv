@@ -1,8 +1,0 @@
-address	family	kind	side	route	target_spelling	owner_rows	flags
-0041d8e7	C_GETDEFUI_1	self	self	hand_port	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ	0041d8e7	
-005c770c	C_GETDEFUI_1	self	self	hand_port	?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z	005c770c	
-005ee3b3	C_GETDEFUI_1	self	self	hand_port	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	005ee3b3	
-005fb630	C_GETDEFUI_1	self	self	hand_port	?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z	005fb630	
-005fb7e0	C_GETDEFUI_1	self	self	hand_port	?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	005fb7e0	
-00605570	C_GETDEFUI_1	self	self	hand_port	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	00605570	
-004428f0	C_GETDEFUI_1	binder	binder	hand_port	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	005c770c	

@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00441020	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z
+MOVE	00442770	split_unknown	->	agree_descriptive	1	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z
+MOVE	007b4e00	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXPAVCCrimeWaitingForBribe@@IABV3@@Z
+MOVE	0081ce50	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QAEXPAU?$pair@KVCEntry@CSkeletalMorphs@@@2@IABU32@@Z
+MOVE	00b83b00	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCParticleSimulation@@@@IABV3@@Z
+MOVE	00b95f60	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00b96150	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@@Z
+MOVE	00b96280	split_unknown	->	agree_std	1	??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00b96760	standin	->	agree_pdb	1	??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z
+MOVE	00b96920	split_unknown	->	agree_descriptive	1	??$__destroy_aux@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABU__false_type@0@@Z
+MOVE	00b97cb0	standin	->	agree_descriptive	1	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00b97e90	split_unknown	->	agree_descriptive	1	?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z
+MOVE	00bcde70	split_unknown	->	agree_std	1	?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXIABV?$CArray@VC3DVector@@@@@Z
+MOVE	00f28100	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXIABVCArenaWaveDef@@@Z
+MOVE	00f28170	split_unknown	->	agree_std	1	?erase@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEPAVCArenaWaveDef@@PAV3@0@Z
+MOVE	00f281e0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

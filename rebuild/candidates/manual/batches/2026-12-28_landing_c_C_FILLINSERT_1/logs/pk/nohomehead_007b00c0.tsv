@@ -1,0 +1,14 @@
+??$_Destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+??$__copy_ptrs@PAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@@std@@YAPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@00@Z
+??$__destroy_aux@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+?begin@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+?end@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+?resize@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+?size@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEIXZ

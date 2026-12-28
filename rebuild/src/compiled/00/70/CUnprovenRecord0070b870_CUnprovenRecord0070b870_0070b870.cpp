@@ -1,56 +1,12 @@
-// CUnprovenRecord_0070b870::~CUnprovenRecord_0070b870() -- implicit destructor: destroy the vector at +0x10, then the one at +0x04 (free each block when there is one)
-// Leaf: ??1CUnprovenRecord_0070b870@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0070b870, 37 bytes, thiscall, plain `ret`.
-// Identity (descriptive): no call, jump or data reference reaches it (unreferenced COMDAT); its own bytes free the blocks of two vectors at +0x10 and +0x04 in that order (members destroyed in reverse) with nothing else to destroy, so the record is {4 bytes, vector, vector} with trivially-destroyed elements; the record and element types are unproven.
+// std::_Destroy<CAnimSet>(CAnimSet* p) -- STLport 4.6 _construct.h, `p->~CAnimSet()` expanded: frees the two vectors at +0x10 and +0x04
+// Leaf: ??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B870, 37 bytes; the pointer comes in ecx.
+// Name: STLport's name, in no PDB (they use another STL). Nothing refers to the function. Its place decides: Fable.exe has the functions of the animation
+//   lists from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out; this one stands behind the deleting destructor of CAnimSet
+//   0x0070B830 and before clear of list<CAnimSet> 0x0070B8A0, which destroys each element with it. The same 37 bytes stand once more, ~CAnimSet 0x0070B800.
 // Callee: free 0x00BFEA14 (twice).
-// Shape (family L047): two inlined STLport ~vector (trivial _Destroy, deallocate = `if (start) free(start)`), the later
-//   member first.
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
-namespace std {
-template <class _Tp> class allocator {
-public:
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-template <class _ForwardIterator>
-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector {                                             // STLport 4.6, 12 bytes
-public:
-    _Tp* _M_start;                                        // +0x00
-    _Tp* _M_finish;                                       // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;  // +0x08
-    ~vector()
-    {
-        _Destroy(this->_M_start, this->_M_finish);
-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-    }
-};
-}
-class CUnprovenElementA_0070b870 {                            // descriptive: the element types are unproven
-public:
-    unsigned long Word;
-};
-class CUnprovenElementB_0070b870 {
-public:
-    unsigned long Word;
-};
-class CUnprovenRecord_0070b870 {                                              // descriptive: the record type is unproven
-public:
-    unsigned long Word00;                                 // +0x00 (trivially destroyed)
-    std::vector<CUnprovenElementA_0070b870> First;           // +0x04
-    std::vector<CUnprovenElementB_0070b870> Second;          // +0x10
-    ~CUnprovenRecord_0070b870();
-};
-CUnprovenRecord_0070b870::~CUnprovenRecord_0070b870()
-{
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL   // _construct.h's _Destroy with the default calling convention of the game's files
+#include "engine/CAnimateThing.h"
+
+template void __fastcall std::_Destroy<CAnimSet>(CAnimSet*);

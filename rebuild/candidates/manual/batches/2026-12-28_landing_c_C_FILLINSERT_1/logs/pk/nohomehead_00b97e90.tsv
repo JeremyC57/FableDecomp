@@ -1,0 +1,13 @@
+??$_Construct@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YAXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@ABV1@@Z
+??$__copy_backward_ptrs@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@IABV1@ABU__false_type@0@@Z
+??0?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0input_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAE@XZ
+??4?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAEAAV0@ABV0@@Z
+?ReleaseData@?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@QAEXPAVCUnprovenPointee_00b97cb0@@PAVCCPPointerInfo@@@Z

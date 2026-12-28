@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 39 landed candidate objects
+orphan check: preprocessor cache 16 hits, 31 preprocessed, 16 hits repeated in full, 0 differ
+orphan check: symbol cache 39 hits (8 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared

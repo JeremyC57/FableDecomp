@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCMeanBandit_Main_00ef4320_test.cpp: new local class Alive (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCMeanBandit_Main_00ef4320_test.cpp: new local class Block (no shared header)

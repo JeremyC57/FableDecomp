@@ -1,0 +1,2 @@
+includer	0067df60	rebuild/src/compiled/00/67/CPersistTraitsCDegradableInfo_TransferBinaryIn_0067df60.cpp	../src/compiled/00/67/global_GFSerialiseVectorBinaryInCDegradableInfo_0067f430.cpp	rebuild/src/compiled/00/67/global_GFSerialiseVectorBinaryInCDegradableInfo_0067f430.cpp	carried
+include_gate: 55 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 19 src/compiled include(s) checked in 220 file(s)

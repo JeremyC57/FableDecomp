@@ -1,36 +1,50 @@
-// Behaviour test for std::uninitialized_fill_n over CCountedPointer slots (00b96150): n copies of x, each bumping the shared refcount, returns the end
+// Behaviour test for 0x00B96150, std::uninitialized_fill_n of counted pointers. It links the row's object.
+// n copies of the value are made in raw memory; the memory behind them is not touched; the end is returned.
 #include <cstdio>
-#include <new>
-class CCPPointerInfo { public: unsigned long RefCount; void* DeleteFunc; void* Data; };
-struct CCountedPointer {
-    void* Data; CCPPointerInfo* Info;
-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
-    CCountedPointer(void* d, CCPPointerInfo* i) : Data(d), Info(i) {}
-};
-inline void* PlacementNew(void* p) { return p; }
-static CCountedPointer* uninitialized_fill_n(CCountedPointer* first, unsigned int n, const CCountedPointer& x)
+#include <cstdlib>
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@FillN@12=??$uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@@Z")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
+struct Pointer { void* Data; Info* Count; };
+extern "C" Pointer* __fastcall FillN(Pointer* first, unsigned int count, const Pointer* value);
+
+static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
+static Info g_infos[8];
+static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
+void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
+static void Start()
 {
-    CCountedPointer* cur = first;
-    for (; n > 0; --n, ++cur) {
-        void* slot = PlacementNew(cur);
-        if (slot) new (slot) CCountedPointer(x);
-    }
-    return cur;
+    g_bad = 0;
+    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
 }
+static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
+static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
+// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
+static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
+{
+    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
+    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
+    if (value >= 0) { ++held[value]; had[value] = 1; }
+    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
+    for (int i = 0; i < 8; ++i) {
+        int gone = had[i] && !held[i];
+        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
+    }
+    return !g_bad;
+}
+static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
 int main()
 {
-    int payload = 5;
-    CCPPointerInfo info = { 1, 0, &payload };
-    CCountedPointer x(&payload, &info);
-    unsigned char raw[4 * sizeof(CCountedPointer)];
-    CCountedPointer* slots = (CCountedPointer*)raw;
-    CCountedPointer* end = uninitialized_fill_n(slots, 4, x);
-    if (end != slots + 4 || info.RefCount != 5) { std::printf("00b96150_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 4; ++i)
-        if (slots[i].Data != &payload || slots[i].Info != &info) { std::printf("00b96150_TEST FAIL\n"); return 1; }
-    if (uninitialized_fill_n(slots, 0, x) != slots || info.RefCount != 5) { std::printf("00b96150_TEST FAIL\n"); return 1; }
-    CCountedPointer nul((void*)0, (CCPPointerInfo*)0);
-    if (uninitialized_fill_n(slots, 2, nul) != slots + 2 || slots[1].Info != 0) { std::printf("00b96150_TEST FAIL\n"); return 1; }
+    for (int v = -1; v < 8; ++v) for (int count = 0; count <= 6; ++count) {
+        Pointer pointers[7], value; int ids[7];
+        Start(); std::memset(pointers, 0xCD, sizeof pointers); Set(value, v);
+        for (int i = 0; i < count; ++i) ids[i] = v;
+        if (FillN(pointers, count, &value) != pointers + count) { std::printf("00b96150_TEST FAIL line %d\n", __LINE__); return 1; }
+        if (!Right(pointers, ids, count, 0, 0, v) || !Raw(pointers + count, (7 - count) * sizeof(Pointer))) { std::printf("00b96150_TEST FAIL line %d\n", __LINE__); return 1; }
+    }
     std::printf("00b96150_TEST PASS\n");
     return 0;
 }

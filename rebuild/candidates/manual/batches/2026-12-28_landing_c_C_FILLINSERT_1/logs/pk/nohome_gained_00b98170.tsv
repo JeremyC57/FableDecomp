@@ -1,0 +1,10 @@
+??$_Destroy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSceneGrid@@@@@Z
+??$__copy_ptrs@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEngineSceneGrid@@@@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??4?$CCountedPointer@VCEngineSceneGrid@@@@QAEAAV0@ABV0@@Z
+??_G?$CCountedPointer@VCEngineSceneGrid@@@@QAEPAXI@Z
+?begin@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSceneGrid@@@@XZ
+?end@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSceneGrid@@@@XZ

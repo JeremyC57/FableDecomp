@@ -1,0 +1,6 @@
+# leaf ?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekParticleSystem@CPSCBase@NParticleEngine@@QBEPBVCParticleSystem@2@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Initialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?Initialise@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE_NABV?$CParticleUpdateParameters@KK@3@PBVCParticleSystem@3@AAVCCardinalSpline@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@XZ

@@ -1,0 +1,30 @@
+addr       parity           behav  name
+007b5210   RELOCATION_MATCH PASS   resize
+00b21e90   RELOCATION_MATCH PASS   DatabaseSerialise
+00b98170   WARN RELOC_NAME: ??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00b967c0 labelled '_global::Move_CountedPointer_00b967c0'
+00b98170   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABU__false_type@0@@Z -> 00b96920 labelled '_global::DestroyRange_CountedPointer_00b96920'
+00b98170   RELOCATION_MATCH PASS   resize
+
+WINS: 3
+  007b5210 RELOCATION_MATCH std::vector<CCrimeWaitingForBribe>::?resize@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXI@Z
+  00b21e90 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z
+  00b98170 RELOCATION_MATCH std::vector::?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCEngineSceneGrid@@@@@Z
+addr       parity           behav  name
+0081d9f0   RELOCATION_MATCH PASS   resize
+00b22100   RELOCATION_MATCH PASS   ReadBinary
+00bcd660   RELOCATION_MATCH PASS   Update
+
+WINS: 3
+  0081d9f0 RELOCATION_MATCH std::vector::?resize@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QAEXIABU?$pair@KVCEntry@CSkeletalMorphs@@@2@@Z
+  00b22100 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::?ReadBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z
+  00bcd660 RELOCATION_MATCH CEngineInternalPrimitiveWeaponTrail::?Update@CEngineInternalPrimitiveWeaponTrail@@UAEXABVCEnginePrimitive@@K@Z
+addr       parity           behav  name
+009d4010   WARN RELOC_NAME: ?_M_fill_insert@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXPAVCRuntimeData@CBankFile@@IABV34@@Z -> 009d3a20 labelled 'std::std::vector_insert_range_12byte'
+009d4010   RELOCATION_MATCH PASS   resize
+00b83fc0   RELOCATION_MATCH PASS   resize
+00bcdee0   RELOCATION_MATCH PASS   resize
+
+WINS: 3
+  009d4010 RELOCATION_MATCH std::vector<CBankFile::CRuntimeData>::?resize@?$vector@VCRuntimeData@CBankFile@@V?$allocator@VCRuntimeData@CBankFile@@@std@@@std@@QAEXIABVCRuntimeData@CBankFile@@@Z
+  00b83fc0 RELOCATION_MATCH std::vector::?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCParticleSimulation@@@@@Z
+  00bcdee0 RELOCATION_MATCH std::vector<CArray<C3DVector>>::?resize@?$vector@V?$CArray@VC3DVector@@@@V?$allocator@V?$CArray@VC3DVector@@@@@std@@@std@@QAEXI@Z

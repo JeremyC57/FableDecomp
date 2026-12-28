@@ -1,0 +1,21 @@
+engine/CIntelligentPointer_SizeOwner.inl	FABLE_SIZE_OWNER_POINTEE <type> before the include	NEW file (inc_P05): size-mode ??_G (30 bytes, pop ecx) for one CIntelligentPointer<T>; include right after CIntelligentPointer.h, once per T	P05
+stlport/fable_vector_ccharstring_dtor.h	(include)	NEW file (inc_P01), twin of fable_vector_cwidestring_dtor.h: declares std::vector<CCharString>::~vector() without a body (home 0x00414EA0 is speed code) for size units	P01
+engine/NUISystem_CComponent.h	FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER	optimize("s",on) .. ("",on) round class CActionParam: its ??_G is then the 29-byte size copy 0x0041C88F while the unit stays speed (file: out/drafts/inc_P01)	P01
+stlport/fable_map.h	FABLE_RETAIL_STLP_SET_CLEAR	set::clear() { _M_t.clear(); } (STLport _set.h); off by default	P05
+engine/CBankFile.h	FABLE_RETAIL_CBANKFILE_FINDINDEXBYPATHNAME	declaration of FindIndexByPathname(const CCharString&, long) const (Ego_r + FableWin); off by default	P05
+stlport/fable_vector_float_copy_size.h	(include)	NEW file (inc_P04): size-mode vector<float> copy constructor 0x00477428, its _Vector_base<float> 0x00450E3A and __uninitialized_copy<const float*,float*> 0x0045EFE5; ends with optimize("",on)	P04
+engine/CVertexShaderInput.h	FABLE_RETAIL_CVERTEXSHADERINPUT_PEEKSTREAM	inline PeekStream(unsigned long) const (FableWin name); off by default	P05
+engine/CQuestManager.h	FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTINFO_RANGE_CALLS	out-of-line specializations of __uninitialized_copy / __uninitialized_fill_n for CActivateQuestInfo (0x004B8190, 0x004B81D0); off by default; needs FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29	P01
+engine/CPlayer.h	FABLE_RETAIL_CPLAYER_SETPLAYERCHARACTER	declaration of SetPlayerCharacter(CThingPlayerCreature*) 0x00487B80 (Ego_r + FableWin); off by default	P01
+stlport/fable_vector_c3dvector_grow.h	(include)	NEW file (inc_P04): vector<C3DVector>::_M_insert_overflow 0x0066E370; needs FABLE_STLP_OUTOFLINE_UNINIT_COPY	P04
+stlport/fable_vector_long_assign_size.h	(include)	NEW file (inc_P04): size-mode vector<long>::operator= 0x00454886 and _M_allocate_and_copy 0x00454961; must be the first include; ends with optimize("",on)	P04
+stlport/fable_containers.h	FABLE_RETAIL_STLP_TRUE_TAG_POD	value-initialised __true_type tag without the rest of CAMERA_ROOT_ASSIGN_PASS33; off by default	P04
+stlport/fable_containers.h	FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS	with _RANGE_INSERT_POINTER_RANGE: copy() in _M_range_insert ends in __copy_ptrs (memmove for POD); off by default	P04
+engine/CSmallVector.h	FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE_PUSH_BACK	with _RESIZE_NOINLINE: push_back (home 0x006FAEC0) in the class around the visible resize; off by default (file: out/drafts/inc_P03)	P03
+engine/CIntelligentPointer_SizeOwner.inl	(same file as P05's)	copied unchanged into inc_P03 for rows 0074cc90 and 00793a80	P03
+stlport/fable_containers.h	FABLE_RETAIL_STRIPIFIER_VECTOR_COPY_CTOR_PLAIN	with _STRIPIFIER_VERTEX_MAPS_PASS30: skips its forced vector<unsigned short> copy constructor (only row 00f3e6b0 uses that switch); off by default (file: out/drafts/inc_P06)	P06
+stlport/fable_map.h	FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY_LIP_SYNC	size body of _Rb_global<bool>::_M_decrement (0x004294E2) usable in the lip-sync switch set; off by default	P05
+stlport/fable_map.h	FABLE_RETAIL_STLP_TREE_ULONG_ULONG_INSERT_SIZE_OWNER	inside _TREE_ULONG_ULONG_SIZE_OWNER_PASS26: size bodies of map<ulong,ulong> _M_insert and _M_create_node (0x00431471) with allocate expanded; off by default (row 00a8b990)	P05
+stlport/fable_containers.h	FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_NOINLINE	vector<T>::_M_fill_insert visible but never expanded (as the existing _VECTOR_OVERFLOW_OUTOFLINE); off by default (row 00afcc30, /d2inlT1537)	P05
+engine/CDecal.h	FABLE_RETAIL_CDECAL_GETPARENTHANDLE_FORCEINLINE	GetParentHandle FABLE_FORCEINLINE (expanded in ClearDecal 0x00AF5430); off by default (row 00af5770)	P05
+engine/CEngineMap.h	FABLE_RETAIL_CENGINEMAP_PEEKLANDSCAPEHEIGHT_ORIGINAL	under _PEEK_BODIES: PeekLandscapeHeight with the text of its home row 0x00B439C0 (GetMap gets world coordinates); needs _CENGINEWORLDMAP_GETMAP_ORIGINAL_PASS26 and _CENGINEMAP_GPENGINEWORLDMAP; off by default; the expansion score rises, rows need a slightly larger /d2inlT (449 in place of 444) (file: out/drafts/inc_H03/tu/include)	H03

@@ -29,26 +29,26 @@ extern "C" void __fastcall Run(Input* input);
 
 int main()
 {
-    static const int count[3] = { 3, 0, 2 }; static const unsigned char end[8] = { 0xff, 0, 0, 0, 17, 0, 0, 0 }, zero[8] = { 0 };
-    for (int before = 0; before < 12; before += 11) for (int seed = 0; seed < 8; ++seed) {
-        Element e[3][3]; Stream s[3]; Entry old[16]; std::memset(old, 0x77, sizeof old);
-        for (int i = 0; i < 3; ++i) { for (int k = 0; k < 3; ++k) { e[i][k].Register = 5 + i * 3 + k; e[i][k].DataType = (seed + i * 3 + k) % 8; } s[i].StreamIndex = 40 + i; s[i].VTable = 0; s[i].Start = e[i]; s[i].Finish = s[i].End = e[i] + count[i]; }
-        Input in = { 0, s, s + 3, s + 3, before ? old : 0, before ? old + before : 0, before ? old + 16 : 0 }; g_fills = 0;
-        Run(&in); CHECK(in.Last - in.First == 8 && g_fills == (before ? 0 : 1) && in.First == (before ? old : g_entries));
+    static const int count[3] = { 3, 0, 2 }; static const unsigned char end[8] = { 0xff, 0, 0, 0, 17, 0, 0, 0 }, zero[8] = { 0 };      // nine streams, 15 elements, so 24 entries; two more streams stand behind the end of the list
+    for (int before = 0; before <= 30; before += before ? 25 : 5) for (int seed = 0; seed < 8; ++seed) {      // none, 5 and 30 entries of before
+        Element e[12][4]; Stream s[11]; Entry old[40]; std::memset(old, 0x77, sizeof old); std::memset(s, 0x11, sizeof s);
+        for (int i = 0; i < 11; ++i) { for (int k = 0; k < 3; ++k) { e[i][k].Register = 5 + i * 3 + k; e[i][k].DataType = (seed + i * 3 + k) % 8; } s[i].StreamIndex = 40 + i; s[i].VTable = 0; s[i].Start = e[i]; s[i].Finish = e[i] + count[i % 3]; s[i].End = e[i + 1]; }
+        Input in = { 0, s, s + 9, s + 11, before ? old : 0, before ? old + before : 0, before ? old + 35 : 0 }; g_fills = 0;
+        Run(&in); CHECK(in.Last - in.First == 24 && g_fills == (before < 24 ? 1 : 0) && in.First == (before < 24 ? g_entries : old));
         unsigned long offset = 0; int at = 0;
-        for (int i = 0; i < 3; ++i) for (int k = 0; k < count[i]; ++k) {
+        for (int i = 0; i < 9; ++i) for (int k = 0; k < count[i % 3]; ++k) {
             const Entry& d = in.First[at++]; unsigned long t = e[i][k].DataType;
             CHECK(d.Stream == i && d.Offset == offset && d.Type == g_types[t] && d.Method == 0 && d.Usage == 5 && d.UsageIndex == e[i][k].Register); offset += g_sizes[t];
         }
-        CHECK(!std::memcmp(&in.First[5], end, 8));
-        if (!before) CHECK(!std::memcmp(&in.First[6], zero, 8) && !std::memcmp(&in.First[7], zero, 8));
-        if (before) CHECK(in.First[6].Stream == 0x7777 && in.First[7].Offset == 0x7777 && old[8].Stream == 0x7777);
+        CHECK(at == 15 && !std::memcmp(&in.First[15], end, 8));
+        for (int k = 16; k < 24; ++k) CHECK(before < 24 ? !std::memcmp(&in.First[k], zero, 8) : in.First[k].Stream == 0x7777);
+        CHECK(old[before < 24 ? 0 : 24].Stream == 0x7777);
     }
     for (unsigned long bad = 8; bad < 14; ++bad) {      // the types without a D3D type
         Element e[2] = { { 1, 2 }, { 2, bad } }; Stream s = { 0, 0, e, e + 2, e + 2 }; Entry old[8]; std::memset(old, 0x77, sizeof old); Input in = { 0, &s, &s + 1, &s + 1, old, old + 8, old + 8 };
         Run(&in); CHECK(in.First == old && in.Last == old);
     }
-    Entry old[8]; Input none = { 0, 0, 0, 0, old, old + 8, old + 8 }; Entry one[1]; none.First = one; none.Last = none.Limit = one; g_fills = 0; (void)old;
+    Entry old[8]; Element extra[2] = { { 0, 1 }, { 1, 2 } }; Stream spare[2]; for (int i = 0; i < 2; ++i) { spare[i].Start = extra; spare[i].Finish = spare[i].End = extra + 2; } Input none = { 0, spare, spare, spare + 2, old, old + 8, old + 8 }; Entry one[1]; none.First = one; none.Last = none.Limit = one; g_fills = 0; (void)old;
     Stream empty = { 0, 0, 0, 0, 0 }; none.Start = &empty; none.Finish = none.End = &empty + 1; Run(&none); CHECK(g_fills == 1 && none.Last - none.First == 1 && !std::memcmp(none.First, end, 8));
     std::printf("00ab3870_TEST PASS\n");
     return 0;

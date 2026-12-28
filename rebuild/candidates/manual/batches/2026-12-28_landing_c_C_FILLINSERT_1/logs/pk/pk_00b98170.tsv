@@ -1,0 +1,20 @@
+# leaf ?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCEngineSceneGrid@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSceneGrid@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSceneGrid@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QBEIXZ
+EQ	EQ	00b953e0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCEngineSceneGrid@@@@QAEXXZ
+EQ	EQ	00b95420	c	pickany	53	53	n	n	??1?$CCountedPointer@VCEngineSceneGrid@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	00b95750	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCEngineSceneGrid@@@@QAEXPAVCEngineSceneGrid@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCEngineSceneGrid@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCEngineSceneGrid@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSceneGrid@@@@@Z
+EQ	EQ	00b967c0	a,b	pickany	115	115	y	y	??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	00b96920	a,b,c	pickany	76	76	y	y	??$__destroy_aux@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEngineSceneGrid@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV3@0@Z

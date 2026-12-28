@@ -44982,14 +44982,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b8f0'
-        Module = '_global'
+        Module = 'std::_List_base<CAnimSet>'
         Source = '00/70/CActiveFile_OnReadFinished_0070b8f0.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b8f0_test.cpp'
         PassPattern = '0070b8f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070b910'
-        Module = '_global'
+        Module = 'std::list<CAnimSet>'
         Source = '00/70/CActiveFile_OnReadFinished_0070b910.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b910_test.cpp'
         PassPattern = '0070b910_TEST PASS'
@@ -45003,28 +45003,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b990'
-        Module = '_global'
+        Module = 'CAnimateThing::CDelayedAnimation'
         Source = '00/70/CActiveFile_OnReadFinished_0070b990.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b990_test.cpp'
         PassPattern = '0070b990_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070b9e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/70/CActiveFile_OnReadFinished_0070b9e0.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b9e0_test.cpp'
         PassPattern = '0070b9e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070ba50'
-        Module = '_global'
+        Module = 'std::_List_base<CAnimateThing::CDelayedAnimation>'
         Source = '00/70/CActiveFile_OnReadFinished_0070ba50.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070ba50_test.cpp'
         PassPattern = '0070ba50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070ba70'
-        Module = '_global'
+        Module = 'std::list<CAnimateThing::CDelayedAnimation>'
         Source = '00/70/CActiveFile_OnReadFinished_0070ba70.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070ba70_test.cpp'
         PassPattern = '0070ba70_TEST PASS'
@@ -201224,7 +201224,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b830'
-        Module = 'CBufferPair_0070b830'
+        Module = 'CAnimSet'
         Source = '00/70/CBufferPair0070b830_scalardeletingdestructor_0070b830.cpp'
         TestSource = '00/70/CBufferPair0070b830_scalardeletingdestructor_0070b830_test.cpp'
         PassPattern = '0070b830_TEST PASS'
@@ -204157,7 +204157,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070ba00'
-        Module = 'CRetailList_ListOfNavigatorQueue'
+        Module = 'std::_List_base<CAnimateThing::CDelayedAnimation>'
         Source = '00/70/CRetailListListOfNavigatorQueue_clear_0070ba00.cpp'
         TestSource = '00/70/CRetailListListOfNavigatorQueue_clear_0070ba00_test.cpp'
         PassPattern = '0070ba00_TEST PASS'
@@ -240547,6 +240547,7 @@ $catalog = @(
         Module = 'CEngineInternalPrimitiveWeaponTrail'
         Source = '00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp'
         TestSource = '00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00bcd660_TEST PASS'
     }
     [pscustomobject]@{
@@ -253939,6 +253940,7 @@ $catalog = @(
         Module = 'CTCInventoryMap'
         Source = '00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp'
         TestSource = '00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT39'
         PassPattern = '005fb7e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -294568,7 +294570,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b9b0'
-        Module = 'std::list<CAnimSet>'
+        Module = 'CAnimateThing::CDelayedAnimation'
         Source = '00/70/stdlistCAnimSet_scalardeletingdestructor_0070b9b0.cpp'
         TestSource = '00/70/stdlistCAnimSet_scalardeletingdestructor_0070b9b0_test.cpp'
         PassPattern = '0070b9b0_TEST PASS'
@@ -338526,6 +338528,7 @@ $catalog = @(
         Module = 'std::vector<CArray<C3DVector>>'
         Source = '00/bc/stdvectorCArrayC3DVector_resize_00bcdee0.cpp'
         TestSource = '00/bc/stdvectorCArrayC3DVector_resize_00bcdee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00bcdee0_TEST PASS'
     }
     [pscustomobject]@{
@@ -339830,14 +339833,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b800'
-        Module = 'CUnprovenRecord_0070b800'
+        Module = 'CAnimSet'
         Source = '00/70/CUnprovenRecord0070b800_CUnprovenRecord0070b800_0070b800.cpp'
         TestSource = '00/70/CUnprovenRecord0070b800_CUnprovenRecord0070b800_0070b800_test.cpp'
         PassPattern = '0070b800_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070b870'
-        Module = 'CUnprovenRecord_0070b870'
+        Module = 'std'
         Source = '00/70/CUnprovenRecord0070b870_CUnprovenRecord0070b870_0070b870.cpp'
         TestSource = '00/70/CUnprovenRecord0070b870_CUnprovenRecord0070b870_0070b870_test.cpp'
         PassPattern = '0070b870_TEST PASS'
@@ -364832,7 +364835,7 @@ $catalog = @(
         Module = 'NScript::CPersonalScript_EmptyScript::CUndeadFellow'
         Source = '00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0.cpp'
         TestSource = '00/ef/NScriptCPersonalScriptEmptyScriptCUndeadFellow_Main_00ef87d0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00ef87d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -395781,7 +395784,7 @@ $catalog = @(
         Module = 'NScript::CPersonalScript_EmptyScript::CMeanBandit'
         Source = '00/ef/NScriptCPersonalScriptEmptyScriptCMeanBandit_Main_00ef4320.cpp'
         TestSource = '00/ef/NScriptCPersonalScriptEmptyScriptCMeanBandit_Main_00ef4320_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT28'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00ef4320_TEST PASS'
     }
     [pscustomobject]@{
@@ -397192,7 +397195,7 @@ $catalog = @(
         Module = 'CTCInventoryMap'
         Source = '00/60/CTCInventoryMap_ConstructRegionDescription_00605570.cpp'
         TestSource = '00/60/CTCInventoryMap_ConstructRegionDescription_00605570_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT107'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT76'
         PassPattern = '00605570_TEST PASS'
     }
     [pscustomobject]@{
@@ -403232,7 +403235,7 @@ $catalog = @(
         Module = 'CEngineSceneMap'
         Source = '00/b9/CEngineSceneMap_ResizeLevels_00b94540.cpp'
         TestSource = '00/b9/CEngineSceneMap_ResizeLevels_00b94540_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT150'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00b94540_TEST PASS'
     }
     [pscustomobject]@{

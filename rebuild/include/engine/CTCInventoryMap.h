@@ -301,6 +301,13 @@ protected:
 private:
  void ConstructRegionExitMarkers(NUISystem::CComponent*,CRegion&);
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_RELATIVEPOSONMAP
+ // Opt-in (row 0x005FB630): Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?GetRelativePosOnMap@CTCInventoryMap@@IBEXPAVCComponent@NUISystem@@ABVC3DVector@@AAVC2DVector@@@Z
+ // (protected const, out of line at 0x005FB630). Declaration only, no layout change. Needs FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION.
+protected:
+ void GetRelativePosOnMap(NUISystem::CComponent* component,const C3DVector& position,C2DVector& relative)const;
+private:
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION_ALL
  // Nested opt-in (chunk 2025, rows 0x00605570 / 0x00600B60): Ego_r.pdb + FableWin.pdb (both name sets)
  // ?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z (protected, `ret 0Ch`, 0x00605570),

@@ -1,19 +1,34 @@
-#include <cstdio>
-#include <cstdlib>
-// Behaviour model: the destructor frees exactly the allocated blocks, later member first.
-static int g_order[2], g_n;
-struct V { void* start; int tag; ~V() { if (start) { g_order[g_n++] = tag; std::free(start); } } };
-struct R { unsigned long w; V a; V b; };
+// Behaviour test for 0x0070B870: std::_Destroy<CAnimSet>
+// It links the row's own object. Expected from the code of Fable.exe: the memory of the vector at +10h goes first, then that of the vector at +4; a vector without memory is left alone.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[4096]; static bool g_on;                             // the C library frees memory of its own before and after the test
+#define CHECK(c) do { if (!(c)) { ++g_fails; if (g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Expect(const char* want, int line) { if (strcmp(g_log, want)) { ++g_fails; if (g_fails < 20) printf("line %d: ran      %s\n   expected %s\n", line, g_log, want); } g_log[0] = 0; }
+struct Block { char name[8]; int data[0x18]; bool gone; };
+static Block g_block[200]; static int g_blocks;
+static int* New(const char* name) { Block* b = &g_block[g_blocks++]; strcpy(b->name, name); memset(b->data, 0xAB, sizeof b->data); b->gone = false; return b->data; }
+extern "C" void __cdecl free(void* p)
+{
+    if (!g_on) return;
+    for (int i = 0; i < g_blocks; ++i) if (p == g_block[i].data) { CHECK(!g_block[i].gone); g_block[i].gone = true; memset(p, 0xDD, sizeof g_block[i].data); strcat(g_log, g_block[i].name); strcat(g_log, " "); return; }
+    CHECK(!"memory that nobody gave");
+}
+static int g_object[0x40]; static bool g_delete;
+void __cdecl operator delete(void* p) { CHECK(g_delete && p == g_object); strcat(g_log, "delete "); }
+// CAnimSet: two vectors, at +4 and at +10h (three words each); have: bit 0 the first one has memory, bit 1 the second. want: the second one is freed first
+static void MakeSet(int* set, int have, char* want, int id)
+{
+    for (int k = 0; k < 2; ++k) { char name[8]; sprintf(name, "%c%d", "ab"[k], id); int* m = (have >> k) & 1 ? New(name) : 0; for (int j = 0; j < 3; ++j) set[(k ? 4 : 1) + j] = m ? (int)(m + 2 * j) : 0; }
+    if (have & 2) sprintf(want + strlen(want), "b%d ", id); if (have & 1) sprintf(want + strlen(want), "a%d ", id);
+}
+extern "C" void __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z")
 int main()
 {
-    {
-        R r; r.w = 0; r.a.start = std::malloc(4); r.a.tag = 1; r.b.start = std::malloc(4); r.b.tag = 2;
-    }
-    if (g_n != 2 || g_order[0] != 2 || g_order[1] != 1) { std::printf("0070b870_TEST FAIL\n"); return 1; }
-    {
-        R r; r.w = 0; r.a.start = 0; r.a.tag = 3; r.b.start = 0; r.b.tag = 4;
-    }
-    if (g_n != 2) { std::printf("0070b870_TEST FAIL\n"); return 1; }
-    std::printf("0070b870_TEST PASS\n");
-    return 0;
+    g_on = true;
+    for (int have = 0; have < 4; ++have) { g_blocks = 0; char want[2048] = ""; MakeSet(g_object, have, want, 1); g_object[0] = g_object[7] = 77; Function(g_object); Expect(want, __LINE__); CHECK(g_object[0] == 77 && g_object[7] == 77); }
+    g_on = false;
+    printf(g_fails ? "0070b870_TEST FAIL\n" : "0070b870_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

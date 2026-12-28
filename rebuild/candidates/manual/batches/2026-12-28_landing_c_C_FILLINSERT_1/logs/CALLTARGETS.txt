@@ -1,0 +1,9 @@
+stand-in 0081d9f0 -> 00819440 ??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU | home self ?Copy_SElement12_00819440@@YIPAUSElement12@@PAU1@00USRandomAccessItera
+stand-in 00a91640 -> 00aa7ea0 ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z | home self ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z
+stand-in 00a91640 -> 00aa7ea0 ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z | home self ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z
+stand-in 00b22100 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 00b22100 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 00b22670 -> 00b21dd0 ??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCar | home self ??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCar
+stand-in 00b97cb0 -> 00b95fa0 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV | home self ?UninitFillN_CCountedPointer_00b95fa0@@YIPAUCCountedPointer@@PAU1@KABU
+stand-in 00b98170 -> 00b967c0 ??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV? | home self ?Move_CountedPointer_00b967c0@@YIPAUCCountedPointer@@PAU1@00USIterator
+CALLTARGETS C_FILLINSERT_1: 1262 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,46 +1,63 @@
+// Behaviour test for 0x00B97E90, vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert. It links the row's object.
+// Every size up to five, every position, up to four copies, with room for none to four: the sequence is right, no reference is lost or left over, and the block changes only where the room is too small. The value may stand in the array itself.
 #include <cstdio>
 #include <cstdlib>
-#include <new>
-// Behaviour model of STLport vector::_M_fill_insert (in-place arms; the overflow arm is a callee).
-struct E { int v; E(int x) : v(x) { } E(const E& o) : v(o.v) { } E& operator=(const E& o) { v = o.v; return *this; } };
-struct V { E* s; E* f; E* e; int overflow; };
-static void fill_insert(V& vec, E* pos, unsigned int n, const E& x)
+#include <cstring>
+
+#pragma comment(linker, "/alternatename:@FillInsert@20=?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Info { unsigned long References; void (__fastcall* Delete)(void* data); void* Data; };
+struct Pointer { void* Data; Info* Count; };
+struct Vector { Pointer* First; Pointer* Last; Pointer* End; };
+extern "C" void __fastcall FillInsert(Vector* vector, int, Pointer* position, unsigned int count, const Pointer* value);
+
+static int g_objects[8], g_deleted[8], g_infoFrees[8], g_bad;     // somebody else holds the objects 0 to 5 once; 6 and 7 belong to the pointers of the test alone
+static Info g_infos[8];
+static void __fastcall DeleteObject(void* data) { for (int i = 0; i < 8; ++i) if (data == &g_objects[i]) { ++g_deleted[i]; return; } g_bad = 1; }
+void operator delete(void* block) { for (int i = 0; i < 8; ++i) if (block == &g_infos[i]) { ++g_infoFrees[i]; return; } }
+static void Start()
 {
-    if (n == 0) return;
-    if ((unsigned int)(vec.e - vec.f) >= n) {
-        E x_copy = x;
-        unsigned int after = (unsigned int)(vec.f - pos);
-        E* old_finish = vec.f;
-        if (after > n) {
-            E* d = vec.f; for (E* p = vec.f - n; p != vec.f; ++p, ++d) new (d) E(*p);
-            vec.f += n;
-            E* r = old_finish; for (E* p = old_finish - n; p != pos; ) *--r = *--p;
-            for (E* p = pos; p != pos + n; ++p) *p = x_copy;
-        } else {
-            E* d = vec.f; for (unsigned int k = n - after; k > 0; --k, ++d) new (d) E(x_copy);
-            vec.f += n - after;
-            d = vec.f; for (E* p = pos; p != old_finish; ++p, ++d) new (d) E(*p);
-            vec.f += after;
-            for (E* p = pos; p != old_finish; ++p) *p = x_copy;
-        }
-    } else
-        ++vec.overflow;
+    g_bad = 0;
+    for (int i = 0; i < 8; ++i) { Info info = { i < 6, DeleteObject, &g_objects[i] }; g_infos[i] = info; g_deleted[i] = g_infoFrees[i] = 0; }
 }
+static void Set(Pointer& pointer, int id) { pointer.Data = id < 0 ? 0 : &g_objects[id]; pointer.Count = id < 0 ? 0 : &g_infos[id]; if (id >= 0) ++g_infos[id].References; }
+static bool Is(const Pointer& pointer, int id) { return id < 0 ? !pointer.Data && !pointer.Count : pointer.Data == &g_objects[id] && pointer.Count == &g_infos[id]; }
+// The pointers have the ids given, every count is the number of its holders, and an object nobody holds any more was deleted once, with its counter. `before` are the ids that were held at the start.
+static bool Right(const Pointer* pointers, const int* ids, int count, const int* before, int countBefore, int value)
+{
+    int held[8] = { 1, 1, 1, 1, 1, 1, 0, 0 }, had[8] = { 0 };
+    for (int i = 0; i < countBefore; ++i) if (before[i] >= 0) had[before[i]] = 1;
+    if (value >= 0) { ++held[value]; had[value] = 1; }
+    for (int i = 0; i < count; ++i) { if (!Is(pointers[i], ids[i])) return false; if (ids[i] >= 0) ++held[ids[i]]; }
+    for (int i = 0; i < 8; ++i) {
+        int gone = had[i] && !held[i];
+        if (g_deleted[i] != gone || g_infoFrees[i] != gone || (!gone && g_infos[i].References != (unsigned long)held[i])) return false;
+    }
+    return !g_bad;
+}
+static bool Raw(const void* memory, int count) { for (int i = 0; i < count; ++i) if (static_cast<const unsigned char*>(memory)[i] != 0xCD) return false; return true; }
+
+#include <malloc.h>
+static Pointer g_block[10];
+static int g_blockFrees;
+extern "C" void __cdecl free(void* block) { if (block == g_block) ++g_blockFrees; }
 int main()
 {
-    E* buf = (E*)std::malloc(10 * sizeof(E));
-    V vec; vec.s = buf; vec.f = buf + 4; vec.e = buf + 10; vec.overflow = 0;
-    for (int i = 0; i < 4; ++i) new (buf + i) E(i + 1);          // 1 2 3 4
-    fill_insert(vec, buf + 1, 2, E(9));                           // 1 9 9 2 3 4  (after = 3 > 2)
-    static const int a[6] = { 1, 9, 9, 2, 3, 4 };
-    for (int i = 0; i < 6; ++i) if (buf[i].v != a[i]) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
-    fill_insert(vec, buf + 5, 3, E(7));                           // 1 9 9 2 3 7 7 7 4 (after = 1 <= 3)
-    static const int b[9] = { 1, 9, 9, 2, 3, 7, 7, 7, 4 };
-    if (vec.f - vec.s != 9) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 9; ++i) if (buf[i].v != b[i]) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
-    fill_insert(vec, buf, 0, E(5));                               // n == 0: nothing
-    fill_insert(vec, buf, 2, E(5));                               // room for 1 only: overflow arm
-    if (vec.overflow != 1 || vec.f - vec.s != 9) { std::printf("00b97e90_TEST FAIL\n"); return 1; }
+    static const int start[5] = { 6, 0, -1, 1, 7 };
+    for (int size = 0; size <= 5; ++size) for (int room = 0; room <= 4; ++room) for (int at = 0; at <= size; ++at) for (int count = 0; count <= 4; ++count) for (int v = -2; v < size; ++v) {
+        Pointer value; int ids[9], held = v == -2 ? 3 : -1, id = v < 0 ? held : start[v];     // v: an object of its own, an empty pointer, or the element v
+        Start(); g_blockFrees = 0; std::memset(g_block, 0xCD, sizeof g_block); Set(value, held);
+        for (int i = 0; i < size; ++i) Set(g_block[i], start[i]);
+        for (int i = 0; i < size + count; ++i) ids[i] = i < at ? start[i] : i < at + count ? id : start[i - count];
+        Vector vector = { g_block, g_block + size, g_block + size + room };
+        FillInsert(&vector, 0, g_block + at, count, v < 0 ? &value : g_block + v);
+        bool grows = count > room;
+        if ((vector.First != g_block) != grows || g_blockFrees != grows || vector.Last - vector.First != size + count) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
+        if (vector.End - vector.First != (grows ? size + (size > count ? size : count) : size + room)) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
+        if (!Right(vector.First, ids, size + count, start, size, held)) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
+        if (!grows && !Raw(g_block + size + count, (10 - size - count) * sizeof(Pointer))) { std::printf("00b97e90_TEST FAIL line %d\n", __LINE__); return 1; }
+    }
     std::printf("00b97e90_TEST PASS\n");
     return 0;
 }

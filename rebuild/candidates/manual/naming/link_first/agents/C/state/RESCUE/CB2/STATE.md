@@ -1223,3 +1223,63 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 - 11:52:18: C_PREDICATE_1 GATES PASS 165 s on 7ebcd26961
 - 11:52:47: C_PREDICATE_1 gated 7ebcd26961, README final, sent to main; C_FILLINSERT_1 shaseq in full again (shaseq_fi5.sh, nice 19)
 - 11:53:56: C_PREDICATE_1 stored, front of A's queue. FILLINSERT shaseq_fi5 runs. Follow-up 87d0: m7.py unit+TRetVoid+plain /O2 = all copies right, own 951 (1003), 2 differences left (~And2 expanded, CScriptThing copy ctor expanded)
+- 11:54:47: 87d0 CURED in trial (m9.py o_impl): unit of 5ff0 + CUndeadFellow Main in class with TRetVoid, class moved behind CCinemaMan, implicit CScriptThing copy, plain /O2, no pragma: 1003 SAME, G 45/53/53/40
+- 11:55:34: main: go on as trials: real Main 0x00EF0090 in the unit instead of helpers; then 4320 4b40 5cb0 -> kit C_EMPTYSCRIPT_1 (rows + header text to main BEFORE build; no build before C_PREDICATE_1 landed; FILLINSERT gate first; if an Alloc stays wrong after fair number: stop, send numbers, no device)
+- 11:58:10: m10.py: real Main 0x00EF0090 (Game., landed return form) strong at the end of the unit: 4002 equal, all three Mains equal, all copies right; ONLY the five Allocs 155 for 145 (copy ctor of CScriptThing expanded). em.py = report with home sizes.
+- 11:59:11: m11.py: all classes in PDB line order + MeanBandit: 3 Mains + real Main still equal; MeanBandit 476 (420), Allocs 155 (145): same cause, CScriptThing's copy too cheap -> look at the debug build's source form of the copy ctors
+- 11:59:29: FIND: FableWin CCountedPointer copy ctor (018f0a10) has an ASSERT ((Info==0&&Data==0)||(Info!=0&&Data!=0)) between the copies and the count: release assert may keep IL size -> try in trial header (m12.py)
+- 12:00:51: dead-arm assert in copy ctor: Allocs still 155, Trader Main 14414 (wrong) -> no. MODEL (MATCHING_PLAYBOOK "Inline decisions"): expand iff c1*(1/f+6)/7<74, c1 of the OPTIMISED callee; so the copy ctor must be compiled AFTER the Allocs (raw cost) -> find who references ??0CScriptThing(const&) in round 1 of the unit
+- 12:01:35: T sweep mini (r14.py): cost of copy = 29-30, so it always expands at T74. Better model: a callee that is not compiled yet is expanded with its RAW text, its inner calls stay calls. So Alloc 145 needs: ??0C<Entity> compiled before Alloc, ??0CEntityScriptBase compiled AFTER ??0C<Entity>. Looking at debug obj order of register_scripts.obj.
+- 12:01:54: some retail Allocs DO expand the copy (switch DEMON_DOORS_REGISTRATION_PASS29); classify all script Allocs in Fable.exe by 'calls 004ABE90' or not, against address order.
+- 12:02:37: BIG LEAD: Fable.exe's address order in register_scripts.obj = the debug build's order: caller first (Alloc 00cdeb40, then CEntityScriptBase::Init 00cdebb0 .., CIsThingAlive members right behind the first Main that uses them). Our objects are callee/header first. First Alloc calls ??0CCountedPointer(T*) (00cdedb0), later ones expand it = order effect. Which switch gives c1/c2 that order? sweep flags on the mini unit (r15.py)
+- 12:03:11: r15.py: ONLY /Og- on the command line gives Fable.exe's caller-first order. Next: whole unit with /Og- (/d2vol8) + #pragma optimize("g", on) at the top (r16.py); and look for a natural cause (PCH, size of the unit).
+- 12:04:30: Fable.exe: RegisterScripts 00cd52d0 (strong) FIRST, then the inline functions in reference order. Ours: strong last. PCH, pragmas, 9000 small functions: no change. Next: a big unit (r19.py).
+- 12:06:04: cause proven: under /O2 (-Og to c1) c1 sorts the inline functions by place in the source, so ??0CEntityScriptBase is compiled before the Allocs and carries the copy expanded; Fable.exe's order is unsorted. Neither size, PCH nor other options change it. So with the copy in sight an Alloc cannot be 145. Try: Allocs declared only, Mains strong out of class (r20.py).
+- 12:07:33: C_PREDICATE_1 LANDED 8a2bbcb87f (2,000/2,000). Census full on c50d6aff6b+; C_FILLINSERT_1 may gate on it once accepted. C_EMPTYSCRIPT_1: header + 17 rows free; trials first, then rows + header text to main.
+- 12:10:16: FILLINSERT post.out POST_DONE; option sweep r21: no option changes c1's order
+- 12:10:59: PAUSE (main, on the owner's word). STOPPED: r21.py (pragma sweep, counts as not done), q.sh pid 14857 (idle, queue empty). Nothing of mine runs. No go on before main says the owner resumes.
+  C_FILLINSERT_1: whole sequence shaseq_fi5 FINISHED by itself (SHASEQ_DONE, before the stop), base ad41287b86/head 7ebcd26961; stage 778238131a35d7dcf219010fe3ca6abeb565a8cf 59 files, 108 rows; hdreq outside 0, lencheck 0 differ, ROWSCHK missing 0, LEAFKEEP lost 0; "used and different 7" and the open marks in the README still to be read. README, pre-sha checks, step comparison, p6now on the new head NOT done. Not gated.
+  next command: . $L/e_g.sh; S/L again; export S L FABLE_EXE; python3 $L/tools/mkchecks.py C_FILLINSERT_1; bash $L/tools/rdme.sh C_FILLINSERT_1 </dev/null; then r/C_FILLINSERT_1/fixmd.py, all pre-sha checks, sha to main, wait for accepted, p6now + hdrnew on the newest head, gate.
+  queue runner again: (cd /tmp; nohup setsid bash $L/q.sh >/dev/null 2>&1 </dev/null &). queue_hold.txt keeps C_WEATHER_1 and C_ONEFILE_2.
+  C_EMPTYSCRIPT_1: r/C_EMPTYSCRIPT_1/NOTES.md (all forms and numbers, next command).
+- 12:13:01: RESUME (main relays the owner: finish these two, then stop): FILLINSERT to the end; EMPTYSCRIPT 16 pragmas + 4b40/5cb0. Then final notes, handback, nothing after.
+- 12:13:18: main's proposal for EMPTYSCRIPT: own file for 87d0, classes with Main inside + Alloc declared only, per class a scaffold 'return new X(parent,data,me)' (Trader, BanditWalker, CinemaMan, UndeadFellow), implicit copy only there, no include of 00e1ed50. FILLINSERT first.
+- 12:13:35: 16 pragmas: no order change (Alloc 155; s 53, y 112, auto_inline off 70). FILLINSERT: the 7 used+different all at HEAD with the same bytes; 4 new are the unused CArray copies (PK_DEBT). p6now on b1025f47b5 started.
+- 12:15:00: m22 (main's form) k_TABCU: 87d0 1003 equal, no Alloc in the object, all right but CTraderToEscort::Main 14596 (home 14510): add the escort script itself (its Alloc is right)
+- 12:15:17: r23: scaffolds for escort script + Trader, AttackingBandit, BanditWalker, CinemaMan, UndeadFellow: 87d0 1003 EQUAL, 0 of all copies differ from home, no entity Alloc. Next M/L/P (4320 5cb0 4b40)
+- 12:16:16: m25/r25: CLookAtMe1::Main 0x00EF5CB0 817 EQUAL in the unit with the landed do{}while(0) form (with and without TRetVoid)
+- 12:17:04: debug build of CMeanBandit::Main 03af3ca0 and CLookAtMe1::Main 03aeb110: the outer loop is  if (0) goto end; for (;; NewScriptFrame()) { if (terminating) return; ... }  end: if (terminating) return;  (inner: while (!(c)) { NSF; TT; } TT;). r27.py tries it.
+- 12:18:05: r27 f1 431: loop form right; the only difference left is ~CIsThingAlive expanded (home calls 0x00E241B0). r28: position of the scaffold
+- 12:20:11: r31: 0x00EF4320 in its own unit with ~CIsThingAlive only declared (home 0x00E241B0)
+- 12:20:34: r31: CMeanBandit::Main 420 EQUAL in class (for(;;NSF) form, ~CIsThingAlive declared only); one unused copy ??_GCIsThingAlive 30 for 45
+- 12:21:52: r33/r34: CTestPerson 0x00EF4B40 (home stands on /d2inlT36): with the 3 OUTOFLINE switches only the ctor of seh_hero differs (expanded, retail calls 0x007E72A0). r35: with CTraderToEscort/others before it
+- 12:22:09: r35: P with T/C before it no change: 0x00EF4B40 stays as it is
+- 12:22:40: r36: 0x00EF5CB0 unit ETAL (escort script, Trader, AttackingBandit, LookAtMe1): 817 EQUAL, 0 copies differ. 87d0 needs E T A B C U all.
+- 12:23:50: NOTES.md of C_EMPTYSCRIPT_1 written; FILLINSERT waits for step 6 of pre6
+- 12:25:11: FILLINSERT sha + EMPTYSCRIPT result sent to main; next: draft headers + 3 files (hd.py)
+- 12:26:55: FILLINSERT ACCEPTED, gate started. EMPTYSCRIPT: hd.py drafts to main before a build. After both: no other kit; main brings the first group of the naming list
+- 12:28:09: EMPTYSCRIPT drafts (hd.py; 1003/817/420 EQUAL) sent to main; waits for yes + claims. Meanwhile tests
+- 12:29:36: main: YES to EMPTYSCRIPT headers + 3 files, claims theirs. Order: 1 hdreq over readers of both headers, 2 tests + controls, 3 build, README, sha. 24 read-only research agents run
+- 12:30:59: tests 4320 (new), 87d0 (mk87.py) PASS on the trial objects; hdreqd: 29 rows outside with another text -> look
+- 12:32:47: header now only additions (hdreqd 0 outside), escort header untouched; main told. Next test 5cb0, controls, build
+- 12:33:03: main YES to the smaller header; README: CUndeadFellow's text stands twice and why
+- 12:34:21: 3 tests PASS on the row objects; controls ctl.py run
+- 12:36:11: 3 tests PASS, controls 13+12+11 all caught (ctl.txt, ctl2.txt); next chain/build
+- 12:39:34: chain: sd7 5 clashes (GetParentScript of CMeanBandit/CLookAtMe1/CUndeadFellow strong homes 42b0 1cf0 4860); trying declaration only as at HEAD
+- 12:40:12: GetParentScript declared only as at HEAD: bytes same, 3 tests PASS; chain again
+- 12:42:38: CHAIN_DONE clean; GO queued, q.sh started (waits for the gate's G.lock)
+- 12:44:19: controls 36/36 on final header; rd.py, mkreadme.py written; waiting for FILLINSERT gate, then GO runs by itself
+- 12:48:44: C_FILLINSERT_1 GATES PASS, gated+hashes; report to main
+- 12:50:41: GO STOP selchange: 3 Mains strong -> pickany need HOME_CHANGE.tsv lines (and a word from main/A for the list in home_change.py). My command with 'git fetch --dry-run' in wt_coord was DENIED, not run; not to be repeated
+- 12:51:11: HOME_CHANGE.tsv 3 lines (srclines.py: header lines), GO again; A's list in home_change.py needs the 3 rows (asked main)
+- 12:51:39: FILLINSERT stored eaaee661b6. EMPTYSCRIPT: header YES (GetParentScript declared only); sha + final header diff to main after build; after its gate STOP
+- 12:52:16: main asked A for the 3 list rows; gate starts ONLY when main says the list is in wt_coord; finish build, send sha
+- 12:56:26: PRE6 STOP step 6: CMeanBandit table slot 6 wrong (OnInterrupted 0x00EF42D0 not declared in the shared class); declare it under the switch, rebuild
+- 12:58:16: chain, GO queued again (OnInterrupted declared)
+- 12:58:16: A's MAY list has the 3 rows (286755110d; wt_coord 134d30d1f5). Main refills census if FILLINSERT lands; gate after accepted
+- 13:02:59: PRE6 OK 13:02:41; shaseq started
+- 13:05:23: sha 34efec613c sent; foreignsel 15 lines = own helpers in unnamed namespaces
+- 13:06:33: EMPTYSCRIPT ACCEPTED 34efec613c, gate started on 134d30d1f5; after PASS: gated.sh, hashes.sh, report, STOP till the work order
+- 13:08:15: C_EMPTYSCRIPT_1 GATES PASS (82 s) on 134d30d1f5, sha 34efec613c, 7 files, gated + hashes; reported. Controls 36/36 on the final texts.
+FINAL NOTES: both kits are through. I start nothing. Held as before: queue_hold.txt (C_WEATHER_1, C_ONEFILE_2), C_CPPFORM_1, C_HOMENAME_4, C_MESHCHUNK_1, C_STRPARSER_1, C_PERSISTCTX_2, C_ONEFILE_3, C_BANKFILE_1. q.sh stopped by its STOP line; start again: (cd /tmp; nohup setsid bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/q.sh >/dev/null 2>&1 </dev/null &). Next work: the first group of the naming list, from main.
+Way of a kit: in.txt e/ et/ inc/ rdir all.txt extra/KIT/CATALOG_EDITS.tsv HOME_CHANGE.tsv -> tools/chain.sh KIT -> queue "GO KIT L/r/C_ONEFILE_1" -> tools/shaseq.sh KIT N -> mkchecks.py, rdme.sh, fixmd.py, homechg.sh, hashes.sh -> pre-sha checks -> sha -> accepted -> gate.sh -> gated.sh, hashes.sh.
