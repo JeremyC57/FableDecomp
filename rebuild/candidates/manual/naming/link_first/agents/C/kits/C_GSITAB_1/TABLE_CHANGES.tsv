@@ -1,0 +1,58 @@
+action	symbol	target	witness	note
+delete	?Add@Mapped@@QAEXPAVCThing@@@Z	007352d0	0089dff0	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089dff0)
+delete	?AddContextSensitivePreferredItem@Inventory896e60@@QAEXABUCharString896e60@@JH@Z	0058502d	00896e60	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00896e60)
+delete	?AddPersonToConversation@CScriptConversationManager_Retail@@QAEXJPAUCThing_Retail@@@Z	006e5800	00890710	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00890710)
+delete	?CreateParticle@@YIPAUCThingNative@@ABVCCharString@@ABVC3DVector@@_N@Z	006e0970	0089f910	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089f910,0089f9e0)
+delete	?EntityWieldsRanged@@YI_NPAUEntity@@@Z	006a1620	00890250	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00890250)
+delete	?GetActiveQuestCardFromScriptName@QuestManagerMethods@@QBEPAUCThingNative@@ABVCCharString@@@Z	004b0c80	00896a30	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00896a30)
+delete	?GetScriptThing@CThingNative@@QBE?AUScriptMethods@@XZ	004c7e50	0089f910	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089f910,0089f9e0,0089fbb0)
+delete	?GetSex@CThing_Retail@@QAEJXZ	00661ff0	0088ea50	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0088ea50)
+delete	?IsQuestCardActive@QuestManagerMethods@@QBE_NABVCCharString@@@Z	004af610	00896a30	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00896a30)
+delete	?LowerBound@CInterfaceMap_Retail@@QAEPAUSEntry@1@PBJ@Z	0040f020	008a0260	respell_batch C_GSITAB_1: every binder of this spelling is respelt (008a0260)
+delete	?Method2@CResult@@QAE_NH@Z	00634160	008913c0	respell_batch C_GSITAB_1: every binder of this spelling is respelt (008913c0)
+delete	?Remove@Mapped@@QAEXPAVCThing@@@Z	00734190	0089dff0	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089dff0)
+delete	?RemoveContextSensitivePreferredItem@Inventory896e60@@QAEXABUCharString896e60@@@Z	005829cd	00896e60	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00896e60)
+delete	?SetQuestCardObjective@QuestManagerMethods@@QAE_NABVCCharString@@000@Z	004b0d30	00896a30	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00896a30)
+delete	?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAUCThing_Retail@@@Z	008abba0	008a0260	respell_batch C_GSITAB_1: every binder of this spelling is respelt (008a0260)
+delete	?SetScriptTargetOverride@TargetingMethods@@QAEXPAUCThingNative@@@Z	008abba0	008a03f0	respell_batch C_GSITAB_1: every binder of this spelling is respelt (008a03f0)
+delete	?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	0089b110	0089b110	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089b110)
+delete	?d@AstmTarget@@QAEXPAXM_NHH@Z	00639ba0	0089e4c0	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089e4c0)
+delete	?g_MovieCameraID@@3JA	01380c34	0089b110	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089b110)
+delete	?g_MovieState@@3JA	013bad00	0089b110	respell_batch C_GSITAB_1: every binder of this spelling is respelt (0089b110)
+delete	?method@Inner@@QAEXHHH@Z	00644efd	00891c80	respell_batch C_GSITAB_1: every binder of this spelling is respelt (00891c80)
+add	??0CGameScriptInterfaceBase@@QAE@XZ	006e7150	006e7150	respell_batch C_GSITAB_1: the PDB spelling, bound by 006e7150
+add	??_GCGameScriptInterfaceBase@@UAEPAXI@Z	006e7180	006e7180	respell_batch C_GSITAB_1: the PDB spelling, bound by 006e7180
+add	??_GCGameScriptInterface@@UAEPAXI@Z	006e7d50	006e7d50	respell_batch C_GSITAB_1: the PDB spelling, bound by 006e7d50
+add	?EntityGetSex@CGameScriptInterface@@UBE?AW4ESex@@ABVCScriptThing@@@Z	0088ea50	0088ea50	respell_batch C_GSITAB_1: the PDB spelling, bound by 0088ea50
+add	?IsEntityWieldingRangedWeapon@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	00890250	00890250	respell_batch C_GSITAB_1: the PDB spelling, bound by 00890250
+add	?AddPersonToConversation@CGameScriptInterface@@UBEXJABVCScriptThing@@@Z	00890710	00890710	respell_batch C_GSITAB_1: the PDB spelling, bound by 00890710
+add	?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z	006e5800	00890710	respell_batch C_GSITAB_1: the PDB spelling, bound by 00890710
+add	?IsHeroInTavernGame@CGameScriptInterface@@UBE_NXZ	008913c0	008913c0	respell_batch C_GSITAB_1: the PDB spelling, bound by 008913c0
+add	?UpdateMiniGameInfoBar@CGameScriptInterface@@UBEXM@Z	00891c80	00891c80	respell_batch C_GSITAB_1: the PDB spelling, bound by 00891c80
+add	?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z	00896a30	00896a30	respell_batch C_GSITAB_1: the PDB spelling, bound by 00896a30
+add	?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z	004b0d30	00896a30	respell_batch C_GSITAB_1: the PDB spelling, bound by 00896a30
+add	?SetPreferredQuickAccessItem@CGameScriptInterface@@UBEXABVCCharString@@JJ@Z	00896e60	00896e60	respell_batch C_GSITAB_1: the PDB spelling, bound by 00896e60
+add	?RemoveContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@@Z	005829cd	00896e60	respell_batch C_GSITAB_1: the PDB spelling, bound by 00896e60
+add	?AddContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@JJ@Z	0058502d	00896e60	respell_batch C_GSITAB_1: the PDB spelling, bound by 00896e60
+add	?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008985a0	008985a0	respell_batch C_GSITAB_1: the PDB spelling, bound by 008985a0
+add	?MsgOnLevelLoaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0089ac10	0089ac10	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089ac10
+add	?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	0089b110	0089b110	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089b110
+add	?DefaultCameraTagIndex@CActionTalkBase@NTCScriptedControl@@0JA	01380c34	0089b110	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089b110
+add	?CameraLine@CActionTalkBase@NTCScriptedControl@@0W4ECameraLine@12@A	013bad00	0089b110	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089b110
+add	?SetFireToThing@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	0089bcd0	0089bcd0	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089bcd0
+add	?IsThingOnFire@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	0089bd90	0089bd90	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089bd90
+add	?EntityResetForceToLookAt@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	0089d970	0089d970	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089d970
+add	?EntityGiveGold@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z	0089dc70	0089dc70	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089dc70
+add	?EntityGetBossPhase@CGameScriptInterface@@UBEJABVCScriptThing@@@Z	0089dd30	0089dd30	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089dd30
+add	?SetLightColour@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCRGBColour@@@Z	0089df10	0089df10	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089df10
+add	?EntitySetAlwaysBlockAttacksFromThing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z	0089dff0	0089dff0	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089dff0
+add	?RemoveThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z	00734190	0089dff0	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089dff0
+add	?AddThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z	007352d0	0089dff0	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089dff0
+add	?AddScreenTitleMessage@CGameScriptInterface@@UBEXABVCCharString@@M_N@Z	0089e4c0	0089e4c0	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089e4c0
+add	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_N2@Z	0089f910	0089f910	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089f910
+add	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0M_N2@Z	0089f9e0	0089f9e0	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089f9e0
+add	?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z	0089fbb0	0089fbb0	respell_batch C_GSITAB_1: the PDB spelling, bound by 0089fbb0
+add	?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z	008abba0	008a0260	respell_batch C_GSITAB_1: the PDB spelling, bound by 008a0260
+add	?GiveThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	008a0260	008a0260	respell_batch C_GSITAB_1: the PDB spelling, bound by 008a0260
+add	?ClearThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	008a03f0	008a03f0	respell_batch C_GSITAB_1: the PDB spelling, bound by 008a03f0
+add	?SetTavernTableAvailableForUse@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	008a1890	008a1890	respell_batch C_GSITAB_1: the PDB spelling, bound by 008a1890
