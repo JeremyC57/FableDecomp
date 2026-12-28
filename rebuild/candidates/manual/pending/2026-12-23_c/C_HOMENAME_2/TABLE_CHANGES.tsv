@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	?AreaChanged@CHeightMap@@QAEXABVC2DBoxI@@@Z	008f5fa0	0081e810	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (0081e810,008f5fa0)
+delete	?CSplineSeg_GetLen@@YIMPAUCSplineSeg@@@Z	00af3ee0	00aed050	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (00aed050)
+delete	?CalculateD3DPresentationInterval@CDisplayManager@@QAEKABUCPresentationIntervalDesc@@@Z	009be2d0	009bfb30	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (009be2d0,009bfb30)
+delete	?Process@CLoadingQueue_00a23b00@@QAEX_NN@Z	009fc410	00a23b00	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (00a23b00)
+delete	?ProcessLoading@CGraphicDataBank_Calls@@QAEX_NN@Z	009fc410	00b2ad90	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (00b2ad90)
+delete	?SetPhase@CTCKraken@@QAEXJ@Z	007fc820	007fc8e0	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (007fc820,007fc8e0)
+delete	?construct@ConsAlloc@@QAEXPAUAPair@@N@Z	009fc250	009fc410	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (009fc410)
+delete	?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A	0129ba40	009bfb30	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (009bfb30)
+delete	?g_bAbortResourceLoads@@3_NA	01396c5c	009fc250	respell_batch C_HOMENAME_2: every binder of this spelling is respelt (009fc250)
+add	?InitTentaclesOnly@CTCKraken@@AAEXXZ	007fc6f0	007fc6f0	respell_batch C_HOMENAME_2: the PDB spelling, bound by 007fc6f0
+add	?InitTentaclesAndHead@CTCKraken@@AAEXXZ	007fc710	007fc710	respell_batch C_HOMENAME_2: the PDB spelling, bound by 007fc710
+add	?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z	008f5fa0	0081e810	respell_batch C_HOMENAME_2: the PDB spelling, bound by 0081e810
+add	?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z	009fc250	009fc250	respell_batch C_HOMENAME_2: the PDB spelling, bound by 009fc250
+add	?ResourceAbortingEnabled@CResourceBank@@0_NA	01396c5c	009fc250	respell_batch C_HOMENAME_2: the PDB spelling, bound by 009fc250
+add	?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ	00af3ee0	00aed050	respell_batch C_HOMENAME_2: the PDB spelling, bound by 00aed050
