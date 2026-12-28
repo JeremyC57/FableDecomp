@@ -313,3 +313,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_THINGCONSCIOUS_1 (00ef3f00), stage ad7c70b84c478f6026f60be9adaf266f78dbede8 (base 05114a7adc), pk5 0 findings, read, in B2/in, sent to C; its full gate goes before C_KRAKENBEAM_1's.
 - C: CB1 takes 0041d8e7 005c770c 005ee3b3 005fb630 00605570 005ff190 (copies of GetDef<CUIMiscThingsDef>, home 0042b312) as C_GETDEFUI_1; they are out of our C_GETSUBDEF_3 plan.
 - C_THINGCONSCIOUS_1 accepted, full gate runs since 10:57. C_SALOUTKS_2, 6 rows, stage ef0ce7594a57f867d18f55254f467a2536a3a706 (base d5bb426614), pk5 0 findings, read, in B2/in, sent to C. D4: pre-check of C_SHARED_2A runs. Gates after it: C_KRAKENBEAM_1, then C_SALOUTKS_2.
+- C_THINGCONSCIOUS_1: GATES_PASS at ae9ccd77c3 (first run), sha ad7c70b84c, in kits/; C stores it. Every table row of this machine is out of the lanes. C_KRAKENBEAM_1's gate starts.
