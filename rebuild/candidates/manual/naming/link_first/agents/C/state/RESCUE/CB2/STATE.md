@@ -1140,3 +1140,15 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 08:15 new kit C_MESHCHUNK_1 (17 rows, claim asked), r/C_MESHCHUNK_1 drafts
 08:20 FILLINSERT ACCEPTED (29daf9de91). p6now on newest head, then full gate (load<16), then line+sha+59 to main
 08:25 MESHCHUNK_1: 17 rows CLAIMED; TO_STRONG 00ac0e50 00ac0ee0; look for other copies of them; builds after CPPFORM_1
+08:35 MESHCHUNK_1 first trial t1: 16 of 17 EQUAL, 00abc1b0 (CountTriangles) 438 bytes, differs
+08:45 MESHCHUNK_1: t2 17 of 17 EQUAL (CountTriangles: two while loops). next: homes/copies, heads, tests
+09:05 MESHCHUNK_1: tests written (15/17 pass, GetMap tests repaired), ctl.txt written; next ctl.py, chain, rd.py
+09:15 WEATHER PRE6 OK 08:01 (clock), shaseq 19 started; MESHCHUNK_1 tests 17 pass, controls 32 caught
+09:25 MESHCHUNK_1: rd.py, TO_STRONG written, 36 controls; next: chain when the machine is free (after C_QUADRICS_2 gate)
+09:40 next kit read: C_STRPARSER_1 = lib_string_parser.cpp in one file (10 rows with CalcInQuotes copies 009b9570 9940 99c0 9c60 9ce0 9d70 9e00 a1d0 a390 a5b0, plus callers 9a20 9aa0 9ba0 9c00 9ee0 9fc0); r/C_STRPARSER_1
+09:55 WEATHER shaseq DONE sha 485d6ac7e3 41 files; ONEFILE_2 CHAIN_STOP tests 20, sd7 clashes 3; STRPARSER_1 t1 12/16 EQUAL
+10:15 WEATHER sha 485d6ac7e3 README ready, all checks; sending to main
+08:12 gate FILLINSERT started; ONEFILE_2 28 rows equal (t7), tests of five rows (mkb5.py), controls ctl5.out
+08:20 STRPARSER 16/16 EQUAL t2, claim asked; folder list tmp/landed_unused.tsv sent; ONEFILE_2 chain runs (then rd.py, lk20, GO)
+08:28 STRPARSER_1 claimed; heads, tests 16 pass, 44 controls caught, rd.py; four switches out; next chain. gates FILLINSERT runs, WEATHER queued behind; ONEFILE_2 header proof runs, witness hash a0d5689ddd set
+08:40 PERSISTCTX_2 (7 rows) t2 7/7 EQUAL no header change, claim asked; tests to write

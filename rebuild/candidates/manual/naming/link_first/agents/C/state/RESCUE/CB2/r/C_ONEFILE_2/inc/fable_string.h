@@ -534,7 +534,13 @@ public:
 #else
     const wchar_t* GetAsCharArray() const { return !PStringData ? L"" : PStringData->PeekStringData(); }   // 0x0099AF10
 #endif
+#ifdef FABLE_RETAIL_CWIDESTRING_GETLENGTH_DECL
+    // Opt-in (the file of lib_wide_string.cpp, row 0x0099AED0): declarations only; the file defines both at their place, lib_wide_string.cpp 268-283.
+    long GetLength() const;                                    // 0x0099B220
+    long GetByteLength() const;                                // 0x0099B240 ?GetByteLength@CWideString@@QBEJXZ
+#else
     long GetLength() const { return !PStringData ? 0 : PStringData->GetLength(); }
+#endif
 #else
     const wchar_t* GetAsCharArray() const;                     // 0x0099AF10 ?GetAsCharArray@CWideString@@QBEPBGXZ
     long GetLength() const;

@@ -18,6 +18,6 @@ P
 cd $W/tools/decomp_pipeline/linux_lane/lane_tools
 for a in $(cat $LST); do for w in h n; do echo "## $a $( [ $w = h ] && echo obj_old || echo obj)"; W=$T/vt_$w VTG_HEAD_BINDINGS=$T/vt_$w/rebuild/oracles/reloc_bindings.tsv nice -n 19 python3 $PWD/coordinator/vtgate2.py $O/$a.$w.obj 2>&1; done; done > $T/$N.tabs.txt
 grep "\.n\.obj" $T/$N.tabs.txt | sed 's/\.n\.obj/.obj/' > $T/$N.new.txt; sed -i 's/\.[hn]\.obj/.obj/' $T/$N.tabs.txt
-echo "== tables"; python3 $L/v12/ui/tabsum.py $T/$N.tabs.txt $L/k/$N/HAND.tsv | cut -c1-230
+echo "== tables"; python3 $L/t/tabsum.py $T/$N.tabs.txt $L/k/$N/HAND.tsv | cut -c1-230
 echo "== slot0"; cd $H; ( cd $W; python3 $L/t/slot0.py $T/$N.new.txt $L/k/$N/HAND.tsv | cut -c1-160 )
 echo "== kchecks $N done"

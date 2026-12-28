@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/global_operator_0099c120_test.cpp b/rebuild/tests/00/99/global_operator_0099c120_test.cpp
-index 9c680cb..14e708d 100644
+index 9c680cb..56f4ab9 100644
 --- a/rebuild/tests/00/99/global_operator_0099c120_test.cpp
 +++ b/rebuild/tests/00/99/global_operator_0099c120_test.cpp
-@@ -1,48 +1,79 @@
+@@ -1,48 +1,81 @@
 -#include <stdio.h>
 -// global::operator+(const CWideString& left,wchar_t right) -- Copy the left string, append the right value and return the result.
 -// Leaf: ??H@YI?AVCWideString@@ABV0@G@Z
@@ -30,7 +30,9 @@ index 9c680cb..14e708d 100644
 +#pragma comment(linker, "/alternatename:@Plus@12=??H@YI?AVCWideString@@ABV0@G@Z")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
 +
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners

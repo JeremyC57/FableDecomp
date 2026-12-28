@@ -1,0 +1,3109 @@
+diff --git a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp
+index 61aca2f..5fa4ee4 100644
+--- a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp
++++ b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp
+@@ -1,42 +1,34 @@
+-// C3DAnimFileRootChunk::FindFirstObject() const -- the const first sub-chunk of type "AOBJ" (C3DAnimFileObjectChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DAnimFileRootChunk::FindFirstObject() const -- the first "AOBJ" child as a counted pointer, null when there is none
+ // Leaf: ?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A99110, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+-// Identity: the pushed literal "AOBJ" @ 0x0129DFC4 is C3DAnimFileObjectChunk's chunk type (its constructor passes it); the anim root TU (GetNonLoopingDuration 0x00A99610 calls the const pair) places the const getter of that sub-chunk in C3DAnimFileRootChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) const @ 0x00AA7F40 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DAnimFileObjectChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DAnimFileObjectChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "AOBJ"; }   // literal @ 0x0129DFC4
+-};
+-class C3DAnimFileRootChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DAnimFileObjectChunk> FindFirstObject() const;
+-};
++// Retail: Fable.exe @ 0x00A99110; lib_3d_anim_file.cpp lines 259 to 263 (FableWin.pdb).
++// This file holds 2 functions of lib_3d_anim_file.cpp in the order of their source lines:
++//   0x00A99610 lines 210 to 217 C3DAnimFileRootChunk::GetNonLoopingDuration() const
++//   0x00A99110 lines 259 to 263 C3DAnimFileRootChunk::FindFirstObject() const
++// FindFirstObject stands below GetNonLoopingDuration, which calls it. The first object and its first sequence are not tested for null,
++// as in Fable.exe (0x00A99620): a file without them stops there.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_C3DANIMFILEROOTCHUNK_DURATION
++#define FABLE_RETAIL_C3DANIMFILEOBJECTCHUNK_FINDFIRST
++#define FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_ADDMATRIX
++#define FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_GETTERS
++#include "engine/C3DAnimFileObjectChunk.h"
++#include "engine/C3DAnimFileRootChunk.h"
++#include "engine/C3DAnimFileSequenceChunk.h"
++
++float C3DAnimFileRootChunk::GetNonLoopingDuration() const
++{
++    CCountedPointer<const C3DAnimFileObjectChunk> object = FindFirstObject();
++    CCountedPointer<const C3DAnimFileSequenceChunk> sequence = object->FindFirstSequence();
++    float duration = ((float)sequence->GetMatrixCount() - 1.0f) / sequence->GetSamplesPerSecond();
++    return duration;
++}
++
+ CCountedPointer<const C3DAnimFileObjectChunk> C3DAnimFileRootChunk::FindFirstObject() const
+ {
+     CCountedPointer<const C3DAnimFileObjectChunk> chunk;
+     chunk.SetStaticCast(FindFirstSubChunkOfType(C3DAnimFileObjectChunk::GetStaticChunkType()));
+     return chunk;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610.cpp b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610.cpp
+index 10627b2..986caef 100644
+--- a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610.cpp
++++ b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610.cpp
+@@ -1,85 +1,4 @@
+-// C3DAnimFileRootChunk::GetNonLoopingDuration() const -- (frame count - 1) / samples per second of the first object's first sequence
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A99610, length 192 bytes.
+-// Ego_r.pdb: ?GetNonLoopingDuration@C3DAnimFileRootChunk@@QBEMXZ.
+-// Callees: C3DAnimFileRootChunk::FindFirstObject @ 0x00A99110 (modelled above; FindFirstSubChunkOfType("AOBJ"), by value; catalog
+-// "C3DMeshFileSubMeshChunk::FindFirstBone" is propagated), C3DAnimFileObjectChunk::GetFirstSequence @ 0x00AB03D0
+-// (FindFirstSubChunkOfType("ASEQ"), by value; same propagated label), operator delete @ 0x00BFE9BC.
+-// Shape: two by-value counted-pointer locals; the frame count is the unsigned CArray<CMatrix3x4> size (/48, the
+-// unsigned->float `fild ; fadd 2^32` fix-up), minus 1.0f, divided by SamplesPerSecond into a named float local
+-// that is reloaded after both releases.
+-// Layout: retail C3DAnimFileSequenceChunk (0x4c, PDB 0x58): SamplesPerSecond +0x38, Matrices +0x40 (12-byte CArray),
+-// as in the landed ctor 0x00AAF730.
+-// Leaf: GetNonLoopingDuration@C3DAnimFileRootChunk
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-struct SCountBlock {
+-    long m_references;                              // +0
+-    void (__fastcall* m_pfnDestroy)(void*);         // +4
+-    void* m_pObject;                                // +8
+-};
+-
+-template<class T> class CCountedPointer { public:
+-    T* Object;                                      // +0
+-    SCountBlock* Count;                             // +4
+-    ~CCountedPointer()
+-    {
+-        if (Count) {
+-            --Count->m_references;
+-            if (Count->m_references == 0) {
+-                Count->m_pfnDestroy(Count->m_pObject);
+-                delete Count;
+-            }
+-        }
+-        Object = 0;
+-        Count = 0;
+-    }
+-    CCountedPointer(const CCountedPointer& other) : Object(other.Object), Count(other.Count) { if (Count) ++Count->m_references; }
+-    struct CastTag {};
+-    template<class U> CCountedPointer(const CCountedPointer<U>& other, CastTag) : Object(0), Count(0)
+-    {
+-        if (other.Count) { Object = (T*)other.Object; Count = other.Count; ++Count->m_references; }
+-    }
+-    T* operator->() const { return Object; }
+-};
+-
+-class CMatrix3x4 { public: float m[12]; };
+-#include "engine/CArray.h"
+-
+-class C3DAnimFileSequenceChunk { public:
+-    unsigned char _base[0x38];                      // CChunkedFileSuperChunk base, BoneIndex, ParentIndex, BoneName
+-    float SamplesPerSecond;                         // +0x38
+-    long BoneType;                                  // +0x3c
+-    CArray<CMatrix3x4> Matrices;                    // +0x40
+-};
+-
+-class C3DAnimFileObjectChunk { public:
+-    CCountedPointer<const C3DAnimFileSequenceChunk> FindFirstSequence() const;   // 0x00AB03D0 (Ego_r + FableWin; NF292, was GetFirstSequence)
+-};
+-
+-class CChunkedFileChunk;
+-class CChunkedFileSuperChunk { public:
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;   // 0x00AA80E0
+-};
+-
+-class C3DAnimFileRootChunk : public CChunkedFileSuperChunk { public:
+-    CCountedPointer<const C3DAnimFileObjectChunk> FindFirstObject() const;       // 0x00A99110
+-    float GetNonLoopingDuration() const;
+-};
+-
+-// FindFirstObject shares the TU (0x00A99110, defined above as in retail): VC7.1 then knows the object
+-// pointer's address does not escape (register-form release, its zero stores dropped), while the
+-// sequence pointer filled by the other TU's GetFirstSequence keeps the re-read release and zero stores.
+-#pragma auto_inline(off)
+-CCountedPointer<const C3DAnimFileObjectChunk> C3DAnimFileRootChunk::FindFirstObject() const
+-{
+-    CCountedPointer<const C3DAnimFileObjectChunk> object(FindFirstSubChunkOfType("AOBJ"), CCountedPointer<const C3DAnimFileObjectChunk>::CastTag());
+-    return object;
+-}
+-#pragma auto_inline(on)
+-
+-float C3DAnimFileRootChunk::GetNonLoopingDuration() const
+-{
+-    CCountedPointer<const C3DAnimFileObjectChunk> object = FindFirstObject();
+-    CCountedPointer<const C3DAnimFileSequenceChunk> sequence = object->FindFirstSequence();
+-    float duration = ((float)sequence->Matrices.size() - 1.0f) / sequence->SamplesPerSecond;
+-    return duration;
+-}
+\ No newline at end of file
++// C3DAnimFileRootChunk::GetNonLoopingDuration() const -- (matrices - 1) / samples per second of the first sequence of the first object
++// Leaf: ?GetNonLoopingDuration@C3DAnimFileRootChunk@@QBEMXZ
++// Retail: Fable.exe @ 0x00A99610; lib_3d_anim_file.cpp lines 210 to 217 (FableWin.pdb).
++#include "../src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360.cpp
+index 7bd412a..1b8594d 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360.cpp
+@@ -1,16 +1,4 @@
+-// C3DMeshFileVerticesChunk::GetCount() const -- the number of vertices in VertexList (32-byte C3DVertex2, STLport vector +0x10/+0x14)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABA360, oracle length 10 bytes.
++// C3DMeshFileVerticesChunk::GetCount() const -- the number of vertices in VertexList (+0x10, 32 bytes each)
+ // Leaf: ?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ
+-// Retail bytes:  mov eax,[ecx+14h] ; sub eax,[ecx+10h] ; sar eax,5 ; ret
+-// Name fix (agentNF36 2026-11-16): was the generated stand-in CShaderPreParser::GetConstantCount. Ego_r.pdb + FableWin.pdb name sets hold
+-// ?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ; the landed callers 0x00ACDB80 and 0x00A91640 bind it; the row now uses
+-// engine/C3DMeshFileVerticesChunk.h (_PEEKVERTEX opt-in: VertexList +0x10).
+-#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+-#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
+-#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_PEEKVERTEX
+-#include "engine/C3DMeshFileVerticesChunk.h"
+-
+-unsigned long C3DMeshFileVerticesChunk::GetCount() const
+-{
+-    return VertexList.size();
+-}
++// Retail: Fable.exe @ 0x00ABA360; lib_3d_mesh_file_submesh.cpp lines 1004 to 1006 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370.cpp
+index 4b6c477..3b08577 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370.cpp
+@@ -1,25 +1,4 @@
+-// C3DMeshFileTrianglesChunk::GetCount() const -- the number of triangles in the chunk (TriangleList.size(), 6-byte C3DTriangle2 records at +0x2C / +0x30)
++// C3DMeshFileTrianglesChunk::GetCount() const -- the number of triangles in TriangleList (+0x2C, 6 bytes each)
+ // Leaf: ?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ
+-// Flags: none
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00ABA370: (TriangleList end +0x30 - begin +0x2C) / 6, `ret`.
+-// Name-fix 2026-11-12 (was the stand-in free function CWorldMap_DrawGetNoMaps(CWorldMap*), manifest CWorldMap::DrawGetNoMaps):
+-//   Ego_r.pdb 00c0ef50 + FableWin.pdb 033dc540 ?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ; engine/C3DMeshFileTrianglesChunk.h
+-//   (FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_ACCESSORS) declares it with TriangleList (CArray<C3DTriangle2>) at +0x2C, and the landed
+-//   caller N3DPrimitive::CDeviceIndependent::AddTriangleList 0x00A90900 calls it at 0x00A9095B on its const chunk and binds this
+-//   address under that symbol. Include set of that caller.
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+-#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+-#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
+-#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_ACCESSORS
+-#include "fable_compiler.h"
+-#include "rebuild_abi.h"
+-#include "engine/CArray.h"
+-#include "engine/C3DTriangle2.h"
+-#include "engine/C3DMeshFileTrianglesChunk.h"
+-
+-unsigned long C3DMeshFileTrianglesChunk::GetCount() const
+-{
+-    return TriangleList.size();
+-}
++// Retail: Fable.exe @ 0x00ABA370; lib_3d_mesh_file_submesh.cpp lines 1125 to 1127 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp
+index 876dec3..523eb2e 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp
+@@ -1,42 +1,103 @@
+-// C3DMeshFileSubMeshChunk::FindFirstPrimitive() const -- the const first sub-chunk of type "PRIM" (C3DMeshFilePrimitiveChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFileSubMeshChunk::FindFirstPrimitive() const -- the first "PRIM" child as a counted pointer, null when there is none
+ // Leaf: ?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABA980, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+-// Identity: the pushed literal "PRIM" @ 0x0129DEE4 is C3DMeshFilePrimitiveChunk's chunk type (its constructor passes it); the sub-mesh TU (CountVertices/CountTriangles call the const pair) places the const getter of that sub-chunk in C3DMeshFileSubMeshChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) const @ 0x00AA7F40 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFilePrimitiveChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "PRIM"; }   // literal @ 0x0129DEE4
+-};
+-class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindFirstPrimitive() const;
+-};
++// Retail: Fable.exe @ 0x00ABA980; lib_3d_mesh_file_submesh.cpp lines 160 to 164 (FableWin.pdb).
++// This file holds 9 functions of lib_3d_mesh_file_submesh.cpp in the order of their source lines:
++//   0x00ABA980 lines 160 to 164 C3DMeshFileSubMeshChunk::FindFirstPrimitive() const
++//   0x00ABAA10 lines 170 to 174 C3DMeshFileSubMeshChunk::FindNextPrimitive(previous) const
++//   0x00ABC080 lines 220 to 229 C3DMeshFileSubMeshChunk::CountVertices() const
++//   0x00ABC1B0 lines 235 to 249 C3DMeshFileSubMeshChunk::CountTriangles() const
++//   0x00ABAFE0 lines 697 to 702 C3DMeshFilePrimitiveChunk::PeekVertices() const
++//   0x00ABB300 lines 750 to 754 C3DMeshFilePrimitiveChunk::FindFirstTriangles() const
++//   0x00ABB390 lines 760 to 764 C3DMeshFilePrimitiveChunk::FindNextTriangles(previous) const
++//   0x00ABA360 lines 1004 to 1006 C3DMeshFileVerticesChunk::GetCount() const
++//   0x00ABA370 lines 1125 to 1127 C3DMeshFileTrianglesChunk::GetCount() const
++// The finders stand in the same file as the two counting functions, so these call them; GetCount of the vertices and of the triangles
++// stands below them and is expanded in both.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
++#define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
++#define FABLE_RETAIL_C3DMESHFILESUBMESHCHUNK
++#define FABLE_RETAIL_C3DMESHFILESUBMESHCHUNK_COUNTS
++#define FABLE_RETAIL_PHYSICS_MESH_READER_PASS30
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK
++#define FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK_STATICCHUNKTYPE
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
++#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_STATICCHUNKTYPE
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
++#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_ACCESSORS
++#include "engine/C3DMeshFileSubMeshChunk.h"
++#include "engine/C3DMeshFilePrimitiveChunk.h"
++#include "engine/C3DMeshFileVerticesChunk.h"
++#include "engine/C3DMeshFileTrianglesChunk.h"
++
+ CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindFirstPrimitive() const
+ {
+     CCountedPointer<const C3DMeshFilePrimitiveChunk> chunk;
+     chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFilePrimitiveChunk::GetStaticChunkType()));
+     return chunk;
+-}
+\ No newline at end of file
++}
++
++CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& previous) const
++{
++    CCountedPointer<const C3DMeshFilePrimitiveChunk> chunk;
++    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
++    return chunk;
++}
++
++unsigned long C3DMeshFileSubMeshChunk::CountVertices() const
++{
++    unsigned long count = 0;
++    for (CCountedPointer<const C3DMeshFilePrimitiveChunk> primitive = FindFirstPrimitive(); primitive.Data; primitive = FindNextPrimitive(primitive))
++        count += primitive->PeekVertices()->GetCount();
++    return count;
++}
++
++unsigned long C3DMeshFileSubMeshChunk::CountTriangles() const
++{
++    unsigned long count = 0;
++    CCountedPointer<const C3DMeshFilePrimitiveChunk> primitive = FindFirstPrimitive();
++    while (primitive.Data) {
++        CCountedPointer<const C3DMeshFileTrianglesChunk> triangles = primitive->FindFirstTriangles();
++        while (triangles.Data) {
++            count += triangles->GetCount();
++            triangles = primitive->FindNextTriangles(triangles);
++        }
++        primitive = FindNextPrimitive(primitive);
++    }
++    return count;
++}
++
++CCountedPointer<const C3DMeshFileVerticesChunk> C3DMeshFilePrimitiveChunk::PeekVertices() const
++{
++    CCountedPointer<const C3DMeshFileVerticesChunk> chunk;
++    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileVerticesChunk::GetStaticChunkType()));
++    return chunk;
++}
++
++CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindFirstTriangles() const
++{
++    CCountedPointer<const C3DMeshFileTrianglesChunk> chunk;
++    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileTrianglesChunk::GetStaticChunkType()));
++    return chunk;
++}
++
++CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& previous) const
++{
++    CCountedPointer<const C3DMeshFileTrianglesChunk> chunk;
++    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
++    return chunk;
++}
++
++unsigned long C3DMeshFileVerticesChunk::GetCount() const
++{
++    return VertexList.size();
++}
++
++unsigned long C3DMeshFileTrianglesChunk::GetCount() const
++{
++    return TriangleList.size();
++}
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10.cpp
+index 13972a5..3ed4358 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10.cpp
+@@ -1,42 +1,4 @@
+-// C3DMeshFileSubMeshChunk::FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& previous) const -- the const next C3DMeshFilePrimitiveChunk after `previous` (same chunk type) as a counted pointer: `previous` converted to a CCountedPointer<const CChunkedFileChunk> temporary, FindNextSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFileSubMeshChunk::FindNextPrimitive(previous) const -- the next child of the same type after `previous`, null after the last
+ // Leaf: ?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABAA10, 224 bytes, thiscall `ret 8` (hidden result + previous); `this` stays in ecx for the call.
+-// Identity: no literal in the body (the type comes from `previous`); it sits right after its FindFirst twin 0x00ABA980 of the same constness in the sub-mesh TU (CountVertices/CountTriangles call the const pair) (Ego_r order FindFirstX, FindNextX per constness), and the callee is the const (QBE) FindNextSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F006 (33 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindNextBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>&) const @ 0x00AA7FF0 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindNextSubChunkOfType(previous)); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the converted `previous` temporary (template converting constructor, add-ref), the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead except for the lookup temporary, whose zero stores survive because the converted argument's release (a call) follows them.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "PRIM"; }   // literal @ 0x(not referenced here)
+-};
+-class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& previous) const;
+-};
+-CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& previous) const
+-{
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> chunk;
+-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+-    return chunk;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00ABAA10; lib_3d_mesh_file_submesh.cpp lines 170 to 174 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0.cpp b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0.cpp
+index c479143..9f53dc0 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0.cpp
+@@ -1,42 +1,4 @@
+-// C3DMeshFilePrimitiveChunk::PeekVertices() const -- the const first sub-chunk of type "VERT" (C3DMeshFileVerticesChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFilePrimitiveChunk::PeekVertices() const -- the "VERT" child as a counted pointer, null when there is none
+ // Leaf: ?PeekVertices@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABAFE0, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+-// Identity: the pushed literal "VERT" @ 0x0129EAFC is C3DMeshFileVerticesChunk's chunk type (its constructor passes it); the primitive TU (const: C3DMeshFileSubMeshChunk::CountVertices calls it) places the const getter of that sub-chunk in C3DMeshFilePrimitiveChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) const @ 0x00AA7F40 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileVerticesChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileVerticesChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "VERT"; }   // literal @ 0x0129EAFC
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileVerticesChunk> PeekVertices() const;
+-};
+-CCountedPointer<const C3DMeshFileVerticesChunk> C3DMeshFilePrimitiveChunk::PeekVertices() const
+-{
+-    CCountedPointer<const C3DMeshFileVerticesChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileVerticesChunk::GetStaticChunkType()));
+-    return chunk;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00ABAFE0; lib_3d_mesh_file_submesh.cpp lines 697 to 702 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp
+index 2f7b636..fd34b50 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp
+@@ -1,42 +1,4 @@
+-// C3DMeshFilePrimitiveChunk::FindFirstTriangles() const -- the const first sub-chunk of type "TRIS" (C3DMeshFileTrianglesChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFilePrimitiveChunk::FindFirstTriangles() const -- the first "TRIS" child as a counted pointer, null when there is none
+ // Leaf: ?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABB300, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+-// Identity: the pushed literal "TRIS" @ 0x0129DF28 is C3DMeshFileTrianglesChunk's chunk type (its constructor passes it); the primitive TU places the const getter of that sub-chunk in C3DMeshFilePrimitiveChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) const @ 0x00AA7F40 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileTrianglesChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileTrianglesChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "TRIS"; }   // literal @ 0x0129DF28
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> FindFirstTriangles() const;
+-};
+-CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindFirstTriangles() const
+-{
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileTrianglesChunk::GetStaticChunkType()));
+-    return chunk;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00ABB300; lib_3d_mesh_file_submesh.cpp lines 750 to 754 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390.cpp b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390.cpp
+index af1a3fb..453afc5 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390.cpp
+@@ -1,42 +1,4 @@
+-// C3DMeshFilePrimitiveChunk::FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& previous) const -- the const next C3DMeshFileTrianglesChunk after `previous` (same chunk type) as a counted pointer: `previous` converted to a CCountedPointer<const CChunkedFileChunk> temporary, FindNextSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFilePrimitiveChunk::FindNextTriangles(previous) const -- the next child of the same type after `previous`, null after the last
+ // Leaf: ?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABB390, 224 bytes, thiscall `ret 8` (hidden result + previous); `this` stays in ecx for the call.
+-// Identity: no literal in the body (the type comes from `previous`); it sits right after its FindFirst twin 0x00ABB300 of the same constness in the primitive TU (Ego_r order FindFirstX, FindNextX per constness), and the callee is the const (QBE) FindNextSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F006 (33 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindNextBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>&) const @ 0x00AA7FF0 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindNextSubChunkOfType(previous)); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the converted `previous` temporary (template converting constructor, add-ref), the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead except for the lookup temporary, whose zero stores survive because the converted argument's release (a call) follows them.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileTrianglesChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "TRIS"; }   // literal @ 0x(not referenced here)
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& previous) const;
+-};
+-CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& previous) const
+-{
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> chunk;
+-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+-    return chunk;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00ABB390; lib_3d_mesh_file_submesh.cpp lines 760 to 764 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
+index f32a3d6..b5eb6e6 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
+@@ -1,79 +1,4 @@
+-// C3DMeshFileSubMeshChunk::CountVertices() const -- total vertex count over the sub mesh's primitives (each primitive's VERT chunk list size)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00ABC080, 294 bytes (`ret`, unsigned long in eax).
+-// Ego_r.pdb: ?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ.
+-// Callees: C3DMeshFileSubMeshChunk::FindFirstPrimitive() const 0x00ABA980 and FindNextPrimitive(const
+-// CCountedPointer<const C3DMeshFilePrimitiveChunk>&) const 0x00ABAA10, C3DMeshFilePrimitiveChunk::PeekVertices() const
+-// 0x00ABAFE0 (all three labelled "C3DMeshFileSubMeshChunk::FindFirstBone/FindNextBone" in the manifest: propagated),
+-// operator delete 0x00BFE9BC. Same TU: stand-in bodies in the shape of their retail code (FindFirstSubChunkOfType
+-// 0x00AA7F40 with "PRIM" / "VERT", FindNextSubChunk 0x00AA7FF0) sit above under auto_inline(off), as in the landed
+-// GetMap 0x00AC1160.
+-// Shape: `for (p = FindFirstPrimitive(); p; p = FindNextPrimitive(p)) count += p->PeekVertices()->VertexList.size();`
+-// with the zeroing counted-pointer dtor (its zero stores scheduled into the next call's argument setup).
+-// Layout: Ego_r.pdb C3DMeshFileVerticesChunk VertexList +0x10 (CArray<C3DVertex2>, 32-byte elements, retail 12-byte vector).
++// C3DMeshFileSubMeshChunk::CountVertices() const -- the vertices of all primitives together
+ // Leaf: ?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-struct SCountBlock { long references; void (__fastcall* destroy)(void*); void* object; };
+-template<class T> class CCountedPointer { public:
+-    T* Object; SCountBlock* Count;
+-    CCountedPointer() : Object(0), Count(0) {}
+-    CCountedPointer(const CCountedPointer& o) : Object(o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    template<class U> CCountedPointer(const CCountedPointer<U>& o) : Object((T*)o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    ~CCountedPointer() { if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } } Object = 0; Count = 0; }
+-    struct CastTag {};
+-    template<class U> CCountedPointer(const CCountedPointer<U>& o, CastTag) : Object(0), Count(0) { if (o.Count) { Object = (T*)o.Object; Count = o.Count; ++Count->references; } }
+-    CCountedPointer& operator=(const CCountedPointer& o)
+-    {
+-        SCountBlock* c = o.Count; T* p = o.Object;
+-        if (Count != c) {
+-            if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } }
+-            Object = p; Count = c; if (c) ++c->references;
+-        }
+-        return *this;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-
+-#include "engine/CArray.h"
+-class C3DVertex2 { public: unsigned char _body[0x20]; };
+-
+-class CChunkedFileChunk;
+-class CChunkedFileSuperChunk { public:
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;   // 0x00AA7F40
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunk(const CCountedPointer<CChunkedFileChunk>& current) const;   // 0x00AA7FF0
+-};
+-
+-class C3DMeshFileVerticesChunk { public:
+-    unsigned char _base_body[0x10];        // CChunkedFileChunk
+-    CArray<C3DVertex2> VertexList;         // +0x10
+-};
+-
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk { public:
+-    CCountedPointer<const C3DMeshFileVerticesChunk> PeekVertices() const;   // 0x00ABAFE0
+-};
+-
+-class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk { public:
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindFirstPrimitive() const;   // 0x00ABA980
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& current) const;   // 0x00ABAA10
+-    unsigned long CountVertices() const;
+-};
+-
+-#pragma auto_inline(off)
+-CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindFirstPrimitive() const
+-{
+-    return CCountedPointer<const C3DMeshFilePrimitiveChunk>(FindFirstSubChunkOfType("PRIM"), CCountedPointer<const C3DMeshFilePrimitiveChunk>::CastTag());
+-}
+-CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& current) const
+-{
+-    CCountedPointer<CChunkedFileChunk> prev(current);
+-    return CCountedPointer<const C3DMeshFilePrimitiveChunk>(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFilePrimitiveChunk>::CastTag());
+-}
+-// C3DMeshFilePrimitiveChunk::PeekVertices: landed row 0x00ABAFE0; not defined here.
+-#pragma auto_inline(on)
+-
+-unsigned long C3DMeshFileSubMeshChunk::CountVertices() const
+-{
+-    unsigned long count = 0;
+-    for (CCountedPointer<const C3DMeshFilePrimitiveChunk> primitive = FindFirstPrimitive(); primitive.Object; primitive = FindNextPrimitive(primitive))
+-        count += primitive->PeekVertices()->VertexList.size();
+-    return count;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00ABC080; lib_3d_mesh_file_submesh.cpp lines 220 to 229 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0.cpp
+index 670024c..7f7a90f 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0.cpp
+@@ -1,94 +1,4 @@
+-// C3DMeshFileSubMeshChunk::CountTriangles() const -- total triangle count over every TRIS chunk of every primitive of the sub mesh
+-// Leaf: CountTriangles@C3DMeshFileSubMeshChunk
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail @ 0x00ABC1B0, 438 bytes (`ret`, unsigned long in eax; 8-byte aligned frame).
+-// Callees: C3DMeshFileSubMeshChunk::FindFirstPrimitive() const 0x00ABA980 / FindNextPrimitive(const CCountedPointer&)
+-//   const 0x00ABAA10, C3DMeshFilePrimitiveChunk::FindFirstTriangles() const 0x00ABB300 ("TRIS") / FindNextTriangles(const
+-//   CCountedPointer&) const 0x00ABB390 (all four labelled FindFirstBone/FindNextBone in the manifest: propagated),
+-//   CChunkedFileSuperChunk::FindFirstSubChunkOfType 0x00AA7F40 / FindNextSubChunk 0x00AA7FF0 (called by the stand-ins),
+-//   operator delete 0x00BFE9BC.
+-// Shape: two nested counted-pointer for-loops; each pass adds TriangleList.size() (6-byte C3DTriangle2: the
+-// `imul 2AAAAAABh` divide by 6). The four finders are same-TU callees: stand-in bodies sit above under
+-// auto_inline(off) as in the landed sibling CountVertices 0x00ABC080, so the inner pointer stays in edi/ebx.
+-// Layout: Ego_r.pdb C3DMeshFileTrianglesChunk TriangleList +0x34 -> retail +0x2c (C3DMeshFileChunk base 0x2c, not 0x34).
+-struct SCountBlock { long references; void (__fastcall* destroy)(void*); void* object; };
+-template<class T> class CCountedPointer { public:
+-    T* Object; SCountBlock* Count;
+-    CCountedPointer() : Object(0), Count(0) {}
+-    CCountedPointer(const CCountedPointer& o) : Object(o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    template<class U> CCountedPointer(const CCountedPointer<U>& o) : Object((T*)o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    ~CCountedPointer() { if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } } Object = 0; Count = 0; }
+-    struct CastTag {};
+-    template<class U> CCountedPointer(const CCountedPointer<U>& o, CastTag) : Object(0), Count(0) { if (o.Count) { Object = (T*)o.Object; Count = o.Count; ++Count->references; } }
+-    CCountedPointer& operator=(const CCountedPointer& o)
+-    {
+-        SCountBlock* c = o.Count; T* p = o.Object;
+-        if (Count != c) {
+-            if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } }
+-            Object = p; Count = c; if (c) ++c->references;
+-        }
+-        return *this;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-
+-#include "engine/CArray.h"
+-class C3DTriangle2 { public: unsigned short Index[3]; };
+-
+-class CChunkedFileChunk;
+-class CChunkedFileSuperChunk { public:
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;   // 0x00AA7F40
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunk(const CCountedPointer<CChunkedFileChunk>& current) const;   // 0x00AA7FF0
+-};
+-
+-class C3DMeshFileTrianglesChunk { public:
+-    unsigned char _base_body[0x2c];        // C3DMeshFileChunk (retail 0x2c)
+-    CArray<C3DTriangle2> TriangleList;     // +0x2c
+-};
+-
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk { public:
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> FindFirstTriangles() const;   // 0x00ABB300
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& current) const;   // 0x00ABB390
+-};
+-
+-class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk { public:
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindFirstPrimitive() const;   // 0x00ABA980
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& current) const;   // 0x00ABAA10
+-    unsigned long CountTriangles() const;
+-};
+-
+-#pragma auto_inline(off)
+-CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindFirstPrimitive() const
+-{
+-    return CCountedPointer<const C3DMeshFilePrimitiveChunk>(FindFirstSubChunkOfType("PRIM"), CCountedPointer<const C3DMeshFilePrimitiveChunk>::CastTag());
+-}
+-CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& current) const
+-{
+-    CCountedPointer<CChunkedFileChunk> prev(current);
+-    return CCountedPointer<const C3DMeshFilePrimitiveChunk>(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFilePrimitiveChunk>::CastTag());
+-}
+-CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindFirstTriangles() const
+-{
+-    return CCountedPointer<const C3DMeshFileTrianglesChunk>(FindFirstSubChunkOfType("TRIS"), CCountedPointer<const C3DMeshFileTrianglesChunk>::CastTag());
+-}
+-CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& current) const
+-{
+-    CCountedPointer<CChunkedFileChunk> prev(current);
+-    return CCountedPointer<const C3DMeshFileTrianglesChunk>(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFileTrianglesChunk>::CastTag());
+-}
+-#pragma auto_inline(on)
+-
+-unsigned long C3DMeshFileSubMeshChunk::CountTriangles() const
+-{
+-    unsigned long count = 0;
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> primitive = FindFirstPrimitive();
+-    while (primitive.Object) {
+-        CCountedPointer<const C3DMeshFileTrianglesChunk> triangles = primitive->FindFirstTriangles();
+-        while (triangles.Object) {
+-            count += triangles->TriangleList.size();
+-            triangles = primitive->FindNextTriangles(triangles);
+-        }
+-        primitive = FindNextPrimitive(primitive);
+-    }
+-    return count;
+-}
+\ No newline at end of file
++// C3DMeshFileSubMeshChunk::CountTriangles() const -- the triangles of every "TRIS" child of all primitives together
++// Leaf: ?CountTriangles@C3DMeshFileSubMeshChunk@@QBEKXZ
++// Retail: Fable.exe @ 0x00ABC1B0; lib_3d_mesh_file_submesh.cpp lines 235 to 249 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp
+index 5820b9e..01d81cb 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp
+@@ -1,42 +1,72 @@
+-// C3DMeshFileMaterialChunk::FindFirstMap() -- the first sub-chunk of type "MMAP" (C3DMeshFileMapChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFileMaterialChunk::FindFirstMap() -- the first "MMAP" child as a counted pointer, null when there is none
+ // Leaf: ?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC0CE0, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+-// Identity: the pushed literal "MMAP" @ 0x0129EDD4 is C3DMeshFileMapChunk's chunk type (its constructor passes it); the material TU (C3DMeshFileMaterialChunk::GetMap 0x00AC1020 calls both pairs) places the non-const getter of that sub-chunk in C3DMeshFileMaterialChunk, and the callee is the non-const (QAE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) @ 0x00AA80E0 (QAE, non-const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileMapChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "MMAP"; }   // literal @ 0x0129EDD4
+-};
+-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<C3DMeshFileMapChunk> FindFirstMap();
+-};
++// Retail: Fable.exe @ 0x00AC0CE0; lib_3d_mesh_file_material.cpp lines 287 to 291 (FableWin.pdb).
++// This file holds 6 functions of lib_3d_mesh_file_material.cpp in the order of their source lines:
++//   0x00AC1020 lines 243 to 254 C3DMeshFileMaterialChunk::GetMap(type)
++//   0x00AC1160 lines 260 to 271 C3DMeshFileMaterialChunk::GetMap(type) const
++//   0x00AC0CE0 lines 287 to 291 C3DMeshFileMaterialChunk::FindFirstMap()
++//   0x00AC0D70 lines 297 to 301 C3DMeshFileMaterialChunk::FindNextMap(previous)
++//   0x00AC0E50 lines 307 to 311 C3DMeshFileMaterialChunk::FindFirstMap() const
++//   0x00AC0EE0 lines 317 to 321 C3DMeshFileMaterialChunk::FindNextMap(previous) const
++// The four finders stand below both GetMap functions, which call them.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXTSUBCHUNKOFTYPE
++#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK
++#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
++#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_GETMAP
++#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP
++#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_METHODS
++#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
++#include "engine/C3DMeshFileMapChunk.h"
++#include "engine/C3DMeshFileMaterialChunk.h"
++
++CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::GetMap(EMaterialMapType type)
++{
++    CCountedPointer<C3DMeshFileMapChunk> map = FindFirstMap();
++    while (map.Data && map->GetType() != type)
++        map = FindNextMap(map);
++    if (map.Data)
++        return map;
++    return CCountedPointer<C3DMeshFileMapChunk>();
++}
++
++CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::GetMap(EMaterialMapType type) const
++{
++    CCountedPointer<const C3DMeshFileMapChunk> map = FindFirstMap();
++    while (map.Data && map->GetType() != type)
++        map = FindNextMap(map);
++    if (map.Data)
++        return map;
++    return CCountedPointer<const C3DMeshFileMapChunk>();
++}
++
+ CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindFirstMap()
+ {
+     CCountedPointer<C3DMeshFileMapChunk> chunk;
+     chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
+     return chunk;
+-}
+\ No newline at end of file
++}
++
++CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous)
++{
++    CCountedPointer<C3DMeshFileMapChunk> chunk;
++    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
++    return chunk;
++}
++
++CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindFirstMap() const
++{
++    CCountedPointer<const C3DMeshFileMapChunk> chunk;
++    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
++    return chunk;
++}
++
++CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous) const
++{
++    CCountedPointer<const C3DMeshFileMapChunk> chunk;
++    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
++    return chunk;
++}
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70.cpp
+index ca6f2a4..46eee63 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70.cpp
+@@ -1,42 +1,4 @@
+-// C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous) -- the next C3DMeshFileMapChunk after `previous` (same chunk type) as a counted pointer: `previous` converted to a CCountedPointer<const CChunkedFileChunk> temporary, FindNextSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFileMaterialChunk::FindNextMap(previous) -- the next child of the same type after `previous`, null after the last
+ // Leaf: ?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC0D70, 224 bytes, thiscall `ret 8` (hidden result + previous); `this` stays in ecx for the call.
+-// Identity: no literal in the body (the type comes from `previous`); it sits right after its FindFirst twin 0x00AC0CE0 of the same constness in the material TU (C3DMeshFileMaterialChunk::GetMap 0x00AC1020 calls both pairs) (Ego_r order FindFirstX, FindNextX per constness), and the callee is the non-const (QAE) FindNextSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F006 (33 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindNextBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>&) @ 0x00AA8190 (QAE, non-const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindNextSubChunkOfType(previous)); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the converted `previous` temporary (template converting constructor, add-ref), the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead except for the lookup temporary, whose zero stores survive because the converted argument's release (a call) follows them.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileMapChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "MMAP"; }   // literal @ 0x(not referenced here)
+-};
+-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous);
+-};
+-CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous)
+-{
+-    CCountedPointer<C3DMeshFileMapChunk> chunk;
+-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+-    return chunk;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00AC0D70; lib_3d_mesh_file_material.cpp lines 297 to 301 (FableWin.pdb).
++#include "../src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50.cpp
+index e029349..0f1f434 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50.cpp
+@@ -1,20 +1,4 @@
+-// C3DMeshFileMaterialChunk::FindFirstMap() const -- the const first sub-chunk of type "MMAP" (C3DMeshFileMapChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFileMaterialChunk::FindFirstMap() const -- the first "MMAP" child as a counted pointer, null when there is none
+ // Leaf: ?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
+-#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_METHODS
+-#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP_BODY
+-#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
+-#include "engine/C3DMeshFileMapChunk.h"
+-#include "engine/C3DMeshFileMaterialChunk.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail: takes the address of the shared header's C3DMeshFileMaterialChunk::FindFirstMap so this object emits it out of
+-// line as a pick-any COMDAT (retail 0x00AC0E50 is that out-of-line copy). Internal to this TU; never called.
+-CCountedPointer<const C3DMeshFileMapChunk> (C3DMeshFileMaterialChunk::* ReferenceFindFirstMap())() const
+-{
+-    return &C3DMeshFileMaterialChunk::FindFirstMap;
+-}
+-}
++// Retail: Fable.exe @ 0x00AC0E50; lib_3d_mesh_file_material.cpp lines 307 to 311 (FableWin.pdb).
++#include "../src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0ee0.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0ee0.cpp
+index d75d02c..4f70ee8 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0ee0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0ee0.cpp
+@@ -1,20 +1,4 @@
+-// C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous) const -- the const next C3DMeshFileMapChunk after `previous` (same chunk type) as a counted pointer: `previous` converted to a CCountedPointer<const CChunkedFileChunk> temporary, FindNextSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFileMaterialChunk::FindNextMap(previous) const -- the next child of the same type after `previous`, null after the last
+ // Leaf: ?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
+-#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_METHODS
+-#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP_BODY
+-#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
+-#include "engine/C3DMeshFileMapChunk.h"
+-#include "engine/C3DMeshFileMaterialChunk.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail: takes the address of the shared header's C3DMeshFileMaterialChunk::FindNextMap so this object emits it out of
+-// line as a pick-any COMDAT (retail 0x00AC0EE0 is that out-of-line copy). Internal to this TU; never called.
+-CCountedPointer<const C3DMeshFileMapChunk> (C3DMeshFileMaterialChunk::* ReferenceFindNextMap())(const CCountedPointer<const C3DMeshFileMapChunk>&) const
+-{
+-    return &C3DMeshFileMaterialChunk::FindNextMap;
+-}
+-}
++// Retail: Fable.exe @ 0x00AC0EE0; lib_3d_mesh_file_material.cpp lines 317 to 321 (FableWin.pdb).
++#include "../src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1020.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1020.cpp
+index f148ee2..a816d93 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1020.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1020.cpp
+@@ -1,65 +1,4 @@
+-// C3DMeshFileMaterialChunk::GetMap(EMaterialMapType) -- find the requested MMAP child by its map type (non-const overload)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC1020, 310 bytes (`ret 8`: hidden CCountedPointer result + type).
+-// Ego_r.pdb: ?GetMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z.
+-// Callees: C3DMeshFileMaterialChunk::FindFirstMap() 0x00AC0CE0 and FindNextMap(const CCountedPointer<const
+-// C3DMeshFileMapChunk>&) 0x00AC0D70 (manifest "C3DMeshFileSubMeshChunk::FindFirstBone/FindNextBone" are propagated),
+-// operator delete 0x00BFE9BC (count blocks). The two finders are the previous functions of this TU: stand-in bodies
+-// in the shape of their retail code (FindFirstSubChunkOfType 0x00AA80E0 / FindNextSubChunk 0x00AA8190) sit above under
+-// auto_inline(off), as in the landed const twin 0x00AC1160.
+-// Shape: the landed const GetMap loop (`while (map && map->MapType != type) map = FindNextMap(map);`), here with the
+-// argument converted to a CCountedPointer<const ...> temporary (add-ref copy) and the counted pointer's zeroing dtor.
+-// Layout: C3DMeshFileMapChunk MapType +0x2c (retail compare).
++// C3DMeshFileMaterialChunk::GetMap(type) -- the first map of the material with this map type, null when there is none
+ // Leaf: ?GetMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z
+-struct SCountBlock { long references; void (__fastcall* destroy)(void*); void* object; };
+-template<class T> class CCountedPointer { public:
+-    T* Object; SCountBlock* Count;
+-    CCountedPointer() : Object(0), Count(0) {}
+-    CCountedPointer(const CCountedPointer& o) : Object(o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    template<class U> CCountedPointer(const CCountedPointer<U>& o) : Object((T*)o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    ~CCountedPointer() { if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } } Object = 0; Count = 0; }
+-    struct CastTag {};
+-    template<class U> CCountedPointer(const CCountedPointer<U>& o, CastTag) : Object(0), Count(0) { if (o.Count) { Object = (T*)o.Object; Count = o.Count; ++Count->references; } }
+-    CCountedPointer& operator=(const CCountedPointer& o)
+-    {
+-        SCountBlock* c = o.Count; T* p = o.Object;
+-        if (Count != c) {
+-            if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } }
+-            Object = p; Count = c; if (c) ++c->references;
+-        }
+-        return *this;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-class CChunkedFileChunk;
+-enum EMaterialMapType { MAP_DIFFUSE = 0, MAP_BUMP = 1, MAP_REFLECTION = 2, MAP_ILLUMINATION = 3 };
+-class C3DMeshFileMapChunk { public: unsigned char _pad[0x2c]; EMaterialMapType MapType; };
+-
+-class C3DMeshFileMaterialChunk { public:
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);   // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunk(const CCountedPointer<CChunkedFileChunk>& current);   // 0x00AA8190
+-    CCountedPointer<C3DMeshFileMapChunk> FindFirstMap();                                // 0x00AC0CE0
+-    CCountedPointer<C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& current);   // 0x00AC0D70
+-    CCountedPointer<C3DMeshFileMapChunk> GetMap(EMaterialMapType type);
+-};
+-
+-#pragma auto_inline(off)
+-CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindFirstMap()
+-{
+-    return CCountedPointer<C3DMeshFileMapChunk>(FindFirstSubChunkOfType("MMAP"), CCountedPointer<C3DMeshFileMapChunk>::CastTag());
+-}
+-CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& current)
+-{
+-    CCountedPointer<CChunkedFileChunk> prev(current);
+-    return CCountedPointer<C3DMeshFileMapChunk>(FindNextSubChunk(prev), CCountedPointer<C3DMeshFileMapChunk>::CastTag());
+-}
+-#pragma auto_inline(on)
+-
+-CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::GetMap(EMaterialMapType type)
+-{
+-    CCountedPointer<C3DMeshFileMapChunk> map = FindFirstMap();
+-    while (map.Object && map->MapType != type)
+-        map = FindNextMap(map);
+-    if (map.Object)
+-        return map;
+-    return CCountedPointer<C3DMeshFileMapChunk>();
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00AC1020; lib_3d_mesh_file_material.cpp lines 243 to 254 (FableWin.pdb).
++#include "../src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp"
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160.cpp
+index c3701bd..429f03f 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160.cpp
+@@ -1,21 +1,4 @@
++// C3DMeshFileMaterialChunk::GetMap(type) const -- the first map of the material with this map type, null when there is none
+ // Leaf: ?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_GETMAP
+-#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_METHODS
+-#define FABLE_RETAIL_C3DMESHFILEMAPCHUNK_STATICCHUNKTYPE
+-#define FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_FINDMAP_BODY
+-#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_FINDNEXT_CONST
+-#include "engine/C3DMeshFileMapChunk.h"
+-#include "engine/C3DMeshFileMaterialChunk.h"
+-
+-CCountedPointer<const C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::GetMap(EMaterialMapType type) const
+-{
+-    CCountedPointer<const C3DMeshFileMapChunk> map = FindFirstMap();
+-    while (map.Data && map->GetType() != type)
+-        map = FindNextMap(map);
+-    if (map.Data)
+-        return map;
+-    return CCountedPointer<const C3DMeshFileMapChunk>();
+-}
++// Retail: Fable.exe @ 0x00AC1160; lib_3d_mesh_file_material.cpp lines 260 to 271 (FableWin.pdb).
++#include "../src/compiled/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0.cpp"
+diff --git a/rebuild/tests/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110_test.cpp b/rebuild/tests/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110_test.cpp
+index 653b8d2..03a83f3 100644
+--- a/rebuild/tests/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110_test.cpp
++++ b/rebuild/tests/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110_test.cpp
+@@ -1,141 +1,53 @@
+-// behaviour test for 0x00A99110 C3DAnimFileRootChunk::FindFirstObject() const: returns the first "AOBJ" sub-chunk (skipping another type), add-refs it while held, releases it after, and a null pointer when there is none
++// Behaviour test for 0x00A99110, C3DAnimFileRootChunk::FindFirstObject() const. It links the row's object.
++// Of the children only the first of type "AOBJ" is returned, with one reference more; without such a child the pointer is null in both halves.
++// The pointer goes to the place that the caller names, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DAnimFileObjectChunk : public CChunkedFileChunk {
+-public:
+-    C3DAnimFileObjectChunk() : CChunkedFileChunk("AOBJ") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "AOBJ"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DAnimFileRootChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DAnimFileObjectChunk> FindFirstObject() const;
+-};
+-CCountedPointer<const C3DAnimFileObjectChunk> C3DAnimFileRootChunk::FindFirstObject() const
++
++#pragma comment(linker, "/alternatename:@Run@12=?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindFirstSequence@C3DAnimFileObjectChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileSequenceChunk@@@@XZ=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<const C3DAnimFileObjectChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DAnimFileObjectChunk::GetStaticChunkType()));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
+ {
+-    {
+-        C3DAnimFileRootChunk owner;
+-        C3DAnimFileObjectChunk* first = new C3DAnimFileObjectChunk;
+-        C3DAnimFileObjectChunk* second = new C3DAnimFileObjectChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DAnimFileRootChunk& ref = owner;
+-        {
+-            CCountedPointer<const C3DAnimFileObjectChunk> c = ref.FindFirstObject();
+-            if (c.Data != first || c.Info != owner.Sub[1].Info || c.Info->RefCount != 2) return 1;
+-        }
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DAnimFileRootChunk empty;
+-        empty.Add(new COtherChunk);
+-        CCountedPointer<const C3DAnimFileObjectChunk> c = empty.FindFirstObject();
+-        if (c.Data != 0 || c.Info != 0) return 11;
+-    }
+-    return 0;
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to);
++#define CHECK(x) if (!(x)) { std::printf("00a99110_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00a99110_TEST FAIL\n"); return 1; }
++    static const char* const other[] = { "PRIM", "VERT", "TRIS", "MMAP", "AOBJ", "AOBJ ", "AOB" };
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[4]; Pointer got; Make(&parent, "ROOT", 0); Make(&c[0], "NONE", &parent); Make(&c[1], "AOBJ", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "AOBJ", &parent);
++        std::memset(&got, 0xCD, sizeof got); g_firsts = 0; CHECK(Run(&parent, 0, &got) == &got);
++        CHECK(got.Data == &c[1] && got.Info == c[1].Info && got.Info->Count == 1 + g_held && g_firsts == 1);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Info->Count == g_held);
++        for (int i = 0; i < 7; ++i) {
++            if (!std::strcmp(other[i], "AOBJ")) continue;
++            Chunk alone, d; Make(&alone, "ROOT", 0); Make(&d, other[i], &alone); std::memset(&got, 0xCD, sizeof got);
++            CHECK(Run(&alone, 0, &got) == &got && !got.Data && !got.Info && d.Info->Count == g_held);
++        }
++    }
+     std::printf("00a99110_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610_test.cpp b/rebuild/tests/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610_test.cpp
+index 448b1e3..d715d19 100644
+--- a/rebuild/tests/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610_test.cpp
++++ b/rebuild/tests/00/a9/C3DAnimFileRootChunk_GetNonLoopingDuration_00a99610_test.cpp
+@@ -1,7 +1,52 @@
++// Behaviour test for 0x00A99610, C3DAnimFileRootChunk::GetNonLoopingDuration() const. It links the row's object.
++// The first sequence of the first object counts: 31 matrices at 30 samples per second last 1 second, one matrix lasts 0, none gives -1 / samples.
++// Both pointers are given back, once.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
+-#include <cmath>
+-// (frames - 1) / samplesPerSecond with the frame count taken as unsigned.
+-static float Duration(unsigned int frames, float samplesPerSecond) { float d = ((float)frames - 1.0f) / samplesPerSecond; return d; }
+-int main() {
+-    if (std::fabs(Duration(31, 30.0f) - 1.0f) > 1e-6f || std::fabs(Duration(1, 15.0f)) > 1e-6f || Duration(0, 1.0f) != -1.0f) { std::printf("00a99610_TEST FAIL\n"); return 1; }
+-    std::printf("00a99610_TEST PASS\n"); return 0; }
+\ No newline at end of file
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Run@4=?GetNonLoopingDuration@C3DAnimFileRootChunk@@QBEMXZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindFirstSequence@C3DAnimFileObjectChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileSequenceChunk@@@@XZ=@Sequence@12")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
++{
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
++}
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
++{
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
++}
++extern "C" Pointer* __fastcall Sequence(Chunk* object, int, Pointer* to) { ++g_nexts; return First(object, 0, to, "ASEQ"); }
++extern "C" float __fastcall Run(const Chunk* root);
++#define CHECK(x) if (!(x)) { std::printf("00a99610_TEST FAIL line %d\n", __LINE__); return 1; }
++
++int main()
++{
++    static const int n[] = { 31, 1, 0, 16 }; static const float rate[] = { 30.0f, 15.0f, 4.0f, 2.0f }, length[] = { 1.0f, 0.0f, -0.25f, 7.5f };
++    static char matrices[48 * 40];
++    for (g_held = 0; g_held < 2; ++g_held) for (int i = 0; i < 4; ++i) {
++        Chunk root, other, object[2], mask, sequence[2]; g_frees = g_firsts = g_nexts = 0;
++        Make(&root, "ANRT", 0); Make(&other, "NONE", &root); Make(&object[0], "AOBJ", &root); Make(&object[1], "AOBJ", &root); Make(&mask, "NONE", &object[0]); Make(&sequence[0], "ASEQ", &object[0]); Make(&sequence[1], "ASEQ", &object[0]);
++        for (int k = 0; k < 2; ++k) { char* p[2] = { matrices, matrices + 48 * (n[i] + 3 * k) }; std::memcpy(sequence[k].Raw + 0x40, p, sizeof p); std::memcpy(sequence[k].Raw + 0x38, &rate[i], 4); }
++        CHECK(Run(&root) == length[i]);
++        CHECK(!g_bad && g_firsts == 2 && g_nexts == 1 && g_frees == (g_held ? 0 : 2) && Back(&object[0]) && Back(&sequence[0]));
++        CHECK(object[1].Alive && object[1].Info->Count == g_held && sequence[1].Alive && sequence[1].Info->Count == g_held);
++    }
++    std::printf("00a99610_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360_test.cpp b/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360_test.cpp
+index ba85837..12ee8a9 100644
+--- a/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFileVerticesChunk_GetCount_00aba360_test.cpp
+@@ -1,9 +1,27 @@
++// Behaviour test for 0x00ABA360, C3DMeshFileVerticesChunk::GetCount() const. It links the row's object.
++// The count of the 32-byte records between the two pointers at +0x10 and four bytes behind; an empty list counts 0.
+ #include <cstdio>
+-struct E { unsigned char b[32]; }; struct X { unsigned char p[4]; E* f; E* l; long C() { return l - f; } };
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Run@4=?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++extern "C" unsigned long __fastcall Run(const void* chunk);
++#define CHECK(x) if (!(x)) { std::printf("00aba360_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    E v[5]; X x; x.f = v; x.l = v + 5; if (x.C() != 5) { std::printf("00aba360_TEST FAIL\n"); return 1; }
+-
++    static char chunk[0x40], records[32 * 20];
++    static const int from[] = { 0, 3, 0, 5 }, to[] = { 7, 3, 20, 6 };
++    for (int i = 0; i < 4; ++i) {
++        std::memset(chunk, 0xCD, sizeof chunk); char* p[2] = { records + 32 * from[i], records + 32 * to[i] }; std::memcpy(chunk + 0x10, p, sizeof p);
++        CHECK(Run(chunk) == static_cast<unsigned long>(to[i] - from[i]));
++    }
++    std::memset(chunk + 0x10, 0, 8); CHECK(Run(chunk) == 0);
+     std::printf("00aba360_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370_test.cpp b/rebuild/tests/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370_test.cpp
+index 848ed30..0204a2f 100644
+--- a/rebuild/tests/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFileTrianglesChunk_GetCount_00aba370_test.cpp
+@@ -1,34 +1,27 @@
+-// Behaviour test for 0x00ABA370 C3DMeshFileTrianglesChunk::GetCount() const: the triangle count is (end - begin) / 6 over the
+-// TriangleList CArray<C3DTriangle2> at +0x2C / +0x30 (name-fix 2026-11-12: was the stand-in CWorldMap_DrawGetNoMaps). The object
+-// is a raw 0x38-byte block (GetCount is non-virtual; the out-of-line constructor is not linked).
++// Behaviour test for 0x00ABA370, C3DMeshFileTrianglesChunk::GetCount() const. It links the row's object.
++// The count of the 6-byte records between the two pointers at +0x2C and four bytes behind; an empty list counts 0.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+-#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+-#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
+-#define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_ACCESSORS
+-#include "fable_compiler.h"
+-#include "rebuild_abi.h"
+-#include "engine/CArray.h"
+-#include "engine/C3DTriangle2.h"
+-#include "engine/C3DMeshFileTrianglesChunk.h"
+ 
+-static unsigned long Count(char* block, char* begin, char* end)
+-{
+-    std::memcpy(block + 0x2C, &begin, 4);
+-    std::memcpy(block + 0x30, &end, 4);
+-    return reinterpret_cast<const C3DMeshFileTrianglesChunk*>(block)->GetCount();
+-}
++#pragma comment(linker, "/alternatename:@Run@4=?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++extern "C" unsigned long __fastcall Run(const void* chunk);
++#define CHECK(x) if (!(x)) { std::printf("00aba370_TEST FAIL line %d\n", __LINE__); return 1; }
+ 
+ int main()
+ {
+-    static char block[0x38];
+-    static char tris[10 * 6];
+-    if (Count(block, tris, tris + 7 * 6) != 7) { std::printf("00aba370_TEST FAIL 1\n"); return 1; }
+-    if (Count(block, tris, tris) != 0) { std::printf("00aba370_TEST FAIL 2\n"); return 1; }
+-    if (Count(block, tris, tris + 10 * 6) != 10) { std::printf("00aba370_TEST FAIL 3\n"); return 1; }
++    static char chunk[0x40], records[6 * 20];
++    static const int from[] = { 0, 3, 0, 5 }, to[] = { 7, 3, 20, 6 };
++    for (int i = 0; i < 4; ++i) {
++        std::memset(chunk, 0xCD, sizeof chunk); char* p[2] = { records + 6 * from[i], records + 6 * to[i] }; std::memcpy(chunk + 0x2C, p, sizeof p);
++        CHECK(Run(chunk) == static_cast<unsigned long>(to[i] - from[i]));
++    }
++    std::memset(chunk + 0x2C, 0, 8); CHECK(Run(chunk) == 0);
+     std::printf("00aba370_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980_test.cpp b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980_test.cpp
+index 3cb0e2f..6855bfe 100644
+--- a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980_test.cpp
+@@ -1,141 +1,53 @@
+-// behaviour test for 0x00ABA980 C3DMeshFileSubMeshChunk::FindFirstPrimitive() const: returns the first "PRIM" sub-chunk (skipping another type), add-refs it while held, releases it after, and a null pointer when there is none
++// Behaviour test for 0x00ABA980, C3DMeshFileSubMeshChunk::FindFirstPrimitive() const. It links the row's object.
++// Of the children only the first of type "PRIM" is returned, with one reference more; without such a child the pointer is null in both halves.
++// The pointer goes to the place that the caller names, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFilePrimitiveChunk() : CChunkedFileChunk("PRIM") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "PRIM"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindFirstPrimitive() const;
+-};
+-CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindFirstPrimitive() const
++
++#pragma comment(linker, "/alternatename:@Run@12=?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@XZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFilePrimitiveChunk::GetStaticChunkType()));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
+ {
+-    {
+-        C3DMeshFileSubMeshChunk owner;
+-        C3DMeshFilePrimitiveChunk* first = new C3DMeshFilePrimitiveChunk;
+-        C3DMeshFilePrimitiveChunk* second = new C3DMeshFilePrimitiveChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DMeshFileSubMeshChunk& ref = owner;
+-        {
+-            CCountedPointer<const C3DMeshFilePrimitiveChunk> c = ref.FindFirstPrimitive();
+-            if (c.Data != first || c.Info != owner.Sub[1].Info || c.Info->RefCount != 2) return 1;
+-        }
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DMeshFileSubMeshChunk empty;
+-        empty.Add(new COtherChunk);
+-        CCountedPointer<const C3DMeshFilePrimitiveChunk> c = empty.FindFirstPrimitive();
+-        if (c.Data != 0 || c.Info != 0) return 11;
+-    }
+-    return 0;
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to);
++#define CHECK(x) if (!(x)) { std::printf("00aba980_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00aba980_TEST FAIL\n"); return 1; }
++    static const char* const other[] = { "PRIM", "VERT", "TRIS", "MMAP", "AOBJ", "PRIM ", "PRI" };
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[4]; Pointer got; Make(&parent, "ROOT", 0); Make(&c[0], "NONE", &parent); Make(&c[1], "PRIM", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "PRIM", &parent);
++        std::memset(&got, 0xCD, sizeof got); g_firsts = 0; CHECK(Run(&parent, 0, &got) == &got);
++        CHECK(got.Data == &c[1] && got.Info == c[1].Info && got.Info->Count == 1 + g_held && g_firsts == 1);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Info->Count == g_held);
++        for (int i = 0; i < 7; ++i) {
++            if (!std::strcmp(other[i], "PRIM")) continue;
++            Chunk alone, d; Make(&alone, "ROOT", 0); Make(&d, other[i], &alone); std::memset(&got, 0xCD, sizeof got);
++            CHECK(Run(&alone, 0, &got) == &got && !got.Data && !got.Info && d.Info->Count == g_held);
++        }
++    }
+     std::printf("00aba980_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10_test.cpp b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10_test.cpp
+index b3cf920..45ebfc6 100644
+--- a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_FindNextPrimitive_00abaa10_test.cpp
+@@ -1,149 +1,51 @@
+-// behaviour test for 0x00ABAA10 C3DMeshFileSubMeshChunk::FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& previous) const: returns the next "PRIM" sub-chunk after `previous` (skipping another type), add-refs it while held, releases everything after, and a null pointer after the last one
++// Behaviour test for 0x00ABAA10, C3DMeshFileSubMeshChunk::FindNextPrimitive(previous) const. It links the row's object.
++// The next child of the type of `previous` is returned, with one reference more, and null after the last one.
++// `previous` keeps its reference, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFilePrimitiveChunk() : CChunkedFileChunk("PRIM") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "PRIM"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DMeshFileSubMeshChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& previous) const;
+-};
+-CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& previous) const
++
++#pragma comment(linker, "/alternatename:@Run@16=?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=@Next@16")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> chunk;
+-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall Next(Chunk* parent, int, Pointer* to, const Pointer* previous)
+ {
+-    {
+-        C3DMeshFileSubMeshChunk owner;
+-        C3DMeshFilePrimitiveChunk* first = new C3DMeshFilePrimitiveChunk;
+-        C3DMeshFilePrimitiveChunk* second = new C3DMeshFilePrimitiveChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DMeshFileSubMeshChunk& ref = owner;
+-        CCountedPointer<const C3DMeshFilePrimitiveChunk> prev;
+-        prev.SetStaticCast(owner.Sub[1]);
+-        {
+-            CCountedPointer<const C3DMeshFilePrimitiveChunk> c = ref.FindNextPrimitive(prev);
+-            if (c.Data != second || c.Info != owner.Sub[3].Info || c.Info->RefCount != 2 || prev.Info->RefCount != 2) return 1;
+-        }
+-        {
+-            CCountedPointer<const C3DMeshFilePrimitiveChunk> last;
+-            last.SetStaticCast(owner.Sub[3]);
+-            CCountedPointer<const C3DMeshFilePrimitiveChunk> c = ref.FindNextPrimitive(last);
+-            if (c.Data != 0 || c.Info != 0) return 2;
+-        }
+-        prev.ReleaseData(); prev.Data = 0; prev.Info = 0;
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DMeshFileSubMeshChunk empty;
+-        empty.Add(new COtherChunk);
+-        if (empty.NoSub != 1) return 11;
+-    }
+-    return 0;
++    ++g_nexts; if (!previous->Data || !previous->Data->Alive || previous->Info != previous->Data->Info || previous->Info->Count < 1) { g_bad = 1; return Hand(to, 0); }
++    int i = 0; while (i < parent->Children && parent->Child[i] != previous->Data) ++i;
++    for (++i; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, previous->Data->Type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to, const Pointer* previous);
++#define CHECK(x) if (!(x)) { std::printf("00abaa10_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00abaa10_TEST FAIL\n"); return 1; }
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[5]; Pointer got, last, previous; Make(&parent, "ROOT", 0); Make(&c[0], "PRIM", &parent); Make(&c[1], "PRIM", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "PRIM", &parent); Make(&c[4], "NONE", &parent);
++        Hand(&previous, &c[1]); std::memset(&got, 0xCD, sizeof got); g_nexts = 0; CHECK(Run(&parent, 0, &got, &previous) == &got);
++        CHECK(got.Data == &c[3] && got.Info == c[3].Info && got.Info->Count == 1 + g_held && g_nexts == 1);
++        CHECK(previous.Data == &c[1] && previous.Info == c[1].Info && previous.Info->Count == 1 + g_held);
++        std::memset(&last, 0xCD, sizeof last); CHECK(Run(&parent, 0, &last, &got) == &last && !last.Data && !last.Info);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Alive && got.Info->Count == 1 + g_held && c[0].Info->Count == g_held);
++    }
+     std::printf("00abaa10_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0_test.cpp b/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0_test.cpp
+index 0f7a38a..7e47dfa 100644
+--- a/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_PeekVertices_00abafe0_test.cpp
+@@ -1,141 +1,53 @@
+-// behaviour test for 0x00ABAFE0 C3DMeshFilePrimitiveChunk::PeekVertices() const: returns the first "VERT" sub-chunk (skipping another type), add-refs it while held, releases it after, and a null pointer when there is none
++// Behaviour test for 0x00ABAFE0, C3DMeshFilePrimitiveChunk::PeekVertices() const. It links the row's object.
++// Of the children only the first of type "VERT" is returned, with one reference more; without such a child the pointer is null in both halves.
++// The pointer goes to the place that the caller names, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DMeshFileVerticesChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileVerticesChunk() : CChunkedFileChunk("VERT") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "VERT"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileVerticesChunk> PeekVertices() const;
+-};
+-CCountedPointer<const C3DMeshFileVerticesChunk> C3DMeshFilePrimitiveChunk::PeekVertices() const
++
++#pragma comment(linker, "/alternatename:@Run@12=?PeekVertices@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@XZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<const C3DMeshFileVerticesChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileVerticesChunk::GetStaticChunkType()));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
+ {
+-    {
+-        C3DMeshFilePrimitiveChunk owner;
+-        C3DMeshFileVerticesChunk* first = new C3DMeshFileVerticesChunk;
+-        C3DMeshFileVerticesChunk* second = new C3DMeshFileVerticesChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DMeshFilePrimitiveChunk& ref = owner;
+-        {
+-            CCountedPointer<const C3DMeshFileVerticesChunk> c = ref.PeekVertices();
+-            if (c.Data != first || c.Info != owner.Sub[1].Info || c.Info->RefCount != 2) return 1;
+-        }
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DMeshFilePrimitiveChunk empty;
+-        empty.Add(new COtherChunk);
+-        CCountedPointer<const C3DMeshFileVerticesChunk> c = empty.PeekVertices();
+-        if (c.Data != 0 || c.Info != 0) return 11;
+-    }
+-    return 0;
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to);
++#define CHECK(x) if (!(x)) { std::printf("00abafe0_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00abafe0_TEST FAIL\n"); return 1; }
++    static const char* const other[] = { "PRIM", "VERT", "TRIS", "MMAP", "AOBJ", "VERT ", "VER" };
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[4]; Pointer got; Make(&parent, "ROOT", 0); Make(&c[0], "NONE", &parent); Make(&c[1], "VERT", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "VERT", &parent);
++        std::memset(&got, 0xCD, sizeof got); g_firsts = 0; CHECK(Run(&parent, 0, &got) == &got);
++        CHECK(got.Data == &c[1] && got.Info == c[1].Info && got.Info->Count == 1 + g_held && g_firsts == 1);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Info->Count == g_held);
++        for (int i = 0; i < 7; ++i) {
++            if (!std::strcmp(other[i], "VERT")) continue;
++            Chunk alone, d; Make(&alone, "ROOT", 0); Make(&d, other[i], &alone); std::memset(&got, 0xCD, sizeof got);
++            CHECK(Run(&alone, 0, &got) == &got && !got.Data && !got.Info && d.Info->Count == g_held);
++        }
++    }
+     std::printf("00abafe0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300_test.cpp b/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300_test.cpp
+index cf88274..b4c4ce3 100644
+--- a/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300_test.cpp
+@@ -1,141 +1,53 @@
+-// behaviour test for 0x00ABB300 C3DMeshFilePrimitiveChunk::FindFirstTriangles() const: returns the first "TRIS" sub-chunk (skipping another type), add-refs it while held, releases it after, and a null pointer when there is none
++// Behaviour test for 0x00ABB300, C3DMeshFilePrimitiveChunk::FindFirstTriangles() const. It links the row's object.
++// Of the children only the first of type "TRIS" is returned, with one reference more; without such a child the pointer is null in both halves.
++// The pointer goes to the place that the caller names, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DMeshFileTrianglesChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileTrianglesChunk() : CChunkedFileChunk("TRIS") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "TRIS"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> FindFirstTriangles() const;
+-};
+-CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindFirstTriangles() const
++
++#pragma comment(linker, "/alternatename:@Run@12=?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileTrianglesChunk::GetStaticChunkType()));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
+ {
+-    {
+-        C3DMeshFilePrimitiveChunk owner;
+-        C3DMeshFileTrianglesChunk* first = new C3DMeshFileTrianglesChunk;
+-        C3DMeshFileTrianglesChunk* second = new C3DMeshFileTrianglesChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DMeshFilePrimitiveChunk& ref = owner;
+-        {
+-            CCountedPointer<const C3DMeshFileTrianglesChunk> c = ref.FindFirstTriangles();
+-            if (c.Data != first || c.Info != owner.Sub[1].Info || c.Info->RefCount != 2) return 1;
+-        }
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DMeshFilePrimitiveChunk empty;
+-        empty.Add(new COtherChunk);
+-        CCountedPointer<const C3DMeshFileTrianglesChunk> c = empty.FindFirstTriangles();
+-        if (c.Data != 0 || c.Info != 0) return 11;
+-    }
+-    return 0;
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to);
++#define CHECK(x) if (!(x)) { std::printf("00abb300_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00abb300_TEST FAIL\n"); return 1; }
++    static const char* const other[] = { "PRIM", "VERT", "TRIS", "MMAP", "AOBJ", "TRIS ", "TRI" };
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[4]; Pointer got; Make(&parent, "ROOT", 0); Make(&c[0], "NONE", &parent); Make(&c[1], "TRIS", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "TRIS", &parent);
++        std::memset(&got, 0xCD, sizeof got); g_firsts = 0; CHECK(Run(&parent, 0, &got) == &got);
++        CHECK(got.Data == &c[1] && got.Info == c[1].Info && got.Info->Count == 1 + g_held && g_firsts == 1);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Info->Count == g_held);
++        for (int i = 0; i < 7; ++i) {
++            if (!std::strcmp(other[i], "TRIS")) continue;
++            Chunk alone, d; Make(&alone, "ROOT", 0); Make(&d, other[i], &alone); std::memset(&got, 0xCD, sizeof got);
++            CHECK(Run(&alone, 0, &got) == &got && !got.Data && !got.Info && d.Info->Count == g_held);
++        }
++    }
+     std::printf("00abb300_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390_test.cpp b/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390_test.cpp
+index fca4ddb..e9e1dfb 100644
+--- a/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFilePrimitiveChunk_FindNextTriangles_00abb390_test.cpp
+@@ -1,149 +1,51 @@
+-// behaviour test for 0x00ABB390 C3DMeshFilePrimitiveChunk::FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& previous) const: returns the next "TRIS" sub-chunk after `previous` (skipping another type), add-refs it while held, releases everything after, and a null pointer after the last one
++// Behaviour test for 0x00ABB390, C3DMeshFilePrimitiveChunk::FindNextTriangles(previous) const. It links the row's object.
++// The next child of the type of `previous` is returned, with one reference more, and null after the last one.
++// `previous` keeps its reference, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DMeshFileTrianglesChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileTrianglesChunk() : CChunkedFileChunk("TRIS") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "TRIS"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& previous) const;
+-};
+-CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindNextTriangles(const CCountedPointer<const C3DMeshFileTrianglesChunk>& previous) const
++
++#pragma comment(linker, "/alternatename:@Run@16=?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=@Next@16")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> chunk;
+-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall Next(Chunk* parent, int, Pointer* to, const Pointer* previous)
+ {
+-    {
+-        C3DMeshFilePrimitiveChunk owner;
+-        C3DMeshFileTrianglesChunk* first = new C3DMeshFileTrianglesChunk;
+-        C3DMeshFileTrianglesChunk* second = new C3DMeshFileTrianglesChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DMeshFilePrimitiveChunk& ref = owner;
+-        CCountedPointer<const C3DMeshFileTrianglesChunk> prev;
+-        prev.SetStaticCast(owner.Sub[1]);
+-        {
+-            CCountedPointer<const C3DMeshFileTrianglesChunk> c = ref.FindNextTriangles(prev);
+-            if (c.Data != second || c.Info != owner.Sub[3].Info || c.Info->RefCount != 2 || prev.Info->RefCount != 2) return 1;
+-        }
+-        {
+-            CCountedPointer<const C3DMeshFileTrianglesChunk> last;
+-            last.SetStaticCast(owner.Sub[3]);
+-            CCountedPointer<const C3DMeshFileTrianglesChunk> c = ref.FindNextTriangles(last);
+-            if (c.Data != 0 || c.Info != 0) return 2;
+-        }
+-        prev.ReleaseData(); prev.Data = 0; prev.Info = 0;
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DMeshFilePrimitiveChunk empty;
+-        empty.Add(new COtherChunk);
+-        if (empty.NoSub != 1) return 11;
+-    }
+-    return 0;
++    ++g_nexts; if (!previous->Data || !previous->Data->Alive || previous->Info != previous->Data->Info || previous->Info->Count < 1) { g_bad = 1; return Hand(to, 0); }
++    int i = 0; while (i < parent->Children && parent->Child[i] != previous->Data) ++i;
++    for (++i; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, previous->Data->Type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to, const Pointer* previous);
++#define CHECK(x) if (!(x)) { std::printf("00abb390_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00abb390_TEST FAIL\n"); return 1; }
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[5]; Pointer got, last, previous; Make(&parent, "ROOT", 0); Make(&c[0], "TRIS", &parent); Make(&c[1], "TRIS", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "TRIS", &parent); Make(&c[4], "NONE", &parent);
++        Hand(&previous, &c[1]); std::memset(&got, 0xCD, sizeof got); g_nexts = 0; CHECK(Run(&parent, 0, &got, &previous) == &got);
++        CHECK(got.Data == &c[3] && got.Info == c[3].Info && got.Info->Count == 1 + g_held && g_nexts == 1);
++        CHECK(previous.Data == &c[1] && previous.Info == c[1].Info && previous.Info->Count == 1 + g_held);
++        std::memset(&last, 0xCD, sizeof last); CHECK(Run(&parent, 0, &last, &got) == &last && !last.Data && !last.Info);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Alive && got.Info->Count == 1 + g_held && c[0].Info->Count == g_held);
++    }
+     std::printf("00abb390_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080_test.cpp b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080_test.cpp
+index bbf43b6..5cf86da 100644
+--- a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080_test.cpp
+@@ -1,79 +1,58 @@
+-// Behaviour test for 0x00ABC080 C3DMeshFileSubMeshChunk::CountVertices (model copy over stub chunk finders).
++// Behaviour test for 0x00ABC080, C3DMeshFileSubMeshChunk::CountVertices() const. It links the row's object.
++// Three primitives with 3, 0 and 5 vertices among other children count 8; without a primitive the count is 0.
++// Every reference that the finders hand out is given back, once, whether the tree holds the chunks too or not.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#endif
+-struct SCountBlock { long references; void (__fastcall* destroy)(void*); void* object; };
+-template<class T> class CCountedPointer { public:
+-    T* Object; SCountBlock* Count;
+-    CCountedPointer() : Object(0), Count(0) {}
+-    CCountedPointer(const CCountedPointer& o) : Object(o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    ~CCountedPointer() { if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } } Object = 0; Count = 0; }
+-    CCountedPointer& operator=(const CCountedPointer& o)
+-    {
+-        SCountBlock* c = o.Count; T* p = o.Object;
+-        if (Count != c) {
+-            if (Count) { --Count->references; if (!Count->references) { Count->destroy(Count->object); delete Count; } }
+-            Object = p; Count = c; if (c) ++c->references;
+-        }
+-        return *this;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-template <class T> class CArray { public:
+-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
+-    unsigned long size() const { return _M_finish - _M_start; }
+-};
+-class C3DVertex2 { public: unsigned char _body[0x20]; };
+-class C3DMeshFileVerticesChunk { public: CArray<C3DVertex2> VertexList; };
++#include <cstdlib>
++#include <cstring>
+ 
+-static C3DMeshFileVerticesChunk g_vertices[2]; static SCountBlock g_vertexBlocks[2];
+-class C3DMeshFilePrimitiveChunk { public:
+-    int Index;
+-    CCountedPointer<const C3DMeshFileVerticesChunk> PeekVertices() const
+-    {
+-        CCountedPointer<const C3DMeshFileVerticesChunk> p; p.Object = &g_vertices[Index]; p.Count = &g_vertexBlocks[Index]; ++p.Count->references;
+-        return p;
+-    }
+-};
+-static C3DMeshFilePrimitiveChunk g_prims[2]; static SCountBlock g_primBlocks[2];
++#pragma comment(linker, "/alternatename:@Run@4=?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=@Next@16")
+ 
+-class C3DMeshFileSubMeshChunk { public:
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> Make(int i) const
+-    {
+-        CCountedPointer<const C3DMeshFilePrimitiveChunk> p;
+-        if (i < 2) { p.Object = &g_prims[i]; p.Count = &g_primBlocks[i]; ++p.Count->references; }
+-        return p;
+-    }
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindFirstPrimitive() const { return Make(0); }
+-    CCountedPointer<const C3DMeshFilePrimitiveChunk> FindNextPrimitive(const CCountedPointer<const C3DMeshFilePrimitiveChunk>& current) const { return Make(current->Index + 1); }
+-    unsigned long CountVertices() const;
+-};
+-
+-unsigned long C3DMeshFileSubMeshChunk::CountVertices() const
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    unsigned long count = 0;
+-    for (CCountedPointer<const C3DMeshFilePrimitiveChunk> primitive = FindFirstPrimitive(); primitive.Object; primitive = FindNextPrimitive(primitive))
+-        count += primitive->PeekVertices()->VertexList.size();
+-    return count;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-
+-static void __fastcall Destroy(void*) {}
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
++{
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
++}
++extern "C" Pointer* __fastcall Next(Chunk* parent, int, Pointer* to, const Pointer* previous)
++{
++    ++g_nexts; if (!previous->Data || !previous->Data->Alive || previous->Info != previous->Data->Info || previous->Info->Count < 1) { g_bad = 1; return Hand(to, 0); }
++    int i = 0; while (i < parent->Children && parent->Child[i] != previous->Data) ++i;
++    for (++i; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, previous->Data->Type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
++}
++extern "C" unsigned long __fastcall Run(const Chunk* mesh);
++#define CHECK(x) if (!(x)) { std::printf("00abc080_TEST FAIL line %d\n", __LINE__); return 1; }
++static void Vertices(Chunk* c, int n) { static char v[32 * 16]; char* p[2] = { v + 32, v + 32 + 32 * n }; std::memcpy(c->Raw + 0x10, p, sizeof p); }
+ 
+ int main()
+ {
+-    static C3DVertex2 verts[8];
+-    g_vertices[0].VertexList._M_start = verts; g_vertices[0].VertexList._M_finish = verts + 3;
+-    g_vertices[1].VertexList._M_start = verts + 3; g_vertices[1].VertexList._M_finish = verts + 8;
+-    for (int i = 0; i < 2; ++i) {
+-        g_prims[i].Index = i;
+-        g_primBlocks[i].references = 1; g_primBlocks[i].destroy = Destroy; g_primBlocks[i].object = &g_prims[i];
+-        g_vertexBlocks[i].references = 1; g_vertexBlocks[i].destroy = Destroy; g_vertexBlocks[i].object = &g_vertices[i];
++    static const int n[] = { 3, 0, 5 };
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk mesh, bone[2], prim[3], list[3], other[3]; g_frees = g_firsts = g_nexts = 0; Make(&mesh, "SUBM", 0); Make(&bone[0], "BONE", &mesh);
++        for (int i = 0; i < 3; ++i) { Make(&prim[i], "PRIM", &mesh); Make(&other[i], "TRIS", &prim[i]); Make(&list[i], "VERT", &prim[i]); Vertices(&list[i], n[i]); Vertices(&other[i], 9); }
++        Make(&bone[1], "BONE", &mesh);
++        CHECK(Run(&mesh) == 8 && !g_bad && g_firsts == 4 && g_nexts == 3 && g_frees == (g_held ? 0 : 6));
++        for (int i = 0; i < 3; ++i) CHECK(Back(&prim[i]) && Back(&list[i]) && other[i].Alive && other[i].Info->Count == g_held);
++        Chunk empty, b; Make(&empty, "SUBM", 0); Make(&b, "BONE", &empty); CHECK(Run(&empty) == 0 && !g_bad);
+     }
+-    C3DMeshFileSubMeshChunk sub;
+-    if (sub.CountVertices() != 8) { std::printf("00abc080_TEST FAIL\n"); return 1; }
+-    for (int i = 0; i < 2; ++i)
+-        if (g_primBlocks[i].references != 1 || g_vertexBlocks[i].references != 1) { std::printf("00abc080_TEST FAIL\n"); return 1; }
+     std::printf("00abc080_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0_test.cpp b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0_test.cpp
+index 5689fef..a6cef9c 100644
+--- a/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0_test.cpp
++++ b/rebuild/tests/00/ab/C3DMeshFileSubMeshChunk_CountTriangles_00abc1b0_test.cpp
+@@ -1,59 +1,61 @@
+-// Behaviour test for C3DMeshFileSubMeshChunk::CountTriangles (0x00ABC1B0): nested counted-pointer walks over
+-// primitives and their TRIS chunks, with the reference counts back to their start values afterwards.
++// Behaviour test for 0x00ABC1B0, C3DMeshFileSubMeshChunk::CountTriangles() const. It links the row's object.
++// Primitives with the triangle lists 2 + 4, none and 1 + 0 + 6 count 13; without a primitive the count is 0.
++// Every reference that the finders hand out is given back, once, whether the tree holds the chunks too or not.
++// The next primitive is asked for while the last pointer of the triangles still stands, so only the order of the finders is free of a trace here.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
+-struct SCountBlock { long references; };
+-template<class T> class CCountedPointer { public:
+-    T* Object; SCountBlock* Count;
+-    CCountedPointer(T* o, SCountBlock* c) : Object(o), Count(c) { if (Count) ++Count->references; }
+-    CCountedPointer(const CCountedPointer& o) : Object(o.Object), Count(o.Count) { if (Count) ++Count->references; }
+-    ~CCountedPointer() { if (Count) --Count->references; Object = 0; Count = 0; }
+-    CCountedPointer& operator=(const CCountedPointer& o)
+-    {
+-        SCountBlock* c = o.Count; T* p = o.Object;
+-        if (Count != c) { if (Count) --Count->references; Object = p; Count = c; if (c) ++c->references; }
+-        return *this;
+-    }
+-    T* operator->() const { return Object; }
+-};
+-struct CTris { unsigned long n; SCountBlock block; unsigned long size() const { return n; } };
+-struct CPrim {
+-    CTris tris[3]; int ntris; SCountBlock block;
+-    CCountedPointer<CTris> Find(int i) const { return i < ntris ? CCountedPointer<CTris>((CTris*)&tris[i], (SCountBlock*)&tris[i].block) : CCountedPointer<CTris>(0, 0); }
+-    CCountedPointer<CTris> FindFirstTriangles() const { return Find(0); }
+-    CCountedPointer<CTris> FindNextTriangles(const CCountedPointer<CTris>& cur) const { return Find((int)(cur.Object - tris) + 1); }
+-};
+-struct CSubMesh {
+-    CPrim prims[2]; int nprims;
+-    CCountedPointer<CPrim> Find(int i) const { return i < nprims ? CCountedPointer<CPrim>((CPrim*)&prims[i], (SCountBlock*)&prims[i].block) : CCountedPointer<CPrim>(0, 0); }
+-    CCountedPointer<CPrim> FindFirstPrimitive() const { return Find(0); }
+-    CCountedPointer<CPrim> FindNextPrimitive(const CCountedPointer<CPrim>& cur) const { return Find((int)(cur.Object - prims) + 1); }
+-    unsigned long CountTriangles() const
+-    {
+-        unsigned long count = 0;
+-        CCountedPointer<CPrim> primitive = FindFirstPrimitive();
+-        while (primitive.Object) {
+-            CCountedPointer<CTris> triangles = primitive->FindFirstTriangles();
+-            while (triangles.Object) {
+-                count += triangles->size();
+-                triangles = primitive->FindNextTriangles(triangles);
+-            }
+-            primitive = FindNextPrimitive(primitive);
+-        }
+-        return count;
+-    }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Run@4=?CountTriangles@C3DMeshFileSubMeshChunk@@QBEKXZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=@Next@16")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
++{
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
++}
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
++{
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
++}
++extern "C" Pointer* __fastcall Next(Chunk* parent, int, Pointer* to, const Pointer* previous)
++{
++    ++g_nexts; if (!previous->Data || !previous->Data->Alive || previous->Info != previous->Data->Info || previous->Info->Count < 1) { g_bad = 1; return Hand(to, 0); }
++    int i = 0; while (i < parent->Children && parent->Child[i] != previous->Data) ++i;
++    for (++i; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, previous->Data->Type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
++}
++extern "C" unsigned long __fastcall Run(const Chunk* mesh);
++#define CHECK(x) if (!(x)) { std::printf("00abc1b0_TEST FAIL line %d\n", __LINE__); return 1; }
++static void Triangles(Chunk* c, int n) { static char v[6 * 16]; char* p[2] = { v + 6, v + 6 + 6 * n }; std::memcpy(c->Raw + 0x2C, p, sizeof p); }
++
+ int main()
+ {
+-    CSubMesh m;
+-    m.nprims = 2;
+-    m.prims[0].ntris = 2; m.prims[0].tris[0].n = 10; m.prims[0].tris[1].n = 5;
+-    m.prims[1].ntris = 1; m.prims[1].tris[0].n = 7;
+-    for (int p = 0; p < 2; ++p) { m.prims[p].block.references = 1; for (int t = 0; t < 3; ++t) m.prims[p].tris[t].block.references = 1; }
+-    unsigned long n = m.CountTriangles();
+-    bool balanced = m.prims[0].block.references == 1 && m.prims[1].block.references == 1 &&
+-        m.prims[0].tris[1].block.references == 1 && m.prims[1].tris[0].block.references == 1;
+-    CSubMesh empty; empty.nprims = 0;
+-    if (n != 22 || !balanced || empty.CountTriangles() != 0) { std::printf("00abc1b0_TEST FAIL\n"); return 1; }
++    static const int n[3][3] = { { 2, 4, -1 }, { -1, -1, -1 }, { 1, 0, 6 } };
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk mesh, bone, prim[3], list[3][3], other[3]; g_frees = g_firsts = g_nexts = 0; Make(&mesh, "SUBM", 0); Make(&bone, "BONE", &mesh); int lists = 0;
++        for (int i = 0; i < 3; ++i) {
++            Make(&prim[i], "PRIM", &mesh); Make(&other[i], "VERT", &prim[i]); Triangles(&other[i], 9);
++            for (int j = 0; j < 3 && n[i][j] >= 0; ++j, ++lists) { Make(&list[i][j], "TRIS", &prim[i]); Triangles(&list[i][j], n[i][j]); }
++        }
++        CHECK(Run(&mesh) == 13 && !g_bad && g_firsts == 4 && g_nexts == 3 + lists && g_frees == (g_held ? 0 : 3 + lists));
++        for (int i = 0; i < 3; ++i) { CHECK(Back(&prim[i]) && other[i].Alive && other[i].Info->Count == g_held); for (int j = 0; j < 3 && n[i][j] >= 0; ++j) CHECK(Back(&list[i][j])); }
++        Chunk empty, b; Make(&empty, "SUBM", 0); Make(&b, "BONE", &empty); CHECK(Run(&empty) == 0 && !g_bad);
++    }
+     std::printf("00abc1b0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0_test.cpp b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0_test.cpp
+index df29242..9ef2c30 100644
+--- a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0_test.cpp
++++ b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0ce0_test.cpp
+@@ -1,141 +1,55 @@
+-// behaviour test for 0x00AC0CE0 C3DMeshFileMaterialChunk::FindFirstMap(): returns the first "MMAP" sub-chunk (skipping another type), add-refs it while held, releases it after, and a null pointer when there is none
++// Behaviour test for 0x00AC0CE0, C3DMeshFileMaterialChunk::FindFirstMap(). It links the row's object.
++// Of the children only the first of type "MMAP" is returned, with one reference more; without such a child the pointer is null in both halves.
++// The pointer goes to the place that the caller names, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DMeshFileMapChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileMapChunk() : CChunkedFileChunk("MMAP") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "MMAP"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<C3DMeshFileMapChunk> FindFirstMap();
+-};
+-CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindFirstMap()
++
++#pragma comment(linker, "/alternatename:@Run@12=?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<C3DMeshFileMapChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileMapChunk::GetStaticChunkType()));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
+ {
+-    {
+-        C3DMeshFileMaterialChunk owner;
+-        C3DMeshFileMapChunk* first = new C3DMeshFileMapChunk;
+-        C3DMeshFileMapChunk* second = new C3DMeshFileMapChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DMeshFileMaterialChunk& ref = owner;
+-        {
+-            CCountedPointer<C3DMeshFileMapChunk> c = ref.FindFirstMap();
+-            if (c.Data != first || c.Info != owner.Sub[1].Info || c.Info->RefCount != 2) return 1;
+-        }
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DMeshFileMaterialChunk empty;
+-        empty.Add(new COtherChunk);
+-        CCountedPointer<C3DMeshFileMapChunk> c = empty.FindFirstMap();
+-        if (c.Data != 0 || c.Info != 0) return 11;
+-    }
+-    return 0;
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to);
++#define CHECK(x) if (!(x)) { std::printf("00ac0ce0_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00ac0ce0_TEST FAIL\n"); return 1; }
++    static const char* const other[] = { "PRIM", "VERT", "TRIS", "MMAP", "AOBJ", "MMAP ", "MMA" };
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[4]; Pointer got; Make(&parent, "ROOT", 0); Make(&c[0], "NONE", &parent); Make(&c[1], "MMAP", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "MMAP", &parent);
++        std::memset(&got, 0xCD, sizeof got); g_firsts = 0; CHECK(Run(&parent, 0, &got) == &got);
++        CHECK(got.Data == &c[1] && got.Info == c[1].Info && got.Info->Count == 1 + g_held && g_firsts == 1);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Info->Count == g_held);
++        for (int i = 0; i < 7; ++i) {
++            if (!std::strcmp(other[i], "MMAP")) continue;
++            Chunk alone, d; Make(&alone, "ROOT", 0); Make(&d, other[i], &alone); std::memset(&got, 0xCD, sizeof got);
++            CHECK(Run(&alone, 0, &got) == &got && !got.Data && !got.Info && d.Info->Count == g_held);
++        }
++    }
+     std::printf("00ac0ce0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70_test.cpp b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70_test.cpp
+index 5347d45..facb76f 100644
+--- a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70_test.cpp
++++ b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindNextMap_00ac0d70_test.cpp
+@@ -1,149 +1,53 @@
+-// behaviour test for 0x00AC0D70 C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous): returns the next "MMAP" sub-chunk after `previous` (skipping another type), add-refs it while held, releases everything after, and a null pointer after the last one
++// Behaviour test for 0x00AC0D70, C3DMeshFileMaterialChunk::FindNextMap(previous). It links the row's object.
++// The next child of the type of `previous` is returned, with one reference more, and null after the last one.
++// `previous` keeps its reference, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {
+-        CCPPointerInfo* info = new CCPPointerInfo;
+-        info->RefCount = 0; info->DeleteFunc = &DeleteChunk; info->Data = c;
+-        Sub[NoSub++].ShareData(c, info);
+-    }
+-    int Find(const char* type, int from) const
+-    {
+-        for (int i = from; i < NoSub; ++i)
+-            if (std::strcmp(Sub[i].Data->ChunkType, type) == 0) return i;
+-        return -1;
+-    }
+-    int IndexOf(const CChunkedFileChunk* c) const
+-    {
+-        for (int i = 0; i < NoSub; ++i) if (Sub[i].Data == c) return i;
+-        return NoSub;
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type)
+-    {
+-        int i = Find(type, 0);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous)
+-    {
+-        int i = Find(previous.Data->ChunkType, IndexOf(previous.Data) + 1);
+-        return i < 0 ? CCountedPointer<CChunkedFileChunk>() : Sub[i];
+-    }
+-};
+-class C3DMeshFileMapChunk : public CChunkedFileChunk {
+-public:
+-    C3DMeshFileMapChunk() : CChunkedFileChunk("MMAP") {}
+-    static const char* FASTCALL GetStaticChunkType() { return "MMAP"; }
+-};
+-class COtherChunk : public CChunkedFileChunk {
+-public:
+-    COtherChunk() : CChunkedFileChunk("ZZZZ") {}
+-};
+-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous);
+-};
+-CCountedPointer<C3DMeshFileMapChunk> C3DMeshFileMaterialChunk::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& previous)
++
++#pragma comment(linker, "/alternatename:@Run@16=?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@@Z")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=@Next@16")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
+ {
+-    CCountedPointer<C3DMeshFileMapChunk> chunk;
+-    chunk.SetStaticCast(FindNextSubChunkOfType(previous));
+-    return chunk;
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-static int Check()
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall Next(Chunk* parent, int, Pointer* to, const Pointer* previous)
+ {
+-    {
+-        C3DMeshFileMaterialChunk owner;
+-        C3DMeshFileMapChunk* first = new C3DMeshFileMapChunk;
+-        C3DMeshFileMapChunk* second = new C3DMeshFileMapChunk;
+-        owner.Add(new COtherChunk);
+-        owner.Add(first);
+-        owner.Add(new COtherChunk);
+-        owner.Add(second);
+-        C3DMeshFileMaterialChunk& ref = owner;
+-        CCountedPointer<const C3DMeshFileMapChunk> prev;
+-        prev.SetStaticCast(owner.Sub[1]);
+-        {
+-            CCountedPointer<C3DMeshFileMapChunk> c = ref.FindNextMap(prev);
+-            if (c.Data != second || c.Info != owner.Sub[3].Info || c.Info->RefCount != 2 || prev.Info->RefCount != 2) return 1;
+-        }
+-        {
+-            CCountedPointer<const C3DMeshFileMapChunk> last;
+-            last.SetStaticCast(owner.Sub[3]);
+-            CCountedPointer<C3DMeshFileMapChunk> c = ref.FindNextMap(last);
+-            if (c.Data != 0 || c.Info != 0) return 2;
+-        }
+-        prev.ReleaseData(); prev.Data = 0; prev.Info = 0;
+-        if (owner.Sub[1].Info->RefCount != 1 || owner.Sub[3].Info->RefCount != 1) return 9;
+-    }
+-    if (gLiveChunks != 0) return 10;
+-    {
+-        C3DMeshFileMaterialChunk empty;
+-        empty.Add(new COtherChunk);
+-        if (empty.NoSub != 1) return 11;
+-    }
+-    return 0;
++    ++g_nexts; if (!previous->Data || !previous->Data->Alive || previous->Info != previous->Data->Info || previous->Info->Count < 1) { g_bad = 1; return Hand(to, 0); }
++    int i = 0; while (i < parent->Children && parent->Child[i] != previous->Data) ++i;
++    for (++i; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, previous->Data->Type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
++extern "C" Pointer* __fastcall Run(Chunk* parent, int, Pointer* to, const Pointer* previous);
++#define CHECK(x) if (!(x)) { std::printf("00ac0d70_TEST FAIL line %d\n", __LINE__); return 1; }
++
+ int main()
+ {
+-    int r = Check();
+-    if (r != 0) { std::printf("00ac0d70_TEST FAIL\n"); return 1; }
++    for (g_held = 0; g_held < 2; ++g_held) {
++        Chunk parent, c[5]; Pointer got, last, previous; Make(&parent, "ROOT", 0); Make(&c[0], "MMAP", &parent); Make(&c[1], "MMAP", &parent); Make(&c[2], "NONE", &parent); Make(&c[3], "MMAP", &parent); Make(&c[4], "NONE", &parent);
++        Hand(&previous, &c[1]); std::memset(&got, 0xCD, sizeof got); g_nexts = 0; CHECK(Run(&parent, 0, &got, &previous) == &got);
++        CHECK(got.Data == &c[3] && got.Info == c[3].Info && got.Info->Count == 1 + g_held && g_nexts == 1);
++        CHECK(previous.Data == &c[1] && previous.Info == c[1].Info && previous.Info->Count == 1 + g_held);
++        std::memset(&last, 0xCD, sizeof last); CHECK(Run(&parent, 0, &last, &got) == &last && !last.Data && !last.Info);
++        CHECK(!g_bad && !g_frees && c[1].Alive && c[3].Alive && got.Info->Count == 1 + g_held && c[0].Info->Count == g_held);
++    }
+     std::printf("00ac0d70_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50_test.cpp b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50_test.cpp
+index cd1c9f9..6d60909 100644
+--- a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50_test.cpp
++++ b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_FindFirstMap_00ac0e50_test.cpp
+@@ -1,141 +1,55 @@
+-// behaviour test for 0x00AC0E50 C3DMeshFileMaterialChunk::FindFirstMap() const: returns the first "MMAP" sub-chunk (skipping another type), add-refs it while held, releases it after, and a null pointer when there is none
++// Behaviour test for 0x00AC0E50, C3DMeshFileMaterialChunk::FindFirstMap() const. It links the row's object.
++// Of the children only the first of type "MMAP" is returned, with one reference more; without such a child the pointer is null in both halves.
++// The pointer goes to the place that the caller names, and no reference is left over.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#if defined(_MSC_VER)
+-#define FASTCALL __fastcall
+-#else
+-#define FASTCALL
+-#endif
+-class CCPPointerInfo {
+-public:
+-    long RefCount;
+-    void (FASTCALL* DeleteFunc)(void* data);
+-    void* Data;
+-};
+-template <class T> class CCountedPointer {
+-public:
+-    T* Data;
+-    CCPPointerInfo* Info;
+-    CCountedPointer() : Data(0), Info(0) {}
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    template <class U> CCountedPointer(const CCountedPointer<U>& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { ReleaseData(); Data = 0; Info = 0; }
+-    void ReleaseData()
+-    {
+-        if (Info) {
+-            if (--Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; }
+-        }
+-    }
+-    void ShareData(T* data, CCPPointerInfo* info)
+-    {
+-        if (Info != info) {
+-            ReleaseData();
+-            Data = data; Info = info;
+-            if (info) ++info->RefCount;
+-        }
+-    }
+-    template <class U> void SetStaticCast(const CCountedPointer<U>& other) { ShareData(static_cast<T*>(other.Data), other.Info); }
+-};
+-static int gLiveChunks = 0;
+-class CChunkedFileChunk {
+-public:
+-    char ChunkType[5];
+-    CChunkedFileChunk(const char* type) { std::strncpy(ChunkType, type, 4); ChunkType[4] = 0; ++gLiveChunks; }
+-    virtual ~CChunkedFileChunk() { --gLiveChunks; }
+-};
+-static void FASTCALL DeleteChunk(void* p) { delete (CChunkedFileChunk*)p; }
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    CCountedPointer<CChunkedFileChunk> Sub[4];
+-    int NoSub;
+-    CChunkedFileSuperChunk() : CChunkedFileChunk("SUPR"), NoSub(0) {}
+-    void Add(CChunkedFileChunk* c)
+-    {

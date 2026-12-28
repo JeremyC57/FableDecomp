@@ -1204,3 +1204,18 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 07:50 QUADRICS_2 sha 0d68eb3a (final.sh 3D OK); gate starts by itself when load < 16 (gatet.sh, wt_cb4_t)
 07:51 main ACCEPTED 0d68eb3a; gate first (bcttb0vhh waits for load<16); then gate line, sha, file count to main
 07:52 h2.cpp + /d2inlT60 = both EQUAL, no copies differ, WITHOUT the owners header -> take the flag; sweeping range
+08:00 QUADRICS_2 GATES_PASS
+08:00 QUADRICS_2 gate line + folders sent to main. 00546320 with /d2inlT60 no pragma. CARDPOS next
+08:02 main: QUADRICS_2 stored. owners header claim released. Inline-budget 00626e40: declared-only 'cannot be tried (C1001)', range 59-61 good, 58/62 wrong which fn; 00558770: 2 pragmas each measured alone + flag range in line; fable_map.h full header proof before build; CARDPOS build go, no gate before A's line
+08:06 CARDPOS_1: packer (harmless_copy b) refuses without A's slot_copy line at HEAD: no stage possible before it. link in both orders done (kitlogs/control/cardlink). harm/ files written
+08:06 told main CARDPOS_1 blocked in the packer; COMPDELETE_1: 19 rows equal in v12/uc (all.lst 19), flags T59/T59/T55; next tests, homes, hdr proof, table
+08:13 main: QUADRICS_2 queued 415db977c1. Name own scaffold helpers in READMEs (00aca830 ClearQuadric/ScaleQuadric/AddQuadric were missed). slot_copy line not there yet. Wants list of landed-kit folders in v12/pm/out; NO new build below 2.3 GB; table COMPDELETE may come
+08:14 list of landed folders pm/landed_folders.tsv (286 MB); differing drafts saved in k/drafts_keep; removed my old leafidx (cb1tmp) and out/C_CARDPOS_1
+08:14 main: QUADRICS_2 landed 8a51be266e; builds allowed; CARDPOS_1: no slot line, A's cure (4 devices: optimize s first line, /d2inlS16, STLP_THING_FILL_EXIT_PASS33, inline_depth(1) round CCardPositionsDef.h) -> repeat each alone, Inline-budget, header comment second user, test, README no exception, build; then list: does recipe close other rows (movie rows, 00f051d0)? q2 may go
+08:16 CARDPOS_1 whole with A's 4 devices (v12/r9 src+flags+inc fable_containers.h comment); header claim asked from main; rebuild as ordinary kit; harm/ and cardlink out
+08:17 main: header fable_containers.h + 004f9df8 claimed; CARDPOS_1 build only AFTER C_FILLINSERT_1 (CB2) landed (header moves 6 up): main tells me. Meanwhile COMPDELETE_1 (table -> build may start), point 7 list. B2's C_GETSUBDEF_3 builds on my 005fb7e0. desc3.py flags fix
+08:18 COMPDELETE table sent; writing row-object tests (12 simple rows first) in v12/uc/test
+08:20 main: COMPDELETE table YES, find<long> in fable_map.h YES (README: number of rows that set PASS33+FIND_MEMBER_TEMPLATE; hdr proof; no new used differing copy; sentence only 00428B10 expands delete). Then tests, hdrpre, pretrial, build (after CARDPOS if FILLINSERT landed, else first)
+08:24 10 tests on row objects written and passing (mktests.py, mktests2.py in k/uc_keep), 9 rows stay models; now kit flow of C_COMPDELETE_1
+08:26 mkkt.py/tabsum.py/sel.py had been in deleted v12/ui, v12/sm: restored from RESCUE into t/, scripts changed
+08:30 main: build C_CARDPOS_1 NOW without header (comment comes with C_FILLINSERT_1; README one sentence). C_COMPDELETE after it; run $S/lanes/CB2/tools/hdrnew.py before sha and before gate of kits with header

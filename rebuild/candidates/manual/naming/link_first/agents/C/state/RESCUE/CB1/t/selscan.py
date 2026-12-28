@@ -1,6 +1,6 @@
 """selscan.py KIT LST OBJDIR: own functions (HAND self names) and every function a row defined strongly at HEAD (t6b_KIT/own_head): strong -> pick-any or gone; run after trial6b.py"""
 import os,sys
-L=os.environ['L']+'/'; exec(open(L+'v12/sm/sel.py').read().split('for l in open(M')[0]); K,LST,O=sys.argv[1:4]; X=L+f't6b_{K}/own_head/'
+L=os.environ['L']+'/'; exec(open(L+'t/sel.py').read().split('for l in open(M')[0]); K,LST,O=sys.argv[1:4]; X=L+f't6b_{K}/own_head/'
 may=open(os.environ['W']+'/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/home_change.py').read(); own={}
 for l in open(L+f'k/{K}/HAND.tsv'):
     q=l.rstrip('\n').split('\t')

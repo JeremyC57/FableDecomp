@@ -1,0 +1,15 @@
+## 004f9df8 obj_old
+004f9df8.obj ??_7CCardPositionsDef@@6B@ retail 012439dc slots 2 BAD notes 1
+  0 BAD 004ebe96 ?v00@CCardPositionsDef@@UAEXXZ want ??_GCCardPositionsDef@@UAEPAXI@Z
+  1 BAD 0042d930 ??_ECCardPositionsDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 009ace90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 2 emitted (our table is short)
+004f9df8.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 1 BAD notes 0
+  0 BAD 0042d9a0 ?v00@CDefPointeeBase@@UAEXXZ want ??_ECDefPointeeBase@@UAEPAXI@Z;??_GCDefPointeeBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+GATE2 BAD
+## 004f9df8 obj
+004f9df8.obj ??_7CCardPositionsDef@@6B@ retail 012439dc slots 25 BAD notes 1
+  0 BAD 004ebe96 ??_ECCardPositionsDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

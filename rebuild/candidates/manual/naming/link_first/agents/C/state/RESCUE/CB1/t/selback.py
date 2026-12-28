@@ -1,6 +1,6 @@
 """selback.py KIT OBJDIR: every function that is pick-any in ROW.head.obj and strong (or outside a COMDAT) in ROW.new.obj: the row's own one by the names of LEAFEQ.tsv, and every function with the same name in both objects. Expected 0, else a line in TO_STRONG.tsv (gate step 7d)."""
 import os,sys
-L=os.environ['L']+'/'; exec(open(L+'v12/sm/sel.py').read().split('for l in open(M')[0]); K,O=sys.argv[1:3]
+L=os.environ['L']+'/'; exec(open(L+'t/sel.py').read().split('for l in open(M')[0]); K,O=sys.argv[1:3]
 D=os.environ['KITS']+'/'+K; names={}
 for l in open(D+'/LEAFEQ.tsv'):
     q=l.rstrip('\n').split('\t')

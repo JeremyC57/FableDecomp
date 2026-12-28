@@ -30,7 +30,7 @@ def changes(code,rel):
 for a in sys.argv[2:]:
     w=Path(os.environ['S'])/'cb1tmp'/('mut_'+a); w.mkdir(parents=True,exist_ok=True); tp=w/'t.cpp'; tp.write_bytes((D/'test'/(a+'.cpp')).read_bytes()); to=w/'t.obj'; to.unlink(missing_ok=True)
     r=V.cl(['-I'+str(D/'tt2/rebuild/include'),'/nologo','/c','/Od','/W3','/Fo%s'%to,str(tp)],e); assert to.exists(),r.stdout[-500:]
-    patt=re.search(r"PassPattern = '([^']*)'",cand.split("Address = '%s'"%a)[1])[1]; d=(D/'obj'/(a+'.obj')).read_bytes(); name=re.search(r'Leaf: (\S+)',(D/'src'/(a+'.cpp')).read_text())[1]; at,code,rel=own(d,name)
+    patt=re.search(r"PassPattern = '([^']*)'",cand.split("Address = '%s'"%a)[1].split('\n    }')[0]); patt=patt[1] if patt else a; d=(D/'obj'/(a+'.obj')).read_bytes(); name=re.search(r'Leaf: (\S+)',(D/'src'/(a+'.cpp')).read_text())[1]; at,code,rel=own(d,name)
     def runit(blob):
         so,exe=w/'r.obj',w/'r.exe'; exe.unlink(missing_ok=True); so.write_bytes(blob); l=V.run_tool(V.VC/'bin'/'link.exe',['/nologo','/out:%s'%exe,str(so),str(to)],V.toolset_env(e)); assert exe.exists(),l.stdout[-600:]
         try: p=subprocess.run(([V.WINE] if V.WINE else [])+[str(exe)],capture_output=True,text=True,errors='replace',env=e,timeout=20)

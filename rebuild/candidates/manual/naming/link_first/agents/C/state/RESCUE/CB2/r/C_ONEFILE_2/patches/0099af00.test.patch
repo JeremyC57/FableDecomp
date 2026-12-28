@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_operatorconstwcharptr_0099af00_test.cpp b/rebuild/tests/00/99/CWideString_operatorconstwcharptr_0099af00_test.cpp
-index c80baae..b55868b 100644
+index c80baae..e80d043 100644
 --- a/rebuild/tests/00/99/CWideString_operatorconstwcharptr_0099af00_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_operatorconstwcharptr_0099af00_test.cpp
-@@ -1,26 +1,75 @@
+@@ -1,26 +1,77 @@
 -#include <stdio.h>
 -// Behaviour test for 0x0099AF00 CWideString::operator const wchar_t*: links against the source object.
 -#include "fable_string.h"
@@ -16,11 +16,13 @@ index c80baae..b55868b 100644
 +#pragma comment(linker, "/alternatename:@GetText@4=??BCWideString@@QBEPBGXZ")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
  
 -int main()
 -{
 -    fable_u8 objectBytes[sizeof(CWideString)];
 -    CWideString* value = reinterpret_cast<CWideString*>(objectBytes);
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
  
 -    *reinterpret_cast<CWideStringData**>(value) = 0;

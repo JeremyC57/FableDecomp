@@ -9,7 +9,7 @@ for a in sys.argv[1:] or [f[:-4] for f in sorted(os.listdir(N+'b'))]:
     if m: st+=[('??0CCharString@@QAE@PBDJ@Z','@StringConstructor@16'),('??1CCharString@@QAE@XZ','@StringDestructor@4'),('?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z','@GetPDefFromGlobalIndex@16')]
     for s,n in st:
         assert s in O,(a,s); L.append((s,n)); done.add(s)
-    keep=set((re.search(r'(?m)^//@K (.*)$',t) or [0,''])[1].split())|{'__fltused','_free','_atexit','_memmove','_abort','_puts','??3@YAXPAX@Z','??2@YAPAXI@Z'}
+    keep=set((re.search(r'(?m)^//@K (.*)$',t) or [0,''])[1].split())|{'__fltused','_free','_wcscmp','_atexit','_memmove','_abort','_puts','??3@YAXPAX@Z','??2@YAPAXI@Z'}
     tr=[s for s in O if s not in done and s not in keep]
     L+=[(s,'_Unexpected') for s in tr]
     slot0=[s for s in done if s.startswith('??_G')]; L+=[(s,'_Unexpected') for s in slot0 if (s,'_Unexpected') not in L and s not in [x for n,x in L if n.startswith('@')]]

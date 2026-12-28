@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp
+index 2f7b636..fd34b50 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFilePrimitiveChunk_FindFirstTriangles_00abb300.cpp
+@@ -1,42 +1,4 @@
+-// C3DMeshFilePrimitiveChunk::FindFirstTriangles() const -- the const first sub-chunk of type "TRIS" (C3DMeshFileTrianglesChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DMeshFilePrimitiveChunk::FindFirstTriangles() const -- the first "TRIS" child as a counted pointer, null when there is none
+ // Leaf: ?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABB300, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+-// Identity: the pushed literal "TRIS" @ 0x0129DF28 is C3DMeshFileTrianglesChunk's chunk type (its constructor passes it); the primitive TU places the const getter of that sub-chunk in C3DMeshFilePrimitiveChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) const @ 0x00AA7F40 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileTrianglesChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DMeshFileTrianglesChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "TRIS"; }   // literal @ 0x0129DF28
+-};
+-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> FindFirstTriangles() const;
+-};
+-CCountedPointer<const C3DMeshFileTrianglesChunk> C3DMeshFilePrimitiveChunk::FindFirstTriangles() const
+-{
+-    CCountedPointer<const C3DMeshFileTrianglesChunk> chunk;
+-    chunk.SetStaticCast(FindFirstSubChunkOfType(C3DMeshFileTrianglesChunk::GetStaticChunkType()));
+-    return chunk;
+-}
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00ABB300; lib_3d_mesh_file_submesh.cpp lines 750 to 754 (FableWin.pdb).
++#include "../src/compiled/00/ab/C3DMeshFileSubMeshChunk_FindFirstPrimitive_00aba980.cpp"

@@ -27,3 +27,8 @@ address	field	old	new	reason
 0099af00	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
 0099af10	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
 0099cc40	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099af20	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099af70	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b220	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b240	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b2c0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr

@@ -1,0 +1,3849 @@
+diff --git a/rebuild/include/engine/NUISystem_CManager.h b/rebuild/include/engine/NUISystem_CManager.h
+index 6e5f6c4bf3..c36390a99f 100644
+--- a/rebuild/include/engine/NUISystem_CManager.h
++++ b/rebuild/include/engine/NUISystem_CManager.h
+@@ -44,6 +44,12 @@ public: void ScrollMenu(long);                                                 /
+ // ?CreateStaticSliderBidirectional@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z, out of line at 0x0042819A (landed).
+ public: NUISystem::CComponent * CreateStaticSliderBidirectional(const CWideString &,float,const C2DCoordI &);
+ #endif
++#ifdef FABLE_RETAIL_CMANAGER_LEVELSLIDER
++// Opt-in (kit C_COMPDELETE_1, row 0x005CDD86 CTCInventoryStats::CreateExperienceSliders): Ego_r.pdb
++// ?CreateLevelSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBColour@@@Z (public), out of line at
++// 0x00427DC9. Declaration only, no layout change.
++public: NUISystem::CComponent * CreateLevelSlider(const CWideString &,const C2DCoordI &,long,long,const CRGBColour &); // 0x00427DC9
++#endif
+ #ifdef FABLE_RETAIL_CMANAGER_WORLDINIT
+ // Opt-in (chunk 2051, row 0x004A6E30 CWorld::Init): Ego_r.pdb ?SetMeshBank@CManager@NUISystem@@QAEXV?$CCountedPointer@VCMeshDataBank@@@@@Z (0x0041D198, by value),
+ // ?SetInputManager@CManager@NUISystem@@QAEXPAVCInputManager@@@Z (inline: 0x004A7685 `mov [eax+20h],edi`) and
+diff --git a/rebuild/include/stlport/fable_map.h b/rebuild/include/stlport/fable_map.h
+index 83726ede7b..37aba32de7 100644
+--- a/rebuild/include/stlport/fable_map.h
++++ b/rebuild/include/stlport/fable_map.h
+@@ -1894,7 +1894,7 @@ template<> FABLE_FORCEINLINE set<unsigned long>::~set() {}
+ #endif
+ #if defined(FABLE_RETAIL_STLP_LONG_LONG_STOCK_MAP_PASS33) && defined(_MSC_VER)
+ // Fidelity: scaffolding, not retail. These map<long,long> members are size-compiled
+-// at 004DB948, 004DB91F, 004DD2B1, 004DD287, 004DF86C and 004DF885. The speed-built
++// at 004DA2AC, 00592F92, 005937E1, 004DB948, 004DB91F, 004DD2B1, 004DD287, 004DF86C and 004DF885. The speed-built
+ // GetStockList expands them but must emit the same selectable standalone bodies.
+ namespace std {
+ typedef map<long,long> CLongLongMapSizeOwner;
+@@ -1902,6 +1902,28 @@ typedef _Rb_tree<long,pair<const long,long>,_Select1st<pair<const long,long> >,l
+ typedef allocator<pair<const long,long> > CLongLongStockAllocator;
+ typedef _Rb_tree_base<pair<const long,long>,CLongLongStockAllocator> CLongLongTreeBaseSizeOwner;
+ #pragma optimize("s", on)
++template<> inline void CLongLongTreeSizeOwner::_M_erase(_Rb_tree_node<pair<const long,long> >* x) { // 0x004DA2AC
++    while (x != 0) {
++        _M_erase(static_cast<_Rb_tree_node<pair<const long,long> >*>(x->_M_right));
++        _Rb_tree_node<pair<const long,long> >* y = static_cast<_Rb_tree_node<pair<const long,long> >*>(x->_M_left);
++        _Destroy(&x->_M_value_field);
++        this->_M_header.deallocate(x,1);
++        x = y;
++    }
++}
++template<> template<> inline _Rb_tree_node<pair<const long,long> >* CLongLongTreeSizeOwner::_M_find<long>(const long& key) const { // 0x00592F92
++    _Link_type y = this->_M_header._M_data;
++    _Link_type x = _M_root();
++    while (x != 0) {
++        if (!_M_key_compare(_S_key(x),key)) { y = x; x = _S_left(x); }
++        else x = _S_right(x);
++    }
++    if (y == this->_M_header._M_data || _M_key_compare(key,_S_key(y))) y = this->_M_header._M_data;
++    return y;
++}
++#ifdef FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
++template<> template<> inline CLongLongTreeSizeOwner::iterator CLongLongTreeSizeOwner::find<long>(const long& key) { return iterator(_M_find(key)); } // 0x005937E1
++#endif
+ template<> inline CLongLongTreeBaseSizeOwner::_Rb_tree_base(const CLongLongStockAllocator& alloc)
+     : _M_header(allocator<_Rb_tree_node<pair<const long,long> > >(), (_Rb_tree_node<pair<const long,long> >*)0)
+ {
+diff --git a/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp b/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
+index 3b95c8c5ae..bbba5d0721 100644
+--- a/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
++++ b/rebuild/src/compiled/00/42/global_DeleteData_00428b10.cpp
+@@ -1,25 +1,10 @@
+-// CCountedPointer<NUISystem::CComponent>::DeleteData(void* data) -- the counted pointer's per-type deleter: null-guarded virtual destroy
+-//   (vtable slot 0, flag arg 1), i.e. `delete (CComponent*)data` through the scalar deleting destructor.
++// CCountedPointer<NUISystem::CComponent>::DeleteData(void* data) -- the counted pointer's deleter for this type: deletes the component through slot 0 of its class table, does nothing for a null pointer
+ // Leaf: ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+-// __fastcall pointer=ecx; the callee is the object's own slot 0.
+-// Names (NF360, 2026-11-24; was the behavioural extern "C" @DeleteIfSet@4, catalog CCountedPointer<NUISystem::CComponent>::DeleteData):
+-//   FableWin.pdb ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z (static __fastcall void(void*)); retail stores this
+-//   address as the count block's DeleteFunc (`mov dword ptr [eax+4], 0x00428B10`) in Reset<NUISystem::CComponent> 0x00429C6F and in the
+-//   CCountedPointer<NUISystem::CComponent>(CComponent*) constructor 0x00429C15; the reloc_bindings line witnessed by 0x005331A0 binds that
+-//   symbol here. Respelled in place: an explicit specialization of engine/CCountedPointer.h's member (a strong definition, as the landed
+-//   extern "C" function was) with the landed body over its local slot-0 model; the header only forward-declares NUISystem::CComponent.
+-//   FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (the landed NF222 / NF282 opt-in) keeps the member declaration-only: with the header's
+-//   in-class body instead, VC7.1 emitted no symbol for this specialization (NF360 measurement).
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00428B10, 11 bytes, static __fastcall. Reset 0x00429C6F (at 0x00429C95) and the constructor 0x00429C15 (at 0x00429C36) store its address as the
++//   count block's DeleteFunc.
++// Shape: the body of engine/CCountedPointer.h, as an explicit instantiation. The class must be complete, so that `delete` finds its virtual destructor.
++#include "engine/NUISystem_CComponent.h"
+ #include "engine/CCountedPointer.h"
+ 
+-namespace NUISystem { class CComponent; }
+-
+-struct Obj { virtual void Destroy(int flags); };
+-
+-template <>
+-void FABLE_FASTCALL CCountedPointer<NUISystem::CComponent>::DeleteData(void* data)
+-{
+-    if (data)
+-        static_cast<Obj*>(data)->Destroy(1);
+-}
++template void FABLE_FASTCALL CCountedPointer<NUISystem::CComponent>::DeleteData(void* data);
+diff --git a/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546320.cpp b/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546320.cpp
+index efc9265b73..04564faefc 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546320.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546320.cpp
+@@ -23,217 +23,38 @@
+ void __cdecl operator delete(void* p);                                               // 0x00BFE9BC
+ void* __cdecl operator new(unsigned int size);                                        // 0x00BFEA1A
+ 
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);                                   // 0x0099EBF0
+-    ~CCharString();                                                                    // 0x0099EAE0
+-};
+-class CWideString {
+-public:
+-    void* PStringData;
+-};
+-class C2DBoxF {
+-public:
+-    float TLX;                                                                         // +0x00
+-    float TLY;                                                                         // +0x04
+-    float BRX;                                                                         // +0x08
+-    float BRY;                                                                         // +0x0c
+-    C2DBoxF(float tlx, float tly, float brx, float bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) { }
+-};
+-
+-#include "engine/CCountedPointer.h"
+-// NF44 (round 6): the local C2DVector / CUIState / state-map stand-ins replaced by the shared engine/C2DVector.h,
+-// engine/NUISystem_CUIState.h and stlport/fable_map.h (FABLE_RETAIL_STLP_MAP: the STLport body visible, kept out of line by VC7.1 -- it replaces the same-TU LookupState stand-in), so the
+-// subscript binds STLport map<unsigned long, NUISystem::CUIState>::operator[] 0x0042D5B1 (the landed row spelling).
+-#include "engine/C2DVector.h"
+-#include "engine/NUISystem_CUIState.h"
++// Inline-budget: /d2inlT55 (smallest; T50 to T54 give 611 bytes) -- the size-compiled constructor of the component pointer 0x00429C15 is called at 0x00546428 and 0x005464D5;
++// T55 to T61 give the row its 648 bytes, from T62 on and with the default both sites expand it (733 bytes). /d2inlS4, S10 and S20 change nothing.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CCOMPONENTCONTAINER
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_MAP
+-
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_C2DVECTOR
++#include "engine/NUISystem_CComponentContainer.h"
++#include "engine/NUISystem_CText.h"
++#include "engine/NUISystem_CSprite.h"
++#include "engine/NUISystem_CUIState.h"
++#include "engine/NUISystem_CManager.h"
+ #include "stlport/fable_map.h"
+ 
+-
+ namespace NUISystem {
+-
+-typedef std::map<unsigned long, CUIState> CStateMap;   // STLport, 12 bytes
+-
+-class CComponent {
+-public:
+-    virtual void VSlot0();
+-    virtual void VSlot1();
+-    virtual void VSlot2();
+-    virtual void VSlot3();
+-    virtual void VSlot4();
+-    virtual void VSlot5();
+-    virtual void VSlot6();
+-    virtual void VSlot7();
+-    virtual void VSlot8();
+-    virtual void VSlot9();
+-    virtual void VSlot10();
+-    virtual void VSlot11();
+-    virtual void VSlot12();
+-    virtual void VSlot13();
+-    virtual void VSlot14();
+-    virtual void VSlot15();
+-    virtual void VSlot16();
+-    virtual void VSlot17();
+-    virtual void VSlot18();
+-    virtual void VSlot19();
+-    virtual void VSlot20();
+-    virtual void VSlot21();
+-    virtual void VSlot22();
+-    virtual void VSlot23();
+-    virtual void VSlot24();
+-    virtual void VSlot25();
+-    virtual void VSlot26();
+-    virtual void VSlot27();
+-    virtual void VSlot28();
+-    virtual void VSlot29();
+-    virtual void VSlot30();
+-    virtual void VSlot31();
+-    virtual void VSlot32();
+-    virtual void VSlot33();
+-    virtual void VSlot34();
+-    virtual void VSlot35();
+-    virtual void VSlot36();
+-    virtual void VSlot37();
+-    virtual void VSlot38();
+-    virtual void VSlot39();
+-    virtual void VSlot40();
+-    virtual void VSlot41();
+-    virtual void VSlot42();
+-    virtual void VSlot43();
+-    virtual void VSlot44();
+-    virtual void VSlot45();
+-    virtual void VSlot46();
+-    virtual void VSlot47();
+-    virtual void VSlot48();
+-    virtual void VSlot49();
+-    virtual void VSlot50();
+-    virtual void VSlot51();
+-    virtual void VSlot52();
+-    virtual void VSlot53();
+-    virtual void VSlot54();
+-    virtual void VSlot55();
+-    virtual void VSlot56();
+-    virtual void VSlot57();
+-    virtual void VSlot58();
+-    virtual void AddChild(CCountedPointer<CComponent>& child);                         // slot 59 (+0xec)
+-    virtual void VSlot60();
+-    virtual void VSlot61();
+-    virtual void VSlot62();
+-    virtual void VSlot63();
+-    virtual void VSlot64();
+-    virtual void VSlot65();
+-    virtual void VSlot66();
+-    virtual void VSlot67();
+-    virtual void VSlot68();
+-    virtual void VSlot69();
+-    virtual void VSlot70();
+-    virtual void VSlot71();
+-    virtual void VSlot72();
+-    virtual void VSlot73();
+-    virtual void VSlot74();
+-    virtual void VSlot75();
+-    virtual void VSlot76();
+-    virtual void VSlot77();
+-    virtual void VSlot78();
+-    virtual void VSlot79();
+-    virtual void VSlot80();
+-    virtual void VSlot81();
+-    virtual CStateMap& GetStates();                                                    // slot 82 (+0x148)
+-    virtual void VSlot83();
+-    virtual void VSlot84();
+-    virtual void VSlot85();
+-    virtual void VSlot86();
+-    virtual void VSlot87();
+-    virtual void VSlot88();
+-    virtual void VSlot89();
+-    virtual void VSlot90();
+-    virtual void VSlot91();
+-    virtual void VSlot92();
+-    virtual void VSlot93();
+-    virtual void VSlot94();
+-    virtual void VSlot95();
+-    virtual void VSlot96();
+-    virtual void VSlot97();
+-    virtual void VSlot98();
+-    virtual void VSlot99();
+-    virtual void VSlot100();
+-    virtual void VSlot101();
+-    virtual void VSlot102();
+-    virtual void VSlot103();
+-    virtual void VSlot104();
+-    virtual void VSlot105();
+-    virtual void VSlot106();
+-    virtual void VSlot107();
+-    virtual void VSlot108();
+-    virtual void VSlot109();
+-    virtual void VSlot110();
+-    virtual void VSlot111();
+-    virtual void VSlot112();
+-    virtual void VSlot113();
+-    virtual void VSlot114();
+-    virtual void VSlot115();
+-    virtual void VSlot116();
+-    virtual void VSlot117();
+-    virtual void VSlot118();
+-    virtual void VSlot119();
+-    virtual void VSlot120();
+-    virtual void VSlot121();
+-    virtual void VSlot122();
+-    virtual void VSlot123();
+-    virtual void VSlot124();
+-    virtual void VSlot125();
+-    virtual void VSlot126();
+-    virtual void VSlot127();
+-    virtual void VSlot128();
+-    virtual void VSlot129();
+-    virtual void VSlot130();
+-    virtual void VSlot131();
+-    virtual void VSlot132();
+-    virtual void VSlot133();
+-    virtual void VSlot134();
+-    virtual void VSlot135();
+-    virtual void VSlot136();
+-    virtual void VSlot137();
+-    virtual void VSlot138();
+-    virtual void VSlot139();
+-    virtual void VSlot140();
+-    virtual void VSlot141();
+-    virtual void VSlot142();
+-};
+-class CText : public CComponent {
+-public:
+-    virtual void VSlot143();
+-    virtual void SetValue(const CWideString& text, bool a, bool b);                    // slot 144 (+0x240)
+-    virtual void VSlot145();
+-    virtual void VSlot146();
+-    virtual void SetTextWindow(C2DBoxF& window);                                       // slot 147 (+0x24c)
+-};
+-class CSprite : public CComponent {
+-public:
+-    virtual void VSlot143();
+-    virtual void VSlot144();
+-    virtual void SetGraphicIndex(unsigned long index);                                 // slot 145 (+0x244)
+-    virtual void VSlot146();
+-    virtual unsigned long GetWidth();                                                  // slot 147 (+0x24c)
+-};
+-class CComponentContainer : public CComponent {
+-public:
+-    virtual void AddTextLine(const CWideString& text, CRGBColour colour, unsigned long spriteIndex, long indent);   // slot 143 (+0x23c)
+-};
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();                                 // 0x0041E5F2
+-    CComponent* CreateComponent(const CCharString& name, bool b);                      // 0x0041DB1D
+-};
+-
+ void CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour, unsigned long spriteIndex, long indent)
+ {
+     CManager* manager = CManager::GetInstance();
+     CCountedPointer<CComponent> textLine(manager->CreateComponent("UI_TEXT_INSIDE_CONTAINER_TEMPLATE", false));
+-    CText* textComponent = (CText*)textLine.Data;
++    CText* textComponent = static_cast<CText*>(textLine.Get());
+     C2DBoxF window(0.0f, 0.0f, (float)indent, 100.0f);
+     if (indent != 0)
+         textComponent->SetTextWindow(window);
+@@ -241,7 +62,7 @@ void CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour
+     textComponent->GetStates()[0].Colour = colour;
+     if (spriteIndex != 0) {
+         CCountedPointer<CComponent> sprite(manager->CreateComponent("UI_TEXT_SPRITE_CONTAINER_SPRITE", false));
+-        CSprite* spriteComponent = (CSprite*)sprite.Data;
++        CSprite* spriteComponent = static_cast<CSprite*>(sprite.Get());
+         spriteComponent->SetGraphicIndex(spriteIndex);
+         float x = (float)spriteComponent->GetWidth() + 4.0f;
+         textLine->GetStates()[0].Position.X = x;
+@@ -254,5 +75,6 @@ void CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour
+     else
+         AddChild(textLine);
+ }
+-
+-}
+\ No newline at end of file
++}
++// VC7.1 gives template members the state at the end of the file: the pointer's and the map's members are size-shaped in Fable.exe.
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/54/NUISystemCTextSlider_Initialise_00549230.cpp b/rebuild/src/compiled/00/54/NUISystemCTextSlider_Initialise_00549230.cpp
+index ce113407c5..a601733112 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCTextSlider_Initialise_00549230.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCTextSlider_Initialise_00549230.cpp
+@@ -19,170 +19,22 @@
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+ void operator delete(void* p);                         // 0x00BFE9BC
+ 
+-#include "engine/CCountedPointer.h"
+-
+-
+-template <class T> struct CRetailVector {        // STLport vector (12 bytes; PDB 16)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* begin() const { return _M_start; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    bool empty() const { return _M_start == _M_finish; }
+-    T& operator[](unsigned int n) const { return *(begin() + n); }
+-};
+-
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-template <class T> struct CRetailListNode {
+-    CRetailListNode* _M_next;
+-    CRetailListNode* _M_prev;
+-    T _M_data;
+-};
+-template <class T> struct CRetailListIterator {  // STLport _List_iterator
+-    CRetailListNode<T>* _M_node;
+-    CRetailListIterator(CRetailListNode<T>* node) : _M_node(node) { }
+-    CRetailListIterator(const CRetailListIterator& other) : _M_node(other._M_node) { }
+-};
+-template <class T> struct CRetailList {          // STLport list: the header-node pointer
+-    CRetailListNode<T>* _M_node;
+-    CRetailListIterator<T> end() { return CRetailListIterator<T>(_M_node); }
+-    CRetailListNode<T>* _M_create_node(const T& x)
+-    {
+-        CRetailListNode<T>* p = (CRetailListNode<T>*)malloc(sizeof(CRetailListNode<T>));
+-        new (&p->_M_data) T(x);
+-        return p;
+-    }
+-    CRetailListIterator<T> insert(CRetailListIterator<T> position, const T& x)
+-    {
+-        CRetailListNode<T>* tmp = _M_create_node(x);
+-        CRetailListNode<T>* n = position._M_node;
+-        CRetailListNode<T>* prev = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = prev;
+-        prev->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return tmp;
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
++// Inline-budget: /d2inlT39 (smallest; T39 to T61 are right) -- the size-compiled constructor of the component pointer 0x00429C15 is called at 0x0054924D and 0x005492CD; from T62 on and with
++// the default it is expanded there (595 bytes for 515), at T38 and below more of the row is called (451). /d2inlS4 and S10 change nothing.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CACTIONPARAMULONG
++#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
++#define FABLE_RETAIL_CACTION_ADDPARAM_INLINE
++#pragma optimize("s", on)
++#include "engine/NUISystem_CTextSlider.h"
++#include "engine/NUISystem_CActionParamULONG.h"
++#pragma optimize("", on)
++#include "engine/NUISystem_CAction.h"
+ 
+ namespace NUISystem {
+-
+-class CActionParam { public:
+-    long Type;                                          // +0x04
+-    CActionParam(long type) : Type(type) {}
+-    virtual void v00();
+-};
+-class CActionParamULONG : public CActionParam { public:              // vtable 0x0122F844
+-    unsigned long Value;                                // +0x08
+-    CActionParamULONG(unsigned long value) : CActionParam(5), Value(value) {}
+-    virtual void v00();
+-};
+-class CAction { public:                                        // retail 0x10 bytes
+-    long ActionType;                                    // +0x00
+-    CRetailList<CActionParam*> UIActionParams;          // +0x04
+-    void* ThingActionParams;                            // +0x08
+-    bool Valid;                                         // +0x0C
+-    void AddUIActionParam(CActionParam* param) { UIActionParams.push_back(param); }
+-};
+-
+-class CComponent { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void v012();
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void v021();
+-    virtual void v022();
+-    virtual void v023();
+-    virtual void v024();
+-    virtual void v025();
+-    virtual void v026();
+-    virtual void v027();
+-    virtual void v028();
+-    virtual void v029();
+-    virtual void v030();
+-    virtual void v031();
+-    virtual void v032();
+-    virtual void v033();
+-    virtual void v034();
+-    virtual void v035();
+-    virtual void v036();
+-    virtual void v037();
+-    virtual void v038();
+-    virtual void v039();
+-    virtual void v040();
+-    virtual void v041();
+-    virtual void v042();
+-    virtual void Initialise();                                          // slot 43 (+0xAC)
+-    virtual void v044();
+-    virtual void v045();
+-    virtual void v046();
+-    virtual void v047();
+-    virtual void SetState(long state);                                  // slot 48 (+0xC0) descriptive
+-    virtual void v049();
+-    virtual void v050();
+-    virtual void SetParent(CComponent* parent);                         // slot 51 (+0xCC) descriptive
+-    virtual CComponent* GetParent();                                    // slot 52 (+0xD0) descriptive
+-    virtual void v053();
+-    virtual void v054();
+-    virtual void v055();
+-    virtual void v056();
+-    virtual void v057();
+-    virtual void v058();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);    // slot 59 (+0xEC)
+-};
+-struct CDrawableInterface {
+-    virtual void v000();
+-    unsigned char _pad04[0x10];
+-};
+-struct CDraggableInterface {
+-    virtual void v000();
+-};
+-class CChangingStateComponent : public CComponent, public CDrawableInterface, public CDraggableInterface { public:
+-    unsigned char _pad1c[0x30 - 0x1c];
+-    float m_time;                                       // +0x30
+-    unsigned char _pad34[0xb0 - 0x34];
+-    CRetailVector<CCountedPointer<CComponent> > Children;   // +0xb0
+-    unsigned char _padbc[0x15c - 0xbc];
+-    void Initialise();                                  // 0x0052C730
+-};
+-class CTextSlider : public CChangingStateComponent { public:            // vtables 0x01248A8C / 0x01248A68 / 0x01248A60
+-    unsigned long SelectedChild;                 // +0x15c
+-    unsigned long PreviouslySelectedChild;       // +0x160
+-    unsigned long StartSelectedChild;            // +0x164
+-    bool Move;                                   // +0x168
+-    CRetailVector<CCountedPointer<CAction> > Actions;          // +0x16c
+-    void* PActionsOnBack;                        // +0x178
+-    void* PActionsOnSelect;                      // +0x17c
+-    float LastInputTime;                         // +0x180
+-    float InputDelay;                            // +0x184
+-    long PDefAction;                             // +0x188 EActionType
+-    CComponent* PLeftArrow;                      // +0x18c
+-    CComponent* PRightArrow;                     // +0x190
+-    unsigned long OriginalSelectedChild;         // +0x194
+-    CComponent* PAcceptButton;                   // +0x198
+-    unsigned long MaxChild;                      // +0x19c
+-    virtual void Initialise();
+-};
+-
+ void CTextSlider::Initialise()
+ {
+     CChangingStateComponent::Initialise();
+@@ -199,12 +51,14 @@ void CTextSlider::Initialise()
+         PLeftArrow->Initialise();
+     }
+     if (SelectedChild < Children.size())
+-        Children[SelectedChild]->SetState(3);
++        Children[SelectedChild]->ChangeState(3);
+     if (!Actions.empty()) {
+         CActionParam* param = new CActionParamULONG(SelectedChild);
+         for (unsigned int i = 0; i < Actions.size(); ++i)
+-            Actions[i]->AddUIActionParam(param);
++            Actions[i]->AddParam(param);
+     }
+-    LastInputTime = m_time;
++    LastInputTime = Time;
++}
+ }
+-}
+\ No newline at end of file
++// VC7.1 gives template members the state at the end of the file: the pointer's constructor and destructor are size-shaped in Fable.exe.
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp
+index 42f9e1d034..836b3282c4 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_Initialise_00558770.cpp
+@@ -1,4 +1,5 @@
+ // NUISystem::CKeyRedefiner::Initialise() -- clickable initialisation, then (once each) create the two list components named by the def, append them to the child vector, keep them as the CText pointers PActionText / PKeyText (+0x194/+0x198), initialise them and parent them to this redefiner
++// Leaf: ?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ
+ // Name fix (NF381): 0x0042A2CA is CCountedPointer<NUISystem::CText>::SetStaticCast<CComponent> (FableWin CKeyRedefiner::Initialise calls the CText instance; the CList instance is 0x0042A2DB; Ego_r CKeyRedefiner PActionText / PKeyText are CText*); was the CList instance.
+ // Grade: RELOCATION_MATCH (sec1b 2026-10-30) -- the local counted-pointer model moved onto the shared engine/CCountedPointer.h (CCountedPointer<CText>): its dtor gives retail's `dec [edi]; jne` release and the register web; SetStaticCast stays out of line (0x0042A2CA) by VC7.1's own choice
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00558770, length 472 bytes (vtable slot 43, plain `ret`).
+@@ -11,215 +12,57 @@
+ // Shape: the landed CRedefinerList::Initialise 0x005566A0 model (CDefPointer local with the inline ReleaseTemporary, counted-pointer
+ //   temporaries with the inline release); a CCountedPointer<CText> local zero-initialised up front and released at the end; the new
+ //   child is addressed as `Children[Children.size() - 1]`.
+-#include "engine/CCountedPointer.h"
+-namespace NUISystem {
+-
+-struct C2DVector {
+-    float X, Y;
+-    C2DVector() {}
+-    C2DVector(float x, float y) : X(x), Y(y) {}
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) {}
+-};
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-
+-struct CRefCounted {
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefVirtual {
+-    virtual void v00();                    // slot 0 (the deleting dtor)
+-    virtual void Destroy();                // slot 1 (+4)
+-};
+-struct CRedefinerListDef : CDefVirtual, CRefCounted {
+-    unsigned char _def[0x190];             // +0x08
+-    long          HeaderListDef;           // +0x198 the first list component's definition (descriptive)
+-    long          ActionListDef;           // +0x19c the second list component's definition (descriptive)
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-struct CDefPointer {
+-    CRedefinerListDef* m_p;
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    CRedefinerListDef* operator->() const { return m_p; }
+-};
+-
+-class CComponent { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void v08();
+-    virtual void v09();
+-    virtual void v10();
+-    virtual void v11();
+-    virtual void v12();
+-    virtual void v13();
+-    virtual void v14();
+-    virtual void v15();
+-    virtual C2DVector GetPosition() const;                      // slot 16 (+0x40)
+-    virtual void v17();
+-    virtual void v18();
+-    virtual void v19();
+-    virtual void v20();
+-    virtual void v21();
+-    virtual void v22();
+-    virtual void v23();
+-    virtual void v24();
+-    virtual void v25();
+-    virtual void v26();
+-    virtual void v27();
+-    virtual void v28();
+-    virtual void v29();
+-    virtual void v30();
+-    virtual void v31();
+-    virtual void v32();
+-    virtual void v33();
+-    virtual void v34();
+-    virtual void v35();
+-    virtual void v36();
+-    virtual void v37();
+-    virtual void v38();
+-    virtual void v39();
+-    virtual void v40();
+-    virtual void v41();
+-    virtual void v42();
+-    virtual void Initialise();                                  // slot 43 (+0xAC)
+-    virtual void v44();
+-    virtual void v45();
+-    virtual void v46();
+-    virtual void v47();
+-    virtual void v48();
+-    virtual void v49();
+-    virtual void v50();
+-    virtual void SetParent(CComponent* parent);                 // slot 51 (+0xCC) descriptive
+-    virtual CComponent* GetParent();                            // slot 52 (+0xD0) descriptive
+-    virtual void v53();
+-    virtual void v54();
+-    virtual void v55();
+-    virtual void v56();
+-    virtual void v57();
+-    virtual void v58();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-    virtual void v60();
+-    virtual void v61();
+-    virtual void v62();
+-    virtual void v63();
+-    virtual void v64();
+-    virtual void v65();
+-    virtual void v66();
+-    virtual void v67();
+-    virtual void v68();
+-    virtual void v69();
+-    virtual void v70();
+-    virtual void v71();
+-    virtual void v72();
+-    virtual void v73();
+-    virtual void v74();
+-    virtual void v75();
+-    virtual void v76();
+-    virtual void v77();
+-    virtual void v78();
+-    virtual void v79();
+-    virtual void v80();
+-    virtual void v81();
+-    virtual void v82();
+-    virtual void v83();
+-    virtual void v84();
+-    virtual void v85();
+-    virtual void v86();
+-    virtual void v87();
+-    virtual void v88();
+-    virtual void v89();
+-    virtual void v90();
+-    virtual void v91();
+-    virtual void v92();
+-    virtual void v93();
+-    virtual void v94();
+-    virtual void v95();
+-    virtual void v96();
+-    virtual void v97();
+-    virtual void v98();
+-    virtual void v99();
+-    virtual void v100();
+-    virtual void v101();
+-    virtual void v102();
+-    virtual void v103();
+-    virtual void v104();
+-    virtual void v105();
+-    virtual void v106();
+-    virtual void v107();
+-    virtual CDefPointer GetDef();                               // slot 108 (+0x1B0)
+-};
+-
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();  // 0x0041E5F2
+- public:
+-    CComponent* CreateComponent(long definition);       // 0x0041D21B
+-};
+-class CText : public CComponent { public:
+-};
+-typedef CCountedPointer<CText> CTextPointer;
+-struct CChildVector {                                   // STLport vector<CCountedPointer<CComponent> >
+-    CCountedPointer<CComponent>* _M_start;
+-    CCountedPointer<CComponent>* _M_finish;
+-    CCountedPointer<CComponent>* _M_end_of_storage;
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    CCountedPointer<CComponent>& operator[](unsigned long n) { return *(_M_start + n); }
+-    void push_back(const CCountedPointer<CComponent>& value);   // 0x00535AD0
+-};
+-class CClickable : public CComponent { public:
+-    unsigned char _pad004[0xac];
+-    CChildVector  Children;                             // +0xb0
+-    unsigned char _pad0bc[0x194 - 0xbc];
+-    void Initialise();                                  // 0x0055AC90
+-};
+-class CKeyRedefiner : public CClickable { public:
+-    CText*        PActionText;                          // +0x194
+-    CText*        PKeyText;                             // +0x198
+-    virtual void Initialise();
+-};
++// Inline-budget: #pragma inline_depth(0) round the two calls of SetStaticCast<CComponent> 0x0042A2CA (0x0055881A, 0x005588D2), one statement each -- Fable.exe calls it there, plain C++ expands it (518 bytes
++// for 472; only the first pragma left out: 478, only the second: 514). No flag does it: /d2inlT10 to T25 399, T30 to T37 448, T40 and T42 530, T45 to T70 518, /d2inlS1 to S50 518 bytes.
++// Fitted: the reference `child` (no such local in FableWin.pdb); with Children[Children.size() - 1] as the argument the row has 474 bytes.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CUIDEF
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CKEYREDEFINER_OVERRIDES
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#include "engine/CDefPointer.h"
++#include "engine/NUISystem_CUIDef.h"
++#include "engine/NUISystem_CKeyRedefiner.h"
++#include "engine/NUISystem_CText.h"
++#include "engine/NUISystem_CManager.h"
+ 
++namespace NUISystem {
+ void CKeyRedefiner::Initialise()
+ {
+     CClickable::Initialise();
+-    CDefPointer def = GetDef();
+-    CTextPointer text;
+-    if (!PActionText && def->HeaderListDef) {
+-        Children.push_back(CCountedPointer<CComponent>(CManager::GetInstance()->CreateComponent(def->HeaderListDef)));
+-        text.SetStaticCast(Children[Children.size() - 1]);
+-        CText* header = text.Data;
+-        header->Initialise();
++    CDefPointer<const CUIDef> pDefinition = LoadAndReturnDef();
++    CCountedPointer<CText> text;
++    if (!PActionText && pDefinition->ActionText) {
++        Children.push_back(CCountedPointer<CComponent>(CManager::GetInstance()->CreateComponent(pDefinition->ActionText)));
++        CCountedPointer<CComponent>& child = Children[Children.size() - 1];
++#pragma inline_depth(0)
++        text.SetStaticCast(child);
++#pragma inline_depth()
++        CText* pActionText = text.Get();
++        pActionText->Initialise();
+         Children[Children.size() - 1]->SetParent(this);
+-        PActionText = header;
++        PActionText = pActionText;
+     }
+-    if (!PKeyText && def->ActionListDef) {
+-        Children.push_back(CCountedPointer<CComponent>(CManager::GetInstance()->CreateComponent(def->ActionListDef)));
+-        text.SetStaticCast(Children[Children.size() - 1]);
+-        CText* actions = text.Data;
+-        actions->Initialise();
++    if (!PKeyText && pDefinition->KeyText) {
++        Children.push_back(CCountedPointer<CComponent>(CManager::GetInstance()->CreateComponent(pDefinition->KeyText)));
++        CCountedPointer<CComponent>& child = Children[Children.size() - 1];
++#pragma inline_depth(0)
++        text.SetStaticCast(child);
++#pragma inline_depth()
++        CText* pKeyText = text.Get();
++        pKeyText->Initialise();
+         Children[Children.size() - 1]->SetParent(this);
+-        PKeyText = actions;
++        PKeyText = pKeyText;
+     }
+ }
+-
+-}
+\ No newline at end of file
++}
++// VC7.1 gives template members the state at the end of the file: the pointer's constructor and destructor are size-shaped in Fable.exe.
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/55/NUISystemCRedefinerList_Initialise_005566a0.cpp b/rebuild/src/compiled/00/55/NUISystemCRedefinerList_Initialise_005566a0.cpp
+index 2696bf8e81..1f792cb442 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCRedefinerList_Initialise_005566a0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCRedefinerList_Initialise_005566a0.cpp
+@@ -13,189 +13,35 @@
+ // base at +4 (the landed 0x00545720 model: `mov esi,[eax+4] ; mov ecx,eax ; add eax,4 ; dec esi`); the warning goes into a
+ // counted-pointer local (inline {count, destroy, object} release, block re-read from its frame word) and is used through it
+ // for the parent/initialise calls; HideComponent re-reads the member and builds the C2DVector in the argument area.
+-#include "engine/CCountedPointer.h"                 // global-scope template (Ego_r.pdb ??1?$CCountedPointer@VCComponent@NUISystem@@@@)
+-
+-
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector() {}
+-    C2DVector(float x, float y) : X(x), Y(y) {}
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) {}
+-}; namespace NUISystem {
+-
+-
+-struct CRefCounted {
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefVirtual {
+-    virtual void v00();                    // slot 0 (the deleting dtor)
+-    virtual void Destroy();                // slot 1 (+4)
+-};
+-struct CRedefinerListDef : CDefVirtual, CRefCounted {
+-    unsigned char _def[0x198];             // +0x08
+-    long          UndefinedWarningDef;     // +0x1a0 the warning component's definition (descriptive)
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-struct CDefPointer {
+-    CRedefinerListDef* m_p;
+-    ~CDefPointer()
+-    {
+-        if (m_p)
+-            m_p->ReleaseTemporary();
+-    }
+-    CRedefinerListDef* operator->() const { return m_p; }
+-};
+-
+-class CComponent { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void v08();
+-    virtual void v09();
+-    virtual void v10();
+-    virtual void v11();
+-    virtual void v12();
+-    virtual void v13();
+-    virtual void v14();
+-    virtual void v15();
+-    virtual C2DVector GetPosition() const;                      // slot 16 (+0x40)
+-    virtual void v17();
+-    virtual void v18();
+-    virtual void v19();
+-    virtual void v20();
+-    virtual void v21();
+-    virtual void v22();
+-    virtual void v23();
+-    virtual void v24();
+-    virtual void v25();
+-    virtual void v26();
+-    virtual void v27();
+-    virtual void v28();
+-    virtual void v29();
+-    virtual void v30();
+-    virtual void v31();
+-    virtual void v32();
+-    virtual void v33();
+-    virtual void v34();
+-    virtual void v35();
+-    virtual void v36();
+-    virtual void v37();
+-    virtual void v38();
+-    virtual void v39();
+-    virtual void v40();
+-    virtual void v41();
+-    virtual void v42();
+-    virtual void Initialise();                                  // slot 43 (+0xAC)
+-    virtual void v44();
+-    virtual void v45();
+-    virtual void v46();
+-    virtual void v47();
+-    virtual void v48();
+-    virtual void v49();
+-    virtual void v50();
+-    virtual void SetParent(CComponent* parent);                 // slot 51 (+0xCC) descriptive
+-    virtual CComponent* GetParent();                            // slot 52 (+0xD0) descriptive
+-    virtual void v53();
+-    virtual void v54();
+-    virtual void v55();
+-    virtual void v56();
+-    virtual void v57();
+-    virtual void v58();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-    virtual void v60();
+-    virtual void v61();
+-    virtual void v62();
+-    virtual void v63();
+-    virtual void v64();
+-    virtual void v65();
+-    virtual void v66();
+-    virtual void v67();
+-    virtual void v68();
+-    virtual void v69();
+-    virtual void v70();
+-    virtual void v71();
+-    virtual void v72();
+-    virtual void v73();
+-    virtual void v74();
+-    virtual void v75();
+-    virtual void v76();
+-    virtual void v77();
+-    virtual void v78();
+-    virtual void v79();
+-    virtual void v80();
+-    virtual void v81();
+-    virtual void v82();
+-    virtual void v83();
+-    virtual void v84();
+-    virtual void v85();
+-    virtual void v86();
+-    virtual void v87();
+-    virtual void v88();
+-    virtual void v89();
+-    virtual void v90();
+-    virtual void v91();
+-    virtual void v92();
+-    virtual void v93();
+-    virtual void v94();
+-    virtual void v95();
+-    virtual void v96();
+-    virtual void v97();
+-    virtual void v98();
+-    virtual void v99();
+-    virtual void v100();
+-    virtual void v101();
+-    virtual void v102();
+-    virtual void v103();
+-    virtual void v104();
+-    virtual void v105();
+-    virtual void v106();
+-    virtual void v107();
+-    virtual CDefPointer GetDef();                               // slot 108 (+0x1B0)
+-};
+-
+-class CManager { public:
+-    CComponent* CreateComponent(long definition);       // 0x0041D21B
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
+-
+-class CScrollableList : public CComponent { public:
+-    unsigned char _pad004[0x178];
+-    void Initialise();                                  // 0x00555EB0
+-    protected: void HideComponent(CComponent* component, float startTime, float endTime, C2DVector position, unsigned char alpha); public:   // 0x00555440
+-};
+-
+-class CRedefinerList : public CScrollableList { public:
+-    bool          IsActivated;                          // +0x17c
+-    bool          RefreshAfterFade;                     // +0x17d
+-    float         FadeOutTime;                          // +0x180
+-    bool          HaveUndefinedControls;                // +0x184
+-    CComponent*   PUndefinedWarning;                    // +0x188
+-    CComponent*   PAcceptButton;                        // +0x18c
+-protected:
+-    static CRedefinerList* PRedefinerList;              // 0x013B8AC4 (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A, protected)
+-public:
+-    virtual void Initialise();
+-};
+-
++// Inline-budget: /d2inlT39 (smallest; T39 to T61 are right) -- the size-compiled constructor of the component pointer 0x00429C15 is called at 0x005566EE; from T62 on and with
++// the default it is expanded there (303 bytes for 257), at T38 and below more of the row is called (228). /d2inlS4 and S10 change nothing.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CUIDEF
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CREDEFINERLIST_OVERRIDES
++#define FABLE_RETAIL_CSCROLLABLELIST_VISIBLELIST
++#define FABLE_RETAIL_CREDEFINERLIST_PREDEFINERLIST
++#include "engine/CDefPointer.h"
++#include "engine/NUISystem_CUIDef.h"
++#include "engine/NUISystem_CRedefinerList.h"
++#include "engine/NUISystem_CManager.h"
++
++namespace NUISystem {
+ void CRedefinerList::Initialise()
+ {
+     CScrollableList::Initialise();
+     PRedefinerList = this;
+-    CDefPointer def = GetDef();
+-    if (def->UndefinedWarningDef) {
+-        PUndefinedWarning = CManager::GetInstance()->CreateComponent(def->UndefinedWarningDef);
++    CDefPointer<const CUIDef> def = LoadAndReturnDef();
++    if (def->UndefinedWarning) {
++        PUndefinedWarning = CManager::GetInstance()->CreateComponent(def->UndefinedWarning);
+         CCountedPointer<CComponent> warning(PUndefinedWarning);
+         GetParent()->AddChild(warning);
+         warning->SetParent(GetParent());
+@@ -203,5 +49,6 @@ void CRedefinerList::Initialise()
+         HideComponent(PUndefinedWarning, 0.0f, 0.0f, PUndefinedWarning->GetPosition(), 0);
+     }
+ }
+-
+-}
+\ No newline at end of file
++}
++// VC7.1 gives template members the state at the end of the file: the pointer's constructor and destructor are size-shaped in Fable.exe.
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDescPC_00582673.cpp b/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDescPC_00582673.cpp
+index c868370118..9b023689ff 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDescPC_00582673.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDescPC_00582673.cpp
+@@ -17,74 +17,33 @@
+ //   read into a local before the call; the CWideString temporary is homed on the symbol's argument slot.
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_QUICKACCESS
++#define FABLE_RETAIL_CTCINVENTORY_PCMENUS
++#define FABLE_RETAIL_CTCINVENTORY_ITEMCATEGORYLIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-#include "engine/CCountedPointer.h"
+-#pragma optimize("y", off)
+ #pragma optimize("s", on)
+-class CWideString {
+-public:
+-    void* PStringData;
+-    ~CWideString();
+-};
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);
+-    ~CCharString();
+-};
+-namespace NGameText {
+-class CDataBank {
+-public:
+-    const CWideString GetTextBySymbol(const CCharString& symbol) const;
+-};
+-}
++#include "engine/ETCInterfaceType.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CTCInventory.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CText.h"
+ 
+-namespace NUISystem {
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049();
+-    virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+-    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
+-    virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089();
+-    virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099();
+-    virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109();
+-    virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
+-    virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129();
+-    virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+-    virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+-    virtual void SetText(const CWideString& text, bool a, bool b);
+-};
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();
+-public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);
+-};
+-}
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private:
+-public:
+-    unsigned char _pad[0x14];
+-    CCountedPointer<NGameText::CDataBank> PTextBank;
+-};
+-class CTCInventory {
+-private:
+-    CCountedPointer<NUISystem::CComponent> CreateMenuDescPC(const CCharString& descriptionSymbol);
+-};
+ CCountedPointer<NUISystem::CComponent> CTCInventory::CreateMenuDescPC(const CCharString& descriptionSymbol)
+ {
+     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+     CCountedPointer<NUISystem::CComponent> description(manager->CreateComponent("PC_DESCRIPTION", false));
+-    const NGameText::CDataBank* bank = CMainGameComponent::Get()->PTextBank.operator->();
+-    description->SetText(bank->GetTextBySymbol(descriptionSymbol), true, true);
++    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
++    static_cast<NUISystem::CText*>(description.Get())->SetValue(bank.GetTextBySymbol(descriptionSymbol), true, true);
+     return description;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDesc_005820e7.cpp b/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDesc_005820e7.cpp
+index ddca90e0f9..dcb1236e22 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDesc_005820e7.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_CreateMenuDesc_005820e7.cpp
+@@ -17,74 +17,33 @@
+ //   read into a local before the call; the CWideString temporary is homed on the symbol's argument slot.
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_QUICKACCESS
++#define FABLE_RETAIL_CTCINVENTORY_CONSOLEMENUS
++#define FABLE_RETAIL_CTCINVENTORY_CONSOLEMENU_HELPERS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-#include "engine/CCountedPointer.h"
+-#pragma optimize("y", off)
+ #pragma optimize("s", on)
+-class CWideString {
+-public:
+-    void* PStringData;
+-    ~CWideString();
+-};
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);
+-    ~CCharString();
+-};
+-namespace NGameText {
+-class CDataBank {
+-public:
+-    const CWideString GetTextBySymbol(const CCharString& symbol) const;
+-};
+-}
++#include "engine/ETCInterfaceType.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CTCInventory.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CText.h"
+ 
+-namespace NUISystem {
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049();
+-    virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+-    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
+-    virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089();
+-    virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099();
+-    virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109();
+-    virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
+-    virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129();
+-    virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+-    virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+-    virtual void SetText(const CWideString& text, bool a, bool b);
+-};
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();
+-public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);
+-};
+-}
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private:
+-public:
+-    unsigned char _pad[0x14];
+-    CCountedPointer<NGameText::CDataBank> PTextBank;
+-};
+-class CTCInventory {
+-private:
+-    CCountedPointer<NUISystem::CComponent> CreateMenuDesc(const CCharString& descriptionSymbol);
+-};
+ CCountedPointer<NUISystem::CComponent> CTCInventory::CreateMenuDesc(const CCharString& descriptionSymbol)
+ {
+     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+     CCountedPointer<NUISystem::CComponent> description(manager->CreateComponent("UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF", false));
+-    const NGameText::CDataBank* bank = CMainGameComponent::Get()->PTextBank.operator->();
+-    description->SetText(bank->GetTextBySymbol(descriptionSymbol), true, true);
++    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
++    static_cast<NUISystem::CText*>(description.Get())->SetValue(bank.GetTextBySymbol(descriptionSymbol), true, true);
+     return description;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshBuyDescriptionsPC_005ae9de.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshBuyDescriptionsPC_005ae9de.cpp
+index 911b50ee24..261213bc36 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshBuyDescriptionsPC_005ae9de.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshBuyDescriptionsPC_005ae9de.cpp
+@@ -29,158 +29,46 @@
+ //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
+ //   0x013B8B80 BUY_ITEM_DESC_STRING (anonymous namespace; initializer 0x0121AA1D), was g_BuyItemDescriptionString.
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_BUYITEMPC
++#define FABLE_RETAIL_CTCINVENTORYTRADE_TRADEDESCRIPTION
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CDELETION
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33
+ #pragma optimize("s", on)
+-#pragma optimize("y", off)
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);                                  // 0x0099EBF0
+-    CCharString(const CCharString& other);                                             // 0x0099EC30
+-    ~CCharString();                                                                    // 0x0099EAE0
+-};
+-
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CCountedPointer.h"
+-
+-// Port (NF241, 2026-11-22, the list<CComponent*> family pass): the row-local std::allocator / list / pair models replaced by the
+-//   shared STLport 4.6 ones (stlport/fable_containers.h). The inlined ~CDeletion's list destructor call binds 0x0042ABCA as
+-//   _List_base<CComponent*>::~_List_base (was ??1?$list@..): retail 0x0042B6D2 is list's own size-optimised `~list() {}`, a 5-byte
+-//   `jmp 0x0042ABCA` (STLport 4.6 _list.h keeps the clear + free in ~_List_base); FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE declares
+-//   the base destructor out of line, as this TU calls it. The map / tree iterator models stay row-local (in place).
+-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-
+-namespace NUISystem { class CComponent; }
+-
+-namespace std {
+-
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                                                      // +0x00
+-    _Rb_tree_node_base* _M_parent;                                                     // +0x04
+-    _Rb_tree_node_base* _M_left;                                                       // +0x08
+-    _Rb_tree_node_base* _M_right;                                                      // +0x0c
+-};
+-
+-template <class _Dummy> class _Rb_global {
+-public:
+-    static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* __x);                  // 0x004292C0
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                                             // +0x10
+-};
+-
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    _Value* operator->() const { return &(operator*()); }
+-    _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
+-    bool operator!=(const _Rb_tree_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Key, class _Tp> class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree_iterator<value_type> iterator;
+-    _Rb_tree_node_base* _M_header;                                                     // +0x00
+-    unsigned int        _M_node_count;                                                 // +0x04
+-    unsigned char       _M_key_compare;                                                // +0x08
+-    iterator begin() { return iterator(_M_header->_M_left); }
+-    iterator end() { return iterator(_M_header); }
+-};
+-
+-}
+-
+-namespace NUISystem {
+-
+-enum EDeletionMethod { DELETION_METHOD_NONE, DELETION_METHOD_1 };
+-
+-class CDeletion {
+-public:
+-    EDeletionMethod                 Method;                                            // +0x00
+-    std::list<CComponent*>          AssociatedParents;                                 // +0x04
+-    CDeletion();                                                                       // 0x0042BED4
+-    CDeletion(const CDeletion& other);                                                 // 0x0042CD84
+-};
+-
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CComponent* FindChild(CCharString name);                                   // slot 3 (+0x0c)
+-    virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021();
+-    virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+-    virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033();
+-    virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045();
+-    virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+-    virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057();
+-    virtual void v058(); virtual void v059();
+-    virtual void AddChild(CCountedPointer<CComponent>& child);                         // slot 60 (+0xf0)
+-    virtual void v061();
+-    virtual void SetDeletion(CDeletion deletion);                                      // slot 62 (+0xf8)
+-    virtual void v063();
+-    virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075();
+-    virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081();
+-    virtual void v082();
+-    virtual void SetName(const CCharString& name);                                     // slot 83 (+0x14c)
+-    virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088();
+-    virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094();
+-    virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100();
+-    virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106();
+-    virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112();
+-    virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+-    virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123();
+-    virtual void AddPositionChild(CComponent* child);                                  // slot 124 (+0x1f0)
+-    virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130();
+-    virtual void v131(); virtual void v132(); virtual void v133();
+-};
+-
+-class CViewport : public CComponent {
+-public:
+-    virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+-    virtual void v140(); virtual void v141();
+-    virtual void AddFakeChild(CComponent* child);                                      // slot 142 (+0x238)
+-};
+-
+-}
++#include "engine/CTCInventoryTrade.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CDeletion.h"
++#include "engine/NUISystem_CViewport.h"
+ 
+ namespace { extern CCharString BUY_ITEM_DESC_STRING; }                                        // 0x013B8B80
+ 
+-class CTCInventoryTrade {
+-public:
+-    void*                   __vftable;                                                 // +0x000
+-    unsigned char           _pad_0x004[0x144 - 0x004];
+-    std::map<NUISystem::CComponent*, std::pair<long, long> > ItemsToBuy;              // +0x144
+-    std::map<NUISystem::CComponent*, std::pair<long, long> > ItemsToSell;             // +0x150
+-    unsigned char           _pad_0x15c[0x224 - 0x15c];
+-    NUISystem::CComponent*  PCurrentOpenTradeMenu;                                     // +0x224
+-    NUISystem::CComponent* ConstructTradeDescription(long defIndex, unsigned long count, bool buying,
+-                                                     bool special);                    // 0x005AD571
+-    void RefreshBuyDescriptionsPC(NUISystem::CComponent* parent);
+-};
+-
+ void CTCInventoryTrade::RefreshBuyDescriptionsPC(NUISystem::CComponent* parent)
+ {
+     NUISystem::CViewport* viewport =
+-        (NUISystem::CViewport*)PCurrentOpenTradeMenu->FindChild(CCharString("PC_DESCRIPTION_VIEWPORT"));
++        static_cast<NUISystem::CViewport*>(PCurrentOpenTradeMenu->FindChild(CCharString("PC_DESCRIPTION_VIEWPORT")));
+     for (std::map<NUISystem::CComponent*, std::pair<long, long> >::iterator it = ItemsToBuy.begin();
+          it != ItemsToBuy.end(); ++it) {
+         NUISystem::CComponent* oldDescription = (*it).first->FindChild(BUY_ITEM_DESC_STRING);
+         if (oldDescription != 0) {
+             NUISystem::CDeletion deletion;
+-            deletion.Method = NUISystem::DELETION_METHOD_1;
++            deletion.Method = NUISystem::CDeletion::UI_DELETE_THIS_INSTANCE;
+             oldDescription->SetDeletion(deletion);
+             CCountedPointer<NUISystem::CComponent> description(ConstructTradeDescription((*it).second.first, 1, true, false));
+             parent->AddPositionChild(description.Get());
+             description->SetName(BUY_ITEM_DESC_STRING);
+-            (*it).first->AddChild(description);
++            (*it).first->AddChildDynamically(description);
+             viewport->AddFakeChild(description.Get());
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshDescriptions_005ae6af.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshDescriptions_005ae6af.cpp
+index df2190a3c1..a2091514d9 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshDescriptions_005ae6af.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshDescriptions_005ae6af.cpp
+@@ -29,160 +29,45 @@
+ //   0x013B8B80 BUY_ITEM_DESC_STRING (anonymous namespace; initializer 0x0121AA1D), was g_BuyItemDescriptionString.
+ //   0x013B8B7C SELL_ITEM_DESC_STRING (anonymous namespace; initializer 0x0121AA00), was g_SellItemDescriptionString.
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_BUYITEMPC
++#define FABLE_RETAIL_CTCINVENTORYTRADE_TRADEDESCRIPTION
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CDELETION
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33
+ #pragma optimize("s", on)
+-#pragma optimize("y", off)
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);                                  // 0x0099EBF0
+-    CCharString(const CCharString& other);                                             // 0x0099EC30
+-    ~CCharString();                                                                    // 0x0099EAE0
+-};
+-
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CCountedPointer.h"
+-
+-// Port (NF241, 2026-11-22, the list<CComponent*> family pass): the row-local std::allocator / list / pair / vector models replaced by the
+-//   shared STLport 4.6 ones (stlport/fable_containers.h). The inlined ~CDeletion's list destructor call binds 0x0042ABCA as
+-//   _List_base<CComponent*>::~_List_base (was ??1?$list@..): retail 0x0042B6D2 is list's own size-optimised `~list() {}`, a 5-byte
+-//   `jmp 0x0042ABCA` (STLport 4.6 _list.h keeps the clear + free in ~_List_base); FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE declares
+-//   the base destructor out of line, as this TU calls it. The map / tree iterator models stay row-local (in place).
+-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-
+-namespace NUISystem { class CComponent; }
+-
+-namespace std {
+-
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                                                      // +0x00
+-    _Rb_tree_node_base* _M_parent;                                                     // +0x04
+-    _Rb_tree_node_base* _M_left;                                                       // +0x08
+-    _Rb_tree_node_base* _M_right;                                                      // +0x0c
+-};
+-
+-template <class _Dummy> class _Rb_global {
+-public:
+-    static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* __x);                  // 0x004292C0
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                                             // +0x10
+-};
+-
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    _Value* operator->() const { return &(operator*()); }
+-    _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
+-    bool operator!=(const _Rb_tree_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Key, class _Tp> class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree_iterator<value_type> iterator;
+-    _Rb_tree_node_base* _M_header;                                                     // +0x00
+-    unsigned int        _M_node_count;                                                 // +0x04
+-    unsigned char       _M_key_compare;                                                // +0x08
+-    iterator begin() { return iterator(_M_header->_M_left); }
+-    iterator end() { return iterator(_M_header); }
+-};
+-
+-}
+-
+-namespace NUISystem {
+-
+-enum EDeletionMethod { DELETION_METHOD_NONE, DELETION_METHOD_1 };
+-
+-class CDeletion {
+-public:
+-    EDeletionMethod                 Method;                                            // +0x00
+-    std::list<CComponent*>          AssociatedParents;                                 // +0x04
+-    CDeletion();                                                                       // 0x0042BED4
+-    CDeletion(const CDeletion& other);                                                 // 0x0042CD84
+-};
+-
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CComponent* FindChild(CCharString name);                                   // slot 3 (+0x0c)
+-    virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021();
+-    virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+-    virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033();
+-    virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045();
+-    virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+-    virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057();
+-    virtual void v058(); virtual void v059();
+-    virtual void AddChild(CCountedPointer<CComponent>& child);                         // slot 60 (+0xf0)
+-    virtual void v061();
+-    virtual void SetDeletion(CDeletion deletion);                                      // slot 62 (+0xf8)
+-    virtual void v063();
+-    virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075();
+-    virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081();
+-    virtual void v082();
+-    virtual void SetName(const CCharString& name);                                     // slot 83 (+0x14c)
+-    virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088();
+-    virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094();
+-    virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100();
+-    virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106();
+-    virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112();
+-    virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+-    virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123();
+-    virtual void AddPositionChild(CComponent* child);                                  // slot 124 (+0x1f0)
+-    virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130();
+-    virtual void v131(); virtual void v132(); virtual void v133();
+-};
+-
+-class CViewport : public CComponent {
+-public:
+-    virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+-    virtual void v140(); virtual void v141();
+-    virtual void AddFakeChild(CComponent* child);                                      // slot 142 (+0x238)
+-};
+-
+-}
++#include "engine/CTCInventoryTrade.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CDeletion.h"
++#include "engine/NUISystem_CViewport.h"
+ 
+ namespace { extern CCharString BUY_ITEM_DESC_STRING; }                                        // 0x013B8B80
+ namespace { extern CCharString SELL_ITEM_DESC_STRING; }                                       // 0x013B8B7C
+ 
+-
+-class CTCInventoryTrade {
+-public:
+-    void*                   __vftable;                                                 // +0x000
+-    unsigned char           _pad_0x004[0x00c - 0x004];
+-    std::vector<NUISystem::CComponent*> Components;                                    // +0x00c (CTCInventoryBase)
+-    unsigned char           _pad_0x018[0x144 - 0x018];
+-    std::map<NUISystem::CComponent*, std::pair<long, long> > ItemsToBuy;              // +0x144
+-    std::map<NUISystem::CComponent*, std::pair<long, long> > ItemsToSell;             // +0x150
+-    unsigned char           _pad_0x15c[0x224 - 0x15c];
+-    NUISystem::CComponent*  PCurrentOpenTradeMenu;                                     // +0x224
+-    NUISystem::CComponent* ConstructTradeDescription(long defIndex, unsigned long count, bool buying,
+-                                                     bool special);                    // 0x005AD571
+-    void RefreshDescriptions();
+-};
+-
+ void CTCInventoryTrade::RefreshDescriptions()
+ {
+     NUISystem::CViewport* viewport =
+-        (NUISystem::CViewport*)Components[0]->FindChild(CCharString("UI_SCROLLING_VIEWPORT_TEXT_AREA"));
++        static_cast<NUISystem::CViewport*>(Components[0]->FindChild(CCharString("UI_SCROLLING_VIEWPORT_TEXT_AREA")));
+     for (std::map<NUISystem::CComponent*, std::pair<long, long> >::iterator it = ItemsToBuy.begin();
+          it != ItemsToBuy.end(); ++it) {
+         NUISystem::CComponent* oldDescription = (*it).first->FindChild(BUY_ITEM_DESC_STRING);
+         if (oldDescription != 0) {
+             NUISystem::CDeletion deletion;
+-            deletion.Method = NUISystem::DELETION_METHOD_1;
++            deletion.Method = NUISystem::CDeletion::UI_DELETE_THIS_INSTANCE;
+             oldDescription->SetDeletion(deletion);
+             CCountedPointer<NUISystem::CComponent> description(ConstructTradeDescription((*it).second.first, 1, true, false));
+             description->SetName(BUY_ITEM_DESC_STRING);
+-            (*it).first->AddChild(description);
++            (*it).first->AddChildDynamically(description);
+             viewport->AddFakeChild(description.Get());
+         }
+     }
+@@ -191,12 +76,12 @@ void CTCInventoryTrade::RefreshDescriptions()
+         NUISystem::CComponent* oldDescription = (*it2).first->FindChild(SELL_ITEM_DESC_STRING);
+         if (oldDescription != 0) {
+             NUISystem::CDeletion deletion;
+-            deletion.Method = NUISystem::DELETION_METHOD_1;
++            deletion.Method = NUISystem::CDeletion::UI_DELETE_THIS_INSTANCE;
+             oldDescription->SetDeletion(deletion);
+             CCountedPointer<NUISystem::CComponent> description(ConstructTradeDescription((*it2).second.first, 1, false, false));
+             description->SetName(SELL_ITEM_DESC_STRING);
+-            (*it2).first->AddChild(description);
++            (*it2).first->AddChildDynamically(description);
+             viewport->AddFakeChild(description.Get());
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshSellDescriptionsPC_005aeaee.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshSellDescriptionsPC_005aeaee.cpp
+index 2aa006cb76..c7398da9d8 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshSellDescriptionsPC_005aeaee.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_RefreshSellDescriptionsPC_005aeaee.cpp
+@@ -29,158 +29,46 @@
+ //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
+ //   0x013B8B7C SELL_ITEM_DESC_STRING (anonymous namespace; initializer 0x0121AA00), was g_SellItemDescriptionString.
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_BUYITEMPC
++#define FABLE_RETAIL_CTCINVENTORYTRADE_TRADEDESCRIPTION
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CDELETION
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33
+ #pragma optimize("s", on)
+-#pragma optimize("y", off)
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);                                  // 0x0099EBF0
+-    CCharString(const CCharString& other);                                             // 0x0099EC30
+-    ~CCharString();                                                                    // 0x0099EAE0
+-};
+-
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CCountedPointer.h"
+-
+-// Port (NF241, 2026-11-22, the list<CComponent*> family pass): the row-local std::allocator / list / pair models replaced by the
+-//   shared STLport 4.6 ones (stlport/fable_containers.h). The inlined ~CDeletion's list destructor call binds 0x0042ABCA as
+-//   _List_base<CComponent*>::~_List_base (was ??1?$list@..): retail 0x0042B6D2 is list's own size-optimised `~list() {}`, a 5-byte
+-//   `jmp 0x0042ABCA` (STLport 4.6 _list.h keeps the clear + free in ~_List_base); FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE declares
+-//   the base destructor out of line, as this TU calls it. The map / tree iterator models stay row-local (in place).
+-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-
+-namespace NUISystem { class CComponent; }
+-
+-namespace std {
+-
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                                                      // +0x00
+-    _Rb_tree_node_base* _M_parent;                                                     // +0x04
+-    _Rb_tree_node_base* _M_left;                                                       // +0x08
+-    _Rb_tree_node_base* _M_right;                                                      // +0x0c
+-};
+-
+-template <class _Dummy> class _Rb_global {
+-public:
+-    static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* __x);                  // 0x004292C0
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                                             // +0x10
+-};
+-
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    _Value* operator->() const { return &(operator*()); }
+-    _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
+-    bool operator!=(const _Rb_tree_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Key, class _Tp> class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree_iterator<value_type> iterator;
+-    _Rb_tree_node_base* _M_header;                                                     // +0x00
+-    unsigned int        _M_node_count;                                                 // +0x04
+-    unsigned char       _M_key_compare;                                                // +0x08
+-    iterator begin() { return iterator(_M_header->_M_left); }
+-    iterator end() { return iterator(_M_header); }
+-};
+-
+-}
+-
+-namespace NUISystem {
+-
+-enum EDeletionMethod { DELETION_METHOD_NONE, DELETION_METHOD_1 };
+-
+-class CDeletion {
+-public:
+-    EDeletionMethod                 Method;                                            // +0x00
+-    std::list<CComponent*>          AssociatedParents;                                 // +0x04
+-    CDeletion();                                                                       // 0x0042BED4
+-    CDeletion(const CDeletion& other);                                                 // 0x0042CD84
+-};
+-
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CComponent* FindChild(CCharString name);                                   // slot 3 (+0x0c)
+-    virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021();
+-    virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+-    virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033();
+-    virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045();
+-    virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+-    virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057();
+-    virtual void v058(); virtual void v059();
+-    virtual void AddChild(CCountedPointer<CComponent>& child);                         // slot 60 (+0xf0)
+-    virtual void v061();
+-    virtual void SetDeletion(CDeletion deletion);                                      // slot 62 (+0xf8)
+-    virtual void v063();
+-    virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075();
+-    virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081();
+-    virtual void v082();
+-    virtual void SetName(const CCharString& name);                                     // slot 83 (+0x14c)
+-    virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088();
+-    virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094();
+-    virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100();
+-    virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106();
+-    virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112();
+-    virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+-    virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123();
+-    virtual void AddPositionChild(CComponent* child);                                  // slot 124 (+0x1f0)
+-    virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130();
+-    virtual void v131(); virtual void v132(); virtual void v133();
+-};
+-
+-class CViewport : public CComponent {
+-public:
+-    virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+-    virtual void v140(); virtual void v141();
+-    virtual void AddFakeChild(CComponent* child);                                      // slot 142 (+0x238)
+-};
+-
+-}
++#include "engine/CTCInventoryTrade.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CDeletion.h"
++#include "engine/NUISystem_CViewport.h"
+ 
+ namespace { extern CCharString SELL_ITEM_DESC_STRING; }                                       // 0x013B8B7C
+ 
+-class CTCInventoryTrade {
+-public:
+-    void*                   __vftable;                                                 // +0x000
+-    unsigned char           _pad_0x004[0x144 - 0x004];
+-    std::map<NUISystem::CComponent*, std::pair<long, long> > ItemsToBuy;              // +0x144
+-    std::map<NUISystem::CComponent*, std::pair<long, long> > ItemsToSell;             // +0x150
+-    unsigned char           _pad_0x15c[0x224 - 0x15c];
+-    NUISystem::CComponent*  PCurrentOpenTradeMenu;                                     // +0x224
+-    NUISystem::CComponent* ConstructTradeDescription(long defIndex, unsigned long count, bool buying,
+-                                                     bool special);                    // 0x005AD571
+-    void RefreshSellDescriptionsPC(NUISystem::CComponent* parent);
+-};
+-
+ void CTCInventoryTrade::RefreshSellDescriptionsPC(NUISystem::CComponent* parent)
+ {
+     NUISystem::CViewport* viewport =
+-        (NUISystem::CViewport*)PCurrentOpenTradeMenu->FindChild(CCharString("PC_DESCRIPTION_VIEWPORT"));
++        static_cast<NUISystem::CViewport*>(PCurrentOpenTradeMenu->FindChild(CCharString("PC_DESCRIPTION_VIEWPORT")));
+     for (std::map<NUISystem::CComponent*, std::pair<long, long> >::iterator it = ItemsToSell.begin();
+          it != ItemsToSell.end(); ++it) {
+         NUISystem::CComponent* oldDescription = (*it).first->FindChild(SELL_ITEM_DESC_STRING);
+         if (oldDescription != 0) {
+             NUISystem::CDeletion deletion;
+-            deletion.Method = NUISystem::DELETION_METHOD_1;
++            deletion.Method = NUISystem::CDeletion::UI_DELETE_THIS_INSTANCE;
+             oldDescription->SetDeletion(deletion);
+             CCountedPointer<NUISystem::CComponent> description(ConstructTradeDescription((*it).second.first, 1, false, false));
+             parent->AddPositionChild(description.Get());
+             description->SetName(SELL_ITEM_DESC_STRING);
+-            (*it).first->AddChild(description);
++            (*it).first->AddChildDynamically(description);
+             viewport->AddFakeChild(description.Get());
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613.cpp
+index 9ac0729432..281502ffd7 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613.cpp
+@@ -17,75 +17,31 @@
+ //   read into a local before the call; the CWideString temporary is homed on the symbol's argument slot.
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SCREEN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-#include "engine/CCountedPointer.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+ #pragma optimize("s", on)
+-class CWideString {
+-public:
+-    void* PStringData;
+-    ~CWideString();
+-};
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);
+-    ~CCharString();
+-};
+-namespace NGameText {
+-class CDataBank {
+-public:
+-    const CWideString GetTextBySymbol(const CCharString& symbol) const;
+-};
+-}
++#include "engine/ETCInterfaceType.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CTCInventoryClothing.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CText.h"
+ 
+-namespace NUISystem {
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049();
+-    virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+-    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
+-    virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089();
+-    virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099();
+-    virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109();
+-    virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
+-    virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129();
+-    virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+-    virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+-    virtual void SetText(const CWideString& text, bool a, bool b);
+-};
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();
+-public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);
+-};
+-}
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private:
+-public:
+-    unsigned char _pad[0x14];
+-    CCountedPointer<NGameText::CDataBank> PTextBank;
+-};
+-class CTCInventoryClothing {
+-private:
+-    CCountedPointer<NUISystem::CComponent> CreateMenuDescPC(const CCharString& descriptionSymbol);
+-};
+ CCountedPointer<NUISystem::CComponent> CTCInventoryClothing::CreateMenuDescPC(const CCharString& descriptionSymbol)
+ {
+     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+     CCountedPointer<NUISystem::CComponent> description(manager->CreateComponent("PC_DESCRIPTION", false));
+-    const NGameText::CDataBank* bank = CMainGameComponent::Get()->PTextBank.operator->();
+-    description->SetText(bank->GetTextBySymbol(descriptionSymbol), true, true);
++    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
++    static_cast<NUISystem::CText*>(description.Get())->SetValue(bank.GetTextBySymbol(descriptionSymbol), true, true);
+     return description;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c.cpp
+index 2723ed34ae..4fc8aac547 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c.cpp
+@@ -17,75 +17,32 @@
+ //   read into a local before the call; the CWideString temporary is homed on the symbol's argument slot.
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_SCREEN
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_LISTS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-#include "engine/CCountedPointer.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+ #pragma optimize("s", on)
+-class CWideString {
+-public:
+-    void* PStringData;
+-    ~CWideString();
+-};
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);
+-    ~CCharString();
+-};
+-namespace NGameText {
+-class CDataBank {
+-public:
+-    const CWideString GetTextBySymbol(const CCharString& symbol) const;
+-};
+-}
++#include "engine/ETCInterfaceType.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CTCInventoryClothing.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CText.h"
+ 
+-namespace NUISystem {
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049();
+-    virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+-    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
+-    virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089();
+-    virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099();
+-    virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109();
+-    virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
+-    virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129();
+-    virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+-    virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+-    virtual void SetText(const CWideString& text, bool a, bool b);
+-};
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();
+-public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);
+-};
+-}
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private:
+-public:
+-    unsigned char _pad[0x14];
+-    CCountedPointer<NGameText::CDataBank> PTextBank;
+-};
+-class CTCInventoryClothing {
+-private:
+-    CCountedPointer<NUISystem::CComponent> CreateMenuDesc(const CCharString& descriptionSymbol);
+-};
+ CCountedPointer<NUISystem::CComponent> CTCInventoryClothing::CreateMenuDesc(const CCharString& descriptionSymbol)
+ {
+     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+     CCountedPointer<NUISystem::CComponent> description(manager->CreateComponent("UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF", false));
+-    const NGameText::CDataBank* bank = CMainGameComponent::Get()->PTextBank.operator->();
+-    description->SetText(bank->GetTextBySymbol(descriptionSymbol), true, true);
++    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
++    static_cast<NUISystem::CText*>(description.Get())->SetValue(bank.GetTextBySymbol(descriptionSymbol), true, true);
+     return description;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateExperienceSliders_005cdd86.cpp b/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateExperienceSliders_005cdd86.cpp
+index d743f41c93..6d03e50c45 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateExperienceSliders_005cdd86.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateExperienceSliders_005cdd86.cpp
+@@ -1,4 +1,5 @@
+ // CTCInventoryStats::CreateExperienceSliders(NUISystem::CComponent* parent, long spacing, bool current) -- builds the four experience level sliders (general / strength / skill / will) under parent and returns them
++// Leaf: ?CreateExperienceSliders@CTCInventoryStats@@QAE?AV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@J_N@Z
+ // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+ //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+@@ -6,186 +7,83 @@
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY   // NF362: Reset<NUISystem::CComponent> pick-any copy = size-mode owner 0x00429C6F (NF352 opt-in; scaffolding, not retail)
+-#include "fable_compiler.h"
+-#include "engine/CCountedPointer.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYSTATS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
++#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_CMANAGER_LEVELSLIDER
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CDATABANK
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventoryStats.h"
++#include "engine/EHeroExperienceStatCategory.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CTCInventoryExperience.h"
++#include "engine/C2DCoordI.h"
++#include "engine/CRGBColour.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CUIState.h"
++#include "fable_game_text_bank.h"
++#include "fable_game.h"
+ #pragma optimize("s", on)
+-#define CTCBase CTCBaseLayout
+-#include "engine/CTCBase.h"
+-#undef CTCBase
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CWideString {
+-public:
+-    void* PStringData;
+-    ~CWideString();                                     // 0x0099B510
+-};
+-namespace NGameText {
+-class CDataBank {
+-public:
+-    const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
+-};
+-}
+-class C2DCoordI {
+-public:
+-    long X, Y;
+-    C2DCoordI(long x, long y) : X(x), Y(y) {}
+-};
+-class CRGBColour {
+-public:
+-    unsigned char B, G, R, A;
+-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-};
+-namespace NUISystem { class CComponent; }
+ 
+-class CMainGameComponent;
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private:
+-public:
+-    unsigned char _pad00[0x14];
+-    CCountedPointer<NGameText::CDataBank> PTextBank;    // +0x14
+-};
+-namespace NUISystem {
+-class CComponent {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+-    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
+-    virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-};
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();  // 0x0041E5F2
+-public:
+-    CComponent* CreateLevelSlider(const CWideString& text, const C2DCoordI& position, long level, long maxLevel,
+-                                  const CRGBColour& colour);   // 0x00427DC9
+-};
+-}
+-namespace std {
+-template <class T> class allocator { };
+-template <class T, class Alloc = allocator<T> > class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    vector(const vector& other);                        // 0x005D85DE
+-    ~vector() { if (_M_start) free(_M_start); }
+-    void push_back(const T& value);                     // 0x00486024
+-};
+-}
+-namespace std {                                                       // STLport 4.6 <bitset>: _Base_bitset<9> words + bitset<274>
+-template <unsigned int _Nb> class bitset { public:
+-    // the row lays the 9 words (36 bytes) out itself: the stand-in was an empty class
+-    bool test(unsigned int __pos) const;                            // 0x00410DE0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+-};
+-}
+-class CTCBase;
+-// agentNF15: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
+-//   0x0074EE90 idiom); 0x0040F020 is its LowerBound (NF14 / established spelling).
+-enum ETCInterfaceType { };
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class C> class CVectorMap;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
+-    value_type* _M_start;                                   // +0x00 (the STLport vector)
+-    value_type* _M_finish;                                  // +0x04
+-    value_type* LowerBound(const ETCInterfaceType& key);    // 0x0040F020
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    std::bitset<274> present;                                  // +0x20
+-    unsigned char _pad21[0x44 - 0x21];
+-    CInterfaceMap m_interfaces;                             // +0x44
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (present.test(interfaceType)) {
+-            ETCInterfaceType type = (ETCInterfaceType)interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            *ppOut = (T*)((it == map->_M_finish || interfaceType < it->first) ? map->_M_finish : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template<class T> FABLE_FORCEINLINE T* GetTC(long wanted)
+-    {
+-        T* component;
+-        GetInterface(&component, wanted);
+-        return component;
+-    }
+-};
+-class CTCInventoryExperience {
+-public:
+-    long GetOriginalExperience(long stat);                  // 0x0056EA9A
+-};
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_STRENGTH, HERO_EXPERIENCE_STAT_SKILL, HERO_EXPERIENCE_STAT_WILL };   // descriptive enumerators
+-class CTCHeroExperience {
+-public:
+-    unsigned char _pad00[0x14];
+-    long ExperiencePointsAvailableToSpend;                  // +0x14 (Ego_r.pdb)
+-    long GetStatExperience(EHeroExperienceStatCategory stat) const;   // 0x006D6510
+-};
+-class CTCBase : public CTCBaseLayout { };
+-class CTCInventoryStats : public CTCBase {
+-public:
+-    std::vector<NUISystem::CComponent*> CreateExperienceSliders(NUISystem::CComponent* parent, long spacing, bool current);
+-};
+ std::vector<NUISystem::CComponent*> CTCInventoryStats::CreateExperienceSliders(NUISystem::CComponent* parent, long spacing, bool current)
+ {
+-    NGameText::CDataBank* bank = CMainGameComponent::Get()->PTextBank.Data;
++    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
+     std::vector<NUISystem::CComponent*> sliders;
+     CTCInventoryExperience* experience;
+-    ParentThing->GetInterface(&experience, 0x16);
++    ParentThing->GetTC(TCI_INVENTORY_EXPERIENCE, &experience);
+     NUISystem::CManager* frontEnd = NUISystem::CManager::GetInstance();
+-    CTCHeroExperience* hero = ParentThing->GetTC<CTCHeroExperience>(0x68);
++    CTCHeroExperience* hero;
++    ParentThing->GetTC(TCI_HERO_EXPERIENCE, &hero);
+     CCountedPointer<NUISystem::CComponent> slider;
+     long level;
+     long value;
+-    value = hero->ExperiencePointsAvailableToSpend;
++    value = hero->GetExperiencePointsAvailableToSpend();
+     level = current ? value : experience->GetOriginalExperience(0);
+-    slider.Reset(frontEnd->CreateLevelSlider(bank->GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_GENERAL"), C2DCoordI(0, 0), value,
++    slider.Reset(frontEnd->CreateLevelSlider(bank.GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_GENERAL"), C2DCoordI(0, 0), value,
+                                              level, CRGBColour(0, 0xb4, 0, 0xff)));
+     parent->AddChild(slider);
+     sliders.push_back(slider.Get());
+-    value = hero->GetStatExperience(HERO_EXPERIENCE_STAT_STRENGTH);
++    value = hero->GetStatExperience(HERO_STAT_STRENGTH);
+     level = current ? value : experience->GetOriginalExperience(1);
+-    slider.Reset(frontEnd->CreateLevelSlider(bank->GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_STRENGTH"), C2DCoordI(0, spacing + 0x19), value,
++    slider.Reset(frontEnd->CreateLevelSlider(bank.GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_STRENGTH"), C2DCoordI(0, spacing + 0x19), value,
+                                              level, CRGBColour(0xb4, 0, 0, 0xff)));
+     parent->AddChild(slider);
+     sliders.push_back(slider.Get());
+-    value = hero->GetStatExperience(HERO_EXPERIENCE_STAT_SKILL);
++    value = hero->GetStatExperience(HERO_STAT_SKILL);
+     level = current ? value : experience->GetOriginalExperience(2);
+-    slider.Reset(frontEnd->CreateLevelSlider(bank->GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_SKILL"), C2DCoordI(0, (spacing + 0x19) * 2), value,
++    slider.Reset(frontEnd->CreateLevelSlider(bank.GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_SKILL"), C2DCoordI(0, (spacing + 0x19) * 2), value,
+                                              level, CRGBColour(0xb4, 0xb4, 0, 0xff)));
+     parent->AddChild(slider);
+     sliders.push_back(slider.Get());
+-    value = hero->GetStatExperience(HERO_EXPERIENCE_STAT_WILL);
++    value = hero->GetStatExperience(HERO_STAT_WILL);
+     level = current ? value : experience->GetOriginalExperience(3);
+-    slider.Reset(frontEnd->CreateLevelSlider(bank->GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_WILL"), C2DCoordI(0, (spacing + 0x19) * 3), value,
++    slider.Reset(frontEnd->CreateLevelSlider(bank.GetTextBySymbol("TEXT_GUI_STATS_EXPERIENCE_WILL"), C2DCoordI(0, (spacing + 0x19) * 3), value,
+                                              level, CRGBColour(0, 0, 0xb4, 0xff)));
+     parent->AddChild(slider);
+     sliders.push_back(slider.Get());
+     return sliders;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc.cpp b/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc.cpp
+index b4ecfe82d9..9b971db045 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc.cpp
+@@ -11,181 +11,25 @@
+ // "CreateTitle" for this twin of 0x005CCF0E).
+ // Shape: the definition name is a CCharString local reassigned when `statTitle` is false; the created component goes straight
+ // into a counted-pointer local whose inline operator-> reads the object word ([ebp-0Ch]).
+-// Leaf: CreateTitlePC
++// Leaf: ?CreateTitlePC@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINVENTORYSTATS
++#define FABLE_RETAIL_CTCINVENTORYSTATS_PERSONALITY
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+ #pragma optimize("s", on)
+-class CWideString { public:
+-    void* m_pStringData;
+-};
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length = -1);              // 0x0099EBF0
+-    ~CCharString();                                               // 0x0099EAE0
+-    const CCharString& operator=(const char* text);                     // 0x0099EFE0
+-};
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-namespace NUISystem {
+-class CComponent { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void v08();
+-    virtual void v09();
+-    virtual void v10();
+-    virtual void v11();
+-    virtual void v12();
+-    virtual void v13();
+-    virtual void v14();
+-    virtual void v15();
+-    virtual void v16();
+-    virtual void v17();
+-    virtual void v18();
+-    virtual void v19();
+-    virtual void v20();
+-    virtual void v21();
+-    virtual void v22();
+-    virtual void v23();
+-    virtual void v24();
+-    virtual void v25();
+-    virtual void v26();
+-    virtual void v27();
+-    virtual void v28();
+-    virtual void v29();
+-    virtual void v30();
+-    virtual void v31();
+-    virtual void v32();
+-    virtual void v33();
+-    virtual void v34();
+-    virtual void v35();
+-    virtual void v36();
+-    virtual void v37();
+-    virtual void v38();
+-    virtual void v39();
+-    virtual void v40();
+-    virtual void v41();
+-    virtual void v42();
+-    virtual void v43();
+-    virtual void v44();
+-    virtual void v45();
+-    virtual void v46();
+-    virtual void v47();
+-    virtual void v48();
+-    virtual void v49();
+-    virtual void v50();
+-    virtual void v51();
+-    virtual void v52();
+-    virtual void v53();
+-    virtual void v54();
+-    virtual void v55();
+-    virtual void v56();
+-    virtual void v57();
+-    virtual void v58();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-    virtual void v60();
+-    virtual void v61();
+-    virtual void v62();
+-    virtual void v63();
+-    virtual void v64();
+-    virtual void v65();
+-    virtual void v66();
+-    virtual void v67();
+-    virtual void v68();
+-    virtual void v69();
+-    virtual void v70();
+-    virtual void v71();
+-    virtual void v72();
+-    virtual void v73();
+-    virtual void v74();
+-    virtual void v75();
+-    virtual void v76();
+-    virtual void v77();
+-    virtual void v78();
+-    virtual void v79();
+-    virtual void v80();
+-    virtual void v81();
+-    virtual void v82();
+-    virtual void v83();
+-    virtual void v84();
+-    virtual void v85();
+-    virtual void v86();
+-    virtual void v87();
+-    virtual void v88();
+-    virtual void v89();
+-    virtual void v90();
+-    virtual void v91();
+-    virtual void v92();
+-    virtual void v93();
+-    virtual void v94();
+-    virtual void v95();
+-    virtual void v96();
+-    virtual void v97();
+-    virtual void v98();
+-    virtual void v99();
+-    virtual void v100();
+-    virtual void v101();
+-    virtual void v102();
+-    virtual void v103();
+-    virtual void v104();
+-    virtual void v105();
+-    virtual void v106();
+-    virtual void v107();
+-    virtual void v108();
+-    virtual void v109();
+-    virtual void v110();
+-    virtual void v111();
+-    virtual void v112();
+-    virtual void v113();
+-    virtual void v114();
+-    virtual void v115();
+-    virtual void v116();
+-    virtual void v117();
+-    virtual void v118();
+-    virtual void v119();
+-    virtual void v120();
+-    virtual void v121();
+-    virtual void v122();
+-    virtual void v123();
+-    virtual void v124();
+-    virtual void v125();
+-    virtual void v126();
+-    virtual void v127();
+-    virtual void v128();
+-    virtual void v129();
+-    virtual void v130();
+-    virtual void v131();
+-    virtual void v132();
+-    virtual void v133();
+-    virtual void v134();
+-    virtual void v135();
+-    virtual void v136();
+-    virtual void v137();
+-    virtual void v138();
+-    virtual void v139();
+-    virtual void v140();
+-    virtual void v141();
+-    virtual void v142();
+-    virtual void v143();
+-    virtual void SetText(const CWideString& text, bool a, bool b);     // slot 144 (+0x240)
+-};
+-class CManager { public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
+-}
+-
+-class CTCInventoryStats { public:
+-    void CreateTitlePC(const CWideString& text, NUISystem::CComponent* parent, bool statTitle);
+-};
++#include "engine/CTCInventoryStats.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CText.h"
+ 
+ void CTCInventoryStats::CreateTitlePC(const CWideString& text, NUISystem::CComponent* parent, bool statTitle)
+ {
+@@ -193,6 +37,6 @@ void CTCInventoryStats::CreateTitlePC(const CWideString& text, NUISystem::CCompo
+     if (!statTitle)
+         definition = "PC_STATS_PERSONALITY_VIEWPORT_TEXT2";
+     CCountedPointer<NUISystem::CComponent> title(NUISystem::CManager::GetInstance()->CreateComponent(definition, false));
+-    title->SetText(text, true, true);
++    static_cast<NUISystem::CText*>(title.Get())->SetValue(text, true, true);
+     parent->AddChild(title);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitle_005ccf0e.cpp b/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitle_005ccf0e.cpp
+index 0a2ff07e8c..d56612b6d1 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitle_005ccf0e.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryStats_CreateTitle_005ccf0e.cpp
+@@ -1,4 +1,5 @@
+ // CTCInventoryStats::CreateTitle(const CWideString& text, NUISystem::CComponent* parent, bool statTitle) -- creates a personality-stats title text component (the stat title, or the viewport text) and adds it under the parent
++// Leaf: ?CreateTitle@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CCF0E, length 120 bytes (`ret 0Ch`; `this` unused). Frame-pointer size TU:
+ // optimize("s", on).
+@@ -12,177 +13,21 @@
+ // into a counted-pointer local whose inline operator-> reads the object word ([ebp-0Ch]).
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINVENTORYSTATS
++#define FABLE_RETAIL_CTCINVENTORYSTATS_PERSONALITY
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+ #pragma optimize("s", on)
+-class CWideString { public:
+-    void* m_pStringData;
+-};
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length = -1);              // 0x0099EBF0
+-    ~CCharString();                                               // 0x0099EAE0
+-    const CCharString& operator=(const char* text);                     // 0x0099EFE0
+-};
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-namespace NUISystem {
+-class CComponent { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v04();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void v08();
+-    virtual void v09();
+-    virtual void v10();
+-    virtual void v11();
+-    virtual void v12();
+-    virtual void v13();
+-    virtual void v14();
+-    virtual void v15();
+-    virtual void v16();
+-    virtual void v17();
+-    virtual void v18();
+-    virtual void v19();
+-    virtual void v20();
+-    virtual void v21();
+-    virtual void v22();
+-    virtual void v23();
+-    virtual void v24();
+-    virtual void v25();
+-    virtual void v26();
+-    virtual void v27();
+-    virtual void v28();
+-    virtual void v29();
+-    virtual void v30();
+-    virtual void v31();
+-    virtual void v32();
+-    virtual void v33();
+-    virtual void v34();
+-    virtual void v35();
+-    virtual void v36();
+-    virtual void v37();
+-    virtual void v38();
+-    virtual void v39();
+-    virtual void v40();
+-    virtual void v41();
+-    virtual void v42();
+-    virtual void v43();
+-    virtual void v44();
+-    virtual void v45();
+-    virtual void v46();
+-    virtual void v47();
+-    virtual void v48();
+-    virtual void v49();
+-    virtual void v50();
+-    virtual void v51();
+-    virtual void v52();
+-    virtual void v53();
+-    virtual void v54();
+-    virtual void v55();
+-    virtual void v56();
+-    virtual void v57();
+-    virtual void v58();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-    virtual void v60();
+-    virtual void v61();
+-    virtual void v62();
+-    virtual void v63();
+-    virtual void v64();
+-    virtual void v65();
+-    virtual void v66();
+-    virtual void v67();
+-    virtual void v68();
+-    virtual void v69();
+-    virtual void v70();
+-    virtual void v71();
+-    virtual void v72();
+-    virtual void v73();
+-    virtual void v74();
+-    virtual void v75();
+-    virtual void v76();
+-    virtual void v77();
+-    virtual void v78();
+-    virtual void v79();
+-    virtual void v80();
+-    virtual void v81();
+-    virtual void v82();
+-    virtual void v83();
+-    virtual void v84();
+-    virtual void v85();
+-    virtual void v86();
+-    virtual void v87();
+-    virtual void v88();
+-    virtual void v89();
+-    virtual void v90();
+-    virtual void v91();
+-    virtual void v92();
+-    virtual void v93();
+-    virtual void v94();
+-    virtual void v95();
+-    virtual void v96();
+-    virtual void v97();
+-    virtual void v98();
+-    virtual void v99();
+-    virtual void v100();
+-    virtual void v101();
+-    virtual void v102();
+-    virtual void v103();
+-    virtual void v104();
+-    virtual void v105();
+-    virtual void v106();
+-    virtual void v107();
+-    virtual void v108();
+-    virtual void v109();
+-    virtual void v110();
+-    virtual void v111();
+-    virtual void v112();
+-    virtual void v113();
+-    virtual void v114();
+-    virtual void v115();
+-    virtual void v116();
+-    virtual void v117();
+-    virtual void v118();
+-    virtual void v119();
+-    virtual void v120();
+-    virtual void v121();
+-    virtual void v122();
+-    virtual void v123();
+-    virtual void v124();
+-    virtual void v125();
+-    virtual void v126();
+-    virtual void v127();
+-    virtual void v128();
+-    virtual void v129();
+-    virtual void v130();
+-    virtual void v131();
+-    virtual void v132();
+-    virtual void v133();
+-    virtual void v134();
+-    virtual void v135();
+-    virtual void v136();
+-    virtual void v137();
+-    virtual void v138();
+-    virtual void v139();
+-    virtual void v140();
+-    virtual void v141();
+-    virtual void v142();
+-    virtual void v143();
+-    virtual void SetText(const CWideString& text, bool a, bool b);     // slot 144 (+0x240)
+-};
+-class CManager { public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
+-}
+-
+-class CTCInventoryStats { public:
+-    void CreateTitle(const CWideString& text, NUISystem::CComponent* parent, bool statTitle);
+-};
++#include "engine/CTCInventoryStats.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CText.h"
+ 
+ void CTCInventoryStats::CreateTitle(const CWideString& text, NUISystem::CComponent* parent, bool statTitle)
+ {
+@@ -190,6 +35,6 @@ void CTCInventoryStats::CreateTitle(const CWideString& text, NUISystem::CCompone
+     if (!statTitle)
+         definition = "UI_STATS_PERSONALITY_VIEWPORT_TEXT2";
+     CCountedPointer<NUISystem::CComponent> title(NUISystem::CManager::GetInstance()->CreateComponent(definition, false));
+-    title->SetText(text, true, true);
++    static_cast<NUISystem::CText*>(title.Get())->SetValue(text, true, true);
+     parent->AddChild(title);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryStats_AddHeroAbility_005d64dd.cpp b/rebuild/src/compiled/00/5d/CTCInventoryStats_AddHeroAbility_005d64dd.cpp
+index ef117e9aef..a8f5ce7dcc 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryStats_AddHeroAbility_005d64dd.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryStats_AddHeroAbility_005d64dd.cpp
+@@ -26,193 +26,52 @@
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU   // NF364: Reset<CComponent> 0x00429C6F pick-any copy in this y-off / s-on TU
+-#include "fable_compiler.h"
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-#include "engine/CTCBase.h"
+-
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> class allocator { };
+-template <class _Tp> struct less { };
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > > class map {
+-public:
+-    void* _M_header;
+-    unsigned long _M_node_count;
+-    _Compare _M_key_compare;
+-    _Tp& operator[](const _Key& __k);                         // 0x0042D5B1 for <unsigned long, NUISystem::CUIState>
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    _Tp* end() { return _M_finish; }
+-    const _Tp* end() const { return _M_finish; }
+-};
+-template <unsigned int _Nb> class bitset {
+-public:
+-    unsigned long _M_w[(_Nb + 31) / 32];
+-    bool test(unsigned int __pos) const;                      // 0x00410DE0 for 274
+-};
+-}   // namespace std
+-
+-class CWideString {
+-public:
+-    void* PStringData;
+-    ~CWideString();                                           // 0x0099B510
+-};
+-class C2DCoordI {
+-public:
+-    long X;
+-    long Y;
+-    C2DCoordI(long x, long y) : X(x), Y(y) { }
+-};
+-class CRGBColour {
+-public:
+-    unsigned char R, G, B, A;
+-};
+-class CRGBFloatColour {
+-public:
+-    float R, G, B, A;
+-    CRGBFloatColour(float r, float g, float b, float a) : R(r), G(g), B(b), A(a) { }
+-};
+-#include "engine/CCountedPointer.h"
+-
+-#define CManager CManagerLayout
+-#include "engine/CManager.h"
+-#undef CManager
+-namespace NUISystem {
+-class CUIState {
+-public:
+-    unsigned long StateChangeFlag;
+-    long          StateChangeType;
+-    float         Position[2];
+-    float         Zoom[2];
+-    CRGBColour    Colour;                                     // +0x18
+-    float         UpdateTime;
+-    bool          LinearChange;
+-};
+-class CComponent {
+-public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+-    virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+-    virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017();
+-    virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
+-    virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041();
+-    virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
+-    virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053();
+-    virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058();
+-    virtual void AddChild(CCountedPointer<CComponent>& child);                        // slot 59 (+0xEC)
+-    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065();
+-    virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071();
+-    virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077();
+-    virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081();
+-    virtual std::map<unsigned long, CUIState>& GetStates();                           // slot 82 (+0x148)
+-};
+-class CManager {
+-public:
+-    static CManager* __fastcall GetInstance();                                        // 0x0041E5F2
+-    CComponent* CreateTickSlider(const CWideString& name, const C2DCoordI& position, long value, long maximum,
+-                                 const CRGBFloatColour& colour, float possibleValue, float width, bool a, bool b,
+-                                 const CRGBFloatColour& backColour, float height);    // 0x00427216
+-};
+-}   // namespace NUISystem
+-
+-enum EHeroAbility { };
+-enum ETCInterfaceType { };
+-template <class K, class V> class CKeyPairCompareLess { };
+-template <class T> class CArray : public std::vector<T> { };
+-template <class K, class V, class TCompare> class CVectorMap {
+-public:
+-    typedef std::pair<K, V> value_type;
+-    CArray<value_type> Data;                                  // +0x00
+-    TCompare           Compare;                               // +0x0C
+-    bool               Dirty;                                 // +0x0D
+-    value_type* LowerBound(const K& key);                     // 0x0040F020 for the TC map
+-    const value_type* LowerBound(const K& key) const;         // 0x004365B0
+-};
+-
+-#define CTCInventoryExperience CTCInventoryExperienceLayout
+-#include "engine/CTCInventoryExperience.h"
+-#undef CTCInventoryExperience
+-class CTCInventoryExperience : public CTCInventoryExperienceLayout {
+-public:
+-    enum { INTERFACE_TYPE = 0x16 };
+-    CWideString GetExperienceAbilityName(long ability);                               // 0x0056F2BD
+-    CRGBFloatColour GetExperienceAbilityColour(EHeroAbility ability);                 // 0x0056EDD2
+-};
+-#define CTCHeroExperience CTCHeroExperienceLayout
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYSTATS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYABILITIES
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
++#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_CRGBFLOATCOLOUR
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventoryStats.h"
+ #include "engine/CTCHeroExperience.h"
+-#undef CTCHeroExperience
+-class CTCHeroExperience : public CTCHeroExperienceLayout {
+-public:
+-    enum { INTERFACE_TYPE = 0x68 };
+-    long GetAbilityPossibleLevelUpAmount(EHeroAbility ability, float& fraction);     // 0x006D7B80
+-};
+-#define CTCInventoryAbilities CTCInventoryAbilitiesLayout
++#include "engine/CTCInventoryExperience.h"
+ #include "engine/CTCInventoryAbilities.h"
+-#undef CTCInventoryAbilities
+-class CTCInventoryAbilities : public CTCInventoryAbilitiesLayout {
+-public:
+-    enum { INTERFACE_TYPE = 0x6F };
+-    long GetAbilityLevel(EHeroAbility ability) const;                                 // 0x005EDE93
+-    long GetAbilityMaximumLevel(EHeroAbility ability) const;                          // 0x005EDEA3
+-};
+-
+-class CThing {
+-public:
+-    typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > TCMap;
+-    unsigned char    _pad00[0x20];
+-    std::bitset<274> UsingComponents;                         // +0x20
+-    TCMap            Components;                              // +0x44
+-    template <class T> FABLE_FORCEINLINE bool GetTC(T** out)
+-    {
+-        if (UsingComponents.test(T::INTERFACE_TYPE)) {
+-            TCMap* map = &Components;
+-            TCMap::value_type* it = map->LowerBound((ETCInterfaceType)T::INTERFACE_TYPE);
+-            if (it == map->Data.end() || T::INTERFACE_TYPE < it->first)
+-                it = map->Data.end();
+-            *out = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template <class T> FABLE_FORCEINLINE bool PeekTC(const T** out) const
+-    {
+-        if (UsingComponents.test(T::INTERFACE_TYPE)) {
+-            const TCMap* map = &Components;
+-            const TCMap::value_type* it = map->LowerBound((ETCInterfaceType)T::INTERFACE_TYPE);
+-            if (it == map->Data.end() || T::INTERFACE_TYPE < it->first)
+-                it = map->Data.end();
+-            *out = (const T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CTCInventoryStats : public CTCBase {
+-public:
+-    void AddHeroAbility(NUISystem::CComponent* parent, EHeroAbility ability, float& yPos);
+-};
++#include "engine/C2DCoordI.h"
++#include "engine/CRGBFloatColour.h"
++#include "engine/EHeroAbility.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CUIState.h"
++#pragma optimize("s", on)
+ 
+ void CTCInventoryStats::AddHeroAbility(NUISystem::CComponent* parent, EHeroAbility ability, float& yPos)
+ {
+     CTCInventoryExperience* experience;
+-    ParentThing->GetTC(&experience);
++    ParentThing->GetTC(TCI_INVENTORY_EXPERIENCE, &experience);
+     CWideString name = experience->GetExperienceAbilityName(ability);
+     CTCHeroExperience* heroExperience;
+-    ParentThing->GetTC(&heroExperience);
++    ParentThing->GetTC(TCI_HERO_EXPERIENCE, &heroExperience);
+     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+     const CTCInventoryAbilities* abilities;
+-    ParentThing->PeekTC(&abilities);
++    ParentThing->PeekTC(TCI_HERO_ABILITIES, &abilities);
+     CCountedPointer<NUISystem::CComponent> slider;
+     abilities->GetAbilityLevel(ability);
+     long level = abilities->GetAbilityLevel(ability);
+@@ -224,9 +83,9 @@ void CTCInventoryStats::AddHeroAbility(NUISystem::CComponent* parent, EHeroAbili
+                                            experience->GetExperienceAbilityColour(ability), possible, 303.0f,
+                                            false, false, CRGBFloatColour(0.0f, 0.0f, 0.0f, 1.0f), 73.0f));
+     if (level == -1) {
+-        NUISystem::CComponent* component = slider.Data;
++        NUISystem::CComponent* component = slider.Get();
+         component->GetStates()[0].Colour.A = 100;
+     }
+     parent->AddChild(slider);
+     yPos += 30.0f;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
+index 2ca72deeda..080151f9a2 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0.cpp
+@@ -15,175 +15,68 @@
+ // argument slot, tail-merged by VC7.1 after the literal push; the counted pointer's inline destructor releases the
+ // count block ({refs, __fastcall destroy, object}) and zeroes both words; the def pointer releases through the
+ // pointee's inline Release() (ecx) with no zero store.
+-// Pick-any (NF361): engine/CCountedPointer.h size-body opt-ins (NF352; Fidelity: scaffolding, not retail): the out-of-line
+-//   CCountedPointer<NUISystem::CComponent>::Reset copy takes owner 0x00429C6F's optimize("s", on) body, and the ReleaseData copy it calls owner 0x004291DE's.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RELEASEDATA_SIZE_BODY
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY
+-#include "fable_compiler.h"
+-void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* m_pStringData;
+-    CWideString();                                     // 0x0099AED0
+-    ~CWideString();                                    // 0x0099B510
+-};
+-void operator delete(void* p);                         // 0x00BFE9BC
+-
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                            // slot 1
+-    long m_refCount;                                   // +0x04
+-    void Release()
+-    {
+-        if (DecRefToZero(m_refCount))
+-            Destroy();
+-    }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            Object->Release();
+-    }
+-};
+-namespace NUISystem { class CUIMiscThingsDef : public CDefPointeeBase { public:}; }
+-using NUISystem::CUIMiscThingsDef;
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
+-    template <class T> bool GetDef(long globalIndex, CDefPointer<const T>* out) const;         // 0x0042B312 GetDef<NUISystem::CUIMiscThingsDef> (Ego_r.pdb)
+-};
+-void* FindDef_s7r_0();
+-long TmplSink_s7_0(const void* self, long seen);   // stand-in: the work FindDef_s7r_0 does (outside the bytes graded here)
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the FindDef_s7r_0 instantiation (template bodies are compiled in the caller's TU): reads the const-reference
+-// arguments (not the empty tags), stores the out pointers, lets no argument escape.
+-__declspec(noinline) void* FindDef_s7r_0()
+-{
+-    long r = TmplSink_s7_0(0, 0);
+-    return (void*)r;
+-}
+-#pragma auto_inline(on)
+-#pragma auto_inline(off)
+-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <> __declspec(noinline) bool CDefinitionManager::GetDef<NUISystem::CUIMiscThingsDef>(long p0, CDefPointer<const NUISystem::CUIMiscThingsDef>* out) const
++// Inline-budget: /d2inlT39 (smallest; T39 to T58 are right) -- Fable.exe calls Reset 0x00429C6F (at 0x005FB87E, one call for both containers) and expands the destructor and ReleaseData at the end of the function.
++// At T38 and below the destructor is called (246 bytes for 270), from T59 on and with the default Reset is expanded (393); /d2inlS4, S10 and S20 change nothing.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION_ALL
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++// Fidelity: scaffolding, not retail. Fable.exe kept the size-compiled copies of these three members of the component pointer; an explicit specialisation takes the optimize state at its place.
++namespace NUISystem { class CComponent; }
++#pragma optimize("s", on)
++template<> inline void CCountedPointer<NUISystem::CComponent>::ReleaseData() // 0x004291DE
+ {
+-    void* def = FindDef_s7r_0();
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef_s7(old);
+-        *(void**)out = def;
++    if (Info) {
++        --Info->RefCount;
++        if (Info->RefCount == 0) {
++            Info->DeleteFunc(Info->Data);
++            delete Info;
++        }
+     }
+-    return true;
++    Data = 0;
++    Info = 0;
+ }
+-#pragma auto_inline(on)
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-
+-#include "engine/CCountedPointer.h"
+-
+-namespace NUISystem {
+-class CComponent { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void v012();
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void v021();
+-    virtual void v022();
+-    virtual void v023();
+-    virtual void v024();
+-    virtual void v025();
+-    virtual void v026();
+-    virtual void v027();
+-    virtual void v028();
+-    virtual void v029();
+-    virtual void v030();
+-    virtual void v031();
+-    virtual void v032();
+-    virtual void v033();
+-    virtual void v034();
+-    virtual void v035();
+-    virtual void v036();
+-    virtual void v037();
+-    virtual void v038();
+-    virtual void v039();
+-    virtual void v040();
+-    virtual void v041();
+-    virtual void v042();
+-    virtual void v043();
+-    virtual void v044();
+-    virtual void v045();
+-    virtual void v046();
+-    virtual void v047();
+-    virtual void v048();
+-    virtual void v049();
+-    virtual void v050();
+-    virtual void v051();
+-    virtual void v052();
+-    virtual void v053();
+-    virtual void v054();
+-    virtual void v055();
+-    virtual void v056();
+-    virtual void v057();
+-    virtual void v058();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-};
+-class CManager { public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
++template<> inline CCountedPointer<NUISystem::CComponent>::~CCountedPointer() { ReleaseData(); } // 0x00429C53
++template<> inline void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data) // 0x00429C6F
++{
++    ReleaseData();
++    Data = data;
++    if (data)
++        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+ }
+-class CRegion;
+-
+-class CTCInventoryMap { public:
+-protected:
+-    void ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion& region, bool pc);   // NF35: Ego_r + FableWin access/const spelling (see the Leaf line)
+-public:
+-};
++#pragma optimize("", on)
++#include "engine/CDefPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NUISystem_CUIMiscThingsDef.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/CTCInventoryMap.h"
+ 
+ void CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion& region, bool pc)
+ {
+     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+     CWideString text;
+-    CDefPointer<const CUIMiscThingsDef> miscDef;
++    CDefPointer<const NUISystem::CUIMiscThingsDef> miscDef;
+     long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+-    CGameDefinitionManager::Get().GetDef(index, &miscDef);
++    CGameDefinitionManager::Get().CDefinitionManager::GetDef(index, &miscDef);
+     CCountedPointer<NUISystem::CComponent> container;
+     if (pc)
+         container.Reset(manager->CreateComponent("PC_MAP_KEYS_CONTAINER", false));
+     else
+         container.Reset(manager->CreateComponent("UI_MAP_KEYS_CONTAINER", false));
+     parent->AddChild(container);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/62/CTCQuickAccessMenu_ConstructItemCategoryList_00626e40.cpp b/rebuild/src/compiled/00/62/CTCQuickAccessMenu_ConstructItemCategoryList_00626e40.cpp
+index add841b2d2..0105f8a724 100644
+--- a/rebuild/src/compiled/00/62/CTCQuickAccessMenu_ConstructItemCategoryList_00626e40.cpp
++++ b/rebuild/src/compiled/00/62/CTCQuickAccessMenu_ConstructItemCategoryList_00626e40.cpp
+@@ -1,11 +1,98 @@
+ // CTCQuickAccessMenu::ConstructItemCategoryList(CWideString&, CList*, vector<pair<long,long> >&, CComponent*, bool) -- build a category and its item actions
+ // Leaf: ?ConstructItemCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@_N@Z
++// Unit: the file also defines GetItemsListUI 0x006276F0, whose row includes it. GetItemsListUI needs this function's body: VC7.1 then knows that the vectors it hands over do not escape.
++// Inline-budget: /d2inlT59 -- 0x00626E40 calls the list's _M_insert_dispatch 0x0042B4C3 (from T62 on it expands it, 1,497 bytes for 1,471); 0x006276F0 expands its last push_back and the
++// component pointer's constructor (at T58 and below 1,252 bytes for 1,260). T59, T60 and T61 give both functions their bytes; with the plain default the first one is wrong.
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CCOUNTEDPOINTER
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_QUICKACCESSMENU_ACTIVATE_PASS27
++#define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
++#define FABLE_RETAIL_CTCINVENTORY
++#define FABLE_RETAIL_CTCINVENTORY_QUICKACCESS
++#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_KINDS
++#define FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY
++#define FABLE_RETAIL_STLP_NUISYSTEM_LIST_SIZE_OWNERS_PASS27
++#define FABLE_RETAIL_STLP_LONG_LONG_STOCK_MAP_PASS33
++#define FABLE_RETAIL_CDELETION
++#define FABLE_RETAIL_CDELETION_SIZE_BODIES
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
++#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
++#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_nuisystem_list_owners.h"
++// Fidelity: scaffolding, not retail. Fable.exe kept the copies of units built for size of these three members of the component pointer and of the vector's three members;
++// VC7.1 gives an explicit specialisation the optimize state at its place, so each stands here with the text of the shared header. The includes above set the state back.
++#pragma optimize("s", on)
++template<> inline void CCountedPointer<NUISystem::CComponent>::ReleaseData() // 0x004291DE
++{
++    if (Info) {
++        --Info->RefCount;
++        if (Info->RefCount == 0) {
++            Info->DeleteFunc(Info->Data);
++            delete Info;
++        }
++    }
++    Data = 0;
++    Info = 0;
++}
++template<> inline CCountedPointer<NUISystem::CComponent>::~CCountedPointer() { ReleaseData(); } // 0x00429C53
++template<> inline CCountedPointer<NUISystem::CComponent>::CCountedPointer(NUISystem::CComponent* data) : Data(data) { if (Data) Info = new CCPPointerInfo(1, DeleteData, (void*)Data); else Info = 0; } // 0x00429C15
++namespace std {
++template<> inline pair<long, long>* __fastcall __uninitialized_copy(pair<long, long>* first, pair<long, long>* last, pair<long, long>* result, const __false_type&) // 0x00592D43
++{
++    pair<long, long>* cur = result;
++    for (; first != last; ++first, ++cur)
++        _Construct(&*cur, *first);
++    return cur;
++}
++}
++#pragma optimize("", on)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++namespace std {
++typedef pair<long, long> QuickAccessInventoryPair;
++// Inline-budget: __declspec(noinline) on _M_insert_overflow -- GetItemsListUI 0x006276F0 calls 0x0059400C from the push_back that it expands (0x006278C0); without the mark it
++// expands this body as well and has 1,412 bytes for 1,260. The body has to be visible: with it only declared the vectors escape and the function has 1,244 bytes.
++template<> __declspec(noinline) inline void vector<QuickAccessInventoryPair, allocator<QuickAccessInventoryPair> >::_M_insert_overflow(
++    iterator position, const QuickAccessInventoryPair& item, const __false_type&, size_type fillLength, bool atEnd)
++{
++    const size_type oldSize = size();
++    const size_type length = oldSize + (max)(oldSize, fillLength);
++    QuickAccessInventoryPair* newStart = this->_M_end_of_storage.allocate(length);
++    QuickAccessInventoryPair* newFinish = __uninitialized_copy(this->_M_start, position, newStart, __false_type());
++    if (fillLength == 1) {
++        _Construct(newFinish, item);
++        ++newFinish;
++    } else {
++        newFinish = __uninitialized_fill_n(newFinish, fillLength, item, __false_type());
++    }
++    if (!atEnd)
++        newFinish = __uninitialized_copy(position, this->_M_finish, newFinish, __false_type());
++    _M_clear();
++    _M_set(newStart, newFinish, newStart + length);
++}
++
++template<> inline void vector<QuickAccessInventoryPair, allocator<QuickAccessInventoryPair> >::push_back(const QuickAccessInventoryPair& pair)
++{
++    if (this->_M_finish != this->_M_end_of_storage._M_data) {
++        _Construct(this->_M_finish, pair);
++        ++this->_M_finish;
++    } else {
++        _M_insert_overflow(this->_M_finish, pair, _IsPODType(), 1, true);
++    }
++}
++}
++#pragma optimize("", on)
+ #include "engine/CTCBase.h"
+ #include "engine/CThing.h"
+ #include "engine/CTCTargetingBase.h"
+@@ -13,32 +100,20 @@
+ #include "engine/NUISystem_CManager.h"
+ #include "engine/NUISystem_CDeletion.h"
+ #include "engine/CTCInventoryStats.h"
++#include "stlport/fable_map.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventory.h"
++#include "engine/CTCInventoryItem.h"
+ #include "engine/CTCQuickAccessMenu.h"
+-#pragma auto_inline(off)
+-namespace std {
+-template<> void _List_base<NUISystem::CComponent*,allocator<NUISystem::CComponent*> >::clear() {
+-    _List_node<NUISystem::CComponent*>* cur=(_List_node<NUISystem::CComponent*>*)_M_node._M_data->_M_next;
+-    while(cur!=_M_node._M_data) {
+-        _List_node<NUISystem::CComponent*>* old=cur;
+-        cur=(_List_node<NUISystem::CComponent*>*)cur->_M_next;
+-        _M_node.deallocate(old,1);
+-    }
+-    _M_node._M_data->_M_next=_M_node._M_data;
+-    _M_node._M_data->_M_prev=_M_node._M_data;
+-}
+-// NF241 (2026-11-22): the out-of-line list destructor this TU calls is _List_base<CComponent*>::~_List_base 0x0042ABCA (STLport 4.6:
+-// `~list() {}`, the clear + free in the base; retail 0x0042B6D2 is list's own ~list, a 5-byte `jmp 0x0042ABCA`); was an explicit
+-// `list<CComponent*>::~list() {}` specialisation binding ??1?$list there. Same bytes.
+-template<> _List_base<NUISystem::CComponent*,allocator<NUISystem::CComponent*> >::~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
+-}
+-#pragma auto_inline(on)
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CMainGameComponent.h"
++
+ inline CWideString __fastcall GFIntToWideString(long value)
+ {
+     CWideString text;
+     text.Sprintf(L"%d",value);
+     return text;
+ }
+-template<class T> inline bool __fastcall IS_THING_ALIVE(const T& thing) { return thing && !thing->IsDead(); }
+ void CTCQuickAccessMenu::ConstructItemCategoryList(CWideString& menuparam,NUISystem::CList* plist,std::vector<std::pair<long,long> >& items,NUISystem::CComponent* ptop_list,bool is_gifts)
+ {
+     using namespace NUISystem;
+@@ -91,4 +166,53 @@ void CTCQuickAccessMenu::ConstructItemCategoryList(CWideString& menuparam,NUISys
+         }
+         ContructItemLists(thingmap,plist_cat,ptop_list,pactions_list);
+     }
+-}
+\ No newline at end of file
++}
++
++using namespace NUISystem;
++// 0x006276F0
++CComponent* CTCQuickAccessMenu::GetItemsListUI(long& numItems, CComponent* parent)
++{
++    CCountedPointer<CComponent> actions(CManager::GetInstance()->CreateComponent("UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS", false));
++    CTCInventory* inventory;
++    ParentThing->GetTC(&inventory);
++    std::vector<std::pair<long, long> > items;
++    std::vector<std::pair<long, long> > trophies;
++    std::vector<std::pair<long, long> > potions;
++    std::vector<std::pair<long, long> > gifts;
++    std::vector<std::pair<long, long> > produce;
++    std::vector<std::pair<long, long> > others;
++    inventory->GetAllItems(items);
++    numItems = 0;
++    for (unsigned long i = 0; i < items.size(); ++i) {
++        if (CTCInventoryItem::IsExpression(items[i].first))
++            continue;
++        switch (CTCInventoryItem::GetUIInventoryCategory(items[i].first)) {
++        case UI_INVENTORY_CATEGORY_TROPHIES: trophies.push_back(items[i]); break;
++        case UI_INVENTORY_CATEGORY_POTIONS: potions.push_back(items[i]); break;
++        case UI_INVENTORY_CATEGORY_GIFTS: gifts.push_back(items[i]); break;
++        case UI_INVENTORY_CATEGORY_PRODUCE: produce.push_back(items[i]); break;
++        case UI_INVENTORY_CATEGORY_OTHER: others.push_back(items[i]); break;
++        default: others.push_back(items[i]); break;
++        }
++        numItems += items[i].second;
++    }
++    CManager* manager = CManager::GetInstance();
++    CList* list = 0;
++    if (!trophies.empty() || !potions.empty() || !gifts.empty() || !produce.empty() || !others.empty()) {
++        list = static_cast<CList*>(manager->CreateComponent("UI_LIST_WIELD_AUGMENT_TEMPLATE_QUICK_ACCESS", false));
++        list->InitialiseOffsets(5);
++        CWideString name;
++        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_TROPHIES");
++        ConstructItemCategoryList(name, list, trophies, parent, false);
++        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_POTIONS");
++        ConstructItemCategoryList(name, list, potions, parent, false);
++        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_GIFTS");
++        ConstructItemCategoryList(name, list, gifts, parent, true);
++        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_PRODUCE");
++        ConstructItemCategoryList(name, list, produce, parent, false);
++        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_OTHERS");
++        ConstructItemCategoryList(name, list, others, parent, false);
++    }
++    return list;
++}
++// VC7.1 gives template members the state at the end of the file: the pointer's members are size-shaped in Fable.exe.
+diff --git a/rebuild/src/compiled/00/62/CTCQuickAccessMenu_GetItemsListUI_006276f0.cpp b/rebuild/src/compiled/00/62/CTCQuickAccessMenu_GetItemsListUI_006276f0.cpp
+index b3eee6dfe4..4fd626ab8b 100644
+--- a/rebuild/src/compiled/00/62/CTCQuickAccessMenu_GetItemsListUI_006276f0.cpp
++++ b/rebuild/src/compiled/00/62/CTCQuickAccessMenu_GetItemsListUI_006276f0.cpp
+@@ -4,683 +4,12 @@
+ //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006276F0, length 1260 bytes, `ret 8`.
+ // Callees: CManager::GetInstance @ 0x0041E5F2, CManager::CreateComponent @ 0x0041DB1D, CThing::GetTC<CTCInventory>
+-//   (inline, interface 0x11, CVectorMap::LowerBound @ 0x0040F020 inlined), NInventory::CTCInventoryBase::GetAllItems @ 0x005BF482,
++//   (expanded, interface 0x11; it calls CVectorMap::LowerBound), NInventory::CTCInventoryBase::GetAllItems @ 0x005BF482,
+ //   CTCInventoryItem::IsExpression @ 0x005D9830, CTCInventoryItem::GetUIInventoryCategory @ 0x005D96F0, std::vector::push_back
+ //   (STLport 4.6, _M_insert_overflow out of class), NUISystem::CList::InitialiseOffsets (vtable +0x270),
+ //   NGameText::CDataBank::GetTextBySymbol @ 0x009C95E0 via CMainGameComponent::Get() @ 0x013B86A0 (PTextBank +0x14),
+ //   CWideString ctor/dtor/operator= @ 0x0099AED0 / 0x0099B510 / 0x0099B7D0, ConstructItemCategoryList @ 0x00626E40 (same TU).
+ // Names (PDB): every function, member and class here is spelled from FableWin.pdb / Ego_r.pdb; mangled leaf identical to FableWin.
+ // Layout: Ego_r.pdb CTCQuickAccessMenu : CTCBase (ParentThing via engine/CTCBase.h); retail CThing interface bitset +0x20 / map +0x44.
+-// Shape: authored in one file with ConstructItemCategoryList (retail neighbours in one TU); the STLport list / _Rb_tree / vector
+-//   bodies are the real 4.6 text so the out-of-line COMDATs (insert_unique @ 0x004E539F, _M_erase, ~list @ 0x0042ABCA) bind as retail.
+-#include "rebuild_abi.h"
+-#include "engine/CTCBase.h"
+-#include "engine/CCountedPointer.h"
+-typedef unsigned short wchar_t;                         // VC7.1 without /Zc:wchar_t (lane convention for wide text)
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString();                                      // 0x0099AED0
+-    CWideString(const CWideString& other);              // 0x0099B720
+-    ~CWideString();                                     // 0x0099B510
+-    const CWideString& operator=(const CWideString& other);   // Ego_r/FableWin ??4CWideString@@QAEABV0@ABV0@@Z (agentNF16)   // 0x0099B7D0
+-    const CWideString& operator+=(const CWideString& other);   // 0x0099B8D0
+-    void __cdecl Sprintf(const wchar_t* format, ...);   // 0x0099BA70
+-};
+-// FableWin.pdb ?GFIntToWideString@@YI?AVCWideString@@J@Z: a header inline (out-of-line COMDAT 0x00405F00), expanded here.
+-inline CWideString __fastcall GFIntToWideString(long value)
+-{
+-    CWideString text;
+-    text.Sprintf(L"%d", value);
+-    return text;
+-}
+-class CTCInventoryStats { public:
+-    static CWideString __fastcall GetXString();         // 0x005CC772 ?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ
+-};
+-
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+-inline void __cdecl operator delete(void*, void*) { }
+-namespace std {                                         // STLport 4.6 (the retail library), the parts this TU uses
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }   // "VC++ seems to need this explicit copy constructor"
+-};
+-template <class _T1, class _T2> inline pair<_T1, _T2> __cdecl make_pair(const _T1& __x, const _T2& __y) { return pair<_T1, _T2>(__x, __y); }
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-template <class _InputIter, class _ForwardIter>
+-inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Arg1, class _Arg2, class _Result> struct binary_function { };
+-template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+-template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+-
+-// ---- vector
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    _Tp* _M_start;                                      // +0x00
+-    _Tp* _M_finish;                                     // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp value_type;
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef _Tp& reference;
+-    typedef unsigned int size_type;
+-    typedef int difference_type;
+-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    bool empty() const { return this->_M_start == this->_M_finish; }
+-    reference operator[](size_type __n) { return *(begin() + __n); }
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            _Construct(this->_M_finish, __x);
+-            ++this->_M_finish;
+-        } else
+-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-protected:
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+-                            bool __atend = false);      // <pair<long,long> > 0x0059400C
+-};
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                             size_type __fill_len, bool __atend)
+-{
+-    const size_type __old_size = size();
+-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-    pointer __new_finish = __new_start;
+-    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-    this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    this->_M_start = __new_start;
+-    this->_M_finish = __new_finish;
+-    this->_M_end_of_storage._M_data = __new_start + __len;
+-}
+-
+-// ---- list
+-struct _List_node_base {
+-    _List_node_base* _M_next;                           // +0x00
+-    _List_node_base* _M_prev;                           // +0x04
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                        // +0x08
+-};
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+-    _List_iterator_base() { }
+-    bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
+-    bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
+-};
+-template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
+-    typedef typename _Traits::reference reference;
+-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    typedef _List_iterator<_Tp, _Traits> _Self;
+-    _List_iterator(_List_node<_Tp>* __x) : _List_iterator_base(__x) { }
+-    _List_iterator() { }
+-    _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) { }
+-    reference operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
+-    _Self& operator++() { this->_M_node = this->_M_node->_M_next; return *this; }
+-};
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    typedef allocator<_List_node<_Tp> > _Node_allocator_type;
+-    typedef _Alloc allocator_type;
+-    _List_base(const allocator_type&) : _M_node(_Node_allocator_type(), (_List_node<_Tp>*)0)
+-    {
+-        _List_node<_Tp>* __n = _M_node.allocate(1);
+-        __n->_M_next = __n;
+-        __n->_M_prev = __n;
+-        _M_node._M_data = __n;
+-    }
+-    ~_List_base()
+-    {
+-        clear();
+-        _M_node.deallocate(_M_node._M_data, 1);
+-    }
+-    void clear();
+-    _STLP_alloc_proxy<_List_node<_Tp>*, _List_node<_Tp>, _Node_allocator_type> _M_node;   // +0x00
+-};
+-template <class _Tp, class _Alloc>
+-void _List_base<_Tp, _Alloc>::clear()                   // STLport _list.c (out of class)
+-{
+-    _List_node<_Tp>* __cur = (_List_node<_Tp>*)this->_M_node._M_data->_M_next;
+-    while (__cur != this->_M_node._M_data) {
+-        _List_node<_Tp>* __tmp = __cur;
+-        __cur = (_List_node<_Tp>*)__cur->_M_next;
+-        _Destroy(&__tmp->_M_data);
+-        this->_M_node.deallocate(__tmp, 1);
+-    }
+-    this->_M_node._M_data->_M_next = this->_M_node._M_data;
+-    this->_M_node._M_data->_M_prev = this->_M_node._M_data;
+-}
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : protected _List_base<_Tp, _Alloc> {
+-    typedef _List_base<_Tp, _Alloc> _Base;
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef typename _Base::allocator_type allocator_type;
+-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    typedef _List_iterator<_Tp, _Const_traits<_Tp> > const_iterator;
+-    allocator_type get_allocator() const { return allocator_type(); }
+-    explicit list(const allocator_type& __a = allocator_type()) : _List_base<_Tp, _Alloc>(__a) { }
+-    list(const list<_Tp, _Alloc>& __x) : _List_base<_Tp, _Alloc>(__x.get_allocator())
+-    {
+-        insert(begin(), __x.begin(), __x.end());
+-    }
+-    ~list() { }
+-    iterator begin() { return iterator((_Node*)(this->_M_node._M_data->_M_next)); }
+-    const_iterator begin() const { return const_iterator((_Node*)(this->_M_node._M_data->_M_next)); }
+-    iterator end() { return iterator(this->_M_node._M_data); }
+-    const_iterator end() const { return const_iterator(this->_M_node._M_data); }
+-protected:
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = this->_M_node.allocate(1);
+-        _Construct(&__p->_M_data, __x);
+-        return __p;
+-    }
+-public:
+-    iterator insert(iterator __position, const _Tp& __x)   // <CComponent*> 0x0042AB8A
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __p = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __p;
+-        __p->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return __tmp;
+-    }
+-    template <class _InputIter> void insert(iterator __pos, _InputIter __first, _InputIter __last)
+-    {
+-        _M_insert_dispatch(__pos, __first, __last, __false_type());
+-    }
+-    template <class _InputIter>
+-    void _M_insert_dispatch(iterator __pos, _InputIter __first, _InputIter __last, const __false_type&)
+-    {                                                   // <const_iterator> 0x0042B4C3 (landed body)
+-        for (; __first != __last; ++__first)
+-            insert(__pos, *__first);
+-    }
+-};
+-
+-// ---- _Rb_tree / map
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0c
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-};
+-inline bool operator==(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node == __y._M_node; }
+-inline bool operator!=(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node != __y._M_node; }
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef _Value value_type;
+-    typedef typename _Traits::reference reference;
+-    typedef typename _Traits::pointer pointer;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { _M_node = 0; }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
+-    reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    pointer operator->() const { return &(operator*()); }
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    _Rb_tree_base(const allocator_type&) : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-    typedef _Rb_tree_base<_Value, _Alloc> _Base;
+-protected:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef bool _Color_type;
+-public:
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef value_type& reference;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-    typedef typename _Base::allocator_type allocator_type;
+-    enum { _S_rb_tree_red = false, _S_rb_tree_black = true };
+-protected:
+-    size_type _M_node_count;                            // +0x04
+-    _Compare _M_key_compare;                            // +0x08
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    static _Link_type& __cdecl _S_left(_Link_type __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& __cdecl _S_right(_Link_type __x) { return (_Link_type&)(__x->_M_right); }
+-    static reference __cdecl _S_value(_Link_type __x) { return __x->_M_value_field; }
+-    static const _Key& __cdecl _S_key(_Link_type __x) { return _KeyOfValue()(_S_value(__x)); }
+-    static _Color_type& __cdecl _S_color(_Link_type __x) { return (_Color_type&)(__x->_M_color); }
+-public:
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-private:
+-    void _M_erase(_Link_type __x);
+-public:
+-    _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(_Compare()) { _M_empty_initialize(); }
+-    _Rb_tree(const _Compare& __comp, const allocator_type& __a)
+-        : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    ~_Rb_tree() { clear(); }
+-private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = _S_rb_tree_red;
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-public:
+-    iterator end() { return iterator(this->_M_header._M_data); }
+-    size_type size() const { return _M_node_count; }
+-    pair<iterator, bool> insert_unique(const value_type& __x);   // <long, pair<const long, long> > 0x004E539F
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+-private:
+-    _Rb_tree_node<_Value>* _M_find(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        if (__y == this->_M_header._M_data || _M_key_compare(__k, _S_key(__y)))
+-            __y = this->_M_header._M_data;
+-        return __y;
+-    }
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_erase(_Rb_tree_node<_Value>* __x)
+-{                                                       // <long, pair<const long, long> > 0x004DA2AC
+-    while (__x != 0) {
+-        _M_erase(_S_right(__x));
+-        _Link_type __y = _S_left(__x);
+-        _Destroy(&__x->_M_value_field);
+-        this->_M_header.deallocate(__x, 1);
+-        __x = __y;
+-    }
+-}
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef _Key key_type;
+-    typedef _Tp data_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-private:
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-public:
+-    typedef typename _Rep_type::iterator iterator;
+-    typedef typename _Rep_type::size_type size_type;
+-    typedef typename _Rep_type::allocator_type allocator_type;
+-    map() : _M_t(_Compare(), allocator_type()) { }
+-    iterator end() { return _M_t.end(); }
+-    size_type size() const { return _M_t.size(); }
+-    pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
+-    iterator find(const key_type& __x) { return _M_t.find(__x); }
+-};
+-// ---- bitset (STLport 4.6 _Base_bitset / bitset, the const test path)
+-template <unsigned int _Nw> struct _Base_bitset {
+-    typedef unsigned long _WordT;
+-    _WordT _M_w[_Nw];
+-    static unsigned int __cdecl _S_whichword(unsigned int __pos) { return __pos / 32; }
+-    static unsigned int __cdecl _S_whichbit(unsigned int __pos) { return __pos % 32; }
+-    static _WordT __cdecl _S_maskbit(unsigned int __pos) { return (_WordT)1 << _S_whichbit(__pos); }
+-    _WordT _M_getword(unsigned int __pos) const { return _M_w[_S_whichword(__pos)]; }
+-};
+-template <unsigned int _Nb> class bitset : public _Base_bitset<(_Nb + 31) / 32> {
+-    typedef _Base_bitset<(_Nb + 31) / 32> _Base;
+-public:
+-    bool _Unchecked_test(unsigned int __pos) const { return (this->_M_getword(__pos) & _Base::_S_maskbit(__pos)) != (unsigned long)0; }
+-    bool operator[](unsigned int __pos) const { return _Unchecked_test(__pos); }
+-};
+-}   // namespace std
+-typedef std::vector<std::pair<long, long> > CItemVector;
+-typedef std::map<long, long> CItemMap;
+-
+-namespace NUISystem {
+-class CComponent;
+-enum EDeletionMethod { DELETION_METHOD_NONE, DELETION_METHOD_1 };   // enumerator names descriptive (values only)
+-class CDeletion { public:                                      // Ego_r.pdb NUISystem::CDeletion (retail 8 bytes)
+-    EDeletionMethod             Method;                 // +0x00
+-    std::list<CComponent*>      AssociatedParents;      // +0x04
+-};
+-class CComponent { public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CComponent* FindChild(CCharString name);                             // slot 3 (+0x0C) FableWin ?FindChild@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+-    virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021();
+-    virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();

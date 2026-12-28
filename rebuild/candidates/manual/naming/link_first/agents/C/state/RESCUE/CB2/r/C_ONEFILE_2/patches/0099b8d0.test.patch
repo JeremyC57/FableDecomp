@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp b/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp
-index f3a4af3..52eb162 100644
+index f3a4af3..ebe5452 100644
 --- a/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp
-@@ -1,33 +1,82 @@
+@@ -1,33 +1,84 @@
 +// Behaviour test for 0x0099B8D0, CWideString::operator+=(const CWideString&). It links the row's object.
 +// The string has both texts afterwards, in a block of its own; one without a block takes over the block of the other. Buffers with and without room for the letters, a shared block, and a string appended to itself.
  #include <cstdio>
@@ -29,7 +29,9 @@ index f3a4af3..52eb162 100644
 +#pragma comment(linker, "/alternatename:@Append@12=??YCWideString@@QAEABV0@ABV0@@Z")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
 +
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners

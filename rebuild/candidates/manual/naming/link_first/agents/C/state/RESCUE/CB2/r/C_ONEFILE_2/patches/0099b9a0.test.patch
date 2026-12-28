@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_operator_0099b9a0_test.cpp b/rebuild/tests/00/99/CWideString_operator_0099b9a0_test.cpp
-index 795d0c2..fb2d505 100644
+index 795d0c2..ef1c9b8 100644
 --- a/rebuild/tests/00/99/CWideString_operator_0099b9a0_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_operator_0099b9a0_test.cpp
-@@ -1,149 +1,78 @@
+@@ -1,149 +1,80 @@
 -#include "fable_compiler.h"
 -#include <stdio.h>
 -#include <string.h>
@@ -29,6 +29,7 @@ index 795d0c2..fb2d505 100644
 +#pragma comment(linker, "/alternatename:@Append@12=??YCWideString@@QAEABV0@G@Z")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
  
 -struct CWideBasicString {
 -    wchar_t* _M_start;            // +0x00
@@ -62,6 +63,7 @@ index 795d0c2..fb2d505 100644
 -    CWideBasicString Data;   // +0x00
 -    long NoRefs;             // +0x0C
 -};
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
  
 -class CWideString { public:

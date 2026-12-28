@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/99/CWideString_CWideString_0099aed0.cpp b/rebuild/src/compiled/00/99/CWideString_CWideString_0099aed0.cpp
-index 67a25b4..5049b3b 100644
+index 67a25b4..c21d2e5 100644
 --- a/rebuild/src/compiled/00/99/CWideString_CWideString_0099aed0.cpp
 +++ b/rebuild/src/compiled/00/99/CWideString_CWideString_0099aed0.cpp
-@@ -1,42 +1,197 @@
+@@ -1,42 +1,232 @@
 -// CWideString::CWideString() -- the empty wide string: no data, one more live instance counted
 +// CWideString::CWideString() -- the empty wide string: no data, one more living string counted
  // Leaf: ??0CWideString@@QAE@XZ
@@ -24,13 +24,15 @@ index 67a25b4..5049b3b 100644
 +// Flags: /Gr
 +// Inline-budget: __forceinline on SetString(const wchar_t*, long) -- the constructor 0x0099B6B0, operator= 0x0099B800 and 0x0099B860, operator+= 0x0099B940 and 0x0099B9A0, operator+ 0x0099BFF0 and Replace 0x0099C1E0 expand it and call AllocStringData 0x0099B3C0 (0x0099B70B, 0x0099BA59). Plain C++ keeps the call of SetString. No /d2inlS or /d2inlT value nor a pair of both gives 0x0099B6B0: SetString is called, or UnassignString is, or AllocStringData is expanded too.
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0099AED0, 15 bytes. No callees.
-+// This is the file of lib_wide_string.cpp: 23 rows, the functions in the order of the source lines of FableWin.pdb. The other 22 rows include it.
++// This is the file of lib_wide_string.cpp: 28 rows, the functions in the order of the source lines of FableWin.pdb. The other 27 rows include it.
 +//   0x01223DA0 and 0x0122A550, start and end of NullString (line 18)
 +//   0x0099AED0 constructor (lines 33-39)           0x0099B510 destructor (43-46)                  0x0099B6B0 constructor from a text (51-55)
 +//   0x0099B720 copy constructor (60-64)            0x0099AF00 operator const wchar_t* (68-78)     0x0099AF10 GetAsCharArray (82-92)
-+//   0x0099C1E0 Replace (108-130)                   0x0099B7D0 0x0099B800 0x0099B860 operator= (134-158)
-+//   0x0099B8D0 0x0099B940 0x0099B9A0 operator+= (204-264)    0x0099B560 MakeOwnCopyOfData (517-529)    0x0099B4D0 UnassignString (556-578, body in fable_string.h)
-+//   0x0099B3C0 AllocStringData (598-615)           0x0099BE70 0x0099BF30 0x0099BFF0 0x0099C120 operator+ (819-866)
++//   0x0099AF20 Contains (102-104)                  0x0099C1E0 Replace (108-130)                   0x0099B7D0 0x0099B800 0x0099B860 operator= (134-158)
++//   0x0099AF70 operator< (180-182)
++//   0x0099B8D0 0x0099B940 0x0099B9A0 operator+= (204-264)    0x0099B220 GetLength (268-277)    0x0099B240 GetByteLength (281-283)
++//   0x0099B560 MakeOwnCopyOfData (517-529)    0x0099B4D0 UnassignString (556-578, body in fable_string.h)
++//   0x0099B3C0 AllocStringData (598-615)           0x0099BE70 0x0099BF30 0x0099BFF0 0x0099C120 operator+ (819-866)    0x0099B2C0 ToCharString (878-891)
 +//   0x0099CC40 CWideStringData(const wchar_t*, long) (lib_wide_string.hpp 54, body in fable_string.h)
 +// /Gr: operator+=(wchar_t) calls std::uninitialized_fill_n 0x005123A0 with its arguments in ecx and edx; the library header names no calling convention for it.
 +// Layout: CWideString is one pointer to a CWideStringData, a basic_string<unsigned short> and the number of its owners at +0xC. NoStrings 0x013BCA20 counts the living strings.
@@ -40,6 +42,8 @@ index 67a25b4..5049b3b 100644
 +#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
  #define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
 +#define FABLE_RETAIL_CWIDESTRING_GETASCHARARRAY_DECL
++#define FABLE_RETAIL_CWIDESTRING_GETLENGTH_DECL
++#define FABLE_RETAIL_CWIDESTRING_RELATIONAL_PASS32
  #define FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
 +#define FABLE_RETAIL_CWIDESTRING_SETSTRING_DECL
 +#define FABLE_RETAIL_CWIDESTRING_ASSIGNCHAR
@@ -56,8 +60,10 @@ index 67a25b4..5049b3b 100644
 -#define FABLE_RETAIL_WIDE_DESTROY_PASS33
 -#define FABLE_RETAIL_WIDE_ASSIGN_PASS33
 -#define FABLE_RETAIL_WIDE_APPEND_PASS33
++#define FABLE_RETAIL_STLP_FILL_CHAR
  #include "fable_string.h"
  #include "stlport/fable_string_bodies.h"
++#include "stlport/fable_containers.h"
  #include <wchar.h>
 -#include <new>                                         // placement new (the scaffolding use below)
 -
@@ -105,6 +111,11 @@ index 67a25b4..5049b3b 100644
 +    return !PStringData ? L"" : PStringData->PeekStringData();
 +}
 +
++bool CWideString::Contains(const CWideString& str) const
++{
++    return wcsstr(GetAsCharArray(), str.GetAsCharArray()) != 0;
++}
++
 +void CWideString::Replace(const CWideString& What, const CWideString& With)
 +{   // `prev` is the start of the text not yet copied, `res` the next hit
 +    CWideString ret_str;
@@ -147,6 +158,11 @@ index 67a25b4..5049b3b 100644
 +    return *this;
 +}
 +
++bool CWideString::operator<(const CWideString& string) const
++{
++    return wcscmp(GetAsCharArray(), string.GetAsCharArray()) < 0;
++}
++
 +const CWideString& CWideString::operator+=(const CWideString& other)
 +{
 +    if (PStringData) {
@@ -181,6 +197,16 @@ index 67a25b4..5049b3b 100644
 +        SetString(text);
 +    }
 +    return *this;
++}
++
++long CWideString::GetLength() const
++{
++    return !PStringData ? 0 : PStringData->GetLength();
++}
++
++long CWideString::GetByteLength() const
++{
++    return GetLength() * sizeof(wchar_t);
 +}
 +
 +FABLE_FORCEINLINE void CWideString::SetString(const wchar_t* string, long length)
@@ -231,4 +257,13 @@ index 67a25b4..5049b3b 100644
 +    CWideString result(left);
 +    result += right;
 +    return result;
++}
++
++CCharString CWideString::ToCharString() const
++{
++    std::vector<char> temp(GetLength() + 1);      // `temp`, a std::vector<char>, and `c1` are in FableWin.pdb
++    for (long c1 = 0; c1 < GetLength(); ++c1)
++        temp[c1] = (char)GetAsCharArray()[c1];
++    temp[GetLength()] = 0;
++    return CCharString(&temp[0], -1);
  }

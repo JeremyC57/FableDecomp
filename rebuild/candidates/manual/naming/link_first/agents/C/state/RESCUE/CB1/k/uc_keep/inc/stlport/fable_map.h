@@ -1894,7 +1894,7 @@ template<> FABLE_FORCEINLINE set<unsigned long>::~set() {}
 #endif
 #if defined(FABLE_RETAIL_STLP_LONG_LONG_STOCK_MAP_PASS33) && defined(_MSC_VER)
 // Fidelity: scaffolding, not retail. These map<long,long> members are size-compiled
-// at 004DB948, 004DB91F, 004DD2B1, 004DD287, 004DF86C and 004DF885. The speed-built
+// at 004DA2AC, 00592F92, 005937E1, 004DB948, 004DB91F, 004DD2B1, 004DD287, 004DF86C and 004DF885. The speed-built
 // GetStockList expands them but must emit the same selectable standalone bodies.
 namespace std {
 typedef map<long,long> CLongLongMapSizeOwner;
@@ -1921,6 +1921,9 @@ template<> template<> inline _Rb_tree_node<pair<const long,long> >* CLongLongTre
     if (y == this->_M_header._M_data || _M_key_compare(key,_S_key(y))) y = this->_M_header._M_data;
     return y;
 }
+#ifdef FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
+template<> template<> inline CLongLongTreeSizeOwner::iterator CLongLongTreeSizeOwner::find<long>(const long& key) { return iterator(_M_find(key)); } // 0x005937E1
+#endif
 template<> inline CLongLongTreeBaseSizeOwner::_Rb_tree_base(const CLongLongStockAllocator& alloc)
     : _M_header(allocator<_Rb_tree_node<pair<const long,long> > >(), (_Rb_tree_node<pair<const long,long> >*)0)
 {

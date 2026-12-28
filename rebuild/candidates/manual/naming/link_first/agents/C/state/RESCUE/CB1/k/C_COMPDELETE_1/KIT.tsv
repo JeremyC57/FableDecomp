@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00428b10	C_COMPDELETE_1	self	self	hand_port	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	00428b10	
+00549230	C_COMPDELETE_1	self	self	hand_port	?Initialise@CTextSlider@NUISystem@@UAEXXZ	00549230	
+005566a0	C_COMPDELETE_1	self	self	hand_port	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	005566a0	
+00558770	C_COMPDELETE_1	self	self	hand_port	?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ	00558770	
+005820e7	C_COMPDELETE_1	self	self	hand_port	?CreateMenuDesc@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z	005820e7	
+00582673	C_COMPDELETE_1	self	self	hand_port	?CreateMenuDescPC@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z	00582673	
+005ae6af	C_COMPDELETE_1	self	self	hand_port	?RefreshDescriptions@CTCInventoryTrade@@QAEXXZ	005ae6af	
+005ae9de	C_COMPDELETE_1	self	self	hand_port	?RefreshBuyDescriptionsPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	005ae9de	
+005aeaee	C_COMPDELETE_1	self	self	hand_port	?RefreshSellDescriptionsPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@@Z	005aeaee	
+005b358c	C_COMPDELETE_1	self	self	hand_port	?CreateMenuDesc@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z	005b358c	
+005b3613	C_COMPDELETE_1	self	self	hand_port	?CreateMenuDescPC@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z	005b3613	
+005ccf0e	C_COMPDELETE_1	self	self	hand_port	?CreateTitle@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z	005ccf0e	
+005ccffc	C_COMPDELETE_1	self	self	hand_port	?CreateTitlePC@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z	005ccffc	
+005cdd86	C_COMPDELETE_1	self	self	hand_port	?CreateExperienceSliders@CTCInventoryStats@@QAE?AV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@J_N@Z	005cdd86	
+005d64dd	C_COMPDELETE_1	self	self	hand_port	?AddHeroAbility@CTCInventoryStats@@QAEXPAVCComponent@NUISystem@@W4EHeroAbility@@AAM@Z	005d64dd	
+005fb7e0	C_COMPDELETE_1	self	self	hand_port	?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	005fb7e0	
+00626e40	C_COMPDELETE_1	self	self	hand_port	?ConstructItemCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@_N@Z	00626e40	
+006276f0	C_COMPDELETE_1	self	self	hand_port	?GetItemsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z	006276f0	
+00535ad0	C_COMPDELETE_1	binder	binder	hand_port	?push_back@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00558770	

@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_MakeOwnCopyOfData_0099b560_test.cpp b/rebuild/tests/00/99/CWideString_MakeOwnCopyOfData_0099b560_test.cpp
-index 968c222..10bf355 100644
+index 968c222..02cf475 100644
 --- a/rebuild/tests/00/99/CWideString_MakeOwnCopyOfData_0099b560_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_MakeOwnCopyOfData_0099b560_test.cpp
-@@ -1,40 +1,75 @@
+@@ -1,40 +1,77 @@
 +// Behaviour test for 0x0099B560, CWideString::MakeOwnCopyOfData(). It links the row's object.
 +// A block with one owner stays. A shared one stays with the others, and the string gets a copy. Without memory for the copy the string has no block.
  #include <cstdio>
@@ -34,7 +34,9 @@ index 968c222..10bf355 100644
 +#pragma comment(linker, "/alternatename:@Run@4=?MakeOwnCopyOfData@CWideString@@IAEXXZ")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
 +
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
