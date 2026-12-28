@@ -13,6 +13,7 @@
 // NF79 (round 7, q10964): re-authored on the shared headers; was a local CDraggableInto / CAction / CDefPointer model inside namespace
 //   NUISystem that included engine/CCountedPointer.h there, so 0x0042AA29 bound ??0?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@..
 //   (a NUISystem-scoped template); now the global template's ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the address of DeleteData for CAction 0x00429F43; no copy here
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

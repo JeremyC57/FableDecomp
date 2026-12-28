@@ -13,7 +13,8 @@
 //   CActionParamSLONG vtable 0x012366F4 (??_7CActionParamSLONG@NUISystem@@6B@).
 // Headers: engine/NUISystem_CTextSlider.h, engine/NUISystem_CUIDef.h (Action +0xC4, ActionOnSelected +0xCC, InputDelay +0x184,
 //   SliderLeft +0x18C, SliderRight +0x190), engine/NUISystem_CAction.h (FABLE_RETAIL_CACTION_ADDPARAM_INLINE: AddParam(CActionParam*)
-//   expanded here), engine/NUISystem_CActionParamSLONG.h, stlport/fable_containers.h (vector overflow visible, out of line).
+//   expanded here), engine/NUISystem_CActionParamSLONG.h, stlport/fable_containers.h (vector overflow visible).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the address of DeleteData for CAction 0x00429F43; no copy here
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -24,7 +25,6 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTION_INLINE_CTOR

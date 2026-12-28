@@ -87259,7 +87259,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00428d39'
-        Module = 'CAction'
+        Module = 'NUISystem::CAction'
         Source = '00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_00428d39.cpp'
         TestSource = '00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_00428d39_test.cpp'
         PassPattern = 'PASS_00428d39'

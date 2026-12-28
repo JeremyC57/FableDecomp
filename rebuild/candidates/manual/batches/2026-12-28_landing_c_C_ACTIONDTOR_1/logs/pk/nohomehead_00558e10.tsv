@@ -1,0 +1,14 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ
+??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z
+?deallocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCActionParam@NUISystem@@@2@I@Z

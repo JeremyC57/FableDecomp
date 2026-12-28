@@ -20,6 +20,7 @@
 //   _M_insert_overflow body, CSliderDef / CDefPointer, CArrowComponent, CManager, CSlider) together with their offset casts.
 //   0x0053FDE0 binds ?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z (was the stand-in
 //   AddUIActionParam), 0x0054A2A0 the STLport vector::_M_insert_overflow (was CRetailVector), 0x01248CD0 ??_7CActionParamFloat (was FLOAT).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the address of DeleteData for CAction 0x00429F43; no copy here
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -30,7 +31,6 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTIONPARAMFLOAT_INLINE_DTOR   // DEF51: the inline ~CActionParamFloat; this TU's ??_GCActionParamFloat copy is retail's 0x0054A480 body

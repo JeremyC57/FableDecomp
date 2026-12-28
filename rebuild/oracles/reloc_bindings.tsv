@@ -36854,7 +36854,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CText@@QAEXXZ	0054f6e0	00550030
 ?Dtor@CVertexShaderInput@@QAEXXZ	00a5eb70	00ab4690
 ?Dtor_004d799a@T@@QAEXXZ	004d799a	004dbee7
-?Dtor_0053fd00@T@@QAEXXZ	0053fd00	00428d39
 ?Dtor_00a01c10@T@@QAEXXZ	00a01c10	0043f700
 ?Dtor_00c0a9a0@T@@QAEXXZ	00c0a9a0	00c09830
 ?Dtor_00c354a0@T@@QAEXXZ	00c354a0	00c259c0
@@ -48760,3 +48759,4 @@ __real@45942000	01257088	005faba0
 ?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXPAVCArenaWaveDef@@IABV3@@Z	00f281e0	00f28100
 ?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d907b0	00d907b0
 ?Main@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d90b30	00d90b30
+??_GCAction@NUISystem@@QAEPAXI@Z	00428d39	00428d39

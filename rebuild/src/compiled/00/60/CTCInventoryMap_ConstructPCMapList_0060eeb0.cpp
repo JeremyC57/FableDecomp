@@ -3,6 +3,7 @@
 //   LF_STMEMBER attrs = private; DefaultBackBufferWidth / Height are the original names of the 640 / 480 words 0x01375CD4 / 0x01375CD8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0060EEB0, 10,254 bytes, thiscall `ret 8`, esp frame 0x2B8 (no EH frame). Graded RELOCATION_MATCH (acctC agentC4) on today's rebuild/include + the agentC4 hdr/ overlay. Pair: the same-TU CreateMapMarkers 0x005FF190 body below must stay visible (without it the frame and colouring change); it is that row's source.
 // Leaf: ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE

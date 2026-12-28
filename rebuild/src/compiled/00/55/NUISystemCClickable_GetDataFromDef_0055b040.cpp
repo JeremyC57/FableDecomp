@@ -1,5 +1,6 @@
 // NUISystem::CClickable::GetDataFromDef() -- load click actions and timing from the UI definition.
 // Leaf: ?GetDataFromDef@CClickable@NUISystem@@QAEXXZ
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the address of DeleteData for CAction 0x00429F43; no copy here
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

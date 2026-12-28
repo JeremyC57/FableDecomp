@@ -17,6 +17,7 @@
 //  - FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE_CONVERTXY: the inline ConvertVector through the PDB's ConvertX / ConvertY
 //    (FableWin ConvertVector 28i / 81b: this text 27i / 77b, the direct-global text 29i / 95b; 0x0052E580 still compiles to retail from it);
 //    without it the only residue is the SIB operand order at 0x0061FB58 / 0x0061FB5E (c2 symbol-record ids)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS

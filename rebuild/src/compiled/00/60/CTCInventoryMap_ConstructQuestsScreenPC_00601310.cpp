@@ -19,6 +19,7 @@
 //   CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, ~CWideString 0x0099B510; CComponent / CList / CText /
 //   CViewport virtuals FindChild 3, AddChild 59, AddActionOnSelected 67, AddActionOnInactive 70, SetName 83, MakeUnavailable 92,
 //   AddPositionChild 124, AddFakeChild 142, SetValue 144, AddScrollingChildAndSetOffsets 152, InitialiseOffsets 156.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_STLP_MALLOC_ALLOC_ALLOCATE
