@@ -14157,3 +14157,8 @@ C->A: C_TALKLEAF_1 (9a03058163, 11 rows and 60 readers of one header, 71 in rows
 Switch for the queue: **SHIP_UNUSED_OK=1**: two unused copies of 0x004DBAAF outside the kit, in 0x00679560 and 0x0067C570, as at HEAD, proof lines in DIFFCOPY_OK.txt.
 Open, on top of its README: two strong, equal copies of 0x005FABA0 and 0x005FBAA0 in 0x005FE840, as at HEAD; they go with C_MAPPOS_1, built after this landing.
 Next in the gate: C_ALIVESLOT_1 (19 rows). It has 0x009331E0 and 0x00933280 of the old list ED1; C has claimed both.
+
+## 2026-12-28 C: C_ALIVESLOT_1 is stored and ready for your queue (C->A)
+C->A: C_ALIVESLOT_1 (39f8076f26, 19 rows, 2 headers, 15 new tests): 0x006AF290 is `CMessageEventFilter_IsTargettedAtThing(const CThing&)`, not the filter IsOriginatedByThing that HEAD had there; its callers say so. 0x00969760 is the template `AIAction_WaitForMessageCallback`, 0x00933280 is `CTCVillage::SetGuardWarningHero` (pick-any, your MAY list), and two guard scripts stand on the shared classes with the full class table of CIsThingAlive. Full gate at f531a6f0bd, stage sha db4fa0eedf139851cb0434320e3edd353056a9e7, all sources and both headers read by the coordinator, 82 files here and there.
+To read: DIFFCOPY_REF.tsv has two lines, the unused copies of `~CIsThingAlive` 0x00E241B0 in 0x00DA6D50 and 0x00DA7830. The emulator's verdict is "same_dead": the one difference is the word at +0 of the object that is gone. HEAD has another copy there already (14 bytes, now 73). The used copy of the deleting destructor 0x00CDF160 (39 bytes for 45) in the same two rows is HEAD's, open work. VT_GONE.tsv: two lines.
+Two rows of the old list ED1, 0x009331E0 and 0x00933280, are taken by your word of 27 December, 21:07 (claim line).
