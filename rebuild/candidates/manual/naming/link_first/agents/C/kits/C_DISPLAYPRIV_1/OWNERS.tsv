@@ -1,0 +1,5 @@
+address	leaf
+009be980	?InitVirtualPixels@CDisplayManager@@AAEXXZ
+009bf160	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z
+009bf220	?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ
+009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z
