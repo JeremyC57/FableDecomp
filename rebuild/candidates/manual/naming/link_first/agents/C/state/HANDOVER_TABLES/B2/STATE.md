@@ -316,3 +316,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_THINGCONSCIOUS_1: GATES_PASS at ae9ccd77c3 (first run), sha ad7c70b84c, in kits/; C stores it. Every table row of this machine is out of the lanes. C_KRAKENBEAM_1's gate starts.
 - C_GETSUBDEF_1: README read; its pk5.txt has one NEQ-CHANGED (00659164, GetSubDef<CVillagePeopleDef>), a stop of the gate. Cure: 00659164 with D1's CVillageDef header block (drafts_wait/GETSUBDEF_2_HDR) goes into the kit; it is refreshed to the present head and built again. The old sha 900f7117aa is void. C_GETSUBDEF_2: ten rows without a header (00658fa2 00783380 004085f0 00408820 00417a58 00b26360 0051fd80 0064bfba 00859ef0 00cbfb7d), trials whole, tests next.
 - Gates of C_KRAKENBEAM_1 and C_SALOUTKS_2 run on 8fbb71bd77.
+- C_KRAKENBEAM_1: GATES_PASS at 8fbb71bd77 (first run), sha 0c1d7d9c51, in kits/; C stores it.
