@@ -1,0 +1,7 @@
+includer	007fc800	rebuild/src/compiled/00/7f/CTCKraken_EndAttackBeam_007fc800.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc6f0	rebuild/src/compiled/00/7f/CTCKraken_InitTentaclesAndHead_007fc6f0.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc710	rebuild/src/compiled/00/7f/CTCKraken_InitTentaclesAndHead_007fc710.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc820	rebuild/src/compiled/00/7f/CTCKraken_SetPhase_007fc820.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc7d0	rebuild/src/compiled/00/7f/CTCKraken_StartHighAttackBeam_007fc7d0.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+includer	007fc7a0	rebuild/src/compiled/00/7f/CTCKraken_StartLowAttackBeam_007fc7a0.cpp	../src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	rebuild/src/compiled/00/7f/CTCKraken_SetMode_007fc730.cpp	carried
+include_gate: 8 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 14 file(s)

@@ -1,0 +1,23 @@
+addr       parity           behav  name
+007fc6f0   RELOCATION_MATCH PASS   InitTentaclesOnly
+007fc7a0   RELOCATION_MATCH PASS   StartLowAttackBeam
+007fc820   RELOCATION_MATCH PASS   SetPhase
+
+WINS: 3
+  007fc6f0 RELOCATION_MATCH CTCKraken::?InitTentaclesOnly@CTCKraken@@AAEXXZ
+  007fc7a0 RELOCATION_MATCH CTCKraken::?StartLowAttackBeam@CTCKraken@@QAEXXZ
+  007fc820 RELOCATION_MATCH CTCKraken::?SetPhase@CTCKraken@@AAEXW4EKrakenBossPhase@1@@Z
+addr       parity           behav  name
+007fc710   RELOCATION_MATCH PASS   InitTentaclesAndHead
+007fc7d0   RELOCATION_MATCH PASS   StartHighAttackBeam
+
+WINS: 2
+  007fc710 RELOCATION_MATCH CTCKraken::?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+  007fc7d0 RELOCATION_MATCH CTCKraken::?StartHighAttackBeam@CTCKraken@@QAEXXZ
+addr       parity           behav  name
+007fc730   RELOCATION_MATCH PASS   SetMode
+007fc800   RELOCATION_MATCH PASS   EndAttackBeam
+
+WINS: 2
+  007fc730 RELOCATION_MATCH CTCKraken::?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z
+  007fc800 RELOCATION_MATCH CTCKraken::?EndAttackBeam@CTCKraken@@QAEXXZ
