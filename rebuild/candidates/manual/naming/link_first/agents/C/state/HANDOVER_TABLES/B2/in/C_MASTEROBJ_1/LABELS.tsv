@@ -1,0 +1,15 @@
+address	name	evidence
+00c1da30	PKCMailbox<SFileReply>::Receive	descriptive (libpk stands in no PDB); the message names libpk\PKCMailbox.h; libpk/PKCMailbox.h returns the item by value
+00c1db60	CUserMailboxCallback::ReplyToUser	descriptive (libpk stands in no PDB); slot 0 of the table 012b32cc, whose object 00c32060 builds; message "Cannot reply to the user mailbox"
+00c3bf30	CAudioFile::ReadRemote	descriptive (libpk stands in no PDB); reports from .\PKCFile.cpp; its object is the file that PKCFileManager::Open gives (chain of calls in the README of C_MASTEROBJ_1)
+00c4c2f0	PKRACMasterObject::PKRACMasterObject	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; only caller Create 00c4cc90, which allocates 30h bytes for it
+00c4c330	PKRACMasterObject::AddFailure	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; counts at +8 the reads that did not start; callers ReadPart 00c4c8b0 and ReadBlocks 00c4cab0
+00c4c370	PKRACMasterObject::~PKRACMasterObject	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; called by the deleting destructor 00c4ceb0 and by Finalise 00c4cd80; message "If it was not finalised, then how did I get here?"
+00c4c440	PKRACMasterObject::Complete	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; answers the user when all reads have come back; callers ReceiveObject 00c4c7a0 and Finalise 00c4cd80
+00c4c6c0	PKRACMasterObject::AddSent	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; counts at +0 the reads that were started; callers ReadPart 00c4c8b0 and ReadBlocks 00c4cab0
+00c4c7a0	PKRACMasterObject::ReceiveObject	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; message "No room for this received object"; the landed callers 00c62c30 and 00c62e40 use this name
+00c4c8b0	PKRACMasterObject::ReadPart	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; reads whole blocks into the buffer of a PKRASlaveObject_Local, which copies the part that is wanted
+00c4cab0	PKRACMasterObject::ReadBlocks	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; reads whole blocks straight to the destination, slot 1 of the reader has the same job
+00c4cc90	PKRACMasterObject::Create	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; makes the object for CAudioFile::ReadRemote 00c3bf30
+00c4cd80	PKRACMasterObject::Finalise	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; messages "Dependancy already finalised" and, in the destructor, "If it was not finalised"
+00c4ceb0	PKRACMasterObject::`scalar deleting destructor'	descriptive (libpk stands in no PDB); the class after the file of its messages, .\PKRACMasterObject.cpp; calls ~PKRACMasterObject 00c4c370 and operator delete
