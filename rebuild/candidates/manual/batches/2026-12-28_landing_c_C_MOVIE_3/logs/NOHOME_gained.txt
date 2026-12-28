@@ -1,0 +1,2 @@
+00deb000,00eb10c0,00eb15c0,00eb19c0,00eb23e0,00eb3740,00eb4f80	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00deb000,00eb10c0,00eb15c0,00eb19c0,00eb23e0,00eb3740,00eb4f80	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
