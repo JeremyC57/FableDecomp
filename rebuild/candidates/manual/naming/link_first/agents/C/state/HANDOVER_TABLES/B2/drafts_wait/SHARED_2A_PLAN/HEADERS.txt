@@ -1,21 +1,75 @@
-engine/CAnimSet.h, behind `bool IsOwnedByMainAnim()const{return OwnedByMainAnim;}`:
+C_SHARED_2A, all header changes. One new header, three changed ones; the changed ones as a diff against the head 46ea2dce9f.
 
-#ifdef FABLE_RETAIL_CANIMSET_CLEAR
- // Opt-in (row 0x0070EC30 CAnimateThing::ClearAllAnims): Ego_r.pdb / FableWin.pdb ?Clear@CAnimSet@@QAEXXZ. Declaration only.
- void Clear();                                                         // 0x00711520
+=== engine/EVillageStanceToHero.h (new)
+#ifndef FABLE_ENGINE_EVILLAGESTANCETOHERO_H
+#define FABLE_ENGINE_EVILLAGESTANCETOHERO_H
+// Ego_r.pdb and FableWin.pdb: EVillageStanceToHero, three enumerators, underlying type int (CTCVillage::StanceToHero +0x98).
+enum EVillageStanceToHero {
+    VILLAGE_STANCE_NEUTRAL = 0,
+    VILLAGE_STANCE_HOSTILE = 1,
+    VILLAGE_STANCE_FRIENDLY = 2
+};
 #endif
 
-engine/CTCVillage.h, first lines of the private part (before FABLE_RETAIL_CTCVILLAGE_REMOVE_TASK):
+=== engine/CVillageDef.h
+@@ -5,11 +5,7 @@
+ #include "engine/CVillageTaskBase.h"
+ #include "stlport/fable_containers.h"
+ class CValidateDefinitionInitBase;class CPersistContext;
+-#ifdef _MSC_VER
+-enum EVillageStanceToHero;
+-#else
+-enum EVillageStanceToHero{};
+-#endif
++#include "engine/EVillageStanceToHero.h"
+ // Layout: complete original Ego1b2cd/FW1bda3; native268 with eight smaller vectors.
+ class CVillageDef:public CSubDefClassBase{
+ public:
 
-#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
-    // Opt-in (row 0x0065A852): Ego_r.pdb / FableWin.pdb ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ. Declaration only.
-    void SetEnemyToHeroStatus();                             // 0x0065A852
-#endif
+=== engine/CTCVillage.h
+@@ -7,6 +7,9 @@
+ // __vftable/_pad_0x04/_pad_0x08), so code that reads village->ParentThing and calls CTCVillage methods needs the
+ // class with its base. The members after the base are the generated ones, byte for byte at the same offsets.
+ #include "engine/CTCBase.h"
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
++#include "engine/EVillageStanceToHero.h"
++#endif
+ class CThing;
+ // Retail (2026-11-03, chunk 720 rows 0x0065B854 AddThingToVillage / 0x00659800 CalculateSecuritySweepTasks; was FABLE_RETAIL_CTCVILLAGE_MEMBERS,
+ // folded into this class branch at landing): the
+@@ -366,6 +369,10 @@
+     void SetFrameBribeEnds(long frame) { FrameBribeEnds = frame; }
+ #endif
+ private:
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
++    // Opt-in (row 0x0065A852): Ego_r.pdb / FableWin.pdb ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ. Declaration only.
++    void SetEnemyToHeroStatus();                             // 0x0065A852
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_REMOVE_TASK
+     // Ego_r/FableWin original private const member template; six retail instances 00660ae2..00660d49.
+     template<class T> void RemoveThingFromTask(CIntelligentPointer<CVillageTaskBase> task, const CThing& thing, std::list<CCountedPointer<T> >& task_list) const;
+@@ -416,7 +423,11 @@
+     bool             TimeIsPaused;                           // +0x90
+     unsigned char    _pad_0x91[0x3];                         // +0x91
+     CDefPointer<const CVillageDef> PDef;                     // +0x94
++#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
++    EVillageStanceToHero StanceToHero;                       // +0x98
++#else
+     unsigned char    StanceToHero[0x4];                      // +0x98 EVillageStanceToHero
++#endif
+     long             TimeStopIndex;                          // +0x9c
+     long             AmountOfFineAlreadyPaid;                // +0xa0
+     long             NextGuardRespawn;                       // +0xa4
 
-and the member at +0x98 of the same class:
-
-#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
-    long             StanceToHero;                           // +0x98 EVillageStanceToHero
-#else
-    unsigned char    StanceToHero[0x4];                      // +0x98 EVillageStanceToHero
-#endif
+=== engine/CAnimSet.h
+@@ -48,6 +48,10 @@
+  CAnimSet(){}
+  CAnimSet(const CAnimSet&);
+  bool IsOwnedByMainAnim()const{return OwnedByMainAnim;}
++#ifdef FABLE_RETAIL_CANIMSET_CLEAR
++ // Opt-in (row 0x0070EC30 CAnimateThing::ClearAllAnims): Ego_r.pdb / FableWin.pdb ?Clear@CAnimSet@@QAEXXZ. Declaration only.
++ void Clear();                                                         // 0x00711520
++#endif
+ #ifdef FABLE_RETAIL_CANIMSET_ISLOOPING
+  // DEF67 hover8: add-only, default-off opt-in (row 0x008EA9F0 NCreatureMode::CModeHoverBase::UpdateHoverAnim): FableWin.pdb 0x01E9BEC0
+  // ?IsLooping@CAnimSet@@QBE_NXZ, inline in retail (`test byte [set+51h],1`, 0x008EAA66 / 0x008EAB74: the Looping bit). No layout change.
