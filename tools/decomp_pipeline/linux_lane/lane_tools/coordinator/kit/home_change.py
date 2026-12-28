@@ -344,6 +344,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0043e0a0', '006dd6c0', '007e7ed0',   # C_NR407_4: destructors of CMiniMapDisplay::CMarkerInfo, CCreatureAction_ShowToSheatheTrophy, CTCFireheartMinigame, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (R1)
        '008702d0',   # C_NR3P3_1: CThingComponentSet::CEntry default constructor, thing_component_set.hpp line 22 in FableWin.pdb; expanded in 00870480
        '004dcd2b',   # C_NR407_2: ~CTCKrakenTentacle, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (R1)
+       '00459e46',   # C_NR402_2: ~CPlayerGuiDef, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (R1)
+       '0083af60',   # C_NR3P3_1: CHitParameters::GetPHitMaterialDef, hit_parameters.hpp line 123 in FableWin.pdb
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
