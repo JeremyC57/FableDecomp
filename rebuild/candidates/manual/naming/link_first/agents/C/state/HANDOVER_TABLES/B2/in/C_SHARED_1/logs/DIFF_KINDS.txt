@@ -1,0 +1,1414 @@
+# C_SHARED_1: every changed line against 7018e0d698: 38 source files, 1782 lines. X is the class the row declares.
+# lines	files	pattern
+60	33	- };
+59	20	- (empty line)
+47	24	- }
+31	25	- {
+19	13	+ (empty line)
+18	18	+ #include "stlport/fable_containers.h"
+17	17	+ #define FABLE_RETAIL_CCHARSTRING
+14	14	+ #include "fable_string.h"
+11	4	- public:
+9	9	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+9	9	+ #define FABLE_RETAIL_STLP_LIST
+8	8	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+7	7	+ #define FABLE_RETAIL_STLP_MAP
+7	7	+ #define FABLE_RETAIL_STLP_VECTOR
+6	6	+ #define FABLE_RETAIL_CTCBASE
+6	6	+ #define FABLE_RETAIL_CWIDESTRING
+6	6	+ #include "engine/CIntelligentPointer.h"
+5	5	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+5	5	+ #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+5	5	+ #define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+5	5	+ #include "engine/CThing.h"
+5	5	+ #include "stlport/fable_map.h"
+4	4	+ #define FABLE_RETAIL_CTHING
+4	4	+ {
+4	4	- namespace std {
+3	3	+ #define FABLE_RETAIL_CCLASS
+3	3	+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY // ...
+3	3	- }; // ...
+2	2	+ #define FABLE_RETAIL_C3DVECTOR
+2	2	+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+2	2	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+2	2	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_UPDATEMAIN
+2	2	+ #define FABLE_RETAIL_CANIMATETHING_CLEARCOMBINATIONANIMS
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+2	2	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+2	2	+ #define FABLE_RETAIL_CMODEBASE_PARENTTHING
+2	2	+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+2	2	+ #define FABLE_RETAIL_CMODESTANDBASE
+2	2	+ #define FABLE_RETAIL_CSNOWTROLLDEF
+2	2	+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+2	2	+ #define FABLE_RETAIL_CVECTOR3_GETMAGNITUDEANDNORMALISE
+2	2	+ #define FABLE_RETAIL_ICICLE_ASSAULT_PASS30
+2	2	+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+2	2	+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD // ...
+2	2	+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+2	2	+ #include "../src/compiled/00/43/CPlayerGui_CPlayerGui_0043a570.cpp"
+2	2	+ #include "engine/C3DVector.h"
+2	2	+ #include "engine/CAIStateGroupBase.h"
+2	2	+ #include "engine/CCountedPointer.h"
+2	2	+ #include "engine/CTCCreatureModeManager.h"
+2	2	+ #include "engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h"
+2	2	+ #include "libpk/CGridCursor.h"
+2	2	+ }
+2	2	- #include "engine/CIntelligentPointer.h"
+2	2	- #include "fable_string.h"
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_C2DVECTOR
+1	1	+ #define FABLE_RETAIL_CAIBRAIN_INITCREATUREPOSITION
+1	1	+ #define FABLE_RETAIL_CBANKFILEMANAGER
+1	1	+ #define FABLE_RETAIL_CBANKFILEMANAGER_BANKALIASMAP
+1	1	+ #define FABLE_RETAIL_CBANKFILEMANAGER_CREATEDRETAILBANKS
+1	1	+ #define FABLE_RETAIL_CBANKFILEMANAGER_DTOR
+1	1	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4_NORMALISEAXES
+1	1	+ #define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXTINFO
+1	1	+ #define FABLE_RETAIL_CSYSTEMMANAGER
+1	1	+ #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+1	1	+ #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SETHEROOPINIONENEMY
+1	1	+ #define FABLE_RETAIL_CTCDIVINEWRATH_CREATURE_MAP_PUBLIC
+1	1	+ #define FABLE_RETAIL_CTCDIVINEWRATH_IMPLICIT_INFO_DTORS
+1	1	+ #define FABLE_RETAIL_CTCENEMY_ISENEMYOF_PASS30
+1	1	+ #define FABLE_RETAIL_CTCENEMY_REMOVEENEMYTHING
+1	1	+ #define FABLE_RETAIL_CTCSOUNDPLAYER
+1	1	+ #define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
+1	1	+ #define FABLE_RETAIL_CTCUNHOLYPOWER_CREATURE_MAP_PUBLIC
+1	1	+ #define FABLE_RETAIL_CTCUNHOLYPOWER_IMPLICIT_INFO_DTORS
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_DEBUGRENDER
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_INITCREATUREPOSITION
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_SPEECH_SET_DTOR26
+1	1	+ #define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+1	1	+ #define FABLE_RETAIL_STLP_DESTROY_FASTCALL // ...
+1	1	+ #define FABLE_RETAIL_STLP_LIST_REMOVE_DECL
+1	1	+ #define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
+1	1	+ #define FABLE_RETAIL_STLP_TREE_ERASE
+1	1	+ #define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+1	1	+ #include "engine/C2DVector.h"
+1	1	+ #include "engine/CAIBrain.h"
+1	1	+ #include "engine/CAnimSet.h"
+1	1	+ #include "engine/CAnimateThing.h"
+1	1	+ #include "engine/CArenaRoundDef.h"
+1	1	+ #include "engine/CArenaWaveDef.h"
+1	1	+ #include "engine/CBaseObject.h"
+1	1	+ #include "engine/CDefClassBase.h"
+1	1	+ #include "engine/CDefPointer.h"
+1	1	+ #include "engine/CDefString.h"
+1	1	+ #include "engine/CHeroSoulsRoundDef.h"
+1	1	+ #include "engine/CMatrix3x4.h"
+1	1	+ #include "engine/CSubtitleRenderer.h"
+1	1	+ #include "engine/CSystemManagerInit.h"
+1	1	+ #include "engine/CTCCreatureOpinionOfHero.h"
+1	1	+ #include "engine/CTCDivineWrath.h"
+1	1	+ #include "engine/CTCEnemy.h"
+1	1	+ #include "engine/CTCUnholyPower.h"
+1	1	+ #include "engine/CThingAICreature.h"
+1	1	+ #include "engine/CThingCreatureBase.h"
+1	1	+ #include "engine/CThingCreatureDef.h"
+1	1	+ #include "engine/EMovementType.h"
+1	1	+ #include "engine/NPlayerGui_CScreenMessage.h"
+1	1	+ #include "fable_compiler.h"
+1	1	+ #include "fable_retail_banks.h"
+1	1	+ class C3DClothPrimitive;
+1	1	+ class CParticleSimulation;
+1	1	+ class CThing;
+1	1	+ class CThingObject;
+1	1	- #define FABLE_RETAIL_BASE_OBJECT
+1	1	- #define FABLE_RETAIL_CANIMATETHING_CLEARQUEUES
+1	1	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	- #define FABLE_RETAIL_CWIDESTRING
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- #include "engine/CBaseObject.h" // ...
+1	1	- class CBaseObject;
+1	1	- class CBaseObjectPointer;
+1	1	- class CTCBase;
+1	1	- virtual void Target();
+1	1	- virtual void slot0();
+1	1	- virtual void slot1();
+1	1	- virtual void slot10();
+1	1	- virtual void slot11();
+1	1	- virtual void slot2();
+1	1	- virtual void slot3();
+1	1	- virtual void slot4();
+1	1	- virtual void slot5();
+1	1	- virtual void slot6();
+1	1	- virtual void slot7();
+1	1	- virtual void slot8();
+1	1	- virtual void slot9();
+1	1	- virtual void v00();
+1	1	- virtual ~X();
+
+# lines that fit no pattern, in full: 1263
+00403510	- // Leaf: ?Dest_val@@YIXPAUHost@@@Z
+00403510	- // std::_Dest_val<std::allocator<CEditLevelMerger::CConflict>, CEditLevelMerger::CConflict>(CConflict*) -- destroy one CConflict in place
+00403510	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00403510, 61 bytes. Callees: member destructor A 0x00598000 (x4), member destructor B 0x0059B5D0 (x2).
+00403510	- //
+00403510	- // STLport's allocator "destroy" hook as instantiated for a vector<CEditLevelMerger::CConflict>: it
+00403510	- // simply runs the CConflict destructor on the element. CConflict is the level-merge tool's record of one
+00403510	- // clash between two edits of a map; it owns six sub-objects of two kinds, which the synthesised
+00403510	- // destructor tears down in reverse declaration order (+0xBC, +0xB8, +0x94, +0x30, +0x2C, then +0x0C).
+00403510	- // Only the level editor's merge path creates these, so in the shipped game the element count is
+00403510	- // normally zero and this is never reached.
+00403510	- //
+00403510	- // Matching: a straight run of __fastcall member-destructor calls; the last one becomes a
+00403510	- // `pop esi; jmp dtorA` tail. Mirrors _Dest_val<allocator<CMacro>,CMacro> at 0x004047A0.
+00403510	+ // CSystemManagerInit::~CSystemManagerInit() -- the implicit destructor: six strings, last member first
+00403510	+ // Leaf: ??1CSystemManagerInit@@QAE@XZ
+00403510	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00403510, 61 bytes, thiscall.
+00403510	+ // Name: FableWin.pdb and Ego_d.pdb (main.obj); compiler-generated there. The strings are TempPath +0xBC, LogfileName +0xB8, the string of
+00403510	+ //    DisplayManagerInit at +0x94, StreamingFontBankHandle +0x30, FontBankHandle +0x2C and AppName +0x0C.
+00403510	+ // Callees: CWideString::~CWideString 0x0099B510 (four), CCharString::~CCharString 0x0099EAE0 (two).
+00403510	- // CEditLevelMerger::CConflict, as far as the destructor touches it.
+00403510	- struct Host {
+00403510	-     char     pad0[0x0c];   // leading plain data
+00403510	-     CWideString  m_0c;         // first owned sub-object (destroyed last, as the tail call)
+00403510	-     char     pad1[0x2c - 0x10];
+00403510	-     CCharString  m_2c;         // owned sub-object
+00403510	-     CCharString  m_30;         // owned sub-object
+00403510	-     char     pad2[0x94 - 0x34];
+00403510	-     CWideString  m_94;         // owned sub-object
+00403510	-     char     pad3[0xb8 - 0x98];
+00403510	-     CWideString  m_b8;         // owned sub-object
+00403510	-     CWideString  m_bc;         // last declared, destroyed first
+00403510	- // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
+00403510	- //   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
+00403510	- //   0x0099B510 ??1CWideString@@QAE@XZ (was @dtorA_0099b510@4)
+00403510	- void __fastcall Dest_val(Host* self)
+00403510	-     // Reverse declaration order.
+00403510	-     self->m_bc.~CWideString();
+00403510	-     self->m_b8.~CWideString();
+00403510	-     self->m_94.~CWideString();
+00403510	-     self->m_30.~CCharString();
+00403510	-     self->m_2c.~CCharString();
+00403510	-     self->m_0c.~CWideString();
+00403510	+ namespace {
+00403510	+ // Fidelity: scaffolding, not retail: makes the compiler emit the implicit destructor.
+00403510	+ void DestroyInit(CSystemManagerInit* object) { object->CSystemManagerInit::~CSystemManagerInit(); }
+0043fe40	- // std::_List_base<CWideString>::clear() -- destroy and free every node, leave the sentinel linked to itself
+0043fe40	- // Leaf: ?clear@?$_List_base@
+0043fe40	- // Retail: Fable.exe @ 0x0043FE40, 56 bytes, plain `ret`; callers 0x0043A5EE, 0x00440653, 0x00440D43. Catalog label
+0043fe40	- // CGuiControlTreePane::SortTreeRecursively is wrong: STLport _List_base::clear -- walk from the sentinel's _M_next,
+0043fe40	- // for each node ~CWideString on its value (node +8, 0x0099B510) and free(node) (0x00BFEA14), then point the sentinel's
+0043fe40	- // _M_next / _M_prev back at itself. The sibling rows 0x00440730 / 0x00440770 / 0x0043F230 are the same template over
+0043fe40	- // other element types.
+0043fe40	- // Layout: STLport list -- one sentinel-node pointer; node {_M_next +0, _M_prev +4, _M_data +8}.
+0043fe40	- // Shape: /O2 (`lea ecx,[ecx]` loop-head pad, end re-read from the sentinel pointer every pass).
+0043fe40	- #include <stdlib.h>
+0043fe40	- class CWideString {
+0043fe40	-     void* PData;
+0043fe40	-     ~CWideString();                                      // 0x0099B510
+0043fe40	- struct _List_node_base {
+0043fe40	-     _List_node_base* _M_next;                            // +0x00
+0043fe40	-     _List_node_base* _M_prev;                            // +0x04
+0043fe40	- template <class T> struct _List_node : public _List_node_base {
+0043fe40	-     T _M_data;                                           // +0x08
+0043fe40	- template <class T> inline void _Destroy(T* p) { p->~T(); }
+0043fe40	- template <class T> class _List_base {
+0043fe40	-     _List_node<T>* _M_node;                              // sentinel
+0043fe40	-     void clear()
+0043fe40	-         _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
+0043fe40	-         while (cur != _M_node) {
+0043fe40	-             _List_node<T>* tmp = cur;
+0043fe40	-             cur = (_List_node<T>*)cur->_M_next;
+0043fe40	-             _Destroy(&tmp->_M_data);
+0043fe40	-             free(tmp);
+0043fe40	-         _M_node->_M_next = _M_node;
+0043fe40	-         _M_node->_M_prev = _M_node;
+0043fe40	- template class std::_List_base<CWideString>;
+0043fe40	+ // std::_List_base<NPlayerGui::CScreenMessage>::clear() -- destroy and free every node, then link the header to itself
+0043fe40	+ // Leaf: ?clear@?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXXZ
+0043fe40	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043FE40, 56 bytes, thiscall.
+0043fe40	+ // Identity: ~CPlayerGui 0x0043A570 calls it for ScreenMessages (+0x328, Ego_r.pdb and FableWin.pdb); the other two callers, 0x00440650 and 0x00440D40, are
+0043fe40	+ //   ~_List_base and ~list of the same element.
+0043fe40	+ // Callees: CWideString::~CWideString 0x0099B510 (CScreenMessage::Text), free 0x00BFEA14.
+0043fe40	+ template void std::_List_base<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage> >::clear();
+004404b0	- // _Dest_val<std::allocator<CMacro>,CMacro> @ 0x004404b0 (leading function only).
+004404b0	- // Leaf: ?Dest_val@@YIXPAUHost@@@Z
+004404b0	- //
+004404b0	- // Genuine C++ reconstruction (real statements only, no inline assembly).
+004404b0	- //
+004404b0	- // The retail slice at 0x004404b0 holds ONE real function of 0x23 (35) bytes,
+004404b0	- // followed by int3 padding and several unrelated orphan functions; only the
+004404b0	- // leading function is reconstructed here (real_len = 35).
+004404b0	- //
+004404b0	- // The leading function is the unrolled destroy of four adjacent, identically
+004404b0	- // typed sub-objects of a host aggregate, each destroyed by the SAME single
+004404b0	- // element destructor at 0x0099b510 (this in ecx => __fastcall). MSVC (VC7.1)
+004404b0	- // destroys aggregate members in REVERSE declaration order, so the four calls
+004404b0	- // come out on +0xc, +0x8, +0x4, +0x0. The host pointer is parked in a
+004404b0	- // callee-saved register (esi) across the first three calls, and the final
+004404b0	- // destroy on the first member (offset 0) is emitted as a tail-call
+004404b0	- // (mov ecx,esi; pop esi; jmp 0x0099b510), because it is the last statement
+004404b0	- // and its argument is exactly `self`.
+004404b0	- //
+004404b0	- // Spelling that reproduces the retail bytes:
+004404b0	- //   push esi; mov esi,ecx
+004404b0	- //   lea ecx,[esi+0xc]; call 0x99b510
+004404b0	- //   lea ecx,[esi+0x8]; call 0x99b510
+004404b0	- //   lea ecx,[esi+0x4]; call 0x99b510
+004404b0	- //   mov ecx,esi; pop esi; jmp 0x99b510
+004404b0	- // Four CWideString members: the element destructor retail calls is ~CWideString 0x0099B510.
+004404b0	+ // std::_Destroy<CSubtitleRenderer::CSetTextInfo>(CSetTextInfo*) -- destroy one element of the subtitle queue
+004404b0	+ // Leaf: ??$_Destroy@VCSetTextInfo@CSubtitleRenderer@@@std@@YIXPAVCSetTextInfo@CSubtitleRenderer@@@Z
+004404b0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004404B0, 35 bytes, __fastcall.
+004404b0	+ // Name: FableWin.pdb and Ego_d.pdb. The destructor with the same bytes is 0x0043E3D0, at the lower address, as in the other pairs of ~T and _Destroy<T>; the function
+004404b0	+ //    0x00440B40 beside this one destroys a range of the same deque.
+004404b0	+ // Callee: CWideString::~CWideString 0x0099B510 (four).
+004404b0	+ inline CSubtitleRenderer::CSetTextInfo::~CSetTextInfo() { }
+004404b0	+ template void __fastcall std::_Destroy<CSubtitleRenderer::CSetTextInfo>(CSubtitleRenderer::CSetTextInfo*);
+004404b0	- struct Host {
+004404b0	-     CWideString m_0;   // +0x00  (destroyed last, as tail-call)
+004404b0	-     CWideString m_4;   // +0x04
+004404b0	-     CWideString m_8;   // +0x08
+004404b0	-     CWideString m_c;   // +0x0c  (destroyed first)
+004404b0	- // _Dest_val destroys the four sub-objects in reverse: +0xc, +0x8, +0x4, +0x0.
+004404b0	- void __fastcall Dest_val(Host* self)
+004404b0	-     self->m_c.~CWideString();
+004404b0	-     self->m_8.~CWideString();
+004404b0	-     self->m_4.~CWideString();
+004404b0	-     self->m_0.~CWideString();
+00440650	- // std::list<T_00440650>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x0043FE40) then free the sentinel node
+00440650	- // Leaf: ??1list_T_00440650@std@@
+00440650	- // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/44/CActiveFile_OnReadFinished_00440650.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x0043FE40) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+00440650	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00440650, 25 bytes.
+00440650	+ // std::_List_base<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage> >::~_List_base() -- compiled where the unit uses it, with the bytes of Fable.exe
+00440650	+ // Leaf: ??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+00440650	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0043A570, whose file uses this function, so its object holds it; it has no code of its own.
+00440650	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00440650; the callees are named by the unit.
+00440650	- extern "C" void __cdecl free(void*);
+00440650	- struct list_T_00440650 {
+00440650	-     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+00440650	-     void clear();                                    // 0x0043FE40 (_List_base::clear, out of line)
+00440650	-     ~list_T_00440650();
+00440650	- std::list_T_00440650::~list_T_00440650()
+00440650	-     clear();
+00440650	-     if (_M_node)
+00440650	-         free(_M_node);
+00440d40	- struct CActiveFile {
+00440d40	- // Leaf: OnReadFinished
+00440d40	-     void* p; // +0x0
+00440d40	-     void* q; // +0x4
+00440d40	+ // std::list<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage> >::~list() -- compiled where the unit uses it, with the bytes of Fable.exe
+00440d40	+ // Leaf: ??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+00440d40	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0043A570, whose file uses this function, so its object holds it; it has no code of its own.
+00440d40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00440D40; the callees are named by the unit.
+00440d40	- extern "C" void __fastcall CActiveFile_Helper_0043fe40(CActiveFile* self);
+00440d40	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+00440d40	- void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+00440d40	-     CActiveFile_Helper_0043fe40(self);
+00440d40	-     void* p = self->p;
+00440d40	-     if (p)
+00440d40	-         free(p);
+00470a28	- #pragma optimize("s",on)
+00470a28	- // Byte-exact reconstruction of retail 0x00475e92
+00470a28	- // CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+00470a28	- // the body is the classic resize(_Newsize, const T&) dispatch).
+00470a28	- //
+00470a28	- // Retail disasm:
+00470a28	- //   mov edx,[ecx]          ; _First   (this+0x00)
+00470a28	- //   mov eax,[esp+4]        ; _Newsize (stack arg 1)
+00470a28	- //   push esi; push edi
+00470a28	- //   mov esi,[ecx+4]        ; _Last    (this+0x04)
+00470a28	- //   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
+00470a28	- //   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
+00470a28	- // ERASE:
+00470a28	- //   push esi               ; end()
+00470a28	- //   lea eax,[edx+eax*8]    ; begin()+_Newsize
+00470a28	- //   push eax
+00470a28	- //   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
+00470a28	- //   jmp END
+00470a28	- // INSERT:
+00470a28	- //   mov esi,[ecx+4]        ; _Last reloaded (end())
+00470a28	- //   push [esp+0x10]        ; &_Val (const T& reference, one dword)
+00470a28	- //   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
+00470a28	- //   sub eax,edi            ; _Newsize - size()
+00470a28	- //   push eax
+00470a28	- //   push esi               ; end()
+00470a28	- //   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
+00470a28	- // END:
+00470a28	- //   pop edi; pop esi; ret 8
+00470a28	- //
+00470a28	- // Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
+00470a28	- // reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
+00470a28	- // same container (this in ecx), declared but not defined here so cl emits the
+00470a28	- // direct relocation-masked calls with ecx preserved as `this`.
+00470a28	+ // std::vector<pair<unsigned long, CDefString>>::resize(size_type n, const pair<unsigned long, CDefString>& x) -- erase the tail, or insert the missing elements
+00470a28	+ // Leaf: ?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z
+00470a28	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00470A28, thiscall, `ret 8`.
+00470a28	+ // Identity: called by CSoundMap::TransferBinaryIn 0x0047042A.
+00470a28	+ // Callees: erase(first, last) 0x00470A66, _M_fill_insert 0x00470A9C.
+00470a28	+ #pragma optimize("s", on)
+00470a28	+ typedef std::pair<unsigned long, CDefString> CDefPair;
+00470a28	- struct Pair {
+00470a28	-     long first;   // +0
+00470a28	-     long second;  // +4
+00470a28	+ template void std::vector<CDefPair>::resize(size_type, const CDefPair&);
+00470a28	- struct CArrayPair {
+00470a28	-     Pair* _First;  // +0x00
+00470a28	-     Pair* _Last;   // +0x04
+00470a28	-     Pair* begin() const { return _First; }
+00470a28	-     Pair* end() const   { return _Last; }
+00470a28	-     unsigned int size() const { return (unsigned int)(_Last - _First); }
+00470a28	-     // Out-of-line members -> direct __fastcall calls, ecx = this.
+00470a28	-     void erase_00470a66(Pair* _F, Pair* _L);
+00470a28	-     void _Insert_n_00470a9c(Pair* _Where, unsigned int _Count, const Pair& _Val);
+00470a28	-     void resize(unsigned int _Newsize, const Pair& _Val);
+00470a28	- void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+00470a28	-     if (_Newsize < size())
+00470a28	-         erase_00470a66(begin() + _Newsize, end());
+00470a28	-     else
+00470a28	-         _Insert_n_00470a9c(end(), _Newsize - size(), _Val);
+00475dfa	- //   Read2DVector call and the two-word copy); VC7.1's size-mode inliner (expand iff cost < S, default 9) calls both out of line at S9..S17
+00475dfa	- //   and expands both from S18 (compile-only sweep S15..S60, chunk 1018), so 18 is the smallest budget that reproduces retail.
+00475dfa	+ //   Read2DVector call and the two-word copy). 18 is the smallest budget that gives the bytes of Fable.exe: S9 (the default) calls both, 137 bytes;
+00475dfa	+ //   S10 to S17 expand resize(n) only, 141 bytes; S18 expands both, 152 bytes.
+00475dfa	- //   uninitialised resize temporary and the call's result share one frame slot. Size TU with a frame pointer: optimize("y", off) + ("s", on).
+00475dfa	- #pragma optimize("y", off)
+00475dfa	+ //   uninitialised resize temporary and the call's result share one frame slot. Size-optimised unit; the function has its frame without
+00475dfa	+ //   optimize("y", off), and with that pragma the unit's copy of resize(n, x) had a frame pointer that its home 0x00475E92 has not.
+00475e92	- #pragma optimize("s",on)
+00475e92	- // Byte-exact reconstruction of retail 0x00475e92
+00475e92	- // CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+00475e92	- // the body is the classic resize(_Newsize, const T&) dispatch).
+00475e92	- //
+00475e92	- // Retail disasm:
+00475e92	- //   mov edx,[ecx]          ; _First   (this+0x00)
+00475e92	- //   mov eax,[esp+4]        ; _Newsize (stack arg 1)
+00475e92	- //   push esi; push edi
+00475e92	- //   mov esi,[ecx+4]        ; _Last    (this+0x04)
+00475e92	- //   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
+00475e92	- //   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
+00475e92	- // ERASE:
+00475e92	- //   push esi               ; end()
+00475e92	- //   lea eax,[edx+eax*8]    ; begin()+_Newsize
+00475e92	- //   push eax
+00475e92	- //   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
+00475e92	- //   jmp END
+00475e92	- // INSERT:
+00475e92	- //   mov esi,[ecx+4]        ; _Last reloaded (end())
+00475e92	- //   push [esp+0x10]        ; &_Val (const T& reference, one dword)
+00475e92	- //   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
+00475e92	- //   sub eax,edi            ; _Newsize - size()
+00475e92	- //   push eax
+00475e92	- //   push esi               ; end()
+00475e92	- //   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
+00475e92	- // END:
+00475e92	- //   pop edi; pop esi; ret 8
+00475e92	- //
+00475e92	- // Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
+00475e92	- // reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
+00475e92	- // same container (this in ecx), declared but not defined here so cl emits the
+00475e92	- // direct relocation-masked calls with ecx preserved as `this`.
+00475e92	+ // std::vector<C2DVector>::resize(size_type n, const C2DVector& x) -- erase the tail, or insert the missing elements
+00475e92	+ // Leaf: ?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z
+00475e92	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00475E92, thiscall, `ret 8`.
+00475e92	+ // Identity: called by GFSerialiseVectorBinaryIn<C2DVector> 0x00475DFA and by 0x00AE7B10.
+00475e92	+ // Callees: erase(first, last) 0x00440E00, _M_fill_insert 0x00475ED0.
+00475e92	+ #pragma optimize("s", on)
+00475e92	- struct Pair {
+00475e92	-     long first;   // +0
+00475e92	-     long second;  // +4
+00475e92	+ template void std::vector<C2DVector>::resize(size_type, const C2DVector&);
+00475e92	- struct CArrayPair {
+00475e92	-     Pair* _First;  // +0x00
+00475e92	-     Pair* _Last;   // +0x04
+00475e92	-     Pair* begin() const { return _First; }
+00475e92	-     Pair* end() const   { return _Last; }
+00475e92	-     unsigned int size() const { return (unsigned int)(_Last - _First); }
+00475e92	-     // Out-of-line members -> direct __fastcall calls, ecx = this.
+00475e92	-     void erase(Pair* _F, Pair* _L);
+00475e92	-     void _Insert_n_00475ed0(Pair* _Where, unsigned int _Count, const Pair& _Val);
+00475e92	-     void resize(unsigned int _Newsize, const Pair& _Val);
+00475e92	- void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+00475e92	-     if (_Newsize < size())
+00475e92	-         erase(begin() + _Newsize, end());
+00475e92	-     else
+00475e92	-         _Insert_n_00475ed0(end(), _Newsize - size(), _Val);
+00591f62	- // std::pair _Dest_val: release the second member, then tail-call the first
+00591f62	- // Leaf: ?Destroy@Pair@@QAEXXZ
+00591f62	- // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+00591f62	- #pragma pack(push,1)
+00591f62	- struct Part { void Release(); };
+00591f62	- struct Pair {
+00591f62	-     Part first;
+00591f62	-     char pad[0x3];
+00591f62	-     Part second;
+00591f62	-     void Destroy();
+00591f62	- #pragma pack(pop)
+00591f62	- void Pair::Destroy() {
+00591f62	-     this->second.Release();
+00591f62	-     this->first.Release();
+00591f62	+ // std::pair<CCharString, CCharString>::~pair() -- destroy second, then first (tail jump)
+00591f62	+ // Leaf: ??1?$pair@VCCharString@@V1@@std@@QAE@XZ
+00591f62	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00591F62, 19 bytes, thiscall; size-optimised TU.
+00591f62	+ // Name: Ego_r.pdb and FableWin.pdb. Callers: _List_base<pair<CCharString, CCharString> >::clear 0x00593764 (its list is the one 0x00593B03 destroys) and the
+00591f62	+ //   deleting destructor 0x00592701. Callee: CCharString::~CCharString 0x0099EAE0, twice. Was the stand-in Pair::Destroy.
+00591f62	+ // Body: the implicit destructor of the shared std::pair.
+00591f62	+ #pragma optimize("s", on)
+00591f62	+ typedef std::pair<CCharString, CCharString> TStringPair;
+00591f62	+ namespace {
+00591f62	+ // Fidelity: scaffolding, not retail: makes the compiler emit the implicit destructor.
+00591f62	+ void DestroyPair(TStringPair* object) { object->TStringPair::~TStringPair(); }
+00592701	+ // std::pair<CCharString, CCharString>::`scalar deleting destructor'(unsigned int)
+00592701	+ // Leaf: ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+00592701	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00592701, thiscall, `ret 4`; size-optimised unit; nothing in Fable.exe refers to it.
+00592701	+ // Name: FableWin.pdb and Ego_d.pdb. Callee: ~pair 0x00591F62.
+00592701	- // Leaf: ?ScalarDeletingDestructor_00592701@@YIPAXPAXHI@Z
+00592701	- // Name: ScalarDeletingDestructor_00592701 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00592701	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00592701	- //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+00592701	- //   Deleting destructor; no reference found by gtable.py; class not determinable.
+00592701	- extern void __fastcall AutoTinyScalarDestructor_00591f62(void* self);
+00592701	- void* __fastcall ScalarDeletingDestructor_00592701(void* self, int, unsigned int flags)
+00592701	-     AutoTinyScalarDestructor_00591f62(self);
+00592701	-     if (flags & 1)
+00592701	-         operator delete(self);
+00592701	-     return self;
+00592701	+ typedef std::pair<CCharString, CCharString> TStringPair;
+00592701	+ namespace {
+00592701	+ // Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+00592701	+ void DeletePair(TStringPair* object) { delete object; }
+00593764	- #pragma optimize("s",on)
+00593764	- // CRetailList_CValue_00591f62::clear() -- destroy every node's CValue_00591f62 value (@ 0x00591F62), free the node, re-link the head to itself
+00593764	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00593764, oracle length 49 bytes.
+00593764	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00593764	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00593764	- //
+00593764	- // Retail bytes:  push esi ; push edi ; mov edi,ecx ; mov eax,[edi] ; mov esi,[eax] ; cmp esi,eax ; je E ; push ebx ; L: mov ebx,esi ; mov esi,[esi] ; lea ecx,[ebx+0x8] ; call CValue_00591f62::~CValue_00591f62 ; push ebx ; call free ; cmp esi,[edi] ; pop ecx ; jne L ; pop ebx ; E: mov eax,[edi] ; mov [eax],eax ; mov edi,[edi] ; mov [edi+4],edi ; pop edi ; pop esi ; ret
+00593764	- // Retail std::list::clear for CValue_00591f62 values: walks from head->next to the head (re-read from
+00593764	- // `this` each iteration), advancing the cursor before the old node's value is destroyed
+00593764	- // (@ 0x00591F62) and the node freed (free @ 0x00BFEA14, the argument popped into ecx: a size
+00593764	- // TU), then links the head to itself. The manifest label is propagated. One of 11 bodies.
+00593764	- extern "C" void __cdecl free(void* block);
+00593764	+ // std::_List_base<std::pair<CCharString, CCharString> >::clear() -- destroy and free every node, relink the sentinel to itself
+00593764	+ // Leaf: ?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ
+00593764	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00593764, 49 bytes, thiscall; size-optimised TU. STLport 4.6 _list.c.
+00593764	+ // Name: bound under this spelling by the landed ~_List_base of the same list 0x00593B03. Callees: ~pair 0x00591F62 (out of line), free 0x00BFEA14.
+00593764	+ #pragma optimize("s", on)
+00593764	- struct CValue_00591f62 {
+00593764	-     void* m_data;
+00593764	-     ~CValue_00591f62();                             // 0x00591F62
+00593764	+ template void std::_List_base<std::pair<CCharString, CCharString>, std::allocator<std::pair<CCharString, CCharString> > >::clear();
+00593764	- struct CRetailList_CValue_00591f62 {
+00593764	-     struct node {
+00593764	-         node* next;                        // +0
+00593764	-         node* prev;                        // +4
+00593764	-         CValue_00591f62 value;                      // +0x8
+00593764	-     node* head;
+00593764	-     void clear();
+00593764	- void CRetailList_CValue_00591f62::clear()
+00593764	-     node* n = head->next;
+00593764	-     while (n != head) {
+00593764	-         node* victim = n;
+00593764	-         n = n->next;
+00593764	-         victim->value.~CValue_00591f62();
+00593764	-         free(victim);
+00593764	-     head->next = head;
+00593764	-     head->prev = head;
+00656f6d	- #pragma optimize("s",on)
+00656f6d	- // Byte-exact reconstruction of retail 0x00475e92
+00656f6d	- // CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+00656f6d	- // the body is the classic resize(_Newsize, const T&) dispatch).
+00656f6d	- //
+00656f6d	- // Retail disasm:
+00656f6d	- //   mov edx,[ecx]          ; _First   (this+0x00)
+00656f6d	- //   mov eax,[esp+4]        ; _Newsize (stack arg 1)
+00656f6d	- //   push esi; push edi
+00656f6d	- //   mov esi,[ecx+4]        ; _Last    (this+0x04)
+00656f6d	- //   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
+00656f6d	- //   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
+00656f6d	- // ERASE:
+00656f6d	- //   push esi               ; end()
+00656f6d	- //   lea eax,[edx+eax*8]    ; begin()+_Newsize
+00656f6d	- //   push eax
+00656f6d	- //   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
+00656f6d	- //   jmp END
+00656f6d	- // INSERT:
+00656f6d	- //   mov esi,[ecx+4]        ; _Last reloaded (end())
+00656f6d	- //   push [esp+0x10]        ; &_Val (const T& reference, one dword)
+00656f6d	- //   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
+00656f6d	- //   sub eax,edi            ; _Newsize - size()
+00656f6d	- //   push eax
+00656f6d	- //   push esi               ; end()
+00656f6d	- //   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
+00656f6d	- // END:
+00656f6d	- //   pop edi; pop esi; ret 8
+00656f6d	- //
+00656f6d	- // Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
+00656f6d	- // reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
+00656f6d	- // same container (this in ecx), declared but not defined here so cl emits the
+00656f6d	- // direct relocation-masked calls with ecx preserved as `this`.
+00656f6d	+ // std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>>::resize(size_type n, const CIntelligentPointer<NParticleEngine::CParticleEmitter>& x) -- erase the tail, or insert the missing elements
+00656f6d	+ // Leaf: ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z
+00656f6d	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00656F6D, thiscall, `ret 8`.
+00656f6d	+ // Identity: called by resize(n) 0x00657037 of the same vector.
+00656f6d	+ // Callees: erase(first, last) 0x00656202, _M_fill_insert 0x006568F2.
+00656f6d	+ #pragma optimize("s", on)
+00656f6d	+ namespace NParticleEngine { class CParticleEmitter; }
+00656f6d	- struct Pair {
+00656f6d	-     long first;   // +0
+00656f6d	-     long second;  // +4
+00656f6d	+ template void std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >::resize(size_type, const CIntelligentPointer<NParticleEngine::CParticleEmitter> &);
+00656f6d	- struct CArrayPair {
+00656f6d	-     Pair* _First;  // +0x00
+00656f6d	-     Pair* _Last;   // +0x04
+00656f6d	-     Pair* begin() const { return _First; }
+00656f6d	-     Pair* end() const   { return _Last; }
+00656f6d	-     unsigned int size() const { return (unsigned int)(_Last - _First); }
+00656f6d	-     // Out-of-line members -> direct __fastcall calls, ecx = this.
+00656f6d	-     void erase_00656202(Pair* _F, Pair* _L);
+00656f6d	-     void _Insert_n_006568f2(Pair* _Where, unsigned int _Count, const Pair& _Val);
+00656f6d	-     void resize(unsigned int _Newsize, const Pair& _Val);
+00656f6d	- void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+00656f6d	-     if (_Newsize < size())
+00656f6d	-         erase_00656202(begin() + _Newsize, end());
+00656f6d	-     else
+00656f6d	-         _Insert_n_006568f2(end(), _Newsize - size(), _Val);
+006d5ac0	- // Forwarder to a member of the sub-object pointer at this+0x1a8. VC7.1 tail-calls
+006d5ac0	- // Leaf: ?Run@T@@QAEXXZ
+006d5ac0	- // a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+006d5ac0	- #pragma pack(push,1)
+006d5ac0	- struct Sub { void Run_0088bbb0(); };
+006d5ac0	- struct T {
+006d5ac0	-     char pad[0x1a8];
+006d5ac0	-     Sub* sub;
+006d5ac0	-     void Run();
+006d5ac0	- #pragma pack(pop)
+006d5ac0	- void T::Run() { this->sub->Run_0088bbb0(); }
+006d5ac0	+ // CThingAICreature::InitCreaturePosition() -- let the brain place the creature
+006d5ac0	+ // Leaf: ?InitCreaturePosition@CThingAICreature@@QAEXXZ
+006d5ac0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D5AC0, tail jump.
+006d5ac0	+ // Name: Ego_r.pdb and FableWin.pdb (thing_creature_ai.obj). Called by CTCVillage::OnHeroSlept 0x0065935E.
+006d5ac0	+ // Callee: CAIBrain::InitCreaturePosition 0x0088BBB0 on PBrain (+0x1A8).
+006d5ac0	+ void CThingAICreature::InitCreaturePosition()
+006d5ac0	+     PBrain->InitCreaturePosition();
+0070b8a0	- // CRetailList_0070b8a0::Clear() -- clear a list whose values own two malloc'd buffers (node +0x18 freed first, then +0xc, each when set), every node freed, the sentinel relinked
+0070b8a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B8A0, length 80 bytes.
+0070b8a0	- // Leaf: Clear
+0070b8a0	- // The chunk label (CNavigatorQueueManager::FrameUpdate) is propagated; named by effect. Callees: free @ 0x00BFEA14. Shape: the VC7.1 `list::clear`: the successor read before the node is destroyed, the sentinel relinked to itself at the end.
+0070b8a0	- extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+0070b8a0	- struct SValue_0070b8a0 {                           // the two malloc'd buffers at +0xc and +0x18 of the node are freed when set
+0070b8a0	-     long  m_0;
+0070b8a0	-     char* m_pBufferA;                              // node +0x0c
+0070b8a0	-     unsigned char _pad08[8];
+0070b8a0	-     char* m_pBufferB;                              // node +0x18
+0070b8a0	- struct SNode_0070b8a0 {
+0070b8a0	-     SNode_0070b8a0*   m_pNext;                        // +0x00
+0070b8a0	-     SNode_0070b8a0*   m_pPrev;                        // +0x04
+0070b8a0	-     SValue_0070b8a0   m_value;                        // +0x08
+0070b8a0	+ // std::_List_base<CAnimSet, std::allocator<CAnimSet> >::clear() -- STLport 4.6 _list.c: destroy every CAnimSet (its two vectors), free the node, relink the header
+0070b8a0	+ // Leaf: ?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+0070b8a0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B8A0.
+0070b8a0	+ // Identity: the clear of CAnimateThing's animation-set lists; the landed 0x0070BA90 (~CAnimateThing), 0x0070E710 and 0x0070E8B0 (Update) bind this name here,
+0070b8a0	+ //   0x0070D510 (ClearCombinationAnims) and 0x0070EC30 (ClearAllAnims) call it on the list members that Ego_r.pdb names.
+0070b8a0	- struct CRetailList_0070b8a0 {
+0070b8a0	-     SNode_0070b8a0* m_pHead;                          // +0x00: the sentinel
+0070b8a0	-     void Clear();
+0070b8a0	+ template void std::_List_base<CAnimSet, std::allocator<CAnimSet> >::clear();
+0070b8a0	- void CRetailList_0070b8a0::Clear()
+0070b8a0	-     SNode_0070b8a0* next = m_pHead->m_pNext;
+0070b8a0	-     while (next != m_pHead) {
+0070b8a0	-         SNode_0070b8a0* node = next;
+0070b8a0	-         next = next->m_pNext;
+0070b8a0	-         if (node->m_value.m_pBufferB)
+0070b8a0	-             free(node->m_value.m_pBufferB);
+0070b8a0	-         if (node->m_value.m_pBufferA)
+0070b8a0	-             free(node->m_value.m_pBufferA);
+0070b8a0	-         free(node);
+0070b8a0	-     m_pHead->m_pNext = m_pHead;
+0070b8a0	-     m_pHead->m_pPrev = m_pHead;
+0070d510	- // std::pair _Dest_val: release the member at this+0x58, then TAIL-call the one
+0070d510	- // at this+0x64. __fastcall this=ecx. pack(1) pins both offsets.
+0070d510	- #pragma pack(push,1)
+0070d510	- struct Part { void Release_0070b8a0(); };
+0070d510	- struct Pair {
+0070d510	-     char lead[0x58];
+0070d510	-     Part second;
+0070d510	-     char gap[0xb];
+0070d510	-     Part first;
+0070d510	-     void Destroy();
+0070d510	- #pragma pack(pop)
+0070d510	- void Pair::Destroy() {
+0070d510	-     this->second.Release_0070b8a0();
+0070d510	-     this->first.Release_0070b8a0();
+0070d510	+ // CAnimateThing::ClearCombinationAnims() -- clears the combination animations of the current and of the delayed animation
+0070d510	+ // Leaf: ?ClearCombinationAnims@CAnimateThing@@QAEXXZ
+0070d510	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070D510, thiscall, tail jump into the second clear; called by CModeScorpionKingVulnerable::Recover 0x008DF3A0.
+0070d510	+ // Identity: Ego_r.pdb and FableWin.pdb list the public member void ClearCombinationAnims(). The two lists are CurrentAnim.CombinationAnims (+0x58) and
+0070d510	+ //   DelayedAnim.CombinationAnims (+0x64). The next function 0x0070D530 clears CurrentAnim.TransitionAnimSets (+0x54): ClearTransitionAnims, which
+0070d510	+ //   follows this one in FableWin.pdb too (0x01E966F0, 0x01E96720).
+0070d510	+ // Callee: std::_List_base<CAnimSet>::clear 0x0070B8A0 (twice).
+0070d510	+ void CAnimateThing::ClearCombinationAnims()
+0070d510	+     CurrentAnim.CombinationAnims.clear();
+0070d510	+     DelayedAnim.CombinationAnims.clear();
+0073cf70	- // std::pair _Dest_val: release the second member, then tail-call the first
+0073cf70	- // Leaf: ?Destroy@Pair@@QAEXXZ
+0073cf70	- // (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
+0073cf70	- #pragma pack(push,1)
+0073cf70	- struct Part { void Release_00a01c10(); };
+0073cf70	- struct Pair {
+0073cf70	-     Part first;
+0073cf70	-     char pad[0x7];
+0073cf70	-     Part second;
+0073cf70	-     void Destroy();
+0073cf70	- #pragma pack(pop)
+0073cf70	- void Pair::Destroy() {
+0073cf70	-     this->second.Release_00a01c10();
+0073cf70	-     this->first.Release_00a01c10();
+0073cf70	+ // NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::~CIcicleData() -- the implicit destructor: PTrap (+8), then PEffect
+0073cf70	+ // Leaf: ??1CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ
+0073cf70	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0073CF70; unreferenced in retail (no call, no data).
+0073cf70	+ // Identity: Ego_r.pdb and FableWin.pdb list the record {+0 CIntelligentPointer<CThing> PEffect, +8 CIntelligentPointer<CThing>
+0073cf70	+ //   PTrap, two longs, C3DVector} with a compiler-generated destructor (tpi_flags.py); no other class of Ego_r has pointers at exactly +0 and +8.
+0073cf70	+ //   The unit is that of CTCCreatureModeManager, which holds the modes. 0x0073D770 is the ??_G and 0x0073DEC0 the _Destroy of the same class.
+0073cf70	+ typedef NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData CIcicleData;
+0073cf70	+ namespace {
+0073cf70	+ // Fidelity: scaffolding, not retail: makes the compiler emit the implicit destructor.
+0073cf70	+ void DestroyIcicle(CIcicleData* object) { object->CIcicleData::~CIcicleData(); }
+0073dec0	- // std::pair _Dest_val: release the second member, then tail-call the first
+0073dec0	- // Leaf: ?Destroy@Pair@@QAEXXZ
+0073dec0	- // (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
+0073dec0	- #pragma pack(push,1)
+0073dec0	- struct Part { void Release_00a01c10(); };
+0073dec0	- struct Pair {
+0073dec0	-     Part first;
+0073dec0	-     char pad[0x7];
+0073dec0	-     Part second;
+0073dec0	-     void Destroy();
+0073dec0	- #pragma pack(pop)
+0073dec0	- void Pair::Destroy() {
+0073dec0	-     this->second.Release_00a01c10();
+0073dec0	-     this->first.Release_00a01c10();
+0073dec0	+ // std::_Destroy<CIcicleData>(CIcicleData*) -- STLport 4.6 _construct.h `_Destroy(_Tp* __pointer) { __pointer->~_Tp(); }` with the implicit
+0073dec0	+ //   destructor of NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData expanded in place
+0073dec0	+ // Leaf: ??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z
+0073dec0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0073DEC0, the pointer in ecx (the /Gr TU's __fastcall); unreferenced in retail (no call, no data).
+0073dec0	+ // Identity: Ego_r.pdb and FableWin.pdb list the record {+0 CIntelligentPointer<CThing> PEffect, +8 CIntelligentPointer<CThing>
+0073dec0	+ //   PTrap, two longs, C3DVector} with a compiler-generated destructor (tpi_flags.py); no other class of Ego_r has pointers at exactly +0 and +8.
+0073dec0	+ //   Same bytes as the destructor 0x0073CF70; retail folds no equal bodies. Emission order of the unit: ~T 0x0073CF70, ??_G 0x0073D770, then this.
+0073dec0	+ typedef NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData CIcicleData;
+0073dec0	+ template void __fastcall std::_Destroy<CIcicleData>(CIcicleData*);
+0076cc00	- // CTCEnemy::RemoveEnemyThing(const CThing* enemy) -- forget a thing as an explicit enemy; when it is the hero and this creature's opinion lists it as an enemy, also clear the creature's hero-enemy opinion
+0076cc00	+ // CTCEnemy::RemoveEnemyThing(const CThing* enemy) -- forget a thing as an explicit enemy; for the hero, also clear the hero-is-an-enemy opinion of this creature
+0076cc00	- // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+0076cc00	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076CC00, length 210 bytes (+ int3 padding). __fastcall, `ret 4`.
+0076cc00	- //         Ego_r.pdb: `?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z`.
+0076cc00	- // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (interface 0x4F, CTCCreatureOpinionOfHero),
+0076cc00	- //          CTCCreatureOpinionOfHero::IsHeroOpinionEnemy @ 0x006827A0 / SetHeroOpinionEnemy(bool) @ 0x006815D0,
+0076cc00	- //          FindThingInList(first, last, value) @ 0x0076D6F0 (__fastcall, hidden iterator result in ecx, value in edx),
+0076cc00	- //          CBaseIntelligentPointer ctor/SetPItem/dtor @ 0x00A01B10/0x00A01B90/0x00A01C10 (CIntelligentPointer<const CThing>
+0076cc00	- //          vtable 0x01237F1C), list<CIntelligentPointer<const CThing>>::remove(const value_type&) @ 0x0076D7B0.
+0076cc00	- // Shape: the two presence tests (the enemy's interface 0x51 = word 2 bit 17, the owner's 0x4F = word 2 bit 15) are
+0076cc00	- //        `shr ; and al,1` reads into two named bool locals of nested blocks, each stored to the same frame byte (one
+0076cc00	- //        reused variable or an `&&` chain keeps only one store); the find's iterators are built in their argument slots
+0076cc00	- //        (user copy ctor) and the value is the `enemy` parameter slot itself; the pointer for the removal is a
+0076cc00	- //        local of its own block, set after its default constructor (Set reads the slot after the base ctor).
+0076cc00	- // Layout: Ego_r.pdb CTCEnemy matches retail up to EnemyThings +0x10 (STLport list: the sentinel pointer).
+0076cc00	- // Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
+0076cc00	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076CC00, 210 bytes, thiscall, `ret 4`.
+0076cc00	+ // Name: Ego_r.pdb and FableWin.pdb.
+0076cc00	+ // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020, CTCCreatureOpinionOfHero::IsHeroOpinionEnemy 0x006827A0 and
+0076cc00	+ //    SetHeroOpinionEnemy 0x006815D0, std::find over the list 0x0076D6F0, the constructor, SetPItem and destructor of CBaseIntelligentPointer 0x00A01B10
+0076cc00	+ //    0x00A01B90 0x00A01C10, list<CIntelligentPointer<const CThing> >::remove 0x0076D7B0.
+0076cc00	+ // Shape: the two presence tests are named locals of nested blocks; the pointer for the removal is a local of its own block, set after its construction.
+0076cc00	- typedef std::_List_iterator<CIntelligentPointer<const CThing>, std::_Nonconst_traits<CIntelligentPointer<const CThing> > > CThingListIterator;
+0076cc00	- typedef std::_List_node<CIntelligentPointer<const CThing> > SThingListNode;
+0076cc00	- template<class T> struct CRetailList {              // STLport list: the sentinel node pointer
+0076cc00	-     SThingListNode* _M_node;
+0076cc00	-     CThingListIterator begin() const { return CThingListIterator((SThingListNode*)_M_node->_M_next); }
+0076cc00	-     CThingListIterator end() const { return CThingListIterator(_M_node); }
+0076cc00	-     void remove(const T& value);                    // 0x0076D7B0
+0076cc00	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+0076cc00	- class CTCCreatureOpinionOfHero {                    // interface 0x4F
+0076cc00	-     void SetHeroOpinionEnemy(bool enemy);           // 0x006815D0
+0076cc00	-     bool IsHeroOpinionEnemy() const;   // 0x006827A0
+0076cc00	- class CTCEnemy {
+0076cc00	-     CThing* ParentThing;                            // +0x04 (CTCBase)
+0076cc00	-     unsigned char _pad08[4];
+0076cc00	-     bool FriendsWithEverythingFlag;                 // +0x0C
+0076cc00	-     bool EnableFollowersEnemyProxy;                 // +0x0D
+0076cc00	-     CRetailList< CIntelligentPointer<const CThing> > EnemyThings;   // +0x10
+0076cc00	-     void RemoveEnemyThing(const CThing* enemy);
+0076cc00	-             bool hasOpinion = ParentThing->HasTC(TCI_CREATURE_OPINION_OF_HERO);
+0076cc00	+             bool hasOpinion = ParentThing.HasTC(TCI_CREATURE_OPINION_OF_HERO);
+0076cc00	-                 CTCCreatureOpinionOfHero* opinion = (CTCCreatureOpinionOfHero*)((CTCCreatureOpinionOfHero*)&ParentThing->GetTC(TCI_CREATURE_OPINION_OF_HERO));
+0076cc00	+                 CTCCreatureOpinionOfHero* opinion = (CTCCreatureOpinionOfHero*)&(ParentThing.GetTC(TCI_CREATURE_OPINION_OF_HERO));
+0076cc00	-                     if (std::find(EnemyThings.begin(), EnemyThings.end(), enemy)._M_node != EnemyThings._M_node)
+0076cc00	+                     if (std::find(EnemyThings.begin(), EnemyThings.end(), enemy)._M_node != EnemyThings._M_node._M_data)
+0076d7b0	- // std::list<CIntelligentPointer<CThing> >::remove(const CIntelligentPointer<CThing>& value) -- erase every intelligent thing pointer that refers to the same thing as `value` (each erased element's virtual destructor runs, then its node is freed)
+0076d7b0	- // Leaf: ?remove@?$list@V?$CIntelligentPointer@VCThing@@@@
+0076d7b0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+0076d7b0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076D7B0, 87 bytes (+ int3 padding), thiscall, `ret 4`.
+0076d7b0	- // Identity: FableWin.pdb `?remove@?$list@V?$CIntelligentPointer@VCThing@@@@...@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z`;
+0076d7b0	- //   callers CCreatureActionBase::AddDependentThing (call 0x0076C87D) and CTCEnemy::RemoveEnemyThing (call 0x0076CCBC). The
+0076d7b0	- //   catalog label `remove_if<CMiniMapDisplay::CIsMarkerBoundToThing>` is propagated.
+0076d7b0	- // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the element's, then `value`'s), the element's virtual scalar
+0076d7b0	- //   deleting destructor (`push 0 ; call [eax]`), free @ 0x00BFEA14 (the node).
+0076d7b0	- // Layout: node { next +0, prev +4, CIntelligentPointer<CThing> { vptr +8, PData +0xc } }.
+0076d7b0	- // Shape: STLport 4.6 `remove` (`val == *first` through the __fastcall template operator== comparing GetPItem() of both,
+0076d7b0	- //   inlined); with every register taken the end sentinel lives in the `push ecx` frame word; `_Destroy(&n->_M_data)` on a
+0076d7b0	- //   polymorphic element is the virtual destructor call with flags 0.
+0076d7b0	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+0076d7b0	+ // std::list<CIntelligentPointer<const CThing> >::remove(const value_type&) -- erase every pointer that refers to the same thing as the value
+0076d7b0	+ // Leaf: ?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+0076d7b0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076D7B0, 87 bytes, thiscall, `ret 4`.
+0076d7b0	+ // Name: Ego_r.pdb and FableWin.pdb. The callers are CTCEnemy::RemoveAllyThing 0x0076C850 and RemoveEnemyThing 0x0076CC00, whose lists hold
+0076d7b0	+ //    pointers to const CThing; so do the neighbours 0x0076D760 and 0x0076D810. The list of CIntelligentPointer<CThing> has its own remove, 0x0065DE8A.
+0076d7b0	+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (twice), the deleting destructor of the element (slot 0), free 0x00BFEA14.
+0076d7b0	+ // Inline-budget: none. FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE only brings STLport's body of remove into sight; the shared header has it under
+0076d7b0	+ //    no other switch. Its __declspec(noinline) does nothing here: nothing in this file calls remove, and the object is the same without the keyword.
+0076d7b0	+ template <class T> bool FABLE_FASTCALL operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b) { return a.GetPItem() == b.GetPItem(); }
+0076d7b0	+ template void std::list<CIntelligentPointer<const CThing> >::remove(const CIntelligentPointer<const CThing>&);
+0076d7b0	- class CThing : public CBaseObject { };
+0076d7b0	- template <class T>
+0076d7b0	- bool __fastcall operator==(const CIntelligentPointer<T>& a, const CIntelligentPointer<T>& b)
+0076d7b0	-     return a.GetPItem() == b.GetPItem();
+0076d7b0	- template <class _Tp> class allocator {
+0076d7b0	-     allocator() { }
+0076d7b0	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+0076d7b0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+0076d7b0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+0076d7b0	-     _Value _M_data;
+0076d7b0	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+0076d7b0	- struct _List_node_base {
+0076d7b0	-     _List_node_base* _M_next;                               // +0x0
+0076d7b0	-     _List_node_base* _M_prev;                               // +0x4
+0076d7b0	- template <class _Tp> struct _List_node : public _List_node_base {
+0076d7b0	-     _Tp _M_data;                                            // +0x8
+0076d7b0	- struct _List_iterator_base {
+0076d7b0	-     _List_node_base* _M_node;
+0076d7b0	-     _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+0076d7b0	-     void _M_incr() { _M_node = _M_node->_M_next; }
+0076d7b0	-     bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
+0076d7b0	-     bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
+0076d7b0	- template <class _Tp> struct _List_iterator : public _List_iterator_base {
+0076d7b0	-     typedef _List_node<_Tp> _Node;
+0076d7b0	-     _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
+0076d7b0	-     _List_iterator(const _List_iterator& __x) : _List_iterator_base(__x._M_node) { }
+0076d7b0	-     _Tp& operator*() const { return ((_Node*)_M_node)->_M_data; }
+0076d7b0	-     _Tp* operator->() const { return &((_Node*)_M_node)->_M_data; }
+0076d7b0	-     _List_iterator& operator++() { this->_M_incr(); return *this; }
+0076d7b0	- template <class _Tp, class _Alloc> class _List_base {
+0076d7b0	-     typedef _List_node<_Tp> _Node;
+0076d7b0	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;
+0076d7b0	- template <class _Tp, class _Alloc = allocator<_Tp> >
+0076d7b0	- class list : public _List_base<_Tp, _Alloc> {
+0076d7b0	-     typedef _List_node<_Tp> _Node;
+0076d7b0	-     typedef _List_iterator<_Tp> iterator;
+0076d7b0	-     iterator begin() { return iterator(this->_M_node._M_data->_M_next); }
+0076d7b0	-     iterator end() { return iterator(this->_M_node._M_data); }
+0076d7b0	-     iterator erase(iterator __position)
+0076d7b0	-         _List_node_base* __next_node = __position._M_node->_M_next;
+0076d7b0	-         _List_node_base* __prev_node = __position._M_node->_M_prev;
+0076d7b0	-         _Node* __n = (_Node*)__position._M_node;
+0076d7b0	-         __prev_node->_M_next = __next_node;
+0076d7b0	-         __next_node->_M_prev = __prev_node;
+0076d7b0	-         _Destroy(&__n->_M_data);
+0076d7b0	-         this->_M_node.deallocate(__n, 1);
+0076d7b0	-         return iterator(__next_node);
+0076d7b0	-     void remove(const _Tp& __val)
+0076d7b0	-         iterator __first = begin();
+0076d7b0	-         iterator __last = end();
+0076d7b0	-         while (__first != __last) {
+0076d7b0	-             iterator __next = __first;
+0076d7b0	-             ++__next;
+0076d7b0	-             if (__val == *__first)
+0076d7b0	-                 erase(__first);
+0076d7b0	-             __first = __next;
+0076d7b0	-     template <class _Predicate> void remove_if(_Predicate __pred)
+0076d7b0	-         iterator __first = begin();
+0076d7b0	-         iterator __last = end();
+0076d7b0	-         while (__first != __last) {
+0076d7b0	-             iterator __next = __first;
+0076d7b0	-             ++__next;
+0076d7b0	-             if (__pred(*__first))
+0076d7b0	-                 erase(__first);
+0076d7b0	-             __first = __next;
+0076d7b0	- template void std::list<CIntelligentPointer<CThing> >::remove(const CIntelligentPointer<CThing>&);
+0078df30	- // std::pair _Dest_val: release the second member, then tail-call the first
+0078df30	- // Leaf: ?Destroy@Pair@@QAEXXZ
+0078df30	- // (this+0x0 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
+0078df30	- #pragma pack(push,1)
+0078df30	- struct Part { void Release_00a01c10(); };
+0078df30	- struct Pair {
+0078df30	-     Part first;
+0078df30	-     char pad[0xb];
+0078df30	-     Part second;
+0078df30	-     void Destroy();
+0078df30	- #pragma pack(pop)
+0078df30	- void Pair::Destroy() {
+0078df30	-     this->second.Release_00a01c10();
+0078df30	-     this->first.Release_00a01c10();
+0078df30	+ // CTCDivineWrath::PerCreatureInfo::~PerCreatureInfo() -- the implicit destructor: Effect (+0xc), then ActualCreature
+0078df30	+ // Leaf: ??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ
+0078df30	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0078DF30; unreferenced in retail (no call, no data).
+0078df30	+ // Identity: Ego_r.pdb and FableWin.pdb list the record {+0 CIntelligentPointer<CThingCreatureBase> ActualCreature, +8 long, +0xc CIntelligentPointer<CThing>
+0078df30	+ //   Effect, ..} with a compiler-generated destructor (tpi_flags.py). It stands in the unit of CTCDivineWrath, with the constructor of the record 0x0078E300
+0078df30	+ //   (landed) after it; the next function 0x0078DF50 is the destructor of the map's pair, with the same body at +4.
+0078df30	+ namespace {
+0078df30	+ typedef CTCDivineWrath::MapOfCreaturesToPerCreatureInfo::value_type::second_type PerCreatureInfo;
+0078df30	+ // Fidelity: scaffolding, not retail: makes the compiler emit the implicit destructor.
+0078df30	+ void DestroyInfo(PerCreatureInfo* object) { object->~PerCreatureInfo(); }
+007936c0	- // std::pair _Dest_val: release the second member, then tail-call the first
+007936c0	- // Leaf: ?Destroy@Pair@@QAEXXZ
+007936c0	- // (this+0x0 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
+007936c0	- #pragma pack(push,1)
+007936c0	- struct Part { void Release_00a01c10(); };
+007936c0	- struct Pair {
+007936c0	-     Part first;
+007936c0	-     char pad[0xb];
+007936c0	-     Part second;
+007936c0	-     void Destroy();
+007936c0	- #pragma pack(pop)
+007936c0	- void Pair::Destroy() {
+007936c0	-     this->second.Release_00a01c10();
+007936c0	-     this->first.Release_00a01c10();
+007936c0	+ // CTCUnholyPower::PerCreatureInfo::~PerCreatureInfo() -- the implicit destructor: Effect (+0xc), then ActualCreature
+007936c0	+ // Leaf: ??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ
+007936c0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007936C0; unreferenced in retail (no call, no data).
+007936c0	+ // Identity: Ego_r.pdb and FableWin.pdb list the record {+0 CIntelligentPointer<CThingCreatureBase> ActualCreature, +8 long, +0xc CIntelligentPointer<CThing>
+007936c0	+ //   Effect, ..} with a compiler-generated destructor (tpi_flags.py). It stands in the unit of CTCUnholyPower, with the constructor of the record 0x00793940
+007936c0	+ //   (landed) after it; the next function 0x007936E0 is the destructor of the map's pair, with the same body at +4.
+007936c0	+ namespace {
+007936c0	+ typedef CTCUnholyPower::MapOfCreaturesToPerCreatureInfo::value_type::second_type PerCreatureInfo;
+007936c0	+ // Fidelity: scaffolding, not retail: makes the compiler emit the implicit destructor.
+007936c0	+ void DestroyInfo(PerCreatureInfo* object) { object->~PerCreatureInfo(); }
+007cbc20	- // CActiveFile::OnReadFinished @ 007cbc20
+007cbc20	- // Leaf: OnReadFinished
+007cbc20	- struct CActiveFile {
+007cbc20	-     void* m_ptr;
+007cbc20	+ // std::_List_base<std::pair<CIntelligentPointer<CThingObject>, bool> >::~_List_base() -- clear the list, then free the header node
+007cbc20	+ // Leaf: ??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ
+007cbc20	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CBC20, 25 bytes, thiscall.
+007cbc20	+ // Identity: CTCHeroReceiveItems::Items (Ego_r.pdb, FableWin.pdb). 0x007CBC20 and 0x007CBC80 have the same bytes over one clear: the lower address is
+007cbc20	+ //    ~_List_base, the higher ~list, as in the landed pairs.
+007cbc20	+ // Callees: _List_base::clear 0x007CBB80, free 0x00BFEA14.
+007cbc20	+ typedef std::pair<CIntelligentPointer<CThingObject>, bool> CReceivedItem;
+007cbc20	+ template std::_List_base<CReceivedItem, std::allocator<CReceivedItem> >::~_List_base();
+007cbc20	- // __fastcall base call at 0x7cbb80
+007cbc20	- void __fastcall OnReadFinishedBase(CActiveFile* self);
+007cbc20	- // cdecl free function at 0xbfea14
+007cbc20	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+007cbc20	- void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+007cbc20	-     OnReadFinishedBase(self);
+007cbc20	-     void* p = self->m_ptr;
+007cbc20	-     if (p)
+007cbc20	-         free(p);
+007cbc80	- // std::list<T_007cbc80>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x007CBB80) then free the sentinel node
+007cbc80	- // Leaf: ??1list_T_007cbc80@std@@QAE@XZ
+007cbc80	- // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/7c/CActiveFile_OnReadFinished_007cbc80.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x007CBB80) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+007cbc80	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007CBC80, 25 bytes.
+007cbc80	- namespace std { template <class T1, class T2> struct pair; }
+007cbc80	+ // std::list<std::pair<CIntelligentPointer<CThingObject>, bool> >::~list() -- clear the list, then free the header node
+007cbc80	+ // Leaf: ??1?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ
+007cbc80	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CBC80, 25 bytes, thiscall.
+007cbc80	+ // Identity: CTCHeroReceiveItems::Items (Ego_r.pdb, FableWin.pdb). 0x007CBC20 and 0x007CBC80 have the same bytes over one clear: the lower address is
+007cbc80	+ //    ~_List_base, the higher ~list, as in the landed pairs.
+007cbc80	+ // Callees: _List_base::clear 0x007CBB80, free 0x00BFEA14.
+007cbc80	- namespace std { template <class T1> class allocator; }
+007cbc80	- extern "C" void __cdecl free(void*);
+007cbc80	- struct list_T_007cbc80 {
+007cbc80	-     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+007cbc80	-     ~list_T_007cbc80();
+007cbc80	- std::list_T_007cbc80::~list_T_007cbc80()
+007cbc80	-     ((std::_List_base<std::pair<CIntelligentPointer<CThingObject>,bool>,std::allocator<std::pair<CIntelligentPointer<CThingObject>,bool> > >*)this)->clear();
+007cbc80	-     if (_M_node)
+007cbc80	-         free(_M_node);
+007cbc80	+ typedef std::pair<CIntelligentPointer<CThingObject>, bool> CReceivedItem;
+007cbc80	+ template std::list<CReceivedItem, std::allocator<CReceivedItem> >::~list();
+0088b7a0	+ // CAIBrain::SuspendableProcess() -- update the active state group unless it has terminated, with UpdatingStateGroup set around the call
+0088b7a0	- // CAIBrain::SuspendableProcess() -- runs the active state group's Process() unless it has terminated, flagging UpdatingStateGroup around the call
+0088b7a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088B7A0, length 34 bytes.
+0088b7a0	- // Callees: CAIStateGroupBase::Process @ 0x008FCF30 (a non-inlined forwarder to the state
+0088b7a0	- // group's slot-12 virtual; called with the group still in ecx).
+0088b7a0	- // Layout: the retail CAIBrain is the PDB layout (engine/CAIBrain.h) shifted DOWN by one dword
+0088b7a0	- // from +0x28 on -- the retail CVectorMap StateGroupList is 0x10 bytes, not 0x14 -- so
+0088b7a0	- // PActiveStateGroup sits at +0x38 (PDB +0x3c) and UpdatingStateGroup at +0x8d (PDB +0x91);
+0088b7a0	- // CAIStateGroupBase::Terminated is +0x10 (engine/CAIStateGroupBase.h). Modelled locally because
+0088b7a0	- // the header's offsets disagree with the bytes. The group pointer is read once into a local
+0088b7a0	- // so the call reuses the loaded register.
+0088b7a0	- // Layout (supersedes any local-model note above): engine/CAIBrain.h now has the retail STLport 4.6 offsets, so the data
+0088b7a0	- //   members come from the shared header; the class below keeps only the declarations this body needs.
+0088b7a0	- // Plan 3 kit S2_04: the class is the shared engine/CAIBrain.h one (FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE: CSuspendableProcessMicrothread
+0088b7a0	- //   base, SuspendableProcess private virtual, Ego_r / FableWin ?SuspendableProcess@CAIBrain@@EAEXXZ); the row-local CAIBrain subclass of a
+0088b7a0	- //   renamed donor is gone.
+0088b7a0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088B7A0, 34 bytes.
+0088b7a0	+ // Name: Ego_r.pdb and FableWin.pdb.
+0088b7a0	+ // Callee: CAIStateGroupBase::UpdateMain 0x008FCF30.
+0088b7a0	- class CAIStateGroupBase { public:
+0088b7a0	-     void*         __vftable;                // +0x00
+0088b7a0	-     void*         PBrain;                   // +0x04
+0088b7a0	-     unsigned char ScriptAIPriority[4];      // +0x08
+0088b7a0	-     void*         Name_PStringData;         // +0x0c
+0088b7a0	-     bool          Terminated;               // +0x10
+0088b7a0	-     unsigned char Priority;                 // +0x11
+0088b7a0	-     bool          Enabled;                  // +0x12
+0088b7a0	-     void Process();                         // 0x008FCF30 (forwards to slot 12)
+0088b7a0	-     CAIStateGroupBase* group = PActiveStateGroup;
+0088b7a0	-     if (!group->Terminated) {
+0088b7a0	+     if (!PActiveStateGroup->IsTerminated()) {
+0088b7a0	-         group->Process();
+0088b7a0	+         PActiveStateGroup->UpdateMain();
+008df3a0	- // NCreatureMode::CModeScorpionKingVulnerable::Recover() -- the scorpion king tries a tail plunge at its target; on success the owner's queued animations are cleared and mode 0x37 dropped, otherwise the belly hit location is closed and the body one reopened
+008df3a0	+ // NCreatureMode::CModeScorpionKingVulnerable::Recover() -- the scorpion king tries a tail plunge at its target; on success the owner's combination animations are cleared and mode 0x37 dropped, otherwise the belly hit location is closed and the body one reopened
+008df3a0	- //   0x0070B460, CAnimateThing 0x0070D510 (clears the queues at +0x58/+0x64), CTCCreatureModeManager::RemoveMode 0x0073ABA0,
+008df3a0	+ //   0x0070B460, CAnimateThing::ClearCombinationAnims 0x0070D510, CTCCreatureModeManager::RemoveMode 0x0073ABA0,
+008df3a0	-         animComplex->GetAnimation().ClearQueues();
+008df3a0	+         animComplex->GetAnimation().ClearCombinationAnims();
+008fcf30	- // Non-virtual member whose entire body calls one of its own virtuals; VC7.1
+008fcf30	- // tail-jumps through the vtable (slot 12). __fastcall this=ecx.
+008fcf30	- struct T {
+008fcf30	-     void Run();
+008fcf30	- void T::Run() { this->Target(); }
+008fcf30	+ // CAIStateGroupBase::UpdateMain() -- run the state group's own Update (tail jump through slot 12)
+008fcf30	+ // Leaf: ?UpdateMain@CAIStateGroupBase@@QAEXXZ
+008fcf30	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FCF30, 5 bytes.
+008fcf30	+ // Name: Ego_r.pdb and FableWin.pdb; it stands between IsRunnableMain 0x008FCF10 and Terminate 0x008FCF40 in both and in Fable.exe.
+008fcf30	+ //    Called by CAIBrain::SuspendableProcess 0x0088B7A0.
+008fcf30	+ void CAIStateGroupBase::UpdateMain()
+008fcf30	+     Update();
+009a7b70	- // Leaf: ??1CBankFileManager
+009a7b70	+ // Leaf: ??1CBankFileManager@@UAE@XZ
+009a7b70	- // of CBankFileManager's vtable 0x0129B018) and 0x0122A6A5 (static teardown); the catalog label
+009a7b70	- // "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated.
+009a7b70	+ // of CBankFileManager's vtable 0x0129B018) and 0x0122A6A5 (static teardown).
+009a7b70	- //          @ 0x009AA830 (BankAliasMap) and @ 0x009AA7C0 (Banks) (landed CRetailTree_erase* family), ~CWideString @ 0x0099B510,
+009a7b70	- //          the RetailBanks list clear @ 0x009AAE50 (label "remove_if" propagated), free @ 0x00BFEA14 (x4),
+009a7b70	+ //          @ 0x009AA830 (BankAliasMap) and @ 0x009AA7C0 (Banks), ~CWideString @ 0x0099B510,
+009a7b70	+ //          the RetailBanks list clear @ 0x009AAE50, free @ 0x00BFEA14 (x4),
+009a7b70	- extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+009a7b70	- class CWideString {
+009a7b70	-     void* PStringData;
+009a7b70	-     ~CWideString();                                         // 0x0099B510
+009a7b70	- struct CRetailTree_erase009aa7c0 {                          // map<CCharString, CBankFileManager::CBankInfo>
+009a7b70	-     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+009a7b70	-     node* head;
+009a7b70	-     unsigned long size;
+009a7b70	-     unsigned long _comp;
+009a7b70	-     void Erase(node* root);                                 // 0x009AA7C0
+009a7b70	-     ~CRetailTree_erase009aa7c0()
+009a7b70	-         if (size) {
+009a7b70	-             Erase(head->parent);
+009a7b70	-             head->left = head;
+009a7b70	-             head->parent = 0;
+009a7b70	-             head->right = head;
+009a7b70	-             size = 0;
+009a7b70	-         if (head)
+009a7b70	-             free(head);
+009a7b70	- struct CRetailTree_erase009aa830 {                          // map<CCharString, CCharString>
+009a7b70	-     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+009a7b70	-     node* head;
+009a7b70	-     unsigned long size;
+009a7b70	-     unsigned long _comp;
+009a7b70	-     void Erase(node* root);                                 // 0x009AA830
+009a7b70	-     ~CRetailTree_erase009aa830()
+009a7b70	-         if (size) {
+009a7b70	-             Erase(head->parent);
+009a7b70	-             head->left = head;
+009a7b70	-             head->parent = 0;
+009a7b70	-             head->right = head;
+009a7b70	-             size = 0;
+009a7b70	-         if (head)
+009a7b70	-             free(head);
+009a7b70	- struct CRetailTree_erase009aa880 {                          // set<CWideString>
+009a7b70	-     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+009a7b70	-     node* head;
+009a7b70	-     unsigned long size;
+009a7b70	-     unsigned long _comp;
+009a7b70	-     void Erase(node* root);                                 // 0x009AA880
+009a7b70	-     ~CRetailTree_erase009aa880()
+009a7b70	-         if (size) {
+009a7b70	-             Erase(head->parent);
+009a7b70	-             head->left = head;
+009a7b70	-             head->parent = 0;
+009a7b70	-             head->right = head;
+009a7b70	-             size = 0;
+009a7b70	-         if (head)
+009a7b70	-             free(head);
+009a7b70	- struct CRetailBankList {                                    // list<CCountedPointer<NBankFileManager::CRetailBank>> (one word)
+009a7b70	-     void* m_pNode;
+009a7b70	-     void clear_009aae50();                                  // 0x009AAE50
+009a7b70	-     ~CRetailBankList()
+009a7b70	-         clear_009aae50();
+009a7b70	-         if (m_pNode)
+009a7b70	-             free(m_pNode);
+009a7b70	- class CBankFileManager : public CBaseClass {                // vtable 0x0129B018
+009a7b70	-     CRetailTree_erase009aa7c0 Banks;                        // +0x04
+009a7b70	-     CRetailBankList           RetailBanks;                  // +0x10
+009a7b70	-     bool                      UsingRetailBanks;             // +0x14
+009a7b70	-     CRetailTree_erase009aa830 BankAliasMap;                 // +0x18
+009a7b70	-     CWideString               BasePath;                     // +0x24
+009a7b70	-     CRetailTree_erase009aa880 CreatedRetailBanks;           // +0x28
+009a7b70	-     unsigned long             FileVersion;                  // +0x34
+009a7b70	-     void Close();                                           // 0x009A7990
+009aa880	- // CTreeOwner_009aa880::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list, CWideString member at +0x10 destroyed first
+009aa880	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AA880, oracle length 59 bytes.
+009aa880	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+009aa880	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+009aa880	- //
+009aa880	- // Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; lea ecx,[esi+0x10] ; call CWideString::~CWideString ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
+009aa880	- // Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
+009aa880	- // +0x8, destroys the node's CWideString member at +0x10 (destructor @ 0x0099B510), frees the
+009aa880	- // node (free @ 0x00BFEA14) and continues with the sibling. The manifest label
+009aa880	- // (`LTextTreeWalkThrough::BuildTreeArray`) is propagated; the owner is named descriptively.
+009aa880	- // One of 12 bodies of this shape.
+009aa880	- extern "C" void __cdecl free(void* block);
+009aa880	+ // std::_Rb_tree of std::set<CWideString>::_M_erase(node) -- free a subtree without rebalancing
+009aa880	+ // Leaf: ?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z
+009aa880	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AA880.
+009aa880	+ // Identity: CBankFileManager::CreatedRetailBanks (+0x28, Ego_r.pdb): ~CBankFileManager 0x009A7B70 calls 0x009AA880 for it, which destroys a CWideString in each node.
+009aa880	- class CWideString { public:
+009aa880	-     void* m_data;
+009aa880	-     ~CWideString();                             // 0x0099B510
+009aa880	+ typedef CWideString Value;
+009aa880	+ typedef std::_Rb_tree<CWideString, Value, std::_Identity<Value>, std::less<CWideString>, std::allocator<Value> > Tree;
+009aa880	+ template void Tree::_M_erase(std::_Rb_tree_node<Value>*);
+009aa880	- struct SNode {
+009aa880	-     unsigned char _pad[0x8];
+009aa880	-     SNode* m_next;                       // +0x8
+009aa880	-     SNode* m_child;                       // +0xc
+009aa880	-     CWideString m_name;             // +0x10
+009aa880	- struct CTreeOwner_009aa880 {
+009aa880	-     void FreeTree_CTreeOwner_009aa880(SNode* node);
+009aa880	- void CTreeOwner_009aa880::FreeTree_CTreeOwner_009aa880(SNode* node)
+009aa880	-     while (node) {
+009aa880	-         FreeTree_CTreeOwner_009aa880(node->m_child);
+009aa880	-         SNode* next = node->m_next;
+009aa880	-         node->m_name.~CWideString();
+009aa880	-         free(node);
+009aa880	-         node = next;
+009aad20	- // CTCCarryable::OnKill @ 0047c880  (51 bytes)
+009aad20	- // Leaf: OnKill
+009aad20	- // __fastcall, void, modeled as __fastcall(this in ecx).
+009aad20	- //
+009aad20	- // Retail idiom:
+009aad20	- //   esi = this
+009aad20	- //   if (this->m4 != 0) {
+009aad20	- //       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+009aad20	- //       this->m0->f8 = this->m0;        // reloads this->m0 each store
+009aad20	- //       this->m0->f4 = 0;
+009aad20	- //       this->m0->fc = this->m0;
+009aad20	- //       this->m4 = 0;
+009aad20	- //   }
+009aad20	+ // std::_Rb_tree of std::set<CWideString>::clear() -- erase every node, reset the header, zero the count
+009aad20	+ // Leaf: ?clear@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAEXXZ
+009aad20	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AAD20.
+009aad20	+ // Identity: CBankFileManager::CreatedRetailBanks (+0x28, Ego_r.pdb): ~CBankFileManager 0x009A7B70 calls 0x009AA880 for it, which destroys a CWideString in each node.
+009aad20	+ // Order: the only clear() over this _M_erase; a unit that only destroys the container has the tree's clear and no clear of the container.
+009aad20	- struct CTCCarryableNode {
+009aad20	-     void*        f0;   /* +0x0 */
+009aad20	-     unsigned int f4;   /* +0x4 */
+009aad20	-     void*        f8;   /* +0x8 */
+009aad20	-     void*        fc;   /* +0xc */
+009aad20	+ typedef CWideString Value;
+009aad20	+ typedef std::_Rb_tree<CWideString, Value, std::_Identity<Value>, std::less<CWideString>, std::allocator<Value> > Tree;
+009aad20	+ template void Tree::clear();
+009aad20	- class CTCCarryable { public:
+009aad20	-     CTCCarryableNode* m0;   /* +0x0 */
+009aad20	-     unsigned int      ParentThing;   /* +0x4 */
+009aad20	-     void Detach_009aa880(unsigned int a);   /* masked __fastcall callee */
+009aad20	- void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+009aad20	-     if (self->ParentThing != 0) {
+009aad20	-         self->Detach_009aa880(self->m0->f4);
+009aad20	-         self->m0->f8 = self->m0;
+009aad20	-         self->m0->f4 = 0;
+009aad20	-         self->m0->fc = self->m0;
+009aad20	-         self->ParentThing = 0;
+009ab7c0	- // CRetailTree_erase009aa880::~CRetailTree_erase009aa880() -- std::map/set destructor: erase all nodes through 0x009AA880, reset the head, free it
+009ab7c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AB7C0, oracle length 66 bytes.
+009ab7c0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+009ab7c0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+009ab7c0	- //
+009ab7c0	- // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+009ab7c0	- // Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+009ab7c0	- // erase @ 0x009AA880 (a __fastcall member taking the root, head->parent) frees them, then the
+009ab7c0	- // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+009ab7c0	- // the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+009ab7c0	- // distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+009ab7c0	- extern "C" void __cdecl free(void* block);
+009ab7c0	+ // std::_Rb_tree of std::set<CWideString>::~_Rb_tree() -- clear, then free the header node
+009ab7c0	+ // Leaf: ??1?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAE@XZ
+009ab7c0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AB7C0.
+009ab7c0	+ // Identity: CBankFileManager::CreatedRetailBanks (+0x28, Ego_r.pdb): ~CBankFileManager 0x009A7B70 calls 0x009AA880 for it, which destroys a CWideString in each node.
+009ab7c0	+ // Order: VC7.1 writes a called function before its caller into the object, so of the two equal destructors over one _M_erase the lower address is
+009ab7c0	+ //   ~_Rb_tree and the higher one ~set (all landed pairs lie so; the higher one is the one with callers, for instance 0x004AD4A0, 0x007ADD50).
+009ab7c0	- struct CRetailTree_erase009aa880 {
+009ab7c0	-     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+009ab7c0	-     node* head;
+009ab7c0	-     unsigned long size;
+009ab7c0	-     void Erase(node* root);                // 0x009AA880
+009ab7c0	-     ~CRetailTree_erase009aa880();
+009ab7c0	+ typedef CWideString Value;
+009ab7c0	+ typedef std::_Rb_tree<CWideString, Value, std::_Identity<Value>, std::less<CWideString>, std::allocator<Value> > Tree;
+009ab7c0	+ template Tree::~_Rb_tree();
+009ab7c0	- CRetailTree_erase009aa880::~CRetailTree_erase009aa880()
+009ab7c0	-     if (size) {
+009ab7c0	-         Erase(head->parent);
+009ab7c0	-         head->left = head;
+009ab7c0	-         head->parent = 0;
+009ab7c0	-         head->right = head;
+009ab7c0	-         size = 0;
+009ab7c0	-     if (head)
+009ab7c0	-         free(head);
+009ac3c0	- // CRetailTree_erase009aa880::~CRetailTree_erase009aa880() -- std::map/set destructor: erase all nodes through 0x009AA880, reset the head, free it
+009ac3c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AC3C0, oracle length 66 bytes.
+009ac3c0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+009ac3c0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+009ac3c0	- //
+009ac3c0	- // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+009ac3c0	- // Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+009ac3c0	- // erase @ 0x009AA880 (a __fastcall member taking the root, head->parent) frees them, then the
+009ac3c0	- // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+009ac3c0	- // the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+009ac3c0	- // distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+009ac3c0	- extern "C" void __cdecl free(void* block);
+009ac3c0	+ // std::set<CWideString>::~set() -- the destructor of its tree, expanded
+009ac3c0	+ // Leaf: ??1?$set@VCWideString@@U?$less@VCWideString@@@std@@V?$allocator@VCWideString@@@3@@std@@QAE@XZ
+009ac3c0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AC3C0.
+009ac3c0	+ // Identity: CBankFileManager::CreatedRetailBanks (+0x28, Ego_r.pdb): ~CBankFileManager 0x009A7B70 calls 0x009AA880 for it, which destroys a CWideString in each node.
+009ac3c0	+ // Order: VC7.1 writes a called function before its caller into the object, so of the two equal destructors over one _M_erase the lower address is
+009ac3c0	+ //   ~_Rb_tree and the higher one ~set (all landed pairs lie so; the higher one is the one with callers, for instance 0x004AD4A0, 0x007ADD50).
+009ac3c0	- struct CRetailTree_erase009aa880 {
+009ac3c0	-     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+009ac3c0	-     node* head;
+009ac3c0	-     unsigned long size;
+009ac3c0	-     void Erase(node* root);                // 0x009AA880
+009ac3c0	-     ~CRetailTree_erase009aa880();
+009ac3c0	+ template std::set<CWideString >::~set();
+009ac3c0	- CRetailTree_erase009aa880::~CRetailTree_erase009aa880()
+009ac3c0	-     if (size) {
+009ac3c0	-         Erase(head->parent);
+009ac3c0	-         head->left = head;
+009ac3c0	-         head->parent = 0;
+009ac3c0	-         head->right = head;
+009ac3c0	-         size = 0;
+009ac3c0	-     if (head)
+009ac3c0	-         free(head);
+009d31b0	- // CTCCarryable::OnKill @ 0047c880  (51 bytes)
+009d31b0	- // Leaf: OnKill
+009d31b0	- // __fastcall, void, modeled as __fastcall(this in ecx).
+009d31b0	- //
+009d31b0	- // Retail idiom:
+009d31b0	- //   esi = this
+009d31b0	- //   if (this->m4 != 0) {
+009d31b0	- //       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+009d31b0	- //       this->m0->f8 = this->m0;        // reloads this->m0 each store
+009d31b0	- //       this->m0->f4 = 0;
+009d31b0	- //       this->m0->fc = this->m0;
+009d31b0	- //       this->m4 = 0;
+009d31b0	- //   }
+009d31b0	+ // std::multimap<CCharString, unsigned long>::clear() -- erase every node, reset the header, zero the count
+009d31b0	+ // Leaf: ?clear@?$multimap@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ
+009d31b0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D31B0, 51 bytes; nothing in Fable.exe refers to it.
+009d31b0	+ // Identity: the unit is lib_bank_file.obj. FableWin.pdb and Ego_d.pdb have there the clear of the tree of a multimap (CBankFile::FilenameIndices). The clear
+009d31b0	+ //    of the tree itself is 0x005795C3, in another unit.
+009d31b0	+ // Callee: _Rb_tree::_M_erase 0x00579435.
+009d31b0	+ typedef std::pair<const CCharString, unsigned long> CIndexEntry;
+009d31b0	+ typedef std::_Rb_tree<CCharString, CIndexEntry, std::_Select1st<CIndexEntry>, std::less<CCharString>, std::allocator<CIndexEntry> > CIndexTree;
+009d31b0	+ template void std::multimap<CCharString, unsigned long>::clear();
+009d31b0	- struct CTCCarryableNode {
+009d31b0	-     void*        f0;   /* +0x0 */
+009d31b0	-     unsigned int f4;   /* +0x4 */
+009d31b0	-     void*        f8;   /* +0x8 */
+009d31b0	-     void*        fc;   /* +0xc */
+009d31b0	- class CTCCarryable { public:
+009d31b0	-     CTCCarryableNode* m0;   /* +0x0 */
+009d31b0	-     unsigned int      ParentThing;   /* +0x4 */
+009d31b0	-     void Detach_00579435(unsigned int a);   /* masked __fastcall callee */
+009d31b0	- void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+009d31b0	-     if (self->ParentThing != 0) {
+009d31b0	-         self->Detach_00579435(self->m0->f4);
+009d31b0	-         self->m0->f8 = self->m0;
+009d31b0	-         self->m0->f4 = 0;
+009d31b0	-         self->m0->fc = self->m0;
+009d31b0	-         self->ParentThing = 0;
+00a98600	- // std::_Umove for vector<EWeaponClass>
+00a98600	- // Retail 0x00a98600 __fastcall, ret 4 (one stack arg used)
+00a98600	- typedef int EWeaponClass;
+00a98600	+ // std::vector<CCountedPointer<C3DClothPrimitive> >::resize(size_type) -- STLport 4.6 _vector.h: resize(n, T())
+00a98600	+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z
+00a98600	+ // Flags: /Gr
+00a98600	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A98600, 32 bytes, thiscall, `ret 4`.
+00a98600	+ // Name: Ego_r.pdb and FableWin.pdb. Nothing in Fable.exe refers to it; its callee fixes the element.
+00a98600	+ // Callee: resize(size_type, const T&) of the same vector 0x00A98540.
+00a98600	+ // Unit: the landed 0x00A97AB0 (_M_insert_overflow of the same vector) has /Gr too; the free STLport functions that the members call are __fastcall in Fable.exe.
+00a98600	+ //   With it the copies of resize(n, value), _M_fill_insert and _M_insert_overflow equal their homes.
+00a98600	+ // Shape: the null temporary stands in the frame and its destructor is folded away, as the callee keeps no address of it.
+00a98600	+ template void std::vector<CCountedPointer<C3DClothPrimitive> >::resize(unsigned int);
+00a98600	- struct Iter8 { EWeaponClass* a; EWeaponClass* b; };
+00a98600	- // callee 0xa98540: __fastcall(self_ecx; stack: first, Iter8* tmp) -> returns pointer.
+00a98600	- // Modeled as __fastcall so self stays in ecx; two stack args pushed right-to-left.
+00a98600	- extern EWeaponClass* __fastcall callee_a98540_00a98540(void* self, int edx, int first, Iter8* tmp);
+00a98600	- EWeaponClass* __fastcall f(void* self, int /*edx*/, int first)
+00a98600	-     Iter8 tmp;
+00a98600	-     tmp.a = 0;
+00a98600	-     tmp.b = 0;
+00a98600	-     return callee_a98540_00a98540(self, first, first, &tmp);
+00b840a0	- // std::_Umove for vector<EWeaponClass>
+00b840a0	- // Retail 0x00a98600 __fastcall, ret 4 (one stack arg used)
+00b840a0	- typedef int EWeaponClass;
+00b840a0	+ // std::vector<CCountedPointer<CParticleSimulation> >::resize(size_type) -- STLport 4.6 _vector.h: resize(n, T())
+00b840a0	+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXI@Z
+00b840a0	+ // Flags: /Gr
+00b840a0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B840A0, 32 bytes, thiscall, `ret 4`.
+00b840a0	+ // Name: Ego_r.pdb and FableWin.pdb. Callers: RunSimulation of the static and of the animated cloth mesh, 0x00B81F30 and 0x00B82100.
+00b840a0	+ // Callee: resize(size_type, const T&) of the same vector 0x00B83FC0.
+00b840a0	+ // Unit: the landed 0x00B83970 (_M_insert_overflow of the same vector) has /Gr too; the free STLport functions that the members call are __fastcall in Fable.exe.
+00b840a0	+ //   With it the copies of resize(n, value), _M_fill_insert and _M_insert_overflow equal their homes.
+00b840a0	+ // Shape: the null temporary stands in the frame and its destructor is folded away, as the callee keeps no address of it.
+00b840a0	+ template void std::vector<CCountedPointer<CParticleSimulation> >::resize(unsigned int);
+00b840a0	- struct Iter8 { EWeaponClass* a; EWeaponClass* b; };
+00b840a0	- // callee 0xa98540: __fastcall(self_ecx; stack: first, Iter8* tmp) -> returns pointer.
+00b840a0	- // Modeled as __fastcall so self stays in ecx; two stack args pushed right-to-left.
+00b840a0	- extern EWeaponClass* __fastcall callee_a98540_00b83fc0(void* self, int edx, int first, Iter8* tmp);
+00b840a0	- EWeaponClass* __fastcall f(void* self, int /*edx*/, int first)
+00b840a0	-     Iter8 tmp;
+00b840a0	-     tmp.a = 0;
+00b840a0	-     tmp.b = 0;
+00b840a0	-     return callee_a98540_00b83fc0(self, first, first, &tmp);
+00c1d4e0	- // Byte-exact reconstruction of
+00c1d4e0	- // Leaf: ?Dest_val_std_allocator_pair_CCharString_CSymbolMap_CSymbolInfo___@@YIXPAUCSymbolInfoPair@@@Z
+00c1d4e0	- // _Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>>, std::pair<CCharString,CSymbolMap::CSymbolInfo>>
+00c1d4e0	- // at retail 0x00c1d4e0.
+00c1d4e0	- //
+00c1d4e0	- // Retail body: push esi; mov esi,ecx; then destroys three elements at esi+0, esi+0xc, esi+0x18
+00c1d4e0	- // (stride 0x0c) each via call 0xc258d0 (a destructor returning a float in st0, discarded by fstp).
+00c1d4e0	- //
+00c1d4e0	- // The base pointer arrives in ecx (arg1 of __fastcall). We model the element type at size 0x0c with
+00c1d4e0	- // a destructor that forwards to an extern __fastcall helper returning float so cl emits call;fstp st(0).
+00c1d4e0	+ // CMatrix3x4::NormaliseAxes() -- scale the three axis rows of the matrix to unit length
+00c1d4e0	+ // Leaf: ?NormaliseAxes@CMatrix3x4@@QAEXXZ
+00c1d4e0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1D4E0, 32 bytes, thiscall; nothing in Fable.exe refers to it.
+00c1d4e0	+ // Name: descriptive. libpk has no PDB and no type information; the function stands beside the other functions of its matrix (Invert 0x00C1D320). It treats
+00c1d4e0	+ //    three records of 12 bytes at +0, +0xC and +0x18; FableWin.pdb has no function of this body.
+00c1d4e0	+ // Callee: CVector3::GetMagnitudeAndNormalise 0x00C258D0 (three times, the length is not used).
+00c1d4e0	- struct CSymbolInfoPair {
+00c1d4e0	-     char data[0x0c];
+00c1d4e0	-     ~CSymbolInfoPair();
+00c1d4e0	- // Element destructor at 0xc258d0: this in ecx, returns float in st0.
+00c1d4e0	- extern "C" float __fastcall pair_dtor(CSymbolInfoPair* self);
+00c1d4e0	- inline CSymbolInfoPair::~CSymbolInfoPair() {
+00c1d4e0	-     pair_dtor(this);
+00c1d4e0	+ void CMatrix3x4::NormaliseAxes()
+00c1d4e0	+     CVector3* axis = reinterpret_cast<CVector3*>(&E11);
+00c1d4e0	+     axis[0].GetMagnitudeAndNormalise();
+00c1d4e0	+     axis[1].GetMagnitudeAndNormalise();
+00c1d4e0	+     axis[2].GetMagnitudeAndNormalise();
+00c1d4e0	- // _Dest_val destroys the 3 stride-0x0c elements. Base pointer in ecx (arg1).
+00c1d4e0	- void __fastcall Dest_val_std_allocator_pair_CCharString_CSymbolMap_CSymbolInfo___(CSymbolInfoPair* p)
+00c1d4e0	-     p[0].~CSymbolInfoPair();
+00c1d4e0	-     p[1].~CSymbolInfoPair();
+00c1d4e0	-     p[2].~CSymbolInfoPair();
+00c258d0	- // C3DVector::GetMagnitudeAndNormalise() -- scale the vector to unit length and return its old length; the zero vector is left alone and 0 returned
+00c258d0	- // Leaf: GetMagnitudeAndNormalise
+00c258d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C258D0, 151 bytes (`ret`, result on the FPU stack). The manifest's
+00c258d0	- //   "Math_Vector3Normalize" is close; the body is C3DVector::GetMagnitudeAndNormalise (the Ego_r.pdb name of the
+00c258d0	- //   non-const `float ()` member that normalises and returns the old length) of the 0x00C25xxx vector helpers (callers
+00c258d0	- //   0x00C1D4E3/ED/F7 normalise the three rows of a 3x3 frame and drop the result with `fstp st(0)`).
+00c258d0	- // Shape: the three components are copied into float locals first (integer moves into the frame, read from ecx
+00c258d0	- //   directly; a `C3DVector v = *this;` struct copy goes through `mov eax,ecx` instead); the
+00c258d0	- //   zero test compares each component with the 0.0f literal (pool 0x0122DEDC; `fld 0 ; fld c ; fucompp ;
+00c258d0	- //   test ah,44h ; jp` per component, `&&` chain), the length is sqrt of the sum of squares (fsqrt), the
+00c258d0	- //   reciprocal `1.0f / len` multiplies each copied component back into the members, the length stays on the
+00c258d0	- //   FPU stack as the result.
+00c258d0	+ // CVector3::GetMagnitudeAndNormalise() -- scale the vector to unit length and return its old length; the zero vector is left alone and 0 returned
+00c258d0	+ // Leaf: ?GetMagnitudeAndNormalise@CVector3@@QAEMXZ
+00c258d0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C258D0, 151 bytes, thiscall, result on the FPU stack.
+00c258d0	+ // Name: descriptive. libpk has no PDB and no type information; CVector3 is its three-coordinate record in libpk/CGridCursor.h. The game's
+00c258d0	+ //    C3DVector::GetMagnitudeAndNormalise is 0x00A14480, another body without the test for zero.
+00c258d0	+ // Caller: 0x00C1D4E0, for the three axes of a matrix.
+00c258d0	+ // Shape: the three components are copied first; each is compared with 0.0f; the reciprocal of the length is multiplied into the members.
+00c258d0	- class C3DVector { public:
+00c258d0	-     float X, Y, Z;
+00c258d0	-     float GetMagnitudeAndNormalise();
+00c258d0	- float C3DVector::GetMagnitudeAndNormalise()
+00c258d0	+ float CVector3::GetMagnitudeAndNormalise()
+00c258d0	-     float x = X, y = Y, z = Z;
+00c258d0	+     float x = Coordinates.X, y = Coordinates.Y, z = Coordinates.Z;
+00c258d0	-     X = x * inv;
+00c258d0	-     Y = y * inv;
+00c258d0	-     Z = z * inv;
+00c258d0	+     Coordinates.X = x * inv;
+00c258d0	+     Coordinates.Y = y * inv;
+00c258d0	+     Coordinates.Z = z * inv;
+00f34c50	- // CRetailVector_elem56::resize(unsigned long, const T&) -- Erase @ 0x00F34CC0 of the tail or Insert @ 0x00F34D70 of the missing elements (56-byte elements, signed size)
+00f34c50	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34C50, oracle length 105 bytes.
+00f34c50	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00f34c50	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00f34c50	- //
+00f34c50	- // Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+00f34c50	- // Retail vector resize for 56-byte elements: the size is a signed element count (`cdq / idiv`),
+00f34c50	- // `n` below it erases the tail through Erase(first + n, last) @ 0x00F34CC0, otherwise
+00f34c50	- // Insert(last, n - size, value) @ 0x00F34D70 appends the missing elements (the size is
+00f34c50	- // re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+00f34c50	- // propagated. One of 9 bodies of this shape.
+00f34c50	- struct SElement56 {
+00f34c50	-     unsigned char _body[0x38];
+00f34c50	+ // std::vector<CArenaRoundDef>::resize(size_type n, const CArenaRoundDef& x) -- erase the tail, or insert the missing elements
+00f34c50	+ // Leaf: ?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXIABVCArenaRoundDef@@@Z
+00f34c50	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34C50, thiscall, `ret 8`.
+00f34c50	+ // Identity: called by resize(n) of the same vector and by CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize.
+00f34c50	+ // Callees: erase(first, last) 0x00F34CC0, _M_fill_insert 0x00F34D70.
+00f34c50	- struct CRetailVector_elem56 {
+00f34c50	-     SElement56* first;
+00f34c50	-     SElement56* last;
+00f34c50	-     SElement56* end;
+00f34c50	-     SElement56* Erase_00f34cc0(SElement56* f, SElement56* l);   // 0x00F34CC0
+00f34c50	-     void Insert_00f34d70(SElement56* where, unsigned long count, const SElement56& value);   // 0x00F34D70
+00f34c50	-     long size() const { return last - first; }
+00f34c50	-     void resize(unsigned long n, const SElement56& value);
+00f34c50	+ template void std::vector<CArenaRoundDef>::resize(size_type, const CArenaRoundDef&);
+00f34c50	- void CRetailVector_elem56::resize(unsigned long n, const SElement56& value)
+00f34c50	-     if (n < (unsigned long)size())
+00f34c50	-         Erase_00f34cc0(first + n, last);
+00f34c50	-     else
+00f34c50	-         Insert_00f34d70(last, n - size(), value);
+00f35450	- // CRetailVector_elem56::resize(unsigned long, const T&) -- Erase @ 0x00F354C0 of the tail or Insert @ 0x00F35570 of the missing elements (56-byte elements, signed size)
+00f35450	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F35450, oracle length 105 bytes.
+00f35450	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00f35450	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00f35450	- //
+00f35450	- // Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x38 ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+00f35450	- // Retail vector resize for 56-byte elements: the size is a signed element count (`cdq / idiv`),
+00f35450	- // `n` below it erases the tail through Erase(first + n, last) @ 0x00F354C0, otherwise
+00f35450	- // Insert(last, n - size, value) @ 0x00F35570 appends the missing elements (the size is
+00f35450	- // re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+00f35450	- // propagated. One of 9 bodies of this shape.
+00f35450	- struct SElement56 {
+00f35450	-     unsigned char _body[0x38];
+00f35450	+ // std::vector<CHeroSoulsRoundDef>::resize(size_type n, const CHeroSoulsRoundDef& x) -- erase the tail, or insert the missing elements
+00f35450	+ // Leaf: ?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXIABVCHeroSoulsRoundDef@@@Z
+00f35450	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F35450, thiscall, `ret 8`.
+00f35450	+ // Identity: called by resize(n) of the same vector and by CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize.
+00f35450	+ // Callees: erase(first, last) 0x00F354C0, _M_fill_insert 0x00F35570.
+00f35450	- struct CRetailVector_elem56 {
+00f35450	-     SElement56* first;
+00f35450	-     SElement56* last;
+00f35450	-     SElement56* end;
+00f35450	-     SElement56* Erase_00f354c0(SElement56* f, SElement56* l);   // 0x00F354C0
+00f35450	-     void Insert_00f35570(SElement56* where, unsigned long count, const SElement56& value);   // 0x00F35570
+00f35450	-     long size() const { return last - first; }
+00f35450	-     void resize(unsigned long n, const SElement56& value);
+00f35450	+ template void std::vector<CHeroSoulsRoundDef>::resize(size_type, const CHeroSoulsRoundDef&);
+00f35450	- void CRetailVector_elem56::resize(unsigned long n, const SElement56& value)
+00f35450	-     if (n < (unsigned long)size())
+00f35450	-         Erase_00f354c0(first + n, last);
+00f35450	-     else
+00f35450	-         Insert_00f35570(last, n - size(), value);
+CAIStateGroupBase.h	(header) see README
+CAnimateThing.h	(header) see README
+CMatrix3x4.h	(header) see README
+CTCEnemy.h	(header) see README
+CThingAICreature.h	(header) see README
+fable_retail_banks.h	(header) see README
+CGridCursor.h	(header) see README
