@@ -16,7 +16,10 @@
 #include "engine/CSubDefClassBase.h"
 class CHeroSpecialMovementDef : public CSubDefClassBase {
 public:
+    // Off with _NATURAL_PADDING (row 0x004E1367, the operator= that the compiler writes): these bytes are alignment, and Fable.exe does not copy them.
+#ifndef FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF_NATURAL_PADDING
     unsigned char _pad_0x25[0x3];                                // +0x25
+#endif
     float TotalTimeToSprintSeconds;                              // +0x28
     float MinimumNumberOfSecondsLeftToBeAllowedToSprint;         // +0x2c
     float TotalTimeToFullyRestoreSprintBarSeconds;               // +0x30

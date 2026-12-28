@@ -1,0 +1,5 @@
+# leaf ?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEPAVCHeightMapCell@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEAAVCHeightMapCell@@I@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?GetCell@CHeightMap@@QAEAAVCHeightMapCell@@ABVC2DCoordI@@@Z

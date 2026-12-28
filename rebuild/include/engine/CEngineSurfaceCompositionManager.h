@@ -149,6 +149,10 @@ public:
     // 0x009FD0C0` = CompletedBankFile.ChangeScene()); the three CGraphicDataBank members (Ego_r names and order: CachedSurfaces list,
     // IntermediateBankFile, CompletedBankFile, CustomTextureBankFile), retail 0x30C bytes each from +0x8C.
     void ChangeSceneForTextureBank();                                    // 0x00B2AD80
+#ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_PROCESSLOADING
+    // Opt-in (row 0x00B2AD90): public in Ego_r.pdb and FableWin.pdb. Declaration only.
+    void ProcessLoading(bool use_time_limit, double end_time);           // 0x00B2AD90
+#endif
 private:
     unsigned char _pad_0x88[0x4];               // +0x88 CachedSurfaces (list<CCountedPointer<CCompositeSurfaceCache> >, not modelled)
     CGraphicDataBank IntermediateBankFile;      // +0x8c

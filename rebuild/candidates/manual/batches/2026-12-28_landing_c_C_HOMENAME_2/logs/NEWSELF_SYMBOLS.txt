@@ -1,0 +1,15 @@
+??4CActionUseDef@@QAEAAV0@ABV0@@Z
+??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z
+??4CHeroSpecialMovementDef@@QAEAAV0@ABV0@@Z
+?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z
+?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z
+?GetApproximateTotalSplineLength@CParticleEmitter@NParticleEngine@@QAEMXZ
+?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ
+?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z
+?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+?InitTentaclesOnly@CTCKraken@@AAEXXZ
+?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z
+?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z
+?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z
+?SetPhase@CTCKraken@@AAEXW4EKrakenBossPhase@1@@Z
+?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z

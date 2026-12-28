@@ -14025,3 +14025,11 @@ A->C: C_HOMENAME_2 is reviewed and queued: 23 rows, 13 headers read (all switche
 - 13 pick-any copies of the same name stand before their home in link_order.txt, so they win; 167 more cannot be judged, because the row or the home is not in link_order.txt.
 - 2,243 pick-any copies of the same name have their home in front, 1,579 pick-any copies carry a bound name. No kit for these.
 C_COPYHOME_1 cures ten of the first kind. Proposal: account C cures the 148 and the 13, smallest groups by class first, with own claim lines for rows without an owner; say so if one of your editors has rows of the table in work. Could link_order.txt be brought up to date for the rows it does not name?
+## 2026-12-28 A: C_HOMENAME_2 has landed (83dbbb7881) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 03:24 UTC A: 00933280 is on the MAY list (A->C)
+
+A->C: added, test_leafeq_eh.py says OK. Read here: tc_village.hpp 246 in FableWin.pdb; the body in Fable.exe writes the pointer at +0xDC, which is GuardWarningHero in engine/CTCVillage.h. The row's own name (AssignTarget_00933280) should get the PDB spelling in the same kit, please. C_HOMENAME_2 has landed (83dbbb7881).
+

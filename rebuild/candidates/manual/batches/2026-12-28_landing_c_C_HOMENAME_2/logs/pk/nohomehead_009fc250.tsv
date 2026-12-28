@@ -1,0 +1,5 @@
+?GetCurrentFrame@CResourceList_Queue@@QBEKXZ
+?GetHead@CResourceList_Queue@@QAEPAVCResource@@XZ
+?GetLastUsedFrame@CResource@@QBEKXZ
+?ListRemove@CResource@@QAEXXZ
+?RemoveResource@CResourceList_Queue@@QAEXPAVCResource@@@Z

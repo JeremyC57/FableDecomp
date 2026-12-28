@@ -1,0 +1,6 @@
+# leaf ?ProcessLoadingQueue@CResourceList_Queue@@QAEX_NN@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLastUsedFrame@CResource@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?ListRemove@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetHead@CResourceList_Queue@@QAEPAVCResource@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList_Queue@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?RemoveResource@CResourceList_Queue@@QAEXPAVCResource@@@Z

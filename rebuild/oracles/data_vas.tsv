@@ -4827,7 +4827,7 @@ va	section	kind	evidence
 0x01396680	.data	bound	?g_CyclesPerSecond@@3NA (witness 009e1c70)
 0x013966F0	.data	bound	?g_bVibrationEnabled@@3_NA (witness 00407370)
 0x01396858	.data	bound	?g_nextCodeSectionHandle@@3KA (witness 009f05a0)
-0x01396C5C	.data	bound	?g_bAbortResourceLoads@@3_NA (witness 009fc250)
+0x01396C5C	.data	bound	?ResourceAbortingEnabled@CResourceBank@@0_NA (witness 009fc250)
 0x01396C64	.data	bound	?TextureLoadingPriority@@3JA (witness 009fde80)
 0x01396DA8	.data	bound	?D3DTextureCoordWrapStageTable@CRenderStateManager@@0PAW4_D3DRENDERSTATETYPE@@A (witness 00a04630)
 0x01396DC8	.data	bound	?g_renderStateValue_01396dc8@@3KA (witness 00b76bc0)

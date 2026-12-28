@@ -49,6 +49,11 @@ public:
 public:CParticleSystem();virtual ~CParticleSystem();
  void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
  void SetParentEmitter(const CParticleEmitter& p){PParentEmitter=&p;}
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_SPLINELENGTH
+ // Opt-in (row 0x00AED050): Ego_r.pdb and FableWin.pdb; GetEnabled stands in FableWin.pdb only and is expanded in Fable.exe.
+ float GetApproximateTotalSplineLength();   // 0x00AF3EE0
+ bool GetEnabled() const { return Enabled; }
+#endif
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM
  // Retail opt-in (chunk 737, CPSCLight / CPSCSingleSprite::PreparePrimitives 0x00B19C60 / 0x00B087C0): FableWin.pdb members.
  // Out of line in retail: ?GetSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z 0x00AF2250 and

@@ -1,23 +1,21 @@
-#include <cstdio>
-
-// Model of CEngineSurfaceCompositionManager::ProcessLoading(bool, double) @ 0x00B2AD90: the same loading tick is
-// forwarded to both banks, first the one at +0x4fc, then the one at +0x808.
-static int g_calls = 0; static int g_order[2];
-struct CBank {
-    int id; bool lastForce; double lastTime;
-    void ProcessLoading(bool force, double time) { lastForce = force; lastTime = time; g_order[g_calls++] = id; }
-};
-class CEngineSurfaceCompositionManager { public:
-    CBank m_bankAt4FC; CBank m_bankAt808;
-    void ProcessLoading(bool force, double time) { m_bankAt4FC.ProcessLoading(force, time); m_bankAt808.ProcessLoading(force, time); }
-};
-
+// Behaviour test for 0x00B2AD90: CEngineSurfaceCompositionManager::ProcessLoading(use time limit, end time) -- the queues of the two banks
+// The flag and the time go on as they came, each bank or list once, in this order.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+extern "C" void __fastcall Function(void* object, void* edx, bool useTimeLimit, double endTime);
+#pragma comment(linker, "/alternatename:@Function@20=?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z")
+static char g_object[0xC00]; static bool g_flag; static double g_end;
+extern "C" void __fastcall Process(void* part, void*, bool useTimeLimit, double endTime) { sprintf(g_log + strlen(g_log), "+%x ", (unsigned)((char*)part - g_object)); CHECK(useTimeLimit == g_flag && endTime == g_end); }
+#pragma comment(linker, "/alternatename:?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z=@Process@20")
 int main()
 {
-    CEngineSurfaceCompositionManager m; m.m_bankAt4FC.id = 1; m.m_bankAt808.id = 2;
-    m.ProcessLoading(true, 0.25);
-    if (g_calls != 2 || g_order[0] != 1 || g_order[1] != 2 || !m.m_bankAt4FC.lastForce || !m.m_bankAt808.lastForce ||
-        m.m_bankAt4FC.lastTime != 0.25 || m.m_bankAt808.lastTime != 0.25) { std::printf("00b2ad90_TEST FAIL\n"); return 1; }
-    std::printf("00b2ad90_TEST PASS\n");
-    return 0;
+    static const double times[] = { 0.0, -1.5, 1234567.890625, 1e300 };
+    for (int k = 0; k < 8; ++k) { g_flag = (k & 1) != 0; g_end = times[k / 2]; memset(g_object, 0x5A, sizeof g_object); Function(g_object, 0, g_flag, g_end); EXPECT("+4fc +808 "); for (int i = 0; i < (int)sizeof g_object; ++i) CHECK(g_object[i] == 0x5A); }
+    printf(g_fails ? "00b2ad90_TEST FAIL\n" : "00b2ad90_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

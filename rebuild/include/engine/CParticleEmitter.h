@@ -159,6 +159,11 @@ public:
  // (public non-virtual; called by CParticleEmitterManager::CreateInterpolatedEmitter 0x00AEB674). Declaration only.
  void InterpolateTo(const CParticleEmitter& other, float t);
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_SPLINELENGTH
+ // Opt-in (row 0x00AED050): public in Ego_r.pdb and FableWin.pdb. Declaration only.
+public:
+ float GetApproximateTotalSplineLength();   // 0x00AED050
+#endif
 protected:
  std::vector<CCountedPointer<CParticleSystem> > ParticleSystems;
 #if defined(FABLE_RETAIL_CPARTICLEEMITTER_CLEAR_ALL_PASS33) && !defined(FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32)

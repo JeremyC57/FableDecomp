@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	0045389e	split_fixable	->	agree_pdb	1	??4CActionUseDef@@QAEAAV0@ABV0@@Z
+MOVE	004e001a	split_fixable	->	agree_pdb	1	??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z
+MOVE	004e1367	split_fixable	->	agree_pdb	1	??4CHeroSpecialMovementDef@@QAEAAV0@ABV0@@Z
+MOVE	00643f79	split_fixable	->	agree_pdb	1	?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z
+MOVE	007fc6f0	agree_unverified	->	agree_descriptive	1	?InitTentaclesOnly@CTCKraken@@AAEXXZ
+MOVE	007fc710	agree_unverified	->	agree_descriptive	1	?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+MOVE	007fc820	split_fixable	->	agree_pdb	1	?SetPhase@CTCKraken@@AAEXW4EKrakenBossPhase@1@@Z
+MOVE	0081e810	split_fixable	->	agree_pdb	1	?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z
+MOVE	008f5fa0	agree_unverified	->	agree_pdb	1	?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z
+MOVE	009be2d0	split_fixable	->	agree_pdb	1	?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z
+MOVE	009fc250	split_unknown	->	agree_pdb	1	?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z
+MOVE	009fc410	split_fixable	->	agree_pdb	1	?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z
+MOVE	00aed050	split_fixable	->	agree_pdb	1	?GetApproximateTotalSplineLength@CParticleEmitter@NParticleEngine@@QAEMXZ
+MOVE	00af3ee0	split_unknown	->	agree_pdb	1	?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ
+MOVE	00b2ad90	split_fixable	->	agree_pdb	1	?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z
+MOVE	01396c5c	agree_descriptive	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

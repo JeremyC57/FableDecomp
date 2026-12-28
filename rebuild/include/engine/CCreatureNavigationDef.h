@@ -27,12 +27,17 @@ public:
     // FableWin.pdb ?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ (inline; GetSubDef<CCreatureNavigationDef> 0x006CD2F0
     // builds CCharString("CCreatureNavigationDef", -1) from the literal at 0x012441E8).
     static CCharString __fastcall StatGetTypeName() { return CCharString("CCreatureNavigationDef", -1); }
+    // Off with _NATURAL_PADDING (row 0x004E001A, the operator= that the compiler writes): these bytes are alignment, and Fable.exe does not copy them.
+#ifndef FABLE_RETAIL_CCREATURENAVIGATIONDEF_NATURAL_PADDING
     unsigned char _pad_0x25[0x3];                            // +0x25
+#endif
     float         MinPathCost;                               // +0x28
     float         MaxPathCost;                               // +0x2c
     float         Radius;                                    // +0x30
     bool          AvoidDynamicObstacles;                     // +0x34
+#ifndef FABLE_RETAIL_CCREATURENAVIGATIONDEF_NATURAL_PADDING
     unsigned char _pad_0x35[0x3];                            // +0x35
+#endif
 #ifdef FABLE_RETAIL_CCREATURENAVIGATIONDEF_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

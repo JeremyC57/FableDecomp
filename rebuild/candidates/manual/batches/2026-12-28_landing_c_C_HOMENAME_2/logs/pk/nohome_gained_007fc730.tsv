@@ -1,0 +1,11 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??C?$CDefPointer@$$CBVCKrakenDef@@@@QBEPBVCKrakenDef@@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+?Get@?$CDefPointer@$$CBVCKrakenDef@@@@QBEPBVCKrakenDef@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ

@@ -256,6 +256,10 @@ public:
     // Nested opt-in (chunk 1013, row 0x004FEB70 CWorldMap::HeightAreaChanged): Ego_r.pdb / FableWin.pdb ?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z
     // (Ego_r 0x006795D0), out of line in retail at 0x0081E810. Declaration only.
     void HeightAreaChanged(const C2DBoxI* area);                         // 0x0081E810
+#ifdef FABLE_RETAIL_CMAP_WORLDUNITTOHEIGHTMAPUNIT
+    // Opt-in (row 0x0081E810): FableWin.pdb, expanded in Fable.exe.
+    static long FABLE_FASTCALL WorldUnitToHeightMapUnit(float world_unit) { return (long)world_unit; }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CMAP_NAVIGATIONLAYER
     // Chunk 847 (row 0x0063E590 CWorldMap::GetNavigationLayerAt): Ego_r.pdb ?GetNavigationLayerAt@CMap@@QBEJABVC3DVector@@@Z, out of

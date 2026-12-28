@@ -1,0 +1,25 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13674 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 1023 landed candidate objects
+orphan check: preprocessor cache 377 hits, 781 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1023 hits (135 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??4CBase_00431f10_Derived_0045389e@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431f10_Derived_004e001a@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431f10_Derived_004e1367@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreaChanged@CHeightMap@@QAEXABVC2DBoxI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleEmitter_GetApproximateTotalSplineLength@@YIMPAUCParticleEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSplineSeg_GetLen@@YIMPAUCSplineSeg@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateD3DPresentationInterval@CDisplayManager@@QAEKABUCPresentationIntervalDesc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val@OuterAlloc@@QAEXPAUAPair@@N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetApproximateTotalSplineLength@CParticleSystem@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HeightAreaChanged@RetailMap@@QAEXPAVC2DBoxI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Hook@T@@QAEXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitTentaclesAndHead@@YIXPAVCTCKraken@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CLoadingQueue_00a23b00@@QAEX_NN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessLoading@CEngineSurfaceCompositionManager_Retail@@QAEX_NN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessLoading@CGraphicDataBank_Calls@@QAEX_NN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessLoadingQueue@CResourceList_Queue@@QAEX_NN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPhase@CTCKraken@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?construct@ConsAlloc@@QAEXPAUAPair@@N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_bAbortResourceLoads@@3_NA: 0 landed objects define or reference it, 0 not cleared

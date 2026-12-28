@@ -1,0 +1,8 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ

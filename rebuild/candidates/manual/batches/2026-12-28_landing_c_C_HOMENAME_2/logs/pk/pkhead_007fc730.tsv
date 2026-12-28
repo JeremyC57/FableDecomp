@@ -1,0 +1,4 @@
+# leaf ?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE_NXZ
+EQ	EQ	007fc6f0	b,c	strong	32	32	n	n	?InitTentaclesOnly@CTCKraken@@AAEXXZ
+EQ	EQ	007fc710	b,c	strong	32	32	n	n	?InitTentaclesAndHead@CTCKraken@@AAEXXZ

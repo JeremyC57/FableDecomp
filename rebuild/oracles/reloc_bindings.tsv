@@ -2590,7 +2590,6 @@ _atexit	004012bc	009f0240
 ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z	009e3830	009f9ee0
 ?Swizzle@CSurface@@QAEXK@Z	009f4330	009f9fa0
 ?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	009f9ee0	009fa230
-?construct@ConsAlloc@@QAEXPAUAPair@@N@Z	009fc250	009fc410
 ?UnloadNextResource@CResourceList@@QAE_NK@Z	009fc170	009fc540
 ??_7CResourceList@@6B@	0129c808	009fc570
 ??_7CBankStateBlock@@6B@	0129c82c	009fcca0
@@ -2900,7 +2899,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?clear@list_T_00aec9d0@std@@QAEXXZ	00aec840	00aec9d0
 ?DeleteData@?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@SIXPAX@Z	00aeca50	00aecac0
 ?GetSystemCost@CParticleSystem@@QAEXPAUCParticleSystemCost@@@Z	00af3dc0	00aed020
-?CSplineSeg_GetLen@@YIMPAUCSplineSeg@@@Z	00af3ee0	00aed050
 ?EnterTimelineEnd@CParticleSystem@@QAEXXZ	00af4070	00aed250
 ?GetParticleStats@CParticleSystem@@QAEXPAUCParticleStats@@@Z	00af43b0	00aed290
 ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	0129f380	00af1670
@@ -2965,7 +2963,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineStateBlockSolid@@6B@	012a0e7c	00b28bc0
 ??_7CEngineStateBlocks@@6B@	012a0ecc	00b28bc0
 ??_7CEngineLayerRenderer@@6B@	012a0f04	00b29720
-?ProcessLoading@CGraphicDataBank_Calls@@QAEX_NN@Z	009fc410	00b2ad90
 ?FrameEnd@CGraphicDataBank@@QAEXXZ	009fd660	00b2b820
 ?FrameEnd@CResourceBank@@QAEXXZ	009fc430	00b2b820
 ?FrameEnd@CTextureManager@@QAEXXZ	00a698b0	00b2b820
@@ -4321,7 +4318,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?UpdateAttachedParticles@CTCParticleAttachmentTracker@@QAEXM@Z	0071a9c0	00703590
 ?g_ShowWeaponTrails@@3_NA	0137548e	00703590
 ?GetHandAnimationUpdateAmount@CTCClock@@IBEMXZ	00732730	00732950
-?g_bAbortResourceLoads@@3_NA	01396c5c	009fc250
 ?OnTakenOffMount@CTCWallMountEffects@@QAEXXZ	007df440	007df130
 ?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z	00520330	00520c80
 ?IsLevelPersistent@CThing@@QBE_NXZ	004c82a0	00520c80
@@ -9218,7 +9214,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__make_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@0PAH@Z	0081bad0	0081d450
 ?__pop_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@00U21@UCKeyPairCompareLess@1@PAH@Z	0081b910	0081d450
 ?sort_heap@std@@YIXPAU?$pair@JVCTextureMorphEntry@@@1@0UCKeyPairCompareLess@1@@Z	0081c670	0081d450
-?AreaChanged@CHeightMap@@QAEXABVC2DBoxI@@@Z	008f5fa0	0081e810
 ?GetName@CModeBlock@@QAEAAVCCharString@@XZ	0082e250	0081e960
 ??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@ABVCHeightMapInit@@@Z	008f63c0	0081ed90
 ??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@PAVCGameMapInit@@@Z	006b7760	0081ee00
@@ -17947,7 +17942,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?PlayAnimation@CTCAnimatingObject@@QAEXJJ_N@Z	007f9010	007f90b0
 ?AddStrikeExplosion@CTCKraken@@QAEXPAVCThing@@@Z	007fba20	007fbe50
 ?g_LastBeamExplosionFrame@@3JA	013baf10	007fbe50
-?SetPhase@CTCKraken@@QAEXJ@Z	007fc820	007fc8e0
 ??$GetPFirstThingInRoughArea@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@PAPAVCThingCreatureBase@@@Z	007fe730	007ff0c0
 ??RCApplyAdditionalExplosiveImpulseIfInsideRing@@QBEXPAVCThing@@@Z	0080db70	0080e530
 ?IsLyingDown@NCreatureMode@@YI_NABVCThing@@@Z	0085f2b0	0085f370
@@ -27197,11 +27191,9 @@ __TI2?AVCGenericException@@	013692f8	00501d30
 ?SetExclusiveMode@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@1@_N@Z	009c0020	009a59a0
 __imp__GetCurrentProcess@0	0143fd6c	009a59a0
 __imp__SetPriorityClass@8	0143fd70	009a59a0
-?CalculateD3DPresentationInterval@CDisplayManager@@QAEKABUCPresentationIntervalDesc@@@Z	009be2d0	009bfb30
 ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z	009f2ec0	009bfb30
 ?PostDeviceReset@CDisplayManager@@AAE_NXZ	009bf550	009bfb30
 ?PreDeviceReset@CDisplayManager@@AAEXXZ	009bf500	009bfb30
-?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A	0129ba40	009bfb30
 ??0CCreateDeviceParameters@CDisplayManager@@QAE@ABU01@@Z	009c11a0	009c00c0
 ?ClearBuffers@CFileInstaller@@QAEXXZ	009c5110	009c5310
 ?Resize@CBufferChunkArray@@QAEXK@Z	009c7850	009c5310
@@ -38180,7 +38172,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?GetSoundDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a2b0	00418c3b
 ?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z	0041db84	0041e61b
 ?SetSwitchableNodesAsBlocked@CNavQuadTree@@QAEX_K_N@Z	00a79240	00a15470
-?Process@CLoadingQueue_00a23b00@@QAEX_NN@Z	009fc410	00a23b00
 ?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXABVC3DMesh2@@@Z	00a8e5c0	00a89380
 ??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z	004db0ca	004dc821
 ?TransferBinaryIn@?$CPersistTraits@VCFaction@@@@QAEXAAVCMemoryDataInputStream@@AAVCFaction@@@Z	006ba8b0	006babd0
@@ -48753,3 +48744,9 @@ __real@3f666666	0125fedc	006e11f0
 ?push_back@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEXABU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@2@@Z	005bba5b	005b4771
 ?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z	0040f390	008f8440
 ?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEIABK@Z	00990d60	0098ebc0
+?InitTentaclesOnly@CTCKraken@@AAEXXZ	007fc6f0	007fc6f0
+?InitTentaclesAndHead@CTCKraken@@AAEXXZ	007fc710	007fc710
+?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z	008f5fa0	0081e810
+?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z	009fc250	009fc250
+?ResourceAbortingEnabled@CResourceBank@@0_NA	01396c5c	009fc250
+?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ	00af3ee0	00aed050

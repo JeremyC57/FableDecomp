@@ -43,6 +43,10 @@ public:
     // retail 0x009FC020 (bound), out of line. A declaration only.
     void RemoveResource(CResource& resource);                    // 0x009FC020
 #endif
+#ifdef FABLE_RETAIL_CRESOURCELIST_PROCESSLOADINGQUEUE
+    // Opt-in (rows 0x009FC250, 0x009FC410): public in Ego_r.pdb and FableWin.pdb. Declaration only.
+    void ProcessLoadingQueue(bool use_time_limit, double end_time);      // 0x009FC250
+#endif
 #ifdef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
     unsigned long GetCurrentFrame() const {return CurrentFrame;}
 #endif
