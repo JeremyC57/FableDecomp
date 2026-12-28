@@ -1,0 +1,25 @@
+== 009d31b0.obj --mem tree:8:
+005795c3  51/41  same  60 runs  blocks home 3/3 copy 3/3    ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharStr
+   mistakes found 5 of 6
+   not found: constant +3 mov eax, dword ptr [esi + 4]
+== 0076d7b0.obj (general memory)
+006550e2  45/43  same  88 runs  blocks home 1/1 copy 1/1    ?erase@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@
+   mistakes found 7 of 7
+== 00ae7b10.obj (general memory)
+00475e92  66/62  same  45 runs  blocks home 4/4 copy 3/3    ?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXIABVC2DVector@@@Z
+   mistakes found 7 of 7
+== 0076e620.obj (general memory)
+00592701  40/28  same  89 runs  blocks home 3/3 copy 3/3    ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+   mistakes found 6 of 6
+== 00770090.obj (general memory)
+00592701  40/28  same  89 runs  blocks home 3/3 copy 3/3    ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+   mistakes found 6 of 6
+== 007701c0.obj (general memory)
+00592701  40/28  same  89 runs  blocks home 3/3 copy 3/3    ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+   mistakes found 6 of 6
+== 007704a0.obj (general memory)
+00592701  40/28  same  89 runs  blocks home 3/3 copy 3/3    ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+   mistakes found 6 of 6
+== 00770aa0.obj (general memory)
+00592701  40/28  same  89 runs  blocks home 3/3 copy 3/3    ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
+   mistakes found 6 of 6

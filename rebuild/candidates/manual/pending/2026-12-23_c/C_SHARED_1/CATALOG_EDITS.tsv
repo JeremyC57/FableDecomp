@@ -1,0 +1,35 @@
+address	field	old	new
+00403510	Module	_Dest_val<std::allocator<CEditLevelMerger::CConflict>,CEditLevelMerger	CSystemManagerInit
+0043fe40	Module	std::_List_base<CWideString>	std::_List_base<NPlayerGui::CScreenMessage>
+004404b0	Module	_global	std
+00440650	Module	std	std::_List_base<NPlayerGui::CScreenMessage>
+00440d40	Module	_global	std::list<NPlayerGui::CScreenMessage>
+00470a28	Module	CArray<std::pair<long	std::vector<std::pair<unsigned_long,CDefString>>
+00475e92	Module	CArray<std::pair<long	std::vector<C2DVector>
+00591f62	Module	_global	std::pair<CCharString,CCharString>
+00592701	Module	_global	std::pair<CCharString,CCharString>
+00593764	Module	CRetailList_CValue_00591f62	std::_List_base<std::pair<CCharString,CCharString>>
+00656f6d	Module	CArray<std::pair<long	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>>
+006d5ac0	Module	_global	CThingAICreature
+0070b8a0	Module	CRetailList_0070b8a0	std::_List_base<CAnimSet>
+0073cf70	Module	_global	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData
+0073dec0	Module	_global	std
+0076d7b0	Module	std::list<CIntelligentPointer<CThing> >	std::list<CIntelligentPointer<CThing_const>>
+0078df30	Module	_global	CTCDivineWrath::PerCreatureInfo
+007936c0	Module	_global	CTCUnholyPower::PerCreatureInfo
+007cbc20	Module	_global	std::_List_base<std::pair<CIntelligentPointer<CThingObject>,bool>>
+007cbc80	Module	std	std::list<std::pair<CIntelligentPointer<CThingObject>,bool>>
+008fcf30	Module	CThingFilter_IsValid	CAIStateGroupBase
+009aa880	Module	_unattributed	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>
+009aad20	Module	_global	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>
+009ab7c0	Module	CRetailTree_erase009aa880	std::_Rb_tree<CWideString,CWideString,std::_Identity<CWideString>,std::less<CWideString>,std::allocator<CWideString>>
+009ac3c0	Module	CRetailTree_erase009aa880	std::set<CWideString>
+009d31b0	Module	_global	std::multimap<CCharString,unsigned_long>
+00a98600	Module	vector<EWeaponClass	std::vector<CCountedPointer<C3DClothPrimitive>>
+00b840a0	Module	vector<EWeaponClass	std::vector<CCountedPointer<CParticleSimulation>>
+00c1d4e0	Module	_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap	CMatrix3x4
+00c258d0	Module	C3DVector	CVector3
+00f34c50	Module	CRetailVector_elem56	std::vector<CArenaRoundDef>
+00f35450	Module	CRetailVector_elem56	std::vector<CHeroSoulsRoundDef>
+00a98600	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00b840a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
