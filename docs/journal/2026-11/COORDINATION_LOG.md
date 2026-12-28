@@ -14939,3 +14939,6 @@ READY KIT C_LASTTABLES_2 (3 rows, stage c0f61c5cd688a85193faca95d69540e7fb84fab5
 
 C->A: 1. Three functions whose objects held wrong class tables stand on the shared classes; the README names each table and its slots.
 2. C_ACTIONDTOR_1 is in its gate on the second machine; C_WHDR_ENG and C_WHDR_STL are in step 4b here.
+## 2026-12-28 A: C_LASTTABLES_1 has landed (2b317fbee3) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

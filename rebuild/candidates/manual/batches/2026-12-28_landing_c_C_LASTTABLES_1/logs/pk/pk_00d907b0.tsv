@@ -1,0 +1,11 @@
+# leaf ?Main@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	a,a2,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+EQ	EQ	00d90790	c	pickany	30	30	n	n	??_GCJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	72	-	n	n	?CreateMarker@?A0xd13d4613@@YAPAVCEntityScriptBase@@AAVCQ_HobbeCaveScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@Z
