@@ -6227,3 +6227,5 @@ date	account	item	kind	status	note
 2026-12-28	C	004fa0a9	naming	claimed	C_CARDVEC_1: writes a differing used copy of 004fa1f0 vector<CCardDef>::erase (step 6b)
 2026-12-28	C	00761b90,007634e0,00763060,00761bd0,00765370	naming	claimed	C_CPPFORM_1: constructor of NShape::CSubdivisionTriangle becomes an ordinary function in one file with UpdateSubdivisions (A 2026-12-28)
 2026-12-28	C	006af290,0091cdc0,008d46d0	naming	claimed	C_ALIVESLOT_1: 006af290 is the constructor of CMessageEventFilter_IsTargettedAtThing (message_event_filters.cpp 63), its caller and the search the caller asks
+2026-12-28	C	009226b0,0092c5a0,009683a0,00414ef0	naming	claimed	C_ALIVESLOT_1: three more callers of 006af290 with the wrong filter class; 00414ef0 is the destructor of CArray<CCharString>
+2026-12-28	C	008d46d0	naming	released	its name is right already, no change needed
