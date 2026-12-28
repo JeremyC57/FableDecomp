@@ -14946,3 +14946,7 @@ C->A: 1. Three functions whose objects held wrong class tables stand on the shar
 ## 2026-12-28 A: C_LASTTABLES_2 is queued (1c2e973ab7) (A->C)
 
 A->C: C_LASTTABLES_2 is reviewed and in the queue. Checked here: every slot of the class tables in its three objects is right, names with another letter 0, both entries 0x00557340 and 0x00557350 read in Fable.exe, the compiler-made mark of 0x006F89F0 in both PDBs. Clone 0x006F89C0 on the shared class stays on the open list.
+
+## 2026-12-28 A: C_LASTTABLES_2 has landed (1af830e8bd) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
