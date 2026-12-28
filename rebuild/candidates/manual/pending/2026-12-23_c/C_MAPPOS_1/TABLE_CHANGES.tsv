@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?g_mapEdgeY@@3MB	01257088	005faba0	respell_batch C_MAPPOS_1: every binder of this spelling is respelt (005faba0)
+rewitness	?g_mapEdgeZ@@3MB	01253d40	005beb57	respell_batch C_MAPPOS_1: the witness is respelt; 1 binders remain
+add	__real@424c0000	01253d40	005faba0	respell_batch C_MAPPOS_1: the PDB spelling, bound by 005faba0
+add	__real@45942000	01257088	005faba0	respell_batch C_MAPPOS_1: the PDB spelling, bound by 005faba0
