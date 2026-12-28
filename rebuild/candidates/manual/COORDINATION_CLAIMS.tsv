@@ -6279,3 +6279,5 @@ date	account	item	kind	status	note
 2026-12-28	C	0081ef30,00825440,engine/CMap.h,engine/CScriptedMapBrush.h,engine/CHeightMap.h,engine/CWorldMap.h	naming	claimed	C_MAPBRUSH_1: SetEngineThemeAtIncludingExtraCells in one file with its caller 008203a0 (map.cpp), CHeightMap::SetSizeZAt from the shared header (from B, released 23 Dec)
 2026-12-28	C	00428d39,00549b20,0054b4b0,00558e10,0055b040,00601310,006096e0,0060c900,0060eeb0,0061b610,0061e6d0,00622a00,00626110,00626750	naming	claimed	C_ACTIONDTOR_1; taken from ED1, ED2, ED3 and ED4 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-28	C	engine/CTCHeroAttachableAppearanceModifiers.h	naming	claimed	C_GETSUBDEF_1: one switch, off by default
+2026-12-28	C	006af290,00919a70,0091cdc0,00922600,009226b0,0092a3f0,0092c5a0,00930480,009331e0,00933280,00947e20,009683a0,00968460,00968510,00969760,0096df50,00da6d50,00da7830,0122a2f0,engine/CQ_MinionClifftopChaseScript.h,engine/CTCVillage.h	naming	done	C_ALIVESLOT_1 landed (a51506d2f7)
+2026-12-28	C	0081e9c0,0081e9f0	naming	claimed	C_MAPBRUSH_1: CMap::PeekScriptedMapBrush, two overloads; 0081e9f0 taken from ED1 / given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
