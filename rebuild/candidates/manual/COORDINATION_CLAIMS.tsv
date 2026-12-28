@@ -6199,3 +6199,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00c1da30,00c1b030	naming	claimed	C_MASTEROBJ_1: PKCMailbox<T>::Receive in the form of the shared libpk/PKCMailbox.h
 2026-12-28	C	00c1b030	naming	released	not in C_MASTEROBJ_1: SFileRequest stands in no shared header yet
 2026-12-28	C	rebuild/include/libpk/CAudioFile.h	naming	claimed	C_MASTEROBJ_1: ReadRemote behind a switch, off by default; no CAsyncFileReader.h
+2026-12-28	C	00778de0,0082cfd0,rebuild/include/engine/CTCDNavigationSeed.h	naming	done	C_NEWROWS_1 landed cb6a03c93c: 2 new rows, 1 header
