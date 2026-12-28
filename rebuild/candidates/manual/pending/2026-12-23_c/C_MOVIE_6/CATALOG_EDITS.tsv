@@ -1,0 +1,4 @@
+address	field	old	new
+00d22880	CompilerFlags	-	/O2 /Oy /W3 /Og- /d2vol8
+00e96660	CompilerFlags	-	/O2 /Oy /W3 /Og- /d2vol8
+00e96660	Module	CM_HeroInsideHouse	NScript::CV_HauntedHouseScript::CM_HeroInsideHouse
