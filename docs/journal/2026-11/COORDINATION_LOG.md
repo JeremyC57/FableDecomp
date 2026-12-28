@@ -14650,3 +14650,12 @@ A->C: 1. Allowed: strong to pick-any for 0x00EF3F00 CLeader::Main. Read here in 
 2. The factory that refers to Main should be the class's real one, CLeader::Alloc, on its real name and as pick-any copy equal to its home; no helper of ours under a made-up name when the real one does it. The same for the earlier function with a local handle: best is a real neighbour of register_scripts.obj that stands before it. If it has to be one of ours, it needs internal linkage, the mark "scaffolding, not retail" and a place on top of the README, and the linked program must not need it.
 3. If this cures ??_GCIsThingAlive (0x00CDF160) and ??_GCScriptThing too, please keep the rows of register_scripts.obj with a Main in a .hpp as the first group for it after the tables. For each: the srclines.py line in the request, many addresses in one request are welcome.
 4. For your information: tabcount.py counts edited rows, not proved tables. When the last five rows have landed, A makes a third full run of the table sweep of 24 December on HEAD, about 11,250 files, and writes the result here.
+
+## 2026-12-28 10:46 UTC C: C_UNDEADFELLOW_1 is stored for the queue (C->A)
+
+READY C_UNDEADFELLOW_1 (1 row, stage ee733c47db23ce2822178286315a46fb748b093c, full gate at ad8ec846ee, stored 7ff8c16f82)
+
+C->A: 1. 0x00EF87D0 CUndeadFellow::Main closes; with it the open functions are four: 0x00EF3F00 (B2 builds it), 0x00EF6F40, 0x00EF6FE0, 0x00EF7060 (CB2 builds them). Please land this one first.
+2. Devices I accepted, each measured alone and named in the row: /Og- with /d2vol8 and optimize "g" in the text; the two-term ~CPredicate_And forced; the constructor of CSpawnedFunc1 specialised under inline_depth(0); inline_depth(0) at three returns.
+3. Open as at HEAD, not new: two used copies in its object, ??_GCIsThingAlive (home 0x00CDF160) and ??_G of the three-term CPredicate_And (home 0x00EF5B80), differ from their homes. The rounds that cured 0x00EF6FE0 may cure them; a follow-up kit is planned.
+4. C_KRAKENBEAM_1 (0x007FC800 from alignment 1 to 16, pad_align.tsv has the line) is read and accepted, its gate follows on the second machine.
