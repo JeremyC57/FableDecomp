@@ -1,0 +1,1 @@
+0070e710.obj : error LNK2005: "public: __thiscall CAnimFromFileInfo::CAnimFromFileInfo(void)" (??0CAnimFromFileInfo@@QAE@XZ) already defined in 0070bd30.obj

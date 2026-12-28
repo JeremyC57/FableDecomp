@@ -1,25 +1,6 @@
-// CBufferPair_0070b830::`scalar deleting destructor'(unsigned int) -- non-virtual: free the malloc'd buffers at +0x10 and +4 (each when held), then the flag-tested operator delete
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B830, length 55 bytes.
-// Callees: free @ 0x00BFEA14 twice, operator delete @ 0x00BFE9BC. Shape: the landed CBufferOwner family (@ 0x00AD4F80 ...) with two buffers: members in reverse
-// declaration order, each `test ; je ; push ; call ; add esp,4`, then `test byte ptr [esp+8],1`. The chunk label is propagated; the class is named by address.
-extern "C" void __cdecl free(void* block);        // 0x00BFEA14
-
-struct CBufferPair_0070b830 {
-    unsigned char _pad[4];
-    void*         m_bufferA;                       // +0x04
-    unsigned char _pad08[8];
-    void*         m_bufferB;                       // +0x10
-    ~CBufferPair_0070b830()
-    {
-        if (m_bufferB)
-            free(m_bufferB);
-        if (m_bufferA)
-            free(m_bufferA);
-    }
-};
-
-// The delete-expression that makes the compiler emit the scalar deleting destructor.
-void Destroy_CBufferPair_0070b830(CBufferPair_0070b830* object)
-{
-    delete object;
-}
+// CAnimSet::`scalar deleting destructor'(unsigned int), compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ??_GCAnimSet@@QAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0070B830, 57 bytes; the callees are named by the unit.
+// Name: compiler-made, in no PDB; the only function of Fable.exe with this code. It has the destructor 0x0070B800, which stands before it, expanded.
+#include "../src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp"

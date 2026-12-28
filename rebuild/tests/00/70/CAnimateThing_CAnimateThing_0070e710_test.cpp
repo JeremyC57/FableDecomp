@@ -1,62 +1,51 @@
-#define FABLE_RETAIL_STLP_LIST
-// Original complete shared owner/member classes and actual CThing& parameter; no stand-in list implementation.
-// Leaf: ??0CAnimateThing@@QAE@AAVCThing@@@Z
-// Flags: (none)
-#define FABLE_RETAIL_CANIMATETHING_CTOR_PASS26
-#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_CTOR_BODY_PASS26
-#define FABLE_RETAIL_CANIMFROMFILEINFO_CTOR_PASS26
-#include "engine/CAnimateThing.h"
-CAnimateThing::CAnimateThing(CThing& parent_thing)
- :ChangeAlphaBy(1.0f),AnimDelay(2),Interruptable(true),ParentThing(parent_thing)
+// Behaviour test for 0x0070E710: CAnimateThing::CAnimateThing(CThing& parent)
+// It links the row's own object. Expected from the code of Fable.exe: the constructor of the current animation, then the queue (+60h) and the delayed animation (+64h) with a header node each, four blend states (+68h to +87h: base class, class table, no data), the plain members, the path (an empty wide string) and at last three elements with an empty list each in the queue. Scale (+88h) and the key frame count (+B8h) are not set.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[4096]; static bool g_on;                             // the C library frees memory of its own before and after the test
+#define CHECK(c) do { if (!(c)) { ++g_fails; if (g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Expect(const char* want, int line) { if (strcmp(g_log, want)) { ++g_fails; if (g_fails < 20) printf("line %d: ran      %s\n   expected %s\n", line, g_log, want); } g_log[0] = 0; }
+struct Block { char name[8]; int data[0x18]; bool gone; };
+static Block g_block[200]; static int g_blocks;
+static int* New(const char* name) { Block* b = &g_block[g_blocks++]; strcpy(b->name, name); memset(b->data, 0xAB, sizeof b->data); b->gone = false; return b->data; }
+extern "C" void __cdecl free(void* p)
 {
-    CurrentAnimRefreshStamp=1;
-    LastAnimRefreshStamp=0;
-    while(DelayedAnimQueue.size()!=3)
-        DelayedAnimQueue.push_back(CDelayedAnimation());
+    if (!g_on) return;
+    for (int i = 0; i < g_blocks; ++i) if (p == g_block[i].data) { CHECK(!g_block[i].gone); g_block[i].gone = true; memset(p, 0xDD, sizeof g_block[i].data); strcat(g_log, g_block[i].name); strcat(g_log, " "); return; }
+    CHECK(!"memory that nobody gave");
 }
-
-#include "engine/CThing.h"
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <new>
-static int failed=0,base_constructions=0,wide_constructions=0;
-#define CHECK(x) do{if(!(x)){++failed;std::printf("FAIL %d\n",__LINE__);}}while(0)
-CBaseClass::CBaseClass(){++base_constructions;}
-CBaseClass::~CBaseClass(){}
-CBaseObject::CBaseObject():IntelligentPointer(0){}
-CBaseObject::~CBaseObject(){}
-void CBaseObject::Validate()const{}
-void CClass::Save(CCharString&){}
-CCharString::CCharString(){}
-CCharString::CCharString(const CCharString&){}
-CCharString::~CCharString(){}
-CWideString::CWideString(const wchar_t* text){CHECK(text&&text[0]==0);++wide_constructions;}
-CWideString::~CWideString(){}
-C3DAnimationBlendState::~C3DAnimationBlendState(){}
-CAnimSet::CAnimSet(const CAnimSet&){}
-CAnimateThing::CCompleteAnimation::CCompleteAnimation():MainAnimCanTransitionOut(false){}
-static unsigned Word(const CAnimateThing& a,unsigned off){unsigned n;std::memcpy(&n,(const unsigned char*)&a+off,4);return n;}
-static float Float(const CAnimateThing&a,unsigned off){float n;std::memcpy(&n,(const unsigned char*)&a+off,4);return n;}
-int main(){
- CThing parent;
- for(int run=0;run<3;++run){
-  void* allocation=std::malloc(sizeof(CAnimateThing));CHECK(allocation!=0);if(!allocation)return 1;std::memset(allocation,0xa4,sizeof(CAnimateThing));
-  int base_before=base_constructions,wide_before=wide_constructions;
-  CAnimateThing* anim=new(allocation) CAnimateThing(parent);
-  CHECK(base_constructions==base_before+4&&wide_constructions==wide_before+1);
-  CHECK(Word(*anim,0x88)==0xa4a4a4a4u&&Float(*anim,0x8c)==1.0f&&Word(*anim,0x90)==2);
-  CHECK((((const unsigned char*)anim)[0x94]&1)!=0&&Word(*anim,0x98)==1&&Word(*anim,0x9c)==0);
-  CThing* stored;std::memcpy(&stored,(const unsigned char*)anim+0xa0,sizeof(stored));CHECK(stored==&parent);
-  CHECK(((const unsigned char*)anim)[0xa4]==0&&Float(*anim,0xac)==0&&Float(*anim,0xb0)==0&&Float(*anim,0xb4)==0);
-  CHECK(Word(*anim,0xb8)==0xa4a4a4a4u);
-  for(unsigned i=0;i<4;++i)CHECK(Word(*anim,0x6c+i*8)==0);
-  std::list<CAnimateThing::CDelayedAnimation>& queue=*(std::list<CAnimateThing::CDelayedAnimation>*)((unsigned char*)anim+0x60);
-  CHECK(queue.size()==3);unsigned n=0;
-  for(std::list<CAnimateThing::CDelayedAnimation>::iterator it=queue.begin();it!=queue.end();++it){CHECK(it->CombinationAnims.empty());++n;}
-  CHECK(n==3);
-  std::list<CAnimSet>& delayed=*(std::list<CAnimSet>*)((unsigned char*)anim+0x64);CHECK(delayed.empty());
-  anim->~CAnimateThing();std::free(allocation);
- }
- std::puts(failed?"0070e710_TEST FAIL":"0070e710_TEST PASS");return failed?1:0;
+static int g_object[0x40]; static bool g_delete;
+void __cdecl operator delete(void* p) { CHECK(g_delete && p == g_object); strcat(g_log, "delete "); }
+static int g_made;
+static double g_library[0x2000]; static unsigned int g_used;                               // the C library asks for memory of its own before and after the test
+extern "C" void* __cdecl malloc(unsigned int size) { if (!g_on) { void* p = g_library + g_used; g_used += (size + 7) / 8 + 1; CHECK(g_used < 0x2000); return p; } char name[8]; sprintf(name, "new%d", g_made++); CHECK(size == 12 || size == 0x5C); return New(name); }
+static int g_step;                                                                         // which part is made now
+extern "C" void __fastcall Current(void* p) { CHECK(p == g_object && g_step++ == 0 && !g_made); }
+#pragma comment(linker, "/alternatename:??0CCompleteAnimation@CAnimateThing@@QAE@XZ=@Current@4")
+extern "C" void __fastcall Base(void* p) { CHECK(g_step >= 1 && g_step < 5 && p == g_object + 0x18 + 2 * g_step && g_made == 2); ++g_step; }
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@Base@4")
+extern "C" void __fastcall Path(void* p, void*, const wchar_t* text) { CHECK(p == g_object + 0x2A && g_step++ == 5 && !*text); }
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@PBG@Z=@Path@12")
+extern "C" void __cdecl Unused() { CHECK(false); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??0CAnimSet@@QAE@ABV0@@Z=_Unused")
+extern "C" void* __fastcall Function(void* object, void*, void* parent);
+#pragma comment(linker, "/alternatename:@Function@12=??0CAnimateThing@@QAE@AAVCThing@@@Z")
+int main()
+{
+    g_on = true;
+    for (int old = 0; old < 2; ++old) {
+        g_blocks = 0; g_made = 0; g_step = 0; memset(g_object, old ? 0x5A : 0xA5, sizeof g_object); int was = g_object[0x30], parent; CHECK(Function(g_object, 0, &parent) == g_object); g_log[0] = 0;
+        CHECK(g_step == 6 && g_object[0x22] == was && g_object[0x2E] == was && g_object[0x2F] == was);
+        int i; for (i = 0; i < 4; ++i) CHECK(g_object[0x1A + 2 * i] == g_object[0x1A] && g_object[0x1A] != was && g_object[0x1B + 2 * i] == 0);
+        CHECK(*(float*)(g_object + 0x23) == 1.0f && g_object[0x24] == 2 && *((unsigned char*)g_object + 0x94) == ((was & 0xFF) | 1) && g_object[0x26] == 1 && g_object[0x27] == 0 && g_object[0x28] == (int)&parent);
+        CHECK(*((unsigned char*)g_object + 0xA4) == 0 && g_object[0x2B] == 0 && g_object[0x2C] == 0 && g_object[0x2D] == 0);
+        int* own = (int*)g_object[0x19]; CHECK(own[0] == (int)own && own[1] == (int)own); int* queue = (int*)g_object[0x18]; int* last = queue; int n = 0;
+        for (int* p = (int*)queue[0]; p != queue && n < 9; last = p, p = (int*)p[0], ++n) { int* inner = (int*)p[2]; CHECK(p[1] == (int)last && inner != own && inner[0] == (int)inner && inner[1] == (int)inner); } CHECK(n == 3 && queue[1] == (int)last);
+        int live = 0; for (i = 0; i < g_blocks; ++i) live += !g_block[i].gone; CHECK(live == 2 + 6 && g_made == 2 + 9);
+    }
+    g_on = false;
+    printf(g_fails ? "0070e710_TEST FAIL\n" : "0070e710_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

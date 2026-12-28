@@ -1,24 +1,8 @@
-// CActiveFile::OnReadFinished @ 0070b990
-// Leaf: ?dtor_0070b990@@YIXPAUCActiveFile@@@Z
-// Name: dtor_0070b990 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
-// base_70b8a0(this); p = *this; if(p) free_bfea14(p);
-
-struct CActiveFile;
-
-extern "C" void __fastcall base_70b8a0(CActiveFile* self);
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-struct CActiveFile {
-    void* ptr; // +0
-};
-
-void __fastcall dtor_0070b990(CActiveFile* self)
-{
-    base_70b8a0(self);
-    void* p = *(void**)self;
-    if (p)
-        free(p);
-}
+// CAnimateThing::CDelayedAnimation::~CDelayedAnimation(), compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ??1CDelayedAnimation@CAnimateThing@@QAE@XZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0070B990, 25 bytes; the callees are named by the unit.
+// Name: FableWin.pdb; compiler-generated in the class records of Ego_r.pdb and FableWin.pdb. std::_Destroy<CDelayedAnimation> 0x0070B9E0 has the same code and
+//   callees. This one stands before the deleting destructor of the class 0x0070B9B0, the other behind it: its place in Fable.exe: the functions of the animation
+//   lists stand from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out.
+#include "../src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp"

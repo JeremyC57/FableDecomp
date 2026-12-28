@@ -9034,16 +9034,16 @@ address	symbol	status	leaf_given
 0070b4a0	?GetAnimDuration@CTCAnimationComplex@@QBEMJ@Z	RELOCATION_MATCH	GetAnimDuration
 0070b5e0	?GetClassTypeName@CTCAnimationComplex@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCAnimationComplex@@UBE?AVCCharString@@XZ
 0070b680	?ScalarDeletingDestructor@CTCAnimationBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0070b830	??_GCBufferPair_0070b830@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
+0070b830	??_GCAnimSet@@QAEPAXI@Z	RELOCATION_MATCH	??_GCAnimSet@@QAEPAXI@Z
 0070b8a0	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
-0070b8f0	?dtor_0070b8f0@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	?dtor_0070b8f0@@YIXPAUCActiveFile@@@Z
-0070b910	?dtor_0070b910@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	?dtor_0070b910@@YIXPAUCActiveFile@@@Z
-0070b990	?dtor_0070b990@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	?dtor_0070b990@@YIXPAUCActiveFile@@@Z
-0070b9b0	??_GCAnimSetList@@QAEPAXI@Z	RELOCATION_MATCH	??_G
-0070b9e0	?dtor_0070b9e0@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	?dtor_0070b9e0@@YIXPAUCActiveFile@@@Z
-0070ba00	?clear@CRetailList_ListOfNavigatorQueue@@QAEXXZ	RELOCATION_MATCH	clear
-0070ba50	?dtor_0070ba50@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	?dtor_0070ba50@@YIXPAUCActiveFile@@@Z
-0070ba70	?dtor_0070ba70@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	?dtor_0070ba70@@YIXPAUCActiveFile@@@Z
+0070b8f0	??1?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+0070b910	??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+0070b990	??1CDelayedAnimation@CAnimateThing@@QAE@XZ	RELOCATION_MATCH	??1CDelayedAnimation@CAnimateThing@@QAE@XZ
+0070b9b0	??_GCDelayedAnimation@CAnimateThing@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDelayedAnimation@CAnimateThing@@QAEPAXI@Z
+0070b9e0	??$_Destroy@VCDelayedAnimation@CAnimateThing@@@std@@YIXPAVCDelayedAnimation@CAnimateThing@@@Z	RELOCATION_MATCH	??$_Destroy@VCDelayedAnimation@CAnimateThing@@@std@@YIXPAVCDelayedAnimation@CAnimateThing@@@Z
+0070ba00	?clear@?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAEXXZ
+0070ba50	??1?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+0070ba70	??1?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
 0070bb80	??_GCTCAnimationComplex@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0070bd30	??0CAnimFromFileInfo@@QAE@XZ	RELOCATION_MATCH	??0CAnimFromFileInfo@
 0070be40	?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z	RELOCATION_MATCH	?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z
@@ -17290,7 +17290,7 @@ address	symbol	status	leaf_given
 009ac4d0	??0CRetailBank@NBankFileManager@@QAE@XZ	RELOCATION_MATCH	??0CRetailBank
 009ac700	??A?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEAAVCCharString@@ABV2@@Z	RELOCATION_MATCH	??A?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEAAVCCharString@@ABV2@@Z
 009ac7a0	?CRetailBank_scalar_deleting_destructor@@YIPAXPAUCRetailBank@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-009ac870	?ScalarDeletingDestructor@CBankFileManager@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009ac870	??_GCBankFileManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBankFileManager@@UAEPAXI@Z
 009ac9f0	?Error@CDefinitionManager@@IAEXABVCStringParser@@ABVCCharString@@@Z	RELOCATION_MATCH	Error
 009acab0	?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	InternalSaveBinary
 009acb20	?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	InternalLoadBinary
@@ -36084,3 +36084,5 @@ address	symbol	status	leaf_given
 00ef4320	?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ
 005fb7e0	?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	RELOCATION_MATCH	?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
 00605570	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z	RELOCATION_MATCH	?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+0070b800	??1CAnimSet@@QAE@XZ	RELOCATION_MATCH	??1CAnimSet@@QAE@XZ
+0070b870	??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z	RELOCATION_MATCH	??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	77	77	same
+value	0	0	same
+bytes	0de5ffa4d18ea88e06172a7df844f6e2edfafe64	0de5ffa4d18ea88e06172a7df844f6e2edfafe64	same
+relocs	3	3	same
+  reloc	+1a	type 20	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+  reloc	+26	type 20	_free
+  reloc	+2f	type 20	_free
+IDENTICAL

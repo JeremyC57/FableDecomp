@@ -1,25 +1,7 @@
-// CActiveFile::OnReadFinished @ 0x0070b910
-// Leaf: ?dtor_0070b910@@YIXPAUCActiveFile@@@Z
-// Name: dtor_0070b910 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
-// shape: base thiscall call, then reload this->f0, if nonzero pass to cdecl free fn.
-
-struct CActiveFile {
-    void *f0;
-};
-
-// base function at 0x70b8a0 (thiscall, this only)
-void __fastcall CActiveFile_base(CActiveFile *self);
-
-// cdecl free function at 0x4f3104, one pointer arg
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-void __fastcall dtor_0070b910(CActiveFile *self)
-{
-    CActiveFile_base(self);
-    void *p = self->f0;
-    if (p)
-        free(p);
-}
+// std::list<CAnimSet>::~list(), compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0070B910, 25 bytes; the callees are named by the unit.
+// Name: FableWin.pdb. Three other functions have the same code and call the same clear 0x0070B8A0; its place in Fable.exe: the functions of the animation
+//   lists stand from 0x0070B800 to 0x0070BA70 in the order in which the compiler puts them out.
+#include "../src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp"

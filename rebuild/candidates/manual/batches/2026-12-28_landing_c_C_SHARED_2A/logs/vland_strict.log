@@ -1,0 +1,35 @@
+addr       parity           behav  name
+0070b800   RELOCATION_MATCH PASS   ~CAnimSet
+0070b9b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0070b8f0   RELOCATION_MATCH PASS   ~_List_base
+0070b990   RELOCATION_MATCH PASS   ~CDelayedAnimation
+0070bd30   RELOCATION_MATCH PASS   CAnimFromFileInfo
+
+WINS: 5
+  0070b800 RELOCATION_MATCH CAnimSet::??1CAnimSet@@QAE@XZ
+  0070b9b0 RELOCATION_MATCH CAnimateThing::CDelayedAnimation::??_GCDelayedAnimation@CAnimateThing@@QAEPAXI@Z
+  0070b8f0 RELOCATION_MATCH std::_List_base<CAnimSet>::??1?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+  0070b990 RELOCATION_MATCH CAnimateThing::CDelayedAnimation::??1CDelayedAnimation@CAnimateThing@@QAE@XZ
+  0070bd30 RELOCATION_MATCH CAnimFromFileInfo::??0CAnimFromFileInfo@@QAE@XZ
+addr       parity           behav  name
+0070b830   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0070ba00   RELOCATION_MATCH PASS   clear
+0070b910   RELOCATION_MATCH PASS   ~list
+0070ba50   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 4
+  0070b830 RELOCATION_MATCH CAnimSet::??_GCAnimSet@@QAEPAXI@Z
+  0070ba00 RELOCATION_MATCH std::_List_base<CAnimateThing::CDelayedAnimation>::?clear@?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAEXXZ
+  0070b910 RELOCATION_MATCH std::list<CAnimSet>::??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+  0070ba50 RELOCATION_MATCH std::_List_base<CAnimateThing::CDelayedAnimation>::??1?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+0070b870   RELOCATION_MATCH PASS   _Destroy<CAnimSet>
+0070e710   RELOCATION_MATCH PASS   CAnimateThing
+0070b930   RELOCATION_MATCH PASS   ~CCompleteAnimation
+0070ba70   RELOCATION_MATCH PASS   ~list
+
+WINS: 4
+  0070b870 RELOCATION_MATCH std::??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z
+  0070e710 RELOCATION_MATCH CAnimateThing::??0CAnimateThing@@QAE@AAVCThing@@@Z
+  0070b930 RELOCATION_MATCH CAnimateThing::CCompleteAnimation::??1CCompleteAnimation@CAnimateThing@@QAE@XZ
+  0070ba70 RELOCATION_MATCH std::list<CAnimateThing::CDelayedAnimation>::??1?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ

@@ -7,6 +7,9 @@
 // __vftable/_pad_0x04/_pad_0x08), so code that reads village->ParentThing and calls CTCVillage methods needs the
 // class with its base. The members after the base are the generated ones, byte for byte at the same offsets.
 #include "engine/CTCBase.h"
+#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
+#include "engine/EVillageStanceToHero.h"
+#endif
 class CThing;
 // Retail (2026-11-03, chunk 720 rows 0x0065B854 AddThingToVillage / 0x00659800 CalculateSecuritySweepTasks; was FABLE_RETAIL_CTCVILLAGE_MEMBERS,
 // folded into this class branch at landing): the
@@ -366,6 +369,10 @@ public:
     void SetFrameBribeEnds(long frame) { FrameBribeEnds = frame; }
 #endif
 private:
+#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
+    // Opt-in (row 0x0065A852): Ego_r.pdb / FableWin.pdb ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ. Declaration only.
+    void SetEnemyToHeroStatus();                             // 0x0065A852
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_REMOVE_TASK
     // Ego_r/FableWin original private const member template; six retail instances 00660ae2..00660d49.
     template<class T> void RemoveThingFromTask(CIntelligentPointer<CVillageTaskBase> task, const CThing& thing, std::list<CCountedPointer<T> >& task_list) const;
@@ -416,7 +423,11 @@ public:
     bool             TimeIsPaused;                           // +0x90
     unsigned char    _pad_0x91[0x3];                         // +0x91
     CDefPointer<const CVillageDef> PDef;                     // +0x94
+#ifdef FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
+    EVillageStanceToHero StanceToHero;                       // +0x98
+#else
     unsigned char    StanceToHero[0x4];                      // +0x98 EVillageStanceToHero
+#endif
     long             TimeStopIndex;                          // +0x9c
     long             AmountOfFineAlreadyPaid;                // +0xa0
     long             NextGuardRespawn;                       // +0xa4

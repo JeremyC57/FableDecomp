@@ -44982,14 +44982,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b8f0'
-        Module = '_global'
+        Module = 'std::_List_base<CAnimSet>'
         Source = '00/70/CActiveFile_OnReadFinished_0070b8f0.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b8f0_test.cpp'
         PassPattern = '0070b8f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070b910'
-        Module = '_global'
+        Module = 'std::list<CAnimSet>'
         Source = '00/70/CActiveFile_OnReadFinished_0070b910.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b910_test.cpp'
         PassPattern = '0070b910_TEST PASS'
@@ -45003,28 +45003,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b990'
-        Module = '_global'
+        Module = 'CAnimateThing::CDelayedAnimation'
         Source = '00/70/CActiveFile_OnReadFinished_0070b990.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b990_test.cpp'
         PassPattern = '0070b990_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070b9e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/70/CActiveFile_OnReadFinished_0070b9e0.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070b9e0_test.cpp'
         PassPattern = '0070b9e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070ba50'
-        Module = '_global'
+        Module = 'std::_List_base<CAnimateThing::CDelayedAnimation>'
         Source = '00/70/CActiveFile_OnReadFinished_0070ba50.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070ba50_test.cpp'
         PassPattern = '0070ba50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070ba70'
-        Module = '_global'
+        Module = 'std::list<CAnimateThing::CDelayedAnimation>'
         Source = '00/70/CActiveFile_OnReadFinished_0070ba70.cpp'
         TestSource = '00/70/CActiveFile_OnReadFinished_0070ba70_test.cpp'
         PassPattern = '0070ba70_TEST PASS'
@@ -201224,7 +201224,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b830'
-        Module = 'CBufferPair_0070b830'
+        Module = 'CAnimSet'
         Source = '00/70/CBufferPair0070b830_scalardeletingdestructor_0070b830.cpp'
         TestSource = '00/70/CBufferPair0070b830_scalardeletingdestructor_0070b830_test.cpp'
         PassPattern = '0070b830_TEST PASS'
@@ -204157,7 +204157,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070ba00'
-        Module = 'CRetailList_ListOfNavigatorQueue'
+        Module = 'std::_List_base<CAnimateThing::CDelayedAnimation>'
         Source = '00/70/CRetailListListOfNavigatorQueue_clear_0070ba00.cpp'
         TestSource = '00/70/CRetailListListOfNavigatorQueue_clear_0070ba00_test.cpp'
         PassPattern = '0070ba00_TEST PASS'
@@ -294569,7 +294569,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b9b0'
-        Module = 'std::list<CAnimSet>'
+        Module = 'CAnimateThing::CDelayedAnimation'
         Source = '00/70/stdlistCAnimSet_scalardeletingdestructor_0070b9b0.cpp'
         TestSource = '00/70/stdlistCAnimSet_scalardeletingdestructor_0070b9b0_test.cpp'
         PassPattern = '0070b9b0_TEST PASS'
@@ -339831,14 +339831,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b800'
-        Module = 'CUnprovenRecord_0070b800'
+        Module = 'CAnimSet'
         Source = '00/70/CUnprovenRecord0070b800_CUnprovenRecord0070b800_0070b800.cpp'
         TestSource = '00/70/CUnprovenRecord0070b800_CUnprovenRecord0070b800_0070b800_test.cpp'
         PassPattern = '0070b800_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070b870'
-        Module = 'CUnprovenRecord_0070b870'
+        Module = 'std'
         Source = '00/70/CUnprovenRecord0070b870_CUnprovenRecord0070b870_0070b870.cpp'
         TestSource = '00/70/CUnprovenRecord0070b870_CUnprovenRecord0070b870_0070b870_test.cpp'
         PassPattern = '0070b870_TEST PASS'

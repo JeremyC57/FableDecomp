@@ -1,0 +1,9 @@
+# leaf ??1CUnprovenRecord_0070b800@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCUnprovenElementA_0070b800@@@std@@QAEXPAVCUnprovenElementA_0070b800@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCUnprovenElementB_0070b800@@@std@@QAEXPAVCUnprovenElementB_0070b800@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCUnprovenElementA_0070b800@@@std@@YAXPAVCUnprovenElementA_0070b800@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCUnprovenElementB_0070b800@@@std@@YAXPAVCUnprovenElementB_0070b800@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCUnprovenElementA_0070b800@@@std@@YAXPAVCUnprovenElementA_0070b800@@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCUnprovenElementB_0070b800@@@std@@YAXPAVCUnprovenElementB_0070b800@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCUnprovenElementA_0070b800@@V?$allocator@VCUnprovenElementA_0070b800@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCUnprovenElementB_0070b800@@V?$allocator@VCUnprovenElementB_0070b800@@@std@@@std@@QAE@XZ

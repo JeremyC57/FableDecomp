@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 46138 landed candidate objects
+orphan check: preprocessor cache 50603 hits, 7 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 46137 hits (4472 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$_Destroy@VCAnimSet@@@std@@YIXPAVCAnimSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@VCDelayedAnimation@CAnimateThing@@@std@@YIXPAVCDelayedAnimation@CAnimateThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CAnimFromFileInfo@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CAnimSet@@QAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1CDelayedAnimation@CAnimateThing@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_GCAnimSet@@QAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_GCBankFileManager@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCDelayedAnimation@CAnimateThing@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,4 @@
+# leaf ??_GCAnimSetList@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@USAnimSetNode@@@@QAEXPAUSAnimSetNode@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CAnimSetList@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	42	-	n	n	?Destroy_CAnimSetList@@YAXPAUCAnimSetList@@@Z

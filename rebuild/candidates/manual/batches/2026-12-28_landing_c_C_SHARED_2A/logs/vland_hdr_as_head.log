@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0065a852   RELOCATION_MATCH PASS   SetEnemyToHeroStatus
+0070b930   RELOCATION_MATCH PASS   ~CCompleteAnimation
+0070ba50   RELOCATION_MATCH PASS   ~_List_base
+0070ec30   RELOCATION_MATCH PASS   ClearAllAnims
+
+WINS: 4
+  0065a852 RELOCATION_MATCH CTCVillage::?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
+  0070b930 RELOCATION_MATCH CAnimateThing::CCompleteAnimation::??1CCompleteAnimation@CAnimateThing@@QAE@XZ
+  0070ba50 RELOCATION_MATCH std::_List_base<CAnimateThing::CDelayedAnimation>::??1?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+  0070ec30 RELOCATION_MATCH CAnimateThing::?ClearAllAnims@CAnimateThing@@QAEXXZ
+addr       parity           behav  name
+0070b8f0   RELOCATION_MATCH PASS   ~_List_base
+0070b990   RELOCATION_MATCH PASS   ~CDelayedAnimation
+0070ba70   RELOCATION_MATCH PASS   ~list
+009ac870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  0070b8f0 RELOCATION_MATCH std::_List_base<CAnimSet>::??1?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+  0070b990 RELOCATION_MATCH CAnimateThing::CDelayedAnimation::??1CDelayedAnimation@CAnimateThing@@QAE@XZ
+  0070ba70 RELOCATION_MATCH std::list<CAnimateThing::CDelayedAnimation>::??1?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAE@XZ
+  009ac870 RELOCATION_MATCH CBankFileManager::??_GCBankFileManager@@UAEPAXI@Z
+addr       parity           behav  name
+0070b910   RELOCATION_MATCH PASS   ~list
+0070b9e0   RELOCATION_MATCH PASS   CDelayedAnimation>
+0070bd30   RELOCATION_MATCH PASS   CAnimFromFileInfo
+
+WINS: 3
+  0070b910 RELOCATION_MATCH std::list<CAnimSet>::??1?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@XZ
+  0070b9e0 RELOCATION_MATCH std::??$_Destroy@VCDelayedAnimation@CAnimateThing@@@std@@YIXPAVCDelayedAnimation@CAnimateThing@@@Z
+  0070bd30 RELOCATION_MATCH CAnimFromFileInfo::??0CAnimFromFileInfo@@QAE@XZ
