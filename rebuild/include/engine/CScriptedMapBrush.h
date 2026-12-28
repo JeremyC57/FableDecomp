@@ -73,6 +73,13 @@ public:
     void SetThingToMove(unsigned __int64,const C3DVector&,const C3DAngles&);
     void SetThingToDelete(unsigned __int64);
     void SetThingToAdd(unsigned __int64);
+#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETTERS
+    // Opt-in (rows 0x008203A0, 0x00820AB0, 0x00820B80): names of the PDBs, public. GetCreationTime has no address of its own in Fable.exe.
+    const C2DBoxI& GetGameArea() const;                         // 0x0082E280
+    float GetGameHeight(long,long) const;                       // 0x0082E290
+    unsigned long GetTheme(long,long,unsigned long) const;      // 0x0082E330
+    float GetCreationTime() const { return CreationTimeSeconds; }
+#endif
 #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
     // Opt-in (row 0x004FF900 CWorldMap::RegisterScriptedMapBrush): Ego_r.pdb ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ, out of line in retail
     // (0x0082E250). Declaration only: no layout change.

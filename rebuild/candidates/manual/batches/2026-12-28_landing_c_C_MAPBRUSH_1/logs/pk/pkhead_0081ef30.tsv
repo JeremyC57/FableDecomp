@@ -1,0 +1,4 @@
+# leaf ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CRetailVector@VCHeightMapCell@@@@QAEAAVCHeightMapCell@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCHeightMap@@@@QBEPAVCHeightMap@@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?GetCellIncludingExtraCells@CHeightMap@@QAEAAVCHeightMapCell@@JJ@Z

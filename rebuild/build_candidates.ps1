@@ -200683,7 +200683,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004fe510'
-        Module = 'CMapBrushOwner004fe510'
+        Module = 'CWorldMap'
         Source = '00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp'
         TestSource = '00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510_test.cpp'
         PassPattern = '004fe510_TEST PASS'
@@ -203695,7 +203695,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00820c90'
-        Module = 'CMapBrushApplier_00820c90'
+        Module = 'CMap'
         Source = '00/82/CMapBrushApplier00820c90_ApplyAll_00820c90.cpp'
         TestSource = '00/82/CMapBrushApplier00820c90_ApplyAll_00820c90_test.cpp'
         PassPattern = '00820c90_TEST PASS'
@@ -206196,14 +206196,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0081e960'
-        Module = 'CMapBrushList_0081e960'
+        Module = 'CMap'
         Source = '00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960.cpp'
         TestSource = '00/81/CMapBrushList0081e960_GetScriptedMapBrush_0081e960_test.cpp'
         PassPattern = '0081e960_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0081e9f0'
-        Module = 'CMapBrushList_0081e9f0'
+        Module = 'CMap'
         Source = '00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0.cpp'
         TestSource = '00/81/CMapBrushList0081e9f0_GetScriptedMapBrush_0081e9f0_test.cpp'
         PassPattern = '0081e9f0_TEST PASS'
@@ -228635,6 +228635,7 @@ $catalog = @(
         Module = 'CMap'
         Source = '00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30.cpp'
         TestSource = '00/81/CMap_SetEngineThemeAtIncludingExtraCells_0081ef30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT80'
         PassPattern = '0081ef30_TEST PASS'
     }
     [pscustomobject]@{
@@ -270064,6 +270065,7 @@ $catalog = @(
         Module = 'CMap'
         Source = '00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp'
         TestSource = '00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT80'
         PassPattern = '008203a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -348762,7 +348764,7 @@ $catalog = @(
         Module = 'CMap'
         Source = '00/81/CMap_GetScriptedMapBrush_0081e9c0.cpp'
         TestSource = '00/81/CMap_GetScriptedMapBrush_0081e9c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '0081e9c0_TEST PASS'
     }
     [pscustomobject]@{

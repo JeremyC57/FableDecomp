@@ -37,6 +37,10 @@ class CStaticMapGenerationVisibiilityInfo;
 #endif
 class CWorldMap : public CBaseClassNonCopyable, public CIDrawWorldMap {
 public:
+#ifdef FABLE_RETAIL_CWORLDMAP_LOCALAREATOWORLDAREA
+    // Opt-in (row 0x008203A0): ?ConvertLocalMapAreaToWorldArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z of the PDBs. Declaration only.
+    C2DBoxI ConvertLocalMapAreaToWorldArea(long map_number, const C2DBoxI& area) const;   // 0x004FC560
+#endif
 #ifdef FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31
     // FableWin 01C83300 and the call at 00642B3F both take the three-component position.
     C3DVector ConvertLocalCoordsToWorldMapCoords(long map, const C3DVector& pos) const;
@@ -45,6 +49,10 @@ public:
     // Opt-in (row 0x004FF900): Ego_r.pdb ?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z; its caller is CMap::CreateScriptedMapBrush
     // 0x00820F80. Declaration only: no layout change.
     void RegisterScriptedMapBrush(long map, const class CScriptedMapBrush& brush);   // 0x004FF900
+#endif
+#ifdef FABLE_RETAIL_CWORLDMAP_APPLYSCRIPTEDMAPBRUSH
+    // Opt-in (rows 0x004FE510, 0x0088F480): ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z in Ego_r.pdb and FableWin.pdb. Declaration only.
+    void ApplyScriptedMapBrush(const CCharString& name, bool use_script_time);     // 0x004FE510
 #endif
 #ifdef FABLE_RETAIL_CWORLDMAP_DEREGISTERSCRIPTEDMAPBRUSH
     // Opt-in (row 0x00820E20): ?DeregisterScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@@Z in Ego_r.pdb, Ego_d.pdb and FableWin.pdb.

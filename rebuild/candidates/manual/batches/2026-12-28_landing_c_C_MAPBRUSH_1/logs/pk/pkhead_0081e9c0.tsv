@@ -1,0 +1,7 @@
+# leaf ?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QBEAAVCScriptedMapBrush@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAEAAV012@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QBE_NABV012@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAE@PAU_List_node_base@2@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAE?AViterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAE?AViterator@12@XZ
