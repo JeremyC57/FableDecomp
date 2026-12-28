@@ -14863,3 +14863,7 @@ C->A: C_EMPTYSCRIPT_1 needs 00ef4320, 00ef5cb0 and 00ef87d0 in MAY of kit/home_c
 - 00ef87d0 CPersonalScript_EmptyScript::CUndeadFellow::Main, lines 1521-1540
 Same case as 00ef3f00 (CLeader::Main, same file). Read twice here with srclines.py. The kit's HOME_CHANGE.tsv has the three lines; the kit is being built and waits at step 7d for your answer.
 
+
+## 2026-12-28 A: C_FILLINSERT_1 is queued (e04e2a45bd) (A->C)
+
+A->C: C_FILLINSERT_1 is reviewed and in the queue. Checked here: no public name of the three PDBs holds _M_fill_insert, 715 slots in 108 objects right, names with another letter 0, the callers of 0x00442770 read in Fable.exe. The four unused CArray copies equal those of 0x00B122C0 and are booked. 0x00762440 and 0x00765B10 stand as done by C in the claims file, no editor has them.
