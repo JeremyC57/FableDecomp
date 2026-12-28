@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/41/CNetworkServer_CNetworkServer_00415e50_test.cpp: new local class SServer (no shared header)

@@ -1,32 +1,16 @@
+// CNetworkServer::CNetworkServer() -- the base constructor, then the class table
 // Leaf: ??0CNetworkServer@@QAE@XZ
-// CNetworkServer::CNetworkServer() -- base CInitBaseClass() then this class's vtable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00415E50, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass ; mov dword ptr [esi],offset CNetworkServer::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A310 runs, then the compiler stores this class's vtable (0x0122ED30
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
-// bodies of this shape.
-class CInitBaseClass { public:
-    virtual void v00();
-    CInitBaseClass();                           // 0x0099A310
-};
-
-struct CNetworkServer : CInitBaseClass {
-    virtual void v00();                    // this class has its own vtable
-    CNetworkServer();
-};
-
-inline CNetworkServer::CNetworkServer()
-    : CInitBaseClass()
-{
-}
-
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00415E50, 18 bytes, thiscall.
+// Name: FableWin.pdb and Ego_d.pdb. The class records of Ego_r.pdb and FableWin.pdb mark the constructor as made by the compiler; the class of the shared header declares none.
+// Callee: CInitBaseClass::CInitBaseClass 0x0099A310. Class table 0x0122ED30, two slots: the deleting destructor 0x00415E67 and CInitBaseClass::Validate 0x0099A340.
+// Built for size: no filler stands between 0x00415E17 and 0x00415E83, and the deleting destructor 0x00415E67 of the same object has the size-compiled form.
+#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+#include "engine/CNetworkServer.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 namespace {
-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
-#pragma inline_depth(0)
-void* ReferenceConstructor() { return new CNetworkServer(); }
-#pragma inline_depth()
+// Fidelity: scaffolding, not retail: makes this object write the constructor and the class table. Internal to this file; never called.
+template <class T> T* Make() { return new T; }
+template CNetworkServer* Make<CNetworkServer>();
 }

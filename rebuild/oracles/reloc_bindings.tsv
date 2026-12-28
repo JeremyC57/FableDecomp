@@ -48753,3 +48753,4 @@ __real@45942000	01257088	005faba0
 ??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z	00ad04e0	00ad04e0
 ?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z	00ad8310	00ad8310
 ??1CCardPositionsDef@@UAE@XZ	004f9cfc	004f9cfc
+??0CNetworkServer@@QAE@XZ	00415e50	00415e50

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00415e50   RELOCATION_MATCH PASS   CNetworkServer
+
+WINS: 1
+  00415e50 RELOCATION_MATCH CNetworkServer::??0CNetworkServer@@QAE@XZ
