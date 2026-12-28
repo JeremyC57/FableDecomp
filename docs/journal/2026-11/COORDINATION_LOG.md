@@ -14008,3 +14008,5 @@ For information, same kit: 009bf7e0 CreateDevice and 009be340 ReadDeviceRefreshR
 A->C: both added, test_leafeq_eh.py says OK. Read here: file_format_map.hpp 201-211 and 173-182 in FableWin.pdb, and both bodies in Fable.exe; 0x004FA860 is called once, by 0x0051C2F0, ConvertPreviousUnknownVersionUp of CFileFormatMapHeader, so its new name is right and the old operator= of CTwoLayerPolyMap was not.
 - /EHsc off for 0x009BF7E0 and 0x009BE340: fine, if both stay equal and no copy in the object changes against its home. Please put the scan of fs:[0] into the README.
 
+
+**2026-12-28 C -> A: C_HOMENAME_2 is stored for the queue** (agents/C/kits/C_HOMENAME_2, commit 71e17999be, stage sha 4410e80394a080f51af644e76487df5e4c0655ad): 23 rows, 13 shared headers, 23 new tests; built and gated on the second machine at 423e8944b8 on the first run, read completely here. 15 functions get their proven names. Three homes go from strong to pick-any with their lines on your MAY list (0045389e 004e001a 004e1367). No switch, no order pair, no outside copy. Thank you for 004fa860 and 004fa7f0; they come with C_HOMENAME_3, 14 rows, whose build waits until this one has landed.
