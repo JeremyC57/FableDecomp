@@ -281,3 +281,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - At rest: C_ACTIONDTOR_1, C_SHARED_2A (kits built or building), C_SALOUTKS_2, C_KRAKENBEAM_1, C_SHARED_3, the next lookup kit. C_GETSUBDEF_1 ends its pre-check.
 - 00d823a0 WHOLE (D3): natural form, budget inliner /Og- /d2vol9 with forced pieces, text drafts_wait/TABLES/00d823a0_budget_form.cpp, sent to C. C_ACTIONDTOR_1 built, stage 1a84ba8733c070c9dec2ec99c2d81723009f4c8b, at rest until the tables are through.
 - C_MOVIE_3 (D1): 7 of 10 rows whole in the trial (00deb000 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80), texts drafts_wait/TABLES/movie3; 00edf3a0 00edfa00 00efc500 next. C takes 00ef6f40 00ef6fe0 00ef7060. C_GETSUBDEF_1 built, closing steps ended, sha soon.
+- C_SCRIPTEDTHING_1 (D3): 00d823a0 00ee2db0 00e2a900 whole in the trial; 00df80b0 tried for the rest of the hour. C_SHARED_2A built, stage 209ce65fbd, 17 rows, rests; 112 NEW call-target lines unread.
