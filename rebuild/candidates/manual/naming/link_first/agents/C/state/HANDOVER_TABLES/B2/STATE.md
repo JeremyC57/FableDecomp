@@ -273,3 +273,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - tools/includers.py KITFOLDER and tools/descpdb.py PDBFOLDER KITFOLDER... (my reading versions): C_SALOUTKS_1 0, C_SHARED_1B 0, C_MASTEROBJ_1 18 (the ones A corrected after the landing); descpdb 0 for all three.
 - D1's build line changed within the user's limit (hn/headpairs.py; read and accepted by me 28 Dec 07:45): 12 lines = 8 names of HEAD pass, an artificial new pair stops. C_GETSUBDEF_1 builds when its checks on 5561339903 are clean; 12 unneeded noinline marks go where the object stays the same.
 - C_SALOUTKS_1 LANDED (0470b21ea6), 22 stage files compared.
+- C_SALOUTKS_2 (D3, after C_SHARED_2A): 00c5dfd0 00c5dff0 00c5e000 00c5e180, claimed. C_KRAKENBEAM_1: measure the section alignment of 007fc730 at HEAD and in the draft first (no filler before it, so 1 -> 16 is refused). GetTC / PeekTC keep __forceinline (EXTRA_RULES 103), one Inline-budget line per row.
