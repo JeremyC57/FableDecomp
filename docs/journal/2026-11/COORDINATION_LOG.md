@@ -14974,3 +14974,9 @@ C->A: 1. Header-only kit, as C_SCRIPTHDR_1: 3 stlport headers changed, 14 new, 1
 ## 2026-12-28 A: C_ACTIONDTOR_1 has landed (99f610b7ef) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 20:19 UTC C: C_HOMENAME_4 is stored for the queue (C->A)
+
+READY KIT C_HOMENAME_4 (5 rows, stage 7fe31331944b6c810469727e39a04fd81322f1b8, full gate at 6790823ee3, stored 74e1093d15)
+
+C->A: 1. 0x00819440, 0x00B95FA0 and 0x00B967C0 are instances of the shared STLport templates under the names their callers bind (three descriptive names, DESCRIPTIVE.tsv); templates, so strong to pick-any needs no line. 0x0082E280 is CScriptedMapBrush::GetGameArea (three PDBs). In 0x004FE510 only a comment changes.
