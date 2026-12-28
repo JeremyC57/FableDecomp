@@ -417803,6 +417803,20 @@ $catalog = @(
         TestSource = '00/45/CHeroAbilityStatPackage_CHeroAbilityStatPackage_004536a4_test.cpp'
         PassPattern = '004536a4_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00778de0'
+        Module = 'CTCDNavigationSeed'
+        Source = '00/77/CTCDNavigationSeed_Create_00778de0.cpp'
+        TestSource = '00/77/CTCDNavigationSeed_Create_00778de0_test.cpp'
+        PassPattern = '00778de0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0082cfd0'
+        Module = 'CThingBuilding'
+        Source = '00/82/CThingBuilding_ConstructFromParams_0082cfd0.cpp'
+        TestSource = '00/82/CThingBuilding_ConstructFromParams_0082cfd0_test.cpp'
+        PassPattern = '0082cfd0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

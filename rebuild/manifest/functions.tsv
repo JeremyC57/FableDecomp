@@ -58998,3 +58998,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00af1550	NParticleEngine::CParticleEmitterInfo::BeginLoading	NParticleEngine::CParticleEmitterInfo	unknown	undefined	0		0			discovered	function_partition							
 00453687	CHeroAbilityStatWeight::~CHeroAbilityStatWeight	CHeroAbilityStatWeight	unknown	undefined	0		0			discovered	function_partition							
 004536a4	CHeroAbilityStatPackage::~CHeroAbilityStatPackage	CHeroAbilityStatPackage	unknown	undefined	0		0			discovered	function_partition							
+00778de0	CTCDNavigationSeed::Create	CTCDNavigationSeed	unknown	undefined	0		0			discovered	function_partition							
+0082cfd0	CThingBuilding::ConstructFromParams	CThingBuilding	unknown	undefined	0		0			discovered	function_partition							

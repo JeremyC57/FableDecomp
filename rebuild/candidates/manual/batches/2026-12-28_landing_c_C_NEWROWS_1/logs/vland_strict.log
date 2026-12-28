@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00778de0   RELOCATION_MATCH PASS   Create
+
+WINS: 1
+  00778de0 RELOCATION_MATCH CTCDNavigationSeed::?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z
+addr       parity           behav  name
+0082cfd0   RELOCATION_MATCH PASS   ConstructFromParams
+
+WINS: 1
+  0082cfd0 RELOCATION_MATCH CThingBuilding::?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z

@@ -35953,3 +35953,5 @@ address	symbol	status	leaf_given
 006a0150	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@AAVCThing@@PAVCCreatureActionBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@AAVCThing@@PAVCCreatureActionBase@@J@Z
 00843a80	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z
 00938380	?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ	RELOCATION_MATCH	?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ
+00778de0	?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z	RELOCATION_MATCH	?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z
+0082cfd0	?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z	RELOCATION_MATCH	?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z

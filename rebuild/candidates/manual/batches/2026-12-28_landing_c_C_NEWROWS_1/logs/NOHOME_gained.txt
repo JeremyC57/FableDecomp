@@ -1,0 +1,14 @@
+00778de0	??$GetTCDriver@VCTCDNavigationSeed@@@CThing@@QAE_NPAPAVCTCDNavigationSeed@@@Z	listed: unbooked, unreached
+00778de0	?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ	listed: unbooked, unreached
+00778de0	?GetWorldMap@CThingManager@@QAEAAVCWorldMap@@XZ	listed: unbooked, unreached
+00778de0	?StatGetInterfaceType@CTCDNavigationSeed@@SI?AW4ETCInterfaceType@@XZ	listed: unbooked, unreached
+00778de0	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	listed: unbooked, unreached
+00778de0	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	listed: unbooked, unreached
+00778de0	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	listed: unbooked, unreached
+00778de0	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	listed: unbooked, unreached
+00778de0	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	listed: unbooked, unreached
+00778de0	?__stl_throw_out_of_range@std@@YAXPBD@Z	listed: unbooked, unreached
+0082cfd0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+0082cfd0	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+0082cfd0	??0CRightHandedSet@@QAE@XZ	listed: unbooked, unreached
+0082cfd0	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	listed: unbooked, unreached
