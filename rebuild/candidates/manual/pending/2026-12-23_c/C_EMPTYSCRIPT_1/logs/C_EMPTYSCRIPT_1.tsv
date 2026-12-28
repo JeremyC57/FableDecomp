@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ef4320	CB2	self	self	hand_port	?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef4320	
+00ef5cb0	CB2	self	self	hand_port	?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5cb0	
+00ef87d0	CB2	self	self	hand_port	?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef87d0	

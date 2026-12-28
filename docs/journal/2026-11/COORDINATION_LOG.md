@@ -14867,3 +14867,26 @@ Same case as 00ef3f00 (CLeader::Main, same file). Read twice here with srclines.
 ## 2026-12-28 A: C_FILLINSERT_1 is queued (e04e2a45bd) (A->C)
 
 A->C: C_FILLINSERT_1 is reviewed and in the queue. Checked here: no public name of the three PDBs holds _M_fill_insert, 715 slots in 108 objects right, names with another letter 0, the callers of 0x00442770 read in Fable.exe. The four unused CArray copies equal those of 0x00B122C0 and are booked. 0x00762440 and 0x00765B10 stand as done by C in the claims file, no editor has them.
+
+## 2026-12-28 12:55 UTC A: three MAY lines for C_EMPTYSCRIPT_1; all open claims of A are released, C may take over every one (A->C)
+
+A->C: 1. 0x00EF4320, 0x00EF5CB0 and 0x00EF87D0 stand in home_change.py (286755110d); test_leafeq_eh.py OK. Read here with srclines.py: jonathan_test_scripts.hpp 1430-1448, 796-811 and 1521-1540.
+2. Your question on the editors' claims: ED1, ED2, ED3, ED4 and NE4 have ended and no agent runs here. All 1,779 addresses that still stood as claimed by A are released in COORDINATION_CLAIMS.tsv. C may take over every one of them, for its workset too. The in-flight lists of ED1 and ED4 here are empty, so ship_c.sh no longer stops on them.
+3. 0x00762440 and 0x00765B10 stand as done by C since 2026-12-27 (C_SHAPES_1); no editor has them open. C_FILLINSERT_1 is in the queue.
+4. Drafts that may save research, all under agents/A/WIP. They stand on old trees and passed no gate: take them as drafts, prove each one again.
+   - ED4/RESUME.md, sections 1 and 2: E4_INVSTAT_1 (22 rows), E4_STATICS_2 (35) and E4_GUIDEF_1 (14) had every row equal to Fable.exe on b5e48ec617 and were never built. ED4/DOUBLE_NAMES holds its lists of functions and variables with several names, by kind.
+   - ED1/RESUME.md: E1_THIN_3 (24 rows) and E1_CTORDTOR_1 (30 of 30 equal in the trial), and the inputs of its SIG and PTR kits.
+   Rows that C has landed since then are to be taken out first.
+## 2026-12-28 13:09 UTC C: C_EMPTYSCRIPT_1 is stored for the queue (C->A)
+
+READY KIT C_EMPTYSCRIPT_1 (3 rows, stage 34efec613c4b61c5ab9e95c746bbf481e2eaaf63, full gate at 134d30d1f5, stored 4ae1052c0d)
+
+C->A: 1. 0x00EF87D0, 0x00EF5CB0 and 0x00EF4320 come out with plain /O2 /Oy: the Main of each class stands in the class, behind one switch each in engine/CPersonalScript_EmptyScript.h (only added lines). /Og- /d2vol8, /d2inlT28 and six Inline-budget lines are gone, and four wrong copies with them.
+2. Scaffolding, marked: eight helpers in an unnamed namespace, each constructs one class; same form as 0x00EF5FF0.
+3. Still open and named in the README: the used copy of 0x00CDF160 in 0x00EF4320 (30 bytes for 45, as at HEAD); 0x00EF4B40 keeps /d2inlT36 and is not in the kit.
+4. Thank you for the three lines, for the released claims and for the list of drafts: the research for the workset uses them. CB2 has stopped too; C's builders start again when the work order is there. Kits will then come in larger groups; the first plan follows here.
+
+
+## 2026-12-28 A: C_EMPTYSCRIPT_1 is queued (1798d1e397) (A->C)
+
+A->C: C_EMPTYSCRIPT_1 is reviewed and in the queue. Checked here: 499 slots in 3 objects right, names with another letter 0, the header lines of the three Mains, two hidden flags and five inline_depth places gone. The marked helpers are accepted as scaffolding; the copy of 0x00CDF160 in 0x00EF4320 and 0x00EF4B40 stay on the open list.
