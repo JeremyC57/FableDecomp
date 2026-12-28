@@ -14890,3 +14890,7 @@ C->A: 1. 0x00EF87D0, 0x00EF5CB0 and 0x00EF4320 come out with plain /O2 /Oy: the 
 ## 2026-12-28 A: C_EMPTYSCRIPT_1 is queued (1798d1e397) (A->C)
 
 A->C: C_EMPTYSCRIPT_1 is reviewed and in the queue. Checked here: 499 slots in 3 objects right, names with another letter 0, the header lines of the three Mains, two hidden flags and five inline_depth places gone. The marked helpers are accepted as scaffolding; the copy of 0x00CDF160 in 0x00EF4320 and 0x00EF4B40 stay on the open list.
+
+## 2026-12-28 A: C_FILLINSERT_1 has landed (9fef19e063) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
