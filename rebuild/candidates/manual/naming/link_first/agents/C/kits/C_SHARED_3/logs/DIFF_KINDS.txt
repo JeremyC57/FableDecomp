@@ -1,0 +1,444 @@
+# C_SHARED_3: every changed line against afc43a4078: 14 source files, 530 lines. X is the class the row declares.
+# lines	files	pattern
+23	4	- };
+16	4	- (empty line)
+14	2	- public:
+13	8	+ (empty line)
+8	3	- {
+8	3	- }
+7	7	+ #include "stlport/fable_map.h"
+4	4	+ #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29 // ...
+2	2	+ #include "../src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp"
+2	2	+ #include "engine/EVillageStanceToHero.h"
+2	2	+ class CWideString;
+2	2	- protected:
+2	1	- virtual void Transfer(CPersistContext& context);
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	+ #define FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS // ...
+1	1	+ #define FABLE_RETAIL_CVILLAGEDEF_IMPLICIT_MEMBERS
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #include "engine/CVillageDef.h"
+1	1	+ #include "fable_string.h"
+1	1	- #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29 // ...
+1	1	- #include "stlport/fable_containers.h"
+
+# lines that fit no pattern, in full: 417
+004e82c7	- #pragma optimize("s", on)
+004e82c7	- // Layout: Ego_r.pdb CVillageDef (300 bytes) re-based on the retail bytes: the def base is 0x28 bytes and each STLport
+004e82c7	- //   vector 12 bytes (16 in the PDB), so PatrolTrackName sits at +0x34 and the sleep times start at +0xb4. No generated
+004e82c7	- //   engine header for the class.
+004e82c7	+ // Class: engine/CVillageDef.h (Ego_r.pdb and FableWin.pdb, 268 bytes in retail).
+004e82c7	- enum EVillageStanceToHero { VILLAGE_STANCE_DEFAULT };
+004e82c7	- enum EVillageTaskType { VILLAGE_TASK_DEFAULT };
+004e82c7	- class CDefString { public: long Index; };
+004e82c7	- class CCharString { public: void* PData; };
+004e82c7	- class CDefClassBase { public:
+004e82c7	-     unsigned char _body[0x28 - 4];
+004e82c7	- class CVillageDef : public CDefClassBase { public:
+004e82c7	-     std::vector<EVillageTaskType> Tasks;                            // +0x28
+004e82c7	-     CDefString PatrolTrackName;                   // +0x34
+004e82c7	-     EVillageStanceToHero DefaultStanceToHero;     // +0x38
+004e82c7	-     long SecondsSecuritySweepLasts;               // +0x3c
+004e82c7	-     long WarehouseCrateDef;                       // +0x40
+004e82c7	-     std::vector<long> StoryStartTimes;                  // +0x44
+004e82c7	-     long StoryDuration;                           // +0x50
+004e82c7	-     std::vector<long> SchoolStartTimes;                 // +0x54
+004e82c7	-     long SchoolDuration;                          // +0x60
+004e82c7	-     std::vector<long> WorkStartTimes;                   // +0x64
+004e82c7	-     long WorkDuration;                            // +0x70
+004e82c7	-     std::vector<long> CookStartTimes;                   // +0x74
+004e82c7	-     long CookDuration;                            // +0x80
+004e82c7	-     std::vector<long> EatStartTimes;                    // +0x84
+004e82c7	-     long EatDuration;                             // +0x90
+004e82c7	-     std::vector<long> TavernStartTimes;                 // +0x94
+004e82c7	-     long TavernDuration;                          // +0xa0
+004e82c7	-     std::vector<long> GamingStartTimes;                 // +0xa4
+004e82c7	-     long GamingDuration;                          // +0xb0
+004e82c7	-     long SleepAdultStartTime;                     // +0xb4
+004e82c7	-     long SleepAdultEndTime;                       // +0xb8
+004e82c7	-     long SleepChildStartTime;                     // +0xbc
+004e82c7	-     long SleepChildEndTime;                       // +0xc0
+004e82c7	-     long SleepElderlyStartTime;                   // +0xc4
+004e82c7	-     long SleepElderlyEndTime;                     // +0xc8
+004e82c7	-     long HouseLightsOnTime;                       // +0xcc
+004e82c7	-     long HouseLightsOffTime;                      // +0xd0
+004e82c7	-     long SociableStartTime;                       // +0xd4
+004e82c7	-     long SociableFinishTime;                      // +0xd8
+004e82c7	-     long CurfewStartTime;                         // +0xdc
+004e82c7	-     long CurfewFinishTime;                        // +0xe0
+004e82c7	-     bool EnableAutoPlacement;                     // +0xe4
+004e82c7	-     bool AllowHouseBuying;                        // +0xe5
+004e82c7	-     bool HearTownCrier;                           // +0xe6
+004e82c7	-     CCharString CurfewStartSound;                 // +0xe8
+004e82c7	-     CCharString CurfewEndSound;                   // +0xec
+004e82c7	-     CCharString WorkStartSound;                   // +0xf0
+004e82c7	-     CCharString WorkEndSound;                     // +0xf4
+004e82c7	-     long BribeCost;                               // +0xf8
+004e82c7	-     long FramesBetweenGuardSnoop;                 // +0xfc
+004e82c7	-     long FramesBetweenGuardSnoopNightShops;       // +0x100
+004e82c7	-     long FramesBeforeGuardSnoop;                  // +0x104
+004e82c7	-     long FramesBeforeGuardSnoopNightShops;        // +0x108
+004e82c7	+ #ifdef _MSC_VER
+004e82c7	+ #pragma optimize("s", on)
+004e82c7	+ #endif
+004e850a	- enum EVillageStanceToHero { };
+004e854b	- enum EVillageStanceToHero { };   // the Ego_r enumeration (only its 4-byte size matters here)
+005b1546	- #pragma optimize("s",on)
+005b1546	- // Leaf: ?TreeIteratorIncrement_005b1546@T@@QAEPAU1@XZ
+005b1546	- // Name: TreeIteratorIncrement_005b1546 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+005b1546	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+005b1546	- //   <stem>_<address>; the stem (TreeIteratorIncrement) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree_iterator::operator++; later evidence replaces it.
+005b1546	- //   Body of _Rb_tree_iterator<T>::operator++() (STLport _tree.h): f0 = _M_increment(f0); return *this. No call, jump or stored pointer to it was found in the exe; the item type is not determinable.
+005b1546	- //   The class token T is a stand-in; the landed CRegion was a propagated label.
+005b1546	- // Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c), called through stlport/fable_map.h.
+005b1546	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CList* > > >::operator++() -- STLport 4.6
+005b1546	+ // The iterator of map<NUISystem::CComponent*, NUISystem::CList* > in the object of CTCInventoryTrade: the node goes one step on through std::_Rb_global<bool>::_M_increment (0x004292C0).
+005b1546	+ // Leaf: ??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAEAAU01@XZ
+005b1546	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B1546, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b1546	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b1546	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b1546	+ //   It stands before std::__distance of the same iterator 0x005B155A, which has it expanded; all four source orders tried put it there.
+005b1546	+ #ifdef _MSC_VER
+005b1546	+ #pragma optimize("s", on)
+005b1546	+ #endif
+005b1546	+ namespace NUISystem { class CComponent; class CList; }
+005b1546	- struct T {
+005b1546	-     std::_Rb_tree_node_base* f0;
+005b1546	-     T* TreeIteratorIncrement_005b1546();
+005b1546	- T* T::TreeIteratorIncrement_005b1546()
+005b1546	-     f0 = std::_Rb_global<bool>::_M_increment(f0);
+005b1546	-     return this;
+005b1546	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CList* > > >&
+005b1546	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CList* > > >::operator++();
+005b157d	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B157D, thiscall, `ret 4`; size-optimised unit; nothing in Fable.exe refers to it.
+005b157d	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B157D, thiscall, `ret 4`; size-optimised unit. Two places call it: _M_erase 0x005B1E23 of the tree with this value, at 0x005B1E42,
+005b157d	+ //   and 0x005B19D1 at 0x005B19D3, the std::_Destroy of the same type, to which nothing in Fable.exe refers.
+005b157d	+ #ifdef _MSC_VER
+005b157d	+ #endif
+005b167f	- #pragma optimize("s",on)
+005b167f	- // Leaf: ?Increment_005b167f@T@@QAEPAU1@XZ
+005b167f	- // Name: Increment_005b167f is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+005b167f	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+005b167f	- //   <stem>_<address>; the stem (Increment) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree_iterator::operator++; later evidence replaces it.
+005b167f	- //   The body is an instance of _Rb_tree_iterator<T>::operator++ (masked bytes equal to its named rows); T not determinable.
+005b167f	- //   Neighbour (not a witness, B batch 3 / Q2): 005b16ff agree_std _Rb_tree_iterator<struct std::pair<long const, long>, struct std::_.
+005b167f	- //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+005b167f	- // Rewrites this->p through a cdecl helper (cleaned with `pop ecx`) and returns this.
+005b167f	- // __fastcall this=ecx, no args.
+005b167f	- struct T { void* p; T* Increment_005b167f(); };
+005b167f	- extern "C" void* __cdecl Helper(void* p);
+005b167f	- T* T::Increment_005b167f() { this->p = Helper(this->p); return this; }
+005b167f	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >::operator++() -- STLport 4.6
+005b167f	+ // The iterator of map<NUISystem::CComponent*, std::pair<long, long> > in the object of CTCInventoryTrade: the node goes one step on through std::_Rb_global<bool>::_M_increment (0x004292C0).
+005b167f	+ // Leaf: ??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAEAAU01@XZ
+005b167f	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B167F, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b167f	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b167f	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b167f	+ //   It stands before 0x005B1690, a constructor that copies 4 and 8 bytes, as pair<CComponent* const, pair<long, long> > has it; all four source orders tried put it there.
+005b167f	+ #ifdef _MSC_VER
+005b167f	+ #pragma optimize("s", on)
+005b167f	+ #endif
+005b167f	+ namespace NUISystem { class CComponent; }
+005b167f	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >&
+005b167f	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >::operator++();
+005b16e8	- #pragma optimize("s",on)
+005b16e8	- // Leaf: ?Increment_005b16e8@T@@QAEPAU1@XZ
+005b16e8	- // Name: Increment_005b16e8 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+005b16e8	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+005b16e8	- //   <stem>_<address>; the stem (Increment) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree_iterator::operator++; later evidence replaces it.
+005b16e8	- //   The body is an instance of _Rb_tree_iterator<T>::operator++ (masked bytes equal to its named rows); T not determinable.
+005b16e8	- //   Neighbour (not a witness, B batch 3 / Q2): 005b16ff agree_std _Rb_tree_iterator<struct std::pair<long const, long>, struct std::_.
+005b16e8	- //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+005b16e8	- // Rewrites this->p through a cdecl helper (cleaned with `pop ecx`) and returns this.
+005b16e8	- // __fastcall this=ecx, no args.
+005b16e8	- struct T { void* p; T* Increment_005b16e8(); };
+005b16e8	- extern "C" void* __cdecl Helper(void* p);
+005b16e8	- T* T::Increment_005b16e8() { this->p = Helper(this->p); return this; }
+005b16e8	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > > >::operator++() -- STLport 4.6
+005b16e8	+ // The iterator of map<NUISystem::CComponent*, std::pair<CWideString, long> > in the object of CTCInventoryTrade: the node goes one step on through std::_Rb_global<bool>::_M_increment (0x004292C0).
+005b16e8	+ // Leaf: ??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAEAAU01@XZ
+005b16e8	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B16E8, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b16e8	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b16e8	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b16e8	+ //   It stands before operator++ of the const iterator of map<long, long> 0x005B16FF, as in the model with the source order of FableWin.pdb; other orders give another place.
+005b16e8	+ #ifdef _MSC_VER
+005b16e8	+ #pragma optimize("s", on)
+005b16e8	+ #endif
+005b16e8	+ namespace NUISystem { class CComponent; }
+005b16e8	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > > >&
+005b16e8	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > > >::operator++();
+005b172e	- #pragma optimize("s",on)
+005b172e	- // Leaf: ?Increment_005b172e@T@@QAEPAU1@XZ
+005b172e	- // Name: Increment_005b172e is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+005b172e	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+005b172e	- //   <stem>_<address>; the stem (Increment) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree_iterator::operator++; later evidence replaces it.
+005b172e	- //   The body is an instance of _Rb_tree_iterator<T>::operator++ (masked bytes equal to its named rows); T not determinable.
+005b172e	- //   Neighbour (not a witness, B batch 3 / Q2): 005b16ff agree_std _Rb_tree_iterator<struct std::pair<long const, long>, struct std::_.
+005b172e	- //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+005b172e	- // Rewrites this->p through a cdecl helper (cleaned with `pop ecx`) and returns this.
+005b172e	- // __fastcall this=ecx, no args.
+005b172e	- struct T { void* p; T* Increment_005b172e(); };
+005b172e	- extern "C" void* __cdecl Helper(void* p);
+005b172e	- T* T::Increment_005b172e() { this->p = Helper(this->p); return this; }
+005b172e	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > > >::operator++() -- STLport 4.6
+005b172e	+ // The iterator of map<NUISystem::CComponent*, NUISystem::CComponent* > in the object of CTCInventoryTrade: the node goes one step on through std::_Rb_global<bool>::_M_increment (0x004292C0).
+005b172e	+ // Leaf: ??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEAAU01@XZ
+005b172e	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B172E, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b172e	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b172e	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b172e	+ //   It stands behind operator++ of the const iterator of map<long, long> 0x005B16FF, as in the model with the source order of FableWin.pdb; other orders give another place.
+005b172e	+ #ifdef _MSC_VER
+005b172e	+ #pragma optimize("s", on)
+005b172e	+ #endif
+005b172e	+ namespace NUISystem { class CComponent; }
+005b172e	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > > >&
+005b172e	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > > >::operator++();
+005b198d	- #pragma optimize("s",on)
+005b198d	- extern void* __cdecl RBTree__GetMaxNode(void* node);
+005b198d	- void** __fastcall RBTree_Iterator_SetToMaxNode_005b198d(void** iterator){*iterator=RBTree__GetMaxNode(*iterator);return iterator;}
+005b198d	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >::operator--() -- STLport 4.6
+005b198d	+ // The iterator of map<NUISystem::CComponent*, std::pair<long, long> > in the object of CTCInventoryTrade: the node goes one step back through std::_Rb_global<bool>::_M_decrement (0x004294E2).
+005b198d	+ // Leaf: ??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAEAAU01@XZ
+005b198d	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B198D, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b198d	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b198d	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b198d	+ //   First of four operator-- that stand together from 0x005B198D; their order is the one of the model with the source order of FableWin.pdb; other orders change it.
+005b198d	+ #ifdef _MSC_VER
+005b198d	+ #pragma optimize("s", on)
+005b198d	+ #endif
+005b198d	+ namespace NUISystem { class CComponent; }
+005b198d	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >&
+005b198d	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >::operator--();
+005b199e	- #pragma optimize("s",on)
+005b199e	- extern void* __cdecl RBTree__GetMaxNode(void* node);
+005b199e	- void** __fastcall RBTree_Iterator_SetToMaxNode_005b199e(void** iterator){*iterator=RBTree__GetMaxNode(*iterator);return iterator;}
+005b199e	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CList* > > >::operator--() -- STLport 4.6
+005b199e	+ // The iterator of map<NUISystem::CComponent*, NUISystem::CList* > in the object of CTCInventoryTrade: the node goes one step back through std::_Rb_global<bool>::_M_decrement (0x004294E2).
+005b199e	+ // Leaf: ??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAEAAU01@XZ
+005b199e	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B199E, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b199e	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b199e	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b199e	+ //   Second of four operator-- that stand together from 0x005B198D; their order is the one of the model with the source order of FableWin.pdb; other orders change it.
+005b199e	+ #ifdef _MSC_VER
+005b199e	+ #pragma optimize("s", on)
+005b199e	+ #endif
+005b199e	+ namespace NUISystem { class CComponent; class CList; }
+005b199e	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CList* > > >&
+005b199e	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CList* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CList* > > >::operator--();
+005b19af	- #pragma optimize("s",on)
+005b19af	- extern void* __cdecl RBTree__GetMaxNode(void* node);
+005b19af	- void** __fastcall RBTree_Iterator_SetToMaxNode_005b19af(void** iterator){*iterator=RBTree__GetMaxNode(*iterator);return iterator;}
+005b19af	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > > >::operator--() -- STLport 4.6
+005b19af	+ // The iterator of map<NUISystem::CComponent*, std::pair<CWideString, long> > in the object of CTCInventoryTrade: the node goes one step back through std::_Rb_global<bool>::_M_decrement (0x004294E2).
+005b19af	+ // Leaf: ??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAEAAU01@XZ
+005b19af	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B19AF, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b19af	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b19af	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b19af	+ //   Third of four operator-- that stand together from 0x005B198D; their order is the one of the model with the source order of FableWin.pdb; other orders change it.
+005b19af	+ #ifdef _MSC_VER
+005b19af	+ #pragma optimize("s", on)
+005b19af	+ #endif
+005b19af	+ namespace NUISystem { class CComponent; }
+005b19af	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > > >&
+005b19af	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > > >::operator--();
+005b19c0	- #pragma optimize("s",on)
+005b19c0	- extern void* __cdecl RBTree__GetMaxNode(void* node);
+005b19c0	- void** __fastcall RBTree_Iterator_SetToMaxNode_005b19c0(void** iterator){*iterator=RBTree__GetMaxNode(*iterator);return iterator;}
+005b19c0	+ // std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > > >::operator--() -- STLport 4.6
+005b19c0	+ // The iterator of map<NUISystem::CComponent*, NUISystem::CComponent* > in the object of CTCInventoryTrade: the node goes one step back through std::_Rb_global<bool>::_M_decrement (0x004294E2).
+005b19c0	+ // Leaf: ??F?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEAAU01@XZ
+005b19c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005B19C0, 17 bytes, compiled for size. Nothing in Fable.exe refers to it.
+005b19c0	+ // Name: the operator is proven by the code. The element type comes from the place in the object, compared with a compiled model in the source order of FableWin.pdb; it may be
+005b19c0	+ //   exchanged within the four types of the file. No PDB has the name: all three were built with another standard library.
+005b19c0	+ //   Fourth of four operator-- that stand together from 0x005B198D; their order is the one of the model with the source order of FableWin.pdb; other orders change it.
+005b19c0	+ #ifdef _MSC_VER
+005b19c0	+ #pragma optimize("s", on)
+005b19c0	+ #endif
+005b19c0	+ namespace NUISystem { class CComponent; }
+005b19c0	+ template std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > > >&
+005b19c0	+     std::_Rb_tree_iterator<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* >, std::_Nonconst_traits<std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > > >::operator--();
+007119c0	- // std::list<CAnimSet>::_M_insert_dispatch(iterator pos, const_iterator first, const_iterator last, const __false_type&) -- insert a copy of every animation set in [first, last) before pos
+007119c0	- // Leaf: ??$_M_insert_dispatch@
+007119c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007119C0, length 74 bytes (+ int3 padding). __fastcall (`this` unused),
+007119c0	- //         `ret 10h`: pos, first, last by value, then the tag reference.
+007119c0	- // Callees: malloc (CRT import thunk) @ 0x00BFEA0E (the 0x5C-byte node), CAnimSet::CAnimSet(const CAnimSet&) @ 0x00710B80.
+007119c0	- // Identity: the manifest label "AnimSet_CopyIntoList" is descriptive. The STLport 4.x range-insert worker of list<CAnimSet>
+007119c0	- //   for const_iterator ranges: called from the inlined list<CAnimSet> copy constructor in ClearAllAnims 0x0070EC30, in
+007119c0	- //   list<CDelayedAnimation>::_M_create_node 0x00711E30 and five more CAnimateThing-TU sites (Ego_r.pdb names the
+007119c0	- //   Dinkumware twin `list<CAnimSet>::_Insert<_List_const_iterator>`).
+007119c0	- // Shape: `for (; first != last; ++first) insert(pos, *first);` with STLport insert inlined: _M_create_node's placement
+007119c0	- //   copy (null test on &node->_M_data), then the link through locals n / prev (next, prev, prev->next, n->prev) -- with
+007119c0	- //   the members re-read through the iterator VC7.1 reloads pos->prev after the first store.
+007119c0	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E (import thunk)
+007119c0	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14 (import thunk)
+007119c0	- inline void* operator new(unsigned int, void* where) { return where; }
+007119c0	+ // std::list<CAnimSet>::_M_insert_dispatch<const_iterator>(iterator, const_iterator, const_iterator, const __false_type&) -- STLport 4.6, compiled where the unit uses it, with the bytes of Fable.exe
+007119c0	+ // Leaf: ??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@1@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@1ABU__false_type@1@@Z
+007119c0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+007119c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007119C0, 74 bytes; the callees are named by the unit.
+007119c0	+ // Name: STLport's member of the list of CAnimSet, with the allocator of the real class; it puts a copy of each set of [first, last) before the position.
+007119c0	- struct __true_type {};
+007119c0	- struct __false_type {};
+007119c0	- template <class _Tp> class allocator {                  // STLport allocator over malloc / free (empty)
+007119c0	-     allocator() {}
+007119c0	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+007119c0	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+007119c0	- template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+007119c0	-     _Value _M_data;
+007119c0	-     _STLP_alloc_proxy(const _Alloc& __a, _Value __p) : _Alloc(__a), _M_data(__p) {}
+007119c0	- class CAnimSet {
+007119c0	-     unsigned char _body[0x54];                          // retail CAnimSet (Ego_r.pdb 0x5C minus 8)
+007119c0	-     CAnimSet(const CAnimSet& other);                    // 0x00710B80
+007119c0	- template <class _Tp> struct _Nonconst_traits { typedef _Tp* pointer; typedef _Tp& reference; };
+007119c0	- template <class _Tp> struct _Const_traits { typedef const _Tp* pointer; typedef const _Tp& reference; };
+007119c0	- struct _List_node_base {
+007119c0	-     _List_node_base* _M_next;
+007119c0	-     _List_node_base* _M_prev;
+007119c0	- template <class _Tp> struct _List_node : public _List_node_base {
+007119c0	-     _Tp _M_data;
+007119c0	- struct _List_iterator_base {
+007119c0	-     _List_node_base* _M_node;
+007119c0	-     _List_iterator_base(_List_node_base* __x) : _M_node(__x) {}
+007119c0	-     _List_iterator_base() {}
+007119c0	-     void _M_incr() { _M_node = _M_node->_M_next; }
+007119c0	-     bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
+007119c0	-     bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
+007119c0	- template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
+007119c0	-     typedef typename _Traits::reference reference;
+007119c0	-     typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+007119c0	-     typedef _List_iterator<_Tp, _Traits> _Self;
+007119c0	-     typedef _List_node<_Tp> _Node;
+007119c0	-     _List_iterator(_Node* __x) : _List_iterator_base(__x) {}
+007119c0	-     _List_iterator() {}
+007119c0	-     _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) {}
+007119c0	-     reference operator*() const { return ((_Node*)_M_node)->_M_data; }
+007119c0	-     _Self& operator++() { _M_incr(); return *this; }
+007119c0	- template <class _Tp> class _List_base {
+007119c0	-     typedef allocator<_Tp> allocator_type;
+007119c0	-     _STLP_alloc_proxy<_List_node<_Tp>*, allocator<_List_node<_Tp> > > _M_node;
+007119c0	- template <class _Tp> class list : public _List_base<_Tp> {
+007119c0	-     typedef _List_node<_Tp> _Node;
+007119c0	-     typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+007119c0	-     typedef _List_iterator<_Tp, _Const_traits<_Tp> > const_iterator;
+007119c0	-     _Node* _M_create_node(const _Tp& __x)
+007119c0	-         _Node* __p = this->_M_node.allocate(1);
+007119c0	-         new (&__p->_M_data) _Tp(__x);
+007119c0	-         return __p;
+007119c0	-     iterator insert(iterator __position, const _Tp& __x)
+007119c0	-         _Node* __tmp = _M_create_node(__x);
+007119c0	-         _List_node_base* __n = __position._M_node;
+007119c0	-         _List_node_base* __prev = __n->_M_prev;
+007119c0	-         __tmp->_M_next = __n;
+007119c0	-         __tmp->_M_prev = __prev;
+007119c0	-         __prev->_M_next = __tmp;
+007119c0	-         __n->_M_prev = __tmp;
+007119c0	-         return __tmp;
+007119c0	-     template <class _InputIter>
+007119c0	-     void _M_insert_dispatch(iterator __position, _InputIter __first, _InputIter __last, const __false_type&)
+007119c0	-         for ( ; __first != __last; ++__first)
+007119c0	-             insert(__position, *__first);
+007119c0	- template void list<CAnimSet>::_M_insert_dispatch<list<CAnimSet>::const_iterator>(list<CAnimSet>::iterator,
+007119c0	-     list<CAnimSet>::const_iterator, list<CAnimSet>::const_iterator, const __false_type&);
+00711e30	- // std::list<CDelayedAnimation>::_M_create_node(const CAnimateThing::CDelayedAnimation& x) -- allocate a list node and copy-construct a delayed animation (its own list of combination anim sets) into it
+00711e30	- // Leaf: ?_M_create_node@
+00711e30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00711E30, length 82 bytes. __fastcall (`this` unused), `ret 4`, node in eax.
+00711e30	- // Callees: malloc (CRT import thunk) @ 0x00BFEA0E (the 12-byte node, then the copy's 0x5C-byte sentinel),
+00711e30	- //          list<CAnimSet>::_M_insert_dispatch<const_iterator> @ 0x007119C0.
+00711e30	- // Identity: the manifest label "AnimSet_CopyArray_ctor" is descriptive. list<CDelayedAnimation> nodes are 12 bytes
+00711e30	- //   (links + the 4-byte CDelayedAnimation = list<CAnimSet>), the queue CAnimateThing::DelayedAnimQueue (+0x60); called
+00711e30	- //   from the out-of-line push_back sites of that queue (0x00711ED5, 0x00711F28).
+00711e30	- // Shape: STLport `_M_create_node`: allocate(1), `_Construct(&p->_M_data, x)` (placement new with its null test) = the
+00711e30	- //   implicit CDelayedAnimation copy constructor = the STLport list copy constructor: `_List_base(get_allocator())`
+00711e30	- //   (zero store, sentinel built in a local) then `insert(begin(), x.begin(), x.end())` -> `_M_insert_dispatch(pos,
+00711e30	- //   first, last, __false_type())`. The iterator's user copy constructor builds pos in the outgoing slot (`push ecx ;
+00711e30	- //   mov ecx,esp ; mov [ecx],eax`), the const_iterator copies are plain pushes, and the empty tag lives in the dead `x`
+00711e30	- //   argument slot (`lea ebx,[esp+10h]`); the tag types need a user constructor (`__false_type() {}`), else VC7.1 zeroes
+00711e30	- //   the tag byte.
+00711e30	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E (import thunk)
+00711e30	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14 (import thunk)
+00711e30	- inline void* operator new(unsigned int, void* where) { return where; }
+00711e30	+ // std::list<CAnimateThing::CDelayedAnimation>::_M_create_node(const CDelayedAnimation&) -- STLport 4.6, compiled where the unit uses it, with the bytes of Fable.exe
+00711e30	+ // Leaf: ?_M_create_node@?$list@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@IAEPAU?$_List_node@VCDelayedAnimation@CAnimateThing@@@2@ABVCDelayedAnimation@CAnimateThing@@@Z
+00711e30	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0070E710, the constructor of CAnimateThing, whose lists use it, so its object has it; it has no code of its own.
+00711e30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00711E30, 82 bytes; the callees are named by the unit.
+00711e30	+ // Name: STLport's member of the list DelayedAnimQueue, with the allocator of the real class; a node of 12 bytes with a copy of the animation, whose only member is a list of CAnimSet.
+00711e30	- struct __true_type { __true_type() {} };
+00711e30	- struct __false_type { __false_type() {} };
+00711e30	- template <class _Tp> class allocator {                  // STLport allocator over malloc / free (empty)
+00711e30	-     allocator() {}
+00711e30	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00711e30	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00711e30	- template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+00711e30	-     _Value _M_data;
+00711e30	-     _STLP_alloc_proxy(const _Alloc& __a, _Value __p) : _Alloc(__a), _M_data(__p) {}
+00711e30	- class CAnimSet {
+00711e30	-     unsigned char _body[0x54];                          // retail CAnimSet (Ego_r.pdb 0x5C minus 8)
+00711e30	-     CAnimSet(const CAnimSet& other);                    // 0x00710B80
+00711e30	- template <class _Tp> struct _Nonconst_traits { typedef _Tp* pointer; typedef _Tp& reference; };
+00711e30	- template <class _Tp> struct _Const_traits { typedef const _Tp* pointer; typedef const _Tp& reference; };
+00711e30	- struct _List_node_base {
+00711e30	-     _List_node_base* _M_next;
+00711e30	-     _List_node_base* _M_prev;
+00711e30	- template <class _Tp> struct _List_node : public _List_node_base {
+00711e30	-     _Tp _M_data;
+00711e30	- struct _List_iterator_base {
+00711e30	-     _List_node_base* _M_node;
+00711e30	-     _List_iterator_base(_List_node_base* __x) : _M_node(__x) {}
+00711e30	-     _List_iterator_base() {}
+00711e30	-     void _M_incr() { _M_node = _M_node->_M_next; }
+00711e30	-     bool operator==(const _List_iterator_base& __y) const { return _M_node == __y._M_node; }
+00711e30	-     bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
+00711e30	- template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
+00711e30	-     typedef typename _Traits::reference reference;
+00711e30	-     typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+00711e30	-     typedef _List_iterator<_Tp, _Traits> _Self;
+00711e30	-     typedef _List_node<_Tp> _Node;
+00711e30	-     _List_iterator(_Node* __x) : _List_iterator_base(__x) {}
+00711e30	-     _List_iterator() {}
+00711e30	-     _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) {}
+00711e30	-     reference operator*() const { return ((_Node*)_M_node)->_M_data; }
+00711e30	-     _Self& operator++() { _M_incr(); return *this; }
+00711e30	- template <class _Tp> class _List_base {
+00711e30	-     typedef allocator<_Tp> allocator_type;
+00711e30	-     _STLP_alloc_proxy<_List_node<_Tp>*, allocator<_List_node<_Tp> > > _M_node;
+00711e30	-     _List_base(const allocator_type&) : _M_node(allocator<_List_node<_Tp> >(), (_List_node<_Tp>*)0)
+00711e30	-         _List_node<_Tp>* __n = _M_node.allocate(1);
+00711e30	-         __n->_M_next = __n;
+00711e30	-         __n->_M_prev = __n;
+00711e30	-         _M_node._M_data = __n;
+00711e30	-     allocator_type get_allocator() const { return allocator_type(); }
+00711e30	- template <class _Tp> class list : public _List_base<_Tp> {
+00711e30	-     typedef _List_node<_Tp> _Node;
+00711e30	-     typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+00711e30	-     typedef _List_iterator<_Tp, _Const_traits<_Tp> > const_iterator;
+00711e30	-     typedef allocator<_Tp> allocator_type;
+00711e30	-     explicit list(const allocator_type& __a = allocator_type()) : _List_base<_Tp>(__a) {}
+00711e30	-     list(const list<_Tp>& __x) : _List_base<_Tp>(__x.get_allocator()) { insert(begin(), __x.begin(), __x.end()); }
+00711e30	-     iterator begin() { return iterator((_Node*)this->_M_node._M_data->_M_next); }
+00711e30	-     const_iterator begin() const { return const_iterator((_Node*)this->_M_node._M_data->_M_next); }
+00711e30	-     iterator end() { return iterator(this->_M_node._M_data); }
+00711e30	-     const_iterator end() const { return const_iterator(this->_M_node._M_data); }
+00711e30	-     _Node* _M_create_node(const _Tp& __x)
+00711e30	-         _Node* __p = this->_M_node.allocate(1);
+00711e30	-         new (&__p->_M_data) _Tp(__x);
+00711e30	-         return __p;
+00711e30	-     iterator insert(iterator __position, const _Tp& __x)
+00711e30	-         _Node* __tmp = _M_create_node(__x);
+00711e30	-         _List_node_base* __n = __position._M_node;
+00711e30	-         _List_node_base* __prev = __n->_M_prev;
+00711e30	-         __tmp->_M_next = __n;
+00711e30	-         __tmp->_M_prev = __prev;
+00711e30	-         __prev->_M_next = __tmp;
+00711e30	-         __n->_M_prev = __tmp;
+00711e30	-         return __tmp;
+00711e30	-     template <class _InputIter>
+00711e30	-     void _M_insert_dispatch(iterator __position, _InputIter __first, _InputIter __last, const __false_type&);
+00711e30	-     template <class _InputIterator>
+00711e30	-     void insert(iterator __pos, _InputIterator __first, _InputIterator __last)
+00711e30	-         _M_insert_dispatch(__pos, __first, __last, __false_type());
+00711e30	- class CAnimateThing {
+00711e30	-     class CDelayedAnimation {
+00711e30	-         list<CAnimSet> CombinationAnims;                // +0x00
+00711e30	- template list<CAnimateThing::CDelayedAnimation>::_Node* list<CAnimateThing::CDelayedAnimation>::_M_create_node(const CAnimateThing::CDelayedAnimation&);
