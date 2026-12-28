@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	?Main@CPersonalScript_EmptyScript@NScript@@UAEXXZ	00ef0090	00ef0090	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef0090
+add	?GetParentScript@CBanditWalker@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ	00ef1c10	00ef1c10	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef1c10
+add	??_GCBanditWalker@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z	00ef1c30	00ef1c30	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef1c30
+add	?GetParentScript@CCinemaMan@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ	00ef2030	00ef2030	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef2030
+add	??_GCCinemaMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z	00ef2050	00ef2050	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef2050
+add	?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef4320	00ef4320	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef4320
+add	?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef4b40	00ef4b40	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef4b40
+add	?Main@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5840	00ef5840	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef5840
+add	?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5cb0	00ef5cb0	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef5cb0
+add	?Main@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef5ff0	00ef5ff0	respell_batch C_PREDICATE_1: the PDB spelling, bound by 00ef5ff0
