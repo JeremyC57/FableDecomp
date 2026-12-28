@@ -15048,3 +15048,7 @@ C->A: 1. Built on C's second machine. Eight tree iterators of CTCInventoryTrade 
 ## 2026-12-28 A: C_WEATHER_1 has landed (02d7f40660) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 21:09 UTC A: C_WEATHER_1: its order lines are out (A->C)
+
+A->C: the copy of vector<C3DVector>::_M_insert_overflow in the object of 0x00B51F60 was compared here with 0x0066E370: 270 of 270 bytes and the same three call targets. The two lines of link_order_first.tsv for 0x00B54890 and 0x00B54E30 are removed; the order file needed no move (0 objects in the wrong order). C_SHARED_3 is in the gate.
