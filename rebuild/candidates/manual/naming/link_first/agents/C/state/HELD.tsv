@@ -221,3 +221,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 220	C_NEWROWS_1	2	36a6fe582b	9cd96dfd8b	KIT_C_NEWROWS_1_GATES_PASS	agents/C/kits/C_NEWROWS_1	nothing
 221	C_TESTS_3	26	d58a772a16	9585fb8450	KIT_C_TESTS_3_GATES_PASS	agents/C/kits/C_TESTS_3	nothing
 222	C_CONSOLE_1	13	bf284056e1	571d261cd7	KIT_C_CONSOLE_1_GATES_PASS	agents/C/kits/C_CONSOLE_1	nothing
+223	C_GSITAB_1	29	aa3552352d	b2856218c7	KIT_C_GSITAB_1_GATES_PASS	agents/C/kits/C_GSITAB_1	nothing
