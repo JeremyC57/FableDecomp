@@ -1,0 +1,17 @@
+stand-in 0043a380 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 0043a380 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 0070e8b0 -> 0070d390 ?UpdateCombinationAnimList@CAnimateThing@@AAEXAAV?$list@VCAnimSet@@V?$ | home self ?UpdateCombinationAnimList@CAnimateThing@@QAEXAAUCAnimSetList@@ABUCAni
+stand-in 0070e8b0 -> 0070d390 ?UpdateCombinationAnimList@CAnimateThing@@AAEXAAV?$list@VCAnimSet@@V?$ | home self ?UpdateCombinationAnimList@CAnimateThing@@QAEXAAUCAnimSetList@@ABUCAni
+stand-in 0070e8b0 -> 0070d030 ?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z | home self ?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z
+stand-in 0070e8b0 -> 0070d030 ?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z | home self ?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z
+stand-in 0070e8b0 -> 0070b8a0 ?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE | home self ?Clear@CRetailList_0070b8a0@@QAEXXZ
+stand-in 0070e8b0 -> 007119c0 ??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VC | home self ??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VC
+stand-in 007876d0 -> 00a14eb0 ?IsNavigationMapActivated@CNavigatorManager@@QBE_NJ@Z | home self ?IsNavigationMapActivated@CNavigatorManager_Retail@@QAE_NJ@Z
+stand-in 009e99c0 -> 009e9900 ??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$ | home self ??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?
+stand-in 00e54e90 -> 00e57530 ?LookForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXXZ | home self ?LookForBook@CBS_Teacher@@QAEXXZ
+stand-in 00e54e90 -> 00e57530 ?LookForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXXZ | home self ?LookForBook@CBS_Teacher@@QAEXXZ
+stand-in 00e54e90 -> 00e57530 ?LookForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXXZ | home self ?LookForBook@CBS_Teacher@@QAEXXZ
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+CALLTARGETS C_TESTS_3: 3753 references, 0 BAD, 0 BAD VALUE, 16 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

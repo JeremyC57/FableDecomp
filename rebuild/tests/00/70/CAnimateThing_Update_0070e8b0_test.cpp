@@ -20,7 +20,6 @@ static long __stdcall Crash(void* x) { unsigned long* rec = *(unsigned long**)x;
 #pragma comment(linker, "/alternatename:?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z=@StubPreload@12")
 #pragma comment(linker, "/alternatename:?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z=@StubSetAsChanged@12")
 #pragma comment(linker, "/alternatename:??0CAnimSet@@QAE@ABV0@@Z=@StubCopySet@12")
-#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_StubDelete")
 
 static int g_fail = 0, g_run = 0;
 static void Check(bool ok, int line) { if (!ok) { g_fail = 1; printf("check failed at line %d (run %d)\n", line, g_run); } }
@@ -61,7 +60,9 @@ extern "C" void __fastcall StubUIA(Set* self, void*) { CHECK(!(self->bits & 8));
 extern "C" void __fastcall StubPreload(Animator* self, void*, const void* anim) { CHECK(self == g_self && anim == (void*)self); Log('P', self, 0); }
 extern "C" void __fastcall StubSetAsChanged(void* self, void*, unsigned long flags) { CHECK(flags == 2); Log('C', self, 0); }
 extern "C" Set* __fastcall StubCopySet(Set* self, void*, const Set* src) { memcpy(self, src, sizeof(Set)); self->as = self->af = self->ae = 0; self->is = self->ifn = self->ie = 0; ++g_copies; Log('K', (void*)src, 0); return self; }
-extern "C" void __cdecl StubDelete(void* p) { free(p); }
+// The C library has operator delete too, and its own definition wins over an alternate name, so the test defines it
+// The row must not call it: only the two deleting destructors in its object do, and nothing calls those.
+void operator delete(void*) { CHECK(false); }
 extern "C" void __fastcall CallRow(Animator* self, void* edx, const Upd* u);
 
 static Node* NewList() { Node* h = (Node*)malloc(sizeof(Node)); memset(h, 0, sizeof(Node)); h->next = h->prev = h; return h; }

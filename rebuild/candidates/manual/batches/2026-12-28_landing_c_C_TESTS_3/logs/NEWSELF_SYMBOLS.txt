@@ -1,0 +1,10 @@
+??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ
+??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+?Main@CBS_Teacher@CV_BookCollectingScript@NScript@@EAEXXZ
+?Main@CBS_Teacher@CV_HeroDollsScript@NScript@@EAEXXZ
+?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
+?Main@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@EAEXXZ
+?Main@CRansommer@CQ_RansomVictimScript@NScript@@EAEXXZ
+?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+?ResizeLevels@CEngineSceneMap@@AAEXJ@Z
+?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z

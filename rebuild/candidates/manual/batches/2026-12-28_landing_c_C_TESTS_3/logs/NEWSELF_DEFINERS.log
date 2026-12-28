@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 12870 landed candidate objects
+orphan check: preprocessor cache 14473 hits, 29 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 12844 hits (1632 of them thin rows read from their unit), 26 compiled ($S/orphan_cache)
+  ??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Main@CBS_Teacher@CV_BookCollectingScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CBS_Teacher@CV_HeroDollsScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Main@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CRansommer@CQ_RansomVictimScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?ResizeLevels@CEngineSceneMap@@AAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z: 10 landed objects define or reference it, 10 not cleared

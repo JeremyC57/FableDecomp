@@ -10463,7 +10463,7 @@ address	symbol	status	leaf_given
 007875d0	?OnSetInLimbo@CTCSwitchableNavigation@@UAEX_N@Z	RELOCATION_MATCH	OnSetInLimbo
 00787620	?WouldBlockPos@CTCSwitchableNavigation@@QAE_NABVC3DVector@@@Z	RELOCATION_MATCH	WouldBlockPos
 00787690	?InitialActivate@CTCSwitchableNavigation@@UAEXXZ	RELOCATION_MATCH	InitialActivate
-007876d0	??1CTCSwitchableNavigation@@UAE@XZ	RELOCATION_MATCH	??1CTCSwitchableNavigation
+007876d0	??1CTCSwitchableNavigation@@UAE@XZ	RELOCATION_MATCH	??1CTCSwitchableNavigation@@UAE@XZ
 00787750	??0CTCBob@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCBob
 00787a10	?GetClassTypeName@CTCBob@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBob@@UBE?AVCCharString@@XZ
 00787a40	?CTCBob_scalar_deleting_destructor@@YIPAXPAVCTCBob@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -17847,7 +17847,7 @@ address	symbol	status	leaf_given
 009e95f0	?Write@CMemoryFile@@UAEXPBXJPAVCASuspendableProcess@@@Z	RELOCATION_MATCH	Write
 009e9730	?SetLength@CMemoryFile@@UAEXJ@Z	RELOCATION_MATCH	?SetLength@CMemoryFile@@UAEXJ@Z
 009e9900	??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@E@std@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@
-009e99c0	??0CMemoryFile@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CMemoryFile@
+009e99c0	??0CMemoryFile@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CMemoryFile@@QAE@ABV0@@Z
 009e9a30	??0CDateAndTime@@QAE@ABU_SYSTEMTIME@@@Z	MATCH	??0CDateAndTime@
 009e9a70	??0CDateAndTime@@QAE@JKKKKKK@Z	MATCH	??0CDateAndTime@
 009e9ad0	??8CDateAndTime@@QBE_NABV0@@Z	MATCH	??8CDateAndTime@@QBE_NABV0@@Z
@@ -35955,3 +35955,13 @@ address	symbol	status	leaf_given
 00938380	?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ	RELOCATION_MATCH	?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ
 00778de0	?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z	RELOCATION_MATCH	?Create@CTCDNavigationSeed@@SIPAVCThing@@JABVC3DVector@@@Z
 0082cfd0	?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z	RELOCATION_MATCH	?ConstructFromParams@CThingBuilding@@QAE_NJABVC3DVector@@JABVCCharString@@@Z
+004d483f	??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+0070e8b0	?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z	RELOCATION_MATCH	?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z
+00900241	??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionHawkingFromStall@@QAE@XZ
+00b94540	?ResizeLevels@CEngineSceneMap@@AAEXJ@Z	RELOCATION_MATCH	?ResizeLevels@CEngineSceneMap@@AAEXJ@Z
+00de8370	?Main@CRansommer@CQ_RansomVictimScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CRansommer@CQ_RansomVictimScript@NScript@@EAEXXZ
+00e54e90	?Main@CBS_Teacher@CV_BookCollectingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBS_Teacher@CV_BookCollectingScript@NScript@@EAEXXZ
+00e72630	?Main@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@EAEXXZ
+00e97070	?Main@CBS_Teacher@CV_HeroDollsScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBS_Teacher@CV_HeroDollsScript@NScript@@EAEXXZ
+00e9e420	?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
+00ece7f0	?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ

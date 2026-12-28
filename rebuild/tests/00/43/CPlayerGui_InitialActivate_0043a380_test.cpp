@@ -17,11 +17,9 @@
 #pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:_malloc=_Unexpected")
 #pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetLength@CWideString@@QBEJXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?ToCharString@CWideString@@QBE?AVCCharString@@XZ=_Unexpected")
-#pragma comment(linker, "/alternatename:_strncmp=_Unexpected")
 #pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
@@ -29,7 +27,6 @@
 #pragma comment(linker, "/alternatename:?GFAXToVX@@YIMM@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_Unexpected")
-#pragma comment(linker, "/alternatename:__ftol2=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ=_Unexpected")
@@ -49,6 +46,12 @@
 #pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+// The C library has these functions too, and its own definition wins over an alternate name, so the test defines them. malloc is watched from the
+// first line of main on; before that the start of the program uses it.
+static bool g_watch;
+extern "C" void* __cdecl malloc(size_t size) { if (g_watch) Unexpected(); return std::calloc(1, size); }
+extern "C" int __cdecl strncmp(const char*, const char*, size_t) { Unexpected(); return 0; }
+extern "C" long __cdecl _ftol2() { Unexpected(); return 0; }
 struct Floats { float* Start; float* Finish; float* End; };
 extern "C" void __fastcall InitialActivate(void* gui);
 
@@ -84,6 +87,9 @@ extern "C" void __fastcall Resize(Floats* floats, int, unsigned int count, const
 
 int main()
 {
+    static char output[1024];
+    std::setvbuf(stdout, output, _IOFBF, sizeof output);   // so that printf needs no malloc
+    g_watch = true;
     static float alphas[2][8];
     static const int bars[5] = { 0x2CC, 0x2D4, 0x2DC, 0x2E4, 0x2EC };
     std::memset(g_gui, 0xAB, sizeof g_gui); std::memset(g_bars, 0xAB, sizeof g_bars); std::memset(g_statUpdates, 0xAB, sizeof g_statUpdates);

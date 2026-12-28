@@ -1,0 +1,112 @@
+rc=145 LNK2005/LNK1169 lines=111
+00438020.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438020.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+00438020.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+004381b0.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+00438570.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438570.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+00438570.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+00438770.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438770.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+00438770.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+004387f0.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+00438990.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438990.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+00438990.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+00438a20.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+00438aa0.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+0043a080.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "private: void __thiscall CPlayerGui::UpdateTimer(class CInterpolationInfo::CInterpolationInfoSet const &,float,float,enum EPlayerGuiMode &,float &)const " (?UpdateTimer@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@MMAAW4EPlayerGuiMode@@AAM@Z) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: __thiscall NPlayerGui::CScreenMessage::CScreenMessage(class CWideString const &,long,long)" (??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: bool __thiscall NPlayerGui::CScreenMessage::IsHardCoded(void)const " (?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: static class CPlayerGuiDef const & __fastcall CPlayerGui::PeekGuiDef(void)" (?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: void __thiscall NPlayerGui::CScreenMessage::Update(void)" (?Update@CScreenMessage@NPlayerGui@@QAEXXZ) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "private: void __thiscall CPlayerGui::RenderUpdateGuiTimers(class CInterpolationInfo::CInterpolationInfoSet const &)const " (?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: long __thiscall CPlayerGui::GetAbilityButton(long)" (?GetAbilityButton@CPlayerGui@@QAEJJ@Z) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: void __thiscall CPlayerGui::SetAbilityButton(long,long)" (?SetAbilityButton@CPlayerGui@@QAEXJJ@Z) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: void __thiscall CPlayerGui::InitialActivate(void)" (?InitialActivate@CPlayerGui@@QAEXXZ) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: void __thiscall CPlayerGui::AddScreenMessage(class CWideString const &)" (?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z) already defined in 00437500.obj
+0043a380.obj : error LNK2005: "public: void __thiscall CPlayerGui::Update(bool)" (?Update@CPlayerGui@@QAEX_N@Z) already defined in 00437500.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_TESTS_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
