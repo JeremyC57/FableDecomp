@@ -1,0 +1,3 @@
+??$GetAllThings@VCThing@@U?$CResultList@PAVCThing@@@@UCThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook@@@CThingSearchToolsMethods@@QAEXABUCThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook@@AAU?$CResultList@PAVCThing@@@@@Z	00618e60
+??$GetAllThings@VCThing@@U?$CResultList@PBVCThing@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultList@PBVCThing@@@@@Z	00617ca0
+??RCThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook@@QBE_NABVCThing@@@Z	00518dc0

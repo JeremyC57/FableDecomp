@@ -1,0 +1,6 @@
+??$_Destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0@Z
+??$__copy_ptrs@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@@std@@YAPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABU__false_type@0@@Z
+??$__destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??$_Destroy@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@@Z

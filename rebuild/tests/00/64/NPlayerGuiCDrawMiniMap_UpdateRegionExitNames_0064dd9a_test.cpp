@@ -1,5 +1,5 @@
 // Behaviour test for 0x0064DD9A NPlayerGui::CDrawMiniMap::UpdateRegionExitNames (links the REAL row object, with the same-TU COMDATs
-// it carries: GetAllThings bodies, the HasTCOfLeafType filter body, list / vector / pair bodies, bitset test, CVectorMap LowerBound).
+// it carries: GetAllThings bodies, the HasTCOfLeafType filter body, list and pair bodies, bitset test, CVectorMap LowerBound).
 // The engine callees outside the TU are defined here over raw native-layout storage; every offset is one the row (or its COMDATs)
 // reads: CDrawMiniMap World +0x0C (0x0064DDB7), RegionExits {start, finish, end} +0x154 (0x0064DDA5); CWorld PeekWorldMap vslot 13
 // (+0x34, 0x0064DDBC), thing search tools +0x20 (0x0064DDF1); CRegion Name +0x18 (0x0064DDC4); CThing UsingComponents bitset +0x20
@@ -101,8 +101,9 @@ static struct { Node* node; } class_list = { &head };
 class CClass;
 namespace std { template<class T> class allocator; template<class T, class A> class list; }
 class CThingSearchTools { protected: const std::list<CClass*, std::allocator<CClass*> >& PeekClassList() const; };
+static const void* list_receivers[4]; static int list_calls;
 const std::list<CClass*, std::allocator<CClass*> >& CThingSearchTools::PeekClassList() const
-{ return *(const std::list<CClass*, std::allocator<CClass*> >*)(const void*)&class_list; }
+{ if (list_calls < 4) list_receivers[list_calls] = this; ++list_calls; return *(const std::list<CClass*, std::allocator<CClass*> >*)(const void*)&class_list; }
 
 class CWorldMap { public: long GetRegionNumberFromName(const CCharString& name) const; long GetRegionNumberMapIsIn(long map) const; };
 static unsigned char world_map_storage[16];
@@ -144,7 +145,7 @@ static union { unsigned char b[0x160]; double align; } minimap;
 struct Label { C3DVector pos; CCharString name; };   // pair<C3DVector,CCharString>, 0x10 bytes
 
 // vector<pair<C3DVector,CCharString> >::_M_insert_overflow 0x00656D5E, called out of line by the row; the block below has room for every label, so it is never reached
-static int grow_calls;
+static int grow_calls, erase_calls, erase_other;
 namespace std {
 struct __false_type { };
 template<class T1, class T2> struct pair { T1 first; T2 second; };
@@ -152,11 +153,26 @@ template<class T> class allocator { };
 template<class T, class A = allocator<T> > class vector {
 public:
     T* start; T* finish; T* end;
+    void push_back(const T& x);
+    T* erase(T* first, T* last);
 protected:
     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool at_end);
 };
 template<> void vector<pair<C3DVector, CCharString> >::_M_insert_overflow(pair<C3DVector, CCharString>*, const pair<C3DVector, CCharString>&,
                                                                          const __false_type&, unsigned int, bool) { ++grow_calls; }
+// push_back 0x00656EF2 and erase 0x00656837, which the row only declares; the row erases all it has, so nothing has to move
+template<> void vector<pair<C3DVector, CCharString> >::push_back(const pair<C3DVector, CCharString>& x)
+{
+    if (finish == end) { ++grow_calls; return; }
+    new (&finish->first) C3DVector(x.first); new (&finish->second) CCharString(x.second); ++finish;
+}
+template<> pair<C3DVector, CCharString>* vector<pair<C3DVector, CCharString> >::erase(pair<C3DVector, CCharString>* first, pair<C3DVector, CCharString>* last)
+{
+    ++erase_calls;
+    if (first != start || last != finish) { ++erase_other; return first; }
+    for (pair<C3DVector, CCharString>* p = first; p != last; ++p) p->second.~CCharString();
+    finish = first; return first;
+}
 }
 
 enum Kind { NONE, EXIT, HOOK };
@@ -216,6 +232,7 @@ int main()
 
     check(name_receiver == world_map_storage, "GetRegionNumberFromName on the world map");
     check(name_asked && strcmp(name_asked, "Region1") == 0, "region number asked for the region's name");
+    check(list_calls == 2 && list_receivers[0] == search_tools_storage && list_receivers[1] == search_tools_storage, "two searches, with the world's search tools");
     check(filter_type_seen == 100, "first search filters on TCI_REGION_EXIT (100)");
     Label* s = get<Label*>(minimap.b, 0x154); Label* f = get<Label*>(minimap.b, 0x158);
     const int expect[4] = { 0, 3, 4, 8 };
@@ -232,6 +249,7 @@ int main()
     check(offset_calls == 4 && name_calls == 4 && display_calls == 4, "one name / offset / display lookup per accepted thing");
     check(g_strings == strings_before - 2 + 4, "temporaries destroyed, stale labels destroyed");
     check(grow_calls == 0, "the label block is not grown");
+    check(erase_calls == 1 && erase_other == 0, "all old labels erased, once");
     printf(failures ? "0064dd9a_TEST FAIL\n" : "0064dd9a_TEST PASS\n");
     return failures ? 1 : 0;
 }

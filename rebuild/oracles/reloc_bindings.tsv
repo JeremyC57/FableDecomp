@@ -36185,7 +36185,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??F?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Nonconst_traits@W4EEvent@NUISystem@@@std@@@std@@QAEAAU01@XZ	0052dd10	0052e230
 ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z	00518dc0	005198b0
 ??RCInsertNameInSet@@QBEXPBVCThing@@@Z	004ad3d0	004ad890
-??RCThingFilter_HasTCOfLeafType_CTCActionUseScriptedHook@@QBE_NABVCThing@@@Z	00518dc0	00618e60
 ??_7?$CIntelligentPointer@$$CBVCThingPhysical@@@@6B@	0125a294	00655145
 ??_7?$CIntelligentPointer@VCThingTrackNode@@@@6B@	0125a89c	0065e15d
 ??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@	0128b0b8	008fea01

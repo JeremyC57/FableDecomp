@@ -1,0 +1,12 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: operator ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z: 20 class-token rows, 10 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 43454 landed candidate objects
+orphan check: preprocessor cache 47063 hits, 13 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43452 hits (3604 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__copy@PAU?$pair@VC3DVector@@VCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@VC3DVector@@VCCharString@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??4?$pair@VC3DVector@@VCCharString@@@std@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z: 2 landed objects define or reference it, 2 not cleared

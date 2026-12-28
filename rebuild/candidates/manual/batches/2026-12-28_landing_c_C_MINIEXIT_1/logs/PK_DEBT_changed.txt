@@ -1,0 +1,21 @@
+0064dd9a no-home debt copy changed: ??$GetTCOfLeafType@VCTCActionUseScriptedHook@@@CThing@@QAE_NPAPAVCTCActionUseScriptedHook@@@Z
+0064dd9a no-home debt copy changed: ??$PeekTC@$$CBVCTCActionUseScriptedHook@@@CThing@@QBE_NPAPBVCTCActionUseScriptedHook@@@Z
+0064dd9a no-home debt copy changed: ??$PeekTC@$$CBVCTCActionUseScriptedHook@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCActionUseScriptedHook@@@Z
+0064dd9a no-home debt copy changed: ??0?$_List_iterator@PBVCThing@@U?$_Const_traits@PBVCThing@@@std@@@std@@QAE@ABU?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@1@@Z
+0064dd9a no-home debt copy changed: ??0?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z
+0064dd9a no-home debt copy changed: ??8CCharString@@QBE_NABV0@@Z
+0064dd9a no-home debt copy changed: ??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+0064dd9a no-home debt copy changed: ??E?$_List_iterator@PBVCThing@@U?$_Const_traits@PBVCThing@@@std@@@std@@QAEAAU01@XZ
+0064dd9a no-home debt copy changed: ?StatGetInterfaceType@CTCDRegionExit@@SI?AW4ETCInterfaceType@@XZ
+0064dd9a no-home debt copy changed: ?_M_create_node@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEPAU?$_List_node@PBVCThing@@@2@ABQBVCThing@@@Z
+0064dd9a no-home debt copy changed: ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+0064dd9a no-home debt copy changed: ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0064dd9a no-home debt copy changed: ?__stl_throw_out_of_range@std@@YAXPBD@Z
+0064dd9a no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@PBVCThing@@@std@@@std@@QAEPAU?$_List_node@PBVCThing@@@2@IPBX@Z
+0064dd9a no-home debt copy changed: ?clear@?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXXZ
+0064dd9a no-home debt copy changed: ?clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXXZ
+0064dd9a no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PBVCThing@@@std@@@std@@QAEXPAU?$_List_node@PBVCThing@@@2@I@Z
+0064dd9a no-home debt copy changed: ?insert@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@2@U32@ABQBVCThing@@@Z
+0064dd9a no-home debt copy changed: ?push_back@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXABQBVCThing@@@Z
+00656837 debt copy changed: ??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_MINIEXIT_1/pk/debtcmp)
+00656837 no-home debt copy changed: ??$_Destroy@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@@Z

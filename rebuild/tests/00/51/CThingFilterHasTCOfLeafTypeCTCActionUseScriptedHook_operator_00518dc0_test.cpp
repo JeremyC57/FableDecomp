@@ -1,175 +1,87 @@
-// Re-port 2026-11-19: the row now sits on the shared headers (engine/CThing.h GetTCOfLeafType, engine/CTCActionUseScriptedHook.h,
-// engine/CThingFilter_HasTCOfLeafType.h); this test stays a self-contained model of that logic (its own reduced CThing / CTCBase /
-// CCharString), with the operator in the row's Ego_d form (test_thing, ptc_type, if / return).
-// Behaviour test for 0x00518DC0 CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>::operator()(thing): true only
-// when the thing has interface 0xC2 and that component's class type name is "CTCActionUseScriptedHook".
-#include "fable_compiler.h"
+// Behaviour test for 0x00518DC0, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>::operator()(thing), linked with the row's object:
+// true only for a thing that has interface 0xC2 and whose component for 0xC2 has the class name "CTCActionUseScriptedHook".
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570 (strcmp-style, 0 = equal)
 
-class CCharStringData { public:
-    char*         m_pData;                      // +0x0
-    unsigned long m_length;                     // +0x4
-};
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                             // 0x0099EAE0
-    bool SameText(const CCharStringData& other) const
-    {
-        if (PStringData->m_length != other.m_length)
-            return false;
-        return Compare_00411570(PStringData->m_pData, other.m_pData) ? false : true;
-    }
-    bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData == 0 || other.PStringData == 0)
-            return false;
-        return SameText(*other.PStringData);
-    }
-};
+struct SText { const char* text; long length; };                                    // what a CCharString points to: text +0x0, length +0x4
+struct SComponent { void* const* table; const SText* name; };
+struct SEntry { long type; SComponent* component; };                                 // pair<ETCInterfaceType, CTCBase*>
 
-enum ETCInterfaceType { TC_INTERFACE_ACTION_USE_SCRIPTED_HOOK = 0xC2 };   // enumerator name descriptive
+static SText g_wanted;
+static const void* g_open[4];                                                        // the CCharString objects that live
+static int g_live = 0, g_made = 0, g_compared = 0, g_asked = 0, g_faults = 0;
+static SComponent* g_asked_on = 0;
+static void Open(const void* s) { if (g_live < 4) g_open[g_live] = s; else ++g_faults; ++g_live; ++g_made; }
 
-class CThing;
-class CTCBase {
-public:
-    virtual ~CTCBase();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21();
-    virtual CCharString GetClassTypeName() const;   // slot 22 (+0x58)
-    CThing* ParentThing;                        // +0x04
-};
-class CTCActionUseScriptedHook : public CTCBase {
-public:
-    static ETCInterfaceType StatGetInterfaceType() { return TC_INTERFACE_ACTION_USE_SCRIPTED_HOOK; }
-    static CCharString StatGetClassTypeName() { return CCharString("CTCActionUseScriptedHook"); }   // literal 0x01239FE4
-};
-
-struct CInterfaceMap {                          // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long& type);       // 0x0040F020
-    FABLE_FORCEINLINE CTCBase* Find(ETCInterfaceType type)
-    {
-        SEntry* it = LowerBound(type);
-        SEntry* sel = (it == last || type < it->type) ? last : it;
-        return sel->component;
-    }
-};
-
-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long& type)
+extern "C" void __fastcall MakeText(const SText** self, int, const char* text, long length)   // CCharString::CCharString(const char*, long)
 {
-    SEntry* lo = first;
-    int len = last - first;
-    while (len > 0) {
-        int half = len >> 1;
-        SEntry* middle = lo + half;
-        if (middle->type < type) {
-            lo = middle + 1;
-            len = len - half - 1;
-        }
-        else
-            len = half;
-    }
-    return lo;
+    if (length != -1) ++g_faults;
+    g_wanted.text = text; g_wanted.length = (long)strlen(text);
+    *self = &g_wanted; Open(self);
 }
-
-static int g_ctors = 0, g_dtors = 0;
-long __fastcall Compare_00411570(const char* a, const char* b) { return strcmp(a, b); }
-CCharString::CCharString(const char* text, long length)
+extern "C" void __fastcall DropText(const SText** self)                              // CCharString::~CCharString
 {
-    ++g_ctors;
-    PStringData = (CCharStringData*)malloc(sizeof(CCharStringData));
-    PStringData->m_pData = (char*)text;
-    PStringData->m_length = length < 0 ? (unsigned long)strlen(text) : (unsigned long)length;
+    int i = 0; while (i < g_live && g_open[i] != self) ++i;
+    if (i == g_live) { ++g_faults; return; }
+    g_open[i] = g_open[--g_live];
 }
-CCharString::~CCharString() { ++g_dtors; }
-CTCBase::~CTCBase() { }
-void CTCBase::v01() { } void CTCBase::v02() { } void CTCBase::v03() { } void CTCBase::v04() { } void CTCBase::v05() { }
-void CTCBase::v06() { } void CTCBase::v07() { } void CTCBase::v08() { } void CTCBase::v09() { } void CTCBase::v10() { }
-void CTCBase::v11() { } void CTCBase::v12() { } void CTCBase::v13() { } void CTCBase::v14() { } void CTCBase::v15() { }
-void CTCBase::v16() { } void CTCBase::v17() { } void CTCBase::v18() { } void CTCBase::v19() { } void CTCBase::v20() { }
-void CTCBase::v21() { }
-CCharString CTCBase::GetClassTypeName() const { return CCharString("CTCBase"); }
-class CTestHook : public CTCBase {
-public:
-    const char* Name;
-    virtual CCharString GetClassTypeName() const { return CCharString(Name); }
-};
-
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned int m_presentBits[9];             // +0x20 bitset<274> of present interface types
-    CInterfaceMap m_interfaces;                 // +0x44
-    FABLE_FORCEINLINE unsigned int HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1U << (interfaceType & 31));
-    }
-    template <class T> FABLE_FORCEINLINE bool GetTCOfLeafType(T** out)
-    {
-        if (HasTC(T::StatGetInterfaceType())) {
-            CTCBase* tc = m_interfaces.Find(T::StatGetInterfaceType());
-            if (tc->GetClassTypeName() == T::StatGetClassTypeName()) {
-                *out = (T*)tc;
-                return true;
-            }
-        }
-        return false;
-    }
-};
-
-template <class T> class CThingFilter_HasTCOfLeafType {
-public:
-    CThingFilter_HasTCOfLeafType() {}
-    bool operator()(CThing& test_thing) const;
-};
-template <class T> bool CThingFilter_HasTCOfLeafType<T>::operator()(CThing& test_thing) const
+extern "C" long __fastcall CompareText(const char* a, const char* b) { ++g_compared; return strcmp(a, b); }   // CBasicString<char>::Compare
+static const SText** __fastcall ClassTypeName(SComponent* self, int, const SText** result)    // slot 22 (+0x58), CTCBase::GetClassTypeName
 {
-    T* ptc_type;
-    if (test_thing.GetTCOfLeafType(&ptc_type))
-        return true;
-    return false;
+    ++g_asked; g_asked_on = self; *result = self->name; Open(result); return result;
 }
+static void __fastcall OtherSlot(void*) { ++g_faults; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@4")
+#pragma comment(linker, "/alternatename:?Compare@?$CBasicString@D@@KIJPBD0@Z=@CompareText@8")
 
+extern "C" bool __fastcall Filter(const void* self, int, void* thing);
+#pragma comment(linker, "/alternatename:@Filter@12=??R?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@QBE_NAAVCThing@@@Z")
 
+static unsigned long g_thing[0x40], g_before[0x40];
+static int Fail(const char* what) { printf("FAIL %s\n", what); return 1; }
+// one call; asked: the component whose class name must be read (0: none), compared: calls of Compare
+static const char* Ask(bool wanted, SComponent* asked, int compared)
+{
+    char filter = 0;
+    g_live = g_made = g_compared = g_asked = g_faults = 0; g_asked_on = 0;
+    memcpy(g_before, g_thing, sizeof g_thing);
+    bool result = Filter(&filter, 0, g_thing);
+    if (result != wanted) return "result";
+    if (g_faults) return "a string or a slot that does not belong here";
+    if (g_live) return "a string that stays";
+    if (g_made != (asked ? 2 : 0)) return "number of strings";
+    if (g_asked != (asked ? 1 : 0) || g_asked_on != asked) return "the component that is asked for its class name";
+    if (g_compared != compared) return "calls of Compare";
+    if (memcmp(g_before, g_thing, sizeof g_thing) != 0) return "write to the thing";
+    return 0;
+}
 
 int main()
 {
-    CTestHook hook; hook.Name = "CTCActionUseScriptedHook"; hook.ParentThing = 0;
-    CTestHook other; other.Name = "CTCActionUseScriptedHooK"; other.ParentThing = 0;   // same length, one letter off
-    CTestHook shortName; shortName.Name = "CTCAction"; shortName.ParentThing = 0;
-    CInterfaceMap::SEntry entries[3];
-    entries[0].type = 0x10; entries[0].component = 0;
-    entries[1].type = 0xC2; entries[1].component = &hook;
-    entries[2].type = 0xD0; entries[2].component = 0;
-    CThing* thing = (CThing*)malloc(sizeof(CThing)); memset(thing, 0, sizeof(*thing));
-    thing->m_interfaces.first = entries; thing->m_interfaces.last = entries + 3;
-    CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook> filter;
-    int ok = 1;
-    if (filter(*thing)) ok = 0;                                         // the present bit is clear
-    if (g_ctors != 0) ok = 0;                                           // no names built without the interface
-    thing->m_presentBits[0xC2 >> 5] |= 1U << (0xC2 & 31);
-    if (!filter(*thing)) ok = 0;
-    entries[1].component = &other;
-    if (filter(*thing)) ok = 0;
-    entries[1].component = &shortName;
-    if (filter(*thing)) ok = 0;
-    if (g_ctors != 6 || g_dtors != 6) ok = 0;                           // both temporaries destroyed each time
-    printf(ok ? "00518dc0_TEST PASS\n" : "00518dc0_TEST FAIL\n");
-    return ok ? 0 : 1;
+    void* table[64]; for (int i = 0; i < 64; ++i) table[i] = (void*)OtherSlot;
+    table[0x58 / 4] = (void*)ClassTypeName;
+    static const SText hookName = { "CTCActionUseScriptedHook", 24 }, sameLength = { "CTCActionUseScriptedHooK", 24 }, shorter = { "CTCActionUseScripted", 20 };
+    SComponent hook = { table, &hookName }, other = { table, &sameLength }, base = { table, &shorter }, noName = { table, 0 }, shared = { table, &g_wanted };
+    SEntry entries[5] = { { 0x10, &other }, { 0x5C, &base }, { 0xC2, &hook }, { 0xC3, &base }, { 0x110, &other } };
+    const char* wrong;
+    memset(g_thing, 0, sizeof g_thing);
+    g_thing[0x44 / 4] = (unsigned long)entries; g_thing[0x48 / 4] = (unsigned long)(entries + 5);
+
+    memset(g_thing + 0x20 / 4, 0xff, 0x24); g_thing[0x38 / 4] = ~4UL;                 // every interface but 0xC2
+    if ((wrong = Ask(false, 0, 0)) != 0) return Fail(wrong);
+    memset(g_thing + 0x20 / 4, 0, 0x24); g_thing[0x38 / 4] = 4;                       // only 0xC2
+    if ((wrong = Ask(true, &hook, 1)) != 0) return Fail(wrong);
+    entries[2].component = &other;                                                   // same length, other text
+    if ((wrong = Ask(false, &other, 1)) != 0) return Fail(wrong);
+    entries[2].component = &base;                                                    // other length: the texts are not compared
+    if ((wrong = Ask(false, &base, 0)) != 0) return Fail(wrong);
+    entries[2].component = &noName;                                                  // an empty string points to nothing
+    if ((wrong = Ask(false, &noName, 0)) != 0) return Fail(wrong);
+    entries[2].component = &shared;                                                  // both strings share one text: equal without Compare
+    if ((wrong = Ask(true, &shared, 0)) != 0) return Fail(wrong);
+    entries[2].component = &hook; g_thing[0x44 / 4] = (unsigned long)(entries + 2); g_thing[0x48 / 4] = (unsigned long)(entries + 3);   // one entry only
+    if ((wrong = Ask(true, &hook, 1)) != 0) return Fail(wrong);
+    printf("00518dc0_TEST PASS\n");
+    return 0;
 }
