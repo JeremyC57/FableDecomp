@@ -6201,3 +6201,4 @@ date	account	item	kind	status	note
 2026-12-28	C	rebuild/include/libpk/CAudioFile.h	naming	claimed	C_MASTEROBJ_1: ReadRemote behind a switch, off by default; no CAsyncFileReader.h
 2026-12-28	C	00778de0,0082cfd0,rebuild/include/engine/CTCDNavigationSeed.h	naming	done	C_NEWROWS_1 landed cb6a03c93c: 2 new rows, 1 header
 2026-12-28	C	01212510,01214e90,01214e98,01214ea0,01214ea8,01215f40,01215f4b,01215f5d,01215f65,01215f6d,01215f75,01215f7d,01215f8f,01215f97,01215fa9,01215fb1,01215fc3,01215fcb,01215fd3,01215fde,01215ff0,01215ff8,01216000,0121600b,0121601d,01216028,0121603a,01216042,012124f0,012124f8	naming	claimed	C_MASTEROBJ_1: 30 unwind rows of renamed parents, no text change
+2026-12-28	C	00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c670,00a5c6e0,00a5c720,00a5c790,00a5c7e0,00a5c850,00a5c890,00a5c910,00a5c9b0	naming	claimed	C_MISSROWS_1: two comment lines of 00a5c570; the twelve rows that include it are proven again, their files do not change
