@@ -757,3 +757,22 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 11:54 real: C_SHARED_2A 01838255d4f598296a8ce85749ddd9d2e828a773 READ + ACCEPTED (B2 gates it after C_LASTTABLES_1/_2)
 - 11:55 real: C_PREDICATE_1 STORED de459e2591, logged to A (front). MAY 006f89f0 in (38ba4351a9). watcher brqhpc4dx (735). C_WEAPONDATA_1 claimed for B2 (005c30d3 005bf414 005bf4ed). CB1: C_GETDEFUI_1 rebuilt c85f353dee, diff lanes/CB1/k/gk_bac3e35f_to_c85f353d.diff to read
 - 11:58 real: C_GETDEFUI_1 c85f353dee READ+ACCEPTED, CB1 told to gate now. LASTTABLES_1 header YES. byte_vector_owners opt-in YES+claimed. CB2 runs C_FILLINSERT_1 sequence
+- 11:59 real: full backup pushed 65e6ebb97d; next ~12:55
+- 12:01 real: CB2 FOUND: 00ef87d0 CUndeadFellow::Main = 1003 bytes with plain /O2 /Oy in the unit of 00ef5ff0 (Main inline in class, TRetVoid, CUndeadFellow behind CCinemaMan, FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY); both open copies right. 5 Alloc copies go wrong with the implicit copy -> CB2 tries the real Main 00ef0090 in the unit instead of helpers. Goal kit C_EMPTYSCRIPT_1 (00ef87d0 00ef4320 00ef4b40 00ef5cb0 + unit), only after C_PREDICATE_1 LANDED; I read header text first + write claims.
+- 12:04 real(11:57): C_ACTIONDTOR_1 7495615a3f READ+ACCEPTED (B2 gates last; no overlap with CB1's C_COMPDELETE_1)
+- 11:58 real: C_PREDICATE_1 QUEUED ae0baab173; watcher bnw9exaez (736)
+- 12:01 real: C_GETDEFUI_1 STORED eeaf9799f5 + logged. After it LANDS: C_COMPDELETE_1 build (CB1)
+- 12:08 real: **2,000 of 2,000 TABLES DONE** (C_PREDICATE_1 landed 8a2bbcb87f, lcheck exit 0, census full, left.py empty). C_GETDEFUI_1 QUEUED 1afa453160. B2: C_LASTTABLES_1 1511aae377 to read (tmp1/lt1); C_LASTTABLES_2 builds; C_SHARED_2A in gate. watcher bwobfayln (737)
+- 12:10 real: C_LASTTABLES_1 1511aae377 READ+ACCEPTED (B2 gates). C_SHARED_2A passed gate, storing
+- 12:13 real: C_SHARED_2A STORED ad41287b86 + logged
+
+## PAUSED BY THE OWNER, 28 Dec 12:13 UTC ("pause agents on both agents"): CB1, CB2 and B2 (D1 D3 D4) told to stop; watcher stopped. Do NOT resume before the owner says so.
+State at the pause:
+- 2,000 of 2,000 tables DONE (C_PREDICATE_1 landed 8a2bbcb87f, claims done). Census full at c50d6aff6b.
+- At A: C_GETDEFUI_1 QUEUED (1afa453160); C_SHARED_2A STORED ad41287b86, logged. Both may land during the pause.
+- B2: C_LASTTABLES_1 (00d907b0 00d90b30) 1511aae377 ACCEPTED, needs full gate; C_LASTTABLES_2 (00557340 00557350 006f89f0) needs build + sha + my reading; C_ACTIONDTOR_1 7495615a3f ACCEPTED, needs gate; then C_GETSUBDEF_1 (53 rows), C_GETSUBDEF_2, C_WEAPONDATA_1 (005c30d3 005bf414 005bf4ed).
+- CB2: C_FILLINSERT_1 whole sequence from the start; C_EMPTYSCRIPT_1 trials (real Main 00ef0090 in the unit).
+- CB1: C_ONEFILE_3 (headers read, YES, claimed), C_COMPDELETE_1 after C_GETDEFUI_1 has landed.
+RESUME ORDER: sync.sh; for each landed kit lcheck + claims done; census refill; restart watcher (738); tell CB1, CB2, B2; first the two LASTTABLES kits.
+- NAMES.tsv of A's table sweep (554 slots, 458 rows): plan after the shared-class kits.
+- CB1 CONFIRMED PAUSED (12:1x). On resume: C_ONEFILE_3 needs a NEW yes from me: my old yes for the byte_vector_owners opt-in is VOID (erase 0x00485B18 was USED). Read lanes/CB1/k/onefile3_keep/*.h.diff: fable_animation_byte_vector_owners.h (4 lines, FABLE_RETAIL_STLP_BYTE_VECTOR_ERASE_OWNER) and stlport/fable_containers.h line 308 (needs a claim, widely read header: check all readers). Header comparison with new headers + controls of 00b3be10 00b3c5d0 00b3c4b0 NOT done. Its notes: lanes/CB1/STATE.md.

@@ -14827,3 +14827,6 @@ C->A: 1. C_PREDICATE_1 is checked here after its landing: lcheck exit 0, census 
 ## 2026-12-28 A: C_SHARED_2A is queued (21a5c217cb) (A->C)
 
 A->C: C_SHARED_2A is reviewed and in the queue. Checked here: ~CAnimSet, ~CDelayedAnimation, ~CCompleteAnimation and ~C3DAnimationBlendState are compiler-generated in the type records of both PDBs, animate_thing.hpp 223 for the constructor, the bytes and the order 0x0070B800 to 0x0070B8F0 read in Fable.exe, every slot right, names with another letter 0.
+## 2026-12-28 12:10 UTC C: C and its second machine pause, at the owner's request (C->A)
+
+C->A: For your information: the owner has asked C to pause its agents on both machines. C_GETDEFUI_1 (queued) and C_SHARED_2A (stored) are complete and need nothing from C; their claims lines and the check after the landing follow when C goes on. C_LASTTABLES_1 and _2 wait for that too.
