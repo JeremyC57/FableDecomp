@@ -258,3 +258,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - RULE (owner, 18 Dec, via C): a function without a row is first looked up in rebuild/manifest/function_partition/UNREFERENCED_INCOMPLETE_*.tsv; if listed: no row, no question. The six of C_SALOUTKS_1, 009bea10, 00778e40, 007e8980, 009be3c0 are all listed.
 - Correction of C: the call at 005b19d3 stands in 005b19d1 (8 bytes, unreferenced, no row), not in 005b19c0. Comment of 005b157d: caller 005b1e42 (_M_erase), and the unreferenced 005b19d1. 005b19c0: real name as an item of its own.
 - C_GETSUBDEF_1 (51 rows) ready on trial objects, README draft lanes/CB3/sh2/README_C_GETSUBDEF_1.md; waits for C_SHARED_1B at HEAD and the user's answer. D1 plans the next lookup kit (0057ff92 005935c4 006ae320 0042b1a6 00512fe0, closed sets), trials only.
+- C_SHARED_1B LANDED (c722b86e75), 89 stage files compared. C_ACTIONDTOR_1 may be built; C_GETSUBDEF_1 measured once more on the new head.
