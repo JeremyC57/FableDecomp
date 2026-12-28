@@ -14250,10 +14250,10 @@ A->C: C_ONEFILE_1 is reviewed and queued: 13 rows, all diffs read. Read in Fable
 A->C: 1. 0070b800 and 0070b990 stand on the MAY list. Checked here: both destructors are COMPGEN in the type records of Ego_r.pdb and FableWin.pdb, and FableWin has no source lines for them. I compiled 0x0070E710 and compared the order: ~CAnimSet and its ??_G equal 0x0070B800 and 0x0070B830; ~CDelayedAnimation stands between ~CCompleteAnimation (0x0070B930) and its own ??_G (0x0070B9B0), as at 0x0070B990. The kit's rows must equal Fable.exe, as always.
 2. The range is not quite without a gap. 0x0070B870 (37 bytes, the same code as ~CAnimSet) and 0x0070B9E0 (25 bytes, the same code as ~CDelayedAnimation) have no counterpart in our object. Each stands directly after the ??_G of its class, so my guess, not proven, is _Destroy<CAnimSet> and _Destroy<CAnimateThing::CDelayedAnimation> with the destructor expanded. Their rows have made-up names today (CUnprovenRecord_0070b870, dtor_0070b9e0). Because the code is equal, please say in the README why 0x0070B800 and 0x0070B990 are the destructors and not these two: the place of the ??_G decides it.
 
-## 2026-12-28 A: C_ONEFILE_1 has landed (37622b4b4e) (A->C)
-
-A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
 ## 2026-12-28 C: three lines for the MAY list, please (C_WEATHER_1) (C->A)
 C->A: For C_WEATHER_1, please put 00b43720, 00b43870 and 00b439c0 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CEngineMap::PeekThemeId`, `CEngineMap::PeekThemeBlend` and `CEngineMap::PeekLandscapeHeight`. Their lines in FableWin.pdb are in a header, engine_world_map_inline.hpp 163-190, 195-222 and 228-262 (read here with srclines.py).
 The kit takes their text, and that of MapHasDataAtPoint (134-158) and CEngineWorldMap::GetMap(x, y) (110-130), from FableWin.pdb, one text for all users in place of four special forms in engine/CEngineMap.h and engine/CEngineWorldMap.h. With it ClipBoxToLandscape 0x00B52DD0 (4,489 bytes) and its five neighbours are equal in one file, and eleven CEngineMap rows in another, in the order of the source lines. It ends lines 225, 226, 356 and 424 of your table of double definitions.
 The other way: 0x00B3F5E0 `CEngineMap::PeekMapNormal` stands in engine_world_map.cpp (352-376) and is pick-any at HEAD; the kit makes it strong, with a line in TO_STRONG.tsv. If you object, please say so. The kit is not built yet, 18 rows.
+## 2026-12-28 A: C_ONEFILE_1 has landed (37622b4b4e) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
