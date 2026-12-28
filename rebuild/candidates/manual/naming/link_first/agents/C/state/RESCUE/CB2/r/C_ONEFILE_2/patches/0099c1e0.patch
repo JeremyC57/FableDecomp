@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/99/CWideString_Replace_0099c1e0.cpp b/rebuild/src/compiled/00/99/CWideString_Replace_0099c1e0.cpp
+index 338681f..072c980 100644
+--- a/rebuild/src/compiled/00/99/CWideString_Replace_0099c1e0.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_Replace_0099c1e0.cpp
+@@ -1,44 +1,7 @@
+-// Flags: /O2 /Oy /W3
+-// CWideString::Replace, 0099C1E0. BBBLibrary/lib_wide_string.cpp.
++// CWideString::Replace(const CWideString& What, const CWideString& With) -- every place that has the text of What gets the text of With
+ // Leaf: ?Replace@CWideString@@QAEXABV1@0@Z
+-// Inline-budget: AllocStringData and MakeOwnCopyOfData expand the two data constructors.
+-// The STLport range append expands all three unsigned-short pointer copies.
+-#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
+-#define FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
+-#define FABLE_RETAIL_STLP_CHAR_TRAITS_LENGTH
+-#define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
+-#define FABLE_RETAIL_STLP_STRING_CSTR_CTOR_TAGGED
+-
+-#define FABLE_RETAIL_WIDE_ALLOC_PASS33
+-#define FABLE_RETAIL_WIDE_COPY_PASS33
+-#define FABLE_RETAIL_WIDE_CONVERT_PASS33
+-#define FABLE_RETAIL_WIDE_DEFAULT_PASS33
+-#define FABLE_RETAIL_WIDE_DESTROY_PASS33
+-#define FABLE_RETAIL_WIDE_ASSIGN_PASS33
+-#define FABLE_RETAIL_WIDE_APPEND_PASS33
+-#include "fable_string.h"
+-#include "stlport/fable_string_bodies.h"
+-#include <wchar.h>
+-
+-void CWideString::Replace(const CWideString& What, const CWideString& With)
+-{
+-    CWideString ret_str;
+-    wchar_t* data = const_cast<wchar_t*>(GetAsCharArray());
+-    wchar_t* what = const_cast<wchar_t*>(What.GetAsCharArray());
+-    wchar_t* res = data;
+-    wchar_t* prev = data;
+-    while (true) {
+-        res = wcsstr(res, what);
+-        if (!res) break;
+-        CWideString temp;
+-        temp.SetString(prev, res - prev);
+-        res += wcslen(what);
+-        ret_str += temp;
+-        ret_str += With;
+-        prev = res;
+-    }
+-    ret_str += CWideString(prev);
+-    *this = ret_str;
+-}
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099C1E0, 609 bytes. Name: Ego_r.pdb and FableWin.pdb; lib_wide_string.cpp 108-130.
++// Callees: wcsstr 0x00BFED94, wcslen 0x00BFEB2E, CWideString(const wchar_t*) 0x0099B6B0, operator+= 0x0099B8D0, MakeOwnCopyOfData 0x0099B560, basic_string::_M_append 0x0099C7E0, AllocStringData 0x0099B3C0, UnassignString 0x0099B4D0, free 0x00BFEA14, operator delete 0x00BFE9BC.
++// The function stands in the file of the constructor 0x0099AED0, which is included here and has all of the text.
++#include "../src/compiled/00/99/CWideString_CWideString_0099aed0.cpp"

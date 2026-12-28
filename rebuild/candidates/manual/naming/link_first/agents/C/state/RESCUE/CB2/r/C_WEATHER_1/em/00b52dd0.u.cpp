@@ -21,6 +21,9 @@
 // Identity (two sources): Ego_r.pdb / FableWin.pdb, names of the functions, parameters and globals (NEngineInternal::GP..). The enumerator names
 //   WEATHER_BOX_VISIBLE (0) / WEATHER_BOX_CLIPPED (1) are descriptive: no PDB has the enumerators of EWeatherBoxVisible.
 #include "fable_compiler.h"
+// vector<C3DVector>::_M_insert_overflow stays visible (RenderRain and RenderSnow differ with a declaration only); these two give it the bytes of 0x0066E370.
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
 #define FABLE_RETAIL_CENGINECOMPONENT
 #define FABLE_RETAIL_CENGINEWEATHERRENDERER
 #define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
@@ -32,6 +35,7 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CMOVABLERESOURCE
 #define FABLE_RETAIL_CGRAPHICINFO_GETVOLUMETEXTURE
+#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
 #define FABLE_RETAIL_CRENDERMANAGERCORE
 #define FABLE_RETAIL_CRENDERMANAGERCORE_VOLUMETEXTURE_INLINE
 #define FABLE_RETAIL_CTEXTURE

@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/99/CWideString_operatorwchartconst_0099b800.cpp b/rebuild/src/compiled/00/99/CWideString_operatorwchartconst_0099b800.cpp
+index 9e768ff..a98b6f8 100644
+--- a/rebuild/src/compiled/00/99/CWideString_operatorwchartconst_0099b800.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_operatorwchartconst_0099b800.cpp
+@@ -1,27 +1,8 @@
+-#include "fable_string.h"
+-
+-#include <stdlib.h>
+-
+-const CWideString& CWideString::operator=(const wchar_t* text)
+-{
+-    CWideStringData* storage = storage_;
+-    if (storage != 0)
+-    {
+-        if (--storage->owners <= 0)
+-        {
+-            storage = storage_;
+-            if (storage != 0)
+-            {
+-                if (storage->text != 0)
+-                    free(storage->text);
+-                delete storage;
+-            }
+-        }
+-        storage_ = 0;
+-    }
+-
+-    if (text != 0 && *text != L'\0')
+-        storage_ = AllocStringData(text, -1);
+-
+-    return *this;
+-}
+\ No newline at end of file
++// CWideString::operator=(const wchar_t* text) -- take a copy of the text; no data for a null or empty text
++// Leaf: ??4CWideString@@QAEABV0@PBG@Z
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099B800, 92 bytes. Name: Ego_r.pdb and FableWin.pdb; lib_wide_string.cpp 142-146.
++// Callees: AllocStringData 0x0099B3C0, free 0x00BFEA14, operator delete 0x00BFE9BC.
++// SetString is expanded.
++// The function stands in the file of the constructor 0x0099AED0, which is included here and has all of the text.
++#include "../src/compiled/00/99/CWideString_CWideString_0099aed0.cpp"

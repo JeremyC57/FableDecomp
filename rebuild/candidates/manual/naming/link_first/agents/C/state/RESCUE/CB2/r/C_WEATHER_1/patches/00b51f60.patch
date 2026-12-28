@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
-index f8aaa3a..1d93dfb 100644
+index f8aaa3a..895c5f6 100644
 --- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
 +++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
-@@ -1,31 +1,115 @@
+@@ -1,31 +1,119 @@
 -// CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const -- rejects weather boxes outside the distance /
 -// frustum limits: the box's smallest particle span is its radius; a box whose centre lies further than radius + span from the camera,
 -// or whose span matrix the camera clips, is WEATHER_BOX_CLIPPED.
@@ -37,6 +37,9 @@ index f8aaa3a..1d93dfb 100644
 +// Identity (two sources): Ego_r.pdb / FableWin.pdb, names of the functions, parameters and globals (NEngineInternal::GP..). The enumerator names
 +//   WEATHER_BOX_VISIBLE (0) / WEATHER_BOX_CLIPPED (1) are descriptive: no PDB has the enumerators of EWeatherBoxVisible.
 +#include "fable_compiler.h"
++// vector<C3DVector>::_M_insert_overflow stays visible (RenderRain and RenderSnow differ with a declaration only); these two give it the bytes of 0x0066E370.
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
  #define FABLE_RETAIL_CENGINECOMPONENT
  #define FABLE_RETAIL_CENGINEWEATHERRENDERER
  #define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
@@ -48,6 +51,7 @@ index f8aaa3a..1d93dfb 100644
 +#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 +#define FABLE_RETAIL_CMOVABLERESOURCE
 +#define FABLE_RETAIL_CGRAPHICINFO_GETVOLUMETEXTURE
++#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
 +#define FABLE_RETAIL_CRENDERMANAGERCORE
 +#define FABLE_RETAIL_CRENDERMANAGERCORE_VOLUMETEXTURE_INLINE
 +#define FABLE_RETAIL_CTEXTURE
@@ -132,7 +136,7 @@ index f8aaa3a..1d93dfb 100644
  
  CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCamera(const C3DVector& pos, float radius) const
  {
-@@ -47,4 +131,185 @@ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCame
+@@ -47,4 +135,185 @@ CEngineWeatherRenderer::EWeatherBoxVisible CEngineWeatherRenderer::ClipBoxToCame
      }
      return WEATHER_BOX_CLIPPED;
  }

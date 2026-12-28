@@ -1,0 +1,7 @@
+from sw import *
+B=open(D+'src/00ac8c80.cpp').read(); O='#define FABLE_RETAIL_C3DVECTOR_NONZERO_SQUARED_XYZ\n'; vs=[('base',B)]
+P='FABLE_RETAIL_C3DVECTOR_'
+for n in ['NORMALISE_NAMED_SQUARED','NORMALISE_UNPAREN','NORMALISE_ZXY','NORMALISE_PAREN_SQUARES_XYZ','NORMALISE_SQUARE_HELPER','ISNONZERO_ORIGINAL_YXZ','ISNONZERO_ZYX','ISNONZERO_YZX_BRACKET','SQUAREDMAGNITUDE_XYZ','SQUAREDMAGNITUDE_ZYX','SQUARED_MAGNITUDE_ORIGINAL_EXPR_PASS23']:
+    for k,o in(('',O),('n','')):
+        vs.append((n+k,('#define GFSQR_THERE\n' if 'HELPER' in n else '')+B.replace(O,o+'#define %s%s\n'%(P,n))))
+sweep(vs)

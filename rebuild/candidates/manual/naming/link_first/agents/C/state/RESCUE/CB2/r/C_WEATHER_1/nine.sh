@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; R=$L/r/C_WEATHER_1; bash $L/r/trn.sh C_WEATHER_1 t1 0041c090; . $L/e.sh; S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; export S L; cd $S/wt_cb2_h; python3 $R/gen.py 0041c090; python3 $R/ctl.py 0041c090; echo NINE_DONE

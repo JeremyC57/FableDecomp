@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ONEFILE_2; f=$1; cp v/p1.cpp v/q_$$.cpp; bash t.sh q_$$ /Gr $f | awk -v f="$f" '$1=="0099b6b0"||$1=="0099b800"||$1=="0099b860"||$1=="0099b940"||$1=="0099b9a0"||$1=="0099bff0"||$1=="0099c1e0"{s=s" "$1":"$3"/"$7} END{print f,s}'; rm -f v/q_$$.*

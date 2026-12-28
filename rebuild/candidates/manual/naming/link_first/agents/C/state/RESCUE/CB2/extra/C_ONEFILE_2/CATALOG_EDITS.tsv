@@ -1,0 +1,24 @@
+address	field	old	new	reason
+0099aed0	CompilerFlags	-	/O2 /Oy /W3 /Gr	operator+=(wchar_t) in this file calls std::uninitialized_fill_n as a __fastcall function
+0099b3c0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b4d0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b510	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b560	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b6b0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b720	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b7d0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b800	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b860	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b8d0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b940	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099be70	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099bf30	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099bff0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099c1e0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b4d0	PassPattern	UNASSIGN_STRING_OK	0099b4d0_TEST PASS	the new test, which links the function of the row
+0099b510	PassPattern	FABLETLC_WIDE_STRING_DESTRUCTOR_BEHAVIOR PASS	0099b510_TEST PASS	the new test, which links the function of the row
+0099b6b0	PassPattern	FABLETLC_WIDE_LITERAL_CONSTRUCTOR_BEHAVIOR PASS	0099b6b0_TEST PASS	the new test, which links the function of the row
+0099b720	PassPattern	FABLETLC_WIDE_STRING_COPY_CONSTRUCTOR_BEHAVIOR PASS	0099b720_TEST PASS	the new test, which links the function of the row
+0099b7d0	PassPattern	FABLETLC_CWIDESTRING_OPASSIGN_BEHAVIOR PASS	0099b7d0_TEST PASS	the new test, which links the function of the row
+0099b800	PassPattern	FABLETLC_WIDE_ASSIGN_LITERAL_BEHAVIOR PASS	0099b800_TEST PASS	the new test, which links the function of the row
+0099b940	PassPattern	FABLETLC_WIDESTRING_APPEND_LITERAL PASS	0099b940_TEST PASS	the new test, which links the function of the row

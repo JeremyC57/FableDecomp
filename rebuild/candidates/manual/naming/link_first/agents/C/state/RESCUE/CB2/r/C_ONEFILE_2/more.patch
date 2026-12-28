@@ -1,0 +1,20 @@
+diff --git a/rebuild/include/fable_string.h b/rebuild/include/fable_string.h
+index c71bf8c..3268761 100644
+--- a/rebuild/include/fable_string.h
++++ b/rebuild/include/fable_string.h
+@@ -644,10 +644,15 @@ protected:
+ #ifdef FABLE_RETAIL_CWIDESTRING
+ #ifdef FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
+     // Retail opt-in (Codex pass18): original02f66a00 protected SetString, debug bookkeeping excluded in native.
++#ifdef FABLE_RETAIL_CWIDESTRING_SETSTRING_DECL
++    // Opt-in (the file of lib_wide_string.cpp, row 0x0099AED0): declaration only; the file defines the function at its place, lib_wide_string.cpp 458-484.
++    void SetString(const wchar_t* string,long length=-1);
++#else
+     void SetString(const wchar_t* string,long length=-1) {
+         if(PStringData)UnassignString();
+         if(!PStringData && string && *string)PStringData=AllocStringData(string,length);
+     }
++#endif
+ #endif
+     static long NoStrings;
+     // FableWin ?UnassignString@CWideString@@IAEXXZ (protected; inline in retail)

@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/99/CWideString_CWideString_0099b6b0.cpp b/rebuild/src/compiled/00/99/CWideString_CWideString_0099b6b0.cpp
+index 0ed94af..1430f94 100644
+--- a/rebuild/src/compiled/00/99/CWideString_CWideString_0099b6b0.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_CWideString_0099b6b0.cpp
+@@ -1,30 +1,8 @@
+-#define FABLE_RETAIL_CWIDESTRING_NOSTRINGS
+-#include "fable_string.h"
+-
+-#include <stdlib.h>
+-
+-CWideString::CWideString(const wchar_t* text)
+-    : storage_(0)
+-{
+-    ++NoStrings;                                   // 0x013BCA20 ?NoStrings@CWideString@@1JA
+-
+-    CWideStringData* storage = storage_;
+-    if (storage != 0)
+-    {
+-        --storage->owners;
+-        if (storage->owners <= 0)
+-        {
+-            storage = storage_;
+-            if (storage != 0)
+-            {
+-                if (storage->text != 0)
+-                    free(storage->text);
+-                delete storage;
+-            }
+-        }
+-        storage_ = 0;
+-    }
+-
+-    if (text != 0 && *text != L'\0')
+-        storage_ = AllocStringData(text, -1);
+-}
++// CWideString::CWideString(const wchar_t* text) -- a string with a copy of the text; no data for a null or empty text
++// Leaf: ??0CWideString@@QAE@PBG@Z
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099B6B0, 104 bytes. Name: Ego_r.pdb and FableWin.pdb; lib_wide_string.cpp 51-55.
++// Callees: AllocStringData 0x0099B3C0, free 0x00BFEA14, operator delete 0x00BFE9BC.
++// SetString is expanded.
++// The function stands in the file of the constructor 0x0099AED0, which is included here and has all of the text.
++#include "../src/compiled/00/99/CWideString_CWideString_0099aed0.cpp"
