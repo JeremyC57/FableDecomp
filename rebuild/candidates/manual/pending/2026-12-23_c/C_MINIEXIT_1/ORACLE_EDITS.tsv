@@ -1,0 +1,3 @@
+address	field	old	new
+00617ca0	name	CThingSearchTools::GetAllThings	CThingSearchTools::GetAllThings<CThing, std::list<const CThing*>, CThingFilter_HasTC>
+00618e60	name	CThingSearchTools::GetAllThings	CThingSearchTools::GetAllThings<CThing, std::list<const CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>>
