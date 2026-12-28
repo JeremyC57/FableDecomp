@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+004db97b	std::_Rb_tree_base	_Rb_tree_base	Alloc_64ByteStruct	_global
+004db9c8	std::_Rb_tree_base	_Rb_tree_base	Alloc_24ByteStruct_6	_global
+004ebedb	std::vector<CCardPositionsDef>	_M_allocate_and_copy	Pair_CCharString_CArray_AllocateCopyConstruct	_global
+004ec03f	std	__copy_ptrs	VectorReallocateCopyConstruct	_global
+004f9fa3	std::vector<CCardPositionsDef>	_M_insert_overflow	_M_insert_overflow	std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef> >
+004fa434	std::vector<CCardDef>	_M_insert_overflow	_M_insert_overflow	std::vector<CCardDef,std::allocator<CCardDef> >
+0067cc50	std::vector<CBlurredAttitudesDef>	_M_fill_insert	_M_fill_insert	CBlurredAttitudesDefVector

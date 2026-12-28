@@ -1,0 +1,8 @@
+address	field	old	new
+004db97b	name	Alloc_64ByteStruct	std::_Rb_tree_base::_Rb_tree_base
+004db9c8	name	Alloc_24ByteStruct_6	std::_Rb_tree_base::_Rb_tree_base
+004ebedb	name	_global::Pair_CCharString_CArray_AllocateCopyConstruct	std::vector<CCardPositionsDef>::_M_allocate_and_copy
+004ec03f	name	_global::VectorReallocateCopyConstruct	std::__copy_ptrs
+004f9fa3	name	std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef> >::_M_insert_overflow	std::vector<CCardPositionsDef>::_M_insert_overflow
+004fa434	name	std::vector<CCardDef,std::allocator<CCardDef> >::_M_insert_overflow	std::vector<CCardDef>::_M_insert_overflow
+0067cc50	name	CBlurredAttitudesDefVector::_M_fill_insert	std::vector<CBlurredAttitudesDef>::_M_fill_insert
