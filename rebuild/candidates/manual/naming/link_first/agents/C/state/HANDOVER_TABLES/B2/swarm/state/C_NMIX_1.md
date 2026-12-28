@@ -1,3 +1,6 @@
-# C_NMIX_1 state
-- 21:51 thin rows got Leaf lines / lost old label (nm1/thin.py); tests from HEAD's (nm1/gtests.py): 29; next: vtpre, mkt.py for the 26, pt2, rt2
-- vtpre all 57 objects, class tables OK with kit bindings (nm1/vtk.sh, vtk.out); tables by nm1/tables.py; nameonly nm1/no; pt2 log nm1/pt_1.log
+# C_NMIX_1, state (prepare step)
+- Input lanes/CB3/in/C_NMIX_1: 57 src, 57 tests, 3 headers (text as accepted), all tables. Do NOT run nm1/gen.py rows.py more.py com.py plat.py four.py again: sources were edited by hand since (thin.py and gtests.py, tables.py may be run again).
+- Tests: hn/tests8.py (30, through hn/mkt.py), nm1/gtests.py (27: 12 g_pSal rows, CreateRenderer + 14 thin rows). No MODEL_TESTS line.
+- Class tables with the kit's bindings: nm1/vtk.sh -> nm1/vtk.out (vtpre alone says STOP for 00c70120 1d0 a30 b00 bb0 1400: no RTTI, the name is bound only by the kit's own lines).
+- Control of unwind and constructor rows: nm1/funct.py -> nm1/funct.log. rt2 with the kit's headers: nm1/rt.sh LOG ROWS.
+- Running: sh2/chkkit.sh C_NMIX_1 sh2/m1 (ends with sh2/m1/done, done3)
