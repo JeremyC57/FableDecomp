@@ -1,6 +1,6 @@
 # C_SHARED_2A: the functions of the animation lists get their own names
 
-Account C kit (second builder machine). 17 changed rows, three changed headers, one new header, no new row. Built with `respell_batch.py prep / build` at 21fc1e10c2, gated at GATEDSHA.
+Account C kit (second builder machine). 17 changed rows, three changed headers, one new header, no new row. Built with `respell_batch.py prep / build` at 21fc1e10c2, gated at 65e6ebb97d.
 
 **On top: what needs reading**
 
