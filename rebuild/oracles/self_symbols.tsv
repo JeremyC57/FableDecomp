@@ -23704,24 +23704,24 @@ address	symbol	status	leaf_given
 00c5db30	?M@C00c5db30@@QAEPAU1@XZ	MATCH	??0CFourierAnalysis@
 00c5db40	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z	RELOCATION_MATCH	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z
 00c5dc60	?OpenDeviceRegistryKey@CDSoundAccelerationQuery@@QAEPAUHKEY__@@PBD@Z	RELOCATION_MATCH	?OpenDeviceRegistryKey@CDSoundAccelerationQuery@@
-00c5e050	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	RELOCATION_MATCH	SetProperty
-00c5e130	?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ	RELOCATION_MATCH	void CloseHandle_00c5e130
+00c5e050	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	RELOCATION_MATCH	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
+00c5e130	?Close@CSalEvent@@QAEXXZ	RELOCATION_MATCH	?Close@CSalEvent@@QAEXXZ
 00c5e180	?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z	RELOCATION_MATCH	?Create@CThread@@
-00c5e2a0	?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ	MATCH	IsBelow_00c5e2a0
+00c5e2a0	?FrameIsReady@CSalOutputKS@@UAE_NXZ	MATCH	?FrameIsReady@CSalOutputKS@@UAE_NXZ
 00c5e3d0	?Close@CSalFile@@QAEXXZ	RELOCATION_MATCH	?Close@CSalFile@@QAEXXZ
 00c5e3f0	?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00c5e420	??1CSalEvent@@UAE@XZ	RELOCATION_MATCH	??1CSalEvent@@UAE@XZ
 00c5e440	??_GCSalEvent@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalEvent@@UAEPAXI@Z
 00c5e480	??1CSalThread@@UAE@XZ	RELOCATION_MATCH	??1CSalThread@@UAE@XZ
 00c5e4a0	??_GCSalThread@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalThread@@UAEPAXI@Z
-00c5e630	?Shutdown@CHandleOwner_00c5e630@@QAEXXZ	RELOCATION_MATCH	Shutdown
-00c5ead0	?Kill@CWound_00c5eca0@@UAEXXZ	RELOCATION_MATCH	Kill
+00c5e630	?Release@CSalOutputKS@@UAEXXZ	RELOCATION_MATCH	?Release@CSalOutputKS@@UAEXXZ
+00c5ead0	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	RELOCATION_MATCH	?ReleaseBuffer@CSalOutputKS@@UAEXXZ
 00c5ebd0	??1CSalFile@@UAE@XZ	RELOCATION_MATCH	??1CSalFile@@UAE@XZ
 00c5ec00	??_GCSalFile@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalFile@@UAEPAXI@Z
 00c5ec50	??1CSalKsPin@@UAE@XZ	RELOCATION_MATCH	??1CSalKsPin@@UAE@XZ
 00c5ec80	??_GCSalKsPin@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalKsPin@@UAEPAXI@Z
 00c5eca0	??1CSalOutputKS@@UAE@XZ	RELOCATION_MATCH	??1CSalOutputKS@@UAE@XZ
-00c5ed80	?ReturnConstant_00c5ed80@T@@QAEHXZ	MATCH	?ReturnConstant_00c5ed80@T@@QAEHXZ
+00c5ed80	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ	MATCH	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
 00c5ed90	??0CSalOutputKS@@QAE@XZ	RELOCATION_MATCH	??0CSalOutputKS@@QAE@XZ
 00c5ee10	?Create@CSalOutputNull@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z	MATCH	?Create@CSalOutputNull@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
 00c5eea0	?FrameLock@CSalOutputNull@@UAEPAXXZ	MATCH	?FrameLock@CSalOutputNull@@UAEPAXXZ
@@ -36045,3 +36045,6 @@ address	symbol	status	leaf_given
 00cdbd00	??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z	RELOCATION_MATCH	??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
 00ea5130	??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z
 00ecca10	??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z
+00c5dfe0	?IsOpen@CSalFile@@QBE_NXZ	RELOCATION_MATCH	?IsOpen@CSalFile@@QBE_NXZ
+00c5e1c0	?Close@CSalThread@@QAEXXZ	RELOCATION_MATCH	?Close@CSalThread@@QAEXXZ
+00c5edf0	??_GCSalOutputKS@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOutputKS@@UAEPAXI@Z

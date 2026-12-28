@@ -1,0 +1,7 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	6d30e1b4485286c86900f39a4d8e1e07c67031ab	6d30e1b4485286c86900f39a4d8e1e07c67031ab	same
+relocs	1	1	same
+  reloc	+d	type 6	__imp__CloseHandle@4
+IDENTICAL

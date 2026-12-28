@@ -1,53 +1,28 @@
-// Behaviour test for CKsObject @ 0x00C5DFE0: IsValid is TRUE exactly when the handle is not INVALID_HANDLE_VALUE (a null handle counts as valid).
-#include <cstdio>
-typedef void* HANDLE;
-typedef int BOOL;
-typedef unsigned long DWORD;
-typedef unsigned long ULONG;
-struct _OVERLAPPED { int dummy; };
-typedef struct _OVERLAPPED OVERLAPPED;
-typedef struct { ULONG Size; ULONG TypeSpecificFlags; } KSSTREAM_HEADER;
-static BOOL g_ioResult; static DWORD g_ioBytes; static DWORD g_ioCode, g_ioOutSize; static void* g_ioOut; static OVERLAPPED* g_ioOv; static HANDLE g_ioDevice;
-static BOOL DeviceIoControl(HANDLE device, DWORD code, void*, DWORD, void* out, DWORD outSize, DWORD* bytes, OVERLAPPED* ov)
-{ g_ioDevice = device; g_ioCode = code; g_ioOut = out; g_ioOutSize = outSize; g_ioOv = ov; *bytes = g_ioBytes; return g_ioResult; }
-#define IOCTL_KS_WRITE_STREAM 0x002F8013
-class CKsObject {
-public:
-    CKsObject();
-    virtual ~CKsObject() { }
-    BOOL   IsValid();
-    HANDLE GetHandle();
-    BOOL   WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped);
-    HANDLE m_handle;
-};
-CKsObject::CKsObject()
-    : m_handle((HANDLE)-1)
-{
+// Behaviour test for 0x00C5DFE0: CSalFile::IsOpen() const
+// It links the row's own object. Expected from the code of Fable.exe: true for every handle at +4 but -1; 0 counts as open.
+// The object holds ReleaseBuffer 0x00C5EAD0 too, which this test does not run: its two outside callees stand here only for the linker.
+typedef void* HANDLE; typedef unsigned long DWORD;
+struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+extern "C" {
+__declspec(dllimport) int __stdcall GetHandleInformation(HANDLE, DWORD*);
+__declspec(dllimport) int __stdcall CloseHandle(HANDLE);
+__declspec(dllimport) HANDLE __stdcall CreateEventA(void*, int, int, const char*);
 }
-BOOL CKsObject::IsValid()
-{
-    return m_handle != (HANDLE)-1;
-}
-HANDLE CKsObject::GetHandle()
-{
-    return m_handle;
-}
-BOOL CKsObject::WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped)
-{
-    DWORD bytesReturned;
-    if (!DeviceIoControl(m_handle, IOCTL_KS_WRITE_STREAM, 0, 0, header, header->Size, &bytesReturned, overlapped)
-        && (overlapped || bytesReturned == header->Size))
-        return 1;
-    return 0;
-}
+#pragma comment(lib, "kernel32.lib")
+#include <stdio.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; if (g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static bool IsOpen(HANDLE h) { DWORD flags; return GetHandleInformation(h, &flags) != 0; }
+static void Unused() { CHECK(false); } extern "C" void __cdecl CodaFree(void*) { Unused(); }
+extern "C" int __fastcall SetProperty(void*, void*, const GUID&, unsigned long, const long*, unsigned long) { Unused(); return 0; }
+#pragma comment(linker, "/alternatename:?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z=@SetProperty@24")
+extern "C" unsigned int __fastcall Function(const void* object);
+#pragma comment(linker, "/alternatename:@Function@4=?IsOpen@CSalFile@@QBE_NXZ")
 int main()
 {
-    CKsObject k;
-    bool ok = k.IsValid() == 0;
-    k.m_handle = (HANDLE)0x40; ok = ok && k.IsValid() == 1;
-    k.m_handle = (HANDLE)0; ok = ok && k.IsValid() == 1;
-    k.m_handle = (HANDLE)-1; ok = ok && k.IsValid() == 0;
-    if (!ok) { std::printf("00c5dfe0_TEST FAIL\n"); return 1; }
-    std::printf("00c5dfe0_TEST PASS\n");
-    return 0;
+    static const int value[] = { 0, 1, 0x7FFFFFFF, (int)0x80000000, -2, -1 };
+    for (int i = 0; i < 6; ++i) { int object[3] = { 0x5A5A5A5A, value[i], 0x5A5A5A5A }; CHECK((Function(object) & 0xFF) == (value[i] != -1 ? 1u : 0u)); CHECK(object[0] == 0x5A5A5A5A && object[1] == value[i] && object[2] == 0x5A5A5A5A); }
+    printf(g_fails ? "00c5dfe0_TEST FAIL\n" : "00c5dfe0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

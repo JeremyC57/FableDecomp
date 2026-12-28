@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13663 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 402 landed candidate objects
+orphan check: preprocessor cache 266 hits, 229 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 402 hits (93 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c5eca0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?KSPROPSETID_Connection@@3UGUID@@B: 0 landed objects define or reference it, 0 not cleared
+  ?Kill@CWound_00c5eca0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00c5ed80@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown@CHandleOwner_00c5e630@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

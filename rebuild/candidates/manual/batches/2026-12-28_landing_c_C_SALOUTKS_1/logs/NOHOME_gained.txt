@@ -1,0 +1,8 @@
+00c5dfe0,00c5e0c0,00c5e130,00c5e1c0,00c5ead0	?Set@CSalEvent@@QAEXXZ	listed: unbooked, unreached
+00c5dfe0,00c5e0c0,00c5e130,00c5e1c0,00c5ead0	?Wait@CSalThread@@QAE_NK@Z	listed: unbooked, unreached
+00c5ed80,00c5edf0	??0CCodaObjectBase@@QAE@XZ	listed: unbooked, unreached
+00c5ed80,00c5edf0	??0CSalEvent@@QAE@XZ	listed: unbooked, unreached
+00c5ed80,00c5edf0	??0CSalFile@@QAE@XZ	listed: unbooked, unreached
+00c5ed80,00c5edf0	??0CSalKsPin@@QAE@XZ	listed: unbooked, unreached
+00c5ed80,00c5edf0	??0CSalOutput@@QAE@XZ	listed: unbooked, unreached
+00c5ed80,00c5edf0	??0CSalThread@@QAE@XZ	listed: unbooked, unreached

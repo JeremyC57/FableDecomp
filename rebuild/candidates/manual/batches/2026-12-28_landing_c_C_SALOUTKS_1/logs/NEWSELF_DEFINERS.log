@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 27766 landed candidate objects
+orphan check: preprocessor cache 30434 hits, 32 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27737 hits (2700 of them thin rows read from their unit), 29 compiled ($S/orphan_cache)
+  ??_GCSalOutputKS@@UAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ?Close@CSalEvent@@QAEXXZ: 10 landed objects define or reference it, 10 not cleared
+  ?Close@CSalThread@@QAEXXZ: 9 landed objects define or reference it, 9 not cleared
+  ?FrameIsReady@CSalOutputKS@@UAE_NXZ: 7 landed objects define or reference it, 7 not cleared
+  ?GetMinBufferSamples@CSalOutputKS@@UBEIXZ: 7 landed objects define or reference it, 7 not cleared
+  ?IsOpen@CSalFile@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Release@CSalOutputKS@@UAEXXZ: 7 landed objects define or reference it, 7 not cleared
+  ?ReleaseBuffer@CSalOutputKS@@UAEXXZ: 7 landed objects define or reference it, 7 not cleared
+  ?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z: 0 landed objects define or reference it, 0 not cleared

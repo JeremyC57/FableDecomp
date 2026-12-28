@@ -6334,3 +6334,6 @@ date	account	item	kind	status	note
 2026-12-28	C	004f9df8	naming	claimed	C_CARDPOS_1: owner answer 2026-12-28 "as long as it matches the way retail did it"; waits for the slot_copy line of A
 2026-12-28	C	00aa7710,00aa7850,00aa84f0,00aa8d50,00aa8d80,00aa9600	naming	claimed	C_CPPFORM_1: thin rows of 00aa8830 and 00aa8360, whose text changes
 2026-12-28	C	engine/NUISystem_CManager.h	naming	claimed	C_COMPDELETE_1: declaration of CreateLevelSlider, off by default
+2026-12-28	C	004af5b0	naming	claimed	C_CPPFORM_1: thin row of 004b01b0, whose file had a second strong body of it
+2026-12-28	C	0099af00,0099af10,0099cc40	naming	claimed	C_ONEFILE_2: the three strong homes whose copies stood in the file of lib_wide_string.cpp
+2026-12-28	C	00c5dfe0,00c5e050,00c5e0c0,00c5e130,00c5e1c0,00c5e2a0,00c5e630,00c5ead0,00c5ed80,00c5ed90,00c5edf0,engine/CSalOutputKS.h	naming	done	C_SALOUTKS_1 landed 0470b21ea6: 11 rows, 1 header

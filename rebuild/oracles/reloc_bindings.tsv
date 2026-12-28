@@ -4295,8 +4295,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?GetWorldMapNumber@CMap@@QBEJXZ	0081e690	004ff570
 ?SortEntries@@YIXPAUCEntryPair@CWoundMorphs@@0UCCompare@2@@Z	007597c0	00757990
 ?resize@CEntryVector@CWoundMorphs@@QAEXKABUCEntryPair@2@@Z	007595f0	00757990
-?KSPROPSETID_Connection@@3UGUID@@B	012b90d8	00c5ead0
-?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	00c5e050	00c5ead0
 ?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	00816150
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00522880
 ??0CLongSet@@QAE@XZ	005157f0	005191e0
@@ -36906,7 +36904,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor_00c37930@T@@QAEXXZ	00c37930	00c2aab0
 ?Dtor_00c44f80@T@@QAEXXZ	00c44f80	00c36650
 ?Dtor_00c473f0@T@@QAEXXZ	00c473f0	00c37e80
-?Dtor_00c5eca0@T@@QAEXXZ	00c5eca0	00c5edf0
 ?Dtor_00c61c90@T@@QAEXXZ	00c61c90	00c45030
 ?Dtor_00c88890@T@@QAEXXZ	00c88890	00c88900
 ?Enable2DSceneRendering_00c445c0@CRenderTarget@@QAEX_N@Z	00c445c0	00c35f20
@@ -40342,7 +40339,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?ReturnConstant_00c3e290@T@@QAEHXZ	00c3e290	00c3e290
 ?GetIntMember_00c48de0@T@@QAEHXZ	00c48de0	00c48de0
 ?GetIntMember_00c4bc00@T@@QAEHXZ	00c4bc00	00c4bc00
-?ReturnConstant_00c5ed80@T@@QAEHXZ	00c5ed80	00c5ed80
 ?ReturnZero_00c888a0@T@@QAEHXZ	00c888a0	00c888a0
 ?GetIntMember_00c888d0@T@@QAEHXZ	00c888d0	00c888d0
 ?GetIntMember_00c888e0@T@@QAEHXZ	00c888e0	00c888e0
@@ -48747,3 +48743,11 @@ __real@45942000	01257088	005faba0
 ??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z	00cdbd00	00cdbd00
 ??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z	00ea5130	00ea5130
 ??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z	00ecca10	00ecca10
+?IsOpen@CSalFile@@QBE_NXZ	00c5dfe0	00c5dfe0
+?Close@CSalThread@@QAEXXZ	00c5e1c0	00c5e1c0
+?FrameIsReady@CSalOutputKS@@UAE_NXZ	00c5e2a0	00c5e2a0
+?Release@CSalOutputKS@@UAEXXZ	00c5e630	00c5e630
+?ReleaseBuffer@CSalOutputKS@@UAEXXZ	00c5ead0	00c5ead0
+?GetMinBufferSamples@CSalOutputKS@@UBEIXZ	00c5ed80	00c5ed80
+??1CSalOutputKS@@UAE@XZ	00c5eca0	00c5edf0
+??_GCSalOutputKS@@UAEPAXI@Z	00c5edf0	00c5edf0

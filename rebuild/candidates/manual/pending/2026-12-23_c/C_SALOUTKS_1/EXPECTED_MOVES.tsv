@@ -1,0 +1,16 @@
+address	from	to
+00c5e050	split_unknown	agree_descriptive
+00c5e130	split_unknown	agree_descriptive
+00c5e2a0	standin	agree_descriptive
+00c5e630	standin	agree_descriptive
+00c5ead0	standin	agree_descriptive
+00c5eca0	split_unknown	agree_descriptive
+00c5ed80	generated_linkonly	agree_descriptive
+00c5edf0	standin	agree_descriptive
+01216360	agree_descriptive	agree_std
+01216368	agree_descriptive	agree_std
+01216373	agree_descriptive	agree_std
+0121637e	agree_descriptive	agree_std
+01216389	agree_descriptive	agree_std
+01216394	agree_descriptive	agree_std
+012b90d8	split_unknown	standin

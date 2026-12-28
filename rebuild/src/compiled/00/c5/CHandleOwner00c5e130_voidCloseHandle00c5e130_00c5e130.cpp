@@ -1,17 +1,6 @@
-// CHandleOwner_00c5e130::void CloseHandle_00c5e130() -- close the Win32 handle at +4 (CloseHandle @ IAT 0x0143FE30) and clear it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E130, length 26 bytes.
-// The chunk label is propagated; named by its effect (one of two byte-identical bodies). Shape: `ret`.
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
-struct CHandleOwner_00c5e130 {
-    long  m_0;
-    void* m_hHandle;                               // +0x04
-    void CloseHandle_00c5e130();
-};
-
-void CHandleOwner_00c5e130::CloseHandle_00c5e130()
-{
-    if (m_hHandle) {
-        CloseHandle(m_hHandle);
-        m_hHandle = 0;
-    }
-}
+// CSalEvent::Close() -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ?Close@CSalEvent@@QAEXXZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5EAD0, whose function expands it, so its object has it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E130, 26 bytes.
+// Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); its place in the order of that object decides.
+#include "../src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp"

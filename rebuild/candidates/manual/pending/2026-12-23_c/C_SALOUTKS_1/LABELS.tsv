@@ -1,0 +1,11 @@
+address	name	evidence
+00c5dfe0	CSalFile::IsOpen	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 12 bytes there; equal bytes; same order of functions as in that object; no caller in Fable.exe; no PDB name
+00c5e050	CSalKsPin::SetProperty	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 109 bytes there; called by CSalKsPin::SetConnectionState 0x00C5E0C0 and CSalOutputKS::ReleaseBuffer 0x00C5EAD0; no PDB name
+00c5e0c0	CSalKsPin::SetConnectionState	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 22 bytes there; same order of functions as in that object; called by CSalOutputKS::CreateBuffer 0x00C5E650; no PDB name
+00c5e130	CSalEvent::Close	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 26 bytes there; 0x00C5E1C0 has the same code; same order of functions as in that object; CSalOutputKS::CreateBuffer calls it at 0x00C5E974 for the event that it made; no PDB name
+00c5e1c0	CSalThread::Close	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 26 bytes there; 0x00C5E130 has the same code; same order of functions as in that object; no caller in Fable.exe; no PDB name
+00c5e2a0	CSalOutputKS::FrameIsReady	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 11 bytes there; slot 6 of table 0x012B914C; no PDB name
+00c5e630	CSalOutputKS::Release	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 32 bytes there; slot 2 of table 0x012B914C; no PDB name
+00c5ead0	CSalOutputKS::ReleaseBuffer	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 241 bytes there; slot 5 of table 0x012B914C; no PDB name
+00c5ed80	CSalOutputKS::GetMinBufferSamples	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 6 bytes there; slot 9 of table 0x012B914C; no PDB name
+00c5edf0	CSalOutputKS::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: the same name, 30 bytes there; slot 0 of table 0x012B914C; no PDB name

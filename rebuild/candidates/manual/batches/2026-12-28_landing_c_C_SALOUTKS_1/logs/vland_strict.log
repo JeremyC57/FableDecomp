@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00c5dfe0   MATCH            PASS   IsOpen
+00c5e130   RELOCATION_MATCH PASS   Close
+00c5e630   RELOCATION_MATCH PASS   Release
+00c5ed90   RELOCATION_MATCH PASS   CSalOutputKS
+
+WINS: 4
+  00c5dfe0 MATCH CSalFile::?IsOpen@CSalFile@@QBE_NXZ
+  00c5e130 RELOCATION_MATCH CSalEvent::?Close@CSalEvent@@QAEXXZ
+  00c5e630 RELOCATION_MATCH CSalOutputKS::?Release@CSalOutputKS@@UAEXXZ
+  00c5ed90 RELOCATION_MATCH CWound_00c5eca0::??0CSalOutputKS@@QAE@XZ
+addr       parity           behav  name
+00c5e050   RELOCATION_MATCH PASS   SetProperty
+00c5e1c0   RELOCATION_MATCH PASS   Close
+00c5ead0   RELOCATION_MATCH PASS   ReleaseBuffer
+00c5edf0   WARN RELOC_NAME: ??1CSalOutputKS@@UAE@XZ -> 00c5eca0 labelled 'CVtable_012b5868::CVtable_012b5868'
+00c5edf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00c5e050 RELOCATION_MATCH CSalKsPin::?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
+  00c5e1c0 RELOCATION_MATCH CSalThread::?Close@CSalThread@@QAEXXZ
+  00c5ead0 RELOCATION_MATCH CSalOutputKS::?ReleaseBuffer@CSalOutputKS@@UAEXXZ
+  00c5edf0 RELOCATION_MATCH CSalOutputKS::??_GCSalOutputKS@@UAEPAXI@Z
+addr       parity           behav  name
+00c5e0c0   RELOCATION_MATCH PASS   SetConnectionState
+00c5e2a0   MATCH            PASS   FrameIsReady
+00c5ed80   MATCH            PASS   GetMinBufferSamples
+
+WINS: 3
+  00c5e0c0 RELOCATION_MATCH CSalKsPin::?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z
+  00c5e2a0 MATCH CSalOutputKS::?FrameIsReady@CSalOutputKS@@UAE_NXZ
+  00c5ed80 MATCH CSalOutputKS::?GetMinBufferSamples@CSalOutputKS@@UBEIXZ

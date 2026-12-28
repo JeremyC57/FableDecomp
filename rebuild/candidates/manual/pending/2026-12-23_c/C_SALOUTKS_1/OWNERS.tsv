@@ -1,0 +1,12 @@
+address	leaf
+00c5dfe0	?IsOpen@CSalFile@@QBE_NXZ
+00c5e050	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
+00c5e0c0	?SetConnectionState@CSalKsPin@@QAE_NW4KSSTATE@@@Z
+00c5e130	?Close@CSalEvent@@QAEXXZ
+00c5e1c0	?Close@CSalThread@@QAEXXZ
+00c5e2a0	?FrameIsReady@CSalOutputKS@@UAE_NXZ
+00c5e630	?Release@CSalOutputKS@@UAEXXZ
+00c5ead0	?ReleaseBuffer@CSalOutputKS@@UAEXXZ
+00c5ed80	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
+00c5ed90	??0CSalOutputKS@@QAE@XZ
+00c5edf0	??_GCSalOutputKS@@UAEPAXI@Z

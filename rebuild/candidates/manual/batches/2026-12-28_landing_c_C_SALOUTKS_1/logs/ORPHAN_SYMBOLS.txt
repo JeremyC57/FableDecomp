@@ -1,0 +1,8 @@
+?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ	00c5e130
+?Dtor_00c5eca0@T@@QAEXXZ	00c5eca0
+?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ	00c5e2a0
+?KSPROPSETID_Connection@@3UGUID@@B	012b90d8
+?Kill@CWound_00c5eca0@@UAEXXZ	00c5ead0
+?ReturnConstant_00c5ed80@T@@QAEHXZ	00c5ed80
+?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	00c5e050
+?Shutdown@CHandleOwner_00c5e630@@QAEXXZ	00c5e630
