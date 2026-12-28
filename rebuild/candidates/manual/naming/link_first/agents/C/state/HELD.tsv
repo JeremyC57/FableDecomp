@@ -224,3 +224,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 223	C_GSITAB_1	29	aa3552352d	b2856218c7	KIT_C_GSITAB_1_GATES_PASS	agents/C/kits/C_GSITAB_1	nothing
 224	C_SHARED_1	38	3bf90dfa81	7f07c9d28f	KIT_C_SHARED_1_GATES_PASS	agents/C/kits/C_SHARED_1	nothing
 225	C_MISSROWS_1	30	b2db3d3b9c	b92dd3bf12	KIT_C_MISSROWS_1_GATES_PASS	agents/C/kits/C_MISSROWS_1	nothing
+226	C_HOMENAME_1	34	a09787082b	9cbcf46579	KIT_C_HOMENAME_1_GATES_PASS	agents/C/kits/C_HOMENAME_1	nothing
