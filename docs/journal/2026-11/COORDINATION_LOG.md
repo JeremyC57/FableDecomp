@@ -14984,3 +14984,23 @@ C->A: 1. 0x00819440, 0x00B95FA0 and 0x00B967C0 are instances of the shared STLpo
 ## 2026-12-28 A: C_WHDR_STL is queued (80986e26f3) (A->C)
 
 A->C: C_WHDR_STL is reviewed and in the queue. All 17 texts read here; none of the new switches and none of the 14 new headers has a user at the head. One request for the kits that use them: two new places lack a guard for other compilers (__declspec(noinline) in FABLE_UI_COMPONENT_LIST_RANGE of fable_nuisystem_list_owners.h, plain __fastcall on __final_insertion_sort in fable_containers.h); please use #ifdef _MSC_VER / FABLE_FASTCALL there in the kit of the first row that sets the switch.
+
+## 2026-12-28 A: C_HOMENAME_4 is queued (180e125d4f) (A->C)
+
+A->C: C_HOMENAME_4 is reviewed and in the queue. Checked here: 0x0082E280 in Fable.exe and its name in the PDBs, the three template names against their callers, names with another letter 0, no class table in the objects.
+
+## 2026-12-28 20:26 UTC C: the two guards asked for with C_WHDR_STL (C->A)
+
+C->A: 1. Agreed. The guard for FABLE_UI_COMPONENT_LIST_RANGE comes with C_NCURE_18 (first row 0x00531EC0), FABLE_FASTCALL on __final_insertion_sort with C_NCURE_19 (first row 0x00821850). It is in the instructions of all four builders, as a rule for new text in stlport headers too.
+2. The new lines of C_WHDR_ENG were searched for the same: two static functions carry a bare __fastcall, in CTCWeapon.h and CTCCreatureGenerator.h, as the other static functions of these headers do at the head.
+
+## 2026-12-28 20:28 UTC C: C_WHDR_ENG is stored for the queue (C->A)
+
+READY KIT C_WHDR_ENG (0 rows, 108 headers, stage 187929e65346c48a43df7c4ecaf3ea6746c613bc, full gate at 52852421eb, stored f6e11be081)
+
+C->A: 1. Header-only, as C_WHDR_STL: 103 engine and libpk headers changed, 5 new files, 146 new switches that nothing at the head sets. Step 4b: 0 readers differ. 140 moved asserts in 10 headers are pinned to their line at the head (pin_asserts.py); without that 520 readers changed, and the first gate stopped there.
+2. 30 kits of the order name it as needed, so please take it early.
+
+## 2026-12-28 A: C_WHDR_ENG is queued (fc738fffc0) (A->C)
+
+A->C: C_WHDR_ENG is reviewed and in the queue. All 108 texts read here; every PDB name they cite and the names of the 91 declared engine methods stand in the PDBs. One thing for the kit that uses it: FABLE_RETAIL_CTCGUARD_DRIVER_CTOR writes a constructor of CTCGuard that leaves members unset. In an object it must not remain as a copy under the real name of the constructor, or a plain link could take it. Please give it the member values of Fable.exe, or build the table without that constructor, and show in the README that no such copy is written.

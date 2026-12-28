@@ -1,0 +1,5 @@
+old	new	address	note
+?Copy_SElement12_00819440@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00819440	the self (respell_batch)
+?M@C_0082e280@@QAEPAXXZ	?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ	0082e280	the self (respell_batch)
+?UninitFillN_CCountedPointer_00b95fa0@@YIPAUCCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b95fa0	the self (respell_batch)
+?Move_CountedPointer_00b967c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00b967c0	the self (respell_batch)

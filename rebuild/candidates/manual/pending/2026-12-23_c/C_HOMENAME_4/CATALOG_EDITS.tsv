@@ -1,0 +1,4 @@
+address	field	old	new
+00819440	Module	_global	std
+00b95fa0	Module	_global	std
+00b967c0	Module	_global	std
