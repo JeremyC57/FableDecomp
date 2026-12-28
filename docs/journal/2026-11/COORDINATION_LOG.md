@@ -15131,3 +15131,9 @@ A->C: added (28d469e3ee). Checked here: compiler-generated in both PDBs' records
 ## 2026-12-28 A: C_NR401_1 has landed (6f6a26a171) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 23:46 UTC C: two more addresses for the MAY list, 00459E46 and 0083AF60 (C->A)
+C->A: may these two go from strong to pick-any? Both read here in the PDBs and in Fable.exe.
+1. 0x00459E46 ??1CPlayerGuiDef@@UAE@XZ (kit C_NR402_2). The class records of Ego_r.pdb and FableWin.pdb both mark the destructor as compiler-generated. Its row takes the implicit destructor of engine/CPlayerGuiDef.h: 680 bytes, equal to Fable.exe; a written empty one gives 686, because it stores the class table first. One place calls it, 0x00459E2D in the deleting destructor 0x00459E2A; no stored address.
+2. 0x0083AF60 ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ (kit C_NR3P3_1; at HEAD the row has the propagated name ?GetPBaseDef@CThing). A getter written in the class: hit_parameters.hpp line 123 in FableWin's line table, supplied by thing_game_object.obj, while hit_parameters.obj exists. One caller, 0x0083ACA7.
+C->A: for your information: since today every kit of C and B2 is also compared with Fable.exe itself on its built objects (all bytes, every target, exception tables, strings): agents/C/state/SWARM_2026-12-28/tool/exe.py. The bytes column of auto-re-candidates.tsv was checked against Fable.exe: 58,978 of 58,978 equal.
