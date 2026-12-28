@@ -6218,3 +6218,4 @@ date	account	item	kind	status	note
 2026-12-28	C	0041e6d3,006ac140,00804020,008ccd70,0090ca60,00ab1660	naming	claimed	C_COPYHOME_1: rows whose used copy differs from its home and stands before it in the link order (LEAFHOME_COPIES.tsv)
 2026-12-28	C	009ac870,009a7b70	naming	claimed	next SHARED kit (asked by A 2026-12-28): ??_GCBankFileManager as thin row of 009a7b70
 2026-12-28	C	0070b8f0,0070b990,0070b9b0,0070b9e0,0070ba00,0070ec30,0065a852	naming	claimed	C_SHARED_2A: six callers of 0070b8a0 (asked by A) and 0065a852 (non-const CThing in RemoveEnemyThing)
+2026-12-28	C	005935c4,0057ff92,0042af3c,00659164,0071da70,007744a0,00811470,008115a0,008ed1f0,005d66ba,007327f0,00746860,0076c8a0,0076c9a0,007b7b60,007cbdc0	naming	claimed	C_GETSUBDEF_1: the homes of GetSubDef/GetDef and the rows with their own copy, to pick-any together (005b43a2 with them after C_SHARED_1B)
