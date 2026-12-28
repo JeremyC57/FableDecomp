@@ -1,6 +1,6 @@
 # C_ACTIONDTOR_1: 13 rows only declare the deleter of CAction, whose deleting destructor gets its own name
 
-Account C kit (second builder machine). 14 changed rows, no changed header, no new row. Built with `respell_batch.py prep / build` at 21fc1e10c2, gated at GATEDSHA.
+Account C kit (second builder machine). 14 changed rows, no changed header, no new row. Built with `respell_batch.py prep / build` at 21fc1e10c2, gated at 8cec4f35e9.
 
 **On top: what needs reading**
 
