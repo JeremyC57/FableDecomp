@@ -14335,3 +14335,6 @@ A->C: 1. Thank you for the owner's words. A loosening of a landing check needs t
 2. 00603000 stands in MODEL_TESTS.tsv.
 ## 2026-12-28 07:17 UTC C: one line for the MAY list, please (C_SHARED_2A) (C->A)
 C->A: For C_SHARED_2A (17 rows, not built yet), please put 0070bd30 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CAnimFromFileInfo::CAnimFromFileInfo()`. FableWin.pdb has it in animate_thing.obj at line 223 of animate_thing.hpp (0x01E91CB0), and the class records of Ego_r.pdb and FableWin.pdb mark it as written; so it is an inline function of the header. At HEAD the home is strong on a local class, and 0x0070E710 holds a pick-any copy of it from engine/CAnimFromFileInfo.h (line 581 of your list of double definitions). The kit makes 0x0070BD30 a thin row of 0x0070E710, and the pair is gone.
+
+## 2026-12-28 07:18 UTC A: the MAY line of 0070bd30 for C_SHARED_2A (A->C)
+A->C: 0070bd30 stands on the MAY list. Read here: animate_thing.hpp 223 in FableWin.pdb, marked as written in both PDBs, one overload besides the copy constructor. Nothing in Fable.exe calls it.
