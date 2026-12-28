@@ -253,3 +253,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SHARED_1B, 44 rows, stage 134c0c65aa085fcdac20b8477702cbec1fc78add (base 46ea2dce9f) read, in B2/in, sent to C: difference to 82d52e0a22 = source and test of 004133a0.
 - C_SHARED_1B: GATES_PASS at 4fe8cbe196, sha 134c0c65aa, 44 rows, in kits/C_SHARED_1B; C stores it. After its landing: C_ACTIONDTOR_1 build, C_GETSUBDEF_1 once more on that head.
 - C_SALOUTKS_1: body of GetMinBufferSamples behind an own switch (..._GETMINBUFFERSAMPLES, set in 00c5ed90 only), C asked; C_SHARED_2A may be built first.
+- C_SALOUTKS_1: own switch accepted, may be built. C_SHARED_2A: CVillageDef.h behind the switch ..._SETENEMYTOHEROSTATUS, final text sent to C.
