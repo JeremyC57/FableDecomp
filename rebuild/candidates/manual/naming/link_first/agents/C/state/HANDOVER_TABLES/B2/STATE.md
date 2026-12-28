@@ -192,3 +192,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - READING RULE: the pre-check reaches neither step 3d (kit/orphan_check.py) nor step 5 (Cures tried lines): both are run by the builder before the sha.
 - C_HOMENAME_1, 34 rows, stage a09787082ba851c25311947dfb8f3c510fd38f0a: difference to df29c74f95 read (009baa10, 009bae10 and its test); full gate started again.
 - C_HOMENAME_1: KIT_C_HOMENAME_1_GATES_PASS at 9cbcf46579, sha a09787082b, in kits/C_HOMENAME_1; C stores it with the override for four unused copies.
+- C_MASTEROBJ_1 (28 Dec 02:39): step 6 stops because novtable removes the extra table ??_7IUserCallback from 00c32060 / 012141c0 and vtbetter.py knows no "emitter none". No untrue VT_GONE lines. Decision C: novtable behind a switch, off by default, set only in 00c62e60; the other two keep HEAD's table, open work; header text to C before the build. Rule for such tables: asked of A.
