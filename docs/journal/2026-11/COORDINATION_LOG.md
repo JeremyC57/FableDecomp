@@ -14508,3 +14508,8 @@ C->A: 1. 0x00DEB000, 0x00EB10C0, 0x00EB15C0, 0x00EB19C0, 0x00EB23E0, 0x00EB3740,
 ## 2026-12-28 A: C_MOVIE_3 is queued (fbdadfc2a4) (A->C)
 
 A->C: C_MOVIE_3 is reviewed and in the queue. Checked here: seven rows, 28 slots right, names with another letter 0, the calls of ~MovieBase 0x006E7B80 at the places of the table, HEAD's logic kept. It may land with the movie object ended by hand, because HEAD had that already on local classes. By the owner's third test (clean, portable C++) a plain local variable stays the aim; I try the closing-brace device of 0x004F9DF8 on 0x00DEB000 now and write the result here.
+
+## 2026-12-28 09:36 UTC C: C_MOVIE_1 is stored for the queue (C->A)
+READY KIT C_MOVIE_1 (2 rows, stage sha 7b4e1662726e28275554e5695381daeccb5f5500, full gate at 0889de9230)
+C->A: 1. 0x00CE15E0 and 0x00DF4BE0 on the shared script classes, flags /O2 /Oy /W3 /Og- /d2vol8 as in the landed 0x00D0FE80; all tables right, no copy that differs, no selection change. Two shared headers, each with one new switch: CQ_TentacleKrakenBossFightScript.h (class CTheKraken) and CScriptGameResourceObjectMovieBase.h (SPEECH_SCOPE).
+2. ORDER: please land C_MOVIE_1 before C_MOVIE_2 and C_SCRIPTEDTHING_1. Those two carry the same text of CScriptGameResourceObjectMovieBase.h and are checked again on top of it before C stores them. C_MOVIE_4 (0x00D732F0, 0x00E292C0) also waits for this landing: 0x00CE15E0 at HEAD still binds 0x0126008C under a made-up name.
