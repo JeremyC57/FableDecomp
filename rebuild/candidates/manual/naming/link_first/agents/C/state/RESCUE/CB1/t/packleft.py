@@ -22,6 +22,8 @@ def retired(a,n,q):
     u=self_contained(F+'/obj/%s.obj'%a,n)
     if u: print('   copy counts:',u,n[:80],a); return False
     return True
+K=next((os.path.basename(os.path.dirname(f)) for f in glob.glob(L+'/k/*/folder.txt') if open(f).read().strip()==os.path.basename(F) and os.path.exists(os.path.dirname(f)+'/harm/DIFFCOPY_REF.tsv')),'')
+HARM={(q[1],q[2]) for q in (x.rstrip('\n').split('\t') for x in open(L+'/k/%s/harm/DIFFCOPY_REF.tsv'%K)) if len(q)>3} if K else set()   # proof lines: b3.sh gives the folder to the builder (--harmless), whose harmless_copy.py judges them
 for l in o.stdout.splitlines():
     if 'COPY DIFFERS' not in l: continue
     q=l.split(); a,n=q[0],q[3]
@@ -30,6 +32,7 @@ for l in o.stdout.splitlines():
     if os.path.exists(p):
         S,Y=read(p); old=any((y[0]==n or len(n)==110 and y[0].startswith(n)) and y[2]>0 for y in Y)   # copies.py cuts names at 110
     if old: print('HEAD debt',l[:200])
+    elif any(r==a and (s==n or len(n)==110 and s.startswith(n)) for r,s in HARM): print('PROOF LINE',l[:200])
     elif retired(a,n,q): print('NAME LEAVES',l[:200])
     else: bad+=1; print('LEFT OUT',l[:200])
 if os.path.exists(F+'/handrun.out'):

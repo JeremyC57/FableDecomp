@@ -1,3 +1,4 @@
+
 diff --git a/rebuild/src/compiled/00/a4/C3DAnimation2_Sizeof_00a4c1c0.cpp b/rebuild/src/compiled/00/a4/C3DAnimation2_Sizeof_00a4c1c0.cpp
 index 8016c7d..0ba9dde 100644
 --- a/rebuild/src/compiled/00/a4/C3DAnimation2_Sizeof_00a4c1c0.cpp
@@ -68,6 +69,18 @@ index 3f8cff0..c56a008 100644
 
 
 
+diff --git a/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp b/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp
+index ec89b9c..5e17e87 100644
+--- a/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp
++++ b/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp
+@@ -18,6 +18,7 @@
+ #define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+ #define FABLE_RETAIL_C3DANIMATION2
+ #define FABLE_RETAIL_C3DANIMATION2_SIZEOF
++#define FABLE_RETAIL_C3DANIMATION2_ALLOCATION
+ #define FABLE_RETAIL_CBANKFILEASYNCDATA_SIZEOF
+ #define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 diff --git a/rebuild/include/engine/C3DAnimation2.h b/rebuild/include/engine/C3DAnimation2.h
 index cca990c..f6c8cf4 100644
 --- a/rebuild/include/engine/C3DAnimation2.h

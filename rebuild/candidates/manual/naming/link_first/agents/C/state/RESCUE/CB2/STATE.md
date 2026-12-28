@@ -961,3 +961,14 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - 00:21:05 CONSOLE PRE6 OK, shaseq 13 started
 - 00:21:51 MISSROWS 14/14 tests PASS (first misses: test includes 00a25970's test, not in the sparse tree; the other = time limit at load 18). NOTE: ktest in wt_cb2_h needs rebuild/tests/00/a2/..00a25970_test.cpp
 - 00:22:36 CONSOLE sha f1e1c3c8e8 sent; WAIT accepted -> gate.sh C_CONSOLE_1
+- 00:24:25 CONSOLE accepted; two comment lines mended by hand + files_sha.py, sha bf284056e1, gate started; r/ texts equal
+- 00:26:19 NEW check for every kit before its build: research/localmodel.py wt_coord FILE.. (hit = question: use the header or say why in README). MOVIE_FLAG sweep on 00deb000 runs (r/MOVIE_FLAG/sweep.out)
+- 00:26:38 stopped my own GO FILLINSERT (pid 20318, waiting on G.lock): localmodel.py shows 34 hits; converting 0075c040 009d4010 00b83fc0 00b98170 007b5210 0081d9f0 (+00b21e90 00b22100) to the shared headers first; trials in r/C_FILLINSERT_1/v/lm. MISSROWS builds first
+- 00:34:22 CONSOLE gate PASSED 571d261cd7 (bf284056e1). MOVIE_FLAG: 203 values, none gives 636/66/87
+- 00:37:51 MOVIE HANDLE 00deb000 (c), do not try again: release visible, /d2inlT 1..800 step 5 + gaps, /d2inlS 1..200 step 5 + gaps (r/MOVIE_FLAG): 566/25/30, 566/25/46, 590/25/46, 590/66/30, 590/66/87, 673, 692, 615; never 636/66/87
+- MISSROWS BK STOP: test 00a5c5e0 REAL failure (00a25970's shared test includes 00a4c1c0.cpp; needs #define FABLE_RETAIL_C3DANIMATION2_ALLOCATION; six tests PASS with it); asked main: claim 00a25970 test only. tools/testinc2.py KIT = outside tests that include a kit row: run before every build. CONSOLE verdict sent, main stores it.
+- FILLINSERT localmodel: v/lm/*.cpp (lmgen.py, lmrun.sh) equal for 0075c040.a/d 00b83fc0.s 00b98170.s 007b5210.a; next 009d4010 0081d9f0 00b21e90 00b22100, then new e/ texts, tests that model them?, copychk
+- 00:39:37 MISSROWS: 00a25970 claimed (test only), added to in/all/e/et; README: put on top; chain + queue; use research/testinc.py wt_coord KITFOLDER on the stage before the sha; FILLINSERT approved by main (max 1 h per row). CONSOLE stored 2d74343c0c
+- 00:40:49 MISSROWS queued with 27 rows (00a25970 test). after PRE6: run 4 outside tests on the stage -> KIT/logs/outside_tests.log. FILLINSERT: all 8 vector rows + 00b21e90 00b22100 on shared headers (inc CPSCSplineBase.h: +1 decl ReadBinary), chain running
+- 00:46:15 MISSROWS PRE6 STOP include graph: added 00a25b20 00a26290 00a265b0 (claims asked), 30 rows, queued again; run_/w_ of C_TESTS_3 C_CONSOLE_1 reported to main (507 MB, disk 2.3 GB)
+- 00:48:36 main: FILLINSERT header texts ACCEPTED (4 headers); wanted: README table of what was tried for C3DVector.h switch (v/ib, szs2.py; written) + Inline-budget line in 00a91640 (written). MISSROWS claims 00a25b20 00a26290 00a265b0 given. HEAD d5dcf46c9f census full

@@ -14,8 +14,4 @@
 #include "engine/CIntelligentPointer.h"
 #include "stlport/fable_containers.h"
 
-namespace std {
-template void vector<CIntelligentPointer<CThingObject> >::_M_fill_insert(CIntelligentPointer<CThingObject>*,
-                                                                             unsigned int,
-                                                                             const CIntelligentPointer<CThingObject>&);
-}
+template void std::vector<CIntelligentPointer<CThingObject> >::_M_fill_insert(CIntelligentPointer<CThingObject>*, unsigned int, const CIntelligentPointer<CThingObject>&);

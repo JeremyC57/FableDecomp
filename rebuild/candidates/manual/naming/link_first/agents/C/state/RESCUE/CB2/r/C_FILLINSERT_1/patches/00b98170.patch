@@ -1,13 +1,49 @@
 diff --git a/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp b/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
-index 2fc3c7c..0adb7bb 100644
+index 2fc3c7c..ff7f1e2 100644
 --- a/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
 +++ b/rebuild/src/compiled/00/b9/stdvector_resize_00b98170.cpp
-@@ -23,7 +23,7 @@ public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
-     unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
-     FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
-     void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
+@@ -1,30 +1,15 @@
+-// std::vector::resize(unsigned int n, const T& value) -- Resize a counted-pointer vector with explicit destruction on shrink.
++// std::vector<CCountedPointer<CEngineSceneGrid> >::resize(size_type n, const value_type& x) -- shorter: erase the tail and destroy it; longer: insert copies of x at the end
+ // Leaf: ?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCEngineSceneGrid@@@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Identity: Own CEngineSceneGrid resize caller00b949a0 and reserve00b97af0 corroborate SceneGrid counted-pointer type; older generic helper labels are descriptive.
+-// Layout: original pointer wrapper is8bytes; STLport vector is12bytes.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __forceinline inline
+-#endif
+-class CThingBaseDef;class CParticleSimulation;class CEngineSceneGrid;class CCPPointerInfo;
+-template<class T>class CDefPointer{public:T* Object;~CDefPointer();};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B98170, 88 bytes, thiscall, `ret 8`. STLport 4.6 stl/_vector.h.
++// The element: CEngineSceneMap::Initialise 0x00B949A0 calls this resize; reserve 0x00B97AF0 has the same element.
++// Callees: __copy 0x00B967C0 and __destroy_aux 0x00B96920 (both __fastcall; from the expanded erase) and _M_fill_insert 0x00B97E90, all out of line.
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+-namespace std {
+-struct __false_type{__false_type(){}};
+-struct input_iterator_tag{};struct forward_iterator_tag:input_iterator_tag{};struct bidirectional_iterator_tag:forward_iterator_tag{};struct random_access_iterator_tag:bidirectional_iterator_tag{random_access_iterator_tag(){}};
+-template<class Input,class Output,class Distance>Output __fastcall __copy(Input,Input,Output,const random_access_iterator_tag&,Distance*);
+-template<class Iter>void __fastcall __destroy_aux(Iter,Iter,const __false_type&);
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A=allocator<T> >class vector {
+-public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+-    unsigned int size()const{return (unsigned int)(_M_finish-_M_start);}
+-    FABLE_FORCEINLINE T* erase(T* first,T* last){T* result=__copy(last,_M_finish,first,random_access_iterator_tag(),(int*)0);__destroy_aux(result,_M_finish,__false_type());_M_finish=result;return first;}
+-    void resize(unsigned int n,const T& value){if(n<size())erase(_M_start+n,_M_finish);else _M_fill_insert(_M_finish,n-size(),value);}
 -protected:void _M_fill_insert(T*,unsigned int,const T&);
-+void _M_fill_insert(T*,unsigned int,const T&);
- };
- }
- typedef CCountedPointer<CEngineSceneGrid> Element;
+-};
+-}
+-typedef CCountedPointer<CEngineSceneGrid> Element;
+-template void std::vector<Element>::resize(unsigned int,const Element&);
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CEngineSceneGrid;
++
++template void std::vector<CCountedPointer<CEngineSceneGrid> >::resize(unsigned int, const CCountedPointer<CEngineSceneGrid>&);

@@ -64,6 +64,18 @@ index 0000000..1a13541
 +};
 +FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7C);
 +#endif
+diff --git a/rebuild/include/engine/CPSCSplineBase.h b/rebuild/include/engine/CPSCSplineBase.h
+index 2f96c46..54f5f0d 100644
+--- a/rebuild/include/engine/CPSCSplineBase.h
++++ b/rebuild/include/engine/CPSCSplineBase.h
+@@ -15,6 +15,7 @@ public:
+  public:
+   CSplineRandomOffsetData(const CCardinalSpline&);
+   void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
++  void ReadBinary(CDataInputStream&);   // 0x00B22100
+ #ifdef FABLE_RETAIL_CPSCSPLINEBASE_INITIALISE_PARTS
+   // Opt-in (account C, 2026-12-26; row 0x00B215A0): names of Ego_r.pdb and FableWin.pdb; Initialise (FableWin.pdb 0x02F5CEF0) is inline in Fable.exe,
+   // OffsetSplinePositions stands at 0x00B206B0. No layout change.
 diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
 index b93cc5c..307fcdf 100644
 --- a/rebuild/include/stlport/fable_containers.h
