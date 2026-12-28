@@ -1,4 +1,4 @@
-# C_GETSUBDEF_1: every changed line against afc43a4078: 53 source files, 4498 lines. X is the class the row declares.
+# C_GETSUBDEF_1: every changed line against a682da34d1: 53 source files, 4498 lines. X is the class the row declares.
 # lines	files	pattern
 201	34	- };
 172	46	- }
@@ -361,7 +361,7 @@
 1	1	- virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
 1	1	- virtual ~X(); // ...
 
-# lines that fit no pattern, in full: 2629
+# lines that fit no pattern, in full: 2628
 005af64e	- // switch (the symbol temporaries). Logic: engine/CDefinitionManager.h's GetDef, the shared GetSubDef<T> body, the landed
 005af64e	+ // switch (the symbol temporaries). Logic: the shared bodies of GetDef<CThingBaseDef> (engine/CDefinitionManager.h) and GetSubDef<T>, the landed
 005af64e	+ // GetDef<CThingBaseDef> comes without its _SIZE_BODY switch: the file ends in size mode, so the copy equals 0x0042AF3C as it is, and with that switch 4 bytes
@@ -2988,6 +2988,5 @@
 00963640	+             PTargetThing = penemy;
 CDefClassBase_GetSubDef.h	(header) see README
 CDefString.h	(header) see README
-CTCBed.h	(header) see README
 CTCEnemy.h	(header) see README
 CTCHeroAttachableAppearanceModifiers.h	(header) see README

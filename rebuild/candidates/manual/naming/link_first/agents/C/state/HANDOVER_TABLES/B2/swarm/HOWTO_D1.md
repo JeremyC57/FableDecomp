@@ -115,7 +115,8 @@ Real minutes of the line, from the logs (build.log written, step 6, pk5, post, 6
 | C_LASTTABLES_1 | 2 | 11:58:58 | 12:02:13 | 3 after the build |
 | C_THINGCONSCIOUS_1 | 1 | 10:50:33 | 10:52:40 | 2 after the build |
 
-The build before build.log was timed only for C_GETSUBDEF_1.
+The build before build.log was timed only for C_GETSUBDEF_1. Its second build (21:17:20 to 21:48:49, another build running beside it) took 31.5 minutes.
+A second build at the same time in ANOTHER tree: `build6_l2.sh` / `afterg1_l2.sh` are the same scripts with `lanes/build2.lock` (coordinator's order, only while no gate runs).
 
 ## 8. Closing
 ```
@@ -146,6 +147,8 @@ For a swarm give every agent its own: two work trees, lane folder (tools copied,
 May run beside another kit's build, IF they have their own reading tree: stage.sh, mv.py (own folder), mkt.py, README, header diff. Processor: 4; long things with `nice -n 19`.
 
 ## 10. Traps
+- stagecheck.sh (end of fin6.sh) compiles in wt_coord, which can stand far behind: "not compiled" for a row that needs a newly landed header switch is a fault of that tree; look before you believe it.
+- close.sh prints `16 @J@` and the like: parts of mangled names, not open marks. Only GATEDSHA may be left.
 - The PIN is not moved by anybody: after a landing write it, else BASE.tsv fails or the kit gets an old head_sha1 in FILES.tsv and the gate says STALE.
 - A header in in/KIT/hdr that is equal to HEAD stops aphdr.py (assert): take it out of hdr and BASE.tsv. The same for a source or test equal to HEAD (apsrc.py).
 - The kit folder is deleted and made new by the build: hand-made logs (HEAD_PAIRS*) go in again afterwards; they do not change the stage sha.

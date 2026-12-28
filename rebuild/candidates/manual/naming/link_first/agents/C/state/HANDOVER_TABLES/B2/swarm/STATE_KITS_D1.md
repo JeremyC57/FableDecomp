@@ -3,7 +3,7 @@ S=SCRATCH ; L=$S/lanes/CB3 ; T=$S/cr/tmp1
 
 | Kit | Drafts | Done | Open | Accepted | Next command |
 |---|---|---|---|---|---|
-| **C_GETSUBDEF_1**, 53 rows | `$L/in/C_GETSUBDEF_1`, README `$L/sh2/README_C_GETSUBDEF_1.md`, kit `$S/codex_review/kits/C_GETSUBDEF_1` | first build 695d0175de (copy in `$L/keep695`), accepted by C, refused by the gate as STALE (CTCBed.h). Rebuild at a682da34d1 without CTCBed.h | see section 1 | whole kit; 7 HEAD pairs | section 1 |
+| **C_GETSUBDEF_1**, 53 rows | `$L/in/C_GETSUBDEF_1`, README `$L/sh2/README_C_GETSUBDEF_1.md`, kit `$S/codex_review/kits/C_GETSUBDEF_1` | first build 695d0175de (copy in `$L/keep695`), accepted by C, refused by the gate as STALE (CTCBed.h). Rebuilt at a682da34d1 without CTCBed.h: 3e24ce360b | gate | whole kit; 7 HEAD pairs | section 1 |
 | **C_GETSUBDEF_2**, 8 rows | drafts `$L/in/C_GETSUBDEF_2`, `$L/sh2/README_C_GETSUBDEF_2.md` | sources and 2 tests; no header | given to D4 (lane 4). Not mine any more. README marks @COPYLINE@ @THIRD@ @STAYS@ @CHECKS@ open, trial checks never finished | - | ask D4's state file |
 | **C_GETSUBDEF_3**, 16 rows | `$L/in/C_GETSUBDEF_3`, README `$L/sh2/README_C_GETSUBDEF_3.md`, tests text `$L/hn/tests7.py` | all sources, 2 headers, 14 tests (all pass), trial checks at afc43a4078 (`$L/sh2/g3b`) | section 2 | both headers accepted by C | section 2 |
 | **C_NMIX_1**, 57 rows | `$L/in/C_NMIX_1`, generators `$L/nm1`, tests text `$L/hn/tests8.py` | all sources equal in single compiles, 3 headers, comments; tests written but never run | section 3 | three headers accepted by main and C | section 3 |
@@ -13,7 +13,9 @@ Landed, nothing left to do: C_LASTTABLES_1, C_KRAKENBEAM_1, C_THINGCONSCIOUS_1, 
 `$L/out/WIP_*`, `KRAKEN_ENDATTACKBEAM`, `C_GETSUBDEF_later`, `drafts/C_SCRIPTPRED_1_left`: 00415e50, 00ef3f00, 007fc730, 007fc800 have landed. 00f051d0 (order: C_WCURE_3) and 00d71b30 (order: C_WCURE_9) landed in C_SCRIPTREST_3 and come again; the notes there say what was tried. 00659164 stands in C_GETSUBDEF_1.
 
 ## 1. C_GETSUBDEF_1
-@STATE1@
+- **BUILT at a682da34d1, stage sha 3e24ce360bc5ebd69d57dd0c89c18ecf412d9b46, 105 files** (28 December, 21:48). Against 695d0175de: engine/CTCBed.h is gone, the other 105 files are byte for byte the same. Outside the stage only FILES.tsv (that line), README.md (commit, 4 headers) and logs/DIFF_KINDS.txt changed. Closing checks clean (`$L/sh2/close_C_GETSUBDEF_1.out`), 53 tests PASS, 7 HEAD pairs as before.
+- **Next:** the gate (main). Do not touch the kit folder, `$L/b/C_GETSUBDEF_1`, `$L/runb_C_GETSUBDEF_1` until it has landed; after that delete them and `$L/nv/vtp/C_GETSUBDEF_1`, `$L/keep695*`.
+- fin log: "not compiled 00746860" is no fault of the kit: that random check compiles in wt_coord (4b37a93047), whose CTCBed.h does not have the switch of C_WHDR_ENG yet.
 - Expected in KIT.pk5.txt: 5 booked NEQ-GAINED lines, nothing else.
 - After it has landed: 45 of its 53 rows stand again in later kits (34 in C_NCURE_17, 5 in C_WSCRIPT_5): start those from its texts.
 - For later kits: comment in 00962c10 says 309 bytes, the function has 313; 006aebf0 calls CRegionDef +0x70 ProtectedTown, right is PreventHeroWeaponUse (rows come again in C_NIPT2_2 and C_NCURE_17).
@@ -55,3 +57,9 @@ Landed, nothing left to do: C_LASTTABLES_1, C_KRAKENBEAM_1, C_THINGCONSCIOUS_1, 
 - Tools: `nm1/cmp.py`, `df.py` (SDK object against Fable.exe), `cv.py` (CodeView).
 
 **For the hand-in:** 00c55270 comes from C_NMIX_17 with its edits (g_cpuDetected 0143bc78, g_cpuHasSSE2 0143bc7d, DetectCpu 00c52e40 -> `CSalCpuInfo cpu; cpu.HasSSE2()`, engine/CSalCpuInfo.h with FABLE_RETAIL_CSALCPUINFO_ALL): C_NMIX_17 leaves the row out. C has written the claims. C_NHEAD_3 starts from this kit's CSalPlatform.h. Finding: the kernels 00c7ab20 00c79440 00c79fd0 00c78a10 00c78970 are the SDK's mmxFirFade4Channel, mmxFirFade2Channel, mmxFir4Channel, mmxFir2Channel, mmxFirInitScale (C linkage); they keep their landed names here.
+
+## 4. C_GETSUBDEF_2: the order lists 28 rows, the draft has 8
+The other 20 were never in my draft and landed in no kit of mine. Measured at a682da34d1 on objects of HEAD and of the prepared texts (ord/ready with ord/hdr); own functions of the prepared texts not compared.
+- **Nothing to do (3):** 0042af3c 0042b040 00512fe0: homes, pick-any already.
+- **Come with later kits (12), prepared texts cure them:** 005b4a95 00706040 00846100 00846410 00868e50 00869020 008946e0 00894820 00894950 008da0f0 in C_NCURE_17, 005e4430 in C_NHARD_17, 00706b50 in C_NENGINE_1 / _2. At HEAD their copies of 0057ff92 / 0042b040 differ and are used; in the prepared texts every such copy is equal and pick-any, used and different 0.
+- **OPEN, in no kit (5), line in BACK.tsv:** 0057ff92 (GetSubDef<CAppearanceModifierDef>), 005935c4 (<CHeroSuitDef>), 006ae320 (<CGoldDef>) are homes that are still strong (selection NODUPLICATES); 005850fd holds an equal but strong copy of 0057ff92, 00646dbd an equal but strong copy of 0042b040. While 0057ff92 is strong, the pick-any copies of the 12 rows above will probably clash with it in step 6b (as 005b3d7a and 007cbdc0 do now with 005935c4 and 006ae320, two of the HEAD pairs of C_GETSUBDEF_1). They should go into C_GETSUBDEF_2 or before C_NCURE_17 and C_NENGINE_1. `??$` homes need a line in HOME_CHANGE.tsv, no MAY line.
