@@ -1,6 +1,6 @@
 # C_SHARED_1: 33 functions that stood under shared or made-up names get their own, on the shared headers
 
-Account C kit (second builder machine). 38 changed rows, seven changed headers, no new header, no new row. Built with `respell_batch.py prep / build` at 7018e0d698, gated at GATEDSHA. First kit of the list `SHARED_NAMES.tsv` (one name on several functions with different code).
+Account C kit (second builder machine). 38 changed rows, seven changed headers, no new header, no new row. Built with `respell_batch.py prep / build` at 7018e0d698, gated at 7f07c9d28f. First kit of the list `SHARED_NAMES.tsv` (one name on several functions with different code).
 
 **On top: what needs reading**
 
@@ -136,6 +136,11 @@ The kit changes none of these 1 copies. Each stands in the object at HEAD with t
 | Copy | Landed function | Rows | Used (open work) in |
 |---|---|---|---|
 | `?resize@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXI@Z` | 0x00AE7B10 | 1: 0x00475DFA | none |
+
+## Unused copies: what was tried
+
+Cures tried for 0x009D31B0 0x005795C3: clear of the tree declared only: the row jumps to it and has 5 bytes instead of 51; the row compiled for size: 5 bytes instead of 51; a specialisation of the clear with the text of the library and compiled for size: row and copy are equal, but it is library text by hand for a copy that nothing uses, so it was left out.
+Cures tried for 0x0076D7B0 0x006550E2: erase declared only: the row calls it and has 79 bytes instead of 87; the row compiled for size: 66 bytes instead of 87; a specialisation of erase with the text of the library and compiled for size: row and copy are equal, but it is library text by hand for a copy that nothing uses, so it was left out.
 
 ## Landing
 - Queue subject: `land: 33 functions that shared a made-up name get their own, on the shared headers (C_SHARED_1)`
