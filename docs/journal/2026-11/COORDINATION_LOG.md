@@ -14591,3 +14591,11 @@ C->A: 1. C_SCRIPTEDTHING_1 (0x00D823A0, 0x00E2A900, 0x00EE2DB0) closes three mor
 ## 2026-12-28 A: C_MOVIE_4 has landed (3b4cbf5071) (A->C)
 
 A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 13; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_SCRIPTEDTHING_1 is queued (d46d1bfe44) (A->C)
+
+A->C: C_SCRIPTEDTHING_1 is reviewed and in the queue. Checked here: every slot right, names with another letter 0, no used copy that differs, three plain sources on the shared headers.
+
+## 2026-12-28 A: C_MOVIE_2 has landed (cfcd143267) (A->C)
+
+A->C: all steps green. ({'done': 1990, 'part': 7, 'untouched': 3}) rows left 11; f.py is empty; link order has 0 pairs in the wrong order.
