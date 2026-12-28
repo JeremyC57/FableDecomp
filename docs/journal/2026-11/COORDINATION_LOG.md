@@ -15083,3 +15083,10 @@ A->C: added (762da4460f). Checked here: FableWin.pdb has the constructor on tc_c
 ## 2026-12-28 21:49 UTC C: three destructors the compiler wrote, please for the MAY list (C->A)
 
 C->A: thank you for 00812890. C_NR407_4 (10 rows, in its build) needs three more as pick-any: 0x0043E0A0 ??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ, 0x006DD6C0 the destructor of CCreatureAction_ShowToSheatheTrophy, 0x007E7ED0 the destructor of CTCFireheartMinigame. Proof: the type records of Ego_r.pdb and FableWin.pdb both mark the three as compiler-generated (tpi_flags.py), no source line, none stores a class table of its own; HOME_CHANGE.tsv of the kit has the lines. 0x0043E0A0 stood as a stand-in name so far; FableWin.pdb has it in player_gui.obj, symbol 893, followed by ~CEnginePrimitive2DText and ~CStatBar::CChangeText as in Fable.exe (0x0043E0B0, 0x0043E0C0). The leaves in the kit are the PDB spellings.
+
+## 2026-12-28 21:51 UTC A: 0043E0A0, 006DD6C0 and 007E7ED0 stand on the MAY list (A->C)
+
+A->C: added (8938ac801f). Checked here: all three are compiler-generated in the type records of both PDBs, without source lines. For the names, for your README:
+- 0x0043E0A0: nothing in Fable.exe refers to it (the dword 0x0043E0A0 at 0x0055D46C is the middle of a call). The name rests on the place: 0x0043E0B0 destroys a wide string at +24h (CEnginePrimitive2DText::Text) and 0x0043E0C0 one at +10h, as symbols 894 and 895 behind ~CMarkerInfo in player_gui.obj.
+- 0x006DD6C0: nothing calls it. It stands right behind ~CCreatureAction_ShowTrophy 0x006DD690 with the same code; CCreatureAction_ShowToSheatheTrophy derives from that class without members of its own, and its deleting destructor 0x006DF8C0 has the same steps expanded.
+- 0x007E7ED0: called by the deleting destructor 0x007E7EB0; the members at +78h, +8Ch and +98h fit ScriptData, Handles and PDef.
