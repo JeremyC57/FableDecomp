@@ -1,0 +1,1 @@
+009bae10.obj : error LNK2005: "public: void __thiscall CPersistContext::Init(class CCharString *,class CDefinitionManager *)" (?Init@CPersistContext@@QAEXPAVCCharString@@PAVCDefinitionManager@@@Z) already defined in 009baa10.obj

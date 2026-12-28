@@ -169123,7 +169123,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453815'
-        Module = '_unattributed'
+        Module = 'CCarrySlotDef'
         Source = '00/45/unattributed_operator_00453815.cpp'
         TestSource = '00/45/unattributed_operator_00453815_test.cpp'
         PassPattern = '00453815_TEST PASS'
@@ -169179,7 +169179,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e05ad'
-        Module = '_unattributed'
+        Module = 'CExplodingObjectDef'
         Source = '00/4e/unattributed_operator_004e05ad.cpp'
         TestSource = '00/4e/unattributed_operator_004e05ad_test.cpp'
         PassPattern = '004e05ad_TEST PASS'
@@ -173542,7 +173542,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453c20'
-        Module = '_unattributed'
+        Module = 'CContextSensitiveItemDef'
         Source = '00/45/unattributed_operator_00453c20.cpp'
         TestSource = '00/45/unattributed_operator_00453c20_test.cpp'
         PassPattern = '00453c20_TEST PASS'
@@ -173570,21 +173570,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dffc3'
-        Module = '_unattributed'
+        Module = 'CBedDef'
         Source = '00/4d/unattributed_operator_004dffc3.cpp'
         TestSource = '00/4d/unattributed_operator_004dffc3_test.cpp'
         PassPattern = '004dffc3_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e066c'
-        Module = '_unattributed'
+        Module = 'COpinionOfHeroDef'
         Source = '00/4e/unattributed_operator_004e066c.cpp'
         TestSource = '00/4e/unattributed_operator_004e066c_test.cpp'
         PassPattern = '004e066c_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e0f52'
-        Module = '_unattributed'
+        Module = 'CThingDrainLifeShotDef'
         Source = '00/4e/unattributed_operator_004e0f52.cpp'
         TestSource = '00/4e/unattributed_operator_004e0f52_test.cpp'
         PassPattern = '004e0f52_TEST PASS'
@@ -173598,7 +173598,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e1a26'
-        Module = '_unattributed'
+        Module = 'CLightningOrbDef'
         Source = '00/4e/unattributed_operator_004e1a26.cpp'
         TestSource = '00/4e/unattributed_operator_004e1a26_test.cpp'
         PassPattern = '004e1a26_TEST PASS'
@@ -249518,7 +249518,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007c3070'
-        Module = 'CCreatureActionBase'
+        Module = 'CTCDrainLife'
         Source = '00/7c/CCreatureActionBase_GetActionSpeedParameter_007c3070.cpp'
         TestSource = '00/7c/CCreatureActionBase_GetActionSpeedParameter_007c3070_test.cpp'
         PassPattern = '007c3070_TEST PASS'
@@ -284335,7 +284335,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00696560'
-        Module = 'CCountedPointer<CIVRecord_00696560>'
+        Module = 'CCountedPointer<CAnimationEntry>'
         Source = '00/69/CCountedPointerCIVRecord00696560_DeleteData_00696560.cpp'
         TestSource = '00/69/CCountedPointerCIVRecord00696560_DeleteData_00696560_test.cpp'
         PassPattern = '00696560_TEST PASS'

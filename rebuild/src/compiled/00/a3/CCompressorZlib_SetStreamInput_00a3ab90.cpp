@@ -1,17 +1,15 @@
-class CCompressorZlib { public:
-    char pad[0x1c];
-    void* streamInput;   // +0x1c
-    unsigned long size;  // +0x20
-    int field24;         // +0x24
-    int field28;         // +0x28
-    int field2c;         // +0x2c
-    void SetStreamInput(void* input, unsigned long size);
-};
-
-void CCompressorZlib::SetStreamInput(void* input, unsigned long sz)
+// CCompressorZlib::SetStreamInput(const void*, unsigned long) -- new input for the stream, no output yet
+// Leaf: ?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3AB90. Name: FableWin.pdb and Ego_r.pdb.
+// Layout: Stream +0x1c.
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM_INPUT
+#include "engine/CCompressorZlib.h"
+void CCompressorZlib::SetStreamInput(const void* src, unsigned long src_size)
 {
-    this->streamInput = input;
-    this->field28 = 0;
-    this->size = sz;
-    this->field2c = 0;
+    Stream.next_in = (unsigned char*)src;
+    Stream.next_out = 0;
+    Stream.avail_in = src_size;
+    Stream.avail_out = 0;
 }

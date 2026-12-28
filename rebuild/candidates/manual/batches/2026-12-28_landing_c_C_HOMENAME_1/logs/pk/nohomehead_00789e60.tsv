@@ -1,0 +1,5 @@
+??$GetInterface@UCTCModeOwner@@@CThing@@QBE_NPAPAUCTCModeOwner@@J@Z
+??$GetInterface@UCTCRangedBlocker@@@CThing@@QBE_NPAPAUCTCRangedBlocker@@J@Z
+??$GetInterface@VCTCCarrying@@@CThing@@QBE_NPAPAVCTCCarrying@@J@Z
+??$GetInterface@VCTCWeapon@@@CThing@@QBE_NPAPAVCTCWeapon@@J@Z
+?GetOwner@CTCHeroRangedAttacksMethods@@QBEPAVCThing@@XZ

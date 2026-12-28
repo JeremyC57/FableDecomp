@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00453815   RELOCATION_MATCH PASS   operator=
+004e05ad   RELOCATION_MATCH PASS   operator=
+004e1a26   RELOCATION_MATCH PASS   operator=
+00787c1b   RELOCATION_MATCH PASS   IsOpen
+00ea4de0   RELOCATION_MATCH PASS   MakeRandomComment
+
+WINS: 5
+  00453815 RELOCATION_MATCH CCarrySlotDef::??4CCarrySlotDef@@QAEAAV0@ABV0@@Z
+  004e05ad RELOCATION_MATCH CExplodingObjectDef::??4CExplodingObjectDef@@QAEAAV0@ABV0@@Z
+  004e1a26 RELOCATION_MATCH CLightningOrbDef::??4CLightningOrbDef@@QAEAAV0@ABV0@@Z
+  00787c1b RELOCATION_MATCH CTCTrapBase::?IsOpen@CTCTrapBase@@QBE_NXZ
+  00ea4de0 RELOCATION_MATCH CLostTraderTrader::?MakeRandomComment@CLostTraderTrader@CV_LostTraderScript@NScript@@AAEXXZ
+addr       parity           behav  name
+00453c20   RELOCATION_MATCH PASS   operator=
+004e066c   RELOCATION_MATCH PASS   operator=
+005b4771   RELOCATION_MATCH PASS   AddClothingMenuEntry
+00a14e80   MATCH            PASS   IsNavigationMapLoaded
+
+WINS: 4
+  00453c20 RELOCATION_MATCH CContextSensitiveItemDef::??4CContextSensitiveItemDef@@QAEAAV0@ABV0@@Z
+  004e066c RELOCATION_MATCH COpinionOfHeroDef::??4COpinionOfHeroDef@@QAEAAV0@ABV0@@Z
+  005b4771 RELOCATION_MATCH CTCInventoryClothing::?AddClothingMenuEntry@CTCInventoryClothing@@QAEXW4EClothingSuitPart@@PAVCComponent@NUISystem@@@Z
+  00a14e80 MATCH CNavigatorManager::?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z
+addr       parity           behav  name
+004dffc3   RELOCATION_MATCH PASS   operator=
+004e0f52   RELOCATION_MATCH PASS   operator=
+006d6810   MATCH            PASS   ModifyTrainableStatLevel
+00a66b10   MATCH            PASS   EmptyEventStore
+
+WINS: 4
+  004dffc3 RELOCATION_MATCH CBedDef::??4CBedDef@@QAEAAV0@ABV0@@Z
+  004e0f52 RELOCATION_MATCH CThingDrainLifeShotDef::??4CThingDrainLifeShotDef@@QAEAAV0@ABV0@@Z
+  006d6810 MATCH CTCHeroExperience::?ModifyTrainableStatLevel@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+  00a66b10 MATCH CMouse::?EmptyEventStore@CMouse@@IAEXXZ

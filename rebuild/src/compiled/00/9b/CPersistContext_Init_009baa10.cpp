@@ -1,27 +1,22 @@
-// CPersistContext::Init  0x009baa10  __fastcall(void)
-class CCharString;
-class CDefinitionManager;
-
-class CPersistContext {
-public:
-    void Init(CCharString *name, CDefinitionManager *defMgr);
-};
-
-struct CPersistContextLayout {
-    CDefinitionManager *defMgr;   // +0x00
-    char pad1[0x11];              // +0x04 .. +0x14
-    char flag15;                  // +0x15
-    char pad2[0x02];              // +0x16 .. +0x17
-    int  field18;                 // +0x18
-    char pad3[0x04];              // +0x1C
-    CCharString *name;            // +0x20
-};
-
-void CPersistContext::Init(CCharString *name, CDefinitionManager *defMgr)
+// CPersistContext::Init(CCharString&, const CDefinitionManager*) -- save as text into a string
+// Leaf: ?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009BAA10. Name: FableWin.pdb and Ego_r.pdb.
+// Unit: the constructor 0x009BAE10 stands in the same .cpp and expands this function; its row includes this file.
+// Layout: PDefinitionManager +0x00, UseCRCCheck +0x15, Mode +0x18, PStringToSaveTo +0x20.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_STRINGSAVE
+#include "fable_string.h"
+#include "engine/CPersistContext.h"
+void CPersistContext::Init(CCharString& string, const CDefinitionManager* definition_manager)
 {
-    CPersistContextLayout *self = reinterpret_cast<CPersistContextLayout *>(this);
-    self->field18 = 1;
-    self->name = name;
-    self->defMgr = defMgr;
-    self->flag15 = 0;
+    Mode = MODE_SAVE_TEXT;
+    PStringToSaveTo = &string;
+    PDefinitionManager = definition_manager;
+    UseCRCCheck = false;
+}
+
+CPersistContext::CPersistContext(CCharString& string)      // 0x009BAE10
+{
+    Init(string, 0);
 }

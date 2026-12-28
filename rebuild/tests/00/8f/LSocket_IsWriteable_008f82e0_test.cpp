@@ -1,61 +1,31 @@
+// Behaviour test for 0x008F82E0: LSocket::IsWriteable(milliseconds) -- asks select whether this one socket can be written
+// Every answer of select and of the set, the waiting time (50 microseconds for none, a thousand per millisecond otherwise), and the set with the socket alone in it.
 #include <stdio.h>
-struct timeval_t { long tv_sec; long tv_usec; };
-struct fdset_t { unsigned int fd_count; unsigned int fd_array[64]; };
-static int g_selResult = 0;
-static long g_lastUsec = 0;
-static int g_lastWhich = 0;
-static int sel(int nfds, fdset_t* r, fdset_t* w, fdset_t* e, const timeval_t* t)
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" bool __fastcall Function(void* socket, void* edx, long milliseconds);
+#pragma comment(linker, "/alternatename:@Function@12=?IsWriteable@LSocket@LHNetworkLib@@AAE_NJ@Z")
+static char g_socket[0x40]; static long g_milliseconds; static int g_select, g_isSet; static const void* g_set;
+extern "C" int __stdcall Select(int count, void* readable, const unsigned int* writeable, void* failed, const long* time)
 {
-    (void)nfds; (void)e;
-    g_lastUsec = t->tv_usec;
-    g_lastWhich = r ? 1 : (w ? 2 : 0);
-    if (g_selResult <= 0) { if (r) r->fd_count = 0; if (w) w->fd_count = 0; }
-    return g_selResult;
+    Log("select"); CHECK(count == 0 && !readable && !failed && writeable[0] == 1 && writeable[1] == 0x1234 && time[0] == 0 && time[1] == (g_milliseconds ? g_milliseconds * 1000 : 50)); g_set = writeable; return g_select;
 }
-static int isset(unsigned int fd, fdset_t* set)
-{
-    unsigned int i = 0;
-    for (i = 0; i < set->fd_count; ++i)
-        if (set->fd_array[i] == fd) return 1;
-    return 0;
-}
-#define FD_ZERO_T(set) ((set)->fd_count = 0)
-#define FD_SET_T(fd, set) do { if ((set)->fd_count < 64) (set)->fd_array[(set)->fd_count++] = (fd); } while (0)
-class LSocket {
-public:
-    unsigned int Socket;
-    bool IsWriteable(long timeoutMs);
-};
-bool LSocket::IsWriteable(long timeoutMs)
-{
-    timeval_t timeout;
-    timeout.tv_sec = 0;
-    if (timeoutMs == 0)
-        timeout.tv_usec = 50;
-    else
-        timeout.tv_usec = timeoutMs * 1000;
-    fdset_t writeSet;
-    FD_ZERO_T(&writeSet);
-    FD_SET_T(Socket, &writeSet);
-    int result = sel(0, 0, &writeSet, 0, &timeout);
-    if (result == -1)
-        return false;
-    if (result == 1 && isset(Socket, &writeSet))
-        return true;
-    return false;
-}
+extern "C" { void* g_selectImport = (void*)Select; }
+extern "C" int __stdcall IsSet(unsigned int socket, const void* set) { Log("isset"); CHECK(socket == 0x1234 && set == g_set); return g_isSet; }
+#pragma comment(linker, "/alternatename:__imp__select@20=_g_selectImport")
+#pragma comment(linker, "/alternatename:___WSAFDIsSet@8=_IsSet@8")
 int main()
 {
-    int ok = 1;
-    LSocket s;
-    s.Socket = 4;
-    g_selResult = 1;
-    if (s.IsWriteable(0) != true || g_lastUsec != 50 || g_lastWhich != 2) ok = 0;
-    if (s.IsWriteable(3) != true || g_lastUsec != 3000) ok = 0;
-    g_selResult = -1;
-    if (s.IsWriteable(1) != false) ok = 0;
-    g_selResult = 0;
-    if (s.IsWriteable(1) != false) ok = 0;
-    printf(ok ? "008f82e0_TEST PASS\n" : "008f82e0_TEST FAIL\n");
-    return ok ? 0 : 1;
+    static const long times[] = { 0, 1, 25, -3, 60000 }; memset(g_socket, 0x5A, sizeof g_socket); At<unsigned int>(g_socket, 0x38) = 0x1234; char was[sizeof g_socket]; memcpy(was, g_socket, sizeof was);
+    for (int t = 0; t < 5; ++t) for (g_select = -1; g_select < 4; ++g_select) for (g_isSet = 0; g_isSet < 3; ++g_isSet) {
+        g_milliseconds = times[t]; CHECK(Function(g_socket, 0, times[t]) == (g_select == 1 && g_isSet)); EXPECT(g_select == 1 ? "select isset " : "select ");
+    }
+    CHECK(!memcmp(was, g_socket, sizeof was));
+    printf(g_fails ? "008f82e0_TEST FAIL\n" : "008f82e0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

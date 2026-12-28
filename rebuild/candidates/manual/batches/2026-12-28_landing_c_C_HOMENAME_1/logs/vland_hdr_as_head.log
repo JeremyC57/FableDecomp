@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00693030   RELOCATION_MATCH PASS   SetAnimation
+00696560   RELOCATION_MATCH PASS   DeleteData
+007c3070   RELOCATION_MATCH PASS   GetSoulEffect
+0098ebc0   RELOCATION_MATCH PASS   OnFinishObject
+009c7d90   RELOCATION_MATCH PASS   Sizeof
+00a0d4f0   MATCH            PASS   AddInputProcess
+00a3add0   RELOCATION_MATCH PASS   InternalCompress
+
+WINS: 7
+  00693030 RELOCATION_MATCH CCreatureActionBase::?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z
+  00696560 RELOCATION_MATCH CCountedPointer<CAnimationEntry>::?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z
+  007c3070 RELOCATION_MATCH CTCDrainLife::?GetSoulEffect@CTCDrainLife@@QBEJXZ
+  0098ebc0 RELOCATION_MATCH CThreadedFileManager::?OnFinishObject@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
+  009c7d90 RELOCATION_MATCH NGameText::CTextEntry::?Sizeof@CTextEntry@NGameText@@QBEKXZ
+  00a0d4f0 MATCH CInputProcessManager::?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z
+  00a3add0 RELOCATION_MATCH CCompressorZlib::?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z
+addr       parity           behav  name
+00693b30   RELOCATION_MATCH PASS   CCreatureActionBase
+00789e60   RELOCATION_MATCH PASS   IsAbleToUseRangedWeapon
+008f82e0   RELOCATION_MATCH PASS   IsWriteable
+009baa10   MATCH            PASS   Init
+00a0ab50   RELOCATION_MATCH PASS   DrawCurrentBuffersAsIndexedTris
+00a24a70   MATCH            PASS   PeekPhysicsMesh
+00b2fc50   WARN RELOC_NAME: ?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z -> 00988320 labelled 'CShaderRenderManager::SetFogColour'
+00b2fc50   RELOCATION_MATCH PASS   RefreshD3DTransforms
+
+WINS: 7
+  00693b30 RELOCATION_MATCH CCreatureActionBase::??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z
+  00789e60 RELOCATION_MATCH CTCHeroRangedAttacks::?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ
+  008f82e0 RELOCATION_MATCH LSocket::?IsWriteable@LSocket@LHNetworkLib@@AAE_NJ@Z
+  009baa10 MATCH CPersistContext::?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
+  00a0ab50 RELOCATION_MATCH CRenderManagerCore::?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
+  00a24a70 MATCH C3DMeshInfo::?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ
+  00b2fc50 RELOCATION_MATCH CEngineCamera::?RefreshD3DTransforms@CEngineCamera@@QAEXXZ
+addr       parity           behav  name
+00693dc0   RELOCATION_MATCH PASS   CCreatureActionBase
+00798d90   RELOCATION_MATCH PASS   AddNewCustomer
+008f8440   WARN RELOC_NAME: ?erase@?$vector@DV?$allocator@D@std@@@std@@QAEPADPAD0@Z -> 0040f390 labelled 'Buffer_RellocateAndUpdateWritePointer'
+008f8440   RELOCATION_MATCH PASS   TryToSendDataFromQueue
+009bae10   MATCH            PASS   CPersistContext
+00a0b0a0   MATCH            PASS   SetViewTransform
+00a3ab90   MATCH            PASS   SetStreamInput
+00e50650   RELOCATION_MATCH PASS   GoTalkToBeardyBaldy
+
+WINS: 7
+  00693dc0 RELOCATION_MATCH CCreatureActionBase::??0CCreatureActionBase@@IAE@JJ@Z
+  00798d90 RELOCATION_MATCH CTCShopKeeper::?AddNewCustomer@CTCShopKeeper@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+  008f8440 RELOCATION_MATCH LSocket::?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ
+  009bae10 MATCH CPersistContext::??0CPersistContext@@QAE@AAVCCharString@@@Z
+  00a0b0a0 MATCH CRenderManagerCore::?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z
+  00a3ab90 MATCH CCompressorZlib::?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z
+  00e50650 RELOCATION_MATCH CV_BeardyBaldyScript::?GoTalkToBeardyBaldy@CV_BeardyBaldyScript@NScript@@QAEXXZ

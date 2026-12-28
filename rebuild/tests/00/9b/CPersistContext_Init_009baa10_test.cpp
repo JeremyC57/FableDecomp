@@ -1,52 +1,20 @@
-#include <cstdio>
-
-class CCharString;
-class CDefinitionManager;
-
-class CPersistContext {
-public:
-    void Init(CCharString *name, CDefinitionManager *defMgr);
-};
-
-struct CPersistContextLayout {
-    CDefinitionManager *defMgr;
-    char pad1[0x11];
-    char flag15;
-    char pad2[0x02];
-    int  field18;
-    char pad3[0x04];
-    CCharString *name;
-};
-
-void CPersistContext::Init(CCharString *name, CDefinitionManager *defMgr)
-{
-    CPersistContextLayout *self = reinterpret_cast<CPersistContextLayout *>(this);
-    self->field18 = 1;
-    self->name = name;
-    self->defMgr = defMgr;
-    self->flag15 = 0;
-}
-
+// Behaviour test for 0x009BAA10: CPersistContext::Init(string, definition manager) -- a context that saves as text into the string
+// Four fields are set: the definition manager, no check sum, the mode, the string; the rest stays.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* context, void* edx, void* string, const void* manager);
+#pragma comment(linker, "/alternatename:@Function@16=?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z")
 int main()
 {
-    unsigned char buf[0x40];
-    for (int i = 0; i < 0x40; ++i) buf[i] = 0xAB;
-
-    CCharString *fakeName = reinterpret_cast<CCharString *>(0x11223344);
-    CDefinitionManager *fakeMgr = reinterpret_cast<CDefinitionManager *>(0x55667788);
-
-    CPersistContext *ctx = reinterpret_cast<CPersistContext *>(buf);
-    ctx->Init(fakeName, fakeMgr);
-
-    CPersistContextLayout *L = reinterpret_cast<CPersistContextLayout *>(buf);
-    bool ok = true;
-    if (L->field18 != 1) ok = false;
-    if (L->name != fakeName) ok = false;
-    if (L->defMgr != fakeMgr) ok = false;
-    if (L->flag15 != 0) ok = false;
-
-    if (ok) printf("PERSISTINIT_OK\n");
-    else    printf("PERSISTINIT_FAIL f18=%d name=%p mgr=%p f15=%d\n",
-                   L->field18, (void*)L->name, (void*)L->defMgr, (int)L->flag15);
-    return ok ? 0 : 1;
+    char context[0x40], want[sizeof context], string[4], manager[4];
+    for (int fill = 0; fill < 256; fill += 51) for (int k = 0; k < 2; ++k) {
+        memset(context, fill, sizeof context); memset(want, fill, sizeof want); Function(context, 0, string, k ? manager : 0);
+        At<void*>(want, 0) = k ? manager : 0; want[0x15] = 0; At<long>(want, 0x18) = 1; At<void*>(want, 0x20) = string; CHECK(!memcmp(context, want, sizeof want));
+    }
+    printf(g_fails ? "009baa10_TEST FAIL\n" : "PERSISTINIT_OK\n");
+    return g_fails ? 1 : 0;
 }

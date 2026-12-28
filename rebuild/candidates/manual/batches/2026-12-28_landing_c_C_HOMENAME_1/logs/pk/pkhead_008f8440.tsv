@@ -1,0 +1,3 @@
+# leaf ?TryToSendDataFromQueue@LSocket@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CCharVector@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@CCharVector@@QBEIXZ
