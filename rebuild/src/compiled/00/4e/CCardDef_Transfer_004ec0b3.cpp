@@ -1,25 +1,16 @@
+// CCardDef::Transfer(CPersistContext& context) -- loads or saves the two words of a card definition
 // Leaf: ?Transfer@CCardDef@@UAEXAAVCPersistContext@@@Z
-#pragma optimize("s",on)
-struct CSubA { char b[4]; };
-struct CSubB { char b[4]; };
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004EC0B3, 33 bytes, thiscall, `ret 4`, compiled for size; its only reference is slot 18 of the class table 0x01243A44 (at 0x01243A8C).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callee: CPersistContext::Transfer<long> 0x00431102, for CardName +0x3C and CardVal +0x40.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#include "engine/CCardDef.h"
+#include "engine/CPersistContext.h"
 
-class CPersistContext { public:
-    // this=ecx=ctx, member pointer pushed on stack -> __fastcall push;call
-    template <class T> void Transfer(T& value);   // callee at 0x431102
-};
-
-class CCardDef { public:
-    char pad3c[0x38];
-    CSubA m3c;   // sub-object at +0x3c
-    CSubB m40;   // sub-object at +0x40
-    virtual void Transfer(CPersistContext& ctx);
-    void TransferB(CPersistContext& ctx); // base transfer at 0x4595a3, takes &self->m40
-};
-
-void CCardDef::Transfer(CPersistContext& ctx)
+void CCardDef::Transfer(CPersistContext& context)
 {
-    ctx.Transfer(*(long*)(&this->m3c));
-    // second call: this=ecx=ctx, pushes &self->m40, target 0x4595a3
-    reinterpret_cast<CPersistContext*>(&ctx)->Transfer(*(long*)(reinterpret_cast<CSubA*>(&this->m40)));
+    context.Transfer(CardName);
+    context.Transfer(CardVal);
 }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CCardDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.

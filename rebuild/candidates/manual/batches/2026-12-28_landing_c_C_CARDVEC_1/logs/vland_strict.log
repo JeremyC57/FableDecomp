@@ -1,0 +1,17 @@
+addr       parity           behav  name
+004db97b   RELOCATION_MATCH PASS   _Rb_tree_base
+004fa0a9   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CCardDef>
+
+WINS: 2
+  004db97b RELOCATION_MATCH std::_Rb_tree_base::??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@1@@Z
+  004fa0a9 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCCardDef@@@CPersistContext@@QAEXAAV?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@@Z
+addr       parity           behav  name
+004db9c8   RELOCATION_MATCH PASS   _Rb_tree_base
+
+WINS: 1
+  004db9c8 RELOCATION_MATCH std::_Rb_tree_base::??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@1@@Z
+addr       parity           behav  name
+004ebdf1   RELOCATION_MATCH PASS   _Construct
+
+WINS: 1
+  004ebdf1 RELOCATION_MATCH std::??$_Construct@VCCardPositionsDef@@V1@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z

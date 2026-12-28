@@ -1,0 +1,8 @@
+selection	2	2	same
+size	100	100	same
+value	0	0	same
+bytes	22568c9fe22aa9de0ef7727fd73e1eab637ac7d5	22568c9fe22aa9de0ef7727fd73e1eab637ac7d5	same
+relocs	2	2	same
+  reloc	+2e	type 20	?erase@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEPAVCBlurredAttitudesDef@@PAV3@0@Z
+  reloc	+5a	type 20	?_M_fill_insert@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXPAVCBlurredAttitudesDef@@IABV3@@Z
+IDENTICAL

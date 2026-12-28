@@ -1,30 +1,15 @@
-// std::__destroy_aux<CCardDef*>(first, last, const __false_type&) -- destroy each CCardDef in [first, last)
-// Leaf: ??$__destroy_aux@PAVCCardDef@@@std@@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DA636, 28 bytes, `ret 4` (/Gr: ecx = first, edx = last, the tag on the stack).
-// Identity: STLport `__destroy_aux(first, last, __false_type)`: one `_Destroy(&*first)` per element, i.e. a call of
-// the virtual destructor (slot 0, the scalar deleting destructor with flag 0) at a 0x44 stride. Callers: the
-// vector<CCardDef> _M_clear 0x004EC01C and that vector's _M_insert_overflow; the element is CCardDef (the vector's
-// copy-construct helper 0x004EC08A stores vtable 0x01243A44 = `.?AVCCardDef@@`). The old DestroyRange_Elem / vector _Destroy labels
-// were descriptive / propagated.
+// std::__destroy_aux(CCardDef*, CCardDef*, const __false_type&) -- STLport 4.6 _construct.h: destroys each definition of the range
+// Leaf: ??$__destroy_aux@PAVCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DA636, 28 bytes, the range in ecx and edx, `ret 4`, compiled for size; six calls, one of them at 0x004EC02A in _M_clear 0x004EC01C.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
+// Each element is destroyed through slot 0 of its class table 0x01243A44; an element has 0x44 bytes.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #pragma optimize("s", on)
+#include "engine/CCardDef.h"
 
-class CCardDef {
-public:
-    virtual ~CCardDef();
-    unsigned char _body[0x40];
-};
-
-namespace std {
-struct __false_type { };
-
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-
-template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
-
-template void __fastcall __destroy_aux<CCardDef*>(CCardDef*, CCardDef*, const __false_type&);
-}
+template void std::__destroy_aux<CCardDef*>(CCardDef*, CCardDef*, const std::__false_type&);

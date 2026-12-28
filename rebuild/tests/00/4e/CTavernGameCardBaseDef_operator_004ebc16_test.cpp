@@ -1,79 +1,39 @@
-// behaviour test for CTavernGameCardBaseDef::operator= (0x004EBC16): every member copied, base assignment called, *this returned
-#include <cstdio>
-static int g_base = 0, g_ops = 0;
-class CDefClassBase { public: unsigned char _body[0x25]; CDefClassBase& operator=(const CDefClassBase& o) { ++g_base; for (int i = 0; i < 0x25; ++i) _body[i] = o._body[i]; return *this; } };
- class CRGBColour { public: unsigned char B, G, R, A; }; class C2DVector { public: float X, Y; };struct CCardPositionsVector { unsigned long m_words[3]; CCardPositionsVector& operator=(const CCardPositionsVector& o) { ++g_ops; for (int i = 0; i < 3; ++i) m_words[i] = o.m_words[i]; return *this; } };struct CCardDefVector { unsigned long m_words[3]; CCardDefVector& operator=(const CCardDefVector& o) { ++g_ops; for (int i = 0; i < 3; ++i) m_words[i] = o.m_words[i]; return *this; } };
-class CTavernGameCardBaseDef : public CDefClassBase { public:
-    long ControlType;
-    float CardWidth;
-    float CardHeight;
-    float ImpulseScaleXbox;
-    float ImpulseScalePC;
-    long PointerModel;
-    float MoveSpeed;
-    float TurnSpeed;
-    float PointerHeightOffset;
-    long PointerParticleEffect;
-    float HighlightWidth;
-    CRGBColour HighlightColourGood;
-    CRGBColour HighlightColourBad;
-    float CardSeparation;
-    float TableSeparation;
-    C2DVector PackOffset;
-    CCardPositionsVector CardOrders;
-    CCardDefVector CardPack;
-    CTavernGameCardBaseDef& operator=(const CTavernGameCardBaseDef& other);
-};
-CTavernGameCardBaseDef& CTavernGameCardBaseDef::operator=(const CTavernGameCardBaseDef& other)
+// Behaviour test for 0x004EBC16, CTavernGameCardBaseDef::operator=, linked with the row's object: the base first, then every field from +0x28 to +0x6B is copied, then the
+// vectors CardOrders +0x6C and CardPack +0x78 are assigned by their own functions; nothing is written behind the object or to the source.
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+// Every call the function makes is written down as text and compared with what is wanted.
+static char g_log[2048];
+static void Note(const char* text, ...)
 {
-    CDefClassBase::operator=(other);
-    ControlType = other.ControlType;
-    CardWidth = other.CardWidth;
-    CardHeight = other.CardHeight;
-    ImpulseScaleXbox = other.ImpulseScaleXbox;
-    ImpulseScalePC = other.ImpulseScalePC;
-    PointerModel = other.PointerModel;
-    MoveSpeed = other.MoveSpeed;
-    TurnSpeed = other.TurnSpeed;
-    PointerHeightOffset = other.PointerHeightOffset;
-    PointerParticleEffect = other.PointerParticleEffect;
-    HighlightWidth = other.HighlightWidth;
-    HighlightColourGood = other.HighlightColourGood;
-    HighlightColourBad = other.HighlightColourBad;
-    CardSeparation = other.CardSeparation;
-    TableSeparation = other.TableSeparation;
-    PackOffset = other.PackOffset;
-    CardOrders = other.CardOrders;
-    CardPack = other.CardPack;
-    return *this;
+    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
+    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
 }
+
+static unsigned long g_to[0x24], g_from[0x24], g_keep[0x24];           // 0x84 bytes each and three words behind
+static int At(const void* p, const unsigned long* s) { int d = (int)((const char*)p - (const char*)s); return d >= 0 && d < 0x84 ? d : -1; }
+static void* Told(const char* what, void* to, const void* from) { Note("%s %x from %x; ", what, At(to, g_to), At(from, g_from)); return to; }
+extern "C" void* __fastcall Base(void* self, int, const void* other) { return Told("base", self, other); }
+extern "C" void* __fastcall Orders(void* self, int, const void* other) { return Told("orders", self, other); }
+extern "C" void* __fastcall Pack(void* self, int, const void* other) { return Told("pack", self, other); }
+#pragma comment(linker, "/alternatename:??4CDefClassBase@@QAEAAV0@ABV0@@Z=@Base@12")
+#pragma comment(linker, "/alternatename:??4?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEAAV01@ABV01@@Z=@Orders@12")
+#pragma comment(linker, "/alternatename:??4?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAV01@ABV01@@Z=@Pack@12")
+extern "C" void* __fastcall Assign(void* self, int, const void* other);
+#pragma comment(linker, "/alternatename:@Assign@12=??4CTavernGameCardBaseDef@@QAEAAV0@ABV0@@Z")
+static int Fail(const char* what) { printf("FAIL %s: %s\n", what, g_log); return 1; }
+
 int main()
 {
-    CTavernGameCardBaseDef a, b;
-    unsigned char* pa = (unsigned char*)&a; unsigned char* pb = (unsigned char*)&b;
-    for (unsigned int i = 0; i < sizeof(a); ++i) { pa[i] = (unsigned char)(i * 7 + 3); pb[i] = 0; }
-    CTavernGameCardBaseDef* r = &(b = a);
-    int bad = (r != &b) || g_base != 1;
-    { const unsigned char* x = (const unsigned char*)&a.ControlType; const unsigned char* y = (const unsigned char*)&b.ControlType; for (unsigned int i = 0; i < sizeof(a.ControlType); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.CardWidth; const unsigned char* y = (const unsigned char*)&b.CardWidth; for (unsigned int i = 0; i < sizeof(a.CardWidth); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.CardHeight; const unsigned char* y = (const unsigned char*)&b.CardHeight; for (unsigned int i = 0; i < sizeof(a.CardHeight); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.ImpulseScaleXbox; const unsigned char* y = (const unsigned char*)&b.ImpulseScaleXbox; for (unsigned int i = 0; i < sizeof(a.ImpulseScaleXbox); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.ImpulseScalePC; const unsigned char* y = (const unsigned char*)&b.ImpulseScalePC; for (unsigned int i = 0; i < sizeof(a.ImpulseScalePC); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.PointerModel; const unsigned char* y = (const unsigned char*)&b.PointerModel; for (unsigned int i = 0; i < sizeof(a.PointerModel); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.MoveSpeed; const unsigned char* y = (const unsigned char*)&b.MoveSpeed; for (unsigned int i = 0; i < sizeof(a.MoveSpeed); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.TurnSpeed; const unsigned char* y = (const unsigned char*)&b.TurnSpeed; for (unsigned int i = 0; i < sizeof(a.TurnSpeed); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.PointerHeightOffset; const unsigned char* y = (const unsigned char*)&b.PointerHeightOffset; for (unsigned int i = 0; i < sizeof(a.PointerHeightOffset); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.PointerParticleEffect; const unsigned char* y = (const unsigned char*)&b.PointerParticleEffect; for (unsigned int i = 0; i < sizeof(a.PointerParticleEffect); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.HighlightWidth; const unsigned char* y = (const unsigned char*)&b.HighlightWidth; for (unsigned int i = 0; i < sizeof(a.HighlightWidth); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.HighlightColourGood; const unsigned char* y = (const unsigned char*)&b.HighlightColourGood; for (unsigned int i = 0; i < sizeof(a.HighlightColourGood); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.HighlightColourBad; const unsigned char* y = (const unsigned char*)&b.HighlightColourBad; for (unsigned int i = 0; i < sizeof(a.HighlightColourBad); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.CardSeparation; const unsigned char* y = (const unsigned char*)&b.CardSeparation; for (unsigned int i = 0; i < sizeof(a.CardSeparation); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.TableSeparation; const unsigned char* y = (const unsigned char*)&b.TableSeparation; for (unsigned int i = 0; i < sizeof(a.TableSeparation); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.PackOffset; const unsigned char* y = (const unsigned char*)&b.PackOffset; for (unsigned int i = 0; i < sizeof(a.PackOffset); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.CardOrders; const unsigned char* y = (const unsigned char*)&b.CardOrders; for (unsigned int i = 0; i < sizeof(a.CardOrders); ++i) if (x[i] != y[i]) bad = 1; }
-    { const unsigned char* x = (const unsigned char*)&a.CardPack; const unsigned char* y = (const unsigned char*)&b.CardPack; for (unsigned int i = 0; i < sizeof(a.CardPack); ++i) if (x[i] != y[i]) bad = 1; }
-    for (int i = 0; i < 0x25; ++i) if (a._body[i] != b._body[i]) bad = 1;
-    if (bad) { std::printf("004ebc16_TEST FAIL\n"); return 1; }
-    std::printf("004ebc16_TEST PASS\n");
+    int i;
+    for (i = 0; i < 0x24; ++i) { g_to[i] = 0x11110000 + i; g_from[i] = 0x3f820000 + i * 0x101; }   // as floats these are ordinary numbers
+    memcpy(g_keep, g_from, sizeof g_from);
+    if (Assign(g_to, 0, g_from) != g_to) return Fail("result");
+    if (strcmp(g_log, "base 0 from 0; orders 6c from 6c; pack 78 from 78; ") != 0) return Fail("calls");
+    for (i = 0; i < 0x24; ++i) if (g_to[i] != (i >= 0x28 / 4 && i < 0x6c / 4 ? g_from[i] : 0x11110000 + i)) return Fail("a field");
+    if (memcmp(g_keep, g_from, sizeof g_from) != 0) return Fail("write to the source");
+    printf("004ebc16_TEST PASS\n");
     return 0;
 }

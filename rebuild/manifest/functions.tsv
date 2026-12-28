@@ -6795,9 +6795,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004db8fb	Alloc_32ByteStruct	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc32ByteStruct_004db8fb.cpp
 004db91f	clear	std::_Rb_tree<long,std::pair<const long,long>,std::_Select1st<std::pair<const long,long> >,std::less<long>,std::allocator<std::pair<const long,long> > >	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004db91f.cpp
 004db948	_Rb_tree_base<struct_std::pair<long_const,_long>,_class_std::allocator<struct_std::pair<long_const,_long>>>	std::_Rb_tree_base<struct_std::pair<long_const,_long>,_class_std::allocator<struct_std::pair<long_const,_long>>>	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc24ByteStruct5_004db948.cpp
-004db97b	Alloc_64ByteStruct	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc64ByteStruct_004db97b.cpp
+004db97b	_Rb_tree_base	std::_Rb_tree_base	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc64ByteStruct_004db97b.cpp
 004db99f	RbTree_Clear_004db99f	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004db99f.cpp
-004db9c8	Alloc_24ByteStruct_6	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc24ByteStruct6_004db9c8.cpp
+004db9c8	_Rb_tree_base	std::_Rb_tree_base	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc24ByteStruct6_004db9c8.cpp
 004db9ec	clear	std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> > >	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004db9ec.cpp
 004dba15	Alloc_28ByteStruct_2	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\global_Alloc28ByteStruct2_004dba15.cpp
 004dba39	RbTree_Clear_004dba39	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCCarryable_OnKill_004dba39.cpp
@@ -8090,11 +8090,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ebe62	_Vector_base	std::_Vector_base	unknown	undefined	0		0	yes	accepted									
 004ebe96	`scalar_deleting_destructor'	CCardPositionsDef	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CEngineSubPrimitiveText_scalardeletingdestructor_004ebe96.cpp
 004ebebc	Copy	CCardPositionsDef	__thiscall	void	2	CCardPositionsDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CCardPositionsDef_Copy_004ebebc.cpp
-004ebedb	Pair_CCharString_CArray_AllocateCopyConstruct	_global	unknown	undefined	0		0	yes	accepted									
+004ebedb	_M_allocate_and_copy	std::vector<CCardPositionsDef>	unknown	undefined	0		0	yes	accepted									
 004ebf22	Transfer	CCardPositionsDef	__thiscall	void	2	CCardPositionsDef *,CPersistContext &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CCardPositionsDef_Transfer_004ebf22.cpp
 004ebf32	operator=	std::vector<CCardDef>	unknown	undefined	0		0	yes	accepted									
 004ec01c	_M_clear	std::vector<CCardDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004ec01c.cpp
-004ec03f	VectorReallocateCopyConstruct	_global	unknown	undefined	0		0	yes	accepted									
+004ec03f	__copy_ptrs	std	unknown	undefined	0		0	yes	accepted									
 004ec08a	_Construct<CCardDef, CCardDef>	std	__fastcall	void	3	allocator<CShoveHaPennyRegionDef> *,CShoveHaPennyRegionDef *,CShoveHaPennyRegionDef *	1	yes	accepted									
 004ec0af	GetSizeofClass	CCardDef	__thiscall	ulong	1	CCardDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CCardDef_GetSizeofClass_004ec0af.cpp
 004ec0b3	Transfer	CCardDef	__thiscall	bool	2	CEngine *,C3DBoundingBox *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CCardDef_TransferCCardDefUAEXAAVCPersistContextZ_004ec0b3.cpp
@@ -8200,7 +8200,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004f9db7	__copy_ptrs<CCardPositionsDef*,CCardPositionsDef*>	std	unknown	undefined	0		0	yes	accepted									
 004f9df8	_M_fill_insert	std::vector<CCardPositionsDef>	unknown	undefined	0		0	yes	accepted									
 004f9f62	__copy_backward_ptrs<CCardPositionsDef*,CCardPositionsDef*>	std	unknown	undefined	0		0	yes	accepted									
-004f9fa3	_M_insert_overflow	std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef> >	unknown	undefined	0		0	yes	accepted									
+004f9fa3	_M_insert_overflow	std::vector<CCardPositionsDef>	unknown	undefined	0		0	yes	accepted									
 004fa087	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 004fa0a9	TransferVectorOfSubComponents<CCardDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>_> *	1	yes	accepted									
 004fa1a8	resize	std::vector<CCardDef, std::allocator<CCardDef>>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
@@ -8208,7 +8208,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004fa22c	Vector_CopyElements_Destroy	_global	unknown	undefined	0		0	yes	accepted									
 004fa277	_M_fill_insert	std::vector<CCardDef>	unknown	undefined	0		0	yes	accepted									
 004fa3e3	__copy_backward_ptrs<CCardDef*,CCardDef*>	std	unknown	undefined	0		0	yes	accepted									
-004fa434	_M_insert_overflow	std::vector<CCardDef,std::allocator<CCardDef> >	unknown	undefined	0		0	yes	accepted									
+004fa434	_M_insert_overflow	std::vector<CCardDef>	unknown	undefined	0		0	yes	accepted									
 004fa516	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 004fa550	ScalarDeletingDestructor	CIDrawWorldMap	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004fa7f0	ConvertFromOld	COldFileFormatMapHeader8	__thiscall	undefined	2	CRadialBlurEntry *,CRadialBlurEntry *	0	yes	accepted									
@@ -15193,7 +15193,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0067ca70	UninitFillN_CBlurredAttitudesDef_0067ca70	_global	unknown	undefined	0		0	yes	accepted									
 0067cad0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 0067cb20	_M_insert_overflow	std::vector<CBlurredAttitudesDef>	unknown	undefined	0		0	yes	accepted									
-0067cc50	_M_fill_insert	CBlurredAttitudesDefVector	unknown	undefined	0		0	yes	accepted									
+0067cc50	_M_fill_insert	std::vector<CBlurredAttitudesDef>	unknown	undefined	0		0	yes	accepted									
 0067cdb0	Transfer	CBlurredAttitudesDef	__thiscall	void	2	CBlurredAttitudesDef *,CPersistContext &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CBlurredAttitudesDef_Transfer_0067cdb0.cpp
 0067cdd0	resize	std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>>	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 0067ce40	Copy	COpinionReactionManagerDef	__thiscall	void	2	COpinionReactionManagerDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\COpinionReactionManagerDef_Copy_0067ce40.cpp

@@ -1,0 +1,17 @@
+selection	2	2	same
+size	344	344	same
+value	0	0	same
+bytes	d74d9698d5d82572aa0b189d801d17e8ad1e390e	d74d9698d5d82572aa0b189d801d17e8ad1e390e	same
+relocs	11	11	same
+  reloc	+40	type 20	??0CBlurredAttitudesDef@@QAE@ABV0@@Z
+  reloc	+80	type 20	??$__uninitialized_copy@PAVCBlurredAttitudesDef@@PAV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@0@@Z
+  reloc	+9b	type 20	??$__copy_backward@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+b9	type 20	??$__uninitialized_fill_n@PAVCBlurredAttitudesDef@@IV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+da	type 20	??$__uninitialized_copy@PAVCBlurredAttitudesDef@@PAV1@@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@0@@Z
+  reloc	+f6	type 20	??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z
+  reloc	+106	type 20	_free
+  reloc	+117	type 20	_free
+  reloc	+126	type 6	??_7CDefPointeeBase@@6B@
+  reloc	+12b	type 20	??1CResource@@UAE@XZ
+  reloc	+14c	type 20	?_M_insert_overflow@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEXPAVCBlurredAttitudesDef@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

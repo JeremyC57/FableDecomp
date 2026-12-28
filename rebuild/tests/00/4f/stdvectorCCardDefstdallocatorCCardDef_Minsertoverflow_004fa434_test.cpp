@@ -1,62 +1,80 @@
-// Behaviour test for 0x004fa434 std::vector<CCardDef>::_M_insert_overflow(position, x, __false_type, n, atEnd): the
-// block grows to size + max(size, n), the prefix [start, position), n copies of x and (unless atEnd) the suffix
-// [position, finish) are copy-constructed in order, the old block is cleared and start/finish/end are re-set.
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x004FA434, vector<CCardDef>::_M_insert_overflow, linked with the row's object: a new block of the size plus the larger of the size and the
+// number of new elements; the elements before the place, the new ones and the elements behind it are built in it, then the old ones go.
+// The headers with the switches of the row.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCardDef.h"
+#include <stdlib.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
 
-static int g_copies = 0;
-static int g_clears = 0;
-
-struct ElemModel {                                  // CCardDef stand-in (0x44 bytes retail)
-    long Key;
-    long Payload[16];
-    ElemModel() : Key(0) { for (int i = 0; i < 16; ++i) Payload[i] = 0; }
-    ElemModel(const ElemModel& o) : Key(o.Key) { ++g_copies; for (int i = 0; i < 16; ++i) Payload[i] = o.Payload[i]; }
+// Every call the function makes is written down as text and compared with what is wanted.
+static char g_log[2048];
+static void Note(const char* text, ...)
+{
+    size_t used = strlen(g_log); if (used > sizeof g_log - 80) return;
+    va_list list; va_start(list, text); _vsnprintf(g_log + used, sizeof g_log - used - 1, text, list); va_end(list);
+}
+struct Element {                                                       // stands in the storage in place of a definition: the same size, a class table of its own
+    virtual void* Destroy(unsigned flags);
+    unsigned char body[68 - 4];
 };
+static Element g_a[9], g_b[9], g_c[17];                                // the vector's storage, the other vector's storage, a new block; one element more than used, so that no end is another's begin
+static const char* Place(const void* p)                                // a0 is the first element of g_a, b2 the third of g_b, ? is no element
+{
+    static char text[8][16]; static int turn = 0; char* t = text[turn++ & 7];
+    const char* q = (const char*)p; const char* s[3] = { (const char*)g_a, (const char*)g_b, (const char*)g_c }; int n[3] = { 8, 8, 16 };
+    if (p == 0) return "0";
+    for (int i = 0; i < 3; ++i) if (q >= s[i] && q <= s[i] + n[i] * 68 && (q - s[i]) % 68 == 0) { sprintf(t, "%c%d", 'a' + i, (int)((q - s[i]) / 68)); return t; }
+    return "?";
+}
+void* Element::Destroy(unsigned flags) { Note("destroy %s %u; ", Place(this), flags); return this; }
+struct Vector { Element* first; Element* last; Element* end; };
+static bool Is(const Vector& v, const Element* first, int n, int room) { return v.first == first && v.last == first + n && v.end == first + room; }
+static int Wrong(const char* where, const char* want) { printf("FAIL %s: got '%s', wanted '%s'\n", where, g_log, want); return 1; }
+#define CHECK(where, want, state) if (strcmp(g_log, want) != 0 || !(state)) return Wrong(where, want)
 
-static void construct(ElemModel* p, const ElemModel& v) { if (p) new (p) ElemModel(v); }
+template<> void __fastcall std::_Construct<CCardDef,CCardDef>(CCardDef* to, const CCardDef& from) { Note("construct %s from %s; ", Place(to), Place(&from)); }
+extern "C" void __fastcall Clear(Vector* v) { Note("clear %s to %s; ", Place(v->first), Place(v->last)); }
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXXZ=@Clear@4")
+static int g_watch = 0;
+static unsigned long g_pool[0x4000];
+static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (g_watch) { Note("malloc %u; ", (unsigned)size); return g_c; }
+    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;           // for the C library itself
+    return g_used > sizeof g_pool / 4 ? 0 : p;
+}
+extern "C" void __cdecl free(void*) { if (g_watch) Note("free; "); }
+extern "C" void __fastcall Overflow(Vector* self, int, Element* place, const Element* value, const void* tag, unsigned n, bool at_end);
+#pragma comment(linker, "/alternatename:@Overflow@28=?_M_insert_overflow@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z")
 
-struct VecModel {
-    ElemModel* start; ElemModel* finish; ElemModel* end;
-    unsigned int size() const { return (unsigned int)(finish - start); }
-    void clear() { ++g_clears; std::free(start); }
-    void insert_overflow(ElemModel* position, const ElemModel& x, unsigned int n, bool atEnd)
-    {
-        const unsigned int oldSize = size();
-        const unsigned int length = oldSize + (oldSize < n ? n : oldSize);
-        ElemModel* newStart = length != 0 ? (ElemModel*)std::malloc(length * sizeof(ElemModel)) : 0;
-        ElemModel* cur = newStart;
-        for (ElemModel* p = start; p != position; ++p, ++cur) construct(cur, *p);
-        if (n == 1) { construct(cur, x); ++cur; }
-        else for (; n > 0; --n, ++cur) construct(cur, x);
-        if (!atEnd) for (ElemModel* p = position; p != finish; ++p, ++cur) construct(cur, *p);
-        clear();
-        start = newStart; finish = cur; end = newStart + length;
-    }
-};
-
-static int fail() { std::printf("004fa434_TEST FAIL\n"); return 1; }
-
+static Vector v;
+static void Try(int size, int place, unsigned n, bool at_end)
+{
+    v.first = g_a; v.last = g_a + size; v.end = g_a + 7; g_log[0] = 0; char tag = 0;     // the end of the storage plays no part
+    g_watch = 1; Overflow(&v, 0, g_a + place, g_b, &tag, n, at_end); g_watch = 0;
+}
 int main()
 {
-    VecModel v;
-    v.start = (ElemModel*)std::malloc(3 * sizeof(ElemModel));
-    for (int i = 0; i < 3; ++i) { new (v.start + i) ElemModel(); v.start[i].Key = 10 + i; v.start[i].Payload[16 - 1] = 100 + i; }
-    v.finish = v.start + 3; v.end = v.finish;
-    g_copies = 0;
-    ElemModel x; x.Key = 77; x.Payload[0] = 5;
-    v.insert_overflow(v.start + 1, x, 2, false);           // middle insert of two copies
-    if (v.size() != 5 || v.end - v.start != 6 || g_copies != 5 || g_clears != 1) return fail();
-    if (v.start[0].Key != 10 || v.start[1].Key != 77 || v.start[2].Key != 77 || v.start[3].Key != 11 || v.start[4].Key != 12) return fail();
-    if (v.start[2].Payload[0] != 5 || v.start[4].Payload[16 - 1] != 102) return fail();
-    v.end = v.finish;
-    v.insert_overflow(v.finish, x, 1, true);               // push_back path: one copy, no suffix
-    if (v.size() != 6 || v.end - v.start != 10 || g_copies != 11 || v.start[5].Key != 77) return fail();
-    v.end = v.finish;
-    v.insert_overflow(v.start, x, 9, false);               // n larger than size: length = size + n
-    if (v.size() != 15 || v.end - v.start != 15 || v.start[8].Key != 77 || v.start[9].Key != 10 || v.start[14].Key != 77) return fail();
-    std::free(v.start);
-    std::printf("004fa434_TEST PASS\n");
+    Try(3, 1, 1, false); CHECK("one in the middle", "malloc 408; construct c0 from a0; construct c1 from b0; construct c2 from a1; construct c3 from a2; clear a0 to a3; ", Is(v, g_c, 4, 6));
+    Try(3, 3, 1, true); CHECK("one at the end", "malloc 408; construct c0 from a0; construct c1 from a1; construct c2 from a2; construct c3 from b0; clear a0 to a3; ", Is(v, g_c, 4, 6));
+    Try(2, 1, 3, false); CHECK("three in the middle", "malloc 340; construct c0 from a0; construct c1 from b0; construct c2 from b0; construct c3 from b0; construct c4 from a1; clear a0 to a2; ", Is(v, g_c, 5, 5));
+    Try(1, 1, 0, true); CHECK("none", "malloc 136; construct c0 from a0; clear a0 to a1; ", Is(v, g_c, 1, 2));
+    Try(0, 0, 2, true); CHECK("two into an empty vector", "malloc 136; construct c0 from b0; construct c1 from b0; clear a0 to a0; ", Is(v, g_c, 2, 2));
+    Try(0, 0, 0, true); CHECK("nothing at all", "clear a0 to a0; ", Is(v, 0, 0, 0));
+    printf("004fa434_TEST PASS\n");
     return 0;
 }

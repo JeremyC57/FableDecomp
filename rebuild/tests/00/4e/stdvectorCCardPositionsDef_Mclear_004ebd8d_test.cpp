@@ -1,51 +1,53 @@
-// Behaviour test for std::vector<CCardPositionsDef>::_M_clear (0x004EBD8D): __destroy_aux gets [_M_start, _M_finish) and the block is
-// freed; an empty (null) vector destroys an empty range and frees nothing.
+// Behaviour test for std::vector<CCardPositionsDef>::_M_clear (0x004EBD8D), linked with the row's object: every definition in the vector is destroyed once, in order, through
+// slot 0 of its class table with flag 0, and the storage is freed exactly once; an empty vector destroys and frees nothing.
 #include <cstdio>
-#include <cstdlib>
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCardPositionsDef.h"
 
-static int g_calls = 0;
-static const void* g_first = 0;
-static const void* g_last = 0;
+static void* g_block = 0;        // the storage of the vector under test
+static int g_freed = 0;
+static int g_other = 0;
+extern "C" void __cdecl free(void* p) { if (p != 0 && p == g_block) ++g_freed; else if (g_block) ++g_other; }
 
-class CCardPositionsDef {
-public:
-    virtual ~CCardPositionsDef();
-    unsigned char _body[0x44];
+static int g_count = 0;
+static const void* g_seen[8];
+static unsigned g_flags = 0;
+struct Element {                 // stands in the storage in place of a definition: the same size, a class table of its own
+    virtual void* Destroy(unsigned flag) { if (g_count < 8) g_seen[g_count] = this; ++g_count; g_flags |= flag; return this; }
+    unsigned char Body[sizeof(CCardPositionsDef) - 4];
 };
-
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);
-template <> void __fastcall __destroy_aux<CCardPositionsDef*>(CCardPositionsDef* __first, CCardPositionsDef* __last, const __false_type&)
-{
-    ++g_calls; g_first = __first; g_last = __last;
-}
-template <class _Tp> class allocator;
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    void _M_clear();
+typedef std::vector<CCardPositionsDef> Defs;
+struct Open : Defs {
+    void Set(void* start, unsigned n, unsigned room) { this->_M_start = (CCardPositionsDef*)start; this->_M_finish = this->_M_start + n; this->_M_end_of_storage._M_data = this->_M_start + room; }
+    void Clear() { this->_M_clear(); }
 };
-}
+static int Bad(const char* what) { std::printf("004ebd8d_TEST FAIL %s\n", what); return 1; }
 
 int main()
 {
-    std::vector<CCardPositionsDef> v;
-    v._M_start = (CCardPositionsDef*)std::malloc(3 * sizeof(CCardPositionsDef));
-    v._M_finish = v._M_start + 2;
-    v._M_end_of_storage = v._M_start + 3;
-    CCardPositionsDef* start = v._M_start;
-    v._M_clear();
-    if (g_calls != 1 || g_first != start || g_last != start + 2 || sizeof(CCardPositionsDef) != 0x48) {
-        std::printf("004ebd8d_TEST FAIL\n"); return 1;
+    static Element storage[4];
+    static union { unsigned char bytes[sizeof(Open)]; unsigned long align; } room;
+    Open& defs = *(Open*)room.bytes;
+    if (sizeof(Element) != 0x48) return Bad("size");
+    for (unsigned n = 1; n <= 3; ++n) {
+        g_count = 0; g_flags = 0; g_freed = g_other = 0; g_block = storage;
+        defs.Set(storage, n, 4);
+        defs.Clear();
+        int freed = g_freed, other = g_other; g_block = 0;
+        if (g_count != (int)n || g_flags != 0) return Bad("destroyed");
+        for (unsigned i = 0; i < n; ++i) if (g_seen[i] != storage + i) return Bad("order");
+        if (freed != 1 || other != 0) return Bad("freed");
     }
-    std::vector<CCardPositionsDef> e;
-    e._M_start = e._M_finish = e._M_end_of_storage = 0;
-    e._M_clear();
-    if (g_calls != 2 || g_first != 0 || g_last != 0) { std::printf("004ebd8d_TEST FAIL empty\n"); return 1; }
+    g_count = 0; g_freed = g_other = 0; g_block = storage;
+    defs.Set(0, 0, 0);
+    defs.Clear();
+    int freed = g_freed; g_block = 0;
+    if (g_count != 0 || freed != 0) return Bad("empty");
     std::printf("004ebd8d_TEST PASS\n");
     return 0;
 }

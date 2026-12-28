@@ -1,103 +1,20 @@
-// std::vector::erase(iterator __first, iterator __last) -- (vector<CCardDef >) STLport range erase: assign the tail [last, finish) down over first, destroy the leftover elements, pull finish back, return first
-// Flags: /Gr
+// std::vector<CCardDef>::erase(iterator, iterator) -- STLport 4.6 _vector.h: moves the tail over the range and destroys the surplus at the end
 // Leaf: ?erase@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@PAV3@0@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FA1F0, 60 bytes (size-optimised TU with a frame pointer), thiscall, `ret 8`.
-// Identity (proven): std::vector<CCardDef >::erase(iterator, iterator); evidence: its only caller is std::vector<CCardDef >::resize 0x004FA1A8 (n < size(): erase(begin() + n, end()), the size by `idiv 0x44`), called from CPersistContext::TransferVectorOfSubComponents<CCardDef> 0x004FA0A9 of CTavernGameCardBaseDef::Transfer 0x004F9A90 (slot 18 of vtable 0x0124258C, RTTI .?AVCTavernGameCardBaseDef@@) on CTavernGameCardBaseDef::CardPack at this+0x78 (Ego_r.pdb +0x7C, vector<CCardDef>; site 0x004F9B59); the element is CCardDef (vtable 0x01243A44)
-// Label: the manifest's "Vector_Insert_ElementWithDestroy" is a behavioural label; this row is vector<CCardDef >::erase(first, last) (family J068: five 60-byte bodies, each its own element).
-// Callees: __copy_ptrs(first, last, result, const __false_type&) 0x004FA22C (out of line, __fastcall in this /Gr TU, `ret 8`: the
-//   implicit CCardDef::operator= inlined every 0x44 bytes after CParentDefClassBase::operator= 0x00431ED0), __destroy_aux(first, last, const __false_type&)
-//   0x004DA636 (__fastcall, `ret 4`: the virtual destructor, slot 0 with flag 0, every 0x44 bytes; the bindings' ??$__destroy_aux@VCCardDef@@@std@@ spelling).
-// Shape: STLport 4.6 vector.h `erase` verbatim. The _TrivialAss() tag is a constructor-less empty __false_type, value-initialised
-//   (`stosb`) in its own frame byte for the unseen __copy_ptrs; the _Trivial_destructor() tag of __destroy_aux, whose body this
-//   TU compiles first, gets no store and is homed in the top byte of the `first` slot (`lea eax,[ebp+0Bh]`).
-// Element: CCardDef, 0x44 bytes in retail (vtable 0x01243A44 slot 20 returns 0x44, base CParentDefClassBase), Ego_r.pdb members
-//   rebased to retail (retail = Ego_r - 4 after the shorter CParentDefClassBase).
-#include "fable_compiler.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-namespace std {
-struct __false_type { };
-template <class _Tp> struct __type_traits {                // a class element: nothing is trivial
-    typedef __false_type has_trivial_assignment_operator;
-    typedef __false_type has_trivial_destructor;
-};
-template <class _Tp> class allocator { };
-template <class _Tp> struct less { };
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-};
-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _Value _M_data;
-};
-template <class _InputIter, class _OutputIter>
-_OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&);   // 0x004FA22C
-template <class _Tp>
-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&);   // 0x004DA636 (defined below, ahead of erase)
-template <class _Tp>
-FABLE_FORCEINLINE void __destroy(_Tp* __first, _Tp* __last, _Tp*)
-{
-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
-    __destroy_aux(__first, __last, _Trivial_destructor());
-}
-template <class _Tp>
-FABLE_FORCEINLINE void _Destroy(_Tp* __first, _Tp* __last)
-{
-    __destroy(__first, __last, (_Tp*)0);
-}
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {          // STLport, 12 bytes
-public:
-    typedef _Tp* pointer;
-    typedef _Tp* iterator;
-    typedef typename __type_traits<_Tp>::has_trivial_assignment_operator _TrivialAss;
-    pointer _M_start;
-    pointer _M_finish;
-    _STLP_alloc_proxy<pointer, _Alloc> _M_end_of_storage;
-    iterator erase(iterator __first, iterator __last)
-    {
-        pointer __i = __copy_ptrs(__last, this->_M_finish, __first, _TrivialAss());
-        _Destroy(__i, this->_M_finish);
-        this->_M_finish = __i;
-        return __first;
-    }
-};
-}   // namespace std
-template <class T> class CArray : public std::vector<T> { };   // 12 bytes in retail (16 in Ego_r.pdb)
-class CDefString {                                       // Ego_r.pdb, 4 bytes
-public:
-    long TablePos;
-};
-template <class K, class V> class CKeyPairCompareLess { };
-template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes (natural packing)
-public:
-    CArray<std::pair<K, V> > Data;                       // +0x00
-    TCompare                 Compare;                    // +0x0C
-    bool                     Dirty;                      // +0x0D
-};
-class CResourceList;
-class CDefinitionManager;
-#pragma pack(push, 1)
-// Layout: the def chain is the retail one from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   CParentDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase, vtable 0x01230CBC,
-//   0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98, operator= 0x00431ED0);
-//   FABLE_PDCB_TYPED_MEMBERS: InstantiationName / SubDefInfoMap are typed with this row's CDefString / CVectorMap.
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004FA1F0, 60 bytes, thiscall, `ret 8`, compiled for size with a frame pointer; one call, at 0x004FA1C9 in resize 0x004FA1A8.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
+// Callees: __copy_ptrs 0x004FA22C and __destroy_aux 0x004DA636.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_PDCB_TYPED_MEMBERS
-#include "engine/CParentDefClassBase.h"
-#pragma pack(pop)
-class CCardDef : public CParentDefClassBase {   // vtable 0x01243A44, retail 0x44 bytes
-public:
-    long CardName;                                     // +0x3C (Ego_r +0x40)
-    long CardVal;                                      // +0x40 (Ego_r +0x44)
-};
-namespace std {
-template <class _Tp>
-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&)
-{
-    for (; __first != __last; ++__first)
-        __first->~_Tp();
-}
-template void __destroy_aux<CCardDef >(CCardDef*, CCardDef*, const __false_type&);
-template vector<CCardDef >::iterator vector<CCardDef >::erase(iterator, iterator);
-}
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#include "engine/CCardDef.h"
+
+template CCardDef* std::vector<CCardDef>::erase(CCardDef*, CCardDef*);

@@ -1,7 +1,7 @@
 // std::_Construct(CCardPositionsDef*, const CCardPositionsDef&) -- STLport 4.6 _construct.h: copies a card position definition to the place
 // Leaf: ??$_Construct@VCCardPositionsDef@@V1@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EBDF1, 37 bytes, arguments in ecx and edx, compiled for size; ten calls, among them 0x004F9E75 and 0x004F9EF6 in _M_fill_insert 0x004F9DF8.
-// Name: Ego_d.pdb.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
 // The copy constructor of CCardPositionsDef is the compiler's own (both PDBs), expanded here; class table 0x012439DC.
 // Callees: CParentDefClassBase copy constructor 0x0046EE98, vector<C2DVector> copy constructor 0x004EBE1A.
 #define FABLE_RETAIL_DEF_CLASS_BASE

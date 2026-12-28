@@ -1,0 +1,3 @@
+004fa0a9.obj ??_7CCardDef@@6B@ retail 01243a44 slots 25 OK notes 0
+  0 OK 004ec0d4 ??_ECCardDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

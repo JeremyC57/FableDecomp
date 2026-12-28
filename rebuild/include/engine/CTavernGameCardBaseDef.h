@@ -66,8 +66,12 @@ public: CTavernGameCardBaseDef& operator=(const CTavernGameCardBaseDef&);
 #endif
     float         CardSeparation;                            // +0x5c
     float         TableSeparation;                           // +0x60
+#ifdef FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_PACKOFFSET   // opt-in (rows 0x004EBC16 0x004F9A90): the member as Ego_r.pdb has it
+    C2DVector     PackOffset;                                // +0x64
+#else
     float         PackOffset_X;                              // +0x64 C2DVector::X
     float         PackOffset_Y;                              // +0x68 C2DVector::Y
+#endif
 #ifdef FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDORDERS
     // Opt-in (wf21, row 0x007D71E0 CTCTavernGameCardPairs::ShuffleCards): the member with its Ego_r.pdb type (STLport vector, 0xc bytes;
     // CCardPositionsDef is 0x48 bytes: `lea eax,[eax+eax*8]` *8 at 0x007D720A). The includer includes engine/CCardPositionsDef.h first.
@@ -142,8 +146,12 @@ FABLE_STATIC_ASSERT_AT(123, offsetof(CTavernGameCardBaseDef, HighlightColourGood
 FABLE_STATIC_ASSERT_AT(124, offsetof(CTavernGameCardBaseDef, HighlightColourBad) == 0x58);
 FABLE_STATIC_ASSERT_AT(125, offsetof(CTavernGameCardBaseDef, CardSeparation) == 0x5c);
 FABLE_STATIC_ASSERT_AT(126, offsetof(CTavernGameCardBaseDef, TableSeparation) == 0x60);
+#ifdef FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_PACKOFFSET
+FABLE_STATIC_ASSERT_AT(127, offsetof(CTavernGameCardBaseDef, PackOffset) == 0x64);
+#else
 FABLE_STATIC_ASSERT_AT(127, offsetof(CTavernGameCardBaseDef, PackOffset_X) == 0x64);
 FABLE_STATIC_ASSERT_AT(128, offsetof(CTavernGameCardBaseDef, PackOffset_Y) == 0x68);
+#endif
 FABLE_STATIC_ASSERT_AT(129, offsetof(CTavernGameCardBaseDef, CardOrders) == 0x6c);
 FABLE_STATIC_ASSERT_AT(130, offsetof(CTavernGameCardBaseDef, CardPack) == 0x78);
 

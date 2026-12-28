@@ -1,0 +1,6 @@
+004ec03f no-home debt copy changed: ??$__copy@PBVCCardDef@@PAV1@H@std@@YIPAVCCardDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+004fa0a9 no-home debt copy changed: ??A?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAVCCardDef@@I@Z
+004fa22c no-home debt copy changed: ??$__copy@PAVCCardDef@@PAV1@H@std@@YIPAVCCardDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+004fa277 debt copy changed: ??4CCardDef@@QAEAAV0@ABV0@@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_CARDVEC_1/pk/debtcmp)
+004fa277 no-home debt copy changed: ??0CCardDef@@QAE@ABV0@@Z
+004fa3e3 no-home debt copy changed: ??$__copy_backward@PAVCCardDef@@PAV1@H@std@@YAPAVCCardDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
