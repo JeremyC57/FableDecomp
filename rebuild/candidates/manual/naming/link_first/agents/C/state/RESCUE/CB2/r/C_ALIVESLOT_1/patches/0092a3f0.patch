@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
+index d3d2e1a..e24d095 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeAgainstApprentice_0092a3f0.cpp
+@@ -37,6 +37,7 @@
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+ #include "fable_string.h"

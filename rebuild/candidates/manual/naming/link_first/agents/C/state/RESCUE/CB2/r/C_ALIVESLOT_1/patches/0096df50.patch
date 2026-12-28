@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp b/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
+index 4c1ff7e..bb86677 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupScreamerPursueTarget_Update_0096df50.cpp
+@@ -35,6 +35,7 @@
+ #define FABLE_RETAIL_CMESSAGEEVENT
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+ #define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_CTOR_DECL   // the constructor that takes the thing is only declared here: 0x006AF290
+ #define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ #define FABLE_RETAIL_CPLAYERMANAGER
+ #define FABLE_RETAIL_PLAYER

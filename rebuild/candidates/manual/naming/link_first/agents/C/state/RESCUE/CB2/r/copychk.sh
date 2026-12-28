@@ -38,14 +38,14 @@ P
 export L=$S/research/gs LEAFHOMES=$D/homes.tsv PYTHONPATH=$S/research/gs:$S/lanes/CB1/t
 KITHOMES=$D/kit.tsv nice -n 12 python3 $S/lanes/CB2/r/ucc.py --all $D/new $R/in.txt > $D/new.out 2>$D/new.err; nice -n 12 python3 $S/lanes/CB2/r/ucc.py --all $D/head $R/in.txt > $D/head.out 2>$D/head.err
 python3 - $D $K <<'P'
-import sys
+import sys,re
 D,K=sys.argv[1:]; key=lambda l:(l.split('\t')[0],l.split('\t')[-1]); rd=lambda f:[l for l in open(D+'/'+f).read().split('\n') if l.count('\t')>=5 and 'DIFF' in l]
 import struct,os,functools
 @functools.lru_cache(None)
 def obj(p):   # symbol -> (bytes, relocations by name) of every defined function
     b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}
     while i<ny:
-        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); q=q.decode('latin-1'); q='$L+%x'%struct.unpack_from('<I',b,o+8)[0] if q.startswith('$L') and q[2:].isdigit() else q; N[i]=(q,struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
+        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); q=q.decode('latin-1'); q='$L+%x'%struct.unpack_from('<I',b,o+8)[0] if q.startswith('$L') and q[2:].isdigit() else q; q=re.sub('A0x[0-9a-f]{8}','A0x',q); N[i]=(q,struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
     F={}
     for q,s in N.values():
         if q.startswith('?') and s>0:
@@ -54,7 +54,7 @@ def obj(p):   # symbol -> (bytes, relocations by name) of every defined function
     return F
 def moved(l):   # a compiler label $L<number> is read as its place in the section: its number counts through the file and changes with a line elsewhere (00f2d6e0, 2026-12-27)
     # step 5 "NEQ changed": the copy differed at HEAD already, but its bytes are not HEAD's bytes any more (C_PGUIDEF_1 0064ae80 HasTC, 2026-12-27)
-    r=l.split('\t')[0].split()[-1]; s=l.split('\t')[-1]; x,y=(D+'/%s/%s.obj'%(w,r) for w in ('head','new'))
+    r=l.split('\t')[0].split()[-1]; s=l.split('\t')[-1]; x,y=(D+'/%s/%s.obj'%(w,r) for w in ('head','new')); s=re.sub('A0x[0-9a-f]{8}','A0x',s)   # 2026-12-28: a name with the hash of an unnamed namespace was never found in the HEAD object, so a change of such a copy went unseen (00809a70 in C_COPYHOME_1)
     return os.path.exists(x) and os.path.exists(y) and s in obj(x) and s in obj(y) and obj(x)[s]!=obj(y)[s]
 old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) not in old or moved(l)]; t=open(D+'/new.out').read()
 for l in open(D+'/pick.txt'):
