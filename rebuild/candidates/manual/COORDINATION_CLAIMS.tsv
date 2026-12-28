@@ -6382,3 +6382,7 @@ date	account	item	kind	status	note
 2026-12-28	C	00ef3f00	naming	claimed	C_PREDICATE_1: comes along without any edit, a reader of engine/CPersonalScript_EmptyScript.h since d32eec5c2b
 2026-12-28	C	007fc6f0,007fc710,007fc730,007fc7a0,007fc7d0,007fc800,007fc820	naming	done	C_KRAKENBEAM_1 landed 4500dc7382
 2026-12-28	C	00c5dfd0,00c5dff0,00c5e000,00c5e180,00c5e3f0,00c5e650,rebuild/include/engine/CSalOutputKS.h	naming	done	C_SALOUTKS_2 landed 6b46c049cb
+2026-12-28	C	00ef1c10,00ef1c30,00ef2030,00ef2050	naming	claimed	C_PREDICATE_1: strong second definitions of CBanditWalker::Alloc and CCinemaMan::Alloc go, thin rows of 00ef1b70 and 00ef1f90
+2026-12-28	C	00658fa2,00783380	naming	claimed	C_GETSUBDEF_1 (second machine): out of C_GETSUBDEF_2; they define GetSubDef<CVillagePeopleDef> strongly, one closed set with 00659164; 00783380 taken from ED1, ED4, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-28	C	00ab37b0,00ab3740,00ab3870,00add690,00add920,00b3be10,00b3c4b0,00b3c5d0,00be2cd0,00be3110,00f35c60,00f36a30,rebuild/include/engine/CVertexStreamFormat.h,rebuild/include/engine/CEngineLandscapeMeshBuilder.h	naming	claimed	C_ONEFILE_3: functions that stand in one source file in the original share one file here
+2026-12-28	C	00557340,00557350,006f89f0,00d907b0,00d90b30,005c30d3	naming	claimed	C_LASTTABLES_1 (second machine): the four other faulty class tables of agents/A/table_sweep_2026-12-28, and RefreshActiveWeaponData const on engine/CTCInventoryWeapons.h; given by A 2026-12-28 11:38

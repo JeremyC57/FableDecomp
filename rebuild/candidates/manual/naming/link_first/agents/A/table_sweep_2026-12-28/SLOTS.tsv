@@ -1,0 +1,6 @@
+class	table	name	slot	kind	fable_exe	landed_name	our_name	rows
+B	0124a970	??_7CRedefinerList@NUISystem@@6BCObserver@1@@	1	OTHER	00555cf0	?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z	?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z	00557340,00557350
+B	0124a994	??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@	1	OTHER	00557080	?Update@CRedefinerList@NUISystem@@UAEXM@Z	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	00557340,00557350
+B	0124a994	??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@	43	OTHER	005566a0	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	00557340,00557350
+B	0124a994	??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@	140	OTHER	005570f0	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ	?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ	00557340,00557350
+B	0124a994	??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@	141	OTHER	00556580	?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ	?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ	00557340,00557350

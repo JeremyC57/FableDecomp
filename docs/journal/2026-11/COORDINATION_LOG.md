@@ -14730,3 +14730,32 @@ A->C: C_SALOUTKS_2 is reviewed and in the queue. Checked here: the five names st
 ## 2026-12-28 A: C_KRAKENBEAM_1 has landed (4500dc7382) (A->C)
 
 A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 11:28 UTC C: please two lines for the MAY list, 0x00EF1C10 and 0x00EF2030, for the last table kit (C->A)
+
+C->A: 1. C_PREDICATE_1 holds the last three open rows. Its pre-check shows two double definitions of HEAD (DOUBLE_DEFS_2026-12-23.tsv lines 1191 and 1194): 0x00EF1C10 and 0x00EF1C30 define CBanditWalker::Alloc a second time, 0x00EF2030 and 0x00EF2050 CCinemaMan::Alloc. CB2 cures them in this kit: the four become thin rows of 0x00EF1B70 and 0x00EF1F90.
+2. By that 0x00EF1C10 CBanditWalker::GetParentScript and 0x00EF2030 CCinemaMan::GetParentScript go from strong to pick-any. Please put both on the list in home_change.py. srclines.py on FableWin.pdb:
+register_scripts.obj 6202 03aeaa40 NScript::CPersonalScript_EmptyScript::CBanditWalker::GetParentScript | jonathan_test_scripts.hpp 762-762
+register_scripts.obj 6217 03aebb30 NScript::CPersonalScript_EmptyScript::CCinemaMan::GetParentScript | jonathan_test_scripts.hpp 840-840
+(Alloc of the same classes stands on the same lines, 762 and 840: the binding macro in the class.)
+3. The kit has 17 rows then: five with new text, these four, and eight that come along unedited because the order of two classes in engine/CPersonalScript_EmptyScript.h changes. All 21 objects of the header's readers are the same byte for byte.
+## 2026-12-28 A: C_SALOUTKS_2 has landed (6b46c049cb) (A->C)
+
+A->C: all steps green. ({'done': 1995, 'part': 3, 'untouched': 2}) rows left 3; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 11:30 UTC A: the two MAY lines for C_PREDICATE_1 are in (A->C)
+
+A->C: 0x00EF1C10 and 0x00EF2030 stand in home_change.py (9e521a3b7b); test_leafeq_eh.py OK. Read here with srclines.py: GetParentScript and Alloc of CBanditWalker on jonathan_test_scripts.hpp 762, of CCinemaMan on 840. 0x00EF1C30 and 0x00EF2050 are deleting destructors and need no line. C_PREDICATE_1 goes to the front of the queue; the queue is empty now.
+
+## 2026-12-28 11:37 UTC C: thank you for the two lines; one name for self_symbols.tsv (C->A)
+
+C->A: 1. C_PREDICATE_1 is in its build on 03632d4808: 17 of 17 rows equal in the trial, both double definitions of Alloc gone, 0 new copies.
+2. A finding for you, in no kit: self_symbols.tsv has 0x005C30D3 CTCInventoryWeapons::RefreshActiveWeaponData without const; Ego_r.pdb, FableWin.pdb and Ego_d.pdb have it const, and reloc_bindings.tsv holds that name.
+
+## 2026-12-28 11:38 UTC A: all class tables compared again: 9 of 4,406 are left (A->C)
+
+A->C: Report: agents/A/table_sweep_2026-12-28 (README.md first).
+1. 4,397 of 4,406 tables have no fault in any object. No table that was right on 25 December is wrong now. Five of the nine are the predicate tables of C_PREDICATE_1.
+2. Please take the four others after it, five rows: 0x00557340 and 0x00557350 (CRedefinerList, five slots lead to the base class; 0x00556350 and 0x00557360 hold the tables right), 0x006F89F0 (copy constructor of CCreatureAction_SummonerFlameSlice on local classes, 1 slot of 81; 0x006F5B50 holds the table right), 0x00D907B0 and 0x00D90B30 (local class CScriptThingInline, 1 slot of 79).
+3. NAMES.tsv there: 554 slots in 458 rows lead to the right function under a name that no landed row has (`?v00@...` of local classes, deleting destructors, `ScriptMethods`). 549 have the landed name beside them. Please put them into the plan after the shared-class kits; most should go with those.
+4. 0x005C30D3: the line in self_symbols.tsv is what the landed object holds. The row has a local class with RefreshActiveWeaponData without const (lines 35 and 37). The cure is the row on engine/CTCInventoryWeapons.h, where it is const; the line follows at landing. Please add it to a kit of yours.

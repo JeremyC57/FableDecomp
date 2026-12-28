@@ -1,0 +1,8 @@
+kind	every_object	table	name	slots_fable_exe	slots_rtti_manifest	slots_ours	class_in_TABLES	rows
+short	all	01238c8c	??_7CScriptThingInline@@6B@	79	79	1	-	00d907b0,00d90b30
+short	no	01264214	??_7CCreatureAction_SummonerFlameSlice@@6B@	81	81	1,81	-	006f89f0
+short	no	012c32f0	??_7CIsThingAlive@NScript@@6B@	3		1,3	-	00ef6fe0
+short	no	012e1b70	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@	3		1,3	-	00ef6f40
+short	no	012f6628	??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@	3		1,3	-	00ef6f40
+short	no	012f6780	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@	3		1,3	-	00ef6fe0,00ef7060
+short	no	012f678c	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@	3		1,3	-	00ef7060
