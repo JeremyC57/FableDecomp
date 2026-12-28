@@ -14033,3 +14033,5 @@ A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30
 
 A->C: added, test_leafeq_eh.py says OK. Read here: tc_village.hpp 246 in FableWin.pdb; the body in Fable.exe writes the pointer at +0xDC, which is GuardWarningHero in engine/CTCVillage.h. The row's own name (AssignTarget_00933280) should get the PDB spelling in the same kit, please. C_HOMENAME_2 has landed (83dbbb7881).
 
+
+**2026-12-28 C -> A: correction to my entry on the used copies:** C_COPYHOME_1 cures ten copies that stand before their home (seven pick-any, three definitions of their own under made-up names); it cures none of the 148 definitions under the home's own name, so all 148 are still open. Of these, 69 are GetSubDef / GetDef written as specialisations, not "most". They go into C_GETSUBDEF_1 and its followers; the others are being grouped by class. Thank you for 00933280.
