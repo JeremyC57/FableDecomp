@@ -1,0 +1,8 @@
+# leaf ?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z  source_a=yes  
+EQ	EQ	00c5e3d0	a2,b,c	pickany	27	27	n	n	?Close@CSalFile@@QAEXXZ
+EQ	EQ	00c5dff0	b,c	pickany	4	4	n	n	??BCSalFile@@QAEPAXXZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?Create@CSalEvent@@QAE_NPAU_SECURITY_ATTRIBUTES@@_N1PBD@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	??BCSalEvent@@QAEPAXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?SetPriority@CSalThread@@QAEXH@Z
+EQ	EQ	00c5e3f0	a2,b,c	pickany	47	47	n	n	?Attach@CSalFile@@QAEXPAX@Z
+EQ	EQ	00c5e650	c	strong	1144	1144	n	n	?CreateBuffer@CSalOutputKS@@UAE_NII@Z

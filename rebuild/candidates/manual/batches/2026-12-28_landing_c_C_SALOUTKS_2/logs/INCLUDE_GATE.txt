@@ -1,0 +1,4 @@
+includer	00c5dff0	rebuild/src/compiled/00/c5/CKsObject_GetHandle_00c5dff0.cpp	../src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp	rebuild/src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp	carried
+includer	00c5e180	rebuild/src/compiled/00/c5/CThread_Create_00c5e180.cpp	../src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp	rebuild/src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp	carried
+includer	00c5e3f0	rebuild/src/compiled/00/c5/CVtable012b90d400c5ec50_Reset_00c5e3f0.cpp	../src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp	rebuild/src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp	carried
+include_gate: 11 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 13 file(s)

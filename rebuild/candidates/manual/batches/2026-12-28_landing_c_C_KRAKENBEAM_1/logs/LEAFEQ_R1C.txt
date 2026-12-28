@@ -1,0 +1,1 @@
+leaf equality 007fc800: LEAFEQ_R1E PAD_ACCEPT head align 1, new align 16: 10 bytes 0xCC from the end 0x007FC7F6 of 0x007FC7D0 to 0x007FC800, 9 behind it from 0x007FC817 to 0x007FC820; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R1c / R1d / R1e, measured)

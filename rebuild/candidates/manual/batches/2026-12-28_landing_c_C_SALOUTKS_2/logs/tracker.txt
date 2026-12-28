@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00c5e180	split_unknown	->	agree_descriptive	1	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z
+MOVE	00c5e3f0	split_unknown	->	agree_descriptive	1	?Attach@CSalFile@@QAEXPAX@Z
+MOVE	012b90d4	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

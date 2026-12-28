@@ -1,27 +1,8 @@
-// CKsObject::GetHandle() -- the kernel-streaming object's handle (+4)
-// Leaf: ?GetHandle@CKsObject@@QAEPAXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFF0, 4 bytes, thiscall `ret`: `mov eax,[ecx+4]`.
-// Identity: class CKsObject -- libpk/GameCODA's kernel-streaming handle object (vtable 0x012B90D4: one slot, the deleting
-//   destructor 0x00C5EC00; destructor 0x00C5EC50 closes +4 unless INVALID_HANDLE_VALUE; Reset 0x00C5E3F0; SetProperty 0x00C5E050
-//   issues IOCTL_KS_PROPERTY on +4). The landed rows spell the class CKsObject (SetProperty, the name this file keeps) and, for
-//   the destructor / Reset / deleting destructor, the vtable placeholder CVtable_012b90d4_00c5ec50 (one class: the same handle
-//   object at +0xc of its owner, 0x00C5E901 / 0x00C5EAD0). libpk has no PDB or RTTI: names are descriptive.
-//   No reference: an out-of-line copy of an inline member.
-typedef void* HANDLE;
-typedef int BOOL;
-typedef unsigned long DWORD;
-typedef unsigned long ULONG;
-
-class CKsObject {                                   // vtable 0x012B90D4, 8 bytes
-public:
-    CKsObject();                                    // 0x00C5DFD0
-    virtual ~CKsObject();                           // slot 0: the deleting destructor 0x00C5EC00 (destructor 0x00C5EC50)
-    BOOL   IsValid();                               // 0x00C5DFE0
-    HANDLE GetHandle();                             // 0x00C5DFF0
-    HANDLE m_handle;                                // +0x04 the kernel-streaming object's handle, INVALID_HANDLE_VALUE when closed
-};
-
-HANDLE CKsObject::GetHandle()
-{
-    return m_handle;
-}
+// CSalFile::operator void*(), compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ??BCSalFile@@QAEPAXXZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5E650, CSalOutputKS::CreateBuffer; its object holds this function, so the row has no code of its own and takes the flags of the unit.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFF0, 4 bytes; the callees are named by the unit. Nothing in Fable.exe refers to it. The operator of CSalEvent, 0x00C5E160, has the same code: order alone tells them apart.
+// Name: GameCODA 2.10 SDK, SalOutputKS.obj in CODAApi.lib and CODAApiDbg.lib: a pick-any function there, written in the class. The functions of the object stand in Fable.exe
+//   in the same order.
+// Flags: /GS
+#include "../src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp"

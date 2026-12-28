@@ -2,8 +2,8 @@
 // Leaf: ?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007FC730, 104 bytes, `ret 4`, jump table of five entries at 0x007FC784.
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
-// Unit: tc_kraken.cpp has InitTentaclesOnly 0x007FC6F0, InitTentaclesAndHead 0x007FC710, SetMode, StartLowAttackBeam 0x007FC7A0, StartHighAttackBeam 0x007FC7D0 and SetPhase 0x007FC820
-//   in this order; SetMode expands the first two, the last three expand SetMode. The file holds the six; the rows of the other five include it.
+// Unit: tc_kraken.cpp has InitTentaclesOnly 0x007FC6F0, InitTentaclesAndHead 0x007FC710, SetMode, StartLowAttackBeam 0x007FC7A0, StartHighAttackBeam 0x007FC7D0, EndAttackBeam 0x007FC800 and
+//   SetPhase 0x007FC820 in this order; SetMode expands the first two, the last four expand SetMode. The file holds the seven; the rows of the other six include it.
 // Callees: CreateTentacles 0x007FC210, RaiseSunkenTentacles 0x007FB610, EndHeadEffects 0x007FB150, KillBeamEffect 0x007FB870, KillTentacles 0x007FB1C0, StartBeamEffect 0x007FB6A0;
 //   StartLowAttackBeam, StartHighAttackBeam: _ftol2 0x00BFEA70, StartBeamEffect; CMainGameComponent::ConstantFPS 0x01375550.
 //   SetPhase: CTCBase::GetWorld 0x00686A70, CTCBoss::SetNextBossPhase 0x007AEDA0, CCombatManager::IsAttacker 0x006E92C0, DeregisterCombatant 0x006ED9C0, RegisterCombatant 0x006EDC50,
@@ -83,6 +83,11 @@ void CTCKraken::StartHighAttackBeam()                     // 0x007FC7D0
 {
     DelayBeforeBeam = (long)(PKrakenDef->DelayBeforeHighBeam * CMainGameComponent::GetConstantFPS());
     SetMode((EKrakenMode)5);
+}
+
+void CTCKraken::EndAttackBeam()                           // 0x007FC800
+{
+    SetMode((EKrakenMode)3);
 }
 
 void CTCKraken::SetPhase(EKrakenBossPhase phase)          // 0x007FC820

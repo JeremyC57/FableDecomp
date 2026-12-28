@@ -17343,7 +17343,6 @@ __imp___mbscspn	0143fff4	00c0e310
 ?g_LSocketActivityDetected@@3_NA	013baffd	008f8540
 ?CreateInterpolate@C3DAnimationBlendState@@CI?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@ABVC3DAnimationStateBase@@0M@Z	00a3bf10	00a3bf10
 ?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z	00d9ecf0	00d9eb30
-??_7CKsObject@@6B@	012b90d4	00c5dfd0
 ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A	0143b8e0	00bd7110
 ??0CEngineInlineTableBuilder@@QAE@XZ	00be2a80	01224970
 ?TableBuilder@@3UCEngineInlineTableBuilder@@A	0143ba90	01224970
@@ -48761,3 +48760,6 @@ __real@45942000	01257088	005faba0
 ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	00e96660	00e96660
 ?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef87d0	00ef87d0
 ?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef3f00	00ef3f00
+??0CSalFile@@QAE@XZ	00c5dfd0	00c5dfd0
+??BCSalFile@@QAEPAXXZ	00c5dff0	00c5dff0
+?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	00c5e000	00c5e000

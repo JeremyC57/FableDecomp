@@ -1,0 +1,8 @@
+address	leaf
+007fc6f0	?InitTentaclesOnly@CTCKraken@@AAEXXZ
+007fc710	?InitTentaclesAndHead@CTCKraken@@AAEXXZ
+007fc730	?SetMode@CTCKraken@@AAEXW4EKrakenMode@1@@Z
+007fc7a0	?StartLowAttackBeam@CTCKraken@@QAEXXZ
+007fc7d0	?StartHighAttackBeam@CTCKraken@@QAEXXZ
+007fc800	?EndAttackBeam@CTCKraken@@QAEXXZ
+007fc820	?SetPhase@CTCKraken@@AAEXW4EKrakenBossPhase@1@@Z

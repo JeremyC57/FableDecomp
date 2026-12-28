@@ -1,0 +1,12 @@
+007fc800	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z	listed: unbooked, unreached
+007fc800	??C?$CDefPointer@$$CBVCKrakenDef@@@@QBEPBVCKrakenDef@@XZ	listed: unbooked, unreached
+007fc800	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	listed: unbooked, unreached
+007fc800	??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ	listed: unbooked, unreached
+007fc800	?Get@?$CDefPointer@$$CBVCKrakenDef@@@@QBEPBVCKrakenDef@@XZ	listed: unbooked, unreached
+007fc800	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	listed: unbooked, unreached
+007fc800	?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ	listed: unbooked, unreached
+007fc800	?GetConstantFPS@CMainGameComponent@@SIJXZ	listed: unbooked, unreached
+007fc800	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	listed: unbooked, unreached
+007fc800	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	listed: unbooked, unreached
+007fc800	?IsDead@CThing@@QBE_NXZ	listed: unbooked, unreached
+007fc800	?empty@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE_NXZ	listed: unbooked, unreached

@@ -1,0 +1,180 @@
+# C_SALOUTKS_2: every changed line against d5bb426614: 6 source files, 204 lines. X is the class the row declares.
+# lines	files	pattern
+8	5	- (empty line)
+7	5	- }
+6	5	- {
+5	5	- };
+4	4	- public:
+3	3	+ #include "../src/compiled/00/c5/CSalOutputKS_CreateBuffer_00c5e650.cpp"
+3	3	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_CSALOUTPUTKS_CREATEBUFFER // ...
+1	1	+ #include "../src/compiled/00/c5/CSalOutputKS_FrameUnlock_00c5e2c0.cpp"
+1	1	+ #include "../src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp"
+1	1	- virtual void v00();
+
+# lines that fit no pattern, in full: 165
+00c5dfd0	- // CKsObject::CKsObject() -- construct a closed kernel-streaming handle object: its vtable and INVALID_HANDLE_VALUE (-1) at +4
+00c5dfd0	- // Leaf: ??0CKsObject@@QAE@XZ
+00c5dfd0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFD0, 16 bytes, thiscall `ret`: `mov eax,ecx ; mov [eax],0x012B90D4 ; mov [eax+4],-1`.
+00c5dfd0	- // Identity: class CKsObject -- libpk/GameCODA's kernel-streaming handle object (vtable 0x012B90D4: one slot, the deleting
+00c5dfd0	- //   destructor 0x00C5EC00; destructor 0x00C5EC50 closes +4 unless INVALID_HANDLE_VALUE; Reset 0x00C5E3F0; SetProperty 0x00C5E050
+00c5dfd0	- //   issues IOCTL_KS_PROPERTY on +4). The landed rows spell the class CKsObject (SetProperty, the name this file keeps) and, for
+00c5dfd0	- //   the destructor / Reset / deleting destructor, the vtable placeholder CVtable_012b90d4_00c5ec50 (one class: the same handle
+00c5dfd0	- //   object at +0xc of its owner, 0x00C5E901 / 0x00C5EAD0). libpk has no PDB or RTTI: names are descriptive.
+00c5dfd0	- //   No reference: the out-of-line copy of the inline constructor (its users 0x00C5EBDB / 0x00C5EC5B expand it).
+00c5dfd0	- typedef void* HANDLE;
+00c5dfd0	- typedef int BOOL;
+00c5dfd0	- typedef unsigned long DWORD;
+00c5dfd0	- typedef unsigned long ULONG;
+00c5dfd0	+ // CSalFile::CSalFile(), compiled where the unit uses it, with the bytes of Fable.exe
+00c5dfd0	+ // Leaf: ??0CSalFile@@QAE@XZ
+00c5dfd0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5ED90, the constructor of CSalOutputKS, which has it expanded; its object holds this function, so the row has no code of its own.
+00c5dfd0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFD0, 16 bytes; the callees are named by the unit. It stores the class table of CSalFile 0x012B90D4. Nothing in Fable.exe refers to it.
+00c5dfd0	+ // Name: GameCODA 2.10 SDK, SalOutputKS.obj in CODAApi.lib and CODAApiDbg.lib: a pick-any function there, written in the class. The functions of the object stand in Fable.exe
+00c5dfd0	+ //   in the same order.
+00c5dfd0	- class CKsObject {                                   // vtable 0x012B90D4, 8 bytes
+00c5dfd0	-     CKsObject();                                    // 0x00C5DFD0
+00c5dfd0	-     BOOL   IsValid();                               // 0x00C5DFE0
+00c5dfd0	-     HANDLE GetHandle();                             // 0x00C5DFF0
+00c5dfd0	-     HANDLE m_handle;                                // +0x04 the kernel-streaming object's handle, INVALID_HANDLE_VALUE when closed
+00c5dfd0	- CKsObject::CKsObject()
+00c5dfd0	-     : m_handle((HANDLE)-1)
+00c5dff0	- // CKsObject::GetHandle() -- the kernel-streaming object's handle (+4)
+00c5dff0	- // Leaf: ?GetHandle@CKsObject@@QAEPAXXZ
+00c5dff0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFF0, 4 bytes, thiscall `ret`: `mov eax,[ecx+4]`.
+00c5dff0	- // Identity: class CKsObject -- libpk/GameCODA's kernel-streaming handle object (vtable 0x012B90D4: one slot, the deleting
+00c5dff0	- //   destructor 0x00C5EC00; destructor 0x00C5EC50 closes +4 unless INVALID_HANDLE_VALUE; Reset 0x00C5E3F0; SetProperty 0x00C5E050
+00c5dff0	- //   issues IOCTL_KS_PROPERTY on +4). The landed rows spell the class CKsObject (SetProperty, the name this file keeps) and, for
+00c5dff0	- //   the destructor / Reset / deleting destructor, the vtable placeholder CVtable_012b90d4_00c5ec50 (one class: the same handle
+00c5dff0	- //   object at +0xc of its owner, 0x00C5E901 / 0x00C5EAD0). libpk has no PDB or RTTI: names are descriptive.
+00c5dff0	- //   No reference: an out-of-line copy of an inline member.
+00c5dff0	- typedef void* HANDLE;
+00c5dff0	- typedef int BOOL;
+00c5dff0	- typedef unsigned long DWORD;
+00c5dff0	- typedef unsigned long ULONG;
+00c5dff0	+ // CSalFile::operator void*(), compiled where the unit uses it, with the bytes of Fable.exe
+00c5dff0	+ // Leaf: ??BCSalFile@@QAEPAXXZ
+00c5dff0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5E650, CSalOutputKS::CreateBuffer; its object holds this function, so the row has no code of its own and takes the flags of the unit.
+00c5dff0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFF0, 4 bytes; the callees are named by the unit. Nothing in Fable.exe refers to it. The operator of CSalEvent, 0x00C5E160, has the same code: order alone tells them apart.
+00c5dff0	+ // Name: GameCODA 2.10 SDK, SalOutputKS.obj in CODAApi.lib and CODAApiDbg.lib: a pick-any function there, written in the class. The functions of the object stand in Fable.exe
+00c5dff0	+ //   in the same order.
+00c5dff0	+ // Flags: /GS
+00c5dff0	- class CKsObject {                                   // vtable 0x012B90D4, 8 bytes
+00c5dff0	-     CKsObject();                                    // 0x00C5DFD0
+00c5dff0	-     BOOL   IsValid();                               // 0x00C5DFE0
+00c5dff0	-     HANDLE GetHandle();                             // 0x00C5DFF0
+00c5dff0	-     HANDLE m_handle;                                // +0x04 the kernel-streaming object's handle, INVALID_HANDLE_VALUE when closed
+00c5dff0	- HANDLE CKsObject::GetHandle()
+00c5dff0	-     return m_handle;
+00c5e000	- // CKsObject::WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped) -- submit one stream header to the kernel-streaming pin (IOCTL_KS_WRITE_STREAM, the header as the out buffer, header->Size bytes) and report TRUE when DeviceIoControl did not complete it at once but the write is queued (an OVERLAPPED was given) or the full header size came back
+00c5e000	- // Leaf: ?WriteStream@CKsObject@@QAEHPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z
+00c5e000	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E000, 72 bytes, thiscall `ret 8`. Callee: KERNEL32!DeviceIoControl through the import slot
+00c5e000	- //   0x0143FEC0 (the landed SetProperty 0x00C5E050 calls the same slot).
+00c5e000	- // Identity: class CKsObject -- libpk/GameCODA's kernel-streaming handle object (vtable 0x012B90D4: one slot, the deleting
+00c5e000	- //   destructor 0x00C5EC00; destructor 0x00C5EC50 closes +4 unless INVALID_HANDLE_VALUE; Reset 0x00C5E3F0; SetProperty 0x00C5E050
+00c5e000	- //   issues IOCTL_KS_PROPERTY on +4). The landed rows spell the class CKsObject (SetProperty, the name this file keeps) and, for
+00c5e000	- //   the destructor / Reset / deleting destructor, the vtable placeholder CVtable_012b90d4_00c5ec50 (one class: the same handle
+00c5e000	- //   object at +0xc of its owner, 0x00C5E901 / 0x00C5EAD0). libpk has no PDB or RTTI: names are descriptive.
+00c5e000	- //   No reference: an out-of-line member nobody in Fable.exe calls.
+00c5e000	- // Evidence: 0x002F8013 = CTL_CODE(FILE_DEVICE_KS 0x2F, 4, METHOD_NEITHER, FILE_WRITE_ACCESS) = IOCTL_KS_WRITE_STREAM (ks.h); the
+00c5e000	- //   out-buffer size is the buffer's first dword, KSSTREAM_HEADER::Size. Retail returns 0 whenever DeviceIoControl returns nonzero
+00c5e000	- //   (`test eax,eax ; jne -> xor eax,eax`), else 1 when the OVERLAPPED pointer is set or bytesReturned equals the (re-read) Size.
+00c5e000	- //   bytesReturned has no initial store: it lives in the dead `overlapped` argument slot (the pointer is kept in edi).
+00c5e000	- typedef void* HANDLE;
+00c5e000	- typedef int BOOL;
+00c5e000	- typedef unsigned long DWORD;
+00c5e000	- typedef unsigned long ULONG;
+00c5e000	+ // CSalKsPin::WriteData(KSSTREAM_HEADER*, OVERLAPPED*), compiled where the unit uses it, with the bytes of Fable.exe
+00c5e000	+ // Leaf: ?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z
+00c5e000	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5E2C0, CSalOutputKS::FrameUnlock, which has it expanded; its object holds this function, so the row has no code of its own.
+00c5e000	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E000, 72 bytes; the callees are named by the unit. Nothing in Fable.exe refers to it.
+00c5e000	+ // Name: GameCODA 2.10 SDK, SalOutputKS.obj in CODAApi.lib and CODAApiDbg.lib: a pick-any function there, written in the class. The functions of the object stand in Fable.exe
+00c5e000	+ //   in the same order.
+00c5e000	- typedef struct _OVERLAPPED OVERLAPPED;
+00c5e000	- typedef struct {                                    // ks.h (the members after Size are never touched here)
+00c5e000	-     ULONG Size;
+00c5e000	-     ULONG TypeSpecificFlags;
+00c5e000	-     __int64 PresentationTime_Time;                  // KSTIME
+00c5e000	-     ULONG PresentationTime_Numerator;
+00c5e000	-     ULONG PresentationTime_Denominator;
+00c5e000	-     __int64 Duration;
+00c5e000	-     ULONG FrameExtent;
+00c5e000	-     ULONG DataUsed;
+00c5e000	-     void* Data;
+00c5e000	-     ULONG OptionsFlags;
+00c5e000	- } KSSTREAM_HEADER;
+00c5e000	- extern "C" __declspec(dllimport) BOOL __stdcall DeviceIoControl(HANDLE device, DWORD ioControlCode, void* inBuffer, DWORD inBufferSize,
+00c5e000	-     void* outBuffer, DWORD outBufferSize, DWORD* bytesReturned, OVERLAPPED* overlapped);   // import slot 0x0143FEC0
+00c5e000	- #define IOCTL_KS_WRITE_STREAM 0x002F8013
+00c5e000	- class CKsObject {                                   // vtable 0x012B90D4, 8 bytes
+00c5e000	-     CKsObject();                                    // 0x00C5DFD0
+00c5e000	-     BOOL   IsValid();                               // 0x00C5DFE0
+00c5e000	-     HANDLE GetHandle();                             // 0x00C5DFF0
+00c5e000	-     BOOL   WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped);   // 0x00C5E000
+00c5e000	-     HANDLE m_handle;                                // +0x04 the kernel-streaming object's handle, INVALID_HANDLE_VALUE when closed
+00c5e000	- BOOL CKsObject::WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped)
+00c5e000	-     DWORD bytesReturned;
+00c5e000	-     if (!DeviceIoControl(m_handle, IOCTL_KS_WRITE_STREAM, 0, 0, header, header->Size, &bytesReturned, overlapped)
+00c5e000	-         && (overlapped || bytesReturned == header->Size))
+00c5e000	-         return 1;
+00c5e000	-     return 0;
+00c5e180	- // CThread::Create(unsigned long (__stdcall* start)(void*), void* param, void* security, unsigned long flags, unsigned long stackSize) -- start a Win32 thread with CreateThread, keeping its handle (+4) and id (+8); true when a handle came back
+00c5e180	- // Leaf: ?Create@CThread@@
+00c5e180	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E180, length 52 bytes (+ int3 padding); `ret 14h`, returns bool.
+00c5e180	- // Callee: CreateThread (IAT 0x0143FE68). Caller: 0x00C5EA5D (the device worker: `m_thread.Create(0x00C5E330, this,
+00c5e180	- // 0, 0, 0)` on its member at +0x34, then a thread-priority call on the handle).
+00c5e180	- // The landed 0x00C5E1C0 (`CHandleOwner_00c5e1c0::CloseHandle_00c5e1c0`) is the same wrapper's Close (handle +4).
+00c5e180	- // Label: the manifest's "CThread_Create" is close; GameCODA has no PDB, the parameter order is from the push order:
+00c5e180	- // CreateThread(security, stackSize, start, param, flags, &m_threadId).
+00c5e180	- // Shape: `m_handle != 0` returned as bool: `xor ecx,ecx ; test eax,eax ; mov [esi+4],eax ; setne cl ; mov al,cl`.
+00c5e180	- extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* security, unsigned long stackSize,
+00c5e180	-                                                               unsigned long (__stdcall* start)(void*), void* param,
+00c5e180	-                                                               unsigned long flags, unsigned long* threadId);   // IAT 0x0143FE68
+00c5e180	+ // CSalThread::Create(LPTHREAD_START_ROUTINE, void*, SECURITY_ATTRIBUTES*, unsigned int, unsigned int), compiled where the unit uses it, with the bytes of Fable.exe
+00c5e180	+ // Leaf: ?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z
+00c5e180	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5E650, CSalOutputKS::CreateBuffer; its object holds this function, so the row has no code of its own and takes the flags of the unit.
+00c5e180	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E180, 54 bytes; the callees are named by the unit. CreateBuffer calls it at 0x00C5EA5D for its thread member.
+00c5e180	+ // Name: GameCODA 2.10 SDK, SalOutputKS.obj in CODAApi.lib and CODAApiDbg.lib: a pick-any function there, written in the class. The functions of the object stand in Fable.exe
+00c5e180	+ //   in the same order.
+00c5e180	+ // Flags: /GS
+00c5e180	- class CThread {
+00c5e180	-     unsigned long m_0;                  // +0x00 (not touched here)
+00c5e180	-     void*         m_handle;             // +0x04
+00c5e180	-     unsigned long m_threadId;           // +0x08
+00c5e180	-     bool Create(unsigned long (__stdcall* start)(void*), void* param, void* security, unsigned long flags,
+00c5e180	-                 unsigned long stackSize);
+00c5e180	- bool CThread::Create(unsigned long (__stdcall* start)(void*), void* param, void* security, unsigned long flags,
+00c5e180	-                      unsigned long stackSize)
+00c5e180	-     m_handle = CreateThread(security, stackSize, start, param, flags, &m_threadId);
+00c5e180	-     return m_handle != 0;
+00c5e3f0	- // CVtable_012b90d4_00c5ec50::Reset(void* handle) -- close the owned Win32 handle (unless it is INVALID_HANDLE_VALUE) and take ownership of a new one
+00c5e3f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E3F0, length 47 bytes (48 with int3 padding).
+00c5e3f0	- // Leaf: Reset
+00c5e3f0	- // Callees: CloseHandle @ IAT 0x0143FE30 (kernel32, __stdcall).
+00c5e3f0	- // The manifest label "CDynamicObjectHeap<24,853>::Release" is propagated and rejected: the body tests the
+00c5e3f0	- // word at +4 against -1, closes it through the kernel32 CloseHandle import and stores the argument there
+00c5e3f0	- // (`ret 4`). It is the same handle-owning class as the landed destructor 0x00C5EC50 (vtable 0x012B90D4,
+00c5e3f0	- // handle at +4, the same `!= -1 ; CloseHandle ; = -1` close), so the model reuses that class; the caller
+00c5e3f0	- // 0x00C5E901 hands it a freshly opened handle for the object at +0xc of its owner.
+00c5e3f0	- // Shape: the inline Close() keeps its dead `= -1` store before the assignment (VC7.1 does not drop a store
+00c5e3f0	- // that follows an import call), the argument is loaded once per arm, and the two arms end in separate
+00c5e3f0	- // `pop esi ; ret 4` exits.
+00c5e3f0	- extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
+00c5e3f0	+ // CSalFile::Attach(HANDLE), compiled where the unit uses it, with the bytes of Fable.exe
+00c5e3f0	+ // Leaf: ?Attach@CSalFile@@QAEXPAX@Z
+00c5e3f0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5E650, CSalOutputKS::CreateBuffer; its object holds this function, so the row has no code of its own and takes the flags of the unit.
+00c5e3f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E3F0, 47 bytes; the callees are named by the unit. CreateBuffer calls it at 0x00C5E901 for its pin.
+00c5e3f0	+ // Name: GameCODA 2.10 SDK, SalOutputKS.obj in CODAApi.lib and CODAApiDbg.lib: a pick-any function there, written in the class. The functions of the object stand in Fable.exe
+00c5e3f0	+ //   in the same order.
+00c5e3f0	+ // Flags: /GS
+00c5e3f0	- struct CVtable_012b90d4_00c5ec50 {                     // vtable 0x012B90D4
+00c5e3f0	-     void* m_hHandle;                                   // +0x04
+00c5e3f0	-     void Close()
+00c5e3f0	-         if (m_hHandle != (void*)-1) {
+00c5e3f0	-             CloseHandle(m_hHandle);
+00c5e3f0	-             m_hHandle = (void*)-1;
+00c5e3f0	-     void Reset(void* handle);
+00c5e3f0	- void CVtable_012b90d4_00c5ec50::Reset(void* handle)
+00c5e3f0	-     Close();
+00c5e3f0	-     m_hHandle = handle;
+CSalOutputKS.h	(header) see README

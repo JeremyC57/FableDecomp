@@ -1,0 +1,9 @@
+address	field	old	new
+00c5dfd0	Module	CKsObject	CSalFile
+00c5dff0	Module	CKsObject	CSalFile
+00c5e000	Module	CKsObject	CSalKsPin
+00c5e180	Module	CThread	CSalThread
+00c5e3f0	Module	CVtable_012b90d4_00c5ec50	CSalFile
+00c5dff0	CompilerFlags	-	/O2 /Oy /W3 /GS
+00c5e180	CompilerFlags	-	/O2 /Oy /W3 /GS
+00c5e3f0	CompilerFlags	-	/O2 /Oy /W3 /GS
