@@ -1,0 +1,6 @@
+old_symbol	target
+??0CKsObject@@QAE@XZ	00c5dfd0
+?GetHandle@CKsObject@@QAEPAXXZ	00c5dff0
+?WriteStream@CKsObject@@QAEHPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	00c5e000
+?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z	00c5e180
+?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z	00c5e3f0

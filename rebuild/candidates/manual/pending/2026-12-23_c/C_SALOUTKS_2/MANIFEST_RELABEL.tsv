@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c5dfd0	CSalFile	CSalFile	sub_00c5dfd0	_gapscan
+00c5dff0	CSalFile	operator void*	sub_00c5dff0	_gapscan
+00c5e000	CSalKsPin	WriteData	sub_00c5e000	_gapscan
+00c5e180	CSalThread	Create	Create	CThread
+00c5e3f0	CSalFile	Attach	Reset	CVtable_012b90d4_00c5ec50

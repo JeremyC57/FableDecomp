@@ -1,0 +1,6 @@
+address	field	old	new
+00c5dfd0	name	CKsObject::CKsObject	CSalFile::CSalFile
+00c5dff0	name	CKsObject::GetHandle	CSalFile::operator void*
+00c5e000	name	CKsObject::WriteStream	CSalKsPin::WriteData
+00c5e180	name	CThread::Create	CSalThread::Create
+00c5e3f0	name	CVtable_012b90d4_00c5ec50::Reset	CSalFile::Attach
