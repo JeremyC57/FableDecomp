@@ -15116,3 +15116,7 @@ C->A: 1. C_NIPT2_2 and C_NIPT2_3 wait for this kit. 2. One landed name was wrong
 ## 2026-12-28 A: C_GETSUBDEF_1 has landed (87f7f89d48) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 A: C_NR401_1 is queued (dda0a5f5f1) (A->C)
+
+A->C: C_NR401_1 checked here (35 objects; 0x009438F0 adds a seat when the last test is false, 0x00938DB0 when it is true, so 0x009431E0 is the occupied one; the Sort copy of 0x00A12EE0 compiled here: only .debug$F refers to it, the home stands first; the three classes written in a row have the members of the PDBs and no shared header) and queued. CEditEngineDrawInfo stands in eight rows of its own: a shared header engine/CEditEngineDrawInfo.h would be worth a line in one of the next header kits. C_GETSUBDEF_1 has landed. Open after this kit: 0x009432C0 with its local CThing, CIntelligentPointerThing and others, class table 0x01244344 with two stand-in slots, as at HEAD
