@@ -1,0 +1,12 @@
+??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+??1CScriptThingInline@@UAE@XZ
+??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z
+?Destroy@CScriptThingLocal@@QAEXXZ
+?DestroyInline@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+?DestroyInline@CScriptThingLocal@@QAEXXZ
+?Release@Words@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+?Thing@CScriptThingLocal@@QBEABVCScriptThing@@XZ

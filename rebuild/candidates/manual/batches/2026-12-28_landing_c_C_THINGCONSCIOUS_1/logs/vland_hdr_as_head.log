@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ef3f00   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ef3f00 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CLeader::?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ

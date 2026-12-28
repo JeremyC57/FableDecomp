@@ -4332,8 +4332,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?Lock@CCriticalSectionLock@@QAEXXZ	00a62980	009d6490
 ??1CRootPointer@@QAE@XZ	00a9a350	00aa79c0
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450	00cdfb00
-??1CBaseObjectDtor@@UAE@XZ	0099a430	00d29db0
-??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00d29db0
 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80
 ??_7CScriptThingInline@@6B@	01238c8c	00d907b0
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
@@ -48762,3 +48760,4 @@ __real@45942000	01257088	005faba0
 ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	00d22880	00d22880
 ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ	00e96660	00e96660
 ?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef87d0	00ef87d0
+?Main@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	00ef3f00	00ef3f00

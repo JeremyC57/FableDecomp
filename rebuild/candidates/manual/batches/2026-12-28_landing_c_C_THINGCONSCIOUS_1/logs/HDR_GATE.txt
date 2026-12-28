@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00_test.cpp: new local class Count (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00_test.cpp: new local class Thing (no shared header)
