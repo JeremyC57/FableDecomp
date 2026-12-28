@@ -31,8 +31,8 @@ inline CBaseIntelligentPointer::~CBaseIntelligentPointer()
 
 namespace {
 // Fidelity: scaffolding, not retail; VC7.1 expands the destructor in ??_G (0x00A01C50) only when the unit also uses it directly.
-template <class T> struct DirectUse { static void Kill(T* object) { object->T::~T(); } };
-template struct DirectUse<CBaseIntelligentPointer>;
+template <class T> void DestroyDirectly(T* object) { object->T::~T(); }
+template void DestroyDirectly<CBaseIntelligentPointer>(CBaseIntelligentPointer*);
 }
 
 CBaseIntelligentPointer::CBaseIntelligentPointer()

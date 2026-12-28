@@ -32,11 +32,8 @@ public:
 // Emission harness (the form of 0x00A5E650); not a retail function. It defines the implicit destructor before the
 // deleting destructor, which then has it expanded.
 namespace {
-template <class T>
-struct CImplicitDestructorEmission {
-    static void Destroy(T* object) { object->T::~T(); }
-};
-template struct CImplicitDestructorEmission<N3DPrimitive::CVertexShaderInputAnimated >;
+template <class T> void DestroyDirectly(T* object) { object->T::~T(); }
+template void DestroyDirectly<N3DPrimitive::CVertexShaderInputAnimated>(N3DPrimitive::CVertexShaderInputAnimated*);
 }
 N3DPrimitive::CVertexShaderInputAnimated::CVertexShaderInputAnimated()
 {

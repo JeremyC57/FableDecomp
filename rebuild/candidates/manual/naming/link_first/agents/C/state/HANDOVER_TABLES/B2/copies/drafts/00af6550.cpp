@@ -33,6 +33,6 @@ CComponentInstance::CComponentInstance()
 }
 // Fidelity: scaffolding, not retail; VC7.1 expands the implicit destructor in ??_G (0x00AF6B90) only when the unit also uses it directly.
 namespace {
-template <class T> struct DirectUse { static void Kill(T* object) { object->T::~T(); } };
-template struct DirectUse<NParticleEngine::CComponentInstance>;
+template <class T> void DestroyDirectly(T* object) { object->T::~T(); }
+template void DestroyDirectly<NParticleEngine::CComponentInstance>(NParticleEngine::CComponentInstance*);
 }

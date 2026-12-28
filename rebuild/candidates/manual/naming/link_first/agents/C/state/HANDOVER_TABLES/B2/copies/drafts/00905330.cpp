@@ -22,6 +22,6 @@ CScriptGameResourceObjectScriptedThingBase::CScriptGameResourceObjectScriptedThi
 }
 namespace {
 // Fidelity: scaffolding, not retail; never called. VC7.1 expands the implicit destructor in the class table's ??_G (0x007E7520) only when the unit also uses it directly.
-template <class T> struct DirectUse { static void Kill(T* object) { object->T::~T(); } };
-template struct DirectUse<CScriptGameResourceObjectScriptedThingBase>;
+template <class T> void DestroyDirectly(T* object) { object->T::~T(); }
+template void DestroyDirectly<CScriptGameResourceObjectScriptedThingBase>(CScriptGameResourceObjectScriptedThingBase*);
 }

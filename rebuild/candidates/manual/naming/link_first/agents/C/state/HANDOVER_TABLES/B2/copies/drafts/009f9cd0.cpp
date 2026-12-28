@@ -28,8 +28,8 @@ class CRenderTarget : public CBaseClass { public:      // destructor implicit: ?
 
 namespace {
 // Fidelity: scaffolding, not retail; VC7.1 expands an implicit destructor in ??_G (0x009FBD00, 60 bytes) only when the unit also uses it directly.
-template <class T> struct DirectUse { static void Kill(T* object) { object->T::~T(); } };
-template struct DirectUse<CRenderTarget>;
+template <class T> void DestroyDirectly(T* object) { object->T::~T(); }
+template void DestroyDirectly<CRenderTarget>(CRenderTarget*);
 }
 
 CRenderTarget::CRenderTarget()

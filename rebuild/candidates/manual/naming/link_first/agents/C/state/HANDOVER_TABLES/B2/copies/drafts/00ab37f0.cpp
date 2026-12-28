@@ -27,11 +27,8 @@ class CVertexStreamFormat : public CBaseClass { public:
 // Emission harness (the form of 0x00A5E650); not a retail function. It defines the implicit destructor before the
 // vtable's deleting destructor, which then has it expanded as in 0x00A5E670 (48 bytes).
 namespace {
-template <class T>
-struct CImplicitDestructorEmission {
-    static void Destroy(T* object) { object->T::~T(); }
-};
-template struct CImplicitDestructorEmission<CVertexStreamFormat >;
+template <class T> void DestroyDirectly(T* object) { object->T::~T(); }
+template void DestroyDirectly<CVertexStreamFormat>(CVertexStreamFormat*);
 }
 CVertexStreamFormat::CVertexStreamFormat()
     : CBaseClass()
