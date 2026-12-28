@@ -1,7 +1,8 @@
 #!/bin/bash
 # stagecheck.sh KIT N : compiles N random source rows of a kit's stage (present headers of wt_coord) and reads every copy with a home against Fable.exe
 # header folder = all engine headers plus the kit's: a kit header may include a neighbour by its bare name (without that cl never ends)
-S=/tmp/claude-0/s/912842151751/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; K=$1; OV=$S/research/gs/ov_$1; rm -rf "${OV:?}"; mkdir -p $OV; cp -r $S/wt_coord/rebuild/include $OV/include; cp -r $S/codex_review/kits/$1/stage/rebuild/include/. $OV/include/ 2>/dev/null; export FABLE_HDR_OVERLAY=$OV/include; export S K N=${2:-12} FABLE_ROOT=$S/wt_coord W=$S/wt_coord L=$S/research/gs/stage_$1 CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t; rm -rf $L; mkdir -p $L; cd $W
+# the kit's sources stand beside the overlay, so a thin row's ../src/compiled/... finds the kit's unit file first, HEAD's otherwise
+S=/tmp/claude-0/s/912842151751/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; K=$1; OV=$S/research/gs/ov_$1; rm -rf "${OV:?}"; mkdir -p $OV; cp -r $S/wt_coord/rebuild/include $OV/include; cp -r $S/codex_review/kits/$1/stage/rebuild/include/. $OV/include/ 2>/dev/null; cp -r $S/codex_review/kits/$1/stage/rebuild/src $OV/src 2>/dev/null; export FABLE_HDR_OVERLAY=$OV/include; export S K N=${2:-12} FABLE_ROOT=$S/wt_coord W=$S/wt_coord L=$S/research/gs/stage_$1 CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t; rm -rf $L; mkdir -p $L; cd $W
 python3 - <<'P'
 import os,random,glob,lib
 from concurrent.futures import ThreadPoolExecutor

@@ -1,0 +1,2 @@
+address	from	to	rule
+0099cc40	NODUPLICATES	ANY	inline in lib_wide_string.hpp line 54, FableWin.pdb; the body stands in fable_string.h

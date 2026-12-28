@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_CWideString_0099aed0_test.cpp b/rebuild/tests/00/99/CWideString_CWideString_0099aed0_test.cpp
-index 5a1b375..6243f7d 100644
+index 5a1b375..151c75f 100644
 --- a/rebuild/tests/00/99/CWideString_CWideString_0099aed0_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_CWideString_0099aed0_test.cpp
-@@ -1,19 +1,67 @@
+@@ -1,19 +1,69 @@
 -// Behaviour test for 0x0099AED0 CWideString::CWideString(): no string data, one more live instance counted.
 +// Behaviour test for 0x0099AED0, CWideString::CWideString(). It links the row's object.
 +// The new string has no block, nothing beside it changes, one string more is counted.
@@ -19,7 +19,9 @@ index 5a1b375..6243f7d 100644
 +#pragma comment(linker, "/alternatename:@Construct@4=??0CWideString@@QAE@XZ")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
 +
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners

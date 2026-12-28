@@ -239,3 +239,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 238	C_MAPPOS_1	5	63fee8d642	13d1e2b281	KIT_C_MAPPOS_1_GATES_PASS	agents/C/kits/C_MAPPOS_1	nothing
 239	C_SHARED_1B	44	134c0c65aa	4fe8cbe196	KIT_C_SHARED_1B_GATES_PASS	agents/C/kits/C_SHARED_1B	nothing
 240	C_SALOUTKS_1	11	1e522f5db3	a302e8727e	KIT_C_SALOUTKS_1_GATES_PASS	agents/C/kits/C_SALOUTKS_1	nothing
+241	C_QUADRICS_2	26	0d68eb3a0d	21fc1e10c2	KIT_C_QUADRICS_2_GATES_PASS	agents/C/kits/C_QUADRICS_2	nothing

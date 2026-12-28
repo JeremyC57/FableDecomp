@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp b/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
+index f4d88e9..50e15aa 100644
+--- a/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
++++ b/rebuild/src/compiled/00/4f/CMapBrushOwner004fe510_ApplyScriptedMapBrushByName_004fe510.cpp
+@@ -1,6 +1,6 @@
+ // CWorldMap::ApplyScriptedMapBrush(const CCharString& name, bool use_script_time) -- look up the map that holds the scripted map brush of this name and have that map apply it
+ // Leaf: ?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCCharString@@_N@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FE510, 54 bytes. Callees: std::map<CCharString, long>::find, the const one, 0x0042B467; CMap::ApplyScriptedMapBrush 0x00820B80.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FE510, 54 bytes. Callees: std::_Rb_tree<CCharString, ..>::_M_find 0x0042B467 (the const std::map<CCharString, long>::find, 0x0042BEF2, is expanded); CMap::ApplyScriptedMapBrush 0x00820B80.
+ // Name: Ego_r.pdb and FableWin.pdb (world_map.cpp 1662-1678). The PDBs have two overloads; the one for a CScriptedMapBrush stands directly behind, 0x004FE550.
+ //   Was landed as CMapBrushOwner004fe510::ApplyScriptedMapBrushByName.
+ #define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26

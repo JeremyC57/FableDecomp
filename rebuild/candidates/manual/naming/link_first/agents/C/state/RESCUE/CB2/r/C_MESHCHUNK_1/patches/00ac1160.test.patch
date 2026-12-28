@@ -1,0 +1,145 @@
+diff --git a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160_test.cpp b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160_test.cpp
+index 5151c17..9ee68a3 100644
+--- a/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160_test.cpp
++++ b/rebuild/tests/00/ac/C3DMeshFileMaterialChunk_GetMap_00ac1160_test.cpp
+@@ -1,86 +1,61 @@
++// Behaviour test for 0x00AC1160, C3DMeshFileMaterialChunk::GetMap(type) const. It links the row's object.
++// Of the maps with the types 0, 2, 1 and 2 the first one of the type asked for is returned, with one reference more; for type 3 the pointer is null.
++// The maps in front are given back, and those behind are not looked at.
++// The counted pointer and its block as engine/CCountedPointer.h has them.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define FABLE_ENGINE_C3DMESHFILEMATERIALCHUNK_H
+-class C3DMeshFileMaterialChunk { public:};
+-#endif
+-// C3DMeshFileMaterialChunk::GetMap(EMaterialMapType) const -- find the requested MMAP child by its map type
+-// Retail @ 0x00AC1160, 263 bytes. FindFirstMap @ 0x00AC0E50 wraps FindFirstSubChunkOfType @ 0x00AA7F40
+-// with the rdata literal "MMAP" at 0x0129EDD4 (bytes 4d 4d 41 50); FindNextMap @ 0x00AC0EE0 wraps FindNextSubChunk @ 0x00AA7FF0.
+-// MapType is at +0x2c from the retail compare at 0x00AC11C5. The generated map header is absent, so the
+-// fixture models only the required prefix and field; the CCountedPointer contract follows landed siblings.
+-struct SCountBlock { long references; void (__fastcall* destroy)(void*); void* object; };
+-template<class T> class CCountedPointer { public:
+- T* Object; SCountBlock* Count;
+- CCountedPointer():Object(0),Count(0){}
+- CCountedPointer(const CCountedPointer& o):Object(o.Object),Count(o.Count){if(Count)++Count->references;}
+- template<class U> CCountedPointer(const CCountedPointer<U>& o):Object((T*)o.Object),Count(o.Count){if(Count)++Count->references;}
+- ~CCountedPointer(){if(Count){--Count->references;if(!Count->references){Count->destroy(Count->object);delete Count;}}Object=0;Count=0;}
+- struct CastTag{};
+- template<class U> CCountedPointer(const CCountedPointer<U>& o,CastTag):Object(0),Count(0){if(o.Count){Object=(T*)o.Object;Count=o.Count;++Count->references;}}
+- CCountedPointer& operator=(const CCountedPointer& o){SCountBlock*c=o.Count;T*p=o.Object;if(Count!=c){if(Count){--Count->references;if(!Count->references){Count->destroy(Count->object);delete Count;}}Object=p;Count=c;if(c)++c->references;}return *this;}
+- T* operator->()const{return Object;}
+-};
+-class CChunkedFileChunk;
+-enum EMaterialMapType { MAP_DIFFUSE=0, MAP_BUMP=1, MAP_REFLECTION=2, MAP_ILLUMINATION=3 };
+-class C3DMeshFileMapChunk { public: unsigned char pad[0x2c]; EMaterialMapType MapType; };
+-#include "engine/C3DMeshFileMaterialChunk.h"
+-// Method-only view: this function does not access owner fields, so shared owner storage is sufficient.
+-// The two inherited superchunk helpers receive the same object address; no secondary base adjustment.
+-struct CMaterialChunkMethods : C3DMeshFileMaterialChunk {
+- CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char*)const; // 00AA7F40
+- CCountedPointer<CChunkedFileChunk> FindNextSubChunk(const CCountedPointer<CChunkedFileChunk>&)const; // 00AA7FF0
+- CCountedPointer<const C3DMeshFileMapChunk> FindFirstMap()const;
+- CCountedPointer<const C3DMeshFileMapChunk> FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>&)const;
+- CCountedPointer<const C3DMeshFileMapChunk> GetMap(EMaterialMapType)const;
+-};
+-// Keep the wrappers out of the caller: retail calls these separately, and the helper boundary preserves
+-// the counted-handle register/lifetime schedule (notably across the caller-clobbered ECX/EDX registers).
+-#pragma auto_inline(off)
+-CCountedPointer<const C3DMeshFileMapChunk> CMaterialChunkMethods::FindFirstMap()const{return CCountedPointer<const C3DMeshFileMapChunk>(FindFirstSubChunkOfType("MMAP"),CCountedPointer<const C3DMeshFileMapChunk>::CastTag());}
+-CCountedPointer<const C3DMeshFileMapChunk> CMaterialChunkMethods::FindNextMap(const CCountedPointer<const C3DMeshFileMapChunk>& current)const{CCountedPointer<CChunkedFileChunk> prev(current);return CCountedPointer<const C3DMeshFileMapChunk>(FindNextSubChunk(prev),CCountedPointer<const C3DMeshFileMapChunk>::CastTag());}
+-#pragma auto_inline(on)
+-CCountedPointer<const C3DMeshFileMapChunk> CMaterialChunkMethods::GetMap(EMaterialMapType type)const{CCountedPointer<const C3DMeshFileMapChunk> map=FindFirstMap();while(map.Object&&map->MapType!=type)map=FindNextMap(map);if(map.Object)return map;return CCountedPointer<const C3DMeshFileMapChunk>();}
+ 
+-static C3DMeshFileMapChunk maps[3];static int mapCount,liveBlocks,firstCalls,nextCalls,destroyCalls;
+-static int destroyed[4];static bool wrong;static CMaterialChunkMethods* expectedMaterial;
+-static void __fastcall ReleaseMap(void* object){
+-    int index=-1;for(int i=0;i<mapCount;++i)if(object==&maps[i])index=i;
+-    if(index<0 || destroyCalls>=4)wrong=true;else destroyed[destroyCalls++]=index;
+-    --liveBlocks;
+-}
+-static CCountedPointer<CChunkedFileChunk> MakeMap(int i){
+-    CCountedPointer<CChunkedFileChunk> p;
+-    if(i>=0&&i<mapCount){p.Object=(CChunkedFileChunk*)&maps[i];p.Count=new SCountBlock;
+-        p.Count->references=1;p.Count->destroy=&ReleaseMap;p.Count->object=p.Object;++liveBlocks;}
+-    return p;
++#pragma comment(linker, "/alternatename:@Run@16=?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@First@16")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=@Next@16")
++#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };
++struct Chunk;
++struct Pointer { Chunk* Data; Block* Info; };
++struct Chunk { char Raw[0x50]; const char* Type; Chunk* Child[6]; int Children; Chunk* Parent; Block* Info; bool Alive; int Deaths; };
++static Block* g_freed[64]; static int g_frees, g_bad, g_firsts, g_nexts, g_held;     // g_held 1: the tree keeps one reference to every chunk; 0: only the pointers hold them
++static void __fastcall Die(void* p) { Chunk* c = static_cast<Chunk*>(p); if (!c->Alive) g_bad = 1; c->Alive = false; ++c->Deaths; }
++void operator delete(void* p) { if (!p) return; for (int i = 0; i < g_frees; ++i) if (g_freed[i] == p) g_bad = 1; if (g_frees < 64) g_freed[g_frees++] = static_cast<Block*>(p); else g_bad = 1; }
++static void Make(Chunk* c, const char* type, Chunk* parent)
++{
++    static Block blocks[256]; static int used; if (used == 256) { std::printf("FAIL no block\n"); std::exit(2); }
++    std::memset(c, 0, sizeof *c); c->Type = type; c->Parent = parent; c->Alive = true; c->Info = &blocks[used++]; c->Info->Count = g_held; c->Info->Delete = &Die; c->Info->Data = c;
++    if (parent) parent->Child[parent->Children++] = c;
+ }
+-CCountedPointer<CChunkedFileChunk> CMaterialChunkMethods::FindFirstSubChunkOfType(const char* type)const{
+-    if(this!=expectedMaterial || std::strcmp(type,"MMAP") || firstCalls)wrong=true;
+-    ++firstCalls;return MakeMap(0);
++static Pointer* Hand(Pointer* to, Chunk* c) { to->Data = c; to->Info = c ? c->Info : 0; if (c) { if (!c->Alive) g_bad = 1; ++c->Info->Count; } return to; }
++static bool Back(Chunk* c) { return g_held ? c->Alive && c->Info->Count == 1 : !c->Alive && c->Deaths == 1 && c->Info->Count == 0; }   // every reference that was handed out is given back, once
++extern "C" Pointer* __fastcall First(Chunk* parent, int, Pointer* to, const char* type)
++{
++    ++g_firsts; for (int i = 0; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
+-CCountedPointer<CChunkedFileChunk> CMaterialChunkMethods::FindNextSubChunk(const CCountedPointer<CChunkedFileChunk>& prev)const{
+-    if(this!=expectedMaterial || !prev.Count || prev.Count->references<1)wrong=true;
+-    ++nextCalls;for(int i=0;i<mapCount;++i)if((void*)prev.Object==&maps[i])return MakeMap(i+1);
+-    wrong=true;return CCountedPointer<CChunkedFileChunk>();
++extern "C" Pointer* __fastcall Next(Chunk* parent, int, Pointer* to, const Pointer* previous)
++{
++    ++g_nexts; if (!previous->Data || !previous->Data->Alive || previous->Info != previous->Data->Info || previous->Info->Count < 1) { g_bad = 1; return Hand(to, 0); }
++    int i = 0; while (i < parent->Children && parent->Child[i] != previous->Data) ++i;
++    for (++i; i < parent->Children; ++i) if (!std::strcmp(parent->Child[i]->Type, previous->Data->Type)) return Hand(to, parent->Child[i]);
++    return Hand(to, 0);
+ }
+-static bool run(int count,EMaterialMapType type,int expectedIndex){
+-    CMaterialChunkMethods material;expectedMaterial=&material;mapCount=count;
+-    maps[0].MapType=MAP_DIFFUSE;maps[1].MapType=MAP_BUMP;maps[2].MapType=MAP_REFLECTION;
+-    firstCalls=nextCalls=destroyCalls=0;wrong=false;
+-    if(liveBlocks)return false;
+-    {
+-        CCountedPointer<const C3DMeshFileMapChunk> p=material.GetMap(type);
+-        if(expectedIndex>=0){if(p.Object!=&maps[expectedIndex] || !p.Count || p.Count->references!=1 || liveBlocks!=1)return false;}
+-        else if(p.Object || p.Count || liveBlocks)return false;
++extern "C" Pointer* __fastcall Run(Chunk* material, int, Pointer* to, int type);
++#define CHECK(x) if (!(x)) { std::printf("00ac1160_TEST FAIL line %d\n", __LINE__); return 1; }
++
++int main()
++{
++    static const int type[] = { 0, 2, 1, 2 }, at[] = { 0, 2, 1, 4 };
++    for (g_held = 0; g_held < 2; ++g_held) for (int want = 0; want < 4; ++want) {
++        Chunk material, other, map[4]; Pointer got; g_frees = g_firsts = g_nexts = 0; Make(&material, "MTRL", 0); Make(&other, "NONE", &material); std::memcpy(other.Raw + 0x2C, &want, 4);
++        for (int i = 0; i < 4; ++i) { Make(&map[i], "MMAP", &material); std::memcpy(map[i].Raw + 0x2C, &type[i], 4); }
++        std::memset(&got, 0xCD, sizeof got); CHECK(Run(&material, 0, &got, want) == &got && !g_bad);
++        int k = at[want]; CHECK(g_firsts == 1 && g_nexts == k && g_frees == (g_held ? 0 : k));
++        CHECK(k < 4 ? got.Data == &map[k] && got.Info == map[k].Info && got.Info->Count == 1 + g_held && map[k].Alive : !got.Data && !got.Info);
++        for (int i = 0; i < 4; ++i) CHECK(i < k ? Back(&map[i]) : i == k || (map[i].Alive && map[i].Info->Count == g_held));
++        CHECK(other.Alive && other.Info->Count == g_held);
+     }
+-    int visited=expectedIndex>=0?expectedIndex+1:count;
+-    if(wrong || liveBlocks || firstCalls!=1 || nextCalls!=(expectedIndex>=0?expectedIndex:count) || destroyCalls!=visited)return false;
+-    for(int i=0;i<visited;++i)if(destroyed[i]!=i)return false;
+-    return true;
++    for (g_held = 0; g_held < 2; ++g_held) { Chunk empty; Pointer got; Make(&empty, "MTRL", 0); std::memset(&got, 0xCD, sizeof got); CHECK(Run(&empty, 0, &got, 0) == &got && !got.Data && !got.Info && !g_bad); }
++    std::printf("00ac1160_TEST PASS\n");
++    return 0;
+ }
+-int main(){
+-    if(!run(3,MAP_DIFFUSE,0)||!run(3,MAP_BUMP,1)||!run(3,MAP_REFLECTION,2)||!run(3,MAP_ILLUMINATION,-1)||!run(0,MAP_DIFFUSE,-1))return 1;
+-    std::puts("00ac1160_TEST PASS");return 0;
+-}
+\ No newline at end of file

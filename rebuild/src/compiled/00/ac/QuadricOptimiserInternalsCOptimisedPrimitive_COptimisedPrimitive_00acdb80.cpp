@@ -1,5 +1,6 @@
 // QuadricOptimiserInternals::COptimisedPrimitive::COptimisedPrimitive(C3DMeshFilePrimitiveChunk& chunk) -- build the quadric optimiser's primitive from a mesh-file primitive chunk: vertices (position, normal, UV), unique-vertex ids and their vertex lists, faces from the triangle list, per-vertex bone weights from the groups, and keep the XMIF / CLTH sub-chunks
 // Leaf: ??0COptimisedPrimitive@QuadricOptimiserInternals@@QAE@AAVC3DMeshFilePrimitiveChunk@@@Z
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ACDB80, 2674 bytes, thiscall `ret 4`, frame 0x17C, no EH. The TU is /Gr (the landed
 //   sibling vector<CCountedPointer<CChunkedFileChunk> >::_M_insert_overflow 0x00AA94E0 carries `// Flags: /Gr`; here __copy
@@ -55,6 +56,10 @@
 #define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
 #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
 #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_CTOR
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_SET
 #include "engine/CArray.h"
 #include "stlport/fable_map.h"
 #include "engine/CCountedPointer.h"
@@ -67,6 +72,7 @@
 #include "engine/QuadricOptimiserTypes.h"
 #include "engine/COptimisedPrimitive.h"
 
+extern template void std::vector<QuadricOptimiserInternals::COptimisedVertex>::_M_fill_insert(QuadricOptimiserInternals::COptimisedVertex*, unsigned int, const QuadricOptimiserInternals::COptimisedVertex&);   // 0x00AD85D0
 extern template void std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);   // 0x00AD54F0
 extern template void std::vector<QuadricOptimiserInternals::CUniqueVertex>::_M_fill_insert(QuadricOptimiserInternals::CUniqueVertex*, unsigned int, const QuadricOptimiserInternals::CUniqueVertex&);   // 0x00AD7E80
 namespace QuadricOptimiserInternals {

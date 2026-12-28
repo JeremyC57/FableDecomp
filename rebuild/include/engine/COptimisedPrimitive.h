@@ -36,6 +36,15 @@ private:
  // Retail opt-in (Codex pass 17): exact original private nonconst method.
  float ComputeSubContractionCost(const CSubContraction&,const C3DVector&);
 #endif
+#ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_REMAININGVERTICES
+ // Opt-in (row 0x00AC92C0): Ego_r.pdb / FableWin.pdb ?GetRemainingVertices@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVCIndexList@2@ABV32@@Z
+ // (private const). Needs the complete CIndexList (engine/QuadricOptimiserTypes.h first). Declaration only.
+ CIndexList GetRemainingVertices(const CIndexList& indices)const;                                    // 0x00AC8840
+#endif
+#ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS
+ // Opt-in (row 0x00AC96E0): Ego_r.pdb ?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z (private). Declaration only.
+ void UpdateContractions(const CSubContraction& sub);                                               // 0x00AC96E0
+#endif
  C3DVector MakeOrthogonal(const C3DVector& vect,const C3DVector& normal)const;
 #ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
  // Opt-in (B12A, row 0x00ACCBF0): Ego_r.pdb ?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@

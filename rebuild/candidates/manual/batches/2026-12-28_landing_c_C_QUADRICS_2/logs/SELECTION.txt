@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00ad4c40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ
+SELECTION_CHANGE summary: 26 rows measured, 25 unchanged, 1 changed, 0 not measured

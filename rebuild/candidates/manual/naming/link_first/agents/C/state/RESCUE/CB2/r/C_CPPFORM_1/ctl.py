@@ -20,7 +20,7 @@ for _q in (l.rstrip('\n').split('\t') for l in open(S+'/lanes/CB2/extra/C_CPPFOR
 inc=['-I'+str(R/'inc'),'-I'+W+'/rebuild/include']
 n=c=0
 for a in a_[1:] or sorted(p.stem for p in (R/'et').glob('*.cpp')):
-    U=(R/'e'/(a+'.cpp')).read_text(encoding='latin-1'); U=(R/'e/00aa8830.cpp').read_text(encoding='latin-1') if '_00aa8830.cpp"' in U else (R/'e/004b01b0.cpp').read_text(encoding='latin-1') if '_004b01b0.cpp"' in U else (R/'e/007634e0.cpp').read_text(encoding='latin-1') if '_007634e0.cpp"' in U else U; T=(R/'et'/(a+'.cpp')).read_text(); own=re.search(r'#include "\.\./src/compiled/\S+"',T)
+    U=(R/'e'/(a+'.cpp')).read_text(encoding='latin-1'); U=(R/'e/00aa8830.cpp').read_text(encoding='latin-1') if '_00aa8830.cpp"' in U or '_00aa8360.cpp"' in U else (R/'e/004b01b0.cpp').read_text(encoding='latin-1') if '_004b01b0.cpp"' in U else (R/'e/007634e0.cpp').read_text(encoding='latin-1') if '_007634e0.cpp"' in U else U; T=(R/'et'/(a+'.cpp')).read_text(); own=re.search(r'#include "\.\./src/compiled/\S+"',T)
     for x,y,h in [('','','')]+E.get(a,[]):
         O=w/'inc'/'engine'; O.mkdir(parents=True,exist_ok=True); [q.unlink() for q in list(O.glob('*.h'))+list((w/'inc').glob('stlport/*.h'))]; H=''   # one error in a shared header: ROW @Header.h | old | new
         if h:

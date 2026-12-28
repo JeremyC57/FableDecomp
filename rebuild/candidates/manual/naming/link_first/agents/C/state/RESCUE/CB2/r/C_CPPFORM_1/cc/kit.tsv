@@ -1,3 +1,4 @@
+004af5b0	?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z
 004afd80	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
 004afdd0	?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z
 004b01b0	?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z
@@ -11,7 +12,13 @@
 00aa7590	??0CChunkedFileChunk@@IAE@PBD@Z
 00aa75c0	??1CChunkedFileChunk@@UAE@XZ
 00aa76d0	??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+00aa7710	??1CChunkedFileRawDataChunk@@UAE@XZ
+00aa7850	?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ
 00aa8360	??0CChunkedFileSuperChunk@@IAE@PBD@Z
 00aa83b0	??0CChunkedFileSuperChunk@@AAE@ABV0@@Z
 00aa8490	??1CChunkedFileSuperChunk@@UAE@XZ
+00aa84f0	?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
 00aa8830	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00aa8d50	??_GCChunkedFileChunk@@UAEPAXI@Z
+00aa8d80	??_GCChunkedFileRawDataChunk@@UAEPAXI@Z
+00aa9600	??_GCChunkedFileSuperChunk@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00920f90	std::vector<C3DVector>	_M_allocate_and_copy	_M_allocate_and_copy	std::vector
+00ad04e0	std::vector<COptimisedVertex::CGroup>	_M_allocate_and_copy	_M_allocate_and_copy	std::vector

@@ -1,0 +1,19 @@
+0041c090	CGraphicFrameData	-	-	engine/CGraphicFrame.h stlport/fable_containers.h
+00b3f5e0	-	-	-	engine/C2DVector.h engine/C3DVector.h engine/CDefinitionManager.h engine/CEngineLandscapeRenderer.h engine/CEngineMap.h engine/CEngineWorldMap.h engine/CIDrawMap.h engine/EWaterType.h engine/GFFloatToLongFloor.h
+00b3fc40	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b40260	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b40670	-	-	-	-
+00b40bd0	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b412a0	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b41770	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b41a80	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b41c30	CEngineMap	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b43720	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b43870	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b439c0	-	-	-	../src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+00b51f60	-	-	-	engine/C3DBoundingSphere.h engine/CArray.h engine/CDisplayManager.h engine/CEngineEnvironment.h engine/CEngineMap.h engine/CEngineResourceManager.h engine/CEngineWorldMap.h engine/CEnvironmentDef.h engine/CGraphicInfo.h engine/CIDrawMap.h engine/CRenderManager.h engine/CRenderStateCaptureBlock.h engine/CShaderRenderManager.h engine/CVolumeTexture.h engine/Direct3D9Types.h engine/GFFloatToLongCeil.h engine/GFFloatToLongFloor.h engine/Win32Types.h fable_compiler.h
+00b52090	-	-	-	../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
+00b52160	CShaderRenderManager	-	-	../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
+00b52dd0	-	-	-	../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
+00b54890	-	-	-	../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp
+00b54e30	-	-	-	../src/compiled/00/b5/CEngineWeatherRenderer_ClipBoxToCamera_00b51f60.cpp

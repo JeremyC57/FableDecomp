@@ -1,0 +1,212 @@
+diff --git a/rebuild/tests/00/99/CWideString_ToCharString_0099b2c0_test.cpp b/rebuild/tests/00/99/CWideString_ToCharString_0099b2c0_test.cpp
+index 054d55b..91c0e09 100644
+--- a/rebuild/tests/00/99/CWideString_ToCharString_0099b2c0_test.cpp
++++ b/rebuild/tests/00/99/CWideString_ToCharString_0099b2c0_test.cpp
+@@ -1,130 +1,84 @@
+-#include <stdio.h>
+-#include <stdlib.h>
+-#include <string.h>
+-#ifndef _MSC_VER
+-#define FABLE_WIDE_STRING_HOST_TYPES
+-class CCharStringData { public: char* text; };
+-class CCharString {
+-    CCharStringData* storage_;
+-public:
+-    CCharString(const char*, long);
+-    ~CCharString();
+-    operator const char*() const;
+-};
+-extern wchar_t g_FableEmptyWideString_0129A8E0[1];
+-#endif
+-static void* testAllocate(size_t);
+-static void testFree(void*);
+-static void* testZero(void*, int, size_t);
+-#define malloc testAllocate
+-#define free testFree
+-#define memset testZero
+-// CWideString::ConvertToCharString() -- truncate UTF-16 code units into an owned narrow string
+-// Retail 0x0099B2C0,177 bytes, ending ret4 at0099B36E. malloc00BFEA0E/free00BFEA14,
+-// CCharString text/length constructor0099EBF0. Shared header lacks this method and keeps
+-// storage private; its unknown04/08 words are the vector Finish/End pointers in this body.
+-#ifndef FABLE_WIDE_STRING_HOST_TYPES
+-#include "fable_string.h"
+-#endif
+-#include <stdlib.h>
+-#include <string.h>
+-struct CWideVectorStorageView {
+-    wchar_t* Start;
+-    wchar_t* Finish;
+-    wchar_t* End;
+-    long Owners;
+-};
+-struct CTemporaryNarrowBuffer {
+-    char* Text;
+-    CTemporaryNarrowBuffer(long size) : Text(size ? (char*)malloc(size) : 0) {
+-        memset(Text, 0, size);
+-    }
+-    ~CTemporaryNarrowBuffer() { if (Text) free(Text); }
+-};
+-struct CWideStringConversionView {
+-    CWideVectorStorageView* Storage;
+-    long GetLength() const { return !Storage ? 0 : Storage->Finish - Storage->Start; }
+-    const wchar_t* GetText() const { return !Storage ? g_FableEmptyWideString_0129A8E0 : Storage->Start; }
+-    CCharString ConvertToCharString() const;
+-};
+-CCharString CWideStringConversionView::ConvertToCharString() const
++// Behaviour test for 0x0099B2C0, CWideString::ToCharString() const. It links the row's object.
++// The CCharString is made from a buffer with the low byte of every letter and a zero, in one call with length -1; the buffer is one byte longer than the text and is given back once, after that call. Letters above 0xFF, a zero in the middle, an empty text and no block.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@ToChar@12=?ToCharString@CWideString@@QBE?AVCCharString@@XZ")
++#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
++#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringConstructor@16")
++
++#include "stlport/fable_string.h"
++
++struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
++struct String { Data* PStringData; };
++struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
++extern "C" { long g_strings; }                                                     // CWideString::NoStrings
++
++// Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
++static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;
++static const void* g_buffers[128]; static int g_bufferCount, g_freed[128];
++static wchar_t g_pool[8192]; static int g_poolUsed;
++static int Buffer(const void* p) { for (int i = 0; i < g_bufferCount; ++i) if (g_buffers[i] == p) return i; g_buffers[g_bufferCount] = p; g_freed[g_bufferCount] = 0; return g_bufferCount++; }
++void* operator new(size_t size) { static Data blocks[64]; if (g_newFails) return 0; if (size != sizeof(Data) || g_blockCount == 64) { g_bad = 1; return 0; } g_deleted[g_blockCount] = 0; g_blocks[g_blockCount] = &blocks[g_blockCount]; std::memset(g_blocks[g_blockCount], 0xCD, size); return g_blocks[g_blockCount++]; }
++void operator delete(void* p) { for (int i = 0; i < g_blockCount; ++i) if (g_blocks[i] == p) { ++g_deleted[i]; return; } g_bad = 1; }
++extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
++static void SetText(Data* data, const wchar_t* first, int length, int room)
+ {
+-    CTemporaryNarrowBuffer buffer(GetLength() + 1);
+-    for (long i = 0; i < GetLength(); ++i)
+-        buffer.Text[i] = (char)GetText()[i];
+-    buffer.Text[GetLength()] = 0;
+-    return CCharString(buffer.Text, -1);
++    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
++    for (int i = 0; i < length; ++i) start[i] = first[i];
++    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
+ }
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
+ 
+-#undef malloc
+-#undef free
+-#undef memset
+-wchar_t g_FableEmptyWideString_0129A8E0[1] = {0};
+-static int bad,allocCalls,freeCalls,zeroCalls,constructCalls,destroyCalls;
+-static size_t expectedSize;
+-static void* allocated;
+-static const unsigned char* expected;
+-static size_t expectedLength;
+-static CCharStringData returnedData;
+-static char returnedText[128];
+-static void* testAllocate(size_t n) {
+-    ++allocCalls;
+-    if (n!=expectedSize || zeroCalls || constructCalls || allocated) bad=1;
+-    allocated=malloc(n);
+-    if (!allocated) exit(2);
+-    memset(allocated,0xa5,n);
+-    return allocated;
+-}
+-static void* testZero(void* p,int value,size_t n) {
+-    ++zeroCalls;
+-    if (allocCalls!=1 || p!=allocated || value || n!=expectedSize || constructCalls) bad=1;
+-    return memset(p,value,n);
++static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }
++static void Set(String& s, const Text& text, int room) { if (text.Length < 0) { s.PStringData = 0; return; } Data* data = static_cast<Data*>(operator new(sizeof(Data))); SetText(data, text.Letters, text.Length, text.Length + room); data->NoRefs = 1; s.PStringData = data; }
++static void Share(String& s, const String& other) { s = other; if (s.PStringData) ++s.PStringData->NoRefs; }
++static bool Holds(const String& s, const Text& text)
++{
++    const Data* data = s.PStringData; if (text.Length < 0 || !data) return text.Length < 0 && !data;
++    if (data->Finish - data->Start != text.Length || data->End <= data->Finish || *data->Finish) return false;
++    return std::memcmp(data->Start, text.Letters, text.Length * sizeof(wchar_t)) == 0;
+ }
+-static void testFree(void* p) {
+-    ++freeCalls;
+-    if (p!=allocated || constructCalls!=1 || destroyCalls || zeroCalls!=1) bad=1;
+-    free(p);allocated=0;
++// `strings` are all strings there are: the owners of every block are counted right, a block without an owner was deleted once with its letters, and nothing else was given back.
++static bool Sound(String* const* strings, int count, int living)
++{
++    int i, j; for (i = 0; i < g_blockCount; ++i) Buffer(g_blocks[i]->Start);
++    for (i = 0; i < count; ++i) { bool known = !strings[i]->PStringData; for (j = 0; j < g_blockCount; ++j) known |= g_blocks[j] == strings[i]->PStringData; if (!known) return false; }
++    for (j = 0; j < g_bufferCount; ++j) { int used = 0; for (i = 0; i < g_blockCount; ++i) used += !g_deleted[i] && g_blocks[i]->Start == g_buffers[j]; if (used > 1 || g_freed[j] != 1 - used) return false; }
++    for (i = 0; i < g_blockCount; ++i) {
++        int owners = 0; for (j = 0; j < count; ++j) owners += strings[j]->PStringData == g_blocks[i];
++        if (g_deleted[i] != (owners == 0) || (owners && g_blocks[i]->NoRefs != owners)) return false;
++    }
++    return !g_bad && g_strings == 100 + living;
+ }
+-CCharString::CCharString(const char* text,long length) {
+-    ++constructCalls;
+-    if (text!=allocated || length!=-1 || freeCalls || zeroCalls!=1) bad=1;
+-    for (size_t i=0;i<expectedLength;++i)
+-        if ((unsigned char)text[i]!=expected[i]) bad=1;
+-    if (text[expectedLength]) bad=1;
+-    memcpy(returnedText,text,strlen(text)+1);
+-    returnedData.text=returnedText;
+-    storage_=&returnedData;
++#define CHECK(x) if (!(x)) { std::printf("0099b2c0_TEST FAIL line %d\n", __LINE__); return 1; }
++// The buffer that the row asks for: every byte set, eight more behind it that must stay as they are.
++static unsigned char g_room[65536]; static size_t g_used, g_size; static int g_mallocs; static unsigned char* g_buffer;
++extern "C" void* __cdecl malloc(size_t n) { unsigned char* p = g_room + g_used; if (g_used + n + 24 > sizeof g_room) return 0; g_used += (n + 23) & ~15u; std::memset(p, 0xA5, n + 8); ++g_mallocs; g_size = n; g_buffer = p; if (g_bufferCount < 128) Buffer(p); return p; }
++struct CharString { void* PStringData; };
++static int g_made; static unsigned char g_text[64];
++// stands for 0x0099EBF0, CCharString(const char*, long): the text is looked at while the buffer is still there
++extern "C" CharString* __fastcall StringConstructor(CharString* self, int, const char* text, long length)
++{
++    ++g_made; g_bad |= length != -1 || reinterpret_cast<const unsigned char*>(text) != g_buffer || g_freed[Buffer(text)] || g_size > sizeof g_text; if (!g_bad) std::memcpy(g_text, text, g_size); self->PStringData = g_text; return self;
+ }
+-CCharString::~CCharString() { ++destroyCalls; }
+-CCharString::operator const char*() const { return storage_->text; }
+-static int run(wchar_t* text,long count,int nullStorage,const unsigned char* bytes) {
+-    bad=allocCalls=freeCalls=zeroCalls=constructCalls=destroyCalls=0;
+-    allocated=0;expected=bytes;expectedLength=count;expectedSize=count+1;
+-    CWideVectorStorageView data;
+-    data.Start=text;data.Finish=text+count;data.End=text+count+1;data.Owners=17;
+-    CWideStringConversionView wide;wide.Storage=nullStorage ? 0 : &data;
+-    {
+-        CCharString result=wide.ConvertToCharString();
+-        const char* converted=result;
+-        if (allocCalls!=1 || freeCalls!=1 || zeroCalls!=1 || constructCalls!=1 || allocated || bad)
+-            return 0;
+-        size_t actualLength=0;
+-        while (actualLength<expectedLength && bytes[actualLength]) ++actualLength;
+-        for (size_t i=0;i<actualLength;++i)
+-            if ((unsigned char)converted[i]!=bytes[i]) return 0;
+-        if (converted[actualLength] || data.Owners!=17 || data.Start!=text || data.Finish!=text+count)
+-            return 0;
++extern "C" CharString* __fastcall ToChar(const String* self, int, CharString* result);
++
++int main()
++{
++    static const Text texts[8] = { { -1, 0 }, { 0, L"" }, { 1, L"x" }, { 3, L"Ab9" }, { 4, L"\x1234\x00FF\x20AC\xD852" }, { 5, L"ab\0cd" }, { 26, L"abcdefghijklmnopqrstuvwxyz" }, { 2, L"\x0100\x0101" } };
++    for (int i = 0; i < 8; ++i) for (int shared = 0; shared < 2; ++shared) {
++        String s, o; String* all[2] = { &s, &o }; Start(); Set(s, texts[i], 2); if (shared) Share(o, s); else o.PStringData = 0;
++        CharString made = { 0 }; int length = texts[i].Length < 0 ? 0 : texts[i].Length, k; g_mallocs = g_made = 0;
++        CHECK(ToChar(&s, 0, &made) == &made && made.PStringData == g_text && g_made == 1 && g_mallocs == 1 && g_size == (size_t)length + 1);
++        for (k = 0; k < length; ++k) CHECK(g_text[k] == (unsigned char)texts[i].Letters[k]);
++        CHECK(g_text[length] == 0); for (k = 0; k < 8; ++k) CHECK(g_buffer[g_size + k] == 0xA5);
++        CHECK(Holds(s, texts[i]) && Sound(all, 2, 0));       // Sound: the buffer was given back exactly once
+     }
+-    return !bad && destroyCalls>=1;
++    std::printf("0099b2c0_TEST PASS\n");
++    return 0;
+ }
+-int main() {
+-    wchar_t empty[1]={0}; unsigned char noBytes[1]={0};
+-    wchar_t ascii[4]={L'A',L'b',L'9',0};unsigned char asciiBytes[3]={'A','b','9'};
+-    wchar_t unicode[5]={0x1234,0x00ff,0x20ac,0xd852,0};unsigned char lowBytes[4]={0x34,0xff,0xac,0x52};
+-    wchar_t embedded[4]={L'A',0,L'Z',0};unsigned char embeddedBytes[3]={'A',0,'Z'};
+-    if (!run(empty,0,1,noBytes) || !run(empty,0,0,noBytes) || !run(ascii,3,0,asciiBytes) ||
+-        !run(unicode,4,0,lowBytes) || !run(embedded,3,0,embeddedBytes)) {
+-        printf("0099b2c0_TEST FAIL\n");return 1;
+-    }
+-    printf("0099b2c0_TEST PASS\n");return 0;
+-}
+\ No newline at end of file

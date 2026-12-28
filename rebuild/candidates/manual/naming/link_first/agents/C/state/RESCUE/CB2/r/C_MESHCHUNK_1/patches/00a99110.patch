@@ -1,0 +1,76 @@
+diff --git a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp
+index 61aca2f..5fa4ee4 100644
+--- a/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp
++++ b/rebuild/src/compiled/00/a9/C3DAnimFileRootChunk_FindFirstObject_00a99110.cpp
+@@ -1,42 +1,34 @@
+-// C3DAnimFileRootChunk::FindFirstObject() const -- the const first sub-chunk of type "AOBJ" (C3DAnimFileObjectChunk) as a counted pointer: FindFirstSubChunkOfType's by-value result static-cast into a fresh pointer, returned by value
++// C3DAnimFileRootChunk::FindFirstObject() const -- the first "AOBJ" child as a counted pointer, null when there is none
+ // Leaf: ?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A99110, 144 bytes, thiscall `ret 4` (hidden result); `this` stays in ecx for the call.
+-// Identity: the pushed literal "AOBJ" @ 0x0129DFC4 is C3DAnimFileObjectChunk's chunk type (its constructor passes it); the anim root TU (GetNonLoopingDuration 0x00A99610 calls the const pair) places the const getter of that sub-chunk in C3DAnimFileRootChunk, and the callee is the const (QBE) FindFirstSubChunkOfType. The PDB name sets hold the mangled name above.
+-//   Family F004 (57 byte-identical bodies): the manifest label (C3DMeshFileSubMeshChunk::FindFirstBone) is propagated.
+-// Callees: CChunkedFileSuperChunk::FindFirstSubChunkOfType(const char*) const @ 0x00AA7F40 (QBE, const; the Ego_r order QBE FindFirst, QBE FindNext,
+-//   QAE FindFirst, QAE FindNext matches retail 0x00AA7F40 / 0x00AA7FF0 / 0x00AA80E0 / 0x00AA8190), the count block's DeleteFunc
+-//   (`call [Info+4]`, Data in ecx), operator delete @ 0x00BFE9BC.
+-// Layout: CCountedPointer<T> {Data +0, Info +4}; count block {RefCount +0, DeleteFunc +4, Data +8}.
+-// Shape: `chunk; chunk.SetStaticCast(FindFirstSubChunkOfType(C3DAnimFileObjectChunk::GetStaticChunkType())); return chunk;` (the landed C3DMeshFile::GetRoot 0x00AD1E80 shape):
+-//   the by-value temporary from the lookup, ShareData's `Info != info` test against the empty local (`xor`ed register pair), its add-ref, the temporary's
+-//   release, the copy into the hidden result (no NRVO in VC7.1) and the local's release (the add-ref and release fold into
+-//   `inc ; mov ; dec`). The counted pointer's destructor zeroes both words after the release (as the out-of-line
+-//   0x00CE1000 does); VC7.1 drops those stores as dead.
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();
+-};
+-class CChunkedFileSuperChunk : public CChunkedFileChunk {
+-public:
+-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const;    // 0x00AA7F40
+-    const CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous) const;   // 0x00AA7FF0
+-    CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type);                // 0x00AA80E0
+-    CCountedPointer<CChunkedFileChunk> FindNextSubChunkOfType(const CCountedPointer<const CChunkedFileChunk>& previous);   // 0x00AA8190
+-};
+-class C3DAnimFileObjectChunk : public CChunkedFileChunk {             // its own base does not enter this function
+-public:
+-    static const char* __fastcall GetStaticChunkType() { return "AOBJ"; }   // literal @ 0x0129DFC4
+-};
+-class C3DAnimFileRootChunk : public CChunkedFileSuperChunk {
+-public:
+-    CCountedPointer<const C3DAnimFileObjectChunk> FindFirstObject() const;
+-};
++// Retail: Fable.exe @ 0x00A99110; lib_3d_anim_file.cpp lines 259 to 263 (FableWin.pdb).
++// This file holds 2 functions of lib_3d_anim_file.cpp in the order of their source lines:
++//   0x00A99610 lines 210 to 217 C3DAnimFileRootChunk::GetNonLoopingDuration() const
++//   0x00A99110 lines 259 to 263 C3DAnimFileRootChunk::FindFirstObject() const
++// FindFirstObject stands below GetNonLoopingDuration, which calls it. The first object and its first sequence are not tested for null,
++// as in Fable.exe (0x00A99620): a file without them stops there.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_C3DANIMFILEROOTCHUNK_DURATION
++#define FABLE_RETAIL_C3DANIMFILEOBJECTCHUNK_FINDFIRST
++#define FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_ADDMATRIX
++#define FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_GETTERS
++#include "engine/C3DAnimFileObjectChunk.h"
++#include "engine/C3DAnimFileRootChunk.h"
++#include "engine/C3DAnimFileSequenceChunk.h"
++
++float C3DAnimFileRootChunk::GetNonLoopingDuration() const
++{
++    CCountedPointer<const C3DAnimFileObjectChunk> object = FindFirstObject();
++    CCountedPointer<const C3DAnimFileSequenceChunk> sequence = object->FindFirstSequence();
++    float duration = ((float)sequence->GetMatrixCount() - 1.0f) / sequence->GetSamplesPerSecond();
++    return duration;
++}
++
+ CCountedPointer<const C3DAnimFileObjectChunk> C3DAnimFileRootChunk::FindFirstObject() const
+ {
+     CCountedPointer<const C3DAnimFileObjectChunk> chunk;
+     chunk.SetStaticCast(FindFirstSubChunkOfType(C3DAnimFileObjectChunk::GetStaticChunkType()));
+     return chunk;
+-}
+\ No newline at end of file
++}

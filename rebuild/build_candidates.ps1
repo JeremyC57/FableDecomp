@@ -298594,7 +298594,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00920f90'
-        Module = 'std::vector'
+        Module = 'std::vector<C3DVector>'
         Source = '00/92/STLvector_Mallocateandcopy_00920f90.cpp'
         TestSource = '00/92/STLvector_Mallocateandcopy_00920f90_test.cpp'
         PassPattern = '00920f90_TEST PASS'
@@ -304027,7 +304027,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad04e0'
-        Module = 'std::vector'
+        Module = 'std::vector<COptimisedVertex::CGroup>'
         Source = '00/ad/STLvector_Mallocateandcopy_00ad04e0.cpp'
         TestSource = '00/ad/STLvector_Mallocateandcopy_00ad04e0_test.cpp'
         PassPattern = '00ad04e0_TEST PASS'
@@ -386953,6 +386953,7 @@ $catalog = @(
         Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
         Source = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeVertexCost_00ac8c80.cpp'
         TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_ComputeVertexCost_00ac8c80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ac8c80_TEST PASS'
     }
     [pscustomobject]@{
@@ -400719,6 +400720,7 @@ $catalog = @(
         Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
         Source = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetFaceNormal_00ac7cb0.cpp'
         TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetFaceNormal_00ac7cb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ac7cb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -413557,7 +413559,7 @@ $catalog = @(
         Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
         Source = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0.cpp'
         TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00accbf0_TEST PASS'
     }
     [pscustomobject]@{
@@ -415196,6 +415198,7 @@ $catalog = @(
         Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
         Source = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60.cpp'
         TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ac9a60_TEST PASS'
     }
     [pscustomobject]@{

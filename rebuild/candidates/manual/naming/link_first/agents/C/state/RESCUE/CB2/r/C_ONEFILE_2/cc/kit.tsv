@@ -1,4 +1,11 @@
 0099aed0	??0CWideString@@QAE@XZ
+0099af00	??BCWideString@@QBEPBGXZ
+0099af10	?GetAsCharArray@CWideString@@QBEPBGXZ
+0099af20	?Contains@CWideString@@QBE_NABV1@@Z
+0099af70	??MCWideString@@QBE_NABV0@@Z
+0099b220	?GetLength@CWideString@@QBEJXZ
+0099b240	?GetByteLength@CWideString@@QBEJXZ
+0099b2c0	?ToCharString@CWideString@@QBE?AVCCharString@@XZ
 0099b3c0	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z
 0099b4d0	?UnassignString@CWideString@@IAEXXZ
 0099b510	??1CWideString@@QAE@XZ
@@ -16,3 +23,4 @@
 0099bff0	??H@YI?AVCWideString@@PBGABV0@@Z
 0099c120	??H@YI?AVCWideString@@ABV0@G@Z
 0099c1e0	?Replace@CWideString@@QAEXABV1@0@Z
+0099cc40	??0CWideStringData@@QAE@PBGJ@Z

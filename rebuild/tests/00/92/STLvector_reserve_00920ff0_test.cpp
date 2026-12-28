@@ -1,78 +1,52 @@
-// Behaviour test for 0x00920FF0 vector<C3DVector>::reserve: grows only when the capacity is short, keeps the size and
-// the elements, frees the old block, and allocates a bare block for an empty vector.
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x00920FF0, vector<C3DVector>::reserve, linked with the row's object: nothing up to the capacity; above it a block for n by _M_allocate_and_copy,
+// or by malloc when the vector has no storage, the old block is freed, the size stays.
+// The headers with the switches of the row.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-static int g_mallocs = 0;
-static int g_frees = 0;
-static void* TMalloc(std::size_t n) { ++g_mallocs; return std::malloc(n); }
-static void TFree(void* p) { ++g_frees; std::free(p); }
-
-class C3DVector {
-public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) { }
-};
-
-class Vec3Vector {                       // STLport vector<C3DVector> model
-public:
-    C3DVector* _M_start;
-    C3DVector* _M_finish;
-    C3DVector* _M_end_of_storage;
-    Vec3Vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
-    C3DVector* allocate(unsigned int n) { return n != 0 ? (C3DVector*)TMalloc(n * sizeof(C3DVector)) : 0; }
-    C3DVector* _M_allocate_and_copy(unsigned int n, const C3DVector* first, const C3DVector* last)
-    {
-        C3DVector* result = allocate(n);
-        C3DVector* cur = result;
-        for ( ; first != last; ++first, ++cur)
-            if (cur) new (cur) C3DVector(*first);
-        return result;
-    }
-    void _M_clear() { if (_M_start) TFree(_M_start); }
-    void reserve(unsigned int n)
-    {
-        if (capacity() < n) {
-            unsigned int old_size = size();
-            C3DVector* tmp;
-            if (_M_start) {
-                tmp = _M_allocate_and_copy(n, _M_start, _M_finish);
-                _M_clear();
-            } else {
-                tmp = allocate(n);
-            }
-            _M_start = tmp;
-            _M_finish = tmp + old_size;
-            _M_end_of_storage = tmp + n;
-        }
-    }
-    void push_back_fit(const C3DVector& v) { new (_M_finish) C3DVector(v); ++_M_finish; }
-};
-
-static int Near(float a, float b) { float d = a - b; return d < 0.001f && d > -0.001f; }
+static int Fail(const char* what, int n) { printf("FAIL %s %d\n", what, n); return 1; }
+static char g_log[256]; static int g_watch = 0; static size_t g_used = 0;
+static unsigned long g_pool[0x4000];
+struct Triple { float X, Y, Z; };                                       // C3DVector has 12 bytes
+struct Vector { Triple* first; Triple* last; Triple* end; };
+static Triple g_block[8], g_old[8];
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (g_watch) { sprintf(g_log + strlen(g_log), "malloc %u; ", (unsigned)size); return g_block; }
+    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;           // for the C library itself
+    return g_used > sizeof g_pool / 4 ? 0 : p;
+}
+extern "C" void __cdecl free(void* p) { if (g_watch) sprintf(g_log + strlen(g_log), "free %s; ", p == g_old ? "the old block" : "another block"); }
+template<> template<> C3DVector* std::vector<C3DVector>::_M_allocate_and_copy<C3DVector*>(unsigned int n, C3DVector* first, C3DVector* last)
+{
+    sprintf(g_log + strlen(g_log), "block of %u, %d to %d; ", n, (int)((Triple*)first - g_old), (int)((Triple*)last - g_old)); return (C3DVector*)g_block;
+}
+extern "C" void __fastcall Reserve(Vector* self, int, unsigned n);
+#pragma comment(linker, "/alternatename:@Reserve@12=?reserve@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z")
+static bool Try(Vector v, unsigned n, const char* log, Vector want)
+{
+    g_log[0] = 0; g_watch = 1; Reserve(&v, 0, n); g_watch = 0;
+    return strcmp(g_log, log) == 0 && memcmp(&v, &want, sizeof v) == 0;
+}
 
 int main()
 {
-    int ok = 1;
-    Vec3Vector v;
-    v.reserve(0);
-    if (v._M_start != 0 || g_mallocs != 0) ok = 0;                      // capacity 0 is not below 0
-    v.reserve(2);
-    if (v.capacity() != 2 || v.size() != 0 || g_mallocs != 1 || g_frees != 0) ok = 0;
-    v.push_back_fit(C3DVector(1.0f, 2.0f, 3.0f));
-    v.push_back_fit(C3DVector(4.0f, 5.0f, 6.0f));
-    v.reserve(2);
-    if (g_mallocs != 1) ok = 0;                                          // enough capacity: no-op
-    v.reserve(5);
-    if (v.capacity() != 5 || v.size() != 2 || g_mallocs != 2 || g_frees != 1) ok = 0;
-    if (!Near(v._M_start[0].X, 1.0f) || !Near(v._M_start[0].Z, 3.0f) || !Near(v._M_start[1].Y, 5.0f)) ok = 0;
-    v._M_clear();
-    if (!ok) { std::printf("00920ff0_TEST FAIL\n"); return 1; }
-    std::printf("00920ff0_TEST PASS\n");
+    const Vector none = { 0, 0, 0 }, two = { g_old, g_old + 2, g_old + 4 };
+    const Vector moved = { g_block, g_block + 2, g_block + 5 }, fresh = { g_block, g_block, g_block + 3 };
+    if (!Try(two, 4, "", two) || !Try(two, 1, "", two)) return Fail("room enough", 0);
+    if (!Try(two, 5, "block of 5, 0 to 2; free the old block; ", moved)) return Fail("too little room", 0);
+    if (!Try(none, 3, "malloc 36; ", fresh)) return Fail("no storage yet", 0);
+    if (!Try(none, 0, "", none)) return Fail("no storage and none wanted", 0);
+    printf("00920ff0_TEST PASS\n");
     return 0;
 }

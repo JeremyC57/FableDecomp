@@ -1,0 +1,4 @@
+old_symbol	target
+?_M_allocate_and_copy@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV3@0@Z	00920f90
+?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@X_00ac7ff0@@QBEMABU123@@Z	00ac7ff0
+??$_M_allocate_and_copy@PBVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPBV234@0@Z	00ad04e0

@@ -1,0 +1,1491 @@
+-    virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033();
+-    virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045();
+-    virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+-    virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057();
+-    virtual void v058();
+-    virtual void AddChild(CCountedPointer<CComponent>& child);                    // slot 59 (+0xEC) Ego_r ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@...@@@Z
+-    virtual void v060(); virtual void v061();
+-    virtual void SetDeletion(CDeletion deletion);                                  // slot 62 (+0xF8) Ego_r ?SetDeletion@CComponent@NUISystem@@UAEXVCDeletion@2@@Z
+-    virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068();
+-    virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074();
+-    virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080();
+-    virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086();
+-    virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091();
+-    virtual void Clear();                                                          // slot 92 (+0x170) (name descriptive, as landed)
+-};
+-class CList : public CComponent { public:
+-    virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098();
+-    virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+-    virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110();
+-    virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116();
+-    virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122();
+-    virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128();
+-    virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134();
+-    virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140();
+-    virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146();
+-    virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151();
+-    virtual void AddScrollingChildAndSetOffsets(CCountedPointer<CComponent>& child);   // slot 152 (+0x260) manifest 0x0053AD07, Ego_r name set
+-    virtual void v153(); virtual void v154(); virtual void v155();
+-    virtual void InitialiseOffsets(unsigned long count);                             // slot 156 (+0x270) manifest 0x00536B4F, Ego_r name set
+-    virtual void v157();
+-    virtual void SetSelectedChild(long index);                                       // slot 158 (+0x278) (name descriptive)
+-};
+-class CManager { public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+-    CComponent* CreateMenuEntryComponent(const CWideString& text, float a, float b, const CCharString& definition,
+-                                         float c, CCharString d, float e, CCharString button);   // 0x00428494
+-    static CManager* __fastcall GetInstance();          // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
+-}   // namespace NUISystem
+-
+-enum ETCInterfaceType { };                              // enumerator names not in the name sets (values as casts)
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class TCompare> class CVectorMap;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const ETCInterfaceType& type);               // 0x0040F020
+-    const SEntry* LowerBound(const ETCInterfaceType& type) const;   // 0x004365B0
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThing { public:
+-    unsigned char  _pad00[0x20];
+-    std::bitset<274> UsingComponents;                   // +0x20
+-    CInterfaceMap  Components;                          // +0x44 (first/last of the 0x10-byte map)
+-    unsigned char  _pad4c[0x91 - 0x4c];
+-    unsigned char  Dead : 1;                            // +0x91 bit 0
+-    bool HasTC(ETCInterfaceType type) const { return UsingComponents[type]; }
+-    template <class T> bool GetTC(T** out)             // FableWin ??$GetTC@VCTCInventory..@CThing@@QAE_NPAPAV..@Z form
+-    {
+-        long type = T::StatGetInterfaceType();
+-        if (HasTC((ETCInterfaceType)type)) {
+-            ETCInterfaceType key = (ETCInterfaceType)type;
+-            CInterfaceMap* map = &Components;
+-            CInterfaceMap::SEntry* it = map->LowerBound(key);
+-            *out = (T*)((it == map->last || type < it->first) ? map->last : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template <class T> bool PeekTC(T** out) const      // FableWin ??$PeekTC@$$CBVCTCTargetingBase@@@CThing@@QBE_NPAPBVCTCTargetingBase@@@Z
+-    {
+-        long type = T::StatGetInterfaceType();
+-        bool present = HasTC((ETCInterfaceType)type);
+-        if (present) {
+-            ETCInterfaceType key = (ETCInterfaceType)type;
+-            const CInterfaceMap* map = &Components;
+-            const CInterfaceMap::SEntry* it = map->LowerBound(key);
+-            *out = (T*)((it == map->last || type < it->first) ? map->last : it)->second;
+-        }
+-        return present;
+-    }
+-};
+-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing)   // header template (out-of-line copies 0x0040DCE0 ...)
+-{
+-    return thing != 0 && !thing->Dead;
+-}
+-class CTCTargetingBase { public:                               // interface 8
+-    virtual void t00(); virtual void t01(); virtual void t02(); virtual void t03(); virtual void t04(); virtual void t05(); virtual void t06(); virtual void t07();
+-    virtual void t08(); virtual void t09(); virtual void t10(); virtual void t11(); virtual void t12(); virtual void t13(); virtual void t14(); virtual void t15();
+-    virtual void t16(); virtual void t17(); virtual void t18(); virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22(); virtual void t23();
+-    virtual void t24(); virtual void t25(); virtual void t26(); virtual void t27(); virtual void t28(); virtual void t29(); virtual void t30(); virtual void t31();
+-    virtual void t32();
+-    virtual CThing* GetPTargetedThing() const;          // slot 33 (+0x84) Ego_r ?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ
+-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return (ETCInterfaceType)8; }
+-};
+-
+-namespace NGameText {
+-class CDataBank { public:
+-    const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
+-};
+-}
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char                          _pad00[0x14];
+-    CCountedPointer<NGameText::CDataBank>  PTextBank;   // +0x14
+-    const NGameText::CDataBank& GetTextBank() const { return *PTextBank; }   // FableWin ?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+-};
+-
+-enum EUIInventoryCategory { };                          // enumerator names not in the name sets (0..4; 4 = the default)
+-class CTCInventoryItem { public:
+-    static bool __fastcall IsExpression(long defIndex);                           // 0x005D9830
+-    static EUIInventoryCategory __fastcall GetUIInventoryCategory(long defIndex); // 0x005D96F0
+-};
+-namespace NInventory {
+-class CTCInventoryBase { public:
+-    void GetAllItems(CItemVector& items) const;         // 0x005BF482
+-};
+-}
+-class CTCInventory : public NInventory::CTCInventoryBase { public:   // interface 0x11 (GetInterfaceType 0x00594BC9)
+-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return (ETCInterfaceType)0x11; }
+-};
+-
+-class CTCQuickAccessMenu : public CTCBase {
+-public:
+-private:
+-    void ContructItemLists(CItemMap& items, NUISystem::CList* list, NUISystem::CComponent* parent,
+-                           CCountedPointer<NUISystem::CComponent>& actions);   // 0x00626110
+-    void ConstructItemCategoryList(CWideString& title, NUISystem::CList* list, CItemVector& items,
+-                                   NUISystem::CComponent* parent, bool checkUsable);
+-    NUISystem::CComponent* GetItemsListUI(long& numItems, NUISystem::CComponent* parent);
+-};
+-using namespace NUISystem;
+-
+-void CTCQuickAccessMenu::ConstructItemCategoryList(CWideString& title, CList* list, CItemVector& items, CComponent* parent,
+-                                                   bool checkUsable)
+-{
+-    CManager* fe = CManager::GetInstance();
+-    CWideString caption(title);
+-    long total = 0;
+-    for (unsigned long i = 0; i < items.size(); ++i)
+-        total += items[i].second;
+-    if (!items.empty()) {
+-        caption += CTCInventoryStats::GetXString();
+-        caption += GFIntToWideString(total);
+-    }
+-    CCountedPointer<CComponent> entry(fe->CreateMenuEntryComponent(caption, 0.0f, 1.0f,
+-                                                                   "UI_WEAPON_MENU_ENTRY_BRANCH_TEMPLATE_NEW_FOR_QUICK_ACCESS",
+-                                                                   0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+-    list->AddScrollingChildAndSetOffsets(entry);
+-    if (items.empty()) {
+-        CComponent* arrow = entry->FindChild("UI_SELECTION_ARROW_RIGHT");
+-        if (arrow) {
+-            CDeletion deletion;
+-            deletion.Method = DELETION_METHOD_1;
+-            arrow->SetDeletion(deletion);
+-        }
+-        entry->Clear();
+-    } else {
+-        CItemMap merged;
+-        for (long i = 0; i < (long)items.size(); ++i) {
+-            long key = items[i].first;
+-            CItemMap::iterator found = merged.find(key);
+-            if (found == merged.end())
+-                merged.insert(std::make_pair(key, items[i].second));
+-            else
+-                found->second += items[i].second;
+-        }
+-        CCountedPointer<CComponent> subList(fe->CreateComponent("UI_LIST_WIELD_AUGMENT_TEMPLATE_QUICK_ACCESS", false));
+-        CComponent* sub = subList.Data;
+-        entry->AddChild(subList);
+-        static_cast<CList*>(sub)->InitialiseOffsets(merged.size());
+-        bool usable = true;
+-        const CTCTargetingBase* targeting;
+-        if (checkUsable && ParentThing->PeekTC(&targeting) && !IS_THING_ALIVE(targeting->GetPTargetedThing()))
+-            usable = false;
+-        CCharString actionsName(usable ? "UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS" : "UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS_CANT_USE");
+-        CCountedPointer<CComponent> actions(CManager::GetInstance()->CreateComponent(actionsName, false));
+-        static_cast<CList*>(actions.Data)->SetSelectedChild(0);
+-        CComponent* actionsList = actions.Data;
+-        if (!usable) {
+-            CComponent* notUsable = actionsList->FindChild("UI_MENU_ENTRY_QUICK_ACCESS_ITEM_ACTION_NOT_USE");
+-            CComponent* arrow = notUsable->FindChild("UI_SELECTION_ARROW_RIGHT_FOR_QUICK_ACCESS");
+-            if (arrow) {
+-                CDeletion deletion;
+-                deletion.Method = DELETION_METHOD_1;
+-                arrow->SetDeletion(deletion);
+-            }
+-            notUsable->Clear();
+-        }
+-        ContructItemLists(merged, static_cast<CList*>(sub), parent, actions);
+-    }
+-}
+-
+-CComponent* CTCQuickAccessMenu::GetItemsListUI(long& numItems, CComponent* parent)
+-{
+-    CCountedPointer<CComponent> actions(CManager::GetInstance()->CreateComponent("UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS", false));
+-    CTCInventory* inventory;
+-    ParentThing->GetTC(&inventory);
+-    CItemVector items;
+-    CItemVector trophies;
+-    CItemVector potions;
+-    CItemVector gifts;
+-    CItemVector produce;
+-    CItemVector others;
+-    inventory->GetAllItems(items);
+-    numItems = 0;
+-    for (unsigned long i = 0; i < items.size(); ++i) {
+-        if (CTCInventoryItem::IsExpression(items[i].first))
+-            continue;
+-        switch (CTCInventoryItem::GetUIInventoryCategory(items[i].first)) {
+-        case 0: trophies.push_back(items[i]); break;
+-        case 1: potions.push_back(items[i]); break;
+-        case 2: gifts.push_back(items[i]); break;
+-        case 3: produce.push_back(items[i]); break;
+-        case 4: others.push_back(items[i]); break;
+-        default: others.push_back(items[i]); break;
+-        }
+-        numItems += items[i].second;
+-    }
+-    CManager* manager = CManager::GetInstance();
+-    CList* list = 0;
+-    if (!trophies.empty() || !potions.empty() || !gifts.empty() || !produce.empty() || !others.empty()) {
+-        list = static_cast<CList*>(manager->CreateComponent("UI_LIST_WIELD_AUGMENT_TEMPLATE_QUICK_ACCESS", false));
+-        list->InitialiseOffsets(5);
+-        CWideString name;
+-        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_TROPHIES");
+-        ConstructItemCategoryList(name, list, trophies, parent, false);
+-        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_POTIONS");
+-        ConstructItemCategoryList(name, list, potions, parent, false);
+-        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_GIFTS");
+-        ConstructItemCategoryList(name, list, gifts, parent, true);
+-        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_PRODUCE");
+-        ConstructItemCategoryList(name, list, produce, parent, false);
+-        name = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_OTHERS");
+-        ConstructItemCategoryList(name, list, others, parent, false);
+-    }
+-    return list;
+-}
+\ No newline at end of file
++// Unit: the body is in the file of ConstructItemCategoryList 0x00626E40, which this function needs visible; the row is that file, on the shared headers. Bytes unchanged.
++#include "../src/compiled/00/62/CTCQuickAccessMenu_ConstructItemCategoryList_00626e40.cpp"
+diff --git a/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp b/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
+index cf0d8b1fa8..b26cf47cab 100644
+--- a/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
++++ b/rebuild/tests/00/42/global_DeleteData_00428b10_test.cpp
+@@ -1,2 +1,23 @@
++// Behaviour test for 0x00428B10, CCountedPointer<NUISystem::CComponent>::DeleteData(void*), linked with the row's object: slot 0 of the component's class table is
++// called once, on the component, with flag 1 (destroy and free); no other slot is called, and a null pointer does nothing.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00428b10\n"); return 0; }
+\ No newline at end of file
++
++extern "C" void __fastcall DeleteComponent(void* data);
++#pragma comment(linker, "/alternatename:@DeleteComponent@4=?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z")
++
++static int Deleted, Other; static void* Object; static unsigned Flag;
++static void* __fastcall Destroy(void* self, int, unsigned flag) { ++Deleted; Object = self; Flag = flag; return self; }
++static void* __fastcall OtherSlot(void* self, int, unsigned) { ++Other; return self; }
++
++int main()
++{
++    void* table[4] = { (void*)Destroy, (void*)OtherSlot, (void*)OtherSlot, (void*)OtherSlot };
++    void* object[4] = { table, 0, 0, 0 };
++    DeleteComponent(0);
++    if (Deleted || Other) { printf("FAIL null: %d %d\n", Deleted, Other); return 1; }
++    DeleteComponent(object);
++    if (Deleted != 1 || Other || Object != object || Flag != 1) { printf("FAIL deleted %d other %d flag %u\n", Deleted, Other, Flag); return 2; }
++    if (object[0] != table || object[1] || object[2] || object[3]) { printf("FAIL the object changed\n"); return 3; }
++    printf("PASS_00428b10\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/55/NUISystemCKeyRedefiner_Initialise_00558770_test.cpp b/rebuild/tests/00/55/NUISystemCKeyRedefiner_Initialise_00558770_test.cpp
+index 13f3a3aa84..543019a9a0 100644
+--- a/rebuild/tests/00/55/NUISystemCKeyRedefiner_Initialise_00558770_test.cpp
++++ b/rebuild/tests/00/55/NUISystemCKeyRedefiner_Initialise_00558770_test.cpp
+@@ -1,34 +1,76 @@
+-// behaviour test for NUISystem::CKeyRedefiner::Initialise 0x00558770: after the base initialise, each list (header, action)
+-// is created only when its pointer is unset and the def names one; it is appended to the children, initialised, parented
+-// to the redefiner and kept as the list pointer
+-#include <cstdio>
+-#include <vector>
+-struct Comp { int def; bool init; void* parent; };
+-struct Redefiner {
+-    bool baseInit; std::vector<Comp*> children; Comp* header; Comp* actions;
+-    void Initialise(int headerDef, int actionDef)
+-    {
+-        baseInit = true;
+-        if (!header && headerDef) {
+-            children.push_back(new Comp()); Comp* c = children[children.size() - 1];
+-            c->def = headerDef; c->init = true; c->parent = this; header = c;
+-        }
+-        if (!actions && actionDef) {
+-            children.push_back(new Comp()); Comp* c = children[children.size() - 1];
+-            c->def = actionDef; c->init = true; c->parent = this; actions = c;
+-        }
++// Behaviour test for NUISystem::CKeyRedefiner::Initialise 0x00558770, linked with the row's object: the base is initialised; the action text and the key text are each created
++// once, from the two components that the definition names, put into the child vector, initialised, given their parent and noted in the two members. Afterwards the child vector
++// holds the only reference to each; the last owner's release destroys the component through slot 0 of its class table, with flag 1.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++struct SDef { void** table; long references; long fill[0x68]; };                                  // the UI definition: reference count at +4
++struct SComponent { void** table; long fill[0x7f]; };
++static int g_faults, g_news, g_frees, g_created, g_destroyed, g_defGone; static char g_pool[16][64]; static int g_live[16];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++void* __cdecl operator new(size_t size) { if (g_news == 16 || size > 64) { Check(false, "operator new"); return g_pool[0]; } g_live[g_news] = 1; return g_pool[g_news++]; }
++void __cdecl operator delete(void* block)
++{
++    int i = 0; while (i < g_news && g_pool[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
++}
++static char g_manager[16]; static SDef g_def; static SComponent g_component[2];
++extern "C" void* __fastcall Instance() { return g_manager; }
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check((self == &g_component[0] || self == &g_component[1]) && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall DefGone(void* self) { Check(self == &g_def && g_def.references == 0, "slot 1 of the definition"); ++g_defGone; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static void* g_table[160]; static void* g_otherTable[160]; static void* g_defTable[8];
++static void MakeTables()
++{
++    for (int i = 0; i < 160; ++i) g_table[i] = g_otherTable[i] = (void*)OtherSlot;
++    for (int k = 0; k < 8; ++k) g_defTable[k] = (void*)OtherSlot;
++    g_table[0] = (void*)Destroy; g_defTable[1] = (void*)DefGone;
++}
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++struct SVector { SPointer* start; SPointer* finish; SPointer* end; };
++static SComponent g_redefiner; static SPointer g_children[4]; static int g_based, g_ready[2], g_parented[2];
++extern "C" void __fastcall BaseInitialise(void* self) { Check(self == &g_redefiner && g_created == 0, "CClickable::Initialise"); ++g_based; }
++static SDef** __fastcall LoadDef(void* self, int, SDef** result) { Check(self == &g_redefiner && g_based == 1, "LoadAndReturnDef"); ++g_def.references; *result = &g_def; return result; }
++extern "C" void* __fastcall Create(void* self, int, long definition) { Check(self == g_manager && (definition == 11 || definition == 12), "CreateComponent"); ++g_created; return &g_component[definition - 11]; }
++extern "C" void __fastcall PushBack(SVector* self, int, const SPointer* item)
++{
++    Check((char*)self == (char*)&g_redefiner + 0xb0 && item->info != 0 && item->info->references == 1 && item->info->data == item->data, "push_back"); if (g_faults) return;
++    *self->finish++ = *item; ++item->info->references;
++}
++static int Which(void* self) { return self == &g_component[1]; }
++static void __fastcall Initialise(void* self) { Check((self == &g_component[0] || self == &g_component[1]) && g_parented[Which(self)] == 0, "Initialise"); ++g_ready[Which(self)]; }
++static void __fastcall SetParent(void* self, int, void* parent) { Check(parent == &g_redefiner && g_ready[Which(self)] == 1, "SetParent"); ++g_parented[Which(self)]; }
++#pragma comment(linker, "/alternatename:?Initialise@CClickable@NUISystem@@UAEXXZ=@BaseInitialise@4")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z=@Create@12")
++#pragma comment(linker, "/alternatename:?push_back@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z=@PushBack@12")
++extern "C" void __fastcall InitialiseRedefiner(void* self);
++#pragma comment(linker, "/alternatename:@InitialiseRedefiner@4=?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ")
++
++static void Run(long action, long key, bool hasAction, bool hasKey, long references)
++{
++    static char old[2]; void** members = (void**)((char*)&g_redefiner + 0x194); SVector* children = (SVector*)((char*)&g_redefiner + 0xb0);
++    members[0] = hasAction ? &old[0] : 0; members[1] = hasKey ? &old[1] : 0; children->start = children->finish = g_children; children->end = g_children + 4;
++    g_def.references = references; ((long*)&g_def)[0x198 / 4] = action; ((long*)&g_def)[0x19c / 4] = key;
++    g_news = g_frees = g_created = g_destroyed = g_defGone = g_based = 0; g_ready[0] = g_ready[1] = g_parented[0] = g_parented[1] = 0;
++    InitialiseRedefiner(&g_redefiner);
++    if (g_faults) return;
++    const bool made[2] = { action != 0 && !hasAction, key != 0 && !hasKey }; const int count = made[0] + made[1]; int at = 0;
++    Check(g_based == 1 && g_created == count && g_news == count && g_frees == 0 && g_destroyed == 0 && children->finish - children->start == count, "number of components");
++    for (int i = 0; i < 2; ++i) {
++        Check(members[i] == (made[i] ? (void*)&g_component[i] : (i ? hasKey : hasAction) ? (void*)&old[i] : 0) && g_ready[i] == made[i] && g_parented[i] == made[i], "the member and the component");
++        if (!made[i]) continue;
++        SPointer& child = children->start[at++]; Check(child.data == &g_component[i] && child.info->references == 1, "the vector holds the only reference");
++        child.info->destroy(child.info->data); Check(g_destroyed == at, "the last owner destroys the component through slot 0");
+     }
+-};
++    Check(g_def.references == references && g_defGone == (references == 0), "the definition is let go");
++}
+ int main()
+ {
+-    Redefiner a = { false, std::vector<Comp*>(), 0, 0 };
+-    a.Initialise(3, 0);
+-    bool ok = a.baseInit && a.children.size() == 1 && a.header && a.header->def == 3 && a.header->init && a.header->parent == &a && !a.actions;
+-    a.Initialise(4, 5);
+-    ok = ok && a.children.size() == 2 && a.header->def == 3 && a.actions && a.actions->def == 5 && a.actions->parent == &a;
+-    a.Initialise(6, 7);
+-    ok = ok && a.children.size() == 2;
+-    for (size_t i = 0; i < a.children.size(); ++i) delete a.children[i];
+-    std::printf(ok ? "00558770_TEST PASS\n" : "00558770_TEST FAIL\n");
+-    return ok ? 0 : 1;
+-}
+\ No newline at end of file
++    MakeTables(); g_table[0xcc / 4] = (void*)SetParent; g_table[0xac / 4] = (void*)Initialise; g_otherTable[0x1b0 / 4] = (void*)LoadDef;
++    g_component[0].table = g_component[1].table = g_table; g_redefiner.table = g_otherTable; g_def.table = g_defTable;
++    Run(11, 12, false, false, 1); Run(11, 12, true, false, 1); Run(11, 12, false, true, 0); Run(0, 12, false, false, 1); Run(11, 0, false, false, 1); Run(0, 0, false, false, 0);
++    if (g_faults) return 1;
++    printf("00558770_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/55/NUISystemCRedefinerList_Initialise_005566a0_test.cpp b/rebuild/tests/00/55/NUISystemCRedefinerList_Initialise_005566a0_test.cpp
+index 515381d7cf..d869fd2781 100644
+--- a/rebuild/tests/00/55/NUISystemCRedefinerList_Initialise_005566a0_test.cpp
++++ b/rebuild/tests/00/55/NUISystemCRedefinerList_Initialise_005566a0_test.cpp
+@@ -1,90 +1,76 @@
+-#include <cstdio>
+-#include <new>
+-// Behaviour model of NUISystem::CRedefinerList::Initialise @ 0x005566A0 (copy of the source's logic, stand-in callees).
+-static int g_log[32], g_n = 0, g_destroyed = 0, g_defDestroyed = 0;
+-class C2DVector { public: float X, Y; C2DVector() {} C2DVector(float x, float y) : X(x), Y(y) {} C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) {} };
+-static void DestroyObj(void*) { ++g_destroyed; }
+-struct SCountBlock { long m_references; void (*m_pfnDestroy)(void*); void* m_pObject; };
+-template<class T> class CCountedPointer { public:
+-    T* m_pObject; SCountBlock* m_pCount;
+-    CCountedPointer(T* o) : m_pObject(o)
+-    { if (o) { m_pCount = new SCountBlock; m_pCount->m_references = 1; m_pCount->m_pfnDestroy = DestroyObj; m_pCount->m_pObject = o; } else m_pCount = 0; }
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) { m_pCount->m_pfnDestroy(m_pCount->m_pObject); operator delete(m_pCount); }
+-        }
+-    }
+-    T* operator->() const { return m_pObject; }
+-};
+-struct CRefCounted { long m_count; void DecRef() { --m_count; } long GetRefCount() const { return m_count; } };
+-struct CDefVirtual { virtual ~CDefVirtual() {} virtual void Destroy() { ++g_defDestroyed; } };
+-struct CRedefinerListDef : CDefVirtual, CRefCounted {
+-    long UndefinedWarningDef;
+-    void ReleaseTemporary() { DecRef(); if (GetRefCount() == 0) Destroy(); }
+-};
+-struct CDefPointer {
+-    CRedefinerListDef* m_p;
+-    CDefPointer(CRedefinerListDef* p) : m_p(p) { if (m_p) ++m_p->m_count; }
+-    CDefPointer(const CDefPointer& o) : m_p(o.m_p) { if (m_p) ++m_p->m_count; }   // copies keep the count exact with or without NRVO
+-    ~CDefPointer() { if (m_p) m_p->ReleaseTemporary(); }
+-    CRedefinerListDef* operator->() const { return m_p; }
+-};
+-struct CComponent {
+-    int id; CComponent* parent; long createdFrom;
+-    CComponent(int i) : id(i), parent(0), createdFrom(0) {}
+-    virtual ~CComponent() {}
+-    virtual C2DVector GetPosition() const { return C2DVector((float)id, 0.0f); }
+-    virtual void Initialise() { g_log[g_n++] = 100 + id; }
+-    virtual void SetParent(CComponent* p) { parent = p; g_log[g_n++] = 200 + id; }
+-    virtual CComponent* GetParent() { return parent; }
+-    virtual void AddChild(const CCountedPointer<CComponent>& c) { g_log[g_n++] = 300 + c->id; }
+-};
+-static CComponent g_created(7);
+-namespace NUISystem { class CManager { public:
+-    static CManager* GetInstance() { static CManager m; return &m; }
+-    CComponent* CreateComponent(long def) { g_created.createdFrom = def; g_log[g_n++] = 400; return &g_created; }
+-}; }
+-static CRedefinerListDef g_def;
+-struct CRedefinerList : CComponent {
+-    CComponent* PUndefinedWarning;
+-    static CRedefinerList* s_pActiveList;
+-    CRedefinerList() : CComponent(0), PUndefinedWarning(0) {}
+-    void ListInitialise() { g_log[g_n++] = 1; }
+-    CDefPointer GetDef() { CDefPointer p(&g_def); return p; }
+-    void HideComponent(CComponent* c, float s, float e, C2DVector pos, unsigned char a)
+-    { g_log[g_n++] = 500 + c->id; if (s != 0.0f || e != 0.0f || a != 0 || pos.X != (float)c->id) g_log[g_n++] = -1; }
+-    void Initialise()
+-    {
+-        ListInitialise();
+-        s_pActiveList = this;
+-        CDefPointer def = GetDef();
+-        if (def->UndefinedWarningDef) {
+-            PUndefinedWarning = NUISystem::CManager::GetInstance()->CreateComponent(def->UndefinedWarningDef);
+-            CCountedPointer<CComponent> warning(PUndefinedWarning);
+-            GetParent()->AddChild(warning);
+-            warning->SetParent(GetParent());
+-            warning->Initialise();
+-            HideComponent(PUndefinedWarning, 0.0f, 0.0f, PUndefinedWarning->GetPosition(), 0);
+-        }
+-    }
+-};
+-CRedefinerList* CRedefinerList::s_pActiveList = 0;
++// Behaviour test for NUISystem::CRedefinerList::Initialise 0x005566A0, linked with the row's object: the list initialises its base, notes itself as the redefiner list and,
++// if the definition names a warning component, creates it, gives it to the parent, sets its parent, initialises it and hides it at its own position. Without a parent that keeps
++// it the component is destroyed once, through slot 0 of its class table with flag 1; the definition is let go in every case.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++struct SDef { void** table; long references; long fill[0x68]; };                                  // the UI definition: reference count at +4
++struct SComponent { void** table; long fill[0x7f]; };
++static int g_faults, g_news, g_frees, g_created, g_destroyed, g_defGone; static char g_pool[16][64]; static int g_live[16];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++void* __cdecl operator new(size_t size) { if (g_news == 16 || size > 64) { Check(false, "operator new"); return g_pool[0]; } g_live[g_news] = 1; return g_pool[g_news++]; }
++void __cdecl operator delete(void* block)
++{
++    int i = 0; while (i < g_news && g_pool[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
++}
++static char g_manager[16]; static SDef g_def; static SComponent g_component[2];
++extern "C" void* __fastcall Instance() { return g_manager; }
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check((self == &g_component[0] || self == &g_component[1]) && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall DefGone(void* self) { Check(self == &g_def && g_def.references == 0, "slot 1 of the definition"); ++g_defGone; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static void* g_table[160]; static void* g_otherTable[160]; static void* g_defTable[8];
++static void MakeTables()
++{
++    for (int i = 0; i < 160; ++i) g_table[i] = g_otherTable[i] = (void*)OtherSlot;
++    for (int k = 0; k < 8; ++k) g_defTable[k] = (void*)OtherSlot;
++    g_table[0] = (void*)Destroy; g_defTable[1] = (void*)DefGone;
++}
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++static SComponent g_list, g_parent; static int g_step; static bool g_keep; static SPointer g_kept; extern "C" { void* g_current; }
++static void Step(int from, const char* what) { Check(g_step == from, what); ++g_step; }
++extern "C" void __fastcall BaseInitialise(void* self) { Check(self == &g_list && g_current == 0, "CScrollableList::Initialise"); Step(0, "the base first"); }
++static SDef** __fastcall LoadDef(void* self, int, SDef** result) { Check(self == &g_list && g_current == &g_list, "LoadAndReturnDef"); Step(1, "the definition"); ++g_def.references; *result = &g_def; return result; }
++extern "C" void* __fastcall Create(void* self, int, long definition) { Check(self == g_manager && definition == 77, "CreateComponent"); Step(2, "the component"); ++g_created; return &g_component[0]; }
++static void* __fastcall GetParent(void* self) { Check(self == &g_list, "GetParent"); return &g_parent; }
++static void __fastcall AddChild(void* self, int, const SPointer* child)
++{
++    Check(self == &g_parent && child->data == &g_component[0] && child->info != 0 && child->info->references == 1 && child->info->data == &g_component[0], "AddChild"); Step(3, "to the parent");
++    if (g_keep) { g_kept = *child; ++g_kept.info->references; }
++}
++static void __fastcall SetParent(void* self, int, void* parent) { Check(self == &g_component[0] && parent == &g_parent, "SetParent"); Step(4, "the parent"); }
++static void __fastcall Initialise(void* self) { Check(self == &g_component[0], "Initialise"); Step(5, "initialise"); }
++static float* __fastcall GetPosition(void* self, int, float* result) { Check(self == &g_component[0], "GetPosition"); Step(6, "the position"); result[0] = 3.5f; result[1] = -2.0f; return result; }
++extern "C" void __fastcall Hide(void* self, int, void* component, float a, float b, float x, float y, unsigned char flag)
++{
++    Check(self == &g_list && component == &g_component[0] && a == 0.0f && b == 0.0f && x == 3.5f && y == -2.0f && flag == 0, "HideComponent"); Step(7, "hide");
++}
++#pragma comment(linker, "/alternatename:?Initialise@CScrollableList@NUISystem@@UAEXXZ=@BaseInitialise@4")
++#pragma comment(linker, "/alternatename:?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A=_g_current")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z=@Create@12")
++#pragma comment(linker, "/alternatename:?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z=@Hide@32")
++extern "C" void __fastcall InitialiseList(void* self);
++#pragma comment(linker, "/alternatename:@InitialiseList@4=?Initialise@CRedefinerList@NUISystem@@UAEXXZ")
++
++static void Run(long definition, bool keep, long references)
++{
++    g_def.references = references; ((long*)&g_def)[0x1a0 / 4] = definition; g_keep = keep; g_current = 0; ((void**)&g_list)[0x188 / 4] = 0;
++    g_news = g_frees = g_created = g_destroyed = g_defGone = g_step = 0;
++    InitialiseList(&g_list);
++    Check(g_current == &g_list && g_def.references == references && g_defGone == (references == 0), "the definition is let go");
++    if (!definition) { Check(g_step == 2 && g_news == 0 && ((void**)&g_list)[0x188 / 4] == 0, "no warning component"); return; }
++    Check(g_step == 8 && g_news == 1 && ((void**)&g_list)[0x188 / 4] == &g_component[0], "the warning component");
++    if (keep) Check(g_kept.info->references == 1 && g_destroyed == 0 && g_frees == 0, "the parent holds the only reference");
++    else Check(g_destroyed == 1 && g_frees == 1 && g_live[0] == 0, "nobody keeps it: destroyed once, the count block freed once");
++}
+ int main()
+ {
+-    CComponent owner(9);
+-    CRedefinerList l; l.parent = &owner;
+-    g_def.m_count = 1; g_def.UndefinedWarningDef = 0x55;
+-    l.Initialise();
+-    int want[] = { 1, 400, 307, 207, 107, 507 };
+-    int ok = CRedefinerList::s_pActiveList == &l && l.PUndefinedWarning == &g_created && g_created.createdFrom == 0x55
+-          && g_created.parent == &owner && g_n == 6 && g_destroyed == 1 && g_def.m_count == 1 && g_defDestroyed == 0;
+-    for (int i = 0; ok && i < 6; ++i) if (g_log[i] != want[i]) ok = 0;
+-    g_n = 0; g_def.UndefinedWarningDef = 0; g_def.m_count = 0;      // temporary is the last reference
+-    CRedefinerList l2; l2.parent = &owner; l2.Initialise();
+-    ok = ok && g_n == 1 && l2.PUndefinedWarning == 0 && g_defDestroyed == 1 && CRedefinerList::s_pActiveList == &l2;
+-    if (!ok) { std::printf("005566a0_TEST FAIL\n"); return 1; }
+-    std::printf("005566a0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    MakeTables(); g_table[0xcc / 4] = (void*)SetParent; g_table[0xac / 4] = (void*)Initialise; g_table[0x40 / 4] = (void*)GetPosition;
++    static void* listTable[160]; for (int i = 0; i < 160; ++i) listTable[i] = (void*)OtherSlot; listTable[0x1b0 / 4] = (void*)LoadDef; listTable[0xd0 / 4] = (void*)GetParent;
++    g_otherTable[0xec / 4] = (void*)AddChild; g_component[0].table = g_table; g_parent.table = g_otherTable; g_list.table = listTable; g_def.table = g_defTable;
++    Run(77, true, 1); Run(77, false, 0); Run(0, true, 1); Run(0, true, 0);
++    if (g_faults) return 1;
++    printf("005566a0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/58/CTCInventory_CreateMenuDescPC_00582673_test.cpp b/rebuild/tests/00/58/CTCInventory_CreateMenuDescPC_00582673_test.cpp
+index b40fe1ce28..a25b017b20 100644
+--- a/rebuild/tests/00/58/CTCInventory_CreateMenuDescPC_00582673_test.cpp
++++ b/rebuild/tests/00/58/CTCInventory_CreateMenuDescPC_00582673_test.cpp
+@@ -1,30 +1,59 @@
+-// Behaviour test for CTCInventory::CreateMenuDescPC (retail 0x00582673): creates the "PC_DESCRIPTION" component, sets its text to the
+-// text bank's entry for the symbol (both flags true) and returns it counted (one reference held by the caller).
+-#include <cstdio>
+-#include <cstring>
+-struct CComponent { char def[64]; int textId; bool a, b; void SetText(int t, bool x, bool y) { textId = t; a = x; b = y; } };
+-struct CInfo { long RefCount; };
+-struct CCountedPointer {
+-    CComponent* Data; CInfo* Info;
+-    CCountedPointer(CComponent* d) : Data(d), Info(d ? new CInfo() : 0) { if (Info) Info->RefCount = 1; }
+-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { if (Info && --Info->RefCount == 0) { delete Data; delete Info; } }
+-};
+-static CComponent* CreateComponent(const char* def) { CComponent* c = new CComponent(); std::strcpy(c->def, def); c->textId = -1; return c; }
+-struct CDataBank { int GetTextBySymbol(const char* s) const { return (int)std::strlen(s) * 10; } };
+-static CDataBank g_bank;
+-static CCountedPointer CreateMenuDescPC(const char* symbol)
++// Behaviour test for CTCInventory::CreateMenuDescPC 0x00582673, linked with the row's object: it creates the component "PC_DESCRIPTION", gives it the text bank's text for the symbol
++// (both flags true) and returns it counted once. When the last owner lets go, the count block's function destroys the component through slot 0 of its class table, with flag 1.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++static int g_faults, g_news, g_frees, g_strings, g_wides, g_created, g_values, g_destroyed, g_others; static void* g_blocks[8]; static int g_live[8];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++static char g_manager[16];
++struct SComponent { void** table; int fill[15]; };
++static SComponent g_component;
++
++void* __cdecl operator new(size_t size) { static char pool[8][64]; if (g_news == 8 || size > 64) { Check(false, "operator new"); return pool[0]; } g_blocks[g_news] = pool[g_news]; g_live[g_news] = 1; return pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    CCountedPointer description(CreateComponent("PC_DESCRIPTION"));
+-    description.Data->SetText(g_bank.GetTextBySymbol(symbol), true, true);
+-    return description;
++    int i = 0; while (i < g_news && g_blocks[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
+ }
++static const char g_name[] = "PC_DESCRIPTION";
++extern "C" void* __fastcall Instance() { return g_manager; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, bool modal)
++{
++    Check(self == g_manager && !modal && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component;
++}
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check(self == &g_component && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_others; }
++static char g_bank[16], g_symbol[4]; static void* g_game[16]; extern "C" { void* g_gamePointer = g_game; }
++extern "C" void** __fastcall GetText(void* self, int, void** result, const void* symbol) { Check(self == g_bank && symbol == g_symbol, "GetTextBySymbol"); result[0] = g_symbol; ++g_wides; return result; }
++extern "C" void __fastcall DropWide(void** self) { Check(self[0] == g_symbol && g_values == 1, "the text goes before it is used"); self[0] = 0; --g_wides; }
++static void __fastcall SetValue(void* self, int, void* const* text, unsigned char a, unsigned char b) { Check(self == &g_component && text[0] == g_symbol && a == 1 && b == 1, "SetValue"); ++g_values; }
++
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_gamePointer")
++#pragma comment(linker, "/alternatename:?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z=@GetText@16")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DropWide@4")
++extern "C" SPointer* __fastcall Describe(void* self, int, SPointer* result, const void* symbol);
++#pragma comment(linker, "/alternatename:@Describe@16=?CreateMenuDescPC@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z")
++
+ int main()
+ {
+-    CCountedPointer p = CreateMenuDescPC("TEXT_SWORD");
+-    if (std::strcmp(p.Data->def, "PC_DESCRIPTION") != 0 || p.Data->textId != 100 || !p.Data->a || !p.Data->b || p.Info->RefCount != 1) {
+-        std::printf("00582673_TEST FAIL\n"); return 1;
+-    }
+-    std::printf("00582673_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    void* table[160]; for (int i = 0; i < 160; ++i) table[i] = (void*)OtherSlot;
++    table[0] = (void*)Destroy; table[0x240 / 4] = (void*)SetValue; g_component.table = table; g_game[0x14 / 4] = g_bank;
++    int menu[4] = { 1, 2, 3, 4 }; SPointer result = { 0, 0 };
++    SPointer* returned = Describe(menu, 0, &result, g_symbol);
++    Check(returned == &result && result.data == &g_component && result.info != 0, "the result");
++    if (g_faults) return 1;
++    Check(result.info->references == 1 && result.info->data == &g_component, "the count block");
++    Check(g_created == 1 && g_values == 1 && g_strings == 0 && g_wides == 0 && g_news == 1 && g_frees == 0 && g_destroyed == 0, "number of calls");
++    result.info->destroy(result.info->data);
++    Check(g_destroyed == 1 && g_frees == 0 && g_others == 0, "the last owner destroys the component through slot 0");
++    if (g_faults) return 1;
++    printf("00582673_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/58/CTCInventory_CreateMenuDesc_005820e7_test.cpp b/rebuild/tests/00/58/CTCInventory_CreateMenuDesc_005820e7_test.cpp
+index 886d10451a..3f98188628 100644
+--- a/rebuild/tests/00/58/CTCInventory_CreateMenuDesc_005820e7_test.cpp
++++ b/rebuild/tests/00/58/CTCInventory_CreateMenuDesc_005820e7_test.cpp
+@@ -1,30 +1,59 @@
+-// Behaviour test for CTCInventory::CreateMenuDesc (retail 0x005820E7): creates the "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW" component, sets its text to the
+-// text bank's entry for the symbol (both flags true) and returns it counted (one reference held by the caller).
+-#include <cstdio>
+-#include <cstring>
+-struct CComponent { char def[64]; int textId; bool a, b; void SetText(int t, bool x, bool y) { textId = t; a = x; b = y; } };
+-struct CInfo { long RefCount; };
+-struct CCountedPointer {
+-    CComponent* Data; CInfo* Info;
+-    CCountedPointer(CComponent* d) : Data(d), Info(d ? new CInfo() : 0) { if (Info) Info->RefCount = 1; }
+-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { if (Info && --Info->RefCount == 0) { delete Data; delete Info; } }
+-};
+-static CComponent* CreateComponent(const char* def) { CComponent* c = new CComponent(); std::strcpy(c->def, def); c->textId = -1; return c; }
+-struct CDataBank { int GetTextBySymbol(const char* s) const { return (int)std::strlen(s) * 10; } };
+-static CDataBank g_bank;
+-static CCountedPointer CreateMenuDesc(const char* symbol)
++// Behaviour test for CTCInventory::CreateMenuDesc 0x005820E7, linked with the row's object: it creates the component "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF", gives it the text bank's text for the symbol
++// (both flags true) and returns it counted once. When the last owner lets go, the count block's function destroys the component through slot 0 of its class table, with flag 1.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++static int g_faults, g_news, g_frees, g_strings, g_wides, g_created, g_values, g_destroyed, g_others; static void* g_blocks[8]; static int g_live[8];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++static char g_manager[16];
++struct SComponent { void** table; int fill[15]; };
++static SComponent g_component;
++
++void* __cdecl operator new(size_t size) { static char pool[8][64]; if (g_news == 8 || size > 64) { Check(false, "operator new"); return pool[0]; } g_blocks[g_news] = pool[g_news]; g_live[g_news] = 1; return pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    CCountedPointer description(CreateComponent("UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF"));
+-    description.Data->SetText(g_bank.GetTextBySymbol(symbol), true, true);
+-    return description;
++    int i = 0; while (i < g_news && g_blocks[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
+ }
++static const char g_name[] = "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF";
++extern "C" void* __fastcall Instance() { return g_manager; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, bool modal)
++{
++    Check(self == g_manager && !modal && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component;
++}
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check(self == &g_component && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_others; }
++static char g_bank[16], g_symbol[4]; static void* g_game[16]; extern "C" { void* g_gamePointer = g_game; }
++extern "C" void** __fastcall GetText(void* self, int, void** result, const void* symbol) { Check(self == g_bank && symbol == g_symbol, "GetTextBySymbol"); result[0] = g_symbol; ++g_wides; return result; }
++extern "C" void __fastcall DropWide(void** self) { Check(self[0] == g_symbol && g_values == 1, "the text goes before it is used"); self[0] = 0; --g_wides; }
++static void __fastcall SetValue(void* self, int, void* const* text, unsigned char a, unsigned char b) { Check(self == &g_component && text[0] == g_symbol && a == 1 && b == 1, "SetValue"); ++g_values; }
++
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_gamePointer")
++#pragma comment(linker, "/alternatename:?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z=@GetText@16")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DropWide@4")
++extern "C" SPointer* __fastcall Describe(void* self, int, SPointer* result, const void* symbol);
++#pragma comment(linker, "/alternatename:@Describe@16=?CreateMenuDesc@CTCInventory@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z")
++
+ int main()
+ {
+-    CCountedPointer p = CreateMenuDesc("TEXT_SWORD");
+-    if (std::strcmp(p.Data->def, "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF") != 0 || p.Data->textId != 100 || !p.Data->a || !p.Data->b || p.Info->RefCount != 1) {
+-        std::printf("005820e7_TEST FAIL\n"); return 1;
+-    }
+-    std::printf("005820e7_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    void* table[160]; for (int i = 0; i < 160; ++i) table[i] = (void*)OtherSlot;
++    table[0] = (void*)Destroy; table[0x240 / 4] = (void*)SetValue; g_component.table = table; g_game[0x14 / 4] = g_bank;
++    int menu[4] = { 1, 2, 3, 4 }; SPointer result = { 0, 0 };
++    SPointer* returned = Describe(menu, 0, &result, g_symbol);
++    Check(returned == &result && result.data == &g_component && result.info != 0, "the result");
++    if (g_faults) return 1;
++    Check(result.info->references == 1 && result.info->data == &g_component, "the count block");
++    Check(g_created == 1 && g_values == 1 && g_strings == 0 && g_wides == 0 && g_news == 1 && g_frees == 0 && g_destroyed == 0, "number of calls");
++    result.info->destroy(result.info->data);
++    Check(g_destroyed == 1 && g_frees == 0 && g_others == 0, "the last owner destroys the component through slot 0");
++    if (g_faults) return 1;
++    printf("005820e7_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613_test.cpp b/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613_test.cpp
+index 4f3959057f..643d0db693 100644
+--- a/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613_test.cpp
++++ b/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDescPC_005b3613_test.cpp
+@@ -1,30 +1,59 @@
+-// Behaviour test for CTCInventoryClothing::CreateMenuDescPC (retail 0x005B3613): creates the "PC_DESCRIPTION" component, sets its text to the
+-// text bank's entry for the symbol (both flags true) and returns it counted (one reference held by the caller).
+-#include <cstdio>
+-#include <cstring>
+-struct CComponent { char def[64]; int textId; bool a, b; void SetText(int t, bool x, bool y) { textId = t; a = x; b = y; } };
+-struct CInfo { long RefCount; };
+-struct CCountedPointer {
+-    CComponent* Data; CInfo* Info;
+-    CCountedPointer(CComponent* d) : Data(d), Info(d ? new CInfo() : 0) { if (Info) Info->RefCount = 1; }
+-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { if (Info && --Info->RefCount == 0) { delete Data; delete Info; } }
+-};
+-static CComponent* CreateComponent(const char* def) { CComponent* c = new CComponent(); std::strcpy(c->def, def); c->textId = -1; return c; }
+-struct CDataBank { int GetTextBySymbol(const char* s) const { return (int)std::strlen(s) * 10; } };
+-static CDataBank g_bank;
+-static CCountedPointer CreateMenuDescPC(const char* symbol)
++// Behaviour test for CTCInventoryClothing::CreateMenuDescPC 0x005B3613, linked with the row's object: it creates the component "PC_DESCRIPTION", gives it the text bank's text for the symbol
++// (both flags true) and returns it counted once. When the last owner lets go, the count block's function destroys the component through slot 0 of its class table, with flag 1.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++static int g_faults, g_news, g_frees, g_strings, g_wides, g_created, g_values, g_destroyed, g_others; static void* g_blocks[8]; static int g_live[8];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++static char g_manager[16];
++struct SComponent { void** table; int fill[15]; };
++static SComponent g_component;
++
++void* __cdecl operator new(size_t size) { static char pool[8][64]; if (g_news == 8 || size > 64) { Check(false, "operator new"); return pool[0]; } g_blocks[g_news] = pool[g_news]; g_live[g_news] = 1; return pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    CCountedPointer description(CreateComponent("PC_DESCRIPTION"));
+-    description.Data->SetText(g_bank.GetTextBySymbol(symbol), true, true);
+-    return description;
++    int i = 0; while (i < g_news && g_blocks[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
+ }
++static const char g_name[] = "PC_DESCRIPTION";
++extern "C" void* __fastcall Instance() { return g_manager; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, bool modal)
++{
++    Check(self == g_manager && !modal && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component;
++}
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check(self == &g_component && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_others; }
++static char g_bank[16], g_symbol[4]; static void* g_game[16]; extern "C" { void* g_gamePointer = g_game; }
++extern "C" void** __fastcall GetText(void* self, int, void** result, const void* symbol) { Check(self == g_bank && symbol == g_symbol, "GetTextBySymbol"); result[0] = g_symbol; ++g_wides; return result; }
++extern "C" void __fastcall DropWide(void** self) { Check(self[0] == g_symbol && g_values == 1, "the text goes before it is used"); self[0] = 0; --g_wides; }
++static void __fastcall SetValue(void* self, int, void* const* text, unsigned char a, unsigned char b) { Check(self == &g_component && text[0] == g_symbol && a == 1 && b == 1, "SetValue"); ++g_values; }
++
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_gamePointer")
++#pragma comment(linker, "/alternatename:?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z=@GetText@16")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DropWide@4")
++extern "C" SPointer* __fastcall Describe(void* self, int, SPointer* result, const void* symbol);
++#pragma comment(linker, "/alternatename:@Describe@16=?CreateMenuDescPC@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z")
++
+ int main()
+ {
+-    CCountedPointer p = CreateMenuDescPC("TEXT_SWORD");
+-    if (std::strcmp(p.Data->def, "PC_DESCRIPTION") != 0 || p.Data->textId != 100 || !p.Data->a || !p.Data->b || p.Info->RefCount != 1) {
+-        std::printf("005b3613_TEST FAIL\n"); return 1;
+-    }
+-    std::printf("005b3613_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    void* table[160]; for (int i = 0; i < 160; ++i) table[i] = (void*)OtherSlot;
++    table[0] = (void*)Destroy; table[0x240 / 4] = (void*)SetValue; g_component.table = table; g_game[0x14 / 4] = g_bank;
++    int menu[4] = { 1, 2, 3, 4 }; SPointer result = { 0, 0 };
++    SPointer* returned = Describe(menu, 0, &result, g_symbol);
++    Check(returned == &result && result.data == &g_component && result.info != 0, "the result");
++    if (g_faults) return 1;
++    Check(result.info->references == 1 && result.info->data == &g_component, "the count block");
++    Check(g_created == 1 && g_values == 1 && g_strings == 0 && g_wides == 0 && g_news == 1 && g_frees == 0 && g_destroyed == 0, "number of calls");
++    result.info->destroy(result.info->data);
++    Check(g_destroyed == 1 && g_frees == 0 && g_others == 0, "the last owner destroys the component through slot 0");
++    if (g_faults) return 1;
++    printf("005b3613_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c_test.cpp b/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c_test.cpp
+index 0eab8d33ac..4339f637d2 100644
+--- a/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c_test.cpp
++++ b/rebuild/tests/00/5b/CTCInventoryClothing_CreateMenuDesc_005b358c_test.cpp
+@@ -1,30 +1,59 @@
+-// Behaviour test for CTCInventoryClothing::CreateMenuDesc (retail 0x005B358C): creates the "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW" component, sets its text to the
+-// text bank's entry for the symbol (both flags true) and returns it counted (one reference held by the caller).
+-#include <cstdio>
+-#include <cstring>
+-struct CComponent { char def[64]; int textId; bool a, b; void SetText(int t, bool x, bool y) { textId = t; a = x; b = y; } };
+-struct CInfo { long RefCount; };
+-struct CCountedPointer {
+-    CComponent* Data; CInfo* Info;
+-    CCountedPointer(CComponent* d) : Data(d), Info(d ? new CInfo() : 0) { if (Info) Info->RefCount = 1; }
+-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedPointer() { if (Info && --Info->RefCount == 0) { delete Data; delete Info; } }
+-};
+-static CComponent* CreateComponent(const char* def) { CComponent* c = new CComponent(); std::strcpy(c->def, def); c->textId = -1; return c; }
+-struct CDataBank { int GetTextBySymbol(const char* s) const { return (int)std::strlen(s) * 10; } };
+-static CDataBank g_bank;
+-static CCountedPointer CreateMenuDesc(const char* symbol)
++// Behaviour test for CTCInventoryClothing::CreateMenuDesc 0x005B358C, linked with the row's object: it creates the component "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF", gives it the text bank's text for the symbol
++// (both flags true) and returns it counted once. When the last owner lets go, the count block's function destroys the component through slot 0 of its class table, with flag 1.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++static int g_faults, g_news, g_frees, g_strings, g_wides, g_created, g_values, g_destroyed, g_others; static void* g_blocks[8]; static int g_live[8];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++static char g_manager[16];
++struct SComponent { void** table; int fill[15]; };
++static SComponent g_component;
++
++void* __cdecl operator new(size_t size) { static char pool[8][64]; if (g_news == 8 || size > 64) { Check(false, "operator new"); return pool[0]; } g_blocks[g_news] = pool[g_news]; g_live[g_news] = 1; return pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    CCountedPointer description(CreateComponent("UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF"));
+-    description.Data->SetText(g_bank.GetTextBySymbol(symbol), true, true);
+-    return description;
++    int i = 0; while (i < g_news && g_blocks[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
+ }
++static const char g_name[] = "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF";
++extern "C" void* __fastcall Instance() { return g_manager; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, bool modal)
++{
++    Check(self == g_manager && !modal && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component;
++}
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check(self == &g_component && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_others; }
++static char g_bank[16], g_symbol[4]; static void* g_game[16]; extern "C" { void* g_gamePointer = g_game; }
++extern "C" void** __fastcall GetText(void* self, int, void** result, const void* symbol) { Check(self == g_bank && symbol == g_symbol, "GetTextBySymbol"); result[0] = g_symbol; ++g_wides; return result; }
++extern "C" void __fastcall DropWide(void** self) { Check(self[0] == g_symbol && g_values == 1, "the text goes before it is used"); self[0] = 0; --g_wides; }
++static void __fastcall SetValue(void* self, int, void* const* text, unsigned char a, unsigned char b) { Check(self == &g_component && text[0] == g_symbol && a == 1 && b == 1, "SetValue"); ++g_values; }
++
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_gamePointer")
++#pragma comment(linker, "/alternatename:?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z=@GetText@16")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DropWide@4")
++extern "C" SPointer* __fastcall Describe(void* self, int, SPointer* result, const void* symbol);
++#pragma comment(linker, "/alternatename:@Describe@16=?CreateMenuDesc@CTCInventoryClothing@@AAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z")
++
+ int main()
+ {
+-    CCountedPointer p = CreateMenuDesc("TEXT_SWORD");
+-    if (std::strcmp(p.Data->def, "UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW_ONE_OFF") != 0 || p.Data->textId != 100 || !p.Data->a || !p.Data->b || p.Info->RefCount != 1) {
+-        std::printf("005b358c_TEST FAIL\n"); return 1;
+-    }
+-    std::printf("005b358c_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    void* table[160]; for (int i = 0; i < 160; ++i) table[i] = (void*)OtherSlot;
++    table[0] = (void*)Destroy; table[0x240 / 4] = (void*)SetValue; g_component.table = table; g_game[0x14 / 4] = g_bank;
++    int menu[4] = { 1, 2, 3, 4 }; SPointer result = { 0, 0 };
++    SPointer* returned = Describe(menu, 0, &result, g_symbol);
++    Check(returned == &result && result.data == &g_component && result.info != 0, "the result");
++    if (g_faults) return 1;
++    Check(result.info->references == 1 && result.info->data == &g_component, "the count block");
++    Check(g_created == 1 && g_values == 1 && g_strings == 0 && g_wides == 0 && g_news == 1 && g_frees == 0 && g_destroyed == 0, "number of calls");
++    result.info->destroy(result.info->data);
++    Check(g_destroyed == 1 && g_frees == 0 && g_others == 0, "the last owner destroys the component through slot 0");
++    if (g_faults) return 1;
++    printf("005b358c_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc_test.cpp b/rebuild/tests/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc_test.cpp
+index 7c53b65240..24051674b5 100644
+--- a/rebuild/tests/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc_test.cpp
++++ b/rebuild/tests/00/5c/CTCInventoryStats_CreateTitlePC_005ccffc_test.cpp
+@@ -1,29 +1,64 @@
+-// Behaviour test for 0x005ccffc CTCInventoryStats::CreateTitle / CreateTitlePC
+-#include <cstdio>
+-#include <cstring>
+-struct CComponent {
+-    char def[48]; const char* text; CComponent* child;
+-    void SetText(const char* t, bool, bool) { text = t; }
+-    void AddChild(CComponent* c) { child = c; }
+-};
+-static CComponent g_made;
+-static CComponent* CreateComponent(const char* def, bool) { std::strcpy(g_made.def, def); return &g_made; }
+-static void CreateTitle(const char* text, CComponent* parent, bool statTitle)
++// Behaviour test for CTCInventoryStats::CreateTitlePC 0x005CCFFC, linked with the row's object: the title component is made from "PC_STATS_PERSONALITY_STAT_TITLE", or from
++// "PC_STATS_PERSONALITY_VIEWPORT_TEXT2" when it is no stat title, gets the text (both flags true) and goes to the parent. A parent that keeps it holds the only
++// reference afterwards; if the parent does not keep it, the component is destroyed once, through slot 0 of its class table with flag 1, and the count block is freed once.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++static int g_faults, g_news, g_frees, g_strings, g_created, g_values, g_destroyed, g_others; static void* g_blocks[8]; static int g_live[8];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++static char g_manager[16];
++struct SComponent { void** table; int fill[15]; };
++static SComponent g_component;
++
++void* __cdecl operator new(size_t size) { static char pool[8][64]; if (g_news == 8 || size > 64) { Check(false, "operator new"); return pool[0]; } g_blocks[g_news] = pool[g_news]; g_live[g_news] = 1; return pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    const char* definition = "PC_STATS_PERSONALITY_STAT_TITLE";
+-    if (!statTitle) definition = "PC_STATS_PERSONALITY_VIEWPORT_TEXT2";
+-    CComponent* title = CreateComponent(definition, false);
+-    title->SetText(text, true, true);
+-    parent->AddChild(title);
++    int i = 0; while (i < g_news && g_blocks[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
++}
++static const char* g_name;
++extern "C" void* __fastcall Instance() { return g_manager; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, bool modal)
++{
++    Check(self == g_manager && !modal && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component;
++}
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check(self == &g_component && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_others; }
++extern "C" void** __fastcall AssignString(void** self, int, const char* text) { Check(self[0] != 0, "a string that was not made"); self[0] = (void*)text; return self; }
++static char g_text[4]; static SComponent g_parent; static bool g_keep; static SPointer g_kept; static int g_added;
++static void __fastcall SetValue(void* self, int, const void* text, unsigned char a, unsigned char b) { Check(self == &g_component && text == g_text && a == 1 && b == 1 && g_added == 0, "SetValue"); ++g_values; }
++static void __fastcall AddChild(void* self, int, const SPointer* child)
++{
++    Check(self == &g_parent && child->data == &g_component && child->info != 0 && child->info->references == 1 && child->info->data == &g_component, "AddChild"); ++g_added;
++    if (g_keep) { g_kept = *child; ++g_kept.info->references; }
++}
++
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignString@12")
++extern "C" void __fastcall MakeTitle(void* self, int, const void* text, void* parent, bool statTitle);
++#pragma comment(linker, "/alternatename:@MakeTitle@20=?CreateTitlePC@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z")
++
++static void Run(bool statTitle, bool keep)
++{
++    int stats[4] = { 1, 2, 3, 4 }; g_name = statTitle ? "PC_STATS_PERSONALITY_STAT_TITLE" : "PC_STATS_PERSONALITY_VIEWPORT_TEXT2"; g_keep = keep;
++    g_news = g_frees = g_created = g_values = g_destroyed = g_added = 0;
++    MakeTitle(stats, 0, g_text, &g_parent, statTitle);
++    Check(g_created == 1 && g_values == 1 && g_added == 1 && g_strings == 0 && g_news == 1, "number of calls");
++    if (keep) Check(g_kept.info->references == 1 && g_destroyed == 0 && g_frees == 0, "the parent holds the only reference");
++    else Check(g_destroyed == 1 && g_frees == 1 && g_live[0] == 0, "nobody keeps it: destroyed once, the count block freed once");
+ }
+ int main()
+ {
+-    CComponent parent; parent.child = 0;
+-    CreateTitle("Hi", &parent, true);
+-    bool ok = parent.child == &g_made && std::strcmp(g_made.def, "PC_STATS_PERSONALITY_STAT_TITLE") == 0 && std::strcmp(g_made.text, "Hi") == 0;
+-    CreateTitle("Yo", &parent, false);
+-    ok = ok && std::strcmp(g_made.def, "PC_STATS_PERSONALITY_VIEWPORT_TEXT2") == 0;
+-    if (!ok) { std::printf("005ccffc_TEST FAIL\n"); return 1; }
+-    std::printf("005ccffc_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    void* table[160]; void* parentTable[160]; for (int i = 0; i < 160; ++i) table[i] = parentTable[i] = (void*)OtherSlot;
++    table[0] = (void*)Destroy; table[0x240 / 4] = (void*)SetValue; parentTable[0xec / 4] = (void*)AddChild; g_component.table = table; g_parent.table = parentTable;
++    Run(true, true); Run(false, true); Run(true, false); Run(false, false);
++    if (g_faults || g_others) return 1;
++    printf("005ccffc_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5c/CTCInventoryStats_CreateTitle_005ccf0e_test.cpp b/rebuild/tests/00/5c/CTCInventoryStats_CreateTitle_005ccf0e_test.cpp
+index 666c72901d..55d0d43d41 100644
+--- a/rebuild/tests/00/5c/CTCInventoryStats_CreateTitle_005ccf0e_test.cpp
++++ b/rebuild/tests/00/5c/CTCInventoryStats_CreateTitle_005ccf0e_test.cpp
+@@ -1,29 +1,64 @@
+-// Behaviour test for 0x005ccf0e CTCInventoryStats::CreateTitle / CreateTitlePC
+-#include <cstdio>
+-#include <cstring>
+-struct CComponent {
+-    char def[48]; const char* text; CComponent* child;
+-    void SetText(const char* t, bool, bool) { text = t; }
+-    void AddChild(CComponent* c) { child = c; }
+-};
+-static CComponent g_made;
+-static CComponent* CreateComponent(const char* def, bool) { std::strcpy(g_made.def, def); return &g_made; }
+-static void CreateTitle(const char* text, CComponent* parent, bool statTitle)
++// Behaviour test for CTCInventoryStats::CreateTitle 0x005CCF0E, linked with the row's object: the title component is made from "UI_STATS_PERSONALITY_STAT_TITLE", or from
++// "UI_STATS_PERSONALITY_VIEWPORT_TEXT2" when it is no stat title, gets the text (both flags true) and goes to the parent. A parent that keeps it holds the only
++// reference afterwards; if the parent does not keep it, the component is destroyed once, through slot 0 of its class table with flag 1, and the count block is freed once.
++#include <stdio.h>
++#include <string.h>
++
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++static int g_faults, g_news, g_frees, g_strings, g_created, g_values, g_destroyed, g_others; static void* g_blocks[8]; static int g_live[8];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++static char g_manager[16];
++struct SComponent { void** table; int fill[15]; };
++static SComponent g_component;
++
++void* __cdecl operator new(size_t size) { static char pool[8][64]; if (g_news == 8 || size > 64) { Check(false, "operator new"); return pool[0]; } g_blocks[g_news] = pool[g_news]; g_live[g_news] = 1; return pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    const char* definition = "UI_STATS_PERSONALITY_STAT_TITLE";
+-    if (!statTitle) definition = "UI_STATS_PERSONALITY_VIEWPORT_TEXT2";
+-    CComponent* title = CreateComponent(definition, false);
+-    title->SetText(text, true, true);
+-    parent->AddChild(title);
++    int i = 0; while (i < g_news && g_blocks[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
++}
++static const char* g_name;
++extern "C" void* __fastcall Instance() { return g_manager; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, bool modal)
++{
++    Check(self == g_manager && !modal && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component;
++}
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check(self == &g_component && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_others; }
++extern "C" void** __fastcall AssignString(void** self, int, const char* text) { Check(self[0] != 0, "a string that was not made"); self[0] = (void*)text; return self; }
++static char g_text[4]; static SComponent g_parent; static bool g_keep; static SPointer g_kept; static int g_added;
++static void __fastcall SetValue(void* self, int, const void* text, unsigned char a, unsigned char b) { Check(self == &g_component && text == g_text && a == 1 && b == 1 && g_added == 0, "SetValue"); ++g_values; }
++static void __fastcall AddChild(void* self, int, const SPointer* child)
++{
++    Check(self == &g_parent && child->data == &g_component && child->info != 0 && child->info->references == 1 && child->info->data == &g_component, "AddChild"); ++g_added;
++    if (g_keep) { g_kept = *child; ++g_kept.info->references; }
++}
++
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignString@12")
++extern "C" void __fastcall MakeTitle(void* self, int, const void* text, void* parent, bool statTitle);
++#pragma comment(linker, "/alternatename:@MakeTitle@20=?CreateTitle@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z")
++
++static void Run(bool statTitle, bool keep)
++{
++    int stats[4] = { 1, 2, 3, 4 }; g_name = statTitle ? "UI_STATS_PERSONALITY_STAT_TITLE" : "UI_STATS_PERSONALITY_VIEWPORT_TEXT2"; g_keep = keep;
++    g_news = g_frees = g_created = g_values = g_destroyed = g_added = 0;
++    MakeTitle(stats, 0, g_text, &g_parent, statTitle);
++    Check(g_created == 1 && g_values == 1 && g_added == 1 && g_strings == 0 && g_news == 1, "number of calls");
++    if (keep) Check(g_kept.info->references == 1 && g_destroyed == 0 && g_frees == 0, "the parent holds the only reference");
++    else Check(g_destroyed == 1 && g_frees == 1 && g_live[0] == 0, "nobody keeps it: destroyed once, the count block freed once");
+ }
+ int main()
+ {
+-    CComponent parent; parent.child = 0;
+-    CreateTitle("Hi", &parent, true);
+-    bool ok = parent.child == &g_made && std::strcmp(g_made.def, "UI_STATS_PERSONALITY_STAT_TITLE") == 0 && std::strcmp(g_made.text, "Hi") == 0;
+-    CreateTitle("Yo", &parent, false);
+-    ok = ok && std::strcmp(g_made.def, "UI_STATS_PERSONALITY_VIEWPORT_TEXT2") == 0;
+-    if (!ok) { std::printf("005ccf0e_TEST FAIL\n"); return 1; }
+-    std::printf("005ccf0e_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    void* table[160]; void* parentTable[160]; for (int i = 0; i < 160; ++i) table[i] = parentTable[i] = (void*)OtherSlot;
++    table[0] = (void*)Destroy; table[0x240 / 4] = (void*)SetValue; parentTable[0xec / 4] = (void*)AddChild; g_component.table = table; g_parent.table = parentTable;
++    Run(true, true); Run(false, true); Run(true, false); Run(false, false);
++    if (g_faults || g_others) return 1;
++    printf("005ccf0e_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp b/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp
+index 77ced4dae0..5e4d719487 100644
+--- a/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp
++++ b/rebuild/tests/00/5f/CTCInventoryMap_ConstructRegionDescriptionMapKeys_005fb7e0_test.cpp
+@@ -1,308 +1,74 @@
+-// Behaviour test for 005fb7e0: src/005fb7e0.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
+-// declared callees stubbed below so calls and arguments are observable. CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc)
+-#include "fable_compiler.h"
+-#include <cstdio>
+-#include <cstring>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-// ---- source (verbatim) ----
+-// CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc) -- creates the map-keys container component (PC or console layout) and adds it under the parent
+-// Retail 0x005FB7E0, 272 bytes (+ int3), `ret 0Ch`, esp frame (speed TU); `this` and `region` are unused (the
+-// retail body keeps only the container part: an unused CWideString local and the UI misc-things def fetch survive).
+-// Callees: CManager::GetInstance 0x0041E5F2 (__fastcall), CWideString() 0x0099AED0 / ~CWideString
+-// 0x0099B510, CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get
+-// 0x0044C6B0 (__fastcall), CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString&, long) const
+-// 0x009AD390 (manifest "COptimisedPrimitive::ActualToUniqueIndex" is propagated), CDefinitionManager::GetDef<T>
+-// (long, CDefPointer<T>*) 0x0042B312, CManager::CreateComponent(const CCharString&, bool) 0x0041DB1D,
+-// CCountedPointer<CComponent>::Reset(CComponent*) 0x00429C6F, the parent's virtual slot 59 (+0xEC, AddChild(const
+-// CCountedPointer<CComponent>&)), operator delete 0x00BFE9BC (the count block).
+-// Shape: the class name converts implicitly (built first, then re-addressed with `lea`); the container is an if/else
+-// of two complete Reset(CreateComponent(...)) statements whose implicit CCharString temporaries live in the dead `pc`
+-// argument slot, tail-merged by VC7.1 after the literal push; the counted pointer's inline destructor releases the
+-// count block ({refs, __fastcall destroy, object}) and zeroes both words; the def pointer releases through the
+-// pointee's inline Release() (ecx) with no zero store.
+-void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* m_pStringData;
+-    CWideString();                                     // 0x0099AED0
+-    ~CWideString();                                    // 0x0099B510
+-};
+-void operator delete(void* p);                         // 0x00BFE9BC
++// Behaviour test for CTCInventoryMap::ConstructRegionDescriptionMapKeys 0x005FB7E0, linked with the row's object: the UI definition is looked up and let go again, the
++// container component of the console or PC layout is created and given to the parent. A parent that keeps it holds the only reference afterwards; otherwise the component is
++// destroyed once, through slot 0 of its class table with flag 1, and its count block is freed once.
++#include <stdio.h>
++#include <string.h>
+ 
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                            // slot 1
+-    long m_refCount;                                   // +0x04
+-    void Release()
+-    {
+-        if (DecRefToZero(m_refCount))
+-            Destroy();
+-    }
+-};
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            Object->Release();
+-    }
+-};
+-struct CUIMiscThingsDef : CDefPointeeBase {};
+-class CDefinitionManager { public:
+-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
+-    template <class T> bool GetDef(long globalIndex, CDefPointer<T>* out);                     // 0x0042B312
+-};
+-void* FindDef_s7r_0();
+-long TmplSink_s7_0(const void* self, long seen);   // stand-in: the work FindDef_s7r_0 does (outside the bytes graded here)
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the FindDef_s7r_0 instantiation (template bodies are compiled in the caller's TU): reads the const-reference
+-// arguments (not the empty tags), stores the out pointers, lets no argument escape.
+-__declspec(noinline) void* FindDef_s7r_0()
++struct SInfo { long references; void (__fastcall* destroy)(void*); void* data; };                 // CCPPointerInfo
++struct SPointer { void* data; SInfo* info; };                                                     // CCountedPointer<CComponent>
++struct SDef { void** table; long references; long fill[0x68]; };                                  // the UI definition: reference count at +4
++struct SComponent { void** table; long fill[0x7f]; };
++static int g_faults, g_news, g_frees, g_created, g_destroyed, g_defGone; static char g_pool[16][64]; static int g_live[16];
++static void Check(bool ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); ++g_faults; } }
++void* __cdecl operator new(size_t size) { if (g_news == 16 || size > 64) { Check(false, "operator new"); return g_pool[0]; } g_live[g_news] = 1; return g_pool[g_news++]; }
++void __cdecl operator delete(void* block)
+ {
+-    long r = TmplSink_s7_0(0, 0);
+-    return (void*)r;
++    int i = 0; while (i < g_news && g_pool[i] != block) ++i;
++    Check(i < g_news && g_live[i] == 1, "a block that was not made here, or is freed twice"); if (i < g_news) g_live[i] = 0; ++g_frees;
+ }
+-#pragma auto_inline(on)
+-#pragma auto_inline(off)
+-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long p0, CDefPointer<T>* out)
++static char g_manager[16]; static SDef g_def; static SComponent g_component[2];
++extern "C" void* __fastcall Instance() { return g_manager; }
++static void* __fastcall Destroy(void* self, int, unsigned flag) { Check((self == &g_component[0] || self == &g_component[1]) && flag == 1, "slot 0"); ++g_destroyed; return self; }
++static void __fastcall DefGone(void* self) { Check(self == &g_def && g_def.references == 0, "slot 1 of the definition"); ++g_defGone; }
++static void __fastcall OtherSlot(void*) { printf("FAIL another slot is called\n"); ++g_faults; }
++static void* g_table[160]; static void* g_otherTable[160]; static void* g_defTable[8];
++static void MakeTables()
+ {
+-    void* def = FindDef_s7r_0();
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef_s7(old);
+-        *(void**)out = def;
+-    }
+-    return true;
++    for (int i = 0; i < 160; ++i) g_table[i] = g_otherTable[i] = (void*)OtherSlot;
++    for (int k = 0; k < 8; ++k) g_defTable[k] = (void*)OtherSlot;
++    g_table[0] = (void*)Destroy; g_defTable[1] = (void*)DefGone;
+ }
+-#pragma auto_inline(on)
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
+-};
+-
+-struct SCountBlock {
+-    long  m_references;                                // +0
+-    void (__fastcall* m_pfnDestroy)(void*);            // +4: per-type deleter, object in ecx
+-    void* m_pObject;                                   // +8
+-};
+-template <class T> class CCountedPointer { public:
+-    T*           m_pObject;                            // +0
+-    SCountBlock* m_pCount;                             // +4
+-    CCountedPointer() : m_pObject(0), m_pCount(0) {}
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            if (--m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-    void Reset(T* object);                             // 0x00429C6F
+-};
+-
+-namespace NUISystem {
+-class CComponent { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void v012();
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void v021();
+-    virtual void v022();
+-    virtual void v023();
+-    virtual void v024();
+-    virtual void v025();
+-    virtual void v026();
+-    virtual void v027();
+-    virtual void v028();
+-    virtual void v029();
+-    virtual void v030();
+-    virtual void v031();
+-    virtual void v032();
+-    virtual void v033();
+-    virtual void v034();
+-    virtual void v035();
+-    virtual void v036();
+-    virtual void v037();
+-    virtual void v038();
+-    virtual void v039();
+-    virtual void v040();
+-    virtual void v041();
+-    virtual void v042();
+-    virtual void v043();
+-    virtual void v044();
+-    virtual void v045();
+-    virtual void v046();
+-    virtual void v047();
+-    virtual void v048();
+-    virtual void v049();
+-    virtual void v050();
+-    virtual void v051();
+-    virtual void v052();
+-    virtual void v053();
+-    virtual void v054();
+-    virtual void v055();
+-    virtual void v056();
+-    virtual void v057();
+-    virtual void v058();
+-    virtual void AddChild(const CCountedPointer<CComponent>& child);   // slot 59 (+0xEC)
+-};
+-class CManager { public:
+-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
+-    static CManager* __fastcall GetInstance();                      // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+-};
++#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
++static int g_strings, g_wides, g_lookups, g_added; static const char* g_name; static long g_index; static bool g_keep; static SPointer g_kept; static SComponent g_parent; static char g_games[4];
++extern "C" void* __fastcall Games() { return g_games; }
++extern "C" void** __fastcall MakeString(void** self, int, const char* text, long length) { Check(length == -1, "length of the text"); self[0] = (void*)text; ++g_strings; return self; }
++extern "C" void __fastcall DropString(void** self) { Check(self[0] != 0, "a string is destroyed twice"); self[0] = 0; --g_strings; }
++extern "C" void** __fastcall MakeWide(void** self) { self[0] = g_games; ++g_wides; return self; }
++extern "C" void __fastcall DropWide(void** self) { Check(self[0] == g_games, "a wide string is destroyed twice"); self[0] = 0; --g_wides; }
++extern "C" long __fastcall Index(void* self, int, void* const* name, long classIndex) { Check(self == g_games && classIndex == 1 && strcmp((const char*)name[0], "UI_MISC_THINGS_DEF") == 0, "GetGlobalIndexFromClassIndex"); return g_index; }
++extern "C" SDef** __fastcall Lookup(void* self, int, SDef** result, long index) { Check(self == g_games && index == g_index, "GetPDefFromGlobalIndex"); ++g_lookups; ++g_def.references; *result = &g_def; return result; }
++extern "C" void* __fastcall Create(void* self, int, void* const* name, unsigned char modal) { Check(self == g_manager && modal == 0 && strcmp((const char*)name[0], g_name) == 0, "CreateComponent"); ++g_created; return &g_component[0]; }
++static void __fastcall AddChild(void* self, int, const SPointer* child)
++{
++    Check(self == &g_parent && child->data == &g_component[0] && child->info != 0 && child->info->references == 1 && child->info->data == &g_component[0], "AddChild"); ++g_added;
++    if (g_keep) { g_kept = *child; ++g_kept.info->references; }
+ }
+-class CRegion;
++#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@Games@0")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropString@4")
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=@MakeWide@4")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@DropWide@4")
++#pragma comment(linker, "/alternatename:?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z=@Index@16")
++#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@Lookup@16")
++#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
++extern "C" void __fastcall MakeKeys(void* self, int, void* parent, void* region, bool pc);
++#pragma comment(linker, "/alternatename:@MakeKeys@20=?ConstructRegionDescriptionMapKeys@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z")
+ 
+-class CTCInventoryMap { public:
+-    void ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc);
+-};
+-
+-void CTCInventoryMap::ConstructRegionDescriptionMapKeys(NUISystem::CComponent* parent, CRegion* region, bool pc)
++static void Run(bool pc, bool keep, long index, long references)
+ {
+-    NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+-    CWideString text;
+-    CDefPointer<CUIMiscThingsDef> miscDef;
+-    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+-    CGameDefinitionManager::Get().GetDef(index, &miscDef);
+-    CCountedPointer<NUISystem::CComponent> container;
+-    if (pc)
+-        container.Reset(manager->CreateComponent("PC_MAP_KEYS_CONTAINER", false));
+-    else
+-        container.Reset(manager->CreateComponent("UI_MAP_KEYS_CONTAINER", false));
+-    parent->AddChild(container);
++    int map[4] = { 1, 2, 3, 4 }, region[4] = { 5, 6, 7, 8 }; g_name = pc ? "PC_MAP_KEYS_CONTAINER" : "UI_MAP_KEYS_CONTAINER"; g_keep = keep; g_index = index; g_def.references = references;
++    g_news = g_frees = g_created = g_destroyed = g_defGone = g_lookups = g_added = 0;
++    MakeKeys(map, 0, &g_parent, region, pc);
++    Check(g_created == 1 && g_added == 1 && g_news == 1 && g_strings == 0 && g_wides == 0, "number of calls");
++    Check(g_lookups == (index > 0) && g_def.references == references && g_defGone == (index > 0 && references == 0), "the definition is let go");
++    if (keep) Check(g_kept.info->references == 1 && g_destroyed == 0 && g_frees == 0, "the parent holds the only reference");
++    else Check(g_destroyed == 1 && g_frees == 1 && g_live[0] == 0, "nobody keeps it: destroyed once, the count block freed once");
++    Check(map[0] == 1 && map[3] == 4 && region[0] == 5 && region[3] == 8, "the menu and the region stay as they are");
+ }
+-
+-// ---- stubs and driver ----
+-void CDefPointeeBase::v00() {}
+-void NUISystem::CComponent::v000() {}
+-void NUISystem::CComponent::v001() {}
+-void NUISystem::CComponent::v002() {}
+-void NUISystem::CComponent::v003() {}
+-void NUISystem::CComponent::v004() {}
+-void NUISystem::CComponent::v005() {}
+-void NUISystem::CComponent::v006() {}
+-void NUISystem::CComponent::v007() {}
+-void NUISystem::CComponent::v008() {}
+-void NUISystem::CComponent::v009() {}
+-void NUISystem::CComponent::v010() {}
+-void NUISystem::CComponent::v011() {}
+-void NUISystem::CComponent::v012() {}
+-void NUISystem::CComponent::v013() {}
+-void NUISystem::CComponent::v014() {}
+-void NUISystem::CComponent::v015() {}
+-void NUISystem::CComponent::v016() {}
+-void NUISystem::CComponent::v017() {}
+-void NUISystem::CComponent::v018() {}
+-void NUISystem::CComponent::v019() {}
+-void NUISystem::CComponent::v020() {}
+-void NUISystem::CComponent::v021() {}
+-void NUISystem::CComponent::v022() {}
+-void NUISystem::CComponent::v023() {}
+-void NUISystem::CComponent::v024() {}
+-void NUISystem::CComponent::v025() {}
+-void NUISystem::CComponent::v026() {}
+-void NUISystem::CComponent::v027() {}
+-void NUISystem::CComponent::v028() {}
+-void NUISystem::CComponent::v029() {}
+-void NUISystem::CComponent::v030() {}
+-void NUISystem::CComponent::v031() {}
+-void NUISystem::CComponent::v032() {}
+-void NUISystem::CComponent::v033() {}
+-void NUISystem::CComponent::v034() {}
+-void NUISystem::CComponent::v035() {}
+-void NUISystem::CComponent::v036() {}
+-void NUISystem::CComponent::v037() {}
+-void NUISystem::CComponent::v038() {}
+-void NUISystem::CComponent::v039() {}
+-void NUISystem::CComponent::v040() {}
+-void NUISystem::CComponent::v041() {}
+-void NUISystem::CComponent::v042() {}
+-void NUISystem::CComponent::v043() {}
+-void NUISystem::CComponent::v044() {}
+-void NUISystem::CComponent::v045() {}
+-void NUISystem::CComponent::v046() {}
+-void NUISystem::CComponent::v047() {}
+-void NUISystem::CComponent::v048() {}
+-void NUISystem::CComponent::v049() {}
+-void NUISystem::CComponent::v050() {}
+-void NUISystem::CComponent::v051() {}
+-void NUISystem::CComponent::v052() {}
+-void NUISystem::CComponent::v053() {}
+-void NUISystem::CComponent::v054() {}
+-void NUISystem::CComponent::v055() {}
+-void NUISystem::CComponent::v056() {}
+-void NUISystem::CComponent::v057() {}
+-void NUISystem::CComponent::v058() {}
+-static NUISystem::CManager g_fem;
+-NUISystem::CManager* __fastcall NUISystem::CManager::GetInstance() { return &g_fem; }
+-static int g_wctor = 0, g_wdtor = 0;
+-CWideString::CWideString() { ++g_wctor; m_pStringData = 0; }
+-CWideString::~CWideString() { ++g_wdtor; }
+-static const char* g_texts[8]; static int g_nText = 0, g_strDtor = 0;
+-CCharString::CCharString(const char* text, long length) { g_texts[g_nText++] = text; m_pStringData = (void*)text; }
+-CCharString::~CCharString() { ++g_strDtor; }
+-static CGameDefinitionManager g_gdm;
+-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { return g_gdm; }
+-static const char* g_className = 0; static long g_classIndex = 0;
+-long CDefinitionManager::GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const
+-{ g_className = (const char*)className.m_pStringData; g_classIndex = classIndex; return 33; }
+-static int g_destroyDef = 0;
+-void CDefPointeeBase::Destroy() { ++g_destroyDef; }
+-static CUIMiscThingsDef g_def;
+-long TmplSink_s7_0(const void* self, long seen) { return (long)&g_def; }
+-static int g_relDef = 0; void ReleaseDef_s7(void* def) { ++g_relDef; }
+-static NUISystem::CComponent g_made; static const char* g_createName = 0; static bool g_createB = true;
+-NUISystem::CComponent* NUISystem::CManager::CreateComponent(const CCharString& definition, bool b)
+-{ g_createName = (const char*)definition.m_pStringData; g_createB = b; return &g_made; }
+-static int g_deleted = 0;
+-static void __fastcall DestroyComponent(void* object) { ++g_deleted; }
+-template <> void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* object)
+-{ m_pObject = object; m_pCount = new SCountBlock; m_pCount->m_references = 1; m_pCount->m_pfnDestroy = DestroyComponent; m_pCount->m_pObject = object; }
+-static const CCountedPointer<NUISystem::CComponent>* g_added = 0; static NUISystem::CComponent* g_addedObj = 0; static NUISystem::CComponent* g_parent = 0;
+-void NUISystem::CComponent::AddChild(const CCountedPointer<CComponent>& child) { g_parent = this; g_added = &child; g_addedObj = child.m_pObject; }
+ int main()
+ {
+-    static NUISystem::CComponent parent; static CTCInventoryMap map;
+-    g_def.m_refCount = 1;
+-    map.ConstructRegionDescriptionMapKeys(&parent, 0, true);
+-    CHECK(g_wctor == 1 && g_wdtor == 1); CHECK(strcmp(g_className, "UI_MISC_THINGS_DEF") == 0); CHECK(g_classIndex == 1);
+-    CHECK(strcmp(g_createName, "PC_MAP_KEYS_CONTAINER") == 0); CHECK(g_createB == false);
+-    CHECK(g_parent == &parent); CHECK(g_addedObj == &g_made); CHECK(g_deleted == 1);                  // container released at exit
+-    CHECK(g_def.m_refCount == 0); CHECK(g_destroyDef == 1); CHECK(g_relDef == 0); CHECK(g_strDtor == 2);
+-    g_def.m_refCount = 2;
+-    map.ConstructRegionDescriptionMapKeys(&parent, 0, false);
+-    CHECK(strcmp(g_createName, "UI_MAP_KEYS_CONTAINER") == 0); CHECK(g_deleted == 2); CHECK(g_def.m_refCount == 1); CHECK(g_destroyDef == 1);
+-    if (fails == 0) printf("005fb7e0_TEST PASS\n"); else printf("005fb7e0_TEST FAIL\n");
+-    return fails;
+-}
+\ No newline at end of file
++    MakeTables(); g_otherTable[0xec / 4] = (void*)AddChild; g_component[0].table = g_table; g_parent.table = g_otherTable; g_def.table = g_defTable;
++    Run(true, true, 7, 1); Run(false, true, 7, 1); Run(true, false, 7, 0); Run(false, false, 0, 1);
++    if (g_faults) return 1;
++    printf("005fb7e0_TEST PASS\n"); return 0;
++}

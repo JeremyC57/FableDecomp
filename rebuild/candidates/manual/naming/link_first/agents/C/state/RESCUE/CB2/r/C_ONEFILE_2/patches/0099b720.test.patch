@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_CopyConstructor_0099b720_test.cpp b/rebuild/tests/00/99/CWideString_CopyConstructor_0099b720_test.cpp
-index 201e191..216dd07 100644
+index 201e191..d0a7e46 100644
 --- a/rebuild/tests/00/99/CWideString_CopyConstructor_0099b720_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_CopyConstructor_0099b720_test.cpp
-@@ -1,75 +1,69 @@
+@@ -1,75 +1,71 @@
 -#include <stdio.h>
 +// Behaviour test for 0x0099B720, CWideString::CWideString(const CWideString&). It links the row's object.
 +// The new string has the same block as the other one, with one owner more. One string more is counted.
@@ -16,11 +16,13 @@ index 201e191..216dd07 100644
 +#pragma comment(linker, "/alternatename:@Construct@12=??0CWideString@@QAE@ABV0@@Z")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
  
 -namespace
 -{
 -    int g_unassignCalls = 0;
 -}
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
  
 -long CWideString::NoStrings = 0;                               // 0x013BCA20 ?NoStrings@CWideString@@1JA (protected static)

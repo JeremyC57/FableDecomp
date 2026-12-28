@@ -1,0 +1,3 @@
+# leaf ?GetInverseMatrixPart@CQuadric@QuadricOptimiserInternals@@QBE?AVCMatrix3x4@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?GetDeterminant@CQuadric@QuadricOptimiserInternals@@QBENXZ

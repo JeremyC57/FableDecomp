@@ -46,5 +46,6 @@ for a in sorted(own):
     de.append('\t'.join(('replace' if old else 'add',a,n,'style',x+('; was:'+old if old else '')))); sp.append('\t'.join((a,cl,fn,x[:230]+'; the compiled name of the row is '+n)))
 ct=open(H+'/rebuild/build_candidates.ps1',encoding='utf-8-sig').read().replace('\r','')
 def cat(a): i=ct.find("Address = '%s'"%a); m=re.search(r"CompilerFlags = '([^']*)'",ct[i:ct.index('\n    }',i)]); return m[1] if m else '-'
-fl=['%s\t=flags\t%s\t/O2 /Oy /W3 /EHsc'%(a,cat(a)) for a in sorted(os.listdir(D+'/flags')) if '/EHsc' not in cat(a)] if os.path.isdir(D+'/flags') else []
+fw=lambda a:' '.join(['/O2','/Oy','/W3']+[y for y in open(D+'/flags/'+a).read().split() if y not in('/O2','/Oy','/W3')])   # 2026-12-28: what the draft was compiled with
+fl=['%s\t=flags\t%s\t%s'%(a,cat(a),fw(a)) for a in sorted(os.listdir(D+'/flags')) if fw(a).split()!=(cat(a) if cat(a)!='-' else '/O2 /Oy /W3').split()] if os.path.isdir(D+'/flags') else []
 open(L+'/k/%s/DESCRIPTIVE.tsv'%K,'w').write('\n'.join(de)+'\n'); open(L+'/k/%s.spec.tsv'%K,'w').write('\n'.join(sorted(sp+fl))+'\n'); print(K,'lines',len(de)-1,'replace',sum(x.startswith('replace') for x in de),'flags',len(fl)); [print('LOOK',*x) for x in bad]

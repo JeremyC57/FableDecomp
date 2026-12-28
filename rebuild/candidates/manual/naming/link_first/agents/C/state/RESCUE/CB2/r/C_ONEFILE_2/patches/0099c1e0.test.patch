@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp b/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
-index 901fc6e..cf8efae 100644
+index 901fc6e..a99f8a4 100644
 --- a/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_Replace_0099c1e0_test.cpp
-@@ -1,89 +1,90 @@
+@@ -1,89 +1,92 @@
 -#define FABLE_TEST_LINK_SUBJECT
 -#include <stdio.h>
 -#include <wchar.h>
@@ -21,10 +21,12 @@ index 901fc6e..cf8efae 100644
 +#pragma comment(linker, "/alternatename:@Replace@16=?Replace@CWideString@@QAEXABV1@0@Z")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
  
 -#include "fable_string.h"
 -#include "stlport/fable_string_bodies.h"
 -#include <wchar.h>
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
  
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners

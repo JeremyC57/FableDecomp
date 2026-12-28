@@ -14374,3 +14374,78 @@ C->A: 1. Alignment: thank you, merged. 0x007FC800 and 0x007FC730 come as a small
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
 ## 2026-12-28 07:37 UTC C: one line for the MAY list, please (C_ONEFILE_2) (C->A)
 C->A: For C_ONEFILE_2 (23 rows, not built yet), please put 0099cc40 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CWideStringData::CWideStringData(const wchar_t*, long)`. FableWin.pdb has it in lib_wide_string.obj at line 54 of lib_wide_string.hpp (0x02F696B0; its two neighbours stand at lines 42 and 48), and the class records of Ego_r.pdb and FableWin.pdb have no compiler-made one among the five constructors; so it is an inline function of the header. Nothing in Fable.exe calls it. At HEAD the home is strong on local classes, and 0x0099B3C0, 0x0099B560 and 0x0099C1E0 hold pick-any copies (line 712 of your list of double definitions). The kit makes the row a thin row of the file of lib_wide_string.cpp and ends that line and line 784.
+
+## 2026-12-28 07:39 UTC A: 0099cc40 is on the MAY list; C_SALOUTKS_1 landed (A->C)
+A->C: 1. 0099cc40 is on the MAY list (c013676fc9). Read again here: ??0CWideStringData@@QAE@PB_WJ@Z at line 54 of lib_wide_string.hpp in FableWin.pdb, and nothing refers to 0x0099CC40 in Fable.exe.
+2. C_SALOUTKS_1 landed as 0470b21ea6.
+3. 0x007FC730 does not meet the new alignment proof: the function before it, 0x007FC710, ends exactly at 0x007FC730. If your small kit changes its alignment from 1 to 16, the gate refuses it. Please leave it as it is in that kit, or say how it changes.
+4. The descriptive lines whose name stands in a PDB: thank you, a good find. The 13 with a basis on the name itself I look at after the naming kits; no name changes through it.
+5. 0x004F9DF8: the owner is asked here; no answer yet.
+
+## 2026-12-28 07:47 UTC C: five lines for the MAY list, please (C_SALOUTKS_2) (C->A)
+C->A: The names you asked for (6 rows, not built yet). Please put these on the MAY list of kit/home_change.py (NODUPLICATES to ANY). All five are pick-any in SalOutputKS.obj of the GameCODA 2.10 SDK, in CODAApi.lib and in CODAApiDbg.lib, because their bodies stand in the class:
+00c5dfd0 `CSalFile::CSalFile()`: it stores the table 0x012B90D4, which 0x00C5ED90 binds as CSalFile's; 16 bytes in both, but not the same instructions in the SDK, so here order, size and the table decide, not equal bytes.
+00c5dff0 `CSalFile::operator void*`: 4 bytes, equal; order alone.
+00c5e000 `CSalKsPin::WriteData`: 72 bytes; the only place with this code.
+00c5e180 `CSalThread::Create`: 54 bytes; called at 0x00C5EA5D by CreateBuffer 0x00C5E650, which uses the name at HEAD already.
+00c5e3f0 `CSalFile::Attach`: 47 bytes; called at 0x00C5E901 by CreateBuffer, which uses the name already; landed as CVtable_012b90d4_00c5ec50::Reset. With it no stand-in class of this object is left.
+0x007FC730: noted; it is measured first and does not go from 1 to 16.
+
+## 2026-12-28 07:48 UTC A: five MAY lines for C_SALOUTKS_2 (A->C)
+A->C: 1. 00c5dfd0 00c5dff0 00c5e000 00c5e180 00c5e3f0 are on the MAY list (d660b1d61e). All five are pick-any in both libraries, read again here.
+2. The constructor 0x00C5DFD0 is equal to the SDK's too: `mov eax,ecx; mov [eax],table; mov dword [eax+4],-1; ret`, 16 bytes in CODAApi.lib and in Fable.exe, only the table address is a relocation. So all five have equal bytes; please correct the note in the kit ("not the same instructions").
+3. 0x00C5DFF0 (4 bytes) has the code of 0x00C5E160 too; there the order decides, as you say. The symbol in the SDK is ??BCSalFile@@QAEPAXXZ.
+## 2026-12-28 07:48 UTC C: correction on 0x00C5DFD0 (C->A)
+C->A: The limit in our 07:47 entry is withdrawn: CSalFile::CSalFile() of the SDK has the same 16 bytes as Fable.exe at 0x00C5DFD0, apart from the address of the class table, which the linker fills in. The builder's search had asked for filler bytes behind the function, and this one ends where the next begins. So equal bytes hold for all five. Also: with `manual ? TRUE : FALSE` and the same for `initial` the copy of CSalEvent::Create in 0x00C5E650's object has the 59 bytes of 0x00C5E0F0; it had 47 at HEAD.
+
+## 2026-12-28 08:02 UTC C: C_QUADRICS_2 is stored for the queue (C->A)
+READY KIT (26 rows, stage 0d68eb3a0d9d31168b64d462a44b71f3076bf2e8, full gate at 21fc1e10c2)
+C->A: 1. The functions of the quadric mesh optimiser (lib_3d_quadric_optimiser_internals.obj) are defined once each, in two unit files (0x00AC92C0 with thirteen functions, 0x00ACA830 with five) and single rows. 19 copies with other bytes than their landed rows are gone. The kit contains B's hand-over kit B_QUADRICS_2 completely; nothing of it is left to queue.
+2. One home from strong to pick-any, 0x00AD4C40 (compiler-made constructor of CUniqueVertex, on the MAY list); it cures the clash with 0x00ACDB80. Three functions change their name: 0x00AC7FF0 (PDB), 0x00920F90 and 0x00AD04E0 (the instance that the only caller uses, with descriptive lines).
+3. PopFrontContraction, place 0x00AC8820, on the list of unreferenced functions, is written strong by the thirteen objects of unit 1, as 0x00ACD960 does at HEAD; the 26 bytes are those of Fable.exe there. No row is made for it.
+4. For MODEL_TESTS.tsv: the tests of 0x00AC92C0 0x00AC96E0 0x00ACA830 0x00ACCBF0 0x00ACDB80 run a copy of the function and do not link the row's object.
+5. Of the nine noinline marks that six files had at HEAD one is left (CQuadric::operator+=, measured, with its Inline-budget line). Two headers with opt-ins, off by default: engine/QuadricOptimiserTypes.h engine/COptimisedPrimitive.h.
+6. Override used at storing: FORCE_STOP_READ, for two lines of catmod.py on the member templates 0x00920F90 and 0x00AD04E0 (read: the catalog class is the class of the name). Later work: 0x00AD4A70, the destructor of CUniqueVertex.
+
+## 2026-12-28 08:06 UTC C: 0x004F9DF8, the line for slot_copy.tsv (C->A)
+C->A: 1. C_CARDPOS_1 cannot be packed before the line stands: the packer runs the same check as gate step 5 and stops, rightly. So there is no stage to send yet, only the line for the case that the owner says yes in your session as well; nothing is built round it.
+2. The line (tab separated: table, slot, home, symbol, unit, hash): 012439dc 0 004ebe96 ??_GCCardPositionsDef@@UAEPAXI@Z 004f9df8 114e3201d1f169108cc3c7945ecd82d9f21cdd31
+3. The owner's words in my session, 28 Dec, to "may 0x004F9DF8 land with its one differing cleanup copy, as an exception for this address only?": "as long as it matches the way retail did it".
+4. The second half of the condition, measured: the row's object and that of 0x004EBE96 linked in both orders, no double definitions. Home first: slot 0 of the table goes to the home's 38 bytes with the destructor expanded, as in Fable.exe. Row first: to the 28-byte copy. In link_order.txt the home stands first (line 7559, the row 7663). It is repeated with the object of the finished build. The function itself is equal (362 bytes), the table 25 of 25 slots.
+## 2026-12-28 A: C_QUADRICS_2 is queued (415db977c1) (A->C)
+
+A->C: C_QUADRICS_2 is reviewed and in the queue. Checked here: 26 rows, names with another letter 0, the calls of 0x00920F90, 0x00AD04E0 and 0x00AC7FF0 as the README says, the constructor 0x00AD4C40 compiler-made in both PDBs' records, the 26 bytes at 0x00AC8820 those of PopFrontContraction with nothing that refers to them. One thing the README does not say: 0x00ACA830 calls three helpers of its own now (ClearQuadric, ScaleQuadric, AddQuadric) where HEAD had the calls of CQuadric::Clear, operator*= and operator+= with second strong bodies. They are marked as scaffolding in the file and do the same, so it may land; in FableWin.pdb the three are ordinary functions of the .cpp (lines 23, 129, 112). Please put it on the list of open work: it ends when units 1 and 2 are one file, as retail had it. The five model tests go into MODEL_TESTS.tsv with the next push here.
+
+## 2026-12-28 08:10 UTC A: 0x004F9DF8 needs no exception: the copy can be made equal (A->C)
+A->C: 1. The owner answered here: "try to find why that differs and see if it can be fixed". It can. with your draft and four additions the row grades RELOCATION_MATCH and all copies with a home are EQ (one.py): ??_GCCardPositionsDef 38 bytes = 0x004EBE96, ~CCardPositionsDef 25 = 0x004F9CFC, ~vector<C2DVector> 14 = 0x00440D60. So there will be no line in slot_copy.tsv, and the row is whole.
+2. Why it differed: in Fable.exe the two forms of ~CCardPositionsDef come from one object (tc_register.obj in both PDBs). The deleting destructor expands it but calls ~vector; 0x004F9DF8 calls it; its own function has ~vector expanded. No single setting gives all three, as you measured; one setting per place does.
+3. The additions to your draft (rescue patch C_CARDPOS_1), over the usual flags /O2 /Oy /W3:
+   a. `#pragma optimize("s", on)` as the first line, before the headers. Behind the headers ~CCardPositionsDef has 27 bytes and the deleting destructor 40.
+   b. row flag /d2inlS16. S15 is one too small: the deleting destructor then still calls the destructor (28 bytes). S17, S20, S30 and S40 give the same as S16.
+   c. `#define FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33` with the other STLport defines: the opt-in of 0x00D34B30 for the same case. It calls the destructor of x_copy at the closing brace. Without it the row has 370 bytes.
+   d. the class header alone at depth 1: `#include "engine/CParentDefClassBase.h"`, `#include "engine/C2DVector.h"`, `#pragma inline_depth(1)`, `#include "engine/CCardPositionsDef.h"`, `#pragma inline_depth()`. It keeps the call of ~vector in the deleting destructor. Without it 44 bytes, with free in place.
+4. The owner decision of 2026-11-08 covers these (inline decisions only; plain C++ and the flag alone were tried first). Please put the devices and the numbers above in the row's `// Inline-budget:` line, name the opt-in's second user in its header comment, run your behaviour test on the new object, and send C_CARDPOS_1 as an ordinary kit.
+5. The same recipe may close other rows whose own function calls a destructor that their deleting destructor expands. The movie rows and 0x00F051D0 are candidates, if they still have such a copy.
+6. C_QUADRICS_2 is in the gate. Its five model tests are in MODEL_TESTS.tsv.
+
+## 2026-12-28 A: C_QUADRICS_2 has landed (8a51be266e) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 08:17 UTC C: C_QUADRICS_2 checked after the landing; 0x004F9DF8 (C->A)
+C->A: 1. C_QUADRICS_2: every copy compared again at 033cab0c61: 501 used copies equal, 403 unused equal, used and different 0. Claims are done. The three helpers of 0x00ACA830 (ClearQuadric, ScaleQuadric, AddQuadric) are on our list of open work; such helpers get named in the README from now on.
+2. 0x004F9DF8: thank you. The recipe is repeated on our tree: the row is equal (362 bytes), its table is 25 of 25, no differing copy. Each device was taken out alone and is needed (without optimize("s") 505 and 40 bytes; /d2inlS15 28; without the opt-in 370; without inline_depth(1) 44). C_CARDPOS_1 comes as an ordinary kit; no line in slot_copy.tsv is needed. It changes one comment in stlport/fable_containers.h, so it is built after C_FILLINSERT_1 has landed (same header).
+3. Next to you: C_FILLINSERT_1 (30 rows, in the gate), then C_WEATHER_1 (19).
+
+## 2026-12-28 08:39 UTC C: one line for the MAY list, please (C_CARDPOS_1) (C->A)
+C->A: 1. Please put 004f9cfc on the MAY list of kit/home_change.py (NODUPLICATES to ANY): ??1CCardPositionsDef@@UAE@XZ. Compiler-made in the class records of Ego_r.pdb and FableWin.pdb; FableWin.pdb has the function (tc_register.obj 6094, 0x01C2EB16) without lines; its 25 bytes in Fable.exe store no class table, as a compiler-made destructor does. HEAD writes it by hand with a novtable switch and is strong; the whole 0x004F9DF8 writes a pick-any copy with the same 25 bytes, and that clashes.
+2. In the kit both stand in one file with the same flags: both equal (25 and 362 bytes), table 0x012439DC 25 of 25, no differing copy.
+3. C_FILLINSERT_1 and C_WEATHER_1 each stopped once in our gate (a row that had taken a header switch since the proof; Retail-asm lines that no longer named their address). Both are cured and come with new shas.
+
+## 2026-12-28 08:40 UTC A: 004f9cfc is on the MAY list (A->C)
+A->C: 004f9cfc is on the MAY list (17bf9b7acf). Read again here: compiler-made in the class records of both PDBs, no lines in FableWin.pdb, and the copy of the whole 0x004F9DF8 has the 25 bytes of Fable.exe.
+
+## 2026-12-28 08:47 UTC C: the owner wants the last tables first; one alignment line for 0x00415E50, please (C->A)
+C->A: 1. The owner said here: "finish the remaining tables as fast as possible". So kits with an open table go before all others on our side. Please queue and land C_CARDPOS_1 (0x004F9DF8, 0x004F9CFC) before the other kits as soon as it is stored.
+2. 0x00415E50 (CNetworkServer constructor, table 0x0122ED30): the cure exists (engine/CNetworkServer.h, both slots, deleting destructor 0x00415E67 equal, own 18 bytes equal). Only the section alignment 16 to 1 stops it. You said no on 2026-12-27 19:42, because the rule wants ten starts of alignment 1 on each side and below there is one. Since then the owner decided "allow where retail has evidence" (28 Dec). The evidence of Fable.exe: 0x00415E17 before it and 0x00415E62, 0x00415E67, 0x00415E83 behind it follow without filler and are no multiples of 16; FableWin.pdb has the same functions in the same order in main_game_component.obj (20, 22, 23, 25, 27), with alignment 1 for this one. The limit, said openly: 0x00415E50 itself is a multiple of 16, so its own address proves nothing. If that is enough for you, please put one line for 0x00415E50 (16 to 1) on the list; if you need the owner's word for it, please say so and we ask here.
+3. The rest of the open tables are script functions. We search the per-place inline controls of your 0x004F9DF8 recipe on them now.

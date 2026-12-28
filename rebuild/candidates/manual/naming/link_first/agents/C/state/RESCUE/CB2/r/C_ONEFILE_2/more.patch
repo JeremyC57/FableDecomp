@@ -1,8 +1,27 @@
 diff --git a/rebuild/include/fable_string.h b/rebuild/include/fable_string.h
-index c71bf8c..3268761 100644
+index c71bf8c..2019483 100644
 --- a/rebuild/include/fable_string.h
 +++ b/rebuild/include/fable_string.h
-@@ -644,10 +644,15 @@ protected:
+@@ -529,8 +529,18 @@ public:
+     // (out of line at 0x0099AF10) and ?GetLength@CWideString@@QBEJXZ, defined in the CWideString TU and expanded there: ToCharString
+     // tests the data pointer for each length (0x0099B2C4..0x0099B2D5, `xor eax,eax` when null) and reads the text through the null
+     // select (0x0099B31A..0x0099B32E: L"" at 0x0129A8E0 when null, else the string's start).
++#ifdef FABLE_RETAIL_CWIDESTRING_GETASCHARARRAY_DECL
++    const wchar_t* GetAsCharArray() const;                     // 0x0099AF10, defined in lib_wide_string.cpp (lines 82-92 of FableWin.pdb)
++#else
+     const wchar_t* GetAsCharArray() const { return !PStringData ? L"" : PStringData->PeekStringData(); }   // 0x0099AF10
++#endif
++#ifdef FABLE_RETAIL_CWIDESTRING_GETLENGTH_DECL
++    // Opt-in (the file of lib_wide_string.cpp, row 0x0099AED0): declarations only; the file defines both at their place, lib_wide_string.cpp 268-283.
++    long GetLength() const;                                    // 0x0099B220
++    long GetByteLength() const;                                // 0x0099B240 ?GetByteLength@CWideString@@QBEJXZ
++#else
+     long GetLength() const { return !PStringData ? 0 : PStringData->GetLength(); }
++#endif
+ #else
+     const wchar_t* GetAsCharArray() const;                     // 0x0099AF10 ?GetAsCharArray@CWideString@@QBEPBGXZ
+     long GetLength() const;
+@@ -644,10 +654,15 @@ protected:
  #ifdef FABLE_RETAIL_CWIDESTRING
  #ifdef FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
      // Retail opt-in (Codex pass18): original02f66a00 protected SetString, debug bookkeeping excluded in native.

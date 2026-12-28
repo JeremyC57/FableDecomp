@@ -1,73 +1,39 @@
-// Behaviour test for 0x00920F90 vector<C3DVector>::_M_allocate_and_copy: allocates n elements and copies [first, last)
-// into the front; returns the block start (null for n == 0).
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x00920F90, vector<C3DVector>::_M_allocate_and_copy<C3DVector*>, linked with the row's object: a block for n vectors and a copy of the range in it; no block for 0.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-static int g_mallocs = 0;
-static int g_frees = 0;
-static void* TMalloc(std::size_t n) { ++g_mallocs; return std::malloc(n); }
-static void TFree(void* p) { ++g_frees; std::free(p); }
-
-class C3DVector {
-public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) { }
-};
-
-class Vec3Vector {                       // STLport vector<C3DVector> model
-public:
-    C3DVector* _M_start;
-    C3DVector* _M_finish;
-    C3DVector* _M_end_of_storage;
-    Vec3Vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
-    C3DVector* allocate(unsigned int n) { return n != 0 ? (C3DVector*)TMalloc(n * sizeof(C3DVector)) : 0; }
-    C3DVector* _M_allocate_and_copy(unsigned int n, const C3DVector* first, const C3DVector* last)
-    {
-        C3DVector* result = allocate(n);
-        C3DVector* cur = result;
-        for ( ; first != last; ++first, ++cur)
-            if (cur) new (cur) C3DVector(*first);
-        return result;
-    }
-    void _M_clear() { if (_M_start) TFree(_M_start); }
-    void reserve(unsigned int n)
-    {
-        if (capacity() < n) {
-            unsigned int old_size = size();
-            C3DVector* tmp;
-            if (_M_start) {
-                tmp = _M_allocate_and_copy(n, _M_start, _M_finish);
-                _M_clear();
-            } else {
-                tmp = allocate(n);
-            }
-            _M_start = tmp;
-            _M_finish = tmp + old_size;
-            _M_end_of_storage = tmp + n;
-        }
-    }
-    void push_back_fit(const C3DVector& v) { new (_M_finish) C3DVector(v); ++_M_finish; }
-};
-
-static int Near(float a, float b) { float d = a - b; return d < 0.001f && d > -0.001f; }
+static int Fail(const char* what, int n) { printf("FAIL %s %d\n", what, n); return 1; }
+static char g_log[256]; static int g_watch = 0; static size_t g_used = 0;
+static unsigned long g_pool[0x4000];
+struct Triple { float X, Y, Z; };                                       // C3DVector has 12 bytes
+struct Vector { Triple* first; Triple* last; Triple* end; };
+static Triple g_block[8], g_old[8];
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (g_watch) { sprintf(g_log + strlen(g_log), "malloc %u; ", (unsigned)size); return g_block; }
+    void* p = g_pool + g_used; g_used += (size + 7) / 8 * 2;           // for the C library itself
+    return g_used > sizeof g_pool / 4 ? 0 : p;
+}
+extern "C" void __cdecl free(void* p) { if (g_watch) sprintf(g_log + strlen(g_log), "free %s; ", p == g_old ? "the old block" : "another block"); }
+extern "C" Triple* __fastcall Copy(Vector* self, int, unsigned n, Triple* first, Triple* last);
+#pragma comment(linker, "/alternatename:@Copy@20=??$_M_allocate_and_copy@PAVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPAV2@0@Z")
+static int Try(unsigned n, int count, const char* log)
+{
+    static Vector v = { g_old, g_old + 1, g_old + 2 }; Vector was = v; int i;
+    for (i = 0; i < 8; ++i) { g_old[i].X = 100.0f + i; g_old[i].Y = i * 0.5f; g_old[i].Z = -7.0f * i; } memset(g_block, 0x5a, sizeof g_block);
+    g_log[0] = 0; g_watch = 1; Triple* r = Copy(&v, 0, n, g_old + 2, g_old + 2 + count); g_watch = 0;
+    if (r != (n ? g_block : 0) || strcmp(g_log, log) != 0 || memcmp(&v, &was, sizeof v) != 0 || memcmp(g_block, g_old + 2, count * 12) != 0) return 0;
+    for (i = count * 12; i < (int)sizeof g_block; ++i) if (((unsigned char*)g_block)[i] != 0x5a) return 0;
+    return 1;
+}
 
 int main()
 {
-    int ok = 1;
-    Vec3Vector v;
-    C3DVector src[3] = { C3DVector(1.0f, 2.0f, 3.0f), C3DVector(4.0f, 5.0f, 6.0f), C3DVector(7.0f, 8.0f, 9.0f) };
-    C3DVector* p = v._M_allocate_and_copy(4, src, src + 3);
-    if (p == 0 || g_mallocs != 1) ok = 0;
-    if (p && (!Near(p[0].X, 1.0f) || !Near(p[1].Y, 5.0f) || !Near(p[2].Z, 9.0f))) ok = 0;
-    if (p) TFree(p);
-    C3DVector* q = v._M_allocate_and_copy(0, src, src);
-    if (q != 0 || g_mallocs != 1) ok = 0;
-    if (!ok) { std::printf("00920f90_TEST FAIL\n"); return 1; }
-    std::printf("00920f90_TEST PASS\n");
+    if (!Try(5, 3, "malloc 60; ")) return Fail("three in a block for five", 0);
+    if (!Try(1, 1, "malloc 12; ")) return Fail("one", 0);
+    if (!Try(2, 0, "malloc 24; ")) return Fail("an empty range", 0);
+    if (!Try(0, 0, "")) return Fail("nothing", 0);
+    printf("00920f90_TEST PASS\n");
     return 0;
 }

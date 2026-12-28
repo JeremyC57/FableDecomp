@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp b/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp
-index 3397ebc..42e81d9 100644
+index 3397ebc..cf41920 100644
 --- a/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp
 +++ b/rebuild/tests/01/22/staticinit_CWideStringNullString_01223da0_test.cpp
-@@ -1,10 +1,68 @@
+@@ -1,10 +1,70 @@
 +// Behaviour test for 0x01223DA0, the dynamic initializer of CWideString::NullString. It links the row's object.
 +// It runs before main: one string is counted, it has no block, and one function is registered, which counts the string off again.
  #include <cstdio>
@@ -15,7 +15,9 @@ index 3397ebc..42e81d9 100644
 +#pragma comment(linker, "/alternatename:_g_null=?NullString@CWideString@@2V1@A")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +#include "stlport/fable_string.h"
 +
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners

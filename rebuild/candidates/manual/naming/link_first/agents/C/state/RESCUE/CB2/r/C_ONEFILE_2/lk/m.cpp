@@ -7,7 +7,9 @@
 #pragma comment(linker, "/alternatename:_g_null=?NullString@CWideString@@2V1@A")
 #pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 #pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 #include "stlport/fable_string.h"
 
 struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners

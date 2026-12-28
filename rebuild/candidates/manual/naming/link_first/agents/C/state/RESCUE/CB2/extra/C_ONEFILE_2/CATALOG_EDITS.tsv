@@ -24,3 +24,11 @@ address	field	old	new	reason
 0099b940	PassPattern	FABLETLC_WIDESTRING_APPEND_LITERAL PASS	0099b940_TEST PASS	the new test, which links the function of the row
 01223da0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function comes from the file of the constructor 0x0099AED0, which has /Gr
 0122a550	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function comes from the file of the constructor 0x0099AED0, which has /Gr
+0099af00	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099af10	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099cc40	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099af20	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099af70	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b220	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b240	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr
+0099b2c0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of the constructor 0x0099AED0, which has /Gr

@@ -31419,7 +31419,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00920990	OnActivate	CAIStateGroup_CreatureSeekEnemyUnderground	__thiscall	void	1	CAIStateGroup_CreatureSeekEnemyUnderground *	1	yes	accepted									
 00920a00	?Update@CAIStateGroup_CreatureSeekEnemyUnderground@@MAEXXZ	CAIStateGroup_CreatureSeekEnemyUnderground	__thiscall	void	1	CAIStateGroup_CreatureSeekEnemyUnderground *	1	yes	accepted									
 00920dc0	CAIStateGroup_CreatureSeekEnemyUnderground::OnReplace	CAIStateGroup_CreatureSeekEnemyUnderground	__thiscall	void	1	CAIStateGroup_CreatureSeekEnemyUnderground *	1	yes	accepted									
-00920f90	_M_allocate_and_copy	std::vector	unknown	undefined	0		0	yes	accepted									
+00920f90	_M_allocate_and_copy	std::vector<C3DVector>	unknown	undefined	0		0	yes	accepted									
 00920ff0	reserve	std::vector	unknown	undefined	0		0	yes	accepted									
 009210a0	IsRunnable	CAIStateGroup_BeetleToggleHover	__thiscall	bool	1	CAIStateGroup_BeetleToggleHover *	1	yes	accepted									
 009211d0	Update	CAIStateGroup_BeetleToggleHover	__thiscall	void	1	CAIStateGroup_BeetleToggleHover *	1	yes	accepted									
@@ -39699,7 +39699,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad01f0	_S_minimum	std::_Rb_tree_node_base	unknown	undefined	0		0			discovered	gapscan							
 00ad0440	ShareData	CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>	__thiscall	void	3	CCountedPointer<CScriptThing> *,CScriptThing *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CCountedPointerCScriptThing_ShareData_00ad0440.cpp
 00ad04a0	fill	std	__fastcall	void	3	CHeroMarriageInfo *,CHeroMarriageInfo *,CHeroMarriageInfo *	1	yes	accepted									
-00ad04e0	_M_allocate_and_copy	std::vector	unknown	undefined	0		0	yes	accepted									
+00ad04e0	_M_allocate_and_copy	std::vector<COptimisedVertex::CGroup>	unknown	undefined	0		0	yes	accepted									
 00ad05a0	Copy_SElement72_00ad05a0	_global	__fastcall	CActionInputControl *	3	CActionInputControl *,CActionInputControl *,CActionInputControl *	1	yes	accepted									
 00ad0700	__copy_backward<CUnprovenCopyRecord_00ad0700 *, CUnprovenCopyRecord_00ad0700 *, int>	std	__fastcall	pair<CCharString,C3DDummyObject> *	4	pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ad0750	__median	std	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
