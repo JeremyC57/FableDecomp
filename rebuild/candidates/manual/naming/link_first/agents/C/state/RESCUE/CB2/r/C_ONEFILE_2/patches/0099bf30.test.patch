@@ -1,14 +1,35 @@
 diff --git a/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp b/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp
-index 06ff5dd..01eb433 100644
+index 06ff5dd..88e42ad 100644
 --- a/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_AddWideStringAndLiteral_0099bf30_test.cpp
-@@ -1,101 +1,80 @@
+@@ -1,101 +1,79 @@
 -#include "fable_string.h"
 -
 -#include <stdio.h>
 -#include <wchar.h>
 -
 -namespace
+-{
+-    wchar_t g_leftBuffer[64];
+-    wchar_t g_resultBuffer[64];
+-    CWideStringData g_leftStorage;
+-    CWideStringData g_resultStorage;
+-    unsigned int g_copyCalls;
+-    unsigned int g_appendLiteralCalls;
+-
+-    CWideStringData*& Storage(CWideString& text)
+-    {
+-        return *reinterpret_cast<CWideStringData**>(&text);
+-    }
+-}
+-
+-fable_i32 g_CWideStringInstanceCount_013BCA20 = 0;
+-
+-extern "C" const CWideString& __fastcall
+-FableWideStringAppendLiteral_0099B940(
+-    CWideString* self,
+-    void*,
+-    const wchar_t* text)
 +// Behaviour test for 0x0099BF30, operator+(const CWideString&, const wchar_t*). It links the row's object.
 +// The result has both texts, the string stays as it is, every temporary string is gone, and one string more is counted.
 +#include <cstdio>
@@ -18,6 +39,8 @@ index 06ff5dd..01eb433 100644
 +#pragma comment(linker, "/alternatename:@Plus@12=??H@YI?AVCWideString@@ABV0@PBG@Z")
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
++
++#include "stlport/fable_string.h"
 +
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
@@ -34,40 +57,18 @@ index 06ff5dd..01eb433 100644
 +extern "C" void __cdecl free(void* p) { if (p && g_bufferCount) ++g_freed[Buffer(p)]; }
 +static void SetText(Data* data, const wchar_t* first, int length, int room)
  {
--    wchar_t g_leftBuffer[64];
--    wchar_t g_resultBuffer[64];
--    CWideStringData g_leftStorage;
--    CWideStringData g_resultStorage;
--    unsigned int g_copyCalls;
--    unsigned int g_appendLiteralCalls;
--
--    CWideStringData*& Storage(CWideString& text)
--    {
--        return *reinterpret_cast<CWideStringData**>(&text);
--    }
+-    return self->operator+=(text);
 +    wchar_t* start = g_pool + g_poolUsed; g_poolUsed += room + 1; Buffer(start);
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
  }
 -
--fable_i32 g_CWideStringInstanceCount_013BCA20 = 0;
--
--extern "C" const CWideString& __fastcall
--FableWideStringAppendLiteral_0099B940(
--    CWideString* self,
--    void*,
--    const wchar_t* text)
--{
--    return self->operator+=(text);
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
- }
-+extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
- 
 -extern "C" void __fastcall
 -FableWideStringUnassign_0099B4D0(CWideString* self)
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
++extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
++
 +static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }
 +static void Set(String& s, const Text& text, int room) { if (text.Length < 0) { s.PStringData = 0; return; } Data* data = static_cast<Data*>(operator new(sizeof(Data))); SetText(data, text.Letters, text.Length, text.Length + room); data->NoRefs = 1; s.PStringData = data; }
 +static void Share(String& s, const String& other) { s = other; if (s.PStringData) ++s.PStringData->NoRefs; }
@@ -80,10 +81,6 @@ index 06ff5dd..01eb433 100644
  }
 -
 -extern "C" void __cdecl FableWideStringFree_00BFEA14(void*)
--{
--}
--
--extern "C" void __cdecl FableWideStringDelete_00BFE9BC(void*)
 +// `strings` are all strings there are: the owners of every block are counted right, a block without an owner was deleted once with its letters, and nothing else was given back.
 +static bool Sound(String* const* strings, int count, int living)
  {
@@ -97,9 +94,18 @@ index 06ff5dd..01eb433 100644
 +    return !g_bad && g_strings == 100 + living;
  }
 -
--const CWideString& CWideString::operator+=(const wchar_t* text)
+-extern "C" void __cdecl FableWideStringDelete_00BFE9BC(void*)
 +static Text Joined(const Text& a, const Text& b)     // the text of a, then the text of b
  {
++    static wchar_t letters[64]; Text t = { 0, letters };
++    if (a.Length < 0 && b.Length < 0) { t.Length = -1; return t; }
++    for (int i = 0; i < a.Length; ++i) letters[t.Length++] = a.Letters[i];
++    for (int k = 0; k < b.Length; ++k) letters[t.Length++] = b.Letters[k];
++    return t;
+ }
+-
+-const CWideString& CWideString::operator+=(const wchar_t* text)
+-{
 -    ++g_appendLiteralCalls;
 -    ++g_copyCalls;
 -    g_resultStorage = *Storage(*this);
@@ -109,12 +115,7 @@ index 06ff5dd..01eb433 100644
 -    Storage(*this) = &g_resultStorage;
 -    wcscat(Storage(*this)->text, text);
 -    return *this;
-+    static wchar_t letters[64]; Text t = { 0, letters };
-+    if (a.Length < 0 && b.Length < 0) { t.Length = -1; return t; }
-+    for (int i = 0; i < a.Length; ++i) letters[t.Length++] = a.Letters[i];
-+    for (int k = 0; k < b.Length; ++k) letters[t.Length++] = b.Letters[k];
-+    return t;
- }
+-}
 +static const Text g_texts[5] = { { -1, 0 }, { 0, L"" }, { 1, L"x" }, { 3, L"abc" }, { 9, L"\x263A longer1" } };
 +#define CHECK(x) if (!(x)) { std::printf("0099bf30_TEST FAIL line %d\n", __LINE__); return 1; }
 +extern "C" String* __fastcall Plus(String* result, const String* left, const wchar_t* right);

@@ -1,0 +1,6 @@
+address	from	to	rule
+00c5dfe0	NODUPLICATES	ANY	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class
+00c5e0c0	NODUPLICATES	ANY	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class
+00c5e130	NODUPLICATES	ANY	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class
+00c5e1c0	NODUPLICATES	ANY	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class
+00c5ed80	NODUPLICATES	ANY	GameCODA SDK 2.10 CODAApi.lib, SalOutputKS.obj: pick-any there, the body stands in the class

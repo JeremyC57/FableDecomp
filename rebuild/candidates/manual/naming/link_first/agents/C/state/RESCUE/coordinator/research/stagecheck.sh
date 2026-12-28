@@ -1,6 +1,7 @@
 #!/bin/bash
 # stagecheck.sh KIT N : compiles N random source rows of a kit's stage (present headers of wt_coord) and reads every copy with a home against Fable.exe
-S=/tmp/claude-0/s/912842151751/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; K=$1; export FABLE_HDR_OVERLAY=$S/codex_review/kits/$1/stage/rebuild/include; export S K N=${2:-12} FABLE_ROOT=$S/wt_coord W=$S/wt_coord L=$S/research/gs/stage_$1 CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t; rm -rf $L; mkdir -p $L; cd $W
+# header folder = all engine headers plus the kit's: a kit header may include a neighbour by its bare name (without that cl never ends)
+S=/tmp/claude-0/s/912842151751/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; K=$1; OV=$S/research/gs/ov_$1; rm -rf "${OV:?}"; mkdir -p $OV; cp -r $S/wt_coord/rebuild/include $OV/include; cp -r $S/codex_review/kits/$1/stage/rebuild/include/. $OV/include/ 2>/dev/null; export FABLE_HDR_OVERLAY=$OV/include; export S K N=${2:-12} FABLE_ROOT=$S/wt_coord W=$S/wt_coord L=$S/research/gs/stage_$1 CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t; rm -rf $L; mkdir -p $L; cd $W
 python3 - <<'P'
 import os,random,glob,lib
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +21,7 @@ def one(f):
     a=f[-12:-4]; return a,lib.cc(os.path.relpath(f,W),f'{L}/{a}.obj',fl(a))[0]
 with ThreadPoolExecutor(2) as x: r=list(x.map(one,R))
 print(K,'random rows',len(r),[a for a,_ in r],'not compiled',[a for a,c in r if c])
+if [a for a,c in r if c]: print('INCOMPLETE: rows that did not compile',[a for a,c in r if c])
 P
 G=$S/research/gs; python3 - > $S/research/gs/leafhomes.tsv <<'P'
 import re,glob,collections
@@ -50,3 +52,4 @@ print('COPIES DIFFERENT, NEW',len(new)); [print('NEWDIFF',l[:210]) for l in new]
 P
 rm -rf $H $H.txt $H.out; else echo "COPIES DIFFERENT, NEW 0"; fi
 FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" timeout 100 python3 $S/research/nn/usedcopies.py $G/stage_$K $G/stage_$K.txt 2>&1 | awk -F"\t" '$2=="NONAME"' > $G/stage_$K.nn; echo "NONAME lines $(wc -l < $G/stage_$K.nn)"; cut -c1-260 $G/stage_$K.nn | head -8; [ -n "$KEEP" ] || rm -rf $G/stage_$K
+rm -rf "${OV:?}"

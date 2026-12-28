@@ -1180,3 +1180,14 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 06:36 MAPPOS LANDED bde59a1f50. QUADRICS_2: ALL FIVE EQUAL: s17.py variant B (3 asserts index<size at Faces accesses, dot written out in MakeOrthogonal, functions at the end of 00aca830)
 06:39 QUADRICS_2: decided s17 variant B (running-sum dot in MakeOrthogonal fitted, tried 7 Dot texts + 12 spellings s18-s23); now integrate in v12/q2/src/00aca830.cpp, thin rows 00ac7200 00ac8c80
 06:41 QUADRICS_2: 24 rows in v12/q2, run go/hand/homes
+06:56 tests 00ac7200 (19/22 fail) 00ac8c80 (mutbytes) written, never/twice free controls fail
+07:01 tests 24/24 PASS on W (head db7fc7ffe5); next names, mkkit, pretrial
+07:03 26 rows (+00920f90 00920ff0), told main; next mkkit/pretrial
+07:04 main: 26 rows accepted, 00920f90/ff0 claimed; comment in header; run norefs.py; head 4759fc95f5
+07:10 pretrial done
+07:13 b3 build of C_QUADRICS_2 started (26 rows, head 4759fc95f5)
+07:13 MAPPOS folder list sent; looking at later_00428b10 while b3 runs
+07:15 kit name C_COMPDELETE_1 (18 rows claimed), draft v12/uc
+07:19 QUADRICS_2 built (exit 0), kit check runs; COMPDELETE_1: 11 of 17 drafts equal (v12/uc mk1-3.py)
+07:21 main: C_CARDPOS_1 (004f9df8 only) may be BUILT (owner's words to main: "as long as it matches the way retail did it"); order QUADRICS_2 -> CARDPOS_1 -> COMPDELETE_1; its gate waits for A's slot_copy line; README facts + control link $S/tmp1/cardlink; export FABLE_ROOT after env.sh. COMPDELETE: 00549230 005566a0 equal (mk4.py), 00558770 open
+07:23 COMPDELETE: 16 of 17 drafts equal (mk1-5.py; header opt-in FABLE_RETAIL_CMANAGER_LEVELSLIDER in v12/uc/inc needs main's word); open 006276f0

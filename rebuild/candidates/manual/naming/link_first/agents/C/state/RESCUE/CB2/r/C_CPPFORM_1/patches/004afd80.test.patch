@@ -1,0 +1,77 @@
+diff --git a/rebuild/tests/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80_test.cpp b/rebuild/tests/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80_test.cpp
+index d7df832..e633b6d 100644
+--- a/rebuild/tests/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80_test.cpp
++++ b/rebuild/tests/00/4a/CQuestManagerCActiveQuest_ContainsRegion_004afd80_test.cpp
+@@ -1,42 +1,32 @@
+-// Behaviour test for 0x004AFD80 CQuestManager::CActiveQuest::ContainsRegion: find of the region's address in the quest's region-pointer vector
+-extern "C" int printf(const char*, ...);
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL line %d\n", __LINE__); } } while (0)
+-#ifdef _MSC_VER
+-typedef unsigned int tsize;
+-#else
+-typedef __SIZE_TYPE__ tsize;
+-#endif
+-class CRegion { public: int Id; };
+-template <class It, class T> It find_unrolled(It first, It last, const T& val)
++// Behaviour test for 0x004AFD80, CQuestManager::CActiveQuest::ContainsRegion(region). It links the row's object.
++// A region is in the list when its address is, not when its contents are the same; the search stops at the end of the list.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@ContainsRegion@12=?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Region { int Id; };
++struct Quest { unsigned char Before[0x10]; const Region** First; const Region** Last; const Region** End; unsigned char Between[0x14]; struct Text* Name; };
++struct Node { Node* Next; Node* Prev; Quest* Data; void* Info; };
++struct Text { const char* Characters; int Length; long References; };
++struct Manager { unsigned char Before[0x38]; Node* Quests; unsigned char Between[0x10]; Text** FirstName; Text** LastName; Text** EndNames; };
++typedef char QuestLayout[sizeof(Quest) == 0x34 && sizeof(Manager) == 0x58 ? 1 : -1];
++extern "C" bool __fastcall ContainsRegion(const Quest* quest, int, const Region* region);
++
++int main()
+ {
+-    int trip_count = (int)(last - first) >> 2;
+-    for ( ; trip_count > 0 ; --trip_count) {
+-        if (*first == val) return first; ++first;
+-        if (*first == val) return first; ++first;
+-        if (*first == val) return first; ++first;
+-        if (*first == val) return first; ++first;
+-    }
+-    switch (last - first) {
+-    case 3: if (*first == val) return first; ++first;
+-    case 2: if (*first == val) return first; ++first;
+-    case 1: if (*first == val) return first;
+-    default: return last;
++    static Region regions[12];   // all with the same contents
++    const Region* list[12];
++    for (int i = 0; i < 12; ++i) list[i] = &regions[i];
++    for (int count = 0; count < 12; ++count) {
++        Quest quest, same;
++        std::memset(&quest, 0xCD, sizeof quest);
++        quest.First = list; quest.Last = list + count; quest.End = list + 12; same = quest;
++        for (int i = 0; i < 12; ++i) if (ContainsRegion(&quest, 0, &regions[i]) != (i < count)) { std::printf("004afd80_TEST FAIL line %d\n", __LINE__); return 1; }
++        if (std::memcmp(&quest, &same, sizeof same)) { std::printf("004afd80_TEST FAIL line %d\n", __LINE__); return 1; }
+     }
++    std::printf("004afd80_TEST PASS\n");
++    return 0;
+ }
+-struct CActiveQuest {
+-    const CRegion* const* start; const CRegion* const* finish;
+-    bool ContainsRegion(const CRegion& r) const { return find_unrolled(start, finish, &r) != finish ? true : false; }
+-};
+-int main()
+-{
+-    CRegion a = {1}, b = {2}, c = {3}, d = {1};
+-    const CRegion* v[5] = { &a, &b, &a, &b, &c };
+-    CActiveQuest q; q.start = v; q.finish = v + 5;
+-    CHECK(q.ContainsRegion(c));
+-    CHECK(q.ContainsRegion(a));
+-    CHECK(!q.ContainsRegion(d));                  // same contents, different region: identity compare
+-    q.finish = v + 4; CHECK(!q.ContainsRegion(c));
+-    if (fails == 0) printf("004afd80_TEST PASS\n"); else printf("004afd80_TEST FAIL\n");
+-    return fails;
+-}
+\ No newline at end of file

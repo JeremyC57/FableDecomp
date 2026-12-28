@@ -2,3 +2,7 @@ address	field	old	new
 00aa8360	CompilerFlags	-	/O2 /Oy /W3 /GS
 00aa83b0	CompilerFlags	-	/O2 /Oy /W3 /GS
 00aa8490	CompilerFlags	-	/O2 /Oy /W3 /GS
+00761b90	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00761bd0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00765370	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00aa9600	CompilerFlags	-	/O2 /Oy /W3 /GS

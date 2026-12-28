@@ -1,0 +1,315 @@
+# C_SALOUTKS_1: every changed line against 4fe8cbe196: 11 source files, 364 lines. X is the class the row declares.
+# lines	files	pattern
+13	4	- (empty line)
+12	7	- };
+8	6	- }
+7	7	+ (empty line)
+4	4	+ #include "../src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp"
+4	4	+ #include "engine/CSalOutputKS.h"
+4	4	- {
+3	3	+ #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 // ...
+2	2	+ #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+2	2	+ #define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
+2	2	+ #define FABLE_RETAIL_CSAL_KS_PIN_PASS22_PROPERTIES
+2	2	+ #include "../src/compiled/00/c5/CWound00c5eca0_CWound00c5eca0_00c5ed90.cpp"
+2	2	- #include "engine/CodaMemory.h" // ...
+2	2	- public:
+2	1	- virtual void v00();
+1	1	+ #define FABLE_RETAIL_CSALFILE_CREATE // ...
+1	1	+ #define FABLE_RETAIL_CSALOUTPUTKS_GETMINBUFFERSAMPLES // ...
+1	1	+ #define FABLE_RETAIL_CSALOUTPUTKS_RELEASEBUFFER
+1	1	+ #define FABLE_RETAIL_CSALOUTPUTKS_WRITE_DATA // ...
+1	1	+ #include "engine/CodaMemory.h"
+1	1	- #define FABLE_RETAIL_CSAL_KS_PIN_PASS22_PROPERTIES
+1	1	- #include "engine/CSalOutputKS.h"
+1	1	- struct OVERLAPPED;
+1	1	- virtual void Kill(); // ...
+1	1	- virtual void Stop(); // ...
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004();
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 283
+00c5dfe0	- // CKsObject::IsValid() -- TRUE while the object holds an open handle (+4 is not INVALID_HANDLE_VALUE)
+00c5dfe0	- // Leaf: ?IsValid@CKsObject@@QAEHXZ
+00c5dfe0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFE0, 12 bytes, thiscall `ret`: `mov edx,[ecx+4] ; xor eax,eax ; cmp edx,-1 ; setne al` (a BOOL:
+00c5dfe0	- //   a bool result is `cmp [ecx+4],-1 ; setne al` with no zeroed eax).
+00c5dfe0	- // Identity: class CKsObject -- libpk/GameCODA's kernel-streaming handle object (vtable 0x012B90D4: one slot, the deleting
+00c5dfe0	- //   destructor 0x00C5EC00; destructor 0x00C5EC50 closes +4 unless INVALID_HANDLE_VALUE; Reset 0x00C5E3F0; SetProperty 0x00C5E050
+00c5dfe0	- //   issues IOCTL_KS_PROPERTY on +4). The landed rows spell the class CKsObject (SetProperty, the name this file keeps) and, for
+00c5dfe0	- //   the destructor / Reset / deleting destructor, the vtable placeholder CVtable_012b90d4_00c5ec50 (one class: the same handle
+00c5dfe0	- //   object at +0xc of its owner, 0x00C5E901 / 0x00C5EAD0). libpk has no PDB or RTTI: names are descriptive.
+00c5dfe0	- //   No reference: an out-of-line copy of an inline member.
+00c5dfe0	- typedef void* HANDLE;
+00c5dfe0	- typedef int BOOL;
+00c5dfe0	- typedef unsigned long DWORD;
+00c5dfe0	- typedef unsigned long ULONG;
+00c5dfe0	+ // CSalFile::IsOpen() const -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
+00c5dfe0	+ // Leaf: ?IsOpen@CSalFile@@QBE_NXZ
+00c5dfe0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5EAD0, whose function expands it, so its object has it; it has no code of its own.
+00c5dfe0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DFE0, 12 bytes.
+00c5dfe0	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); its place in the order of that object decides.
+00c5dfe0	- class CKsObject {                                   // vtable 0x012B90D4, 8 bytes
+00c5dfe0	-     CKsObject();                                    // 0x00C5DFD0
+00c5dfe0	-     BOOL   IsValid();                               // 0x00C5DFE0
+00c5dfe0	-     HANDLE GetHandle();                             // 0x00C5DFF0
+00c5dfe0	-     HANDLE m_handle;                                // +0x04 the kernel-streaming object's handle, INVALID_HANDLE_VALUE when closed
+00c5dfe0	- BOOL CKsObject::IsValid()
+00c5dfe0	-     return m_handle != (HANDLE)-1;
+00c5e050	- // CKsObject::SetProperty(const GUID& propertySet, unsigned long id, void* value, unsigned long size) -- send a kernel-streaming KSPROPERTY_TYPE_SET request (IOCTL_KS_PROPERTY) for one property to the device handle at +4 and report success
+00c5e050	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E050, length 109 bytes (+ int3 padding).
+00c5e050	- // Callees: KERNEL32!DeviceIoControl through the import slot @ 0x0143FEC0 (`call [__imp]`, __stdcall, eight arguments).
+00c5e050	- // Label correction: the manifest's "CEngineDebug::Draw3DSphere" is a propagated name. The body builds a 0x18-byte KSPROPERTY on the stack
+00c5e050	- // (the 16-byte property-set GUID copied from the first argument, the property id, Flags = 2 = KSPROPERTY_TYPE_SET) and issues
+00c5e050	- // DeviceIoControl(handle, 0x002F0003 = IOCTL_KS_PROPERTY, &property, 0x18, value, size, &bytesReturned, 0). Its callers (around the audio
+00c5e050	- // driver start-up at 0x00C5DD70 and 0x00C5EAD0) pass a member object at +0x0c and the property-set GUID @ 0x012B90D8 with a 4-byte value,
+00c5e050	- // so the class is a kernel-streaming device wrapper with its HANDLE at +4; class and member names are descriptive.
+00c5e050	- // Shape: `sub esp,1Ch` = bytesReturned (+0x00) followed by the KSPROPERTY (+0x04..+0x1b); the GUID's four dwords are copied through edx,
+00c5e050	- // bytesReturned = 0 and Flags = 2 are immediate stores scheduled among the pushes; `neg ; sbb ; neg` is the bool `result != 0`.
+00c5e050	- // Leaf: SetProperty
+00c5e050	- typedef unsigned long DWORD;
+00c5e050	- typedef int BOOL;
+00c5e050	+ // CSalKsPin::SetProperty(const GUID& propertySet, unsigned long id, void* value, unsigned long size) -- sets one property of the pin (IOCTL_KS_PROPERTY)
+00c5e050	+ // Leaf: ?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
+00c5e050	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E050, 109 bytes.
+00c5e050	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, 109 bytes there); CSalKsPin::SetConnectionState 0x00C5E0C0 calls it. No PDB covers this library.
+00c5e050	+ // Callee: DeviceIoControl (IAT 0x0143FEC0), control code 0x002F0003 = IOCTL_KS_PROPERTY; Flags 2 = KSPROPERTY_TYPE_SET.
+00c5e050	- struct GUID {
+00c5e050	-     unsigned long  Data1;
+00c5e050	-     unsigned short Data2;
+00c5e050	-     unsigned short Data3;
+00c5e050	-     unsigned char  Data4[8];
+00c5e050	- struct KSPROPERTY {
+00c5e050	-     GUID          Set;                       // +0x00
+00c5e050	-     unsigned long Id;                        // +0x10
+00c5e050	-     unsigned long Flags;                     // +0x14
+00c5e050	- extern "C" __declspec(dllimport) BOOL __stdcall DeviceIoControl(void* device, DWORD ioControlCode, void* inBuffer, DWORD inBufferSize,
+00c5e050	-     void* outBuffer, DWORD outBufferSize, DWORD* bytesReturned, OVERLAPPED* overlapped);   // import slot 0x0143FEC0
+00c5e050	- struct CKsObject {
+00c5e050	-     void* m_vtableOrOwner;                   // +0x00
+00c5e050	-     void* m_handle;                          // +0x04 (the kernel-streaming object's HANDLE)
+00c5e050	-     bool SetProperty(const GUID& propertySet, unsigned long id, void* value, unsigned long size);
+00c5e050	- bool CKsObject::SetProperty(const GUID& propertySet, unsigned long id, void* value, unsigned long size)
+00c5e050	+ bool CSalKsPin::SetProperty(const GUID& propertySet, unsigned long id, void* value, unsigned long size)
+00c5e050	-     KSPROPERTY property;
+00c5e050	+     KSIDENTIFIER property;   // the request: set, id, flags
+00c5e050	-     property.Flags = 2;                      // KSPROPERTY_TYPE_SET
+00c5e050	-     return DeviceIoControl(m_handle, 0x002F0003, &property, sizeof(property), value, size, &bytesReturned, 0) != 0;
+00c5e050	+     property.Flags = 2;
+00c5e050	+     return DeviceIoControl(m_hDevice, 0x002F0003, &property, sizeof(property), value, size, &bytesReturned, 0) != 0;
+00c5e0c0	- // CSalKsPin::SetConnectionState(KSSTATE) -- send the kernel-streaming connection state property.
+00c5e0c0	+ // CSalKsPin::SetConnectionState(KSSTATE state) -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
+00c5e0c0	- // Retail: 0x00C5E0C0,22 bytes,thiscall; the assigned107-byte span includes two later functions.
+00c5e0c0	- // Flags: none
+00c5e0c0	- bool CSalKsPin::SetConnectionState(KSSTATE state)
+00c5e0c0	- #ifdef _MSC_VER
+00c5e0c0	-     return SetProperty(__uuidof(KSPROPSETID_Connection), KSPROPERTY_CONNECTION_STATE, &state, sizeof(state));
+00c5e0c0	- #else
+00c5e0c0	-     // Public KS GUID value, equivalent to the compiler's UUID metadata on other compilers.
+00c5e0c0	-     const GUID connection = {0x1d58c920,0xac9b,0x11cf,{0xa5,0xd6,0x28,0xdb,0x04,0xc1,0x00,0x00}};
+00c5e0c0	-     return SetProperty(connection, KSPROPERTY_CONNECTION_STATE, &state, sizeof(state));
+00c5e0c0	- #endif
+00c5e0c0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5EAD0, whose function expands it, so its object has it; it has no code of its own.
+00c5e0c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E0C0, 22 bytes.
+00c5e0c0	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); its place in the order of that object decides.
+00c5e130	- // CHandleOwner_00c5e130::void CloseHandle_00c5e130() -- close the Win32 handle at +4 (CloseHandle @ IAT 0x0143FE30) and clear it
+00c5e130	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E130, length 26 bytes.
+00c5e130	- // The chunk label is propagated; named by its effect (one of two byte-identical bodies). Shape: `ret`.
+00c5e130	- extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
+00c5e130	- struct CHandleOwner_00c5e130 {
+00c5e130	-     long  m_0;
+00c5e130	-     void* m_hHandle;                               // +0x04
+00c5e130	-     void CloseHandle_00c5e130();
+00c5e130	+ // CSalEvent::Close() -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
+00c5e130	+ // Leaf: ?Close@CSalEvent@@QAEXXZ
+00c5e130	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5EAD0, whose function expands it, so its object has it; it has no code of its own.
+00c5e130	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E130, 26 bytes.
+00c5e130	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); its place in the order of that object decides.
+00c5e130	- void CHandleOwner_00c5e130::CloseHandle_00c5e130()
+00c5e130	-     if (m_hHandle) {
+00c5e130	-         CloseHandle(m_hHandle);
+00c5e130	-         m_hHandle = 0;
+00c5e1c0	- // CThread::Close() -- close the wrapped Win32 thread handle (+4) with CloseHandle when one is open, and forget it
+00c5e1c0	- // Leaf: ?Close@CThread@@QAEXXZ
+00c5e1c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E1C0, 26 bytes (+ int3 padding), thiscall, plain `ret`.
+00c5e1c0	- // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je done ; push eax ; call [CloseHandle] ;
+00c5e1c0	- //   mov dword ptr [esi+4],0 ; done: pop esi ; ret
+00c5e1c0	- // Identity (sweep1, 2026-10-25; FINDINGS chunk 441 "0xC5E1C0 "CHandleOwner::CloseHandle" = CThread::Close"):
+00c5e1c0	- //   - agent441's landed CThread::Create 0x00C5E180 is the same wrapper: it stores CreateThread's handle at +4 and the
+00c5e1c0	- //     thread id at +8 (`m_thread.Create(0x00C5E330, this, 0, 0, 0)` on the device worker's +0x34 member, 0x00C5EA5D);
+00c5e1c0	- //   - the next function 0x00C5E1E0 passes the same +4 handle to the thread-priority import (IAT 0x0143FDD0).
+00c5e1c0	- //   The landed CHandleOwner_00c5e1c0::CloseHandle_00c5e1c0 is a placeholder name; descriptive names (GameCODA: no PDB).
+00c5e1c0	- extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
+00c5e1c0	+ // CSalThread::Close() -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
+00c5e1c0	+ // Leaf: ?Close@CSalThread@@QAEXXZ
+00c5e1c0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5EAD0, whose function expands it, so its object has it; it has no code of its own.
+00c5e1c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5E1C0, 26 bytes.
+00c5e1c0	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); its place in the order of that object decides.
+00c5e1c0	- class CThread {
+00c5e1c0	-     unsigned long m_0;                                  // +0x00 (not touched here)
+00c5e1c0	-     void*         m_handle;                             // +0x04 thread handle
+00c5e1c0	-     unsigned long m_threadId;                           // +0x08
+00c5e1c0	-     void Close();
+00c5e1c0	- void CThread::Close()
+00c5e1c0	-     if (m_handle) {
+00c5e1c0	-         CloseHandle(m_handle);
+00c5e1c0	-         m_handle = 0;
+00c5e2a0	- // CClass_00c5e2a0::IsBelow_00c5e2a0() -- 1 when the unsigned member at +0x24 is below the one at +0x20
+00c5e2a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E2A0, oracle length 11 bytes.
+00c5e2a0	- // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+00c5e2a0	- //        13.10.4035 cl.exe); the batch README records the lane verdict.
+00c5e2a0	- //
+00c5e2a0	- // Retail bytes:  mov eax, dword ptr [ecx + 0x24] ; cmp eax, dword ptr [ecx + 0x20] ; sbb eax, eax ; neg eax ; ret
+00c5e2a0	- // Tiny-body shape `IsBelow` synthesised from the instruction pattern (the class comes from the
+00c5e2a0	- // manifest label when it is a plain class name, else the method is landed under a descriptive
+00c5e2a0	- // placeholder); member names are descriptive.
+00c5e2a0	- struct CClass_00c5e2a0 {
+00c5e2a0	-     unsigned char _pad[0x20];
+00c5e2a0	-     unsigned long m_limit;                 // +0x20
+00c5e2a0	-     unsigned long m_current;                   // +0x24
+00c5e2a0	-     long IsBelow_00c5e2a0();
+00c5e2a0	+ // CSalOutputKS::FrameIsReady() -- fewer frames queued than the buffer has
+00c5e2a0	+ // Leaf: ?FrameIsReady@CSalOutputKS@@UAE_NXZ
+00c5e2a0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E2A0, 11 bytes.
+00c5e2a0	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj); no PDB covers this library. The SDK body has the same 11 bytes; slot 6 of the class table 0x012B914C.
+00c5e2a0	- long CClass_00c5e2a0::IsBelow_00c5e2a0()
+00c5e2a0	+ bool CSalOutputKS::FrameIsReady()
+00c5e2a0	-     return m_current < m_limit;
+00c5e2a0	+     return m_nFrameCount < m_nFrames;
+00c5e630	- // CHandleOwner_00c5e630::Shutdown() -- run virtual slot 5, then close the Win32 handle at +8 (CloseHandle @ IAT 0x0143FE30) unless it is -1 and set it to -1
+00c5e630	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E630, length 32 bytes.
+00c5e630	- // The chunk label "ClearTextures" is propagated; named by its effect. Shape: `cmp eax,-1`, `ret`.
+00c5e630	- extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
+00c5e630	- struct CHandleOwner_00c5e630 {
+00c5e630	-     long  m_4;
+00c5e630	-     void* m_hHandle;                               // +0x08
+00c5e630	-     void Shutdown();
+00c5e630	+ // CSalOutputKS::Release() -- release the buffer, then close the device handle
+00c5e630	+ // Leaf: ?Release@CSalOutputKS@@UAEXXZ
+00c5e630	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5E630, 32 bytes.
+00c5e630	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj); no PDB covers this library. The SDK body has the same 32 bytes; slot 2 of the class table 0x012B914C.
+00c5e630	+ // Callees: ReleaseBuffer through slot 5, CloseHandle (IAT 0x0143FE30, CSalFile::Close expanded).
+00c5e630	- void CHandleOwner_00c5e630::Shutdown()
+00c5e630	+ void CSalOutputKS::Release()
+00c5e630	-     Stop();
+00c5e630	-     if (m_hHandle != (void*)-1) {
+00c5e630	-         CloseHandle(m_hHandle);
+00c5e630	-         m_hHandle = (void*)-1;
+00c5e630	+     ReleaseBuffer();
+00c5e630	+     m_filter.Close();
+00c5ead0	- // CWound_00c5eca0::Kill() -- stop the kernel-streaming pin (connection state PAUSE then STOP), signal and join the worker thread, close every handle and free the buffers
+00c5ead0	- // Leaf: ?Kill@CWound_00c5eca0@@UAEXXZ
+00c5ead0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5EAD0, 241 bytes (+ int3 padding), plain `ret`.
+00c5ead0	- // Identity: slot 5 of the RTTI-less vtable 0x012B914C (word at 0x012B9160 = 0x00C5EAD0); the landed destructor
+00c5ead0	- //   0x00C5ECA0 (CWound_00c5eca0, "CWound" is a propagated class label) calls it first through that slot. The class is the
+00c5ead0	- //   audio module's kernel-streaming output device; names are descriptive.
+00c5ead0	- // Callees: CKsObject::SetProperty 0x00C5E050 (landed: KSPROPERTY set via DeviceIoControl) on the pin object at +0x0C with
+00c5ead0	- //   KSPROPSETID_Connection @ 0x012B90D8, KSPROPERTY_CONNECTION_STATE (0) and a 4-byte KSSTATE; KERNEL32 SetEvent
+00c5ead0	- //   [0x0143FDE0], WaitForSingleObject [0x0143FEAC], CloseHandle [0x0143FE30] (cached in ebx for the whole body); the
+00c5ead0	- //   module's free wrapper 0x00C3C370 (__cdecl).
+00c5ead0	- // Layout (as the landed destructor 0x00C5ECA0 reads it): pin CKsObject +0x0C (handle +0x10, -1 sentinel), block buffer
+00c5ead0	- //   +0x14, event-handle array +0x18, sample buffer +0x1C, event count +0x20, queued count +0x24, stop event +0x2C
+00c5ead0	- //   (handle +0x30), worker thread +0x34 (handle +0x38); null-sentinel handle holders close with an inline Close().
+00c5ead0	- extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);                                  // IAT 0x0143FE30
+00c5ead0	- extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);                                      // IAT 0x0143FDE0
+00c5ead0	- extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long ms); // IAT 0x0143FEAC
+00c5ead0	+ // CSalOutputKS::ReleaseBuffer() -- pause and stop the pin, end the notify thread, close the handles, give the buffers back
+00c5ead0	+ // Leaf: ?ReleaseBuffer@CSalOutputKS@@UAEXXZ
+00c5ead0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5EAD0, 241 bytes.
+00c5ead0	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj); no PDB covers this library. The SDK body has the same 241 bytes with relocations masked; slot 5 of the class table 0x012B914C (one slot later than in the SDK: Fable.exe has CreateReverbBuffer before it).
+00c5ead0	+ // Callees: CSalKsPin::SetProperty 0x00C5E050, CodaFree 0x00C3C370; SetEvent, WaitForSingleObject, CloseHandle.
+00c5ead0	- struct GUID {
+00c5ead0	-     unsigned long  Data1;
+00c5ead0	-     unsigned short Data2;
+00c5ead0	-     unsigned short Data3;
+00c5ead0	-     unsigned char  Data4[8];
+00c5ead0	- extern const GUID KSPROPSETID_Connection;                                                                  // 0x012B90D8
+00c5ead0	- enum KSSTATE { KSSTATE_STOP = 0, KSSTATE_ACQUIRE = 1, KSSTATE_PAUSE = 2, KSSTATE_RUN = 3 };
+00c5ead0	- struct CKsObject {                                  // vtable 0x012B90D4 / 0x012B9148
+00c5ead0	-     void* m_handle;                                 // +4 (-1 when closed)
+00c5ead0	-     bool SetProperty(const GUID& propertySet, unsigned long id, void* value, unsigned long size);   // 0x00C5E050
+00c5ead0	-     void Close() { if (m_handle != (void*)-1) { CloseHandle(m_handle); m_handle = (void*)-1; } }
+00c5ead0	- struct CWin32Handle {                               // vtables 0x012B90E8 / 0x012B90EC: null sentinel
+00c5ead0	-     void* m_handle;                                 // +4
+00c5ead0	-     void Close() { if (m_handle != 0) { CloseHandle(m_handle); m_handle = 0; } }
+00c5ead0	- struct CWound_00c5eca0 {
+00c5ead0	-     CKsObject m_unused04;                           // +0x04
+00c5ead0	-     CKsObject m_pin;                                // +0x0c
+00c5ead0	-     void* m_pBlocks;                                // +0x14
+00c5ead0	-     void** m_pEvents;                               // +0x18
+00c5ead0	-     void* m_pSamples;                               // +0x1c
+00c5ead0	-     unsigned long m_eventCount;                     // +0x20
+00c5ead0	-     long m_queued;                                  // +0x24
+00c5ead0	-     long _28;                                       // +0x28
+00c5ead0	-     CWin32Handle m_stopEvent;                       // +0x2c
+00c5ead0	-     CWin32Handle m_thread;                          // +0x34
+00c5ead0	- void CWound_00c5eca0::Kill()
+00c5ead0	+ void CSalOutputKS::ReleaseBuffer()
+00c5ead0	-     if (m_pin.m_handle != (void*)-1) {
+00c5ead0	-         long state = KSSTATE_PAUSE;
+00c5ead0	-         m_pin.SetProperty(KSPROPSETID_Connection, 0, &state, sizeof(state));
+00c5ead0	-         state = KSSTATE_STOP;
+00c5ead0	-         m_pin.SetProperty(KSPROPSETID_Connection, 0, &state, sizeof(state));
+00c5ead0	-         SetEvent(m_stopEvent.m_handle);
+00c5ead0	-         if (m_thread.m_handle != 0)
+00c5ead0	-             WaitForSingleObject(m_thread.m_handle, 0xFFFFFFFF);
+00c5ead0	-         m_thread.Close();
+00c5ead0	-         m_stopEvent.Close();
+00c5ead0	+     if (m_pin.IsOpen()) {
+00c5ead0	+         m_pin.SetConnectionState(KSSTATE_PAUSE);
+00c5ead0	+         m_pin.SetConnectionState(KSSTATE_STOP);
+00c5ead0	+         m_eventTerminate.Set();
+00c5ead0	+         m_threadNotify.Wait(0xFFFFFFFF);
+00c5ead0	+         m_threadNotify.Close();
+00c5ead0	+         m_eventTerminate.Close();
+00c5ead0	-     m_queued = 0;
+00c5ead0	-     if (m_pEvents != 0) {
+00c5ead0	-         for (unsigned long i = 0; i < m_eventCount; ++i)
+00c5ead0	-             CloseHandle(m_pEvents[i]);
+00c5ead0	-         CodaFree(m_pEvents);
+00c5ead0	-         m_pEvents = 0;
+00c5ead0	+     m_nFrameCount = 0;
+00c5ead0	+     if (m_pEventTable) {
+00c5ead0	+         for (unsigned int i = 0; i < m_nFrames; ++i)
+00c5ead0	+             CloseHandle(m_pEventTable[i]);
+00c5ead0	+         CodaFree(m_pEventTable);
+00c5ead0	+         m_pEventTable = 0;
+00c5ead0	-     if (m_pBlocks != 0) {
+00c5ead0	-         CodaFree(m_pBlocks);
+00c5ead0	-         m_pBlocks = 0;
+00c5ead0	+     if (m_pPacketHeaderTable) {
+00c5ead0	+         CodaFree(m_pPacketHeaderTable);
+00c5ead0	+         m_pPacketHeaderTable = 0;
+00c5ead0	-     if (m_pSamples != 0) {
+00c5ead0	-         CodaFree(m_pSamples);
+00c5ead0	-         m_pSamples = 0;
+00c5ead0	+     if (m_pBuffer) {
+00c5ead0	+         CodaFree(m_pBuffer);
+00c5ead0	+         m_pBuffer = 0;
+00c5ed80	- // Leaf: ?ReturnConstant_00c5ed80@T@@QAEHXZ
+00c5ed80	- // Name: ReturnConstant_00c5ed80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c5ed80	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c5ed80	- //   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00c5ed80	- //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c5ed80	- //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c5ed80	- // Constant-return member: returns 0x200. __fastcall this=ecx.
+00c5ed80	- struct T { int ReturnConstant_00c5ed80(); };
+00c5ed80	- int T::ReturnConstant_00c5ed80() { return 0x200; }
+00c5ed80	+ // CSalOutputKS::GetMinBufferSamples() const -- inline in engine/CSalOutputKS.h, compiled where the unit uses it, with the bytes of Fable.exe
+00c5ed80	+ // Leaf: ?GetMinBufferSamples@CSalOutputKS@@UBEIXZ
+00c5ed80	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5ED90, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+00c5ed80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5ED80, 6 bytes.
+00c5ed80	+ // Name: symbol of the GameCODA 2.10 SDK (CODAApi.lib, SalOutputKS.obj, pick-any there); no PDB covers this library. The 6 bytes are short; slot 9 of the class table 0x012B914C decides.
+00c5edf0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00c5edf0	- // Leaf: ?VecDel@T@@QAEPAXI@Z
+00c5edf0	- struct T { void Dtor_00c5eca0(); void* VecDel(unsigned flags); };
+00c5edf0	- void __cdecl operator delete(void* p);
+00c5edf0	- void* T::VecDel(unsigned flags) {
+00c5edf0	-     this->Dtor_00c5eca0();
+00c5edf0	-     if (flags & 1) CodaFree(this);
+00c5edf0	-     return this;
+00c5edf0	+ // CSalOutputKS::`scalar deleting destructor'(unsigned int) -- compiled where the unit uses it, with the bytes of Fable.exe
+00c5edf0	+ // Leaf: ??_GCSalOutputKS@@UAEPAXI@Z
+00c5edf0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00C5ED90, whose file stores the class table that holds this function, so its object has it; it has no code of its own.
+00c5edf0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5EDF0; the callees are named by the unit.
+CSalOutputKS.h	(header) see README

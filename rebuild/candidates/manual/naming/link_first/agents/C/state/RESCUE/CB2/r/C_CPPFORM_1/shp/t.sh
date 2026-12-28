@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$L/r/C_CPPFORM_1/shp; . $L/e.sh; S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; cd $S/wt_cb2_h; n=$1; shift; rm -f $K/$n.obj
+python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $K/$n.cpp $K/$n.obj "$@" -I$K/inc -I$PWD/rebuild/include </dev/null 2>&1 | grep "error\|warning" | cut -c1-260 | head
+[ -f $K/$n.obj ] && python3 $L/tools/bcmp.py $K/$n.obj 'UpdateSubdivisions@CBasicShape=007634e0' 'FractureShape=00763060' 'IsLineInter=00760020' 'IsTriangleWith=00760190' '\?\?0CSubdivisionTriangle=00761b90' '\?\?1CSubdivisionTriangle=00761bd0' '\?\?_GCSubdivisionTriangle=00765370' '\?\?1CClosedShapeBase=00765050' '\?\?_GCShape@=00764fc0' | cut -c1-150

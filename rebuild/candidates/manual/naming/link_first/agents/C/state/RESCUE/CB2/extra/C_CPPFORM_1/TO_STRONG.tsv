@@ -3,3 +3,4 @@ address	reason
 00aa7590	written in lib_chunked_file.cpp, lines 161-164 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it
 00aa75c0	written in lib_chunked_file.cpp, lines 170-171 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it
 00aa76d0	written in lib_chunked_file.cpp, lines 655-658 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it
+00761b90	written in tc_geometric_shapes.cpp, lines 887-890 in FableWin.pdb (srclines.py), between UpdateSubdivisions and the destructor of the class; no other source file of Fable.exe expands it

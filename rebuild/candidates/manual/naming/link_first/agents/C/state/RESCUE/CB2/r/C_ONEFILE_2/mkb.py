@@ -1,4 +1,4 @@
-# mkb.py: writes b/ROW.cpp, the 18 tests, from one common part and one main per row
+# mkb.py: writes b/ROW.cpp, the 20 tests, from one common part and one main per row
 R='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ONEFILE_2/'
 RIG=r'''#include "stlport/fable_string.h"
 
@@ -171,6 +171,22 @@ t('0099c1e0','CWideString::Replace(const CWideString&, const CWideString&)','Eve
         Replace(&s, 0, search, put);
         CHECK(Holds(s, want) && Holds(what, texts[1]) && Holds(with, texts[2]) && Holds(other, texts[0]) && Sound(all, 4, 0));
     }''')
+ST="""extern "C" String g_null;                                                           // CWideString::NullString 0x013BCA24, in the row's object
+static void (__cdecl* g_atEnd[8])(); static int g_ends;
+extern "C" int __cdecl atexit(void (__cdecl* f)()) { if (g_ends < 8) g_atEnd[g_ends] = f; ++g_ends; return 0; }     // the start of the row's object, before main, comes here"""
+t('01223da0','the dynamic initializer of CWideString::NullString','It runs before main: one string is counted, it has no block, and one function is registered, which counts the string off again.','?NullString@CWideString@@2V1@A','_g_null',ST,"""
+    CHECK(g_strings == 1 && g_null.PStringData == 0 && g_blockCount == 0 && g_bufferCount == 0 && !g_bad);
+    CHECK(g_ends == 1); g_atEnd[0](); CHECK(g_strings == 0 && g_null.PStringData == 0 && g_ends == 1 && !g_bad);""")
+t('0122a550','the dynamic atexit destructor of CWideString::NullString','It is called through the pointer that the start of the object registers. The other owners keep the block, the last one deletes it with its letters, the pointer is cleared and one string less is counted.','?NullString@CWideString@@2V1@A','_g_null',ST,"""
+    CHECK(g_ends == 1);
+    for (int i = 0; i < 5; ++i) for (int others = 0; others < 3; ++others) {
+        String o[2]; String* all[3] = { &g_null, &o[0], &o[1] };
+        Start(); Set(g_null, g_texts[i], 0); for (int k = 0; k < others; ++k) Share(o[k], g_null);
+        g_atEnd[0]();
+        CHECK(g_null.PStringData == 0);
+        for (int j = 0; j < others; ++j) CHECK(Holds(o[j], g_texts[i]));
+        CHECK(Sound(all, 1 + others, -1));
+    }""")
 for a,(w,x,sym,dec,decl,m) in T.items():
     rig=RIG
     if 'Joined(' not in m:

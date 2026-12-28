@@ -20,7 +20,7 @@ print('flags',GR)
 inc=['-I'+str(R/'inc'),'-I'+W+'/rebuild/include']
 n=c=0
 for a in a_[1:] or sorted(p.stem for p in (R/'et').glob('*.cpp')):
-    U=(R/'e'/('0099aed0.cpp')).read_text(encoding='latin-1');   # all 18 rows are this one text
+    U=(R/'e'/('0099aed0.cpp')).read_text(encoding='latin-1');   # all 20 rows are this one text
     T=(R/'et'/(a+'.cpp')).read_text(); own=re.search(r'#include "\.\./src/compiled/\S+"',T)
     for x,y,h in [('','','')]+E.get(a,[]):
         O=w/'inc'/'engine'; O.mkdir(parents=True,exist_ok=True); [q.unlink() for q in list(O.glob('*.h'))+list((w/'inc').glob('stlport/*.h'))]; H=''   # one error in a shared header: ROW @Header.h | old | new

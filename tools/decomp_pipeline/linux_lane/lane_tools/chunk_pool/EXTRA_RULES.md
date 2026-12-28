@@ -2079,7 +2079,20 @@ lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is h
   C. HEAD's `rebuild/oracles/size_stretch.tsv` lists the row with its symbol, with alignment 1 in FableWin.pdb or Ego_r.pdb and no other value in either.
 - The coordinator adds a row to that file with `kit/size_stretch.py table` (needs both PDBs); a kit cannot add its own rows, and a name in neither PDB is not listed.
   A row beyond the 15 needs the same proof and is named in the log. Evidence: `link_first/agents/C/state/align_check_2026-12-26/REPORT.md` (2,501 right, 0 wrong).
-- 1 -> 16 stays refused (alignment debt, ruling A of 2026-12-20).
+- 1 -> 16 was refused until 2026-12-28 (alignment debt, ruling A of 2026-12-20); see the next section.
+
+## 2026-12-28 section alignment 1 -> 16 where Fable.exe has filler (owner)
+- **Owner, 2026-12-28 (in A's session): "Allow with proof".** The question was whether the landing check may accept size-to-speed spacing where Fable.exe shows it, with the conditions below. In C's session the owner
+  answered the same question for 0x007FC800 with "allow where retail has evidence" (reported by C).
+- leafeq.py R1e (gate step 7d) accepts HEAD alignment 1 -> new alignment 16 only when size, bytes, relocations and every other section flag are equal, the row's step-4 grade equals HEAD's, and in Fable.exe:
+  a. the function starts on a multiple of 16;
+  b. from the end of the function before it to its start stand 1 to 15 bytes, all 0xCC. **This is the proof:** link.exe 7.10.3077 pads only before a function of alignment 16 (test link of 2026-12-28: 60 functions
+     of alignment 1 had no filler, 63 of 64 of alignment 16 had it). A function before it without a row, or from a library, proves nothing, so the row is refused;
+  c. from its end to the next multiple of 16 stands at least one byte, all 0xCC. The owner's condition, no proof: it shows the alignment of the next function. A function that ends on a multiple of 16 is refused;
+  d. HEAD's `rebuild/oracles/pad_align.tsv` lists the row with its symbol and these places.
+- The list has the rows of size-compiled files that Fable.exe has filler for (231; many have alignment 16 already, and for those a line does nothing). A kit cannot change it (the gate stops). When a kit gives a listed row another name, or needs a row that is not listed, ask the
+  coordinator in the log; the lines are made with `kit/size_stretch.py padtable`, never by hand. No row passes this rule and the one for 16 -> 1 (measured over all rows).
+- An inherited `#pragma optimize("s")` that was kept only for the alignment debt can go now. The rest of the object changes with it: the copies in it are checked as always.
 
 ## 2026-12-26 the GameCODA library's records decide the form of a function (owner)
 - **Owner, 2026-12-26 (in A's session): "Allow all with proof".** The question was whether the records of the GameCODA library may decide the form of the constructors 0x00C3D970 and 0x00C3CEA0, either for just these two or for all with the same proof;

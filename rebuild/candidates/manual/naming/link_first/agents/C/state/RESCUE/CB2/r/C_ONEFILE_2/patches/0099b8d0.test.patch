@@ -1,8 +1,8 @@
 diff --git a/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp b/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp
-index f3a4af3..64d2bb5 100644
+index f3a4af3..52eb162 100644
 --- a/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp
 +++ b/rebuild/tests/00/99/CWideString_operator_0099b8d0_test.cpp
-@@ -1,33 +1,83 @@
+@@ -1,33 +1,82 @@
 +// Behaviour test for 0x0099B8D0, CWideString::operator+=(const CWideString&). It links the row's object.
 +// The string has both texts afterwards, in a block of its own; one without a block takes over the block of the other. Buffers with and without room for the letters, a shared block, and a string appended to itself.
  #include <cstdio>
@@ -30,6 +30,8 @@ index f3a4af3..64d2bb5 100644
 +#pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 +#pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
 +
++#include "stlport/fable_string.h"
++
 +struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };      // the text block of a string: an STLport string and the number of its owners
 +struct String { Data* PStringData; };
 +struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
@@ -49,11 +51,8 @@ index f3a4af3..64d2bb5 100644
 +    for (int i = 0; i < length; ++i) start[i] = first[i];
 +    start[length] = 0; data->Start = start; data->Finish = start + length; data->End = start + room + 1;
 +}
-+namespace std {      // stands for 0x0099C670: the letters from first to last become the text
-+    struct forward_iterator_tag { }; template<class T> class char_traits; template<class T> class allocator;
-+    template<class C, class T, class A> class basic_string { template<class I> void _M_range_initialize(I first, I last, const forward_iterator_tag&); };
-+    template<> template<> void basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> >::_M_range_initialize(const wchar_t* first, const wchar_t* last, const forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
-+}
++// stands for 0x0099C670: the letters from first to last become the text
++template<> template<> void std::basic_string<wchar_t>::_M_range_initialize(const wchar_t* first, const wchar_t* last, const std::forward_iterator_tag&) { SetText(reinterpret_cast<Data*>(this), first, last - first, last - first); }
 +extern "C" void __fastcall Reserve(Data* data, int, unsigned int count) { wchar_t* old = data->Start; SetText(data, old, data->Finish - old, count); free(old); }             // stands for 0x0099C990
 +
 +static void Start() { g_blockCount = g_bufferCount = g_poolUsed = g_newFails = g_bad = 0; g_strings = 100; }

@@ -6327,3 +6327,10 @@ date	account	item	kind	status	note
 2026-12-28	C	01223da0,0122a550	naming	claimed	C_ONEFILE_2: initializer and atexit destructor of CWideString::NullString in the text of lib_wide_string.cpp
 2026-12-28	C	00760020,00760190	naming	claimed	C_CPPFORM_1: thin rows of the one text of tc_geometric_shapes.cpp (ends two strong pairs with 0x007634E0)
 2026-12-28	C	00920f90,00920ff0	naming	claimed	C_QUADRICS_2: vector<C3DVector>::_M_allocate_and_copy and reserve on the shared header
+2026-12-28	C	00546320,005566a0,00558770,005820e7,00582673,005ae6af,005ae9de,005aeaee,005b358c,005b3613,005ccf0e,005ccffc,005cdd86,005d64dd,006276f0,00549230,005fb7e0,00428b10	naming	claimed	C_COMPDELETE_1 (CB1): CCountedPointer<CComponent>::DeleteData 0x00428B10 and the 17 rows with a copy of it over a local CComponent
+2026-12-28	C	007fc800,007fc730	naming	claimed	after the owner answer on alignment 1 -> 16 (2026-12-28): small kit when the check of A is ready
+2026-12-28	C	0070bd30	naming	claimed	C_SHARED_2A: the inline constructor of CAnimFromFileInfo, thin row of 0070e710
+2026-12-28	C	engine/CTCEnemy.h	naming	claimed	C_GETSUBDEF_1: one switch, ~CTCEnemy is compiler-made; off by default
+2026-12-28	C	004f9df8	naming	claimed	C_CARDPOS_1: owner answer 2026-12-28 "as long as it matches the way retail did it"; waits for the slot_copy line of A
+2026-12-28	C	00aa7710,00aa7850,00aa84f0,00aa8d50,00aa8d80,00aa9600	naming	claimed	C_CPPFORM_1: thin rows of 00aa8830 and 00aa8360, whose text changes
+2026-12-28	C	engine/NUISystem_CManager.h	naming	claimed	C_COMPDELETE_1: declaration of CreateLevelSlider, off by default

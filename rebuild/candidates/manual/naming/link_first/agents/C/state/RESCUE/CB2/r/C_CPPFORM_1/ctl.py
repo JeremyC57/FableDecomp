@@ -15,10 +15,12 @@ _ps=open('rebuild/build_candidates.ps1',encoding='latin-1').read()
 for _a in (R/'in.txt').read_text().split():   # the row's own flags as the catalog has them
     _i=_ps.index("Address = '%s'"%_a); _m=re.search(r"CompilerFlags = '([^']*)'",_ps[_i:_ps.index('\n    }',_i)]); GR[_a]=[x for x in (_m[1].split() if _m else []) if x not in ('/O2','/Oy','/W3')]
 print('flags',GR)
+for _q in (l.rstrip('\n').split('\t') for l in open(S+'/lanes/CB2/extra/C_CPPFORM_1/CATALOG_EDITS.tsv')):   # and as the kit sets them
+    if len(_q)>3 and _q[1]=='CompilerFlags': GR[_q[0]]=[x for x in _q[3].split() if x not in ('/O2','/Oy','/W3')]
 inc=['-I'+str(R/'inc'),'-I'+W+'/rebuild/include']
 n=c=0
 for a in a_[1:] or sorted(p.stem for p in (R/'et').glob('*.cpp')):
-    U=(R/'e'/(a+'.cpp')).read_text(encoding='latin-1'); U=(R/'e/00aa8830.cpp').read_text(encoding='latin-1') if '_00aa8830.cpp"' in U else (R/'e/004b01b0.cpp').read_text(encoding='latin-1') if '_004b01b0.cpp"' in U else U; T=(R/'et'/(a+'.cpp')).read_text(); own=re.search(r'#include "\.\./src/compiled/\S+"',T)
+    U=(R/'e'/(a+'.cpp')).read_text(encoding='latin-1'); U=(R/'e/00aa8830.cpp').read_text(encoding='latin-1') if '_00aa8830.cpp"' in U else (R/'e/004b01b0.cpp').read_text(encoding='latin-1') if '_004b01b0.cpp"' in U else (R/'e/007634e0.cpp').read_text(encoding='latin-1') if '_007634e0.cpp"' in U else U; T=(R/'et'/(a+'.cpp')).read_text(); own=re.search(r'#include "\.\./src/compiled/\S+"',T)
     for x,y,h in [('','','')]+E.get(a,[]):
         O=w/'inc'/'engine'; O.mkdir(parents=True,exist_ok=True); [q.unlink() for q in list(O.glob('*.h'))+list((w/'inc').glob('stlport/*.h'))]; H=''   # one error in a shared header: ROW @Header.h | old | new
         if h:

@@ -9,7 +9,8 @@ H='''// CWideString::CWideString() -- the empty wide string: no data, one more l
 // Flags: /Gr
 // Inline-budget: __forceinline on SetString(const wchar_t*, long) -- the constructor 0x0099B6B0, operator= 0x0099B800 and 0x0099B860, operator+= 0x0099B940 and 0x0099B9A0, operator+ 0x0099BFF0 and Replace 0x0099C1E0 expand it and call AllocStringData 0x0099B3C0 (0x0099B70B, 0x0099BA59). Plain C++ keeps the call of SetString. No /d2inlS or /d2inlT value nor a pair of both gives 0x0099B6B0: SetString is called, or UnassignString is, or AllocStringData is expanded too.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0099AED0, 15 bytes. No callees.
-// This is the file of lib_wide_string.cpp: 18 rows, the functions in the order of the source lines of FableWin.pdb. The other 17 rows include it.
+// This is the file of lib_wide_string.cpp: 20 rows, the functions in the order of the source lines of FableWin.pdb. The other 19 rows include it.
+//   0x01223DA0 and 0x0122A550, start and end of NullString (line 18)
 //   0x0099AED0 constructor (lines 33-39)           0x0099B510 destructor (43-46)                  0x0099B6B0 constructor from a text (51-55)
 //   0x0099B720 copy constructor (60-64)            0x0099C1E0 Replace (108-130)                   0x0099B7D0 0x0099B800 0x0099B860 operator= (134-158)
 //   0x0099B8D0 0x0099B940 0x0099B9A0 operator+= (204-264)    0x0099B560 MakeOwnCopyOfData (517-529)    0x0099B4D0 UnassignString (556-578, body in fable_string.h)
@@ -18,6 +19,7 @@ H='''// CWideString::CWideString() -- the empty wide string: no data, one more l
 // Layout: CWideString is one pointer to a CWideStringData, a basic_string<unsigned short> and the number of its owners at +0xC. NoStrings 0x013BCA20 counts the living strings.
 '''
 D='''#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_NULLSTRING
 #define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS24
 #define FABLE_RETAIL_CWIDESTRING_REPLACE_PASS32
 #define FABLE_RETAIL_CWIDESTRING_TOCHARSTRING_BODY
@@ -37,10 +39,12 @@ D='''#define FABLE_RETAIL_CWIDESTRING
 namespace std { template<> void basic_string<unsigned short>::reserve(size_type count); }   // 0x0099C990, a row of its own
 
 '''
-host='0099aed0'; open(R+'e/%s.cpp'%host,'w').write(H+D+b)
+host='0099aed0'; open(R+'e/%s.cpp'%host,'w').write(H+D+'CWideString CWideString::NullString(L"");      // line 18, 0x013BCA24; the compiler writes 0x01223DA0 and 0x0122A550 for it\n\n'+b)
 ls=subprocess.run(['git','ls-files','rebuild/src/compiled/00/99'],cwd=W,capture_output=True,text=True).stdout.split()
 inc=[f for f in ls if f.endswith('_%s.cpp'%host)][0].replace('rebuild/','../')
 T={
+'01223da0':('dynamic initializer for CWideString::NullString -- make the empty string and register its destructor for the end of the program','_$E1',27,'18','CWideString(const wchar_t*) 0x0099B6B0, atexit 0x004012BC','The compiler writes the function for the definition of NullString 0x013BCA24.'),
+'0122a550':('dynamic atexit destructor for CWideString::NullString -- the text is given up and one string less is counted','_$E2',78,'18','free 0x00BFEA14, operator delete 0x00BFE9BC','The compiler writes the function for the definition of NullString 0x013BCA24. The destructor 0x0099B510 is expanded.'),
 '0099b3c0':('CWideString::AllocStringData(const wchar_t* text, long length) -- a new text block with one owner; length -1 means up to the zero','?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z',121,'598-615','operator new 0x00BFEA1A, basic_string::_M_range_initialize 0x0099C670','The PDBs have a second AllocStringData, for a length alone (584-594), 0x0099B380 in Fable.exe.'),
 '0099b4d0':('CWideString::UnassignString() -- give up the text; the last owner deletes the block','?UnassignString@CWideString@@IAEXXZ',62,'556-578','free 0x00BFEA14, operator delete 0x00BFE9BC','The body stands in fable_string.h, because files of the string classes expand it; this is a pick-any copy.'),
 '0099b510':('CWideString::~CWideString() -- give up the text and count one string less','??1CWideString@@QAE@XZ',68,'43-46','free 0x00BFEA14, operator delete 0x00BFE9BC',''),

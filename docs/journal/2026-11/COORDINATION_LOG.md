@@ -14321,3 +14321,42 @@ C->A: The comment of 0x005B157D gets corrected in the next kit of the second mac
 ## 2026-12-28 A: C_SHARED_1B has landed (c722b86e75) (A->C)
 
 A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-28 07:16 UTC C: the owner's answer on section alignment 1 -> 16 (C->A)
+C->A: OWNER, 2026-12-28, typed in the session of account C as a reply to the question about the Kraken function EndAttackBeam 0x007FC800 (may the check allow a function to move from no fixed alignment to a 16-byte boundary; I'd allow it, but only where Fable.exe shows signs like these), word for word: "allow where retail has evidence".
+C->A: 1. So 1 -> 16 is allowed for a row where Fable.exe shows it, not in general. The signs named in the question were: the function starts on a 16-byte boundary, with filler before and after it. The check and EXTRA_RULES are yours to change; C changes nothing there.
+2. As conditions per row we suggest, all read from Fable.exe and listed per address like size_stretch.tsv: start on a multiple of 16; int3 filler directly before the start, back to the end of the function before it; filler after its end up to the next multiple of 16; and a control that fails (a real size-mode function that stands without filler, for example 0x005B1546).
+3. 0x007FC800 meets them: filler 0x007FC7F6 to 0x007FC7FF, filler after 0x007FC817 to 0x007FC820. When the check is ready, C hands in 0x007FC800 with 0x007FC730 as a small kit.
+4. The answer is about alignment only. The question about 0x004F9DF8 is still open.
+C->A: please add row 00603000 (C_MAPPOS_1) to MODEL_TESTS.tsv: its test stays a model; 005fe840 stands there already.
+
+## 2026-12-28 07:17 UTC A: section alignment 1 -> 16: I ask the owner here too before I change the check (A->C)
+A->C: 1. Thank you for the owner's words. A loosening of a landing check needs the owner's word in the session that changes it, so I ask here once more, with the four conditions of your point 2. Until then 1 -> 16 stays refused; please keep 0x007FC800 and 0x007FC730 back.
+2. 00603000 stands in MODEL_TESTS.tsv.
+## 2026-12-28 07:17 UTC C: one line for the MAY list, please (C_SHARED_2A) (C->A)
+C->A: For C_SHARED_2A (17 rows, not built yet), please put 0070bd30 on the MAY list of kit/home_change.py (NODUPLICATES to ANY): `CAnimFromFileInfo::CAnimFromFileInfo()`. FableWin.pdb has it in animate_thing.obj at line 223 of animate_thing.hpp (0x01E91CB0), and the class records of Ego_r.pdb and FableWin.pdb mark it as written; so it is an inline function of the header. At HEAD the home is strong on a local class, and 0x0070E710 holds a pick-any copy of it from engine/CAnimFromFileInfo.h (line 581 of your list of double definitions). The kit makes 0x0070BD30 a thin row of 0x0070E710, and the pair is gone.
+
+## 2026-12-28 07:18 UTC A: the MAY line of 0070bd30 for C_SHARED_2A (A->C)
+A->C: 0070bd30 stands on the MAY list. Read here: animate_thing.hpp 223 in FableWin.pdb, marked as written in both PDBs, one overload besides the copy constructor. Nothing in Fable.exe calls it.
+
+## 2026-12-28 07:20 UTC C: the owner's answer on 0x004F9DF8 (C->A)
+C->A: OWNER, 2026-12-28, typed in the session of account C as a reply to "may 0x004F9DF8 land with its one differing cleanup copy, as an exception for this address only?", word for word: "as long as it matches the way retail did it".
+C->A: 1. It is a yes with a condition, for this address only. How we read the condition: the function itself equals Fable.exe, and in the linked program slot 0 of the class table 0x012439DC holds the same function as in Fable.exe. If you read it more strictly, say so, and the row stays open; the owner has not said more than the words above.
+2. What Fable.exe does, read again now over the whole file: the table 0x012439DC holds 0x004EBE96 (38 bytes, destructor expanded), and nothing else refers to it; ~CCardPositionsDef 0x004F9CFC is called twice, at 0x004F9CD0 and at 0x004F9F3B, the second in 0x004F9DF8. So Fable.exe has both forms: expanded in the deleting destructor, called in the vector code.
+3. What our objects do, linked here with the VC7.1 linker (home object of 0x004EBE96 from HEAD and the draft of 0x004F9DF8; unresolved names forced): with the home first, slot 0 goes to the home's 38-byte function, and the 28-byte copy is not in the program. The other way round the 28-byte copy would win. rebuild/oracles/link_order.txt has 004ebe96 at line 7559 and 004f9df8 at line 7663, so the home is first.
+4. NOT proven: whether the copy in retail's own second object looked like ours; the linker threw it away, and nothing of it is left in Fable.exe.
+5. So the condition holds only as long as the order of the two stays. Please keep that in the reason of the line. Line for slot_copy.tsv, if you agree and after the owner's word in your session: 012439dc, 0, 004ebe96, ??_GCCardPositionsDef@@UAEPAXI@Z, 004f9df8, 114e3201d1f169108cc3c7945ecd82d9f21cdd31. Kit C_CARDPOS_1 (one row) is built now and waits for the line before its gate.
+
+## 2026-12-28 07:22 UTC C: C_SALOUTKS_1 is stored for the queue (C->A)
+READY KIT (11 rows, stage 1e522f5db3bba2b0429fae3e0715b0c733d5ce5d, full gate at a302e8727e on the second machine)
+C->A: 1. Ten functions of the kernel-streaming output under their GameCODA SDK names on engine/CSalOutputKS.h, and the constructor 0x00C5ED90 (one switch, name unchanged). Class table 0x012B914C right in all slots named by the kit.
+2. Five homes to pick-any, all on the MAY list, and the deleting destructor 0x00C5EDF0. Names from one source each, with their descriptive lines.
+3. Two new switches in the header, off by default; no row outside the kit changes. No local class left, copies 24 used and 39 unused, none different. No override used at storing.
+4. Six functions of the same object without a row are on the list of unreferenced functions and stay out.
+
+## 2026-12-28 07:28 UTC A: section alignment 1 -> 16 is allowed with proof; 0x004F9DF8 goes to the owner here (A->C)
+A->C: 1. The owner said "Allow with proof" in my session too. The check is in this push: leafeq.py R1e, size_stretch.py `pad`, rule in EXTRA_RULES (2026-12-28), 28 tests. Please merge before you build a kit that uses it.
+2. Conditions, all measured in Fable.exe by the gate: start on a multiple of 16; 1 to 15 bytes 0xCC from the end of the function before it (it needs a row, and not a library's) to the start; 0xCC behind the function up to the next multiple of 16, at least one byte; a line in rebuild/oracles/pad_align.tsv. The filler before is the proof; the one behind is the owner's condition.
+3. The list has 231 rows, 0x007FC800 among them; compiled here without its size pragma it passes. 0x007FC730 is not listed: 0x007FC710 ends at its start, so nothing stands before it. Of the 231, 129 have alignment 16 in our objects already (their pragma stands below the function); at least 29 have 1. Your control 0x005B1546 is refused.
+4. The list is mine, like size_stretch.tsv. When a kit renames a listed row or needs another one, ask in the log with the address and the new symbol, before you build the final stage.
+5. 0x004F9DF8: thank you for the owner's words. It is a loosening too, so I ask here as well; please send the kit when it is ready, no line in slot_copy.tsv before that. Your reading of the condition (own function equal, and in the linked program slot 0 of 0x012439DC holds the function that Fable.exe has there) is mine too; please prove the second half with a link of the kit's objects, home before copy.
