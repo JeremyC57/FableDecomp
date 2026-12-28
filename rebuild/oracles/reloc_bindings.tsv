@@ -27760,7 +27760,6 @@ _z_inflateInit_	00c02310	00a3a840
 ?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z	009d1090	009d5820
 ??$find@J@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Const_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@1@ABJ@Z	00be0930	00be0480
 ?PeekData@CBankFileAsyncData@@QBEPBXXZ	009d5580	00be04c0
-??4CHandlePImp@@QAEAAU0@ABU0@@Z	008ab1e0	00d29db0
 ?AddLogbookStoryEntry@@YIXJ@Z	00cbe87f	00d29db0
 ??0CScriptGameResourceObjectMovieBase@@QAE@XZ	006e7b60	00d44cb0
 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	00d44cb0
@@ -28132,7 +28131,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@@Z	005cc300	005c3a95
 ?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ	005c30d3	005c3a95
 ?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	0076d1b0	0065a852
-?RemoveEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z	0076cc00	0065a852
 ?Evict@CTCDummyVillager@@QAEXXZ	0065f01d	0065b2c4
 ??$IS_THING_DEAD@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z	0065d639	0065b349
 ?ClearCrimes@CTCVillage@@QAEXXZ	0065c2d0	0065c45a

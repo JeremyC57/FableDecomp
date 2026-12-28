@@ -326,6 +326,20 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00d907b0', '00d90b30',   # C_LASTTABLES_1: CQ_HobbeCaveScript::CJamesCommentMarker::Main and CJamesCommentMarkerAdv::Main, FableWin.pdb q_hobbecave.hpp lines 1700-1740 and 1751-1792 (body in the class, register_scripts.obj)
        '006f89f0',   # C_LASTTABLES_2: copy constructor of CCreatureAction_SummonerFlameSlice, compiler-generated (COMPGEN) in the type records of Ego_r.pdb and FableWin.pdb; no source lines in creature_action_register.obj
        '00ef4320', '00ef5cb0', '00ef87d0',   # C_EMPTYSCRIPT_1: Main of CPersonalScript_EmptyScript::CMeanBandit, CLookAtMe1 and CUndeadFellow, FableWin.pdb jonathan_test_scripts.hpp lines 1430-1448, 796-811 and 1521-1540 (body in the class, register_scripts.obj)
+       '00ce0600', '00d1f610', '00d38f70', '00d62480', '00d701c0', '00d706e0', '00d71b30', '00d82640',
+       '00d9bf60', '00daf080', '00db2b10', '00db3fa0', '00dc4d70', '00dc5f80', '00dce230', '00de9690',
+       '00de6c20', '00dea3f0', '00de4cb0', '00dee2e0', '00df0200', '00df1830', '00df2380', '00e12580',
+       '00e17840', '00e33ea0', '00e383a0', '00e4a060', '00e4a280', '00e6fc40', '00e70460', '00e70bc0',
+       '00e740c0', '00e7bb30', '00e8bef0', '00e95e80', '00e998f0', '00ea0b10', '00ea0090', '00eac5b0',
+       '00eacf00', '00eabb30', '00eadbb0', '00eaafe0', '00ea8f40', '00eb8900', '00eb7b00', '00eb55d0',
+       '00eb3f40', '00eb2140', '00ebe620', '00ebfd10', '00ec0ba0', '00ec1ef0', '00ec42f0', '00ec46b0',
+       '00ecb0e0', '00ec8300', '00ec9d30', '00ecd530', '00ec5de0', '00ecd9e0', '00ec68a0', '00ece7f0',
+       '00edf3a0', '00edfa00', '00eed8b0', '00ee0c50', '00ee3b20', '00ee3ee0', '00ee3fc0', '00ee06b0',
+       '00ee0a20', '00ee3140', '00efeb60', '00efe700', '00efe8d0', '00efbe20', '00efb8c0', '00efcc50',
+       '00ef71e0', '00ef3200', '00ef7be0', '00ef80a0', '00ef54a0', '00ef5670', '00ef12f0', '00ef3000',
+       '00ef84d0', '00ef45b0', '00ef7800', '00ef2ba0', '00ef7600', '00ef2290', '00ef3840', '00ef1e10',
+       '00ef25e0', '00ef34a0', '00ef8d30', '00ef3aa0', '00ef1690', '00efb360', '00eff4d0', '00f000e0',
+       '00f04cc0', '00f051d0', '00f01c50',   # 107 entity script functions whose body stands in the script's .hpp (FableWin.pdb, register_scripts.obj; C's MAY.tsv of 28 Dec, every line read again here)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
