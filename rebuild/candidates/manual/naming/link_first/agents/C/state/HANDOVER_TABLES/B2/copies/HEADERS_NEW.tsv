@@ -1,0 +1,1 @@
+engine/CLipSyncDataBankEntry.h	FABLE_RETAIL_CLIPSYNCDATABANKENTRY_CTOR	the default constructor CLipSyncDataBankEntry() : Duration(0.0f) (FableWin name), inline; off by default (file: out/drafts/inc_M15)	M15

@@ -1,0 +1,69 @@
+// CCreatureAction_ReloadMissileWeapon::FinishAction() -- take the live ammo thing out of the creature's carry slots, kill it, clear the pointer and mark the weapon in the primary slot loaded; then the base FinishAction
+// Leaf: FinishAction
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008D5480, 283 bytes (288 with padding), virtual FinishAction.
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (PAmmo +0xa8, PCreature +0x08), CVectorMap::LowerBound 0x0040F020
+//   (inlined lookups: 0x46 CTCCarrying, bit 6 of +0x28; 0x48 CTCWeapon, bit 8 of +0x28), CTCCarrying::RemoveThing 0x006A19B0,
+//   CThing::Kill(bool) 0x004C9B80, CBaseIntelligentPointer ctor 0x00A01B10 / SetPItem 0x00A01B90 / dtor 0x00A01C10
+//   (CIntelligentPointer<CThingObject> vtable 0x0125A858), CTCCarrying::GetThingInPrimarySlot 0x006A1440,
+//   CTCWeapon::SetProjectileWeaponLoaded(bool, CThing*) 0x005DAC50, CCreatureActionBase::FinishAction 0x00694430.
+// Layout: retail CCreatureActionBase is 0xa8 bytes: the ammo pointer is this class's first member; CThing +0x91 dead bit.
+// Shape: IS_THING_ALIVE + the out-parameter GetInterface (carrying in edi across the calls); the pointer clear is the
+//   landed "assign through a stack CIntelligentPointer" shape (0x008C99C0: default-construct, SetPItem(0), copy the item
+//   into the member, destroy) in its own block, so the lookup keys share the stack pointer's words (8-byte frame); the
+//   weapon lookup is the pointer-returning form so the component loads straight into ecx.
+class CTCBase;
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CBaseObject;
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33   // ??_G of CIntelligentPointer<CThingObject> 0x0065D7BA is a size copy
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+{
+    if (((CThing*)p.GetPItem()) != 0) {
+        if (!((CThing*)p.GetPItem())->IsDead())
+            return true;
+    }
+    return false;
+}
+class CTCCarrying { public:                                  // interface type 0x46
+    void RemoveThing(CThing& thing);                  // 0x006A19B0   // agentNF19: ?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z (Ego_r/FableWin: by reference)
+    CThing* GetThingInPrimarySlot() const;                  // 0x006A1440
+};
+class CTCWeapon { public:                                    // interface type 0x48
+    void SetProjectileWeaponLoaded(bool loaded, CThing* projectile);   // 0x005DAC50
+};
+class CCreatureActionBase { public:                          // retail sizeof 0xa8
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void FinishAction();                      // slot 4: 0x00694430
+    unsigned char _pad04[4];
+    CBaseIntelligentPointer PCreature;                // +0x08
+    unsigned char _pad10[0xa8 - 0x10];
+};
+class CCreatureAction_ReloadMissileWeapon : public CCreatureActionBase { public:
+    CBaseIntelligentPointer PAmmo;                    // +0xa8
+    virtual void FinishAction();
+};
+
+void CCreatureAction_ReloadMissileWeapon::FinishAction()
+{
+    CTCCarrying* carrying;
+    if (IS_THING_ALIVE(PAmmo) && ((CThing*)PCreature.GetPItem())->GetTC(TCI_CARRYING, &carrying)) {
+        carrying->RemoveThing(*((CThing*)PAmmo.GetPItem()));
+        ((CThing*)PAmmo.GetPItem())->Kill(true);
+        {
+            CIntelligentPointer<CThingObject> none;
+            none.SetPItem(0);
+            PAmmo.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+        }
+        CThing* weaponThing = carrying->GetThingInPrimarySlot();
+        if (weaponThing && !weaponThing->IsDead() && weaponThing->HasTC(TCI_WEAPON))
+            ((CTCWeapon*)((CTCWeapon*)&weaponThing->GetTC(TCI_WEAPON)))->SetProjectileWeaponLoaded(true, 0);
+    }
+    CCreatureActionBase::FinishAction();
+}
