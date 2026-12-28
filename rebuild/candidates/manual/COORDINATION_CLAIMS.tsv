@@ -6254,3 +6254,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00617ca0,00618e60,0065470c,00654dd4,00654eb6,00655828,00656837	naming	claimed	C_MINIEXIT_1, with 0064dd9a and 00518dc0: UpdateRegionExitNames, its two GetAllThings, pair<C3DVector,CCharString>
 2026-12-28	C	009041a0	naming	claimed	C_GETSUBDEF_3: strong second definition of GetDef<CExpressionDef>, home 00593666
 2026-12-28	C	009041a0	naming	released	its copy of GetDef<CExpressionDef> is pick-any and equal at 4a6b472ce5; nothing to do
+2026-12-28	C	005faba0,005fbaa0	naming	claimed	C_MAPPOS_1, with 005fe840 and 00603000: IsThingAsPosBeingDrawn and GetRelativePosOnMiniMap defined a second time in both callers
