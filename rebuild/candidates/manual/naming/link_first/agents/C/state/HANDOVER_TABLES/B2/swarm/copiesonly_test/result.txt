@@ -10,8 +10,16 @@
 0072f170	TEST_NEEDED	pass	2: 1 lines differ, first: "struct SPlanted { long A; };" -> "struct SPlanted { int A; };"
 == p2_class_same
 0072f170	COPIES_ONLY	pass	own function and 6 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog
+== p2_class_to_header
+0072f170	TEST_NEEDED	pass	2: 1 lines differ, first: "struct SPlanted { char A; long B; };" -> "void CTCDummyVillager::SetupFromData(unsigned long def_type, CThingBuilding* home_building, CThingBuilding* work_building, bool respawnable)"
+== p2_pack
+0072f170	TEST_NEEDED	pass	2: #pragma that acts on more than code generation: [] -> ['pack(1)', 'pack()']
+== p2_switch
+0072f170	TEST_NEEDED	pass	2: switch FABLE_RETAIL_PLANTED changes and the row's own text uses it: "struct SPlanted { long A; };"
 == p3_flag
 0072f170	TEST_NEEDED	pass	3: CompilerFlags "" -> "/O2 /Oy /W3 /Ob1"
+== p3_no_table
+0072f170	TEST_NEEDED	pass	3: NO TABLE GIVEN, flags not compared
 == p4_copybyte
 0072f170	TEST_NEEDED	pass	4: copy (home 00485815) ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z: byte 51 is c1, Fable.exe has c0 at 00485866
 == p4_copytarget

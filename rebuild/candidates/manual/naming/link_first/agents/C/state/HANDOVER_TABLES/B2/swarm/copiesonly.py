@@ -4,6 +4,7 @@ r"""copiesonly.py: does a row need a new own-object test? (RULES.md, "Added 21:5
 ROWS      first word of each line = address, or the addresses joined by commas
 HEADSRC   folder with ROW.cpp, or a tree (rebuild/src/compiled); KITSRC folder with ROW.cpp. A thin row's host .cpp comes from the same place, else from HEAD
 HEADOBJ, KITOBJ  ROW.obj (or ROW.new.obj / ROW.head.obj)
+CATALOG_EDITS  without it (or with -) no row can be COPIES_ONLY: point 3 is not compared; a kit without flag changes gives the table with its header line only
 TESTS     lines "ROW PASS"; fills column 3
 --tables  tree of the home tables, the catalog and Fable.exe's names; without it: HEADSRC when it is a tree, lanes/CD2 -> lanes/CD2/tree, else wt_cb3_t.  It must stand at the kit's base
 #pragma pack, comment, init_seg and the like are not free under point 2, nor is a switch that the row's own text uses.
@@ -279,6 +280,7 @@ def row(a):
             if not (homes(x)&(homes(y)|extra(y))):L.append('1: target at %x: %s -> %s, not proven to be one address'%(r-on[1],cut(x),cut(y)))
     # points 2, 3
     L+=['2: '+x for x in textdiff(a)]+['3: '+x for x in flagdiff(a)]
+    if A[5]=='-':L.append('3: NO TABLE GIVEN, flags not compared')
     # point 4
     strong=lambda o,k:o.sec[k][4] in(0,1);ch=[];gone=[k for u,k in h.unit.items() if u not in n.unit];done=set(seen);notes=[]
     for u,k in n.unit.items():
@@ -336,7 +338,7 @@ def row(a):
         for c in OC['copies'](pn):
             if (mk(c[0]),mk(c[3])) not in c0 and c[0]!=on[2]:L.append('4: owncheck: copy %s at %x calls %s (%s), Fable.exe goes to %s'%(cut(c[0]),c[2],cut(c[3]),c[5],c[4]))
     if L:return 'TEST_NEEDED',list(dict.fromkeys(L))
-    return 'COPIES_ONLY',['own function and %d changed copies equal Fable.exe, %d copies gone; flags: %s'%(nc,sum(h.isfn(k) for k in gone),'as in the catalog' if A[5]!='-' else 'NO TABLE GIVEN, taken as unchanged')]+notes
+    return 'COPIES_ONLY',['own function and %d changed copies equal Fable.exe, %d copies gone; flags: as in the catalog'%(nc,sum(h.isfn(k) for k in gone))]+notes
 R=[l.split()[0] for l in open(A[0]) if l.strip() and l[0]!='#'] if os.path.exists(A[0]) else A[0].split(',')
 R=[r.lower().replace('0x','')[:8] for r in R];R=list(dict.fromkeys(r for r in R if re.fullmatch('[0-9a-f]{8}',r)))
 if not R:sys.exit('no rows')

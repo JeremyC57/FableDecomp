@@ -66,3 +66,15 @@ def eh(o):
     k=next(k for k in range(o.ns) if bytes(o.d[20+40*k:28+40*k])==b'.xdata$x');q=struct.unpack_from('<8sIIIIIIHHI',o.d,20+40*k);o.d[q[4]+8]^=1;return 'byte 8 of the first .xdata$x'
 A='00c088d0';case('p7_eh_table',A,M+'obj/h/%s.obj'%A,M+'obj/n/%s.obj'%A,M+'head/%s.cpp'%A,M+'src/%s.cpp'%A,obj=eh)
 shutil.copy(S+'lanes/CD2/in/C_NSOUND_1/HAND.tsv',T+'p7_eh_table/HAND.tsv')
+# later faults: HEAD's and the kit's text are given, objects are the untouched ones of the base row
+def two(name,fh,fk):
+    g(name,src=fk);open(T+name+'/head/%s.cpp'%R,'w').write(fh(open(H).read()))
+def put(t):
+    def f(x):i=x.index('\n',x.rindex('\n#include')+1);return x[:i]+'\n'+t+x[i:]
+    return f
+C1='struct SPlanted { char A; long B; };'
+two('p2_pack',put(C1),put('#pragma pack(1)\n'+C1+'\n#pragma pack()'))
+SW='#ifdef FABLE_RETAIL_PLANTED\nstruct SPlanted { long A; };\n#else\nstruct SPlanted { int A; };\n#endif'
+two('p2_switch',put(SW),lambda x:'#define FABLE_RETAIL_PLANTED\n'+put(SW)(x))
+two('p2_class_to_header',put(C1),put('#include "engine/SPlanted.h"'))
+g('p3_no_table');os.unlink(T+'p3_no_table/cat.tsv')
