@@ -1,6 +1,0 @@
-$ emu_valid.py 00da6d50.obj 00e241b0 --mut
-00e241b0  73/84  same_dead  89 runs  blocks home 4/4 copy 4/4  only the dead object: this+0: retail 12c2ff4, copy 12c32f0  ??1CIsThingAlive@NScript@@UAE@XZ
-   mistakes found 10 of 10
-$ emu_valid.py 00da7830.obj 00e241b0 --mut
-00e241b0  73/84  same_dead  89 runs  blocks home 4/4 copy 4/4  only the dead object: this+0: retail 12c2ff4, copy 12c32f0  ??1CIsThingAlive@NScript@@UAE@XZ
-   mistakes found 10 of 10

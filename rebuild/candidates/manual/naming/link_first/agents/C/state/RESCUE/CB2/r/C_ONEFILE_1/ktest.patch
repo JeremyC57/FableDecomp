@@ -452,10 +452,10 @@ index d8caf0b..3185429 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp b/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp
-index 37d5782..9997b10 100644
+index 37d5782..62c3b32 100644
 --- a/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp
 +++ b/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp
-@@ -1,59 +1,13 @@
+@@ -1,59 +1,15 @@
 -// CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x005356A0, oracle length 89 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -519,16 +519,94 @@ index 37d5782..9997b10 100644
 +// std::_List_base<CCountedPointer<NUISystem::CAction> >::clear() -- release every node's counted pointer, free the node, then link the head to itself
 +// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x005356A0, 89 bytes. Callees: operator delete 0x00BFE9BC (the count block), free 0x00BFEA14 (the node), slot +4 of the count block.
-+// Name (one source, the callers): ~CSlider 0x0054B360 and 0x005408F0 call this address as clear of a list of CCountedPointer<CAction>, and write no body of their own. The PDBs have the
++// Name (one source, the callers): ~CSlider 0x0054B360 and 0x005408F0 call this address as clear of a list of CCountedPointer<CAction>, as do eleven more rows, all with this element type. The PDBs have the
 +//   function as list<..>::clear, from the debug form of STLport's list; in the form that Fable.exe has, clear is a member of _List_base (STLport 4.6, stl/_list.h).
 +//   Was ?clear@CRetailList_CountedPointer@@QAEXXZ, a local class that fourteen functions of this shape had.
 +// CAction is only named here: the counted pointer releases it through the function in its count block.
 +#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY   // the unused copies of ~CCountedPointer 0x00429B72 and ReleaseData 0x00429160 as in Fable.exe
 +#include "stlport/fable_containers.h"
 +#include "engine/CCountedPointer.h"
 +namespace NUISystem { class CAction; }
 +
 +template void std::_List_base<CCountedPointer<NUISystem::CAction>, std::allocator<CCountedPointer<NUISystem::CAction> > >::clear();
+diff --git a/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp b/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp
+index ecdc3ef..cc2d916 100644
+--- a/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp
++++ b/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp
+@@ -1,34 +1,16 @@
+-// std::list<CCountedPointer<CAction> >::`scalar deleting destructor'(unsigned int flags) -- deleting destructor of the heap-allocated NUISystem action list: clear the nodes (releasing each counted action), free the sentinel node, then free the list object itself when flags bit 0 is set
+-// Leaf: ??_GCActionList@@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005359A0, 45 bytes, `ret 4` (thiscall: the delete flags).
+-// Callees: _List_base<CCountedPointer<NUISystem::CAction> >::clear() 0x005356A0 (landed as CRetailList_CountedPointer::clear),
+-//   free 0x00BFEA14 (the STLport malloc allocator's deallocate of the sentinel), operator delete 0x00BFE9BC.
+-// Label correction: catalogued as "EventList_RemoveAndCleanup"; it is the compiler-generated scalar deleting destructor
+-//   (`??_G`) of the STLport list<CCountedPointer<NUISystem::CAction> > that CHoverable keeps by pointer (Ego_r.pdb
+-//   CHoverable::PActionsOnHovered / PActionsOnUnhovered; the CHoverable destructors 0x00559040 / 0x0055ABA0 inline the same
+-//   `delete`). The list is not polymorphic: no vtable store.
+-// Layout: STLport list = _List_base { _M_node (the sentinel node pointer) +0 }; 4 bytes.
+-// Shape: `delete p` on a non-polymorphic class with an inline destructor makes VC7.1 emit the non-virtual `??_G`
+-//   (`QAEPAXI@Z`): STLport `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }` (the allocator's
+-//   `if (__p != 0) free(__p)`), then the flag-tested operator delete; `mov eax,esi` returns `this`.
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);                // 0x00BFEA14
+-void __cdecl operator delete(void* block);                // 0x00BFE9BC
+-
++// std::list<CCountedPointer<NUISystem::CAction> >::`scalar deleting destructor'(unsigned int flags) -- clear the nodes, free the head node, then free the list when bit 0 is set
++// Leaf: ??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005359A0, 45 bytes, `ret 4`. Name: the three PDBs. Was ??_GCActionList@@, a local class.
++// Callees: _List_base::clear 0x005356A0 (declared only: Fable.exe calls it), free 0x00BFEA14 (the head node), operator delete 0x00BFE9BC.
++// Label correction: catalogued as "EventList_RemoveAndCleanup". The interface classes keep such lists by pointer (CHoverable::PActionsOnHovered); ~CDraggableInto 0x00559040 and
++//   ~CDraggable 0x0055ABA0 have the same `delete` expanded.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
+ namespace NUISystem { class CAction; }
+ 
+-struct CActionList {                                      // std::list<CCountedPointer<NUISystem::CAction> >
+-    void* _M_node;                                        // +0x00 the sentinel node (_List_base::_M_node._M_data)
+-    void clear();                                         // 0x005356A0
+-    FABLE_FORCEINLINE ~CActionList()
+-    {
+-        clear();
+-        if (_M_node != 0)
+-            free(_M_node);
+-    }
+-};
+-
+-void DeleteActionList(CActionList* list)                  // a `delete` site (as CHoverable's destructors) pulls in the ??_G
++void DeleteActionList(std::list<CCountedPointer<NUISystem::CAction> >* list)   // a `delete` site makes the compiler write the function
+ {
+     delete list;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
+index 737c294..c9613c8 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
+@@ -20,6 +20,7 @@
+ #define FABLE_RETAIL_CLIST
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // 0x005356A0: declared only, so this file writes no copy of it
+ #include "engine/NUISystem_CList.h"
+ 
+ void NUISystem::CList::AddActionOnInactive(CCountedPointer<NUISystem::CAction>& action)
+diff --git a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp
+index 60c30c8..6060dc3 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp
+@@ -20,6 +20,7 @@
+ #define FABLE_RETAIL_CLIST
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // 0x005356A0: declared only, so this file writes no copy of it
+ #include "engine/NUISystem_CList.h"
+ 
+ void NUISystem::CList::AddActionOnSelected(CCountedPointer<NUISystem::CAction>& action)
 diff --git a/rebuild/tests/00/6e/CCombatManager_DeregisterAttackedCombatant_006ed8c0_test.cpp b/rebuild/tests/00/6e/CCombatManager_DeregisterAttackedCombatant_006ed8c0_test.cpp
 index b3c5716..ce62f0c 100644
 --- a/rebuild/tests/00/6e/CCombatManager_DeregisterAttackedCombatant_006ed8c0_test.cpp
@@ -2081,6 +2159,93 @@ index 7597268..ec09a77 100644
 +    if (g_bad) { std::printf("005356a0_TEST FAIL\n"); return 1; }
 +    std::printf("005356a0_TEST PASS\n"); return 0;
 +}
+diff --git a/rebuild/tests/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0_test.cpp b/rebuild/tests/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0_test.cpp
+index 82bca01..4f24f4e 100644
+--- a/rebuild/tests/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0_test.cpp
++++ b/rebuild/tests/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0_test.cpp
+@@ -1,61 +1,29 @@
+-// Behaviour test for 005359a0: a copy of the source's model and logic with its out-of-line callees stubbed.
++// Behaviour test for 0x005359A0, the deleting destructor of std::list<CCountedPointer<NUISystem::CAction> >. It links the row's object.
++// The list is cleared, then its head node freed, if it has one, then the list itself, but only when bit 0 of the flags is set; the function gives the list back.
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-#ifdef _MSC_VER
+-typedef unsigned __int64 u64;
+-#else
+-typedef unsigned long long u64;
+-#endif
+-static int g_fail = 0;
+-static void Check(bool ok, int line)
+-{
+-    if (!ok) {
+-        g_fail = 1;
+-        std::printf("check failed at line %d\n", line);
+-    }
+-}
+-#define CHECK(c) Check((c) ? true : false, __LINE__)
+ 
+-static int g_clearCalls = 0;
+-static void* g_freed = 0;
+-static void TrackedFree(void* p) { g_freed = p; std::free(p); }   // the CRT free 0x00BFEA14
+-struct CActionList {
+-    void* _M_node;
+-    int Cleared;
+-    CActionList() : _M_node(std::malloc(12)), Cleared(0) { }
+-    void clear() { ++g_clearCalls; ++Cleared; }                    // stub for 0x005356A0
+-    ~CActionList()
+-    {
+-        clear();
+-        if (_M_node != 0)
+-            TrackedFree(_M_node);
+-    }
+-};
+-static void DeleteActionList(CActionList* list) { delete list; }
+-static void RunTest()
++#pragma comment(linker, "/alternatename:@DeletingDestructor@12=??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z")
++#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ=@Clear@4")
++
++extern "C" void* __fastcall DeletingDestructor(void* list, int, unsigned int flags);
++
++static long g_node[3]; static void* g_list; static bool g_bad; static char g_log[20]; static int g_n;
++static void Log(char c) { if (g_n < 19) g_log[g_n++] = c; g_log[g_n] = 0; }
++extern "C" void __fastcall Clear(void* list) { Log(list == &g_list ? 'c' : '?'); }
++extern "C" void __cdecl free(void* block) { if (block == g_node) Log('n'); else if (block == &g_list) Log('?'); }     // the C library frees blocks of its own, those have no letter
++void __cdecl operator delete(void* block) { if (block == &g_list) Log('d'); else if (block) Log('?'); }
++
++static void Run(void* node, unsigned int flags, const char* expected)
+ {
+-    CActionList* list = new CActionList;
+-    void* sentinel = list->_M_node;
+-    DeleteActionList(list);
+-    CHECK(g_clearCalls == 1 && g_freed == sentinel);
+-    CActionList* empty = new CActionList;
+-    std::free(empty->_M_node);
+-    empty->_M_node = 0;                                            // no sentinel: only the clear
+-    g_freed = 0;
+-    DeleteActionList(empty);
+-    CHECK(g_clearCalls == 2 && g_freed == 0);
+-    DeleteActionList(0);                                           // delete of null does nothing
+-    CHECK(g_clearCalls == 2);
++    g_list = node; g_n = 0; g_log[0] = 0; void* result = DeletingDestructor(&g_list, 0, flags);
++    if (result != &g_list || std::strcmp(g_log, expected)) { std::printf("flags %u: %s, expected %s\n", flags, g_log, expected); g_bad = true; }
+ }
+ 
+ int main()
+ {
+-    RunTest();
+-    if (g_fail) {
+-        std::printf("005359a0_TEST FAIL\n");
+-        return 1;
+-    }
+-    std::printf("005359a0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Run(g_node, 1, "cnd"); Run(g_node, 0, "cn"); Run(0, 1, "cd"); Run(0, 0, "c"); Run(g_node, 2, "cn"); Run(g_node, 3, "cnd");
++    if (g_bad) { std::printf("005359a0_TEST FAIL\n"); return 1; }
++    std::printf("005359a0_TEST PASS\n"); return 0;
++}
 diff --git a/rebuild/include/engine/CCombatManager.h b/rebuild/include/engine/CCombatManager.h
 index 2c1c6c8..57d5271 100644
 --- a/rebuild/include/engine/CCombatManager.h
@@ -2100,3 +2265,44 @@ index 2c1c6c8..57d5271 100644
  #ifdef FABLE_RETAIL_CCOMBATMANAGER_FILLCOMBATSEQUENCELIST
   // Opt-in (row 0x006EC4F0): Ego_r.pdb (0x00715AE0) + FableWin.pdb (0x0241AFE0) private const
   // ?FillCombatSequenceList@CCombatManager@@ABEXAAVCThingCreatureBase@@0AAV?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@..@std@@@Z.
+diff --git a/rebuild/include/engine/CCountedPointer.h b/rebuild/include/engine/CCountedPointer.h
+index 9de1fb8..366b674 100644
+--- a/rebuild/include/engine/CCountedPointer.h
++++ b/rebuild/include/engine/CCountedPointer.h
+@@ -1011,5 +1011,36 @@ template<> inline CCountedPointer<CGraphicDataBank>::~CCountedPointer() { Releas
+ #pragma optimize("",on)
+ #endif
+ #endif // FABLE_RETAIL_CGRAPHICDATABANK_POINTER_DTOR_PASS33
++#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY
++// Opt-in (row 0x005356A0, clear of the list of CAction pointers). Fidelity: scaffolding, not retail, as the _SIZE_BODY blocks above: that file is built for speed and
++// expands both functions, and the compiler still writes a pick-any copy of each. Fable.exe has the copies of the 0x00429xxx file, built for size:
++//   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ             = 0x00429B72 (5 bytes, a jump to ReleaseData)
++//   ?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ   = 0x00429160 (44 bytes)
++// Both owner rows set optimize("s", on). The bodies are the ones of FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA, which this switch needs. The block resets optimize("", on):
++// include this header before any row-head optimize pragma.
++#ifndef FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#error FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY needs FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#endif
++namespace NUISystem { class CAction; }
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++template<> inline void CCountedPointer<NUISystem::CAction>::ReleaseData()
++{
++    if (Info) {
++        --Info->RefCount;
++        if (Info->RefCount == 0) {
++            Info->DeleteFunc(Info->Data);
++            delete Info;
++        }
++    }
++    Data = 0;
++    Info = 0;
++}
++template<> inline CCountedPointer<NUISystem::CAction>::~CCountedPointer() { ReleaseData(); }
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++#endif // FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY
+ 
+ #endif // FABLE_ENGINE_CCOUNTEDPOINTER_H
