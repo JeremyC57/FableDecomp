@@ -1,0 +1,10 @@
+00c5dfd0	??0CCodaObjectBase@@QAE@XZ	listed: unbooked, unreached
+00c5dfd0	??0CSalEvent@@QAE@XZ	listed: unbooked, unreached
+00c5dfd0	??0CSalKsPin@@QAE@XZ	listed: unbooked, unreached
+00c5dfd0	??0CSalOutput@@QAE@XZ	listed: unbooked, unreached
+00c5dfd0	??0CSalThread@@QAE@XZ	listed: unbooked, unreached
+00c5dff0,00c5e180,00c5e3f0	??BCSalEvent@@QAEPAXXZ	listed: unbooked, unreached
+00c5dff0,00c5e180,00c5e3f0,00c5e650	?Create@CSalEvent@@QAE_NPAU_SECURITY_ATTRIBUTES@@_N1PBD@Z	listed: unbooked, unreached
+00c5dff0,00c5e180,00c5e3f0	?SetPriority@CSalThread@@QAEXH@Z	listed: unbooked, unreached
+00c5e000	?Enter@CSalMutex@@QAEXXZ	listed: unbooked, unreached
+00c5e000	?Leave@CSalMutex@@QAEXXZ	listed: unbooked, unreached

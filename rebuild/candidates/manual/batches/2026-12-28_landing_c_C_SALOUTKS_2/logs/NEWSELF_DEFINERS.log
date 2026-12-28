@@ -1,0 +1,10 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: operator ??BCSalFile@@QAEPAXXZ: 211 class-token rows, 202 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 205 landed candidate objects
+orphan check: preprocessor cache 20 hits, 439 preprocessed, 20 hits repeated in full, 0 differ
+orphan check: symbol cache 200 hits (53 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??0CSalFile@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??BCSalFile@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Attach@CSalFile@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z: 1 landed objects define or reference it, 1 not cleared

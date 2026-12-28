@@ -1,0 +1,8 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13652 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_7CKsObject@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

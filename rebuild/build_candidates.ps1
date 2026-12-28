@@ -278170,9 +278170,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5e3f0'
-        Module = 'CVtable_012b90d4_00c5ec50'
+        Module = 'CSalFile'
         Source = '00/c5/CVtable012b90d400c5ec50_Reset_00c5e3f0.cpp'
         TestSource = '00/c5/CVtable012b90d400c5ec50_Reset_00c5e3f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c5e3f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -308727,9 +308728,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5e180'
-        Module = 'CThread'
+        Module = 'CSalThread'
         Source = '00/c5/CThread_Create_00c5e180.cpp'
         TestSource = '00/c5/CThread_Create_00c5e180_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c5e180_TEST PASS'
     }
     [pscustomobject]@{
@@ -390069,7 +390071,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5dfd0'
-        Module = 'CKsObject'
+        Module = 'CSalFile'
         Source = '00/c5/CKsObject_CKsObject_00c5dfd0.cpp'
         TestSource = '00/c5/CKsObject_CKsObject_00c5dfd0_test.cpp'
         PassPattern = '00c5dfd0_TEST PASS'
@@ -390083,14 +390085,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5dff0'
-        Module = 'CKsObject'
+        Module = 'CSalFile'
         Source = '00/c5/CKsObject_GetHandle_00c5dff0.cpp'
         TestSource = '00/c5/CKsObject_GetHandle_00c5dff0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c5dff0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5e000'
-        Module = 'CKsObject'
+        Module = 'CSalKsPin'
         Source = '00/c5/CKsObject_WriteStream_00c5e000.cpp'
         TestSource = '00/c5/CKsObject_WriteStream_00c5e000_test.cpp'
         PassPattern = '00c5e000_TEST PASS'

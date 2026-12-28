@@ -1,60 +1,35 @@
-// Behaviour test for CKsObject @ 0x00C5E000: WriteStream issues IOCTL_KS_WRITE_STREAM with the header as out buffer and returns TRUE only when the call did not succeed at once and either an OVERLAPPED was passed or the whole header size came back.
-#include <cstdio>
-typedef void* HANDLE;
-typedef int BOOL;
-typedef unsigned long DWORD;
-typedef unsigned long ULONG;
-struct _OVERLAPPED { int dummy; };
-typedef struct _OVERLAPPED OVERLAPPED;
-typedef struct { ULONG Size; ULONG TypeSpecificFlags; } KSSTREAM_HEADER;
-static BOOL g_ioResult; static DWORD g_ioBytes; static DWORD g_ioCode, g_ioOutSize; static void* g_ioOut; static OVERLAPPED* g_ioOv; static HANDLE g_ioDevice;
-static BOOL DeviceIoControl(HANDLE device, DWORD code, void*, DWORD, void* out, DWORD outSize, DWORD* bytes, OVERLAPPED* ov)
-{ g_ioDevice = device; g_ioCode = code; g_ioOut = out; g_ioOutSize = outSize; g_ioOv = ov; *bytes = g_ioBytes; return g_ioResult; }
-#define IOCTL_KS_WRITE_STREAM 0x002F8013
-class CKsObject {
-public:
-    CKsObject();
-    virtual ~CKsObject() { }
-    BOOL   IsValid();
-    HANDLE GetHandle();
-    BOOL   WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped);
-    HANDLE m_handle;
-};
-CKsObject::CKsObject()
-    : m_handle((HANDLE)-1)
+// Behaviour test for 0x00C5E000: CSalKsPin::WriteData(KSSTREAM_HEADER*, OVERLAPPED*)
+// It links the row's own object. Expected from the code of Fable.exe: one DeviceIoControl for the handle at +4 with code 0x002F8013, no in buffer, the header as out buffer with its own size.
+// False when the call succeeds at once; else true if there is an OVERLAPPED, or if the count equals the size of the header, read again after the call.
+#include <stdio.h>
+#include <string.h>
+typedef void* HANDLE; typedef unsigned long DWORD;
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; if (g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void*, unsigned int, DWORD, DWORD*);
+#pragma comment(lib, "kernel32.lib")
+// the slot of this program's own import table that the function calls through
+static void** Slot(const void* function, int size) { const unsigned char* code = (const unsigned char*)function; if (*code == 0xE9) code += 5 + *(const int*)(code + 1); for (int i = 0; i < size - 5; ++i) if (code[i] == 0xFF && code[i + 1] == 0x15) return *(void** const*)(code + i + 2); return 0; }
+struct Header { DWORD Size; DWORD rest[13]; };
+extern "C" unsigned int __fastcall Function(void* object, int, Header* header, void* signal);
+#pragma comment(linker, "/alternatename:@Function@16=?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z")
+extern "C" void __cdecl Unused() { CHECK(!"another function of the file"); }
+static HANDLE g_object[3]; static Header g_header; static void* g_signal; static int g_calls, g_answer; static DWORD g_size, g_later, g_count;
+static int __stdcall Control(HANDLE device, DWORD code, void* in, DWORD inSize, void* out, DWORD outSize, DWORD* returned, void* signal)
 {
-}
-BOOL CKsObject::IsValid()
-{
-    return m_handle != (HANDLE)-1;
-}
-HANDLE CKsObject::GetHandle()
-{
-    return m_handle;
-}
-BOOL CKsObject::WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped)
-{
-    DWORD bytesReturned;
-    if (!DeviceIoControl(m_handle, IOCTL_KS_WRITE_STREAM, 0, 0, header, header->Size, &bytesReturned, overlapped)
-        && (overlapped || bytesReturned == header->Size))
-        return 1;
-    return 0;
+    ++g_calls; CHECK(device == g_object[1] && code == 0x002F8013 && !in && !inSize && out == &g_header && outSize == g_size && signal == g_signal && returned != 0);
+    g_header.Size = g_later; *returned = g_count; return g_answer;
 }
 int main()
 {
-    CKsObject k; k.m_handle = (HANDLE)0x77;
-    KSSTREAM_HEADER h; h.Size = 0x40; h.TypeSpecificFlags = 0;
-    OVERLAPPED ov;
-    g_ioResult = 1; g_ioBytes = 0x40;
-    bool ok = k.WriteStream(&h, 0) == 0;
-    ok = ok && g_ioDevice == (HANDLE)0x77 && g_ioCode == IOCTL_KS_WRITE_STREAM && g_ioOut == &h && g_ioOutSize == 0x40 && g_ioOv == 0;
-    ok = ok && k.WriteStream(&h, &ov) == 0 && g_ioOv == &ov;
-    g_ioResult = 0; g_ioBytes = 0;
-    ok = ok && k.WriteStream(&h, &ov) == 1;
-    ok = ok && k.WriteStream(&h, 0) == 0;
-    g_ioBytes = 0x40;
-    ok = ok && k.WriteStream(&h, 0) == 1;
-    if (!ok) { std::printf("00c5e000_TEST FAIL\n"); return 1; }
-    std::printf("00c5e000_TEST PASS\n");
-    return 0;
+    void** slot = Slot((const void*)Function, 72); DWORD old; CHECK(slot != 0);
+    if (slot) { CHECK(VirtualProtect(slot, 4, 4, &old)); void* real = *slot; *slot = (void*)Control; static const int answers[] = { 0, 1, -1 }; static int overlapped[5];
+        for (int a = 0; a < 3; ++a) for (int s = 0; s < 2; ++s) for (g_count = 0; g_count < 4; ++g_count) for (g_later = 0; g_later < 4; ++g_later) for (g_size = 1; g_size < 4; ++g_size) {
+            g_object[0] = (HANDLE)0x11; g_object[1] = (HANDLE)(0x22 + a); g_object[2] = (HANDLE)0x33; g_answer = answers[a]; g_signal = s ? overlapped : 0; g_header.Size = g_size; g_calls = 0;
+            unsigned int want = !g_answer && (s || g_count == g_later);
+            CHECK((Function(g_object, 0, &g_header, g_signal) & 0xFF) == want); CHECK(g_calls == 1 && g_object[0] == (HANDLE)0x11 && g_object[1] == (HANDLE)(0x22 + a) && g_object[2] == (HANDLE)0x33);
+        }
+        *slot = real; }
+    printf(g_fails ? "00c5e000_TEST FAIL\n" : "00c5e000_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

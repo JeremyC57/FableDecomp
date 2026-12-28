@@ -23706,10 +23706,10 @@ address	symbol	status	leaf_given
 00c5dc60	?OpenDeviceRegistryKey@CDSoundAccelerationQuery@@QAEPAUHKEY__@@PBD@Z	RELOCATION_MATCH	?OpenDeviceRegistryKey@CDSoundAccelerationQuery@@
 00c5e050	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	RELOCATION_MATCH	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z
 00c5e130	?Close@CSalEvent@@QAEXXZ	RELOCATION_MATCH	?Close@CSalEvent@@QAEXXZ
-00c5e180	?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z	RELOCATION_MATCH	?Create@CThread@@
+00c5e180	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z	RELOCATION_MATCH	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z
 00c5e2a0	?FrameIsReady@CSalOutputKS@@UAE_NXZ	MATCH	?FrameIsReady@CSalOutputKS@@UAE_NXZ
 00c5e3d0	?Close@CSalFile@@QAEXXZ	RELOCATION_MATCH	?Close@CSalFile@@QAEXXZ
-00c5e3f0	?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00c5e3f0	?Attach@CSalFile@@QAEXPAX@Z	RELOCATION_MATCH	?Attach@CSalFile@@QAEXPAX@Z
 00c5e420	??1CSalEvent@@UAE@XZ	RELOCATION_MATCH	??1CSalEvent@@UAE@XZ
 00c5e440	??_GCSalEvent@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalEvent@@UAEPAXI@Z
 00c5e480	??1CSalThread@@UAE@XZ	RELOCATION_MATCH	??1CSalThread@@UAE@XZ
@@ -36071,3 +36071,6 @@ address	symbol	status	leaf_given
 00d2a180	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMazeJournal@CQ_EndGameScript@NScript@@EAEXXZ
 00d22880	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ
 00ef87d0	?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+00c5dfd0	??0CSalFile@@QAE@XZ	RELOCATION_MATCH	??0CSalFile@@QAE@XZ
+00c5dff0	??BCSalFile@@QAEPAXXZ	RELOCATION_MATCH	??BCSalFile@@QAEPAXXZ
+00c5e000	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	RELOCATION_MATCH	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z

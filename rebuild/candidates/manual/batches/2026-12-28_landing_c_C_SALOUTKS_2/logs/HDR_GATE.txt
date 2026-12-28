@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/c5/CKsObject_WriteStream_00c5e000_test.cpp: new local class Header (no shared header)

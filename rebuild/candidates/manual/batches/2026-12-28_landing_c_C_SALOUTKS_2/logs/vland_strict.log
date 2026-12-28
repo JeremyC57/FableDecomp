@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00c5dfd0   RELOCATION_MATCH PASS   CSalFile
+00c5e180   RELOCATION_MATCH PASS   Create
+
+WINS: 2
+  00c5dfd0 RELOCATION_MATCH CSalFile::??0CSalFile@@QAE@XZ
+  00c5e180 RELOCATION_MATCH CSalThread::?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z
+addr       parity           behav  name
+00c5dff0   WARN STANDIN_LEAF ??BCSalFile@@QAEPAXXZ (catalog CSalFile::operator void*; names another function)
+00c5dff0   MATCH            PASS   operator void*
+00c5e3f0   RELOCATION_MATCH PASS   Attach
+
+WINS: 2
+  00c5dff0 MATCH CSalFile::??BCSalFile@@QAEPAXXZ
+  00c5e3f0 RELOCATION_MATCH CSalFile::?Attach@CSalFile@@QAEXPAX@Z
+addr       parity           behav  name
+00c5e000   RELOCATION_MATCH PASS   WriteData
+00c5e650   WARN RELOC_NAME: ?Close@CSalFile@@QAEXXZ -> 00c5e3d0 labelled 'CLandscapeBackgroundPatch::ClearTextures'
+00c5e650   RELOCATION_MATCH PASS   CreateBuffer
+
+WINS: 2
+  00c5e000 RELOCATION_MATCH CSalKsPin::?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z
+  00c5e650 RELOCATION_MATCH CSalOutputKS::?CreateBuffer@CSalOutputKS@@UAE_NII@Z

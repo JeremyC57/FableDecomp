@@ -1,50 +1,39 @@
-// Behaviour test for CKsObject @ 0x00C5DFD0: a new object holds INVALID_HANDLE_VALUE.
-#include <cstdio>
-typedef void* HANDLE;
-typedef int BOOL;
-typedef unsigned long DWORD;
-typedef unsigned long ULONG;
-struct _OVERLAPPED { int dummy; };
-typedef struct _OVERLAPPED OVERLAPPED;
-typedef struct { ULONG Size; ULONG TypeSpecificFlags; } KSSTREAM_HEADER;
-static BOOL g_ioResult; static DWORD g_ioBytes; static DWORD g_ioCode, g_ioOutSize; static void* g_ioOut; static OVERLAPPED* g_ioOv; static HANDLE g_ioDevice;
-static BOOL DeviceIoControl(HANDLE device, DWORD code, void*, DWORD, void* out, DWORD outSize, DWORD* bytes, OVERLAPPED* ov)
-{ g_ioDevice = device; g_ioCode = code; g_ioOut = out; g_ioOutSize = outSize; g_ioOv = ov; *bytes = g_ioBytes; return g_ioResult; }
-#define IOCTL_KS_WRITE_STREAM 0x002F8013
-class CKsObject {
-public:
-    CKsObject();
-    virtual ~CKsObject() { }
-    BOOL   IsValid();
-    HANDLE GetHandle();
-    BOOL   WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped);
-    HANDLE m_handle;
-};
-CKsObject::CKsObject()
-    : m_handle((HANDLE)-1)
-{
-}
-BOOL CKsObject::IsValid()
-{
-    return m_handle != (HANDLE)-1;
-}
-HANDLE CKsObject::GetHandle()
-{
-    return m_handle;
-}
-BOOL CKsObject::WriteStream(KSSTREAM_HEADER* header, OVERLAPPED* overlapped)
-{
-    DWORD bytesReturned;
-    if (!DeviceIoControl(m_handle, IOCTL_KS_WRITE_STREAM, 0, 0, header, header->Size, &bytesReturned, overlapped)
-        && (overlapped || bytesReturned == header->Size))
-        return 1;
-    return 0;
-}
+// Behaviour test for 0x00C5DFD0: CSalFile::CSalFile()
+// It links the row's own object. Expected from the code of Fable.exe: the class table goes to +0, the closed handle -1 to +4, nothing else is touched, the object comes back. The table's
+// only entry is the deleting destructor of CSalFile.
+#include <stdio.h>
+#include <string.h>
+typedef void* HANDLE; typedef unsigned long DWORD;
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; if (g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void* __fastcall Function(void* object);
+#pragma comment(linker, "/alternatename:@Function@4=??0CSalFile@@QAE@XZ")
+extern "C" int Deleting(); extern "C" void* Table[1];
+#pragma comment(linker, "/alternatename:_Deleting=??_GCSalFile@@UAEPAXI@Z")
+#pragma comment(linker, "/alternatename:_Table=??_7CSalFile@@6B@")
+extern "C" void __cdecl Unused() { CHECK(!"another function of the file"); }
+#pragma comment(linker, "/alternatename:_CodaFree=_Unused")
+#pragma comment(linker, "/alternatename:??1CSalKsPin@@UAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?CreateReverbBuffer@CSalOutput@@UAE_NI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??1CSalOutput@@UAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?FrameUnlock@CSalOutputKS@@UAEXPAX@Z=_Unused")
+#pragma comment(linker, "/alternatename:?FrameLock@CSalOutputKS@@UAEPAXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?FrameIsReady@CSalOutputKS@@UAE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ReleaseBuffer@CSalOutputKS@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?CreateBuffer@CSalOutputKS@@UAE_NII@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Release@CSalOutputKS@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Create@CSalOutputKS@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:??1CSalOutputKS@@UAE@XZ=_Unused")
+void __cdecl operator delete(void*) { }                                          // only the destructors of the object use it, and the library's end
+#pragma comment(lib, "kernel32.lib")
 int main()
 {
-    CKsObject k;
-    bool ok = k.m_handle == (HANDLE)-1 && !k.IsValid();
-    if (!ok) { std::printf("00c5dfd0_TEST FAIL\n"); return 1; }
-    std::printf("00c5dfd0_TEST PASS\n");
-    return 0;
+    for (int fill = 0; fill < 256; fill += 85)
+    {
+        void* object[4]; memset(object, fill, sizeof object); void* edge; memset(&edge, fill, 4);
+        CHECK(Function(object + 1) == object + 1); CHECK(object[1] == (void*)Table && object[2] == (void*)-1 && object[0] == edge && object[3] == edge);
+        CHECK(*(void**)object[1] == (void*)Deleting);
+    }
+    printf(g_fails ? "00c5dfd0_TEST FAIL\n" : "00c5dfd0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,6 +1,7 @@
 // bool CSalOutputKS::CreateBuffer(unsigned int,unsigned int) -- configure kernel-streaming PCM pin, packets and notification thread.
 // Leaf: ?CreateBuffer@CSalOutputKS@@UAE_NII@Z
 // Flags: /GS
+#define FABLE_RETAIL_CSALOUTPUTKS_CREATEBUFFER   // CSalFile::Attach, CSalFile::Close, CSalEvent::Create and CSalThread::Create in the class: 0x00C5E3F0, 0x00C5E3D0, 0x00C5E0F0, 0x00C5E180
 #include "engine/CSalOutputKS.h"
 #include "engine/CodaMemory.h"
 #include <string.h>
