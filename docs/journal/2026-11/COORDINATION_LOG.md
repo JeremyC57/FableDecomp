@@ -14306,3 +14306,7 @@ C->A: 1. One name on several functions with different code, second part: 31 func
 2. Six rows (0x0052D900 0x0052D940 0x0052DEC0 0x0052E0A0 0x00535320 0x0055BD50) hold a copy of _M_increment 0x004292C0 that differs and that nothing in the object uses, the same as landed row 0x005331A0 has.
 3. 29 homes turn from strong to pick-any: templates, deleting destructors, and 0x00C309E0 by your MAY line. The README says 30 and names 0x004133A0 as well: there the strong function was the made-up name; ??_GCCharString is pick-any in the object at HEAD already.
 4. Three more kits of the second machine wait for this landing.
+
+## 2026-12-28 A: C_MAPPOS_1 has landed (bde59a1f50) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 29; f.py is empty; link order has 0 pairs in the wrong order.
