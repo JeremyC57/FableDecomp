@@ -1,0 +1,7 @@
+selection	2	2	same
+size	16	16	same
+value	0	0	same
+bytes	556ef6abe1e49798b84d62fd01be058a368ff87a	556ef6abe1e49798b84d62fd01be058a368ff87a	same
+relocs	1	1	same
+  reloc	+4	type 6	??_7CPhysicalPrimitiveCylinder@NHitLocations@@6B@
+IDENTICAL

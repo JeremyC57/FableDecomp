@@ -7,5 +7,7 @@ for a in sorted(rows):
     for x in NS.includers_of(F[a][len('rebuild/src/compiled/'):],lr):
         x=str(x).lower()
         if x not in rows: out.setdefault(x,a)
+k=L+'/r/%s/keep.txt'%K   # 2026-12-28: rows of the kit without any edit (their test includes a test the kit changes; include_gate.py wants them as owners): the builder drops them without a line here
+out.update({a:'-' for a in (open(k).read().split() if os.path.exists(k) else []) if a in rows})
 open(L+'/extra/%s/MODEL.tsv'%K,'w').write('address\tparent\n'+''.join('%s\t%s\n'%q for q in sorted(out.items())))
 print(len(out),'thin rows of',len(set(out.values())),'kit rows')

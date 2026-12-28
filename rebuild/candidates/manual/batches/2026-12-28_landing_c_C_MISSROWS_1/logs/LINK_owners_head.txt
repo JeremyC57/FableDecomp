@@ -1,0 +1,170 @@
+rc=145 LNK2005/LNK1169 lines=169
+00a5c5c0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c5c0.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c5e0.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c600.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c670.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c6e0.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c720.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c790.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c7e0.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c850.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c890.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c910.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long)" (??0CSimpleMemoryPool@@QAE@KK@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetCapacity(unsigned long)" (?SetCapacity@CSimpleMemoryPool@@QAEXK@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByPool(void)const " (?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::ClearMemoryBlocks(void)" (?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned char *,unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: virtual __thiscall CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock(void)" (??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Free(void *)" (?Free@CSimpleMemoryPool@@QAEXPAX@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::FreeAll(void)" (?FreeAll@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::Reset(void)" (?Reset@CSimpleMemoryPool@@QAEXXZ) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: void __thiscall CSimpleMemoryPool::SetMemoryPool(void *,unsigned long)" (?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: unsigned long __thiscall CSimpleMemoryPool::CalculateMemoryAllocatedByClient(void)const " (?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "private: void __thiscall CSimpleMemoryPool::CreateNewMemoryBlock(unsigned long)" (?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z) already defined in 00a5c570.obj
+00a5c9b0.obj : error LNK2005: "public: void * __thiscall CSimpleMemoryPool::Allocate(unsigned long)" (?Allocate@CSimpleMemoryPool@@QAEPAXK@Z) already defined in 00a5c570.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_MISSROWS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

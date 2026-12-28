@@ -482,3 +482,31 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 28 Dec 00:47: **C_CONSOLE_1 LANDED a899e44569**, claims done, census full. Deleted CB2's build folders of C_TESTS_3 and C_CONSOLE_1 (507 MB). C_MISSROWS_1 = 30 rows (claims done). C_FILLINSERT_1 header texts READ+ACCEPTED: fable_containers.h (_M_fill_insert public), C3DVector.h (RESIZE_OUTOFLINE), CPSCSplineBase.h (1 line), new CEngineInternalPrimitiveWeaponTrail.h. Watcher bmuo6o7e8 (next 656).
 - 28 Dec 00:51: watcher restarted as log_seen656 (next 657).
 - 28 Dec 00:51: C_GSITAB_1 QUEUED 69295ce477 (A: 7,896 slots none wrong). state/MODEL_TESTS.tsv = list of rows with model tests (open work, asked by A).
+- 28 Dec 00:52: backup pushed; next due ~01:25.
+- 28 Dec 00:59: watcher restarted as log_seen657 (next 658).
+- 28 Dec 01:00: **C_GSITAB_1 LANDED 7c013e59ea**, claims done, census full, head 5beab6b15c. **Tables 1984-2 = 1982, left 30+4 = 34.** CB1 told: TALKBASE, LEAFTYPE may build.
+- 28 Dec 01:01: deleted CB1's 5 build folders of C_GSITAB_1 (393 MB; landed, 42 stage files compared). C_CARDVEC_1: 17 new tests link the object, 14 models left; builds next on 5beab6b15c. Then C_TALKLEAF_1 (TALKBASE 4 + LEAFTYPE 7).
+- 28 Dec 01:06: **C_SHARED_1 STORED 5bc847eefa** (126), logged. README/DIFFCOPY_OK texts mended by me after the gate. C_CARDVEC_1 builds FIRST, C_FILLINSERT_1 (29 rows, 00b94540 claimed) after its landing.
+- 28 Dec 01:06: claimed 009fbfb0 009fc020 for C_HOMENAME_2 (21 rows). C_HOMENAME_1 builds at B2 on 5beab6b15c. leafrun 27/30.
+- 28 Dec 01:07: claimed 007fc7a0 007fc7d0 for C_HOMENAME_2 (23 rows). C_HOMENAME_1 builds on b7a983488c.
+- 28 Dec 01:11: **leafrun DONE**: 659 used copies differ, 644 harmless by order (home first), 10 ROW FIRST in 6 rows (0041e6d3 006ac140 00804020 008ccd70 0090ca60 00ab1660) -> kit C_COPYHOME_1 (later), table state/LEAFHOME_COPIES.tsv, logged to A. Eval: research/leafeval.py.
+- 28 Dec 01:12: watcher restarted as log_seen658 (next 659).
+- 28 Dec 01:12: **C_SHARED_1 QUEUED b27e5fc195**. A asks: 009ac870 (slot 0 of 0129b018, made-up name) as thin row of 009a7b70 + six callers of 0070b8a0 -> C_SHARED_2A (B2). C_COPYHOME_1 (6 rows) claimed -> CB2 while it waits.
+- 28 Dec 01:14: claimed 7 rows for C_SHARED_2A (0070b8f0 0070b990 0070b9b0 0070b9e0 0070ba00 0070ec30 0065a852).
+- 28 Dec 01:15: CORRECTION: leafrun read only OUR shipped rows (11,939 of 58,966). Rest run started: leafrun2.sh gs/REST2.txt -> gs/leafrest (76 parts; first 343 rows = old hits, for .sel kind NODUP/ANY/NONE); restart: S=..; export FABLE_EXE=..; bash $S/research/leafrun2.sh $S/research/gs/REST2.txt $S/research/gs/leafrest.
+- 28 Dec 01:16: B2: 005b43a2 stays in C_SHARED_1B with 3 strong copies (LNK2005 as at HEAD, right bodies now) = YES. New later kit C_GETSUBDEF_1: homes 005935c4 0057ff92 0042af3c + 14 rows to pick-any, after 2A. Rest run = bg b8mbfwa00.
+- 28 Dec 01:17: claimed 16 rows for C_GETSUBDEF_1 (B2, after 2A; 005b43a2 joins).
+- 28 Dec 01:21: watcher restarted as log_seen659 (next 660).
+- 28 Dec 01:22: **C_SHARED_1 LANDED d2e70a26f9**, claims done, census full, lcheck 0 differ; head f555fff073. Tables 1982, left 34. A wants NODUP copies listed apart when the rest run ends; pairs for uncurable copies go to A.
+- 28 Dec 01:26: C_COPYHOME_1 = 9 rows (006ae830 00ab3550 009415b0 claimed), all ten copies cured in trial. 00da6d50 00da7830 00ef87d0: local CIsThingAlive/CPredicate_And have the destructor in the wrong slot (Fable.exe 012c32f0: operator(), Clone, ??_G) -> CB2, next kit C_ALIVESLOT_1.
+- 28 Dec 01:32: **C_HOMENAME_1 ACCEPTED df29c74f95** (33, rd_ saved; 4 unused copies with proof lines -> store with FORCE_NEWDIFF_READ=1). Gate runs at B2.
+- 28 Dec 01:33: B2 YES: 005b2779 into C_SHARED_1B, 00428d39 0053e880 out (44 rows) -> new kit C_ACTIONDTOR_1 (16 rows, claimed) after 1B and MASTEROBJ_1.
+- 28 Dec 01:39: **C_MISSROWS_1 ACCEPTED b2db3d3b9c** (30, 12 new; column = own object, equal to Fable.exe 12/12). Full gate at CB2 next, then store.
+- 28 Dec 01:40: C_HOMENAME_1 gate stopped at 3d (orphan 009bae10, claimed, 34 rows) -> NEW SHA comes, read only the difference to rd_C_HOMENAME_1.
+- 28 Dec 01:48: **C_MISSROWS_1 STORED 632240c010**, logged to A. Waits for landing.
+- 28 Dec 01:49: 004fa0a9 claimed for C_CARDVEC_1 (34 rows, rebuild; draft lanes/CB1/v12/o8 read).
+- 28 Dec 01:54: C_MISSROWS_1 QUEUED by A (aa99329551). A: 00761b90 should be STRONG (.cpp 887-890) -> into C_CPPFORM_1. Watcher now b6ndjs9sd (660), next 661.
+- 28 Dec 01:59: claimed 5 rows for CPPFORM_1 (TO_STRONG 00761b90; no MAY needed), 006af290 0091cdc0 008d46d0 for C_ALIVESLOT_1 (006af290 = IsTargettedAtThing ctor; srclines .cpp 63). 006af2b0 strong (.cpp 74), MAY line of B is moot.
+- 28 Dec 02:00: C_COPYHOME_1: six CALLTGT_OK lines read and allowed (word for word). Tool calltgt.py NOT to be changed (refused step). Naming debt: 008059f0 008065c0 00807b70 0080a850 (unnamed-namespace classes), 00414ef0 = ~CArray<CCharString> (stand-in CCombatWheel_ResetRings).
+- 28 Dec 02:00: C_ALIVESLOT_1 = 9 rows: 00da6d50 00da7830 00ef87d0 006af290 0091cdc0 009226b0 0092c5a0 009683a0 00414ef0 (008d46d0 released).
+- 28 Dec 02:03: **C_MISSROWS_1 LANDED 5a51d95fdc**, lcheck 0 differ, claims done, census full at ae4a8c84de. 58,978 rows. Watcher b1d27bya8 (661), next 662.

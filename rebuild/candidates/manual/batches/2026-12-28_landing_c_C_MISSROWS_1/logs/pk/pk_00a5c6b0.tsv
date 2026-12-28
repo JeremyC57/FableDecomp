@@ -1,0 +1,24 @@
+# leaf ??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b,c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?Align@CSimpleMemoryPool@@CIKK@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetHeaderSize@CSimpleMemoryPool@@CIKXZ
+EQ	EQ	00a5c570	b,c	strong	74	74	n	n	??0CSimpleMemoryPool@@QAE@KK@Z
+EQ	EQ	00a5c5c0	b,c	strong	19	19	n	n	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+EQ	EQ	00a5c5e0	b,c	strong	29	29	n	n	?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ
+EQ	EQ	00a5c600	a2,b,c	strong	54	54	n	n	?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?CreateArea@CSimpleMemoryPool@@AAEPAVCArea@1@PAXK@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?InsertFreeArea@CSimpleMemoryPool@@AAEXPAVCArea@1@@Z
+EQ	EQ	00a5c670	b,c	strong	53	53	n	n	??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z
+EQ	EQ	00a5c6e0	b,c	strong	32	32	n	n	??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ
+EQ	EQ	00a5c700	c	strong	30	30	n	n	?Free@CSimpleMemoryPool@@QAEXPAX@Z
+EQ	EQ	00a5c720	b,c	strong	101	101	n	n	?FreeAll@CSimpleMemoryPool@@QAEXXZ
+EQ	EQ	00a5c790	a2,b,c	strong	65	65	n	n	?Reset@CSimpleMemoryPool@@QAEXXZ
+EQ	EQ	00a5c7e0	b,c	strong	103	103	n	n	?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z
+EQ	EQ	00a5c850	b,c	strong	57	57	n	n	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ
+EQ	EQ	00a5c890	a2,b,c	strong	121	121	n	n	?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDataPointer@CArea@CSimpleMemoryPool@@QAEPAEXZ
+EQ	EQ	00987f30	c	pickany	43	43	n	n	??_GCSimpleMemoryPool@@UAEPAXI@Z
+EQ	EQ	00a5c9b0	b,c	pickany	52	52	n	y	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z
+EQ	EQ	00a5c910	b,c	strong	134	134	n	n	?Allocate@CSimpleMemoryPool@@QAEPAXK@Z

@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp b/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp
+index ba094cc..2088369 100644
+--- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp
++++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetList_00804020.cpp
+@@ -50,6 +50,10 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
++// The next three give the unused copies of the called templates (0x00809A70 0x00809D60 0x00809F80 0x0080A850 0x0080A910) the bytes of their own rows.
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
++#define FABLE_RETAIL_TARGET_POINT_FOV_EXTERNAL_PASS32   // CThingFilter_IsInFOV::operator()(CTargetPoint) is only declared here: 0x006A7380
+ #define FABLE_RETAIL_MAP_VALIDATE
+ #define FABLE_RETAIL_CTCMAPWHO
+ #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+@@ -352,4 +356,4 @@ void CTCTargetingPlayer::UpdateTargetList()
+         }
+     }while(looking_for_target);
+     TargetNextThing=false;
+-}
+\ No newline at end of file
++}

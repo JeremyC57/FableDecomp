@@ -1,11 +1,13 @@
 diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
-index 7d59dd0..7c71e7d 100644
+index 7d59dd0..d236883 100644
 --- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
 +++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
-@@ -4,6 +4,12 @@
+@@ -4,6 +4,14 @@
  // Inline-budget: /d2inlT106 (smallest N that matches; measured window /d2inlT106..110 on this source: T105 and below change the expand/call set (4170 bytes at T102..105, 5764 at T101), T111 4296 bytes, no flag 5700) -- inline-decision residue carried from the earlier lanes
  // FITTED (grading only): `if (count)` guard round the vertex-list loop (device a, redundant-but-real guard; zero bytes: the loop's own count test absorbs it). It re-keys a c2 record-count tie: without it the material-loop store 0x00A91BF9 comes out [esi+ecx+1Ch] (SIB base/index swapped, the only differing instruction); any code-free extra IL before the loop flips it (measured: a dead self-assignment of TriangleCount anywhere before the loop does the same; dead asserts / unused locals do not). `unsigned long staticBytes` named + unnamed size sum written twice (guard / AllocateResource argument); `if (IsValidSize) {..material loop} else return false;` block end (EVIDENCED by the packer probe: group/cloth function scope); vector<C3DVector>::resize explicit specialization with the landed body as inline __declspec(noinline) (EVIDENCED: frame slot of the default-argument temporary)
  // Leaf: ?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z
++// Inline-budget: FABLE_RETAIL_C3DVECTOR_VECTOR_RESIZE_OUTOFLINE (engine/C3DVector.h) -- resize(n, x) is called at 0x0075C040, whose 87 bytes hold erase expanded and call __copy 0x0074CA20;
++//   the plain vector under /d2inlT106..110 gives 4519 bytes here with resize 98 and erase 106, the header's own switches 4282, 4296 or 4476; none gives 4344 and 87.
 +// The next five switches are STLport's calls of the /Gr build: with them the copy of vector<C3DVector>::_M_fill_insert equals its home 0x0075BB00.
 +#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
 +#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
@@ -15,7 +17,7 @@ index 7d59dd0..7c71e7d 100644
  #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DClothPrimitive 0x00A93A60, C3DGroup2 0x00A982D0): only declared here
  #define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
  #define FABLE_RETAIL_CDEVICEINDEPENDENT_ADDTRIANGLELIST_PRIVATE   // NF314: N3DPrimitive::CDeviceIndependent::AddTriangleList is private in Ego_r / FableWin (friend C3DPrimitive2)
-@@ -32,6 +38,7 @@
+@@ -32,6 +40,7 @@
  #define FABLE_RETAIL_C3DGROUP2
  #define FABLE_RETAIL_CVERTEXBUFFERWIN32
  #define FABLE_RETAIL_C3DVECTOR
@@ -23,7 +25,7 @@ index 7d59dd0..7c71e7d 100644
  #define FABLE_RETAIL_C3DVECTOR_NORMALISE_ZXY
  #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
  #define FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR
-@@ -65,13 +72,11 @@ namespace std {
+@@ -65,13 +74,11 @@ namespace std {
  template<> CIVCountedPointer<N3DPrimitive::CTriangleList>* __fastcall
  __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>* first, CIVCountedPointer<N3DPrimitive::CTriangleList>* last,
         CIVCountedPointer<N3DPrimitive::CTriangleList>* result, const random_access_iterator_tag&, int*);   // 0x00A964C0

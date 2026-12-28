@@ -1,0 +1,5 @@
+0067f590.obj ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@ retail 0125b97c slots 12 OK notes 0
+  0 OK 0067f570 ??_ECPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+0067f590.obj ??_7CPhysicalPrimitiveMesh@NHitLocations@@6B@ retail 0125b9b0 slots 12 OK notes 0
+  0 OK 0067f7b0 ??_ECPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

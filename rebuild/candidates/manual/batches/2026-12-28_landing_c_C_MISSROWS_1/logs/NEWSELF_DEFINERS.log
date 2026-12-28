@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 41201 landed candidate objects
+orphan check: preprocessor cache 44946 hits, 76 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41165 hits (3821 of them thin rows read from their unit), 36 compiled ($S/orphan_cache)
+  ??$__copy_ptrs@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMemoryBlock@CSimpleMemoryPool@@QAE@PAEK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??0CPhysicalPrimitiveCylinder@NHitLocations@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CPhysicalPrimitiveMesh@NHitLocations@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CPhysicalPrimitiveSphere@NHitLocations@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?Free@CSimpleMemoryPool@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllocationSize@C3DAnimation2@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAllocationCapacity@C3DAnimation2@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z: 6 landed objects define or reference it, 6 not cleared

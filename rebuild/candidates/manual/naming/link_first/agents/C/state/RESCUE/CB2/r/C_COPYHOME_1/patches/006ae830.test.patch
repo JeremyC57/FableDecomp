@@ -1,0 +1,181 @@
+diff --git a/rebuild/tests/00/6a/CThingSearchTools_GetAllLeafThings_006ae830_test.cpp b/rebuild/tests/00/6a/CThingSearchTools_GetAllLeafThings_006ae830_test.cpp
+index 05919fe..931b98b 100644
+--- a/rebuild/tests/00/6a/CThingSearchTools_GetAllLeafThings_006ae830_test.cpp
++++ b/rebuild/tests/00/6a/CThingSearchTools_GetAllLeafThings_006ae830_test.cpp
+@@ -1,128 +1,53 @@
++// Behaviour test for 0x006AE830, CThingSearchTools::GetAllLeafThings<CThingAICreature, list<CThingAICreature*>, CThingFilter_None>. It links the row's object.
++// The type list 1 of the search tools is read; every thing that scans see (+0x91: in scans 0x04, activated 0x08, not dead 0x01, not in limbo 0x20) goes to
++// the end of the caller's list in the order of the type list, in a node of its own; what the list held before stays, and the type list and the things are only read.
+ #include <cstdio>
+ #include <cstdlib>
+-#include <new>
+-class CThing { public:
+-    unsigned char StateBits;          // Dead 0x01, IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20
+-    long Tag;
+-    bool IsIncludedInThingScans() const
+-    {
+-        unsigned char f = StateBits;
+-        unsigned char nf = ~f;
+-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+-            return true;
+-        return false;
+-    }
+-};
+-struct CThingList {
+-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+-    SNode* m_pHead;
+-    struct iterator {
+-        SNode* m_pNode;
+-        iterator(SNode* node) : m_pNode(node) {}
+-        CThing* operator*() const { return m_pNode->m_value; }
+-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+-    };
+-    iterator begin() { return iterator(m_pHead->m_pNext); }
+-    iterator end() { return iterator(m_pHead); }
+-};
+-// Vector stand-in: two slots of capacity, the overflow path grows into a bigger buffer.
+-template <class T> struct CVector {
+-    T Storage[16];
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long Overflows;
+-    CVector() : _M_start(Storage), _M_finish(Storage), _M_end_of_storage(Storage + 2), Overflows(0) {}
+-    void _M_insert_overflow(T* position, const T& x, unsigned long fill_len)
+-    {
+-        ++Overflows;
+-        _M_end_of_storage = Storage + 16;
+-        *position = x;
+-        _M_finish = position + fill_len;
+-    }
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) T(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, 1);
+-    }
+-    long size() const { return (long)(_M_finish - _M_start); }
+-};
+-// List stand-in: push_back is insert(end(), x) through a malloc'd node, as in retail.
+-template <class T> struct CList {
+-    struct SNode { SNode* _M_next; SNode* _M_prev; T _M_data; };
+-    SNode* _M_node;
+-    CList() { _M_node = (SNode*)std::malloc(sizeof(SNode)); _M_node->_M_next = _M_node; _M_node->_M_prev = _M_node; }
+-    ~CList() { SNode* n = _M_node->_M_next; while (n != _M_node) { SNode* next = n->_M_next; std::free(n); n = next; } std::free(_M_node); }
+-    void push_back(const T& x)
+-    {
+-        SNode* tmp = (SNode*)std::malloc(sizeof(SNode));
+-        new (&tmp->_M_data) T(x);
+-        SNode* n = _M_node;
+-        SNode* prev = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = prev;
+-        prev->_M_next = tmp;
+-        n->_M_prev = tmp;
+-    }
+-};
+-class CThingAICreature : public CThing { public: enum { ThingListType = 1 }; };
+-class CThingFilter_None { public:
+-    template <class T> bool operator()(const T&) const { return true; }
+-};
+-// The candidate logic.
+-class CThingSearchTools { public:
+-    CThingList* Lists[16];
+-    CThingList* PeekTypeList(long type) { return Lists[type]; }
+-    template <class TThing, class TContainer, class TFilter> void GetAllLeafThings(const TFilter& filter, TContainer& things)
+-    {
+-        CThingList* list = PeekTypeList(TThing::ThingListType);
+-        for (CThingList::iterator it = list->begin(); it != list->end(); ++it)
+-        {
+-            CThing* thing = *it;
+-            if (thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
+-                things.push_back((TThing*)thing);
+-        }
+-    }
+-};
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@GetAllLeafThings@16=??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z")
++#pragma comment(linker, "/alternatename:?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z=@PeekTypeList@12")
++
++struct Node { Node* Next; Node* Prev; void* Value; };
++extern "C" void __fastcall GetAllLeafThings(void* tools, int, const void* filter, Node** things);
++
++static int g_tools, g_reads, g_bad;
++static unsigned char g_things[9][0xA0];
++static Node g_typeNodes[10], g_ownHead, g_ownFirst;
++static Node* g_typeList;
++extern "C" void* __fastcall PeekTypeList(void* tools, int, long type) { ++g_reads; if (tools != &g_tools || type != 1) g_bad = 1; return &g_typeList; }
++
++static void SetTypeList(int count)
++{
++    Node* head = &g_typeNodes[9]; g_typeList = head; head->Next = head->Prev = head; head->Value = 0;
++    for (int i = 0; i < count; ++i) { Node* n = &g_typeNodes[i]; n->Value = g_things[i]; n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n; }
++}
++
++static bool Run(const char* what, int count, const unsigned char* states, const int* seen, int seenCount)
++{
++    std::memset(g_things, 0xCD, sizeof g_things);
++    for (int i = 0; i < count; ++i) g_things[i][0x91] = states[i];
++    SetTypeList(count);
++    Node before[10]; std::memcpy(before, g_typeNodes, sizeof before);
++    int filter = 0; Node* list = &g_ownHead; g_reads = 0;
++    g_ownHead.Next = g_ownHead.Prev = &g_ownFirst; g_ownFirst.Next = g_ownFirst.Prev = &g_ownHead; g_ownFirst.Value = &g_tools;
++    GetAllLeafThings(&g_tools, 0, &filter, &list);
++    bool good = !g_bad && g_reads == 1 && list == &g_ownHead && g_ownHead.Next == &g_ownFirst && g_ownFirst.Value == &g_tools && std::memcmp(before, g_typeNodes, sizeof before) == 0;
++    Node* n = g_ownFirst.Next; Node* prev = &g_ownFirst;
++    for (int j = 0; good && j < seenCount; ++j) { good = n != &g_ownHead && n->Value == g_things[seen[j]] && n->Prev == prev; prev = n; n = n->Next; }
++    good = good && n == &g_ownHead && g_ownHead.Prev == prev;
++    if (!good) std::printf("006ae830_TEST FAIL %s\n", what);
++    return good;
++}
++
+ int main()
+ {
+-    // six things: tags 0..5; 1 is dead, 3 is in limbo, 5 is not activated; the rest are scan-visible
+-    CThingAICreature things[6];
+-    unsigned char bits[6] = { 0x0c, 0x0d, 0x0c, 0x2c, 0x0c, 0x04 };
+-    CThingList::SNode nodes[7];
+-    long i = 0;
+-    for (; i < 6; ++i) {
+-        things[i].StateBits = bits[i];
+-        things[i].Tag = i;
+-        nodes[i + 1].m_value = &things[i];
+-    }
+-    for (i = 0; i < 7; ++i) {
+-        nodes[i].m_pNext = &nodes[(i + 1) % 7];
+-        nodes[i].m_pPrev = &nodes[(i + 6) % 7];
+-    }
+-    CThingList list;
+-    list.m_pHead = &nodes[0];
+-    CThingSearchTools tools;
+-    for (i = 0; i < 16; ++i)
+-        tools.Lists[i] = 0;
+-    tools.Lists[CThingAICreature::ThingListType] = &list;
+-    bool ok = true;
+-    CThingFilter_None filter;
+-    CList<CThingAICreature*> out;
+-    tools.GetAllLeafThings<CThingAICreature>(filter, out);
+-    CList<CThingAICreature*>::SNode* n = out._M_node->_M_next;
+-    long expected[3] = { 0, 2, 4 };
+-    long k = 0;
+-    for (; n != out._M_node; n = n->_M_next, ++k)
+-        if (k >= 3 || n->_M_data->Tag != expected[k])
+-            ok = false;
+-    if (k != 3 || out._M_node->_M_prev->_M_data->Tag != 4) ok = false;
+-    if (!ok) { std::printf("006ae830_TEST FAIL\n"); return 1; }
++    static const unsigned char mixed[8] = { 0x0C, 0x0D, 0x08, 0x04, 0x2C, 0xDE, 0x00, 0x0C };   // seen; dead; not in scans; not activated; in limbo; seen, with other bits; nothing set; seen
++    static const int seenMixed[3] = { 0, 5, 7 };
++    static const unsigned char none[3] = { 0x0D, 0x2C, 0x21 };
++    if (!Run("mixed list", 8, mixed, seenMixed, 3)) return 1;
++    if (!Run("nothing to be seen", 3, none, 0, 0)) return 1;
++    if (!Run("empty list", 0, 0, 0, 0)) return 1;
+     std::printf("006ae830_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,2 @@
+# own.sh ROW NEW REGEX : the row's own function in v/NEW.obj against v/ROW.obj (HEAD's text), calls and jumps without addresses; then the functions the objects hold only once
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; R=$L/r/C_COPYHOME_1; for v in $1 $2; do python3 $L/tools/objdis.py $R/v/$v.obj "$3" </dev/null 2>/dev/null | sed -E 's/^ *[0-9a-f]+ //; s/(j[a-z]+|call) 0x[0-9a-f]+/\1/' > $L/tmp/o.$v; done; diff $L/tmp/o.$1 $L/tmp/o.$2 | head -${4:-10} ; wc -l < $L/tmp/o.$2

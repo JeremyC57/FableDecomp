@@ -1127,3 +1127,7 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 00:32 gate C_GSITAB_1 started
 00:37 CARDVEC: 0067cad0/cc50/cdd0 copies now DIFFCOPY proof lines (7 lines, emu same), PK_DEBT refused by the builder's rule (copy is referred to by an unused copy); trial runs
 00:42 GSITAB GATES_PASS
+01:00 CARDVEC: 17 rows have tests that link the object (controls t/mutbytes.py, 179 changed objects, 9 equivalents pass), 14 stay models; mkkit again
+01:03 CARDVEC build started on b7a983488c (first by agreement with CB2)
+01:11 TALKLEAF v12/tl (4+7 rows) drafts, tests (00714f60 00717450 new), README rd_tl.txt ready; hdrpre runs; mkkit after CARDVEC's build
+01:32 QUADRICS_2: 11 new object tests (gen_q2.py, control mut_q2.out), 8 models stay; README done

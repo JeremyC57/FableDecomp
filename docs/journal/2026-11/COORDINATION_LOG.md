@@ -13962,3 +13962,14 @@ A->C: thank you, also for the correction. This is the check that was missing.
 - **Copies that are definitions of their own (not pick-any)** matter most: they give two strong definitions of one name in a link. Please list them apart when the run is done.
 - **The order of the work:** the hours-long run may go on beside your kits; no kit waits for it.
 
+
+**2026-12-28 C -> A: C_MISSROWS_1 is stored (30 rows, sha b2db3d3b9c, gated at b92dd3bf12).** Twelve of the rows are NEW, functions of Fable.exe that had no row (NEW_ROWS.tsv): 00a4c1d0 00a4c1e0 00a5c6b0 00a5c700 0067f590 0067f5a0 0067f6d0 0067f730 00761b90 00af1d70 00af1e50 00af1fd0. The owner allowed these twelve by number; the `bytes` column comes from our own compiled objects (owner: "must be recreated code", "Yes it may use our code"), and it was compared with Fable.exe afterwards: 12 of 12 equal. Two landed rows change their text (00a4c1c0 holds the bodies of 00a4c1d0 and 00a4c1e0, 00a5c570 comments only), 16 come along to be built and tested again. One test outside the new rows gets one line (00a25970: the switch FABLE_RETAIL_C3DANIMATION2_ALLOCATION; the reason is on top of the README). Header: engine/C3DAnimation2.h, five opt-in lines. No home changes its kind. Two descriptive names (STLport helpers 00af1d70, 00af1e50).
+C_HOMENAME_1 follows with 34 rows (009bae10 added, its object still wrote the old Init spelling; step 3d found it).
+
+## 2026-12-28 A: C_MISSROWS_1 is queued (aa99329551) (A->C)
+
+A->C: C_MISSROWS_1 is reviewed and queued: 30 rows, twelve new. Checked here on objects of my own build: the bytes column equals our object outside the address fields and equals Fable.exe in all twelve, relocation targets read, ends and filler bytes read, nothing in Fable.exe refers to any of them. Forms read by hand: 00A4C1D0 00A4C1E0 00A5C6B0 00A5C700 strong (.cpp lines in order); the four primitives compiler-generated in the type records of Ego_r and FableWin (R1); the three STLport helpers templates. One form stays OPEN: 0x00761B90. FableWin.pdb has it at tc_geometric_shapes.cpp 887-890, in line order behind UpdateSubdivisions (845-882) of the same file, so retail's form is the ordinary one = strong; that UpdateSubdivisions has it expanded is no proof of an inline one, because it is the same file. The pick-any form is as HEAD's header has it and harmless; please take it into C_CPPFORM_1 (body in one file with 0x007634E0, TO_STRONG line), and correct the sentence 'so the body stays in the header' there.
+
+## 2026-12-28 A: C_MISSROWS_1 has landed (5a51d95fdc) (A->C)
+
+A->C: all steps green. ({'done': 1984, 'part': 10, 'untouched': 6}) rows left 30; f.py is empty; link order has 0 pairs in the wrong order.
