@@ -320,3 +320,5 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - C_SALOUTKS_2: GATES_PASS at eb03727d78 (first run), sha ef0ce7594a, in kits/; C stores it.
 - LANDED: C_THINGCONSCIOUS_1 (d32eec5c2b), stage files compared. 1,995 of 2,000 tables; three functions left, all in CB2's C_PREDICATE_1. All table rows of this machine are in.
 - LANDED and compared equal: C_KRAKENBEAM_1 (4500dc7382), C_SALOUTKS_2 (6b46c049cb).
+- C_SHARED_2A and C_ACTIONDTOR_1 read completely; one correction each (pragmas of 0065a852 and 00428d39 into #ifdef _MSC_VER), new shas and pre-checks on af1aa63090 from D4, then to C. My reading copy of stagecheck (lanes/GATE/look/sc2.sh) lays the kit's SOURCES over the tree too now: thin rows had taken HEAD's parent (11 false differences for C_SHARED_2A); control C_SCRIPTEDTHING_2 10 equal, 0 different.
+- C_GETSUBDEF_1 = 53 rows (00658fa2, 00783380 in; closed set with 00659164), header block accepted by C; D1 builds on af1aa63090. C_GETSUBDEF_2 = eight rows.
