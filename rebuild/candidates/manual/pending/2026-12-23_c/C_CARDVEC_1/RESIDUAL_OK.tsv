@@ -1,0 +1,3 @@
+symbol	reason
+??0CBlurredAttitudesDef@@QAE@ABU0@@Z	respell_batch: the text census greps `CBlurredAttitudesDef::CBlurredAttitudesDef`, which also matches 4 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0067C6D0
+?_M_fill_insert@CBlurredAttitudesDefVector@@QAEXPAUCBlurredAttitudesDef@@KABU2@@Z	respell_batch: the text census greps `CBlurredAttitudesDefVector::_M_fill_insert`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0067CC50
