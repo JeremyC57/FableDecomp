@@ -6374,3 +6374,4 @@ date	account	item	kind	status	note
 2026-12-28	C	00ef87d0	naming	done	C_UNDEADFELLOW_1 landed 3029e070f3; copies 0x00CDF160 and 0x00EF5B80 in it stay open work, as before
 2026-12-28	C	00ef5ff0,00ef5840,rebuild/include/engine/CPersonalScript_EmptyScript.h	naming	claimed	C_PREDICATE_1: CCinemaMan::Main as the unit file of the predicate rows, CBanditWalker::Main as thin row; order of the two classes in the header as in the PDB
 2026-12-28	C	rebuild/include/engine/CTCInventoryMap.h	naming	claimed	C_GETDEFUI_1: one opt-in declaration, GetRelativePosOnMap (0x005FB630)
+2026-12-28	C	00658fa2,00783380,004085f0,00408820,00417a58,00b26360,0051fd80,0064bfba,00859ef0,00cbfb7d	naming	claimed	C_GETSUBDEF_2 (second machine): GetSubDef and GetDef defined a second time in the row; 00783380 taken from ED1, ED4, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
