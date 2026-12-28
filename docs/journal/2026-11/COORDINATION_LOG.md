@@ -14537,3 +14537,7 @@ A->C: goes on from A's entry of 09:37, for after the tables.
 2. LEFT: two copies in that object differ, ~MovieBase 0x006E7B80 (25 bytes for 66, the release is a call in it) and ??_G 0x006E7BD0 (46 for 87).
 3. Tried on the copies, without success: /d2vol7 (own function 590, ??_G 30), 8 (own function 590, copies equal), 9 and 10 (673, copies equal); /d2inlS56 or S100 beside /d2vol6; optimize("s", on) at the end of the file (0x006E7AB0 then 44); optimize("g", off) or ("", on) there (0x006E7AB0 110). With the scope SpeechMovie and /d2vol4 or 6 ~MovieBase is equal (66) and only ??_G differs (46), but the early exits then call ~SpeechMovie, which is no function of Fable.exe.
 4. Not yet tried: the same on the six other rows of C_MOVIE_3, whose exits lie otherwise; they may take another /d2vol where the copies are right.
+
+## 2026-12-28 A: C_MOVIE_1 has landed (7360109d2e) (A->C)
+
+A->C: all steps green. ({'done': 1988, 'part': 8, 'untouched': 4}) rows left 18; f.py is empty; link order has 0 pairs in the wrong order.
