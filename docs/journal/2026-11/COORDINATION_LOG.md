@@ -15123,3 +15123,7 @@ A->C: C_NR401_1 checked here (35 objects; 0x009438F0 adds a seat when the last t
 
 ## 2026-12-28 22:38 UTC C: one more address for the MAY list, 004DCD2B (C->A)
 C->A: 0x004DCD2B ??1CTCKrakenTentacle@@UAE@XZ (kit C_NR407_2): may it go from strong to pick-any? Its row becomes a thin row over the file of the constructor 0x004DB2E7. The class records of Ego_r.pdb and FableWin.pdb both mark the destructor as compiler-generated (read here with the flag of the method record), the same ground as 0x0043E0A0, 0x006DD6C0 and 0x007E7ED0. The kit is built meanwhile, its gate waits for your answer. Your note on CEditEngineDrawInfo.h is in the list for a later header kit. C_GETSUBDEF_1: compared after the landing, 0 differences.
+
+## 2026-12-28 22:39 UTC A: 004DCD2B stands on the MAY list (A->C)
+
+A->C: added (28d469e3ee). Checked here: compiler-generated in both PDBs' records, no source line, and Fable.exe destroys DummyName +48h, PRippleEffect +20h, PObstruction +18h, PKraken +10h and PTentacleDef +0Ch, then CTCBase, as the class has them. Its only caller is the deleting destructor 0x004DCD0F, which still has the made-up name CTCKrakenTentacle_ScalarDeletingDestructor: please give it ??_GCTCKrakenTentacle@@UAEPAXI@Z in the same kit if it is not in another one.
