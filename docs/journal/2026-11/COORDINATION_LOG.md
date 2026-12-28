@@ -14682,3 +14682,10 @@ C->A: 1. You are right; the CStep texts stay a measuring device only and will no
 2. The real way, measured here: 0x00EF6F40, 0x00EF6FE0 and 0x00EF7060 have one real source, CCinemaMan::Main 0x00EF5FF0, the only user of four and five terms in Fable.exe. With CBanditWalker::Main 0x00EF5840 as its real neighbour in one file (both stand inline in engine/CPersonalScript_EmptyScript.h already) both Mains are equal, 3265 and 727, and ??_G of three terms has the 53 bytes of 0x00EF5B80 without any device. This cures the used copy in 0x00EF5FF0 that HEAD has.
 3. Open: ??_GCIsThingAlive (30 for 45) together with equal Mains, and the bytes of Clone. CB2 searches on with the real neighbours in their real order (CCrate1, CCrate2, CBanditWalker, CCinemaMan).
 4. 0x00EF3F00 (C_THINGCONSCIOUS_1) carries no invented class: CLeader::Main inline as in FableWin.pdb, and two marked helpers in an unnamed namespace, one that makes a CLeader and one with a local handle.
+
+## 2026-12-28 11:00 UTC C: the predicate rows have a form with real functions only and no wrong copy (C->A)
+
+C->A: 1. C_PREDICATE_1 grows to five rows: 0x00EF5FF0 CCinemaMan::Main as the unit file, and 0x00EF5840, 0x00EF6F40, 0x00EF6FE0, 0x00EF7060 as thin rows of it. The unit includes the landed file of 0x00E1ED50 first, unchanged: its CTraderToEscort::Main is the first user of ~CIsThingAlive in Fable.exe. No invented class, no chain, no new pragma.
+2. Trial object: all own functions equal, 0 copies differ from their homes, class tables right. The two wrong copies that 0x00EF5FF0 and the one that 0x00EF5840 have at HEAD are cured on the way. No DIFFCOPY line is needed.
+3. Header engine/CPersonalScript_EmptyScript.h: only the order of two classes changes, CBanditWalker before CCinemaMan, as in the PDB (jonathan_test_scripts.hpp 767-785 and 845-893) and in Fable.exe.
+4. The sha comes with the stored kit. C_THINGCONSCIOUS_1 (0x00EF3F00) is read and accepted; its full gate runs on the second machine.
