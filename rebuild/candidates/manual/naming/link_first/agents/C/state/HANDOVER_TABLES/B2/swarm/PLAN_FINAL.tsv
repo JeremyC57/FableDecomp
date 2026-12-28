@@ -1,0 +1,55 @@
+place	wave	lane	kit	joined_with	rows	header_readers	hand_may_start	must_land_before_build	better_after	min_hand	min_tests	min_trial	min_reading_agent	min_build	min_gate	min_landing	model_hand_start_h	model_landed_h	note
+1	0	3	C_GETSUBDEF_1	-	53	5181	begun	-	-	0	0	0	0	4	6	8	-	0.5	pre-check passed 21:39 (pb.log); closing checks, new sha to C, gate; 14 kits wait
+2	0	4	C_NSOUND_1	-	201	0	begun	-	-	0	0	0	0	52	20	15	-	1.9	NOT built: pre-check stopped 21:30:33 (Leaf line of 01224b20), whole line runs again since 21:32:36, sha about 22:30 (estimate); 201 rows and 12 thin
+3	1	3	C_GETSUBDEF_3	-	16	0	begun	C_GETSUBDEF_1	-	30	0	10	10	11	2	4	0.0	2.0	better tests, trial checks again, README; its landing frees 4 kits here
+4	1	4	C_GETSUBDEF_2	-	8	0	begun	-	-	25	0	4	9	8	2	4	0.0	1.1	drafts stand in lanes/CB3: build in wt_cb3 (lane 3 tools), wt_cd2 is taken; waits for no kit (8 rows, no shared file with C_GETSUBDEF_1)
+5	1	3	C_NMIX_1	-	57	119	begun	-	-	40	0	17	14	23	5	7	0.0	2.4	26 tests written, none run; look at the Leaf lines before the build; first free build in wt_cb3 after C_GETSUBDEF_2
+6	1	3	C_WCURE_16	-	79	17	now	-	-	23	40	20	16	29	6	8	0.0	2.7	header CPersonalScript_EmptyScript.h is not off by default: diff to the coordinator and C first; opens C_NHEAD_1, and C_NHARD_2 of lane 1; nameonly.py first: every row that is not name-only needs its own test
+7	1	4	C_NTEXT_8	-	107	0	now	-	-	69	0	14	19	41	8	10	0.1	3.3	91 files by hand; first kit for wt_cd2 while the sound chain waits
+8	1	4	C_NSOUND_2	-	56	671	begun	C_NSOUND_1	-	20	0	16	14	27	5	7	0.6	3.8	its 6b trial (kitchk.sh) needs wt_cd2 and build.lock: only after the build of C_NSOUND_1
+9	2	4	C_NSOUND_3	-	54	738	begun	C_NSOUND_1, C_NSOUND_2	-	30	0	16	13	26	5	7	0.8	5.0	seven headers to the coordinator first; tests, README
+10	2	4	C_WSCRIPT_1	-	94	0	now	-	-	24	46	22	17	38	7	9	0.9	4.4	nameonly.py first: every row that is not name-only needs its own test
+11	2	4	C_NSTL_1	-	31	0	now	-	-	22	4	13	11	19	3	5	1.2	4.8	00cd344a: proof into the README, A decides
+12	2	3	C_NHEAD_3	-	55	1081	now	C_NMIX_1	-	61	2	16	14	22	5	7	1.7	4.5	starts from the CSalPlatform.h of C_NMIX_1
+13	2	3	C_WSCRIPT_2	-	94	0	now	-	-	24	47	22	17	34	7	9	2.0	5.4	nameonly.py first: every row that is not name-only needs its own test
+14	2	3	C_NMIX_17	-	51	0	now	-	-	51	2	16	13	21	5	6	2.2	6.0	drop the 15 files that C_NMIX_1 holds now (00c55270 and thin rows)
+15	3	3	C_NENGINE_1	C_NENGINE_2 + C_NENGINE_3	89	43	now	C_GETSUBDEF_1	-	46	12	21	17	32	7	9	2.5	6.3	one kit of three parts, one agent; first build when all parts are clean; header text on the landed C_GETSUBDEF_1
+16	3	4	C_NTEXT_2	-	104	0	now	-	-	31	1	14	18	40	8	9	3.2	6.5	-
+17	3	3	C_NCURE_6	-	78	0	now	-	-	23	38	20	16	29	6	8	3.3	6.8	drop 005c3180 (now in C_GETSUBDEF_3); nameonly.py first: every row that is not name-only needs its own test
+18	3	3	C_NTEXT_1	-	104	0	now	-	-	51	1	14	18	36	8	9	3.6	7.5	-
+19	3	3	C_NTEXT_7	-	40	0	now	C_GETSUBDEF_1, C_GETSUBDEF_3	-	28	0	8	12	18	4	6	4.3	8.0	-
+20	3	3	C_NMIX_11	-	48	0	now	C_GETSUBDEF_3	-	20	6	15	13	20	4	6	4.5	8.4	-
+21	4	4	C_NSOUND_4	-	52	817	now	C_NSOUND_1, C_NSOUND_3	-	42	0	16	13	25	5	7	4.9	7.9	10 headers
+22	4	4	C_NHEAD_1	-	30	7762	now	C_WCURE_16	-	18	2	12	11	21	6	7	5.2	8.1	7,762 readers; two headers not off by default: to the coordinator first
+23	4	4	C_NHEAD_4	-	57	27699	now	C_COMPDELETE_1, C_GETSUBDEF_2, C_ONEFILE_2, C_STRPARSER_1	C_NTEXT_10 (name)	53	4	17	14	33	14	14	5.7	8.7	fable_string.h, fable_map.h: 27,699 readers, header to the coordinator first, no other gate beside it
+24	4	4	C_WSCRIPT_5	-	99	0	now	C_COMPDELETE_1, C_GETSUBDEF_1, C_GETSUBDEF_2	-	25	50	23	18	39	7	9	6.0	9.6	nameonly.py first: every row that is not name-only needs its own test
+25	4	3	C_NCURE_20	-	51	0	now	-	C_ONEFILE_3 (row 00b3c5d0 leaves)	20	26	16	13	21	5	6	6.0	8.9	drop 00b3c5d0 (goes with C_ONEFILE_3); nameonly.py first: every row that is not name-only needs its own test
+26	4	4	C_NMIX_14	-	60	0	now	-	-	49	2	17	14	28	5	7	6.3	10.0	-
+27	5	4	C_NMIX_24	-	63	0	now	C_GETSUBDEF_1, C_GETSUBDEF_3	C_GETSUBDEF_2 (name)	41	5	17	14	28	5	7	6.6	10.3	35 files by hand
+28	5	3	C_NCURE_21	-	37	0	now	C_COMPDELETE_1	-	35	8	14	12	17	4	5	6.7	9.8	nameonly.py first: every row that is not name-only needs its own test
+29	5	4	C_NCURE_17	-	79	0	now	C_COMPDELETE_1, C_GETSUBDEF_1, C_GETSUBDEF_2, C_GETSUBDEF_3, C_ONEFILE_2	-	23	40	20	16	33	6	8	7.1	11.1	27 of 79 rows are its own; start from landed texts; nameonly.py first: every row that is not name-only needs its own test
+30	5	3	C_WSCRIPT_4	-	94	0	now	-	-	24	47	22	17	34	7	9	7.5	11.4	nameonly.py first: every row that is not name-only needs its own test
+31	5	4	C_NTEXT_6	-	96	0	now	-	-	25	0	13	18	38	7	9	8.2	11.6	-
+32	5	4	C_NMIX_18	-	61	0	now	-	-	67	0	17	14	28	5	7	8.4	12.3	-
+33	6	3	C_NTEXT_3	-	104	0	now	C_WSCRIPT_4	-	26	0	14	18	36	8	9	8.8	12.7	-
+34	6	4	C_NCURE_7	-	76	0	now	-	C_NMIX_24	28	36	19	16	32	6	8	9.0	13.0	drop 006b1a20 006b1d30 007f53b0 (now in C_GETSUBDEF_3); nameonly.py first: every row that is not name-only needs its own test
+35	6	3	C_NMIX_13	-	61	0	now	-	-	48	1	17	14	24	5	7	9.6	13.3	-
+36	6	4	C_WSCRIPT_3	-	94	0	now	-	C_NTEXT_2, C_NCURE_21	34	47	22	17	38	7	9	10.2	14.1	nameonly.py first: every row that is not name-only needs its own test
+37	6	3	C_NHARD_6	C_NHARD_10	45	0	now	-	-	104	2	15	12	19	4	6	10.4	14.2	same container and sort family
+38	6	4	C_NTEXT_4	-	104	0	now	-	-	31	0	14	18	40	8	9	10.7	14.6	-
+39	7	3	C_NTEXT_5	-	104	0	now	-	C_NSOUND_2	26	0	14	18	36	8	9	11.0	14.5	-
+40	7	4	C_NCURE_1	-	79	0	now	-	-	23	39	20	16	33	6	8	11.4	15.0	nameonly.py first: every row that is not name-only needs its own test
+41	7	3	C_NCURE_11	-	79	0	now	-	-	23	38	20	16	29	6	8	11.7	15.3	nameonly.py first: every row that is not name-only needs its own test
+42	7	4	C_NMIX_22	-	61	0	now	-	-	44	0	17	14	28	5	7	12.4	15.4	-
+43	7	3	C_NMIX_21	-	56	0	now	-	C_NSOUND_2	46	0	16	14	22	5	7	12.6	15.7	-
+44	7	4	C_NHARD_7	C_NHARD_12	53	182	now	-	-	106	2	16	13	26	5	6	12.8	16.5	one header each, both to the coordinator first
+45	8	3	C_WCURE_3	-	79	0	now	-	C_WCURE_16	23	40	20	16	29	6	8	13.1	16.2	nameonly.py first: every row that is not name-only needs its own test
+46	8	4	C_WCURE_4	-	76	0	now	-	C_NHEAD_1	33	38	19	16	32	6	8	13.6	17.2	nameonly.py first: every row that is not name-only needs its own test
+47	8	4	C_NCURE_12	-	79	0	now	-	-	23	39	20	16	33	6	8	14.1	17.7	nameonly.py first: every row that is not name-only needs its own test
+48	8	4	C_NHARD_1	C_NHARD_18	46	92	now	C_GETSUBDEF_1	C_WCURE_16	137	8	15	13	24	4	6	14.4	18.9	C_NHARD_1 27 rows + C_NHARD_18 19 rows; 00d408b0 goes to BACK.tsv
+49	8	3	C_NHARD_17	-	22	0	now	-	C_GETSUBDEF_3, C_ONEFILE_2 (names)	38	2	11	10	13	3	5	14.6	17.4	-
+50	9	3	C_NMIX_3	-	60	0	now	-	-	41	1	17	14	24	5	7	15.2	18.3	may go to machine 1
+51	9	4	C_NMIX_4	-	60	0	now	-	-	22	2	17	14	28	5	7	15.4	18.4	may go to machine 1
+52	9	3	C_NHARD_3	C_NHARD_19	38	0	now	-	-	32	4	14	12	17	4	5	16.0	18.7	waits for nothing: C_BANKFILE_1 landed 27 December and the prepared CBankFile.h equals HEAD; may go to machine 1
+53	9	3	C_NMIX_7	-	60	0	now	-	-	22	0	17	14	24	5	7	16.5	19.3	may go to machine 1
+54	9	4	C_NMIX_8	-	58	0	now	-	-	21	1	17	14	27	5	7	16.6	19.4	may go to machine 1
