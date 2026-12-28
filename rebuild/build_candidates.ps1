@@ -277633,6 +277633,7 @@ $catalog = @(
         Module = 'NScript::CQ_TraderConflictEvilScript::CTC_BanditFollower'
         Source = '00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp'
         TestSource = '00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00df80b0_TEST PASS'
     }
     [pscustomobject]@{

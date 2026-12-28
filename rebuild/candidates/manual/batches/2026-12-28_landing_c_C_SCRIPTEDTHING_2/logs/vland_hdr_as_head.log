@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00df80b0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00df80b0 RELOCATION_MATCH NScript::CQ_TraderConflictEvilScript::CTC_BanditFollower::?Main@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
