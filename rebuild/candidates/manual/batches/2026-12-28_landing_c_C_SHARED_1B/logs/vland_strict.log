@@ -1,0 +1,75 @@
+addr       parity           behav  name
+004133a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00535320   RELOCATION_MATCH PASS   CComponent*>
+00580133   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 0057f906 labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>'
+00580133   RELOCATION_MATCH PASS   pair<void*const,float>>>
+005b155a   RELOCATION_MATCH PASS   CList*>>>
+005b27d6   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 005b155a labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>'
+005b27d6   RELOCATION_MATCH PASS   erase
+005baeac   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z -> 005ba9f9 labelled 'std::__distance<std::_Rb_tree_iterator<EClothingSuitPart>>'
+005baeac   RELOCATION_MATCH PASS   _Rb_tree_iterator<EClothingSuitPart>>
+005cbfc1   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 005cbe5d labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>'
+005cbfc1   RELOCATION_MATCH PASS   CComponent*const,long>>>
+005d847a   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 005d8218 labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>'
+005d847a   RELOCATION_MATCH PASS   pair<unsigned_long_const,long>>>
+00c2d9b0   RELOCATION_MATCH PASS   ~CSegment
+
+WINS: 9
+  004133a0 RELOCATION_MATCH CCharString::??_GCCharString@@QAEPAXI@Z
+  00535320 RELOCATION_MATCH std::??$find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z
+  00580133 RELOCATION_MATCH std::??$distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0@Z
+  005b155a RELOCATION_MATCH std::??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+  005b27d6 RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+  005baeac RELOCATION_MATCH std::??$distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0@Z
+  005cbfc1 RELOCATION_MATCH std::??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0@Z
+  005d847a RELOCATION_MATCH std::??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0@Z
+  00c2d9b0 RELOCATION_MATCH CSegment::??1CSegment@@QAE@XZ
+addr       parity           behav  name
+004b8330   RELOCATION_MATCH PASS   CObjective>
+005790fc   RELOCATION_MATCH PASS   ExperienceSpendInfo>
+0058119b   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 0057f906 labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<void*const,float>>>'
+0058119b   RELOCATION_MATCH PASS   erase
+005b1975   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 005b155a labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,NUISystem::CList*>>>'
+005b1975   RELOCATION_MATCH PASS   CList*>>>
+005ba7f9   RELOCATION_MATCH PASS   find<EClothingSuitPart*,EClothingSuitPart>
+005bbb34   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z -> 005ba9f9 labelled 'std::__distance<std::_Rb_tree_iterator<EClothingSuitPart>>'
+005bbb34   RELOCATION_MATCH PASS   erase
+005cc31b   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 005cbe5d labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<NUISystem::CComponent*const,long>>>'
+005cc31b   RELOCATION_MATCH PASS   erase
+005d8730   WARN RELOC_NAME: ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0ABUinput_iterator_tag@0@@Z -> 005d8218 labelled 'std::__distance<std::_Rb_tree_iterator<std::pair<unsigned_long_const,long>>>'
+005d8730   RELOCATION_MATCH PASS   erase
+00cd2ccc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004b8330 RELOCATION_MATCH std::??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z
+  005790fc RELOCATION_MATCH std::??$uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@@Z
+  0058119b RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEIABQAX@Z
+  005b1975 RELOCATION_MATCH std::??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0@Z
+  005ba7f9 RELOCATION_MATCH std::??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z
+  005bbb34 RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEIABW4EClothingSuitPart@@@Z
+  005cc31b RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+  005d8730 RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEIABK@Z
+  00cd2ccc RELOCATION_MATCH CScreenFilterSThingByPass::??_GCScreenFilterSThingByPass@@QAEPAXI@Z
+addr       parity           behav  name
+0052e0a0   WARN RELOC_NAME: ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z -> 0052dec0 labelled 'std::__find<std::set<NUISystem::EEvent>::iterator,NUISystem::EEvent>'
+0052e0a0   RELOCATION_MATCH PASS   EEvent>
+0057f906   RELOCATION_MATCH PASS   pair<void*const,float>>>
+005aecc0   WARN RELOC_NAME: ?BuyItem@CTCShop@@QAEXJ@Z -> 00774d20 labelled '_global::CTCShop_SellHighlightedItem'
+005aecc0   RELOCATION_MATCH PASS   SellItem
+005b2779   RELOCATION_MATCH PASS   erase
+005ba9f9   RELOCATION_MATCH PASS   _Rb_tree_iterator<EClothingSuitPart>>
+005cbe5d   RELOCATION_MATCH PASS   CComponent*const,long>>>
+005d8218   RELOCATION_MATCH PASS   pair<unsigned_long_const,long>>>
+00755c60   RELOCATION_MATCH PASS   pair<long,long>>>
+00ecca10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  0052e0a0 RELOCATION_MATCH std::??$find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@@Z
+  0057f906 RELOCATION_MATCH std::??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+  005aecc0 RELOCATION_MATCH CTCInventoryTrade::?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  005b2779 RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEIABQAVCComponent@NUISystem@@@Z
+  005ba9f9 RELOCATION_MATCH std::??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+  005cbe5d RELOCATION_MATCH std::??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+  005d8218 RELOCATION_MATCH std::??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+  00755c60 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@0@ABU10@@Z
+  00ecca10 RELOCATION_MATCH NScript::CV_SickChildScript::CTalkingTrader2::??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z

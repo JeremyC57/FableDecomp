@@ -1,0 +1,11 @@
+# leaf ?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@QBEAAW4EEvent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?_M_increment@?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$set@W4EEvent@NUISystem@@@std@@QAE?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$set@W4EEvent@NUISystem@@@std@@QAE?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??E?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@QAEAAU01@XZ
+NEQ	NEQ	0052dec0	a	pickany	92	95	y	y	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YA?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@@Z

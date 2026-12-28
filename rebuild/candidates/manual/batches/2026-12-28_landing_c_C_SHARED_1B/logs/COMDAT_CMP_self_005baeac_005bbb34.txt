@@ -1,0 +1,7 @@
+selection	2	2	same
+size	24	24	same
+value	0	0	same
+bytes	137eb90e81f26bf7bef6e0c819171bd8e4d097f3	137eb90e81f26bf7bef6e0c819171bd8e4d097f3	same
+relocs	1	1	same
+  reloc	+f	type 20	??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+IDENTICAL

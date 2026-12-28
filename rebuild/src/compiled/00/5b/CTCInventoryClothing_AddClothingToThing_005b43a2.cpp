@@ -1,4 +1,5 @@
 // CTCInventoryClothing::AddClothingToThing(long, CThing*) -- dress a thing in a clothing item or a whole hero suit, replacing the worn pieces it displaces
+// Leaf: ?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Name fix (agentNF 2026-11-10): `worn` is the shared STLport 4.6 list<long> (was a local CLongList): _List_base ctor 0x0042AB58 /
@@ -7,10 +8,11 @@
 #include "fable_compiler.h"
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
-#pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_STLP_FIND
+#define FABLE_RETAIL_STLP_VECTOR
 #include "stlport/fable_containers.h"   // free 0x00BFEA14
 
 #define FABLE_RETAIL_CCHARSTRING
@@ -18,87 +20,60 @@
 // STLport 4.6 list<long> (stlport/fable_containers.h): _List_base constructor 0x0042AB58 / destructor 0x0042AB73 out of line
 // (FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE), erase(iterator) out of line at 0x00429B02 (explicit specialisation, declared only).
 template<> std::list<long>::iterator std::list<long>::erase(std::list<long>::iterator position);   // 0x00429B02
-struct CLongVector {                                           // STLport vector<long> (12 bytes)
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    CLongVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CLongVector() { if (_M_start) free(_M_start); }
-    void push_back_005bba94(const long& value);                         // 0x005BBA94
-};
-long* __fastcall FindLong(long* first, long* last, const long& value);   // 0x005BA7F9 (std::find)
-
-struct SNode { long _M_color; SNode* _M_parent; SNode* _M_left; SNode* _M_right; long first; long second; };
-SNode* __cdecl Successor(SNode* node);                         // 0x004292C0
-struct CSuitPartMap {                                          // map<EClothingSuitPart, long> (12 bytes)
-    SNode* _M_header; unsigned long _M_node_count; long _M_key_compare;
-    SNode* begin() const { return _M_header->_M_left; }
-    SNode* end() const { return _M_header; }
-};
-
-struct CDefBase {
-    virtual void v00();
-    virtual void Destroy() const;                              // slot 1
-    mutable long RefCount;                                     // +0x04
-};
-template<class T> class CDefPointer;
-class CDefClassBase : public CDefBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // GetSubDef<CHeroSuitDef> 0x005935C4 / <CAppearanceModifierDef> 0x0057FF92 (Ego_r / FableWin templates)
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
-    T* operator->() const { return Object; }
-};
-// Layout: retail CAppearanceModifierDef (Ego_r.pdb - 8, the two 16-byte containers are 12 in retail).
-class CAppearanceModifierDef : public CDefClassBase { public:
-    unsigned char _pad08[0x44 - 0x08];
-    bool IsRemoveable;                                         // +0x44
-    unsigned char _pad45[0x4c - 0x45];
-    long SuitPart;                                             // +0x4c
-};
-class CHeroSuitDef : public CDefClassBase { public:
-    unsigned char _pad08[0x28 - 0x08];
-    CSuitPartMap Parts;                                        // +0x28
-};
-class CThingBaseDef : public CDefClassBase { public: };
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
-};
-class CGameDefinitionManager : public CDefinitionManager
+#include "engine/EClothingSuitPart.h"
+template<> void std::vector<EClothingSuitPart>::push_back(const EClothingSuitPart&);   // 0x005BBA94
+// std::find<EClothingSuitPart*, EClothingSuitPart> 0x005BA7F9, declared by FABLE_RETAIL_STLP_FIND
+#include "stlport/fable_algorithm.h"
+// The definitions and their lookups come from the shared headers. The bodies of GetSubDef<CHeroSuitDef> 0x005935C4, GetSubDef<CAppearanceModifierDef>
+// 0x0057FF92 and GetDef<CThingBaseDef> 0x0042AF3C are the ones the landed 0x005B8743 has; Fable.exe calls all three out of line.
+// They stand here as specialisations because the function needs them in sight: with declarations alone it has 1,015 bytes. No keyword or pragma is
+// needed, VC7.1 calls them by itself.
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CHEROSUITDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CHeroSuitDef.h"
+#include "engine/CAppearanceModifierDef.h"
+#include "engine/CThingBaseDef.h"
+#pragma optimize("s", on)                                    // below the includes: the headers' own inline functions stay as their homes have them
+template <> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
 {
-};
-void* FindDef_43a2_0();
-void* FindDef_43a2_1();
-void* FindDef_43a2_2();
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
-{
-    void* def = FindDef_43a2_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+    const CSubDefInfo* info = GetPSubDefInfo(CHeroSuitDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
 }
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+template <> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
 {
-    void* def = FindDef_43a2_1();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+    const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
 }
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
+template <> bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
 {
-    void* def = FindDef_43a2_2();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (!def.IsNull()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
 }
-#pragma auto_inline(on)
-
 // NF51 (round 7): the UI component and the deletion come from the shared headers (were local CComponentList / SActionParamPair /
 // NUISystem::CComponent models; the string is fable_string.h). The 8-byte "pair<unsigned long, list<CComponent*> >" is
 // NUISystem::CDeletion {Method, AssociatedParents} (engine/NUISystem_CDeletion.h): it goes to CComponent slot 62 (+0xF8)
@@ -111,7 +86,7 @@ template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(
 #define FABLE_RETAIL_CDELETION
 #include "engine/NUISystem_CComponent.h"
 #include "engine/NUISystem_CDeletion.h"
-struct SClothingEntry { long SuitPart; NUISystem::CComponent* Component; };
+struct SClothingEntry { EClothingSuitPart SuitPart; NUISystem::CComponent* Component; };
 struct CClothingEntryVector {
     SClothingEntry* _M_start;
     SClothingEntry* _M_finish;
@@ -126,9 +101,11 @@ class CTCHeroAttachableAppearanceModifiers { public:                  // interfa
     void RemoveAllAppearanceModifiers(long type);              // 0x00706640
     void AddAppearanceModifierWithReplace(long def);           // 0x00706950
 };
-#include "engine/CVectorMap.h"
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is compiled for speed
+#include "engine/CVectorMap.h"
+#pragma optimize("s", on)                                    // the opt-in above ends in the command line's mode
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing { public:
     unsigned char  _pad00[0x20];
@@ -170,7 +147,6 @@ class CTCInventoryClothing : public NInventory::CTCInventoryBase { public:
 };
 // R&D I-3: the list ctor's same-TU out-of-line body (it builds only the sentinel) lets the default allocator
 // temporary be homed in the dead byte of the `thing` argument slot, as in retail.
-#pragma auto_inline(off)
 template<> std::_List_base<long, std::allocator<long> >::_List_base(const std::allocator<long>&)
     : _M_node(std::allocator<std::_List_node<long> >(), 0)
 {
@@ -179,7 +155,6 @@ template<> std::_List_base<long, std::allocator<long> >::_List_base(const std::a
     n->_M_prev = n;
     _M_node._M_data = n;
 }
-#pragma auto_inline(on)
 void CTCInventoryClothing::AddClothingToThing(long item, CThing* thing)
 {
     CTCHeroAttachableAppearanceModifiers* modifiers;
@@ -191,7 +166,7 @@ void CTCInventoryClothing::AddClothingToThing(long item, CThing* thing)
         modifiers->GetAppearanceModifierList(worn, (EHeroAttachableAppearanceModifierType)2);
         if (itemDef->GetSubDef(&suitDef)) {
             std::list<long>::iterator node = worn.begin();
-            CLongVector keptParts;
+            std::vector<EClothingSuitPart> keptParts;
             for (; node != worn.end(); ++node) {
                 CDefPointer<const CThingBaseDef> wornDef;
                 CDefPointer<const CAppearanceModifierDef> wornModifier;
@@ -200,19 +175,20 @@ void CTCInventoryClothing::AddClothingToThing(long item, CThing* thing)
                         if (wornModifier->IsRemoveable)
                             modifiers->RemoveAppearanceModifier(*node);
                         else
-                            keptParts.push_back_005bba94(wornModifier->SuitPart);
+                            keptParts.push_back(wornModifier->SuitPart);
                     }
                 }
             }
-            for (SNode* part = suitDef->Parts.begin(); part != suitDef->Parts.end(); part = Successor(part)) {
+            for (std::map<EClothingSuitPart, long>::const_iterator part = suitDef->SuitParts.begin(); part != suitDef->SuitParts.end(); ++part) {
                 if (GetNumberOfItemsOfTypeInInventory(part->second) > 0) {
-                    if (FindLong(keptParts._M_start, keptParts._M_finish, part->first) == keptParts._M_finish)
+                    EClothingSuitPart* kept = std::find(keptParts.begin(), keptParts.end(), part->first);
+                    if (kept == keptParts.end())
                         modifiers->AddAppearanceModifierWithReplace(part->second);
                 }
             }
         } else {
             CDefPointer<const CAppearanceModifierDef> clothing;
-            long suitPart = 0;
+            EClothingSuitPart suitPart = (EClothingSuitPart)0;
             if (itemDef->GetSubDef(&clothing))
                 suitPart = clothing->SuitPart;
             std::list<long>::iterator it = worn.begin();
@@ -232,7 +208,7 @@ void CTCInventoryClothing::AddClothingToThing(long item, CThing* thing)
             }
             modifiers->RemoveAllAppearanceModifiers(2);
             modifiers->AddAppearanceModifierWithReplace(item);
-            if (ParentThing == thing && clothing.Object && !clothing->IsRemoveable) {
+            if (ParentThing == thing && !clothing.IsNull() && !clothing->IsRemoveable) {
                 CClothingEntryVector* entries = &ClothingEntries;
                 SClothingEntry* entry = entries->_M_start;
                 while (entry != ClothingEntries._M_finish) {

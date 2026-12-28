@@ -1,30 +1,11 @@
-// Byte-exact reconstruction of _Cons_val at 0x004b8330
-// std::allocator<std::pair<CCharString const, std::pair<long,long> > >::_Cons_val
-// Copy-constructs pair<CCharString const, pair<long,long> > at *dst from *src.
-
-inline void* operator new(unsigned int, void* p) { return p; }
-
-class CCharString { public:
-    char* p;                       // +0
-    CCharString(const CCharString&); // copy ctor -> retail 0x0099b720 (external)
-};
-
-struct LongPair { long first; long second; };
-
-// pair<CCharString const, pair<long,long> >
-struct MyPair {
-    CCharString first;   // +0
-    LongPair    second;  // +4, +8
-};
-
-// _Cons_val(allocator* [ecx unused], pair* dst, pair* src)
-// Retail codegen: ecx=dst(self), edx=src. Model as __fastcall(dst, src).
-void __fastcall pair_long_long_____Cons_val(MyPair* dst, MyPair* src)
-{
-    if (dst) {
-        // placement copy-construct the CCharString member (thiscall: ecx=dst, push src)
-        new (dst) CCharString(src->first);
-        dst->second.first  = src->second.first;
-        dst->second.second = src->second.second;
-    }
-}
+// std::_Construct(pair<const CCharString, pair<long, long> >*, const pair<const CCharString, pair<long, long> >&) -- STLport 4.6 _construct.h: null-tested placement copy
+// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@0@ABU10@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00755C60, __fastcall; nothing in Fable.exe refers to it.
+// Name: descriptive by its place, among the functions of map<CCharString, pair<long, long> >; two names in the bytes: a CCharString and two words.
+// Callee: CCharString::CCharString(const CCharString&) 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+typedef std::pair<const CCharString, std::pair<long, long> > Value;
+template void __fastcall std::_Construct(Value*, const Value&);

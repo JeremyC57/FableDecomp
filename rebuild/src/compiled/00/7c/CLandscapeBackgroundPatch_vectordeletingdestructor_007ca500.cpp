@@ -1,19 +1,15 @@
-class CBaseObject;
-class CBaseObjectPointer;
+// std::pair<CIntelligentPointer<CThingObject>, bool>::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_G?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007CA500, thiscall, `ret 4`; nothing in Fable.exe refers to it.
+// Name: descriptive by its place, among the functions of list<pair<CIntelligentPointer<CThingObject>, bool> > (CTCHeroReceiveItems::Items). The element has no
+//    deleting destructor of its own here: that one is virtual and stands in another unit.
+// Callee: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10.
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-    void* vftable;
-};
-
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(self))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    if (flags & 1)
-        operator delete(self);
-    return self;
+#include "stlport/fable_containers.h"
+class CThingObject;
+typedef std::pair<CIntelligentPointer<CThingObject>, bool> Value;
+namespace {
+// Fidelity: scaffolding, not retail: makes the compiler emit the deleting destructor.
+void DeleteObject(Value* object) { delete object; }
 }

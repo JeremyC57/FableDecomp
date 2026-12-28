@@ -1,0 +1,36 @@
+orphan check: 32 symbols to census (--symbols)
+orphan check: 46565 landed candidate objects
+orphan check: preprocessor cache 50770 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 46564 hits (4206 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$_Construct@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@0@ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CLoadMessage@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CSegment@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z: 11 landed objects define or reference it, 11 not cleared
+  ??_G?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCLoadMessage@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCObjective@CQuestManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalRenderDisable@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCSalRenderPan@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCSalSw3DVoice@@UAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ??_GCScreenFilterSThingByPass@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSegment@@QAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared

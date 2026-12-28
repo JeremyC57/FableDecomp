@@ -1,0 +1,15 @@
+# leaf ??_GCSegment@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	n	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c2dcc0	b,c	pickany	7	7	n	n	??1?$PKCTRList@UCSegment@@@@UAE@XZ
+EQ	EQ	00c2d9b0	a,b,c	pickany	8	8	y	y	??1CSegment@@QAE@XZ
+EQ	EQ	00c2dde0	b,c	pickany	7	7	n	n	??1?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+EQ	EQ	00c2e030	a2,b,c	pickany	73	73	n	n	??1CSegmentList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L894
+EQ	EQ	01213b88	a2	static	10	-	n	n	__ehhandler$??1CSegmentList@@UAE@XZ
+EQ	EQ	00c2e080	c	pickany	30	30	n	n	??_GCSegmentList@@UAEPAXI@Z
+EQ	EQ	00c2dbe0	b,c	strong	168	168	n	n	??1CSegmentFile@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L930
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L931
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L943
+EQ	EQ	01213be6	a2	static	10	-	n	n	__ehhandler$??1CSegmentFile@@QAE@XZ

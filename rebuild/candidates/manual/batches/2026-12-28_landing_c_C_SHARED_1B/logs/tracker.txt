@@ -1,0 +1,45 @@
+moves 42 expected 42
+
+MOVE	004b7630	standin	->	agree_descriptive	1	??_GCObjective@CQuestManager@@QAEPAXI@Z
+MOVE	004b8330	standin	->	agree_descriptive	1	??$_Construct@VCObjective@CQuestManager@@V12@@std@@YIXPAVCObjective@CQuestManager@@ABV12@@Z
+MOVE	0052dec0	split_unknown	->	agree_descriptive	1	??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z
+MOVE	0052e0a0	standin	->	agree_descriptive	1	??$find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@U?$_Const_traits@W4EEvent@NUISystem@@@std@@@0@U10@0ABW4EEvent@NUISystem@@@Z
+MOVE	00534f20	split_unknown	->	agree_std	1	??$__find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z
+MOVE	00535320	standin	->	agree_descriptive	1	??$find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z
+MOVE	00578c8d	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@ABU__false_type@0@@Z
+MOVE	005790fc	agree_unverified	->	agree_descriptive	1	??$uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@@Z
+MOVE	0057f906	split_unknown	->	agree_descriptive	1	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+MOVE	00580133	standin	->	agree_descriptive	1	??$distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0@Z
+MOVE	005b155a	split_unknown	->	agree_descriptive	1	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+MOVE	005b157d	split_fixable	->	agree_pdb	1	??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z
+MOVE	005b1975	standin	->	agree_descriptive	1	??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0@Z
+MOVE	005ba30d	split_unknown	->	agree_std	1	??$__find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+MOVE	005ba7f9	split_unknown	->	agree_descriptive	1	??$find@PAW4EClothingSuitPart@@W41@@std@@YIPAW4EClothingSuitPart@@PAW41@0ABW41@@Z
+MOVE	005ba9f9	split_unknown	->	agree_descriptive	1	??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+MOVE	005baeac	standin	->	agree_descriptive	1	??$distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0@Z
+MOVE	005bba94	split_fixable	->	agree_pdb	1	?push_back@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@QAEXABW4EClothingSuitPart@@@Z
+MOVE	005cbe5d	split_unknown	->	agree_descriptive	1	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+MOVE	005cbfc1	standin	->	agree_descriptive	1	??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@0@0@Z
+MOVE	005d8218	split_unknown	->	agree_descriptive	1	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+MOVE	005d847a	standin	->	agree_descriptive	1	??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@0@0@Z
+MOVE	00755c60	standin	->	agree_descriptive	1	??$_Construct@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@0@ABU10@@Z
+MOVE	007ca500	standin	->	agree_descriptive	1	??_G?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAEPAXI@Z
+MOVE	00c2d9b0	split_unknown	->	agree_descriptive	1	??1CSegment@@QAE@XZ
+MOVE	00c2dca0	standin	->	agree_descriptive	1	??_GCSegment@@QAEPAXI@Z
+MOVE	00c309e0	split_unknown	->	agree_descriptive	1	??1CLoadMessage@@QAE@XZ
+MOVE	00c30a90	standin	->	agree_descriptive	1	??_GCLoadMessage@@QAEPAXI@Z
+MOVE	00c55130	split_unknown	->	agree_descriptive	1	??1CSalSw3DVoice@@UAE@XZ
+MOVE	00c55660	standin	->	agree_descriptive	1	??_GCSalSw3DVoice@@UAEPAXI@Z
+MOVE	00c6da30	split_unknown	->	agree_descriptive	1	??1CSalRenderPan@@UAE@XZ
+MOVE	00c6e1d0	standin	->	agree_descriptive	1	??_GCSalRenderPan@@UAEPAXI@Z
+MOVE	00c6e780	split_unknown	->	agree_descriptive	1	??1CSalRenderDisable@@UAE@XZ
+MOVE	00c6ecb0	standin	->	agree_descriptive	1	??_GCSalRenderDisable@@UAEPAXI@Z
+MOVE	00cd2ccc	standin	->	agree_pdb	1	??_GCScreenFilterSThingByPass@@QAEPAXI@Z
+MOVE	00cdbc50	split_fixable	->	agree_pdb	1	??1TeleportData@CQ_AmbushTradersScript@NScript@@QAE@XZ
+MOVE	00cdbd00	standin	->	agree_pdb	1	??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
+MOVE	00ea5130	standin	->	agree_pdb	1	??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z
+MOVE	00ecca10	standin	->	agree_pdb	1	??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z
+MOVE	00f35b40	split_fixable	->	agree_pdb	1	??1CEntityScriptBase@@UAE@XZ
+MOVE	01216160	agree_unverified	->	agree_std	1	??1CSalSw3DVoice@@UAE@XZ
+MOVE	01216168	agree_unverified	->	agree_std	1	??1CSalSw3DVoice@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
