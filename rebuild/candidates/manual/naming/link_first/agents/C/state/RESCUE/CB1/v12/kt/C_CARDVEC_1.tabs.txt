@@ -1,0 +1,186 @@
+## 004da61a obj_old
+GATE2 OK
+## 004da61a obj
+GATE2 OK
+## 004da636 obj_old
+GATE2 OK
+## 004da636 obj
+GATE2 OK
+## 004db97b obj_old
+GATE2 OK
+## 004db97b obj
+004db97b.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004db97b.obj ??_7CObjectAugmentationsDef@@6B@ retail 01243974 slots 25 OK notes 0
+  0 OK 004ecae1 ??_ECObjectAugmentationsDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004db9c8 obj_old
+GATE2 OK
+## 004db9c8 obj
+004db9c8.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004db9c8.obj ??_7CObjectAugmentationsDef@@6B@ retail 01243974 slots 25 OK notes 0
+  0 OK 004ecae1 ??_ECObjectAugmentationsDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dbaaf obj_old
+GATE2 OK
+## 004dbaaf obj
+004dbaaf.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004dbaaf.obj ??_7CShopDef@@6B@ retail 01241f9c slots 25 OK notes 0
+  0 OK 004e26d5 ??_ECShopDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004ebc16 obj_old
+GATE2 OK
+## 004ebc16 obj
+GATE2 OK
+## 004ebca9 obj_old
+GATE2 OK
+## 004ebca9 obj
+GATE2 OK
+## 004ebd8d obj_old
+GATE2 OK
+## 004ebd8d obj
+GATE2 OK
+## 004ebdb0 obj_old
+GATE2 OK
+## 004ebdb0 obj
+GATE2 OK
+## 004ebdf1 obj_old
+004ebdf1.obj ??_7CCardPositionsDef@@6B@ retail 012439dc slots 25 OK notes 0
+  0 OK 004ebe96 ??_ECCardPositionsDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004ebdf1 obj
+004ebdf1.obj ??_7CCardPositionsDef@@6B@ retail 012439dc slots 25 OK notes 0
+  0 OK 004ebe96 ??_ECCardPositionsDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004ebe62 obj_old
+GATE2 OK
+## 004ebe62 obj
+GATE2 OK
+## 004ebedb obj_old
+GATE2 OK
+## 004ebedb obj
+GATE2 OK
+## 004ebf32 obj_old
+GATE2 OK
+## 004ebf32 obj
+GATE2 OK
+## 004ec01c obj_old
+GATE2 OK
+## 004ec01c obj
+GATE2 OK
+## 004ec03f obj_old
+GATE2 OK
+## 004ec03f obj
+GATE2 OK
+## 004ec08a obj_old
+004ec08a.obj ??_7CCardDef@@6B@ retail 01243a44 slots 25 OK notes 0
+  0 OK 004ec0d4 ??_ECCardDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004ec08a obj
+004ec08a.obj ??_7CCardDef@@6B@ retail 01243a44 slots 25 OK notes 0
+  0 OK 004ec0d4 ??_ECCardDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004ec0b3 obj_old
+GATE2 OK
+## 004ec0b3 obj
+GATE2 OK
+## 004ec10f obj_old
+GATE2 OK
+## 004ec10f obj
+GATE2 OK
+## 004f9a90 obj_old
+GATE2 OK
+## 004f9a90 obj
+GATE2 OK
+## 004f9d7b obj_old
+GATE2 OK
+## 004f9d7b obj
+GATE2 OK
+## 004f9db7 obj_old
+GATE2 OK
+## 004f9db7 obj
+GATE2 OK
+## 004f9f62 obj_old
+GATE2 OK
+## 004f9f62 obj
+GATE2 OK
+## 004f9fa3 obj_old
+GATE2 OK
+## 004f9fa3 obj
+GATE2 OK
+## 004fa087 obj_old
+GATE2 OK
+## 004fa087 obj
+GATE2 OK
+## 004fa1f0 obj_old
+GATE2 OK
+## 004fa1f0 obj
+GATE2 OK
+## 004fa22c obj_old
+GATE2 OK
+## 004fa22c obj
+GATE2 OK
+## 004fa277 obj_old
+004fa277.obj ??_7CCardDef@@6B@ retail 01243a44 slots 26 BAD notes 1
+  0 BAD 004ec0d4 ??_ECCardDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  25 BAD retail slot 73614843 is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD
+## 004fa277 obj
+004fa277.obj ??_7CCardDef@@6B@ retail 01243a44 slots 25 OK notes 0
+  0 OK 004ec0d4 ??_ECCardDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004fa3e3 obj_old
+GATE2 OK
+## 004fa3e3 obj
+GATE2 OK
+## 004fa434 obj_old
+GATE2 OK
+## 004fa434 obj
+GATE2 OK
+## 004fa516 obj_old
+GATE2 OK
+## 004fa516 obj
+GATE2 OK
+## 0067cad0 obj_old
+GATE2 OK
+## 0067cad0 obj
+0067cad0.obj ??_7CBlurredAttitudesDef@@6B@ retail 0125b8ac slots 25 OK notes 0
+  0 OK 0067c520 ??_ECBlurredAttitudesDef@@UAEPAXI@Z ??_G bytes EQ (70)
+0067cad0.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 25 OK notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0067cad0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0067cad0.obj ??_7CParentDefClassBase@@6B@ retail 01230cbc slots 25 OK notes 0
+  0 OK 004303f0 ??_ECParentDefClassBase@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK
+## 0067cc50 obj_old
+0067cc50.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 2 BAD notes 1
+  0 BAD 0042d9a0 ?b00@CResource@@UAEXXZ want ??_ECDefPointeeBase@@UAEPAXI@Z;??_GCDefPointeeBase@@UAEPAXI@Z
+  1 BAD 0042d930 ??_ECDefPointeeBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0042d940 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 2 emitted (our table is short)
+GATE2 BAD
+## 0067cc50 obj
+0067cc50.obj ??_7CBlurredAttitudesDef@@6B@ retail 0125b8ac slots 25 OK notes 0
+  0 OK 0067c520 ??_ECBlurredAttitudesDef@@UAEPAXI@Z ??_G bytes EQ (70)
+0067cc50.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 25 OK notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0067cc50.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0067cc50.obj ??_7CParentDefClassBase@@6B@ retail 01230cbc slots 25 OK notes 0
+  0 OK 004303f0 ??_ECParentDefClassBase@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK
+## 0067cdd0 obj_old
+GATE2 OK
+## 0067cdd0 obj
+0067cdd0.obj ??_7CBlurredAttitudesDef@@6B@ retail 0125b8ac slots 25 OK notes 0
+  0 OK 0067c520 ??_ECBlurredAttitudesDef@@UAEPAXI@Z ??_G bytes EQ (70)
+0067cdd0.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 25 OK notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0067cdd0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0067cdd0.obj ??_7CParentDefClassBase@@6B@ retail 01230cbc slots 25 OK notes 0
+  0 OK 004303f0 ??_ECParentDefClassBase@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

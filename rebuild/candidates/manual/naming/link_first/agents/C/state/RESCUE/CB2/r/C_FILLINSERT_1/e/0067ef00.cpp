@@ -4,6 +4,4 @@
 #define FABLE_RETAIL_STLP_VECTOR
 #include "engine/CDegradableInfo.h"
 #include "stlport/fable_containers.h"
-namespace std {
-template void vector<CDegradableInfo>::_M_fill_insert(iterator, size_type, const value_type&);
-}
+template void std::vector<CDegradableInfo>::_M_fill_insert(CDegradableInfo*, unsigned int, const CDegradableInfo&);

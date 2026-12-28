@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp b/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
-index 15256ed..626ae07 100644
+index 15256ed..031b6f4 100644
 --- a/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
 +++ b/rebuild/src/compiled/00/7a/STLport_Mfillinsert_007afe20.cpp
 @@ -1,4 +1,4 @@
@@ -8,3 +8,14 @@ index 15256ed..626ae07 100644
  // Flags: /Gr
  #define FABLE_RETAIL_CTHINGPHYSICAL
  #define FABLE_RETAIL_CTHINGCREATUREBASE
+@@ -15,8 +15,4 @@
+ #include "engine/CIntelligentPointer.h"
+ #include "stlport/fable_containers.h"
+ 
+-namespace std {
+-template void vector<CIntelligentPointer<CThingAICreature> >::_M_fill_insert(CIntelligentPointer<CThingAICreature>*,
+-                                                                             unsigned int,
+-                                                                             const CIntelligentPointer<CThingAICreature>&);
+-}
+\ No newline at end of file
++template void std::vector<CIntelligentPointer<CThingAICreature> >::_M_fill_insert(CIntelligentPointer<CThingAICreature>*, unsigned int, const CIntelligentPointer<CThingAICreature>&);
