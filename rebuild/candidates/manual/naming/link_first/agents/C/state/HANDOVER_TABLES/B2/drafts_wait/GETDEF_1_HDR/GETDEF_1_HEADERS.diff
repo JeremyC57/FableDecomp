@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CTCBed.h
++++ b/rebuild/include/engine/CTCBed.h
+@@ -26,6 +26,11 @@
+     void Clear();
+ #endif
+     void StartGetOutOfBedAnimation(long animation);                      // 0x00746A70
++#ifdef FABLE_RETAIL_CTCBED_ONCREATE
++    // Opt-in (kit C_GETDEF_1, row 0x00746860): ?OnCreate@CTCBed@@UAEXXZ in Ego_r.pdb, Ego_d.pdb and FableWin.pdb. A declaration that
++    // overrides slot 4 of CTCBase: no layout change.
++    virtual void OnCreate();                                             // slot 4, 0x00746860
++#endif
+ private:
+     bool                       Empty;                                    // +0x0c
+     bool                       GettingIn;                                // +0x0d
