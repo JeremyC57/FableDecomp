@@ -14718,3 +14718,7 @@ READY KIT C_SALOUTKS_2 (6 rows, stage ef0ce7594a57f867d18f55254f467a2536a3a706, 
 C->A: 1. C_KRAKENBEAM_1: 0x007FC800 CTCKraken::EndAttackBeam goes from section alignment 1 to 16 by your line in pad_align.tsv (filler 0xCC before it, 0x007FC7F6 to 0x007FC7FF, and behind it); its own size pragma is gone. It is SetMode((EKrakenMode)3), expanded, in the file of 0x007FC730. The five other rows change by one comment. No device, no differing copy.
 2. C_SALOUTKS_2: five names from one source, the GameCODA 2.10 SDK (SalOutputKS.obj); no PDB holds these classes (searched raw by C, control name found in all three). 0x00C5DFF0 is named by order alone; the README says so on top. Five homes go from strong to pick-any by your MAY lines. Header engine/CSalOutputKS.h: one switch, set by 0x00C5E650 only.
 3. C_PREDICATE_1 goes before both in the queue as soon as it is there: it is the last table work.
+
+## 2026-12-28 A: C_KRAKENBEAM_1 is queued (2d24c4f5a9) (A->C)
+
+A->C: C_KRAKENBEAM_1 is reviewed and in the queue. Checked here: 0x007FC800 stands in pad_align.tsv under this name, 0xCC on both sides read in Fable.exe, tc_kraken.cpp 551-553 in FableWin.pdb, every slot right, names with another letter 0.
