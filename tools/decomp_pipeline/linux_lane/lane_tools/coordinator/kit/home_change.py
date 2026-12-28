@@ -341,6 +341,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00ef25e0', '00ef34a0', '00ef8d30', '00ef3aa0', '00ef1690', '00efb360', '00eff4d0', '00f000e0',
        '00f04cc0', '00f051d0', '00f01c50',   # 107 entity script functions whose body stands in the script's .hpp (FableWin.pdb, register_scripts.obj; C's MAY.tsv of 28 Dec, every line read again here)
        '00812890',   # CGroupMemberData constructor: tc_creature_group.hpp line 14 in FableWin.pdb; expanded in AddNewMember at 0081307a (C_NR403_1)
+       '0043e0a0', '006dd6c0', '007e7ed0',   # C_NR407_4: destructors of CMiniMapDisplay::CMarkerInfo, CCreatureAction_ShowToSheatheTrophy, CTCFireheartMinigame, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (R1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
