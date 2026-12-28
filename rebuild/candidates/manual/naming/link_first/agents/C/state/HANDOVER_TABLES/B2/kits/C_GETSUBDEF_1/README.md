@@ -1,6 +1,6 @@
 # C_GETSUBDEF_1: rows use the one shared body of CDefClassBase::GetSubDef<CCreatureDef> and of CDefinitionManager::GetDef<CThingBaseDef>
 
-Account C kit, made on C's second machine. 53 rows, 48 new tests, 4 shared headers, each with switches that are off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at a682da34d1, gated at GATEDSHA.
+Account C kit, made on C's second machine. 53 rows, 48 new tests, 4 shared headers, each with switches that are off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at a682da34d1, gated at 40abde9465.
 
 **Used copies that differ from their home** (uc_count.py, all 53 rows)
 
