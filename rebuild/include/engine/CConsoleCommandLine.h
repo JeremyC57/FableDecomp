@@ -27,7 +27,11 @@ private:
     // CursorPosition; 0x009EC7CD..0x009EC7E7 reset to "" / false / 0. Bodies only, no layout change.
     friend class CConsole;
     void SetString(const CCharString& string) { CurrentEntry = string; CursorPosition = string.GetLength(); }
+#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_RESET_DECL
+    void Reset();                                                            // 0x009EA4F0, an ordinary function (lib_console2.cpp 401-405 in FableWin.pdb)
+#else
     void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
     // Opt-in (row 0x009EB2C0 CConsole::SetHelpBarString): all three PDBs ?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ (private; CConsole is the
@@ -44,5 +48,11 @@ FABLE_STATIC_ASSERT_AT(16, sizeof(CConsoleCommandLine)==0x10);
 inline CConsoleCommandLine::CConsoleCommandLine() : CurrentEntry(""), UserEntry(false), CursorPosition(0) { }
 inline CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine& other)
     : CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition) { }
+#endif
+#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_TEXT_CTOR_BODY
+// Opt-in, with FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD: the body of 0x009EEA10, written in the header (lib_console2.hpp line 235 in FableWin.pdb,
+// 0x030AC600). Fable.exe expands it in CConsole::SendMessageToUser 0x009EB260.
+inline CConsoleCommandLine::CConsoleCommandLine(const CCharString& entry)
+    : CurrentEntry(entry), UserEntry(false), CursorPosition(entry.GetLength()) { }
 #endif
 #endif

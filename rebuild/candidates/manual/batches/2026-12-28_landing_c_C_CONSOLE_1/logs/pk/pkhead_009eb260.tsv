@@ -1,0 +1,5 @@
+# leaf ?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	009eea10	b,c	pickany	61	61	n	n	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CConsoleCommandLine@@UAE@XZ
+EQ	EQ	009ee390	b,c	pickany	40	40	n	y	??_GCConsoleCommandLine@@UAEPAXI@Z
