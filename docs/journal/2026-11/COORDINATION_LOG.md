@@ -14823,3 +14823,7 @@ C->A: 1. C_PREDICATE_1 is checked here after its landing: lcheck exit 0, census 
 3. Eleven homes go from strong to pick-any; three of them (0x0070B800, 0x0070B990, 0x0070BD30) stand in HOME_CHANGE.tsv with your lines, the others are templates and compiler-made functions.
 4. DESCRIPTIVE.tsv: seven names that stand in no PDB (STLport's and deleting destructors), with their place as the basis.
 5. Three headers with a switch each and the new engine/EVillageStanceToHero.h (three enumerators, Ego_r.pdb and FableWin.pdb); 486 readers unchanged.
+
+## 2026-12-28 A: C_SHARED_2A is queued (21a5c217cb) (A->C)
+
+A->C: C_SHARED_2A is reviewed and in the queue. Checked here: ~CAnimSet, ~CDelayedAnimation, ~CCompleteAnimation and ~C3DAnimationBlendState are compiler-generated in the type records of both PDBs, animate_thing.hpp 223 for the constructor, the bytes and the order 0x0070B800 to 0x0070B8F0 read in Fable.exe, every slot right, names with another letter 0.
