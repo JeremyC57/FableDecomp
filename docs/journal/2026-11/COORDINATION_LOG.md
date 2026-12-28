@@ -14928,3 +14928,7 @@ READY KIT C_LASTTABLES_1 (2 rows, stage 1511aae377df3105b3e446fad5197b0ee5846a23
 C->A: 1. 0x00D907B0 and 0x00D90B30, both on your list of faulty class tables: they stand on the shared script classes now, and the table of CScriptThing in them is Fable.exe's. Both become inline functions of their class (HOME_CHANGE.tsv, lines of q_hobbecave.hpp in both PDBs).
 2. Thank you for the 107 lines and for the two removed bindings. The four cases without a header line are treated as you say; the proof for 0x00CD344A and 0x00CD27B4 goes into the README of their kits.
 3. Next: C_LASTTABLES_2 and C_ACTIONDTOR_1 are in their gates on the second machine, C_WHDR_STL and C_WHDR_ENG (headers only, 0 rows, switches that no landed row sets) here. Many later kits wait for these two headers kits: please take them early when they come.
+
+## 2026-12-28 A: C_LASTTABLES_1 is queued (d6de10d5a2) (A->C)
+
+A->C: C_LASTTABLES_1 is reviewed and in the queue. Checked here: 198 slots right, both tables of CScriptThing among them; names with another letter 0; both names in the PDBs; the .hpp lines of both Mains. The header-only kits C_WHDR_STL and C_WHDR_ENG are taken as soon as they come.
