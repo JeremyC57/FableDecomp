@@ -1,0 +1,38 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c1da30	?Receive@?$PKCMailbox@USFileReply@@@@QAEPAUSFileReply@@PAU2@@Z	?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ	__ehhandler$?Receive@?$PKCMailbox@USFileReply@@@@QAEPAUSFileReply@@PAU2@@Z	__ehhandler$?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ
+00c1db60	?ReplyToUser@CMailbox_00c1db60@@QAEXDPAX@Z	?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z	?Post@CMailboxQueue_00c1db60@@QAEJPAUSReply_00c1db60@@@Z	?Send@?$PKCMailbox@USFileReply@@@@QAEJPBUSFileReply@@@Z
+00c1db60	?ReplyToUser@CMailbox_00c1db60@@QAEXDPAX@Z	?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c1db60	?ReplyToUser@CMailbox_00c1db60@@QAEXDPAX@Z	?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z	__ehhandler$?ReplyToUser@CMailbox_00c1db60@@QAEXDPAX@Z	__ehhandler$?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z
+00c32060	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	??0CMailbox@@QAE@PAUCReplyHandler@@J@Z	??0?$PKCMailbox@USFileReply@@@@QAE@PAV?$PKCQueue@USFileReply@@@@J@Z
+00c32060	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	?Dispatch@CMailbox@@QAEPAXPAX@Z	?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ
+00c32060	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+00c3bf30	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z	?CreateConsoleVariable_00c4cc90@@YIPAVCMasterObject_00c4c8b0@@PAUIUserCallback@@K@Z	?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z
+00c3bf30	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z	?Finalize@CMasterObject_00c4c8b0@@QAE_NXZ	?Finalise@PKRACMasterObject@@QAE_NXZ
+00c3bf30	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z	?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKKPAEK@Z	?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z
+00c3bf30	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z	?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUCAsyncFileReader@@KKPAE@Z	?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z
+00c3bf30	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z	__ehhandler$?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	__ehhandler$?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+00c4c2f0	??0CLockedQueue_00c4c2f0@@QAE@PAX0@Z	??0PKRACMasterObject@@QAE@PAUIUserCallback@@K@Z
+00c4c370	??1CMasterObject_00c4c370@@QAE@XZ	??1PKRACMasterObject@@QAE@XZ	?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c4c370	??1CMasterObject_00c4c370@@QAE@XZ	??1PKRACMasterObject@@QAE@XZ	__ehhandler$??1CMasterObject_00c4c370@@QAE@XZ	__ehhandler$??1PKRACMasterObject@@QAE@XZ
+00c4c440	?Complete@CMasterObject_00c4cd80@@QAEXXZ	?Complete@PKRACMasterObject@@QAEXXZ	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c4c440	?Complete@CMasterObject_00c4cd80@@QAEXXZ	?Complete@PKRACMasterObject@@QAEXXZ	__ehhandler$?Complete@CMasterObject_00c4cd80@@QAEXXZ	__ehhandler$?Complete@PKRACMasterObject@@QAEXXZ
+00c4c6c0	?OnFinalized@CDependency_00c4c6c0@@QAEXXZ	?AddSent@PKRACMasterObject@@QAEXXZ	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c4c6c0	?OnFinalized@CDependency_00c4c6c0@@QAEXXZ	?AddSent@PKRACMasterObject@@QAEXXZ	__ehhandler$?OnFinalized@CDependency_00c4c6c0@@QAEXXZ	__ehhandler$?AddSent@PKRACMasterObject@@QAEXXZ
+00c4c7a0	?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z	?ReceiveObject@PKRACMasterObject@@QAEX_N@Z	?Complete@CMasterObject_00c4c7a0@@QAEXXZ	?Complete@PKRACMasterObject@@QAEXXZ
+00c4c7a0	?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z	?ReceiveObject@PKRACMasterObject@@QAEX_N@Z	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c4c7a0	?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z	?ReceiveObject@PKRACMasterObject@@QAEX_N@Z	__ehhandler$?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z	__ehhandler$?ReceiveObject@PKRACMasterObject@@QAEX_N@Z
+00c4cc90	?CreateConsoleVariable_00c4cc90@@YIPAUCConsoleVariable_00c4cc90@@PAX0@Z	?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z	??0CConsoleVariable_00c4cc90@@QAE@PAX0@Z	??0PKRACMasterObject@@QAE@PAUIUserCallback@@K@Z
+00c4cc90	?CreateConsoleVariable_00c4cc90@@YIPAUCConsoleVariable_00c4cc90@@PAX0@Z	?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c4cc90	?CreateConsoleVariable_00c4cc90@@YIPAUCConsoleVariable_00c4cc90@@PAX0@Z	?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z	__ehhandler$?CreateConsoleVariable_00c4cc90@@YIPAUCConsoleVariable_00c4cc90@@PAX0@Z	__ehhandler$?Create@PKRACMasterObject@@SIPAV1@PAUIUserCallback@@K@Z
+00c4cd80	?Finalize@CMasterObject_00c4cd80@@QAE_NXZ	?Finalise@PKRACMasterObject@@QAE_NXZ	??1CMasterObject_00c4cd80@@QAE@XZ	??1PKRACMasterObject@@QAE@XZ
+00c4cd80	?Finalize@CMasterObject_00c4cd80@@QAE_NXZ	?Finalise@PKRACMasterObject@@QAE_NXZ	?Complete@CMasterObject_00c4cd80@@QAEXXZ	?Complete@PKRACMasterObject@@QAEXXZ
+00c4cd80	?Finalize@CMasterObject_00c4cd80@@QAE_NXZ	?Finalise@PKRACMasterObject@@QAE_NXZ	?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c4cd80	?Finalize@CMasterObject_00c4cd80@@QAE_NXZ	?Finalise@PKRACMasterObject@@QAE_NXZ	__ehhandler$?Finalize@CMasterObject_00c4cd80@@QAE_NXZ	__ehhandler$?Finalise@PKRACMasterObject@@QAE_NXZ
+00c4ceb0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GPKRACMasterObject@@QAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c4c370@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1PKRACMasterObject@@QAE@XZ
+00c62e60	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+012141c0	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z
+01214e90	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+01214e98	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+01214ea0	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+01214ea8	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z
+012164c0	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z

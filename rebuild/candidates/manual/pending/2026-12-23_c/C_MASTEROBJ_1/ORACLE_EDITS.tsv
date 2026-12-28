@@ -1,0 +1,14 @@
+address	field	old	new
+00c1db60	name	_global::Mailbox_ProcessReplyMessage	CUserMailboxCallback::ReplyToUser
+00c3bf30	name	CAsyncFileReader::ReadRemote	CAudioFile::ReadRemote
+00c4c2f0	name	CLockedQueue_00c4c2f0::CLockedQueue_00c4c2f0	PKRACMasterObject::PKRACMasterObject
+00c4c330	name	CDebugString::AddString	PKRACMasterObject::AddFailure
+00c4c370	name	_global::PKRACMasterObject_FinalizeObject	PKRACMasterObject::~PKRACMasterObject
+00c4c440	name	CMasterObject_00c4cd80::Complete	PKRACMasterObject::Complete
+00c4c6c0	name	_global::PKRACDependency_OnFinalized	PKRACMasterObject::AddSent
+00c4c7a0	name	_global::RACMasterObject_ReceiveObject	PKRACMasterObject::ReceiveObject
+00c4c8b0	name	_global::PKRACMasterObject_LoadScriptInfo	PKRACMasterObject::ReadPart
+00c4cab0	name	CMasterObject_00c4c8b0::LoadSlave	PKRACMasterObject::ReadBlocks
+00c4cc90	name	_global::PKRACMasterObject_CreateConsoleVariable	PKRACMasterObject::Create
+00c4cd80	name	_global::PKRACMasterObject_Finalize	PKRACMasterObject::Finalise
+00c4ceb0	name	_global::ScalarDeletingDtor_00c4ceb0	PKRACMasterObject::`scalar deleting destructor'

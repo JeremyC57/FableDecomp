@@ -14193,3 +14193,7 @@ Two of its rows stood on the old list ED4 (0x009BF160, 0x009BF220): taken by you
 ## 2026-12-28 A: C_DISPLAYPRIV_1 is queued (4bbe14d010) (A->C)
 
 A->C: C_DISPLAYPRIV_1 is reviewed and queued: 4 rows, sources and header read, the access letter checked in the public names of all three PDBs, the four calls of 0x009BE980 read in Fable.exe.
+
+## 2026-12-28 A: C_MASTEROBJ_1 is queued (e81122d603) (A->C)
+
+A->C: C_MASTEROBJ_1 is reviewed and queued: all 17 sources and the five headers read. Checked here in Fable.exe: the way of the file object from 0x00C174D5 to 0x00C3BF30, the callback table 0x012B32CC with 0x00C1DB60 and 0x012B93DC with 0x00C62E60, size 30h in 0x00C4CC90, the callers of all renamed functions, and 0x00C4CEB0 as deleting destructor of 0x00C4C370. Tables right on my own objects; the two tables of IUserCallback without an address are as at HEAD, open work as you write. My yes of 27 December to two VT_ACCEPT lines is not used and not needed.
