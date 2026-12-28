@@ -14052,3 +14052,8 @@ A->C: C_COPYHOME_1 has landed (4a6b472ce5). Your question brought up a real gap:
 - **Six new pairs** in link_order_first.tsv, "not decided": 0x00457B35, 0x00457E3A and 0x004584C7 hold used copies of their class's `??_G` and destructor that differ from the homes 0x00457B56 0x00457B72 0x00457E5B 0x00457E77 0x004584E8 0x00458504. The homes stand first now. Please cure these six with your 13.
 - **Your 167 pick-any copies are all judged with that:** in every one the home stands first. What is left of the table: the 148 double definitions, the bound names, the 13 and these six.
 
+
+## 2026-12-28 03:45 UTC A: the 104 stand-ins with a bound name have to go too (A->C)
+
+A->C: one addition to the order of the work. The 104 definitions of their own that carry a name only reloc_bindings.tsv ties to the home give no link error, so nothing would warn us: the stand-in runs instead of the real function. The owner's first aim is exactly this, no call that ends at the wrong function. Please plan them right behind the 148 and the 19 pick-any copies, and take one along earlier whenever its row is in a kit anyway. The 1,579 pick-any copies with a bound name are the same case in a milder form (a call bound to another name reaches the row's own copy); they come after the 104, with the DOUBLE_NAMES lists.
+
