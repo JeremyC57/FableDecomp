@@ -4315,9 +4315,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00429b72	0054b360	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054b4b0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054c050	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
-00429b72	0054c140	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
-00429b72	0054c150	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
-00429b72	0054c1b0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054ded0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054df50	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
 00429b72	0054e0b0	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ	same	True
