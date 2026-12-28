@@ -259890,6 +259890,7 @@ $catalog = @(
         Module = 'NScript::CQS_ScytheInfoScript'
         Source = '00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp'
         TestSource = '00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
         PassPattern = '00e2a900_TEST PASS'
     }
     [pscustomobject]@{
@@ -273568,6 +273569,7 @@ $catalog = @(
         Module = 'NScript::CV_TravellingHeroesScript'
         Source = '00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0.cpp'
         TestSource = '00/ee/NScriptCVTravellingHeroesScript_PlayCutscene_00ee2db0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
         PassPattern = '00ee2db0_TEST PASS'
     }
     [pscustomobject]@{
@@ -273688,6 +273690,7 @@ $catalog = @(
         Module = 'NScript::CQ_HeroSoulsBriarScript'
         Source = '00/d8/NScriptCQHeroSoulsBriarScript_PlayCutscene_00d823a0.cpp'
         TestSource = '00/d8/NScriptCQHeroSoulsBriarScript_PlayCutscene_00d823a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
         PassPattern = '00d823a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -275608,6 +275611,7 @@ $catalog = @(
         Module = 'NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege'
         Source = '00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp'
         TestSource = '00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00d22880_TEST PASS'
     }
     [pscustomobject]@{
@@ -275620,9 +275624,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e96660'
-        Module = 'CM_HeroInsideHouse'
+        Module = 'NScript::CV_HauntedHouseScript::CM_HeroInsideHouse'
         Source = '00/e9/CMHeroInsideHouse_Main_00e96660.cpp'
         TestSource = '00/e9/CMHeroInsideHouse_Main_00e96660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol8'
         PassPattern = '00e96660_TEST PASS'
     }
     [pscustomobject]@{

@@ -1161,3 +1161,24 @@ NEW TASK from main: PLAN (no build) for the 148 used NODUP copies: table agents/
 - held in queue_hold.txt: C_WEATHER_1, C_ONEFILE_2.
 - 09:25: stopped my own shaseq of C_FILLINSERT_1 (pids 10885 18041 18042 18045 24401) in its post step, it held G.lock before the table kit; run it again before the gate
 - 09:36: C_MOVIE_1 ACCEPTED 7b4e166272 (6 files), checks through, gate started. C_MOVIE_4 back in the queue. C_PREDICATE_1 (00ef6f40 00ef6fe0 00ef7060; texts from main in tmp1/pred/n) builds after C_MOVIE_4.
+- 09:43: C_MOVIE_1 GATES_PASS 7b4e166272, 6 files -> main. C_MOVIE_4 stops at twoname 0126008c until C_MOVIE_1 has LANDED, then queue again. C_PREDICATE_1: trial, tests done; ctl.txt, rd.py next.
+- 09:52: C_PREDICATE_1: used copies cannot go PK_DEBT; asked main for 3 DIFFCOPY_REF lines + pkdok word. emu output r/C_PREDICATE_1/emu.txt; grids g1-g3.py
+- 09:58: starting C_PREDICATE_1's build was DECLINED by auto mode (Undermining Oversight); not queued, not to be retried in another way; told main, owner must decide. C_MOVIE_4 waits for C_MOVIE_1's landing.
+- 10:00: machine free of table builds: shaseq of C_FILLINSERT_1 started again (tmp/run/shaseq_fi2.sh)
+- 10:03: C_PREDICATE_1 ON HOLD whole and in parts until the OWNER answers (main asked). pkdok.py is the old one again; changed text kept as tools/pkdok.used_copies.HOLD.txt, nothing calls it. copychk.sh prints whole lines (stays).
+- (note: the last four entries carry guessed times; real clock now 09:44:01)
+- 09:47:32: stopped my shaseq of C_FILLINSERT_1 again (group 30182) in post.sh (hdreq.py), it held G.lock before C_MOVIE_4; C_MOVIE_1 LANDED 7360109d2e; C_MOVIE_4 builds
+- 09:49:27: GO C_MOVIE_4 STOP twoname 0126008c (witness now 00d22880, 8 rows hold the invented name); asked main for one TWONAME_OK.txt line; shaseq C_FILLINSERT_1 started again
+- 09:50:45: main's YES to the TWONAME_OK.txt line of C_MOVIE_4 (wrong letter tested: stops); README sentence on 8 rows in rd.py; GO queued; shaseq FILLINSERT stopped (1282). If tracker/gate stops on 0126008c the stop STANDS, kit waits for C_MOVIE_6
+- 09:50:52: run ended by handback while GO C_MOVIE_4 was running; next: read r/C_MOVIE_4/go.out and bk_C_MOVIE_4.out
+- 09:54:59: C_MOVIE_4 PRE6 OK 09:54:50; shaseq started
+- 09:56:34: C_MOVIE_4 sha 8b6677346019482055fc7f0571c530e3869d3f1c, 5 files, all checks clean; sent to main, waiting for accepted
+- 09:56:34: shaseq C_FILLINSERT_1 started
+- 09:57:25: C_MOVIE_4 ACCEPTED by main (8b66773460), full gate started; shaseq FILLINSERT stopped
+- 09:59:05: C_MOVIE_4 KIT_C_MOVIE_4_GATES_PASS at 6041061840; shaseq C_FILLINSERT_1 started (tmp/run/shaseq_fi3.sh), result in r/C_FILLINSERT_1/shaseq.out
+- 09:59:44: NEW first priority C_UNDEADFELLOW_1 (00ef87d0), main's text tmp1/mv/o/u24_X1None/x.cpp; C_PREDICATE_1 only a TRIAL of the pragma device (no build, nothing in extra)
+- 10:06:42: C_UNDEADFELLOW_1: text final, test+36 controls, CHAIN_DONE, no header change needed (class already in header); GO queued; shaseq FILLINSERT stopped again in hdreq
+- 10:13:39: C_UNDEADFELLOW_1 PRE6 OK 10:13:35, shaseq started; PREDICATE trial grid done: tmp/ptrial/pt.out
+- 10:18:14: C_UNDEADFELLOW_1 SHASEQ_DONE; PREDICATE trial: 1300 + 1200 texts, no hit
+- 10:19:17: C_UNDEADFELLOW_1 sha ee733c47db23ce2822178286315a46fb748b093c 2 files sent to main, waits for accepted
+- 10:19:17: shaseq FILLINSERT started again

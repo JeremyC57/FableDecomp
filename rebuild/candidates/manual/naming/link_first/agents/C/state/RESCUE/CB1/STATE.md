@@ -1247,3 +1247,23 @@ strays of my wrong call at / (06:08): /rs /rp /lv /v.log /recheck.txt /CALLTARGE
 09:28 00e96660 EQUAL: x/00e96660_u1.cpp vol8 (1482, only stand-in names differ); goes into mw
 09:30 C_MOVIE_2 READY sha 6f0a2c31661e8c0bec7caa79201a7f4e9380f738 on c22712d7a0 -> main
 09:31 main: C_MOVIE_2 ACCEPTED, gate runs (gatet). Next kit name C_MOVIE_6 = 00d22880 00e96660 (draft v12/mw, both EQUAL, tables+homes 0): conditions: PDB locals of the _OFF effects else 'descriptive'; every inline_depth(0) region in the Inline-budget line with site address + what retail calls; comment at closing brace; no new header text without main
+09:33 mw sources final but tests: 00d22880 only 2 regions (seh_hero), plain returns; 00e96660 9 regions; next tests (mktests in mw/test)
+09:35 mw tests (mktests.py) PASS both; mut runs; MOVIE_2 gate ended
+09:37 C_MOVIE_2 GATES_PASS on d941cf0193 (reported), but main: rebuild it without header after C_MOVIE_1 LANDS (main tells me), new sha, gate again. Until then C_MOVIE_6 (draft mw, mut runs)
+09:38 00e96660 mut 90/83 (7 bool push 1); writing pm/rd_mw.txt; C_MOVIE_6 + C_MOVIE_2 remake wait for main's word that C_MOVIE_1 LANDED
+09:39 mut 22880 125/119 (6 bool). Waiting for C_MOVIE_1 landing. C_COMPDELETE_1: mkkit on e992349c9b, trial6 0, taken 0, includers 0; pretrial runs, hdrnew next, then build
+09:43 C_COMPDELETE_1 pretrial 0 clashes, build starts (b3); C_MOVIE_2 remake + C_MOVIE_6 after C_MOVIE_1 landing
+09:45 C_MOVIE_1 landed on FullDecomp-C; after C_COMPDELETE_1's build (running): remake C_MOVIE_2, then build C_MOVIE_6
+09:46 main: C_MOVIE_1 landed 7360109d2e; 1. C_MOVIE_2 rebuild (header out, README sentence) sha->main->gate; 2. C_MOVIE_6. Rule until owner answers: no kit may GAIN a used helper copy that differs; those at HEAD are named in README
+09:48 MOVIE_2 build starts on 0cfa73d47b; MOVIE_6 kit made, pretrial
+09:48 MOVIE_6: false 'no PDB' line for 00e96660 taken out (v12/mw/desc.py); pretrial ok; README next
+09:53 C_MOVIE_2 rebuilt PRECHECK_PASS (0cfa73d47b), finalising; C_MOVIE_6 build runs on 4fa5846e92
+09:54 MOVIE_6 build stopped by me: final.sh C_MOVIE_2 ran in W beside it (3D stop was that artefact). RULE: final.sh/orphan.sh never while b3 runs. Now final MOVIE_2, then MOVIE_6 anew
+09:58 MOVIE_2 READY sha 4179532f -> main; MOVIE_6 build (2nd start)
+09:59 MOVIE_2 4179532f accepted, gate starts in wt_cb4_t
+10:01 census of 00edf3a0 00edfa00 00efc500 filled (run_cen, 1 worker); MOVIE_2 gate again
+10:02 k/C_MOVIE_6.patch was dirty from the spoiled build -> 2nd build failed; mkkit rerun, build 3. After any spoiled/stopped build: mkkit again
+10:04 MOVIE_2 GATES_PASS on fb8d3d73ac sha 4179532f -> main; MOVIE_6 build 3 runs
+10:09 MOVIE_6 READY sha cdb0a35a -> main; COMPDELETE_1 build next (MOVIE_6 gate later in wt_cb4_t)
+10:10 MOVIE_6 cdb0a35a accepted, gate starts wt_cb4_t; COMPDELETE_1 build runs; MOVIE_2 stored
+10:14 MOVIE_6 GATES_PASS -> main

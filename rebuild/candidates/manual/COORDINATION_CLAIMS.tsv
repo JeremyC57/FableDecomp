@@ -6367,3 +6367,4 @@ date	account	item	kind	status	note
 2026-12-28	C	rebuild/include/engine/CQ_TentacleKrakenBossFightScript.h,rebuild/include/engine/CScriptGameResourceObjectMovieBase.h	naming	done	C_MOVIE_1 landed 7360109d2e: both switches are off by default
 2026-12-28	C	00edf3a0,00edfa00,00efc500	naming	done	C_MOVIE_5 landed a38cbd2570; checked after the landing: 24 used copies equal, the two of ??_GCIsThingAlive stood at HEAD before
 2026-12-28	C	00d732f0,00e292c0,engine/CQS_MeetSisterScript.h	naming	done	C_MOVIE_4 landed 3b4cbf5071; checked after the landing: 14 used copies equal, 0 differ
+2026-12-28	C	00d29db0,00d2a180,00d823a0,00e2a900,00ee2db0	naming	done	C_MOVIE_2 and C_SCRIPTEDTHING_1 (362360f1ab) landed; checked after the landing: 20 used copies equal, 0 differ

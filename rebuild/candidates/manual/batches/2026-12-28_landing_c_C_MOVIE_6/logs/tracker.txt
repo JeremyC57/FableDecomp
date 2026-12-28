@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00e96660	agree_unverified	->	agree_pdb	1	?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
